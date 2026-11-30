@@ -17,13 +17,18 @@ Sources, toutes privées, hors du dépôt (impression/ est ignoré) :
 Sorties, aux dimensions que les pages déclarent en dur (ne pas les changer
 sans changer les attributs width/height des six `<img>` des quatre langues) :
 
-    docs/assets/boutique/etui-depart.webp        340 × 480
-    docs/assets/boutique/etui-extension.webp     340 × 480
-    docs/assets/boutique/etui-niveau-a1.webp     340 × 480
-    docs/assets/boutique/etui-niveau-a2.webp     340 × 480
-    docs/assets/boutique/collection.webp        1000 × 414
+    docs/assets/boutique/etui-depart.webp        340 × 480   (et etui-depart-680.webp, 680 × 960)
+    docs/assets/boutique/etui-extension.webp     340 × 480   (et -680)
+    docs/assets/boutique/etui-niveau-a1.webp     340 × 480   (et -680)
+    docs/assets/boutique/etui-niveau-a2.webp     340 × 480   (et -680)
+    docs/assets/boutique/collection.webp        1000 × 414   (et collection-2000.webp, 2000 × 828)
     docs/assets/boutique/presentoir.webp         640 × 654
     docs/assets/accueil/boite-ouverte.webp      1400 × 898
+
+Les fiches de la précommande montrent un étui jusqu'à 470 px de large (tablette,
+deux colonnes), la collection jusqu'à 690 : sur un écran dense, 340 et 1000 px
+s'y étiraient et bavaient. Les versions -680 et -2000 servent ces écrans, par
+le srcset des pages ; la petite reste pour les téléphones et l'accueil.
 
 Le cadrage n'est pas écrit en pixels : il est trouvé sur l'image, en cherchant
 ce qui est sombre sur le fond crème, puis élargi à la proportion demandée. Une
@@ -127,8 +132,9 @@ def etuis():
     """
     for dossier, nom in VITRINES:
         im = source(os.path.join(EMB, dossier, 'etui_vitrine.png'))
-        ecrire(cadrer(im, boite_encre(masque(im)), (340, 480), marge=.035, bas=.05),
-               os.path.join(BOUTIQUE, f'{nom}.webp'))
+        for taille, suffixe in (((340, 480), ''), ((680, 960), '-680')):
+            ecrire(cadrer(im, boite_encre(masque(im)), taille, marge=.035, bas=.05),
+                   os.path.join(BOUTIQUE, f'{nom}{suffixe}.webp'))
 
 
 def collection():
@@ -137,8 +143,9 @@ def collection():
     plages = colonnes(m)
     if len(plages) != 4:
         raise SystemExit(f'{len(plages)} boîtes trouvées au lieu de 4 : revoir le seuil')
-    ecrire(cadrer(im, boite_encre(m), (1000, 414), marge=.012, bas=.10),
-           os.path.join(BOUTIQUE, 'collection.webp'))
+    for taille, suffixe in (((1000, 414), ''), ((2000, 828), '-2000')):
+        ecrire(cadrer(im, boite_encre(m), taille, marge=.012, bas=.10),
+               os.path.join(BOUTIQUE, f'collection{suffixe}.webp'))
 
 
 def presentoir():
