@@ -73,8 +73,8 @@
     for (var i = 0; i < 50; i++) { var m = (a + b) / 2; if (boutLang(m) > 0) a = m; else b = m; }
     var PHI_LIBRE = b;                                  // la languette sort de sous la face
 
-    var T_MAIN = 0.25, DUREE_MAIN = 0.45;
-    var phi = 0, dphi = 0, lam = Math.acos(cLang(0)), dlam = 0, libre = false;
+    var T_MAIN = 0.12, DUREE_MAIN = 0.35;
+    var phi = 0, dphi = 0, lam = Math.acos(cLang(0)), dlam = 0, libre = false, atterri = -1;
     var couvercle = [], t = 0, n = 0, repos = -1;
     while (repos < 0 || t < repos) {
       if (!libre) {
@@ -96,6 +96,7 @@
         lam += dlam * dt;
         var lmin = phi - Math.acos(Math.max(-1, Math.min(1, -D * Math.cos(phi) / LANG)));
         if (lam < lmin) { lam = lmin; if (dlam < 0) dlam = 0; }      // jamais dans la table
+        if (atterri < 0 && phi === Math.PI / 2 && dphi === 0) atterri = t;               // le couvercle est à plat
         if (phi === Math.PI / 2 && dphi === 0 && Math.abs(dlam) < 0.05 && Math.abs(lam) < 0.01) repos = t;
       }
       if (n % pas === 0) couvercle.push({ phi: phi, lam: lam });
@@ -104,11 +105,13 @@
     }
 
     // La main sur les cartes.
-    var T_TIRE = repos + 0.15, DUREE_TIRE = 0.75;
-    var T_POSE = T_TIRE + DUREE_TIRE, DUREE_POSE = 0.4;
-    var T_ETALE = T_POSE + DUREE_POSE + 0.1, DUREE_ETALE = 1.0;
-    var T_PRISE = T_ETALE + DUREE_ETALE + 0.15, DUREE_PRISE = 0.62, ECART_PRISE = 0.62;      // la suivante attend que la précédente soit posée
-    var T_MONTE = T_PRISE + ECART_PRISE * (POSEES.length - 1) + DUREE_PRISE + 0.45, DUREE_MONTE = 1.2;
+    // 5 s en tout. Le paquet part dès que le couvercle est à plat : la languette
+    // l'est déjà à 0,1 mm près, sous la carte du bas qui passe à 1 mm.
+    var T_TIRE = atterri + 0.05, DUREE_TIRE = 0.5;
+    var T_POSE = T_TIRE + DUREE_TIRE, DUREE_POSE = 0.3;
+    var T_ETALE = T_POSE + DUREE_POSE + 0.03, DUREE_ETALE = 0.75;
+    var T_PRISE = T_ETALE + DUREE_ETALE + 0.05, DUREE_PRISE = 0.42, ECART_PRISE = 0.42;      // la suivante attend que la précédente soit posée
+    var T_MONTE = T_PRISE + ECART_PRISE * (POSEES.length - 1) + DUREE_PRISE + 0.12, DUREE_MONTE = 0.85;
     var FIN = T_MONTE + DUREE_MONTE + 0.5;
     var T_RECUL = T_TIRE - 0.3, DUREE_RECUL = T_ETALE + 0.6 * DUREE_ETALE - T_RECUL;
     var DEHORS_Z = -LC / 2 - 3;                         // le bas des cartes à 3 mm de l'ouverture
