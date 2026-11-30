@@ -20,4 +20,4 @@
 .ea-ombre-cote{position:absolute; inset:0; background:rgba(0,0,0,.28)}
 .ea-languette{background:linear-gradient(var(--interieur),#c4bba8); border-radius:0 0 18% 18%/0 0 36% 36%;
   backface-visibility:visible !important}
-.ea-ombre{background:rgba(0,0,0,.5); filter:blur(3px); border-radius:6px}
+.ea-ombre{background:rgba(0,0,0,.5); filter:blur(8px); border-radius:16px}  /* dessinée en grand puis réduite (NET) */

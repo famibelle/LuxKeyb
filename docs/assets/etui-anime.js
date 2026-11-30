@@ -166,11 +166,16 @@
 
   // Une pièce plate : son coin haut gauche O et ses axes (x de l'image, y de
   // l'image vers le bas, normale du côté visible), en mm, y vers le haut.
+  // Chaque pièce est dessinée NET fois plus grande puis réduite d'autant par sa
+  // matrice : le navigateur la peint à cette taille, et elle reste nette sur
+  // les écrans très denses, où une pièce en 3D est sinon peinte trop petite.
+  var NET = window.__etuiNet || Math.max(1, Math.min(3, Math.ceil(window.devicePixelRatio || 1)));
   function poser(el, O, ex, ey, ez, u) {
-    el.style.transform = 'matrix3d(' + [ex.x, -ex.y, ex.z, 0, ey.x, -ey.y, ey.z, 0, ez.x, -ez.y, ez.z, 0,
-      O.x * u, -O.y * u, O.z * u, 1].map(function (v) { return +v.toFixed(5); }).join(',') + ')';
+    var k = 1 / NET;
+    el.style.transform = 'matrix3d(' + [ex.x * k, -ex.y * k, ex.z * k, 0, ey.x * k, -ey.y * k, ey.z * k, 0, ez.x * k, -ez.y * k, ez.z * k, 0,
+      O.x * u, -O.y * u, O.z * u, 1].map(function (v) { return +v.toFixed(6); }).join(',') + ')';
   }
-  function taille(el, l, h, u) { el.style.width = l * u + 'px'; el.style.height = h * u + 'px'; }
+  function taille(el, l, h, u) { el.style.width = l * u * NET + 'px'; el.style.height = h * u * NET + 'px'; }
 
   function monter(el) {
     var base = el.getAttribute('data-images');
