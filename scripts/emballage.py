@@ -687,19 +687,24 @@ def visuel(code):
     ids = {'cartes': [carte_png(p['dossier'], mot) for mot in p['eventail']]}
     corps = [f'<rect x="{-FP}" y="{-FP}" width="{LARGEUR + 2 * FP}" height="{HAUTEUR + 2 * FP}" fill="{NUIT_BORD}"/>']
 
-    def panneau(x, y, l, h, dessin, transf=''):
+    def panneau(x, y, l, h, dessin, transf='', plis=''):
+        """[plis] : les bords (g, d, h, b) qui touchent un autre panneau. Là, pas
+        de fond perdu : il recouvrait les 3 premiers millimètres du voisin (le
+        côté B mangeait le liseré doré extérieur de la face, le couvercle et le
+        fond le cadre du dos). Il ne sert qu'aux bords coupés."""
+        g, d, hh, b = (0 if c in plis else FP for c in 'gdhb')
         cid = f'clip{len(corps)}'
-        corps.append(f'<clipPath id="{cid}"><rect x="{x - FP}" y="{y - FP}" width="{l + 2 * FP}" height="{h + 2 * FP}"/></clipPath>')
+        corps.append(f'<clipPath id="{cid}"><rect x="{x - g}" y="{y - hh}" width="{l + g + d}" height="{h + hh + b}"/></clipPath>')
         corps.append(f'<g clip-path="url(#{cid})"><g transform="translate({x} {y}){transf}">{dessin}</g></g>')
 
     # Les rabats et languettes, simplement dans la nuit : on ne les voit qu'en ouvrant.
-    panneau(XA, T, D, H, cote_a(p, ids))
-    panneau(XF, T, W, H, face(p, ids))
-    panneau(XB, T, D, H, cote_b(p, ids))
-    panneau(XD, T, W, H, dos(p, ids))
+    panneau(XA, T, D, H, cote_a(p, ids), plis='d')
+    panneau(XF, T, W, H, face(p, ids), plis='gd')
+    panneau(XB, T, D, H, cote_b(p, ids), plis='gd')
+    panneau(XD, T, W, H, dos(p, ids), plis='gdhb')
     # Le couvercle tient au haut du dos et bascule vers l'avant : à plat, il est tête en bas.
-    panneau(XD, T - D, W, D, couvercle(p, ids), f' rotate(180 {W / 2} {D / 2})')
-    panneau(XD, T + H, W, D, fond(p, ids))
+    panneau(XD, T - D, W, D, couvercle(p, ids), f' rotate(180 {W / 2} {D / 2})', plis='b')
+    panneau(XD, T + H, W, D, fond(p, ids), plis='h')
     # La patte de collage reste sans encre ni pelliculage.
     corps.append(f'<path d="M{XC} {T} L{XC + COLLE + FP} {T + 5 - FP * .4} L{XC + COLLE + FP} {T + H - 5 + FP * .4} '
                  f'L{XC} {T + H} Z" fill="#ffffff"/>')
@@ -835,7 +840,7 @@ def gamme(dpi=400):
         x = 240 + i * 660
         boites.append(f"""<div class="scene" style="left:{x}px"><div class="boite">
 <div class="f" style="width:{w}px;height:{h}px;background-image:url('file://{f['face']}');transform: translateZ({d / 2}px);"></div>
-<div class="f" style="width:{d}px;height:{h}px;left:{(w - d) / 2}px;background-image:url('file://{f['droite']}');transform: rotateY(90deg) translateZ({w / 2}px);"></div>
+<div class="f" style="width:{d}px;height:{h}px;left:{(w - d) / 2}px;background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url('file://{f['droite']}');transform: rotateY(90deg) translateZ({w / 2}px);"></div>
 <div class="f" style="width:{w}px;height:{d}px;top:{(h - d) / 2}px;background-image:url('file://{f['dessus']}');transform: rotateX(90deg) translateZ({h / 2}px);"></div>
 </div><div class="ombre"></div></div>""")
     page = f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -896,7 +901,7 @@ html,body {{ margin:0; width:{lp}px; height:{hp}px; overflow:hidden;
   background: radial-gradient(ellipse, rgba(60,45,20,.42), rgba(60,45,20,0) 70%); }}
 </style></head><body><div class="scene"><div class="boite">
 <div class="f" style="width:{w}px;height:{h}px;background-image:url('file://{f['face']}');transform: translateZ({d / 2}px);"></div>
-<div class="f" style="width:{d}px;height:{h}px;left:{(w - d) / 2}px;background-image:url('file://{f['droite']}');transform: rotateY(90deg) translateZ({w / 2}px);"></div>
+<div class="f" style="width:{d}px;height:{h}px;left:{(w - d) / 2}px;background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url('file://{f['droite']}');transform: rotateY(90deg) translateZ({w / 2}px);"></div>
 <div class="f" style="width:{w}px;height:{d}px;top:{(h - d) / 2}px;background-image:url('file://{f['dessus']}');transform: rotateX(90deg) translateZ({h / 2}px);"></div>
 </div><div class="ombre"></div></div></body></html>"""
     fh_ = os.path.join(dossier, '_vitrine.html')
