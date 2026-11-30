@@ -26,15 +26,16 @@
   var LC = 88, WC = 63, EP = 0.32, CARTON = 0.4, NB = 54;
   var G = 9810;
   var BORD = 0.75;                                      // jeu entre le paquet et l'ouverture
-  var SCENE = 170;                                      // mm sur la largeur du cadre
+  var SCENE = 226;                                      // mm sur la largeur du cadre
+  var DECALE = { x: 6.6, y: 6.1 };                      // mm, pour centrer ce qui bouge dans le cadre
   var CENTRE = { x: 12, y: 0, z: -14 };
-  var CAMERA = 'rotateX(-47deg) rotateY(-20deg)';
+  var CAMERA = 'rotateX(-56deg) rotateY(-52deg)';
 
   // Les trois cartes du dessus : frottement statique et dynamique sur le paquet,
   // dynamique sur la table, et la petite dérive (pivot en degrés, côté en mm, par mm).
-  var MU_S = [0.33, 0.45, 0.58], MU_PAQUET = 0.25, MU_TABLE = [0.30, 0.25, 0.21];
+  var MU_S = [0.30, 0.38, 0.46], MU_PAQUET = 0.25, MU_TABLE = [0.30, 0.25, 0.21];
   var PIVOT = [0.30, -0.24, 0.07], COTE = [-0.32, 0.30, 0.03];
-  var PENTE = 34 * Math.PI / 180;
+  var PENTE = 27 * Math.PI / 180;
 
   // ------------------------------------------------------------ la simulation
 
@@ -222,6 +223,8 @@
     function dessiner(f) {
       var u = el.clientWidth / SCENE;
       scene.style.perspective = (1100 * u).toFixed(1) + 'px';
+      monde.style.left = (el.clientWidth / 2 + DECALE.x * u).toFixed(1) + 'px';
+      monde.style.top = (el.clientHeight / 2 + DECALE.y * u).toFixed(1) + 'px';
       monde.style.transform = CAMERA + ' translate3d(' + (-CENTRE.x * u) + 'px,' + (CENTRE.y * u) + 'px,' + (-CENTRE.z * u) + 'px)';
       var bx = function (O, ex, ey, ez, piece_, l, h) {
         taille(piece_, l, h, u);

@@ -5,7 +5,7 @@
 .etui-anime{
   --interieur:#d8d0bf; --nuit-etui:#0b1638;
   position:relative; width:100%; max-width:480px; margin-inline:auto;
-  aspect-ratio:1/1.05; overflow:hidden;
+  aspect-ratio:1.36/1; overflow:hidden;
   cursor:pointer; -webkit-tap-highlight-color:transparent;
 }
 .etui-anime:focus-visible{outline:3px solid #00A1DE; outline-offset:4px; border-radius:12px}
