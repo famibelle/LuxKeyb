@@ -45,6 +45,9 @@ PLACES = {'B1': {0: 'Hond', 1: 'spillen', 2: 'Elefant', 3: 'Kaz'}}
 GRAINE = 54
 PETITE = 180                    # px : une carte dans la planche de l'éventail
 GRANDE = 360                    # px : les cartes vues en entier (130 px à l'écran au plus, 2x compris)
+# La carte qui finit l'animation en remplissant le cadre (MONTE dans etui-anime.js) : plus fine.
+MONTE = {'B1': 2}
+TRES_GRANDE = 960               # px : jusqu'à 440 px de large à l'écran, 2x compris
 COLONNES = 13
 
 
@@ -66,7 +69,7 @@ def rectos(dossier):
     with open(os.path.join(base, 'liste.csv'), newline='') as f:
         mots = [r['mot'] for r in csv.DictReader(f)]      # dans l'ordre des pages du PDF
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(['pdftoppm', '-png', '-r', '170', os.path.join(base, 'rectos_52.pdf'), os.path.join(tmp, 'p')],
+        subprocess.run(['pdftoppm', '-png', '-r', '360', os.path.join(base, 'rectos_52.pdf'), os.path.join(tmp, 'p')],
                        check=True)
         pages = sorted(os.listdir(tmp))
         return {mot: Image.open(os.path.join(tmp, page)).copy() for mot, page in zip(mots, pages)}
@@ -154,7 +157,8 @@ def rendre(code):
     sorties.append(out)
     for k in PLACES[code]:
         out = os.path.join(rep, f'{k}.webp')
-        arrondir(cartes[ordre[k]], GRANDE).save(out, 'WEBP', quality=84, method=6)
+        taille = TRES_GRANDE if MONTE.get(code) == k else GRANDE
+        arrondir(cartes[ordre[k]], taille).save(out, 'WEBP', quality=84, method=6)
         sorties.append(out)
     # Ce qui reste dans l'étui : les deux cartes de règle, vues de dos.
     out = os.path.join(rep, 'dos.webp')

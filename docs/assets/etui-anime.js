@@ -17,7 +17,10 @@
       rien ne repose sur elle), la soulève au-dessus de tout, la retourne
       droite et la pose à plat sur l'éventail ; puis la suivante, devenue à
       son tour celle du dessus, et une troisième. Chacune se pose sur ce qui
-      est le plus haut sous elle : elle repose dessus sans rien traverser.
+      est le plus haut sous elle : elle repose dessus sans rien traverser ;
+   5. elle reprend la dernière posée, la carte très rare, toujours libre : la
+      soulève d'abord droit au-dessus de tout, puis l'approche de nous, face à
+      nous, jusqu'à ce qu'elle remplisse le cadre.
 
    La chute du couvercle est intégrée pas à pas (pas de 0,02 ms ; mm, s) ; le
    reste suit des mouvements de main sans à-coup (accélération puis freinage).
@@ -43,6 +46,9 @@
   // Où elles se posent : centre (x, et z depuis le point de l'éventail) et rotation.
   var CIBLES = [{ x: -42, z: -64, psi: 14 }, { x: 42, z: -64, psi: -14 }, { x: 0, z: -40, psi: 0 }];
   var COLONNES = 13, LIGNES = 4;                        // la planche des 52 petites cartes
+  // La carte qui finit l'animation en remplissant le cadre (MONTE dans scripts/etui_anime.py),
+  // la part du cadre qu'elle occupe, et combien plus fin on la peint (elle est agrandie).
+  var MONTE = 2, REMPLIT = 0.94, NET_MONTE = 3;
 
   var SCENE = 197;                                      // mm sur la largeur du cadre
   var DECALE = { x: -17.3, y: 3.7 };                     // mm, pour centrer ce qui bouge dans le cadre
@@ -50,7 +56,8 @@
   // sort et s'ouvre. La caméra seule bouge : le mouvement des pièces n'en dépend pas.
   var PRES = { zoom: 1.47, x: 22.5, y: -45.1 };
   var CENTRE = { x: 0, y: 0, z: -30 };
-  var CAMERA = 'rotateX(-52deg) rotateY(-18deg)';
+  var CAM_X = -52, CAM_Y = -18;                         // degrés
+  var CAMERA = 'rotateX(' + CAM_X + 'deg) rotateY(' + CAM_Y + 'deg)';
 
   function adouci(s) { s = Math.max(0, Math.min(1, s)); return s * s * (3 - 2 * s); }
 
@@ -101,7 +108,8 @@
     var T_POSE = T_TIRE + DUREE_TIRE, DUREE_POSE = 0.4;
     var T_ETALE = T_POSE + DUREE_POSE + 0.1, DUREE_ETALE = 1.0;
     var T_PRISE = T_ETALE + DUREE_ETALE + 0.15, DUREE_PRISE = 0.62, ECART_PRISE = 0.62;      // la suivante attend que la précédente soit posée
-    var FIN = T_PRISE + ECART_PRISE * (POSEES.length - 1) + DUREE_PRISE + 0.3;
+    var T_MONTE = T_PRISE + ECART_PRISE * (POSEES.length - 1) + DUREE_PRISE + 0.45, DUREE_MONTE = 1.2;
+    var FIN = T_MONTE + DUREE_MONTE + 0.5;
     var T_RECUL = T_TIRE - 0.3, DUREE_RECUL = T_ETALE + 0.6 * DUREE_ETALE - T_RECUL;
     var DEHORS_Z = -LC / 2 - 3;                         // le bas des cartes à 3 mm de l'ouverture
 
@@ -155,8 +163,12 @@
         q.sol = ySol;
         cartes.push(q);
       }
-      images.push({ phi: c.phi, lam: c.lam, cartes: cartes, recul: adouci((tt - T_RECUL) / DUREE_RECUL) });
+      images.push({ phi: c.phi, lam: c.lam, cartes: cartes, recul: adouci((tt - T_RECUL) / DUREE_RECUL),
+                    monte: Math.max(0, Math.min(1, (tt - T_MONTE) / DUREE_MONTE)) });
     }
+    // L'image de la table, juste avant que la carte monte : pour l'image fixe et
+    // pour qui a demandé moins de mouvement.
+    images.tableau = Math.min(images.length - 1, Math.floor(T_MONTE * 60));
     return images;
   }
 
@@ -174,12 +186,21 @@
   // matrice : le navigateur la peint à cette taille, et elle reste nette sur
   // les écrans très denses, où une pièce en 3D est sinon peinte trop petite.
   var NET = window.__etuiNet || Math.max(1, Math.min(3, Math.ceil(window.devicePixelRatio || 1)));
-  function poser(el, O, ex, ey, ez, u) {
-    var k = 1 / NET;
+  function poser(el, O, ex, ey, ez, u, net) {
+    var k = 1 / (net || NET);
     el.style.transform = 'matrix3d(' + [ex.x * k, -ex.y * k, ex.z * k, 0, ey.x * k, -ey.y * k, ey.z * k, 0, ez.x * k, -ez.y * k, ez.z * k, 0,
       O.x * u, -O.y * u, O.z * u, 1].map(function (v) { return +v.toFixed(6); }).join(',') + ')';
   }
-  function taille(el, l, h, u) { el.style.width = l * u * NET + 'px'; el.style.height = h * u * NET + 'px'; }
+  function taille(el, l, h, u, net) { el.style.width = l * u * (net || NET) + 'px'; el.style.height = h * u * (net || NET) + 'px'; }
+
+  // Tourner un vecteur comme la caméra (rotateX puis rotateY, repère CSS, y vers
+  // le bas), ou à l'inverse.
+  function rx(v, a) { return V(v.x, v.y * Math.cos(a) - v.z * Math.sin(a), v.y * Math.sin(a) + v.z * Math.cos(a)); }
+  function ry(v, a) { return V(v.x * Math.cos(a) + v.z * Math.sin(a), v.y, -v.x * Math.sin(a) + v.z * Math.cos(a)); }
+  function versMondeCss(v) { return ry(rx(v, -CAM_X * Math.PI / 180), -CAM_Y * Math.PI / 180); }
+  function cssVersPhysique(v) { return V(v.x, -v.y, v.z); }
+  function unitaire(v) { var n = Math.hypot(v.x, v.y, v.z); return V(v.x / n, v.y / n, v.z / n); }
+  function melange(a, b, t) { return V(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t); }
 
   function monter(el) {
     var base = el.getAttribute('data-images');
@@ -194,7 +215,7 @@
     }
     var p = { ombreBoite: piece('ea-ombre'), ombre: piece('ea-ombre'), paquet: piece('ea-recto', base + 'cartes/dos.webp'), cartes: [] };
     for (var k = N - 1; k >= 0; k--) {
-      if (k === BOUT || POSEES.indexOf(k) >= 0) { p.cartes[k] = piece('ea-recto', base + 'cartes/' + k + '.webp'); continue; }
+      if (k === BOUT || POSEES.indexOf(k) >= 0) { p.cartes[k] = piece('ea-recto', base + 'cartes/' + k + '.webp'); continue; }   // la carte MONTE est en très grand
       p.cartes[k] = piece('ea-recto ea-petite');
       p.cartes[k].style.backgroundImage = 'url("' + base + 'cartes/planche.webp")';
       p.cartes[k].style.backgroundPosition = (k % COLONNES) / (COLONNES - 1) * 100 + '% ' + Math.floor(k / COLONNES) / (LIGNES - 1) * 100 + '%';
@@ -236,6 +257,7 @@
       // Les cartes, à plat : centre, hauteur, rotation.
       f.cartes.forEach(function (c, k) {
         var ex = lacet(X, c.psi), ey = lacet(Z, c.psi);
+        if (k === MONTE) return montee(c, ex, ey, f.monte, u, dx, dy);
         var O = plus(plus(V(c.x, c.y, c.z), ey, -LC / 2), ex, -WC / 2);
         taille(p.cartes[k], WC, LC, u); poser(p.cartes[k], O, ex, ey, Y, u);
       });
@@ -247,6 +269,34 @@
       p.ombre.style.opacity = (c0.z > -LC / 2 - 2 ? 0 : 0.35 * Math.max(0, 1 - haut / 18)).toFixed(3);
     }
 
+    // La carte très rare : soulevée droit au-dessus de tout (rien ne la couvre,
+    // c'est la dernière posée), puis amenée face à nous, au centre du cadre, à
+    // la distance où elle le remplit. Cette place se calcule depuis la caméra,
+    // donc pour la taille réelle du cadre.
+    function montee(c, ex, ey, s, u, dx, dy) {
+      var el2 = p.cartes[MONTE], centre = V(c.x, c.y, c.z), ez = Y;
+      if (s > 0) {
+        var leve = adouci(s / 0.3), vers = adouci((s - 0.2) / 0.8);
+        centre = plus(centre, Y, 34 * leve);
+        // Où la caméra la veut : face à nous, centrée, assez près pour remplir le cadre.
+        var w = el.clientWidth, h = el.clientHeight, persp = 1100 * u;
+        var agr = Math.min(REMPLIT * h / (LC * u), REMPLIT * w / (WC * u));
+        var zc = persp * (1 - 1 / agr);
+        var camPx = V(w / 2 - (w / 2 + dx * u), h / 2 - (h / 2 + dy * u), zc);
+        var q = versMondeCss(camPx);
+        q = V(q.x + CENTRE.x * u, q.y - CENTRE.y * u, q.z + CENTRE.z * u);
+        var but = cssVersPhysique(V(q.x / u, q.y / u, q.z / u));
+        var bx = cssVersPhysique(versMondeCss(V(1, 0, 0))), by = cssVersPhysique(versMondeCss(V(0, 1, 0)));
+        var bz = cssVersPhysique(versMondeCss(V(0, 0, 1)));
+        centre = melange(centre, but, vers);
+        ex = unitaire(melange(ex, bx, vers));
+        ey = unitaire(melange(ey, by, vers));
+        ez = unitaire(melange(Y, bz, vers));
+      }
+      var O = plus(plus(centre, ey, -LC / 2), ex, -WC / 2);
+      taille(el2, WC, LC, u, NET * NET_MONTE); poser(el2, O, ex, ey, ez, u, NET * NET_MONTE);
+    }
+
     var images = calculer(), depart = 0, raf = 0;
     function boucle(now) {
       var i = Math.max(0, Math.min(images.length - 1, Math.floor((now - depart) / 1000 * 60)));
@@ -256,16 +306,16 @@
     function jouer() {
       cancelAnimationFrame(raf);
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        dessiner(images[images.length - 1]);
+        dessiner(images[images.tableau]);
         return;
       }
       depart = performance.now();
       raf = requestAnimationFrame(boucle);
     }
     el._etuiAnime = { images: images, dessiner: dessiner, arreter: function () { cancelAnimationFrame(raf); } };
-    if (el.hasAttribute('data-fixe')) {                 // l'image finale seule (scripts/etui_anime.py)
-      dessiner(images[images.length - 1]);
-      window.addEventListener('resize', function () { dessiner(images[images.length - 1]); });
+    if (el.hasAttribute('data-fixe')) {                 // la table, en image fixe (scripts/etui_anime.py)
+      dessiner(images[images.tableau]);
+      window.addEventListener('resize', function () { dessiner(images[images.tableau]); });
       return;
     }
     dessiner(images[0]);
