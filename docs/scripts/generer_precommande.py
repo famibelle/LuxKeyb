@@ -433,6 +433,34 @@ for _langue, _trad in TRADUCTIONS_REFONTE.items():
     assert len(_trad) == len(FR_REFONTE), _langue
     LANGUES[_langue]["textes"][:0] = list(zip(FR_REFONTE, _trad))
 
+
+# L'étui animé de l'en-tête (2026-11-30). Traductions écrites par Claude, à faire relire.
+FR_ETUI = [
+    f"aria-label=\"La boîte de départ du Wuertduell s'ouvre{NB}; ses 52{NB}cartes s'étalent en demi-cercle, et trois cartes sont posées dessus{NB}: Hond (chien), spillen (jouer) et Elefant (éléphant), une carte très rare.\"",
+    f"52{NB}cartes de jeu et 2{NB}cartes de règle · 2{NB}jeux · 9,90{NB}€</figcaption>",
+    ">Réserver cette boîte</a>",
+]
+TRADUCTIONS_ETUI = {
+    "en": [
+        'aria-label="The Wuertduell starter box opens; its 52 cards spread out in a half circle, and three cards are laid on top: Hond (dog), spillen (to play) and Elefant (elephant), a very rare card."',
+        "52 game cards and 2 rule cards · 2 games · €9.90</figcaption>",
+        ">Reserve this box</a>",
+    ],
+    "de": [
+        'aria-label="Die Startschachtel des Wuertduell öffnet sich; ihre 52 Karten fächern sich im Halbkreis auf, und drei Karten werden obenauf gelegt: Hond (Hund), spillen (spielen) und Elefant (Elefant), eine sehr seltene Karte."',
+        "52 Spielkarten und 2 Regelkarten · 2 Spiele · 9,90 €</figcaption>",
+        ">Diese Schachtel reservieren</a>",
+    ],
+    "pt": [
+        'aria-label="A caixa inicial do Wuertduell abre-se; as suas 52 cartas abrem-se em meia-lua, e três cartas são pousadas por cima: Hond (cão), spillen (jogar) e Elefant (elefante), uma carta muito rara."',
+        "52 cartas de jogo e 2 cartas de regras · 2 jogos · 9,90 €</figcaption>",
+        ">Reservar esta caixa</a>",
+    ],
+}
+for _langue, _trad in TRADUCTIONS_ETUI.items():
+    assert len(_trad) == len(FR_ETUI), _langue
+    LANGUES[_langue]["textes"][:0] = list(zip(FR_ETUI, _trad))
+
 MOTS_FRANCAIS = ["vous", "votre", "vos", "boîte", "boîtes", "Réserver", "Précommande", "avec",
                  "cartes", "Sortie", "présentoir", "Nous", "Combien", "Accueil", "Aide"]
 

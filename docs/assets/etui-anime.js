@@ -46,6 +46,9 @@
 
   var SCENE = 197;                                      // mm sur la largeur du cadre
   var DECALE = { x: -17.3, y: 3.7 };                     // mm, pour centrer ce qui bouge dans le cadre
+  // Au début, la vue est serrée sur l'étui ; elle recule pendant que le paquet
+  // sort et s'ouvre. La caméra seule bouge : le mouvement des pièces n'en dépend pas.
+  var PRES = { zoom: 1.47, x: 22.5, y: -45.1 };
   var CENTRE = { x: 0, y: 0, z: -30 };
   var CAMERA = 'rotateX(-52deg) rotateY(-18deg)';
 
@@ -99,6 +102,7 @@
     var T_ETALE = T_POSE + DUREE_POSE + 0.1, DUREE_ETALE = 1.0;
     var T_PRISE = T_ETALE + DUREE_ETALE + 0.15, DUREE_PRISE = 0.62, ECART_PRISE = 0.62;      // la suivante attend que la précédente soit posée
     var FIN = T_PRISE + ECART_PRISE * (POSEES.length - 1) + DUREE_PRISE + 0.3;
+    var T_RECUL = T_TIRE - 0.3, DUREE_RECUL = T_ETALE + 0.6 * DUREE_ETALE - T_RECUL;
     var DEHORS_Z = -LC / 2 - 3;                         // le bas des cartes à 3 mm de l'ouverture
 
     function centreEventail(k, psi, y) {                // une carte de l'éventail, autour de son point
@@ -151,7 +155,7 @@
         q.sol = ySol;
         cartes.push(q);
       }
-      images.push({ phi: c.phi, lam: c.lam, cartes: cartes });
+      images.push({ phi: c.phi, lam: c.lam, cartes: cartes, recul: adouci((tt - T_RECUL) / DUREE_RECUL) });
     }
     return images;
   }
@@ -205,10 +209,11 @@
 
     var X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), O0 = V(0, 0, 0);
     function dessiner(f) {
-      var u = el.clientWidth / SCENE;
+      var r = f.recul, u = el.clientWidth / SCENE * (PRES.zoom + (1 - PRES.zoom) * r);
+      var dx = PRES.x + (DECALE.x - PRES.x) * r, dy = PRES.y + (DECALE.y - PRES.y) * r;
       scene.style.perspective = (1100 * u).toFixed(1) + 'px';
-      monde.style.left = (el.clientWidth / 2 + DECALE.x * u).toFixed(1) + 'px';
-      monde.style.top = (el.clientHeight / 2 + DECALE.y * u).toFixed(1) + 'px';
+      monde.style.left = (el.clientWidth / 2 + dx * u).toFixed(1) + 'px';
+      monde.style.top = (el.clientHeight / 2 + dy * u).toFixed(1) + 'px';
       monde.style.transform = CAMERA + ' translate3d(' + (-CENTRE.x * u) + 'px,' + (CENTRE.y * u) + 'px,' + (-CENTRE.z * u) + 'px)';
 
       // L'étui, couché : z = 0 à l'ouverture, z = H au fond fermé, y = D sur la face.
@@ -257,6 +262,12 @@
       depart = performance.now();
       raf = requestAnimationFrame(boucle);
     }
+    el._etuiAnime = { images: images, dessiner: dessiner, arreter: function () { cancelAnimationFrame(raf); } };
+    if (el.hasAttribute('data-fixe')) {                 // l'image finale seule (scripts/etui_anime.py)
+      dessiner(images[images.length - 1]);
+      window.addEventListener('resize', function () { dessiner(images[images.length - 1]); });
+      return;
+    }
     dessiner(images[0]);
     el.addEventListener('click', jouer);
     el.addEventListener('keydown', function (e) {
@@ -269,7 +280,6 @@
       var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { jouer(); io.disconnect(); } }, { threshold: 0.5 });
       io.observe(el);
     } else jouer();
-    el._etuiAnime = { images: images, dessiner: dessiner, arreter: function () { cancelAnimationFrame(raf); } };
   }
 
   function tout() { document.querySelectorAll('.etui-anime[data-images]').forEach(monter); }

@@ -33,6 +33,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fredoka-embed.css">
+<link rel="stylesheet" href="assets/etui-anime.css">
 <script>(function(){try{var t=localStorage.getItem('kreyol-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script defer src="assets/theme.js"></script>
 <!--
@@ -247,6 +248,15 @@ p{margin:0}
   body{padding-bottom:72px}
 }
 @media (prefers-reduced-motion:reduce){.barre-actions{transition:none}}
+
+/* ---- 2026-11-30 : l'étui animé à la place de la photo, les faits et le bouton direct ---- */
+.etui-heros{text-align:center}
+.etui-heros .etui-anime{max-width:460px}
+.faits{color:var(--sur-nuit-doux);font-size:15px;font-weight:600;margin-top:6px}
+.faits-action{margin-top:12px}
+.faits-action .bouton{display:inline-block;margin-top:0;padding:12px 28px}
+.etui-anime noscript img{display:block;width:100%;height:auto;border-radius:16px}
+@media (max-width:860px){.etui-heros{max-width:none;width:100%}.etui-heros .etui-anime{max-width:330px}.faits{font-size:14px;margin-top:2px}.titre{padding-top:8px}}
 </style>
 </head>
 <body>
@@ -279,9 +289,16 @@ p{margin:0}
         <p class="actions-titre"><a class="bouton" href="#boites">Choose my boxes</a>
         <a class="lien-clair" href="#jouer">How to play</a></p>
       </div>
-      <figure class="photo-heros">
-        <img src="assets/accueil/boite-ouverte.webp" width="1400" height="898"
-             alt="The Wuertduell starter box, open, midnight blue and gold, with a card back, the rules card and three cards, Hond (dog), Kaz (cat) and Kéis (cheese)">
+      <figure class="photo-heros etui-heros">
+        <!-- L'étui animé (assets/etui-anime.js, images : scripts/etui_anime.py). Sans
+             JavaScript, la photo de la boîte ouverte reste affichée. -->
+        <div class="etui-anime" tabindex="0" role="img" data-images="assets/etui-anime/b1/"
+             aria-label="The Wuertduell starter box opens; its 52 cards spread out in a half circle, and three cards are laid on top: Hond (dog), spillen (to play) and Elefant (elephant), a very rare card.">
+          <noscript><img src="assets/accueil/boite-ouverte.webp" width="1400" height="898"
+               alt="The Wuertduell starter box, open, midnight blue and gold, with a card back, the rules card and three cards, Hond (dog), Kaz (cat) and Kéis (cheese)"></noscript>
+        </div>
+        <figcaption class="faits">52 game cards and 2 rule cards · 2 games · €9.90</figcaption>
+        <p class="faits-action"><a class="bouton" href="commander.html?boite=boite_depart#reservation" data-boite="boite_depart">Reserve this box</a></p>
       </figure>
     </div>
   </div>
@@ -675,7 +692,21 @@ p{margin:0}
       }
     });
   });
+
+  // Le bouton sous l'étui animé ouvre la réservation de sa boîte dans la fiche
+  // de la vitrine, comme le bouton de la fiche ; sans JavaScript, le lien mène à
+  // commander.html.
+  document.querySelectorAll('.faits-action [data-boite]').forEach(function (lien) {
+    lien.addEventListener('click', function (e) {
+      var cible = document.querySelector('.fiche .bouton[data-boite="' + lien.dataset.boite + '"]');
+      if (!cible) return;
+      e.preventDefault();
+      if (cible.getAttribute('aria-expanded') !== 'true') cible.click();
+      else cible.closest('.fiche').querySelector('.panneau').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  });
 })();
 </script>
+<script src="assets/etui-anime.js"></script>
 </body>
 </html>

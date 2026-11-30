@@ -10,6 +10,13 @@ Les cartes qui sortent de l'étui, et celles de l'éventail de sa face, sont
 tirées des rectos publiés de la boîte (cartes-imprimables/<boîte>/rectos_52.pdf,
 les mêmes que l'impression) : fond perdu retiré, coins arrondis de 3 mm.
 
+Il fait aussi deux images fixes de la fin de l'animation (la boîte ouverte, ses
+52 cartes en demi-cercle et les trois cartes posées dessus), sur le bleu nuit
+du site, peintes par Chromium à partir de l'animation elle-même :
+
+    docs/assets/accueil/eventail-boite.webp   1400 × 898   (section « jeu de cartes » de l'accueil)
+    docs/assets/og/precommande.jpg            1200 × 630   (image de partage de la précommande)
+
 À lancer depuis la racine du dépôt : python3 scripts/etui_anime.py [B1 …]
 """
 import base64
@@ -158,7 +165,54 @@ def rendre(code):
     return sorties
 
 
+def image_finale(code, largeur_px=620):
+    """La fin de l'animation, fond transparent, à deux fois la taille (écran dense)."""
+    docs = os.path.join(RACINE, 'docs')
+    with tempfile.TemporaryDirectory() as tmp:
+        page = os.path.join(tmp, 'fin.html')
+        with open(page, 'w') as f:
+            f.write(f'''<!doctype html><html><head><meta charset="utf-8"><base href="file://{docs}/">
+<link rel="stylesheet" href="assets/etui-anime.css">
+<style>html,body{{margin:0;background:transparent}}.etui-anime{{width:{largeur_px}px;max-width:none}}</style></head>
+<body><div class="etui-anime" data-fixe data-images="assets/etui-anime/{code.lower()}/"></div>
+<script src="assets/etui-anime.js"></script></body></html>''')
+        png = os.path.join(tmp, 'fin.png')
+        hauteur = round(largeur_px / 0.87) + 2
+        subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--hide-scrollbars',
+                        '--force-device-scale-factor=2', '--default-background-color=00000000',
+                        f'--window-size={largeur_px},{hauteur}', '--virtual-time-budget=8000',
+                        f'--screenshot={png}', f'file://{page}'], check=True, capture_output=True, timeout=120)
+        im = Image.open(png).convert('RGBA')
+    return im.crop(im.getbbox())
+
+
+def sur_nuit(im, l, h, marge=0.06):
+    """L'image posée au centre d'un fond bleu nuit (celui de l'en-tête du site), en dégradé doux."""
+    fond = Image.new('RGBA', (l, h))
+    haut, bas = (0, 64, 132), (0, 42, 96)
+    for y in range(h):
+        t = y / (h - 1)
+        couleur = tuple(round(a + (b - a) * t) for a, b in zip(haut, bas)) + (255,)
+        fond.paste(couleur, (0, y, l, y + 1))
+    k = min(l * (1 - 2 * marge) / im.width, h * (1 - 2 * marge) / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    fond.alpha_composite(im, ((l - im.width) // 2, (h - im.height) // 2))
+    return fond.convert('RGB')
+
+
+def images_fixes(code):
+    im = image_finale(code)
+    sorties = []
+    for chemin, (l, h), fmt in ((os.path.join(RACINE, 'docs/assets/accueil/eventail-boite.webp'), (1400, 898), 'WEBP'),
+                                (os.path.join(RACINE, 'docs/assets/og/precommande.jpg'), (1200, 630), 'JPEG')):
+        sur_nuit(im, l, h).save(chemin, fmt, quality=85)
+        sorties.append(chemin)
+    return sorties
+
+
 if __name__ == '__main__':
     for code in sys.argv[1:] or ['B1']:
         for f in rendre(code):
             print(f, Image.open(f).size, os.path.getsize(f) // 1024, 'Ko')
+    for f in images_fixes('B1'):
+        print(f, Image.open(f).size, os.path.getsize(f) // 1024, 'Ko')
