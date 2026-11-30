@@ -27,26 +27,24 @@ import emballage as E  # noqa: E402
 
 SORTIE = os.path.join(RACINE, 'docs/assets/etui-anime')
 PX_MM = 10                      # 645 × 895 px pour la face : net à 300 px de large en écran 2x
-# Les cartes qui sortent de l'étui, du dessus du paquet vers le dessous.
-SORTANTES = {'B1': ['Hond', 'Kaz', 'Brout', 'Léiw', 'Kéis', 'Elefant', 'Kuch', 'spillen']}
-PAQUET = {'B1': 'Päerd'}       # la carte qui reste sur le dessus du paquet, dans l'étui
-LARGEUR_CARTE = 360            # px : 63 mm affichés à 130 px au plus, écran 2x compris
+# Le paquet qui sort de l'étui et s'ouvre en éventail : les 52 cartes de jeu,
+# mélangées une fois pour toutes (graine fixe), du dessus (k = 0, à droite de
+# l'éventail) vers le dessous. Certaines places sont fixées : les trois du
+# dessus, que l'animation pose à plat sur l'éventail ouvert (la dernière posée
+# reste au-dessus : la carte très rare), et la quatrième, qu'on voit en entier
+# au bout de l'éventail. Ces places sont aussi écrites dans
+# docs/assets/etui-anime.js (POSEES et BOUT) : changer l'un, c'est changer l'autre.
+PLACES = {'B1': {0: 'Hond', 1: 'spillen', 2: 'Elefant', 3: 'Kaz'}}
+GRAINE = 54
+PETITE = 180                    # px : une carte dans la planche de l'éventail
+GRANDE = 360                    # px : les cartes vues en entier (130 px à l'écran au plus, 2x compris)
+COLONNES = 13
 
 
-def recto(dossier, mot, largeur_px):
-    """Le recto d'une carte, lu dans le PDF publié de la boîte, sans fond perdu."""
-    import csv
-    base = os.path.join(RACINE, 'cartes-imprimables', dossier)
-    with open(os.path.join(base, 'liste.csv'), newline='') as f:
-        mots = [r['mot'] for r in csv.DictReader(f)]      # dans l'ordre des pages du PDF
-    page = mots.index(mot) + 1
-    with tempfile.TemporaryDirectory() as tmp:
-        sortie = os.path.join(tmp, 'p')
-        subprocess.run(['pdftoppm', '-png', '-r', '220', '-f', str(page), '-l', str(page), '-singlefile',
-                        os.path.join(base, 'rectos_52.pdf'), sortie], check=True)
-        im = Image.open(sortie + '.png').convert('RGB')
+def arrondir(im, largeur_px):
+    """Fond perdu de 3 mm retiré, mise à la largeur, coins arrondis de 3 mm."""
     marge = round(3 / 69 * im.width)
-    im = im.crop((marge, marge, im.width - marge, im.height - marge))
+    im = im.crop((marge, marge, im.width - marge, im.height - marge)).convert('RGB')
     im = im.resize((largeur_px, round(largeur_px * 88 / 63)), Image.LANCZOS)
     masque = Image.new('L', im.size, 0)
     ImageDraw.Draw(masque).rounded_rectangle((0, 0, im.width - 1, im.height - 1), round(3 / 63 * im.width), fill=255)
@@ -54,10 +52,44 @@ def recto(dossier, mot, largeur_px):
     return im
 
 
+def rectos(dossier):
+    """Les rectos publiés de la boîte (les mêmes que l'impression), par mot."""
+    import csv
+    base = os.path.join(RACINE, 'cartes-imprimables', dossier)
+    with open(os.path.join(base, 'liste.csv'), newline='') as f:
+        mots = [r['mot'] for r in csv.DictReader(f)]      # dans l'ordre des pages du PDF
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(['pdftoppm', '-png', '-r', '170', os.path.join(base, 'rectos_52.pdf'), os.path.join(tmp, 'p')],
+                       check=True)
+        pages = sorted(os.listdir(tmp))
+        return {mot: Image.open(os.path.join(tmp, page)).copy() for mot, page in zip(mots, pages)}
+
+
+def paquet(code, cartes):
+    """L'ordre du paquet : mélangé, puis les places fixées."""
+    import random
+    places = PLACES[code]
+    reste = [m for m in cartes if m not in places.values()]
+    random.Random(GRAINE).shuffle(reste)
+    ordre = []
+    for k in range(len(cartes)):
+        ordre.append(places[k] if k in places else reste.pop())
+    return ordre
+
+
 def carte_site(dossier, mot, largeur_px=600):
     b = io.BytesIO()
-    recto(dossier, mot, largeur_px).save(b, 'PNG', optimize=True)
+    arrondir(_rectos(dossier)[mot], largeur_px).save(b, 'PNG', optimize=True)
     return base64.b64encode(b.getvalue()).decode()
+
+
+_cache = {}
+
+
+def _rectos(dossier):
+    if dossier not in _cache:
+        _cache[dossier] = rectos(dossier)
+    return _cache[dossier]
 
 
 def panneaux(code):
@@ -98,15 +130,31 @@ def rendre(code):
             im.save(out, 'WEBP', quality=86, method=6)
             sorties.append(out)
     p = E.PRODUITS[code]
-    os.makedirs(os.path.join(dossier, 'cartes'), exist_ok=True)
-    for i, mot in enumerate(SORTANTES.get(code, [])):
-        out = os.path.join(dossier, 'cartes', f'{i + 1}.webp')
-        recto(p['dossier'], mot, LARGEUR_CARTE).save(out, 'WEBP', quality=84, method=6)
+    cartes = _rectos(p['dossier'])
+    ordre = paquet(code, list(cartes))
+    rep = os.path.join(dossier, 'cartes')
+    os.makedirs(rep, exist_ok=True)
+    for vieux in os.listdir(rep):
+        os.remove(os.path.join(rep, vieux))
+    # La planche de l'éventail : les 52 cartes, dans l'ordre du paquet.
+    h = round(PETITE * 88 / 63)
+    lignes = -(-len(ordre) // COLONNES)
+    planche = Image.new('RGBA', (COLONNES * PETITE, lignes * h), (0, 0, 0, 0))
+    for k, mot in enumerate(ordre):
+        planche.alpha_composite(arrondir(cartes[mot], PETITE), ((k % COLONNES) * PETITE, (k // COLONNES) * h))
+    out = os.path.join(rep, 'planche.webp')
+    planche.save(out, 'WEBP', quality=80, method=6)
+    sorties.append(out)
+    for k in PLACES[code]:
+        out = os.path.join(rep, f'{k}.webp')
+        arrondir(cartes[ordre[k]], GRANDE).save(out, 'WEBP', quality=84, method=6)
         sorties.append(out)
-    if code in PAQUET:
-        out = os.path.join(dossier, 'cartes', 'paquet.webp')
-        recto(p['dossier'], PAQUET[code], LARGEUR_CARTE).save(out, 'WEBP', quality=84, method=6)
-        sorties.append(out)
+    # Ce qui reste dans l'étui : les deux cartes de règle, vues de dos.
+    out = os.path.join(rep, 'dos.webp')
+    arrondir(Image.open(os.path.join(RACINE, 'cartes-imprimables/verso/verso_300dpi.png')), GRANDE).save(
+        out, 'WEBP', quality=84, method=6)
+    sorties.append(out)
+    print('ordre du paquet :', ' '.join(ordre))
     return sorties
 
 

@@ -6,12 +6,18 @@
    1. elle tire le couvercle ; la languette glisse sous la face sans la
       traverser ; libéré, le couvercle tombe à plat sous son poids, rebondit
       un peu sur la table, et la languette se déplie jusqu'à plat ;
-   2. elle prend les huit cartes du dessus par le bout, les fait glisser hors
-      de l'étui à leur hauteur (sous la face, au-dessus du reste du paquet),
-      puis les pose sur la table, au-delà du couvercle ouvert ;
-   3. elle les étale en éventail : chaque carte tourne à plat autour du même
-      point, chacune à sa hauteur dans la pile, si bien qu'elles se
-      recouvrent sans se traverser, et qu'aucune ne touche l'étui.
+   2. elle prend les 52 cartes de jeu par le bout (les deux cartes de règle
+      restent au fond), les fait glisser hors de l'étui à leur hauteur, sous
+      la face, puis pose le paquet sur la table, au-delà du couvercle ouvert ;
+   3. elle l'ouvre en demi-cercle : chaque carte tourne à plat autour du même
+      point, chacune à sa hauteur dans la pile ; elles se recouvrent sans se
+      traverser, chacune repose sur la suivante, presque entièrement sous
+      elle, et aucune ne touche l'étui ;
+   4. elle prend la carte du dessus de l'éventail (la seule qui soit libre :
+      rien ne repose sur elle), la soulève au-dessus de tout, la retourne
+      droite et la pose à plat sur l'éventail ; puis la suivante, devenue à
+      son tour celle du dessus, et une troisième. Chacune se pose sur ce qui
+      est le plus haut sous elle : elle repose dessus sans rien traverser.
 
    La chute du couvercle est intégrée pas à pas (pas de 0,02 ms ; mm, s) ; le
    reste suit des mouvements de main sans à-coup (accélération puis freinage).
@@ -26,13 +32,20 @@
   var LC = 88, WC = 63, EP = 0.32, CARTON = 0.4, NB = 54;
   var G = 9810;
   var BORD = 0.75;                                      // jeu entre le paquet et l'ouverture
-  var N = 8;                                            // cartes sorties
-  var ANGLE = 10 * Math.PI / 180;                       // entre deux cartes de l'éventail
-  var POSE_Z = -68;                                     // centre du paquet posé sur la table
-  var PIVOT = 30;                                       // le point de l'éventail, à 14 mm du bas des cartes
+  var N = 52;                                           // les cartes de jeu ; les 2 cartes de règle restent
+  var ANGLE = 176 / (N - 1) * Math.PI / 180;            // un demi-cercle, à 2° près de chaque côté
+  var PIVOT = 30;                                       // le point de l'éventail : à 14 mm du bas des cartes
+  var PIVOT_Z = -42;                                    // ... posé là, le coin le plus proche reste à 7 mm de l'étui
+  var POSE_Z = PIVOT_Z - PIVOT;                         // centre du paquet posé sur la table
+  // Places dans le paquet (0 = dessus), comme dans scripts/etui_anime.py (PLACES) :
+  // les trois cartes posées sur l'éventail, et celle qui reste au bout, vue en entier.
+  var POSEES = [0, 1, 2], BOUT = 3;
+  // Où elles se posent : centre (x, et z depuis le point de l'éventail) et rotation.
+  var CIBLES = [{ x: -42, z: -64, psi: 14 }, { x: 42, z: -64, psi: -14 }, { x: 0, z: -40, psi: 0 }];
+  var COLONNES = 13, LIGNES = 4;                        // la planche des 52 petites cartes
 
-  var SCENE = 165;                                      // mm sur la largeur du cadre
-  var DECALE = { x: -3.3, y: -18.4 };                  // mm, pour centrer ce qui bouge dans le cadre
+  var SCENE = 197;                                      // mm sur la largeur du cadre
+  var DECALE = { x: -17.3, y: 3.7 };                     // mm, pour centrer ce qui bouge dans le cadre
   var CENTRE = { x: 0, y: 0, z: -30 };
   var CAMERA = 'rotateX(-52deg) rotateY(-18deg)';
 
@@ -50,7 +63,7 @@
     for (var i = 0; i < 50; i++) { var m = (a + b) / 2; if (boutLang(m) > 0) a = m; else b = m; }
     var PHI_LIBRE = b;                                  // la languette sort de sous la face
 
-    var T_MAIN = 0.35, DUREE_MAIN = 0.6;
+    var T_MAIN = 0.25, DUREE_MAIN = 0.45;
     var phi = 0, dphi = 0, lam = Math.acos(cLang(0)), dlam = 0, libre = false;
     var couvercle = [], t = 0, n = 0, repos = -1;
     while (repos < 0 || t < repos) {
@@ -81,22 +94,62 @@
     }
 
     // La main sur les cartes.
-    var T_TIRE = repos + 0.25, DUREE_TIRE = 1.0;
-    var T_POSE = T_TIRE + DUREE_TIRE, DUREE_POSE = 0.5;
-    var T_ETALE = T_POSE + DUREE_POSE + 0.15, DUREE_ETALE = 0.9, DECALAGE = 0.05;
-    var FIN = T_ETALE + DUREE_ETALE + DECALAGE * N + 0.3;
+    var T_TIRE = repos + 0.15, DUREE_TIRE = 0.75;
+    var T_POSE = T_TIRE + DUREE_TIRE, DUREE_POSE = 0.4;
+    var T_ETALE = T_POSE + DUREE_POSE + 0.1, DUREE_ETALE = 1.0;
+    var T_PRISE = T_ETALE + DUREE_ETALE + 0.15, DUREE_PRISE = 0.62, ECART_PRISE = 0.62;      // la suivante attend que la précédente soit posée
+    var FIN = T_PRISE + ECART_PRISE * (POSEES.length - 1) + DUREE_PRISE + 0.3;
     var DEHORS_Z = -LC / 2 - 3;                         // le bas des cartes à 3 mm de l'ouverture
+
+    function centreEventail(k, psi, y) {                // une carte de l'éventail, autour de son point
+      return { x: -PIVOT * Math.sin(psi), y: y, z: PIVOT_Z - PIVOT * Math.cos(psi), psi: psi };
+    }
+    function couvre(c, x, z) {                          // la carte c est-elle sous le point (x, z) ?
+      var rx = x - c.x, rz = z - c.z, cs = Math.cos(c.psi), sn = Math.sin(c.psi);
+      return Math.abs(rx * cs - rz * sn) <= WC / 2 && Math.abs(rx * sn + rz * cs) <= LC / 2;
+    }
+    // L'éventail ouvert, puis la hauteur où chaque carte posée vient reposer :
+    // juste au-dessus du plus haut de ce qu'elle recouvre.
+    var ouvert = [];
+    for (var k = 0; k < N; k++) ouvert.push(centreEventail(k, (k - (N - 1) / 2) * ANGLE, 0.5 + (N - 1 - k) * EP));
+    var dessous = ouvert.filter(function (c, k) { return POSEES.indexOf(k) < 0; });
+    var cibles = CIBLES.map(function (q) {
+      var c = { x: q.x, z: PIVOT_Z + q.z, psi: q.psi * Math.PI / 180 }, haut = 0;
+      var cs = Math.cos(c.psi), sn = Math.sin(c.psi);
+      for (var i = -6; i <= 6; i++) for (var j = -8; j <= 8; j++) {
+        var lx = i * WC / 12, lz = j * LC / 16, x = c.x + lx * cs + lz * sn, z = c.z - lx * sn + lz * cs;
+        dessous.forEach(function (d) { if (couvre(d, x, z)) haut = Math.max(haut, d.y); });
+      }
+      c.y = haut + EP;
+      dessous.push(c);
+      return c;
+    });
+
     var images = [];
     for (var f = 0; f / 60 <= FIN; f++) {
       var tt = f / 60, c = couvercle[Math.min(f, couvercle.length - 1)];
       var s1 = adouci((tt - T_TIRE) / DUREE_TIRE), s2 = adouci((tt - T_POSE) / DUREE_POSE);
+      var s3 = adouci((tt - T_ETALE) / DUREE_ETALE);
       var zc = BORD + LC / 2 + (DEHORS_Z - BORD - LC / 2) * s1 + (POSE_Z - DEHORS_Z) * s2;
       var cartes = [];
       for (var k = 0; k < N; k++) {
-        var yBoite = CARTON + (NB - 1 - k) * EP, ySol = 0.5 + (N - 1 - k) * 0.33;
-        var y = yBoite + (ySol - yBoite) * s2;
-        var psi = (k - (N - 1) / 2) * ANGLE * adouci((tt - T_ETALE - k * DECALAGE) / DUREE_ETALE);
-        cartes.push({ z: zc, y: y, psi: psi, sol: ySol });
+        var yBoite = CARTON + (NB - 1 - k) * EP, ySol = 0.5 + (N - 1 - k) * EP;
+        var psi = (k - (N - 1) / 2) * ANGLE * s3;
+        var q = centreEventail(k, psi, yBoite + (ySol - yBoite) * s2);
+        q.z += zc - POSE_Z;
+        var i = POSEES.indexOf(k);
+        if (i >= 0) {                                   // soulevée, portée, posée
+          var u0 = (tt - T_PRISE - i * ECART_PRISE) / DUREE_PRISE;
+          var a1 = adouci(u0 / 0.25), a2 = adouci((u0 - 0.25) / 0.5), a3 = adouci((u0 - 0.75) / 0.25);
+          var air = 24 + 3 * i, cb = cibles[i];
+          if (u0 > 0) {
+            var x0 = q.x, z0 = q.z, p0 = q.psi;
+            q.y = q.y + (air - q.y) * a1 + (cb.y - air) * a3;
+            q.x = x0 + (cb.x - x0) * a2; q.z = z0 + (cb.z - z0) * a2; q.psi = p0 + (cb.psi - p0) * a2;
+          }
+        }
+        q.sol = ySol;
+        cartes.push(q);
       }
       images.push({ phi: c.phi, lam: c.lam, cartes: cartes });
     }
@@ -130,8 +183,13 @@
       monde.appendChild(d);
       return d;
     }
-    var p = { ombreBoite: piece('ea-ombre'), ombre: piece('ea-ombre'), paquet: piece('ea-recto', base + 'cartes/paquet.webp'), cartes: [] };
-    for (var k = N - 1; k >= 0; k--) p.cartes[k] = piece('ea-recto', base + 'cartes/' + (k + 1) + '.webp');
+    var p = { ombreBoite: piece('ea-ombre'), ombre: piece('ea-ombre'), paquet: piece('ea-recto', base + 'cartes/dos.webp'), cartes: [] };
+    for (var k = N - 1; k >= 0; k--) {
+      if (k === BOUT || POSEES.indexOf(k) >= 0) { p.cartes[k] = piece('ea-recto', base + 'cartes/' + k + '.webp'); continue; }
+      p.cartes[k] = piece('ea-recto ea-petite');
+      p.cartes[k].style.backgroundImage = 'url("' + base + 'cartes/planche.webp")';
+      p.cartes[k].style.backgroundPosition = (k % COLONNES) / (COLONNES - 1) * 100 + '% ' + Math.floor(k / COLONNES) / (LIGNES - 1) * 100 + '%';
+    }
     p.face = piece('', base + 'face.webp');
     p.cote = piece('', base + 'cote.webp');
     p.fond = piece('ea-fond');
@@ -152,7 +210,7 @@
       taille(p.face, W, H, u); poser(p.face, V(-W / 2, D, 0), X, Z, Y, u);
       taille(p.cote, D, H, u); poser(p.cote, V(W / 2, D, 0), V(0, -1, 0), Z, X, u);
       taille(p.fond, W, D, u); poser(p.fond, V(-W / 2, D, H), X, V(0, -1, 0), Z, u);
-      taille(p.paquet, WC, LC, u); poser(p.paquet, V(-WC / 2, CARTON + (NB - 1 - N) * EP - 0.15, BORD), X, Z, Y, u);
+      taille(p.paquet, WC, LC, u); poser(p.paquet, V(-WC / 2, CARTON + EP + 0.15, BORD), X, Z, Y, u);
       taille(p.ombreBoite, W + 2, H + 1, u); poser(p.ombreBoite, V(-W / 2 - 1, 0.05, -0.5), X, Z, Y, u);
       p.ombreBoite.style.opacity = '0.45';
 
@@ -165,19 +223,18 @@
       taille(p.languette, W * 0.92, LANG, u);
       poser(p.languette, plus(bord, X, -W * 0.46), X, g, V(0, g.z, -g.y), u);
 
-      // Les cartes : à plat, tournées autour du point de l'éventail.
+      // Les cartes, à plat : centre, hauteur, rotation.
       f.cartes.forEach(function (c, k) {
-        var piv = V(0, c.y, c.z + PIVOT);
         var ex = lacet(X, c.psi), ey = lacet(Z, c.psi);
-        var O = plus(plus(piv, ey, -(PIVOT + LC / 2)), ex, -WC / 2);
+        var O = plus(plus(V(c.x, c.y, c.z), ey, -LC / 2), ex, -WC / 2);
         taille(p.cartes[k], WC, LC, u); poser(p.cartes[k], O, ex, ey, Y, u);
       });
       // Une ombre douce sous le paquet, quand il approche de la table.
       var c0 = f.cartes[N - 1], haut = c0.y - c0.sol;
       var ey0 = lacet(Z, c0.psi), ex0 = lacet(X, c0.psi);
       taille(p.ombre, WC + 4, LC + 4, u);
-      poser(p.ombre, plus(plus(V(0, 0.2, c0.z + PIVOT), ey0, -(PIVOT + LC / 2 + 2)), ex0, -WC / 2 - 2), ex0, ey0, Y, u);
-      p.ombre.style.opacity = (c0.z > -LC / 2 ? 0 : 0.35 * Math.max(0, 1 - haut / 18)).toFixed(3);
+      poser(p.ombre, plus(plus(V(c0.x, 0.2, c0.z), ey0, -LC / 2 - 2), ex0, -WC / 2 - 2), ex0, ey0, Y, u);
+      p.ombre.style.opacity = (c0.z > -LC / 2 - 2 ? 0 : 0.35 * Math.max(0, 1 - haut / 18)).toFixed(3);
     }
 
     var images = calculer(), depart = 0, raf = 0;
