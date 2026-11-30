@@ -6,9 +6,9 @@ dimensions avec des faces plates : la face, le côté droit, le couvercle. Ces
 faces sortent du même dessin que le fichier d'impression (scripts/emballage.py),
 rendu ici à l'écran, si bien que l'étui du site reste celui de l'imprimeur.
 
-Différence : les cartes de l'éventail de la face sont lues dans
-docs/assets/cartes/ (les rectos d'impression, dans impression/, sont privés).
-Une carte absente de ce dossier est remplacée par [REMPLACANTES].
+Les cartes qui sortent de l'étui, et celles de l'éventail de sa face, sont
+tirées des rectos publiés de la boîte (cartes-imprimables/<boîte>/rectos_52.pdf,
+les mêmes que l'impression) : fond perdu retiré, coins arrondis de 3 mm.
 
 À lancer depuis la racine du dépôt : python3 scripts/etui_anime.py [B1 …]
 """
@@ -25,22 +25,39 @@ RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(RACINE, 'scripts'))
 import emballage as E  # noqa: E402
 
-CARTES = os.path.join(RACINE, 'docs/assets/cartes')
 SORTIE = os.path.join(RACINE, 'docs/assets/etui-anime')
 PX_MM = 10                      # 645 × 895 px pour la face : net à 300 px de large en écran 2x
-REMPLACANTES = {'Brout': 'Kuch'}
+# Les cartes qui sortent de l'étui, du dessus du paquet vers le dessous.
+SORTANTES = {'B1': ['Hond', 'Kaz', 'Brout', 'Léiw', 'Kéis', 'Elefant', 'Kuch', 'spillen']}
+PAQUET = {'B1': 'Päerd'}       # la carte qui reste sur le dessus du paquet, dans l'étui
+LARGEUR_CARTE = 360            # px : 63 mm affichés à 130 px au plus, écran 2x compris
+
+
+def recto(dossier, mot, largeur_px):
+    """Le recto d'une carte, lu dans le PDF publié de la boîte, sans fond perdu."""
+    import csv
+    base = os.path.join(RACINE, 'cartes-imprimables', dossier)
+    with open(os.path.join(base, 'liste.csv'), newline='') as f:
+        mots = [r['mot'] for r in csv.DictReader(f)]      # dans l'ordre des pages du PDF
+    page = mots.index(mot) + 1
+    with tempfile.TemporaryDirectory() as tmp:
+        sortie = os.path.join(tmp, 'p')
+        subprocess.run(['pdftoppm', '-png', '-r', '220', '-f', str(page), '-l', str(page), '-singlefile',
+                        os.path.join(base, 'rectos_52.pdf'), sortie], check=True)
+        im = Image.open(sortie + '.png').convert('RGB')
+    marge = round(3 / 69 * im.width)
+    im = im.crop((marge, marge, im.width - marge, im.height - marge))
+    im = im.resize((largeur_px, round(largeur_px * 88 / 63)), Image.LANCZOS)
+    masque = Image.new('L', im.size, 0)
+    ImageDraw.Draw(masque).rounded_rectangle((0, 0, im.width - 1, im.height - 1), round(3 / 63 * im.width), fill=255)
+    im.putalpha(masque)
+    return im
 
 
 def carte_site(dossier, mot, largeur_px=600):
-    mot = REMPLACANTES.get(mot, mot)
-    for nom in (f'carte_{mot.lower()}_wuertduell.webp', f'carte_{mot.lower()}.webp'):
-        f = os.path.join(CARTES, nom)
-        if os.path.exists(f):
-            im = Image.open(f).convert('RGBA')
-            b = io.BytesIO()
-            im.save(b, 'PNG', optimize=True)
-            return base64.b64encode(b.getvalue()).decode()
-    return None
+    b = io.BytesIO()
+    recto(dossier, mot, largeur_px).save(b, 'PNG', optimize=True)
+    return base64.b64encode(b.getvalue()).decode()
 
 
 def panneaux(code):
@@ -80,6 +97,16 @@ def rendre(code):
             out = os.path.join(dossier, f'{nom}.webp')
             im.save(out, 'WEBP', quality=86, method=6)
             sorties.append(out)
+    p = E.PRODUITS[code]
+    os.makedirs(os.path.join(dossier, 'cartes'), exist_ok=True)
+    for i, mot in enumerate(SORTANTES.get(code, [])):
+        out = os.path.join(dossier, 'cartes', f'{i + 1}.webp')
+        recto(p['dossier'], mot, LARGEUR_CARTE).save(out, 'WEBP', quality=84, method=6)
+        sorties.append(out)
+    if code in PAQUET:
+        out = os.path.join(dossier, 'cartes', 'paquet.webp')
+        recto(p['dossier'], PAQUET[code], LARGEUR_CARTE).save(out, 'WEBP', quality=84, method=6)
+        sorties.append(out)
     return sorties
 
 
