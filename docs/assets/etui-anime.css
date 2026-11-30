@@ -1,93 +1,22 @@
-/* L'étui animé : il s'ouvre et ses cartes sortent en éventail.
-   Les faces viennent de scripts/etui_anime.py (même dessin que l'impression).
-   Unité : --u, un millimètre de l'étui à l'écran. La scène mesure 150 × 170 mm. */
+/* L'étui animé : couché sur la table, il s'ouvre, se soulève, et ses premières
+   cartes glissent dehors. Tout le mouvement est calculé par etui-anime.js
+   (pesanteur, frottement, contacts) ; ici, seulement l'aspect des pièces.
+   Les faces viennent de scripts/etui_anime.py (même dessin que l'impression). */
 .etui-anime{
-  --u:2.4px; --W:64.5; --H:89.5; --D:19; --L:14;
-  --interieur:#d8d0bf; --interieur-ombre:#8b8373; --nuit-etui:#0b1638;
-  position:relative; width:100%; max-width:460px; margin-inline:auto;
-  aspect-ratio:150/170; container-type:inline-size;
-  perspective:1600px; perspective-origin:50% 30%;
+  --interieur:#d8d0bf; --nuit-etui:#0b1638;
+  position:relative; width:100%; max-width:480px; margin-inline:auto;
+  aspect-ratio:1/1.05; overflow:hidden;
   cursor:pointer; -webkit-tap-highlight-color:transparent;
 }
-@supports (width:1cqw){.etui-anime>*{--u:calc(100cqw/150)}}
-.etui-anime *{box-sizing:border-box}
-
-.ea-ombre{
-  position:absolute; left:50%; bottom:3%; width:58%; height:9%;
-  transform:translateX(-50%);
-  background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,0));
-}
-.ea-boite{
-  position:absolute; left:50%; top:calc(73*var(--u));
-  width:calc(var(--W)*var(--u)); height:calc(var(--H)*var(--u));
-  margin-left:calc(var(--W)*var(--u)/-2);
-  transform-style:preserve-3d;
-  transform:rotateX(-13deg) rotateY(-26deg);
-}
-.ea-boite>*{position:absolute; left:0; top:0; transform-style:preserve-3d}
-.ea-boite img{display:block; width:100%; height:100%; -webkit-user-drag:none; user-select:none}
-
-.ea-avant{width:100%; height:100%; transform:translateZ(calc(var(--D)*var(--u)/2))}
-.ea-arriere{width:100%; height:100%; transform:translateZ(calc(var(--D)*var(--u)/-2));
-  background:linear-gradient(var(--interieur),var(--interieur-ombre) 70%)}
-.ea-droite,.ea-gauche{width:calc(var(--D)*var(--u)); height:100%;
-  left:calc((var(--W) - var(--D))*var(--u)/2)}
-.ea-droite{transform:rotateY(90deg) translateZ(calc(var(--W)*var(--u)/2))}
-.ea-gauche{transform:rotateY(-90deg) translateZ(calc(var(--W)*var(--u)/2));
-  background:linear-gradient(var(--interieur),var(--interieur-ombre) 70%)}
-.ea-fond{width:100%; height:calc(var(--D)*var(--u)); top:calc((var(--H) - var(--D))*var(--u)/2);
-  transform:rotateX(-90deg) translateZ(calc(var(--H)*var(--u)/2)); background:var(--nuit-etui)}
-
-/* Le couvercle tient au haut du dos ; sa languette rentre derrière la face. */
-.ea-couvercle{width:100%; height:calc(var(--D)*var(--u)); transform-origin:50% 0;
-  transform:translateZ(calc(var(--D)*var(--u)/-2)) rotateX(90deg)}
-.ea-dessus,.ea-dessous{position:absolute; inset:0; backface-visibility:hidden}
-.ea-dessous{transform:rotateY(180deg); background:var(--interieur)}
-.ea-languette{position:absolute; left:4%; width:92%; top:100%; height:calc(var(--L)*var(--u));
-  transform-origin:50% 0; transform:rotateX(-92deg);
-  border-radius:0 0 calc(5*var(--u)) calc(5*var(--u));
-  background:linear-gradient(var(--interieur),#c4bba8)}
-
-/* Les cartes, 63 × 88 mm, rangées dans l'étui. */
-.ea-carte{width:calc(63*var(--u)); height:calc(88*var(--u));
-  left:calc((var(--W) - 63)*var(--u)/2); top:calc(.8*var(--u));
-  transform-origin:50% 100%;
-  transform:translateZ(calc(var(--z)*var(--u)))}
-.ea-carte img{border-radius:calc(3*var(--u)); box-shadow:0 0 calc(1.2*var(--u)) rgba(0,0,0,.35)}
-.ea-c1{--z:-5; --rot:21deg; --dx:13; --monte:56}
-.ea-c2{--z:0; --rot:1deg; --dx:0; --monte:66}
-.ea-c3{--z:5; --rot:-20deg; --dx:-13; --monte:56}
-
-.etui-anime.joue .ea-couvercle{animation:ea-couvercle 1s cubic-bezier(.3,.7,.3,1) .25s both}
-.etui-anime.joue .ea-languette{animation:ea-languette .9s ease-out .3s both}
-.etui-anime.joue .ea-carte{animation:ea-sortie 1.6s cubic-bezier(.35,.1,.25,1) both}
-.etui-anime.joue .ea-c1{animation-delay:.95s}
-.etui-anime.joue .ea-c2{animation-delay:.85s}
-.etui-anime.joue .ea-c3{animation-delay:1.05s}
-.etui-anime.joue .ea-boite{animation:ea-sursaut .5s ease-out .2s both}
-
-@keyframes ea-couvercle{
-  from{transform:translateZ(calc(var(--D)*var(--u)/-2)) rotateX(90deg)}
-  to{transform:translateZ(calc(var(--D)*var(--u)/-2)) rotateX(205deg)}
-}
-@keyframes ea-languette{
-  from{transform:rotateX(-92deg)}
-  to{transform:rotateX(-25deg)}
-}
-@keyframes ea-sortie{
-  0%{transform:translateZ(calc(var(--z)*var(--u)))}
-  50%{transform:translateZ(calc(var(--z)*var(--u))) translateY(calc(var(--monte)*var(--u)*-1))}
-  100%{transform:translateZ(calc(var(--z)*var(--u))) translateX(calc(var(--dx)*var(--u)))
-       translateY(calc(var(--monte)*var(--u)*-1)) rotate(var(--rot))}
-}
-@keyframes ea-sursaut{
-  0%{transform:rotateX(-13deg) rotateY(-26deg)}
-  40%{transform:rotateX(-13deg) rotateY(-26deg) translateY(calc(-2*var(--u)))}
-  100%{transform:rotateX(-13deg) rotateY(-26deg)}
-}
-
-/* Sans mouvement demandé : l'étui ouvert, les cartes déjà sorties. */
-@media (prefers-reduced-motion: reduce){
-  .etui-anime .ea-couvercle,.etui-anime .ea-languette,.etui-anime .ea-carte,.etui-anime .ea-boite{
-    animation-duration:1ms !important; animation-delay:0s !important}
-}
+.etui-anime:focus-visible{outline:3px solid #00A1DE; outline-offset:4px; border-radius:12px}
+.ea-scene{position:absolute; inset:0; transform-style:preserve-3d}
+.ea-monde{position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d}
+.ea-monde>div{position:absolute; left:0; top:0; transform-origin:0 0; backface-visibility:hidden}
+.ea-monde img{display:block; width:100%; height:100%; -webkit-user-drag:none; user-select:none}
+.ea-recto{border-radius:4.8%/3.4%; overflow:hidden}
+.ea-interieur{background:var(--interieur)}
+.ea-fond{background:linear-gradient(#16244f,var(--nuit-etui))}
+.ea-ombre-cote{position:absolute; inset:0; background:rgba(0,0,0,.28)}
+.ea-languette{background:linear-gradient(var(--interieur),#c4bba8); border-radius:0 0 18% 18%/0 0 36% 36%;
+  backface-visibility:visible !important}
+.ea-ombre{background:rgba(0,0,0,.5); filter:blur(3px); border-radius:6px}
