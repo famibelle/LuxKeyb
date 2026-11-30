@@ -38,10 +38,11 @@ PX_MM = 10                      # 645 × 895 px pour la face : net à 300 px de 
 # mélangées une fois pour toutes (graine fixe), du dessus (k = 0, à droite de
 # l'éventail) vers le dessous. Certaines places sont fixées : les trois du
 # dessus, que l'animation pose à plat sur l'éventail ouvert (la dernière posée
-# reste au-dessus : la carte très rare), et la quatrième, qu'on voit en entier
+# reste au-dessus et finit l'animation en plein cadre : Kanéngchen, la plus forte
+# de la boîte, un mot bien luxembourgeois), et la quatrième, qu'on voit en entier
 # au bout de l'éventail. Ces places sont aussi écrites dans
 # docs/assets/etui-anime.js (POSEES et BOUT) : changer l'un, c'est changer l'autre.
-PLACES = {'B1': {0: 'Hond', 1: 'spillen', 2: 'Elefant', 3: 'Kaz'}}
+PLACES = {'B1': {0: 'Hond', 1: 'spillen', 2: 'Kanéngchen', 3: 'Kaz'}}
 GRAINE = 54
 PETITE = 180                    # px : une carte dans la planche de l'éventail
 GRANDE = 360                    # px : les cartes vues en entier (130 px à l'écran au plus, 2x compris)

@@ -436,23 +436,23 @@ for _langue, _trad in TRADUCTIONS_REFONTE.items():
 
 # L'étui animé de l'en-tête (2026-11-30). Traductions écrites par Claude, à faire relire.
 FR_ETUI = [
-    f"aria-label=\"La boîte de départ du Wuertduell s'ouvre{NB}; ses 52{NB}cartes s'étalent en demi-cercle, et trois cartes sont posées dessus{NB}: Hond (chien), spillen (jouer) et Elefant (éléphant), une carte très rare.\"",
+    f"aria-label=\"La boîte de départ du Wuertduell s'ouvre{NB}; ses 52{NB}cartes s'étalent en demi-cercle et trois cartes sont posées dessus{NB}: Hond (chien), spillen (jouer) et Kanéngchen (lapin). Puis Kanéngchen, la carte la plus forte de la boîte, s'avance jusqu'à remplir l'image.\"",
     f"52{NB}cartes de jeu et 2{NB}cartes de règle · 2{NB}jeux · 9,90{NB}€</figcaption>",
     ">Réserver cette boîte</a>",
 ]
 TRADUCTIONS_ETUI = {
     "en": [
-        'aria-label="The Wuertduell starter box opens; its 52 cards spread out in a half circle, and three cards are laid on top: Hond (dog), spillen (to play) and Elefant (elephant), a very rare card."',
+        'aria-label="The Wuertduell starter box opens; its 52 cards spread out in a half circle and three cards are laid on top: Hond (dog), spillen (to play) and Kanéngchen (rabbit). Then Kanéngchen, the strongest card in the box, comes forward until it fills the picture."',
         "52 game cards and 2 rule cards · 2 games · €9.90</figcaption>",
         ">Reserve this box</a>",
     ],
     "de": [
-        'aria-label="Die Startschachtel des Wuertduell öffnet sich; ihre 52 Karten fächern sich im Halbkreis auf, und drei Karten werden obenauf gelegt: Hond (Hund), spillen (spielen) und Elefant (Elefant), eine sehr seltene Karte."',
+        'aria-label="Die Startschachtel des Wuertduell öffnet sich; ihre 52 Karten fächern sich im Halbkreis auf, und drei Karten werden obenauf gelegt: Hond (Hund), spillen (spielen) und Kanéngchen (Kaninchen). Dann kommt Kanéngchen, die stärkste Karte der Schachtel, nach vorn, bis sie das ganze Bild füllt."',
         "52 Spielkarten und 2 Regelkarten · 2 Spiele · 9,90 €</figcaption>",
         ">Diese Schachtel reservieren</a>",
     ],
     "pt": [
-        'aria-label="A caixa inicial do Wuertduell abre-se; as suas 52 cartas abrem-se em meia-lua, e três cartas são pousadas por cima: Hond (cão), spillen (jogar) e Elefant (elefante), uma carta muito rara."',
+        'aria-label="A caixa inicial do Wuertduell abre-se; as suas 52 cartas abrem-se em meia-lua e três cartas são pousadas por cima: Hond (cão), spillen (jogar) e Kanéngchen (coelho). Depois, Kanéngchen, a carta mais forte da caixa, avança até encher a imagem."',
         "52 cartas de jogo e 2 cartas de regras · 2 jogos · 9,90 €</figcaption>",
         ">Reservar esta caixa</a>",
     ],

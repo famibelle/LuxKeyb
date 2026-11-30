@@ -18,9 +18,9 @@
       droite et la pose à plat sur l'éventail ; puis la suivante, devenue à
       son tour celle du dessus, et une troisième. Chacune se pose sur ce qui
       est le plus haut sous elle : elle repose dessus sans rien traverser ;
-   5. elle reprend la dernière posée, la carte très rare, toujours libre : la
-      soulève d'abord droit au-dessus de tout, puis l'approche de nous, face à
-      nous, jusqu'à ce qu'elle remplisse le cadre.
+   5. elle reprend la dernière posée, Kanéngchen, la plus forte de la boîte,
+      toujours libre : la soulève d'abord droit au-dessus de tout, puis
+      l'approche de nous, face à nous, jusqu'à ce qu'elle remplisse le cadre.
 
    La chute du couvercle est intégrée pas à pas (pas de 0,02 ms ; mm, s) ; le
    reste suit des mouvements de main sans à-coup (accélération puis freinage).
@@ -269,7 +269,7 @@
       p.ombre.style.opacity = (c0.z > -LC / 2 - 2 ? 0 : 0.35 * Math.max(0, 1 - haut / 18)).toFixed(3);
     }
 
-    // La carte très rare : soulevée droit au-dessus de tout (rien ne la couvre,
+    // La carte qui monte (Kanéngchen) : soulevée droit au-dessus de tout (rien ne la couvre,
     // c'est la dernière posée), puis amenée face à nous, au centre du cadre, à
     // la distance où elle le remplit. Cette place se calcule depuis la caméra,
     // donc pour la taille réelle du cadre.
