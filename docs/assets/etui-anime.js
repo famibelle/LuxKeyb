@@ -48,7 +48,7 @@
   var COLONNES = 13, LIGNES = 4;                        // la planche des 52 petites cartes
   // La carte qui finit l'animation en remplissant le cadre (MONTE dans scripts/etui_anime.py),
   // la part du cadre qu'elle occupe, et combien plus fin on la peint (elle est agrandie).
-  var MONTE = 2, REMPLIT = 0.94, NET_MONTE = 3;
+  var MONTE = 2, REMPLIT = 0.94, NET_MONTE = 3;   // la carte qui monte : agrandie près de 3 fois par la perspective
 
   var SCENE = 197;                                      // mm sur la largeur du cadre
   var DECALE = { x: -17.3, y: 3.7 };                     // mm, pour centrer ce qui bouge dans le cadre
@@ -187,8 +187,14 @@
   // l'image vers le bas, normale du côté visible), en mm, y vers le haut.
   // Chaque pièce est dessinée NET fois plus grande puis réduite d'autant par sa
   // matrice : le navigateur la peint à cette taille, et elle reste nette sur
-  // les écrans très denses, où une pièce en 3D est sinon peinte trop petite.
-  var NET = window.__etuiNet || Math.max(1, Math.min(3, Math.ceil(window.devicePixelRatio || 1)));
+  // les écrans denses, où une pièce en 3D est sinon peinte trop petite.
+  // Pas plus de 2 : Safari (iPhone) peint déjà chaque pièce à la densité de
+  // l'écran, si bien qu'à 3 sur un écran 3x chaque pièce pesait 9 fois sa
+  // surface, 700 Mo pour l'ensemble, et l'iPhone fermait la page.
+  // Les 52 petites cartes de l'éventail ne grossissent jamais (NET_PETITE) :
+  // leur image n'a que 180 px de large, l'écran en montre déjà autant.
+  var NET = window.__etuiNet || Math.max(1, Math.min(2, Math.ceil(window.devicePixelRatio || 1)));
+  var NET_PETITE = 1;
   function poser(el, O, ex, ey, ez, u, net) {
     var k = 1 / (net || NET);
     el.style.transform = 'matrix3d(' + [ex.x * k, -ex.y * k, ex.z * k, 0, ey.x * k, -ey.y * k, ey.z * k, 0, ez.x * k, -ez.y * k, ez.z * k, 0,
@@ -262,7 +268,8 @@
         var ex = lacet(X, c.psi), ey = lacet(Z, c.psi);
         if (k === MONTE) return montee(c, ex, ey, f.monte, u, dx, dy);
         var O = plus(plus(V(c.x, c.y, c.z), ey, -LC / 2), ex, -WC / 2);
-        taille(p.cartes[k], WC, LC, u); poser(p.cartes[k], O, ex, ey, Y, u);
+        var net = p.cartes[k].classList.contains('ea-petite') ? NET_PETITE : NET;
+        taille(p.cartes[k], WC, LC, u, net); poser(p.cartes[k], O, ex, ey, Y, u, net);
       });
       // Une ombre douce sous le paquet, quand il approche de la table.
       var c0 = f.cartes[N - 1], haut = c0.y - c0.sol;
@@ -297,7 +304,7 @@
         ez = unitaire(melange(Y, bz, vers));
       }
       var O = plus(plus(centre, ey, -LC / 2), ex, -WC / 2);
-      taille(el2, WC, LC, u, NET * NET_MONTE); poser(el2, O, ex, ey, ez, u, NET * NET_MONTE);
+      taille(el2, WC, LC, u, NET_MONTE); poser(el2, O, ex, ey, ez, u, NET_MONTE);
     }
 
     var images = calculer(), depart = 0, raf = 0;
