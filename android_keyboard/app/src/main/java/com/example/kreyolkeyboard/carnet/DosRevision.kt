@@ -318,6 +318,9 @@ class DosRevision(context: Context) : Carton(context) {
         /** L'opacité du filigrane, sur 255. Voir la note de classe. */
         private const val FILIGRANE = 34
 
+        /** Le filigrane du lion est éteint ; voir [lion]. */
+        private const val FILIGRANE_ACTIF = false
+
         private var marque: Bitmap? = null
         private var marqueEssayee = false
 
@@ -334,6 +337,11 @@ class DosRevision(context: Context) : Carton(context) {
          * processus, et le résultat est partagé par toutes les cartes.
          */
         private fun lion(context: Context): Bitmap? {
+            // Retiré : `ic_launcher` est devenu la touche « Ë » sur fond bleu,
+            // qui ne se détoure pas sur `#F5F7F7` et ferait un carré pâle. Le
+            // lion des armoiries n'a de toute façon plus sa place (refus Google
+            // Play pour usurpation, loi du 23 juin 1972 sur les emblèmes).
+            if (FILIGRANE_ACTIF.not()) return null
             if (marqueEssayee) return marque
             marqueEssayee = true
             marque = try {

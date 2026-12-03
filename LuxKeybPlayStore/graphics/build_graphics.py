@@ -15,7 +15,7 @@ Chacun porte le nom de l'emplacement du formulaire où il va, pour qu'il n'y ait
 rien à retrouver au moment de l'envoi :
 
   icone-et-presentation/   communs à toutes les langues
-    Icône de l'application.png                      depuis Logos/luxembourg-logo-hd.png
+    Icône de l'application.png                      depuis Logos/icone-touche-e-512.png
     Image de présentation.png                       depuis feature_graphic_source.html
   captures/<langue>/       les huit captures, légende dans la langue
     Captures d'écran pour téléphone 1 (Suggestions).png .. 8 (Installation).png
@@ -127,7 +127,7 @@ SHOTS = HERE / "captures-emulateur-pixel9"
 # les quatre cartes, de l'étain à l'or, composées le 2026-10-20 depuis les
 # cartes de la newsletter d'octobre, ont leur propre ombre et un fond transparent.
 SANS_CADRE = {"22-cartes-quatre-metaux.png"}
-LOGO = REPO / "Logos" / "luxembourg-logo-hd.png"
+LOGO = REPO / "Logos" / "icone-touche-e-512.png"  # node scripts/make_app_icon.js
 OUT = HERE / "feature-graphic"
 # Ce qui part à la Console quelle que soit la langue de la fiche
 COMMUNS = OUT / "icone-et-presentation"
