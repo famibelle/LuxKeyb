@@ -300,7 +300,7 @@ reprennent le gabarit ne sont plus dans le dépôt.
 
 | Élément | Format exigé | Fichier |
 |---|---|---|
-| Icône de l'application | 512 × 512 PNG ou JPEG, moins de 1 Mo, sans transparence | `Icône de l'application.png` (243 Ko) — le lion de `Logos/luxembourg-logo-hd.png` aplati sur blanc |
+| Icône de l'application | 512 × 512 PNG ou JPEG, moins de 1 Mo, sans transparence | `Icône de l'application.png` — la touche « Ë » de `Logos/icone-touche-e-512.png` (`node scripts/make_app_icon.js`). L'ancien lion a été refusé par Google pour usurpation d'identité (armoiries de l'État) |
 | Image de présentation | 1024 × 500 PNG ou JPEG, moins de 15 Mo, sans transparence | `Image de présentation.png` (114 Ko), source HTML à côté |
 | Captures d'écran pour téléphone | 2 à 8, 16:9 ou 9:16, côté entre 320 et 3840 px, moins de 8 Mo pièce | `<langue>/Captures d'écran pour téléphone 1 (Suggestions).png` … `8 (Installation).png`, 1080 × 1920, légende incrustée dans la langue |
 | Captures d'écran pour tablette 7 pouces | facultatif, 16:9 ou 9:16, côté entre 320 et 3840 px | `captures-tablette/<langue>/Captures d'écran pour tablette 1 (Suggestions).png` … `6 (Boîte de Leitner).png`, 1920 × 1080 |

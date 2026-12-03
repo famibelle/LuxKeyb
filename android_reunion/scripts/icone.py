@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fabrique l'icône de lancement : le lion du clavier, plus une pastille micro.
+"""Fabrique l'icône de lancement : la touche « Ë » du clavier, plus une pastille micro.
 
     python3 android_reunion/scripts/icone.py
 
-Les deux applications portent le même lion ; la pastille orange (l'accent de la
+Les deux applications portent la même touche « Ë », en mode clair et sombre ; la pastille orange (l'accent de la
 charte) et son micro disent laquelle on ouvre. Sources : les icônes du clavier,
 densité par densité.
 """

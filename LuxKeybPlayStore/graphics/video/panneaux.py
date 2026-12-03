@@ -2,7 +2,7 @@
 import base64, pathlib, subprocess, json
 
 V = pathlib.Path(__file__).parent
-LOGO = pathlib.Path("/home/medhi/SourceCode/LuxKeyb/Logos/luxembourg-logo-hd.png")
+LOGO = V.parents[2] / "Logos" / "icone-touche-e-512.png"
 ROUGE, BLEU, ENCRE, PAPIER = "#ED2939", "#00A1DE", "#1F2933", "#F5F5F3"
 
 SCENES = json.loads((V / "scenes.json").read_text())

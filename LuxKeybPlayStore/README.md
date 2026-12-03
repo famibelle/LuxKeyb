@@ -48,7 +48,7 @@ python3 build_graphics.py check        # vérifie sans rien refabriquer
 ```
 
 Demande `google-chrome` et ImageMagick (`convert`). Les sources sont
-`Logos/luxembourg-logo-hd.png` et les captures réelles de `graphics/captures-emulateur-pixel9/`.
+`Logos/icone-touche-e-512.png` (la touche « Ë », voir `scripts/make_app_icon.js`) et les captures réelles de `graphics/captures-emulateur-pixel9/`.
 
 Le flyer n'est pas géré par ce script : c'est un HTML autonome qui s'édite à la
 main, images comprises (embarquées en base64). Pour le PDF :
