@@ -1,5 +1,23 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "42.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_dos_carte.gif",
+        "alt": "Une pochette de cartes s'ouvre dans l'application, après une partie gagnée à Wuertlück. 1. L'écran du jeu s'assombrit et le titre « Votre pochette : Wuertlück » apparaît, avec la mention « 1 / 10 · glissez pour parcourir ». 2. Une carte se présente de dos : un cadre d'étain à bords biseautés, un fond bleu nuit gravé de fines rosaces, un liseré orange qui court juste en dedans du cadre, et au centre un médaillon rond à grènetis, cœur ivoire, qui porte l'emblème du jeu, un bloc-notes et un crayon ; le mot WUERTLÜCK est écrit en arc au-dessus du médaillon et répété à l'envers au-dessous. 3. La carte se retourne et montre son recto : le mot gagné, son paysage et son sens.",
+        "legende": "Le dos reprend l'habit des cartes en papier, et porte au centre l'emblème du jeu qui a fait gagner la carte."
+      }
+    ]
+  },
+  "42.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_icone_touche.png",
+        "alt": "Deux vignettes côte à côte. 1. Sur un fond clair, l'icône de l'application : un carré bleu ciel aux angles arrondis, et au centre une touche de clavier blanche en relief portant un E majuscule noir surmonté de deux points rouges, le Ë. 2. Sur un fond sombre, la même icône : le carré devient gris anthracite et la touche gris ardoise, la lettre reste blanche et les deux points restent rouges.",
+        "legende": "La nouvelle icône, en clair et en sombre : la touche Ë, la lettre qui fait le luxembourgeois."
+      }
+    ]
+  },
   "41.1.8": {
     "images": [
       {

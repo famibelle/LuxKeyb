@@ -6,6 +6,80 @@
     "Changements": "Alterações",
     "Rapidité": "Rapidez"
   },
+  "42.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O verso das suas cartas, como nas cartas em papel",
+            "texte": "Moldura dourada com volutas, fundo azul-noite gravado e, ao centro, um medalhão com o emblema do jogo e o seu nome à volta. É o traje das cartas do Wuertduell, o da caixa, e vai encontrá-lo sempre que uma carteira se abrir."
+          },
+          {
+            "titre": "O verso diz quanto vale a carta",
+            "texte": "Estanho para uma carta comum, prata com ferros nos cantos para uma rara, ouro e um halo luminoso para uma muito rara. Sabe o que vai virar antes de o virar."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "O verso tem finalmente a forma de uma carta",
+            "texte": "Era quadrado e mudava de proporção ao virar. E, como num baralho a sério, lê-se nos dois sentidos: nada indica por que ponta se segura a carta."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Abre-se uma carteira de cartas na aplicação depois de um jogo ganho no Wuertlück. 1. O ecrã do jogo escurece e aparece o título « Votre pochette : Wuertlück ». 2. Uma carta mostra o verso: moldura de estanho, fundo azul-noite gravado com rosáceas finas, um filete laranja logo dentro da moldura e, ao centro, um medalhão perlado de coração marfim com o emblema do jogo, um bloco de notas e um lápis; a palavra WUERTLÜCK em arco por cima do medalhão e repetida ao contrário por baixo. 3. A carta vira-se e mostra a frente: a palavra ganha, a sua paisagem e o seu sentido.",
+        "legende": "O verso adota o traje das cartas em papel e leva ao centro o emblema do jogo que ganhou a carta."
+      }
+    ]
+  },
+  "42.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Um novo ícone",
+            "texte": "A tecla « Ë », a letra que faz o luxemburguês. Vai reconhecê-la no ecrã inicial, na lista das suas aplicações e no Google Play, e ela veste-se de claro ou de escuro conforme o seu telemóvel."
+          },
+          {
+            "titre": "Uma série « Niveau A2 » no seu carnet",
+            "texte": "As palavras do segundo nível passam a ter a sua própria coleção, arrumadas por tema. A série « Niveau A1 » ganha quinze palavras pelo caminho."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "O teclado reconhece mais mil e trezentas palavras",
+            "texte": "Conhece agora 42 097. As grelhas de Kräizwuert e de Wuertplaz foram refeitas com elas, e as cartas do carnet também."
+          },
+          {
+            "titre": "O Wuertriet diz porque recusa uma palavra",
+            "texte": "« não é uma palavra de cinco letras », ou « não está no dicionário luxemburguês ». E quando toca numa sugestão do teclado que escreve uma palavra demasiado longa, o jogo explica em vez de ficar calado."
+          },
+          {
+            "titre": "O verso das cartas de revisão leva a nova tecla",
+            "texte": "no lugar do antigo emblema."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Duas miniaturas lado a lado. 1. Sobre fundo claro, o ícone da aplicação: um quadrado azul-céu de cantos arredondados e, ao centro, uma tecla de teclado branca em relevo com um E maiúsculo preto encimado por dois pontos vermelhos, o Ë. 2. Sobre fundo escuro, o mesmo ícone: o quadrado passa a cinzento-antracite e a tecla a cinzento-ardósia, a letra continua branca e os pontos continuam vermelhos.",
+        "legende": "O novo ícone, em claro e em escuro: a tecla Ë, a letra que faz o luxemburguês."
+      }
+    ]
+  },
   "41.1.8": {
     "intro": "",
     "sections": [

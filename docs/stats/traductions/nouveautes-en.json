@@ -6,6 +6,80 @@
     "Changements": "Changes",
     "Rapidité": "Speed"
   },
+  "42.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The back of your cards, like the paper ones",
+            "texte": "A gilt frame with scrollwork, a midnight-blue engraved field, and at its centre a medallion carrying the emblem of the game with its name running around it. It is the livery of the Wuertduell cards, the one on the box, and you will meet it now whenever a pack opens."
+          },
+          {
+            "titre": "The back tells you what the card is worth",
+            "texte": "Pewter for a common card, silver with ironwork in the corners for a rare one, gold and a glowing halo for a very rare one. You know what you are about to turn over before you turn it."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The back is finally card-shaped",
+            "texte": "It used to be square and changed proportion as it flipped. And like a real deck, it reads both ways up: nothing tells you which end of the card you are holding."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A pack of cards opens in the app after a won game of Wuertlück. 1. The game screen dims and the title « Votre pochette : Wuertlück » appears. 2. A card shows its back: a pewter frame, a midnight-blue field engraved with fine rosettes, an orange fillet just inside the frame, and at the centre a beaded medallion with an ivory heart carrying the game's emblem, a notepad and pencil; the word WUERTLÜCK arcs above the medallion and is repeated upside down below. 3. The card flips and shows its face: the word won, its landscape and its meaning.",
+        "legende": "The back takes the livery of the paper cards, and carries at its centre the emblem of the game that won it."
+      }
+    ]
+  },
+  "42.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "A new icon",
+            "texte": "The « Ë » key, the letter that makes Luxembourgish. You will spot it on your home screen, in your list of apps and on Google Play, and it dresses light or dark to match your phone."
+          },
+          {
+            "titre": "A « Niveau A2 » series in your carnet",
+            "texte": "The second-level words now have a collection of their own, sorted by theme. The « Niveau A1 » series gains fifteen words along the way."
+          }
+        ]
+      },
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The keyboard knows thirteen hundred more words",
+            "texte": "It now knows 42,097. The Kräizwuert and Wuertplaz grids have been rebuilt with them, and so have the carnet cards."
+          },
+          {
+            "titre": "Wuertriet says why it turns a word down",
+            "texte": "« that is not a five-letter word », or « it is not in the Luxembourgish dictionary ». And when you tap a keyboard suggestion that writes a word that is too long, the game explains instead of staying silent."
+          },
+          {
+            "titre": "The back of the revision cards carries the new key",
+            "texte": "in place of the old emblem."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two thumbnails side by side. 1. On a light background, the app icon: a sky-blue rounded square with, at its centre, a raised white keyboard key carrying a black capital E topped with two red dots, the Ë. 2. On a dark background, the same icon: the square turns charcoal grey and the key slate grey, the letter stays white and the dots stay red.",
+        "legende": "The new icon, light and dark: the Ë key, the letter that makes Luxembourgish."
+      }
+    ]
+  },
   "41.1.8": {
     "intro": "",
     "sections": [
