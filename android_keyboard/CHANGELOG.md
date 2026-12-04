@@ -9,6 +9,17 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [42.1.0] - 2026-12-04
+
+### ✨ Nouveautés
+
+- **Le dos de vos cartes, comme sur les cartes en papier** : cadre doré à volutes, fond bleu nuit gravé, et au centre un médaillon qui porte l'emblème du jeu avec son nom tout autour. C'est l'habit des cartes du Wuertduell, celui de la boîte, et vous le retrouverez maintenant quand une pochette s'ouvre.
+- **Le dos dit la valeur de la carte** : étain pour une carte commune, argent avec ses ferronneries aux angles pour une rare, or et halo lumineux pour une très rare. Vous savez ce que vous allez retourner avant de l'avoir retourné.
+
+### 🐛 Corrections
+
+- **Le dos a enfin la forme d'une carte** : il était carré et changeait de proportion au moment du retournement. Et comme sur un vrai jeu, il se lit dans les deux sens : rien n'indique par quel bout la carte est tenue.
+
 ## [42.0.0] - 2026-12-04
 
 ### ✨ Nouveautés
