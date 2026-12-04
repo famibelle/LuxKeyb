@@ -9,6 +9,19 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [42.0.0] - 2026-12-04
+
+### ✨ Nouveautés
+
+- **Une nouvelle icône** : la touche « Ë », la lettre qui fait le luxembourgeois. Vous la reconnaîtrez sur votre écran d'accueil, dans la liste de vos applications et sur Google Play, et elle s'habille en clair ou en sombre selon votre téléphone.
+- **Une série « Niveau A2 » dans votre carnet** : les mots du deuxième niveau ont désormais leur collection à eux, rangés par thème. La série « Niveau A1 » gagne quinze mots au passage.
+
+### ✨ Améliorations
+
+- **Le clavier reconnaît treize cents mots de plus** : il en connaît maintenant 42 097. Les grilles de Kräizwuert et de Wuertplaz ont été refaites avec, et les cartes du carnet aussi.
+- **Wuertriet dit pourquoi il refuse un mot** : « ce n'est pas un mot de cinq lettres », ou « il n'est pas dans le dictionnaire luxembourgeois ». Quand vous touchez une proposition du clavier qui écrit un mot trop long, le jeu vous l'explique au lieu de rester muet.
+- **Le dos des cartes de révision porte la nouvelle touche**, à la place de l'ancien emblème.
+
 ## [41.1.8] - 2026-11-25
 
 ### ✨ Améliorations
