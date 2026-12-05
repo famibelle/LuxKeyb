@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [42.1.1] - 2026-12-05
+
+### ✨ Améliorations
+
+- **Le « Ë » de l'icône est mieux centré** : la lettre tombait un peu bas dans la touche blanche, et penchait d'un cheveu vers la droite. Elle est remontée et remise au milieu. Vous la retrouverez ainsi sur votre écran d'accueil, dans la liste de vos applications, sur le site et sur Google Play.
+
 ## [42.1.0] - 2026-12-04
 
 ### ✨ Nouveautés
