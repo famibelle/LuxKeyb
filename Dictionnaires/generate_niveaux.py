@@ -130,52 +130,78 @@ EXCLUS = {'Chrëschtin', 'Do'}
 # l'adverbe « du » (alors), mais c'est le pronom que le manuel enseigne.
 TABLE_GARDEE = {'du'}
 
-# Les sens écrits ici (fr, de, en, pt), là où la table mêle un homographe ou
-# un nom propre, où l'article du LOD n'a pas de traduction dans les quatre
-# langues, ou n'est pas encore dans le jeu de données ouvert. Écrits par
-# Claude d'après l'article du LOD, à faire relire.
+# Les sens écrits ici (fr, de, en, pt), là où le jeu de données ouvert du LOD
+# n'en donne pas : la table y mêle un homographe, l'article n'y a pas de
+# traduction (une forme courte, une variante, un adverbe pronominal qui
+# renvoie à ses deux parties) ou n'y est pas encore.
+#
+# Repris du site lod.lu (API publique, https://lod.lu/api/fr/entry/<id>,
+# relevée le 2026-12-05), qui fait foi (propriétaire) : traductions de
+# l'article, ou de celui vers lequel il renvoie quand il n'en a pas
+# (« Tëlee », forme courte de « Televisioun »). Marqués :
+#   [composé]  adverbe pronominal assemblé de ses deux parties, comme le LOD
+#              le décompose (« domat » = do- « ... cela » + mat « avec ») ;
+#   [genre]    traduit d'après l'autre genre, seul traduit (« Botzmann »
+#              renvoie à « Botzfra », femme de ménage) ;
+#   [Claude]   la langue que lod.lu laisse vide (souvent l'anglais), écrite
+#              par Claude pour que la carte ait un sens dans les quatre ;
+#              tout « ofschmaachen », sans traduction sur lod.lu.
 MANUELS = {
-    'Enkel': ('petit-fils', 'Enkel', 'grandson', 'neto'),               # LOD ENKEL1
-    'Fra': ('femme, épouse', 'Frau, Ehefrau', 'woman, wife', 'mulher, esposa'),  # LOD FRA1
-    # A1 : articles sans traduction dans une des langues.
-    'Aarbechter': ('ouvrier', 'Arbeiter', 'worker', 'operário'),
-    'Aarbechterin': ('ouvrière', 'Arbeiterin', '(female) worker', 'operária'),
-    'Botzmann': ('agent d\'entretien, homme de ménage', 'Putzmann, Reinigungskraft', 'cleaner',
-                 'empregado de limpeza'),
-    'Direktesch': ('directrice', 'Direktorin', '(female) director, headmistress', 'diretora'),
-    'Disko': ('discothèque', 'Disko, Diskothek', 'disco, nightclub', 'discoteca'),
-    'Dëppchen': ('petit pot, gobelet', 'Becher', 'pot, tub', 'pote, copo'),
-    'Enkelkand': ('petit-enfant', 'Enkelkind', 'grandchild', 'neto, neta'),
-    'Estheticien': ('esthéticien', 'Kosmetiker', 'beautician', 'esteticista'),
-    'Groussherzogin': ('grande-duchesse', 'Großherzogin', 'Grand Duchess', 'grã-duquesa'),
-    'Receptionnistin': ('réceptionniste', 'Rezeptionistin, Empfangsdame', 'receptionist', 'rececionista'),
-    'Tëlee': ('télé, télévision', 'Fernsehen, Fernseher', 'TV, television', 'televisão'),
-    'Uni': ('fac, université', 'Uni, Universität', 'university', 'universidade'),
-    'ofschmaachen': ('assaisonner (en goûtant)', 'abschmecken', 'to season to taste', 'temperar a gosto'),
-    'dono': ('après, ensuite', 'danach', 'afterwards, then', 'depois, a seguir'),
-    'duerno': ('après, ensuite', 'danach', 'afterwards, then', 'depois, a seguir'),
-    # A2 : les mêmes raisons.
-    'Disco': ('discothèque', 'Disko, Diskothek', 'disco, nightclub', 'discoteca'),
-    'Dugend': ('qualité, vertu', 'Tugend', 'virtue', 'virtude'),
-    'emol': ('un jour, une fois', 'einmal, mal', 'once, some day', 'um dia, uma vez'),
-    'Info': ('info, information', 'Info, Information', 'info, information', 'informação'),
-    'opspären': ('ouvrir (à clé), déverrouiller', 'aufschließen', 'to unlock', 'destrancar, abrir'),
-    'Rand': ('bord', 'Rand', 'edge, rim', 'borda, margem'),            # LOD RAND3, pas Rand (bovin)
-    'WG': ('colocation', 'WG, Wohngemeinschaft', 'shared flat', 'casa partilhada'),
-    'domat': ('avec ça', 'damit', 'with it, with that', 'com isso'),
-    'dovun': ('de cela, en', 'davon', 'of it, from it', 'disso'),
-    'drop': ('dessus, là-dessus', 'darauf', 'on it, on that', 'em cima disso'),
-    'drun': ('à cela, y', 'daran', 'on it, about it', 'nisso'),
-    'heimat': ('avec ceci', 'hiermit', 'with this, herewith', 'com isto'),
-    # A2 : participes devenus adjectifs, plus récents que le LOD ouvert ; la
-    # table donne le sens du verbe (« besat » : occuper).
-    'besat': ('occupé', 'besetzt', 'occupied, taken', 'ocupado'),
-    'gepacst': ('pacsé', 'eingetragen verpartnert', 'in a civil partnership', 'em união de facto'),
-    'miwweléiert': ('meublé', 'möbliert', 'furnished', 'mobilado'),
+    'Enkel': ('petit-fils, petits-enfants', 'Enkel, Enkelkinder', 'grandson, grandchildren',
+              'neto, netos'),                                          # ENKEL1 ; en [Claude]
+    'Fra': ('femme, dame, épouse', 'Frau', 'woman, lady, wife', 'mulher, senhora, esposa'),  # FRA1
+    # A1
+    'Aarbechter': ('ouvrier, travailleur manuel', 'Arbeiter, Fabrikarbeiter, Bauarbeiter', 'worker',
+                   'operário, trabalhador manual'),                    # en [Claude]
+    'Aarbechterin': ('ouvrière, travailleuse manuelle', 'Arbeiterin, Fabrikarbeiterin, Bauarbeiterin',
+                     '(female) worker', 'operária, trabalhadora manual, obreira'),  # en [Claude]
+    'Botzmann': ('homme de ménage', 'Putzmann', 'cleaner', 'homem a dias'),  # [genre] BOTZFRA1
+    'Direktesch': ('directrice', 'Direktorin', '(female) director, headmistress',
+                   'diretora'),                                        # en [Claude]
+    'Disko': ('boîte, discothèque', 'Diskothek', 'discotheque, disco', 'discoteca'),  # → DISKOTHEIK1
+    'Dëppchen': ('pot, pot de yaourt, petite voiture', 'Becher, Nuckelpinne, kleines Auto', 'pot, tub',
+                 'pote, copo'),                                        # en, pt [Claude]
+    'Enkelkand': ('petit-fils, petite-fille, petit-enfant', 'Enkelkind', 'grandchild',
+                  'neto, neta'),                                       # pt [Claude]
+    'Estheticien': ('esthéticien', 'Kosmetiker', 'beautician', 'esteticista'),  # [genre] ESTHETICIENNE1
+    'Groussherzogin': ('grande-duchesse', 'Großherzogin', 'grand duchess',
+                       'grã-duquesa'),                                 # [genre] GROUSSHERZOG1
+    'Receptionnistin': ('réceptionniste', 'Rezeptionistin', 'receptionist',
+                        'rececionista'),                               # → RECEPTIONNIST1
+    'Tëlee': ('télévision, téléviseur', 'Fernseher, Fernsehgerät, Fernsehen', 'TV, television',
+              'televisão, televisor'),                                 # → TELEVISIOUN1
+    'Uni': ('université', 'Universität', 'university', 'universidade'),  # → UNIVERSITEIT1
+    'ofschmaachen': ('assaisonner (en goûtant)', 'abschmecken', 'to season to taste',
+                     'temperar a gosto'),                              # [Claude] : rien sur lod.lu
+    'dono': ('après cela', 'danach', 'after that', 'depois disso'),    # [composé] DO2 + NO1
+    'duerno': ('après cela', 'danach', 'after that', 'depois disso'),  # variante de dono
+    # A2
+    'Disco': ('boîte, discothèque', 'Diskothek', 'discotheque, disco', 'discoteca'),  # → DISKO1
+    'Dugend': ('trait de caractère, qualité, vertu', 'Charaktereigenschaft, Tugend', 'virtue, (good) quality',
+               'traço de caráter, qualidade, virtude'),                # en [Claude]
+    'emol': ('un (beau) jour, un de ces jours', '(ein)mal', 'once, some day',
+             'um dia destes, qualquer dia'),                           # EMOL1 + EMOL2
+    'Info': ('information', 'Information', 'information', 'informação'),  # → INFORMATIOUN1
+    'opspären': ('ouvrir, déverrouiller, ouvrir la porte (à)', 'aufschließen', 'to unlock',
+                 'abrir, abrir a porta (a)'),                          # en [Claude]
+    'Rand': ('rand', 'Rand', 'rand', 'rand'),                          # RAND3, la monnaie ; en [Claude]
+    'WG': ('colocation', 'Wohngemeinschaft, WG', 'houseshare, flat-share',
+           'habitação partilhada'),                                    # → WUNNGEMEINSCHAFT1
+    'domat': ('avec cela', 'damit', 'with that', 'com isso'),          # [composé] DO2 + MAT1
+    'dovun': ('de cela', 'davon', 'of that', 'disso'),                 # [composé] DO2 + VUN1
+    'drop': ('sur cela', 'darauf', 'on that', 'sobre isso'),           # [composé] DER5 + OP2
+    'drun': ('à cela', 'daran', 'on that', 'nisso'),                   # [composé] DER5 + UN1
+    'heimat': ('avec ceci', 'hiermit', 'with this', 'com isto'),       # [composé] HEI2 + MAT1
+    # A2 : participes devenus adjectifs, plus récents que le jeu de données
+    # ouvert ; la table y donne le sens du verbe (« besat » : occuper).
+    'besat': ('occupé', 'besetzt', 'occupied, taken', 'ocupado'),      # en, pt [Claude]
+    'gepacst': ('pacsé', 'in einer eingetragenen Lebenspartnerschaft lebend', 'in a civil partnership',
+                'em união de facto'),                                  # en, pt [Claude]
+    'miwweléiert': ('meublé', 'möbliert', 'furnished', 'mobilado'),    # en, pt [Claude]
 }
 
 # Les mots de MANUELS dont la carte ne prend ni la famille ni les phrases de
-# l'homographe : la cheville pour « Enkel », le bovin pour « Rand ».
+# l'homographe : la cheville pour « Enkel », le bovin et le bord pour « Rand ».
 ISOLES_MANUELS = {'Enkel', 'Rand'}
 
 # Les noms propres qui restent : une fête que tout le pays célèbre.

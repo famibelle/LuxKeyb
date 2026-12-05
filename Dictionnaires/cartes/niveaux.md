@@ -5,7 +5,7 @@ Proposition produite par `scripts/boites_niveaux.py` à partir du vocabulaire de
 
 # Niveau A1 : 2 paquets de 26 (52 cartes) + 2 cartes de règle
 
-Vivier : 130 noms pour Doheem, 150 pour Dobaussen.
+Vivier : 129 noms pour Doheem, 150 pour Dobaussen.
 
 **Équilibre** (simulation) : Doheem gagne 49% des parties contre Dobaussen ; 7 tours en médiane, 9 pour 90 % des parties.
 
