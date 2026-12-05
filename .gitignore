@@ -287,3 +287,9 @@ impression/
 administratif/
 prospection/
 android_keyboard/.kotlin/
+
+# Artefacts d'Actions rapportés à la racine par `gh run download` : les noms
+# viennent de build-apk.yml. Le dictionnaire livré est celui de
+# android_keyboard/app/src/main/assets/, pas cette copie.
+lux-dictionary-assets/
+unit-test-report/
