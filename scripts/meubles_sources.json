@@ -1835,5 +1835,62 @@
   "url": "https://api.iconify.design/pinhead/arrow-right.svg",
   "mode": "rendu",
   "vole": true
+ },
+ "douche": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/showerhead-with-spray.svg",
+  "mode": "rendu",
+  "vole": true
+ },
+ "randonneur": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/person-walking-with-hiking-pole-wearing-backpack.svg",
+  "mode": "rendu"
+ },
+ "capitale": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/city-buildings.svg",
+  "mode": "rendu"
+ },
+ "aspirateur": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/canister-vacuum-cleaner.svg",
+  "mode": "rendu"
+ },
+ "barriere": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/lift-gate-lowered.svg",
+  "mode": "rendu"
+ },
+ "serveur": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/person-wearing-waiters-attire-holding-tray-with-wine-glass.svg",
+  "mode": "rendu"
+ },
+ "aeroport": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/airport-terminal-with-plane-ascending.svg",
+  "mode": "rendu"
  }
 }

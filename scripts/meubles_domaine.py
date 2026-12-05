@@ -263,7 +263,21 @@ def _pluie(S):
                       vole=True)
 
 
-COMPOSES = {'foret': _foret, 'verger': _verger, 'pluie': _pluie}
+ETOILE = 'https://api.iconify.design/pinhead/star.svg'
+
+
+def _capitale(S):
+    """La ville, et l'étoile qui marque une capitale sur une carte : sans
+    elle, « Haaptstad » se lirait comme « Stad »."""
+    ville = affinity.scale(brut('capitale', S), .7, .7, origin=(0, 47))
+    etoile = affinity.translate(affinity.scale(brut('capitale', S, url=ETOILE, vole=True), .3, .3, origin=(0, 0)),
+                                X_ETOILE, Y_ETOILE)
+    return normaliser(unary_union([ville, etoile]))
+
+
+X_ETOILE, Y_ETOILE = 2, -37
+
+COMPOSES = {'foret': _foret, 'verger': _verger, 'pluie': _pluie, 'capitale': _capitale}
 
 
 def meuble(nom, S):

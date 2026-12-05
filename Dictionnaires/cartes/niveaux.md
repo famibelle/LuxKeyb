@@ -19,13 +19,13 @@ Vivier : 130 noms pour Doheem, 150 pour Dobaussen.
 | **Bett** | nom n. | ● | 4 | lit | lit | *de Schräiner mécht eisen Zwillingen nei Better* |
 | **Kaddo** | nom m. | ◆◆ | 5 | cadeau | cadeau | *ech freeë mech iwwer de Kaddo, dee mäi Frënd mer gemaach huet* — je me réjouis du cadeau que mon ami m'a offert |
 | **Kaffi** | nom m. | ◆◆ | 5 | café | cafe | *bei eis wiisst kee Kaffi* |
-| **Dusch** | nom f. | ◆◆ | 5 | douche | — | *mir kréien eng nei Dusch an d'Buedzëmmer installéiert* |
+| **Dusch** | nom f. | ◆◆ | 5 | douche | douche | *mir kréien eng nei Dusch an d'Buedzëmmer installéiert* |
 | **Famill** | nom f. | ◆◆ | 6 | famille | famille | *op der Spillplaz ware vill Famille mat klenge Kanner* |
 | **Geméis** | nom n. | ◆◆ | 6 | légumes | legumes | *ech kafe mäi Geméis ëmmer am Biobuttek* |
 | **Telefon** | nom m. | ◆◆ | 7 | téléphone | telephone | *ech kommen einfach net un däi Brudder, ass säin Telefon iere futti?* — je n'arrive pas à joindre ton frère, est-ce que son téléphone est cassé ? |
 | **Duechter** | nom f. | ★★★ | 8 | fille | fille | *eis Duechter studéiert Medezin* |
-| **Kannapee** | nom m. | ★★★ | 8 | canapé | — | *ech hu mer haut am Miwwelbuttek en neie Kannapee kaaft* |
-| **Schockela** | nom m. | ★★★ | 9 | chocolat | — | *wëlls de eng Kamell oder e Stéck Schockela?* |
+| **Kannapee** | nom m. | ★★★ | 8 | canapé | canape | *ech hu mer haut am Miwwelbuttek en neie Kannapee kaaft* |
+| **Schockela** | nom m. | ★★★ | 9 | chocolat | chocolat | *wëlls de eng Kamell oder e Stéck Schockela?* |
 | **Gebuertsdag** | nom m. | ✦✦✦✦ | 11 | anniversaire | gateau | *fir säin 18. Gebuertsdag hunn seng Elteren him en Auto geschenkt* |
 | **kafen** | verbe | ◆◆ | 5 | acheter | sac_courses | *ech kafe mir elo eng gutt Mettwurscht!* — je vais m'acheter une bonne saucisse fumée ! |
 | **feieren** | verbe | ◆◆ | 7 | fêter | ballons | *e Samschdeg feieren ech mäi Gebuertsdag* |
@@ -55,8 +55,8 @@ Vivier : 130 noms pour Doheem, 150 pour Dobaussen.
 | **Dokter** | nom m. | ◆◆ | 6 | médecin | stethoscope | *an esou Fäll soll een direkt den Dokter ruffen* |
 | **Strooss** | nom f. | ◆◆ | 7 | rue | rue | *an de Schoulvakanzen ass manner Verkéier op de Stroossen* — pendant les vacances scolaires, il y a moins de trafic sur les routes |
 | **Bäckerei** | nom f. | ★★★ | 8 | boulangerie | pain | *an där Bäckerei kritt ee ganz gutt Aachtercher* |
-| **Ausfluch** | nom m. | ★★★ | 8 | excursion | — | *d'Kanner maache muer mat der Schoul en Ausfluch* |
-| **Haaptstad** | nom f. | ★★★ | 9 | capitale | — | *haut hu mer an der Schoul d'Haaptstied vun Europa geléiert* |
+| **Ausfluch** | nom m. | ★★★ | 8 | excursion | randonneur | *d'Kanner maache muer mat der Schoul en Ausfluch* |
+| **Haaptstad** | nom f. | ★★★ | 9 | capitale | capitale | *haut hu mer an der Schoul d'Haaptstied vun Europa geléiert* |
 | **Supermarché** | nom m. | ✦✦✦✦ | 11 | supermarché | caddie | *mir ginn eis Kommissiounen an de Supermarché maachen* |
 | **wunnen** | verbe | ◆◆ | 6 | habiter | maison | *mir wunnen an enger aler Millen, déi mer restauréiert hunn* |
 | **fueren** | verbe | ◆◆ | 6 | circuler | voiture | *all Dag fueren Dausende vun Automobilisten iwwer dës Bréck* |
@@ -94,7 +94,7 @@ Vivier : 70 noms pour Doheem, 94 pour Dobaussen.
 | **Toilette** | nom f. | ★★★ | 8 | toilettes | — | *ier mer fueren, muss ech nach séier op d'Toilette* — avant de partir, je dois passer vite aux toilettes |
 | **Gesiicht** | nom n. | ★★★ | 8 | visage | — | *dat Kand huet e schéint Gesiicht* |
 | **Schlëssel** | nom m. | ★★★ | 9 | clé | — | *wéi ech de Schlëssel am Schlass gedréit hunn, ass de Baart ofgebrach* — quand j'ai tourné la clé dans la serrure, le panneton s'est brisé |
-| **Staubsauger** | nom m. | ✦✦✦✦ | 11 | aspirateur | — | *fuer eng Kéier mam Staubsauger iwwer den Tapis!* |
+| **Staubsauger** | nom m. | ✦✦✦✦ | 11 | aspirateur | aspirateur | *fuer eng Kéier mam Staubsauger iwwer den Tapis!* |
 | **gesinn** | verbe | ◆◆ | 6 | voir | oeil | *vu menger Fënster aus gesinn ech d'Kathedral* |
 | **reesen** | verbe | ◆◆ | 6 | aller | valise | *mäi Papp reest d'nächst Woch an Amerika* |
 | **joggen** | verbe | ◆◆ | 6 | faire du jogging | — | *solle mer an de Bësch fuere fir ze joggen?* — est-ce que tu veux aller dans la forêt pour faire du jogging ? |
@@ -118,13 +118,13 @@ Vivier : 70 noms pour Doheem, 94 pour Dobaussen.
 | **Gare** | nom f. | ● | 4 | gare | gare | *de Schnellzuch bleift nëmmen op verschiddene Garë stoen* |
 | **Arrêt** | nom m. | ◆◆ | 5 | arrêt | arret_bus | *d'Elteren an eiser Strooss froen en Arrêt fir de Schoulbus* |
 | **Duerf** | nom n. | ◆◆ | 5 | village | village | *ech sinn an en anert Duerf geplënnert* |
-| **Grenz** | nom f. | ◆◆ | 5 | frontière | — | *d'Grenzen an Europa ginn ëmmer méi ofgeschaaft* |
+| **Grenz** | nom f. | ◆◆ | 5 | frontière | barriere | *d'Grenzen an Europa ginn ëmmer méi ofgeschaaft* |
 | **Schnéi** | nom m. | ◆◆ | 6 | neige | flocon | *wéi ech de Mueren opgestane sinn, louch Schnéi* — quand je me suis levé ce matin, il y avait de la neige |
 | **Schëff** | nom n. | ◆◆ | 6 | navire | bateau | *eng Stonn no der Landung sinn d'Passagéier vum Schëff erofkomm* — une heure après l’accostage, les passagers sont descendus du bateau |
 | **Kolleeg** | nom m. | ◆◆ | 7 | camarade | — | *de Weekend fueren ech mat engem Kolleeg an d'Vakanz* — ce week-end, je pars en vacances avec un ami |
 | **Autobunn** | nom f. | ★★★ | 8 | autoroute | — | *wéinst engem mobille Chantier ass eng Bunn op der Autobunn gespaart* |
-| **Serveuse** | nom f. | ★★★ | 8 | serveuse | — | *hien huet sech bei der Serveuse e gudden Dessert bestallt* |
-| **Flughafen** | nom m. | ★★★ | 9 | aéroport | — | *ech gi meng Frënn op de Flughafe sichen* |
+| **Serveuse** | nom f. | ★★★ | 8 | serveuse | serveur | *hien huet sech bei der Serveuse e gudden Dessert bestallt* |
+| **Flughafen** | nom m. | ★★★ | 9 | aéroport | aeroport | *ech gi meng Frënn op de Flughafe sichen* |
 | **Bibliothéik** | nom f. | ✦✦✦✦ | 11 | bibliothèque | — | *ech hu mir an der Bibliothéik e flott Buch geléint* — j'ai emprunté un chouette livre à la bibliothèque |
 | **héieren** | verbe | ◆◆ | 7 | entendre | oreille | *wéinst dem Kaméidi huet keen héieren, wat de Riedner gesot huet* |
 | **freeën** | verbe | ◆◆ | 6 | réjouir | — | *et géif eis freeën, wa mer eng Kéier zesumme géifen iesse goen* — cela nous ferait plaisir d'aller manger ensemble à l'occasion |

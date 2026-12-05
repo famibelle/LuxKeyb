@@ -796,6 +796,16 @@ MEUBLES = {
     'Schnéi':         'flocon',          # neige, (blancs montés en) neige
     'Summer':         'soleil',          # été
     'Wunneng':        'batiment',        # appartement, logement, domicile
+    # les noms des boîtes Niveau A1 et A2 qui n'avaient pas de dessin
+    'Dusch':          'douche',          # douche
+    'Kannapee':       'canape',          # canapé
+    'Schockela':      'chocolat',        # chocolat
+    'Ausfluch':       'randonneur',      # excursion
+    'Haaptstad':      'capitale',        # capitale
+    'Staubsauger':    'aspirateur',      # aspirateur
+    'Grenz':          'barriere',        # frontière, limite, Grenz (le quartier) : la barrière vaut pour les deux premiers et ne contredit pas le troisième
+    'Serveuse':       'serveur',         # serveuse
+    'Flughafen':      'aeroport',        # aéroport
     'Kichen':         'casserole',       # cuisine
     'Stuff':          'canape',          # séjour
     'Schlofzëmmer':   'lit',             # chambre à coucher

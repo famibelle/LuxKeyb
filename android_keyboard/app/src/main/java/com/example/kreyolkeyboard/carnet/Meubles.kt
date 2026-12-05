@@ -45,9 +45,9 @@ import android.graphics.RectF
  * du domaine public : PhyloPic pour le vivant, Openclipart et les
  * pictogrammes CC0 (Pinhead, Temaki) pour le reste. La source, l'auteur et
  * la licence de chacune sont dans `scripts/meubles_sources.json`, la licence
- * vérifiée sur la page d'origine. Six meubles restent dessinés ici, faute
+ * vérifiée sur la page d'origine. Sept meubles restent dessinés ici, faute
  * d'une silhouette libre qui vaille la leur : le coffre-fort, le miroir, la
- * rue, le beurre, la framboise et l'alphabet.
+ * rue, le beurre, la framboise, le chocolat et l'alphabet.
  *
  * ## Le dessin
  *
@@ -137,7 +137,7 @@ internal object Meubles {
         return out
     }
 
-    // -- petit outillage de tracé, pour les six meubles dessinés ici --------
+    // -- petit outillage de tracé, pour les sept meubles dessinés ici -------
 
     private fun Path.pol(vararg v: Float) {
         moveTo(v[0], v[1])
@@ -157,7 +157,8 @@ internal object Meubles {
 
     // -- les meubles dessinés à la main -------------------------------------
     // Ceux pour lesquels aucune silhouette du domaine public ne valait la
-    // leur. Les trois derniers sortent de scripts/silhouettes_boite.py.
+    // leur. Le beurre, la framboise et l'alphabet sortent de
+    // scripts/silhouettes_boite.py.
 
     private val TABLE: Map<String, (Path) -> Unit> = mapOf(
         "coffre" to { p ->
@@ -205,6 +206,23 @@ internal object Meubles {
             p.disque(7.1f, 33.6f, 6.6f)                                // les grains
             p.pol(0f, -40.2f, 2.9f, -34.2f, 14.3f, -34.5f, 4.8f, -31.2f, 8.8f, -25.3f, 0f, -29.2f, -8.8f, -25.3f, -4.8f, -31.2f, -14.3f, -34.5f, -2.9f, -34.2f) // le calice
             p.pol(-1.5f, -38f, 1.5f, -38f, 3f, -48f, 0f, -48f)         // la queue
+        },
+        "chocolat" to { p ->                                   // Schockela
+            // La tablette sort de son papier déchiré : trois rangs de carrés
+            // au-dessus de la déchirure, le papier et sa bande en dessous. Les
+            // icônes libres n'ont qu'une bouchée enveloppée, qui ne se lit pas.
+            p.arrondi(-26.25f, -44f, -9.95f, -31.5f, 1.5f)                // les carrés
+            p.arrondi(-8.15f, -44f, 8.15f, -31.5f, 1.5f)
+            p.arrondi(9.95f, -44f, 26.25f, -31.5f, 1.5f)
+            p.arrondi(-26.25f, -29.7f, -9.95f, -17.2f, 1.5f)
+            p.arrondi(-8.15f, -29.7f, 8.15f, -17.2f, 1.5f)
+            p.arrondi(9.95f, -29.7f, 26.25f, -17.2f, 1.5f)
+            p.arrondi(-26.25f, -15.4f, -9.95f, -2.9f, 1.5f)
+            p.arrondi(-8.15f, -15.4f, 8.15f, -2.9f, 1.5f)
+            p.arrondi(9.95f, -15.4f, 26.25f, -2.9f, 1.5f)
+            p.pol(-29f, 44f, -29f, 0f, -21.75f, 5f, -14.5f, -1f, -7.25f, 5f, 0f, -1f,
+                7.25f, 5f, 14.5f, -1f, 21.75f, 5f, 29f, 0f, 29f, 44f)     // le papier
+            p.pol(-23f, 17f, 23f, 17f, 23f, 23f, -23f, 23f)            // sa bande
         },
         "alphabet" to { p ->                                   // Alphabet
             p.arrondi(-20f, -44f, 20f, -4f, 4f)                        // les trois cubes

@@ -1,6 +1,7 @@
 {
  "enluminures": [
   "abeille",
+  "aeroport",
   "alliances",
   "ambulance",
   "antenne",
@@ -17,6 +18,7 @@
   "banane",
   "banc",
   "banque",
+  "barriere",
   "bateau",
   "batiment",
   "beurre",
@@ -38,6 +40,7 @@
   "camera",
   "camion",
   "canape",
+  "capitale",
   "cartable",
   "carte",
   "casque",
@@ -51,6 +54,7 @@
   "cheval",
   "chevreuil",
   "chien",
+  "chocolat",
   "cigarette",
   "coeur",
   "coffre",
@@ -65,6 +69,7 @@
   "des",
   "document",
   "dossier",
+  "douche",
   "drapeau",
   "eau",
   "ecole",
@@ -167,6 +172,7 @@
   "question",
   "qui",
   "quille",
+  "randonneur",
   "regle",
   "repere",
   "restaurant",
@@ -216,6 +222,14 @@
   },
   "ange": {
    "Engel": [
+    "fr",
+    "de",
+    "en",
+    "pt"
+   ]
+  },
+  "aspirateur": {
+   "Staubsauger": [
     "fr",
     "de",
     "en",
@@ -298,6 +312,11 @@
     "de"
    ]
   },
+  "serveur": {
+   "Serveuse": [
+    "fr"
+   ]
+  },
   "virus": {
    "Coronavirus": [
     "fr",
@@ -307,7 +326,7 @@
    ]
   }
  },
- "generated": "2026-11-28",
+ "generated": "2026-12-05",
  "langues": [
   "fr",
   "de",
