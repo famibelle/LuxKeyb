@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "42.1.1": {
+    "images": [
+      {
+        "image": "Screenshots/lux_icone_recentree.gif",
+        "alt": "Deux icônes de l'application, celle du mode clair sur fond bleu et celle du mode sombre sur fond anthracite, qui alternent entre la nouvelle version et l'ancienne. 1. La lettre « Ë » est au milieu de la touche blanche, les deux points rouges du tréma bien au-dessus d'elle. 2. Dans l'ancienne version, la même lettre est posée plus bas dans la touche et légèrement décalée vers la droite, laissant un grand vide au-dessus du tréma.",
+        "legende": "La lettre remonte dans la touche et se replace au milieu ; l'icône livrée est celle qui ouvre l'animation."
+      }
+    ]
+  },
   "42.1.0": {
     "images": [
       {

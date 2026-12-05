@@ -6,6 +6,26 @@
     "Changements": "Änderungen",
     "Rapidité": "Geschwindigkeit"
   },
+  "42.1.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Das „Ë“ im Symbol sitzt besser",
+            "texte": "Der Buchstabe saß etwas zu tief in der weißen Taste und neigte sich ein Haar nach rechts. Er ist nach oben gerückt und wieder mittig gesetzt. So sehen Sie ihn auf Ihrem Startbildschirm, in der Liste Ihrer Apps, auf der Website und bei Google Play."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei App-Symbole, das helle auf blauem Grund und das dunkle auf anthrazitfarbenem Grund, die zwischen der neuen und der alten Fassung wechseln. 1. Der Buchstabe „Ë“ steht in der Mitte der weißen Taste, die beiden roten Punkte des Trema deutlich darüber. 2. In der alten Fassung steht derselbe Buchstabe tiefer in der Taste und leicht nach rechts versetzt, mit einer großen Lücke über dem Trema.",
+        "legende": "Der Buchstabe rückt nach oben und wieder in die Mitte; ausgeliefert wird das Symbol, mit dem die Animation beginnt."
+      }
+    ]
+  },
   "42.1.0": {
     "intro": "",
     "sections": [

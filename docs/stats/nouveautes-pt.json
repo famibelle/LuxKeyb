@@ -1,9 +1,38 @@
 {
- "genere_le": "2026-12-04",
- "derniere_version": "42.1.0",
- "derniere_date": "2026-12-04",
+ "genere_le": "2026-12-05",
+ "derniere_version": "42.1.1",
+ "derniere_date": "2026-12-05",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "42.1.1",
+   "date": "2026-12-05",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "O «Ë» do ícone está mais bem centrado",
+       "texte": "A letra ficava um pouco baixa na tecla branca e pendia um nada para a direita. Foi subida e recolocada ao centro. É assim que a verá no ecrã principal, na lista das suas aplicações, no site e no Google Play."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_icone_recentree.gif",
+     "alt": "Dois ícones da aplicação, o do modo claro sobre fundo azul e o do modo escuro sobre fundo antracite, alternando entre a versão nova e a antiga. 1. A letra «Ë» está ao centro da tecla branca, com os dois pontos vermelhos do trema bem acima dela. 2. Na versão antiga, a mesma letra está mais baixa na tecla e ligeiramente desviada para a direita, deixando um grande vazio por cima do trema.",
+     "legende": "A letra sobe e volta ao centro; o ícone entregue é aquele com que a animação começa."
+    }
+   ],
+   "image": "Screenshots/lux_icone_recentree.gif",
+   "image_alt": "Dois ícones da aplicação, o do modo claro sobre fundo azul e o do modo escuro sobre fundo antracite, alternando entre a versão nova e a antiga. 1. A letra «Ë» está ao centro da tecla branca, com os dois pontos vermelhos do trema bem acima dela. 2. Na versão antiga, a mesma letra está mais baixa na tecla e ligeiramente desviada para a direita, deixando um grande vazio por cima do trema.",
+   "image_legende": "A letra sobe e volta ao centro; o ícone entregue é aquele com que a animação começa."
+  },
   {
    "version": "42.1.0",
    "date": "2026-12-04",
@@ -198,25 +227,6 @@
    "image": "Screenshots/lux_mot_en_gras.png",
    "image_alt": "A carta « Ameis » da coleção, aberta, com a marca de água LuxKeyb. Sob o desenho de uma formiga dourada diante das fachadas iluminadas de uma cidade ao anoitecer, a placa com a palavra « Ameis » e depois o painel de texto: o sentido « fourmi » (formiga), a frase de exemplo « ënner dem Fënsterbriet haust eng Kolonie Ameisen » com a palavra « Ameisen » a negrito, e a sua tradução « une colonie de fourmis s'est installée sous le rebord de la fenêtre » (uma colónia de formigas instalou-se sob o parapeito da janela).",
    "image_legende": "A palavra da carta destaca-se na sua frase, mesmo no plural."
-  },
-  {
-   "version": "41.1.5",
-   "date": "2026-11-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "⚡",
-     "titre": "Rapidez",
-     "points": [
-      {
-       "titre": "As cartas abrem sem esperar",
-       "texte": "Quando se tocava numa carta da coleção, ela ficava um instante escondida atrás do véu escuro antes de se virar. Agora vira-se quase de imediato, mesmo nos telemóveis mais modestos."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ]
   }
  ]
 }

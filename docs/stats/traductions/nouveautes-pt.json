@@ -6,6 +6,26 @@
     "Changements": "Alterações",
     "Rapidité": "Rapidez"
   },
+  "42.1.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "O «Ë» do ícone está mais bem centrado",
+            "texte": "A letra ficava um pouco baixa na tecla branca e pendia um nada para a direita. Foi subida e recolocada ao centro. É assim que a verá no ecrã principal, na lista das suas aplicações, no site e no Google Play."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ícones da aplicação, o do modo claro sobre fundo azul e o do modo escuro sobre fundo antracite, alternando entre a versão nova e a antiga. 1. A letra «Ë» está ao centro da tecla branca, com os dois pontos vermelhos do trema bem acima dela. 2. Na versão antiga, a mesma letra está mais baixa na tecla e ligeiramente desviada para a direita, deixando um grande vazio por cima do trema.",
+        "legende": "A letra sobe e volta ao centro; o ícone entregue é aquele com que a animação começa."
+      }
+    ]
+  },
   "42.1.0": {
     "intro": "",
     "sections": [

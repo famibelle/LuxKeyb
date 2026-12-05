@@ -1,9 +1,38 @@
 {
- "genere_le": "2026-12-04",
- "derniere_version": "42.1.0",
- "derniere_date": "2026-12-04",
+ "genere_le": "2026-12-05",
+ "derniere_version": "42.1.1",
+ "derniere_date": "2026-12-05",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "42.1.1",
+   "date": "2026-12-05",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Le « Ë » de l'icône est mieux centré",
+       "texte": "La lettre tombait un peu bas dans la touche blanche, et penchait d'un cheveu vers la droite. Elle est remontée et remise au milieu. Vous la retrouverez ainsi sur votre écran d'accueil, dans la liste de vos applications, sur le site et sur Google Play."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_icone_recentree.gif",
+     "alt": "Deux icônes de l'application, celle du mode clair sur fond bleu et celle du mode sombre sur fond anthracite, qui alternent entre la nouvelle version et l'ancienne. 1. La lettre « Ë » est au milieu de la touche blanche, les deux points rouges du tréma bien au-dessus d'elle. 2. Dans l'ancienne version, la même lettre est posée plus bas dans la touche et légèrement décalée vers la droite, laissant un grand vide au-dessus du tréma.",
+     "legende": "La lettre remonte dans la touche et se replace au milieu ; l'icône livrée est celle qui ouvre l'animation."
+    }
+   ],
+   "image": "Screenshots/lux_icone_recentree.gif",
+   "image_alt": "Deux icônes de l'application, celle du mode clair sur fond bleu et celle du mode sombre sur fond anthracite, qui alternent entre la nouvelle version et l'ancienne. 1. La lettre « Ë » est au milieu de la touche blanche, les deux points rouges du tréma bien au-dessus d'elle. 2. Dans l'ancienne version, la même lettre est posée plus bas dans la touche et légèrement décalée vers la droite, laissant un grand vide au-dessus du tréma.",
+   "image_legende": "La lettre remonte dans la touche et se replace au milieu ; l'icône livrée est celle qui ouvre l'animation."
+  },
   {
    "version": "42.1.0",
    "date": "2026-12-04",
@@ -198,25 +227,6 @@
    "image": "Screenshots/lux_mot_en_gras.png",
    "image_alt": "La carte « Ameis » du carnet, ouverte, marquée du filigrane LuxKeyb. Sous le dessin d'une fourmi dorée devant les façades éclairées d'une ville le soir, la plaque du mot « Ameis », puis le panneau de texte : le sens « fourmi », la phrase d'exemple « ënner dem Fënsterbriet haust eng Kolonie Ameisen » où le mot « Ameisen » est en gras, et sa traduction « une colonie de fourmis s'est installée sous le rebord de la fenêtre ».",
    "image_legende": "Le mot de la carte ressort dans sa phrase, même au pluriel."
-  },
-  {
-   "version": "41.1.5",
-   "date": "2026-11-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "⚡",
-     "titre": "Rapidité",
-     "points": [
-      {
-       "titre": "Les cartes s'ouvrent sans attendre",
-       "texte": "Quand on touchait une carte du carnet, elle restait un instant cachée derrière le voile avant de se retourner. Elle se retourne maintenant presque aussitôt, même sur les téléphones modestes."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ]
   }
  ]
 }

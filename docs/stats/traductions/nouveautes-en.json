@@ -6,6 +6,26 @@
     "Changements": "Changes",
     "Rapidité": "Speed"
   },
+  "42.1.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The “Ë” on the icon sits better",
+            "texte": "The letter sat a little low in the white key, and leaned a hair to the right. It has been moved up and set back in the middle. You will see it that way on your home screen, in your list of apps, on the website and on Google Play."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two app icons, the light-mode one on a blue ground and the dark-mode one on a charcoal ground, alternating between the new version and the old. 1. The letter “Ë” sits in the middle of the white key, the two red dots of the diaeresis well above it. 2. In the old version the same letter sits lower in the key and slightly to the right, leaving a large gap above the diaeresis.",
+        "legende": "The letter moves up and back to the middle; the icon that ships is the one the animation opens on."
+      }
+    ]
+  },
   "42.1.0": {
     "intro": "",
     "sections": [
