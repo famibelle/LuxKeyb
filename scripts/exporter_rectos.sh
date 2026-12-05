@@ -42,7 +42,21 @@ while [ "$faits" -lt "$N" ] && [ "$essais" -lt $(( N + 10 )) ]; do
     sleep 2; t2=$(adb shell run-as com.potomitan.luxkeyboard stat -c %s "cache/images/$f" < /dev/null | tr -d '\r')
     [ "$t2" = "$t1" ] && break; t1=$t2
   done
-  adb exec-out run-as com.potomitan.luxkeyboard cat "cache/images/$f" < /dev/null > "$SORTIE/$nom.png"
+  # La copie peut tomber à vide : `ImpressionCarte.enregistrer` efface tout
+  # `impression_*` du cache avant d'écrire, et un feuilletage manqué réexporte
+  # la même carte, donc le fichier qu'on vient de voir peut disparaître entre
+  # le `ls` et le `cat`. Le `cat` écrit alors son message d'erreur dans le PNG,
+  # que l'assemblage refuse 150 cartes plus tard. On vérifie et on recopie.
+  copie=0
+  for essai_copie in 1 2 3; do
+    adb exec-out run-as com.potomitan.luxkeyboard cat "cache/images/$f" < /dev/null > "$SORTIE/$nom.png"
+    taille=$(stat -c %s "$SORTIE/$nom.png")
+    [ "$taille" -gt 10000 ] && { copie=1; break; }
+    sleep 3
+  done
+  # Sans fermer la feuille de partage, l'appui long suivant tomberait dessus.
+  [ "$copie" = 1 ] || { echo "$mot : copie vide, carte à refaire"
+    sleep 1; adb shell input keyevent BACK < /dev/null; sleep 2; continue; }
   echo "$mot $(stat -c %s "$SORTIE/$nom.png")"
   [ "$mot" != "$precedent" ] && faits=$((faits + 1)); precedent=$mot
   # Ferme la feuille de partage, puis carte suivante.
