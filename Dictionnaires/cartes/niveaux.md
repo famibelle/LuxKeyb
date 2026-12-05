@@ -50,7 +50,7 @@ Vivier : 130 noms pour Doheem, 150 pour Dobaussen.
 | **Vëlo** | nom m. | ● | 4 | vélo | velo | *d'viischt Rad vu mengem Vëlo huet eng Aachtchen* — la roue avant de mon vélo est voilée |
 | **Kaart** | nom f. | ◆◆ | 5 | carte | carte | *ech hunn eng Kaart aus der Librairie kritt, datt mäi Buch ukomm ass* — la librairie m'a envoyé une carte postale m'informant que mon livre était arrivé |
 | **Sport** | nom m. | ◆◆ | 5 | sport | sport | *ech maache reegelméisseg Sport, fir a Form ze bleiwen* |
-| **Noper** | nom m. | ◆◆ | 5 | voisin | — | *mäi Fiederball ass bei den Noper an de Gaart geflunn* — mon volant de badminton a volé dans le jardin du voisin |
+| **Noper** | nom m. | ◆◆ | 5 | voisin | voisins | *mäi Fiederball ass bei den Noper an de Gaart geflunn* — mon volant de badminton a volé dans le jardin du voisin |
 | **Apdikt** | nom f. | ◆◆ | 6 | pharmacie | pharmacie | *wat fir eng Apdikt huet haut den Owend Déngscht?* — quelle pharmacie est de garde ce soir ? |
 | **Dokter** | nom m. | ◆◆ | 6 | médecin | stethoscope | *an esou Fäll soll een direkt den Dokter ruffen* |
 | **Strooss** | nom f. | ◆◆ | 7 | rue | rue | *an de Schoulvakanzen ass manner Verkéier op de Stroossen* — pendant les vacances scolaires, il y a moins de trafic sur les routes |
@@ -81,7 +81,7 @@ Vivier : 70 noms pour Doheem, 94 pour Dobaussen.
 
 | Mot | Nature | Coût | Force | Sens | Dessin | Phrase d'exemple |
 |---|---|---|---|---|---|---|
-| **Box** | nom f. | ● | 3 | pantalon | — | *ech huele just eng laang Box mat an d'Vakanz* — je n’emporte qu’un seul pantalon en vacances |
+| **Box** | nom f. | ● | 3 | pantalon | jean | *ech huele just eng laang Box mat an d'Vakanz* — je n’emporte qu’un seul pantalon en vacances |
 | **Hand** | nom f. | ● | 4 | main | main | *mäi Papp schreift mat der lénkser Hand* |
 | **Haus** | nom n. | ● | 4 | maison | maison | *mir hunn nach vill Aarbecht ronderëm eist neit Haus* — il reste beaucoup de travaux à faire autour de notre maison |
 | **Rack** | nom m. | ● | 4 | robe | robe | *d'Néiesch huet der Cliente hire Rack ëmgeännert* — la couturière a retouché la jupe de la cliente |
@@ -91,9 +91,9 @@ Vivier : 70 noms pour Doheem, 94 pour Dobaussen.
 | **Schong** | nom m. | ◆◆ | 6 | chaussure | chaussure | *fir trëppelen ze goen, hues de besser, uerdentlech Schong unzedoen* — tu ferais mieux de mettre de bonnes chaussures pour aller marcher |
 | **Kichen** | nom f. | ◆◆ | 6 | cuisine | casserole | *mir iessen all Dag an der Kichen* |
 | **Wunneng** | nom f. | ◆◆ | 7 | appartement | batiment | *meng Wunneng ass um drëtte Stack* |
-| **Toilette** | nom f. | ★★★ | 8 | toilettes | — | *ier mer fueren, muss ech nach séier op d'Toilette* — avant de partir, je dois passer vite aux toilettes |
-| **Gesiicht** | nom n. | ★★★ | 8 | visage | — | *dat Kand huet e schéint Gesiicht* |
-| **Schlëssel** | nom m. | ★★★ | 9 | clé | — | *wéi ech de Schlëssel am Schlass gedréit hunn, ass de Baart ofgebrach* — quand j'ai tourné la clé dans la serrure, le panneton s'est brisé |
+| **Toilette** | nom f. | ★★★ | 8 | toilettes | toilettes | *ier mer fueren, muss ech nach séier op d'Toilette* — avant de partir, je dois passer vite aux toilettes |
+| **Gesiicht** | nom n. | ★★★ | 8 | visage | visage | *dat Kand huet e schéint Gesiicht* |
+| **Schlëssel** | nom m. | ★★★ | 9 | clé | cle | *wéi ech de Schlëssel am Schlass gedréit hunn, ass de Baart ofgebrach* — quand j'ai tourné la clé dans la serrure, le panneton s'est brisé |
 | **Staubsauger** | nom m. | ✦✦✦✦ | 11 | aspirateur | aspirateur | *fuer eng Kéier mam Staubsauger iwwer den Tapis!* |
 | **gesinn** | verbe | ◆◆ | 6 | voir | oeil | *vu menger Fënster aus gesinn ech d'Kathedral* |
 | **reesen** | verbe | ◆◆ | 6 | aller | valise | *mäi Papp reest d'nächst Woch an Amerika* |
@@ -112,7 +112,7 @@ Vivier : 70 noms pour Doheem, 94 pour Dobaussen.
 
 | Mot | Nature | Coût | Force | Sens | Dessin | Phrase d'exemple |
 |---|---|---|---|---|---|---|
-| **Séi** | nom m. | ● | 3 | lac | — | *no där äiseger Wanternuecht war de Séi zougefruer* — après cette nuit d'hiver glaciale, le lac était gelé |
+| **Séi** | nom m. | ● | 3 | lac | lac | *no där äiseger Wanternuecht war de Séi zougefruer* — après cette nuit d'hiver glaciale, le lac était gelé |
 | **Rees** | nom f. | ● | 4 | voyage | valise | *mir hunn eis Rees dräi Méint am Viraus gebucht* — nous avons réservé notre voyage trois mois à l'avance |
 | **Tram** | nom m. | ● | 4 | tram | tram | *de Mann konnt nach am leschte Moment op den Tram opsprangen* |
 | **Gare** | nom f. | ● | 4 | gare | gare | *de Schnellzuch bleift nëmmen op verschiddene Garë stoen* |
@@ -121,11 +121,11 @@ Vivier : 70 noms pour Doheem, 94 pour Dobaussen.
 | **Grenz** | nom f. | ◆◆ | 5 | frontière | barriere | *d'Grenzen an Europa ginn ëmmer méi ofgeschaaft* |
 | **Schnéi** | nom m. | ◆◆ | 6 | neige | flocon | *wéi ech de Mueren opgestane sinn, louch Schnéi* — quand je me suis levé ce matin, il y avait de la neige |
 | **Schëff** | nom n. | ◆◆ | 6 | navire | bateau | *eng Stonn no der Landung sinn d'Passagéier vum Schëff erofkomm* — une heure après l’accostage, les passagers sont descendus du bateau |
-| **Kolleeg** | nom m. | ◆◆ | 7 | camarade | — | *de Weekend fueren ech mat engem Kolleeg an d'Vakanz* — ce week-end, je pars en vacances avec un ami |
-| **Autobunn** | nom f. | ★★★ | 8 | autoroute | — | *wéinst engem mobille Chantier ass eng Bunn op der Autobunn gespaart* |
+| **Kolleeg** | nom m. | ◆◆ | 7 | camarade | poignee_main | *de Weekend fueren ech mat engem Kolleeg an d'Vakanz* — ce week-end, je pars en vacances avec un ami |
+| **Autobunn** | nom f. | ★★★ | 8 | autoroute | autoroute | *wéinst engem mobille Chantier ass eng Bunn op der Autobunn gespaart* |
 | **Serveuse** | nom f. | ★★★ | 8 | serveuse | serveur | *hien huet sech bei der Serveuse e gudden Dessert bestallt* |
 | **Flughafen** | nom m. | ★★★ | 9 | aéroport | aeroport | *ech gi meng Frënn op de Flughafe sichen* |
-| **Bibliothéik** | nom f. | ✦✦✦✦ | 11 | bibliothèque | — | *ech hu mir an der Bibliothéik e flott Buch geléint* — j'ai emprunté un chouette livre à la bibliothèque |
+| **Bibliothéik** | nom f. | ✦✦✦✦ | 11 | bibliothèque | bibliotheque | *ech hu mir an der Bibliothéik e flott Buch geléint* — j'ai emprunté un chouette livre à la bibliothèque |
 | **héieren** | verbe | ◆◆ | 7 | entendre | oreille | *wéinst dem Kaméidi huet keen héieren, wat de Riedner gesot huet* |
 | **freeën** | verbe | ◆◆ | 6 | réjouir | — | *et géif eis freeën, wa mer eng Kéier zesumme géifen iesse goen* — cela nous ferait plaisir d'aller manger ensemble à l'occasion |
 | **liewen** | verbe | ◆◆ | 6 | vivre | — | *seng Famill lieft an engem klengen Duerf an de Bierger* — sa famille vit dans un petit village dans les montagnes |

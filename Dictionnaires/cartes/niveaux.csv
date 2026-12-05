@@ -31,7 +31,7 @@ A1 Dobaussen,Büro,nom,m.,4,1,bureau,"Schreibtisch, Büro, Direktion","desk, off
 A1 Dobaussen,Vëlo,nom,m.,4,1,vélo,Fahrrad,bike,bicicleta,Rout Bréck,velo,d'viischt Rad vu mengem Vëlo huet eng Aachtchen,la roue avant de mon vélo est voilée
 A1 Dobaussen,Kaart,nom,f.,5,2,carte,"Karte, Visitenkarte","card, map, menu","postal, carta, menu",Schueberfouer,carte,"ech hunn eng Kaart aus der Librairie kritt, datt mäi Buch ukomm ass",la librairie m'a envoyé une carte postale m'informant que mon livre était arrivé
 A1 Dobaussen,Sport,nom,m.,5,2,sport,Sport,"sport, (kind of) sport",desporto,Schueberfouer,sport,"ech maache reegelméisseg Sport, fir a Form ze bleiwen",
-A1 Dobaussen,Noper,nom,m.,5,2,voisin,Nachbar,"(next door) neighbour, neighbour",vizinho,Schueberfouer,,mäi Fiederball ass bei den Noper an de Gaart geflunn,mon volant de badminton a volé dans le jardin du voisin
+A1 Dobaussen,Noper,nom,m.,5,2,voisin,Nachbar,"(next door) neighbour, neighbour",vizinho,Schueberfouer,voisins,mäi Fiederball ass bei den Noper an de Gaart geflunn,mon volant de badminton a volé dans le jardin du voisin
 A1 Dobaussen,Apdikt,nom,f.,6,2,pharmacie,Apotheke,chemist's,farmácia,Mëllerdall,pharmacie,wat fir eng Apdikt huet haut den Owend Déngscht?,quelle pharmacie est de garde ce soir ?
 A1 Dobaussen,Dokter,nom,m.,6,2,médecin,Arzt,doctor,médico,Mëllerdall,stethoscope,an esou Fäll soll een direkt den Dokter ruffen,
 A1 Dobaussen,Strooss,nom,f.,7,2,rue,"Straße, Mondorf-Route, Nocherstraße","street, road, Mondorf-Route","rua, faixa de rodagem, Mondorf-Route",Esch-Sauer,rue,an de Schoulvakanzen ass manner Verkéier op de Stroossen,"pendant les vacances scolaires, il y a moins de trafic sur les routes"
@@ -51,7 +51,7 @@ A1 Dobaussen,kuerz,adjectif,,5,2,court,kurz,short,curto,Veianen,,déi Box ass mi
 A1 Dobaussen,siechzéng,nombre,,0,0,16,16,16,16,,,,
 A1 Dobaussen,siwwenzéng,nombre,,0,0,17,17,17,17,,,,
 A1 Dobaussen,uechtzéng,nombre,,0,0,18,18,18,18,,,,
-A2 Doheem,Box,nom,f.,3,1,pantalon,"Hose, Box, wehe (wenn)","(pair of) trousers, (loud)speaker, stable","(par de) calças, coluna, boxe",Esch-Sauer,,ech huele just eng laang Box mat an d'Vakanz,je n’emporte qu’un seul pantalon en vacances
+A2 Doheem,Box,nom,f.,3,1,pantalon,"Hose, Box, wehe (wenn)","(pair of) trousers, (loud)speaker, stable","(par de) calças, coluna, boxe",Esch-Sauer,jean,ech huele just eng laang Box mat an d'Vakanz,je n’emporte qu’un seul pantalon en vacances
 A2 Doheem,Hand,nom,f.,4,1,main,Hand,hand,mão,Mëllerdall,main,mäi Papp schreift mat der lénkser Hand,
 A2 Doheem,Haus,nom,n.,4,1,maison,Haus,house,casa,Esch-Sauer,maison,mir hunn nach vill Aarbecht ronderëm eist neit Haus,il reste beaucoup de travaux à faire autour de notre maison
 A2 Doheem,Rack,nom,m.,4,1,robe,Kleid,dress,vestido,Mëllerdall,robe,d'Néiesch huet der Cliente hire Rack ëmgeännert,la couturière a retouché la jupe de la cliente
@@ -61,9 +61,9 @@ A2 Doheem,Fouss,nom,m.,5,2,pied,"Fuß, Fußtritt","foot, kick","pé, pontapé",M
 A2 Doheem,Schong,nom,m.,6,2,chaussure,Schuh,shoe,sapato,Mëllerdall,chaussure,"fir trëppelen ze goen, hues de besser, uerdentlech Schong unzedoen",tu ferais mieux de mettre de bonnes chaussures pour aller marcher
 A2 Doheem,Kichen,nom,f.,6,2,cuisine,Küche,"kitchen, cuisine",cozinha,Esch-Sauer,casserole,mir iessen all Dag an der Kichen,
 A2 Doheem,Wunneng,nom,f.,7,2,appartement,"Wohnung, Wohnsitz","flat, accommodation, domicile","apartamento, alojamento, domicílio",Esch-Sauer,batiment,meng Wunneng ass um drëtte Stack,
-A2 Doheem,Toilette,nom,f.,8,3,toilettes,Toilette,"toilet, dress, washing and dressing","casa de banho, sanita, toilette",Esch-Sauer,,"ier mer fueren, muss ech nach séier op d'Toilette","avant de partir, je dois passer vite aux toilettes"
-A2 Doheem,Gesiicht,nom,n.,8,3,visage,Gesicht,face,cara,Mëllerdall,,dat Kand huet e schéint Gesiicht,
-A2 Doheem,Schlëssel,nom,m.,9,3,clé,Schlüssel,"key, spanner, scale","chave, clave, chave (de repartição)",Esch-Sauer,,"wéi ech de Schlëssel am Schlass gedréit hunn, ass de Baart ofgebrach","quand j'ai tourné la clé dans la serrure, le panneton s'est brisé"
+A2 Doheem,Toilette,nom,f.,8,3,toilettes,Toilette,"toilet, dress, washing and dressing","casa de banho, sanita, toilette",Esch-Sauer,toilettes,"ier mer fueren, muss ech nach séier op d'Toilette","avant de partir, je dois passer vite aux toilettes"
+A2 Doheem,Gesiicht,nom,n.,8,3,visage,Gesicht,face,cara,Mëllerdall,visage,dat Kand huet e schéint Gesiicht,
+A2 Doheem,Schlëssel,nom,m.,9,3,clé,Schlüssel,"key, spanner, scale","chave, clave, chave (de repartição)",Esch-Sauer,cle,"wéi ech de Schlëssel am Schlass gedréit hunn, ass de Baart ofgebrach","quand j'ai tourné la clé dans la serrure, le panneton s'est brisé"
 A2 Doheem,Staubsauger,nom,m.,11,4,aspirateur,Staubsauger,hoover,aspirador,Stad,aspirateur,fuer eng Kéier mam Staubsauger iwwer den Tapis!,
 A2 Doheem,gesinn,verbe,,6,2,voir,sehen,to see,ver,Stad,oeil,vu menger Fënster aus gesinn ech d'Kathedral,
 A2 Doheem,reesen,verbe,,6,2,aller,"reisen, pilgern","to travel, to traipse","ir (de viagem), (ter de) ir",Rout Bréck,valise,mäi Papp reest d'nächst Woch an Amerika,
@@ -77,7 +77,7 @@ A2 Doheem,modern,adjectif,,6,2,moderne,modern,modern,moderno,Stad,,de Pianist hu
 A2 Doheem,nonzéng,nombre,,0,0,19,19,19,19,,,,
 A2 Doheem,zwanzeg,nombre,,0,0,20,20,20,20,,,,
 A2 Doheem,drësseg,nombre,,0,0,30,30,30,30,,,,
-A2 Dobaussen,Séi,nom,m.,3,1,lac,See,lake,lago,Esch-Sauer,,no där äiseger Wanternuecht war de Séi zougefruer,"après cette nuit d'hiver glaciale, le lac était gelé"
+A2 Dobaussen,Séi,nom,m.,3,1,lac,See,lake,lago,Esch-Sauer,lac,no där äiseger Wanternuecht war de Séi zougefruer,"après cette nuit d'hiver glaciale, le lac était gelé"
 A2 Dobaussen,Rees,nom,f.,4,1,voyage,Reise,trip,viagem,Rout Bréck,valise,mir hunn eis Rees dräi Méint am Viraus gebucht,nous avons réservé notre voyage trois mois à l'avance
 A2 Dobaussen,Tram,nom,m.,4,1,tram,Straßenbahn,"tram, tram (network)","(carro) elétrico, rede de (carros) elétricos",Rout Bréck,tram,de Mann konnt nach am leschte Moment op den Tram opsprangen,
 A2 Dobaussen,Gare,nom,f.,4,1,gare,"Bahnhof, Luxembourg-Gare, Gare","(railway) station, Luxembourg-Gare, Dippach-Gare","estação (de caminho de ferro), Luxembourg-Gare, Gare",Esch-Sauer,gare,de Schnellzuch bleift nëmmen op verschiddene Garë stoen,
@@ -86,11 +86,11 @@ A2 Dobaussen,Duerf,nom,n.,5,2,village,Dorf,village,aldeia,Esch-Sauer,village,ech
 A2 Dobaussen,Grenz,nom,f.,5,2,frontière,"Grenze, Grenz","border, limit, Grenz","fronteira, limite, Grenz",Esch-Sauer,barriere,d'Grenzen an Europa ginn ëmmer méi ofgeschaaft,
 A2 Dobaussen,Schnéi,nom,m.,6,2,neige,Schnee,"snow, stiff peaks","neve, (claras em) castelo",Stad,flocon,"wéi ech de Mueren opgestane sinn, louch Schnéi","quand je me suis levé ce matin, il y avait de la neige"
 A2 Dobaussen,Schëff,nom,n.,6,2,navire,Schiff,"ship, nave","navio, nave",Rout Bréck,bateau,eng Stonn no der Landung sinn d'Passagéier vum Schëff erofkomm,"une heure après l’accostage, les passagers sont descendus du bateau"
-A2 Dobaussen,Kolleeg,nom,m.,7,2,camarade,"Kamerad, Kollege","friend, colleague","camarada, colega (de trabalho)",Musel,,de Weekend fueren ech mat engem Kolleeg an d'Vakanz,"ce week-end, je pars en vacances avec un ami"
-A2 Dobaussen,Autobunn,nom,f.,8,3,autoroute,Autobahn,motorway,autoestrada,Rout Bréck,,wéinst engem mobille Chantier ass eng Bunn op der Autobunn gespaart,
+A2 Dobaussen,Kolleeg,nom,m.,7,2,camarade,"Kamerad, Kollege","friend, colleague","camarada, colega (de trabalho)",Musel,poignee_main,de Weekend fueren ech mat engem Kolleeg an d'Vakanz,"ce week-end, je pars en vacances avec un ami"
+A2 Dobaussen,Autobunn,nom,f.,8,3,autoroute,Autobahn,motorway,autoestrada,Rout Bréck,autoroute,wéinst engem mobille Chantier ass eng Bunn op der Autobunn gespaart,
 A2 Dobaussen,Serveuse,nom,f.,8,3,serveuse,Kellnerin,waitress,empregada de mesa,Stad,serveur,hien huet sech bei der Serveuse e gudden Dessert bestallt,
 A2 Dobaussen,Flughafen,nom,m.,9,3,aéroport,Flughafen,airport,aeroporto,Rout Bréck,aeroport,ech gi meng Frënn op de Flughafe sichen,
-A2 Dobaussen,Bibliothéik,nom,f.,11,4,bibliothèque,"Bibliothek, Bücherschrank","library, bookcase",biblioteca,Neimënster,,ech hu mir an der Bibliothéik e flott Buch geléint,j'ai emprunté un chouette livre à la bibliothèque
+A2 Dobaussen,Bibliothéik,nom,f.,11,4,bibliothèque,"Bibliothek, Bücherschrank","library, bookcase",biblioteca,Neimënster,bibliotheque,ech hu mir an der Bibliothéik e flott Buch geléint,j'ai emprunté un chouette livre à la bibliothèque
 A2 Dobaussen,héieren,verbe,,7,2,entendre,hören,to hear,"ouvir, ouvir dizer",Neimënster,oreille,"wéinst dem Kaméidi huet keen héieren, wat de Riedner gesot huet",
 A2 Dobaussen,freeën,verbe,,6,2,réjouir,freuen,to be pleased,fazer prazer a,Neimënster,,"et géif eis freeën, wa mer eng Kéier zesumme géifen iesse goen",cela nous ferait plaisir d'aller manger ensemble à l'occasion
 A2 Dobaussen,liewen,verbe,,6,2,vivre,leben,to live,viver,Mëllerdall,,seng Famill lieft an engem klengen Duerf an de Bierger,sa famille vit dans un petit village dans les montagnes

@@ -806,6 +806,15 @@ MEUBLES = {
     'Grenz':          'barriere',        # frontière, limite, Grenz (le quartier) : la barrière vaut pour les deux premiers et ne contredit pas le troisième
     'Serveuse':       'serveur',         # serveuse
     'Flughafen':      'aeroport',        # aéroport
+    'Noper':          'voisins',         # voisin : deux maisons mitoyennes
+    'Box':            'jean',            # pantalon, enceinte, box : le premier sens, celui de la carte
+    'Toilette':       'toilettes',       # toilettes, cuvette (des W.-C.), toilette
+    'Gesiicht':       'visage',          # visage
+    'Schlëssel':      'cle',             # clé, barème
+    'Séi':            'lac',             # lac
+    'Kolleeg':        'poignee_main',    # camarade, collègue (de travail)
+    'Autobunn':       'autoroute',       # autoroute
+    'Bibliothéik':    'bibliotheque',    # bibliothèque
     'Kichen':         'casserole',       # cuisine
     'Stuff':          'canape',          # séjour
     'Schlofzëmmer':   'lit',             # chambre à coucher

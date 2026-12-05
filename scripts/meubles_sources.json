@@ -1892,5 +1892,64 @@
   "page": "https://github.com/waysidemapping/pinhead",
   "url": "https://api.iconify.design/pinhead/airport-terminal-with-plane-ascending.svg",
   "mode": "rendu"
+ },
+ "toilettes": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/sitting-tank-toilet.svg",
+  "mode": "rendu"
+ },
+ "cle": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/key.svg",
+  "mode": "rendu",
+  "vole": true
+ },
+ "visage": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/smiling-face-in-circle.svg",
+  "mode": "rendu",
+  "vole": true
+ },
+ "lac": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/mountains-and-lake.svg",
+  "mode": "rendu"
+ },
+ "poignee_main": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/handshake.svg",
+  "mode": "rendu",
+  "vole": true
+ },
+ "voisins": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/row-houses.svg",
+  "mode": "rendu"
+ },
+ "bibliotheque": {
+  "source": "Pinhead Map Icons (Iconify)",
+  "auteur": "Quincy Morgan",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://github.com/waysidemapping/pinhead",
+  "url": "https://api.iconify.design/pinhead/open-book-in-gabled-building.svg",
+  "mode": "rendu"
  }
 }

@@ -10,6 +10,7 @@
   "arret_bus",
   "arrosoir",
   "automne",
+  "autoroute",
   "avion",
   "badge",
   "baignoire",
@@ -56,6 +57,7 @@
   "chien",
   "chocolat",
   "cigarette",
+  "cle",
   "coeur",
   "coffre",
   "colle",
@@ -108,6 +110,7 @@
   "jambe",
   "jean",
   "journal",
+  "lac",
   "lait",
   "lampe",
   "lapin",
@@ -158,6 +161,7 @@
   "pilier",
   "pizza",
   "pluie",
+  "poignee_main",
   "poisson",
   "pomme",
   "pomme_de_terre",
@@ -195,6 +199,7 @@
   "the",
   "ticket",
   "tiroir",
+  "toilettes",
   "tomate",
   "tour_eiffel",
   "train",
@@ -210,6 +215,8 @@
   "village",
   "ville",
   "vin",
+  "visage",
+  "voisins",
   "voiture"
  ],
  "exclus": {
@@ -231,6 +238,13 @@
   "aspirateur": {
    "Staubsauger": [
     "fr",
+    "de",
+    "en",
+    "pt"
+   ]
+  },
+  "bibliotheque": {
+   "Bibliothéik": [
     "de",
     "en",
     "pt"
