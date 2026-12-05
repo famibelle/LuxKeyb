@@ -1325,8 +1325,15 @@ class DosDeCarte(
      */
     override fun onMeasure(largeurSpec: Int, hauteurSpec: Int) {
         super.onMeasure(largeurSpec, hauteurSpec)
-        val h = minOf(measuredHeight, (resources.displayMetrics.heightPixels * 0.44f).toInt())
-        setMeasuredDimension(minOf(measuredWidth, h), h)
+        var h = minOf(measuredHeight, (resources.displayMetrics.heightPixels * 0.44f).toInt())
+        // Le dos a désormais la forme de la face : un dos carré sautait de
+        // proportion au retournement, et le cadre d'or s'y déformait.
+        var l = (h * Ornement.LARGEUR / Ornement.HAUTEUR).toInt()
+        if (l > measuredWidth) {
+            l = measuredWidth
+            h = (l * Ornement.HAUTEUR / Ornement.LARGEUR).toInt()
+        }
+        setMeasuredDimension(l, h)
     }
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
@@ -1343,57 +1350,13 @@ class DosDeCarte(
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
-        val d = resources.displayMetrics.density
-        val r = 14f * d
-
-        pinceau.shader = fond
-        pinceau.alpha = 255
-        canvas.drawRoundRect(0f, 0f, w, h, r, r, pinceau)
-        pinceau.shader = null
-
-        // Le liseré, comme sur la face — et allumé quand la carte est rare.
-        pinceau.style = Paint.Style.STROKE
-        pinceau.strokeWidth = 3f * d
-        pinceau.color = if (rarete.distinguee)
-            eclaircir(rarete.couleur, 0.55f) else Color.WHITE
-        pinceau.alpha = if (rarete == Rarete.TRES_RARE) 190
-        else if (rarete == Rarete.RARE) 130
-        else 60
-        canvas.drawRoundRect(
-            2f * d, 2f * d, w - 2f * d, h - 2f * d, r, r, pinceau
-        )
-
-        // Des anneaux concentriques, très effacés : de la matière, pas un motif
-        // qu'on cherche à lire.
-        pinceau.strokeWidth = 1.5f * d
-        pinceau.alpha = 26
-        for (i in 1..5) {
-            canvas.drawCircle(w / 2f, h / 2f, h * 0.10f * i, pinceau)
-        }
-        pinceau.style = Paint.Style.FILL
-
-        // Quatre cases, comme une grille, et l'emoji du jeu au centre : le
-        // motif est le même pour les sept, la marque change.
-        val cote = h * 0.075f
-        val ecart = cote * 2.6f
-        val gx = w / 2f - cote - ecart / 2f
-        val gy = h / 2f - cote - ecart / 2f
-        pinceau.color = Color.WHITE
-        for (l in 0..1) for (c in 0..1) {
-            pinceau.alpha = if ((l + c) % 2 == 0) 200 else 96
-            val x = gx + c * (cote + ecart)
-            val y = gy + l * (cote + ecart)
-            canvas.drawRoundRect(
-                RectF(x, y, x + cote, y + cote), 4f * d, 4f * d, pinceau
-            )
-        }
-
-        pinceauTexte.textSize = h * 0.10f
-        val mesure = Paint.FontMetrics().also { pinceauTexte.getFontMetrics(it) }
-        canvas.drawText(
-            jeu.emoji, w / 2f, h / 2f - (mesure.ascent + mesure.descent) / 2f,
-            pinceauTexte
-        )
+        // Le dos est dessiné en unités de carte, comme la face, puis mis à
+        // l'échelle : c'est ce qui permet de réutiliser tout l'or d'[Ornement]
+        // (plateau, ferronnerie, joyaux) sans le redessiner en pixels.
+        canvas.save()
+        canvas.scale(w / Ornement.LARGEUR, h / Ornement.HAUTEUR)
+        Ornement.dosOrne(canvas, rarete, jeu.couleur, jeu.nom.uppercase(), jeu.emoji)
+        canvas.restore()
     }
 }
 

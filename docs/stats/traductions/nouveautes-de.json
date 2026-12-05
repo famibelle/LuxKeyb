@@ -6,6 +6,80 @@
     "Changements": "Änderungen",
     "Rapidité": "Geschwindigkeit"
   },
+  "42.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Die Rückseite Ihrer Karten, wie bei den Papierkarten",
+            "texte": "Ein goldener Rahmen mit Voluten, ein mitternachtsblauer gravierter Grund und in der Mitte ein Medaillon mit dem Wappen des Spiels, dessen Name rundherum läuft. Es ist das Kleid der Wuertduell-Karten, das der Schachtel, und Sie treffen es nun jedes Mal, wenn sich ein Päckchen öffnet."
+          },
+          {
+            "titre": "Die Rückseite sagt, was die Karte wert ist",
+            "texte": "Zinn für eine gewöhnliche Karte, Silber mit Schmiedewerk in den Ecken für eine seltene, Gold und ein leuchtender Hof für eine sehr seltene. Sie wissen, was Sie umdrehen werden, bevor Sie es tun."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Rückseite hat endlich die Form einer Karte",
+            "texte": "Sie war quadratisch und wechselte beim Umdrehen die Proportion. Und wie bei einem echten Spiel liest sie sich in beide Richtungen: nichts verrät, an welchem Ende Sie die Karte halten."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Ein Kartenpäckchen öffnet sich in der App nach einer gewonnenen Partie Wuertlück. 1. Der Spielbildschirm verdunkelt sich, und der Titel « Votre pochette : Wuertlück » erscheint. 2. Eine Karte zeigt ihre Rückseite: ein Zinnrahmen, ein mitternachtsblauer Grund mit feinen Rosetten graviert, ein orangefarbener Streifen dicht innerhalb des Rahmens und in der Mitte ein Medaillon mit Perlrand und elfenbeinfarbenem Herz, das das Wappen des Spiels trägt, einen Notizblock und einen Bleistift; das Wort WUERTLÜCK steht im Bogen über dem Medaillon und darunter kopfstehend wiederholt. 3. Die Karte dreht sich um und zeigt ihre Vorderseite: das gewonnene Wort, seine Landschaft und seine Bedeutung.",
+        "legende": "Die Rückseite übernimmt das Kleid der Papierkarten und trägt in der Mitte das Wappen des Spiels, das die Karte gewonnen hat."
+      }
+    ]
+  },
+  "42.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Ein neues Symbol",
+            "texte": "Die Taste « Ë », der Buchstabe, der das Luxemburgische ausmacht. Sie erkennen es auf Ihrem Startbildschirm, in der App-Liste und bei Google Play, und es kleidet sich hell oder dunkel, je nach Ihrem Telefon."
+          },
+          {
+            "titre": "Eine Reihe « Niveau A2 » in Ihrem Carnet",
+            "texte": "Die Wörter der zweiten Stufe haben nun ihre eigene Sammlung, nach Themen geordnet. Die Reihe « Niveau A1 » gewinnt dabei fünfzehn Wörter."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die Tastatur kennt dreizehnhundert Wörter mehr",
+            "texte": "Sie kennt jetzt 42 097. Die Gitter von Kräizwuert und Wuertplaz wurden damit neu gebaut, und die Karten des Carnet ebenfalls."
+          },
+          {
+            "titre": "Wuertriet sagt, warum es ein Wort ablehnt",
+            "texte": "« das ist kein Wort mit fünf Buchstaben » oder « es steht nicht im luxemburgischen Wörterbuch ». Und wenn Sie einen Vorschlag der Tastatur antippen, der ein zu langes Wort schreibt, erklärt das Spiel es, statt zu schweigen."
+          },
+          {
+            "titre": "Die Rückseite der Wiederholungskarten trägt die neue Taste",
+            "texte": "anstelle des alten Wappens."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Miniaturen nebeneinander. 1. Auf hellem Grund das Symbol der App: ein himmelblaues Quadrat mit runden Ecken und in der Mitte eine erhabene weiße Tastaturtaste mit einem schwarzen großen E, über dem zwei rote Punkte stehen, das Ë. 2. Auf dunklem Grund dasselbe Symbol: das Quadrat wird anthrazitgrau und die Taste schiefergrau, der Buchstabe bleibt weiß und die Punkte bleiben rot.",
+        "legende": "Das neue Symbol, hell und dunkel: die Taste Ë, der Buchstabe, der das Luxemburgische ausmacht."
+      }
+    ]
+  },
   "41.1.8": {
     "intro": "",
     "sections": [

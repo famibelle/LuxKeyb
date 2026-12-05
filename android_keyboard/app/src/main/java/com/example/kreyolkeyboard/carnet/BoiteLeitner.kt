@@ -39,8 +39,7 @@ import kotlin.random.Random
  * premier affichage — une somme de quatre sinus à fréquences non harmoniques
  * plus une gigue, une valeur par ligne — puis tuilée en [BitmapShader] et
  * étirée par une [Matrix] dans le sens des fibres. Deux kilooctets de tas, zéro
- * dans l'APK. Le procédé est celui de `DosRevision.lion()`, qui synthétise déjà
- * sa marque depuis un tableau de pixels.
+ * dans l'APK.
  *
  * Mais une plaque brune bien veinée reste du plastique : ce qui la fait
  * basculer en bois ciré, c'est [LUSTRE], large et de faible intensité, à

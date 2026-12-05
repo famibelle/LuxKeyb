@@ -1,18 +1,14 @@
 package com.example.kreyolkeyboard.carnet
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.RadialGradient
 import android.graphics.Shader
-import com.example.kreyolkeyboard.R
-import kotlin.math.abs
+import android.graphics.Typeface
 
 /**
  * Le verso d'une carte de révision : la question, écrite sur le dos du carton.
@@ -53,20 +49,16 @@ import kotlin.math.abs
  *
  * ## Le motif
  *
- * Il n'est pas une vignette du logo collée sur un fond : c'est **la
- * composition du logo agrandie**. Le logo porte deux angles qui se répondent
- * en diagonale, rouge en haut à gauche, bleu clair en bas à droite, le lion
- * blanc entre les deux. Le dos reprend cette structure à l'échelle du carton,
- * ce qui le rend net à toute taille sans le moindre asset, et laisse une
- * bande blanche oblique où le texte de la question vient naturellement se
- * poser.
+ * Deux angles bleus se répondent en diagonale, en haut à gauche et en bas à
+ * droite, et laissent une bande blanche oblique où le texte de la question
+ * vient naturellement se poser. Tout est tracé : net à toute taille, sans le
+ * moindre asset. Au centre de la bande, le « Ë » de l'icône en filigrane très
+ * effacé.
  *
- * Le lion n'y figure qu'en filigrane très effacé, tiré du `ic_launcher` livré
- * dans l'APK. C'est un pis-aller assumé : il n'existe aucun tracé vectoriel du
- * lion, seulement des PNG dont le plus grand fait 192 px, et un filigrane est
- * la seule échelle où cette définition ne se voit pas. Le jour où le lion
- * existe en `Path` comme le reste du carnet, [lion] est le seul endroit à
- * changer.
+ * Le dos reprenait auparavant l'ancien logo : un angle rouge face à un angle
+ * bleu, avec le lion des armoiries en filigrane. Les deux ont été retirés
+ * (2026-12) : le lion relève des emblèmes de l'État (loi du 23 juin 1972) et
+ * le couple rouge-bleu en diagonale rappelait le symbole X de la marque pays.
  */
 class DosRevision(context: Context) : Carton(context) {
 
@@ -224,11 +216,13 @@ class DosRevision(context: Context) : Carton(context) {
         canvas.drawRoundRect(carton, Ornement.RAYON, Ornement.RAYON, pinceau)
         pinceau.shader = null
 
-        // Les deux angles du logo, portés à l'échelle du carton.
+        // Les deux angles, tous deux bleus : un angle rouge en haut à gauche
+        // face à un bleu en bas à droite rappelait le symbole X de la marque
+        // pays « LuXembourg – Let's make it happen », réservé à l'État.
         // Dégradés radial pour donner du volume : clair au centre, sombre aux bords.
         pinceau.shader = RadialGradient(
             l * 0.35f, h * 0.35f, 120f,
-            intArrayOf(0xFFFF7B75.toInt(), ROUGE, ROUGE),
+            intArrayOf(0xFF66D9FF.toInt(), BLEU, BLEU),
             floatArrayOf(0f, 0.6f, 1f),
             Shader.TileMode.CLAMP
         )
@@ -258,19 +252,19 @@ class DosRevision(context: Context) : Carton(context) {
         canvas.drawLine(l - ANGLE_HAUT + RETRAIT_X, h, l, h - ANGLE_BAS + RETRAIT_Y, pinceau)
         pinceau.alpha = 255
 
-        // Le filigrane, dans la bande claire. Il est posé en unités de carte
-        // comme tout le reste, donc il suit la mise à l'échelle du canvas.
-        lion(context)?.let { marque ->
-            val cote = l * 0.62f
-            val gauche = (l - cote) / 2f
-            val haut = h * 0.30f - cote / 2f
-            pinceau.style = Paint.Style.FILL
-            pinceau.alpha = FILIGRANE
-            canvas.drawBitmap(
-                marque, null, RectF(gauche, haut, gauche + cote, haut + cote), pinceau
-            )
-            pinceau.alpha = 255
-        }
+        // Le filigrane, dans la bande claire : le « Ë » de l'icône, tracé en
+        // texte, donc net à toute taille. Il remplace le lion des armoiries
+        // (refus Google Play pour usurpation, loi du 23 juin 1972).
+        pinceau.style = Paint.Style.FILL
+        pinceau.color = BLEU
+        pinceau.alpha = FILIGRANE
+        pinceau.typeface = Typeface.DEFAULT_BOLD
+        pinceau.textAlign = Paint.Align.CENTER
+        pinceau.textSize = l * 0.46f
+        canvas.drawText("Ë", l / 2f, h * 0.30f + pinceau.textSize * 0.36f, pinceau)
+        pinceau.typeface = null
+        pinceau.textAlign = Paint.Align.LEFT
+        pinceau.alpha = 255
 
         // Le bord, au même retrait que celui de la face.
         pinceau.style = Paint.Style.STROKE
@@ -292,7 +286,6 @@ class DosRevision(context: Context) : Carton(context) {
     }
 
     companion object {
-        private const val ROUGE = 0xFFFF2F1D.toInt()
         private const val BLEU = 0xFF00A3ED.toInt()
         private const val BLANC = 0xFFFFFFFF.toInt()
         private const val BLANC_OMBRE = 0xFFE4E8EC.toInt()
@@ -317,53 +310,5 @@ class DosRevision(context: Context) : Carton(context) {
 
         /** L'opacité du filigrane, sur 255. Voir la note de classe. */
         private const val FILIGRANE = 34
-
-        private var marque: Bitmap? = null
-        private var marqueEssayee = false
-
-        /**
-         * Le lion, détouré de son fond.
-         *
-         * `ic_launcher` est livré sur un fond opaque `#F5F7F7` : posé tel quel
-         * sur le carton, il y ferait un carré clair, ce qui se lit comme un
-         * autocollant et non comme un filigrane. L'alpha est donc recalculé
-         * depuis la distance à cette teinte, ce qui a l'avantage de conserver
-         * l'antialiasing des traits plutôt que de les découper au seuil.
-         *
-         * Trente-sept mille pixels parcourus une fois pour la vie du
-         * processus, et le résultat est partagé par toutes les cartes.
-         */
-        private fun lion(context: Context): Bitmap? {
-            if (marqueEssayee) return marque
-            marqueEssayee = true
-            marque = try {
-                val source = BitmapFactory.decodeResource(
-                    context.resources, R.mipmap.ic_launcher
-                ) ?: return null
-                val l = source.width
-                val h = source.height
-                val pixels = IntArray(l * h)
-                source.getPixels(pixels, 0, l, 0, 0, l, h)
-                for (i in pixels.indices) {
-                    val px = pixels[i]
-                    val ecart = maxOf(
-                        abs(Color.red(px) - 245),
-                        abs(Color.green(px) - 247),
-                        abs(Color.blue(px) - 247)
-                    )
-                    val a = minOf(Color.alpha(px), minOf(255, ecart * 255 / SEUIL_FOND))
-                    pixels[i] = (a shl 24) or (px and 0x00FFFFFF)
-                }
-                Bitmap.createBitmap(pixels, l, h, Bitmap.Config.ARGB_8888)
-            } catch (e: Throwable) {
-                // Un filigrane manquant n'est pas une raison de perdre la
-                // question : le dos tient debout sur sa seule géométrie.
-                null
-            }
-            return marque
-        }
-
-        /** La largeur de la rampe de détourage, en niveaux. */
-        private const val SEUIL_FOND = 58
     }
 }

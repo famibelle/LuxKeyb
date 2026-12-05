@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>De Lëtzebuerger Clavier · You speak it. Now you write it.</title>
-<meta name="description" content="The keyboard that writes Luxembourgish with you: it suggests words as you type, puts the ë and é in the right place and writes down what you say. Free on Android.">
+<title>Free Luxembourgish keyboard for Android · De Lëtzebuerger Clavier</title>
+<meta name="description" content="The free Luxembourgish keyboard for Android: it suggests words as you type, puts the ë and é in the right place and writes down what you say. And the Wuertduell, the card game to learn Luxembourgish, now on pre-order.">
 <link rel="canonical" href="https://famibelle.github.io/LuxKeyb/en.html">
 <link rel="alternate" hreflang="fr" href="https://famibelle.github.io/LuxKeyb/">
 <link rel="alternate" hreflang="en" href="https://famibelle.github.io/LuxKeyb/en.html">
@@ -21,6 +21,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"De Lëtzebuerger Clavier",
+ "operatingSystem":"Android 7.0","applicationCategory":"UtilitiesApplication","inLanguage":"lb",
+ "description":"Type or dictate your messages in Luxembourgish, right on your phone. Free on Android.",
+ "url":"https://famibelle.github.io/LuxKeyb/","image":"https://famibelle.github.io/LuxKeyb/assets/logo/luxkeyb-logo-192.png",
+ "installUrl":"https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -174,8 +182,26 @@ p{margin:0}
 .jeu-papier figcaption{font-size:15px;color:var(--encre-douce);margin-top:10px}
 .jeu-papier .liens{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:24px}
 /* Le bouton vers la vitrine des boîtes, rouge comme celui de precommande.html. */
-.jeu-papier .reserver{display:inline-block;text-decoration:none;font-weight:700;color:#fff;background:var(--rouge);border-radius:10px;padding:12px 22px;transition:transform .15s ease,box-shadow .15s ease}
-.jeu-papier .reserver:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(237,41,57,.35)}
+.jeu-papier .reserver{display:inline-block;text-decoration:none;font-weight:700;color:#fff;background:var(--rouge);border-radius:10px;padding:12px 22px;transition:transform .2s ease,box-shadow .2s ease}
+.jeu-papier .reserver:hover{transform:translateY(-3px);box-shadow:0 4px 12px rgba(237,41,57,.35)}
+/* La photo mène aussi à la vitrine, et se soulève comme les liens vers Google Play. */
+.vers-precommande{display:block;border-radius:14px;transition:transform .2s ease}
+.vers-precommande:hover{transform:translateY(-3px)}
+/* Ce que le jeu apporte, avant le prix. */
+.atouts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.atouts li{position:relative;padding-left:36px;color:var(--encre-douce)}
+.atouts li::before{content:"✓";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--rouge);color:#fff;font-weight:700;font-size:14px;line-height:1;display:grid;place-items:center}
+.atouts strong{display:block;color:var(--encre)}
+.offre{margin-top:22px;font-size:19px;color:var(--encre)}
+.offre strong{color:var(--titre)}
+/* ---------- Annonce de la précommande, tout en haut ---------- */
+.annonce{display:block;background:#0E1621;color:#fff;text-decoration:none;font-size:15px;line-height:1.45;text-align:center;
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));padding-top:max(10px,env(safe-area-inset-top,0px))}
+.annonce + .ouverture{margin-top:0;padding-top:0}
+.annonce-nouveau{display:inline-block;background:var(--rouge);color:#fff;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:2px 9px;margin-right:8px;vertical-align:1px}
+.annonce-lien{font-weight:700;color:#7FD0F0;white-space:nowrap;margin-left:6px}
+.annonce:hover .annonce-lien{text-decoration:underline}
+.annonce .langue-fr{border-color:rgba(255,255,255,.5);color:#C8D7EA}
 /* Sur les accueils traduits, la marque « FR » du bouton passe en blanc. */
 .jeu-papier .reserver .langue-fr{border-color:rgba(255,255,255,.6);color:#fff}
 .surtitre-clair{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:12px}
@@ -235,12 +261,31 @@ p{margin:0}
   .theme-toggle{margin-left:auto}
   .pied nav{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){.telephone{transform:none}.vers-play,.vers-play:hover,.badge-play,.badge-play:hover,.jeu-papier .reserver,.jeu-papier .reserver:hover{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.telephone{transform:none}.vers-play,.vers-play:hover,.badge-play,.badge-play:hover,.jeu-papier .reserver,.jeu-papier .reserver:hover,.vers-precommande,.vers-precommande:hover{transition:none;transform:none}}
+
+/* ---- 2026-11-28 : les deux actions à égalité, installer et réserver ---- */
+.vers-jeu{display:flex;align-items:center;gap:14px;margin:22px auto 0;max-width:520px;padding:10px 14px 10px 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:var(--sur-nuit-doux,#C8D7EA);text-decoration:none;font-size:15px;line-height:1.4;transition:transform .2s ease,background .2s ease}
+.vers-jeu:hover{transform:translateY(-3px);background:rgba(255,255,255,.13)}
+.vers-jeu img{flex:none;width:112px;height:auto;border-radius:8px;background:#EFE7D6}
+.vers-jeu strong{display:block;color:#fff;font-size:16px}
+.vers-jeu .fleche-jeu{color:#fff;font-weight:700;white-space:nowrap}
+.barre-actions{display:none}
+@media (max-width:760px){
+  .barre-actions{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(0,30,60,.94);backdrop-filter:blur(6px);transform:translateY(110%);transition:transform .25s ease}
+  .barre-actions.visible{transform:none}
+  .barre-actions a{flex:1;text-align:center;font-weight:700;font-size:15px;text-decoration:none;border-radius:10px;padding:12px 8px;color:#fff}
+  .barre-actions .ba-installer{background:#17773F}
+  .barre-actions .ba-cartes{background:#ED2939}
+  body{padding-bottom:72px}
+}
+@media (prefers-reduced-motion:reduce){.vers-jeu,.barre-actions{transition:none}.vers-jeu:hover{transform:none}}
 .langue-fr{font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid var(--filet);border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:1px;color:var(--encre-douce)}
 .installer .langue-fr,.ouverture .langue-fr{border-color:rgba(255,255,255,.35);color:var(--sur-nuit-doux)}
 </style>
 </head>
 <body>
+
+<a class="annonce" href="precommande-en.html"><span class="annonce-nouveau">New</span>Pre-order the Wuertduell, the card game for learning Luxembourgish as you play.<span class="annonce-lien">Reserve without paying&nbsp;→</span></a>
 
 <header class="ouverture">
   <div class="enveloppe">
@@ -270,6 +315,10 @@ p{margin:0}
           <img class="badge-app-store" src="assets/app-store-bientot.png" alt="Coming soon to the App Store" width="262" height="80">
         </div>
         <p class="mention mention-heros">Free · Android 7.0 or later</p>
+        <a class="vers-jeu" href="precommande-en.html">
+          <img src="assets/boutique/collection.webp" width="1000" height="414" alt="">
+          <span><strong>New: the card game</strong>The Wuertduell, to learn Luxembourgish by playing. <span class="fleche-jeu">Reserve without paying&nbsp;→</span></span>
+        </a>
       </div>
       <figure class="telephone">
         <a class="vers-play" href="https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Daccueil-en%26utm_campaign%3Dgif-clavier" aria-label="Install de Lëtzebuerger Clavier from Google Play">
@@ -365,7 +414,7 @@ p{margin:0}
       </figure>
       <div>
         <p class="surtitre-clair">Bonus</p>
-        <h2 id="t-cartes">Every word you find becomes a card</h2>
+        <h2 id="t-cartes">Every word you find <span class="accent">becomes a card</span></h2>
         <p class="chapo">Seven little games help you meet new words. Each word you win goes into your notebook, on a card that opens onto a place in the country, and comes back by itself until you remember it.</p>
         <div class="jeux" aria-label="The seven games">
           <span>Wuertsich <small>word search</small></span>
@@ -381,9 +430,34 @@ p{margin:0}
     </div>
   </section>
 
+  <section class="bande jeu-papier" aria-labelledby="t-jeu-papier">
+    <div class="enveloppe duo">
+      <div>
+        <p class="surtitre-clair">Pre-order</p>
+        <h2 id="t-jeu-papier">Pre-order <span class="accent">your card game</span></h2>
+        <p class="chapo">The Wuertduell is Luxembourgish you learn by playing, for two around a table.</p>
+        <ul class="atouts">
+          <li><strong>Words that stick.</strong> You read them aloud, you play them, you remember them.</li>
+          <li><strong>A collection that carries on in your phone.</strong> The code in the box adds its cards to your notebook in the app.</li>
+          <li><strong>Nothing to pay today.</strong> Reserve now, and pay only when printing is being prepared.</li>
+        </ul>
+        <p class="offre">Four boxes of 54 cards, <strong>€9.90 a box</strong>, or <strong>€34.90 for all four</strong>.</p>
+        <p class="liens"><a class="reserver" href="precommande-en.html">Pre-order my game</a>
+        <a href="regle-du-jeu.html" hreflang="fr">Read the rules <small class="langue-fr" title="in French">FR</small></a></p>
+      </div>
+      <figure>
+        <a class="vers-precommande" href="precommande-en.html" aria-label="See the boxes and reserve">
+        <img src="assets/accueil/eventail-boite.webp" width="1400" height="898" loading="lazy"
+             alt="Mock-up of the Wuertduell starter box, open, in midnight blue and gold. Its 52 cards are spread out in a half circle, with three cards laid on top: Hond (dog), spillen (to play) and Kanéngchen (rabbit)">
+        </a>
+        <figcaption>A mock-up of the starter box and its 52 cards.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="bande" aria-labelledby="t-questions">
     <div class="enveloppe">
-      <h2 id="t-questions">Your questions</h2>
+      <h2 id="t-questions">Your <span class="accent">questions</span></h2>
       <div class="questions">
         <div class="question">
           <h3>“My phone underlines my words in red.”</h3>
@@ -406,29 +480,11 @@ p{margin:0}
     </div>
   </section>
 
-  <section class="bande jeu-papier" aria-labelledby="t-jeu-papier">
-    <div class="enveloppe duo">
-      <div>
-        <p class="surtitre-clair">On the table</p>
-        <h2 id="t-jeu-papier">The cards, soon for real</h2>
-        <p class="chapo">The Wuertduell is a card game in Luxembourgish, for two players around a table. Four boxes of 54 cards, at €9.90 a box: the starter box, the expansion, Level A1 and Level A2. A code in each box adds its cards to your notebook in the app.</p>
-        <p class="chapo" style="margin-top:14px">Reserve your boxes without paying anything: printing starts as soon as 350 boxes are reserved.</p>
-        <p class="liens"><a class="reserver" href="precommande.html" hreflang="fr">See the boxes and reserve <small class="langue-fr" title="in French">FR</small></a>
-        <a href="regle-du-jeu.html" hreflang="fr">Read the rules <small class="langue-fr" title="in French">FR</small></a></p>
-      </div>
-      <figure>
-        <img src="assets/accueil/boite-ouverte.webp" width="1400" height="898" loading="lazy"
-             alt="Mock-up of the Wuertduell starter box, open, in midnight blue and gold. Next to it on the table: the back of a card, the rules card and three cards, Hond (dog), Kaz (cat) and Kéis (cheese)">
-        <figcaption>A mock-up of the starter box: the cards, their back and the rules card.</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section class="bande installer" id="install" aria-labelledby="t-installer">
     <a id="devenir-testeur" aria-hidden="true"></a>
     <div class="enveloppe grille">
       <div>
-        <h2 id="t-installer">Install in three steps</h2>
+        <h2 id="t-installer">Install <span class="accent">in three steps</span></h2>
         <ol class="etapes">
           <li><span><strong>Install the app</strong> from Google Play.</span></li>
           <li><span><strong>Follow the guide</strong>: it shows you how to turn on the keyboard, step by step.</span></li>
@@ -467,6 +523,7 @@ p{margin:0}
     <div>
       <h4>The project</h4>
       <ul>
+        <li><a href="precommande-en.html">The Wuertduell shop</a></li>
         <li><a href="regle-du-jeu.html" hreflang="fr">Card game rules <small class="langue-fr" title="in French">FR</small></a></li>
         <li><a href="presse.html" hreflang="fr">Press <small class="langue-fr" title="in French">FR</small></a></li>
         <li><a href="ambassadeurs.html" hreflang="fr">Ambassadors <small class="langue-fr" title="in French">FR</small></a></li>
@@ -484,5 +541,24 @@ p{margin:0}
   </nav>
   <p class="credits">De Lëtzebuerger Clavier is an independent project. The words come from the Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) and from open Luxembourgish texts; dictation goes through the speech recognition service of the University of Luxembourg. Pages marked FR are in French.</p>
 </footer>
+<nav class="barre-actions" aria-label="Shortcuts">
+  <a class="ba-installer" href="https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard&amp;hl=en&amp;referrer=utm_source%3Dsite%26utm_medium%3Daccueil-en%26utm_campaign%3Dbarre">Install the app</a>
+  <a class="ba-cartes" href="precommande-en.html">Reserve the cards</a>
+</nav>
+<script>
+/* Sur téléphone, la barre du bas paraît dès que le haut de page est passé,
+   et s'efface quand les boutons d'installation sont déjà à l'écran. */
+(function () {
+  var barre = document.querySelector('.barre-actions');
+  var cibles = [document.querySelector('.ouverture'), document.querySelector('.installer')].filter(Boolean);
+  if (!barre || !('IntersectionObserver' in window)) return;
+  var vues = new Set();
+  var obs = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) { e.isIntersecting ? vues.add(e.target) : vues.delete(e.target); });
+    barre.classList.toggle('visible', vues.size === 0);
+  });
+  cibles.forEach(function (c) { obs.observe(c); });
+})();
+</script>
 </body>
 </html>

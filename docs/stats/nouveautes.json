@@ -1,9 +1,107 @@
 {
- "genere_le": "2026-11-25",
- "derniere_version": "41.1.8",
- "derniere_date": "2026-11-25",
+ "genere_le": "2026-12-04",
+ "derniere_version": "42.1.0",
+ "derniere_date": "2026-12-04",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "42.1.0",
+   "date": "2026-12-04",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le dos de vos cartes, comme sur les cartes en papier",
+       "texte": "Cadre doré à volutes, fond bleu nuit gravé, et au centre un médaillon qui porte l'emblème du jeu avec son nom tout autour. C'est l'habit des cartes du Wuertduell, celui de la boîte, et vous le retrouverez maintenant quand une pochette s'ouvre."
+      },
+      {
+       "titre": "Le dos dit la valeur de la carte",
+       "texte": "Étain pour une carte commune, argent avec ses ferronneries aux angles pour une rare, or et halo lumineux pour une très rare. Vous savez ce que vous allez retourner avant de l'avoir retourné."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Le dos a enfin la forme d'une carte",
+       "texte": "Il était carré et changeait de proportion au moment du retournement. Et comme sur un vrai jeu, il se lit dans les deux sens : rien n'indique par quel bout la carte est tenue."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_dos_carte.gif",
+     "alt": "Une pochette de cartes s'ouvre dans l'application, après une partie gagnée à Wuertlück. 1. L'écran du jeu s'assombrit et le titre « Votre pochette : Wuertlück » apparaît, avec la mention « 1 / 10 · glissez pour parcourir ». 2. Une carte se présente de dos : un cadre d'étain à bords biseautés, un fond bleu nuit gravé de fines rosaces, un liseré orange qui court juste en dedans du cadre, et au centre un médaillon rond à grènetis, cœur ivoire, qui porte l'emblème du jeu, un bloc-notes et un crayon ; le mot WUERTLÜCK est écrit en arc au-dessus du médaillon et répété à l'envers au-dessous. 3. La carte se retourne et montre son recto : le mot gagné, son paysage et son sens.",
+     "legende": "Le dos reprend l'habit des cartes en papier, et porte au centre l'emblème du jeu qui a fait gagner la carte."
+    }
+   ],
+   "image": "Screenshots/lux_dos_carte.gif",
+   "image_alt": "Une pochette de cartes s'ouvre dans l'application, après une partie gagnée à Wuertlück. 1. L'écran du jeu s'assombrit et le titre « Votre pochette : Wuertlück » apparaît, avec la mention « 1 / 10 · glissez pour parcourir ». 2. Une carte se présente de dos : un cadre d'étain à bords biseautés, un fond bleu nuit gravé de fines rosaces, un liseré orange qui court juste en dedans du cadre, et au centre un médaillon rond à grènetis, cœur ivoire, qui porte l'emblème du jeu, un bloc-notes et un crayon ; le mot WUERTLÜCK est écrit en arc au-dessus du médaillon et répété à l'envers au-dessous. 3. La carte se retourne et montre son recto : le mot gagné, son paysage et son sens.",
+   "image_legende": "Le dos reprend l'habit des cartes en papier, et porte au centre l'emblème du jeu qui a fait gagner la carte."
+  },
+  {
+   "version": "42.0.0",
+   "date": "2026-12-04",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Une nouvelle icône",
+       "texte": "La touche « Ë », la lettre qui fait le luxembourgeois. Vous la reconnaîtrez sur votre écran d'accueil, dans la liste de vos applications et sur Google Play, et elle s'habille en clair ou en sombre selon votre téléphone."
+      },
+      {
+       "titre": "Une série « Niveau A2 » dans votre carnet",
+       "texte": "Les mots du deuxième niveau ont désormais leur collection à eux, rangés par thème. La série « Niveau A1 » gagne quinze mots au passage."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Le clavier reconnaît treize cents mots de plus",
+       "texte": "Il en connaît maintenant 42 097. Les grilles de Kräizwuert et de Wuertplaz ont été refaites avec, et les cartes du carnet aussi."
+      },
+      {
+       "titre": "Wuertriet dit pourquoi il refuse un mot",
+       "texte": "« ce n'est pas un mot de cinq lettres », ou « il n'est pas dans le dictionnaire luxembourgeois ». Quand vous touchez une proposition du clavier qui écrit un mot trop long, le jeu vous l'explique au lieu de rester muet."
+      },
+      {
+       "titre": "Le dos des cartes de révision porte la nouvelle touche",
+       "texte": "À la place de l'ancien emblème."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_icone_touche.png",
+     "alt": "Deux vignettes côte à côte. 1. Sur un fond clair, l'icône de l'application : un carré bleu ciel aux angles arrondis, et au centre une touche de clavier blanche en relief portant un E majuscule noir surmonté de deux points rouges, le Ë. 2. Sur un fond sombre, la même icône : le carré devient gris anthracite et la touche gris ardoise, la lettre reste blanche et les deux points restent rouges.",
+     "legende": "La nouvelle icône, en clair et en sombre : la touche Ë, la lettre qui fait le luxembourgeois."
+    }
+   ],
+   "image": "Screenshots/lux_icone_touche.png",
+   "image_alt": "Deux vignettes côte à côte. 1. Sur un fond clair, l'icône de l'application : un carré bleu ciel aux angles arrondis, et au centre une touche de clavier blanche en relief portant un E majuscule noir surmonté de deux points rouges, le Ë. 2. Sur un fond sombre, la même icône : le carré devient gris anthracite et la touche gris ardoise, la lettre reste blanche et les deux points restent rouges.",
+   "image_legende": "La nouvelle icône, en clair et en sombre : la touche Ë, la lettre qui fait le luxembourgeois."
+  },
   {
    "version": "41.1.8",
    "date": "2026-11-25",
@@ -119,58 +217,6 @@
      "tableau": null
     }
    ]
-  },
-  {
-   "version": "41.1.4",
-   "date": "2026-11-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "⚡",
-     "titre": "Rapidité",
-     "points": [
-      {
-       "titre": "Des cartes plus fluides",
-       "texte": "Sur les téléphones modestes, les cartes animées ne saccadent plus. La grande roue et les chevaux de bois de la Schueberfouer tournent de nouveau sans à-coups, et passer d'une carte à la suivante d'un glissé du doigt se fait sans temps d'arrêt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ]
-  },
-  {
-   "version": "41.1.3",
-   "date": "2026-11-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Le Mëllerdall comme sur la photo",
-       "texte": "La carte du Schéissendëmpel retrouve son petit pont de pierre couvert de mousse, ses trois cascades qui tombent d'un même bassin entre deux gros rochers, et son sous-bois sombre où la lumière passe sous l'arche."
-      },
-      {
-       "titre": "Une eau claire et des iris",
-       "texte": "Le bassin est d'un bleu limpide, et des iris jaunes y ont le pied dans l'eau, qu'on voit par transparence."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mellerdall_photo.png",
-     "alt": "Le décor de la carte du Mëllerdall en deux vues côte à côte, marquées du filigrane LuxKeyb. 1. L'après-midi : dans un sous-bois de lierre et de feuilles, le petit pont de pierre moussu au fond ; devant, trois cascades tombent entre de gros rochers verts dans un bassin turquoise où l'on voit les galets et quelques poissons ; au premier plan, des iris jaunes ont le pied dans l'eau. 2. Le même décor la nuit, tout en bleus, les trois cascades éclairées.",
-     "legende": "Le Schéissendëmpel du Mëllerdall, l'après-midi et la nuit."
-    }
-   ],
-   "image": "Screenshots/lux_mellerdall_photo.png",
-   "image_alt": "Le décor de la carte du Mëllerdall en deux vues côte à côte, marquées du filigrane LuxKeyb. 1. L'après-midi : dans un sous-bois de lierre et de feuilles, le petit pont de pierre moussu au fond ; devant, trois cascades tombent entre de gros rochers verts dans un bassin turquoise où l'on voit les galets et quelques poissons ; au premier plan, des iris jaunes ont le pied dans l'eau. 2. Le même décor la nuit, tout en bleus, les trois cascades éclairées.",
-   "image_legende": "Le Schéissendëmpel du Mëllerdall, l'après-midi et la nuit."
   }
  ]
 }

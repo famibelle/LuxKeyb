@@ -9,6 +9,36 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [42.1.1] - 2026-12-05
+
+### ✨ Améliorations
+
+- **Le « Ë » de l'icône est mieux centré** : la lettre tombait un peu bas dans la touche blanche, et penchait d'un cheveu vers la droite. Elle est remontée et remise au milieu. Vous la retrouverez ainsi sur votre écran d'accueil, dans la liste de vos applications, sur le site et sur Google Play.
+
+## [42.1.0] - 2026-12-04
+
+### ✨ Nouveautés
+
+- **Le dos de vos cartes, comme sur les cartes en papier** : cadre doré à volutes, fond bleu nuit gravé, et au centre un médaillon qui porte l'emblème du jeu avec son nom tout autour. C'est l'habit des cartes du Wuertduell, celui de la boîte, et vous le retrouverez maintenant quand une pochette s'ouvre.
+- **Le dos dit la valeur de la carte** : étain pour une carte commune, argent avec ses ferronneries aux angles pour une rare, or et halo lumineux pour une très rare. Vous savez ce que vous allez retourner avant de l'avoir retourné.
+
+### 🐛 Corrections
+
+- **Le dos a enfin la forme d'une carte** : il était carré et changeait de proportion au moment du retournement. Et comme sur un vrai jeu, il se lit dans les deux sens : rien n'indique par quel bout la carte est tenue.
+
+## [42.0.0] - 2026-12-04
+
+### ✨ Nouveautés
+
+- **Une nouvelle icône** : la touche « Ë », la lettre qui fait le luxembourgeois. Vous la reconnaîtrez sur votre écran d'accueil, dans la liste de vos applications et sur Google Play, et elle s'habille en clair ou en sombre selon votre téléphone.
+- **Une série « Niveau A2 » dans votre carnet** : les mots du deuxième niveau ont désormais leur collection à eux, rangés par thème. La série « Niveau A1 » gagne quinze mots au passage.
+
+### ✨ Améliorations
+
+- **Le clavier reconnaît treize cents mots de plus** : il en connaît maintenant 42 097. Les grilles de Kräizwuert et de Wuertplaz ont été refaites avec, et les cartes du carnet aussi.
+- **Wuertriet dit pourquoi il refuse un mot** : « ce n'est pas un mot de cinq lettres », ou « il n'est pas dans le dictionnaire luxembourgeois ». Quand vous touchez une proposition du clavier qui écrit un mot trop long, le jeu vous l'explique au lieu de rester muet.
+- **Le dos des cartes de révision porte la nouvelle touche**, à la place de l'ancien emblème.
+
 ## [41.1.8] - 2026-11-25
 
 ### ✨ Améliorations

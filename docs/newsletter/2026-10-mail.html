@@ -12,11 +12,6 @@
      perd au collage. -->
 </head>
 <body style="margin:0; padding:0; background:#f3f6f9;">
-<!-- Hors de la lettre : ce bouton n'est jamais copié avec elle. -->
-<div style="max-width:600px; margin:16px auto 0; padding:0 12px; font-family:Arial, Helvetica, sans-serif; text-align:center;">
-  <button id="copier" type="button" style="background:#ed2939; color:#ffffff; border:0; border-radius:8px; padding:12px 18px; font:bold 15px Arial, Helvetica, sans-serif; cursor:pointer;">Copier la lettre pour le mail</button>
-  <div id="retour" role="status" style="padding-top:8px; font:13px Arial, Helvetica, sans-serif; color:#56636f;"></div>
-</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f3f6f9;">
 <tr><td align="center" style="padding:24px 12px;">
 
@@ -31,6 +26,10 @@
   </tr></table>
 </td></tr>
 
+<!-- Bouton de langue : dans la lettre, donc copié avec elle. Adresse absolue. -->
+<tr><td align="right" style="padding:18px 32px 0; font-family:Arial, Helvetica, sans-serif; font-size:13px;">
+  <a href="https://famibelle.github.io/LuxKeyb/newsletter/2026-10-en-mail.html" hreflang="en" style="display:inline-block; background:#ffffff; color:#006f9a; border:1px solid #006f9a; border-radius:8px; padding:7px 12px; font-family:Arial, Helvetica, sans-serif; font-size:13px; font-weight:bold; text-decoration:none;">English version →</a>
+</td></tr>
 <tr><td style="padding:30px 32px 0; font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:#56636f;">
   Lëtzebuergesch Clavier · Octobre 2026
 </td></tr>
@@ -197,42 +196,16 @@
   <a href="https://famibelle.github.io/LuxKeyb/newsletter/2026-10.html" style="color:#006f9a;">Lire cette lettre en ligne</a> · <a href="https://famibelle.github.io/LuxKeyb/newsletter/" style="color:#006f9a;">Toutes les newsletters</a>
 </td></tr>
 
+<!-- QR code vers la fiche Google Play. Adresse absolue, image en PNG. -->
+<tr><td align="center" style="padding:0 32px 32px;">
+  <a href="https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard" style="text-decoration:none;">
+    <img src="https://famibelle.github.io/LuxKeyb/assets/qr-luxkeyb-store.png" width="140" height="140" alt="QR code vers la fiche Google Play de Lëtzebuergesch Clavier" style="display:block; width:140px; height:140px; border:0;">
+  </a>
+  <div style="padding-top:8px; font-family:Arial, Helvetica, sans-serif; font-size:13px; color:#56636f;">Scannez pour installer sur Google Play</div>
+</td></tr>
+
 </table>
 </td></tr>
 </table>
-<script>
-// Copie la lettre en HTML : Gmail la colle avec sa mise en page et ses images.
-// Le presse-papiers exige que la copie parte directement du clic, d'où la
-// promesse passée à ClipboardItem. Si le navigateur refuse (Safari sur iPhone
-// notamment), la lettre est sélectionnée pour un Ctrl+C ou un appui long.
-(function () {
-  var bouton = document.getElementById('copier');
-  var retour = document.getElementById('retour');
-  var lettre = document.getElementById('lettre');
-  function selectionner() {
-    var zone = document.createRange();
-    zone.selectNodeContents(lettre);
-    var sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(zone);
-  }
-  bouton.addEventListener('click', function () {
-    var html = '<meta charset="utf-8">' + lettre.outerHTML;
-    var texte = lettre.innerText;
-    try {
-      navigator.clipboard.write([new ClipboardItem({
-        'text/html': new Blob([html], { type: 'text/html' }),
-        'text/plain': new Blob([texte], { type: 'text/plain' })
-      })]).then(function () {
-        retour.textContent = 'Copié. Collez-la dans un nouveau message Gmail.';
-      }, echec);
-    } catch (e) { echec(); }
-    function echec() {
-      selectionner();
-      retour.textContent = 'Votre navigateur ne permet pas la copie directe : la lettre est sélectionnée, faites Ctrl+C (ou copiez-la depuis le menu sur téléphone).';
-    }
-  });
-})();
-</script>
 </body>
 </html>

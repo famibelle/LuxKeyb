@@ -9,16 +9,16 @@ A1 Doheem,Dusch,nom,f.,5,2,douche,Dusche,shower,"chuveiro, duche",Stad,,mir kré
 A1 Doheem,Famill,nom,f.,6,2,famille,Familie,family,família,Schueberfouer,famille,op der Spillplaz ware vill Famille mat klenge Kanner,
 A1 Doheem,Geméis,nom,n.,6,2,légumes,Gemüse,vegetables,legumes,Mëllerdall,legumes,ech kafe mäi Geméis ëmmer am Biobuttek,
 A1 Doheem,Telefon,nom,m.,7,2,téléphone,"Telefon, Anruf","(tele)phone, (tele)phone call","telefone, telefonema",Neimënster,telephone,"ech kommen einfach net un däi Brudder, ass säin Telefon iere futti?","je n'arrive pas à joindre ton frère, est-ce que son téléphone est cassé ?"
-A1 Doheem,Duechter,nom,f.,8,3,fille,Tochter,daughter,filha,Stad,fille,eis Duechter studéiert Medezin,
+A1 Doheem,Duechter,nom,f.,8,3,fille,Tochter,daughter,filha,Schueberfouer,fille,eis Duechter studéiert Medezin,
 A1 Doheem,Kannapee,nom,m.,8,3,canapé,"Sofa, Kanapee","sofa, canapé",canapé,Stad,,ech hu mer haut am Miwwelbuttek en neie Kannapee kaaft,
-A1 Doheem,Schockela,nom,m.,9,3,chocolat,Schokolade,chocolate,chocolate,Stad,,wëlls de eng Kamell oder e Stéck Schockela?,
+A1 Doheem,Schockela,nom,m.,9,3,chocolat,Schokolade,chocolate,chocolate,Mëllerdall,,wëlls de eng Kamell oder e Stéck Schockela?,
 A1 Doheem,Gebuertsdag,nom,m.,11,4,anniversaire,Geburtstag,"birthday, birthday (party)","aniversário, (festa de) aniversário",Schueberfouer,gateau,fir säin 18. Gebuertsdag hunn seng Elteren him en Auto geschenkt,
 A1 Doheem,kafen,verbe,,5,2,acheter,kaufen,to buy,comprar,Musel,sac_courses,ech kafe mir elo eng gutt Mettwurscht!,je vais m'acheter une bonne saucisse fumée !
 A1 Doheem,feieren,verbe,,7,2,fêter,feiern,"to celebrate, to party",festejar,Schueberfouer,ballons,e Samschdeg feieren ech mäi Gebuertsdag,
 A1 Doheem,kënnen,verbe,,6,2,pouvoir,können,"can, may",poder,Gëlle Fra,,de Coureur konnt bei där Vitess net mathalen,le coureur n'a pas pu suivre à cette vitesse
 A1 Doheem,maachen,verbe,,7,2,faire,"machen, tun, so tun (als ob)","to do, to make, to put","fazer, causar, fazer ficar",Stad,,wat méchs du do?,
 A1 Doheem,schwätzen,verbe,,9,3,parler,"sprechen, reden, aussprechen","to speak, to say","falar, dizer, pronunciar",Neimënster,bulle,mäi Monni schwätzt fléissend véier Sproochen,
-A1 Doheem,gutt,adjectif,,4,1,bon,"gut, gesund, ordentlich","good, fit, easily","bom, de boa saúde, facilmente",Stad,pouce_haut,"ech wousst net, datt s du esou gutt kéints sangen!",je ne savais pas que tu savais si bien chanter
+A1 Doheem,gutt,adjectif,,4,1,bon,"gut, gesund, ordentlich","good, fit, easily","bom, de boa saúde, facilmente",Mëllerdall,pouce_haut,"ech wousst net, datt s du esou gutt kéints sangen!",je ne savais pas que tu savais si bien chanter
 A1 Doheem,richteg,adjectif,,7,2,exact,"richtig, echt","correct, right, real","exato, certo, verdadeiro",Stad,,wéi ass déi richteg Schreifweis vun deem Wuert?,
 A1 Doheem,laang,adjectif,,5,2,long,lang,long,"(de) comprido, longo",Veianen,,meng Frëndin huet d'Hoer nees laang,
 A1 Doheem,krank,adjectif,,5,2,malade,krank,ill,doente,Mëllerdall,,fréier hunn d'Elteren hire kranke Kanner kal Wéckele gemaach,
@@ -44,7 +44,7 @@ A1 Dobaussen,fueren,verbe,,6,2,circuler,fahren,"to drive, to take a ride","circu
 A1 Dobaussen,kucken,verbe,,6,2,regarder,"sehen, nachsehen, blicken",to look,"olhar, ver, estar com um olhar",Stad,,kuck mech emol an d'Aen!,
 A1 Dobaussen,bezuelen,verbe,,8,3,payer,bezahlen,"to pay, to spend",pagar,Musel,carte,ech ginn (d'Rechnung) bei de Comptoir bezuelen,je vais payer (l’addition) au comptoir
 A1 Dobaussen,schaffen,verbe,,8,3,travailler,"arbeiten, tun","to work, to do","trabalhar, empenar, fazer",Musel,,"well d'Aarbechter un de Leitunge geschafft hunn, hate mir de Mëtteg keen Elektresch","comme les ouvriers travaillaient sur les lignes, nous n’avions pas d’électricité à midi"
-A1 Dobaussen,bestuet,adjectif,,7,2,marié,"verheiratet, trauen, heiraten","married, to marry, to get married","casado, casar, casar com",Stad,alliances,et waren nëmme bestuete Koppelen op där Soirée,
+A1 Dobaussen,bestuet,adjectif,,7,2,marié,"verheiratet, trauen, heiraten","married, to marry, to get married","casado, casar, casar com",Schueberfouer,alliances,et waren nëmme bestuete Koppelen op där Soirée,
 A1 Dobaussen,flott,adjectif,,5,2,chouette,"hübsch, prima, toll","nice, handy, great","bonito, cómodo, agradável",Stad,,haut hues du awer e flotte Paltong un!,
 A1 Dobaussen,brong,adjectif,,5,2,brun,braun,brown,"castanho, bronzeado",Stad,,deng brong Schong passen net bei däi Kostüm,tes chaussures marron ne vont pas avec ton costume
 A1 Dobaussen,kuerz,adjectif,,5,2,court,kurz,short,curto,Veianen,,déi Box ass mir ze kuerz,
@@ -58,10 +58,10 @@ A2 Doheem,Rack,nom,m.,4,1,robe,Kleid,dress,vestido,Mëllerdall,robe,d'Néiesch h
 A2 Doheem,Gaart,nom,m.,5,2,jardin,Garten,garden,jardim,Esch-Sauer,arrosoir,mir hunn hannenaus e grousse Gaart,
 A2 Doheem,Häerz,nom,n.,5,2,cœur,Herz,heart,coração,Stad,coeur,Ausdauersport ass gutt fir d'Häerz,
 A2 Doheem,Fouss,nom,m.,5,2,pied,"Fuß, Fußtritt","foot, kick","pé, pontapé",Mëllerdall,pied,ech hu mer de Fouss verstaucht,
-A2 Doheem,Schong,nom,m.,6,2,chaussure,Schuh,shoe,sapato,Stad,chaussure,"fir trëppelen ze goen, hues de besser, uerdentlech Schong unzedoen",tu ferais mieux de mettre de bonnes chaussures pour aller marcher
+A2 Doheem,Schong,nom,m.,6,2,chaussure,Schuh,shoe,sapato,Mëllerdall,chaussure,"fir trëppelen ze goen, hues de besser, uerdentlech Schong unzedoen",tu ferais mieux de mettre de bonnes chaussures pour aller marcher
 A2 Doheem,Kichen,nom,f.,6,2,cuisine,Küche,"kitchen, cuisine",cozinha,Esch-Sauer,casserole,mir iessen all Dag an der Kichen,
 A2 Doheem,Wunneng,nom,f.,7,2,appartement,"Wohnung, Wohnsitz","flat, accommodation, domicile","apartamento, alojamento, domicílio",Esch-Sauer,batiment,meng Wunneng ass um drëtte Stack,
-A2 Doheem,Toilette,nom,f.,8,3,toilettes,Toilette,"toilet, dress, washing and dressing","casa de banho, sanita, toilette",Stad,,"ier mer fueren, muss ech nach séier op d'Toilette","avant de partir, je dois passer vite aux toilettes"
+A2 Doheem,Toilette,nom,f.,8,3,toilettes,Toilette,"toilet, dress, washing and dressing","casa de banho, sanita, toilette",Esch-Sauer,,"ier mer fueren, muss ech nach séier op d'Toilette","avant de partir, je dois passer vite aux toilettes"
 A2 Doheem,Gesiicht,nom,n.,8,3,visage,Gesicht,face,cara,Mëllerdall,,dat Kand huet e schéint Gesiicht,
 A2 Doheem,Schlëssel,nom,m.,9,3,clé,Schlüssel,"key, spanner, scale","chave, clave, chave (de repartição)",Esch-Sauer,,"wéi ech de Schlëssel am Schlass gedréit hunn, ass de Baart ofgebrach","quand j'ai tourné la clé dans la serrure, le panneton s'est brisé"
 A2 Doheem,Staubsauger,nom,m.,11,4,aspirateur,Staubsauger,hoover,aspirador,Stad,,fuer eng Kéier mam Staubsauger iwwer den Tapis!,
@@ -84,13 +84,13 @@ A2 Dobaussen,Gare,nom,f.,4,1,gare,"Bahnhof, Luxembourg-Gare, Gare","(railway) st
 A2 Dobaussen,Arrêt,nom,m.,5,2,arrêt,"Haltestelle, Halt",stop,paragem,Stad,arret_bus,d'Elteren an eiser Strooss froen en Arrêt fir de Schoulbus,
 A2 Dobaussen,Duerf,nom,n.,5,2,village,Dorf,village,aldeia,Esch-Sauer,village,ech sinn an en anert Duerf geplënnert,
 A2 Dobaussen,Grenz,nom,f.,5,2,frontière,"Grenze, Grenz","border, limit, Grenz","fronteira, limite, Grenz",Esch-Sauer,,d'Grenzen an Europa ginn ëmmer méi ofgeschaaft,
-A2 Dobaussen,Schnéi,nom,m.,6,2,neige,Schnee,"snow, stiff peaks","neve, (claras em) castelo",Esch-Sauer,flocon,"wéi ech de Mueren opgestane sinn, louch Schnéi","quand je me suis levé ce matin, il y avait de la neige"
-A2 Dobaussen,Schëff,nom,n.,6,2,navire,Schiff,"ship, nave","navio, nave",Stad,bateau,eng Stonn no der Landung sinn d'Passagéier vum Schëff erofkomm,"une heure après l’accostage, les passagers sont descendus du bateau"
+A2 Dobaussen,Schnéi,nom,m.,6,2,neige,Schnee,"snow, stiff peaks","neve, (claras em) castelo",Stad,flocon,"wéi ech de Mueren opgestane sinn, louch Schnéi","quand je me suis levé ce matin, il y avait de la neige"
+A2 Dobaussen,Schëff,nom,n.,6,2,navire,Schiff,"ship, nave","navio, nave",Rout Bréck,bateau,eng Stonn no der Landung sinn d'Passagéier vum Schëff erofkomm,"une heure après l’accostage, les passagers sont descendus du bateau"
 A2 Dobaussen,Kolleeg,nom,m.,7,2,camarade,"Kamerad, Kollege","friend, colleague","camarada, colega (de trabalho)",Musel,,de Weekend fueren ech mat engem Kolleeg an d'Vakanz,"ce week-end, je pars en vacances avec un ami"
 A2 Dobaussen,Autobunn,nom,f.,8,3,autoroute,Autobahn,motorway,autoestrada,Rout Bréck,,wéinst engem mobille Chantier ass eng Bunn op der Autobunn gespaart,
 A2 Dobaussen,Serveuse,nom,f.,8,3,serveuse,Kellnerin,waitress,empregada de mesa,Stad,,hien huet sech bei der Serveuse e gudden Dessert bestallt,
 A2 Dobaussen,Flughafen,nom,m.,9,3,aéroport,Flughafen,airport,aeroporto,Rout Bréck,,ech gi meng Frënn op de Flughafe sichen,
-A2 Dobaussen,Bibliothéik,nom,f.,11,4,bibliothèque,"Bibliothek, Bücherschrank","library, bookcase",biblioteca,Stad,,ech hu mir an der Bibliothéik e flott Buch geléint,j'ai emprunté un chouette livre à la bibliothèque
+A2 Dobaussen,Bibliothéik,nom,f.,11,4,bibliothèque,"Bibliothek, Bücherschrank","library, bookcase",biblioteca,Neimënster,,ech hu mir an der Bibliothéik e flott Buch geléint,j'ai emprunté un chouette livre à la bibliothèque
 A2 Dobaussen,héieren,verbe,,7,2,entendre,hören,to hear,"ouvir, ouvir dizer",Neimënster,oreille,"wéinst dem Kaméidi huet keen héieren, wat de Riedner gesot huet",
 A2 Dobaussen,freeën,verbe,,6,2,réjouir,freuen,to be pleased,fazer prazer a,Neimënster,,"et géif eis freeën, wa mer eng Kéier zesumme géifen iesse goen",cela nous ferait plaisir d'aller manger ensemble à l'occasion
 A2 Dobaussen,liewen,verbe,,6,2,vivre,leben,to live,viver,Mëllerdall,,seng Famill lieft an engem klengen Duerf an de Bierger,sa famille vit dans un petit village dans les montagnes

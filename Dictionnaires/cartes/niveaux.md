@@ -7,7 +7,7 @@ Proposition produite par `scripts/boites_niveaux.py` à partir du vocabulaire de
 
 Vivier : 130 noms pour Doheem, 150 pour Dobaussen.
 
-**Équilibre** (simulation) : Doheem gagne 47% des parties contre Dobaussen ; 7 tours en médiane, 9 pour 90 % des parties.
+**Équilibre** (simulation) : Doheem gagne 49% des parties contre Dobaussen ; 7 tours en médiane, 9 pour 90 % des parties.
 
 ## Paquet Doheem (26 cartes)
 
@@ -75,7 +75,7 @@ Vivier : 130 noms pour Doheem, 150 pour Dobaussen.
 
 Vivier : 70 noms pour Doheem, 94 pour Dobaussen.
 
-**Équilibre** (simulation) : Doheem gagne 49% des parties contre Dobaussen ; 7 tours en médiane, 9 pour 90 % des parties.
+**Équilibre** (simulation) : Doheem gagne 51% des parties contre Dobaussen ; 7 tours en médiane, 9 pour 90 % des parties.
 
 ## Paquet Doheem (26 cartes)
 
@@ -145,8 +145,8 @@ Part des parties gagnées par le paquet de la ligne (simulation, 4 000 parties p
 
 | Paquet | Déieren | Iessen | Schoul | Natur | Doheem A1 | Dobaussen A1 | Doheem A2 | Dobaussen A2 |
 |---|---|---|---|---|---|---|---|---|
-| Doheem A1 | 49% | 49% | 49% | 46% |  | 47% | 49% | 49% |
-| Dobaussen A1 | 51% | 51% | 51% | 49% | 50% |  | 51% | 51% |
-| Doheem A2 | 48% | 49% | 48% | 45% | 48% | 48% |  | 49% |
-| Dobaussen A2 | 50% | 49% | 50% | 48% | 49% | 47% | 48% |  |
+| Doheem A1 | 50% | 51% | 50% | 47% |  | 49% | 51% | 51% |
+| Dobaussen A1 | 52% | 53% | 51% | 49% | 52% |  | 52% | 52% |
+| Doheem A2 | 49% | 50% | 49% | 46% | 49% | 49% |  | 51% |
+| Dobaussen A2 | 51% | 51% | 51% | 48% | 49% | 49% | 51% |  |
 

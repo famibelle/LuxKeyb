@@ -1587,6 +1587,219 @@ object Ornement {
      * Le centre reste transparent — la face teintée et l'illustration sont
      * peintes dessous, en direct, par [CarteOrnee].
      */
+    // ----- Le dos de carte (42.1.0) -------------------------------------
+
+    private const val NUIT_CENTRE = 0xFF22356F.toInt()
+    private const val NUIT_BORD = 0xFF0B1333.toInt()
+    private const val GRAVURE = 0xFF8C7A4C.toInt()
+    private const val GRAVURE_FINE = 0xFF5D5640.toInt()
+    private const val CREME = 0xFFF6EFDD.toInt()
+    private const val CREME_OMBRE = 0xFFE3D6B2.toInt()
+    private const val GUILLOCHE_CREME = 0xFFC9A84C.toInt()
+
+    /**
+     * Un guilloché : [brins] courbes r(t) = r + a·cos(lobes·t), déphasées.
+     *
+     * Porté de `cartes-imprimables/dessin/verso_luxe.py`, où il grave le dos
+     * imprimé. Le pas est **plus grossier qu'à l'impression** : 240 segments
+     * par brin au lieu de 720, et moins de brins. À 300 dpi la finesse se
+     * lit ; sur un dos de 480 px qui s'incline avec la lumière, elle moire.
+     */
+    private fun rosace(
+        c: Canvas, p: Paint, cx: Float, cy: Float, r: Float,
+        amplitude: Float, lobes: Int, brins: Int, couleur: Int, epaisseur: Float
+    ) {
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = epaisseur
+        p.color = couleur
+        p.shader = null
+        val n = 240
+        val chemin = Path()
+        for (k in 0 until brins) {
+            val phase = k.toFloat() / brins * 2f * Math.PI.toFloat() / lobes
+            chemin.reset()
+            for (i in 0..n) {
+                val t = i.toFloat() / n * 2f * Math.PI.toFloat()
+                val rr = r + amplitude * cos(lobes * (t + phase))
+                val x = cx + rr * cos(t)
+                val y = cy + rr * sin(t)
+                if (i == 0) chemin.moveTo(x, y) else chemin.lineTo(x, y)
+            }
+            chemin.close()
+            c.drawPath(chemin, p)
+        }
+    }
+
+    /** Un texte centré sur un arc, lisible en haut ou renversé en bas. */
+    private fun texteArc(
+        c: Canvas, p: Paint, cx: Float, cy: Float, r: Float,
+        texte: String, taille: Float, couleur: Int, haut: Boolean
+    ) {
+        val arc = Path()
+        val boite = RectF(cx - r, cy - r, cx + r, cy + r)
+        if (haut) arc.addArc(boite, 180f, 180f) else arc.addArc(boite, 180f, -180f)
+        p.style = Paint.Style.FILL
+        p.shader = null
+        p.color = couleur
+        p.textSize = taille
+        p.textAlign = Paint.Align.CENTER
+        p.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+        c.drawTextOnPath(texte, arc, 0f, if (haut) -taille * 0.28f else taille * 1.0f, p)
+        p.textAlign = Paint.Align.LEFT
+    }
+
+    /**
+     * Le dos d'une carte, dans l'habit du dos imprimé.
+     *
+     * ## Ce qu'il dit, et ce qu'il ne dit pas
+     *
+     * Le dos papier doit être **rigoureusement identique** sur les 54 cartes
+     * d'une boîte : un dos reconnaissable est un jeu marqué, et le Wuertduell
+     * serait faussé. L'appli n'a pas d'adversaire, donc pas cette contrainte,
+     * et elle s'en sert : l'emblème du jeu occupe le cœur du médaillon,
+     * l'anneau porte son nom, et la rareté allume un halo autour. C'est voulu
+     * (propriétaire, 2026-12-04) : les deux dos sont cousins, pas jumeaux.
+     *
+     * Rien n'y trahit **le mot** de la carte, en revanche, et c'est la règle
+     * que [DosRevision] applique plus durement encore : ni teinte tirée des
+     * lettres, ni indice du sens. Seuls le jeu et la rareté sont dits, parce
+     * que le joueur les connaît déjà au moment où la pochette s'ouvre.
+     *
+     * Dessine en unités de carte ([LARGEUR] × [haut]) : l'appelant met le
+     * canevas à l'échelle, comme la face.
+     */
+    fun dosOrne(c: Canvas, rarete: Rarete, couleurDuJeu: Int, nomDuJeu: String, emoji: String, haut: Float = HAUTEUR) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        val palier = rarete.ordinal
+        val m = metal(rarete)
+        val bord = 12f + palier * 2f
+        val cx = LARGEUR / 2f
+        val cy = haut / 2f
+
+        // 1. La nuit, et son guilloché gravé.
+        val dedans = RectF(bord, bord, LARGEUR - bord, haut - bord)
+        p.style = Paint.Style.FILL
+        p.shader = RadialGradient(cx, cy, haut * 0.57f, NUIT_CENTRE, NUIT_BORD, Shader.TileMode.CLAMP)
+        c.drawRoundRect(dedans, 11f, 11f, p)
+        p.shader = null
+        c.save()
+        val fenetreDuDos = Path().apply { addRoundRect(dedans, 11f, 11f, Path.Direction.CW) }
+        c.clipPath(fenetreDuDos)
+        rosace(c, p, cx, cy, haut * 0.268f, 14f, 18, 6, GRAVURE_FINE, 0.5f)
+        rosace(c, p, cx, cy, haut * 0.209f, 9f, 24, 5, GRAVURE, 0.55f)
+        rosace(c, p, cx, cy, haut * 0.364f, 10f, 30, 3, GRAVURE_FINE, 0.45f)
+        c.restore()
+
+        // 2. Le cadre d'or du palier : le même métal que la face.
+        val plateau = Path()
+        plateau.addRoundRect(RectF(0f, 0f, LARGEUR, haut), 18f, 18f, Path.Direction.CW)
+        val creux = Path()
+        creux.addRoundRect(dedans, 11f, 11f, Path.Direction.CW)
+        plateau.op(creux, Path.Op.DIFFERENCE)
+        reliefDuPlateau(c, p, plateau, bord, haut, m, palier, vignette = false)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 2.5f
+        p.color = m.trait
+        c.drawRoundRect(RectF(1.2f, 1.2f, LARGEUR - 1.2f, haut - 1.2f), RAYON, RAYON, p)
+
+        // 3. Le liseré du jeu, juste en dedans du cadre : un rappel, pas une
+        //    information — l'emblème du médaillon dit déjà quel jeu c'est.
+        p.strokeWidth = 2.2f
+        p.color = couleurDuJeu
+        p.alpha = 235
+        c.drawRoundRect(
+            RectF(bord + 2.6f, bord + 2.6f, LARGEUR - bord - 2.6f, haut - bord - 2.6f), 9f, 9f, p
+        )
+        p.alpha = 255
+
+        // 4. La ferronnerie aux quatre angles, par symétrie d'un demi-tour,
+        //    comme le dos imprimé : aucun angle ne dit dans quel sens la
+        //    carte est tenue.
+        if (palier >= 1) {
+            for (sx in intArrayOf(1, -1)) for (sy in intArrayOf(1, -1)) {
+                c.save()
+                c.translate(if (sx < 0) LARGEUR else 0f, if (sy < 0) haut else 0f)
+                c.scale(sx.toFloat(), sy.toFloat())
+                ferronnerie(c, p, palier, m)
+                c.restore()
+            }
+        }
+
+        // 5. Le halo de rareté, derrière le médaillon et **sous** l'anneau du
+        //    nom : posé par-dessus, l'ambre de la très rare écrasait le texte,
+        //    de l'or sur de l'or (maquette du 2026-12-04).
+        if (rarete.distinguee) {
+            val teinte = eclaircir(rarete.couleur, 0.25f)
+            val force = if (rarete == Rarete.TRES_RARE) 1f else 0.72f
+            p.style = Paint.Style.FILL
+            p.shader = RadialGradient(
+                cx, cy, 110f,
+                intArrayOf(teinte and 0x00FFFFFF, (teinte and 0x00FFFFFF) or ((150 * force).toInt() shl 24), teinte and 0x00FFFFFF),
+                floatArrayOf(0.52f, 0.68f, 1f), Shader.TileMode.CLAMP
+            )
+            c.drawCircle(cx, cy, 110f, p)
+            p.shader = null
+        }
+
+        // 6. Le nom du jeu sur l'anneau, en haut, puis la même chose tournée
+        //    d'un demi-tour. Écrire le bas sur un arc inversé donnait deux
+        //    textes lisibles dans le même sens : la carte disait alors dans
+        //    quel sens on la tenait, le défaut que le dos imprimé a corrigé
+        //    le 2026-10-27.
+        val encreDuNom = melange(m.hi, Color.WHITE, 0.45f)
+        texteArc(c, p, cx, cy, 75f, nomDuJeu, 15f, encreDuNom, haut = true)
+        c.save()
+        c.rotate(180f, cx, cy)
+        texteArc(c, p, cx, cy, 75f, nomDuJeu, 15f, encreDuNom, haut = true)
+        c.restore()
+
+        // 7. Le médaillon : anneau d'or à grènetis, cœur ivoire, emblème du jeu.
+        p.style = Paint.Style.FILL
+        p.color = melange(NUIT_BORD, Color.BLACK, 0.3f)
+        c.drawCircle(cx, cy, 68f, p)
+        p.shader = LinearGradient(0f, cy - 66f, 0f, cy + 66f, m.hi, m.lo, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, 66f, p)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.4f
+        p.color = m.trait
+        c.drawCircle(cx, cy, 66f, p)
+        p.style = Paint.Style.FILL
+        p.shader = LinearGradient(0f, cy + 60f, 0f, cy - 60f, m.hi, m.lo, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, 56f, p)
+        p.shader = null
+        // Le grènetis : quarante perles, teintées par la rareté.
+        p.color = if (rarete.distinguee) eclaircir(rarete.couleur, 0.5f) else m.hi
+        for (i in 0 until 40) {
+            val a = i / 40f * 2f * Math.PI.toFloat()
+            c.drawCircle(cx + cos(a) * 61f, cy + sin(a) * 61f, 1.25f, p)
+        }
+        p.shader = RadialGradient(cx, cy - 15f, 70f, CREME, CREME_OMBRE, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, 52f, p)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.6f
+        p.color = m.trait
+        c.drawCircle(cx, cy, 52f, p)
+        rosace(c, p, cx, cy, 44f, 3.5f, 16, 5, GUILLOCHE_CREME, 0.4f)
+
+        // L'emblème du jeu, à la place qu'occupe le lion sur le dos imprimé.
+        p.style = Paint.Style.FILL
+        p.shader = null
+        p.color = Color.BLACK
+        p.textSize = 54f
+        p.textAlign = Paint.Align.CENTER
+        p.typeface = Typeface.DEFAULT
+        val mes = Paint.FontMetrics().also { p.getFontMetrics(it) }
+        c.drawText(emoji, cx, cy - (mes.ascent + mes.descent) / 2f, p)
+        p.textAlign = Paint.Align.LEFT
+
+        // 8. Les deux joyaux qui flanquent le médaillon, comme à l'impression.
+        joyau(c, p, cx - 82f, cy, 3f, m.joyau, 8)
+        joyau(c, p, cx + 82f, cy, 3f, m.joyau, 8)
+    }
+
     private fun dessinerMetal(
         c: Canvas, rarete: Rarete, vignette: Boolean, vues: String, niveau: String, imprime: Boolean = false
     ) {

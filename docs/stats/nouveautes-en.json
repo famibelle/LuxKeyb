@@ -1,9 +1,107 @@
 {
- "genere_le": "2026-11-25",
- "derniere_version": "41.1.8",
- "derniere_date": "2026-11-25",
+ "genere_le": "2026-12-04",
+ "derniere_version": "42.1.0",
+ "derniere_date": "2026-12-04",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "42.1.0",
+   "date": "2026-12-04",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The back of your cards, like the paper ones",
+       "texte": "A gilt frame with scrollwork, a midnight-blue engraved field, and at its centre a medallion carrying the emblem of the game with its name running around it. It is the livery of the Wuertduell cards, the one on the box, and you will meet it now whenever a pack opens."
+      },
+      {
+       "titre": "The back tells you what the card is worth",
+       "texte": "Pewter for a common card, silver with ironwork in the corners for a rare one, gold and a glowing halo for a very rare one. You know what you are about to turn over before you turn it."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "The back is finally card-shaped",
+       "texte": "It used to be square and changed proportion as it flipped. And like a real deck, it reads both ways up: nothing tells you which end of the card you are holding."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_dos_carte.gif",
+     "alt": "A pack of cards opens in the app after a won game of Wuertlück. 1. The game screen dims and the title « Votre pochette : Wuertlück » appears. 2. A card shows its back: a pewter frame, a midnight-blue field engraved with fine rosettes, an orange fillet just inside the frame, and at the centre a beaded medallion with an ivory heart carrying the game's emblem, a notepad and pencil; the word WUERTLÜCK arcs above the medallion and is repeated upside down below. 3. The card flips and shows its face: the word won, its landscape and its meaning.",
+     "legende": "The back takes the livery of the paper cards, and carries at its centre the emblem of the game that won it."
+    }
+   ],
+   "image": "Screenshots/lux_dos_carte.gif",
+   "image_alt": "A pack of cards opens in the app after a won game of Wuertlück. 1. The game screen dims and the title « Votre pochette : Wuertlück » appears. 2. A card shows its back: a pewter frame, a midnight-blue field engraved with fine rosettes, an orange fillet just inside the frame, and at the centre a beaded medallion with an ivory heart carrying the game's emblem, a notepad and pencil; the word WUERTLÜCK arcs above the medallion and is repeated upside down below. 3. The card flips and shows its face: the word won, its landscape and its meaning.",
+   "image_legende": "The back takes the livery of the paper cards, and carries at its centre the emblem of the game that won it."
+  },
+  {
+   "version": "42.0.0",
+   "date": "2026-12-04",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "A new icon",
+       "texte": "The « Ë » key, the letter that makes Luxembourgish. You will spot it on your home screen, in your list of apps and on Google Play, and it dresses light or dark to match your phone."
+      },
+      {
+       "titre": "A « Niveau A2 » series in your carnet",
+       "texte": "The second-level words now have a collection of their own, sorted by theme. The « Niveau A1 » series gains fifteen words along the way."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The keyboard knows thirteen hundred more words",
+       "texte": "It now knows 42,097. The Kräizwuert and Wuertplaz grids have been rebuilt with them, and so have the carnet cards."
+      },
+      {
+       "titre": "Wuertriet says why it turns a word down",
+       "texte": "« that is not a five-letter word », or « it is not in the Luxembourgish dictionary ». And when you tap a keyboard suggestion that writes a word that is too long, the game explains instead of staying silent."
+      },
+      {
+       "titre": "The back of the revision cards carries the new key",
+       "texte": "in place of the old emblem."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_icone_touche.png",
+     "alt": "Two thumbnails side by side. 1. On a light background, the app icon: a sky-blue rounded square with, at its centre, a raised white keyboard key carrying a black capital E topped with two red dots, the Ë. 2. On a dark background, the same icon: the square turns charcoal grey and the key slate grey, the letter stays white and the dots stay red.",
+     "legende": "The new icon, light and dark: the Ë key, the letter that makes Luxembourgish."
+    }
+   ],
+   "image": "Screenshots/lux_icone_touche.png",
+   "image_alt": "Two thumbnails side by side. 1. On a light background, the app icon: a sky-blue rounded square with, at its centre, a raised white keyboard key carrying a black capital E topped with two red dots, the Ë. 2. On a dark background, the same icon: the square turns charcoal grey and the key slate grey, the letter stays white and the dots stay red.",
+   "image_legende": "The new icon, light and dark: the Ë key, the letter that makes Luxembourgish."
+  },
   {
    "version": "41.1.8",
    "date": "2026-11-25",
@@ -119,58 +217,6 @@
      "tableau": null
     }
    ]
-  },
-  {
-   "version": "41.1.4",
-   "date": "2026-11-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "⚡",
-     "titre": "Speed",
-     "points": [
-      {
-       "titre": "Smoother cards",
-       "texte": "On modest phones, animated cards no longer stutter. The Ferris wheel and the carousel horses of the Schueberfouer turn smoothly again, and swiping from one card to the next happens without a pause."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ]
-  },
-  {
-   "version": "41.1.3",
-   "date": "2026-11-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The Mëllerdall as in the photo",
-       "texte": "The Schéissendëmpel card gets back its small moss-covered stone bridge, its three waterfalls dropping from the same pool between two large rocks, and its dark undergrowth where the light passes under the arch."
-      },
-      {
-       "titre": "Clear water and irises",
-       "texte": "The pool is a limpid blue, and yellow irises stand with their feet in the water, which you can see through."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mellerdall_photo.png",
-     "alt": "The landscape of the Mëllerdall card in two views side by side, marked with the LuxKeyb watermark. 1. In the afternoon: in undergrowth of ivy and leaves, the small mossy stone bridge at the back; in front, three waterfalls drop between large green rocks into a turquoise pool where pebbles and a few fish show; in the foreground, yellow irises stand with their feet in the water. 2. The same landscape at night, all in blues, the three waterfalls lit.",
-     "legende": "The Schéissendëmpel in the Mëllerdall, in the afternoon and at night."
-    }
-   ],
-   "image": "Screenshots/lux_mellerdall_photo.png",
-   "image_alt": "The landscape of the Mëllerdall card in two views side by side, marked with the LuxKeyb watermark. 1. In the afternoon: in undergrowth of ivy and leaves, the small mossy stone bridge at the back; in front, three waterfalls drop between large green rocks into a turquoise pool where pebbles and a few fish show; in the foreground, yellow irises stand with their feet in the water. 2. The same landscape at night, all in blues, the three waterfalls lit.",
-   "image_legende": "The Schéissendëmpel in the Mëllerdall, in the afternoon and at night."
   }
  ]
 }
