@@ -120,6 +120,21 @@ def niveau(code):
         return json.load(f)
 
 
+def exemple_carte(mot):
+    """La phrase que la carte montre, et sa traduction : la première de
+    l'actif, comme `TranslationDictionary.exemplesTraduits(...).firstOrNull()`
+    dans `CarteCarnet`. `candidats_cartes.exemple` prend la plus courte des
+    traduites, qui n'est pas celle qu'imprime l'appli : la page de relecture
+    montrait « Grenz » avec une phrase sur les limites de l'imagination, sens
+    second, et la carte la phrase sur les frontières. Une phrase qui contient un
+    mot de `MotsEcartes.kt` est sautée par l'appli, pas ici."""
+    phrases = CC.EX['exemples'].get(mot, [])
+    if not phrases:
+        return '', ''
+    trads = CC.EX.get('traductions', {}).get(mot, [])
+    return phrases[0], trads[0] if trads else ''
+
+
 def fiche(mot, gloses):
     """La carte d'un mot du niveau, comme `candidats_cartes.fiche` mais sans
     ses listes de thèmes, de verbes et d'adjectifs d'enfant ; le sens propre
@@ -137,7 +152,7 @@ def fiche(mot, gloses):
     if CC.A_EVITER.search(sens1.replace('-', ' ')):
         return None
     b = CC.BLASONS.get(mot, {})
-    ph, tr = CC.exemple(mot)
+    ph, tr = exemple_carte(mot)
 
     def sens(l):
         return gloses[l].get(mot) or CC.SENS[l].get(mot, '')

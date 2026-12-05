@@ -129,6 +129,24 @@ LONGUEUR_MIN_EXEMPLE = 15
 # marquées comme telles.
 MARQUES_ECARTEES = {"EGS", "VULG", "PEJ"}
 
+# La phrase que la carte montre, choisie à la main quand la règle de
+# [lire_exemples] en promeut une qui ne parle pas à un enfant. La carte du
+# carnet, et donc la carte imprimée, montre la première phrase ; la phrase
+# choisie, qui doit exister telle quelle dans l'article, passe devant, et la
+# règle garde la suivante. « maachen » (boîte Niveau A1) s'illustrait par
+# « fir e Subsid ze kréien, muss de eng Demande maachen », promue parce que
+# c'est la seule traduite du premier sens : elle reste en seconde phrase, avec
+# sa traduction. Les quatre autres sont aussi des cartes des boîtes Niveau, que
+# leur première phrase illustrait par une expression (« all Hänn voll ze
+# doen »), la mort d'un chien, un président ou un médicament.
+PHRASE_EN_TETE = {
+    "MAACHEN1": "wat méchs du do?",
+    "HAND1": "mäi Papp schreift mat der lénkser Hand",
+    "LIEWEN2": "seng Famill lieft an engem klengen Duerf an de Bierger",
+    "BEWEEGEN1": "d'Fra spiert, wann d'Kand sech am Bauch beweegt",
+    "PROBEIEREN1": "iess dach net ëmmer dat selwecht, probéier emol eppes Neies!",
+}
+
 
 def lire_traductions(xml_articles, verbeux=True, langue="fr"):
     """id d'article → (lemme, nom propre ?, gloses dans [langue], le français par défaut).
@@ -329,6 +347,13 @@ def lire_exemples(xml_articles, traduction_de=None, verbeux=True):
         # la première phrase, elle doit illustrer le sens premier.
         # Tri stable : l'ordre des acceptions tient à l'intérieur de chaque groupe.
         candidates.sort(key=lambda c: 0 if c[2] and c[0] == premier_sens else 1)
+        en_tete = PHRASE_EN_TETE.get(identifiant)
+        if en_tete is not None:
+            choisies = [c for c in candidates if c[1] == en_tete]
+            if not choisies:
+                raise ValueError(f"PHRASE_EN_TETE : « {en_tete} » absente de {identifiant}")
+            candidates.remove(choisies[0])
+            candidates.insert(0, choisies[0])
         retenues = [(phrase, traduction if rang in affiches else None, vedettes)
                     for rang, phrase, traduction, vedettes in candidates[:MAX_EXEMPLES]]
         if identifiant and retenues:

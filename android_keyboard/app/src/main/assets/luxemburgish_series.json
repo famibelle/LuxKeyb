@@ -1,6 +1,7 @@
 {
  "enluminures": [
   "abeille",
+  "aeroport",
   "alliances",
   "ambulance",
   "antenne",
@@ -9,6 +10,7 @@
   "arret_bus",
   "arrosoir",
   "automne",
+  "autoroute",
   "avion",
   "badge",
   "baignoire",
@@ -17,6 +19,7 @@
   "banane",
   "banc",
   "banque",
+  "barriere",
   "bateau",
   "batiment",
   "beurre",
@@ -38,6 +41,7 @@
   "camera",
   "camion",
   "canape",
+  "capitale",
   "cartable",
   "carte",
   "casque",
@@ -51,7 +55,9 @@
   "cheval",
   "chevreuil",
   "chien",
+  "chocolat",
   "cigarette",
+  "cle",
   "coeur",
   "coffre",
   "colle",
@@ -65,6 +71,7 @@
   "des",
   "document",
   "dossier",
+  "douche",
   "drapeau",
   "eau",
   "ecole",
@@ -103,6 +110,7 @@
   "jambe",
   "jean",
   "journal",
+  "lac",
   "lait",
   "lampe",
   "lapin",
@@ -153,6 +161,7 @@
   "pilier",
   "pizza",
   "pluie",
+  "poignee_main",
   "poisson",
   "pomme",
   "pomme_de_terre",
@@ -167,6 +176,7 @@
   "question",
   "qui",
   "quille",
+  "randonneur",
   "regle",
   "repere",
   "restaurant",
@@ -189,6 +199,7 @@
   "the",
   "ticket",
   "tiroir",
+  "toilettes",
   "tomate",
   "tour_eiffel",
   "train",
@@ -204,6 +215,8 @@
   "village",
   "ville",
   "vin",
+  "visage",
+  "voisins",
   "voiture"
  ],
  "exclus": {
@@ -217,6 +230,21 @@
   "ange": {
    "Engel": [
     "fr",
+    "de",
+    "en",
+    "pt"
+   ]
+  },
+  "aspirateur": {
+   "Staubsauger": [
+    "fr",
+    "de",
+    "en",
+    "pt"
+   ]
+  },
+  "bibliotheque": {
+   "Bibliothéik": [
     "de",
     "en",
     "pt"
@@ -298,6 +326,11 @@
     "de"
    ]
   },
+  "serveur": {
+   "Serveuse": [
+    "fr"
+   ]
+  },
   "virus": {
    "Coronavirus": [
     "fr",
@@ -307,7 +340,7 @@
    ]
   }
  },
- "generated": "2026-11-28",
+ "generated": "2026-12-05",
  "langues": [
   "fr",
   "de",

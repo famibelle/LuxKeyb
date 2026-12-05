@@ -89,8 +89,8 @@ class NiveauxAssetTest {
         // « sauer » est aigre, pas la Sûre ; « Band » le groupe, pas le ruban.
         assertTrue("sauer" in donnees.mots && "Sauer" !in donnees.mots)
         assertEquals("groupe de musique", donnees.gloses.getValue("fr")["Band"])
-        // « Rand » (A2) est le bord, pas le bovin.
-        assertEquals("bord", a2.gloses.getValue("fr")["Rand"])
+        // « Rand » (A2) est la monnaie (RAND3 sur lod.lu), ni le bovin ni le bord.
+        assertEquals("rand", a2.gloses.getValue("fr")["Rand"])
         for (donnees in niveaux) for (m in donnees.isoles) {
             assertTrue("« $m » isolé mais sans sens propre", donnees.gloses.values.all { m in it })
             assertTrue("« $m » isolé mais sans catégorie", m in donnees.categories)

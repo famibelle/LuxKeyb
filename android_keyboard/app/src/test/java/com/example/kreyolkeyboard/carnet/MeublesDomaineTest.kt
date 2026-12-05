@@ -53,7 +53,7 @@ class MeublesDomaineTest {
     @Test
     fun `les meubles dessines a la main ne doublent pas ceux du domaine public`() {
         assertEquals(
-            setOf("coffre", "miroir", "rue", "beurre", "framboise", "alphabet"),
+            setOf("coffre", "miroir", "rue", "beurre", "framboise", "chocolat", "autoroute", "alphabet"),
             Meubles.noms() - MeublesDomaine.TRACES.keys
         )
     }

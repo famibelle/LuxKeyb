@@ -140,7 +140,7 @@ def meubles():
     with open(SOURCE, encoding='utf-8') as f:
         source = f.read()
     table = source[source.index('private val TABLE'):]
-    for nom, corps in re.findall(r'\n        "([a-z_]+)" to \{ p ->\n(.*?)\n        \},',
+    for nom, corps in re.findall(r'\n        "([a-z_]+)" to \{ p ->[^\n]*\n(.*?)\n        \},',
                                  table, re.S):
         contexte = {'math': math}
         exec('def _meuble(p):\n' + en_python(corps), contexte)

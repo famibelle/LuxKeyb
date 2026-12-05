@@ -263,7 +263,36 @@ def _pluie(S):
                       vole=True)
 
 
-COMPOSES = {'foret': _foret, 'verger': _verger, 'pluie': _pluie}
+ETOILE = 'https://api.iconify.design/pinhead/star.svg'
+
+
+def _capitale(S):
+    """La ville, et l'étoile qui marque une capitale sur une carte : sans
+    elle, « Haaptstad » se lirait comme « Stad »."""
+    ville = affinity.scale(brut('capitale', S), .7, .7, origin=(0, 47))
+    etoile = affinity.translate(affinity.scale(brut('capitale', S, url=ETOILE, vole=True), .3, .3, origin=(0, 0)),
+                                X_ETOILE, Y_ETOILE)
+    return normaliser(unary_union([ville, etoile]))
+
+
+X_ETOILE, Y_ETOILE = 2, -37
+
+def _lac(S):
+    """Les montagnes, et devant elles une vraie étendue d'eau rayée de deux
+    vagues : le pictogramme d'origine n'a qu'un trait d'eau, qui se lit
+    « montagne » et pas « lac ». Les montagnes sont resserrées pour que le
+    lac ne s'aplatisse pas en assiette une fois mis à l'échelle."""
+    brut_lac = brut('lac', S)
+    monts = unary_union([g for g in brut_lac.geoms if g.bounds[3] < 40])   # sans le trait d'eau
+    monts = affinity.scale(monts, .78, 1, origin=(0, 33))
+    eau = Polygon([(44 * math.cos(a), 38 + 14 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 120)])
+    for y, x0, x1 in ((33, -28, 28), (42, -18, 18)):
+        vague = [(x, y + 2 * math.sin((x - x0) / 4)) for x in np.linspace(x0, x1, 60)]
+        eau = eau - LineString(vague).buffer(1.8)
+    return normaliser(unary_union([monts - eau.buffer(2.5), eau]))
+
+
+COMPOSES = {'foret': _foret, 'verger': _verger, 'pluie': _pluie, 'capitale': _capitale, 'lac': _lac}
 
 
 def meuble(nom, S):
