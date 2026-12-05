@@ -223,6 +223,33 @@ T = {
 }
 
 
+# Rubrique 2 annoncée comme un logo (Medhi, 2026-12-05) : « L'appli a désormais son propre logo ».
+T['fr'].update(
+  s2_v='Nouveau logo', s2_h="L'appli a désormais son propre logo",
+  s2_p="Son logo, c'est la touche «&nbsp;Ë&nbsp;», la lettre qui fait le luxembourgeois. Vous le reconnaîtrez sur votre écran d'accueil, dans la liste de vos applications et sur Google Play, en clair ou en sombre selon votre téléphone. Au passage, l'appli s'appelle désormais <strong>De Lëtzebuerger Clavier</strong>. Rien d'autre ne change : vos mots, vos cartes et vos réglages restent tels quels.",
+  s2_cap='Le nouveau logo, en clair et en sombre.',
+  chapo="Ce mois-ci, le clavier a appris le luxembourgeois de tous les jours, l'appli a désormais son propre logo, le Wierderbuch vous aide mieux à apprendre, et les cartes en papier prennent forme.",
+  desc="Le clavier propose les mots qu'on dit vraiment, l'appli a désormais son propre logo, le Wierderbuch vous aide à apprendre, et les cartes en papier prennent forme : les nouveautés de décembre.")
+T['en'].update(
+  s2_v='New logo', s2_h='The app now has its own logo',
+  s2_p="Its logo is the “Ë” key, the letter that makes Luxembourgish. You will recognise it on your home screen, in your list of apps and on Google Play, light or dark to match your phone. Along the way, the app is now called <strong>De Lëtzebuerger Clavier</strong>. Nothing else changes: your words, your cards and your settings stay as they are.",
+  s2_cap='The new logo, light and dark.',
+  chapo="This month, the keyboard has learned everyday Luxembourgish, the app now has its own logo, the Wierderbuch helps you learn better, and the paper cards are taking shape.",
+  desc="The keyboard suggests the words people really say, the app now has its own logo, the Wierderbuch helps you learn, and the paper cards are taking shape: what's new in December.")
+T['de'].update(
+  s2_v='Neues Logo', s2_h='Die App hat jetzt ihr eigenes Logo',
+  s2_p="Ihr Logo ist die Taste „Ë“, der Buchstabe, der das Luxemburgische ausmacht. Sie erkennen es auf Ihrem Startbildschirm, in der Liste Ihrer Apps und bei Google Play, hell oder dunkel, je nach Ihrem Handy. Nebenbei heißt die App jetzt <strong>De Lëtzebuerger Clavier</strong>. Sonst ändert sich nichts: Ihre Wörter, Ihre Karten und Ihre Einstellungen bleiben, wie sie sind.",
+  s2_cap='Das neue Logo, hell und dunkel.',
+  chapo="Diesen Monat hat die Tastatur das Luxemburgisch des Alltags gelernt, die App hat jetzt ihr eigenes Logo, das Wierderbuch hilft Ihnen besser beim Lernen, und die Papierkarten nehmen Gestalt an.",
+  desc="Die Tastatur schlägt die Wörter vor, die man wirklich sagt, die App hat jetzt ihr eigenes Logo, das Wierderbuch hilft beim Lernen, und die Papierkarten nehmen Gestalt an: die Neuheiten im Dezember.")
+T['pt'].update(
+  s2_v='Novo logótipo', s2_h='A aplicação tem agora o seu próprio logótipo',
+  s2_p="O seu logótipo é a tecla «Ë», a letra que faz o luxemburguês. Vai reconhecê-lo no ecrã inicial, na lista de aplicações e no Google Play, claro ou escuro conforme o seu telemóvel. Pelo caminho, a aplicação passa a chamar-se <strong>De Lëtzebuerger Clavier</strong>. Nada mais muda: as suas palavras, as suas cartas e as suas definições ficam como estão.",
+  s2_cap='O novo logótipo, claro e escuro.',
+  chapo="Este mês, o teclado aprendeu o luxemburguês do dia a dia, a aplicação tem agora o seu próprio logótipo, o Wierderbuch ajuda-o a aprender melhor, e as cartas em papel ganham forma.",
+  desc="O teclado sugere as palavras que realmente se dizem, a aplicação tem agora o seu próprio logótipo, o Wierderbuch ajuda a aprender, e as cartas em papel ganham forma: as novidades de dezembro.")
+
+
 def a(s):
     """Un texte pour un attribut."""
     return html.escape(s, quote=True).replace('&#x27;', "'")
