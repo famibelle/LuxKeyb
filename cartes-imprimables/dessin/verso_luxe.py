@@ -5,18 +5,13 @@ Même orfèvrerie que le recto (carte_appli.py) : plateau d'or poli, moulure au
 pixel, rang de perles, ferronnerie — ici aux quatre coins, pour qu'un dos ne
 dise pas dans quel sens la carte est tenue. Au centre, une rosace guillochée,
 le motif des billets de banque, belle et difficile à contrefaire, et un
-médaillon d'or qui porte le lion du logo.
+médaillon d'or qui porte la touche « Ë ».
 
 Aucune transparence sur les tracés : le PDF de Chromium délave les dégradés
 qui suivent un élément semi-transparent (voir carte_appli.defs_joyaux). Les
 fondus sont donc des couleurs mélangées d'avance.
 """
-import base64
-import io
 import math
-
-import numpy as np
-from PIL import Image
 
 import carte_appli as CA
 
@@ -24,47 +19,88 @@ L, H = CA.L, CA.H
 NUIT_CENTRE, NUIT_BORD = '#22356f', '#0b1333'
 GRAVURE = '#8c7a4c'          # l'or de la rosace, éteint sur la nuit
 GRAVURE_FINE = '#5d5640'
-# Le cœur du médaillon, depuis que le lion y est dans ses couleurs d'origine
-# (propriétaire, 2026-11-19) : son tracé est vert très sombre et disparaissait
-# sur la nuit, où seuls flottaient les deux angles rouge et bleu du drapeau.
-# Un ivoire plutôt qu'un blanc pur, qui ferait une tache sur l'or.
+# Le cœur du médaillon : un ivoire plutôt qu'un blanc pur, qui ferait une
+# tache sur l'or. Il a été éclairci le 2026-11-19, quand le lion y est passé
+# dans ses couleurs d'origine, son tracé vert très sombre se perdant sur la
+# nuit ; la touche « Ë », qui l'a remplacé, a le même besoin de fond clair.
 CREME, CREME_OMBRE = '#f6efdd', '#e3d6b2'
 GUILLOCHE_CREME = '#c9a84c'
 
+# La touche « Ë », qui a remplacé le lion le 5 décembre 2026.
+#
+# Le lion est parti de l'application le 3 décembre : Google Play y a vu une
+# usurpation d'identité, le lion couronné reprenant les armoiries de l'État
+# (loi du 23 juin 1972, art. 232bis du Code pénal). L'argument vaut davantage
+# encore pour un jeu qu'on vend que pour une application gratuite, donc le
+# papier suit.
+#
+# Le dessin est celui de `scripts/make_app_icon.js`, aux mêmes proportions et
+# avec le même recentrage (la lettre remontée de la moitié de son écart, et
+# son encre ramenée sur l'axe) : voir le commentaire de ce fichier-là.
+#
+# Deux différences, voulues, parce qu'ici on imprime :
+#   - la lettre est un **tracé**, pas un texte. Un `<text>` embarquerait une
+#     police dans le PDF, et un texte détouré en sortirait en Type 3, que les
+#     imprimeurs refusent (voir la mention de licence, plus bas) ;
+#   - le dessin est vectoriel de bout en bout, là où le lion était un PNG
+#     qui plafonnait à 1 800 dpi sur l'étui.
+TOUCHE_CAP = '#ffffff'       # le dessus
+TOUCHE_FLANC = '#c9d3da'     # le flanc, sous le dessus
+TOUCHE_ENCRE = '#1f2a33'     # la lettre
+TOUCHE_TREMA = '#ef3340'     # le rouge du drapeau
+TOUCHE_REMONTEE = 0.04675    # en hauteur de touche : voir make_app_icon.js
+TOUCHE_RECENTRAGE = 0.00925 * 0.69
+# Le E de DejaVu Sans Bold, relevé une fois pour toutes dans la police
+# (fontTools, unitsPerEm 2048) : un rectangle à trois bras, 56 caractères.
+# Son encre va de x 188 à 1249 et de la ligne de base à 1493, d'où le centre
+# ci-dessous. La chasse, elle, vaut 1399 : c'est l'écart entre les deux qui
+# décalait la lettre vers la droite.
+TOUCHE_E = 'M188 1493H1227V1202H573V924H1188V633H573V291H1249V0H188Z'
+TOUCHE_E_CENTRE_X = (188 + 1249) / 2
+TOUCHE_UPEM = 2048
+# Le rayon de la touche, en parts du rayon du cœur crème. Le lion en occupait
+# 0,62, mais c'était un dessin ajouré, que le guilloché traversait ; la touche
+# est un bloc plein. Essayée à 0,60, elle flottait au milieu d'une large
+# plage d'ivoire ; à 0,78, son flanc venait buter contre l'anneau guilloché.
+RAYON_TOUCHE = .70
 
-def _lion(chemin, cote, en_or):
-    """Le lion du logo, fond rendu transparent.
 
-    [en_or] recolore son tracé en or clair et ne garde que les deux angles du
-    drapeau : c'est ce qu'il fallait tant que le médaillon était bleu nuit.
-    Sinon il garde ses couleurs d'origine, et son cœur doit être clair.
+def touche(x, y, l, h, filet=None):
+    """La touche « Ë », dessus posé en (x, y), de [l] par [h].
+
+    Le flanc dépasse en bas de 0,09 h, comme sur l'icône de l'application
+    (26 pour 290). La boîte totale fait donc l par 1,09 h.
+
+    [filet] cercle le dessus d'un trait de cette couleur. Dans un médaillon,
+    le blanc de la touche et l'ivoire du cœur sont trop proches : sans filet,
+    la touche flotte au lieu d'y être sertie.
     """
-    im = Image.open(chemin).convert('RGB').resize((cote, cote), Image.LANCZOS)
-    a = np.asarray(im).astype(np.float32)
-    fond = np.array([245, 246, 249], np.float32)
-    lum = a.mean(axis=2)
-    sat = a.max(axis=2) - a.min(axis=2)
-    ecart = np.abs(a - fond).max(axis=2)
-    couleur = sat > 60                                   # les deux angles du drapeau
-    alpha = np.clip(ecart / 60, 0, 1)
-    trait = np.array([243, 214, 140], np.float32)        # or clair
-    rgb = np.where(couleur[..., None], a, trait) if en_or else a
-    # Un trait plein est pleinement opaque ; son bord antialiasé s'efface.
-    alpha = np.where(couleur, alpha, np.clip((245 - lum) / 120, 0, 1))
-    rgba = np.dstack([rgb, alpha * 255]).astype(np.uint8)
-    tampon = io.BytesIO()
-    Image.fromarray(rgba, 'RGBA').save(tampon, 'PNG', optimize=True)
-    return base64.b64encode(tampon.getvalue()).decode()
+    e = h * (26 / 290)
+    r = l * .19
+    s = h * .69 / TOUCHE_UPEM
+    base = y + h * (.845 - TOUCHE_REMONTEE)
+    tx = x + l / 2 - h * TOUCHE_RECENTRAGE - TOUCHE_E_CENTRE_X * s
+    cy = y + h * (.207 - TOUCHE_REMONTEE)
+    return (f'<path d="{CA.roundrect(x, y + e, x + l, y + h + e, r)}" fill="{TOUCHE_FLANC}"/>'
+            f'<path d="{CA.roundrect(x, y, x + l, y + h, r)}" fill="{TOUCHE_CAP}"/>'
+            + (f'<path d="{CA.roundrect(x, y, x + l, y + h, r)}" fill="none" '
+               f'stroke="{filet}" stroke-width="{l * .022:.3f}"/>' if filet else '')
+            + f'<path d="{TOUCHE_E}" fill="{TOUCHE_ENCRE}" '
+              f'transform="translate({tx:.4f} {base:.4f}) scale({s:.6f} {-s:.6f})"/>'
+              f'<circle cx="{x + l * .36:.3f}" cy="{cy:.3f}" r="{l * .067:.3f}" fill="{TOUCHE_TREMA}"/>'
+              f'<circle cx="{x + l * .64:.3f}" cy="{cy:.3f}" r="{l * .067:.3f}" fill="{TOUCHE_TREMA}"/>')
 
 
-def logo_or(chemin, cote=900):
-    """Le lion recoloré en or, pour un médaillon de nuit : voir [_lion]."""
-    return _lion(chemin, cote, True)
+def touche_inscrite(cx, cy, rayon, filet=None):
+    """La touche centrée en (cx, cy), inscrite dans un cercle de [rayon].
 
-
-def logo_couleurs(chemin, cote=900):
-    """Le lion dans ses couleurs d'origine, pour un médaillon clair."""
-    return _lion(chemin, cote, False)
+    Le flanc compte : c'est la boîte entière, l par 1,09 h, qu'on inscrit,
+    sinon la touche déborde par le bas. Les proportions sont celles de
+    l'icône, 300 par 290.
+    """
+    k = rayon / math.hypot(300 / 2, 290 * 1.09 / 2)
+    l, h = 300 * k, 290 * k
+    return touche(cx - l / 2, cy - h * 1.09 / 2, l, h, filet)
 
 
 def rosace(cx, cy, r, amplitude, lobes, brins, couleur, epaisseur):
@@ -94,7 +130,7 @@ def texte_arc(cx, cy, r, texte, taille, couleur, haut=True, espace=1.5):
             f'letter-spacing="{espace}"><textPath href="#{i}" startOffset="50%" text-anchor="middle">{texte}</textPath></text>')
 
 
-def verso(largeur_px, logo_png):
+def verso(largeur_px):
     b = CA.BORD
     eclat = CA.melange(CA.HI, '#ffffff', .7)
     fond = CA.melange(CA.LO, CA.TRAIT, .35)
@@ -167,7 +203,7 @@ def verso(largeur_px, logo_png):
     for y in (H * .30, H * .70):
         s.append(CA.joyau(b + 6, y, 3.2, CA.HI) + CA.joyau(L - b - 6, y, 3.2, CA.HI))
 
-    # Le médaillon : anneau d'or à grènetis, cœur ivoire, lion en couleurs.
+    # Le médaillon : anneau d'or à grènetis, cœur ivoire, la touche « Ë ».
     s.append(f'<circle cx="{cx}" cy="{cy}" r="68" fill="{CA.melange(NUIT_BORD, "#000000", .3)}"/>')
     s.append(f'<circle cx="{cx}" cy="{cy}" r="66" fill="url(#v_anneau)" stroke="{CA.TRAIT}" stroke-width="1.4"/>')
     s.append(f'<circle cx="{cx}" cy="{cy}" r="56" fill="url(#v_anneau2)" stroke="{CA.TRAIT}" stroke-width="1.2"/>')
@@ -176,7 +212,7 @@ def verso(largeur_px, logo_png):
         s.append(CA.joyau(cx + math.cos(a) * 61, cy + math.sin(a) * 61, 1.25, CA.HI))
     s.append(f'<circle cx="{cx}" cy="{cy}" r="52" fill="url(#v_coeur)" stroke="{CA.TRAIT}" stroke-width="1.6"/>')
     s.append(rosace(cx, cy, 44, 3.5, 16, 6, GUILLOCHE_CREME, .35))
-    s.append(f'<image href="data:image/png;base64,{logo_png}" x="{cx - 40}" y="{cy - 41}" width="80" height="80"/>')
+    s.append(touche_inscrite(cx, cy, 52 * RAYON_TOUCHE, filet=CA.MID))
 
     # Le nom du jeu, en haut et en bas du médaillon : lisible dans les deux sens.
     s.append(texte_arc(cx, cy, 75, 'WUERTDUELL', 15, CA.HI, haut=True, espace=3))

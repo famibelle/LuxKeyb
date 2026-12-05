@@ -54,7 +54,7 @@ fond 282 × 68 mm · hauteur montée 290 mm · carton ondulé cannelure E (2 mm)
 | Présentoir : gabarit, visuels, BAT, maquette | `scripts/presentoir.py` |
 | Étuis (que le présentoir reprend) | `scripts/emballage.py` |
 | Rectos des cartes (que les deux reprennent) | `scripts/rectos_boite.py`, `scripts/exporter_rectos.sh` |
-| Dessins communs (rosace, lion, joyaux, or) | `cartes-imprimables/dessin/verso_luxe.py`, `carte_appli.py` |
+| Dessins communs (rosace, touche « Ë », joyaux, or) | `cartes-imprimables/dessin/verso_luxe.py`, `carte_appli.py` |
 | Fiche technique pour les fabricants | `impression/emballage/LISEZMOI.md` |
 
 L'ordre, depuis la racine du dépôt :

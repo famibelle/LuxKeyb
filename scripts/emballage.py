@@ -3,7 +3,7 @@
 poker (52 cartes à jouer et 2 cartes de règle), une variante par boîte.
 
 Le même habit que le dos des cartes (cartes-imprimables/dessin/verso_luxe.py) :
-la nuit bleue, la rosace guillochée, l'or et le lion du logo. La couleur de la
+la nuit bleue, la rosace guillochée, l'or et la touche « Ë ». La couleur de la
 boîte (rouge pour la boîte de départ, vert pour l'extension, bleu et violet
 pour les niveaux) dit le produit en rayon, et les emblèmes de ses deux paquets
 sont ceux du médaillon des cartes (CadreOrne.emblemeDuPaquet).
@@ -60,7 +60,6 @@ import verso_luxe as VL  # noqa: E402
 SORTIE = os.path.join(RACINE, 'impression/emballage')
 POLICES = os.path.join(RACINE, 'cartes-imprimables/dessin/polices')
 SERIF = os.path.join(RACINE, 'android_keyboard/app/src/main/assets/fonts/carnet_tres_rare.ttf')  # EB Garamond, OFL
-LOGO = os.path.join(RACINE, 'Logos/luxembourg-logo-hd.png')
 URL_REGLE = 'https://famibelle.github.io/LuxKeyb/regle-du-jeu.html'
 
 # Les mentions qui ne s'impriment qu'une fois connues. Tant qu'elles valent
@@ -150,38 +149,6 @@ def png64(im, fmt='PNG', **k):
     return base64.b64encode(b.getvalue()).decode()
 
 
-_logo = None
-
-
-def logo_lion():
-    """Le lion du logo dans ses couleurs d'origine (propriétaire, 2026-11-19),
-    recadré sur son dessin et mesuré.
-
-    Le PNG d'origine est carré, avec de la marge blanche autour du lion et un
-    reste d'antialiasing presque transparent jusque dans les coins : le
-    recadrer sur sa seule encre (alpha > 40) donne un dessin dont on connaît
-    les proportions. Rend (image, largeur/hauteur, rayon du dessin pour une
-    boîte de hauteur 1), ce dont [lion] a besoin pour l'inscrire au juste dans
-    son cœur crème.
-
-    Rendu à 1024 px et non 600 : à 7 mm de rayon sur l'étui, 600 px ne
-    laissaient que 1 800 dpi, et l'aperçu à plat le montrait.
-    """
-    global _logo
-    if _logo is None:
-        import numpy as np
-        im = Image.open(io.BytesIO(base64.b64decode(VL.logo_couleurs(LOGO, 1024))))
-        a = np.asarray(im)[:, :, 3]
-        ys, xs = np.nonzero(a > 40)
-        im = im.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
-        a = np.asarray(im)[:, :, 3]
-        ys, xs = np.nonzero(a > 40)
-        ratio = im.width / im.height
-        dx, dy = (xs + .5) / im.width - .5, (ys + .5) / im.height - .5
-        _logo = (png64(im, optimize=True), ratio, float(np.hypot(dx * ratio, dy).max()))
-    return _logo
-
-
 def carte_png(dossier, mot, largeur_px=900):
     """Le recto exporté par l'appli, sans fond perdu, coins arrondis (3 mm).
 
@@ -256,31 +223,22 @@ def medaillon(cx, cy, r, forme, couleur, ident):
             f'<g transform="translate({cx} {cy}) scale({r * .82 / 10.5})">{embleme(forme, couleur)}</g>')
 
 
-RAYON_LION = .62     # le rayon du dessin, en parts du rayon du médaillon
+def medaillon_touche(cx, cy, r):
+    """Le médaillon de la touche « Ë » : anneau d'or, cœur crème guilloché.
 
+    Il portait le lion jusqu'au 5 décembre 2026 ; le dessin de la touche et la
+    raison du changement sont dans `cartes-imprimables/dessin/verso_luxe.py`.
+    Le lion était un PNG mesuré pour être inscrit au juste dans le cœur ; la
+    touche est un tracé, elle n'a plus besoin d'être mesurée, et elle ne
+    plafonne plus à 1 800 dpi sur l'étui.
 
-def lion(cx, cy, r):
-    """Le médaillon du lion : anneau d'or, cœur crème guilloché, lion en couleurs.
-
-    Le cœur était bleu nuit et le lion recoloré en or. Dans ses couleurs
-    d'origine (propriétaire, 2026-11-19), son tracé vert très sombre s'y
-    perdait : il lui faut un fond clair, le même que sur le dos des cartes.
-
-    Le lion était posé dans un carré de 1,24 r, sans tenir compte de la marge
-    du PNG : son dessin montait alors à 0,70 r, mordait sur le guilloché et
-    venait buter contre l'anneau d'or, surtout les deux angles du drapeau. Il
-    est maintenant inscrit exactement, dessin mesuré (voir [logo_lion]), dans
-    un rayon de [RAYON_LION], et le guilloché crème lui fait un halo complet
-    entre 0,645 r et 0,735 r.
+    Le filet d'or : sans lui, le blanc de la touche et l'ivoire du cœur sont
+    trop proches et la touche flotte au lieu d'y être sertie.
     """
-    png, ratio, mesure = logo_lion()
-    h = RAYON_LION * r / mesure
-    w = h * ratio
     return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#or_anneau)" stroke="{OR_TRAIT}" stroke-width="{r * .04}"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{r * .8}" fill="url(#coeur_lion)" stroke="{OR_TRAIT}" stroke-width="{r * .03}"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r * .8}" fill="url(#coeur_medaillon)" stroke="{OR_TRAIT}" stroke-width="{r * .03}"/>'
             + VL.rosace(cx, cy, r * .69, r * .045, 16, 6, VL.GUILLOCHE_CREME, r * .008)
-            + f'<image href="data:image/png;base64,{png}" x="{cx - w / 2:.3f}" y="{cy - h / 2:.3f}" '
-              f'width="{w:.3f}" height="{h:.3f}"/>')
+            + VL.touche_inscrite(cx, cy, r * .8 * VL.RAYON_TOUCHE, filet=OR_MID))
 
 
 def qr(x, y, cote, url):
@@ -417,13 +375,14 @@ def face(p, ids):
         s.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{hasard.uniform(.12, .3):.2f}" fill="#e9dcb0"/>')
     s.append(cadre(2.6, 2.6, W - 2.6, H - 2.6))
 
-    # Le lion, en grand, dans le coin que personne n'occupait (propriétaire,
-    # 2026-11-28) : c'est l'emblème du jeu, il doit se voir en rayon. Le titre
+    # Le médaillon, en grand, dans le coin que personne n'occupait
+    # (propriétaire, 2026-11-28) : c'est l'emblème du jeu, il doit se voir en
+    # rayon. Il portait le lion jusqu'au 5 décembre 2026. Le titre
     # descend de 4,6 mm pour lui laisser la place, et l'éventail se resserre
     # d'autant : les cartes passent de 25 à 23 mm de large et se chevauchent
     # un peu plus, ce qui les ramène aussi à l'intérieur du filet d'or — la
     # carte de droite en dépassait de 2 mm et se faisait couper au bord.
-    s.append(lion(10.4, 10.3, 6.6))
+    s.append(medaillon_touche(10.4, 10.3, 6.6))
     s.append(texte(35.4, 11.4, 'DE LËTZEBUERGER CLAVIER', 1.7, OR_HI, 700, extra='letter-spacing=".26"'))
     s.append(texte(cx, 23.0, 'WUERTDUELL', 7.4, 'url(#or_titre)', famille='EBG', extra='letter-spacing=".5"'))
     s.append(texte(cx, 27.4, 'Le duel des mots luxembourgeois', 2.45, CREME, 400, 'italic'))
@@ -528,7 +487,7 @@ def cote_b(p, ids):
     """
     s = [f'<rect x="{-FP}" y="{-FP}" width="{D + 2 * FP}" height="{H + 2 * FP}" fill="url(#nuit_cote)"/>']
     s.append(eventail(p, ids, decalage=-W, cartes=(2,)))
-    s.append(lion(D / 2, 9.4, 6.4))
+    s.append(medaillon_touche(D / 2, 9.4, 6.4))
     rangs = [('2 joueurs · 15 min', 2.4, 700, OR_HI),
              ('Deux jeux : la Bataille des mots', 2.05, 400, CREME),
              ('et le Wuertduell', 2.05, 400, CREME),
@@ -553,7 +512,7 @@ def numeros(p):
 def couvercle(p, ids):
     """Le dessus de la boîte (dessiné à l'endroit ; le gabarit le retourne)."""
     s = [f'<rect x="{-FP}" y="{-FP}" width="{W + 2 * FP}" height="{D + 2 * FP}" fill="url(#nuit_cote)"/>']
-    s.append(lion(9.6, D / 2, 6.6))
+    s.append(medaillon_touche(9.6, D / 2, 6.6))
     s.append(texte(18.6, D / 2 + .3, 'WUERTDUELL', 5.0, 'url(#or_titre_couvercle)', famille='EBG', ancre='start',
                    extra='letter-spacing=".4"'))
     s.append(f'<rect x="18.6" y="{D / 2 + 2.3}" width="{W - 18.6 - 5}" height="4.4" rx="2.2" fill="url(#bandeau)"/>')
@@ -670,7 +629,7 @@ def defs(p):
             .replace('gradientUnits="userSpaceOnUse"', 'gradientUnits="objectBoundingBox"')
             + f'<radialGradient id="email" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="{m(c, "#ffffff", .35)}"/>'
               f'<stop offset=".55" stop-color="{c}"/><stop offset="1" stop-color="{m(c, "#000000", .45)}"/></radialGradient>'
-            + f'<radialGradient id="coeur_lion" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="{VL.CREME}"/>'
+            + f'<radialGradient id="coeur_medaillon" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="{VL.CREME}"/>'
               f'<stop offset="1" stop-color="{VL.CREME_OMBRE}"/></radialGradient>'
             + f'<radialGradient id="nuit_face" gradientUnits="userSpaceOnUse" cx="{W / 2}" cy="44" r="62">'
               f'<stop offset="0" stop-color="{NUIT_CENTRE}"/><stop offset="1" stop-color="{NUIT_BORD}"/></radialGradient>'

@@ -380,7 +380,7 @@ def levre():
 def dos_exterieur():
     s = [nuit(LE, DOS_H)]
     s.append(VL.rosace(LE / 2, DOS_H / 2, 40, 3, 26, 6, '#1d2b5c', .25))
-    s.append(E.lion(LE / 2, 34, 18))
+    s.append(E.medaillon_touche(LE / 2, 34, 18))
     s.append(E.texte(LE / 2, 70, 'WUERTDUELL', 12, 'url(#or_dos_p)', famille='EBG', extra='letter-spacing=".8"'))
     s.append(E.texte(LE / 2, 80, 'De Lëtzebuerger Clavier', 4.4, E.CREME, 400, 'italic'))
     return ''.join(s)
@@ -402,7 +402,7 @@ def dos_interieur():
 def flanc(avant_a_droite):
     s = [nuit(BP, DOS_H, 'nuit_flanc')]
     cx = BP * (.36 if avant_a_droite else .64)
-    s.append(E.lion(cx, DOS_H - 30, 12))
+    s.append(E.medaillon_touche(cx, DOS_H - 30, 12))
     s.append(E.texte(BP / 2, DOS_H - 9, 'WUERTDUELL', 6.4, 'url(#or_flanc)', famille='EBG', extra='letter-spacing=".4"'))
     return ''.join(s)
 

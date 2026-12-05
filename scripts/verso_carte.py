@@ -18,7 +18,7 @@ de deux niveaux sur 255), faute du script qui l'avait écrit.
 
 À lancer depuis la racine du dépôt :
 python3 scripts/verso_carte.py                 # le dos
-python3 scripts/verso_carte.py --comparer FIC  # l'ancien dos, comparé à un PNG
+python3 scripts/verso_carte.py --comparer FIC  # le dos, comparé à un PNG
 """
 import os
 import sys
@@ -72,7 +72,7 @@ def au_format(pdf):
         ecrivain.write(fh)
 
 
-def construire(logo_png, dossier=SORTIE, nom='verso'):
+def construire(dossier=SORTIE, nom='verso'):
     os.makedirs(dossier, exist_ok=True)
     x = (LARGEUR_MM - DESSIN_L) / 2
     y = (HAUTEUR_MM - DESSIN_H) / 2
@@ -81,7 +81,7 @@ def construire(logo_png, dossier=SORTIE, nom='verso'):
             f'<defs>{fond()}</defs>'
             f'<rect x="0" y="0" width="{LARGEUR_MM}" height="{HAUTEUR_MM}" fill="url(#metal)"/>'
             f'<svg x="{x}" y="{y}" width="{DESSIN_L}" height="{DESSIN_H}" viewBox="0 0 {VL.L} {VL.H}">'
-            f'{VL.verso(LARGEUR_PX, logo_png)}</svg></svg></div>')
+            f'{VL.verso(LARGEUR_PX)}</svg></svg></div>')
     f = os.path.join(dossier, f'_{nom}.html')
     with open(f, 'w', encoding='utf-8') as fh:
         fh.write(E.page_html(page, LARGEUR_MM, HAUTEUR_MM))
@@ -106,7 +106,7 @@ if __name__ == '__main__':
         import numpy as np
         from PIL import Image
         tmp = os.path.join(E.RACINE, 'impression', '_verso_controle')
-        construire(VL.logo_or(E.LOGO, 600), tmp, 'controle')
+        construire(tmp, 'controle')
         a = np.asarray(Image.open(os.path.join(tmp, 'controle_300dpi.png')).convert('RGB')).astype(int)
         b = np.asarray(Image.open(args[1]).convert('RGB')).astype(int)
         print('tailles', a.shape, b.shape)
@@ -115,6 +115,4 @@ if __name__ == '__main__':
             print(f'écart max {d.max()}, moyen {d.mean():.2f}, '
                   f'pixels au-delà de 8 : {(d > 8).mean() * 100:.2f} %')
     else:
-        # Le lion est dans ses couleurs d'origine depuis le 2026-11-19 ; le
-        # mode --comparer garde logo_or pour refaire l'ancien dos de contrôle.
-        print(construire(VL.logo_couleurs(E.LOGO, 600)))
+        print(construire())
