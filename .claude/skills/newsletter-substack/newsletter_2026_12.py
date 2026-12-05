@@ -250,6 +250,29 @@ T['pt'].update(
   desc="O teclado sugere as palavras que realmente se dizem, a aplicação tem agora o seu próprio logótipo, o Wierderbuch ajuda a aprender, e as cartas em papel ganham forma: as novidades de dezembro.")
 
 
+# Le changement de nom mis en avant (Medhi, 2026-12-05).
+T['fr'].update(
+  s2_v='Nouveau logo, nouveau nom', s2_h="L'appli a désormais son propre logo, et change de nom",
+  s2_p="Son logo, c'est la touche «&nbsp;Ë&nbsp;», la lettre qui fait le luxembourgeois, en clair ou en sombre selon votre téléphone.</p>\n      <p>Et l'appli change de nom : elle s'appelle désormais <strong>De Lëtzebuerger Clavier</strong>. C'est ce nom que vous verrez sous le logo, sur votre écran d'accueil, dans la liste des claviers de votre téléphone et sur Google Play. Rien d'autre ne change : vos mots, vos cartes et vos réglages restent tels quels.",
+  chapo="Ce mois-ci, le clavier a appris le luxembourgeois de tous les jours, l'appli a désormais son propre logo et change de nom, le Wierderbuch vous aide mieux à apprendre, et les cartes en papier prennent forme.",
+  desc="Le clavier propose les mots qu'on dit vraiment, l'appli a son propre logo et un nouveau nom, le Wierderbuch vous aide à apprendre, et les cartes en papier prennent forme : les nouveautés de décembre.")
+T['en'].update(
+  s2_v='New logo, new name', s2_h='The app now has its own logo, and a new name',
+  s2_p="Its logo is the “Ë” key, the letter that makes Luxembourgish, light or dark to match your phone.</p>\n      <p>And the app has a new name: it is now called <strong>De Lëtzebuerger Clavier</strong>. That is the name you will see under the logo, on your home screen, in your phone's list of keyboards and on Google Play. Nothing else changes: your words, your cards and your settings stay as they are.",
+  chapo="This month, the keyboard has learned everyday Luxembourgish, the app now has its own logo and a new name, the Wierderbuch helps you learn better, and the paper cards are taking shape.",
+  desc="The keyboard suggests the words people really say, the app has its own logo and a new name, the Wierderbuch helps you learn, and the paper cards are taking shape: what's new in December.")
+T['de'].update(
+  s2_v='Neues Logo, neuer Name', s2_h='Die App hat jetzt ihr eigenes Logo und einen neuen Namen',
+  s2_p="Ihr Logo ist die Taste „Ë“, der Buchstabe, der das Luxemburgische ausmacht, hell oder dunkel, je nach Ihrem Handy.</p>\n      <p>Und die App hat einen neuen Namen: Sie heißt jetzt <strong>De Lëtzebuerger Clavier</strong>. Diesen Namen sehen Sie unter dem Logo, auf Ihrem Startbildschirm, in der Liste der Tastaturen Ihres Handys und bei Google Play. Sonst ändert sich nichts: Ihre Wörter, Ihre Karten und Ihre Einstellungen bleiben, wie sie sind.",
+  chapo="Diesen Monat hat die Tastatur das Luxemburgisch des Alltags gelernt, die App hat jetzt ihr eigenes Logo und einen neuen Namen, das Wierderbuch hilft Ihnen besser beim Lernen, und die Papierkarten nehmen Gestalt an.",
+  desc="Die Tastatur schlägt die Wörter vor, die man wirklich sagt, die App hat ihr eigenes Logo und einen neuen Namen, das Wierderbuch hilft beim Lernen, und die Papierkarten nehmen Gestalt an: die Neuheiten im Dezember.")
+T['pt'].update(
+  s2_v='Novo logótipo, novo nome', s2_h='A aplicação tem agora o seu próprio logótipo, e muda de nome',
+  s2_p="O seu logótipo é a tecla «Ë», a letra que faz o luxemburguês, claro ou escuro conforme o seu telemóvel.</p>\n      <p>E a aplicação muda de nome: passa a chamar-se <strong>De Lëtzebuerger Clavier</strong>. É esse o nome que vai ver por baixo do logótipo, no ecrã inicial, na lista de teclados do seu telemóvel e no Google Play. Nada mais muda: as suas palavras, as suas cartas e as suas definições ficam como estão.",
+  chapo="Este mês, o teclado aprendeu o luxemburguês do dia a dia, a aplicação tem agora o seu próprio logótipo e muda de nome, o Wierderbuch ajuda-o a aprender melhor, e as cartas em papel ganham forma.",
+  desc="O teclado sugere as palavras que realmente se dizem, a aplicação tem o seu próprio logótipo e um novo nome, o Wierderbuch ajuda a aprender, e as cartas em papel ganham forma: as novidades de dezembro.")
+
+
 def a(s):
     """Un texte pour un attribut."""
     return html.escape(s, quote=True).replace('&#x27;', "'")
@@ -450,6 +473,11 @@ def m_p(p, top=10):
     return f'<tr><td style="padding:{top}px 32px 0;"><p style="margin:0; {TXT}">{p}</p></td></tr>'
 
 
+def m_ps(texte, top=10):
+    """Plusieurs paragraphes séparés comme dans la page web."""
+    return '\n'.join(m_p(x, top) for x in texte.split('</p>\n      <p>'))
+
+
 def m_ul(items, top=10):
     lis = '\n'.join(f'    <li style="margin:0 0 6px;">{x}</li>' for x in items)
     return f'<tr><td style="padding:{top}px 32px 0; {TXT}">\n  <ul style="margin:0; padding-left:20px;">\n{lis}\n  </ul>\n</td></tr>'
@@ -513,7 +541,7 @@ def mail(l):
 
 <!-- Nouveau nom -->
 {m_titre(t["s2_v"], t["s2_h"])}
-{m_p(t["s2_p"])}
+{m_ps(t["s2_p"])}
 {m_img(SITE + "Screenshots/lux_icone_touche.png", 420, t["s2_alt"], t["s2_cap"], False)}
 
 {FILET}
