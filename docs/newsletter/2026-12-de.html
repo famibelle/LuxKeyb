@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De Lëtzebuerger Clavier, Dezember 2026</title>
+<meta name="description" content="Die Tastatur schlägt die Wörter vor, die man wirklich sagt, bekommt einen neuen Namen und ein neues Symbol, das Wierderbuch hilft beim Lernen, und die Papierkarten nehmen Gestalt an: die Neuheiten im Dezember.">
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="De Lëtzebuerger Clavier">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Eine Tastatur, die wie Sie spricht">
+<meta property="og:description" content="Die Tastatur schlägt die Wörter vor, die man wirklich sagt, bekommt einen neuen Namen und ein neues Symbol, das Wierderbuch hilft beim Lernen, und die Papierkarten nehmen Gestalt an: die Neuheiten im Dezember.">
+<meta property="og:url" content="https://famibelle.github.io/LuxKeyb/newsletter/2026-12-de.html">
+<meta property="og:image" content="https://famibelle.github.io/LuxKeyb/newsletter/2026-12/partage-de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Die Tastatur schlägt nach „du“ „hues“ vor, die Taste „Ë“ des neuen Symbols und die vier Kartenboxen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eine Tastatur, die wie Sie spricht">
+<meta name="twitter:description" content="Die Tastatur schlägt die Wörter vor, die man wirklich sagt, bekommt einen neuen Namen und ein neues Symbol, das Wierderbuch hilft beim Lernen, und die Papierkarten nehmen Gestalt an: die Neuheiten im Dezember.">
+<meta name="twitter:image" content="https://famibelle.github.io/LuxKeyb/newsletter/2026-12/partage-de.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+
+/* Mise en page : la même lettre d'une colonne qu'en octobre et novembre. */
+:root{
+  --fond:#f3f6f9; --papier:#ffffff; --encre:#17212b; --doux:#56636f; --filet:#dbe3ea;
+  --rouge:#ed2939; --bleu:#00a1de; --bleu-encre:#006f9a; --puce:#eef4f8;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --texte:Literata, Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --fond:#0e141a; --papier:#151d25; --encre:#e8eef3; --doux:#9aa8b4; --filet:#2a3641;
+  --rouge:#ff5a66; --bleu:#3cbcef; --bleu-encre:#7fd3f5; --puce:#1c2731; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --fond:#0e141a; --papier:#151d25; --encre:#e8eef3; --doux:#9aa8b4; --filet:#2a3641;
+  --rouge:#ff5a66; --bleu:#3cbcef; --bleu-encre:#7fd3f5; --puce:#1c2731; color-scheme:dark}
+
+body{background:var(--fond); color:var(--encre); font:17px/1.6 var(--texte); padding:32px 16px 48px}
+.lettre{max-width:660px; margin:0 auto; background:var(--papier); border:1px solid var(--filet); border-radius:6px; overflow:hidden}
+.drapeau{display:flex; height:6px}
+.drapeau span{flex:1}
+.drapeau span:nth-child(1){background:#ed2939}.drapeau span:nth-child(2){background:#fff; border-block:1px solid var(--filet)}.drapeau span:nth-child(3){background:#00a1de}
+.corps{padding:36px clamp(20px,6vw,48px) 40px; display:grid; gap:40px}
+
+header{display:grid; gap:14px}
+.tete{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font:600 12px/1 var(--display); letter-spacing:.12em; text-transform:uppercase; color:var(--doux)}
+.langues-nl{display:flex; gap:6px; flex-wrap:wrap}
+.langues-nl a{font:600 12px/1 var(--display); letter-spacing:.08em; color:var(--doux); text-decoration:none; padding:6px 9px; border:1px solid var(--filet); border-radius:99px}
+.langues-nl a[aria-current]{background:var(--encre); color:var(--papier); border-color:var(--encre)}
+.langues-nl a:hover{border-color:var(--doux)}
+h1{font:800 clamp(30px,6.4vw,44px)/1.05 var(--display); letter-spacing:-.02em; margin:0; text-wrap:balance}
+h1 em{font-style:normal; color:var(--rouge)}
+.chapo{margin:0; font-size:19px; color:var(--doux); max-width:60ch}
+
+section{display:grid; gap:12px}
+h2{font:700 24px/1.2 var(--display); letter-spacing:-.01em; margin:0; text-wrap:balance}
+h3{font:700 18px/1.25 var(--display); margin:6px 0 0}
+.version{font:600 12px/1 var(--display); letter-spacing:.08em; text-transform:uppercase; color:var(--bleu-encre)}
+p{margin:0; max-width:62ch}
+ul{margin:0; padding-left:1.1em; display:grid; gap:6px}
+li::marker{color:var(--rouge)}
+hr{border:0; border-top:1px solid var(--filet); margin:0}
+a{color:var(--bleu-encre)}
+
+.bref{background:var(--puce); border-radius:8px; padding:20px 22px; display:grid; gap:10px}
+.bref h2{font-size:19px}
+
+/* Images */
+.eventail{display:flex; justify-content:center; align-items:flex-end; padding:14px 0 6px}
+.eventail img{height:auto; width:min(27%,170px); border-radius:4%/2.9%; box-shadow:0 10px 24px rgba(15,25,35,.24); position:relative}
+.eventail img:nth-child(1){transform:rotate(-10deg) translate(24%,9%)}
+.eventail img:nth-child(2){transform:rotate(-3.5deg) translate(8%,0); z-index:1}
+.eventail img:nth-child(3){transform:rotate(3.5deg) translate(-8%,0); z-index:2}
+.eventail img:nth-child(4){transform:rotate(10deg) translate(-24%,9%); z-index:3}
+.legende-eventail{text-align:center; font:500 15px/1.5 var(--display); color:var(--doux); margin:22px auto 0; max-width:52ch}
+figure{margin:4px 0 0; display:grid; gap:8px; justify-items:center}
+figure img{height:auto; border-radius:10px; border:1px solid var(--filet); display:block}
+figcaption{font:500 13px/1.45 var(--display); color:var(--doux); text-align:center; max-width:52ch}
+.ecran{max-width:min(100%,480px)}
+.haute{max-width:min(100%,280px)}
+.large{max-width:100%}
+@media (prefers-reduced-motion: reduce){.eventail img{transform:none!important}}
+
+/* Les quatre boîtes du jeu */
+.boites{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:10px}
+.boite{border:1px solid var(--filet); border-left:6px solid var(--teinte); border-radius:8px; padding:12px 14px; display:grid; gap:4px}
+.boite strong{font:700 16px/1.25 var(--display)}
+.boite span{font-size:15px; color:var(--doux)}
+.chiffres{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center}
+.chiffres div{background:var(--puce); border-radius:8px; padding:12px 6px; display:grid; gap:4px}
+.chiffres b{font:800 26px/1 var(--display); color:var(--rouge)}
+.chiffres span{font:500 13px/1.3 var(--display); color:var(--doux)}
+
+.sondage{background:var(--puce); border-radius:10px; padding:20px 22px; display:grid; gap:14px; margin-top:6px}
+.sondage .question{font:700 20px/1.3 var(--display)}
+.reponses{display:flex; flex-wrap:wrap; gap:10px}
+.note-sondage{font-size:15px; color:var(--doux)}
+
+.appel{display:grid; gap:14px; justify-items:start}
+.bouton{display:inline-block; background:var(--rouge); color:#fff; text-decoration:none; font:700 16px/1 var(--display); padding:15px 22px; border-radius:8px}
+.bouton.second{background:transparent; color:var(--encre); border:2px solid var(--encre)}
+.bouton:focus-visible{outline:3px solid var(--bleu); outline-offset:3px}
+.slogan{font:700 20px/1.3 var(--display); margin:0}
+footer{font-size:13px; color:var(--doux); display:grid; gap:6px}
+.citation{background:var(--puce); border-radius:10px; padding:14px 18px; display:grid; gap:4px; font-style:italic}
+.citation p{font-size:18px}
+.a-capturer{border:2px dashed var(--rouge); border-radius:10px; padding:18px; text-align:center; font:600 14px/1.5 var(--display); color:var(--rouge)}
+</style>
+</head>
+<body>
+<article class="lettre">
+  <div class="drapeau" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="corps">
+
+    <header>
+      <div class="tete"><span>De Lëtzebuerger Clavier</span><span>Dezember 2026</span></div>
+      <nav class="langues-nl" aria-label="Sprache"><a href="2026-12.html" lang="fr">FR</a><a href="2026-12-en.html" lang="en">EN</a><a href="2026-12-de.html" lang="de" aria-current="page">DE</a><a href="2026-12-pt.html" lang="pt">PT</a></nav>
+      <h1>Eine Tastatur, die <em>wie Sie spricht</em></h1>
+      <p class="chapo">Diesen Monat hat die Tastatur das Luxemburgisch des Alltags gelernt, sie hat einen neuen Namen und ein neues Symbol, das Wierderbuch hilft Ihnen besser beim Lernen, und die Papierkarten nehmen Gestalt an.</p>
+    </header>
+
+    <section>
+      <span class="version">Vorschläge</span>
+      <h2>Sie schlägt die Wörter vor, die man wirklich sagt</h2>
+      <p>Die Tastatur hat aus den 45.000 Beispielsätzen des offiziellen Wörterbuchs gelernt, die das Zenter fir d'Lëtzebuerger Sprooch geschrieben hat. Nach „du“ schlägt sie jetzt „hues“ oder „muss“ vor statt französischer Wörter. Nach „kanns du“ oder „weess du“ hat sie endlich etwas vorzuschlagen.</p>
+      <figure>
+        <img class="haute" src="../Screenshots/lux_suggestions_du.gif" alt="Das Übungsfeld der Hilfe, darunter die Tastatur. 1. Man tippt „Du“ und ein Leerzeichen: Die Leiste über den Buchstaben schlägt „hues“, „muss“ und „jour“ vor. 2. Man tippt auf „hues“: Der Text lautet nun „Du hues“, und die Leiste schlägt schon die Fortsetzung vor, „eng“ und „dech“." width="420" height="694" loading="lazy">
+        <figcaption>Nach „du“ schlägt die Tastatur „hues“ oder „muss“ vor.</figcaption>
+      </figure>
+      <p>Und sie kennt 1.300 Wörter mehr: Davon profitieren auch die Spiele und die Karten im Heft.</p>
+    </section>
+
+    <hr>
+
+    <section>
+      <span class="version">Neuer Name</span>
+      <h2>Suchen Sie die Taste „Ë“</h2>
+      <p>Die App heißt jetzt <strong>De Lëtzebuerger Clavier</strong>, und ihr Symbol ist die Taste „Ë“, der Buchstabe, der das Luxemburgische ausmacht. Sie erscheint hell oder dunkel, je nach Ihrem Handy. Sonst ändert sich nichts: Ihre Wörter, Ihre Karten und Ihre Einstellungen bleiben, wie sie sind.</p>
+      <figure>
+        <img class="ecran" src="../Screenshots/lux_icone_touche.png" alt="Zwei Vorschaubilder nebeneinander. 1. Auf hellem Grund das App-Symbol: ein himmelblaues Quadrat mit abgerundeten Ecken, in der Mitte eine erhabene weiße Taste mit einem schwarzen großen E und zwei roten Punkten darüber, das Ë. 2. Auf dunklem Grund dasselbe Symbol: Das Quadrat wird anthrazitgrau, die Taste schiefergrau, der Buchstabe bleibt weiß und die beiden Punkte rot." width="632" height="392" loading="lazy">
+        <figcaption>Das neue Symbol, hell und dunkel.</figcaption>
+      </figure>
+    </section>
+
+    <hr>
+
+    <section>
+      <span class="version">Wierderbuch</span>
+      <h2>Das Wörterbuch hilft beim Lernen</h2>
+      <p>Jedes Wort zeigt jetzt seine Wortart. Tippen Sie „Haus“: Sie sehen sofort, dass es ein sächliches Substantiv ist und dass „hausen“ ein Verb ist.</p>
+      <p>In den Beispielsätzen ist das Wort fett gedruckt, und seine Übersetzung ebenfalls. Die beiden Sätze entsprechen sich auf einen Blick:</p>
+      <div class="citation">
+        <p lang="lb">ech si vun enger <strong>Bei</strong> gepickt ginn</p>
+        <p>ich wurde von einer <strong>Biene</strong> gestochen</p>
+      </div>
+      <figure>
+        <img class="ecran" src="../Screenshots/lux_glose_gras_fiche.gif" alt="Der Eintrag „Haus“ im Wörterbuch der App: das Wort groß, das Etikett „Neutrum“, die Bedeutung, dann der Beispielsatz „mir hunn nach vill Aarbecht ronderëm eist neit Haus“ mit seiner Übersetzung grau darunter und ein zweiter Beispielsatz. Ein gelber Marker hebt zuerst „Haus“ im luxemburgischen Satz hervor, dann das entsprechende Wort in der Übersetzung." width="600" height="436" loading="lazy">
+        <figcaption>Das Wort und seine Übersetzung stechen gemeinsam hervor.</figcaption>
+      </figure>
+    </section>
+
+    <hr>
+
+    <div>
+      <div class="eventail">
+        <img src="2026-12/carte_dos.webp" alt="Die Rückseite der Karten: graviertes Nachtblau, ein goldener Rahmen und in der Mitte die Taste Ë, umgeben vom Namen Wuertduell" width="360" height="503">
+        <img src="2026-12/carte_0.webp" alt="Die Karte „Hond“ (Hund)" width="360" height="503">
+        <img src="2026-12/carte_1.webp" alt="Die Karte „spillen“ (spielen)" width="360" height="503">
+        <img src="2026-12/carte_2.webp" alt="Die sehr seltene Karte „Kanéngchen“ (Kaninchen) mit goldenem Rahmen" width="360" height="503">
+      </div>
+      <p class="legende-eventail">Jedes Wort, das Sie beim Spielen gewinnen, wird zu einer Karte, mit seiner Bedeutung, einem Satz aus dem offiziellen Wörterbuch und einer Landschaft des Landes.</p>
+    </div>
+
+    <section>
+      <span class="version">Das Heft</span>
+      <h2>Eine Reihe A2 und Karten, die man von hinten errät</h2>
+      <ul>
+        <li><strong>Eine Reihe „Niveau A2“</strong>: Die Wörter der zweiten Stufe haben ihre eigene Sammlung, nach Themen geordnet. Die Reihe „Niveau A1“ bekommt dabei fünfzehn Wörter dazu.</li>
+        <li><strong>Die Rückseite verrät den Wert der Karte</strong>: Zinn für eine häufige Karte, Silber für eine seltene, Gold und ein leuchtender Schein für eine sehr seltene. Sie wissen, was Sie umdrehen, bevor Sie es umgedreht haben.</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section>
+      <span class="version">Die Papierkarten</span>
+      <h2>Das Kartenspiel nimmt Gestalt an</h2>
+      <p>Im November haben wir Sie gefragt, ob Ihre Karten auch auf Papier lebendig werden sollen. Danke, wenn Sie geantwortet haben! Während wir Ihre Antworten lesen, geht das Projekt voran:</p>
+      <ul>
+        <li>Die 208 Karten der vier Boxen sind bereit für die Druckerei, mit der Taste „Ë“ auf der Rückseite, wie das Symbol der App.</li>
+        <li>Das Wort ist in seinem Beispielsatz fett gedruckt, auf Luxemburgisch wie auf Französisch.</li>
+        <li>Sätze, die an Kinder denken, weiterhin aus dem offiziellen Wörterbuch: „wat méchs du do?“ für „maachen“ oder „iess dach net ëmmer dat selwecht, probéier emol eppes Neies!“ für „probéieren“.</li>
+        <li>Die Bedeutung jedes Wortes stammt von der Website des offiziellen Wörterbuchs, lod.lu.</li>
+      </ul>
+      <figure>
+        <img class="large" src="2026-12/boites.webp" alt="Die vier Boxen des Wuertduell, nachtblau und gold, mit der Taste Ë oben links: Starterbox, Erweiterung, Niveau A1 und Niveau A2." width="1000" height="414" loading="lazy">
+        <figcaption>Die vier Boxen, so wie sie in die Druckerei gehen würden.</figcaption>
+      </figure>
+      <p>Über Termin und Preis ist noch nichts entschieden: Wir halten Sie hier auf dem Laufenden.</p>
+      <div class="sondage">
+        <p class="question">Noch nicht geantwortet? Hätten Sie Lust auf dieses Spiel?</p>
+        <div class="reponses">
+          <a class="bouton" href="https://famibelle.github.io/LuxKeyb/sondage-cartes-de.html?envie=oui&amp;source=newsletter-2026-12">Ja, das hätte ich gern</a>
+          <a class="bouton second" href="https://famibelle.github.io/LuxKeyb/sondage-cartes-de.html?envie=peut-etre&amp;source=newsletter-2026-12">Vielleicht</a>
+          <a class="bouton second" href="https://famibelle.github.io/LuxKeyb/sondage-cartes-de.html?envie=non&amp;source=newsletter-2026-12">Nichts für mich</a>
+        </div>
+        <p class="note-sondage">Ein Klick genügt. Die anderen Fragen, auch die zum Preis, sind freiwillig.</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <section>
+      <span class="version">Termine</span>
+      <h2>Wir sehen uns auf der Fierkelsmaart</h2>
+      <p>Am Sonntag, dem 4. April 2027, hat De Lëtzebuerger Clavier seinen Stand auf der Fierkelsmaart. Probieren Sie die Tastatur aus und sagen Sie uns, welche Wörter noch fehlen. Ort und Uhrzeiten folgen in einem der nächsten Newsletter.</p>
+    </section>
+
+    <div class="bref">
+      <h2>Und etwas fürs Auge</h2>
+      <p>Die Landschaften der Karten sind jetzt aus Scherenschnittpapier, nach Fotos neu gezeichnet: die Rote Brücke, die Burg Vianden über dem Nebel, das Riesenrad der Schueberfouer … und siebzehn neue Orte. Auf der geöffneten Karte zieht der Nebel vorbei, das Riesenrad dreht sich, das Wasser stürzt die Fälle hinab.</p>
+      <p>Und bei Karten, die Sie im Winter gewonnen haben, schütteln Sie das Handy: Der Schnee fällt in Brocken von den Dächern und baut sich unter den Flocken langsam wieder auf.</p>
+    </div>
+
+    <div class="appel">
+      <p class="slogan">Sie sprechen es. Jetzt schreiben Sie es.</p>
+      <a class="bouton" href="https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard&amp;hl=de">Bei Google Play aktualisieren</a>
+    </div>
+
+    <hr>
+
+    <footer>
+      <p>De Lëtzebuerger Clavier, kostenlos für Android, ab 16 Jahren. Version 42.1.1.</p>
+      <p>Eine Idee, ein fehlendes Wort? <a href="https://famibelle.github.io/LuxKeyb/feedbacks_form.html">Schreiben Sie uns</a>. Probieren Sie die Tastatur ohne Installation im <a href="https://famibelle.github.io/LuxKeyb/simulateur.html">Simulator</a> aus.</p>
+      <p><a href="./">Alle Newsletter</a></p>
+    </footer>
+  </div>
+</article>
+</body>
+</html>
