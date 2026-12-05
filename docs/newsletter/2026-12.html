@@ -111,6 +111,10 @@ footer{font-size:13px; color:var(--doux); display:grid; gap:6px}
 .citation{background:var(--puce); border-radius:10px; padding:14px 18px; display:grid; gap:4px; font-style:italic}
 .citation p{font-size:18px}
 .a-capturer{border:2px dashed var(--rouge); border-radius:10px; padding:18px; text-align:center; font:600 14px/1.5 var(--display); color:var(--rouge)}
+.partage{display:grid; gap:8px; justify-items:start}
+button.bouton{cursor:pointer; font:700 16px/1 var(--display); border:2px solid var(--encre)}
+.partage-haut button.bouton{font-size:14px; padding:10px 14px}
+.partage p{font:500 14px/1.45 var(--display); color:var(--doux); max-width:52ch}
 </style>
 </head>
 <body>
@@ -123,6 +127,7 @@ footer{font-size:13px; color:var(--doux); display:grid; gap:6px}
       <nav class="langues-nl" aria-label="Langue"><a href="2026-12.html" lang="fr" aria-current="page">FR</a><a href="2026-12-en.html" lang="en">EN</a><a href="2026-12-de.html" lang="de">DE</a><a href="2026-12-pt.html" lang="pt">PT</a></nav>
       <h1>Un clavier qui parle <em>comme vous</em></h1>
       <p class="chapo">Ce mois-ci, le clavier a appris le luxembourgeois de tous les jours, l'appli a désormais son propre logo et change de nom, le Wierderbuch vous aide mieux à apprendre, et les cartes en papier prennent forme.</p>
+      <div class="partage partage-haut"><button type="button" class="bouton second partager">✉️ Partager par e-mail</button><p class="partage-retour" role="status"></p></div>
     </header>
 
     <section>
@@ -234,6 +239,8 @@ footer{font-size:13px; color:var(--doux); display:grid; gap:6px}
       <a class="bouton" href="https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard">Mettre à jour sur Google Play</a>
     </div>
 
+    <div class="partage partage-bas"><button type="button" class="bouton second partager">✉️ Partager par e-mail</button><p class="partage-retour" role="status"></p></div>
+
     <hr>
 
     <footer>
@@ -243,5 +250,35 @@ footer{font-size:13px; color:var(--doux); display:grid; gap:6px}
     </footer>
   </div>
 </article>
+<script>
+/* Partager par e-mail : la version mail de la lettre est copiée en entier, mise en
+   page comprise, puis la messagerie s'ouvre avec l'objet rempli ; on y colle la lettre.
+   La copie part du clic (ClipboardItem reçoit des promesses), sinon le navigateur la refuse. */
+(function () {
+  var OBJET = "De Lëtzebuerger Clavier : Un clavier qui parle comme vous", LIEN = "https://famibelle.github.io/LuxKeyb/newsletter/2026-12.html";
+  var LIRE = "Lire la lettre en ligne :", OK = "La lettre est copiée. Votre messagerie s'ouvre : collez-la dans le message (Ctrl+V, ou appui long puis Coller).", KO = "Copie impossible dans ce navigateur. Votre messagerie s'ouvre avec le lien de la lettre.";
+  var MAIL = '2026-12-mail.html';
+  function ouvrir() {
+    location.href = 'mailto:?subject=' + encodeURIComponent(OBJET) + '&body=' + encodeURIComponent(LIRE + '\n' + LIEN);
+  }
+  document.querySelectorAll('.partager').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var retour = b.parentNode.querySelector('.partage-retour');
+      var lettre = fetch(MAIL).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) {
+          var l = new DOMParser().parseFromString(t, 'text/html').getElementById('lettre');
+          if (!l) throw new Error('lettre');
+          return { html: '<meta charset="utf-8">' + l.outerHTML, texte: l.textContent.replace(/\s+\n/g, '\n') };
+        });
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html': lettre.then(function (x) { return new Blob([x.html], { type: 'text/html' }); }),
+          'text/plain': lettre.then(function (x) { return new Blob([x.texte], { type: 'text/plain' }); })
+        })]).then(function () { retour.textContent = OK; ouvrir(); }, function () { retour.textContent = KO; ouvrir(); });
+      } catch (e) { retour.textContent = KO; ouvrir(); }
+    });
+  });
+})();
+</script>
 </body>
 </html>

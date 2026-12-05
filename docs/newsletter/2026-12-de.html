@@ -111,6 +111,10 @@ footer{font-size:13px; color:var(--doux); display:grid; gap:6px}
 .citation{background:var(--puce); border-radius:10px; padding:14px 18px; display:grid; gap:4px; font-style:italic}
 .citation p{font-size:18px}
 .a-capturer{border:2px dashed var(--rouge); border-radius:10px; padding:18px; text-align:center; font:600 14px/1.5 var(--display); color:var(--rouge)}
+.partage{display:grid; gap:8px; justify-items:start}
+button.bouton{cursor:pointer; font:700 16px/1 var(--display); border:2px solid var(--encre)}
+.partage-haut button.bouton{font-size:14px; padding:10px 14px}
+.partage p{font:500 14px/1.45 var(--display); color:var(--doux); max-width:52ch}
 </style>
 </head>
 <body>
@@ -123,6 +127,7 @@ footer{font-size:13px; color:var(--doux); display:grid; gap:6px}
       <nav class="langues-nl" aria-label="Sprache"><a href="2026-12.html" lang="fr">FR</a><a href="2026-12-en.html" lang="en">EN</a><a href="2026-12-de.html" lang="de" aria-current="page">DE</a><a href="2026-12-pt.html" lang="pt">PT</a></nav>
       <h1>Eine Tastatur, die <em>wie Sie spricht</em></h1>
       <p class="chapo">Diesen Monat hat die Tastatur das Luxemburgisch des Alltags gelernt, die App hat jetzt ihr eigenes Logo und einen neuen Namen, das Wierderbuch hilft Ihnen besser beim Lernen, und die Papierkarten nehmen Gestalt an.</p>
+      <div class="partage partage-haut"><button type="button" class="bouton second partager">✉️ Per E-Mail teilen</button><p class="partage-retour" role="status"></p></div>
     </header>
 
     <section>
@@ -234,6 +239,8 @@ footer{font-size:13px; color:var(--doux); display:grid; gap:6px}
       <a class="bouton" href="https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard&amp;hl=de">Bei Google Play aktualisieren</a>
     </div>
 
+    <div class="partage partage-bas"><button type="button" class="bouton second partager">✉️ Per E-Mail teilen</button><p class="partage-retour" role="status"></p></div>
+
     <hr>
 
     <footer>
@@ -243,5 +250,35 @@ footer{font-size:13px; color:var(--doux); display:grid; gap:6px}
     </footer>
   </div>
 </article>
+<script>
+/* Partager par e-mail : la version mail de la lettre est copiée en entier, mise en
+   page comprise, puis la messagerie s'ouvre avec l'objet rempli ; on y colle la lettre.
+   La copie part du clic (ClipboardItem reçoit des promesses), sinon le navigateur la refuse. */
+(function () {
+  var OBJET = "De Lëtzebuerger Clavier: Eine Tastatur, die wie Sie spricht", LIEN = "https://famibelle.github.io/LuxKeyb/newsletter/2026-12-de.html";
+  var LIRE = "Den Newsletter online lesen:", OK = "Der Newsletter ist kopiert. Ihr E-Mail-Programm öffnet sich: Fügen Sie ihn in die Nachricht ein (Strg+V oder lange drücken, dann Einfügen).", KO = "Kopieren ist in diesem Browser nicht möglich. Ihr E-Mail-Programm öffnet sich mit dem Link zum Newsletter.";
+  var MAIL = '2026-12-de-mail.html';
+  function ouvrir() {
+    location.href = 'mailto:?subject=' + encodeURIComponent(OBJET) + '&body=' + encodeURIComponent(LIRE + '\n' + LIEN);
+  }
+  document.querySelectorAll('.partager').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var retour = b.parentNode.querySelector('.partage-retour');
+      var lettre = fetch(MAIL).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (t) {
+          var l = new DOMParser().parseFromString(t, 'text/html').getElementById('lettre');
+          if (!l) throw new Error('lettre');
+          return { html: '<meta charset="utf-8">' + l.outerHTML, texte: l.textContent.replace(/\s+\n/g, '\n') };
+        });
+      try {
+        navigator.clipboard.write([new ClipboardItem({
+          'text/html': lettre.then(function (x) { return new Blob([x.html], { type: 'text/html' }); }),
+          'text/plain': lettre.then(function (x) { return new Blob([x.texte], { type: 'text/plain' }); })
+        })]).then(function () { retour.textContent = OK; ouvrir(); }, function () { retour.textContent = KO; ouvrir(); });
+      } catch (e) { retour.textContent = KO; ouvrir(); }
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -273,6 +273,74 @@ T['pt'].update(
   desc="O teclado sugere as palavras que realmente se dizem, a aplicação tem o seu próprio logótipo e um novo nome, o Wierderbuch ajuda a aprender, e as cartas em papel ganham forma: as novidades de dezembro.")
 
 
+# Partage par e-mail depuis la page (Medhi, 2026-12-05) : la lettre copiée en entier,
+# et un objet qui commence par le nom de l'appli.
+APPLI = 'De Lëtzebuerger Clavier'
+PARTAGE = {
+  'fr': dict(sep=' : ', bouton='✉️ Partager par e-mail', lire='Lire la lettre en ligne :',
+    ok="La lettre est copiée. Votre messagerie s'ouvre : collez-la dans le message (Ctrl+V, ou appui long puis Coller).",
+    ko="Copie impossible dans ce navigateur. Votre messagerie s'ouvre avec le lien de la lettre."),
+  'en': dict(sep=': ', bouton='✉️ Share by email', lire='Read the letter online:',
+    ok='The letter is copied. Your email app is opening: paste it into the message (Ctrl+V, or long press then Paste).',
+    ko='Copying is not possible in this browser. Your email app is opening with the link to the letter.'),
+  'de': dict(sep=': ', bouton='✉️ Per E-Mail teilen', lire='Den Newsletter online lesen:',
+    ok='Der Newsletter ist kopiert. Ihr E-Mail-Programm öffnet sich: Fügen Sie ihn in die Nachricht ein (Strg+V oder lange drücken, dann Einfügen).',
+    ko='Kopieren ist in diesem Browser nicht möglich. Ihr E-Mail-Programm öffnet sich mit dem Link zum Newsletter.'),
+  'pt': dict(sep=': ', bouton='✉️ Partilhar por e-mail', lire='Ler a newsletter online:',
+    ok='A newsletter foi copiada. O seu e-mail vai abrir: cole-a na mensagem (Ctrl+V, ou toque longo e depois Colar).',
+    ko='Não é possível copiar neste navegador. O seu e-mail vai abrir com a ligação para a newsletter.'),
+}
+for _l in T:
+    T[_l]['objet'] = APPLI + PARTAGE[_l]['sep'] + T[_l]['titre']
+
+CSS_PARTAGE = """.partage{display:grid; gap:8px; justify-items:start}
+button.bouton{cursor:pointer; font:700 16px/1 var(--display); border:2px solid var(--encre)}
+.partage-haut button.bouton{font-size:14px; padding:10px 14px}
+.partage p{font:500 14px/1.45 var(--display); color:var(--doux); max-width:52ch}
+"""
+
+
+def partage(l, ou):
+    t, P = T[l], PARTAGE[l]
+    return (f'<div class="partage partage-{ou}"><button type="button" class="bouton second partager">{P["bouton"]}</button>'
+            f'<p class="partage-retour" role="status"></p></div>')
+
+
+def script_partage(l):
+    t, P = T[l], PARTAGE[l]
+    j = lambda x: json.dumps(x, ensure_ascii=False)
+    return f"""<script>
+/* Partager par e-mail : la version mail de la lettre est copiée en entier, mise en
+   page comprise, puis la messagerie s'ouvre avec l'objet rempli ; on y colle la lettre.
+   La copie part du clic (ClipboardItem reçoit des promesses), sinon le navigateur la refuse. */
+(function () {{
+  var OBJET = {j(t['objet'])}, LIEN = {j(SITE + 'newsletter/2026-12' + t['sx'] + '.html')};
+  var LIRE = {j(P['lire'])}, OK = {j(P['ok'])}, KO = {j(P['ko'])};
+  var MAIL = '2026-12{t['sx']}-mail.html';
+  function ouvrir() {{
+    location.href = 'mailto:?subject=' + encodeURIComponent(OBJET) + '&body=' + encodeURIComponent(LIRE + '\\n' + LIEN);
+  }}
+  document.querySelectorAll('.partager').forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      var retour = b.parentNode.querySelector('.partage-retour');
+      var lettre = fetch(MAIL).then(function (r) {{ if (!r.ok) throw new Error(r.status); return r.text(); }})
+        .then(function (t) {{
+          var l = new DOMParser().parseFromString(t, 'text/html').getElementById('lettre');
+          if (!l) throw new Error('lettre');
+          return {{ html: '<meta charset="utf-8">' + l.outerHTML, texte: l.textContent.replace(/\\s+\\n/g, '\\n') }};
+        }});
+      try {{
+        navigator.clipboard.write([new ClipboardItem({{
+          'text/html': lettre.then(function (x) {{ return new Blob([x.html], {{ type: 'text/html' }}); }}),
+          'text/plain': lettre.then(function (x) {{ return new Blob([x.texte], {{ type: 'text/plain' }}); }})
+        }})]).then(function () {{ retour.textContent = OK; ouvrir(); }}, function () {{ retour.textContent = KO; ouvrir(); }});
+      }} catch (e) {{ retour.textContent = KO; ouvrir(); }}
+    }});
+  }});
+}})();
+</script>"""
+
+
 def a(s):
     """Un texte pour un attribut."""
     return html.escape(s, quote=True).replace('&#x27;', "'")
@@ -337,6 +405,7 @@ def web(l, style):
       {nav(l)}
       <h1>{t["h1a"]}<em>{t["h1b"]}</em></h1>
       <p class="chapo">{t["chapo"]}</p>
+      {partage(l, 'haut')}
     </header>
 
     <section>
@@ -440,6 +509,8 @@ def web(l, style):
       <a class="bouton" href="{PLAY}{t["hl"]}">{t["play"]}</a>
     </div>
 
+    {partage(l, 'bas')}
+
     <hr>
 
     <footer>
@@ -449,6 +520,7 @@ def web(l, style):
     </footer>
   </div>
 </article>
+{script_partage(l)}
 </body>
 </html>
 '''
@@ -514,9 +586,9 @@ def mail(l):
     debut = nov[:nov.index('<tr><td style="padding:30px 32px 0;')]
     fin = nov[nov.index('<!--desinscription-->') + len('<!--desinscription-->'):]
     debut = debut.replace('2026-11', '2026-12')
-    debut = re.sub(r'<title>[^<]*</title>', f'<title>Newsletter {t["mois_mail"]} · mail</title>', debut)
+    debut = re.sub(r'<title>[^<]*</title>', f'<title>{html.escape(t["objet"])}</title>', debut)
     titre_nov = re.search(r"'<title>' \+ (\"[^\"]*\") \+ '</title>", fin).group(1)
-    fin = fin.replace(titre_nov, json.dumps(t['titre'], ensure_ascii=False))
+    fin = fin.replace(titre_nov, json.dumps(t['objet'], ensure_ascii=False))
     corps = f'''<tr><td style="padding:30px 32px 0; {SANS} font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:#56636f;">
   De Lëtzebuerger Clavier · {t["mois"]}
 </td></tr>
@@ -625,6 +697,8 @@ def mail(l):
 if __name__ == '__main__':
     fr = (D / '2026-12.html').read_text()
     style = fr[fr.index('<style>'):fr.index('</style>') + 8]
+    if '.partage{' not in style:
+        style = style.replace('</style>', CSS_PARTAGE + '</style>')
     if '.langues-nl' not in style:
         raise SystemExit('le style de 2026-12.html a perdu le sélecteur de langue')
     for l in LANGS:
