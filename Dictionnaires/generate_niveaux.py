@@ -184,7 +184,10 @@ MANUELS = {
     'Info': ('information', 'Information', 'information', 'informação'),  # → INFORMATIOUN1
     'opspären': ('ouvrir, déverrouiller, ouvrir la porte (à)', 'aufschließen', 'to unlock',
                  'abrir, abrir a porta (a)'),                          # en [Claude]
-    'Rand': ('rand', 'Rand', 'rand', 'rand'),                          # RAND3, la monnaie ; en [Claude]
+    # RAND3, la monnaie ; en [Claude]. Ce sens s'impose à toute l'appli, qui
+    # disait « bovin, bœuf domestique femelle, bord » : gardé parce que c'est
+    # la liste officielle (propriétaire, 2026-12-05).
+    'Rand': ('rand', 'Rand', 'rand', 'rand'),
     'WG': ('colocation', 'Wohngemeinschaft, WG', 'houseshare, flat-share',
            'habitação partilhada'),                                    # → WUNNGEMEINSCHAFT1
     'domat': ('avec cela', 'damit', 'with that', 'com isso'),          # [composé] DO2 + MAT1
