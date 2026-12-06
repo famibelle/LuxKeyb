@@ -38,7 +38,7 @@ le message et, dessous, le clavier qui propose « Schueberfouer ». Puis suggest
 dictée, Wierderbuch, jeux, carnet
 (20 s à eux cinq), puis
 l'appel à télécharger : badge Google Play, puis une barre de recherche qui
-tape « Lëtzebuergesch Clavier ». Pas de « lien dans la bio » : la vidéo est
+tape « De Lëtzebuerger Clavier ». Pas de « lien dans la bio » : la vidéo est
 publiée depuis un compte personnel, elle doit se suffire à elle-même. Le badge
 (`badge_google_play_fr.png`) est `docs/assets/google-play-badge-fr.svg` rendu
 par Chromium, le texte en Inter faute de Google Sans.
@@ -56,3 +56,18 @@ grille de Mäi Carnet, la série des paysages). Les autres captures de cartes
 de `docs/Screenshots` ont l'ancien fond uni ou le filigrane « LuxKeyb », tirées
 de `docs/Screenshots`, comme sur la page des nouveautés. Rien n'est placé sous
 y = 1640, où Instagram pose la légende et les boutons.
+
+## Sans le lion (2026-12-06)
+
+Google Play a refusé la fiche pour usurpation d'identité : le lion couronné
+reprend les armoiries de l'État. Les deux vidéos portent désormais la touche
+« Ë », le nom « De Lëtzebuerger Clavier » et une bande bleue unie à la place
+de la bande tricolore.
+
+Le Reel a été refait par `python3 reel.py`. La vidéo de présentation, dont
+les captures sources ne sont pas versionnées, a été refaite à partir
+d'elle-même : les fonds rendus par `panneaux.py` remplacent, image par image,
+la colonne de gauche, la bande du haut et les deux cartons de titre ;
+l'écran du téléphone vient de l'ancienne vidéo, fondus compris. Les écrans de
+l'application y montrent encore l'ancien nom dans leur barre de titre, comme
+les captures 4, 5 et 8 de la fiche : à refaire à la prochaine capture.

@@ -12,7 +12,7 @@ BASE = """<meta charset="utf-8"><style>
 html,body{{width:1920px;height:1080px;overflow:hidden}}
 body{{background:{papier};color:{encre};font-family:"Carlito","Liberation Sans",Arial,sans-serif;position:relative}}
 .flag{{position:absolute;top:0;left:0;right:0;height:16px;display:flex}}
-.flag i{{flex:1}} .flag i:nth-child(1){{background:{rouge}}} .flag i:nth-child(2){{background:#fff}} .flag i:nth-child(3){{background:{bleu}}}
+.flag i{{flex:1}} .flag i:nth-child(1){{background:{bleu}}} .flag i:nth-child(2){{background:{bleu}}} .flag i:nth-child(3){{background:{bleu}}}
 {css}
 </style><div class="flag"><i></i><i></i><i></i></div>{corps}"""
 

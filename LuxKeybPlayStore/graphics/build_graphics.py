@@ -499,7 +499,7 @@ def legende_tablette(langue: str, ref) -> tuple[str, str, str]:
     return HORS_CONSOLE_LEGENDES[langue][rang]
 
 
-# Paysage : la légende à gauche, l'écran à droite. Même papier, même drapeau,
+# Paysage : la légende à gauche, l'écran à droite. Même papier, même bande bleue,
 # même pied que les captures téléphone, pour que la fiche reste une seule série.
 TABLETTE_TEMPLATE = """<meta charset="utf-8">
 <style>
@@ -512,8 +512,8 @@ TABLETTE_TEMPLATE = """<meta charset="utf-8">
   }}
   .flag{{ height:12px; display:flex; flex:0 0 auto; }}
   .flag i{{ flex:1; }}
-  .flag i:nth-child(1){{ background:{rouge}; }}
-  .flag i:nth-child(2){{ background:#fff; }}
+  .flag i:nth-child(1){{ background:{bleu}; }}
+  .flag i:nth-child(2){{ background:{bleu}; }}
   .flag i:nth-child(3){{ background:{bleu}; }}
   main{{ flex:1 1 auto; display:flex; align-items:center; gap:56px; padding:0 64px 0 80px; min-height:0; }}
   .texte{{ flex:0 0 520px; display:flex; flex-direction:column; justify-content:center; height:100%; }}
@@ -558,8 +558,8 @@ SHOT_TEMPLATE = """<meta charset="utf-8">
   }}
   .flag{{ height:14px; display:flex; flex:0 0 auto; }}
   .flag i{{ flex:1; }}
-  .flag i:nth-child(1){{ background:{rouge}; }}
-  .flag i:nth-child(2){{ background:#fff; }}
+  .flag i:nth-child(1){{ background:{bleu}; }}
+  .flag i:nth-child(2){{ background:{bleu}; }}
   .flag i:nth-child(3){{ background:{bleu}; }}
 
   header{{ padding:76px 84px 48px; flex:0 0 auto; }}

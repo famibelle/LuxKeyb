@@ -68,8 +68,7 @@ def bloc_texte(d, y, texte, f, couleur, interligne, centre=False, largeur=920):
 def fond():
     im = Image.new("RGB", (W, H), PAPIER)
     d = ImageDraw.Draw(im)
-    for i, c in enumerate((ROUGE, (255, 255, 255), BLEU)):
-        d.rectangle((i * W // 3, 0, (i + 1) * W // 3, 12), fill=c)
+    d.rectangle((0, 0, W, 12), fill=BLEU)  # bande bleue unie, sans le drapeau
     return im
 
 
