@@ -88,10 +88,11 @@ html,body{ width:%(w)dpx; height:%(h)dpx; overflow:hidden; }
 body{ background:var(--papier); color:var(--encre); position:relative;
       font-family:"Carlito","Liberation Sans","DejaVu Sans",Arial,sans-serif; }
 .drapeau{ position:absolute; left:0; right:0; top:0; height:%(bande)dpx; display:flex; }
-.drapeau i{ flex:1; } .drapeau i:nth-child(1){background:var(--rouge);}
-.drapeau i:nth-child(2){background:#fff;} .drapeau i:nth-child(3){background:var(--bleu);}
+/* bande bleue unie : le drapeau tricolore a été retiré avec le lion
+   (refus Google Play pour usurpation d'identité, 2026-12) */
+.drapeau{ background:var(--bleu); }
 .tete{ display:flex; align-items:center; gap:%(g)dpx; }
-.tete img{ width:%(logo)dpx; height:%(logo)dpx; }
+.tete img{ width:%(logo)dpx; height:%(logo)dpx; border-radius:22%%; }
 .nom{ font-weight:700; font-size:%(nom)dpx; line-height:1; }
 .nom span{ color:var(--rouge); display:block; }
 .slogan{ font-weight:700; font-size:%(slogan)dpx; line-height:1.05; letter-spacing:-.01em; }
@@ -119,7 +120,7 @@ def page(w, h, corps, **taille):
 
 def tete(l):
     return (f'<div class="tete"><img src="{SRC/"logo.png"}">'
-            f'<div class="nom"><span>Lëtzebuergesch</span>Clavier</div></div>')
+            f'<div class="nom"><span>Lëtzebuerger</span>Clavier</div></div>')
 
 
 def pied(l):
