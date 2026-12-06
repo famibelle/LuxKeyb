@@ -320,12 +320,16 @@ sans « sans publicité » depuis le 2026-10-20 :
    bénéfice (« votre phrase s'écrit, avec la ponctuation »), la confidentialité
    est dans la description (2026-10-20)
 3. une carte du carnet ouverte : plaque gravée, rareté, exemple traduit
+   (la carte Artist, tri « A → Z », refaite le 2026-12-06 : la précédente
+   datait du 31 octobre, cartes pastel sans paysage peint)
 4. le hub Spiller : sept jeux et le carnet, sur la barre à quatre onglets
 5. la fiche Wierderbuch d'un mot : sens, exemples traduits, autres formes
 6. les accents : é ä ë ö ü en touche directe, l'appui long sur `e` pour les autres
-7. quatre cartes du carnet, de l'étain à l'or (Bam, Sonn, Brëll, Kran), visuel
-   composé sans cadre de téléphone (`22-cartes-quatre-metaux.png`, 2026-10-20) ;
-   il remplace la progression, qui affichait des compteurs du dictionnaire
+7. quatre cartes du carnet, de l'étain à l'or (Haus, Brout, Mound, Blumm, une
+   par rareté), visuel composé sans cadre de téléphone
+   (`22-cartes-quatre-metaux.png`, refait le 2026-12-06 par
+   `graphics/cartes_metaux.py`, sans filigrane) ; il remplace la progression,
+   qui affichait des compteurs du dictionnaire
 8. l'installation guidée au premier lancement, avec le champ pour essayer le clavier
 
 Chiffres et symboles ont quitté les huit emplacements à la 33.0.0 pour faire

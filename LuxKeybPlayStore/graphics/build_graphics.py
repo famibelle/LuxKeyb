@@ -449,7 +449,11 @@ HORS_CONSOLE_TABLETTE = [
     ("Voix (Message parlé)", "21-clavier-dictee-luxasr.png", ("hors", 9)),
     # l'album à pages n'existe que sur tablette ; la carte ouverte est
     # « Artist », comme sur le téléphone. 18, 19, 22 et 23 refaits le
-    # 16 octobre 2026 (37.4.4), avec le carnet de démonstration du téléphone
+    # 16 octobre 2026 (37.4.4), avec le carnet de démonstration du téléphone,
+    # puis 19, 22 et 23 le 6 décembre 2026 (42.1.1) : ils montraient encore les
+    # cartes pastel d'avant la gouache et l'ancien nom dans la barre. L'album
+    # peint ses paysages après coup, donc une capture prise aussitôt l'écran
+    # ouvert ne montre que des silhouettes sur un dégradé : attendre.
     ("Carnet 3 (Album de cartes)", "22-carnet-album.png", ("tab", 0)),
     ("Carnet 4 (Carte ouverte)", "23-carnet-carte-artist.png", ("tab", 1)),
 ]

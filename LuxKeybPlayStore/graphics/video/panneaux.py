@@ -1,11 +1,14 @@
-"""Rend les fonds 1920x1080 de chaque scène (texte à gauche, place du téléphone à droite)."""
-import base64, pathlib, subprocess, json
+"""Rend les fonds 1920x1080 de chaque scène (texte à gauche, place du téléphone à droite).
+
+`python3 panneaux.py fr` écrit `fond_fr_00.png` et la suite, depuis
+`scenes_fr.json` : un jeu de fonds par langue.
+"""
+import base64, pathlib, subprocess, json, sys
 
 V = pathlib.Path(__file__).parent
 LOGO = V.parents[2] / "Logos" / "icone-touche-e-512.png"
 ROUGE, BLEU, ENCRE, PAPIER = "#ED2939", "#00A1DE", "#1F2933", "#F5F5F3"
 
-SCENES = json.loads((V / "scenes.json").read_text())
 
 BASE = """<meta charset="utf-8"><style>
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -58,15 +61,16 @@ def rendre(html: str, sortie: pathlib.Path):
                     "-alpha", "off", str(sortie)], check=True)
 
 
-def main():
+def main(langue):
+    scenes = json.loads((V / f"scenes_{langue}.json").read_text(encoding="utf-8"))
     subprocess.run(["convert", str(LOGO),
                     "-resize", "256x256", str(V / "logo.png")], check=True)
     logo = base64.b64encode((V / "logo.png").read_bytes()).decode()
-    for i, s in enumerate(SCENES):
+    for i, s in enumerate(scenes):
         html = html_titre(s, logo) if s["type"] == "titre" else html_scene(s, logo)
-        rendre(html, V / f"fond_{i:02d}.png")
-        print("fond", i, s.get("kicker", s["titre"]))
+        rendre(html, V / f"fond_{langue}_{i:02d}.png")
+        print("fond", langue, i, s.get("kicker", s["titre"]))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "fr")

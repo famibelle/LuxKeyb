@@ -1,30 +1,36 @@
-"""Monte le Reel vertical 1080x1920 à 30 i/s, sans son, en français.
+"""Monte le Reel vertical 1080x1920 à 30 i/s, sans son, dans les cinq langues.
 
-Les séquences animées (frappe, dictée) sont reprises de la vidéo de
-présentation 1920x1080 : l'écran du téléphone y est toujours au même endroit,
-on le découpe image par image. Wierderbuch, jeux et carnet viennent des
-captures pleine taille de `captures-emulateur-pixel9`, plus nettes que la
-vidéo pour un écran entier.
+Toutes les images viennent des dossiers de captures de la vidéo de
+présentation (`frappe`, `wb_<langue>`, `jeux_<langue>`, `carnet_<langue>`) :
+pleine résolution, et le même état de l'application que la vidéo longue. La
+dictée, elle, est dessinée (motif du micro rouge), l'émulateur n'entendant
+aucune voix.
 
-La scène du carnet pose les cartes elles-mêmes, au design de la 37, reprises
-des captures de `docs/Screenshots` (celles de la page des nouveautés).
+Les textes reprennent ceux du storyboard (`scenes.py`), déjà relus ; seuls
+l'appel à télécharger et la barre de recherche sont écrits ici.
 
 Les textes restent entre y=150 et y=1640 : en bas, Instagram pose la légende
 et les boutons par-dessus la vidéo.
 
-    python3 reel.py   ->  Letzebuergesch_Clavier_reel_fr.mp4
+    python3 reel.py lb   ->  Letzebuergesch_Clavier_reel_lb.mp4
 """
 import math
-import pathlib, subprocess, tempfile
+import json, pathlib, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 V = pathlib.Path(__file__).parent
 G = V.parent
-CAP = G / "captures-emulateur-pixel9"
-SHOTS = G.parents[1] / "docs" / "Screenshots"
-SOURCE = V / "Letzebuergesch_Clavier_presentation_fr.mp4"
-SORTIE = V / "Letzebuergesch_Clavier_reel_fr.mp4"
-BADGE = V / "badge_google_play_fr.png"  # docs/assets/google-play-badge-fr.svg, rendu par Chromium
+from scenes import TEXTES
+
+# Ce que le Reel dit en plus du storyboard : l'appel à télécharger et la
+# consigne de recherche. Le nom cherché est le même dans les cinq langues.
+APPEL = {
+ "fr": ("Téléchargez-le gratuitement", "Cherchez\u00a0:"),
+ "lb": ("Lued se gratis erof", "Sicht:"),
+ "de": ("Laden Sie sie kostenlos herunter", "Suchen Sie:"),
+ "en": ("Download it for free", "Search for:"),
+ "pt": ("Transfira-a gratuitamente", "Procure:"),
+}
 ICONE = G / "feature-graphic" / "icone-et-presentation" / "Icône de l'application.png"
 
 W, H, FPS = 1080, 1920, 30
@@ -33,9 +39,6 @@ LARGEUR_TEL = 900
 BAS = 1640  # en dessous, la légende et les boutons d'Instagram
 ROUGE, BLEU, ENCRE, PAPIER, GRIS = (237, 41, 57), (0, 161, 222), (31, 41, 51), (245, 245, 243), (84, 96, 110)
 POLICE = "/usr/share/fonts/truetype/crosextra/Carlito-{}.ttf"
-# l'écran du téléphone dans la vidéo source, sans le cadre ni la ligne de
-# l'horloge (coupée dans la séquence de dictée)
-ÉCRAN_SOURCE = (989, 200, 1770, 990)
 
 
 def police(taille, gras=False):
@@ -317,23 +320,19 @@ class Accroche:
     clavier qui propose « Schueberfouer » après « schue ». Entière dès la première
     image, sans fondu."""
 
-    def __init__(self, duree, dossier):
+    def __init__(self, duree, langue):
         self.duree = duree
+        t = TEXTES[langue]
         self.calques = [icone(180)]
         for texte, f, coul, il in (("De Lëtzebuerger Clavier", police(44, True), GRIS, 56),
-                                   ("Vous le parlez.\nMaintenant, vous l'écrivez.", police(78, True), ENCRE, 88),
-                                   ("Le clavier luxembourgeois", police(46, True), BLEU, 58)):
+                                   (t["slogan"].replace("<br>", "\n"), police(78, True), ENCRE, 88),
+                                   (t["nom"], police(46, True), BLEU, 58)):
             c = Image.new("RGBA", (W, 400))
             bas = bloc_texte(ImageDraw.Draw(c), 0, texte, f, coul, il, centre=True, largeur=940)
             self.calques.append(c.crop((0, 0, W, bas)))
         self.gaps = [36, 18, 26, 0]
-        # image 242 de la vidéo source : « schue » tapé, Schueberfouer proposé.
-        # Le disque bleu de l'appui sur le e est effacé avec la touche d'une
-        # image plus tardive, le clavier n'ayant pas bougé.
-        clavier = Image.open(dossier / "0242.png").convert("RGB")
-        boite = (100, 320, 280, 460)
-        clavier.paste(Image.open(dossier / "0252.png").convert("RGB").crop(boite), boite[:2])
-        self.tel, self.marge = téléphone(clavier, 820)
+        self.tel, self.marge = téléphone(
+            Image.open(image_accroche()).convert("RGB").crop(CLAVIER), 820)
 
     def rendu(self, t):
         im = fond().convert("RGBA")
@@ -353,18 +352,19 @@ class Appel:
 
     NOM = "De Lëtzebuerger Clavier"
 
-    def __init__(self, duree):
+    def __init__(self, duree, langue):
         self.duree = duree
+        appel, cherchez = APPEL[langue]
         self.calques = [icone(200)]
-        for texte, f, coul, il in (("Téléchargez-le gratuitement", police(84, True), ENCRE, 92),):
+        for texte, f, coul, il in ((appel, police(84, True), ENCRE, 92),):
             c = Image.new("RGBA", (W, 400))
             bas = bloc_texte(ImageDraw.Draw(c), 0, texte, f, coul, il, centre=True, largeur=940)
             self.calques.append(c.crop((0, 0, W, bas)))
-        b = Image.open(BADGE).convert("RGBA")
+        b = Image.open(V / f"badge_google_play_{langue}.png").convert("RGBA")
         self.badge = b.resize((780, round(b.height * 780 / b.width)), Image.LANCZOS)
         self.calques.append(self.badge)
         c = Image.new("RGBA", (W, 400))
-        bas = bloc_texte(ImageDraw.Draw(c), 0, "Cherchez :", police(44, True), GRIS, 56, centre=True)
+        bas = bloc_texte(ImageDraw.Draw(c), 0, cherchez, police(44, True), GRIS, 56, centre=True)
         self.calques.append(c.crop((0, 0, W, bas)))
         self.recherche = self.barre(len(self.NOM), False)  # taille de la barre
         self.calques.append(self.recherche)
@@ -414,82 +414,84 @@ class Appel:
         return im.convert("RGB")
 
 
-def séquence(dossier, debut, fin, vitesse, tenue):
-    """Images [debut, fin] de la vidéo source, accélérées, la dernière tenue."""
-    pas = []
-    f = float(debut)
-    while f <= fin:
-        pas.append(int(f))
-        f += vitesse
-    out = [(lambda n=n: Image.open(dossier / f"{n:04d}.png"), 1 / FPS) for n in pas]
+CLAVIER = (0, 1180, 1080, 2424)  # le clavier seul, dans une capture pleine
+
+
+def images(dossier):
+    """Les chemins des captures d'une séquence, dans l'ordre du `log.json`."""
+    log = json.loads((V / dossier / "log.json").read_text())
+    return [pathlib.Path(e["img"]) for e in log]
+
+
+def image_accroche():
+    """La capture où « schueb » est tapé et « Schueberfouer » proposé.
+
+    On la cherche au lieu de la numéroter : c'est celle qui précède l'appui
+    sur la puce de suggestion, donc sans le disque bleu par-dessus le mot."""
+    log = json.loads((V / "frappe" / "log.json").read_text())
+    for i, e in enumerate(log):
+        t = e.get("tap")
+        if t and 1600 < t[1] < 1800:
+            return pathlib.Path(log[max(0, i - 1)]["img"])
+    return pathlib.Path(log[-1]["img"])
+
+
+def plan(chemin, duree, boite=None):
+    def charger():
+        im = Image.open(chemin).convert("RGB")
+        return im.crop(boite) if boite else im
+    return (charger, duree)
+
+
+def defile(dossier, pas, tenue, boite=None):
+    """Toutes les captures d'une séquence à cadence fixe, la dernière tenue."""
+    out = [plan(c, pas, boite) for c in images(dossier)]
     out[-1] = (out[-1][0], tenue)
     return out
 
 
-def capture(nom, d):
-    return (lambda: Image.open(CAP / f"{nom}.png"), d)
+def choisies(dossier, rangs, durees):
+    """Quelques captures d'une séquence, par rang ; un rang trop grand prend
+    la dernière, pour qu'une séquence plus courte ne fasse pas tout échouer."""
+    cs = images(dossier)
+    return [plan(cs[min(r, len(cs) - 1)], d) for r, d in zip(rangs, durees)]
 
 
-def cliché(nom, boite, d):
-    return (lambda: Image.open(SHOTS / nom).convert("RGB").crop(boite), d)
+def main(langue):
+    t = TEXTES[langue]
+    sortie = V / f"Letzebuergesch_Clavier_reel_{langue}.mp4"
+    scenes = [
+        Accroche(0.1, langue),
+        Écran(*t["frappe"], defile("frappe", 0.09, 1.2, CLAVIER), 1120),
+        ÉcranDictée(*t["dictee"], 3.6),
+        Écran(*t["wb"], choisies(f"wb_{langue}", (14, 16), (1.1, 1.9)), 1120),
+        Écran(*t["jeux"], choisies(f"jeux_{langue}", (2, 9, 13), (1.0, 1.0, 1.0)), 1120),
+        Écran(*t["carnet"], choisies(f"carnet_{langue}", (4, 6), (1.2, 2.0)), 1120),
+        Appel(4.8, langue),
+    ]
 
-
-def main():
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = pathlib.Path(tmp)
-        x0, y0, x1, y1 = ÉCRAN_SOURCE
-        subprocess.run(["ffmpeg", "-v", "error", "-i", str(SOURCE), "-vf",
-                        f"crop={x1 - x0}:{y1 - y0}:{x0}:{y0}", "-start_number", "0",
-                        str(tmp / "%04d.png")], check=True)
-
-        scenes = [
-            Accroche(0.1, tmp),
-            Écran("Suggestions", "Il vous souffle les mots",
-                  "Tapez « schue », il propose « Schueberfouer ». Après un espace, il devine la suite.",
-                  séquence(tmp, 110, 425, 2.2, 1.2), 1120),
-            ÉcranDictée("Dictée vocale", "Parlez, il écrit pour vous",
-                        "Touchez le micro et dictez en luxembourgeois : le texte s'écrit tout seul.",
-                        3.6),
-            Écran("Wierderbuch", "Un dictionnaire dans la poche",
-                  "Le sens des mots et des exemples. Même sans connexion.",
-                  [capture("05-wierderbuch-recherche-gromperekichelchen", 1.0),
-                   capture("06-wierderbuch-fiche-gromperekichelchen", 1.8)], 1120),
-            Écran("Jeux", "Apprenez en jouant",
-                  "Sept jeux pour retrouver, écrire et placer les mots.",
-                  [capture("13-jeu-wuertriet-mot-de-5-lettres", 1.0),
-                   capture("16-jeu-kraizwuert-mots-croises", 0.9),
-                   capture("11-jeu-wuertsich-mots-caches", 1.0)], 1120),
-            Écran("Carnet", "Chaque mot gagné devient une carte à collectionner", "",
-                  [cliché("lux_carnet_serie_paysages.png", (567, 73, 1051, 781), 0.9),
-                   cliché("lux_carnet_paysages.png", (568, 72, 1052, 781), 1.0),
-                   cliché("lux_carnet_paysages.png", (0, 0, 540, 872), 1.1),
-                   cliché("lux_carnet_serie_paysages.png", (0, 0, 540, 872), 1.3)],
-                  1060, cadre=carte, retourne=True),
-            Appel(4.8),
-        ]
-
-        ff = subprocess.Popen(
-            ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-             "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-             "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
-             "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
-             "-profile:v", "high", "-c:a", "aac", "-b:a", "128k",
-             "-movflags", "+faststart", str(SORTIE)],
-            stdin=subprocess.PIPE)
-        nf = round(FONDU * FPS)
-        précédente = None
-        for s in scenes:
-            n = round(s.duree * FPS)
-            for i in range(n):
-                im = s.rendu(i / FPS)
-                if précédente is not None and i < nf:
-                    im = Image.blend(précédente.rendu(précédente.duree + i / FPS), im, (i + 1) / (nf + 1))
-                ff.stdin.write(im.tobytes())
-            précédente = s
-        ff.stdin.close()
-        ff.wait()
-    print(SORTIE)
+    ff = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+         "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+         "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+         "-profile:v", "high", "-c:a", "aac", "-b:a", "128k",
+         "-movflags", "+faststart", str(sortie)],
+        stdin=subprocess.PIPE)
+    nf = round(FONDU * FPS)
+    précédente = None
+    for s in scenes:
+        n = round(s.duree * FPS)
+        for i in range(n):
+            im = s.rendu(i / FPS)
+            if précédente is not None and i < nf:
+                im = Image.blend(précédente.rendu(précédente.duree + i / FPS), im, (i + 1) / (nf + 1))
+            ff.stdin.write(im.tobytes())
+        précédente = s
+    ff.stdin.close()
+    ff.wait()
+    print(sortie)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "fr")

@@ -15,7 +15,6 @@ MARGE_DROITE = 150
 BORD = 12
 RAYON = 34
 
-SCENES = json.loads((V / "scenes.json").read_text())
 
 
 def beats_de(s):
@@ -30,8 +29,8 @@ def beats_de(s):
 
 
 class ScèneÉcran:
-    def __init__(self, i, s):
-        self.fond = Image.open(V / f"fond_{i:02d}.png").convert("RGB")
+    def __init__(self, i, s, langue):
+        self.fond = Image.open(V / f"fond_{langue}_{i:02d}.png").convert("RGB")
         x0, y0, x1, y1 = s["crop"]
         self.crop = (x0, y0, x1, y1)
         self.k = s["hauteur"] / (y1 - y0)
@@ -87,16 +86,17 @@ class ScèneÉcran:
 
 
 class ScèneTitre:
-    def __init__(self, i, s):
-        self.fond = Image.open(V / f"fond_{i:02d}.png").convert("RGB")
+    def __init__(self, i, s, langue):
+        self.fond = Image.open(V / f"fond_{langue}_{i:02d}.png").convert("RGB")
         self.duree = s["duree"]
 
     def image(self, t):
         return self.fond
 
 
-def main(sortie):
-    scenes = [ScèneTitre(i, s) if s["type"] == "titre" else ScèneÉcran(i, s)
+def main(langue, sortie):
+    SCENES = json.loads((V / f"scenes_{langue}.json").read_text(encoding="utf-8"))
+    scenes = [ScèneTitre(i, s, langue) if s["type"] == "titre" else ScèneÉcran(i, s, langue)
               for i, s in enumerate(SCENES)]
     total = sum(s.duree for s in scenes)
     print(f"{total:.1f} s, {len(scenes)} scènes", file=sys.stderr)
@@ -124,4 +124,6 @@ def main(sortie):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else V / "video.mp4")
+    l = sys.argv[1] if len(sys.argv) > 1 else "fr"
+    main(l, sys.argv[2] if len(sys.argv) > 2
+         else V / f"Letzebuergesch_Clavier_presentation_{l}.mp4")

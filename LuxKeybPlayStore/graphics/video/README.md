@@ -1,73 +1,106 @@
 # Vidéo de présentation
 
-`Letzebuergesch_Clavier_presentation_fr.mp4` : 50 s, 1920 × 1080, 30 i/s, sans
-son, en français. Elle sert au champ « Vidéo YouTube » de la fiche Play Store,
-une fois mise en ligne sur YouTube (non répertoriée ou publique, pas conçue
-pour les enfants, sans restriction d'âge, monétisation coupée, intégration
-autorisée).
+`Letzebuergesch_Clavier_presentation_<langue>.mp4` : environ 50 s, 1920 × 1080,
+30 i/s, sans son, en **fr, lb, de, en et pt**. Elle sert au champ « Vidéo
+YouTube » de la fiche Play Store, une fois mise en ligne sur YouTube (non
+répertoriée ou publique, pas conçue pour les enfants, sans restriction d'âge,
+monétisation coupée, intégration autorisée).
 
-Faite le 2026-10-05 sous la 33.1.0, sur l'émulateur `pixel9`. Il ne filme pas
+## Sans le lion (2026-12-06)
+
+Google Play a refusé la fiche pour usurpation d'identité : le lion couronné
+reprenait les armoiries de l'État. Les deux vidéos portent donc la touche
+« Ë », le nom « De Lëtzebuerger Clavier » et **une bande bleue unie** à la
+place de la bande tricolore, comme tout `graphics/`. La bande se règle à un
+seul endroit par vidéo : `BASE` dans `panneaux.py`, `fond()` dans `reel.py`.
+
+Une première reprise, le même jour, avait rhabillé les anciennes vidéos image
+par image, si bien que les écrans de l'application y gardaient l'ancien nom
+dans leur barre de titre. Ce n'est plus le cas : toutes les captures ont été
+refaites sous la 42.1.1, dans les cinq langues, et les dix vidéos remontées
+à partir d'elles.
+
+Refaite le 2026-12-06 sous la 42.1.1, sur l'émulateur `pixel9`. Il ne filme pas
 en temps réel (environ 3 images par seconde au mieux) : la vidéo est donc
 montée image par image à partir de captures pilotées par `adb`, avec un disque
 bleu à chaque appui. La dictée est reconstituée à partir de la vraie capture
 de dictée (`captures-emulateur-pixel9/20-clavier-dictee-luxasr.png`), les mots
 révélés un par un : l'émulateur ne peut pas entendre de voix.
 
-Pour la refaire :
+## Les séquences
 
-1. `drive.py` pilote la frappe : `Rec("frappe").type(...)`, `chip(...)` pour
-   toucher une suggestion. Chaque séquence (`frappe`, `accents`, `wb`, `jeux`,
-   `carnet`) est un dossier de captures plus un `log.json` des appuis. Les
-   captures ne sont pas versionnées (une centaine de PNG pleine taille).
-2. `python3 dictee.py` fabrique la séquence `dictee`.
-3. `scenes.json` fixe les titres, les recadrages et la durée de chaque image.
-4. `python3 panneaux.py` rend les fonds (Chrome), puis `python3 compose.py`
-   assemble le MP4 (PIL et ffmpeg).
+Chaque séquence est un dossier de captures plus un `log.json` des appuis ; les
+captures ne sont pas versionnées (une centaine de PNG pleine taille).
 
-Avant de capturer : langue de l'appli fixée (`cmd locale set-app-locales`),
-Gboard et le clavier créole désactivés le temps des captures (sinon ils
-reprennent la main), correcteur système coupé, carnet sauvegardé puis restauré.
+| Dossier | Ce qu'on y voit | Langue |
+|---|---|---|
+| `frappe` | « ech hunn op der schueb », la puce « Schueberfouer », le mot suivant | aucune (Messages) |
+| `accents` | « Lëtzebuergesch » écrit, puis l'appui long sur « e » | aucune |
+| `dictee` | la bulle de dictée révélée mot à mot | aucune |
+| `wb_<langue>` | Wierderbuch : « gromperekich », la liste, la fiche | une par langue |
+| `jeux_<langue>` | Wuertsich, deux essais à Wuertriet, Wuertmix | une par langue |
+| `carnet_<langue>` | la grille des cartes, puis une carte ouverte | une par langue |
+
+`sequences.py` les enregistre (il remplace `drive.py`, dont les coordonnées de
+touches dataient de la disposition Luxembourg) :
+
+```bash
+python3 sequences.py frappe                  # les trois communes
+python3 sequences.py accents
+python3 dictee.py
+for l in fr lb de en pt; do
+  for s in wb jeux carnet; do python3 sequences.py $s --langue $l; done
+done
+```
+
+Il lit la position des touches et des puces dans la fenêtre du clavier
+(`uiautomator dump --windows`) au lieu de les coder en dur : un changement de
+disposition ne le casse plus.
+
+**Avant de capturer**, sur l'émulateur :
+
+- notre clavier par défaut (`ime set`), correcteur système coupé ;
+- `lux_onboarding_prefs.xml` avec `onboarding_completed`,
+  `visite_application_faite`, `visite_carnet_faite` et
+  `activation_success_card_shown` à `true`, sinon la visite guidée ou la
+  pochette « Moien » s'ouvre au milieu d'une séquence ;
+- le carnet de démonstration dans `shared_prefs/carnet_cartes.xml`
+  (46 cartes, 12 à revoir, 7/7 jeux). **Écrire le fichier application
+  arrêtée**, et vérifier sa taille après le `push` : un fichier source vide
+  écrase le carnet sans rien dire.
+
+## Le montage
+
+1. `python3 scenes.py` écrit `scenes_<langue>.json` : un seul découpage, cinq
+   jeux de textes. Les textes reprennent mot pour mot les légendes des
+   captures du Play Store (`build_graphics.py`) et le slogan des pages du
+   site, déjà relus.
+2. `python3 panneaux.py <langue>` rend les fonds (Chrome) en
+   `fond_<langue>_NN.png`.
+3. `python3 compose.py <langue>` assemble le MP4 (PIL et ffmpeg).
 
 ## Reel vertical (Instagram)
 
-`Letzebuergesch_Clavier_reel_fr.mp4` : 25 s, 1080 × 1920 (9:16), 30 i/s, en
-français, avec une piste audio muette (la musique s'ajoute dans Instagram).
-Accroche de 0,1 s, entière dès la première image : elle sert de vignette,
-c'est là qu'on la voit, pas dans la lecture. On y trouve
-le message et, dessous, le clavier qui propose « Schueberfouer ». Puis suggestions,
-dictée, Wierderbuch, jeux, carnet
-(20 s à eux cinq), puis
-l'appel à télécharger : badge Google Play, puis une barre de recherche qui
-tape « De Lëtzebuerger Clavier ». Pas de « lien dans la bio » : la vidéo est
-publiée depuis un compte personnel, elle doit se suffire à elle-même. Le badge
-(`badge_google_play_fr.png`) est `docs/assets/google-play-badge-fr.svg` rendu
-par Chromium, le texte en Inter faute de Google Sans.
+`Letzebuergesch_Clavier_reel_<langue>.mp4` : environ 25 s, 1080 × 1920 (9:16),
+30 i/s, dans les cinq langues, avec une piste audio muette (la musique
+s'ajoute dans Instagram). Accroche de 0,1 s, entière dès la première image :
+elle sert de vignette, c'est là qu'on la voit, pas dans la lecture. On y
+trouve le message et, dessous, le clavier qui propose « Schueberfouer ». Puis
+suggestions, dictée, Wierderbuch, jeux, carnet, puis l'appel à télécharger :
+badge Google Play, puis une barre de recherche qui tape « De Lëtzebuerger
+Clavier ». Pas de « lien dans la bio » : la vidéo est publiée depuis un compte
+personnel, elle doit se suffire à elle-même.
 
-Depuis le 2026-10-20, la scène de dictée du Reel n'est plus reprise de la
-vidéo de présentation : c'est le motif retenu pour toutes les créations,
-dessiné par `ÉcranDictée` dans `reel.py` (grand micro rouge à halos qui pulse
-légèrement, phrase du LOD qui s'écrit mot à mot dans sa bulle, 3,6 s).
+`python3 badges.py` rend les badges depuis `docs/assets/google-play-badge-*.svg`
+(Chromium) ; le luxembourgeois reprend le badge français, Google n'en publie
+pas en luxembourgeois.
 
-`python3 reel.py` le refait : il découpe l'écran du téléphone dans la vidéo
-de présentation ci-dessus pour les séquences animées, et prend les captures de
-`captures-emulateur-pixel9` pour les écrans entiers. Le carnet montre les
-cartes au design de la 37, avec leurs décors de paysage (Sonn, Brëll, la
-grille de Mäi Carnet, la série des paysages). Les autres captures de cartes
-de `docs/Screenshots` ont l'ancien fond uni ou le filigrane « LuxKeyb », tirées
-de `docs/Screenshots`, comme sur la page des nouveautés. Rien n'est placé sous
-y = 1640, où Instagram pose la légende et les boutons.
+Depuis le 2026-10-20, la scène de dictée du Reel est le motif retenu pour
+toutes les créations, dessiné par `ÉcranDictée` dans `reel.py` (grand micro
+rouge à halos qui pulse légèrement, phrase du LOD qui s'écrit mot à mot dans
+sa bulle, 3,6 s).
 
-## Sans le lion (2026-12-06)
-
-Google Play a refusé la fiche pour usurpation d'identité : le lion couronné
-reprend les armoiries de l'État. Les deux vidéos portent désormais la touche
-« Ë », le nom « De Lëtzebuerger Clavier » et une bande bleue unie à la place
-de la bande tricolore.
-
-Le Reel a été refait par `python3 reel.py`. La vidéo de présentation, dont
-les captures sources ne sont pas versionnées, a été refaite à partir
-d'elle-même : les fonds rendus par `panneaux.py` remplacent, image par image,
-la colonne de gauche, la bande du haut et les deux cartons de titre ;
-l'écran du téléphone vient de l'ancienne vidéo, fondus compris. Les écrans de
-l'application y montrent encore l'ancien nom dans leur barre de titre, comme
-les captures 4, 5 et 8 de la fiche : à refaire à la prochaine capture.
+`python3 reel.py <langue>` le refait. Depuis le 2026-12-06 il ne découpe plus
+l'écran du téléphone dans la vidéo longue : il prend directement les captures
+des dossiers ci-dessus, pleine résolution. Rien n'est placé sous y = 1640, où
+Instagram pose la légende et les boutons.

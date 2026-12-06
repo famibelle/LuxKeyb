@@ -1,0 +1,16 @@
+# Les captures pilotées par sequences.py et dictee.py : une centaine de PNG
+# pleine taille par langue, refaits en une commande.
+frappe/
+accents/
+dictee/
+wb_*/
+jeux_*/
+carnet_*/
+# Les fonds rendus par panneaux.py, et le storyboard écrit par scenes.py
+fond_*.png
+scenes_*.json
+# Les restes du rendu
+logo.png
+panneau.html
+badge.html
+badge_brut.png
