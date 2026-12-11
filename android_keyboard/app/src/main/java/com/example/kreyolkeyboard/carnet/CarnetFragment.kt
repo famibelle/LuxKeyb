@@ -27,6 +27,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.example.kreyolkeyboard.TranslationDictionary
 import com.example.kreyolkeyboard.VisiteGuidee
 import com.example.kreyolkeyboard.applicatifDansLaLangue
+import androidx.activity.result.contract.ActivityResultContracts
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
 
@@ -189,6 +190,32 @@ class CarnetFragment : DialogFragment() {
 
     private val lanceurScan = registerForActivityResult(ScanContract()) { resultat ->
         resultat.contents?.let { surScan(it) }
+    }
+
+    /**
+     * La question d'Android sur l'appareil photo, posée au moment où l'on
+     * touche « Recevoir » : le geste dit déjà à quoi il sert, et rien ne la
+     * précède. Un refus dit seulement quoi faire ; après deux refus, Android
+     * ne repose plus la question, et il faut passer par les réglages.
+     */
+    private val demandeCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { accorde ->
+        if (accorde) return@registerForActivityResult lancerScan()
+        if (!isAdded) return@registerForActivityResult
+        if (shouldShowRequestPermissionRationale(android.Manifest.permission.CAMERA)) {
+            dire(getString(R.string.camera_refusee))
+        } else {
+            val ctx = context ?: return@registerForActivityResult
+            android.app.AlertDialog.Builder(ctx)
+                .setMessage(R.string.camera_reglages_message)
+                .setPositiveButton(R.string.camera_reglages_ok) { _, _ ->
+                    startActivity(
+                        android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                            .setData(android.net.Uri.fromParts("package", ctx.packageName, null))
+                    )
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -1585,20 +1612,13 @@ class CarnetFragment : DialogFragment() {
                 return
             }
         }
-        // Android demande l'accès en disant « prendre des photos et
-        // enregistrer des vidéos », ce qui inquiète à juste titre. Une phrase
-        // dit avant à quoi il sert, comme l'écran qui précède la dictée ; elle
-        // ne revient plus une fois l'accès donné.
+        // Plus de fenêtre avant la question d'Android (propriétaire,
+        // 2026-12-11) : on vient de toucher « Recevoir », le lien avec
+        // l'appareil photo va de soi. Voir [demandeCamera].
         val accorde = androidx.core.content.ContextCompat.checkSelfPermission(
             ctx, android.Manifest.permission.CAMERA
         ) == android.content.pm.PackageManager.PERMISSION_GRANTED
-        if (accorde) return lancerScan()
-        android.app.AlertDialog.Builder(ctx)
-            .setTitle(R.string.camera_pourquoi_titre)
-            .setMessage(R.string.camera_pourquoi_message)
-            .setPositiveButton(R.string.camera_pourquoi_ok) { _, _ -> lancerScan() }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        if (accorde) lancerScan() else demandeCamera.launch(android.Manifest.permission.CAMERA)
     }
 
     private fun lancerScan() {

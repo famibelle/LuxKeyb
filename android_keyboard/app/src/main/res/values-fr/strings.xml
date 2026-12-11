@@ -725,9 +725,9 @@
     <string name="cession_version">L\'autre téléphone a une ancienne version du clavier. Mettez-le à jour pour échanger des cartes.</string>
     <string name="reception_titre">« %1$s » est dans votre carnet</string>
     <string name="scan_invite">Visez le code de la carte</string>
-    <string name="camera_pourquoi_titre">Scanner le code</string>
-    <string name="camera_pourquoi_message">Pour lire le code, le clavier a besoin de l\'appareil photo. Acceptez à l\'étape suivante.</string>
-    <string name="camera_pourquoi_ok">Continuer</string>
+    <string name="camera_refusee">Pour scanner le code, touchez « Recevoir » et autorisez l\'appareil photo.</string>
+    <string name="camera_reglages_message">Pour scanner le code, autorisez l\'appareil photo dans les réglages du téléphone.</string>
+    <string name="camera_reglages_ok">Ouvrir les réglages</string>
     <string name="reception_impossible">Cette carte n\'existe pas dans le clavier.</string>
     <string name="carte_partage_message">J\'ai gagné la carte « %1$s » (%2$s) avec le clavier luxembourgeois.\n\nTélécharge-le gratuitement :\nhttps://play.google.com/store/apps/details?id=%3$s&amp;referrer=utm_source%%3Dcard_share%%26utm_campaign%%3Dlaunch_lu\n\n#LëtzebuergeschClavier</string>
 

@@ -149,15 +149,8 @@ class CaptureEchangeTest {
         // ---- Le téléphone qui reçoit : même appli, sans la remise en attente
         Cession.oublierRemise(ctx, remise.jeton)
         f = ouvrir()
-        val fond = rendre(ecran(f))
-        appeler(f, "choisirReception")
-        attendre(5)
-        // « Recevoir » ouvre directement le scanner ; la première fois, une
-        // phrase dit à quoi sert l'appareil photo avant qu'Android le demande.
-        val camera = ShadowAlertDialog.getLatestAlertDialog() as AlertDialog
-        ecrire(avecDialogue(fond, camera), "echange_5_receveur_camera.png")
-        camera.dismiss()
-
+        // « Recevoir » pose directement la question d'Android sur l'appareil
+        // photo, puis ouvre le scanner : rien à capturer ici.
         appeler(f, "recevoir", Cession.remise(remise))
         attendre(60)
         ecrire(rendre(ecran(f)), "echange_6_receveur_carte_recue.png")

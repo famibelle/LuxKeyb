@@ -725,9 +725,9 @@
     <string name="cession_version">O outro telefone tem uma versão antiga do teclado. Atualize-o para trocar cartas.</string>
     <string name="reception_titre">«%1$s» está no seu caderno</string>
     <string name="scan_invite">Aponte para o código da carta</string>
-    <string name="camera_pourquoi_titre">Ler o código</string>
-    <string name="camera_pourquoi_message">Para ler o código, o teclado precisa da câmara. Aceite no passo seguinte.</string>
-    <string name="camera_pourquoi_ok">Continuar</string>
+    <string name="camera_refusee">Para ler o código, toque em «Receber» e autorize a câmara.</string>
+    <string name="camera_reglages_message">Para ler o código, autorize a câmara nas definições do telemóvel.</string>
+    <string name="camera_reglages_ok">Abrir as definições</string>
     <string name="reception_impossible">Esta carta não existe no teclado.</string>
     <string name="carte_partage_message">Ganhei a carta «%1$s» (%2$s) com o teclado luxemburguês.\n\nDescarrega-o gratuitamente:\nhttps://play.google.com/store/apps/details?id=%3$s&amp;referrer=utm_source%%3Dcard_share%%26utm_campaign%%3Dlaunch_lu\n\n#LëtzebuergeschClavier</string>
 
