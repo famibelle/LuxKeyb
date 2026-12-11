@@ -111,6 +111,12 @@ class CaptureEchangeTest {
 
     private fun ecran(f: CarnetFragment) = f.dialog!!.window!!.decorView
 
+    private fun trouver(v: View, test: (View) -> Boolean): View? {
+        if (test(v)) return v
+        if (v is ViewGroup) for (i in 0 until v.childCount) trouver(v.getChildAt(i), test)?.let { return it }
+        return null
+    }
+
     private fun texteVisible(v: View, texte: String): View? {
         if (v is TextView && v.text.toString() == texte && v.isShown) return v
         if (v is ViewGroup) for (i in 0 until v.childCount) texteVisible(v.getChildAt(i), texte)?.let { return it }
@@ -184,5 +190,52 @@ class CaptureEchangeTest {
             cb.restore()
         }
         ecrire(bande, "echange_9_animation_trois_temps.png")
+    }
+
+    /**
+     * L'écran de scan, celui de la bibliothèque, avec les réglages du carnet
+     * ([CarnetFragment.lancerScan]). Robolectric n'a pas d'image de caméra :
+     * le fond reste noir là où le téléphone montre ce qu'il voit.
+     */
+    @Test
+    fun scanner() {
+        assumeTrue(dossier != null && System.getProperty("planche.echange") != null)
+        dossier!!.mkdirs()
+        shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(android.Manifest.permission.CAMERA)
+        val options = com.journeyapps.barcodescanner.ScanOptions().apply {
+            setDesiredBarcodeFormats(com.journeyapps.barcodescanner.ScanOptions.QR_CODE)
+            setPrompt(ctx.getString(com.example.kreyolkeyboard.R.string.scan_invite))
+            setBeepEnabled(false)
+            setOrientationLocked(false)
+        }
+        val intention = com.journeyapps.barcodescanner.ScanContract().createIntent(ctx, options)
+        val activite = Robolectric.buildActivity(com.journeyapps.barcodescanner.CaptureActivity::class.java, intention).setup().get()
+        laisserPasser(2000)
+        val racine = activite.window.decorView
+        rendre(racine)
+        // Sans caméra, l'aperçu n'a pas de taille et le viseur ne se dessine
+        // pas : on lui donne celle d'une caméra en portrait, et le cadre que
+        // la bibliothèque calcule pour un écran de 720 × 1600 (marge de 10 %,
+        // carré centré).
+        val apercu = trouver(racine) { it is com.journeyapps.barcodescanner.CameraPreview } as com.journeyapps.barcodescanner.CameraPreview
+        val cp = com.journeyapps.barcodescanner.CameraPreview::class.java
+        cp.getDeclaredField("framingRect").apply { isAccessible = true }.set(apercu, android.graphics.Rect(72, 512, 648, 1088))
+        cp.getDeclaredField("previewSize").apply { isAccessible = true }.set(apercu, com.journeyapps.barcodescanner.Size(1080, 1920))
+        val viseur = trouver(racine) { it is com.journeyapps.barcodescanner.ViewfinderView }!!
+        val invite = trouver(racine) { it is TextView && it.isShown }!!
+        // Le fond : ce que verrait la caméra (un montage), s'il est fourni.
+        val montage = File(dossier, "scanner_fond.png")
+        val b = if (montage.exists()) android.graphics.BitmapFactory.decodeFile(montage.path).copy(Bitmap.Config.ARGB_8888, true)
+        else Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.BLACK) }
+        val c = Canvas(b)
+        // La ligne rouge clignote : son opacité avance d'un cran à chaque
+        // image, à partir de zéro. Quatre images d'abord, pour la prendre allumée.
+        val brouillon = Canvas(Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888))
+        repeat(4) { viseur.draw(brouillon) }
+        for (v in listOf(viseur, invite)) {
+            val pos = IntArray(2); v.getLocationInWindow(pos)
+            c.save(); c.translate(pos[0].toFloat(), pos[1].toFloat()); v.draw(c); c.restore()
+        }
+        ecrire(b, "echange_scanner.png")
     }
 }
