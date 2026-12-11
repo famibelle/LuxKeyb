@@ -26,6 +26,20 @@
           }
         ]
       }
+    ],
+    "images": [
+      {
+        "alt": "Receiving a card, in four screens. 1. In their collection, the person taps “Receive” at the top. 2. The phone asks “Allow De Lëtzebuerger Clavier to take pictures and record video?”; they choose “While using the app”. 3. The camera opens and aims at the code shown by the other phone. 4. The card “Mantel” opens in their collection.",
+        "legende": "“Receive”, accept, aim: the card arrives. The phone's question and the camera image are reconstructed; they look different from one phone to another."
+      },
+      {
+        "alt": "After a refusal, in two screens of the collection. 1. A message at the bottom of the screen says: “To scan the code, tap “Receive” and allow the camera.” 2. When the phone no longer asks, a window says “To scan the code, allow the camera in your phone's settings.”, with the buttons “Open settings” and “Cancel”.",
+        "legende": "If the camera was refused, the app tells you what to do, or opens the settings in one tap."
+      },
+      {
+        "alt": "The “The camera” bubble of the collection tour, step 4 of 4: “The first time, the phone asks for access to the camera: accept it so you can scan the code. If you close the screen before the end, the code stays at the top of your collection.”",
+        "legende": "The tour simply says what to do."
+      }
     ]
   },
   "42.2.0": {

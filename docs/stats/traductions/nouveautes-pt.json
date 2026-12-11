@@ -26,6 +26,20 @@
           }
         ]
       }
+    ],
+    "images": [
+      {
+        "alt": "Receber uma carta, em quatro ecrãs. 1. Na sua coleção, a pessoa toca em «Receber», no topo. 2. O telemóvel pergunta «Permitir que De Lëtzebuerger Clavier tire fotos e grave vídeos?»; ela escolhe «Durante a utilização da app». 3. A câmara abre-se e aponta para o código mostrado pelo outro telemóvel. 4. A carta «Mantel» abre-se na sua coleção.",
+        "legende": "«Receber», aceitar, apontar: a carta chega. A pergunta do telemóvel e a imagem da câmara são reconstituídas; o aspeto varia de um telemóvel para outro."
+      },
+      {
+        "alt": "Depois de uma recusa, em dois ecrãs da coleção. 1. Uma mensagem no fundo do ecrã diz: «Para ler o código, toque em «Receber» e autorize a câmara.» 2. Quando o telemóvel já não pergunta, uma janela diz «Para ler o código, autorize a câmara nas definições do telemóvel.», com os botões «Abrir as definições» e «Cancelar».",
+        "legende": "Se a câmara foi recusada, a aplicação diz o que fazer, ou abre as definições com um toque."
+      },
+      {
+        "alt": "A bolha «A câmara» da visita à coleção, passo 4 de 4: «Na primeira vez, o telemóvel pede acesso à câmara: aceite, para poder ler o código. Se fechar o ecrã antes do fim, o código fica no topo da sua coleção.»",
+        "legende": "A visita diz simplesmente o que fazer."
+      }
     ]
   },
   "42.2.0": {

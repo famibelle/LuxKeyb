@@ -29,7 +29,27 @@
      "texte": "",
      "tableau": null
     }
-   ]
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_recevoir_sans_detour.gif",
+     "alt": "Eine Karte empfangen, in vier Bildschirmen. 1. In ihrer Sammlung tippt die Person oben auf „Empfangen“. 2. Das Telefon fragt „De Lëtzebuerger Clavier erlauben, Bilder und Videos aufzunehmen?“; sie wählt „Während der App-Nutzung“. 3. Die Kamera öffnet sich und richtet sich auf den Code, den das andere Telefon zeigt. 4. Die Karte „Mantel“ öffnet sich in ihrer Sammlung.",
+     "legende": "„Empfangen“, erlauben, anvisieren: Die Karte kommt an. Die Frage des Telefons und das Kamerabild sind nachgestellt; sie sehen je nach Telefon anders aus."
+    },
+    {
+     "image": "Screenshots/lux_camera_refusee.gif",
+     "alt": "Nach einer Ablehnung, in zwei Bildschirmen der Sammlung. 1. Eine Meldung unten auf dem Bildschirm sagt: „Um den Code zu scannen, tippen Sie auf „Empfangen“ und erlauben Sie die Kamera.“ 2. Wenn das Telefon nicht mehr fragt, sagt ein Fenster „Um den Code zu scannen, erlauben Sie die Kamera in den Einstellungen des Telefons.“, mit den Schaltflächen „Einstellungen öffnen“ und „Abbrechen“.",
+     "legende": "Wurde die Kamera abgelehnt, sagt die App, was zu tun ist, oder öffnet die Einstellungen mit einem Tipp."
+    },
+    {
+     "image": "Screenshots/lux_visite_camera.png",
+     "alt": "Die Blase „Die Kamera“ der Tour durch die Sammlung, Schritt 4 von 4: „Beim ersten Mal fragt das Telefon nach Zugriff auf die Kamera: Erlauben Sie ihn, um den Code scannen zu können. Wenn Sie den Bildschirm vor dem Ende schließen, bleibt der Code oben in Ihrer Sammlung.“",
+     "legende": "Die Tour sagt einfach, was zu tun ist."
+    }
+   ],
+   "image": "Screenshots/lux_recevoir_sans_detour.gif",
+   "image_alt": "Eine Karte empfangen, in vier Bildschirmen. 1. In ihrer Sammlung tippt die Person oben auf „Empfangen“. 2. Das Telefon fragt „De Lëtzebuerger Clavier erlauben, Bilder und Videos aufzunehmen?“; sie wählt „Während der App-Nutzung“. 3. Die Kamera öffnet sich und richtet sich auf den Code, den das andere Telefon zeigt. 4. Die Karte „Mantel“ öffnet sich in ihrer Sammlung.",
+   "image_legende": "„Empfangen“, erlauben, anvisieren: Die Karte kommt an. Die Frage des Telefons und das Kamerabild sind nachgestellt; sie sehen je nach Telefon anders aus."
   },
   {
    "version": "42.2.0",

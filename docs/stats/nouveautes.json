@@ -29,7 +29,27 @@
      "texte": "",
      "tableau": null
     }
-   ]
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_recevoir_sans_detour.gif",
+     "alt": "Recevoir une carte, en quatre écrans. 1. Dans son carnet, la personne touche « Recevoir », en haut. 2. Le téléphone demande « Autoriser De Lëtzebuerger Clavier à prendre des photos et à enregistrer des vidéos ? » ; elle choisit « Lorsque vous utilisez l'appli ». 3. L'appareil photo s'ouvre et vise le code affiché par l'autre téléphone. 4. La carte « Mantel » s'ouvre dans son carnet.",
+     "legende": "« Recevoir », on accepte, on vise : la carte arrive. La question du téléphone et l'image de l'appareil photo sont reconstituées ; leur apparence varie selon le téléphone."
+    },
+    {
+     "image": "Screenshots/lux_camera_refusee.gif",
+     "alt": "Après un refus, en deux écrans du carnet. 1. Un message en bas de l'écran dit : « Pour scanner le code, touchez « Recevoir » et autorisez l'appareil photo. » 2. Quand le téléphone ne pose plus la question, une fenêtre dit « Pour scanner le code, autorisez l'appareil photo dans les réglages du téléphone. », avec les boutons « Ouvrir les réglages » et « Annuler ».",
+     "legende": "Si l'appareil photo a été refusé, l'application dit quoi faire, ou ouvre les réglages d'un geste."
+    },
+    {
+     "image": "Screenshots/lux_visite_camera.png",
+     "alt": "La bulle « L'appareil photo » de la visite du carnet, étape 4 sur 4 : « La première fois, le téléphone demande l'accès à l'appareil photo : acceptez-le pour pouvoir scanner le code. Si vous fermez l'écran avant la fin, le code reste en haut de votre carnet. »",
+     "legende": "La visite dit simplement quoi faire."
+    }
+   ],
+   "image": "Screenshots/lux_recevoir_sans_detour.gif",
+   "image_alt": "Recevoir une carte, en quatre écrans. 1. Dans son carnet, la personne touche « Recevoir », en haut. 2. Le téléphone demande « Autoriser De Lëtzebuerger Clavier à prendre des photos et à enregistrer des vidéos ? » ; elle choisit « Lorsque vous utilisez l'appli ». 3. L'appareil photo s'ouvre et vise le code affiché par l'autre téléphone. 4. La carte « Mantel » s'ouvre dans son carnet.",
+   "image_legende": "« Recevoir », on accepte, on vise : la carte arrive. La question du téléphone et l'image de l'appareil photo sont reconstituées ; leur apparence varie selon le téléphone."
   },
   {
    "version": "42.2.0",
