@@ -706,9 +706,6 @@
     <string name="carte_recue_medaillon">ERHALTEN ALS</string>
     <string name="jeu_papier">Papier</string>
     <string name="carte_papier_medaillon">KARTE AUS</string>
-    <string name="recevoir_choix_titre">Eine Karte empfangen</string>
-    <string name="recevoir_telephone">📱 Von einem anderen Telefon</string>
-    <string name="recevoir_papier">🃏 Der Code einer Papierkarte</string>
     <string name="papier_invalide">Dieser Code gehört zu keiner Papierkarte von de Lëtzebuerger Clavier.</string>
     <string name="papier_deja">Dieser Code wurde auf diesem Telefon schon benutzt.</string>
     <string name="papier_mettre_a_jour">Dieser Code stammt aus einer neueren Schachtel als die App: Aktualisieren Sie sie und scannen Sie den Code erneut.</string>
@@ -826,7 +823,7 @@
     <string name="echange_vous">Sie</string>
     <string name="echange_autre">Die andere Person</string>
     <string name="visite_recevoir_titre">Empfangen</string>
-    <string name="visite_recevoir_texte">Um eine Karte zu empfangen, tippen Sie auf „Empfangen“, dann auf „Von einem anderen Telefon“, und richten die Kamera auf den Code, den die gebende Person Ihnen zeigt.</string>
+    <string name="visite_recevoir_texte">Um eine Karte zu empfangen, tippen Sie auf „Empfangen“ und richten die Kamera auf den Code, den die gebende Person Ihnen zeigt. Dieselbe Schaltfläche liest auch den Code einer Papierkarte.</string>
     <string name="visite_camera_titre">Die Kamera</string>
     <string name="visite_camera_texte">Beim ersten Mal fragt das Telefon nach Zugriff auf die Kamera: Erlauben Sie ihn, sie dient nur zum Lesen des Codes. Nichts wird fotografiert oder gesendet, alles geschieht zwischen den beiden Telefonen, ohne Internet. Wenn Sie den Bildschirm vor dem Ende schließen, bleibt der Code oben in Ihrer Sammlung.</string>
     <string name="guide_dictee_titre">🎤 Sprechen statt tippen</string>

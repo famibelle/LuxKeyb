@@ -222,8 +222,7 @@ directement par l'imprimeur à l'adresse donnée lors du paiement. Comptez
 Vos cartes vous attendent aussi dans l'application Lëtzebuergesch Clavier.
 {codes}
   1. Dans le carnet de l'application, touchez « 🎁 Recevoir ».
-  2. Choisissez « 🃏 Le code d'une carte en papier ».
-  3. Visez le code, affiché sur un ordinateur ou imprimé : un téléphone ne
+  2. Visez le code, affiché sur un ordinateur ou imprimé : un téléphone ne
      peut pas scanner son propre écran.
 Un code ne sert qu'une fois par téléphone : gardez-le pour vous.
 

@@ -1610,31 +1610,18 @@ class CarnetFragment : DialogFragment() {
         })
     }
 
-    /**
-     * Un scan ne sert qu'à recevoir, et il lit les deux codes : celui d'un
-     * autre téléphone, et celui d'une carte en papier, quel que soit le choix
-     * fait dans « Recevoir ».
-     */
+    /** Un scan ne sert qu'à recevoir, et il lit les deux codes : un autre téléphone, une carte en papier. */
     private fun surScan(texte: String) {
         if (CartesPapier.estCode(texte)) recevoirPapier(texte) else recevoir(texte)
     }
 
     /**
-     * « Recevoir » : d'un autre téléphone ([Cession]), ou du code d'une carte
-     * en papier ([CartesPapier]). Un seul bouton dans l'en-tête, qui n'a pas
-     * la place d'un second sur un écran de 360 dp. Les deux mènent au même
-     * scanner ; le choix reste parce que la carte de règle imprimée et le
-     * mail de commande disent « Recevoir », puis « Le code d'une carte en
-     * papier ».
+     * « Recevoir » ouvre directement le scanner, qui lit le code d'un autre
+     * téléphone ([Cession]) comme celui d'une carte en papier ([CartesPapier]).
+     * Il y avait avant un menu pour choisir entre les deux : il menait au même
+     * scanner, et ne faisait qu'ajouter une étape (propriétaire, 2026-12-11).
      */
-    private fun choisirReception() {
-        val ctx = context ?: return
-        android.app.AlertDialog.Builder(ctx)
-            .setTitle(R.string.recevoir_choix_titre)
-            .setItems(arrayOf(getString(R.string.recevoir_telephone), getString(R.string.recevoir_papier))) { _, _ -> scanner() }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
-    }
+    private fun choisirReception() = scanner()
 
     /**
      * Le code d'une carte en papier : ses cartes entrent au carnet avec la

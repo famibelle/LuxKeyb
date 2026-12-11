@@ -710,9 +710,6 @@
     <string name="carte_recue_medaillon">RECEIVED AS</string>
     <string name="jeu_papier">Paper</string>
     <string name="carte_papier_medaillon">PRINTED ON</string>
-    <string name="recevoir_choix_titre">Receive a card</string>
-    <string name="recevoir_telephone">📱 From another phone</string>
-    <string name="recevoir_papier">🃏 The code of a paper card</string>
     <string name="papier_invalide">This code is not a de Lëtzebuerger Clavier paper card code.</string>
     <string name="papier_deja">This code has already been used on this phone.</string>
     <string name="papier_mettre_a_jour">This code comes from a box newer than the app: update it, then scan the code again.</string>
@@ -835,7 +832,7 @@
     <string name="echange_vous">You</string>
     <string name="echange_autre">The other person</string>
     <string name="visite_recevoir_titre">Receive</string>
-    <string name="visite_recevoir_texte">To receive a card, tap “Receive”, then “From another phone”, and aim at the code the giver shows you.</string>
+    <string name="visite_recevoir_texte">To receive a card, tap “Receive” and aim at the code the giver shows you. The same button reads the code of a paper card.</string>
     <string name="visite_camera_titre">The camera</string>
     <string name="visite_camera_texte">The first time, the phone asks for access to the camera: accept, it is only used to read the code. Nothing is photographed or sent, everything happens between the two phones, without the internet. If you close the screen before the end, the code stays at the top of your collection.</string>
     <string name="guide_dictee_titre">🎤 Speak instead of typing</string>

@@ -152,9 +152,11 @@ class CaptureEchangeTest {
         val fond = rendre(ecran(f))
         appeler(f, "choisirReception")
         attendre(5)
-        val menu = ShadowAlertDialog.getLatestAlertDialog() as AlertDialog
-        ecrire(avecDialogue(fond, menu), "echange_5_receveur_menu.png")
-        menu.dismiss()
+        // « Recevoir » ouvre directement le scanner ; la première fois, une
+        // phrase dit à quoi sert l'appareil photo avant qu'Android le demande.
+        val camera = ShadowAlertDialog.getLatestAlertDialog() as AlertDialog
+        ecrire(avecDialogue(fond, camera), "echange_5_receveur_camera.png")
+        camera.dismiss()
 
         appeler(f, "recevoir", Cession.remise(remise))
         attendre(60)

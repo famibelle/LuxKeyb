@@ -706,9 +706,6 @@
     <string name="carte_recue_medaillon">KRUT ALS</string>
     <string name="jeu_papier">Pabeier</string>
     <string name="carte_papier_medaillon">KAART AUS</string>
-    <string name="recevoir_choix_titre">Eng Kaart kréien</string>
-    <string name="recevoir_telephone">📱 Vun engem aneren Telefon</string>
-    <string name="recevoir_papier">🃏 De Code vun enger Pabeierkaart</string>
     <string name="papier_invalide">Dëse Code gehéiert zu kenger Pabeierkaart vum Lëtzebuerger Clavier.</string>
     <string name="papier_deja">Dëse Code gouf op dësem Telefon schonn benotzt.</string>
     <string name="papier_mettre_a_jour">Dëse Code kënnt aus enger méi neier Këscht wéi d\'App: aktualiséiert se a scannt de Code nach eng Kéier.</string>
@@ -826,7 +823,7 @@
     <string name="echange_vous">Dir</string>
     <string name="echange_autre">Déi aner Persoun</string>
     <string name="visite_recevoir_titre">Kréien</string>
-    <string name="visite_recevoir_texte">Fir eng Kaart ze kréien, tippt op „Kréien“, dann op „Vun engem aneren Telefon“, a riicht op de Code, deen d\'Persoun, déi d\'Kaart ofgëtt, Iech weist.</string>
+    <string name="visite_recevoir_texte">Fir eng Kaart ze kréien, tippt op „Kréien“ a riicht op de Code, deen d\'Persoun, déi d\'Kaart ofgëtt, Iech weist. Dee selwechte Knäppche liest och de Code vun enger Kaart aus Pabeier.</string>
     <string name="visite_camera_titre">D\'Kamera</string>
     <string name="visite_camera_texte">Déi éischte Kéier freet den Telefon no der Kamera: sot jo, si déngt just dozou, de Code ze liesen. Et gëtt näischt fotograféiert oder geschéckt, alles geschitt tëscht deenen zwee Telefonen, ouni Internet. Wann Dir de Schierm virum Enn zoumaacht, bleift de Code uewen an Ärem Carnet.</string>
     <string name="guide_dictee_titre">🎤 Schwätzen amplaz tippen</string>

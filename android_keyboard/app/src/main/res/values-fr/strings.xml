@@ -706,9 +706,6 @@
     <string name="carte_recue_medaillon">REÇUE EN</string>
     <string name="jeu_papier">Papier</string>
     <string name="carte_papier_medaillon">CARTE EN</string>
-    <string name="recevoir_choix_titre">Recevoir une carte</string>
-    <string name="recevoir_telephone">📱 D\'un autre téléphone</string>
-    <string name="recevoir_papier">🃏 Le code d\'une carte en papier</string>
     <string name="papier_invalide">Ce code n\'est pas celui d\'une carte en papier de de Lëtzebuerger Clavier.</string>
     <string name="papier_deja">Ce code a déjà servi sur ce téléphone.</string>
     <string name="papier_mettre_a_jour">Ce code vient d\'une boîte plus récente que l\'application : mettez-la à jour, puis scannez-le de nouveau.</string>
@@ -826,7 +823,7 @@
     <string name="echange_vous">Vous</string>
     <string name="echange_autre">L\'autre personne</string>
     <string name="visite_recevoir_titre">Recevoir</string>
-    <string name="visite_recevoir_texte">Pour recevoir une carte, touchez « Recevoir », puis « D\'un autre téléphone », et visez le code que vous montre la personne qui donne.</string>
+    <string name="visite_recevoir_texte">Pour recevoir une carte, touchez « Recevoir » et visez le code que vous montre la personne qui donne. Le même bouton lit le code d\'une carte en papier.</string>
     <string name="visite_camera_titre">L\'appareil photo</string>
     <string name="visite_camera_texte">La première fois, le téléphone demande l\'accès à l\'appareil photo : acceptez, il sert seulement à lire le code. Rien n\'est photographié ni envoyé, tout se passe entre les deux téléphones, sans internet. Si vous fermez l\'écran avant la fin, le code reste en haut de votre carnet.</string>
     <string name="guide_dictee_titre">🎤 Dicter au lieu de taper</string>

@@ -37,7 +37,7 @@ import planche_boite as PB  # noqa: E402
 
 RACINE = E.RACINE
 SORTIE = os.path.join(RACINE, 'impression/cartes_regle')
-CODE = ('Dans l’appli, touche « Recevoir », puis « Le code d’une carte en papier » : '
+CODE = ('Dans l’appli, touche « Recevoir » et vise ce code : '
         'les 52 cartes de la boîte rejoignent ton carnet.')
 NBSP = ' '
 

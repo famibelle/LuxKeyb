@@ -34,8 +34,8 @@ c'est garantir qu'elle ne se retrouve pas en double.
 1. Le **donneur** ouvre la carte, touche « Céder » et confirme. La carte
    **quitte son carnet à cet instant**, et son téléphone affiche le **code de
    remise** : la carte et un jeton tiré au hasard.
-2. Le **receveur** touche « Recevoir » (« D'un autre téléphone ») et scanne ce
-   code. La carte entre dans son carnet.
+2. Le **receveur** touche « Recevoir », qui ouvre directement l'appareil
+   photo, et scanne ce code. La carte entre dans son carnet.
 
 ```
 LUXKEYB:C:3:<jeton>:<nombre>:<forme>      remise
@@ -139,8 +139,10 @@ Le jeu de cartes imprimé (`docs/regle-du-jeu.md`) verse ses cartes dans le
 carnet par une **carte code** : un QR imprimé sur une carte de règle de la
 boîte, sur une carte de chaque paquet, remis au stand pour la
 Fierkelsmaart, ou envoyé par e-mail pour une boîte commandée en ligne
-([`BOUTIQUE-CARTES.md`](BOUTIQUE-CARTES.md) § 7). « Recevoir » propose « D'un autre téléphone » ou « Le code
-d'une carte en papier » ; le scanner lit les deux.
+([`BOUTIQUE-CARTES.md`](BOUTIQUE-CARTES.md) § 7). « Recevoir » ouvre
+directement le scanner, qui lit les deux sortes de codes (un menu « D'un autre
+téléphone » / « Le code d'une carte en papier » a existé jusqu'en décembre 2026 :
+il menait au même scanner).
 
 ```
 LUXKEYB:P:1:<série>:<cartes>:<signature>

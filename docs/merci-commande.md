@@ -28,7 +28,7 @@ maintenant.</p>
    demander.
 3. **Vous recevez vos boîtes** {{ c.delai }}. Chaque boîte contient le
    **code** de ses cartes : scanné dans le carnet de l'application
-   (« 🎁 Recevoir », puis « 🃏 Le code d'une carte en papier »), il y ajoute
+   (« 🎁 Recevoir », puis on vise le code), il y ajoute
    ses 52 cartes.
 
 Vous pouvez renoncer à votre achat dans les 14 jours qui suivent la

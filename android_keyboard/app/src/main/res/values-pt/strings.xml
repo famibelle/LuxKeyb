@@ -706,9 +706,6 @@
     <string name="carte_recue_medaillon">RECEBIDA COMO</string>
     <string name="jeu_papier">Papel</string>
     <string name="carte_papier_medaillon">CARTA EM</string>
-    <string name="recevoir_choix_titre">Receber uma carta</string>
-    <string name="recevoir_telephone">📱 De outro telefone</string>
-    <string name="recevoir_papier">🃏 O código de uma carta em papel</string>
     <string name="papier_invalide">Este código não é de uma carta em papel de de Lëtzebuerger Clavier.</string>
     <string name="papier_deja">Este código já foi usado neste telefone.</string>
     <string name="papier_mettre_a_jour">Este código vem de uma caixa mais recente do que a aplicação: atualize-a e volte a ler o código.</string>
@@ -826,7 +823,7 @@
     <string name="echange_vous">Você</string>
     <string name="echange_autre">A outra pessoa</string>
     <string name="visite_recevoir_titre">Receber</string>
-    <string name="visite_recevoir_texte">Para receber uma carta, toque em «Receber», depois em «De outro telefone», e aponte para o código que a pessoa que dá lhe mostra.</string>
+    <string name="visite_recevoir_texte">Para receber uma carta, toque em «Receber» e aponte para o código que a pessoa que dá lhe mostra. O mesmo botão lê o código de uma carta em papel.</string>
     <string name="visite_camera_titre">A câmara</string>
     <string name="visite_camera_texte">Na primeira vez, o telemóvel pede acesso à câmara: aceite, serve apenas para ler o código. Nada é fotografado nem enviado, tudo se passa entre os dois telemóveis, sem internet. Se fechar o ecrã antes do fim, o código fica no topo da sua coleção.</string>
     <string name="guide_dictee_titre">🎤 Falar em vez de escrever</string>
