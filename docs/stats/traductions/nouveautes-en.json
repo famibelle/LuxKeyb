@@ -6,6 +6,28 @@
     "Changements": "Changes",
     "Rapidité": "Speed"
   },
+  "42.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "“Receive” asks for the camera straight away",
+            "texte": "The first time, the phone asks its question as soon as you tap “Receive”, with no window before it. Accept, and the camera opens so you can aim at the code."
+          },
+          {
+            "titre": "If you refused the camera, the app tells you what to do",
+            "texte": "Tap “Receive” again and allow it, or, if the phone no longer asks, open its settings in one tap."
+          },
+          {
+            "titre": "The card tour simply says what to do",
+            "texte": "The “The camera” bubble invites you to allow access so you can scan the code."
+          }
+        ]
+      }
+    ]
+  },
   "42.2.0": {
     "intro": "",
     "sections": [

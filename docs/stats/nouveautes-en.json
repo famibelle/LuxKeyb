@@ -1,9 +1,36 @@
 {
  "genere_le": "2026-12-11",
- "derniere_version": "42.2.0",
+ "derniere_version": "42.2.1",
  "derniere_date": "2026-12-11",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "42.2.1",
+   "date": "2026-12-11",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "“Receive” asks for the camera straight away",
+       "texte": "The first time, the phone asks its question as soon as you tap “Receive”, with no window before it. Accept, and the camera opens so you can aim at the code."
+      },
+      {
+       "titre": "If you refused the camera, the app tells you what to do",
+       "texte": "Tap “Receive” again and allow it, or, if the phone no longer asks, open its settings in one tap."
+      },
+      {
+       "titre": "The card tour simply says what to do",
+       "texte": "The “The camera” bubble invites you to allow access so you can scan the code."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "42.2.0",
    "date": "2026-12-11",
@@ -205,40 +232,6 @@
    "image": "Screenshots/lux_nom_appli.gif",
    "image_alt": "The app's home screen: a blue bar carrying the name « De Lëtzebuerger Clavier », the four tabs Haut, Spiller, Wierderbuch and Mäi Lëtzebuergesch, then the « Configuration rapide » card where step 1, « Activer le clavier » (turn the keyboard on), is ticked and step 2, « Sélectionner le clavier » (pick the keyboard), reads: « Choisissez « De Lëtzebuerger Clavier » dans la liste des claviers qui s'affiche. » (Choose « De Lëtzebuerger Clavier » in the list of keyboards that appears.) A yellow line unrolls under the name in the bar, then a yellow highlighter lights up the same name quoted in step 2: it is the same everywhere.",
    "image_legende": "The name in the bar is the one the app asks you to look for on your phone."
-  },
-  {
-   "version": "41.1.7",
-   "date": "2026-11-24",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The translation highlights its word too",
-       "texte": "Under the example sentence, the French word that translates the one on the card or in the dictionary entry now stands out in turn. « ech si vun enger <strong>Bei</strong> gepickt ginn » and « j'ai été piqué par une <strong>abeille</strong> » answer each other at a glance. When the translation renders the sentence other than word for word, it stays in plain type rather than point at the wrong word."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_glose_gras_fiche.gif",
-     "alt": "The entry for the word « Haus » in the app's dictionary: the word in large type, the label « Nom neutre » (neuter noun), the meaning « maison » (house), then the example sentence « mir hunn nach vill Aarbecht ronderëm eist neit Haus » with its translation in grey underneath, « il reste beaucoup de travaux à faire autour de notre maison » (there is still a lot of work to do around our new house), and a second example sentence. A yellow highlighter lights up the word « Haus » in the Luxembourgish sentence first, then the word « maison » in the translation, and both stay lit together.",
-     "legende": "In the dictionary, the translation puts the word it translates in bold."
-    },
-    {
-     "image": "Screenshots/lux_glose_gras_carte.gif",
-     "alt": "The « Beie » card of the collection, open, bearing the LuxKeyb watermark. Under the drawing of a golden bee in front of the lit façades of a town at nightfall, the plate with the word « Beie », then the text panel: the meaning « abeille » (bee), the example sentence « ech si vun enger Bei gepickt ginn » and its translation « j'ai été piqué par une abeille » (I was stung by a bee). A yellow highlighter lights up the word « Bei » in the sentence first, then the word « abeille » in the translation.",
-     "legende": "On the card too, the Luxembourgish word and the French one answer each other."
-    }
-   ],
-   "image": "Screenshots/lux_glose_gras_fiche.gif",
-   "image_alt": "The entry for the word « Haus » in the app's dictionary: the word in large type, the label « Nom neutre » (neuter noun), the meaning « maison » (house), then the example sentence « mir hunn nach vill Aarbecht ronderëm eist neit Haus » with its translation in grey underneath, « il reste beaucoup de travaux à faire autour de notre maison » (there is still a lot of work to do around our new house), and a second example sentence. A yellow highlighter lights up the word « Haus » in the Luxembourgish sentence first, then the word « maison » in the translation, and both stay lit together.",
-   "image_legende": "In the dictionary, the translation puts the word it translates in bold."
   }
  ]
 }

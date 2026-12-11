@@ -1,9 +1,36 @@
 {
  "genere_le": "2026-12-11",
- "derniere_version": "42.2.0",
+ "derniere_version": "42.2.1",
  "derniere_date": "2026-12-11",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "42.2.1",
+   "date": "2026-12-11",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "«Receber» pede a câmara sem rodeios",
+       "texte": "Da primeira vez, o telemóvel faz a sua pergunta assim que toca em «Receber», sem janela antes. Aceite, e a câmara abre-se para apontar para o código."
+      },
+      {
+       "titre": "Se recusou a câmara, a aplicação diz-lhe o que fazer",
+       "texte": "Toque de novo em «Receber» e autorize-a, ou, se o telemóvel já não pergunta, abra as definições com um toque."
+      },
+      {
+       "titre": "A visita das cartas diz simplesmente o que fazer",
+       "texte": "A bolha «A câmara» convida-o a aceitar o acesso para poder ler o código."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "42.2.0",
    "date": "2026-12-11",
@@ -205,40 +232,6 @@
    "image": "Screenshots/lux_nom_appli.gif",
    "image_alt": "O ecrã inicial da aplicação: uma barra azul com o nome « De Lëtzebuerger Clavier », os quatro separadores Haut, Spiller, Wierderbuch e Mäi Lëtzebuergesch, depois o cartão « Configuration rapide » (configuração rápida), onde o passo 1, « Activer le clavier » (activar o teclado), está assinalado e o passo 2, « Sélectionner le clavier » (seleccionar o teclado), diz: « Choisissez « De Lëtzebuerger Clavier » dans la liste des claviers qui s'affiche. » (Escolha « De Lëtzebuerger Clavier » na lista de teclados que aparece.) Um traço amarelo desenrola-se sob o nome na barra, depois um marcador amarelo ilumina o mesmo nome citado no passo 2: é o mesmo em todo o lado.",
    "image_legende": "O nome da barra é aquele que a aplicação lhe pede para procurar no telemóvel."
-  },
-  {
-   "version": "41.1.7",
-   "date": "2026-11-24",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "A tradução também destaca a sua palavra",
-       "texte": "Sob a frase de exemplo, a palavra francesa que traduz a da carta ou da ficha do dicionário destaca-se por sua vez. « ech si vun enger <strong>Bei</strong> gepickt ginn » e « j'ai été piqué par une <strong>abeille</strong> » respondem-se num relance. Quando a tradução diz a frase de outra maneira que não palavra por palavra, fica escrita normalmente em vez de apontar a palavra errada."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_glose_gras_fiche.gif",
-     "alt": "A ficha da palavra « Haus » no dicionário da aplicação: a palavra em grande, a etiqueta « Nom neutre » (substantivo neutro), o sentido « maison » (casa), depois a frase de exemplo « mir hunn nach vill Aarbecht ronderëm eist neit Haus » com a sua tradução a cinzento por baixo, « il reste beaucoup de travaux à faire autour de notre maison » (ainda há muito trabalho a fazer à volta da nossa casa nova), e uma segunda frase de exemplo. Um marcador amarelo ilumina primeiro a palavra « Haus » na frase luxemburguesa, depois a palavra « maison » na tradução, e ambas ficam iluminadas em conjunto.",
-     "legende": "No dicionário, a tradução põe a negrito a palavra que traduz."
-    },
-    {
-     "image": "Screenshots/lux_glose_gras_carte.gif",
-     "alt": "A carta « Beie » da coleção, aberta, com a marca de água LuxKeyb. Sob o desenho de uma abelha dourada diante das fachadas iluminadas de uma cidade ao anoitecer, a placa com a palavra « Beie » e depois o painel de texto: o sentido « abeille » (abelha), a frase de exemplo « ech si vun enger Bei gepickt ginn » e a sua tradução « j'ai été piqué par une abeille » (fui picado por uma abelha). Um marcador amarelo ilumina primeiro a palavra « Bei » na frase, depois a palavra « abeille » na tradução.",
-     "legende": "Na carta também, a palavra luxemburguesa e a francesa respondem-se."
-    }
-   ],
-   "image": "Screenshots/lux_glose_gras_fiche.gif",
-   "image_alt": "A ficha da palavra « Haus » no dicionário da aplicação: a palavra em grande, a etiqueta « Nom neutre » (substantivo neutro), o sentido « maison » (casa), depois a frase de exemplo « mir hunn nach vill Aarbecht ronderëm eist neit Haus » com a sua tradução a cinzento por baixo, « il reste beaucoup de travaux à faire autour de notre maison » (ainda há muito trabalho a fazer à volta da nossa casa nova), e uma segunda frase de exemplo. Um marcador amarelo ilumina primeiro a palavra « Haus » na frase luxemburguesa, depois a palavra « maison » na tradução, e ambas ficam iluminadas em conjunto.",
-   "image_legende": "No dicionário, a tradução põe a negrito a palavra que traduz."
   }
  ]
 }

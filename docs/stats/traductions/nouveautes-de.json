@@ -6,6 +6,28 @@
     "Changements": "Änderungen",
     "Rapidité": "Geschwindigkeit"
   },
+  "42.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "„Empfangen“ fragt ohne Umweg nach der Kamera",
+            "texte": "Beim ersten Mal stellt das Telefon seine Frage, sobald Sie auf „Empfangen“ tippen, ohne Fenster davor. Erlauben Sie den Zugriff, und die Kamera öffnet sich, um den Code anzuvisieren."
+          },
+          {
+            "titre": "Wenn Sie die Kamera abgelehnt haben, sagt Ihnen die App, was zu tun ist",
+            "texte": "Tippen Sie erneut auf „Empfangen“ und erlauben Sie sie, oder öffnen Sie mit einem Tipp die Einstellungen, wenn das Telefon nicht mehr fragt."
+          },
+          {
+            "titre": "Die Kartenführung sagt einfach, was zu tun ist",
+            "texte": "Die Blase „Die Kamera“ lädt Sie ein, den Zugriff zu erlauben, um den Code scannen zu können."
+          }
+        ]
+      }
+    ]
+  },
   "42.2.0": {
     "intro": "",
     "sections": [

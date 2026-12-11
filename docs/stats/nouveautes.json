@@ -1,9 +1,36 @@
 {
  "genere_le": "2026-12-11",
- "derniere_version": "42.2.0",
+ "derniere_version": "42.2.1",
  "derniere_date": "2026-12-11",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "42.2.1",
+   "date": "2026-12-11",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "« Recevoir » demande l'appareil photo sans détour",
+       "texte": "La première fois, le téléphone pose sa question dès que vous touchez « Recevoir », sans fenêtre avant. Acceptez, et l'appareil photo s'ouvre pour viser le code."
+      },
+      {
+       "titre": "Si vous avez refusé l'appareil photo, l'application vous dit quoi faire",
+       "texte": "Toucher « Recevoir » à nouveau et l'autoriser, ou, si le téléphone ne pose plus la question, ouvrir ses réglages d'un geste."
+      },
+      {
+       "titre": "La visite des cartes dit simplement quoi faire",
+       "texte": "La bulle « L'appareil photo » vous invite à accepter l'accès pour pouvoir scanner le code."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "42.2.0",
    "date": "2026-12-11",
@@ -205,40 +232,6 @@
    "image": "Screenshots/lux_nom_appli.gif",
    "image_alt": "L'accueil de l'application : un bandeau bleu portant le nom « De Lëtzebuerger Clavier », les quatre onglets Haut, Spiller, Wierderbuch et Mäi Lëtzebuergesch, puis la carte « Configuration rapide » où l'étape 1 « Activer le clavier » est cochée et l'étape 2 « Sélectionner le clavier » dit : « Choisissez « De Lëtzebuerger Clavier » dans la liste des claviers qui s'affiche. » Un trait jaune se déroule sous le nom dans le bandeau, puis un surligneur jaune éclaire le même nom cité dans l'étape 2 : c'est le même partout.",
    "image_legende": "Le nom du bandeau est celui que l'application vous demande de chercher dans votre téléphone."
-  },
-  {
-   "version": "41.1.7",
-   "date": "2026-11-24",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "La traduction aussi met son mot en gras",
-       "texte": "Sous la phrase d'exemple, le mot français qui traduit celui de la carte ou de la fiche ressort à son tour. « ech si vun enger <strong>Bei</strong> gepickt ginn » et « j'ai été piqué par une <strong>abeille</strong> » se répondent d'un coup d'œil. Quand la traduction dit la phrase autrement que mot à mot, elle reste écrite normalement plutôt que de désigner le mauvais mot."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_glose_gras_fiche.gif",
-     "alt": "La fiche du mot « Haus » dans le dictionnaire de l'application : le mot en gros, l'étiquette « Nom neutre », le sens « maison », puis la phrase d'exemple « mir hunn nach vill Aarbecht ronderëm eist neit Haus » avec sa traduction en gris dessous, « il reste beaucoup de travaux à faire autour de notre maison », et une seconde phrase d'exemple. Un surligneur jaune éclaire d'abord le mot « Haus » dans la phrase luxembourgeoise, puis le mot « maison » dans la traduction, et les deux restent éclairés ensemble.",
-     "legende": "Dans le dictionnaire, la traduction met en gras le mot qu'elle traduit."
-    },
-    {
-     "image": "Screenshots/lux_glose_gras_carte.gif",
-     "alt": "La carte « Beie » du carnet, ouverte, marquée du filigrane LuxKeyb. Sous le dessin d'une abeille dorée devant les façades éclairées d'une ville le soir, la plaque du mot « Beie », puis le panneau de texte : le sens « abeille », la phrase d'exemple « ech si vun enger Bei gepickt ginn » et sa traduction « j'ai été piqué par une abeille ». Un surligneur jaune éclaire d'abord le mot « Bei » dans la phrase, puis le mot « abeille » dans la traduction.",
-     "legende": "Sur la carte aussi, le mot luxembourgeois et le mot français se répondent."
-    }
-   ],
-   "image": "Screenshots/lux_glose_gras_fiche.gif",
-   "image_alt": "La fiche du mot « Haus » dans le dictionnaire de l'application : le mot en gros, l'étiquette « Nom neutre », le sens « maison », puis la phrase d'exemple « mir hunn nach vill Aarbecht ronderëm eist neit Haus » avec sa traduction en gris dessous, « il reste beaucoup de travaux à faire autour de notre maison », et une seconde phrase d'exemple. Un surligneur jaune éclaire d'abord le mot « Haus » dans la phrase luxembourgeoise, puis le mot « maison » dans la traduction, et les deux restent éclairés ensemble.",
-   "image_legende": "Dans le dictionnaire, la traduction met en gras le mot qu'elle traduit."
   }
  ]
 }

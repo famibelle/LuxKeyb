@@ -6,6 +6,28 @@
     "Changements": "Alterações",
     "Rapidité": "Rapidez"
   },
+  "42.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "«Receber» pede a câmara sem rodeios",
+            "texte": "Da primeira vez, o telemóvel faz a sua pergunta assim que toca em «Receber», sem janela antes. Aceite, e a câmara abre-se para apontar para o código."
+          },
+          {
+            "titre": "Se recusou a câmara, a aplicação diz-lhe o que fazer",
+            "texte": "Toque de novo em «Receber» e autorize-a, ou, se o telemóvel já não pergunta, abra as definições com um toque."
+          },
+          {
+            "titre": "A visita das cartas diz simplesmente o que fazer",
+            "texte": "A bolha «A câmara» convida-o a aceitar o acesso para poder ler o código."
+          }
+        ]
+      }
+    ]
+  },
   "42.2.0": {
     "intro": "",
     "sections": [
