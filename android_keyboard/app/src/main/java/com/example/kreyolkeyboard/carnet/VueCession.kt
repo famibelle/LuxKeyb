@@ -12,9 +12,8 @@ import android.widget.TextView
 /**
  * L'écran d'un échange : un code QR, ce qu'il faut en faire, deux boutons.
  *
- * Le même pour les deux côtés, parce que c'est le même geste : le donneur
- * montre son offre puis scanne la réception, le receveur montre la réception.
- * Le code est dessiné en grand, sur fond blanc, sans rien qui le recouvre :
+ * Depuis la version 3 de [Cession], seul le donneur l'affiche : celui qui
+ * reçoit ne fait que scanner. Le code est dessiné en grand, sur fond blanc, sans rien qui le recouvre :
  * c'est un autre téléphone qui doit le lire, parfois de biais.
  */
 internal class VueCession(private val hote: FrameLayout) {

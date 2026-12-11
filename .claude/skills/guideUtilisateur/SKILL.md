@@ -73,7 +73,7 @@ Visite des cartes (`proposerVisite`) :
 - **0** : la carte entière ;
 - **1** : Partager ;
 - **2** : Céder ;
-- **3** : Donner, étape par étape : quatre temps numérotés, sans découpe, avec l'animation `carnet/AnimationEchange.kt` posée entre titre et texte (paramètre `illustration` d'`Etape`, 37.7.7, idée de KreyolKeyb 23.3.3 réécrite à nos couleurs) ;
+- **3** : Donner, étape par étape : trois temps numérotés (un seul code depuis la version 3 de la cession), sans découpe, avec l'animation `carnet/AnimationEchange.kt` posée entre titre et texte (paramètre `illustration` d'`Etape`, 37.7.7, idée de KreyolKeyb 23.3.3 réécrite à nos couleurs) ;
 - **4** : Recevoir, carte refermée ;
 - **5** : L'appareil photo (éclaire aussi « Recevoir »), qui porte le rappel dans la visite complète.
 

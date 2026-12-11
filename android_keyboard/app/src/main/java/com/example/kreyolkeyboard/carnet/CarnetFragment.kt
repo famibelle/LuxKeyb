@@ -176,18 +176,6 @@ class CarnetFragment : DialogFragment() {
 
     // ------------------------------------------------------------ la cession
 
-    /**
-     * Ce que le prochain scan doit lire : la demande de l'autre téléphone
-     * (on donne), la remise qu'il a préparée pour nous (on reçoit), ou le code
-     * d'une carte en papier ([CartesPapier]).
-     */
-    private enum class Scan { DEMANDE, REMISE, PAPIER }
-
-    private var scanEnCours = Scan.REMISE
-
-    /** La carte qu'on s'apprête à céder, le temps de scanner la demande. */
-    private var aCeder: ContenuCarte? = null
-
     /** « À remettre » : visible tant qu'une carte cédée n'a pas été dite arrivée. */
     private var boutonARemettre: TextView? = null
 
@@ -1464,16 +1452,13 @@ class CarnetFragment : DialogFragment() {
         ).also { it.ouvrir() }
     }
 
-    /** Explique l'échange, puis ouvre le scanner sur la demande de l'autre téléphone. */
+    /** Dit ce qui va se passer, puis cède la carte : voir [ceder]. */
     private fun proposerCession(c: ContenuCarte) {
         val ctx = context ?: return
         android.app.AlertDialog.Builder(ctx)
             .setTitle(getString(R.string.ceder_titre, c.carte.forme))
             .setMessage(R.string.ceder_message)
-            .setPositiveButton(R.string.ceder_oui) { _, _ ->
-                aCeder = c
-                scanner(Scan.DEMANDE)
-            }
+            .setPositiveButton(R.string.ceder_oui) { _, _ -> ceder(c) }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
     }
@@ -1589,9 +1574,8 @@ class CarnetFragment : DialogFragment() {
      * s'il existe : l'émulateur n'a pas de caméra qui voie un autre écran.
      * Jamais en release.
      */
-    private fun scanner(mode: Scan) {
+    private fun scanner() {
         val ctx = context ?: return
-        scanEnCours = mode
         if (com.example.kreyolkeyboard.BuildConfig.DEBUG) {
             val essai = java.io.File(ctx.filesDir, "scan_debug.txt")
             if (essai.exists()) {
@@ -1626,28 +1610,28 @@ class CarnetFragment : DialogFragment() {
         })
     }
 
+    /**
+     * Un scan ne sert qu'à recevoir, et il lit les deux codes : celui d'un
+     * autre téléphone, et celui d'une carte en papier, quel que soit le choix
+     * fait dans « Recevoir ».
+     */
     private fun surScan(texte: String) {
-        when (scanEnCours) {
-            Scan.DEMANDE -> ceder(texte)
-            // Une carte code scannée depuis l'écran de la demande, qui
-            // attendait un autre téléphone : elle se reconnaît quand même.
-            Scan.REMISE -> if (CartesPapier.estCode(texte)) recevoirPapier(texte) else recevoir(texte)
-            Scan.PAPIER -> recevoirPapier(texte)
-        }
+        if (CartesPapier.estCode(texte)) recevoirPapier(texte) else recevoir(texte)
     }
 
     /**
      * « Recevoir » : d'un autre téléphone ([Cession]), ou du code d'une carte
      * en papier ([CartesPapier]). Un seul bouton dans l'en-tête, qui n'a pas
-     * la place d'un second sur un écran de 360 dp.
+     * la place d'un second sur un écran de 360 dp. Les deux mènent au même
+     * scanner ; le choix reste parce que la carte de règle imprimée et le
+     * mail de commande disent « Recevoir », puis « Le code d'une carte en
+     * papier ».
      */
     private fun choisirReception() {
         val ctx = context ?: return
         android.app.AlertDialog.Builder(ctx)
             .setTitle(R.string.recevoir_choix_titre)
-            .setItems(arrayOf(getString(R.string.recevoir_telephone), getString(R.string.recevoir_papier))) { _, i ->
-                if (i == 0) montrerDemande() else scanner(Scan.PAPIER)
-            }
+            .setItems(arrayOf(getString(R.string.recevoir_telephone), getString(R.string.recevoir_papier))) { _, _ -> scanner() }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
     }
@@ -1693,18 +1677,14 @@ class CarnetFragment : DialogFragment() {
     }
 
     /**
-     * Le donneur a scanné la demande de l'autre téléphone : la carte quitte
-     * son carnet **tout de suite**, et la remise s'affiche. C'est le cœur de
-     * la version 2 de [Cession] : la carte part avant d'arriver, donc elle
-     * n'existe jamais des deux côtés.
+     * Le donneur a confirmé : la carte quitte son carnet **tout de suite**, et
+     * sa remise s'affiche. Elle part avant d'être scannée, donc elle n'existe
+     * jamais des deux côtés par ce téléphone ; un même code visé par plusieurs
+     * téléphones en donne une à chacun, ce qui est accepté ([Cession]).
      */
-    private fun ceder(texte: String) {
+    private fun ceder(c: ContenuCarte) {
         val ctx = context?.applicatifDansLaLangue() ?: return
-        val c = aCeder ?: return
-        aCeder = null
-        if (Cession.estAncienneVersion(texte)) return dire(getString(R.string.cession_version))
-        val jeton = Cession.lireDemande(texte) ?: return dire(getString(R.string.demande_invalide))
-        val remise = Cession.Remise(jeton, c.carte.forme, c.carte.nombre, System.currentTimeMillis() / 1000)
+        val remise = Cession.Remise(Cession.nouveauJeton(), c.carte.forme, c.carte.nombre, System.currentTimeMillis() / 1000)
         lecteur?.fermer()
         Thread {
             // La remise d'abord : si l'appli s'arrêtait entre les deux, mieux
@@ -1721,7 +1701,7 @@ class CarnetFragment : DialogFragment() {
         }.start()
     }
 
-    /** La remise d'une carte cédée, à faire scanner par le téléphone qui l'a demandée. */
+    /** La remise d'une carte cédée, à faire scanner par l'autre téléphone. */
     private fun montrerRemise(r: Cession.Remise) {
         val ctx = context ?: return
         cession().montrer(
@@ -1756,31 +1736,12 @@ class CarnetFragment : DialogFragment() {
         }
     }
 
-    /** Celui qui reçoit montre sa demande, puis scanne la remise que le donneur affichera. */
-    private fun montrerDemande() {
-        val ctx = context ?: return
-        val jeton = Cession.nouvelleDemande(ctx)
-        cession().montrer(
-            titre = getString(R.string.demande_titre),
-            etapes = getString(R.string.demande_etapes),
-            code = Cession.demande(jeton),
-            principal = getString(R.string.demande_scanner),
-            surPrincipal = { scanner(Scan.REMISE) },
-            secondaire = getString(android.R.string.cancel),
-            surSecondaire = { vueCession?.fermer() }
-        )
-    }
-
-    /**
-     * Le receveur a scanné une remise : elle n'ouvre que si elle répond à une
-     * demande de ce téléphone, et une seule fois.
-     */
+    /** Le receveur a scanné une remise : elle ne s'ouvre qu'une fois sur ce téléphone. */
     private fun recevoir(texte: String) {
         val ctx = context?.applicatifDansLaLangue() ?: return
         if (Cession.estAncienneVersion(texte)) return dire(getString(R.string.cession_version))
         val r = Cession.lireRemise(texte) ?: return dire(getString(R.string.remise_invalide))
         if (Cession.dejaRecue(ctx, r.jeton)) return dire(getString(R.string.remise_deja, r.forme))
-        if (!Cession.demandeEnAttente(ctx, r.jeton)) return dire(getString(R.string.remise_autre))
         if (!cartePossible(r)) return dire(getString(R.string.reception_impossible))
         Thread {
             Carnet.ajouter(ctx, r.forme, JeuCarte.CADEAU, r.nombre)

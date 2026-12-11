@@ -10,21 +10,15 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Le protocole de cession par codes QR, version 2 (`CESSION-CARTES.md`) :
- * le receveur demande, le donneur lâche la carte et remet, le receveur prend.
+ * Le protocole de cession par code QR, version 3 (`CESSION-CARTES.md`) : le
+ * donneur lâche la carte et montre sa remise, le receveur la scanne.
  *
  * Une faute ici ne casse rien à l'écran : un code mal lu affiche un refus
- * poli, un code trop permissif fait exister une carte deux fois. Les deux se
- * jouent dans ces quelques fonctions de texte.
+ * poli. Elle se joue dans ces quelques fonctions de texte.
  */
 class CessionTest {
 
     private val jeton = "0123456789abcdef"
-
-    @Test
-    fun uneDemandeSeRelitTelleQuelle() {
-        assertEquals(jeton, Cession.lireDemande(Cession.demande(jeton)))
-    }
 
     @Test
     fun uneRemiseSeRelitTelleQuelle() {
@@ -47,38 +41,48 @@ class CessionTest {
         assertEquals(56, lu?.nombre)
     }
 
+    /** Le code de la version 3 est celui qu'on attend, et ne ressemble pas à une ancienne version. */
+    @Test
+    fun laRemiseEstEnVersionTrois() {
+        val texte = Cession.remise(Cession.Remise(jeton, "Kaz", null))
+        assertEquals("LUXKEYB:C:3:$jeton::Kaz", texte)
+        assertFalse(Cession.estAncienneVersion(texte))
+    }
+
     /**
-     * Une demande n'est pas une remise, ni l'inverse : sans cela un téléphone
-     * pourrait « recevoir » en scannant sa propre demande.
+     * Une remise de la version 2 a la même forme : elle se lit encore, sans
+     * demande. Un téléphone pas encore à jour qui donne peut toujours donner.
      */
     @Test
-    fun demandeEtRemiseNeSeConfondentPas() {
-        assertNull(Cession.lireRemise(Cession.demande(jeton)))
-        assertNull(Cession.lireDemande(Cession.remise(Cession.Remise(jeton, "Kaz", null))))
+    fun uneRemiseDeLaVersionDeuxSeLitEncore() {
+        assertEquals(Cession.Remise(jeton, "Kaz", 3), Cession.lireRemise("LUXKEYB:C:2:$jeton:3:Kaz"))
     }
 
     @Test
     fun unAutreCodeNestPasUneCarte() {
         for (texte in listOf(
             "https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard",
-            "LUXKEYB:C:3:$jeton::Kaz",
-            "LUXKEYB:C:2:pasunjeton::Kaz",
-            "LUXKEYB:C:2:$jeton::",
-            "LUXKEYB:C:2:$jeton:douze:Kaz",
-            "LUXKEYB:D:2:0123",
+            "LUXKEYB:C:4:$jeton::Kaz",
+            "LUXKEYB:C:3:pasunjeton::Kaz",
+            "LUXKEYB:C:3:$jeton::",
+            "LUXKEYB:C:3:$jeton:douze:Kaz",
+            "LUXKEYB:D:2:$jeton",
             ""
         )) {
             assertNull(texte, Cession.lireRemise(texte))
-            assertNull(texte, Cession.lireDemande(texte))
         }
     }
 
-    /** Un téléphone en 35.0.x parle la version 1 : on le reconnaît pour le dire. */
+    /**
+     * Un téléphone en 35.0.x parle la version 1, un téléphone d'avant la
+     * version 3 affiche encore une demande : on les reconnaît pour dire de
+     * mettre l'autre téléphone à jour.
+     */
     @Test
-    fun laVersionUnEstReconnue() {
+    fun lesAnciennesVersionsSontReconnues() {
         assertTrue(Cession.estAncienneVersion("LUXKEYB:O:1:$jeton:1800000000::Kaz"))
         assertTrue(Cession.estAncienneVersion("LUXKEYB:R:1:$jeton"))
-        assertFalse(Cession.estAncienneVersion(Cession.demande(jeton)))
+        assertTrue(Cession.estAncienneVersion("LUXKEYB:D:2:$jeton"))
         assertNull(Cession.lireRemise("LUXKEYB:O:1:$jeton:1800000000::Kaz"))
     }
 
@@ -87,14 +91,6 @@ class CessionTest {
         val jetons = List(500) { Cession.nouveauJeton() }
         assertEquals(500, jetons.toSet().size)
         assertTrue(jetons.all { it.length == 16 && it.all { c -> c in "0123456789abcdef" } })
-    }
-
-    /** Une demande vit une semaine, puis ne peut plus rien recevoir. */
-    @Test
-    fun lesDemandesPerimeesSOublient() {
-        val maintenant = 1_800_000_000L
-        val brut = "$jeton@${maintenant - 3600},fedcba9876543210@${maintenant - Cession.VIE_DEMANDE_S - 1},abime"
-        assertEquals(listOf(jeton), Cession.demandesValides(brut, maintenant).map { it.first })
     }
 
     /**

@@ -12,34 +12,34 @@ import org.json.JSONObject
 import java.security.SecureRandom
 
 /**
- * Céder une carte de la main à la main, par deux codes QR, **définitivement**.
+ * Céder une carte de la main à la main, par **un** code QR, comme on paie un
+ * commerçant.
  *
- * Celui qui reçoit commence : il affiche une **demande**, qui porte un jeton
- * tiré au hasard sur son téléphone. Le donneur la scanne ; la carte quitte
- * aussitôt son carnet, et il affiche une **remise** liée à ce jeton. Le
- * receveur la scanne et la carte entre dans le sien. Rien ne passe par
- * Internet.
+ * Le donneur touche « Céder » : la carte quitte aussitôt son carnet, et son
+ * téléphone affiche une **remise**, qui porte la carte et un jeton tiré au
+ * hasard. L'autre personne touche « Recevoir », vise le code, et la carte
+ * entre dans son carnet. Rien ne passe par Internet.
  *
- * L'ordre est tout l'enjeu. La version 1 (35.0.x) faisait l'inverse : la carte
- * entrait chez le receveur avant de quitter le donneur, qui devait encore
- * scanner une confirmation. Un donneur qui partait avant gardait sa carte, et
- * une même offre scannée par trois téléphones en donnait trois. Ici la carte
- * part d'abord, et la remise ne s'ouvre que sur le téléphone qui a fait la
- * demande. Le prix est inverse : une remise jamais scannée est une carte
- * perdue, pas doublée. C'est pourquoi le donneur la garde, hors de son carnet,
- * jusqu'à ce qu'il dise qu'elle est arrivée ([remisesEnAttente]). Voir
- * `CESSION-CARTES.md` à la racine du dépôt.
+ * Version 3, après la 42.1.1 (décision du propriétaire, 2026-12-11) : la
+ * version 2 demandait deux codes, la demande du receveur puis la remise du
+ * donneur, pour qu'une carte ne puisse aller qu'à un seul téléphone. Une
+ * testeuse a trouvé l'échange laborieux, les deux téléphones affichant chacun
+ * un code. Un seul code se scanne comme partout ailleurs ; le prix est qu'un
+ * même code visé par plusieurs téléphones donne une carte à chacun, ce que le
+ * propriétaire accepte, comme pour les cartes en papier. Le jeton empêche
+ * seulement qu'un même téléphone reçoive deux fois la même remise.
  *
- * La partie texte ([demande], [lireDemande], [remise], [lireRemise],
- * [estAncienneVersion]) n'a pas de `Context`, pour être testée sur la JVM.
+ * La carte part avant d'être scannée : le donneur garde la remise, hors de
+ * son carnet, jusqu'à ce qu'il dise qu'elle est arrivée ([remisesEnAttente]).
+ * Voir `CESSION-CARTES.md` à la racine du dépôt.
+ *
+ * La partie texte ([remise], [lireRemise], [estAncienneVersion]) n'a pas de
+ * `Context`, pour être testée sur la JVM.
  */
 object Cession {
 
     private const val PREFIXE = "LUXKEYB"
-    private const val VERSION = "2"
-
-    /** Une demande attend une semaine : assez pour une remise faite plus tard dans la journée. */
-    const val VIE_DEMANDE_S = 7 * 24 * 3600L
+    private const val VERSION = "3"
 
     /** Une remise jamais confirmée reste trente jours sous « À remettre », puis s'oublie. */
     const val VIE_REMISE_S = 30 * 24 * 3600L
@@ -54,37 +54,35 @@ object Cession {
 
     // ---------------------------------------------------------- les textes
 
-    fun demande(jeton: String): String = listOf(PREFIXE, "D", VERSION, jeton).joinToString(":")
-
-    /** Le jeton d'un code de demande, ou `null`. */
-    fun lireDemande(texte: String): String? {
-        val parts = texte.trim().split(":")
-        if (parts.size != 4 || parts[0] != PREFIXE || parts[1] != "D" || parts[2] != VERSION) return null
-        return parts[3].takeIf { estJeton(it) }
-    }
-
     /** Le texte du code de remise. La forme vient en dernier : rien ne l'empêche de contenir « : ». */
     fun remise(r: Remise): String =
         listOf(PREFIXE, "C", VERSION, r.jeton, r.nombre?.toString() ?: "", r.forme).joinToString(":")
 
-    /** Une remise lue sur un code, ou `null` si ce n'en est pas une ou si elle est mal formée. */
+    /**
+     * Une remise lue sur un code, ou `null` si ce n'en est pas une ou si elle
+     * est mal formée. Une remise de la version 2 se lit aussi : elle a la même
+     * forme, et ne demande plus d'avoir fait une demande.
+     */
     fun lireRemise(texte: String): Remise? {
         val parts = texte.trim().split(":", limit = 6)
-        if (parts.size != 6 || parts[0] != PREFIXE || parts[1] != "C" || parts[2] != VERSION) return null
+        if (parts.size != 6 || parts[0] != PREFIXE || parts[1] != "C" || parts[2] !in VERSIONS_LUES) return null
         val jeton = parts[3].takeIf { estJeton(it) } ?: return null
         val nombre = if (parts[4].isEmpty()) null else parts[4].toIntOrNull() ?: return null
         val forme = parts[5].takeIf { it.isNotBlank() && it.length <= 64 } ?: return null
         return Remise(jeton, forme, nombre)
     }
 
+    private val VERSIONS_LUES = setOf("2", VERSION)
+
     /**
-     * Vrai pour un code de la version 1 : l'autre téléphone a une version qui
-     * échange encore dans l'ancien ordre, et il faut le lui dire plutôt que
-     * « ce n'est pas une carte ».
+     * Vrai pour un code d'une version qui échange autrement : l'offre et la
+     * réception de la version 1, la demande de la version 2. L'autre
+     * téléphone doit être mis à jour, et il faut le lui dire plutôt que « ce
+     * n'est pas une carte ».
      */
     fun estAncienneVersion(texte: String): Boolean {
         val t = texte.trim()
-        return t.startsWith("$PREFIXE:O:1:") || t.startsWith("$PREFIXE:R:1:")
+        return t.startsWith("$PREFIXE:O:1:") || t.startsWith("$PREFIXE:R:1:") || t.startsWith("$PREFIXE:D:2:")
     }
 
     private fun estJeton(s: String) = s.length == 16 && s.all { it in '0'..'9' || it in 'a'..'f' }
@@ -92,50 +90,18 @@ object Cession {
     // ---------------------------------------------------------- le receveur
 
     private const val PREFS = "carnet_cession"
-    private const val CLE_DEMANDES = "demandes"
     private const val CLE_RECUS = "recus"
     private const val CLE_REMISES = "remises"
     /** Assez pour qu'un même code ne s'importe pas deux fois, sans grossir sans fin. */
     private const val MEMOIRE_RECUS = 200
-    private const val MEMOIRE_DEMANDES = 20
 
-    /**
-     * Une nouvelle demande, notée comme en attente. Les jetons vivent dans
-     * leur propre fichier de préférences, hors sauvegarde ; ils ne disent rien
-     * d'autre qu'un hasard tiré sur ce téléphone.
-     */
-    fun nouvelleDemande(context: Context, maintenant: Long = secondes()): String {
-        val jeton = nouveauJeton()
-        val gardees = (demandesValides(lire(context, CLE_DEMANDES), maintenant) + (jeton to maintenant))
-            .takeLast(MEMOIRE_DEMANDES)
-        ecrire(context, CLE_DEMANDES, gardees.joinToString(",") { (j, t) -> "$j@$t" })
-        return jeton
-    }
-
-    /** Vrai si [jeton] est une demande de ce téléphone qui attend encore sa remise. */
-    fun demandeEnAttente(context: Context, jeton: String, maintenant: Long = secondes()): Boolean =
-        demandesValides(lire(context, CLE_DEMANDES), maintenant).any { it.first == jeton }
-
-    /**
-     * Note la remise [jeton] comme reçue : sa demande est close et le même code
-     * ne s'importera plus.
-     */
-    fun noterRecue(context: Context, jeton: String, maintenant: Long = secondes()) {
-        val demandes = demandesValides(lire(context, CLE_DEMANDES), maintenant).filter { it.first != jeton }
-        ecrire(context, CLE_DEMANDES, demandes.joinToString(",") { (j, t) -> "$j@$t" })
+    /** Note la remise [jeton] comme reçue : le même code ne s'importera plus sur ce téléphone. */
+    fun noterRecue(context: Context, jeton: String) {
         val recus = lire(context, CLE_RECUS).split(",").filter { it.isNotEmpty() }
         ecrire(context, CLE_RECUS, (recus + jeton).takeLast(MEMOIRE_RECUS).joinToString(","))
     }
 
     fun dejaRecue(context: Context, jeton: String): Boolean = jeton in lire(context, CLE_RECUS).split(",")
-
-    /** Les demandes stockées sous forme `jeton@seconde`, sans les périmées. */
-    internal fun demandesValides(brut: String, maintenant: Long): List<Pair<String, Long>> =
-        brut.split(",").mapNotNull { e ->
-            val (j, t) = e.split("@").takeIf { it.size == 2 } ?: return@mapNotNull null
-            val depuis = t.toLongOrNull() ?: return@mapNotNull null
-            if (!estJeton(j) || maintenant - depuis > VIE_DEMANDE_S) null else j to depuis
-        }
 
     // ---------------------------------------------------------- le donneur
 

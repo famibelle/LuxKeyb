@@ -20,14 +20,12 @@ import kotlin.math.sin
  * de la bulle « Donner, étape par étape » de la visite des cartes (37.7.7).
  *
  * Idée reprise de KreyolKeyb 23.3.3 (`f236af7f`) et réécrite ici, aux
- * couleurs des cartes LuxKeyb. Céder est le geste le moins évident de
- * l'application : deux téléphones, deux codes, et un ordre qui compte (voir
- * [Cession]). La boucle suit les quatre temps numérotés du texte, et le
- * numéro du temps en cours s'allume dessous :
- * 1. le téléphone qui reçoit affiche sa demande ;
- * 2. celui qui donne la vise, le code est lu ;
- * 3. la carte quitte le téléphone qui donne, qui affiche à son tour un code ;
- * 4. celui qui reçoit le vise, et la carte passe d'un écran à l'autre.
+ * couleurs des cartes LuxKeyb. Depuis la version 3 de [Cession], un seul
+ * code, comme chez un commerçant. La boucle suit les trois temps numérotés du
+ * texte, et le numéro du temps en cours s'allume dessous :
+ * 1. la carte quitte le téléphone qui donne, qui affiche son code ;
+ * 2. l'autre téléphone le vise, le code est lu ;
+ * 3. la carte passe d'un écran à l'autre.
  *
  * Animations désactivées dans le système : la dernière image, carte arrivée.
  * Muette pour l'accessibilité, le texte de la bulle dit déjà tout.
@@ -116,26 +114,20 @@ class AnimationEchange(context: Context) : View(context) {
         telephone(canvas, gauche)
         telephone(canvas, droite)
 
-        // Le téléphone qui donne : la carte, qui s'efface, puis son code.
+        // 1. Le téléphone qui donne : la carte, qui s'efface, puis son code.
+        // Celui qui reçoit n'affiche rien avant que la carte arrive.
         if (t < T_DEPART) carte(canvas, eg, 1f)
-        else if (t < T_CODE_B) carte(canvas, eg, 1f - (t - T_DEPART) / (T_CODE_B - T_DEPART))
-        if (t >= T_CODE_B && t < T_VOL) code(canvas, eg, GRAINE_B, fondu(t, T_CODE_B, 0.04f))
-
-        // Le téléphone qui reçoit : sa demande, puis la carte arrivée.
-        if (t < T_VOL) code(canvas, ed, GRAINE_A, fondu(t, 0f, 0.05f))
+        else if (t < T_CODE) carte(canvas, eg, 1f - (t - T_DEPART) / (T_CODE - T_DEPART))
+        if (t >= T_CODE && t < T_VOL) code(canvas, eg, GRAINE, fondu(t, T_CODE, 0.04f))
         if (t >= T_ARRIVEE) carte(canvas, ed, fondu(t, T_ARRIVEE, 0.04f))
 
-        // 2. Vous visez sa demande ; 4. elle vise votre code.
-        if (t >= T_SCAN_A && t < T_DEPART) {
-            val p = (t - T_SCAN_A) / (T_DEPART - T_SCAN_A)
-            if (p < 0.75f) viser(canvas, gauche, ed, p / 0.75f) else valide(canvas, ed)
-        }
-        if (t >= T_SCAN_B && t < T_VOL) {
-            val p = (t - T_SCAN_B) / (T_VOL - T_SCAN_B)
+        // 2. L'autre téléphone vise le code.
+        if (t >= T_SCAN && t < T_VOL) {
+            val p = (t - T_SCAN) / (T_VOL - T_SCAN)
             if (p < 0.75f) viser(canvas, droite, eg, p / 0.75f) else valide(canvas, eg)
         }
 
-        // La carte passe d'un écran à l'autre, en arc au-dessus des deux.
+        // 3. La carte passe d'un écran à l'autre, en arc au-dessus des deux.
         if (t >= T_VOL && t < T_ARRIVEE) {
             val p = lisse((t - T_VOL) / (T_ARRIVEE - T_VOL))
             val cx = eg.centerX() + (ed.centerX() - eg.centerX()) * p
@@ -229,17 +221,16 @@ class AnimationEchange(context: Context) : View(context) {
         c.drawPath(chemin, coche)
     }
 
-    /** Les quatre temps du texte, celui en cours en rouge. */
+    /** Les trois temps du texte, celui en cours en rouge. */
     private fun temps(c: Canvas, cx: Float, cy: Float) {
         val courant = when {
-            t < T_SCAN_A -> 1
-            t < T_DEPART -> 2
-            t < T_SCAN_B -> 3
-            else -> 4
+            t < T_SCAN -> 1
+            t < T_VOL -> 2
+            else -> 3
         }
         val pas = 26f * d
-        for (k in 1..4) {
-            val x = cx + (k - 2.5f) * pas
+        for (k in 1..3) {
+            val x = cx + (k - 2f) * pas
             val allume = k == courant
             pastille.color = Color.parseColor(if (allume) "#ED2939" else "#E3E3E3")
             c.drawCircle(x, cy, 9f * d, pastille)
@@ -255,16 +246,14 @@ class AnimationEchange(context: Context) : View(context) {
     private companion object {
         const val DUREE_MS = 10_000L
         const val HAUTEUR_DP = 124f
-        const val GRAINE_A = 20261021
-        const val GRAINE_B = 8576
+        const val GRAINE = 8576
 
         // Le déroulé, en fraction de la boucle.
-        const val T_SCAN_A = 0.12f
-        const val T_DEPART = 0.34f
-        const val T_CODE_B = 0.42f
-        const val T_SCAN_B = 0.50f
-        const val T_VOL = 0.70f
-        const val T_ARRIVEE = 0.82f
+        const val T_DEPART = 0.14f
+        const val T_CODE = 0.24f
+        const val T_SCAN = 0.36f
+        const val T_VOL = 0.62f
+        const val T_ARRIVEE = 0.76f
 
         /** L'image montrée sans animation : la carte arrivée chez l'autre. */
         const val FIGEE = 0.95f

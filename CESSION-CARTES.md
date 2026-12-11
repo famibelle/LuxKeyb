@@ -1,4 +1,4 @@
-# Céder une carte : de la main à la main, par deux codes QR
+# Céder une carte : de la main à la main, par un code QR
 
 Note du 10 octobre 2026, écrite avant le code, comme
 [`GAMIFICATION-CARNET.md`](GAMIFICATION-CARNET.md) et pour la même raison : à la
@@ -24,66 +24,67 @@ c'est garantir qu'elle ne se retrouve pas en double.
   hébergement, une politique de confidentialité réécrite (« rien ne quitte le
   téléphone »), une fiche de sécurité des données refaite et des questions
   RGPD. Écarté.
-- **De la main à la main**, les deux téléphones sont côte à côte et peuvent
-  se confirmer l'échange l'un à l'autre. Pas de serveur, rien sur Internet.
-  Retenu par le propriétaire le 10 octobre 2026.
+- **De la main à la main**, les deux téléphones sont côte à côte. Pas de
+  serveur, rien sur Internet. Retenu par le propriétaire le 10 octobre 2026.
 
-## 3. Le protocole : deux codes QR, la carte part avant d'arriver
+## 3. Le protocole : un seul code, comme chez un commerçant
 
-**Version 2, depuis la 35.1.0.** La version 1 (35.0.0 à 35.0.2) faisait entrer
-la carte chez le receveur *avant* qu'elle quitte le donneur, qui devait encore
-scanner une confirmation. L'essai réel du 10 octobre 2026 (A21s et émulateur)
-l'a montré : le receveur a fermé sa confirmation trop tôt, et la carte a existé
-sur les deux téléphones. Deux autres trous restaient : un donneur qui part
-avant d'avoir scanné garde sa carte, et une même offre scannée par trois
-téléphones en donne trois. Le propriétaire veut qu'une carte cédée le soit
-**définitivement** ; l'ordre a donc été inversé.
+**Version 3, après la 42.1.1 (décision du propriétaire, 11 décembre 2026).**
 
-1. Le **receveur** touche « Recevoir » dans son carnet. Son téléphone tire un
-   jeton, le note comme demande en attente, et affiche le **code de demande**.
-2. Le **donneur** ouvre la carte, touche « Céder », lit l'explication et
-   scanne la demande. La carte **quitte son carnet à cet instant**, et son
-   téléphone affiche le **code de remise**, lié au jeton de la demande.
-3. Le receveur scanne la remise. Elle ne s'ouvre que si son jeton est une
-   demande en attente de **ce** téléphone, et une seule fois. La carte entre.
+1. Le **donneur** ouvre la carte, touche « Céder » et confirme. La carte
+   **quitte son carnet à cet instant**, et son téléphone affiche le **code de
+   remise** : la carte et un jeton tiré au hasard.
+2. Le **receveur** touche « Recevoir » (« D'un autre téléphone ») et scanne ce
+   code. La carte entre dans son carnet.
 
 ```
-LUXKEYB:D:2:<jeton>                       demande
-LUXKEYB:C:2:<jeton>:<nombre>:<forme>      remise
+LUXKEYB:C:3:<jeton>:<nombre>:<forme>      remise
 ```
 
-- `<jeton>` : 16 caractères hexadécimaux tirés au hasard par le **receveur**.
-  Une demande vit une semaine (`VIE_DEMANDE_S`), puis ne reçoit plus rien.
+- `<jeton>` : 16 caractères hexadécimaux tirés au hasard par le **donneur**.
+  Un téléphone qui a déjà reçu une remise ne la reçoit pas une seconde fois
+  (préférences `carnet_cession`, clé `recus`, 200 derniers jetons).
 - `<forme>` vient en dernier parce qu'elle peut contenir « : », et `<nombre>`
   porte la valeur d'un numéral de Zuelwuert, sans quoi la carte arriverait sans
   sa rareté.
-- Plus d'échéance de dix minutes : une remise n'est pas une offre qu'on
-  pourrait rejouer ailleurs, elle ne sert qu'au téléphone qui l'a demandée.
-- Un code de la version 1 est reconnu et refusé avec « l'autre téléphone a une
-  ancienne version », plutôt que « ce n'est pas une carte ».
+- Une remise de la version 2 (`LUXKEYB:C:2:…`) a la même forme et se lit
+  encore. Une demande de la version 2 (`LUXKEYB:D:2:…`) et les codes de la
+  version 1 sont reconnus et refusés avec « l'autre téléphone a une ancienne
+  version ». Un téléphone resté en version 2 ne lit pas une remise de la
+  version 3 (« ce n'est pas une carte ») : il faut le mettre à jour.
+
+### Pourquoi un seul code
+
+La version 2 (35.1.0 à 42.1.1) demandait **deux** codes : le receveur
+affichait une demande, le donneur la scannait, puis affichait à son tour la
+remise, que le receveur scannait. C'était le seul moyen, sans serveur, qu'une
+carte n'aille qu'à **un** téléphone. Une testeuse a trouvé l'échange laborieux
+(décembre 2026) : les deux téléphones affichent chacun un code au même moment,
+le receveur ne sait pas que sa demande a été lue, chacun doit retourner son
+téléphone. Le propriétaire a choisi le geste que tout le monde connaît, un
+téléphone montre, l'autre scanne, et accepté son prix au début de
+l'application.
 
 ### Ce que le protocole garantit, et ce qu'il ne garantit pas
 
-- **La carte n'existe jamais des deux côtés.** Elle quitte le donneur avant
-  qu'aucune remise n'existe.
-- **Une remise ne sert qu'une fois, et qu'à un téléphone** : celui dont le
-  jeton est en attente, qui le clôt en recevant. Trois téléphones qui scannent
-  la même remise : un seul reçoit, les deux autres lisent « ce code a été
-  préparé pour un autre téléphone ».
-- **Le prix est l'inverse du doublon : une remise jamais scannée est une carte
-  perdue.** Pour que cela n'arrive pas par simple fermeture d'écran, la remise
-  est écrite sur le disque *avant* que la carte quitte le carnet, et elle reste
-  remontrable par un bandeau en haut du carnet (« attend d'être scannée par
-  l'autre téléphone ») tant que le donneur n'a pas touché « C'est fait, elle
-  est arrivée », ou pendant trente jours (`VIE_REMISE_S`).
+- **Le donneur perd la carte**, qu'elle soit scannée ou non : elle quitte son
+  carnet avant que le code s'affiche.
+- **Un même téléphone ne reçoit qu'une fois** la même remise.
+- **Plusieurs téléphones qui visent le même code reçoivent chacun la carte.**
+  C'est accepté, comme pour les cartes en papier (§ 8). La version 2 montre
+  comment l'empêcher si cela devient un problème (en classe, par exemple).
+- **Une remise jamais scannée est une carte perdue.** Pour que cela n'arrive
+  pas par simple fermeture d'écran, la remise est écrite sur le disque *avant*
+  que la carte quitte le carnet, et elle reste remontrable par un bandeau en
+  haut du carnet (« attend d'être scannée ») tant que le donneur n'a pas touché
+  « C'est fait, elle est arrivée », ou pendant trente jours (`VIE_REMISE_S`).
 - **Le receveur ne refuse que ce que l'appli ne propose jamais** : un mot
   écarté par `MotsEcartes`, ou un numéral dont l'écriture ne correspond pas à
-  sa valeur. Il n'exige plus que le mot soit traduit : un téléphone réglé en
+  sa valeur. Il n'exige pas que le mot soit traduit : un téléphone réglé en
   anglais ne glose pas 3 351 mots qu'un téléphone en français fait gagner, et
   refuser serait perdre la carte en route.
-- **Une remise peut toujours être fabriquée** par qui lit cette note, à
-  condition de connaître un jeton en attente du receveur : rien ne la signe.
-  L'enjeu, un mot de plus dans un carnet, ne vaut pas un serveur.
+- **Une remise peut toujours être fabriquée** par qui lit cette note : rien ne
+  la signe. L'enjeu, un mot de plus dans un carnet, ne vaut pas un serveur.
 
 ## 4. Ce qui voyage avec la carte
 
