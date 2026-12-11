@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [42.2.1] - 2026-12-11
+
+### ✨ Améliorations
+
+- **« Recevoir » demande l'appareil photo sans détour** : la première fois, le téléphone pose sa question dès que vous touchez « Recevoir », sans fenêtre avant. Acceptez, et l'appareil photo s'ouvre pour viser le code.
+- **Si vous avez refusé l'appareil photo, l'application vous dit quoi faire** : toucher « Recevoir » à nouveau et l'autoriser, ou, si le téléphone ne pose plus la question, ouvrir ses réglages d'un geste.
+- **La visite des cartes dit simplement quoi faire** : la bulle « L'appareil photo » vous invite à accepter l'accès pour pouvoir scanner le code.
+
 ## [42.2.0] - 2026-12-11
 
 ### ✨ Améliorations
