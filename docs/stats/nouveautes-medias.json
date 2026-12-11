@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "42.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_echange_un_code.gif",
+        "alt": "L'échange d'une carte, en cinq écrans du carnet. 1. Celui qui donne a ouvert sa carte « Mantel » et touche le bouton « Céder », en bas. 2. Une fenêtre demande « Céder « Mantel » ? » et explique que la carte quitte le carnet et qu'un code s'affiche ; il touche « Céder ». 3. Un grand code carré s'affiche sous le titre « « Mantel » a quitté votre carnet », avec les boutons « C'est fait, elle est arrivée » et « Plus tard ». 4. Sur l'autre téléphone, la personne qui reçoit touche « Recevoir » en haut de son carnet ; la première fois, une fenêtre explique que l'appareil photo sert seulement à lire le code. 5. Après avoir visé le code, la carte « Mantel » s'ouvre dans son carnet, avec le médaillon « Reçue en cadeau ».",
+        "legende": "Un seul code : celui qui donne le montre, celui qui reçoit le vise."
+      }
+    ]
+  },
   "42.1.1": {
     "images": [
       {

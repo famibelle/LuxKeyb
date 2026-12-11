@@ -6,6 +6,38 @@
     "Changements": "Alterações",
     "Rapidité": "Rapidez"
   },
+  "42.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Dar uma carta já só precisa de um código",
+            "texte": "Toca em «Ceder»: a carta sai da sua coleção e aparece um código no seu telemóvel. A outra pessoa toca em «Receber», aponta para esse código, e a carta chega à coleção dela. Já não é preciso cada um mostrar um código e ler o do outro."
+          },
+          {
+            "titre": "«Receber» abre logo a câmara",
+            "texte": "Lê tanto o código de outro telemóvel como o de uma carta em papel, sem menu para escolher antes."
+          },
+          {
+            "titre": "A visita das cartas mostra a nova troca",
+            "texte": "A bolha «Dar, passo a passo» conta-a em três tempos, com a sua animação."
+          },
+          {
+            "titre": "Atualize os dois telemóveis antes de trocar",
+            "texte": "Uma versão mais antiga não consegue ler o novo código."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A troca de uma carta, em cinco ecrãs da coleção. 1. Quem dá abriu a sua carta «Mantel» e toca no botão «Ceder», em baixo. 2. Uma janela pergunta «Ceder «Mantel»?» e explica que a carta sai da coleção e aparece um código; toca em «Ceder». 3. Aparece um grande código quadrado sob o título «Mantel» saiu do seu caderno, com os botões «Feito, já chegou» e «Mais tarde». 4. No outro telemóvel, quem recebe toca em «Receber» no topo da coleção; da primeira vez, uma janela explica que a câmara serve apenas para ler o código. 5. Depois de apontar para o código, a carta «Mantel» abre-se na coleção dessa pessoa, com o medalhão «Recebida como presente».",
+        "legende": "Um só código: quem dá mostra-o, quem recebe aponta para ele."
+      }
+    ]
+  },
   "42.1.1": {
     "intro": "",
     "sections": [

@@ -6,6 +6,38 @@
     "Changements": "Changes",
     "Rapidité": "Speed"
   },
+  "42.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Giving a card now takes a single code",
+            "texte": "You tap “Give”: the card leaves your collection and a code appears on your phone. The other person taps “Receive”, aims at that code, and the card arrives in their collection. No more each showing a code and scanning the other's."
+          },
+          {
+            "titre": "“Receive” opens the camera straight away",
+            "texte": "It reads the code of another phone as well as that of a paper card, with no menu to choose from first."
+          },
+          {
+            "titre": "The card tour shows the new exchange",
+            "texte": "The “Giving, step by step” bubble tells it in three steps, with its animation."
+          },
+          {
+            "titre": "Update both phones before swapping",
+            "texte": "An older version cannot read the new code."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Swapping a card, in five screens of the collection. 1. The giver has opened their card “Mantel” and taps the “Give” button at the bottom. 2. A window asks “Give « Mantel » away?” and explains that the card leaves the collection and a code appears; they tap “Give”. 3. A large square code appears under the title “« Mantel » has left your notebook”, with the buttons “Done, it has arrived” and “Later”. 4. On the other phone, the receiver taps “Receive” at the top of their collection; the first time, a window explains that the camera is only used to read the code. 5. After aiming at the code, the card “Mantel” opens in their collection, with the “Received as Gift” medallion.",
+        "legende": "A single code: the giver shows it, the receiver aims at it."
+      }
+    ]
+  },
   "42.1.1": {
     "intro": "",
     "sections": [

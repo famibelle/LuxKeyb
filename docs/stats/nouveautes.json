@@ -1,9 +1,50 @@
 {
- "genere_le": "2026-12-05",
- "derniere_version": "42.1.1",
- "derniere_date": "2026-12-05",
+ "genere_le": "2026-12-11",
+ "derniere_version": "42.2.0",
+ "derniere_date": "2026-12-11",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "42.2.0",
+   "date": "2026-12-11",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Donner une carte ne demande plus qu'un seul code",
+       "texte": "Vous touchez « Céder », la carte quitte votre carnet et un code s'affiche sur votre téléphone. L'autre personne touche « Recevoir », vise ce code, et la carte arrive dans son carnet. Plus besoin que chacun affiche un code et scanne celui de l'autre."
+      },
+      {
+       "titre": "« Recevoir » ouvre directement l'appareil photo",
+       "texte": "Il lit aussi bien le code d'un autre téléphone que celui d'une carte en papier, sans menu à choisir avant."
+      },
+      {
+       "titre": "La visite des cartes montre le nouvel échange",
+       "texte": "La bulle « Donner, étape par étape » le raconte en trois temps, avec son animation."
+      },
+      {
+       "titre": "Mettez à jour les deux téléphones avant d'échanger",
+       "texte": "Une version plus ancienne ne sait pas lire le nouveau code."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_echange_un_code.gif",
+     "alt": "L'échange d'une carte, en cinq écrans du carnet. 1. Celui qui donne a ouvert sa carte « Mantel » et touche le bouton « Céder », en bas. 2. Une fenêtre demande « Céder « Mantel » ? » et explique que la carte quitte le carnet et qu'un code s'affiche ; il touche « Céder ». 3. Un grand code carré s'affiche sous le titre « « Mantel » a quitté votre carnet », avec les boutons « C'est fait, elle est arrivée » et « Plus tard ». 4. Sur l'autre téléphone, la personne qui reçoit touche « Recevoir » en haut de son carnet ; la première fois, une fenêtre explique que l'appareil photo sert seulement à lire le code. 5. Après avoir visé le code, la carte « Mantel » s'ouvre dans son carnet, avec le médaillon « Reçue en cadeau ».",
+     "legende": "Un seul code : celui qui donne le montre, celui qui reçoit le vise."
+    }
+   ],
+   "image": "Screenshots/lux_echange_un_code.gif",
+   "image_alt": "L'échange d'une carte, en cinq écrans du carnet. 1. Celui qui donne a ouvert sa carte « Mantel » et touche le bouton « Céder », en bas. 2. Une fenêtre demande « Céder « Mantel » ? » et explique que la carte quitte le carnet et qu'un code s'affiche ; il touche « Céder ». 3. Un grand code carré s'affiche sous le titre « « Mantel » a quitté votre carnet », avec les boutons « C'est fait, elle est arrivée » et « Plus tard ». 4. Sur l'autre téléphone, la personne qui reçoit touche « Recevoir » en haut de son carnet ; la première fois, une fenêtre explique que l'appareil photo sert seulement à lire le code. 5. Après avoir visé le code, la carte « Mantel » s'ouvre dans son carnet, avec le médaillon « Reçue en cadeau ».",
+   "image_legende": "Un seul code : celui qui donne le montre, celui qui reçoit le vise."
+  },
   {
    "version": "42.1.1",
    "date": "2026-12-05",
@@ -198,35 +239,6 @@
    "image": "Screenshots/lux_glose_gras_fiche.gif",
    "image_alt": "La fiche du mot « Haus » dans le dictionnaire de l'application : le mot en gros, l'étiquette « Nom neutre », le sens « maison », puis la phrase d'exemple « mir hunn nach vill Aarbecht ronderëm eist neit Haus » avec sa traduction en gris dessous, « il reste beaucoup de travaux à faire autour de notre maison », et une seconde phrase d'exemple. Un surligneur jaune éclaire d'abord le mot « Haus » dans la phrase luxembourgeoise, puis le mot « maison » dans la traduction, et les deux restent éclairés ensemble.",
    "image_legende": "Dans le dictionnaire, la traduction met en gras le mot qu'elle traduit."
-  },
-  {
-   "version": "41.1.6",
-   "date": "2026-11-23",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Le mot ressort dans sa phrase d'exemple",
-       "texte": "Sur les cartes du carnet, dans la fiche du dictionnaire et dans la visite guidée, le mot que la phrase illustre est écrit en gras. On le retrouve d'un coup d'œil, même quand la phrase l'emploie sous une autre forme, et c'est maintenant le dictionnaire officiel lui-même qui désigne lequel : toutes les phrases ont le leur, y compris celles où rien ne le signalait avant."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_en_gras.png",
-     "alt": "La carte « Ameis » du carnet, ouverte, marquée du filigrane LuxKeyb. Sous le dessin d'une fourmi dorée devant les façades éclairées d'une ville le soir, la plaque du mot « Ameis », puis le panneau de texte : le sens « fourmi », la phrase d'exemple « ënner dem Fënsterbriet haust eng Kolonie Ameisen » où le mot « Ameisen » est en gras, et sa traduction « une colonie de fourmis s'est installée sous le rebord de la fenêtre ».",
-     "legende": "Le mot de la carte ressort dans sa phrase, même au pluriel."
-    }
-   ],
-   "image": "Screenshots/lux_mot_en_gras.png",
-   "image_alt": "La carte « Ameis » du carnet, ouverte, marquée du filigrane LuxKeyb. Sous le dessin d'une fourmi dorée devant les façades éclairées d'une ville le soir, la plaque du mot « Ameis », puis le panneau de texte : le sens « fourmi », la phrase d'exemple « ënner dem Fënsterbriet haust eng Kolonie Ameisen » où le mot « Ameisen » est en gras, et sa traduction « une colonie de fourmis s'est installée sous le rebord de la fenêtre ».",
-   "image_legende": "Le mot de la carte ressort dans sa phrase, même au pluriel."
   }
  ]
 }

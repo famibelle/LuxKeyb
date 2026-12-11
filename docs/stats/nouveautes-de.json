@@ -1,9 +1,50 @@
 {
- "genere_le": "2026-12-05",
- "derniere_version": "42.1.1",
- "derniere_date": "2026-12-05",
+ "genere_le": "2026-12-11",
+ "derniere_version": "42.2.0",
+ "derniere_date": "2026-12-11",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "42.2.0",
+   "date": "2026-12-11",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Eine Karte verschenken braucht nur noch einen Code",
+       "texte": "Sie tippen auf „Abgeben“: Die Karte verlässt Ihre Sammlung, und auf Ihrem Telefon erscheint ein Code. Die andere Person tippt auf „Empfangen“, richtet die Kamera auf diesen Code, und die Karte kommt in ihrer Sammlung an. Niemand muss mehr einen Code zeigen und den des anderen scannen."
+      },
+      {
+       "titre": "„Empfangen“ öffnet sofort die Kamera",
+       "texte": "Sie liest den Code eines anderen Telefons ebenso wie den einer Papierkarte, ohne vorher ein Menü auswählen zu müssen."
+      },
+      {
+       "titre": "Die Kartenführung zeigt den neuen Austausch",
+       "texte": "Die Blase „Abgeben, Schritt für Schritt“ erklärt ihn in drei Schritten, mit ihrer Animation."
+      },
+      {
+       "titre": "Aktualisieren Sie beide Telefone vor dem Tausch",
+       "texte": "Eine ältere Version kann den neuen Code nicht lesen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_echange_un_code.gif",
+     "alt": "Der Austausch einer Karte in fünf Bildschirmen der Sammlung. 1. Die gebende Person hat ihre Karte „Mantel“ geöffnet und tippt unten auf „Abgeben“. 2. Ein Fenster fragt „„Mantel“ abgeben?“ und erklärt, dass die Karte die Sammlung verlässt und ein Code erscheint; sie tippt auf „Abgeben“. 3. Unter dem Titel „„Mantel“ hat Ihr Heft verlassen“ erscheint ein großer quadratischer Code, mit den Schaltflächen „Erledigt, sie ist angekommen“ und „Später“. 4. Auf dem anderen Telefon tippt die empfangende Person oben in ihrer Sammlung auf „Empfangen“; beim ersten Mal erklärt ein Fenster, dass die Kamera nur zum Lesen des Codes dient. 5. Nachdem sie den Code anvisiert hat, öffnet sich die Karte „Mantel“ in ihrer Sammlung, mit dem Medaillon „Erhalten als Geschenk“.",
+     "legende": "Ein einziger Code: Wer gibt, zeigt ihn; wer empfängt, richtet die Kamera darauf."
+    }
+   ],
+   "image": "Screenshots/lux_echange_un_code.gif",
+   "image_alt": "Der Austausch einer Karte in fünf Bildschirmen der Sammlung. 1. Die gebende Person hat ihre Karte „Mantel“ geöffnet und tippt unten auf „Abgeben“. 2. Ein Fenster fragt „„Mantel“ abgeben?“ und erklärt, dass die Karte die Sammlung verlässt und ein Code erscheint; sie tippt auf „Abgeben“. 3. Unter dem Titel „„Mantel“ hat Ihr Heft verlassen“ erscheint ein großer quadratischer Code, mit den Schaltflächen „Erledigt, sie ist angekommen“ und „Später“. 4. Auf dem anderen Telefon tippt die empfangende Person oben in ihrer Sammlung auf „Empfangen“; beim ersten Mal erklärt ein Fenster, dass die Kamera nur zum Lesen des Codes dient. 5. Nachdem sie den Code anvisiert hat, öffnet sich die Karte „Mantel“ in ihrer Sammlung, mit dem Medaillon „Erhalten als Geschenk“.",
+   "image_legende": "Ein einziger Code: Wer gibt, zeigt ihn; wer empfängt, richtet die Kamera darauf."
+  },
   {
    "version": "42.1.1",
    "date": "2026-12-05",
@@ -198,35 +239,6 @@
    "image": "Screenshots/lux_glose_gras_fiche.gif",
    "image_alt": "Der Wörterbucheintrag zum Wort « Haus » in der App: das Wort groß, das Etikett « Nom neutre » (sächliches Substantiv), die Bedeutung « maison » (Haus), dann der Beispielsatz « mir hunn nach vill Aarbecht ronderëm eist neit Haus » mit seiner Übersetzung in Grau darunter, « il reste beaucoup de travaux à faire autour de notre maison » (rund um unser neues Haus gibt es noch viel Arbeit), und ein zweiter Beispielsatz. Ein gelber Textmarker hebt zuerst das Wort « Haus » im luxemburgischen Satz hervor, dann das Wort « maison » in der Übersetzung, und beide bleiben gemeinsam hervorgehoben.",
    "image_legende": "Im Wörterbuch setzt die Übersetzung das Wort fett, das sie übersetzt."
-  },
-  {
-   "version": "41.1.6",
-   "date": "2026-11-23",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Das Wort tritt in seinem Beispielsatz hervor",
-       "texte": "Auf den Karten der Sammlung, im Wörterbucheintrag und in der geführten Tour steht das Wort, das der Satz veranschaulicht, jetzt in Fettschrift. Man findet es auf einen Blick, auch wenn der Satz es in einer anderen Form verwendet, und es ist nun das offizielle Wörterbuch selbst, das es bezeichnet: Jeder Satz hat seines, auch die, in denen vorher nichts darauf hinwies."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_en_gras.png",
-     "alt": "Die geöffnete Karte « Ameis » der Sammlung, mit dem Wasserzeichen LuxKeyb. Unter der Zeichnung einer goldenen Ameise vor den erleuchteten Fassaden einer Stadt am Abend die Tafel mit dem Wort « Ameis », dann das Textfeld: die Bedeutung « fourmi » (Ameise), der Beispielsatz « ënner dem Fënsterbriet haust eng Kolonie Ameisen », in dem das Wort « Ameisen » fett gedruckt ist, und seine Übersetzung « une colonie de fourmis s'est installée sous le rebord de la fenêtre » (eine Ameisenkolonie hat sich unter dem Fenstersims eingenistet).",
-     "legende": "Das Wort der Karte tritt in seinem Satz hervor, auch im Plural."
-    }
-   ],
-   "image": "Screenshots/lux_mot_en_gras.png",
-   "image_alt": "Die geöffnete Karte « Ameis » der Sammlung, mit dem Wasserzeichen LuxKeyb. Unter der Zeichnung einer goldenen Ameise vor den erleuchteten Fassaden einer Stadt am Abend die Tafel mit dem Wort « Ameis », dann das Textfeld: die Bedeutung « fourmi » (Ameise), der Beispielsatz « ënner dem Fënsterbriet haust eng Kolonie Ameisen », in dem das Wort « Ameisen » fett gedruckt ist, und seine Übersetzung « une colonie de fourmis s'est installée sous le rebord de la fenêtre » (eine Ameisenkolonie hat sich unter dem Fenstersims eingenistet).",
-   "image_legende": "Das Wort der Karte tritt in seinem Satz hervor, auch im Plural."
   }
  ]
 }

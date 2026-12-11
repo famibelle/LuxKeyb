@@ -1,9 +1,50 @@
 {
- "genere_le": "2026-12-05",
- "derniere_version": "42.1.1",
- "derniere_date": "2026-12-05",
+ "genere_le": "2026-12-11",
+ "derniere_version": "42.2.0",
+ "derniere_date": "2026-12-11",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "42.2.0",
+   "date": "2026-12-11",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "Giving a card now takes a single code",
+       "texte": "You tap “Give”: the card leaves your collection and a code appears on your phone. The other person taps “Receive”, aims at that code, and the card arrives in their collection. No more each showing a code and scanning the other's."
+      },
+      {
+       "titre": "“Receive” opens the camera straight away",
+       "texte": "It reads the code of another phone as well as that of a paper card, with no menu to choose from first."
+      },
+      {
+       "titre": "The card tour shows the new exchange",
+       "texte": "The “Giving, step by step” bubble tells it in three steps, with its animation."
+      },
+      {
+       "titre": "Update both phones before swapping",
+       "texte": "An older version cannot read the new code."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_echange_un_code.gif",
+     "alt": "Swapping a card, in five screens of the collection. 1. The giver has opened their card “Mantel” and taps the “Give” button at the bottom. 2. A window asks “Give « Mantel » away?” and explains that the card leaves the collection and a code appears; they tap “Give”. 3. A large square code appears under the title “« Mantel » has left your notebook”, with the buttons “Done, it has arrived” and “Later”. 4. On the other phone, the receiver taps “Receive” at the top of their collection; the first time, a window explains that the camera is only used to read the code. 5. After aiming at the code, the card “Mantel” opens in their collection, with the “Received as Gift” medallion.",
+     "legende": "A single code: the giver shows it, the receiver aims at it."
+    }
+   ],
+   "image": "Screenshots/lux_echange_un_code.gif",
+   "image_alt": "Swapping a card, in five screens of the collection. 1. The giver has opened their card “Mantel” and taps the “Give” button at the bottom. 2. A window asks “Give « Mantel » away?” and explains that the card leaves the collection and a code appears; they tap “Give”. 3. A large square code appears under the title “« Mantel » has left your notebook”, with the buttons “Done, it has arrived” and “Later”. 4. On the other phone, the receiver taps “Receive” at the top of their collection; the first time, a window explains that the camera is only used to read the code. 5. After aiming at the code, the card “Mantel” opens in their collection, with the “Received as Gift” medallion.",
+   "image_legende": "A single code: the giver shows it, the receiver aims at it."
+  },
   {
    "version": "42.1.1",
    "date": "2026-12-05",
@@ -198,35 +239,6 @@
    "image": "Screenshots/lux_glose_gras_fiche.gif",
    "image_alt": "The entry for the word « Haus » in the app's dictionary: the word in large type, the label « Nom neutre » (neuter noun), the meaning « maison » (house), then the example sentence « mir hunn nach vill Aarbecht ronderëm eist neit Haus » with its translation in grey underneath, « il reste beaucoup de travaux à faire autour de notre maison » (there is still a lot of work to do around our new house), and a second example sentence. A yellow highlighter lights up the word « Haus » in the Luxembourgish sentence first, then the word « maison » in the translation, and both stay lit together.",
    "image_legende": "In the dictionary, the translation puts the word it translates in bold."
-  },
-  {
-   "version": "41.1.6",
-   "date": "2026-11-23",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The word stands out in its example sentence",
-       "texte": "On the collection cards, in the dictionary entry and in the guided tour, the word that the sentence illustrates is now written in bold. You spot it at a glance, even when the sentence uses another form of it, and it is the official dictionary itself that says which word it is: every sentence now has one, including those where nothing pointed to it before."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_en_gras.png",
-     "alt": "The « Ameis » card of the collection, open, bearing the LuxKeyb watermark. Under the drawing of a golden ant in front of the lit façades of a town at nightfall, the plate with the word « Ameis », then the text panel: the meaning « fourmi » (ant), the example sentence « ënner dem Fënsterbriet haust eng Kolonie Ameisen » with the word « Ameisen » in bold, and its translation « une colonie de fourmis s'est installée sous le rebord de la fenêtre » (a colony of ants has settled under the window ledge).",
-     "legende": "The card's word stands out in its sentence, even in the plural."
-    }
-   ],
-   "image": "Screenshots/lux_mot_en_gras.png",
-   "image_alt": "The « Ameis » card of the collection, open, bearing the LuxKeyb watermark. Under the drawing of a golden ant in front of the lit façades of a town at nightfall, the plate with the word « Ameis », then the text panel: the meaning « fourmi » (ant), the example sentence « ënner dem Fënsterbriet haust eng Kolonie Ameisen » with the word « Ameisen » in bold, and its translation « une colonie de fourmis s'est installée sous le rebord de la fenêtre » (a colony of ants has settled under the window ledge).",
-   "image_legende": "The card's word stands out in its sentence, even in the plural."
   }
  ]
 }
