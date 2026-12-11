@@ -156,7 +156,10 @@ class CaptureEchangeTest {
         Cession.oublierRemise(ctx, remise.jeton)
         f = ouvrir()
         // « Recevoir » pose directement la question d'Android sur l'appareil
-        // photo, puis ouvre le scanner : rien à capturer ici.
+        // photo, puis ouvre le scanner. Cette question est une fenêtre du
+        // système, que Robolectric ne dessine pas : on garde le carnet sur
+        // lequel elle s'affiche.
+        ecrire(rendre(ecran(f)), "echange_5_receveur_carnet.png")
         appeler(f, "recevoir", Cession.remise(remise))
         attendre(60)
         ecrire(rendre(ecran(f)), "echange_6_receveur_carte_recue.png")
