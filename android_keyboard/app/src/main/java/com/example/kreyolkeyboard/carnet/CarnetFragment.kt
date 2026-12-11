@@ -199,12 +199,15 @@ class CarnetFragment : DialogFragment() {
      * ne repose plus la question, et il faut passer par les réglages.
      */
     private val demandeCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { accorde ->
-        if (accorde) return@registerForActivityResult lancerScan()
-        if (!isAdded) return@registerForActivityResult
+        if (accorde) lancerScan() else if (isAdded) refusCamera()
+    }
+
+    /** L'appareil photo refusé : dire quoi faire, ou mener aux réglages quand Android ne demande plus. */
+    private fun refusCamera() {
         if (shouldShowRequestPermissionRationale(android.Manifest.permission.CAMERA)) {
             dire(getString(R.string.camera_refusee))
         } else {
-            val ctx = context ?: return@registerForActivityResult
+            val ctx = context ?: return
             android.app.AlertDialog.Builder(ctx)
                 .setMessage(R.string.camera_reglages_message)
                 .setPositiveButton(R.string.camera_reglages_ok) { _, _ ->

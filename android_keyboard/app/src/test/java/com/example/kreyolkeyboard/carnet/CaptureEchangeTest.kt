@@ -175,6 +175,12 @@ class CaptureEchangeTest {
         texteVisible(ecran(f), ctx.getString(com.example.kreyolkeyboard.R.string.visite_suivant))!!.performClick()
         laisserPasser(6500)
         ecrire(rendre(ecran(f)), "echange_8_visite_etapes.png")
+        // Encore deux bulles : « Recevoir », puis « L'appareil photo ».
+        repeat(2) {
+            texteVisible(ecran(f), ctx.getString(com.example.kreyolkeyboard.R.string.visite_suivant))!!.performClick()
+            laisserPasser(6500)
+        }
+        ecrire(rendre(ecran(f)), "echange_10_visite_camera.png")
 
         val anim = AnimationEchange(ctx)
         val champ = AnimationEchange::class.java.getDeclaredField("t").apply { isAccessible = true }
@@ -240,5 +246,30 @@ class CaptureEchangeTest {
             c.save(); c.translate(pos[0].toFloat(), pos[1].toFloat()); v.draw(c); c.restore()
         }
         ecrire(b, "echange_scanner.png")
+    }
+
+    /**
+     * L'appareil photo refusé : le message du premier refus (un toast, que
+     * Robolectric ne dessine pas : son texte est écrit à côté), puis la
+     * fenêtre des réglages, quand Android ne repose plus la question.
+     */
+    @Test
+    fun refus() {
+        assumeTrue(dossier != null && System.getProperty("planche.echange") != null)
+        dossier!!.mkdirs()
+        remplir()
+        val f = ouvrir()
+        val fond = rendre(ecran(f))
+        ecrire(fond, "refus_0_carnet.png")
+        val activite = f.requireActivity()
+        shadowOf(activite.packageManager).setShouldShowRequestPermissionRationale(android.Manifest.permission.CAMERA, true)
+        appeler(f, "refusCamera")
+        attendre(3)
+        File(dossier, "refus_1_toast.txt").writeText(ShadowToast.getTextOfLatestToast() ?: "")
+        shadowOf(activite.packageManager).setShouldShowRequestPermissionRationale(android.Manifest.permission.CAMERA, false)
+        appeler(f, "refusCamera")
+        attendre(3)
+        val reglages = ShadowAlertDialog.getLatestAlertDialog() as AlertDialog
+        ecrire(avecDialogue(fond, reglages), "refus_2_reglages.png")
     }
 }
