@@ -9,6 +9,15 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [42.2.0] - 2026-12-11
+
+### ✨ Améliorations
+
+- **Donner une carte ne demande plus qu'un seul code** : vous touchez « Céder », la carte quitte votre carnet et un code s'affiche sur votre téléphone. L'autre personne touche « Recevoir », vise ce code, et la carte arrive dans son carnet. Plus besoin que chacun affiche un code et scanne celui de l'autre.
+- **« Recevoir » ouvre directement l'appareil photo** : il lit aussi bien le code d'un autre téléphone que celui d'une carte en papier, sans menu à choisir avant.
+- **La visite des cartes montre le nouvel échange** : la bulle « Donner, étape par étape » le raconte en trois temps, avec son animation.
+- **Mettez à jour les deux téléphones avant d'échanger** : une version plus ancienne ne sait pas lire le nouveau code.
+
 ## [42.1.1] - 2026-12-05
 
 ### ✨ Améliorations
