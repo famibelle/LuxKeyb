@@ -725,8 +725,8 @@
     <string name="cession_version">Das andere Telefon hat eine ältere Version der Tastatur. Aktualisieren Sie sie, um Karten zu tauschen.</string>
     <string name="reception_titre">„%1$s“ ist in Ihrem Heft</string>
     <string name="scan_invite">Richten Sie die Kamera auf den Code der Karte</string>
-    <string name="camera_pourquoi_titre">Den Code der Karte lesen</string>
-    <string name="camera_pourquoi_message">Die Kamera dient nur dazu, einen Code zu lesen: den eines anderen Telefons oder einer Papierkarte. Es wird nichts fotografiert, gespeichert oder gesendet.</string>
+    <string name="camera_pourquoi_titre">Code scannen</string>
+    <string name="camera_pourquoi_message">Um den Code zu lesen, braucht die Tastatur die Kamera. Erlauben Sie den Zugriff im nächsten Schritt.</string>
     <string name="camera_pourquoi_ok">Weiter</string>
     <string name="reception_impossible">Diese Karte gibt es in der Tastatur nicht.</string>
     <string name="carte_partage_message">Ich habe die Karte „%1$s“ (%2$s) mit der luxemburgischen Tastatur gewonnen.\n\nKostenlos herunterladen:\nhttps://play.google.com/store/apps/details?id=%3$s&amp;referrer=utm_source%%3Dcard_share%%26utm_campaign%%3Dlaunch_lu\n\n#LëtzebuergeschClavier</string>
@@ -825,7 +825,7 @@
     <string name="visite_recevoir_titre">Empfangen</string>
     <string name="visite_recevoir_texte">Um eine Karte zu empfangen, tippen Sie auf „Empfangen“ und richten die Kamera auf den Code, den die gebende Person Ihnen zeigt. Dieselbe Schaltfläche liest auch den Code einer Papierkarte.</string>
     <string name="visite_camera_titre">Die Kamera</string>
-    <string name="visite_camera_texte">Beim ersten Mal fragt das Telefon nach Zugriff auf die Kamera: Erlauben Sie ihn, sie dient nur zum Lesen des Codes. Nichts wird fotografiert oder gesendet, alles geschieht zwischen den beiden Telefonen, ohne Internet. Wenn Sie den Bildschirm vor dem Ende schließen, bleibt der Code oben in Ihrer Sammlung.</string>
+    <string name="visite_camera_texte">Beim ersten Mal fragt das Telefon nach Zugriff auf die Kamera: Erlauben Sie ihn, um den Code scannen zu können. Wenn Sie den Bildschirm vor dem Ende schließen, bleibt der Code oben in Ihrer Sammlung.</string>
     <string name="guide_dictee_titre">🎤 Sprechen statt tippen</string>
     <string name="guide_dictee_texte">Tippen Sie auf das Mikrofon oben rechts auf der Tastatur und sprechen Sie Luxemburgisch: Ihre Worte werden geschrieben, während Sie sprechen. Tippen Sie noch einmal darauf, wenn Sie fertig sind.\n\nDie Spracheingabe braucht eine Internetverbindung. Beim ersten Mal erklärt die Tastatur, wohin Ihre Stimme geht: an den Dienst LuxASR der Universität Luxemburg, nur während der Spracheingabe, der sie in Text umwandelt, ohne sie zu speichern. Danach bittet sie um Zugriff auf das Mikrofon.\n\nIn einem Passwortfeld öffnet sich die Spracheingabe nicht.</string>
     <string name="guide_echanger_titre">📤 Eine Karte teilen, abgeben, empfangen</string>

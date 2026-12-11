@@ -729,8 +729,8 @@
     <string name="cession_version">The other phone has an older version of the keyboard. Update it to exchange cards.</string>
     <string name="reception_titre">« %1$s » is in your notebook</string>
     <string name="scan_invite">Point at the card\'s code</string>
-    <string name="camera_pourquoi_titre">Reading the card\'s code</string>
-    <string name="camera_pourquoi_message">The camera is only used to read a code: the one shown by another phone or printed on a paper card. Nothing is photographed, saved or sent.</string>
+    <string name="camera_pourquoi_titre">Scan the code</string>
+    <string name="camera_pourquoi_message">To read the code, the keyboard needs the camera. Accept on the next step.</string>
     <string name="camera_pourquoi_ok">Continue</string>
     <string name="reception_impossible">This card does not exist in the keyboard.</string>
     <string name="carte_partage_message">I won the card « %1$s » (%2$s) on the Luxembourgish keyboard.\n\nGet it for free:\nhttps://play.google.com/store/apps/details?id=%3$s&amp;referrer=utm_source%%3Dcard_share%%26utm_campaign%%3Dlaunch_lu\n\n#LëtzebuergeschClavier</string>
@@ -834,7 +834,7 @@
     <string name="visite_recevoir_titre">Receive</string>
     <string name="visite_recevoir_texte">To receive a card, tap “Receive” and aim at the code the giver shows you. The same button reads the code of a paper card.</string>
     <string name="visite_camera_titre">The camera</string>
-    <string name="visite_camera_texte">The first time, the phone asks for access to the camera: accept, it is only used to read the code. Nothing is photographed or sent, everything happens between the two phones, without the internet. If you close the screen before the end, the code stays at the top of your collection.</string>
+    <string name="visite_camera_texte">The first time, the phone asks for access to the camera: accept it so you can scan the code. If you close the screen before the end, the code stays at the top of your collection.</string>
     <string name="guide_dictee_titre">🎤 Speak instead of typing</string>
     <string name="guide_dictee_texte">Tap the microphone, at the top right of the keyboard, and speak Luxembourgish: your words are written as you speak. Tap it again when you are done.\n\nVoice typing needs an Internet connection. The first time, the keyboard explains where your voice goes: to the LuxASR service of the University of Luxembourg, during voice typing only, which turns it into text without keeping it. It then asks for access to the microphone.\n\nIn a password field, voice typing does not open.</string>
     <string name="guide_echanger_titre">📤 Share, give, receive a card</string>
