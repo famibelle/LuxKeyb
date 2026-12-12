@@ -6,6 +6,24 @@
     "Changements": "Alterações",
     "Rapidité": "Rapidez"
   },
+  "44.0.0": {
+    "intro": "A carta aberta ganha vida: flutua suavemente enquanto a olha, e o seu dedo inclina-a ou muda-a conforme desliza devagar ou depressa.",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A carta aberta flutua suavemente",
+            "texte": "Pousada à sua frente, balança um pouco e sobe e desce, como uma carta que se segura na mão, e o seu brilho mexe-se com ela. Fica imóvel assim que lhe toca."
+          },
+          {
+            "titre": "Deslizar devagar inclina-a, deslizar depressa muda-a",
+            "texte": "Um deslize lento sobre a carta inclina-a e faz brincar a luz, sem sair da carta. Um gesto rápido passa à seguinte, como antes. Ao lado da carta, qualquer deslize muda de carta."
+          }
+        ]
+      }
+    ]
+  },
   "43.0.0": {
     "intro": "O seu caderno torna-se um livro de palavras: cada carta abre-se na ficha completa da sua palavra, o pacote ganha vida e soa conforme a raridade, e o caderno pode ser pesquisado, ordenado e inclinado com a ponta do dedo.",
     "sections": [

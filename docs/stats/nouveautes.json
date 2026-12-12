@@ -1,9 +1,32 @@
 {
  "genere_le": "2026-12-12",
- "derniere_version": "43.0.0",
+ "derniere_version": "44.0.0",
  "derniere_date": "2026-12-12",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.0.0",
+   "date": "2026-12-12",
+   "intro": "La carte ouverte prend vie : elle flotte doucement quand vous la regardez, et votre doigt la penche ou la change selon qu'il glisse lentement ou vite.",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "La carte ouverte flotte doucement",
+       "texte": "Posée devant vous, elle se balance un peu et monte et descend, comme une carte qu'on tient à la main, et son reflet bouge avec elle. Elle s'immobilise dès que vous la touchez."
+      },
+      {
+       "titre": "Glisser lentement la penche, glisser vite la change",
+       "texte": "Un glissé lent sur la carte l'incline et fait jouer la lumière, sans quitter la carte. Un geste vif passe à la suivante, comme avant. À côté de la carte, tout glissé change de carte."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "43.0.0",
    "date": "2026-12-12",
@@ -347,59 +370,6 @@
    "image": "Screenshots/lux_dos_carte.gif",
    "image_alt": "Une pochette de cartes s'ouvre dans l'application, après une partie gagnée à Wuertlück. 1. L'écran du jeu s'assombrit et le titre « Votre pochette : Wuertlück » apparaît, avec la mention « 1 / 10 · glissez pour parcourir ». 2. Une carte se présente de dos : un cadre d'étain à bords biseautés, un fond bleu nuit gravé de fines rosaces, un liseré orange qui court juste en dedans du cadre, et au centre un médaillon rond à grènetis, cœur ivoire, qui porte l'emblème du jeu, un bloc-notes et un crayon ; le mot WUERTLÜCK est écrit en arc au-dessus du médaillon et répété à l'envers au-dessous. 3. La carte se retourne et montre son recto : le mot gagné, son paysage et son sens.",
    "image_legende": "Le dos reprend l'habit des cartes en papier, et porte au centre l'emblème du jeu qui a fait gagner la carte."
-  },
-  {
-   "version": "42.0.0",
-   "date": "2026-12-04",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Une nouvelle icône",
-       "texte": "La touche « Ë », la lettre qui fait le luxembourgeois. Vous la reconnaîtrez sur votre écran d'accueil, dans la liste de vos applications et sur Google Play, et elle s'habille en clair ou en sombre selon votre téléphone."
-      },
-      {
-       "titre": "Une série « Niveau A2 » dans votre carnet",
-       "texte": "Les mots du deuxième niveau ont désormais leur collection à eux, rangés par thème. La série « Niveau A1 » gagne quinze mots au passage."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Le clavier reconnaît treize cents mots de plus",
-       "texte": "Il en connaît maintenant 42 097. Les grilles de Kräizwuert et de Wuertplaz ont été refaites avec, et les cartes du carnet aussi."
-      },
-      {
-       "titre": "Wuertriet dit pourquoi il refuse un mot",
-       "texte": "« ce n'est pas un mot de cinq lettres », ou « il n'est pas dans le dictionnaire luxembourgeois ». Quand vous touchez une proposition du clavier qui écrit un mot trop long, le jeu vous l'explique au lieu de rester muet."
-      },
-      {
-       "titre": "Le dos des cartes de révision porte la nouvelle touche",
-       "texte": "À la place de l'ancien emblème."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_icone_touche.png",
-     "alt": "Deux vignettes côte à côte. 1. Sur un fond clair, l'icône de l'application : un carré bleu ciel aux angles arrondis, et au centre une touche de clavier blanche en relief portant un E majuscule noir surmonté de deux points rouges, le Ë. 2. Sur un fond sombre, la même icône : le carré devient gris anthracite et la touche gris ardoise, la lettre reste blanche et les deux points restent rouges.",
-     "legende": "La nouvelle icône, en clair et en sombre : la touche Ë, la lettre qui fait le luxembourgeois."
-    }
-   ],
-   "image": "Screenshots/lux_icone_touche.png",
-   "image_alt": "Deux vignettes côte à côte. 1. Sur un fond clair, l'icône de l'application : un carré bleu ciel aux angles arrondis, et au centre une touche de clavier blanche en relief portant un E majuscule noir surmonté de deux points rouges, le Ë. 2. Sur un fond sombre, la même icône : le carré devient gris anthracite et la touche gris ardoise, la lettre reste blanche et les deux points restent rouges.",
-   "image_legende": "La nouvelle icône, en clair et en sombre : la touche Ë, la lettre qui fait le luxembourgeois."
   }
  ]
 }

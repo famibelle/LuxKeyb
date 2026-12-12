@@ -6,6 +6,24 @@
     "Changements": "Changes",
     "Rapidité": "Speed"
   },
+  "44.0.0": {
+    "intro": "The open card comes alive: it floats gently while you look at it, and your finger tilts it or changes it depending on whether it slides slowly or fast.",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The open card floats gently",
+            "texte": "Laid out in front of you, it sways a little and rises and falls, like a card held in your hand, and its shine moves with it. It goes still as soon as you touch it."
+          },
+          {
+            "titre": "Slide slowly to tilt it, quickly to change it",
+            "texte": "A slow slide over the card tilts it and plays with the light, without leaving the card. A quick swipe moves on to the next one, as before. Beside the card, any swipe changes card."
+          }
+        ]
+      }
+    ]
+  },
   "43.0.0": {
     "intro": "Your notebook becomes a book of words: each card opens onto the full page of its word, the pack comes alive and sounds according to rarity, and the notebook can be searched, sorted and tilted with a fingertip.",
     "sections": [

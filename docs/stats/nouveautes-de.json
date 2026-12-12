@@ -1,9 +1,32 @@
 {
  "genere_le": "2026-12-12",
- "derniere_version": "43.0.0",
+ "derniere_version": "44.0.0",
  "derniere_date": "2026-12-12",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.0.0",
+   "date": "2026-12-12",
+   "intro": "Die geöffnete Karte wird lebendig: Sie schwebt sanft, während Sie sie ansehen, und Ihr Finger neigt sie oder wechselt sie, je nachdem, ob er langsam oder schnell gleitet.",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Die geöffnete Karte schwebt sanft",
+       "texte": "Vor Ihnen liegend wiegt sie sich ein wenig und hebt und senkt sich wie eine Karte, die man in der Hand hält, und ihr Glanz bewegt sich mit. Sobald Sie sie berühren, steht sie still."
+      },
+      {
+       "titre": "Langsam wischen neigt sie, schnell wischen wechselt sie",
+       "texte": "Ein langsames Wischen über die Karte neigt sie und lässt das Licht spielen, ohne die Karte zu verlassen. Ein schnelles Wischen blättert wie bisher zur nächsten. Neben der Karte wechselt jedes Wischen die Karte."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "43.0.0",
    "date": "2026-12-12",
@@ -347,59 +370,6 @@
    "image": "Screenshots/lux_dos_carte.gif",
    "image_alt": "Ein Kartenpäckchen öffnet sich in der App nach einer gewonnenen Partie Wuertlück. 1. Der Spielbildschirm verdunkelt sich, und der Titel « Votre pochette : Wuertlück » erscheint. 2. Eine Karte zeigt ihre Rückseite: ein Zinnrahmen, ein mitternachtsblauer Grund mit feinen Rosetten graviert, ein orangefarbener Streifen dicht innerhalb des Rahmens und in der Mitte ein Medaillon mit Perlrand und elfenbeinfarbenem Herz, das das Wappen des Spiels trägt, einen Notizblock und einen Bleistift; das Wort WUERTLÜCK steht im Bogen über dem Medaillon und darunter kopfstehend wiederholt. 3. Die Karte dreht sich um und zeigt ihre Vorderseite: das gewonnene Wort, seine Landschaft und seine Bedeutung.",
    "image_legende": "Die Rückseite übernimmt das Kleid der Papierkarten und trägt in der Mitte das Wappen des Spiels, das die Karte gewonnen hat."
-  },
-  {
-   "version": "42.0.0",
-   "date": "2026-12-04",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Ein neues Symbol",
-       "texte": "Die Taste « Ë », der Buchstabe, der das Luxemburgische ausmacht. Sie erkennen es auf Ihrem Startbildschirm, in der App-Liste und bei Google Play, und es kleidet sich hell oder dunkel, je nach Ihrem Telefon."
-      },
-      {
-       "titre": "Eine Reihe « Niveau A2 » in Ihrem Carnet",
-       "texte": "Die Wörter der zweiten Stufe haben nun ihre eigene Sammlung, nach Themen geordnet. Die Reihe « Niveau A1 » gewinnt dabei fünfzehn Wörter."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Die Tastatur kennt dreizehnhundert Wörter mehr",
-       "texte": "Sie kennt jetzt 42 097. Die Gitter von Kräizwuert und Wuertplaz wurden damit neu gebaut, und die Karten des Carnet ebenfalls."
-      },
-      {
-       "titre": "Wuertriet sagt, warum es ein Wort ablehnt",
-       "texte": "« das ist kein Wort mit fünf Buchstaben » oder « es steht nicht im luxemburgischen Wörterbuch ». Und wenn Sie einen Vorschlag der Tastatur antippen, der ein zu langes Wort schreibt, erklärt das Spiel es, statt zu schweigen."
-      },
-      {
-       "titre": "Die Rückseite der Wiederholungskarten trägt die neue Taste",
-       "texte": "anstelle des alten Wappens."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_icone_touche.png",
-     "alt": "Zwei Miniaturen nebeneinander. 1. Auf hellem Grund das Symbol der App: ein himmelblaues Quadrat mit runden Ecken und in der Mitte eine erhabene weiße Tastaturtaste mit einem schwarzen großen E, über dem zwei rote Punkte stehen, das Ë. 2. Auf dunklem Grund dasselbe Symbol: das Quadrat wird anthrazitgrau und die Taste schiefergrau, der Buchstabe bleibt weiß und die Punkte bleiben rot.",
-     "legende": "Das neue Symbol, hell und dunkel: die Taste Ë, der Buchstabe, der das Luxemburgische ausmacht."
-    }
-   ],
-   "image": "Screenshots/lux_icone_touche.png",
-   "image_alt": "Zwei Miniaturen nebeneinander. 1. Auf hellem Grund das Symbol der App: ein himmelblaues Quadrat mit runden Ecken und in der Mitte eine erhabene weiße Tastaturtaste mit einem schwarzen großen E, über dem zwei rote Punkte stehen, das Ë. 2. Auf dunklem Grund dasselbe Symbol: das Quadrat wird anthrazitgrau und die Taste schiefergrau, der Buchstabe bleibt weiß und die Punkte bleiben rot.",
-   "image_legende": "Das neue Symbol, hell und dunkel: die Taste Ë, der Buchstabe, der das Luxemburgische ausmacht."
   }
  ]
 }
