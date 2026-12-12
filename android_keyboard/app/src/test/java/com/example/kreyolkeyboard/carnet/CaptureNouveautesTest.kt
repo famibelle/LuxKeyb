@@ -500,4 +500,44 @@ class CaptureNouveautesTest {
         defile.scrollTo(0, 100000)
         capturer(decor, "15c_fiche_bas.png")
     }
+
+    /** Idées 26 et 28 : le tableau d'identité et l'onglet de conjugaison. */
+    @Test
+    fun identiteEtConjugaison() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        listOf("goen", "geet", "gaangen", "Haus", "gënschteg").forEach { Carnet.ajouter(ctx, it, JeuCarte.WUERTPLAZ) }
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        val hote = decor.findViewById<android.widget.FrameLayout>(android.R.id.content)
+        fun fiche(mot: String, nom: String, onglet: Int? = null) {
+            val c = CarteCarnet.contenu(ctx, Carnet.cartes(ctx).first { it.forme == mot })
+            val page = FicheComplete.ouvrir(hote, c)
+            attendre()
+            if (onglet != null) {
+                val defile = tous(page).filterIsInstance<android.widget.HorizontalScrollView>().first()
+                ((defile.getChildAt(0) as android.view.ViewGroup).getChildAt(onglet)).performClick()
+                attendre(3)
+            }
+            capturerLongue(tous(page).filterIsInstance<android.widget.ScrollView>().first().getChildAt(0), nom)
+            hote.removeView(page)
+        }
+        fiche("goen", "26a_goen.png")
+        fiche("goen", "26b_goen_passe_compose.png", onglet = 2)
+        fiche("gënschteg", "26c_genschteg.png")
+        fiche("Haus", "26d_haus.png")
+    }
+
+    /** Toute la hauteur d'une colonne qui défile, sur 720 de large. */
+    private fun capturerLongue(v: View, nom: String) {
+        val l = 720
+        v.measure(View.MeasureSpec.makeMeasureSpec(l, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+        v.layout(0, 0, l, v.measuredHeight)
+        val b = Bitmap.createBitmap(l, v.measuredHeight, Bitmap.Config.ARGB_8888)
+        b.eraseColor(0xFFFBF6EA.toInt())
+        v.draw(Canvas(b))
+        dossier!!.mkdirs()
+        File(dossier, nom).outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
 }

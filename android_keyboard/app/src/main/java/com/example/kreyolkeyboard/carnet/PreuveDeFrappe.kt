@@ -99,6 +99,14 @@ object PreuveDeFrappe {
         return ecrites
     }
 
+    /**
+     * Combien de fois [forme] a été écrite au clavier : la ligne « Au clavier »
+     * de la fiche en page entière. Lu dans le fichier d'usage du téléphone,
+     * sans rien écrire (la référence des révisions ne bouge pas).
+     */
+    fun foisTapee(context: Context, forme: String): Int =
+        lireUsages(context)?.get(forme.lowercase()) ?: 0
+
     /** Vrai si la carte [forme] a été écrite au clavier au moins une fois. */
     fun aLaPlume(context: Context, forme: String): Boolean = forme in lirePlumes(context)
 

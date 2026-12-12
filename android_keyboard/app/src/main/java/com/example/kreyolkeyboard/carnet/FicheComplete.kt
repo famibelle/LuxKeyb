@@ -15,6 +15,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.GridLayout
+import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
@@ -30,17 +31,21 @@ import com.example.kreyolkeyboard.TranslationDictionary
  * trois phrases au plus, les formes en une ligne. La page dit tout ce que
  * l'appli sait du mot, dans l'ordre où on le cherche :
  *
- * 1. la carte, le mot, sa nature et sa rareté ;
- * 2. tous ses sens ;
- * 3. toutes ses formes, celles déjà au carnet marquées ;
- * 4. toutes ses phrases d'exemple, avec leur traduction (douze au plus) ;
- * 5. les jeux où le retrouver, comptés grille par grille ([OuTrouver]) ;
- * 6. votre histoire avec la carte ;
- * 7. le dictionnaire officiel, et la source des sens et des phrases.
+ * 1. la carte, le mot et sa rareté ;
+ * 2. son identité ([IdentiteMot], idée 26) : nature, pluriel, participe ou
+ *    comparatif, prononciation, niveau, sens dans les autres langues,
+ *    fréquence et nombre de fois où on l'a tapé ;
+ * 3. tous ses sens ;
+ * 4. sa conjugaison temps par temps, ou sa déclinaison (idée 28) ;
+ * 5. toutes ses formes, celles déjà au carnet marquées ;
+ * 6. toutes ses phrases d'exemple, avec leur traduction (douze au plus) ;
+ * 7. les jeux où le retrouver, comptés grille par grille ([OuTrouver]) ;
+ * 8. votre histoire avec la carte ;
+ * 9. le dictionnaire officiel, et la source des sens et des phrases.
  *
- * Les formes du LOD n'ont pas d'étiquette grammaticale dans les données de
- * l'appli : elles se montrent en grille, sans « pluriel » ni « participe »
- * qu'on aurait dû deviner.
+ * La grille des formes reste sans étiquette : c'est l'onglet de conjugaison
+ * qui dit laquelle est le prétérit ou le participe, d'après les tables du
+ * LOD, sans rien deviner.
  *
  * Lit les grilles et les phrases des jeux : la page s'ouvre tout de suite, et
  * se remplit dès que tout est lu, **hors du fil principal**.
@@ -64,8 +69,17 @@ object FicheComplete {
         val fiche: TranslationDictionary.Resultat,
         val exemples: List<TranslationDictionary.Exemple>,
         val gagnees: Set<String>,
-        val ouRetrouver: List<String>
+        val ouRetrouver: List<String>,
+        val identite: IdentiteMot.Identite?,
+        val foisTapee: Int
     )
+
+    /** Les pronoms des six personnes, tels que les tables du LOD les ordonnent. */
+    private val PERSONNES = listOf("ech", "du", "hien / si / et", "mir", "dir", "si")
+    private val PERSONNES_IMPERATIF = listOf("du", "dir")
+
+    /** Les tranches de la fréquence : on dit « parmi les 1 000 », pas « 734ᵉ ». */
+    private val TRANCHES = listOf(100, 500, 1_000, 2_000, 5_000, 10_000, 20_000)
 
     fun ouvrir(hote: FrameLayout, c: ContenuCarte): View {
         val ctx = hote.context
@@ -145,7 +159,7 @@ object FicheComplete {
             principal.post {
                 if (page.parent == null) return@post
                 colonne.removeView(attente)
-                if (donnees != null) remplir(ctx, colonne, c, donnees, titre)
+                if (donnees != null) remplir(ctx, colonne, c, donnees)
             }
         }.start()
 
@@ -161,18 +175,20 @@ object FicheComplete {
             fiche = fiche,
             exemples = runCatching { TranslationDictionary.exemplesTraduits(ctx, fiche) }.getOrDefault(emptyList()),
             gagnees = Carnet.cartes(ctx).mapTo(HashSet()) { it.forme },
-            ouRetrouver = if (c.carte.nombre != null) emptyList() else OuTrouver.lignesMot(ctx, c.carte.forme)
+            ouRetrouver = if (c.carte.nombre != null) emptyList() else OuTrouver.lignesMot(ctx, c.carte.forme),
+            identite = (TranslationDictionary.articleLod(ctx, fiche.mot)
+                ?: TranslationDictionary.articleLod(ctx, c.carte.forme))
+                ?.let { runCatching { IdentiteMot.lire(ctx, it) }.getOrNull() },
+            foisTapee = runCatching { PreuveDeFrappe.foisTapee(ctx, c.carte.forme) }.getOrDefault(0)
         )
     }
 
-    private fun remplir(ctx: Context, colonne: LinearLayout, c: ContenuCarte, donnees: Donnees, titre: LinearLayout) {
+    private fun remplir(ctx: Context, colonne: LinearLayout, c: ContenuCarte, donnees: Donnees) {
         val d = ctx.resources.displayMetrics.density
         fun dp(v: Float) = (v * d).toInt()
         val res = ctx.resources
         val accent = c.rarete.couleur
         val fiche = donnees.fiche
-
-        FicheDuMot.pastilleNature(ctx, fiche.mot)?.let { titre.addView(it) }
 
         fun section(texte: String) = colonne.addView(TextView(ctx).apply {
             text = texte.uppercase()
@@ -190,11 +206,46 @@ object FicheComplete {
             setPadding(0, 0, 0, dp(4f))
         })
 
+        // Les formes à marquer dans les tableaux : celles du mot qui sont au
+        // carnet. Pas « ass » dans le passé composé de « goen » parce qu'on a
+        // la carte « ass » : c'est l'auxiliaire, une autre carte.
+        val marquees = (listOf(c.carte.forme, fiche.mot) + fiche.formes).filterTo(HashSet()) { it in donnees.gagnees }
+
+        // L'identité du mot, en tableau.
+        val (lignes, enLuxembourgeois) = lignesIdentite(ctx, c, donnees)
+        if (lignes.isNotEmpty()) {
+            section(ctx.getString(R.string.fiche_identite))
+            colonne.addView(
+                tableau(ctx, lignes, accent, marquees, marquables = enLuxembourgeois),
+                LinearLayout.LayoutParams(-1, -2)
+            )
+        }
+
         // Tous les sens.
         val sens = fiche.glose.split(", ").filter { it.isNotBlank() }
         if (sens.isNotEmpty()) {
             section(ctx.getString(R.string.sa_en_francais))
             sens.forEach { puce(it) }
+        }
+
+        // La conjugaison, temps par temps, ou la déclinaison.
+        donnees.identite?.verbe?.takeIf { it.temps.isNotEmpty() }?.let { v ->
+            section(ctx.getString(R.string.conj_titre))
+            colonne.addView(conjugaison(ctx, v, accent, marquees), LinearLayout.LayoutParams(-1, -2))
+        }
+        donnees.identite?.adjectif?.takeIf { it.lignes.isNotEmpty() }?.let { a ->
+            section(ctx.getString(R.string.decl_titre))
+            val genres = mapOf(
+                "m" to R.string.decl_m, "f" to R.string.decl_f,
+                "ne" to R.string.decl_ne, "p" to R.string.id_pluriel
+            )
+            val entete = listOf("", ctx.getString(R.string.decl_nominatif), ctx.getString(R.string.decl_datif))
+            colonne.addView(
+                tableau(ctx, a.lignes.map { l ->
+                    listOf(ctx.getString(genres.getValue(l.genre)), l.nominatif, l.datif)
+                }, accent, marquees, entete),
+                LinearLayout.LayoutParams(-1, -2)
+            )
         }
 
         // Toutes les formes, en grille ; celles du carnet en couleur et en gras.
@@ -292,5 +343,182 @@ object FicheComplete {
             setTextColor(DOUX)
             setPadding(0, dp(14f), 0, 0)
         })
+    }
+
+    /**
+     * Les lignes « libellé, valeur » du tableau d'identité, dans l'ordre de la
+     * fiche, et les numéros de celles qui sont en luxembourgeois : seules
+     * celles-là marquent une forme du carnet (« Haus » en allemand n'est pas
+     * la carte « Haus »).
+     */
+    private fun lignesIdentite(ctx: Context, c: ContenuCarte, donnees: Donnees): Pair<List<List<String>>, Set<Int>> {
+        val res = ctx.resources
+        val id = donnees.identite
+        val lignes = mutableListOf<List<String>>()
+        val enLuxembourgeois = HashSet<Int>()
+        fun ligne(libelle: Int, valeur: String?, luxembourgeois: Boolean = false) {
+            if (valeur.isNullOrBlank()) return
+            if (luxembourgeois) enLuxembourgeois += lignes.size
+            lignes += listOf(ctx.getString(libelle), valeur)
+        }
+        ligne(R.string.id_nature, TranslationDictionary.categorie(ctx, donnees.fiche.mot)?.let { ctx.getString(it) })
+        if (id != null) {
+            if (id.pluriel != null) ligne(R.string.id_pluriel, id.pluriel, luxembourgeois = true)
+            else ligne(R.string.id_pluriel, when (id.nombre) {
+                "sans_pluriel" -> ctx.getString(R.string.id_sans_pluriel)
+                "sans_singulier" -> ctx.getString(R.string.id_sans_singulier)
+                "surtout_pluriel" -> ctx.getString(R.string.id_surtout_pluriel)
+                else -> null
+            })
+            id.verbe?.let {
+                ligne(R.string.id_participe, it.participe, luxembourgeois = true)
+                ligne(R.string.id_auxiliaire, it.auxiliaire)
+            }
+            id.adjectif?.let {
+                ligne(R.string.id_comparatif, it.comparatif, luxembourgeois = true)
+                ligne(R.string.id_superlatif, it.superlatif, luxembourgeois = true)
+            }
+            ligne(R.string.id_prononciation, id.prononciation?.let { "[$it]" })
+            ligne(R.string.id_niveau, id.niveau?.let { ctx.getString(R.string.id_niveau_valeur, it) })
+            // Les sens dans les langues autres que celle des gloses : celle-là
+            // a sa propre section, juste dessous.
+            val glosesEn = ctx.getString(R.string.langue_traductions)
+            val libelles = mapOf(
+                "fr" to R.string.id_langue_fr, "de" to R.string.id_langue_de,
+                "en" to R.string.id_langue_en, "pt" to R.string.id_langue_pt
+            )
+            IdentiteMot.LANGUES.filter { it != glosesEn }.forEach { l ->
+                ligne(libelles.getValue(l), id.traductions[l])
+            }
+        }
+        if (c.carte.nombre == null) {
+            c.rang?.let { rang -> TRANCHES.firstOrNull { rang <= it } }?.let { tranche ->
+                val nombre = java.text.NumberFormat.getIntegerInstance(res.configuration.locales[0]).format(tranche)
+                ligne(R.string.id_frequence, ctx.getString(R.string.id_frequence_valeur, nombre))
+            }
+        }
+        if (donnees.foisTapee > 0) {
+            ligne(R.string.id_clavier, res.getQuantityString(R.plurals.id_clavier_valeur, donnees.foisTapee, donnees.foisTapee))
+        }
+        return lignes to enLuxembourgeois
+    }
+
+    /**
+     * Un tableau sur fond blanc : la première colonne en libellé discret, les
+     * suivantes en valeur. Une forme déjà au carnet est en gras et à la
+     * couleur de la rareté, comme dans la grille des formes.
+     */
+    private fun tableau(
+        ctx: Context, lignes: List<List<String>>, accent: Int, marquees: Set<String>,
+        entete: List<String>? = null,
+        /** Les numéros des lignes où marquer ; `null` : toutes. */
+        marquables: Set<Int>? = null
+    ): View {
+        val d = ctx.resources.displayMetrics.density
+        fun dp(v: Float) = (v * d).toInt()
+        val boite = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply {
+                cornerRadius = 12f * d
+                setColor(Color.WHITE)
+                setStroke(dp(1f), 0xFFE7DFCC.toInt())
+            }
+            setPadding(dp(14f), dp(4f), dp(14f), dp(4f))
+        }
+        val colonnes = (entete ?: lignes.firstOrNull())?.size ?: 2
+        fun rangee(cellules: List<String>, enTete: Boolean, filet: Boolean, marquer: Boolean = true) {
+            val r = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, dp(9f), 0, dp(9f))
+            }
+            cellules.forEachIndexed { i, texte ->
+                r.addView(TextView(ctx).apply {
+                    text = if (enTete || i == 0 || !marquer) texte else marquer(texte, marquees, accent)
+                    textSize = if (enTete || i == 0) 13f else 15f
+                    setTextColor(if (enTete || i == 0) DOUX else ENCRE)
+                    if (enTete) setTypeface(null, Typeface.BOLD)
+                    setPadding(0, 0, dp(8f), 0)
+                }, LinearLayout.LayoutParams(0, -2, if (i == 0 && colonnes == 2) 0.42f else if (i == 0) 0.3f else (if (colonnes == 2) 0.58f else 0.7f / (colonnes - 1))))
+            }
+            if (filet) boite.addView(View(ctx).apply { setBackgroundColor(0xFFEFE9DA.toInt()) }, LinearLayout.LayoutParams(-1, dp(1f)))
+            boite.addView(r)
+        }
+        entete?.let { rangee(it, enTete = true, filet = false) }
+        lignes.forEachIndexed { i, l ->
+            rangee(l, enTete = false, filet = i > 0 || entete != null, marquer = marquables?.contains(i) ?: true)
+        }
+        return boite
+    }
+
+    /**
+     * [cellule] avec, en gras et à la couleur de la rareté, ceux de ses mots
+     * qui sont dans [marquees] : dans « ass gaangen / gaang », seulement
+     * « gaangen » si c'est la carte qu'on a.
+     */
+    private fun marquer(cellule: String, marquees: Set<String>, accent: Int): CharSequence {
+        if (marquees.isEmpty()) return cellule
+        val texte = SpannableStringBuilder(cellule)
+        Regex("[\\p{L}'-]+").findAll(cellule).filter { it.value in marquees }.forEach { m ->
+            texte.setSpan(android.text.style.StyleSpan(Typeface.BOLD), m.range.first, m.range.last + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            texte.setSpan(ForegroundColorSpan(accent), m.range.first, m.range.last + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        return texte
+    }
+
+    /**
+     * L'onglet de conjugaison : une rangée de temps à toucher, et sous elle les
+     * personnes du temps choisi. Le présent est ouvert d'office.
+     */
+    private fun conjugaison(ctx: Context, v: IdentiteMot.Verbe, accent: Int, marquees: Set<String>): View {
+        val d = ctx.resources.displayMetrics.density
+        fun dp(v: Float) = (v * d).toInt()
+        val noms = mapOf(
+            "pres" to R.string.conj_pres, "prt" to R.string.conj_prt, "pc" to R.string.conj_pc,
+            "pqp" to R.string.conj_pqp, "cond" to R.string.conj_cond, "condp" to R.string.conj_condp,
+            "imp" to R.string.conj_imp
+        )
+        val bloc = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        val onglets = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+        val contenu = FrameLayout(ctx)
+        val puces = mutableListOf<TextView>()
+
+        fun choisir(i: Int) {
+            puces.forEachIndexed { j, p ->
+                val actif = i == j
+                p.setTextColor(if (actif) Color.WHITE else ENCRE)
+                p.setTypeface(null, if (actif) Typeface.BOLD else Typeface.NORMAL)
+                p.background = GradientDrawable().apply {
+                    cornerRadius = 18f * d
+                    setColor(if (actif) accent else Color.WHITE)
+                    setStroke(dp(1f), if (actif) accent else 0xFFE0D8C6.toInt())
+                }
+            }
+            val temps = v.temps[i]
+            val pronoms = if (temps.cle == "imp") PERSONNES_IMPERATIF else PERSONNES
+            val lignes = temps.formes.mapIndexedNotNull { k, f ->
+                if (f.isBlank()) null else listOf(pronoms.getOrElse(k) { "" }, f)
+            }
+            contenu.removeAllViews()
+            contenu.addView(tableau(ctx, lignes, accent, marquees), FrameLayout.LayoutParams(-1, -2))
+        }
+
+        v.temps.forEachIndexed { i, t ->
+            val puce = TextView(ctx).apply {
+                text = ctx.getString(noms.getValue(t.cle))
+                textSize = 14f
+                setPadding(dp(14f), dp(7f), dp(14f), dp(7f))
+                isClickable = true
+                setOnClickListener { choisir(i) }
+            }
+            puces += puce
+            onglets.addView(puce, LinearLayout.LayoutParams(-2, -2).apply { rightMargin = dp(8f) })
+        }
+        bloc.addView(HorizontalScrollView(ctx).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(onglets)
+        }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(10f) })
+        bloc.addView(contenu, LinearLayout.LayoutParams(-1, -2))
+        choisir(0)
+        return bloc
     }
 }

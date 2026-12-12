@@ -481,7 +481,15 @@ Mäi Lëtzebuergesch compte déjà).
 25. **Les pastilles de l'en-tête.** « Les essentiels · Famille » (la série,
     à la place de l'univers), « ✦ Très rare », « Rencontrée ×3 ». Le numéro
     est déjà au pied de la carte (« n° 003 »).
-26. **Le tableau d'identité du mot**, l'équivalent de « Nom japonais /
+26. ✅ *Fait le 2026-12-12* (`IdentiteMot.kt`, actif
+    `luxemburgish_identite.json` produit par
+    `Dictionnaires/generate_identite.py` depuis les fichiers ouverts du LOD,
+    sans appel réseau) : nature, pluriel ou « pas de pluriel », participe
+    et auxiliaire, comparatif et superlatif, prononciation, niveau A1/A2,
+    sens en trois autres langues, fréquence en tranche, « Au clavier ».
+    Pas encore : le bouton 🔊 (idée 31) ni « Obtenue le », qui reste dans
+    « Votre histoire ».
+    **Le tableau d'identité du mot**, l'équivalent de « Nom japonais /
     Univers / Genre ». Pour « Haus » :
 
     | | |
@@ -510,7 +518,14 @@ Mäi Lëtzebuergesch compte déjà).
     une barre et un pourcentage par jeu. Les jeux qui tirent leurs mots au
     hasard ne sont pas chiffrés : une ligne dit qu'ils peuvent aussi le
     donner.
-28. **Un onglet « Conjugaison », « Déclinaison » ou « Pluriel »**, à la place
+28. ✅ *Fait le 2026-12-12* : pour un verbe, une rangée de temps à
+    toucher (présent, prétérit, passé composé, plus-que-parfait,
+    conditionnel, conditionnel passé, impératif) et les six personnes ;
+    pour un adjectif, genre par cas (nominatif et accusatif, datif). Pour
+    un nom, le pluriel reste une ligne du tableau d'identité : un onglet
+    pour une seule forme aurait été vide. Seule la forme possédée est en
+    gras dans une forme composée (« ass **gaangen** »).
+    **Un onglet « Conjugaison », « Déclinaison » ou « Pluriel »**, à la place
     des « Apparitions » : le vrai trésor de ces données. Pour un verbe, un
     tableau personne par temps (« ech ginn, du gees, hien/si/et geet… »,
     passé composé « si gaangen ») ; pour un adjectif, genre par cas. Les

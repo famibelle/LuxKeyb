@@ -23,6 +23,7 @@ python LuxembourgishComplet.py --strict        # dictionnaire + n-grammes (rempl
 python generate_lod_forms.py --strict          # formes du LOD absentes du dico + filtre de Bloom
 python generate_cloze.py --strict              # Wuertlück : lit le dico et les n-grammes
 python generate_translations.py --strict       # gloses fr/de/en/pt, familles, exemples, ids LOD, catégories, noms propres
+python generate_identite.py --strict           # fiche du carnet : prononciation, pluriel, niveau, conjugaison, déclinaison
 for L in fr de en pt; do python generate_crossword.py --strict --langue $L & done; wait      # Kräizwuert
 for L in fr de en pt; do python generate_chassecroise.py --strict --langue $L & done; wait   # Wuertplaz, après Kräizwuert
 python generate_blasons.py                     # champs et meubles des cartes : lit familles, grilles, Wuertlück, traductions
@@ -30,7 +31,7 @@ python generate_series.py                      # séries du carnet : lit tout ce
 ```
 
 - `generate_lod_forms.py` **soustrait le dictionnaire** du LOD et reconstruit le filtre de Bloom sur l'union : il doit tourner après chaque changement du dictionnaire, même d'un seul mot (la CI refuse les doublons entre les deux fichiers).
-- **La CI régénère tout jusqu'au chassé-croisé à chaque build, mais pas les blasons ni les séries.** Or tout changement du dictionnaire rebat les grilles. Donc en local : tout relancer jusqu'au bout et **committer tous les assets ensemble**, sinon les tests d'assets (`BlasonsAssetTest`, `SeriesPaysagesAssetTest`…) échouent en CI sur un tag.
+- **La CI régénère tout jusqu'au chassé-croisé à chaque build, mais pas l'identité des mots, les blasons ni les séries.** Or tout changement du dictionnaire rebat les grilles. Donc en local : tout relancer jusqu'au bout et **committer tous les assets ensemble**, sinon les tests d'assets (`BlasonsAssetTest`, `SeriesPaysagesAssetTest`…) échouent en CI sur un tag.
 - `generate_french_dict.py` est à part : Lexique 3.83 est figé, l'asset français est suivi dans git et ne se relance que si la source change.
 - `GRAINE` est fixe dans les générateurs de jeux : relancer sur le même corpus ne réécrit rien. Un diff énorme sur une grille veut dire que ses entrées ont changé.
 
