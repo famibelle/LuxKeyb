@@ -312,4 +312,58 @@ class CaptureNouveautesTest {
         (LecteurCartes::class.java.getDeclaredField("provenance").apply { isAccessible = true }.get(lecteur) as View).alpha = 0f
         capturer(decor, "10_dos_bas.png")
     }
+
+    /**
+     * Idée 8 : la carte en main. Le doigt se pose en haut à droite, attend le
+     * quart de seconde, puis glisse vers le coin. Le dessin logiciel de
+     * Robolectric ignore `rotationX` et `rotationY` : on relit l'angle que le
+     * code a donné à la carte et on la redessine en perspective, comme le
+     * ferait le GPU.
+     */
+    @Test
+    fun inclinaisonAuDoigt() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences("carnet_verrous", Context.MODE_PRIVATE).edit().clear().commit()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        ouvrirCarte(f, Rarete.TRES_RARE)
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5)
+        poserLesCartes(decor)
+        val lecteur = CarnetFragment::class.java.getDeclaredField("lecteur").apply { isAccessible = true }.get(f) as LecteurCartes
+        val carte = lecteur.carteMontree as Carton
+        carte.sensibleAuDoigt = true
+        val w = carte.width.toFloat(); val h = carte.height.toFloat()
+        val t0 = android.os.SystemClock.uptimeMillis()
+        fun ev(a: Int, x: Float, y: Float, dt: Long) = android.view.MotionEvent.obtain(t0, t0 + dt, a, x, y, 0)
+        carte.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_DOWN, w * 0.70f, h * 0.35f, 0))
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(300))
+        carte.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_MOVE, w * 0.95f, h * 0.08f, 320))
+        println("INCLINAISON rotX=${carte.rotationX} rotY=${carte.rotationY}")
+        val rx = carte.rotationX; val ry = carte.rotationY
+        // La carte seule, à plat, puis redessinée sous l'angle lu.
+        val plate = Bitmap.createBitmap(carte.width, carte.height, Bitmap.Config.ARGB_8888)
+        carte.draw(Canvas(plate))
+        // Le fond sans la carte, le halo décalé comme le ferait son écouteur d'image.
+        val course = 18f * ctx.resources.displayMetrics.density
+        tous(decor).filterIsInstance<HaloCarte>().forEach {
+            it.alpha = 1f
+            it.translationX = -(ry / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course
+            it.translationY = (rx / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course
+        }
+        carte.visibility = View.INVISIBLE
+        capturer(decor, "08_fond.png")
+        val fond = android.graphics.BitmapFactory.decodeFile(File(dossier, "08_fond.png").path).copy(Bitmap.Config.ARGB_8888, true)
+        val toile = Canvas(fond)
+        val pos = IntArray(2); carte.getLocationInWindow(pos)
+        val camera = android.graphics.Camera()
+        camera.setLocation(0f, 0f, -carte.cameraDistance / ctx.resources.displayMetrics.densityDpi)
+        camera.save(); camera.rotateX(rx); camera.rotateY(-ry)
+        val m = android.graphics.Matrix(); camera.getMatrix(m); camera.restore()
+        m.preTranslate(-w / 2f, -h / 2f); m.postTranslate(pos[0] + w / 2f, pos[1] + h / 2f)
+        toile.drawBitmap(plate, m, android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG or android.graphics.Paint.ANTI_ALIAS_FLAG))
+        File(dossier, "08_inclinaison.png").outputStream().use { fond.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        carte.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP, w * 0.95f, h * 0.08f, 400))
+    }
 }

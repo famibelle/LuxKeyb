@@ -313,7 +313,8 @@ object FicheDuMot {
                 android.view.MotionEvent.ACTION_MOVE ->
                     if (kotlin.math.abs(e.rawX - x) > ecart || kotlin.math.abs(e.rawY - y) > ecart) bouge = true
                 android.view.MotionEvent.ACTION_UP ->
-                    if (!bouge && e.eventTime - t < 350) surAppui()
+                    // Sous le quart de seconde qui met la carte en main ([Carton]).
+                    if (!bouge && e.eventTime - t < 220) surAppui()
             }
             return false
         }
