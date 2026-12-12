@@ -124,6 +124,26 @@
         "legende": "Der Eintrag des Wortes: sein Steckbrief, seine Konjugation, seine Serie, wo Sie es wiederfinden und seine Wiederholungen im Lauf der Zeit. Die Bildschirme sind auf Französisch."
       },
       {
+        "alt": "Das Öffnen eines Kartenpäckchens von Wuertplaz, in drei Bildschirmen. 1. „Ihr Kartenpäckchen: Wuertplaz“, Karte 1 von 9: „Phas“, eine häufige Karte, unter „Neue Karte“ und „Die Landschaften · 36/90“; unten eine Reihe von neun Feldern, das erste grau. 2. Die fünfte Karte, „réckelen“, unter „Sehr seltene Karte“; die ersten fünf Felder haben die Farbe ihrer Seltenheit angenommen: grau, grün, blau, violett, violett. 3. Die Bilanz: groß „3 neue Karten“, die neun Karten als Vorschaubilder, „Neu“ auf den ersten drei und die Schaltfläche „Nochmal spielen“.",
+        "legende": "Das Kartenpäckchen: ein Feld pro Karte, das beim Aufdecken seine Farbe annimmt, dann das ganze Päckchen auf einen Blick."
+      },
+      {
+        "alt": "Das Päckchen einer gerade gescannten Papierkarte, in vier Bildschirmen. 1. Das Wuertduell-Päckchen, verschlossen, mit einem Lichtpunkt auf der gestrichelten Linie oben; darunter „Fahren Sie mit dem Finger die gestrichelte Linie entlang, um das Kartenpäckchen zu öffnen“. 2. Der obere Streifen reißt ab und zerspringt in weiße und goldene Splitter. 3. Eine Lichtsäule steigt aus dem offenen Päckchen, und die Rückseite einer Karte kommt heraus. 4. „Ihr Kartenpäckchen: Papier“, Karte 1 von 3: „Phas“, unter „Neue Karte“.",
+        "legende": "Eine gescannte Papierkarte kommt in einem Päckchen, das man mit dem Finger aufreißt."
+      },
+      {
+        "alt": "Die geöffnete Karte im Carnet, in drei Bildschirmen. 1. Die sehr seltene Karte „gënschteg“ in einem violetten Schein; darunter „Gewonnen am 12. Dezember 2026 bei Wuertplaz“, dann die Schaltflächen „Teilen“, „Abgeben“ und ein Schloss. 2. Die seltene Karte „Noperschaft“ in einem blauen Schein und ein Hilfesatz: „Tippen Sie auf die Karte, um sie umzudrehen. Lassen Sie den Finger darauf, um sie zu neigen.“ 3. Die Karte „gënschteg“, gesperrt: das Schloss ist golden und „Abgeben“ ausgegraut.",
+        "legende": "Unter der geöffneten Karte: wann und wo Sie sie gewonnen haben, und ein Schloss, damit Sie sie nicht versehentlich weitergeben."
+      },
+      {
+        "alt": "Das Carnet, in vier Bildschirmen. 1. Die Suche nach „ver“ findet vier Karten, darunter „Verwaltung“ und „ugetraff“. 2. Die Serien, sortiert nach „Fast vollständig“: Die Landschaften, 36 von 90, die gewonnenen Karten farbig, die anderen grau. 3. Oben das Thema des Tages, Niveau A2 · Schule und Studium, 1 von 20; weiter unten die Serie des Themas, jedes leere Feld mit seiner Bedeutung. 4. Oben im Carnet „Adventskalenner: 12 Türchen zu öffnen“, das Thema des Tages und „4 Karten eine Wiederholung vor dem Ziel“.",
+        "legende": "Ein Wort suchen, die Serien sortieren, dem Thema des Tages folgen und die Karten kurz vor dem Ziel sehen."
+      },
+      {
+        "alt": "Der Adventskalenner, in drei Bildschirmen. 1. Oben im Carnet ein grünes Band „Adventskalenner: 5 Türchen zu öffnen“; der Filter „Adventskalenner“ zeigt die schon gefundenen Karten: Händschen, Schal, Kleeschen, Schnéiflack, Schnéi, Wanter. 2. Der Kalender: „Ein Türchen pro Tag, vom 1. bis 24. Dezember. Ein vergessenes Türchen wartet bis zum 6. Januar auf Sie.“ Vierundzwanzig Türchen durcheinander; die geöffneten zeigen ihre Karte, die noch zu öffnenden sind golden umrandet. 3. Ein geöffnetes Türchen: „Ihr Kartenpäckchen: Adventskalenner“, die Karte „Schockela“ (Schokolade), unter „Neue Karte“ und „Die Landschaften · 38/90“.",
+        "legende": "Der Adventskalenner: jeden Tag ein Winterwort, bis zum 24. Dezember."
+      },
+      {
         "alt": "Der Steckbrief des Spiels Wuertplaz. Vier Kacheln: 1 925 Wörter zu gewinnen, 53 schon in Ihrem Carnet, 9,3 Karten pro Gitter im Schnitt und seine seltenste Karte, „Ënn“. Darunter „Seine Wörter, nach Seltenheit“: sehr selten 14 %, selten 20 %, ungewöhnlich 31 %, häufig 35 %.",
         "legende": "In Spiller sagt der Steckbrief eines Spiels, was es Ihnen einbringen kann."
       },

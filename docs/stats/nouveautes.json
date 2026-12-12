@@ -137,6 +137,31 @@
      "legende": "La fiche du mot : son identité, sa conjugaison, sa série, où le retrouver et ses révisions dans le temps."
     },
     {
+     "image": "Screenshots/lux_pochette_43.png",
+     "alt": "L'ouverture d'une pochette de Wuertplaz, en trois écrans. 1. « Votre pochette : Wuertplaz », carte 1 sur 9 : « Phas », commune, sous « Nouvelle carte » et « Les paysages · 36/90 » ; en bas, une rangée de neuf cases, la première grise. 2. La cinquième carte, « réckelen », sous « Carte très rare » ; les cinq premières cases ont pris la couleur de leur rareté : gris, vert, bleu, violet, violet. 3. Le bilan : « 9 cartes · 3 nouvelles », « 3 nouvelles cartes » en grand, les neuf cartes en vignettes, « Nouvelle » sur les trois premières, et le bouton « Rejouer ».",
+     "legende": "La pochette : une case par carte, qui prend sa couleur à la découverte, puis tout le paquet d'un coup d'œil."
+    },
+    {
+     "image": "Screenshots/lux_pochette_papier_43.png",
+     "alt": "La pochette d'une carte en papier qu'on vient de scanner, en quatre écrans. 1. La pochette « Wuertduell · 3 cartes », fermée, une lueur sur les pointillés du haut ; dessous, « Glissez le doigt le long des pointillés pour ouvrir la pochette ». 2. La bande du haut se déchire et part en éclats blancs et dorés. 3. Une colonne de lumière monte de la pochette ouverte, et le dos d'une carte en sort. 4. « Votre pochette : Papier », carte 1 sur 3 : « Phas », sous « Nouvelle carte ».",
+     "legende": "Une carte en papier scannée arrive dans une pochette qu'on déchire du doigt."
+    },
+    {
+     "image": "Screenshots/lux_carte_ouverte_43.png",
+     "alt": "La carte ouverte dans le carnet, en trois écrans. 1. La carte très rare « gënschteg » dans un halo violet ; dessous, « Gagnée le 12 décembre 2026 dans Wuertplaz », puis les boutons « Partager », « Céder » et un cadenas. 2. La carte rare « Noperschaft » dans un halo bleu, et une phrase d'aide : « Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner. » 3. La carte « gënschteg » verrouillée : le cadenas est doré et « Céder » est grisé.",
+     "legende": "Sous la carte ouverte : quand et où vous l'avez gagnée, et un cadenas pour ne pas la céder par erreur."
+    },
+    {
+     "image": "Screenshots/lux_carnet_43.png",
+     "alt": "Le carnet, en quatre écrans. 1. La recherche « ver » trouve quatre cartes, dont « Verwaltung » et « ugetraff ». 2. Les séries triées par « Les plus avancées » : Les paysages, 36 sur 90, les cartes gagnées en couleur, les autres en gris. 3. En tête, « Thème du jour : Niveau A2 · École et études · 1/20 », et plus bas la série du thème, chaque case vide avec son sens en français. 4. En tête du carnet, « Adventskalenner : 12 cases à ouvrir », le thème du jour et « 4 cartes à une révision d'être acquises ».",
+     "legende": "Chercher un mot, trier les séries, suivre le thème du jour et les cartes presque acquises."
+    },
+    {
+     "image": "Screenshots/lux_adventskalenner_43.png",
+     "alt": "L'Adventskalenner, en trois écrans. 1. En tête du carnet, un bandeau vert « Adventskalenner : 5 cases à ouvrir » ; le filtre « Adventskalenner » montre les cartes déjà trouvées : Händschen, Schal, Kleeschen, Schnéiflack, Schnéi, Wanter. 2. Le calendrier : « Une case par jour, du 1er au 24 décembre. Une case oubliée vous attend jusqu'au 6 janvier. » Vingt-quatre cases dans le désordre ; les cases ouvertes montrent leur carte, celles à ouvrir sont bordées d'or. 3. Une case ouverte : « Votre pochette : Adventskalenner », la carte « Schockela » (chocolat), sous « Nouvelle carte » et « Les paysages · 38/90 ».",
+     "legende": "L'Adventskalenner : un mot de l'hiver par jour, jusqu'au 24 décembre."
+    },
+    {
      "image": "Screenshots/lux_fiche_jeu_wuertplaz.png",
      "alt": "La fiche du jeu Wuertplaz. Quatre pavés : 1 925 mots à gagner, 53 déjà dans votre carnet, 9,3 cartes par grille en moyenne, et sa carte la plus rare, « Ënn ». Dessous, « Ses mots, par rareté » : très rare 14 %, rare 20 %, peu commun 31 %, commun 35 %.",
      "legende": "Dans Spiller, la fiche d'un jeu dit ce qu'il peut vous faire gagner."
