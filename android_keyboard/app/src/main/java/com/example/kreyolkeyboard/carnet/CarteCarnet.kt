@@ -112,6 +112,41 @@ object CarteCarnet {
     private const val TYPE_CORPS = 11f
     private const val TYPE_CORPS_MIN = 9f
 
+    /**
+     * D'où vient la carte et depuis quand, en une phrase : « Gagnée le
+     * 3 novembre 2026 dans Wuertplaz ».
+     *
+     * Le carnet gardait les deux depuis longtemps ([CarteMot.premiereFois],
+     * [CarteMot.origine]), mais ne les disait qu'en images : le médaillon de
+     * provenance et la saison du décor ([Souvenir]). Écrites, elles font de
+     * chaque carte un petit souvenir, et c'est ce qu'un joueur relit le plus
+     * volontiers d'une collection (idée 1 de « Ce qu'on peut reprendre de
+     * Kyara », `IDEES-A-EXPLORER.md`).
+     *
+     * Le jeu dit est le **premier**, celui qui a fait entrer la carte au
+     * carnet : les suivants ne l'ont que revue. La date suit la langue de
+     * l'interface (« 3 novembre 2026 », « 3. November 2026 »,
+     * « November 3, 2026 »).
+     *
+     * `null` pour une carte sans date de capture : celle qu'on montre à qui
+     * ne la possède pas, comme la Fierkelsmaart avant son impression.
+     */
+    fun provenance(context: Context, carte: CarteMot): String? {
+        if (carte.premiereFois <= 0L) return null
+        val langue = androidx.core.os.ConfigurationCompat
+            .getLocales(context.resources.configuration)[0] ?: Locale.getDefault()
+        val date = java.text.SimpleDateFormat(
+            android.text.format.DateFormat.getBestDateTimePattern(langue, "dMMMMy"),
+            langue
+        ).format(java.util.Date(carte.premiereFois))
+        return when (val jeu = carte.origine) {
+            JeuCarte.ACCUEIL -> context.getString(R.string.carte_provenance_accueil, date)
+            JeuCarte.CADEAU -> context.getString(R.string.carte_provenance_cadeau, date)
+            JeuCarte.PAPIER -> context.getString(R.string.carte_provenance_papier, date)
+            else -> context.getString(R.string.carte_provenance_jeu, date, jeu.libelle(context))
+        }
+    }
+
     fun contenu(context: Context, carte: CarteMot): ContenuCarte {
         // Un numéral n'a pas de fiche au dictionnaire : sa leçon est sa
         // décomposition, qui est exactement ce que Zuelwuert enseigne.

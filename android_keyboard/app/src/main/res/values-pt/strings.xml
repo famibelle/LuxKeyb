@@ -712,6 +712,10 @@
     <string name="papier_une">«%1$s» está no seu caderno</string>
     <string name="papier_plusieurs">%1$d cartas em papel estão no seu caderno</string>
     <string name="carte_ceder">🤝 Ceder</string>
+    <string name="carte_provenance_jeu">Ganha a %1$s em %2$s</string>
+    <string name="carte_provenance_accueil">Oferecida como boas-vindas a %1$s</string>
+    <string name="carte_provenance_cadeau">Recebida como presente a %1$s</string>
+    <string name="carte_provenance_papier">Adicionada a partir de uma carta em papel a %1$s</string>
     <string name="ceder_titre">Ceder «%1$s»?</string>
     <string name="ceder_message">A carta sai do seu caderno e aparece um código no seu telefone. A outra pessoa toca em «Receber» no caderno dela e aponta para esse código. O que aprendeu e a sua pena ficam consigo.</string>
     <string name="ceder_oui">🤝 Ceder</string>

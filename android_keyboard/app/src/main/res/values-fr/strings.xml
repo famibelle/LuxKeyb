@@ -712,6 +712,10 @@
     <string name="papier_une">« %1$s » est dans votre carnet</string>
     <string name="papier_plusieurs">%1$d cartes en papier sont dans votre carnet</string>
     <string name="carte_ceder">🤝 Céder</string>
+    <string name="carte_provenance_jeu">Gagnée le %1$s dans %2$s</string>
+    <string name="carte_provenance_accueil">Offerte en bienvenue le %1$s</string>
+    <string name="carte_provenance_cadeau">Reçue en cadeau le %1$s</string>
+    <string name="carte_provenance_papier">Ajoutée depuis une carte en papier le %1$s</string>
     <string name="ceder_titre">Céder « %1$s » ?</string>
     <string name="ceder_message">La carte quitte votre carnet et un code s\'affiche sur votre téléphone. L\'autre personne touche « Recevoir » dans son carnet et vise ce code. Son apprentissage et sa plume restent avec vous.</string>
     <string name="ceder_oui">🤝 Céder</string>

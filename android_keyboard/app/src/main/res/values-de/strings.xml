@@ -712,6 +712,10 @@
     <string name="papier_une">„%1$s“ ist in Ihrem Heft</string>
     <string name="papier_plusieurs">%1$d Papierkarten sind in Ihrem Heft</string>
     <string name="carte_ceder">🤝 Abgeben</string>
+    <string name="carte_provenance_jeu">Gewonnen am %1$s bei %2$s</string>
+    <string name="carte_provenance_accueil">Zur Begrüßung erhalten am %1$s</string>
+    <string name="carte_provenance_cadeau">Als Geschenk erhalten am %1$s</string>
+    <string name="carte_provenance_papier">Am %1$s von einer Papierkarte hinzugefügt</string>
     <string name="ceder_titre">„%1$s“ abgeben?</string>
     <string name="ceder_message">Die Karte verlässt Ihr Heft, und auf Ihrem Telefon erscheint ein Code. Die andere Person tippt in ihrem Heft auf „Empfangen“ und richtet die Kamera auf diesen Code. Was Sie gelernt haben und Ihre Feder bleiben bei Ihnen.</string>
     <string name="ceder_oui">🤝 Abgeben</string>

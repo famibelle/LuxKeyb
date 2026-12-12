@@ -712,6 +712,10 @@
     <string name="papier_une">„%1$s“ ass an Ärem Carnet</string>
     <string name="papier_plusieurs">%1$d Pabeierkaarten sinn an Ärem Carnet</string>
     <string name="carte_ceder">🤝 Ofginn</string>
+    <string name="carte_provenance_jeu">Gewonnen den %1$s bei %2$s</string>
+    <string name="carte_provenance_accueil">Zur Begréissung kritt den %1$s</string>
+    <string name="carte_provenance_cadeau">Als Kaddo kritt den %1$s</string>
+    <string name="carte_provenance_papier">Den %1$s vun enger Pabeierkaart derbäigesat</string>
     <string name="ceder_titre">„%1$s“ ofginn?</string>
     <string name="ceder_message">D\'Kaart verléisst Äre Carnet an op Ärem Telefon erschéngt e Code. Déi aner Persoun tippt an hirem Carnet op „Kréien“ a riicht op dëse Code. Wat Dir geléiert hutt an Är Fieder bleiwen bei Iech.</string>
     <string name="ceder_oui">🤝 Ofginn</string>

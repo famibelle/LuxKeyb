@@ -716,6 +716,10 @@
     <string name="papier_une">« %1$s » is in your notebook</string>
     <string name="papier_plusieurs">%1$d paper cards are in your notebook</string>
     <string name="carte_ceder">🤝 Give</string>
+    <string name="carte_provenance_jeu">Won on %1$s in %2$s</string>
+    <string name="carte_provenance_accueil">Received as a welcome gift on %1$s</string>
+    <string name="carte_provenance_cadeau">Received as a gift on %1$s</string>
+    <string name="carte_provenance_papier">Added from a paper card on %1$s</string>
     <string name="ceder_titre">Give « %1$s » away?</string>
     <string name="ceder_message">The card leaves your notebook and a code appears on your phone. The other person taps “Receive” in their notebook and aims at that code. What you learned and your quill stay with you.</string>
     <string name="ceder_oui">🤝 Give</string>
