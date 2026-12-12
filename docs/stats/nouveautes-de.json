@@ -142,9 +142,19 @@
      "legende": "Das Kartenpäckchen: ein Feld pro Karte, das beim Aufdecken seine Farbe annimmt, dann das ganze Päckchen auf einen Blick."
     },
     {
+     "image": "Screenshots/lux_pochette_jeu_43.gif",
+     "alt": "Das Öffnen eines Kartenpäckchens von Wuertplaz, als Animation. Ein Finger tippt auf den Bildschirm, und die nächste Karte dreht sich um: Phas, Mantel, Noperschaft, gënschteg, réckelen, Platz, Fro, besichen, Minutte. Bei jeder Karte nimmt ein Feld der unteren Reihe die Farbe ihrer Seltenheit an, und darüber erscheint „Neue Karte“, „Seltene Karte“ oder „Sehr seltene Karte“. Nach der neunten die Bilanz: „3 neue Karten“, die neun Vorschaubilder und die Schaltfläche „Nochmal spielen“.",
+     "legende": "Jedes Tippen dreht eine Karte um und färbt ihr Feld, dann kommt die Bilanz."
+    },
+    {
      "image": "Screenshots/lux_pochette_papier_43.png",
      "alt": "Das Päckchen einer gerade gescannten Papierkarte, in vier Bildschirmen. 1. Das Wuertduell-Päckchen, verschlossen, mit einem Lichtpunkt auf der gestrichelten Linie oben; darunter „Fahren Sie mit dem Finger die gestrichelte Linie entlang, um das Kartenpäckchen zu öffnen“. 2. Der obere Streifen reißt ab und zerspringt in weiße und goldene Splitter. 3. Eine Lichtsäule steigt aus dem offenen Päckchen, und die Rückseite einer Karte kommt heraus. 4. „Ihr Kartenpäckchen: Papier“, Karte 1 von 3: „Phas“, unter „Neue Karte“.",
      "legende": "Eine gescannte Papierkarte kommt in einem Päckchen, das man mit dem Finger aufreißt."
+    },
+    {
+     "image": "Screenshots/lux_pochette_papier_43.gif",
+     "alt": "Das Päckchen einer Papierkarte, als Animation. Das Wuertduell-Päckchen schwebt sanft, und ein Lichtpunkt läuft die gestrichelte Linie entlang. Ein Finger fährt die gestrichelte Linie entlang: der Streifen reißt leuchtend auf und zerspringt dann in Splitter. Eine Lichtsäule steigt auf, die Rückseite einer Karte kommt heraus, und das Päckchen fällt weg. Die Karte „Phas“ erscheint, unter „Ihr Kartenpäckchen: Papier“ und „Neue Karte“.",
+     "legende": "Mit dem Finger die gestrichelte Linie entlangfahren öffnet das Päckchen einer Papierkarte."
     },
     {
      "image": "Screenshots/lux_carte_ouverte_43.png",

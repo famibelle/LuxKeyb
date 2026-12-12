@@ -142,9 +142,19 @@
      "legende": "The card pack: one slot per card, which takes its colour as you discover it, then the whole pack at a glance."
     },
     {
+     "image": "Screenshots/lux_pochette_jeu_43.gif",
+     "alt": "Opening a Wuertplaz card pack, animated. A finger taps the screen and the next card turns over: Phas, Mantel, Noperschaft, gënschteg, réckelen, Platz, Fro, besichen, Minutte. With each card, a slot in the bottom row takes the colour of its rarity, and “New card”, “Rare card” or “Very rare card” appears above. After the ninth, the summary: “3 new cards”, the nine thumbnails and the “Play again” button.",
+     "legende": "Each tap turns over a card and colours its slot, then the summary appears."
+    },
+    {
      "image": "Screenshots/lux_pochette_papier_43.png",
      "alt": "The pack of a paper card that has just been scanned, in four screens. 1. The Wuertduell pack, sealed, with a glow on the dotted line at the top; below it, “Slide your finger along the dotted line to open the pack”. 2. The top strip tears off and bursts into white and gold shards. 3. A column of light rises from the open pack, and the back of a card comes out. 4. “Your card pack: Paper”, card 1 of 3: “Phas”, under “New card”.",
      "legende": "A scanned paper card arrives in a pack you tear open with your finger."
+    },
+    {
+     "image": "Screenshots/lux_pochette_papier_43.gif",
+     "alt": "The pack of a paper card, animated. The Wuertduell pack floats gently and a glow runs along the dotted line. A finger slides along the dotted line: the strip tears open, shining, then bursts into shards. A column of light rises, the back of a card comes out and the pack falls away. The card “Phas” appears, under “Your card pack: Paper” and “New card”.",
+     "legende": "Sliding your finger along the dotted line opens the pack of a paper card."
     },
     {
      "image": "Screenshots/lux_carte_ouverte_43.png",

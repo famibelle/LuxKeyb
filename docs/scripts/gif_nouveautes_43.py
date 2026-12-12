@@ -3,17 +3,17 @@
 
 Robolectric ne fait pas tourner les animations : les tests `gif*` de
 CaptureNouveautesTest figent chaque instant (la pochette qui respire, la
-déchirure, la colonne de lumière, chaque carte retournée, la carte penchée
-sous le doigt) et les capturent en 720 × 1600. Ce script les assemble :
+déchirure, la colonne de lumière, chaque carte retournée) et les capturent en 720 × 1600. Ce script les assemble :
 filigrane « LuxKeyb » sur chaque carte visible, disque bleu là où le doigt
 se pose (comme `gif_revision.py`), palette ffmpeg.
 
-    ./gradlew :app:testDebugUnitTest --tests '*CaptureNouveautesTest.gif*' \\
+    ./gradlew :app:testDebugUnitTest --tests '*CaptureNouveautesTest.gifPochette*' \\
         -Pplanche=<dossier> -PplancheCarnet
     python3 docs/scripts/gif_nouveautes_43.py <dossier>
 
-Écrit docs/Screenshots/lux_pochette_papier_43.gif, lux_pochette_jeu_43.gif
-et lux_inclinaison_43.gif.
+Écrit docs/Screenshots/lux_pochette_papier_43.gif et lux_pochette_jeu_43.gif.
+La carte qui suit le doigt n'a pas de GIF : à 15°, l'inclinaison recomposée
+se voit à peine et le reflet ne suit pas le doigt sous Robolectric.
 """
 import os
 import shutil
@@ -29,11 +29,12 @@ import filigrane_cartes as F  # noqa: E402
 RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SORTIE = os.path.join(RACINE, 'Screenshots')
 LARGEUR = 420
+MARGE = 16
+FOND = (245, 245, 245)
 
 # Les cartes, dans le repère des captures (720 × 1600).
 CARTE_POCHETTE = (44, 360, 678, 1296)
 CARTE_PAPIER = (44, 328, 678, 1260)
-CARTE_OUVERTE = (50, 256, 676, 1172)
 VIGNETTES = [(x0, y0, x1, y1) for (y0, y1) in ((522, 712), (734, 924), (946, 1138))
              for (x0, x1) in ((52, 242), (266, 456), (476, 672))]
 
@@ -62,7 +63,12 @@ def ecrire(images, nom):
         for i, (im, ms) in enumerate(images):
             h = round(im.height * LARGEUR / im.width)
             f = os.path.join(tmp, 'f%03d.png' % i)
-            im.convert('RGB').resize((LARGEUR, h), Image.LANCZOS).save(f)
+            # L'écran au milieu d'une toile deux fois plus large, du gris des
+            # montages : la page met chaque image sur toute sa largeur, un
+            # écran de téléphone seul y prendrait 1 500 points de haut.
+            toile = Image.new('RGB', (2 * LARGEUR, h + 2 * MARGE), FOND)
+            toile.paste(im.convert('RGB').resize((LARGEUR, h), Image.LANCZOS), (LARGEUR // 2, MARGE))
+            toile.save(f)
             lignes += [f"file '{f}'", f'duration {ms / 1000:.3f}']
         lignes.append(f"file '{os.path.join(tmp, 'f%03d.png' % (len(images) - 1))}'")
         liste = os.path.join(tmp, 'liste.txt')
@@ -90,9 +96,11 @@ def papier(dossier):
     for k in range(16, 26):                     # le doigt suit les pointillés
         a = (k - 15) / 10
         images.append((doigt(charger(os.path.join(d, '%03d.png' % k)), 170 + 420 * a, 540), 70))
-    for k in range(26, n - 1):                  # éclats, lumière, la carte sort
+    for k in range(26, n - 1):  # la dernière image du test n'est pas gardée                  # éclats, lumière, la carte sort
         images.append((charger(os.path.join(d, '%03d.png' % k)), 70))
-    images.append((charger(os.path.join(d, '%03d.png' % (n - 1)), [CARTE_PAPIER]), 2800))
+    # La carte ouverte : la capture de dechirerLaPochette, la même scène
+    # (sous Robolectric, la pochette figée ne s'ouvre plus d'un toucher).
+    images.append((charger(os.path.join(dossier, '06c_pochette_ouverte.png'), [CARTE_PAPIER]), 2800))
     ecrire(images, 'lux_pochette_papier_43.gif')
 
 
@@ -108,19 +116,7 @@ def jeu(dossier):
     ecrire(images, 'lux_pochette_jeu_43.gif')
 
 
-def inclinaison(dossier):
-    d = os.path.join(dossier, 'gif_inclinaison')
-    with open(os.path.join(d, 'doigt.txt')) as fh:
-        traces = [tuple(map(float, l.split())) for l in fh if l.strip()]
-    images = []
-    for k, (x, y, _, _) in enumerate(traces):
-        im = charger(os.path.join(d, '%03d.png' % k), [CARTE_OUVERTE])
-        images.append((doigt(im, x, y), 70))
-    ecrire(images + images, 'lux_inclinaison_43.gif')
-
-
 if __name__ == '__main__':
     dossier = sys.argv[1]
     papier(dossier)
     jeu(dossier)
-    inclinaison(dossier)

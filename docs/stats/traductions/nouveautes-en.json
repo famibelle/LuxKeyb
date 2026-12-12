@@ -128,8 +128,16 @@
         "legende": "The card pack: one slot per card, which takes its colour as you discover it, then the whole pack at a glance."
       },
       {
+        "alt": "Opening a Wuertplaz card pack, animated. A finger taps the screen and the next card turns over: Phas, Mantel, Noperschaft, gënschteg, réckelen, Platz, Fro, besichen, Minutte. With each card, a slot in the bottom row takes the colour of its rarity, and “New card”, “Rare card” or “Very rare card” appears above. After the ninth, the summary: “3 new cards”, the nine thumbnails and the “Play again” button.",
+        "legende": "Each tap turns over a card and colours its slot, then the summary appears."
+      },
+      {
         "alt": "The pack of a paper card that has just been scanned, in four screens. 1. The Wuertduell pack, sealed, with a glow on the dotted line at the top; below it, “Slide your finger along the dotted line to open the pack”. 2. The top strip tears off and bursts into white and gold shards. 3. A column of light rises from the open pack, and the back of a card comes out. 4. “Your card pack: Paper”, card 1 of 3: “Phas”, under “New card”.",
         "legende": "A scanned paper card arrives in a pack you tear open with your finger."
+      },
+      {
+        "alt": "The pack of a paper card, animated. The Wuertduell pack floats gently and a glow runs along the dotted line. A finger slides along the dotted line: the strip tears open, shining, then bursts into shards. A column of light rises, the back of a card comes out and the pack falls away. The card “Phas” appears, under “Your card pack: Paper” and “New card”.",
+        "legende": "Sliding your finger along the dotted line opens the pack of a paper card."
       },
       {
         "alt": "The open card in the notebook, in three screens. 1. The very rare card “gënschteg” in a purple halo; below it, “Won on 12 December 2026 in Wuertplaz”, then the “Share” and “Give” buttons and a padlock. 2. The rare card “Noperschaft” in a blue halo, and a help line: “Tap the card to turn it over. Keep your finger on it to tilt it.” 3. The card “gënschteg”, locked: the padlock is gold and “Give” is greyed out.",

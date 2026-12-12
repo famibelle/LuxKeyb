@@ -142,9 +142,19 @@
      "legende": "La pochette : une case par carte, qui prend sa couleur à la découverte, puis tout le paquet d'un coup d'œil."
     },
     {
+     "image": "Screenshots/lux_pochette_jeu_43.gif",
+     "alt": "L'ouverture d'une pochette de Wuertplaz, en animation. Un doigt touche l'écran et la carte suivante se retourne : Phas, Mantel, Noperschaft, gënschteg, réckelen, Platz, Fro, besichen, Minutte. À chaque carte, une case de la rangée du bas prend la couleur de sa rareté, et « Nouvelle carte », « Carte rare » ou « Carte très rare » s'affiche au-dessus. Après la neuvième, le bilan : « 3 nouvelles cartes », les neuf vignettes et le bouton « Rejouer ».",
+     "legende": "Chaque toucher retourne une carte et colore sa case, puis le bilan arrive."
+    },
+    {
      "image": "Screenshots/lux_pochette_papier_43.png",
      "alt": "La pochette d'une carte en papier qu'on vient de scanner, en quatre écrans. 1. La pochette « Wuertduell · 3 cartes », fermée, une lueur sur les pointillés du haut ; dessous, « Glissez le doigt le long des pointillés pour ouvrir la pochette ». 2. La bande du haut se déchire et part en éclats blancs et dorés. 3. Une colonne de lumière monte de la pochette ouverte, et le dos d'une carte en sort. 4. « Votre pochette : Papier », carte 1 sur 3 : « Phas », sous « Nouvelle carte ».",
      "legende": "Une carte en papier scannée arrive dans une pochette qu'on déchire du doigt."
+    },
+    {
+     "image": "Screenshots/lux_pochette_papier_43.gif",
+     "alt": "La pochette d'une carte en papier, en animation. La pochette « Wuertduell · 3 cartes » flotte doucement et une lueur court sur les pointillés. Un doigt glisse le long des pointillés : la bande se déchire en brillant, puis part en éclats. Une colonne de lumière monte, le dos d'une carte sort et la pochette tombe. La carte « Phas » s'affiche, sous « Votre pochette : Papier » et « Nouvelle carte ».",
+     "legende": "Glisser le doigt le long des pointillés ouvre la pochette d'une carte en papier."
     },
     {
      "image": "Screenshots/lux_carte_ouverte_43.png",
