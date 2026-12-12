@@ -128,8 +128,16 @@
         "legende": "O pacote: uma casa por carta, que ganha a sua cor quando a descobre, e depois o pacote inteiro num relance."
       },
       {
+        "alt": "A abertura de um pacote de Wuertplaz, em animação. Um dedo toca no ecrã e a carta seguinte vira-se: Phas, Mantel, Noperschaft, gënschteg, réckelen, Platz, Fro, besichen, Minutte. A cada carta, uma casa da fila de baixo ganha a cor da sua raridade, e «Nova carta», «Carta rara» ou «Carta muito rara» aparece por cima. Depois da nona, o balanço: «3 cartas novas», as nove miniaturas e o botão «Jogar outra vez».",
+        "legende": "Cada toque vira uma carta e pinta a sua casa, depois chega o balanço."
+      },
+      {
         "alt": "O pacote de uma carta de papel acabada de ler, em quatro ecrãs. 1. O pacote Wuertduell, fechado, com uma luz no tracejado de cima; por baixo, «Deslize o dedo ao longo do tracejado para abrir o pacote». 2. A tira de cima rasga-se e desfaz-se em estilhaços brancos e dourados. 3. Uma coluna de luz sobe do pacote aberto, e o verso de uma carta sai dele. 4. «O seu pacote: Papel», carta 1 de 3: «Phas», sob «Nova carta».",
         "legende": "Uma carta de papel lida pela câmara chega num pacote que se rasga com o dedo."
+      },
+      {
+        "alt": "O pacote de uma carta de papel, em animação. O pacote Wuertduell flutua suavemente e uma luz percorre o tracejado. Um dedo desliza ao longo do tracejado: a tira rasga-se a brilhar e desfaz-se em estilhaços. Sobe uma coluna de luz, o verso de uma carta sai e o pacote cai. Aparece a carta «Phas», sob «O seu pacote: Papel» e «Nova carta».",
+        "legende": "Deslizar o dedo ao longo do tracejado abre o pacote de uma carta de papel."
       },
       {
         "alt": "A carta aberta no caderno, em três ecrãs. 1. A carta muito rara «gënschteg» num halo violeta; por baixo, «Ganha a 12 de dezembro de 2026 em Wuertplaz», depois os botões «Partilhar», «Ceder» e um cadeado. 2. A carta rara «Noperschaft» num halo azul, e uma frase de ajuda: «Toque na carta para a virar. Mantenha o dedo nela para a inclinar.» 3. A carta «gënschteg» bloqueada: o cadeado está dourado e «Ceder» aparece a cinzento.",
