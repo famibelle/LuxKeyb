@@ -178,6 +178,11 @@
     <string name="serie_complete">Series complete: %1$s</string>
     <string name="etape_atteinte">Your collection now holds %1$d cards!</string>
     <string name="serie_complete_court">Complete ✓</string>
+    <string name="series_filtre_toutes">All</string>
+    <string name="series_filtre_en_cours">Closest to complete</string>
+    <string name="series_filtre_completes">Complete</string>
+    <string name="series_vide_completes">No series is complete yet. “Closest to complete” shows the ones you are nearest to finishing.</string>
+    <string name="series_vide_en_cours">All your series are complete.</string>
     <string name="emplacement_nombre">Missing card: the number %1$s</string>
     <string name="emplacement_jeu">Missing card: a word won at %1$s</string>
     <string name="emplacement_dessin">Missing card: an illustrated word</string>

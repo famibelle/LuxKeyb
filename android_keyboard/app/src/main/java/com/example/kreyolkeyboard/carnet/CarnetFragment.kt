@@ -147,6 +147,19 @@ class CarnetFragment : DialogFragment() {
      * Ce qu'on cherche dans le carnet, tel que tapé : voir [correspond].
      * Vide, rien n'est filtré.
      */
+    /**
+     * Le filtre de la vue Séries. Idée 18 de `IDEES-A-EXPLORER.md`, reprise
+     * des filtres de Kyara : toutes, les plus avancées d'abord (celles qui
+     * restent à finir, la plus proche de la fin en tête), ou les complètes.
+     */
+    private enum class FiltreSeries(val libelle: Int) {
+        TOUTES(R.string.series_filtre_toutes),
+        EN_COURS(R.string.series_filtre_en_cours),
+        COMPLETES(R.string.series_filtre_completes)
+    }
+
+    private var filtreSeries = FiltreSeries.TOUTES
+
     private var recherche: String = ""
     private var contenus: List<ContenuCarte> = emptyList()
 
@@ -1395,16 +1408,46 @@ class CarnetFragment : DialogFragment() {
         val colonnes = ((dispo + gouttiere) / ((LARGEUR_CASE_SERIE_DP * d).toInt() + gouttiere))
             .coerceAtLeast(3)
         val cote = (dispo - (colonnes - 1) * gouttiere) / colonnes
-        val series = Series.toutes(ctx, contenus)
-        val remplis = series.sumOf { it.remplis }
-        val total = series.sumOf { it.total }
+        val toutes = Series.toutes(ctx, contenus)
+        val remplis = toutes.sumOf { it.remplis }
+        val total = toutes.sumOf { it.total }
         tvResume.text = getString(R.string.series_resume, remplis, total)
+        // Les plus avancées : la part remplie décide, puis le nombre de cases
+        // qui manquent (à part égale, celle à qui il manque deux cartes passe
+        // avant celle à qui il en manque vingt).
+        val series = when (filtreSeries) {
+            FiltreSeries.TOUTES -> toutes
+            FiltreSeries.COMPLETES -> toutes.filter { it.complete }
+            FiltreSeries.EN_COURS -> toutes.filter { !it.complete && it.total > 0 }
+                .sortedWith(compareByDescending<Avancement<ContenuCarte>> { it.remplis.toFloat() / it.total }
+                    .thenBy { it.total - it.remplis })
+        }
+        // Triées, les pages d'une même série se dispersent : chacune porte
+        // alors son titre complet, et l'en-tête de série disparaît.
+        val trie = filtreSeries == FiltreSeries.EN_COURS
 
         // Chaque titre et chaque rangée est une étape : voir [poserParEtapes].
         val etapes = mutableListOf<Pair<Int, () -> Unit>>()
+        etapes += (52 * d).toInt() to { conteneurGrille.addView(filtresDeSeries(ctx)) }
+        if (series.isEmpty()) {
+            etapes += (60 * d).toInt() to { conteneurGrille.addView(TextView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins((8 * d).toInt(), (32 * d).toInt(), (8 * d).toInt(), 0) }
+                text = getString(
+                    if (filtreSeries == FiltreSeries.COMPLETES) R.string.series_vide_completes
+                    else R.string.series_vide_en_cours
+                )
+                textSize = 15f
+                gravity = Gravity.CENTER
+                setTextColor(Color.parseColor("#616161"))
+            }) }
+        }
         // Les séries en pages (essentiels, niveau A1) : un en-tête les annonce
         // une fois, chaque thème garde ensuite son titre.
-        val premieresPages = series.filter { it.serie.parPages }.distinctBy { it.serie }.toSet()
+        val premieresPages = if (trie) emptySet()
+        else series.filter { it.serie.parPages }.distinctBy { it.serie }.toSet()
         series.forEach { a ->
             if (a in premieresPages) {
                 etapes += (48 * d).toInt() to { conteneurGrille.addView(TextView(ctx).apply {
@@ -1427,7 +1470,7 @@ class CarnetFragment : DialogFragment() {
                 ).apply { setMargins(0, (16 * d).toInt(), 0, (10 * d).toInt()) }
                 addView(TextView(ctx).apply {
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                    text = a.titre(ctx)
+                    text = if (trie) a.titreComplet(ctx) else a.titre(ctx)
                     textSize = 15f
                     setTypeface(null, Typeface.BOLD)
                     setTextColor(accent)
@@ -1481,6 +1524,46 @@ class CarnetFragment : DialogFragment() {
             }
         }
         poserParEtapes(etapes)
+    }
+
+    /** La rangée des trois filtres de la vue Séries, en tête de la page. */
+    private fun filtresDeSeries(ctx: Context): View {
+        val d = resources.displayMetrics.density
+        val ligne = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, (8 * d).toInt(), 0, (4 * d).toInt())
+        }
+        FiltreSeries.values().forEach { f ->
+            val actif = f == filtreSeries
+            ligne.addView(TextView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins(0, 0, (8 * d).toInt(), 0) }
+                text = getString(f.libelle)
+                textSize = 13f
+                setTypeface(null, Typeface.BOLD)
+                setPadding((12 * d).toInt(), (7 * d).toInt(), (12 * d).toInt(), (7 * d).toInt())
+                setTextColor(if (actif) Color.WHITE else accent)
+                background = GradientDrawable().apply {
+                    cornerRadius = 20f * d
+                    setColor(if (actif) accent else Color.WHITE)
+                    setStroke((1 * d).toInt(), accent)
+                }
+                isClickable = true
+                isSelected = actif
+                setOnClickListener {
+                    if (filtreSeries == f) return@setOnClickListener
+                    filtreSeries = f
+                    remplirGrille()
+                    remonterEnHaut()
+                }
+            })
+        }
+        return HorizontalScrollView(ctx).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(ligne)
+        }
     }
 
     /**

@@ -214,4 +214,21 @@ class CaptureNouveautesTest {
         poserLesCartes(decor)
         capturer(decor, "09_halo_rare.png")
     }
+
+    /** Idée 18 : les séries les plus avancées d'abord. */
+    @Test
+    fun filtresSeries() {
+        assumeTrue(actif())
+        remplir()
+        val f = ouvrir()
+        fun poser(nom: String, valeur: Any) =
+            CarnetFragment::class.java.getDeclaredField(nom).apply { isAccessible = true }.set(f, valeur)
+        poser("tri", Class.forName("com.example.kreyolkeyboard.carnet.CarnetFragment\$Tri").enumConstants.first { (it as Enum<*>).name == "SERIES" })
+        val filtre = Class.forName("com.example.kreyolkeyboard.carnet.CarnetFragment\$FiltreSeries")
+        poser("filtreSeries", filtre.enumConstants.first { (it as Enum<*>).name == "EN_COURS" })
+        CarnetFragment::class.java.getDeclaredMethod("surlignerTri").apply { isAccessible = true }.invoke(f)
+        CarnetFragment::class.java.getDeclaredMethod("remplirGrille").apply { isAccessible = true }.invoke(f)
+        attendre(10)
+        capturer(f.dialog!!.window!!.decorView, "18_series_avancees.png")
+    }
 }

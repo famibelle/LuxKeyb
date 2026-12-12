@@ -174,6 +174,11 @@
     <string name="serie_complete">Série complète : %1$s</string>
     <string name="etape_atteinte">Votre carnet compte maintenant %1$d cartes !</string>
     <string name="serie_complete_court">Complète ✓</string>
+    <string name="series_filtre_toutes">Toutes</string>
+    <string name="series_filtre_en_cours">Les plus avancées</string>
+    <string name="series_filtre_completes">Complètes</string>
+    <string name="series_vide_completes">Aucune série n\'est encore complète. « Les plus avancées » montre celles qui sont les plus proches de la fin.</string>
+    <string name="series_vide_en_cours">Toutes vos séries sont complètes.</string>
     <string name="emplacement_nombre">Carte manquante : le nombre %1$s</string>
     <string name="emplacement_jeu">Carte manquante : un mot gagné à %1$s</string>
     <string name="emplacement_dessin">Carte manquante : un mot illustré</string>
