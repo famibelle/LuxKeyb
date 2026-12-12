@@ -1,8 +1,8 @@
 # Politique de Confidentialité - Lëtzebuergesch Clavier
 
 **Date d'entrée en vigueur :** 19 septembre 2025  
-**Dernière mise à jour :** 7 novembre 2026  
-**Version :** 3.4 (newsletter du site)  
+**Dernière mise à jour :** 12 décembre 2026  
+**Version :** 3.5 (échange de cartes en un seul code)  
 **Application :** Lëtzebuergesch Clavier  
 **Nom du package :** com.potomitan.luxkeyboard
 
@@ -341,9 +341,9 @@ Notre app demande les autorisations Android suivantes. Voici exactement pourquoi
 
 ### 6️⃣ CAMERA (Demandée au premier scan d'une carte)
 
-**Ce qu'elle fait :** Permet de lire le code carré (code QR) affiché par un autre téléphone, quand on donne ou reçoit une carte du carnet  
-**Pourquoi nous en avons besoin :** Uniquement pour offrir ou recevoir une carte. Le clavier, la dictée et les jeux ne s'en servent pas  
-**Impact sur la vie privée :** L'appareil photo ne s'ouvre qu'après un appui sur « Scanner son code » ou « Scanner la carte » dans le carnet, après une phrase qui explique à quoi il sert, et se referme dès que le code est lu. Les images sont analysées sur le téléphone même, image par image, et aucune n'est enregistrée ni envoyée  
+**Ce qu'elle fait :** Permet de lire le code carré (code QR) qu'affiche un autre téléphone, ou qui est imprimé sur une carte en papier, quand on reçoit une carte du carnet  
+**Pourquoi nous en avons besoin :** Uniquement pour recevoir une carte. Le clavier, la dictée et les jeux ne s'en servent pas  
+**Impact sur la vie privée :** L'appareil photo ne s'ouvre qu'après un appui sur « Recevoir » dans le carnet, et se referme dès que le code est lu. Les images sont analysées sur le téléphone même, image par image, et aucune n'est enregistrée ni envoyée  
 **Ce qu'elle NE PEUT PAS faire :** Prendre des photos, filmer, ou s'ouvrir en arrière-plan  
 **Contrôle utilisateur :** Refusez-la à l'invite, ou retirez-la dans Infos app &gt; Autorisations ; tout fonctionne alors comme avant, sauf l'échange de cartes  
 **Emplacement des données :** Aucune - rien n'est stocké ni transmis
@@ -611,7 +611,7 @@ Notre app inclut des fonctionnalités de gamification optionnelles pour rendre l
 - ❌ **Pas de compétition en ligne** (pas de fonctionnalités multijoueur)
 - ❌ **Pas de fonctionnalités sociales** nécessitant un téléchargement de données
 - ✅ **Partager une carte, seulement si vous le décidez :** le bouton « Partager » d'une carte du carnet en fait une image et ouvre le menu de partage d'Android. C'est vous qui choisissez l'application et la personne ; l'image ne contient que la carte et le lien pour installer le clavier, et elle ne passe jamais par nous
-- ✅ **Offrir une carte, de la main à la main :** les deux téléphones échangent deux codes carrés à l'écran, sans Internet, sans Bluetooth et sans compte. Celui de la personne qui reçoit ne contient qu'un numéro tiré au hasard ; celui du donneur, ce même numéro et le mot de la carte (avec sa valeur pour un nombre). Ni votre nom, ni votre progression, ni ce que vous avez tapé n'y figurent : la carte arrive neuve chez l'autre personne, et elle quitte définitivement le carnet du donneur
+- ✅ **Offrir une carte, de la main à la main :** le téléphone du donneur affiche un code carré, que l'autre téléphone lit avec son appareil photo, sans Internet, sans Bluetooth et sans compte. Ce code ne contient qu'un numéro tiré au hasard et le mot de la carte (avec sa valeur pour un nombre). Ni votre nom, ni votre progression, ni ce que vous avez tapé n'y figurent : la carte arrive neuve chez l'autre personne, et elle quitte définitivement le carnet du donneur
 - ✅ **Suivi de progression 100% local**
 - ✅ **Aucun compte requis**
 - ✅ **La progression se réinitialise si vous effacez les données de l'app** (pas de sauvegarde cloud)
@@ -674,7 +674,7 @@ Nous pouvons mettre à jour cette politique pour refléter :
 
 ### Contrôle de Version :
 
-1. **Numéro de Version :** Chaque mise à jour incrémente la version (Actuelle : **3.4**)
+1. **Numéro de Version :** Chaque mise à jour incrémente la version (Actuelle : **3.5**)
 2. **Date d'Entrée en Vigueur :** Mise à jour en haut de ce document
 3. **Historique des Changements :** Disponible sur notre dépôt GitHub
 4. **Changements Importants :** Seront mis en évidence dans les annonces de mise à jour
@@ -693,6 +693,11 @@ Nous pouvons mettre à jour cette politique pour refléter :
 - Option de réviser les changements avant d'accepter
 
 ### Historique des Changements :
+
+**Version 3.5 (12 décembre 2026) :**
+- Échange de cartes : un seul code, affiché par le téléphone du donneur et lu par l'autre (version 42.2.0) ; ce qu'il contient
+- L'appareil photo s'ouvre après un appui sur « Recevoir » dans le carnet (version 42.2.1)
+- Rien de nouveau n'est collecté ni envoyé
 
 **Version 3.4 (7 novembre 2026) :**
 - Nouvelle section : l'inscription à la newsletter sur le site, l'adresse e-mail gardée par Brevo pour l'envoyer, la désinscription et l'effacement
