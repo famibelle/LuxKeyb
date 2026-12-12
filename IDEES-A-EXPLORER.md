@@ -358,12 +358,27 @@ La déchirure existe depuis le 2026-12-12 pour le scan d'une carte en papier
     une image.
 21. **Une déchirure qui brille sous le doigt.** Une ligne de lumière suit le
     doigt sur le bord déchiré, et quelques éclats de papier volent quand la
-    bande part.
+    bande part. Vu de près (vidéo en haute définition, image par image) : la
+    déchirure avance de gauche à droite en environ une seconde ; la partie
+    déjà ouverte laisse passer une lumière blanche, comme si elle venait de
+    l'intérieur, et la bande reste en place tant que la ligne n'est pas
+    finie. Elle disparaît d'un coup : des dizaines d'éclats triangulaires,
+    aux couleurs de la pochette et blancs, jaillissent vers le haut puis
+    retombent en une demi-seconde. Le bord en dents de scie reste sur la
+    pochette.
 22. **Les cartes qui sortent de la pochette.** La pile dépasse de la pochette
     ouverte, la première carte monte, déjà entourée de la lueur de sa rareté,
     puis la pochette tombe et s'efface. Chez nous, la pochette disparaît et
     `Booster` s'ouvre à sa place : faire sortir les cartes relierait les deux
-    moments. Le plus lourd de la série.
+    moments. Le plus lourd de la série. Vu de près : dès que la bande part,
+    une colonne de lumière bleue monte de l'ouverture (bleu, la couleur de
+    la rare, le palier garanti du paquet). La lumière annonce donc la
+    meilleure carte avant qu'on la voie, comme `HaloRarete` le fait sur le
+    dos. Chez nous, elle prendrait la couleur du palier le plus haut de la
+    pochette. Puis le dos de la première carte sort, bordé de la même
+    lueur, la pochette glisse vers le bas en s'effaçant, et les cartes se
+    posent en pile ; il s'écoule environ 1,5 s entre la fin de la
+    déchirure et la pile posée.
 23. **Un emballage par édition.** Chaque paquet Kyara a sa couleur, son
     emblème dans un médaillon, son nom, sa devise (« Un autre monde ») et une
     pastille « 5 cartes ». Pour le Wuertduell, la boîte et chaque extension
@@ -382,7 +397,9 @@ quelques lignes.
 écoutées : instant, force, notes et durée de chaque son, rapprochés des
 images).*
 
-Les vidéos de la pochette scellée (Shōnen Mix, Isekai) sont muettes, et
+Les vidéos de la pochette scellée (Shōnen Mix, Isekai) sont muettes (la
+version en haute définition de la déchirure Isekai aussi : sa piste son ne
+contient que du silence), et
 le seul son d'une des vidéos de déchirure est une notification du
 téléphone : aucun son de déchirure à reprendre. L'ouverture d'un paquet et
 la longue vidéo du matin donnent en revanche un dessin sonore très net :
