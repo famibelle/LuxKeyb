@@ -36,8 +36,10 @@ fond 282 × 68 mm · hauteur montée 290 mm · carton ondulé cannelure E (2 mm)
   par flanc, 2 au dos et à la lèvre), d'où un fond de 282 × 68 mm.
 - **12 étuis**, de face, en **4 colonnes**, une par boîte (`ORDRE`).
 - **La lèvre de 40 mm** cache le bas des étuis et laisse voir le titre et le
-  haut des cartes de chaque face. Elle porte le nom de chaque boîte et ses
-  deux paquets avec leur emblème.
+  haut des cartes de chaque face. Elle porte le nom de chaque boîte, son
+  emblème d'édition en grand (`E.sceau` : fanion, « + », « A1 », « A2 », le
+  même que sur l'étui) et ses deux paquets avec leur emblème. La légende du
+  fronton reprend les quatre emblèmes d'édition.
 - **Le fronton** : l'habit du dos des cartes (nuit, rosace, or), WUERTDUELL,
   l'accroche, **quatre vraies cartes**, « 2 joueurs · dès 8 ans · 15 min », le
   QR de `regle-du-jeu.html`, la règle d'or, les quatre couleurs, une **pastille

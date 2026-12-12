@@ -354,14 +354,14 @@ def fronton(cartes):
     x = cx - 104
     for code in ORDRE:
         p = E.PRODUITS[code]
-        s.append(f'<circle cx="{x + 3}" cy="{172.6}" r="2.8" fill="{p["couleur"]}"/>')
-        s.append(E.texte(x + 8.4, 174.2, p['nom'], 4.4, E.CREME, 700, ancre='start'))
+        s.append(E.sceau(x + 3, 172.6, 3.8, p, f'email_{code}'))
+        s.append(E.texte(x + 9.4, 174.2, p['nom'], 4.4, E.CREME, 700, ancre='start'))
         x += 56
     return ''.join(s)
 
 
 def levre():
-    """La lèvre, côté client : le nom de chaque boîte au pied de sa colonne."""
+    """La lèvre, côté client : le nom et l'emblème de chaque boîte au pied de sa colonne."""
     s = [nuit(LE, LEVRE)]
     s.append(f'<path d="M0 1.2 H{LE}" stroke="{E.OR_MID}" stroke-width=".8"/>')
     for i, code in enumerate(ORDRE):
@@ -369,11 +369,15 @@ def levre():
         x = LAT + i * (COL + CLOISON)
         s.append(f'<rect x="{x + 2}" y="6" width="{COL - 4}" height="16" rx="8" fill="{p["couleur"]}"/>')
         s.append(E.texte(x + COL / 2, 16.6, p['nom'].upper(), 4.6, '#ffffff', 700, extra='letter-spacing=".3"'))
+        # L'emblème de l'édition (idée 7), le même que sur l'étui, scellé
+        # sous le nom ; à sa droite, les deux paquets. La lèvre cache le bas
+        # des étuis : c'est ici que la boîte se reconnaît de loin.
         (n1, _, f1), (n2, _, f2) = p['paquets']
-        s.append(E.medaillon(x + 8, 30.5, 4.4, f1, p['couleur'], f'email_{code}'))
-        s.append(E.medaillon(x + COL - 8, 30.5, 4.4, f2, p['couleur'], f'email_{code}'))
-        s.append(E.texte(x + COL / 2, 29.6, n1, 3.3, E.CREME, 700))
-        s.append(E.texte(x + COL / 2, 34.4, n2, 3.3, E.CREME, 700))
+        s.append(E.sceau(x + 12, 29.6, 7.0, p, f'email_{code}'))
+        for k, (n, f) in enumerate(((n1, f1), (n2, f2))):
+            y = 27.0 + k * 6.6
+            s.append(E.medaillon(x + 25.2, y, 2.6, f, p['couleur'], f'email_{code}'))
+            s.append(E.texte(x + 29.4, y + 1.15, n, 3.3, E.CREME, 700, ancre='start'))
     return ''.join(s)
 
 

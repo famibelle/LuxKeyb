@@ -129,7 +129,8 @@ lourde.
    plan de la skill `imprimeur` (§ 7). La liste serait imprimée, ou atteinte
    par un QR vers la série dans le carnet.
 
-7. **Un emblème unique par édition.** Chaque paquet Kyara se reconnaît à un
+7. ✅ *Fait le 2026-12-12* (`emballage.sceau`, champ `edition` de `PRODUITS`, tag `43.7.0`) : un fanion pour la boîte de départ, un « + » pour l'extension, « A1 » et « A2 » pour les niveaux, en blanc sur l'émail de la couleur de la boîte, dans un médaillon d'or à double filet qui le distingue des médaillons des paquets. Il est scellé au bout du bandeau de la face, aux deux bouts du dos de l'étui (la boîte se reconnaît couchée dans un sens ou dans l'autre), sur la lèvre du présentoir (qui cache le bas des étuis) et dans la légende du fronton. La forme double la couleur : le rouge du départ et le vert de l'extension se confondaient pour un daltonien. Pas de pochette en papier pour l'instant (les paquets de 6 ne sont pas décidés), et les visuels de la boutique du site ne sont pas refaits. À juger sur le BAT.
+   **Un emblème unique par édition.** Chaque paquet Kyara se reconnaît à un
    seul grand signe (un kanji). Les étuis ont déjà une couleur par produit
    (`scripts/emballage.py`) : un seul pictogramme en grand sur la pochette et
    au fronton du présentoir suffirait à reconnaître l'édition de loin.
