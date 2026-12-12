@@ -184,6 +184,8 @@
     <string name="heure_2">am Abend</string>
     <string name="heure_3">in der Nacht</string>
     <string name="carnet_ouverture">Sammlung wird geöffnet…</string>
+    <string name="carnet_recherche_indice">Wort oder Bedeutung suchen</string>
+    <string name="carnet_recherche_vide">Keine Karte passt zu „%1$s“.</string>
     <string name="carnet_tous">Alle</string>
     <string name="album_page_precedente">Vorherige Seite</string>
     <string name="album_page_suivante">Nächste Seite</string>

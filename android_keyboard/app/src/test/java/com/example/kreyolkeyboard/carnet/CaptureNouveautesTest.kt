@@ -1,0 +1,97 @@
+package com.example.kreyolkeyboard.carnet
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.os.Looper
+import android.view.View
+import android.widget.EditText
+import androidx.fragment.app.FragmentActivity
+import com.example.kreyolkeyboard.VisiteGuidee
+import org.json.JSONObject
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/**
+ * Les écrans des nouveautés du carnet reprises de Kyara
+ * (`IDEES-A-EXPLORER.md`), rendus par le vrai code dans un téléphone de
+ * 360 × 800 dp, pour être montrés au propriétaire au fil de leur réalisation.
+ * Ne tourne qu'avec `-Pplanche=<dossier> -PplancheCarnet`, comme
+ * [CaptureCarnetTest], dont il reprend le carnet de départ.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class CaptureNouveautesTest {
+
+    private val dossier: File? = System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { File(it) }
+
+    private fun actif() = dossier != null && System.getProperty("planche.carnet") != null
+
+    private fun attendre(fois: Int = 40) {
+        repeat(fois) {
+            shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(150)
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    private fun capturer(v: View, nom: String) {
+        val l = 720
+        val h = 1600
+        v.measure(View.MeasureSpec.makeMeasureSpec(l, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+        v.layout(0, 0, l, h)
+        val b = Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888)
+        v.draw(Canvas(b))
+        dossier!!.mkdirs()
+        File(dossier, nom).outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /** Le carnet de [CaptureCarnetTest] : les mots de huit grilles de Wuertplaz. */
+    private fun remplir() {
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences(VisiteGuidee.PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean(VisiteGuidee.VISITE_CARNET, true).commit()
+        Carnet.vider(ctx)
+        Carnet.basculeDesLieux(ctx)
+        Carnet.basculeDeLaGrille(ctx)
+        val grilles = JSONObject(File("src/main/assets/luxemburgish_chassecroise.json").readText()).getJSONArray("grilles")
+        for (g in 0 until 8) {
+            val mots = grilles.getJSONObject(g).getJSONArray("mots")
+            for (i in 0 until mots.length()) Carnet.ajouter(ctx, mots.getJSONObject(i).getString("f"), JeuCarte.WUERTPLAZ)
+        }
+    }
+
+    private fun ouvrir(): CarnetFragment {
+        val activite = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
+        val f = CarnetFragment()
+        f.show(activite.supportFragmentManager, "carnet")
+        attendre()
+        return f
+    }
+
+    private fun champ(f: CarnetFragment, nom: String): Any? =
+        CarnetFragment::class.java.getDeclaredField(nom).apply { isAccessible = true }.get(f)
+
+    /** Idée 17 : un sens tapé dans la recherche ne garde que ses cartes. */
+    @Test
+    fun recherche() {
+        assumeTrue(actif())
+        remplir()
+        val f = ouvrir()
+        (champ(f, "champRecherche") as EditText).setText("ver")
+        // La recherche attend 200 ms de silence : l'horloge de Robolectric
+        // n'avance pas toute seule.
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(400))
+        attendre(10)
+        capturer(f.dialog!!.window!!.decorView, "17_recherche.png")
+    }
+}

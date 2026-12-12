@@ -184,6 +184,8 @@
     <string name="heure_2">ao fim do dia</string>
     <string name="heure_3">à noite</string>
     <string name="carnet_ouverture">A abrir a coleção…</string>
+    <string name="carnet_recherche_indice">Procurar uma palavra ou um sentido</string>
+    <string name="carnet_recherche_vide">Nenhuma carta corresponde a «%1$s».</string>
     <string name="carnet_tous">Todos</string>
     <string name="album_page_precedente">Página anterior</string>
     <string name="album_page_suivante">Página seguinte</string>

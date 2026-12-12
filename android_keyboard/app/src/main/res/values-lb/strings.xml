@@ -184,6 +184,8 @@
     <string name="heure_2">owes</string>
     <string name="heure_3">nuets</string>
     <string name="carnet_ouverture">De Carnet geet op…</string>
+    <string name="carnet_recherche_indice">E Wuert oder eng Bedeitung sichen</string>
+    <string name="carnet_recherche_vide">Keng Kaart passt zu „%1$s“.</string>
     <string name="carnet_tous">All</string>
     <string name="album_page_precedente">Säit virdrun</string>
     <string name="album_page_suivante">Nächst Säit</string>

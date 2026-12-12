@@ -188,6 +188,8 @@
     <string name="heure_2">evening</string>
     <string name="heure_3">night</string>
     <string name="carnet_ouverture">Opening the collection…</string>
+    <string name="carnet_recherche_indice">Search for a word or a meaning</string>
+    <string name="carnet_recherche_vide">No card matches “%1$s”.</string>
     <string name="carnet_tous">All</string>
     <string name="album_page_precedente">Previous page</string>
     <string name="album_page_suivante">Next page</string>

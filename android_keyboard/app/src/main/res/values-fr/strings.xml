@@ -184,6 +184,8 @@
     <string name="heure_2">le soir</string>
     <string name="heure_3">la nuit</string>
     <string name="carnet_ouverture">Ouverture du carnet…</string>
+    <string name="carnet_recherche_indice">Chercher un mot ou un sens</string>
+    <string name="carnet_recherche_vide">Aucune carte ne correspond à « %1$s ».</string>
     <string name="carnet_tous">Tous</string>
     <string name="album_page_precedente">Page précédente</string>
     <string name="album_page_suivante">Page suivante</string>
