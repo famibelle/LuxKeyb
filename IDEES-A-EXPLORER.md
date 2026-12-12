@@ -437,6 +437,119 @@ annonce la carte avant qu'on la voie : l'oreille sait ce qui arrive.
     un fichier son par palier à faire écouter au propriétaire, comme
     `05_carillon.wav`.
 
+### La fiche du mot nourrie par le LOD
+
+*Noté le 2026-12-12, d'après une capture de la fiche complète d'un
+personnage de Kyara et trois articles lus sur l'API publique de lod.lu
+(`https://lod.lu/api/lb/entry/<ID>` : HAUS1, GENSCHTEG1, GOEN1).*
+
+**La fiche de Kyara** : des pastilles en en-tête (univers, « Épique »,
+« Possédée ×1 ») et le numéro (#1052/6736) ; une ligne « Épique · possédée
+×1 · 0,17 % / booster » ; un tableau clé/valeur (nom japonais, univers, rang
+des favoris, favoris, genre, âge, comédien de doublage) ; « Chance par
+booster » sur dix paquets ; « Carte obtenue le… » ; trois onglets :
+Apparitions (tableau Média / Titre), Marché (cote en courbe sur 30 jours),
+Même univers (cases « ??? · Épique · à trouver »).
+
+**Ce que le LOD donne pour un article** (vérifié sur les trois) :
+- la nature et le genre (`partOfSpeechLabel` : « SUBST+N », nom neutre) ;
+- la prononciation en alphabet phonétique (`ipa` : « hæːʊs ») et un
+  enregistrement du mot (`audioFiles`, OGG et AAC), plus un enregistrement
+  par phrase d'exemple (15 sur 15 pour « Haus », 4 sur 4 pour « gënschteg ») ;
+- pour un nom, le pluriel (`inflection.forms` : « Haiser ») ou
+  `declensionInfo` « kee Pluriel » ;
+- pour un verbe, `tables.verbConjugation` : participe passé (« gaangen »),
+  auxiliaire (« sinn »), présent, passé simple, passé composé,
+  plus-que-parfait, conditionnel et impératif ;
+- pour un adjectif, `tables.adjDeclension` : comparatif et superlatif
+  (« méi gënschteg », « am gënschtegsten ») et la déclinaison par genre et
+  par cas ;
+- les traductions fr, de, en et pt, sens par sens (`targetLanguages`) ;
+- le niveau (`categories` : « Schwätzt Dir Lëtzebuergesch? – Niveau A1 /
+  A2 ») quand le mot y figure ;
+- les synonymes (`allSynonyms`) et les mots apparentés
+  (`infoboxes.seeAlso` : « goen » renvoie à « agoen ») ;
+- les voisins alphabétiques (`previousEntries`, `nextEntries`) et une vidéo
+  par sens (`meaningVideo`), dont le contenu n'a pas été vérifié.
+
+Le LOD ne donne **aucune statistique d'usage** (ni fréquence, ni
+popularité). Ce qui en tient lieu vient de nos données : le rang de
+fréquence (le « 9217ᵉ » de la carte) et ce que le téléphone sait de
+l'utilisateur (rencontres, révisions, mots tapés au clavier, que
+Mäi Lëtzebuergesch compte déjà).
+
+25. **Les pastilles de l'en-tête.** « Les essentiels · Famille » (la série,
+    à la place de l'univers), « ✦ Très rare », « Rencontrée ×3 ». Le numéro
+    est déjà au pied de la carte (« n° 003 »).
+26. **Le tableau d'identité du mot**, l'équivalent de « Nom japonais /
+    Univers / Genre ». Pour « Haus » :
+
+    | | |
+    |---|---|
+    | Nature | Nom neutre |
+    | Pluriel | Haiser |
+    | Prononciation | [hæːʊs]  🔊 |
+    | Niveau | A2, « Schwätzt Dir Lëtzebuergesch? » |
+    | En allemand | Haus |
+    | En anglais | house |
+    | En portugais | casa |
+    | Fréquence | parmi les 1 000 mots les plus lus |
+    | Au clavier | tapé 12 fois |
+    | Obtenue le | 12 décembre 2026, dans Wuertplaz |
+
+    Le pluriel devient participe passé et auxiliaire pour un verbe,
+    comparatif et superlatif pour un adjectif. La fréquence en tranche
+    (« parmi les 1 000 », « les 10 000 ») et non en rang exact, que la fiche
+    a déjà écarté : il ne dit rien à personne. « Au clavier » est notre
+    « favoris », et ne quitte pas le téléphone. Les traductions montrent les
+    langues autres que celle de l'interface ; en luxembourgeois, le sens
+    reste en français, comme partout dans l'appli.
+27. **« Chance par booster » devient « Où le retrouver », en barres.** Les
+    comptes de `OuTrouver.lignesMot`, rapportés au total du jeu
+    (« Wuertplaz : 1 grille sur 120 », « Wuertlück : 2 phrases sur 1 500 »),
+    une barre et un pourcentage par jeu. Les jeux qui tirent leurs mots au
+    hasard ne sont pas chiffrés : une ligne dit qu'ils peuvent aussi le
+    donner.
+28. **Un onglet « Conjugaison », « Déclinaison » ou « Pluriel »**, à la place
+    des « Apparitions » : le vrai trésor de ces données. Pour un verbe, un
+    tableau personne par temps (« ech ginn, du gees, hien/si/et geet… »,
+    passé composé « si gaangen ») ; pour un adjectif, genre par cas. Les
+    formes déjà au carnet en gras, comme aujourd'hui ; chaque forme a enfin
+    son étiquette, ce qui manque à la grille de `FicheComplete`.
+29. **Pas de cote : la révision dans le temps.** Une courbe des six niveaux
+    de révision, avec les dates où la carte a monté. L'appli ne garde
+    aujourd'hui que le niveau et la prochaine date (`Widderhuelen`) : la
+    courbe demande de noter chaque révision, sur le téléphone seulement.
+    Sinon, garder la jauge actuelle.
+30. **Les synonymes et les mots apparentés en cartes**, à la place de « Même
+    univers » : celles qu'on a en vignette, les autres en case vide avec
+    leur rareté (« ★ Rare · à trouver »). **Le mot s'affiche** dans la case
+    vide, plutôt que « ??? » : dans un carnet pour apprendre, le mot vaut
+    plus que le mystère. La série de la carte (idée 17) peut s'y ajouter.
+31. **Le bouton 🔊** : le mot prononcé, et chaque phrase d'exemple lue. Ce qui
+    manque le plus à une fiche de mot, et que Kyara n'a pas.
+
+**Contraintes à trancher :**
+- **Hors ligne.** Le carnet marche sans réseau : extraire ces données une
+  fois, à la régénération du dictionnaire (skill `regenererDictionnaire`),
+  et les ranger dans l'appli. Pas d'appel à lod.lu à chaque fiche ouverte :
+  il dirait au LOD le mot qu'on regarde, sans qu'on l'ait demandé. À
+  mesurer : le poids des tables de conjugaison et de déclinaison, qu'on
+  peut limiter aux mots qui peuvent devenir des cartes.
+- **Les enregistrements** se chargent seulement au toucher de 🔊, avec une
+  ligne qui le dit : une demande explicite, comme « Voir sur le dictionnaire
+  officiel ». Vérifier avant que les fichiers son sont couverts par la
+  licence CC0 des données ouvertes du LOD, et pas seulement les textes.
+- **La source** reste citée au bas de la fiche (LOD, Zenter fir
+  d'Lëtzebuerger Sprooch), comme aujourd'hui.
+
+Écartés : le marché, « Mettre en vente », la cote, le nombre de favoris et
+de joueurs, qui demandent un serveur.
+
+Ordre proposé : **26** et **28** d'abord (peu d'écran, des données
+vérifiées, le plus utile pour apprendre), puis **31**, puis **27** et
+**30**, enfin **29** si on décide de garder l'historique des révisions.
+
 ### Ce qu'on ne reprend pas
 
 La monnaie (chakra, ◆) et le marché aux enchères ; les ouvertures ×5 et ×10 ;
