@@ -137,6 +137,31 @@
      "legende": "A ficha da palavra: a sua identidade, a sua conjugação, a sua série, onde reencontrá-la e as suas revisões ao longo do tempo. Os ecrãs estão em francês."
     },
     {
+     "image": "Screenshots/lux_pochette_43.png",
+     "alt": "A abertura de um pacote de Wuertplaz, em três ecrãs. 1. «O seu pacote: Wuertplaz», carta 1 de 9: «Phas», uma carta comum, sob «Nova carta» e «As paisagens · 36/90»; em baixo, uma fila de nove casas, a primeira cinzenta. 2. A quinta carta, «réckelen», sob «Carta muito rara»; as cinco primeiras casas ganharam a cor da sua raridade: cinzento, verde, azul, violeta, violeta. 3. O balanço: «3 cartas novas» em grande, as nove cartas em miniatura, «Nova» nas três primeiras e o botão «Jogar outra vez».",
+     "legende": "O pacote: uma casa por carta, que ganha a sua cor quando a descobre, e depois o pacote inteiro num relance."
+    },
+    {
+     "image": "Screenshots/lux_pochette_papier_43.png",
+     "alt": "O pacote de uma carta de papel acabada de ler, em quatro ecrãs. 1. O pacote Wuertduell, fechado, com uma luz no tracejado de cima; por baixo, «Deslize o dedo ao longo do tracejado para abrir o pacote». 2. A tira de cima rasga-se e desfaz-se em estilhaços brancos e dourados. 3. Uma coluna de luz sobe do pacote aberto, e o verso de uma carta sai dele. 4. «O seu pacote: Papel», carta 1 de 3: «Phas», sob «Nova carta».",
+     "legende": "Uma carta de papel lida pela câmara chega num pacote que se rasga com o dedo."
+    },
+    {
+     "image": "Screenshots/lux_carte_ouverte_43.png",
+     "alt": "A carta aberta no caderno, em três ecrãs. 1. A carta muito rara «gënschteg» num halo violeta; por baixo, «Ganha a 12 de dezembro de 2026 em Wuertplaz», depois os botões «Partilhar», «Ceder» e um cadeado. 2. A carta rara «Noperschaft» num halo azul, e uma frase de ajuda: «Toque na carta para a virar. Mantenha o dedo nela para a inclinar.» 3. A carta «gënschteg» bloqueada: o cadeado está dourado e «Ceder» aparece a cinzento.",
+     "legende": "Por baixo da carta aberta: quando e onde a ganhou, e um cadeado para não a dar por engano."
+    },
+    {
+     "image": "Screenshots/lux_carnet_43.png",
+     "alt": "O caderno, em quatro ecrãs. 1. A pesquisa «ver» encontra quatro cartas, entre elas «Verwaltung» e «ugetraff». 2. As séries ordenadas por «Mais avançadas»: As paisagens, 36 de 90, as cartas ganhas a cores, as outras a cinzento. 3. No topo, o tema do dia, Nível A2 · Escola e estudos, 1 de 20; mais abaixo, a série do tema, cada casa vazia com o seu sentido. 4. No topo do caderno, «Adventskalenner: 12 janelas por abrir», o tema do dia e «4 cartas a uma revisão de serem aprendidas».",
+     "legende": "Procurar uma palavra, ordenar as séries, seguir o tema do dia e as cartas quase aprendidas."
+    },
+    {
+     "image": "Screenshots/lux_adventskalenner_43.png",
+     "alt": "O Adventskalenner, em três ecrãs. 1. No topo do caderno, uma faixa verde «Adventskalenner: 5 janelas por abrir»; o filtro «Adventskalenner» mostra as cartas já encontradas: Händschen, Schal, Kleeschen, Schnéiflack, Schnéi, Wanter. 2. O calendário: «Uma janela por dia, de 1 a 24 de dezembro. Uma janela esquecida espera por si até 6 de janeiro.» Vinte e quatro janelas fora de ordem; as abertas mostram a sua carta, as que faltam abrir têm moldura dourada. 3. Uma janela aberta: «O seu pacote: Adventskalenner», a carta «Schockela» (chocolate), sob «Nova carta» e «As paisagens · 38/90».",
+     "legende": "O Adventskalenner: uma palavra de inverno por dia, até 24 de dezembro."
+    },
+    {
      "image": "Screenshots/lux_fiche_jeu_wuertplaz.png",
      "alt": "A ficha do jogo Wuertplaz. Quatro blocos: 1 925 palavras a ganhar, 53 já no seu caderno, 9,3 cartas por grelha em média e a sua carta mais rara, «Ënn». Por baixo, «As suas palavras, por raridade»: muito rara 14 %, rara 20 %, pouco comum 31 %, comum 35 %.",
      "legende": "Em Spiller, a ficha de um jogo diz o que pode ganhar com ele."

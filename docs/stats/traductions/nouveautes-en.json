@@ -124,6 +124,26 @@
         "legende": "The word page: its identity, its conjugation, its series, where to find it again and its reviews over time. The screens are shown in French."
       },
       {
+        "alt": "Opening a Wuertplaz card pack, in three screens. 1. “Your card pack: Wuertplaz”, card 1 of 9: “Phas”, a common card, under “New card” and “The landscapes · 36/90”; at the bottom, a row of nine slots, the first one grey. 2. The fifth card, “réckelen”, under “Very rare card”; the first five slots have taken the colour of their rarity: grey, green, blue, purple, purple. 3. The summary: “3 new cards” in large letters, the nine cards as thumbnails, “New” on the first three, and the “Play again” button.",
+        "legende": "The card pack: one slot per card, which takes its colour as you discover it, then the whole pack at a glance."
+      },
+      {
+        "alt": "The pack of a paper card that has just been scanned, in four screens. 1. The Wuertduell pack, sealed, with a glow on the dotted line at the top; below it, “Slide your finger along the dotted line to open the pack”. 2. The top strip tears off and bursts into white and gold shards. 3. A column of light rises from the open pack, and the back of a card comes out. 4. “Your card pack: Paper”, card 1 of 3: “Phas”, under “New card”.",
+        "legende": "A scanned paper card arrives in a pack you tear open with your finger."
+      },
+      {
+        "alt": "The open card in the notebook, in three screens. 1. The very rare card “gënschteg” in a purple halo; below it, “Won on 12 December 2026 in Wuertplaz”, then the “Share” and “Give” buttons and a padlock. 2. The rare card “Noperschaft” in a blue halo, and a help line: “Tap the card to turn it over. Keep your finger on it to tilt it.” 3. The card “gënschteg”, locked: the padlock is gold and “Give” is greyed out.",
+        "legende": "Under the open card: when and where you won it, and a padlock so you do not give it away by mistake."
+      },
+      {
+        "alt": "The notebook, in four screens. 1. Searching for “ver” finds four cards, including “Verwaltung” and “ugetraff”. 2. The series sorted by “Closest to complete”: The landscapes, 36 of 90, the cards you have won in colour, the others in grey. 3. At the top, today's theme, Level A2 · School and studies, 1 of 20; further down, the theme's series, each empty slot showing its meaning. 4. At the top of the notebook, “Adventskalenner: 12 boxes to open”, today's theme and “4 cards one review away from being learnt”.",
+        "legende": "Search for a word, sort the series, follow today's theme and the cards almost learnt."
+      },
+      {
+        "alt": "The Adventskalenner, in three screens. 1. At the top of the notebook, a green banner “Adventskalenner: 5 boxes to open”; the “Adventskalenner” filter shows the cards already found: Händschen, Schal, Kleeschen, Schnéiflack, Schnéi, Wanter. 2. The calendar: “One box a day, from 1 to 24 December. A box you missed waits for you until 6 January.” Twenty-four boxes in no particular order; the open ones show their card, those still to open have a gold border. 3. An open box: “Your card pack: Adventskalenner”, the card “Schockela” (chocolate), under “New card” and “The landscapes · 38/90”.",
+        "legende": "The Adventskalenner: one winter word a day, until 24 December."
+      },
+      {
         "alt": "The page of the game Wuertplaz. Four tiles: 1,925 words to win, 53 already in your notebook, 9.3 cards per grid on average, and its rarest card, “Ënn”. Below, “Its words, by rarity”: very rare 14%, rare 20%, uncommon 31%, common 35%.",
         "legende": "In Spiller, a game's page tells you what it can win you."
       },
