@@ -9,6 +9,44 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [43.0.0] - 2026-12-12
+
+Votre carnet devient un livre de mots : chaque carte s'ouvre sur la fiche complète de son mot, la pochette s'anime et sonne selon la rareté, et le carnet se fouille, se trie et se feuillette du bout du doigt.
+
+### 📖 La fiche du mot
+
+- **Chaque carte a sa fiche** : touchez la carte ouverte, elle se retourne sur la fiche de son mot. « Voir toute la fiche » l'ouvre en page entière, avec tous les sens, toutes les formes et jusqu'à douze phrases d'exemple. En tête, des pastilles disent sa série, sa rareté et combien de fois vous l'avez gagnée.
+- **Le mot en un tableau** : nature, pluriel, participe passé et auxiliaire, prononciation, niveau A1 ou A2, sens dans les autres langues, et combien de fois vous l'avez tapé au clavier.
+- **La conjugaison, temps par temps** : un onglet par temps pour les verbes (présent, prétérit, passé composé…), un tableau pour les adjectifs. Les formes déjà dans votre carnet sont en gras.
+- **« 🔊 Écouter »** : le mot prononcé par le dictionnaire officiel, quand vous touchez le bouton. Il faut une connexion.
+- **Ses synonymes et ses mots apparentés, en cartes** : ceux que vous avez en vignette, les autres avec leur rareté et « à trouver ».
+- **Les autres cartes de sa série** : celles que vous avez, et les cases encore vides. Touchez une case vide pour savoir où trouver sa carte.
+- **Où le retrouver** : une barre par jeu montre dans combien de grilles ou de phrases le mot revient, par exemple « Kräizwuert : 7 grilles, 2,5 % sur 285 ».
+- **Ses révisions dans le temps** : une courbe montre quand la carte a monté d'un niveau et quand elle est repartie du début, jusqu'à être acquise. Elle se dessine à partir de cette version, et reste sur votre téléphone.
+
+### 🎁 La pochette
+
+- **Une case par carte, sous la pochette** : chacune prend la couleur de sa rareté quand vous la découvrez. Quand une carte fait avancer une série, la pochette l'annonce (« Les paysages · 36/90 »).
+- **Le bilan en un coup d'œil** : tout le paquet en vignettes, « 3 nouvelles cartes » en grand et « ✨ Nouvelle » sur celles que vous n'aviez pas. « Rejouer » relance une grille.
+- **Un son par rareté** : un léger souffle quand une carte passe, une note pour une commune, puis des sons de plus en plus riches jusqu'au carillon d'une très rare. Rien en mode silencieux ou vibreur.
+- **La pochette d'une carte en papier se déchire** : après le scan, elle arrive fermée et respire doucement, et une lueur court sur les pointillés pour montrer où glisser le doigt. La déchirure brille et part en éclats, puis une colonne de lumière à la couleur de la meilleure carte monte, et la première carte sort.
+
+### 📚 Le carnet
+
+- **Chercher un mot** : un champ trouve vos cartes par le mot, ses autres formes ou son sens, sans se soucier des accents.
+- **Gagnée quand, et où** : sous la carte ouverte, « Gagnée le 3 novembre 2026 dans Wuertplaz ».
+- **La carte suit votre doigt** : gardez le doigt posé un instant et inclinez-la. Un halo à la couleur de sa rareté entoure les cartes peu communes, rares et très rares.
+- **Verrouiller une carte** : le cadenas à côté de « Céder » la protège, pour ne pas la donner par erreur.
+- **Les séries se trient** : toutes, les plus avancées ou les complètes. Le thème du jour met en avant une série que vous avez commencée.
+- **Les cartes presque acquises** : le carnet dit combien de cartes ne sont plus qu'à une révision d'être acquises, et les montre d'un toucher.
+- **L'Adventskalenner** : du 1er au 24 décembre, un mot de l'hiver par jour. Une case oubliée attend jusqu'au 6 janvier.
+- **Vos titres** : dans Mäi Lëtzebuergesch, onze titres se gagnent en jouant (première carte, les quatre raretés, une série complète…), et restent à vous.
+- **Une phrase d'aide sous la carte** : elle rappelle les gestes les trois premières fois.
+
+### 🎲 Les jeux
+
+- **La fiche de chaque jeu** : dans Spiller, « ⓘ Fiche du jeu » sur Kräizwuert, Wuertplaz, Wuertlück et Zuelwuert dit combien de mots il fait gagner, combien vous en avez déjà, et la part de chaque rareté.
+
 ## [42.2.1] - 2026-12-11
 
 ### ✨ Améliorations
