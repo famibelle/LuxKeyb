@@ -731,4 +731,148 @@ class CaptureNouveautesTest {
         attendre()
         capturerLongue(tous(page).filterIsInstance<android.widget.ScrollView>().first().getChildAt(0), "29_courbe_revisions.png")
     }
+
+    // ---------------------------------------------------------------- GIF
+    // Les images des GIF animés de la page Nouveautés (43.0.0) : chaque
+    // instant est figé puis capturé, docs/scripts/gif_nouveautes_43.py les
+    // assemble. Robolectric ne fait pas tourner les animations : on les pose
+    // une à une.
+
+    private fun cadre(v: View, serie: String, i: Int) {
+        File(dossier, "gif_$serie").mkdirs()
+        capturer(v, "gif_$serie/%03d.png".format(i))
+    }
+
+    /** La pochette d'une carte en papier : elle respire, se déchire, s'ouvre. */
+    @Test
+    fun gifPochettePapier() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val f = ouvrir()
+        val cartes = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+        val contenus = (Rarete.values().mapNotNull { r -> cartes.firstOrNull { it.rarete == r } }).take(3)
+        f.ouvrirPochettePapier(contenus, setOf(contenus[0].carte.forme))
+        attendre(5)
+        val decor = f.dialog!!.window!!.decorView
+        val pochette = tous(decor).filterIsInstance<Dechirure>().first()
+        var i = 0
+        // Au repos : elle flotte, la lueur court sur les pointillés.
+        for (k in 0 until 16) {
+            pochette.instantFige = 800L + k * 200L
+            pochette.phaseFigee = k / 16f
+            cadre(decor, "papier", i++)
+        }
+        pochette.phaseFigee = 2f
+        // Le doigt déchire la bande.
+        for (k in 1..10) { pochette.figer(k / 10f, 0f); cadre(decor, "papier", i++) }
+        // La bande part en éclats.
+        for (k in 1..8) { pochette.figer(1f, k / 8f); cadre(decor, "papier", i++) }
+        // La lumière monte, la carte sort, la pochette tombe.
+        for (k in 1..12) { pochette.figer(1f, 1f, k / 12f); cadre(decor, "papier", i++) }
+        pochette.performClick()
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2))
+        attendre()
+        cadre(decor, "papier", i++)
+        println("GIF papier : $i images")
+    }
+
+    /** La pochette d'un jeu : chaque toucher retourne une carte, puis le bilan. */
+    @Test
+    fun gifPochetteJeu() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val activite = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
+        val hote = activite.findViewById<android.view.ViewGroup>(android.R.id.content)
+        val cartes = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+        val contenus = (Rarete.values().mapNotNull { r -> cartes.firstOrNull { it.rarete == r } } +
+            cartes).distinctBy { it.carte.forme }.take(9)
+        val neuves = contenus.take(3).map { it.carte.forme }.toSet()
+        val avancees = Series.avanceesPar(ctx, contenus.take(3).map { it.carte })
+        val voile = Booster.ouvrir(
+            hote, JeuCarte.WUERTPLAZ, contenus, neuves, animations = false,
+            seriesAvancees = avancees.ifEmpty { mapOf(contenus[0].carte.forme to "Les paysages · 17/90") },
+            surRejouer = {}, surCarnet = {}, surFin = {}
+        )!!
+        attendre(10)
+        fun trouver(v: View): ScenePochette? = v as? ScenePochette ?: (v as? android.view.ViewGroup)?.let { g ->
+            (0 until g.childCount).firstNotNullOfOrNull { trouver(g.getChildAt(it)) }
+        }
+        val tape = trouver(voile)!!.surTape
+        val decor = activite.window.decorView
+        cadre(decor, "jeu", 0)
+        for (k in 1..9) {
+            tape(); attendre(6)
+            if (k == 9) attendre(20)
+            cadre(decor, "jeu", k)
+        }
+        println("GIF jeu : 10 images")
+    }
+
+    /**
+     * La carte en main suit le doigt qui tourne autour d'elle. Comme pour
+     * [inclinaisonAuDoigt], la carte est dessinée à plat puis posée sous
+     * l'angle lu, le halo décalé comme le ferait son écouteur d'image.
+     */
+    @Test
+    fun gifInclinaison() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences("carnet_verrous", Context.MODE_PRIVATE).edit().clear().commit()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        ouvrirCarte(f, Rarete.TRES_RARE)
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5)
+        poserLesCartes(decor)
+        val lecteur = CarnetFragment::class.java.getDeclaredField("lecteur").apply { isAccessible = true }.get(f) as LecteurCartes
+        val carte = lecteur.carteMontree as Carton
+        carte.sensibleAuDoigt = true
+        val w = carte.width.toFloat(); val h = carte.height.toFloat()
+        val pos = IntArray(2); carte.getLocationInWindow(pos)
+        val t0 = android.os.SystemClock.uptimeMillis()
+        var t = 0L
+        fun ev(a: Int, x: Float, y: Float) = android.view.MotionEvent.obtain(t0, t0 + t, a, x, y, 0)
+        val n = 32
+        fun point(k: Int): Pair<Float, Float> {
+            val a = 2.0 * Math.PI * k / n
+            return Pair(w * (0.5f + 0.38f * Math.cos(a).toFloat()), h * (0.5f + 0.38f * Math.sin(a).toFloat()))
+        }
+        val (xa, ya) = point(0)
+        carte.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_DOWN, xa, ya))
+        carte.prendreEnMain()
+        val course = 18f * ctx.resources.displayMetrics.density
+        val traces = StringBuilder()
+        for (k in 0..n) {
+            val (x, y) = point(k % n)
+            t += 33
+            carte.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_MOVE, x, y))
+            val rx = carte.rotationX; val ry = carte.rotationY
+            val plate = Bitmap.createBitmap(carte.width, carte.height, Bitmap.Config.ARGB_8888)
+            carte.draw(Canvas(plate))
+            tous(decor).filterIsInstance<HaloCarte>().forEach {
+                it.alpha = 1f
+                it.translationX = -(ry / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course
+                it.translationY = (rx / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course
+            }
+            carte.visibility = View.INVISIBLE
+            File(dossier, "gif_inclinaison").mkdirs()
+            val nom = "gif_inclinaison/%03d.png".format(k)
+            capturer(decor, nom)
+            carte.visibility = View.VISIBLE
+            val fond = android.graphics.BitmapFactory.decodeFile(File(dossier, nom).path).copy(Bitmap.Config.ARGB_8888, true)
+            val camera = android.graphics.Camera()
+            camera.setLocation(0f, 0f, -carte.cameraDistance / ctx.resources.displayMetrics.densityDpi)
+            camera.save(); camera.rotateX(rx); camera.rotateY(-ry)
+            val m = android.graphics.Matrix(); camera.getMatrix(m); camera.restore()
+            m.preTranslate(-w / 2f, -h / 2f); m.postTranslate(pos[0] + w / 2f, pos[1] + h / 2f)
+            Canvas(fond).drawBitmap(plate, m, android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG or android.graphics.Paint.ANTI_ALIAS_FLAG))
+            File(dossier, nom).outputStream().use { fond.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            traces.append("${pos[0] + x} ${pos[1] + y} $rx $ry\n")
+        }
+        File(dossier, "gif_inclinaison/doigt.txt").writeText(traces.toString())
+        carte.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP, xa, ya))
+        println("GIF inclinaison : ${n + 1} images")
+    }
 }
