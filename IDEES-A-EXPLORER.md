@@ -367,7 +367,8 @@ La déchirure existe depuis le 2026-12-12 pour le scan d'une carte en papier
     parcourt la ligne de déchirure en boucle : elle montre où glisser sans
     rien à lire. Quelques lignes dans `Dechirure`, coupées avec les
     animations réduites.
-20. **La pochette qui respire.** Au repos, le paquet flotte et penche
+20. ✅ *Fait le 2026-12-12* (`Dechirure.respirer`, tag `42.2.1.20.0`) : 4 dp de flottement sur 3,2 s, 1,2° de penche sur 4,6 s, le reflet qui glisse sur 5,4 s ; immobile sous le doigt, dès la déchirure et en animations réduites.
+    **La pochette qui respire.** Au repos, le paquet flotte et penche
     doucement, et son reflet métallisé bouge : un objet qu'on tient, pas
     une image.
 21. **Une déchirure qui brille sous le doigt.** Une ligne de lumière suit le

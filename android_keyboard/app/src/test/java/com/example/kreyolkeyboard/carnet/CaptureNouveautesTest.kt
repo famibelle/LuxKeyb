@@ -606,4 +606,25 @@ class CaptureNouveautesTest {
             capturerLongue(col, nom)
         }
     }
+
+    /** Idées 20, 21 et 22 : la pochette qui respire, la déchirure qui brille, les cartes qui sortent. */
+    @Test
+    fun pochetteVivante() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val f = ouvrir()
+        val cartes = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+        val contenus = (Rarete.values().mapNotNull { r -> cartes.firstOrNull { it.rarete == r } }).take(3)
+        f.ouvrirPochettePapier(contenus, emptySet())
+        attendre(5)
+        val decor = f.dialog!!.window!!.decorView
+        val pochette = tous(decor).filterIsInstance<Dechirure>().first()
+        pochette.phaseFigee = 2f
+        for ((ms, nom) in listOf(0L to "20a_respire.png", 1600L to "20b_respire.png")) {
+            pochette.instantFige = 800L + ms
+            capturer(decor, nom)
+        }
+        // ÉTAPES_21_22
+    }
 }

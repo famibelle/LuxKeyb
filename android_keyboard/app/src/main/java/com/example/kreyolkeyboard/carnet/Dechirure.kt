@@ -107,9 +107,40 @@ class Dechirure(
     /** La hauteur de la ligne de déchirure, à 15 % du haut de la pochette. */
     private val ligne get() = corps.top + corps.height() * 0.15f
 
+    /**
+     * L'heure de l'animation, en millisecondes depuis la pose : l'horloge, ou
+     * [instantFige] pour les captures.
+     */
+    private fun instant(): Long = instantFige ?: (android.os.SystemClock.uptimeMillis() - origineLueur)
+
+    /** Pour les captures : l'heure de l'animation, figée. */
+    internal var instantFige: Long? = null
+
+    /**
+     * La pochette qui respire : idée 20 de `IDEES-A-EXPLORER.md`, reprise de
+     * Kyara. Au repos, elle flotte de quelques points et penche d'un degré, et
+     * son reflet glisse : un objet qu'on tient, pas une image. Elle se tient
+     * immobile dès que le doigt la touche ou que la déchirure commence, et
+     * toujours avec les animations réduites.
+     */
+    private fun respirer(c: Canvas) {
+        if (!animations || finie || doigtPose || avance > 0f) { reflet = 0f; return }
+        val t = instant() / 1000.0
+        val flotte = kotlin.math.sin(2 * Math.PI * t / 3.2).toFloat()
+        val penche = kotlin.math.sin(2 * Math.PI * t / 4.6).toFloat()
+        c.translate(0f, flotte * 4f * d)
+        c.rotate(penche * 1.2f, corps.centerX(), corps.bottom)
+        reflet = kotlin.math.sin(2 * Math.PI * t / 5.4).toFloat() * 0.18f
+    }
+
+    /** Le décalage du reflet métallisé, de -0,18 à 0,18 : voir [respirer]. */
+    private var reflet = 0f
+
     override fun onDraw(c: Canvas) {
         if (corps.isEmpty) return
         val fondu = 1f - envol
+        c.save()
+        respirer(c)
         // Le corps : tout ce qui est sous la ligne.
         c.save()
         c.translate(0f, envol * 40f * d)
@@ -142,8 +173,7 @@ class Dechirure(
             if (animations && !finie && !doigtPose && fin > debut) {
                 // 70 % de la période à courir, le reste au repos : un rythme
                 // qui appelle le geste sans clignoter.
-                val phase = phaseFigee ?: (((android.os.SystemClock.uptimeMillis() - origineLueur) %
-                    PERIODE_LUEUR) / PERIODE_LUEUR.toFloat() / 0.7f)
+                val phase = phaseFigee ?: ((instant() % PERIODE_LUEUR) / PERIODE_LUEUR.toFloat() / 0.7f)
                 if (phase < 1f) {
                     // Doux au départ et à l'arrivée.
                     val k = phase * phase * (3f - 2f * phase)
@@ -153,9 +183,10 @@ class Dechirure(
                     c.drawCircle(0f, 0f, RAYON_LUEUR * d, lueur)
                     c.restore()
                 }
-                if (phaseFigee == null) postInvalidateOnAnimation()
+                if (phaseFigee == null && instantFige == null) postInvalidateOnAnimation()
             }
         }
+        c.restore()
         // La consigne, sous la pochette.
         if (!finie) {
             texte.color = Color.WHITE
@@ -232,7 +263,8 @@ class Dechirure(
         // Le reflet métallisé, en biais.
         p.shader = LinearGradient(
             corps.left, corps.top, corps.right, corps.top + corps.width(),
-            intArrayOf(0x00FFFFFF, 0x40FFFFFF, 0x00FFFFFF), floatArrayOf(0.3f, 0.45f, 0.6f), Shader.TileMode.CLAMP
+            intArrayOf(0x00FFFFFF, 0x40FFFFFF, 0x00FFFFFF),
+            floatArrayOf(0.3f + reflet, 0.45f + reflet, 0.6f + reflet), Shader.TileMode.CLAMP
         )
         p.alpha = alpha
         c.drawRect(corps, p)
