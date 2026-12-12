@@ -9,6 +9,15 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [44.0.0] - 2026-12-12
+
+La carte ouverte prend vie : elle flotte doucement quand vous la regardez, et votre doigt la penche ou la change selon qu'il glisse lentement ou vite.
+
+### ✨ Nouveautés
+
+- **La carte ouverte flotte doucement** : posée devant vous, elle se balance un peu et monte et descend, comme une carte qu'on tient à la main, et son reflet bouge avec elle. Elle s'immobilise dès que vous la touchez.
+- **Glisser lentement la penche, glisser vite la change** : un glissé lent sur la carte l'incline et fait jouer la lumière, sans quitter la carte. Un geste vif passe à la suivante, comme avant. À côté de la carte, tout glissé change de carte.
+
 ## [43.0.0] - 2026-12-12
 
 Votre carnet devient un livre de mots : chaque carte s'ouvre sur la fiche complète de son mot, la pochette s'anime et sonne selon la rareté, et le carnet se fouille, se trie et se feuillette du bout du doigt.
