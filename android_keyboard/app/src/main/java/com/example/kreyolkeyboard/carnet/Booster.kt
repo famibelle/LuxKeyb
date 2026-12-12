@@ -509,6 +509,18 @@ object Booster {
             // Une étape de collection et une série complétée passent avant
             // le bilan ordinaire : ce sont les événements de la partie, et
             // chacun n'arrive qu'une fois.
+            // Le sous-titre du bilan : « 5 nouvelles cartes », en grand. Idée 18
+            // de `IDEES-A-EXPLORER.md`, reprise de Kyara : la bonne nouvelle
+            // se lit avant la mosaïque. Rien quand il n'y en a aucune, la
+            // phrase ordinaire le dit déjà.
+            if (neuves > 0) pile.addView(TextView(ctx).apply {
+                text = ctx.resources.getQuantityString(R.plurals.pochette_bilan_titre, neuves, neuves)
+                textSize = 22f
+                setTypeface(null, Typeface.BOLD)
+                gravity = Gravity.CENTER
+                setTextColor(0xFFFFD54F.toInt())
+                setPadding(dp(8f), 0, dp(8f), dp(4f))
+            })
             val evenements = listOfNotNull(etape?.let { "🎉 " + ctx.getString(R.string.etape_atteinte, it) }) +
                 seriesCompletees.map { "🏆 " + ctx.getString(R.string.serie_complete, it) }
             pile.addView(TextView(ctx).apply {
@@ -538,7 +550,7 @@ object Booster {
             val gouttiere = dp(8f)
             val largeurDispo = largeur().toInt() - dp(8f)
             val hauteurDispo = (scene.height.takeIf { it > 0 } ?: (ctx.resources.displayMetrics.heightPixels / 2)) -
-                dp(if (evenements.isEmpty()) 70f else 150f) - (if (surRejouer != null) dp(64f) else 0)
+                dp(if (evenements.isEmpty()) 70f else 150f) - (if (neuves > 0) dp(34f) else 0) - (if (surRejouer != null) dp(64f) else 0)
             val cote = minOf(
                 (largeurDispo - gouttiere * (colonnes - 1)) / colonnes,
                 (hauteurDispo - gouttiere * (rangees - 1)) / rangees.coerceAtLeast(1),
@@ -564,19 +576,27 @@ object Booster {
                         setOnClickListener { revenirA(i) }
                     }
                     case.addView(CarteCarnet.vignette(ctx, c, cote), FrameLayout.LayoutParams(cote, cote))
+                    // « Nouvelle » posé en haut de la vignette, comme le
+                    // « Nouveau » de Kyara : un mot se lit mieux qu'une
+                    // étincelle dans un coin (idée 18).
                     if (c.carte.forme in nouvelles) case.addView(TextView(ctx).apply {
-                        text = "✨"
-                        textSize = 13f
+                        text = "✨ " + ctx.getString(R.string.pochette_badge_nouvelle)
+                        textSize = if (cote < dp(90f)) 9f else 11f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.WHITE)
                         gravity = Gravity.CENTER
+                        maxLines = 1
+                        setPadding(dp(7f), dp(1f), dp(7f), dp(2f))
                         background = GradientDrawable().apply {
-                            shape = GradientDrawable.OVAL
+                            cornerRadius = dp(10f).toFloat()
                             setColor(0xFFFF8F00.toInt())
                             setStroke(dp(1.5f), Color.WHITE)
                         }
                         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                    }, FrameLayout.LayoutParams(dp(24f), dp(24f), Gravity.TOP or Gravity.END).apply {
-                        topMargin = dp(2f); rightMargin = dp(2f)
-                    })
+                    }, FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                        Gravity.TOP or Gravity.CENTER_HORIZONTAL
+                    ).apply { topMargin = dp(2f) })
                     scene.cibles.add(case)
                     ligne.addView(case)
                 }

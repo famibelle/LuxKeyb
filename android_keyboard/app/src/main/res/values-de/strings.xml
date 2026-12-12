@@ -231,7 +231,12 @@
         <item quantity="one">%d Karte</item>
         <item quantity="other">%d Karten</item>
     </plurals>
+    <plurals name="pochette_bilan_titre">
+        <item quantity="one">%d neue Karte</item>
+        <item quantity="other">%d neue Karten</item>
+    </plurals>
     <string name="pochette_nouvelle_carte">"✨  NEUE KARTE"</string>
+    <string name="pochette_badge_nouvelle">Neu</string>
     <string name="pochette_carte_rare">"★  SELTENE KARTE"</string>
     <string name="pochette_carte_tres_rare">"✦  SEHR SELTENE KARTE"</string>
     <string name="pochette_premiere_rare">Ihre erste seltene Karte! Sie erkennen sie am Abendhimmel und am silbernen Rahmen.</string>

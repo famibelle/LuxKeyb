@@ -235,7 +235,12 @@
         <item quantity="one">%d card</item>
         <item quantity="other">%d cards</item>
     </plurals>
+    <plurals name="pochette_bilan_titre">
+        <item quantity="one">%d new card</item>
+        <item quantity="other">%d new cards</item>
+    </plurals>
     <string name="pochette_nouvelle_carte">"✨  NEW CARD"</string>
+    <string name="pochette_badge_nouvelle">New</string>
     <string name="pochette_carte_rare">"★  RARE CARD"</string>
     <string name="pochette_carte_tres_rare">"✦  VERY RARE CARD"</string>
     <string name="pochette_premiere_rare">Your first rare card! You can tell by its evening sky and its silver frame.</string>

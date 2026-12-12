@@ -231,7 +231,12 @@
         <item quantity="one">%d carte</item>
         <item quantity="other">%d cartes</item>
     </plurals>
+    <plurals name="pochette_bilan_titre">
+        <item quantity="one">%d nouvelle carte</item>
+        <item quantity="other">%d nouvelles cartes</item>
+    </plurals>
     <string name="pochette_nouvelle_carte">"✨  NOUVELLE CARTE"</string>
+    <string name="pochette_badge_nouvelle">Nouvelle</string>
     <string name="pochette_carte_rare">"★  CARTE RARE"</string>
     <string name="pochette_carte_tres_rare">"✦  CARTE TRÈS RARE"</string>
     <string name="pochette_premiere_rare">Votre première carte rare ! On la reconnaît à son ciel du soir et à sa bordure d\'argent.</string>

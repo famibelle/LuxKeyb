@@ -231,7 +231,12 @@
         <item quantity="one">%d Kaart</item>
         <item quantity="other">%d Kaarten</item>
     </plurals>
+    <plurals name="pochette_bilan_titre">
+        <item quantity="one">%d nei Kaart</item>
+        <item quantity="other">%d nei Kaarten</item>
+    </plurals>
     <string name="pochette_nouvelle_carte">"✨  NEI KAART"</string>
+    <string name="pochette_badge_nouvelle">Nei</string>
     <string name="pochette_carte_rare">"★  SEELEN"</string>
     <string name="pochette_carte_tres_rare">"✦  GANZ SEELEN"</string>
     <string name="pochette_premiere_rare">Är éischt seele Kaart! Dir erkennt se um Owendhimmel an um sëlwere Rand.</string>

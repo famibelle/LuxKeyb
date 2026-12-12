@@ -340,7 +340,8 @@ le verrou, le rang du mot.
     « Autres persos de Grimgar » en cases « ??? · Rare · à trouver ». Chez
     nous : la série de la carte, ses cartes possédées et ses emplacements
     vides avec leur rareté ; un toucher mène à la vue Séries.
-18. **Le sous-titre du bilan.** Kyara écrit « 5 nouvelles cartes » sous le
+18. ✅ *Fait le 2026-12-12* (`Booster.bilan`, tag `42.2.1.18.0`) : « 3 nouvelles cartes » en grand au-dessus de la mosaïque, et « ✨ Nouvelle » en haut de chaque vignette neuve à la place de l'étincelle dans un coin. À trancher sur la capture : l'en-tête dit déjà « 9 cartes · 3 nouvelles ».
+    **Le sous-titre du bilan.** Kyara écrit « 5 nouvelles cartes » sous le
     nom du paquet et pose « Nouveau » au-dessus de chaque carte ; notre
     bilan met un ✨ dans un coin. À essayer sur une capture avant de trancher.
 
