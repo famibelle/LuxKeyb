@@ -747,6 +747,26 @@
     <string name="carte_verrou_pose">Card locked: it can no longer be given away by mistake.</string>
     <string name="carte_verrou_leve">Card unlocked.</string>
     <string name="carte_verrouillee_ceder">This card is locked. Tap 🔒 to unlock it, then give it away.</string>
+    <string name="dos_voir">Turn the card over</string>
+    <string name="dos_revenir">Tap to go back to the card</string>
+    <string name="dos_histoire">YOUR STORY WITH THIS WORD</string>
+    <string name="dos_niveau">Review: level %1$d of %2$d</string>
+    <string name="dos_acquise">Card learned: it no longer comes back for review.</string>
+    <string name="dos_prochaine_aujourdhui">Next review: today</string>
+    <string name="dos_prochaine_demain">Next review: tomorrow</string>
+    <string name="dos_rarete_0">You read it every day.</string>
+    <string name="dos_rarete_1">You read it often.</string>
+    <string name="dos_rarete_2">You read it now and then.</string>
+    <string name="dos_rarete_3">You rarely read it: a fine catch!</string>
+    <string name="dos_famille_legende">In bold: the forms already in your collection.</string>
+    <plurals name="dos_rencontres">
+        <item quantity="one">Met once in the games</item>
+        <item quantity="other">Met %d times in the games</item>
+    </plurals>
+    <plurals name="dos_prochaine_dans">
+        <item quantity="one">Next review: in %d day</item>
+        <item quantity="other">Next review: in %d days</item>
+    </plurals>
     <string name="ceder_titre">Give « %1$s » away?</string>
     <string name="ceder_message">The card leaves your notebook and a code appears on your phone. The other person taps “Receive” in their notebook and aims at that code. What you learned and your quill stay with you.</string>
     <string name="ceder_oui">🤝 Give</string>

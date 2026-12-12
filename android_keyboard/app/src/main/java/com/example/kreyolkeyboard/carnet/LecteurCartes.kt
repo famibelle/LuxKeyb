@@ -52,6 +52,13 @@ internal class LecteurCartes(
 
     val ouvert: Boolean get() = voile != null
 
+    /** Le dos de la carte montrée, construit au premier retournement : voir [FicheDuMot]. */
+    private var dos: View? = null
+    /** Vrai quand c'est le dos qu'on voit. */
+    var retournee = false
+        private set
+    private var enRetournement = false
+
     /** La carte montrée, et vrai une fois retournée et posée : la visite du carnet l'éclaire par zones. */
     var carteMontree: View? = null
         private set
@@ -302,8 +309,14 @@ internal class LecteurCartes(
         posee = false
         (carte as? Carton)?.ajusteALaHauteur = true
         (carte as? CarteOrnee)?.avecAmbiance()
-        // La carte ne ferme pas : on peut la lire.
+        // La carte ne ferme pas : on peut la lire. Un appui bref la retourne
+        // sur la fiche du mot ; un doigt qui glisse la laisse à l'inclinaison.
         carte.isClickable = true
+        dos = null
+        retournee = false
+        enRetournement = false
+        carte.contentDescription = c.carte.forme + ". " + ctx.getString(R.string.dos_voir)
+        carte.setOnTouchListener(FicheDuMot.Toucher(ctx) { if (posee) retourner() })
         // Le halo de son palier, derrière elle, comme dans la pochette. Idée 9
         // de `IDEES-A-EXPLORER.md`, reprise de Kyara : la rareté se voit avant
         // qu'on lise le cadre. Une commune n'en a pas, comme à l'ouverture.
@@ -329,6 +342,7 @@ internal class LecteurCartes(
 
         provenance?.let { ligne ->
             val texte = CarteCarnet.provenance(ctx, c.carte)
+            ligne.alpha = 1f
             ligne.text = texte
             ligne.visibility = if (texte == null) View.INVISIBLE else View.VISIBLE
         }
@@ -402,6 +416,48 @@ internal class LecteurCartes(
                 }
             }
         } else lancer()
+    }
+
+    /**
+     * Retourne la carte montrée : la face cède la place à la fiche du mot, ou
+     * l'inverse. Un quart de tour pour cacher l'une, un quart pour montrer
+     * l'autre, comme une carte qu'on tourne entre ses doigts.
+     */
+    fun retourner() {
+        val p = porte ?: return
+        val carte = carteMontree ?: return
+        if (enRetournement || carte.width <= 0) return
+        val c = cartes[rang]
+        val fiche = dos ?: FicheDuMot.vue(ctx, c, carte.width, carte.height) { retourner() }.also {
+            it.cameraDistance = 9000f * d
+            it.visibility = View.GONE
+            p.addView(it)
+            dos = it
+        }
+        val (part, vient) = if (retournee) fiche to carte else carte to fiche
+        enRetournement = true
+        if (!retournee) Inclinaison.figer(carte, true)
+        val anime = !Pochette.animationsReduites(ctx)
+        val quart = if (anime) 150L else 0L
+        part.animate().cancel()
+        part.animate().rotationY(90f).setDuration(quart)
+            .setInterpolator(android.view.animation.AccelerateInterpolator())
+            .withEndAction {
+                part.visibility = View.INVISIBLE
+                part.rotationY = 0f
+                vient.rotationY = -90f
+                vient.visibility = View.VISIBLE
+                vient.animate().rotationY(0f).setDuration(quart)
+                    .setInterpolator(DecelerateInterpolator())
+                    .withEndAction {
+                        retournee = !retournee
+                        enRetournement = false
+                        if (!retournee) Inclinaison.figer(carte, false)
+                        // Le pied ne parle que de la face : au dos, la
+                        // provenance est dans la fiche.
+                        provenance?.alpha = if (retournee) 0f else 1f
+                    }.start()
+            }.start()
     }
 
     /** [action] une fois l'image suivante dessinée. */

@@ -743,6 +743,26 @@
     <string name="carte_verrou_pose">Carte verrouillée : elle ne peut plus être cédée par erreur.</string>
     <string name="carte_verrou_leve">Carte déverrouillée.</string>
     <string name="carte_verrouillee_ceder">Cette carte est verrouillée. Touchez 🔒 pour la déverrouiller, puis cédez-la.</string>
+    <string name="dos_voir">Retourner la carte</string>
+    <string name="dos_revenir">Touchez pour revenir à la carte</string>
+    <string name="dos_histoire">VOTRE HISTOIRE AVEC CE MOT</string>
+    <string name="dos_niveau">Révision : niveau %1$d sur %2$d</string>
+    <string name="dos_acquise">Carte acquise : elle ne revient plus en révision.</string>
+    <string name="dos_prochaine_aujourdhui">Prochaine révision : aujourd\'hui</string>
+    <string name="dos_prochaine_demain">Prochaine révision : demain</string>
+    <string name="dos_rarete_0">On le lit tous les jours.</string>
+    <string name="dos_rarete_1">On le lit souvent.</string>
+    <string name="dos_rarete_2">On le lit de temps en temps.</string>
+    <string name="dos_rarete_3">On le lit rarement : une belle prise !</string>
+    <string name="dos_famille_legende">En gras : les formes déjà dans votre carnet.</string>
+    <plurals name="dos_rencontres">
+        <item quantity="one">Rencontré %d fois dans les jeux</item>
+        <item quantity="other">Rencontré %d fois dans les jeux</item>
+    </plurals>
+    <plurals name="dos_prochaine_dans">
+        <item quantity="one">Prochaine révision : dans %d jour</item>
+        <item quantity="other">Prochaine révision : dans %d jours</item>
+    </plurals>
     <string name="ceder_titre">Céder « %1$s » ?</string>
     <string name="ceder_message">La carte quitte votre carnet et un code s\'affiche sur votre téléphone. L\'autre personne touche « Recevoir » dans son carnet et vise ce code. Son apprentissage et sa plume restent avec vous.</string>
     <string name="ceder_oui">🤝 Céder</string>

@@ -743,6 +743,26 @@
     <string name="carte_verrou_pose">Karte gesperrt: Sie kann nicht mehr versehentlich abgegeben werden.</string>
     <string name="carte_verrou_leve">Karte entsperrt.</string>
     <string name="carte_verrouillee_ceder">Diese Karte ist gesperrt. Tippen Sie auf 🔒, um sie zu entsperren, und geben Sie sie dann ab.</string>
+    <string name="dos_voir">Karte umdrehen</string>
+    <string name="dos_revenir">Tippen, um zur Karte zurückzukehren</string>
+    <string name="dos_histoire">IHRE GESCHICHTE MIT DIESEM WORT</string>
+    <string name="dos_niveau">Wiederholung: Stufe %1$d von %2$d</string>
+    <string name="dos_acquise">Karte gelernt: Sie kommt nicht mehr zur Wiederholung.</string>
+    <string name="dos_prochaine_aujourdhui">Nächste Wiederholung: heute</string>
+    <string name="dos_prochaine_demain">Nächste Wiederholung: morgen</string>
+    <string name="dos_rarete_0">Man liest es jeden Tag.</string>
+    <string name="dos_rarete_1">Man liest es oft.</string>
+    <string name="dos_rarete_2">Man liest es ab und zu.</string>
+    <string name="dos_rarete_3">Man liest es selten: ein schöner Fang!</string>
+    <string name="dos_famille_legende">Fett: die Formen, die schon in Ihrer Sammlung sind.</string>
+    <plurals name="dos_rencontres">
+        <item quantity="one">Einmal in den Spielen begegnet</item>
+        <item quantity="other">%d-mal in den Spielen begegnet</item>
+    </plurals>
+    <plurals name="dos_prochaine_dans">
+        <item quantity="one">Nächste Wiederholung: in %d Tag</item>
+        <item quantity="other">Nächste Wiederholung: in %d Tagen</item>
+    </plurals>
     <string name="ceder_titre">„%1$s“ abgeben?</string>
     <string name="ceder_message">Die Karte verlässt Ihr Heft, und auf Ihrem Telefon erscheint ein Code. Die andere Person tippt in ihrem Heft auf „Empfangen“ und richtet die Kamera auf diesen Code. Was Sie gelernt haben und Ihre Feder bleiben bei Ihnen.</string>
     <string name="ceder_oui">🤝 Abgeben</string>

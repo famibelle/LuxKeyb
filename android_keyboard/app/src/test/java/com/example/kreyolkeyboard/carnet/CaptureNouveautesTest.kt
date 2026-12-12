@@ -275,4 +275,41 @@ class CaptureNouveautesTest {
             d.dismiss()
         }
     }
+
+    /** Idées 10 à 16 : le dos de la carte, la fiche du mot. */
+    @Test
+    fun dosDeCarte() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences("carnet_verrous", Context.MODE_PRIVATE).edit().clear().commit()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        // Une carte qui a des phrases et d'autres formes.
+        val c = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }.first { c ->
+            val fiche = com.example.kreyolkeyboard.TranslationDictionary.fiche(ctx, c.carte.forme)
+            fiche.formes.size >= 2 && com.example.kreyolkeyboard.TranslationDictionary.exemplesTraduits(ctx, fiche).isNotEmpty()
+        }
+        CarnetFragment::class.java.getDeclaredMethod("montrerCarte", ContenuCarte::class.java, List::class.java)
+            .apply { isAccessible = true }.invoke(f, c, listOf(c))
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5)
+        poserLesCartes(decor)
+        val lecteur = CarnetFragment::class.java.getDeclaredField("lecteur").apply { isAccessible = true }.get(f) as LecteurCartes
+        val posee = LecteurCartes::class.java.getDeclaredField("posee").apply { isAccessible = true }
+        posee.setBoolean(lecteur, true)
+        capturer(decor, "10_face.png")
+        lecteur.retourner()
+        // Les animateurs ne tournent pas ici : on pose le dos à plat.
+        val carte = lecteur.carteMontree!!
+        val dos = LecteurCartes::class.java.getDeclaredField("dos").apply { isAccessible = true }.get(lecteur) as View
+        carte.animate().cancel(); dos.animate().cancel()
+        carte.visibility = View.INVISIBLE; carte.rotationY = 0f
+        dos.visibility = View.VISIBLE; dos.rotationY = 0f
+        attendre(3)
+        capturer(decor, "10_dos.png")
+        val defile = tous(dos).filterIsInstance<android.widget.ScrollView>().first()
+        defile.scrollTo(0, 100000)
+        (LecteurCartes::class.java.getDeclaredField("provenance").apply { isAccessible = true }.get(lecteur) as View).alpha = 0f
+        capturer(decor, "10_dos_bas.png")
+    }
 }

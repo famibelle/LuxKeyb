@@ -743,6 +743,26 @@
     <string name="carte_verrou_pose">Carta bloqueada: já não pode ser cedida por engano.</string>
     <string name="carte_verrou_leve">Carta desbloqueada.</string>
     <string name="carte_verrouillee_ceder">Esta carta está bloqueada. Toque em 🔒 para a desbloquear e depois ceda-a.</string>
+    <string name="dos_voir">Virar a carta</string>
+    <string name="dos_revenir">Toque para voltar à carta</string>
+    <string name="dos_histoire">A SUA HISTÓRIA COM ESTA PALAVRA</string>
+    <string name="dos_niveau">Revisão: nível %1$d de %2$d</string>
+    <string name="dos_acquise">Carta aprendida: já não volta à revisão.</string>
+    <string name="dos_prochaine_aujourdhui">Próxima revisão: hoje</string>
+    <string name="dos_prochaine_demain">Próxima revisão: amanhã</string>
+    <string name="dos_rarete_0">Lê-se todos os dias.</string>
+    <string name="dos_rarete_1">Lê-se muitas vezes.</string>
+    <string name="dos_rarete_2">Lê-se de vez em quando.</string>
+    <string name="dos_rarete_3">Lê-se raramente: uma bela captura!</string>
+    <string name="dos_famille_legende">A negrito: as formas que já estão na sua coleção.</string>
+    <plurals name="dos_rencontres">
+        <item quantity="one">Encontrada %d vez nos jogos</item>
+        <item quantity="other">Encontrada %d vezes nos jogos</item>
+    </plurals>
+    <plurals name="dos_prochaine_dans">
+        <item quantity="one">Próxima revisão: daqui a %d dia</item>
+        <item quantity="other">Próxima revisão: daqui a %d dias</item>
+    </plurals>
     <string name="ceder_titre">Ceder «%1$s»?</string>
     <string name="ceder_message">A carta sai do seu caderno e aparece um código no seu telefone. A outra pessoa toca em «Receber» no caderno dela e aponta para esse código. O que aprendeu e a sua pena ficam consigo.</string>
     <string name="ceder_oui">🤝 Ceder</string>

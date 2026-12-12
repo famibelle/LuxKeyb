@@ -743,6 +743,26 @@
     <string name="carte_verrou_pose">Kaart gespaart: Dir kënnt se net méi aus Versinn ofginn.</string>
     <string name="carte_verrou_leve">Kaart opgespaart.</string>
     <string name="carte_verrouillee_ceder">Dës Kaart ass gespaart. Tippt op 🔒 fir se opzespären, a gitt se dann of.</string>
+    <string name="dos_voir">D\'Kaart ëmdréinen</string>
+    <string name="dos_revenir">Tippt, fir op d\'Kaart zréckzegoen</string>
+    <string name="dos_histoire">ÄR GESCHICHT MAT DËSEM WUERT</string>
+    <string name="dos_niveau">Widderhuelen: Niveau %1$d vun %2$d</string>
+    <string name="dos_acquise">Kaart geléiert: Si kënnt net méi bei d\'Widderhuelen.</string>
+    <string name="dos_prochaine_aujourdhui">Nächst Widderhuelen: haut</string>
+    <string name="dos_prochaine_demain">Nächst Widderhuelen: muer</string>
+    <string name="dos_rarete_0">Et liest een et all Dag.</string>
+    <string name="dos_rarete_1">Et liest een et dacks.</string>
+    <string name="dos_rarete_2">Et liest een et heiansdo.</string>
+    <string name="dos_rarete_3">Et liest een et seelen: e schéine Fang!</string>
+    <string name="dos_famille_legende">Fett: d\'Formen, déi schonn an Ärem Carnet sinn.</string>
+    <plurals name="dos_rencontres">
+        <item quantity="one">Eemol an de Spiller begéint</item>
+        <item quantity="other">%d-mol an de Spiller begéint</item>
+    </plurals>
+    <plurals name="dos_prochaine_dans">
+        <item quantity="one">Nächst Widderhuelen: an %d Dag</item>
+        <item quantity="other">Nächst Widderhuelen: an %d Deeg</item>
+    </plurals>
     <string name="ceder_titre">„%1$s“ ofginn?</string>
     <string name="ceder_message">D\'Kaart verléisst Äre Carnet an op Ärem Telefon erschéngt e Code. Déi aner Persoun tippt an hirem Carnet op „Kréien“ a riicht op dëse Code. Wat Dir geléiert hutt an Är Fieder bleiwen bei Iech.</string>
     <string name="ceder_oui">🤝 Ofginn</string>
