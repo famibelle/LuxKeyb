@@ -92,6 +92,10 @@ object Pochette {
             val connues = Carnet.cartes(ctx).associateBy { it.forme }
             val contenus = distinctes.mapNotNull { connues[it] }
                 .map { CarteCarnet.contenu(ctx, it) }
+            // Avant [Series.aFeter], qui ne change rien aux avancements mais
+            // marque les séries fêtées.
+            val avancees = runCatching { Series.avanceesPar(ctx, neuves.mapNotNull { connues[it] }) }
+                .getOrDefault(emptyMap())
             val completees = Series.aFeter(ctx, neuves.mapNotNull { connues[it] })
             val etape = if (neuves.any { it in connues }) Etapes.aFeter(ctx, connues.size) else null
             val reste = delai - (System.currentTimeMillis() - depuis)
@@ -107,6 +111,7 @@ object Pochette {
                     Booster.ouvrir(
                         hote, jeu, contenus, neuves, anime,
                         seriesCompletees = completees,
+                        seriesAvancees = avancees,
                         etape = etape,
                         surCarnet = { montrerLeCarnet(fragment) },
                         surFin = {

@@ -95,6 +95,8 @@ object Booster {
         seriesCompletees: List<String> = emptyList(),
         /** Le palier de collection que cette pochette franchit : voir [Etapes]. */
         etape: Int? = null,
+        /** La série que chaque carte neuve fait avancer, par forme : voir [Series.avanceesPar]. */
+        seriesAvancees: Map<String, String> = emptyMap(),
         surCarnet: () -> Unit,
         surFin: () -> Unit
     ): View? {
@@ -197,6 +199,30 @@ object Booster {
         }
         colonne.addView(bandeaux)
 
+        // La série que la carte fait avancer, sous les bandeaux : « 📚 Les
+        // nombres · 17/101 ». Sa place est retenue dès qu'une carte du paquet
+        // en porte une, pour que la scène ne change pas de taille en route
+        // (voir la légende, plus bas, pour ce que cela coûtait).
+        val serieAttendue = ordre.any { it.carte.forme in seriesAvancees }
+        val ligneSerie = TextView(ctx).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = dp(8f) }
+            textSize = 13f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(0xFFFFE082.toInt())
+            setPadding(dp(12f), dp(4f), dp(12f), dp(4f))
+            background = GradientDrawable().apply {
+                cornerRadius = 20f * d
+                setStroke(dp(1.2f), 0x99FFE082.toInt())
+            }
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            visibility = if (serieAttendue) View.INVISIBLE else View.GONE
+        }
+        colonne.addView(ligneSerie)
+
         /** Montre l'annonce du palier de [rarete], avec un petit bond si [anime]. */
         fun annoncer(rarete: Rarete, anime: Boolean) {
             if (!rarete.distinguee) return
@@ -230,6 +256,46 @@ object Booster {
             )
         }
         colonne.addView(scene)
+
+        // La bande des cartes du paquet, sous la scène : une case par carte,
+        // vide tant qu'elle n'est pas retournée, puis à la couleur et au
+        // symbole de son palier. Idée 1 de `IDEES-A-EXPLORER.md`, reprise de
+        // Kyara : on voit où l'on en est et ce qu'on a déjà, mieux qu'avec
+        // « 3 / 9 » seul. Une case déjà vue se touche pour y revenir. Trop de
+        // cartes pour des cases lisibles : pas de bande.
+        val coteCase = run {
+            val dispo = ctx.resources.displayMetrics.widthPixels - dp(52f)
+            val ecart = dp(6f)
+            ((dispo - ecart * (ordre.size - 1)) / ordre.size.coerceAtLeast(1)).coerceAtMost(dp(30f))
+        }
+        val cases = ArrayList<TextView>()
+        val bande = LinearLayout(ctx).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(10f) }
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+            // La case montrée grossit : de quoi ne pas rogner son cadre.
+            setPadding(dp(6f), dp(4f), dp(6f), dp(4f))
+            visibility = if (ordre.size > 1 && coteCase >= dp(14f)) View.VISIBLE else View.GONE
+        }
+        ordre.forEachIndexed { i, _ ->
+            val case = TextView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(coteCase, coteCase).apply {
+                    if (i > 0) leftMargin = dp(6f)
+                }
+                gravity = Gravity.CENTER
+                textSize = (coteCase / d * 0.42f).coerceIn(8f, 13f)
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.WHITE)
+                includeFontPadding = false
+            }
+            cases.add(case)
+            bande.addView(case)
+        }
+        colonne.addView(bande)
 
         // Sous la première rare et la première très rare : comment on les
         // reconnaît. C'est le seul moment où le code des bordures et des
@@ -373,6 +439,30 @@ object Booster {
          * fait.
          */
         fun chrome(index: Int) {
+            // La bande : vues à leur couleur, la carte montrée cerclée de blanc.
+            cases.forEachIndexed { i, case ->
+                val vue = i in vues
+                val montree = i == index
+                val palier = ordre[i].rarete
+                case.text = if (vue) palier.symbole else ""
+                case.background = GradientDrawable().apply {
+                    cornerRadius = 7f * d
+                    setColor(if (vue) palier.couleur else 0x22FFFFFF)
+                    setStroke(
+                        if (montree) dp(2.5f) else dp(1f),
+                        if (montree) Color.WHITE else 0x55FFFFFF
+                    )
+                }
+                case.scaleX = if (montree) 1.15f else 1f
+                case.scaleY = case.scaleX
+            }
+            val avancee = ordre.getOrNull(index)?.let { seriesAvancees[it.carte.forme] }
+            ligneSerie.text = avancee?.let { "📚 $it" } ?: ""
+            ligneSerie.visibility = when {
+                avancee != null -> View.VISIBLE
+                serieAttendue -> View.INVISIBLE
+                else -> View.GONE
+            }
             bandeau.visibility = View.INVISIBLE
             annonce.animate().cancel()
             annonce.visibility = View.GONE
@@ -739,6 +829,13 @@ object Booster {
         }
 
         scene.actif = { !ferme }
+
+        // Une case déjà vue ramène à sa carte.
+        cases.forEachIndexed { i, case ->
+            case.setOnClickListener {
+                if (i in vues && i != rang) poser(i, if (i > rang) 1 else -1)
+            }
+        }
 
         // Le doigt emporte la page, un peu moins vite que lui — elle pivote et
         // s'efface à mesure, comme une carte qu'on écarte de la main.

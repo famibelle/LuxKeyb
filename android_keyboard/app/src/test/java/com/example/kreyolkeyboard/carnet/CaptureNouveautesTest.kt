@@ -118,4 +118,46 @@ class CaptureNouveautesTest {
         ouvrirCarte(f, Rarete.TRES_RARE)
         capturer(f.dialog!!.window!!.decorView, "19_verrou.png")
     }
+
+    /**
+     * Ouvre une pochette de Wuertplaz : neuf cartes du carnet, dont trois
+     * neuves qui font avancer une série, puis touche la scène [touches] fois.
+     */
+    private fun pochette(touches: Int): View {
+        val ctx = RuntimeEnvironment.getApplication()
+        val activite = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
+        val hote = activite.findViewById<android.view.ViewGroup>(android.R.id.content)
+        val cartes = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+        val contenus = (Rarete.values().mapNotNull { r -> cartes.firstOrNull { it.rarete == r } } +
+            cartes).distinctBy { it.carte.forme }.take(9)
+        val neuves = contenus.take(3).map { it.carte.forme }.toSet()
+        val avancees = Series.avanceesPar(ctx, contenus.take(3).map { it.carte })
+        val voile = Booster.ouvrir(
+            hote, JeuCarte.WUERTPLAZ, contenus, neuves, animations = false,
+            seriesAvancees = avancees.ifEmpty { mapOf(contenus[0].carte.forme to "Les paysages · 17/90") },
+            surCarnet = {}, surFin = {}
+        )!!
+        attendre(10)
+        fun trouver(v: View): ScenePochette? = v as? ScenePochette ?: (v as? android.view.ViewGroup)?.let { g ->
+            (0 until g.childCount).firstNotNullOfOrNull { trouver(g.getChildAt(it)) }
+        }
+        val tape = trouver(voile)!!.surTape
+        repeat(touches) { tape(); attendre(6) }
+        return activite.window.decorView
+    }
+
+    /** Idées 1 et 2 : la bande des cartes du paquet, la série qui avance. */
+    @Test
+    fun bandePochette() {
+        assumeTrue(actif())
+        remplir()
+        capturer(pochette(0), "01_bande_pochette.png")
+    }
+
+    @Test
+    fun bandePochetteAvancee() {
+        assumeTrue(actif())
+        remplir()
+        capturer(pochette(4), "01_bande_pochette_5.png")
+    }
 }

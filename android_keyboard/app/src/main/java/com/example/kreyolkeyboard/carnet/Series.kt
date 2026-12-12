@@ -319,6 +319,69 @@ object Series {
         return completes.map { it.titreComplet(context) }
     }
 
+    /**
+     * Pour chaque carte de [neuves] qui remplit un emplacement encore vide
+     * d'une série, la ligne que la pochette affiche sur elle :
+     * « Les nombres · 17/101 ». Idée 2 de `IDEES-A-EXPLORER.md`, reprise de
+     * Kyara, qui annonce la série avant la carte.
+     *
+     * Le carnet fêtait la série complète ([aFeter]) ; rien ne disait qu'on
+     * s'en approchait, alors que c'est le moment le plus excitant d'une
+     * collection. Une carte qui touche plusieurs séries n'en montre qu'une :
+     * la plus avancée, celle qui parle le plus.
+     *
+     * Ne marque rien comme fêté. À appeler **hors du fil principal**, comme
+     * [aFeter] : les enluminures lisent la fiche de chaque carte.
+     */
+    fun avanceesPar(context: Context, neuves: Collection<CarteMot>): Map<String, String> {
+        if (neuves.isEmpty()) return emptyMap()
+        val dessins = enluminures(context)
+        val meubles = HashMap<String, String?>()
+        fun meuble(c: CarteMot): String? = if (c.nombre != null) null else meubles.getOrPut(c.forme) {
+            val fiche = TranslationDictionary.fiche(context, c.forme)
+            Armorial.pour(context, fiche.mot, c.forme).meuble
+        }
+        val paysages = HashMap<String, String>()
+        fun paysage(c: CarteMot): String = paysages.getOrPut(c.forme) {
+            Series.paysage(CarteCarnet.contenu(context, c))
+        }
+        val formesNeuves = neuves.mapTo(HashSet()) { it.forme }
+        val collection = Carnet.cartes(context)
+
+        val concernees = Serie.values().filter { s ->
+            when (s) {
+                Serie.NOMBRES -> neuves.any { it.nombre in NOMBRES }
+                Serie.JEUX, Serie.PAYSAGES -> true
+                Serie.ENLUMINURES -> dessins.isNotEmpty() && neuves.any { meuble(it) in dessins }
+                Serie.ESSENTIELS, Serie.NIVEAU_A1, Serie.NIVEAU_A2 -> false
+            }
+        }
+        val avancements = concernees.map { s ->
+            val paysageDe: (CarteMot) -> String? = if (s == Serie.PAYSAGES) { c -> paysage(c) } else { _ -> null }
+            avancement(s, collection, { it }, { meuble(it) }, dessins, paysageDe)
+        } + Serie.values().filter { it.parPages }.flatMap { s ->
+            Essentiels.pages(context, s).themes.filter { t -> t.mots.any { it in formesNeuves } }.map { t ->
+                avancement(s, collection, { it }, { null }, dessins, essentiels = t.mots).copy(theme = t)
+            }
+        }
+
+        val lignes = HashMap<String, Pair<Float, String>>()
+        for (a in avancements) {
+            if (a.total == 0) continue
+            val part = a.remplis.toFloat() / a.total
+            for (e in a.emplacements) {
+                // La carte qui a ouvert l'emplacement, pas une suivante qui
+                // n'y ajoute qu'un compteur.
+                val premiere = e.cartes.firstOrNull() ?: continue
+                if (premiere.forme !in formesNeuves) continue
+                val ligne = "${a.titre(context)} · ${a.remplis}/${a.total}"
+                val deja = lignes[premiere.forme]
+                if (deja == null || part > deja.first) lignes[premiere.forme] = part to ligne
+            }
+        }
+        return lignes.mapValues { it.value.second }
+    }
+
     private const val PREFS = "carnet_series"
     private const val CLE_FETEES = "fetees"
 
