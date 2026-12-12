@@ -23,7 +23,7 @@ python LuxembourgishComplet.py --strict        # dictionnaire + n-grammes (rempl
 python generate_lod_forms.py --strict          # formes du LOD absentes du dico + filtre de Bloom
 python generate_cloze.py --strict              # Wuertlück : lit le dico et les n-grammes
 python generate_translations.py --strict       # gloses fr/de/en/pt, familles, exemples, ids LOD, catégories, noms propres
-python generate_identite.py --strict           # fiche du carnet : prononciation, pluriel, niveau, conjugaison, déclinaison
+python generate_identite.py --strict           # fiche du carnet : prononciation, pluriel, niveau, conjugaison, déclinaison, synonymes
 for L in fr de en pt; do python generate_crossword.py --strict --langue $L & done; wait      # Kräizwuert
 for L in fr de en pt; do python generate_chassecroise.py --strict --langue $L & done; wait   # Wuertplaz, après Kräizwuert
 python generate_blasons.py                     # champs et meubles des cartes : lit familles, grilles, Wuertlück, traductions

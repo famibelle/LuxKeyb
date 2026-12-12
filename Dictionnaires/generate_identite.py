@@ -91,6 +91,8 @@ PERSONNES = ("p1", "p2", "p3", "p4", "p5", "p6")
 MIN_ARTICLES = 10_000
 MIN_VERBES = 2_000
 MIN_ADJECTIFS = 1_000
+# Les synonymes et mots apparentés gardés par article : une rangée de cartes.
+MAX_LIES = 8
 
 
 def texte(noeud, chemin):
@@ -137,10 +139,23 @@ def articles_eligibles():
         for candidat in (representant.get(forme), forme):
             if candidat and candidat in ids:
                 eligibles.add(ids[candidat])
-    return eligibles
+    return eligibles, dictionnaire
 
 
-def lire_articles(xml_articles, eligibles):
+def mots_lies(textes, lemme, dictionnaire):
+    """Les mots d'une liste qui peuvent devenir des cartes : un seul mot,
+    connu du dictionnaire, autre que le lemme, sans doublon, huit au plus."""
+    vus, gardes = {lemme}, []
+    for t in textes:
+        t = (t or "").strip()
+        if not t or t in vus or " " in t or "/" in t or t not in dictionnaire:
+            continue
+        vus.add(t)
+        gardes.append(t)
+    return gardes[:MAX_LIES]
+
+
+def lire_articles(xml_articles, eligibles, dictionnaire):
     """id → prononciation, nombre, niveau et traductions de l'article."""
     fiches = {}
     for _, entree in ET.iterparse(io.BytesIO(xml_articles), events=("end",)):
@@ -191,6 +206,21 @@ def lire_articles(xml_articles, eligibles):
             if traductions:
                 fiche["t"] = "|".join(traductions.get(l, "") for l in LANGUES)
                 break
+        # Les synonymes, puis les mots apparentés (« voir aussi » : variante,
+        # féminin, dérivé). Seuls ceux qui peuvent devenir des cartes : la
+        # fiche les montre en cartes (idée 30 de IDEES-A-EXPLORER.md).
+        lemme = texte(entree, "lemma")
+        # Ceux des sens du mot seulement : `allSynonyms` mêle ceux des
+        # locutions (« héchstens » pour une tournure de « goen »).
+        synonymes = [n.text for n in parcourir(entree) if n.tag == "synonym"]
+        sy = mots_lies(synonymes, lemme, dictionnaire)
+        if sy:
+            fiche["sy"] = "|".join(sy)
+        apparentes = [l.text for boite in entree.findall("infobox")
+                      if boite.get("label") == "seeAlso" for l in boite.iter("internalLink")]
+        va = [m for m in mots_lies(apparentes, lemme, dictionnaire) if m not in sy]
+        if va:
+            fiche["va"] = "|".join(va)
         if fiche:
             fiches[identifiant] = fiche
         entree.clear()
@@ -264,7 +294,7 @@ def main():
         if not chemin.exists():
             print(f"❌ {chemin.name} introuvable — lancez d'abord generate_translations.py")
             return 1
-    eligibles = articles_eligibles()
+    eligibles, dictionnaire = articles_eligibles()
     print(f"\n📚 {len(eligibles)} articles du LOD menés par une forme du dictionnaire")
 
     print("\n🔎 Sources LOD")
@@ -275,7 +305,7 @@ def main():
         print(f"❌ LOD indisponible : {erreur}")
         return 1
 
-    fiches = lire_articles(xml_articles, eligibles)
+    fiches = lire_articles(xml_articles, eligibles, dictionnaire)
     verbes, adjectifs = lire_tables(xml_tables, eligibles)
     for identifiant, table in verbes.items():
         fiches.setdefault(identifiant, {})["v"] = table
@@ -287,6 +317,8 @@ def main():
     print(f"   👥 {sum('pl' in f for f in fiches.values())} pluriels, "
           f"{sum('nb' in f for f in fiches.values())} mentions de nombre")
     print(f"   🎓 {sum('n' in f for f in fiches.values())} mots du manuel A1/A2")
+    print(f"   🔗 {sum('sy' in f for f in fiches.values())} articles avec synonymes, "
+          f"{sum('va' in f for f in fiches.values())} avec mots apparentés")
     print(f"   🏃 {len(verbes)} verbes conjugués, 🎨 {len(adjectifs)} adjectifs déclinés")
 
     if arguments.strict and (len(fiches) < MIN_ARTICLES or len(verbes) < MIN_VERBES

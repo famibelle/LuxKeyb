@@ -65,4 +65,12 @@ class IdentiteMotTest {
         assertNull(IdentiteMot.lire(ctx, "N_EXISTE_PAS1"))
         assertNotNull(IdentiteMot.lire(ctx, "KAZ1"))
     }
+
+    @Test
+    fun `goen a ses synonymes et ses mots apparentes`() {
+        val goen = IdentiteMot.lire(ctx, "GOEN1")!!
+        assertTrue(goen.synonymes.toString(), "passen" in goen.synonymes)
+        assertTrue(goen.apparentes.toString(), "agoen" in goen.apparentes)
+        assertTrue(goen.synonymes.size <= 8 && goen.apparentes.size <= 8)
+    }
 }

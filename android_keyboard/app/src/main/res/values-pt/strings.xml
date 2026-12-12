@@ -797,6 +797,8 @@
     <string name="dos_revenir">Toque para voltar à carta</string>
     <string name="fiche_voir_tout">Ver a ficha completa</string>
     <string name="fiche_ou_retrouver">Onde reencontrar esta palavra</string>
+    <string name="fiche_mots_lies">Sinónimos e palavras relacionadas</string>
+    <string name="fiche_a_trouver">por encontrar</string>
     <string name="jeu_fiche_lien">ⓘ Sobre o jogo</string>
     <string name="jeu_fiche_mots">palavras a ganhar</string>
     <string name="jeu_fiche_possedes">já no seu caderno</string>

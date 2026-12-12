@@ -72,7 +72,11 @@ object FicheComplete {
         val ouRetrouver: List<OuTrouver.Compte>,
         val identite: IdentiteMot.Identite?,
         val foisTapee: Int,
-        val serie: Avancement<ContenuCarte>?
+        val serie: Avancement<ContenuCarte>?,
+        /** Les synonymes puis les mots apparentés, et leur rareté. */
+        val lies: List<Pair<String, Rarete>> = emptyList(),
+        /** Les cartes du carnet, par forme : celles des mots liés qu'on a. */
+        val cartes: Map<String, CarteMot> = emptyMap()
     )
 
     /** Les pronoms des six personnes, tels que les tables du LOD les ordonnent. */
@@ -226,6 +230,61 @@ object FicheComplete {
         return bloc
     }
 
+    /**
+     * Les mots liés en cartes, par rangées de quatre : la vignette de ceux
+     * qu'on a (un toucher ouvre leur fiche), une case cernée de tirets pour
+     * les autres, avec le mot, son palier et « à trouver ».
+     */
+    private fun grilleLies(ctx: Context, hote: FrameLayout, lies: List<Pair<String, Rarete>>, donnees: Donnees): View {
+        val d = ctx.resources.displayMetrics.density
+        val gouttiere = (8 * d).toInt()
+        val largeur = ctx.resources.displayMetrics.widthPixels - (40 * d).toInt()
+        val cote = (largeur - gouttiere * (COLONNES_SERIE - 1)) / COLONNES_SERIE
+        val colonne = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        lies.chunked(COLONNES_SERIE).forEachIndexed { i, rang ->
+            val ligne = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+            rang.forEachIndexed { k, (mot, rarete) ->
+                val carte = donnees.cartes[mot]
+                val vue = if (carte != null) {
+                    val contenu = CarteCarnet.contenu(ctx, carte)
+                    CarteCarnet.vignette(ctx, contenu, cote).apply {
+                        isClickable = true
+                        setOnClickListener { ouvrir(hote, contenu) }
+                    }
+                } else TextView(ctx).apply {
+                    text = SpannableStringBuilder(mot).apply {
+                        setSpan(android.text.style.StyleSpan(Typeface.BOLD), 0, length, 0)
+                        setSpan(android.text.style.ForegroundColorSpan(ENCRE), 0, length, 0)
+                        // Un mot long tient sur une ligne : « duerchgoen » se coupait.
+                        if (mot.length > 8) setSpan(android.text.style.RelativeSizeSpan(8.5f / mot.length.coerceAtMost(14)), 0, length, 0)
+                        append("\n")
+                        val debut = length
+                        append(rarete.symbole + " " + ctx.getString(rarete.libelle) + "\n" + ctx.getString(R.string.fiche_a_trouver))
+                        setSpan(android.text.style.RelativeSizeSpan(0.72f), debut, length, 0)
+                    }
+                    textSize = 13f
+                    gravity = Gravity.CENTER
+                    setTextColor(rarete.couleur)
+                    setPadding(dp(ctx, 4f), dp(ctx, 4f), dp(ctx, 4f), dp(ctx, 4f))
+                    maxLines = 4
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        cornerRadius = 10 * d
+                        setColor(0xFFF1EDE3.toInt())
+                        setStroke((1.5f * d).toInt(), rarete.couleur, 6 * d, 4 * d)
+                    }
+                }
+                // Une case de la taille d'une vignette, comme dans la vue Séries.
+                ligne.addView(vue, LinearLayout.LayoutParams(cote, if (carte != null) LinearLayout.LayoutParams.WRAP_CONTENT else cote).apply {
+                    if (k > 0) leftMargin = gouttiere
+                })
+            }
+            colonne.addView(ligne, LinearLayout.LayoutParams(-1, -2).apply { if (i > 0) topMargin = gouttiere })
+        }
+        return colonne
+    }
+
+    private fun dp(ctx: Context, v: Float) = (v * ctx.resources.displayMetrics.density).toInt()
+
     /** Le nombre de cases de la série montrées dans la fiche. */
     private const val CASES_SERIE = 12
     private const val COLONNES_SERIE = 4
@@ -361,16 +420,23 @@ object FicheComplete {
         TranslationDictionary.charger(ctx)
         TranslationDictionary.chargerExemples(ctx)
         val fiche = TranslationDictionary.fiche(ctx, c.carte.forme)
+        val identite = (TranslationDictionary.articleLod(ctx, fiche.mot)
+            ?: TranslationDictionary.articleLod(ctx, c.carte.forme))
+            ?.let { runCatching { IdentiteMot.lire(ctx, it) }.getOrNull() }
         return Donnees(
             fiche = fiche,
             exemples = runCatching { TranslationDictionary.exemplesTraduits(ctx, fiche) }.getOrDefault(emptyList()),
             gagnees = Carnet.cartes(ctx).mapTo(HashSet()) { it.forme },
             ouRetrouver = if (c.carte.nombre != null) emptyList() else OuTrouver.comptesMot(ctx, c.carte.forme),
-            identite = (TranslationDictionary.articleLod(ctx, fiche.mot)
-                ?: TranslationDictionary.articleLod(ctx, c.carte.forme))
-                ?.let { runCatching { IdentiteMot.lire(ctx, it) }.getOrNull() },
+            identite = identite,
             foisTapee = runCatching { PreuveDeFrappe.foisTapee(ctx, c.carte.forme) }.getOrDefault(0),
-            serie = runCatching { serieDe(ctx, c) }.getOrNull()
+            serie = runCatching { serieDe(ctx, c) }.getOrNull(),
+            lies = identite?.let { i ->
+                val mots = (i.synonymes + i.apparentes).distinct().filter { it != c.carte.forme }
+                val rangs = Carnet.rangsDe(ctx, mots.toSet())
+                mots.map { it to Rarete.pourRang(rangs[it]) }
+            } ?: emptyList(),
+            cartes = Carnet.cartes(ctx).associateBy { it.forme }
         )
     }
 
@@ -534,6 +600,15 @@ object FicheComplete {
         donnees.serie?.takeIf { it.total > 1 }?.let { a ->
             section(ctx.getString(R.string.fiche_meme_serie))
             colonne.addView(grilleSerie(ctx, hote, c, a), LinearLayout.LayoutParams(-1, -2))
+        }
+
+        // Les synonymes et les mots apparentés, en cartes : idée 30, à la
+        // place du « Même univers » de Kyara. Celles qu'on a en vignette, les
+        // autres en case avec le mot et sa rareté : dans un carnet pour
+        // apprendre, le mot vaut plus que le mystère.
+        donnees.lies.takeIf { it.isNotEmpty() }?.let { lies ->
+            section(ctx.getString(R.string.fiche_mots_lies))
+            colonne.addView(grilleLies(ctx, hote, lies, donnees), LinearLayout.LayoutParams(-1, -2))
         }
 
         // Votre histoire avec la carte.

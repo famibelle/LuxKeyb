@@ -797,6 +797,8 @@
     <string name="dos_revenir">Tippen, um zur Karte zurückzukehren</string>
     <string name="fiche_voir_tout">Den ganzen Eintrag ansehen</string>
     <string name="fiche_ou_retrouver">Wo Sie dieses Wort wiederfinden</string>
+    <string name="fiche_mots_lies">Synonyme und verwandte Wörter</string>
+    <string name="fiche_a_trouver">zu finden</string>
     <string name="jeu_fiche_lien">ⓘ Über das Spiel</string>
     <string name="jeu_fiche_mots">Wörter zu gewinnen</string>
     <string name="jeu_fiche_possedes">schon in Ihrem Carnet</string>

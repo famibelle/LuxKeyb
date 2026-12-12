@@ -507,7 +507,7 @@ class CaptureNouveautesTest {
         assumeTrue(actif())
         remplir()
         val ctx = RuntimeEnvironment.getApplication()
-        listOf("goen", "geet", "gaangen", "Haus", "gënschteg").forEach { Carnet.ajouter(ctx, it, JeuCarte.WUERTPLAZ) }
+        listOf("goen", "geet", "gaangen", "Haus", "gënschteg", "passen", "agoen").forEach { Carnet.ajouter(ctx, it, JeuCarte.WUERTPLAZ) }
         val f = ouvrir()
         val decor = f.dialog!!.window!!.decorView
         val hote = decor.findViewById<android.widget.FrameLayout>(android.R.id.content)

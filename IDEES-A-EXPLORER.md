@@ -546,7 +546,8 @@ Mäi Lëtzebuergesch compte déjà).
     aujourd'hui que le niveau et la prochaine date (`Widderhuelen`) : la
     courbe demande de noter chaque révision, sur le téléphone seulement.
     Sinon, garder la jauge actuelle.
-30. **Les synonymes et les mots apparentés en cartes**, à la place de « Même
+30. ✅ *Fait le 2026-12-12* (`generate_identite.py` champs `sy` et `va`, `FicheComplete.grilleLies`, tag `42.2.1.30.0`) : synonymes des sens du mot (pas ceux des locutions), puis « voir aussi » du LOD, huit au plus chacun, seulement des mots qui peuvent devenir des cartes ; 3 019 articles ont des synonymes, 1 209 des mots apparentés. Vignette pour ceux qu'on a, case avec le mot, son palier et « à trouver » pour les autres.
+    **Les synonymes et les mots apparentés en cartes**, à la place de « Même
     univers » : celles qu'on a en vignette, les autres en case vide avec
     leur rareté (« ★ Rare · à trouver »). **Le mot s'affiche** dans la case
     vide, plutôt que « ??? » : dans un carnet pour apprendre, le mot vaut

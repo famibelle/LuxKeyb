@@ -51,7 +51,11 @@ object IdentiteMot {
         /** Langue → première traduction du premier sens. */
         val traductions: Map<String, String>,
         val verbe: Verbe?,
-        val adjectif: Adjectif?
+        val adjectif: Adjectif?,
+        /** Les synonymes qui peuvent devenir des cartes, huit au plus. */
+        val synonymes: List<String> = emptyList(),
+        /** Les mots apparentés (« voir aussi » du LOD : variante, féminin, dérivé). */
+        val apparentes: List<String> = emptyList()
     )
 
     /**
@@ -92,7 +96,9 @@ object IdentiteMot {
             nombre = o.optString("nb").ifEmpty { null },
             traductions = traductions,
             verbe = o.optJSONObject("v")?.let { verbe(it) },
-            adjectif = o.optJSONObject("a")?.let { adjectif(it) }
+            adjectif = o.optJSONObject("a")?.let { adjectif(it) },
+            synonymes = o.optString("sy").split("|").filter { it.isNotEmpty() },
+            apparentes = o.optString("va").split("|").filter { it.isNotEmpty() }
         )
     }
 

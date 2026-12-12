@@ -797,6 +797,8 @@
     <string name="dos_revenir">Tippt, fir op d\'Kaart zréckzegoen</string>
     <string name="fiche_voir_tout">Déi ganz Fiche weisen</string>
     <string name="fiche_ou_retrouver">Wou Dir dëst Wuert erëmfannt</string>
+    <string name="fiche_mots_lies">Synonymmer a verwandt Wierder</string>
+    <string name="fiche_a_trouver">ze fannen</string>
     <string name="jeu_fiche_lien">ⓘ Iwwer d\'Spill</string>
     <string name="jeu_fiche_mots">Wierder ze gewannen</string>
     <string name="jeu_fiche_possedes">schonn an Ärem Carnet</string>
