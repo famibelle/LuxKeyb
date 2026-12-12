@@ -73,4 +73,9 @@ class IdentiteMotTest {
         assertTrue(goen.apparentes.toString(), "agoen" in goen.apparentes)
         assertTrue(goen.synonymes.size <= 8 && goen.apparentes.size <= 8)
     }
+
+    @Test
+    fun `l'enregistrement d'un article se lit sur lod-lu`() {
+        assertEquals("https://lod.lu/uploads/AAC/haus1.m4a", FicheComplete.adresseSon("HAUS1"))
+    }
 }

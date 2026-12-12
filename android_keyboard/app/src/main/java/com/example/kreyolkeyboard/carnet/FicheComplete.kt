@@ -66,6 +66,8 @@ object FicheComplete {
 
     /** Ce que la page affiche, lu hors du fil principal. */
     private class Donnees(
+        /** L'article du LOD (« HAUS1 ») : son enregistrement se lit sur lod.lu. */
+        val idLod: String?,
         val fiche: TranslationDictionary.Resultat,
         val exemples: List<TranslationDictionary.Exemple>,
         val gagnees: Set<String>,
@@ -285,6 +287,54 @@ object FicheComplete {
 
     private fun dp(ctx: Context, v: Float) = (v * ctx.resources.displayMetrics.density).toInt()
 
+    /** L'adresse de l'enregistrement d'un article du LOD, au format AAC. */
+    fun adresseSon(idLod: String) = "https://lod.lu/uploads/AAC/${idLod.lowercase()}.m4a"
+
+    /** Le lecteur en cours : un seul son à la fois. */
+    private var lecteur: android.media.MediaPlayer? = null
+
+    /** Le bouton « 🔊 Écouter », qui lit l'enregistrement de [idLod] sur lod.lu. */
+    private fun ecouter(ctx: Context, idLod: String, accent: Int) = TextView(ctx).apply {
+        val d = ctx.resources.displayMetrics.density
+        text = "🔊  " + ctx.getString(R.string.fiche_ecouter)
+        textSize = 15f
+        setTypeface(null, Typeface.BOLD)
+        setTextColor(accent)
+        setPadding((16 * d).toInt(), (8 * d).toInt(), (18 * d).toInt(), (9 * d).toInt())
+        background = GradientDrawable().apply {
+            cornerRadius = 20 * d
+            setColor(Color.WHITE)
+            setStroke((1.5f * d).toInt(), accent)
+        }
+        contentDescription = ctx.getString(R.string.fiche_ecouter)
+        setOnClickListener { bouton ->
+            lecteur?.release()
+            bouton.alpha = 0.5f
+            lecteur = runCatching {
+                android.media.MediaPlayer().apply {
+                    setAudioAttributes(
+                        android.media.AudioAttributes.Builder()
+                            .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH)
+                            .build()
+                    )
+                    setDataSource(adresseSon(idLod))
+                    setOnPreparedListener { it.start(); bouton.alpha = 1f }
+                    setOnCompletionListener { it.release(); if (lecteur === it) lecteur = null }
+                    setOnErrorListener { mp, _, _ ->
+                        bouton.alpha = 1f
+                        mp.release()
+                        if (lecteur === mp) lecteur = null
+                        android.widget.Toast.makeText(ctx, R.string.fiche_ecouter_erreur, android.widget.Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    prepareAsync()
+                }
+            }.getOrNull()
+            if (lecteur == null) bouton.alpha = 1f
+        }
+    }
+
     /** Le nombre de cases de la série montrées dans la fiche. */
     private const val CASES_SERIE = 12
     private const val COLONNES_SERIE = 4
@@ -420,10 +470,11 @@ object FicheComplete {
         TranslationDictionary.charger(ctx)
         TranslationDictionary.chargerExemples(ctx)
         val fiche = TranslationDictionary.fiche(ctx, c.carte.forme)
-        val identite = (TranslationDictionary.articleLod(ctx, fiche.mot)
-            ?: TranslationDictionary.articleLod(ctx, c.carte.forme))
-            ?.let { runCatching { IdentiteMot.lire(ctx, it) }.getOrNull() }
+        val idLod = TranslationDictionary.articleLod(ctx, fiche.mot)
+            ?: TranslationDictionary.articleLod(ctx, c.carte.forme)
+        val identite = idLod?.let { runCatching { IdentiteMot.lire(ctx, it) }.getOrNull() }
         return Donnees(
+            idLod = idLod,
             fiche = fiche,
             exemples = runCatching { TranslationDictionary.exemplesTraduits(ctx, fiche) }.getOrDefault(emptyList()),
             gagnees = Carnet.cartes(ctx).mapTo(HashSet()) { it.forme },
@@ -485,6 +536,22 @@ object FicheComplete {
                 tableau(ctx, lignes, accent, marquees, marquables = enLuxembourgeois),
                 LinearLayout.LayoutParams(-1, -2)
             )
+        }
+
+        // 🔊 Le mot prononcé : idée 31. L'enregistrement est celui du
+        // dictionnaire officiel, lu sur lod.lu au toucher seulement, comme
+        // « Voir sur le dictionnaire officiel » : rien n'est envoyé tant
+        // qu'on ne le demande pas, et rien n'est rangé dans l'appli (les
+        // enregistrements des mots ne sont pas dans les données ouvertes du
+        // LOD, sous CC0). Une ligne le dit sous le bouton.
+        if (donnees.idLod != null && donnees.identite?.prononciation != null) {
+            colonne.addView(ecouter(ctx, donnees.idLod, accent), LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(12f) })
+            colonne.addView(TextView(ctx).apply {
+                text = ctx.getString(R.string.fiche_ecouter_source)
+                textSize = 12f
+                setTextColor(DOUX)
+                setPadding(0, dp(4f), 0, 0)
+            })
         }
 
         // Tous les sens.

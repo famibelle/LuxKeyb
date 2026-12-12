@@ -797,6 +797,9 @@
     <string name="dos_revenir">Touchez pour revenir à la carte</string>
     <string name="fiche_voir_tout">Voir toute la fiche</string>
     <string name="fiche_ou_retrouver">Où retrouver ce mot</string>
+    <string name="fiche_ecouter">Écouter</string>
+    <string name="fiche_ecouter_source">L\'enregistrement vient du dictionnaire officiel (lod.lu) : il faut une connexion.</string>
+    <string name="fiche_ecouter_erreur">Impossible de lire l\'enregistrement : vérifiez la connexion.</string>
     <string name="fiche_mots_lies">Synonymes et mots apparentés</string>
     <string name="fiche_a_trouver">à trouver</string>
     <string name="jeu_fiche_lien">ⓘ Fiche du jeu</string>

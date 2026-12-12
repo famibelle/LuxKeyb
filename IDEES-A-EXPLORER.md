@@ -552,7 +552,8 @@ Mäi Lëtzebuergesch compte déjà).
     leur rareté (« ★ Rare · à trouver »). **Le mot s'affiche** dans la case
     vide, plutôt que « ??? » : dans un carnet pour apprendre, le mot vaut
     plus que le mystère. La série de la carte (idée 17) peut s'y ajouter.
-31. **Le bouton 🔊** : le mot prononcé, et chaque phrase d'exemple lue. Ce qui
+31. ✅ *Fait pour le mot le 2026-12-12* (`FicheComplete.ecouter`, tag `42.2.1.31.0`) : « 🔊 Écouter » sous le tableau d'identité lit `lod.lu/uploads/AAC/<id>.m4a` au toucher seulement, avec une ligne qui le dit ; rien n'est rangé dans l'appli. **Licences vérifiées sur data.public.lu** : les phrases d'exemple lues par la voix féminine sont en CC0, celles de la voix masculine en CC BY-NC 4.0, et les enregistrements des mots ne sont dans aucun jeu de données ouvert. D'où la lecture en ligne, comme le lien vers le dictionnaire, plutôt qu'un son livré. Pas encore : les phrases d'exemple (leurs fichiers ont des noms tirés de l'API, il faudrait les relever à la régénération).
+    **Le bouton 🔊** : le mot prononcé, et chaque phrase d'exemple lue. Ce qui
     manque le plus à une fiche de mot, et que Kyara n'a pas.
 
 **Contraintes à trancher :**
