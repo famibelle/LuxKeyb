@@ -93,20 +93,20 @@ CREME = '#efe3bd'
 TEXTE_DOS = '#e8e2cf'
 
 PRODUITS = {
-    'B1': dict(nom='Boîte de départ', couleur='#ED2939', dossier='boite', ean=None,
+    'B1': dict(nom='Boîte de départ', couleur='#ED2939', edition='depart', dossier='boite', ean=None,
                paquets=[('Déieren', 'les animaux', 'patte'), ('Iessen', 'ce qu’on mange', 'couverts')],
                eventail=['Hond', 'Kaz', 'Brout'],
                contenu='deux paquets de 26, Déieren (les animaux) et Iessen (ce qu’on mange)'),
-    'E1': dict(nom='Extension', couleur='#2E9D57', dossier='extension', ean=None,
+    'E1': dict(nom='Extension', couleur='#2E9D57', edition='plus', dossier='extension', ean=None,
                paquets=[('Schoul', 'l’école', 'livre'), ('Natur', 'la nature', 'feuille')],
                eventail=['Buch', 'Mound', 'Sonn'],
                contenu='deux paquets de 26, Schoul (l’école) et Natur (la nature)'),
-    'NA1': dict(nom='Niveau A1', couleur='#0094D8', dossier='niveau_a1', ean=None,
+    'NA1': dict(nom='Niveau A1', couleur='#0094D8', edition='A1', dossier='niveau_a1', ean=None,
                 paquets=[('Doheem', 'à la maison', 'maison'), ('Dobaussen', 'dehors', 'panneau')],
                 eventail=['Kaffi', 'Apel', 'Bus'],
                 contenu='deux paquets de 26, Doheem (à la maison) et Dobaussen (dehors)',
                 mots='Tous les mots appartiennent au vocabulaire de niveau A1 que recense le dictionnaire officiel.'),
-    'NA2': dict(nom='Niveau A2', couleur='#8A4FD0', dossier='niveau_a2', ean=None,
+    'NA2': dict(nom='Niveau A2', couleur='#8A4FD0', edition='A2', dossier='niveau_a2', ean=None,
                 paquets=[('Doheem', 'à la maison', 'maison'), ('Dobaussen', 'dehors', 'panneau')],
                 eventail=['Haus', 'Metro', 'Schnéi'],
                 contenu='deux paquets de 26, Doheem (à la maison) et Dobaussen (dehors)',
@@ -213,6 +213,18 @@ def embleme(forme, fond):
             s += (f'<path d="M{-sens * 4.6} {haut} L{sens * 4.6} {haut} L{sens * 7} {haut + 1.9} '
                   f'L{sens * 4.6} {haut + 3.8} L{-sens * 4.6} {haut + 3.8} Z" fill="{blanc}"/>')
         return s
+    # Les emblèmes d'édition (idée 7, 2026-12-12) : un signe par boîte, lisible
+    # de loin et sans la couleur (le rouge du départ et le vert de l'extension
+    # se confondent pour un daltonien sur douze).
+    if forme == 'depart':          # le fanion du départ
+        return (f'<rect x="-5.6" y="-7.6" width="1.5" height="15.2" rx=".75" fill="{blanc}"/>'
+                f'<path d="M-4.4 -7.2 L7 -3.6 L-4.4 0 Z" fill="{blanc}" stroke="{blanc}" stroke-width=".6" '
+                f'stroke-linejoin="round"/>')
+    if forme == 'plus':            # l'extension : ce qui s'ajoute
+        return (f'<rect x="-1.9" y="-7" width="3.8" height="14" rx="1" fill="{blanc}"/>'
+                f'<rect x="-7" y="-1.9" width="14" height="3.8" rx="1" fill="{blanc}"/>')
+    if forme in ('A1', 'A2'):      # le niveau, tel qu'il s'écrit partout
+        return texte(0, 3.7, forme, 10.6, blanc, 700, extra='letter-spacing="-.3"')
     raise ValueError(forme)
 
 
@@ -221,6 +233,13 @@ def medaillon(cx, cy, r, forme, couleur, ident):
     return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#or_anneau)" stroke="{OR_TRAIT}" stroke-width="{r * .06}"/>'
             f'<circle cx="{cx}" cy="{cy}" r="{r * .82}" fill="url(#{ident})" stroke="{OR_TRAIT}" stroke-width="{r * .05}"/>'
             f'<g transform="translate({cx} {cy}) scale({r * .82 / 10.5})">{embleme(forme, couleur)}</g>')
+
+
+def sceau(cx, cy, r, p, ident='email'):
+    """L'emblème de l'édition (idée 7) : le médaillon du paquet en plus grand,
+    avec un second filet d'or qui le distingue des médaillons des paquets."""
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r * 1.08}" fill="none" stroke="{OR_MID}" stroke-width="{r * .035}"/>'
+            + medaillon(cx, cy, r, p['edition'], p['couleur'], ident))
 
 
 def medaillon_touche(cx, cy, r):
@@ -397,7 +416,11 @@ def face(p, ids):
     s.append(f'<path d="M2.6 {y0} H{W - 2.6} V{y0 + 8} H2.6 Z" fill="url(#bandeau)"/>')
     s.append(f'<path d="M2.6 {y0} H{W - 2.6}" stroke="{OR_HI}" stroke-width=".35"/>')
     s.append(f'<path d="M2.6 {y0 + 8} H{W - 2.6}" stroke="{OR_LO}" stroke-width=".35"/>')
-    s.append(texte(cx, y0 + 5.55, p['nom'].upper(), 3.3, '#ffffff', 700, extra='letter-spacing=".35"'))
+    # L'emblème de l'édition (idée 7), scellé au bout gauche du bandeau
+    # comme un cachet sur un ruban ; le nom se centre dans ce qui reste.
+    s.append(texte((18.4 + W - 2.6) / 2, y0 + 5.55, p['nom'].upper(), 3.3, '#ffffff', 700,
+                   extra='letter-spacing=".35"'))
+    s.append(sceau(10.8, y0 + 2.2, 6.2, p))
     (n1, _, f1), (n2, _, f2) = p['paquets']
     yp = 80.0
     s.append(medaillon(9.6, yp, 3.4, f1, p['couleur'], 'email'))
@@ -464,10 +487,13 @@ def dos(p, ids):
 
 def cote_a(p, ids):
     """Le dos de la boîte en rayon : le nom du jeu et du produit, à la verticale.
-    Le titre à droite, le bandeau du produit à gauche, un médaillon à chaque bout."""
+    Le titre à droite, le bandeau du produit à gauche, l'emblème de l'édition à chaque bout."""
     s = [f'<rect x="{-FP}" y="{-FP}" width="{D + 2 * FP}" height="{H + 2 * FP}" fill="url(#nuit_cote)"/>']
-    s.append(medaillon(D / 2, 8.6, 4.6, p['paquets'][0][2], p['couleur'], 'email'))
-    s.append(medaillon(D / 2, H - 8.6, 4.6, p['paquets'][1][2], p['couleur'], 'email'))
+    # Un emblème d'édition à chaque bout (idée 7) : en rayon, la boîte se
+    # reconnaît de loin, couchée dans un sens ou dans l'autre. Les emblèmes
+    # des paquets restent sur la face.
+    s.append(sceau(D / 2, 8.8, 5.6, p))
+    s.append(sceau(D / 2, H - 8.8, 5.6, p))
     s.append(f'<g transform="translate({D - 3.2} {H / 2}) rotate(-90)">'
              + texte(0, 0, 'WUERTDUELL', 6.0, 'url(#or_titre_cote)', famille='EBG', extra='letter-spacing=".45"') + '</g>')
     s.append(f'<rect x="2.8" y="16.4" width="6.2" height="{H - 32.8}" rx="3.1" fill="url(#bandeau_v)"/>')

@@ -4233,12 +4233,14 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
     }
 
     /**
-     * Le quart de seconde est passé sans que le doigt bouge : la carte est
-     * en main. Plus personne d'autre ne prend le geste, le capteur se tait,
-     * et la carte se tourne tout de suite vers le doigt.
+     * Le quart de seconde est passé sans que le doigt bouge, ou le doigt
+     * glisse lentement sur la carte ([VoileGlissable] en juge) : la carte
+     * est en main. Plus personne d'autre ne prend le geste, le capteur se
+     * tait, et la carte se tourne tout de suite vers le doigt.
      */
-    private fun prendreEnMain() {
-        if (!sensibleAuDoigt || width <= 0) return
+    internal fun prendreEnMain() {
+        removeCallbacks(prise)
+        if (!sensibleAuDoigt || width <= 0 || enMain) return
         enMain = true
         parent?.requestDisallowInterceptTouchEvent(true)
         Inclinaison.figer(this, true)
