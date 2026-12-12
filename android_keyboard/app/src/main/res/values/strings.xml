@@ -801,6 +801,13 @@
     <string name="dos_revenir">Tap to go back to the card</string>
     <string name="fiche_voir_tout">See the full entry</string>
     <string name="fiche_ou_retrouver">Where to find this word again</string>
+    <string name="jeu_fiche_lien">ⓘ About this game</string>
+    <string name="jeu_fiche_mots">words to win</string>
+    <string name="jeu_fiche_possedes">already in your notebook</string>
+    <string name="jeu_fiche_par_grille">cards per grid, on average</string>
+    <string name="jeu_fiche_plus_rare">its rarest card</string>
+    <string name="jeu_fiche_repartition">Its words, by rarity</string>
+    <string name="jeu_fiche_garantie">Every grid has at least one “%1$s” word</string>
     <string name="fiche_barre_sur">of %1$s</string>
     <string name="fiche_ou_retrouver_hasard">The other games pick their words at random: they can give it to you too.</string>
     <string name="fiche_meme_serie">In the same series</string>

@@ -261,7 +261,8 @@ Chez nous, le paquet, c'est le jeu, et la rareté d'une carte est la
 fréquence de son mot, pas un tirage. Les chiffres d'un jeu sont donc fixes
 et se calculent sur ses données : rien à cacher, rien à expliquer.
 
-10. **La fiche d'un jeu, dans Spiller.** Chaque jeu dans un cadre, comme un
+10. ✅ *Fait le 2026-12-12* (`carnet/FicheJeu.kt`, lien « ⓘ Fiche du jeu » sur les cartes de Kräizwuert, Wuertplaz, Wuertlück et Zuelwuert dans Spiller, tag `42.2.1.10.0`) : mots à gagner, déjà au carnet, cartes par grille en moyenne, la plus rare. Pas encore : « Voir les 1 925 mots », qui demande une vue du carnet par jeu.
+    **La fiche d'un jeu, dans Spiller.** Chaque jeu dans un cadre, comme un
     paquet : son emblème et sa couleur (`JeuCarte`), son nom, une devise, et
     quatre pavés sur le modèle de Kyara : à peu près combien de cartes
     rapporte une partie ; combien de mots ce jeu fait gagner (« 412 mots ») ;
@@ -271,7 +272,8 @@ et se calculent sur ses données : rien à cacher, rien à expliquer.
     compris (`EmplacementVide`). Les comptes existent déjà : `OuTrouver`
     compte les mots de chaque jeu dans `CrosswordData`, `ChasseCroiseData` et
     `ClozeData`.
-11. **Les chances en barres, par rareté.** Pour chaque jeu, la part des
+11. ✅ *Fait le 2026-12-12* (tag `42.2.1.11.0`) : Wuertplaz 35 / 31 / 20 / 14 %, symbole et couleur par barre ; Zuelwuert sur `Rarete.pourNombre`.
+    **Les chances en barres, par rareté.** Pour chaque jeu, la part des
     communes, peu communes, rares et très rares parmi les mots qu'il fait
     gagner, calculée sur les rangs de fréquence (`Carnet.rarete`). Chaque
     barre a son symbole (● ◆ ★ ✦), sa couleur et son pourcentage : jamais la
@@ -279,7 +281,8 @@ et se calculent sur ses données : rien à cacher, rien à expliquer.
     à un joueur quel jeu choisir pour chercher une très rare. Les cartes de
     Zuelwuert se lisent sur leur valeur (`Rarete.pourNombre`) : leurs barres
     se calculent à part.
-12. **Une promesse vraie, si les données la tiennent.** L'équivalent de
+12. ✅ *Mécanisme fait le 2026-12-12* (`FicheJeu.garantie`, `FicheJeuTest`, tag `42.2.1.12.0`), **mais aucun jeu ne tient de promesse aujourd'hui** : Kräizwuert et Wuertplaz ont chacun des grilles qui ne contiennent que des mots communs. La ligne ne s'affiche donc pas ; le test casse le jour où une régénération en fait naître une.
+    **Une promesse vraie, si les données la tiennent.** L'équivalent de
     « Rare ou mieux, garantie » : « chaque grille de Kräizwuert contient au
     moins une carte peu commune », par exemple. Elle ne s'affiche que si un
     test la vérifie sur **toutes** les grilles ou phrases du jeu, et le test

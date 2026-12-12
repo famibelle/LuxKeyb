@@ -588,4 +588,22 @@ class CaptureNouveautesTest {
         val f = ouvrir()
         capturer(f.dialog!!.window!!.decorView, "13_presque_acquises.png")
     }
+
+    /** Idées 10, 11 et 12 : la fiche d'un jeu, ses pavés, ses barres et sa garantie. */
+    @Test
+    fun ficheJeu() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        for ((jeu, nom) in listOf(JeuCarte.WUERTPLAZ to "10a_fiche_wuertplaz.png", JeuCarte.ZUELWUERT to "10b_fiche_zuelwuert.png")) {
+            val col = android.widget.LinearLayout(ctx).apply {
+                orientation = android.widget.LinearLayout.VERTICAL
+                setBackgroundColor(android.graphics.Color.WHITE)
+                setPadding(44, 36, 44, 36)
+                addView(android.widget.TextView(ctx).apply { text = jeu.emoji + "  " + jeu.libelle(ctx); textSize = 24f; setTextColor(jeu.encre); setTypeface(null, android.graphics.Typeface.BOLD) })
+            }
+            FicheJeu.remplir(ctx, col, FicheJeu.calculer(ctx, jeu))
+            capturerLongue(col, nom)
+        }
+    }
 }

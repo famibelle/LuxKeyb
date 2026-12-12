@@ -797,6 +797,13 @@
     <string name="dos_revenir">Tippt, fir op d\'Kaart zréckzegoen</string>
     <string name="fiche_voir_tout">Déi ganz Fiche weisen</string>
     <string name="fiche_ou_retrouver">Wou Dir dëst Wuert erëmfannt</string>
+    <string name="jeu_fiche_lien">ⓘ Iwwer d\'Spill</string>
+    <string name="jeu_fiche_mots">Wierder ze gewannen</string>
+    <string name="jeu_fiche_possedes">schonn an Ärem Carnet</string>
+    <string name="jeu_fiche_par_grille">Kaarten pro Gitter, am Duerchschnëtt</string>
+    <string name="jeu_fiche_plus_rare">seng rarste Kaart</string>
+    <string name="jeu_fiche_repartition">Seng Wierder, no Raritéit</string>
+    <string name="jeu_fiche_garantie">All Gitter huet op d\'mannst ee Wuert „%1$s“</string>
     <string name="fiche_barre_sur">vun %1$s</string>
     <string name="fiche_ou_retrouver_hasard">Déi aner Spiller zéien hir Wierder op gutt Gléck: Si kënnen Iech et och ginn.</string>
     <string name="fiche_meme_serie">An der selwechter Serie</string>

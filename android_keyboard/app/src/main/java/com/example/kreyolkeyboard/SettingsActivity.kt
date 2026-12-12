@@ -11716,6 +11716,25 @@ class SettingsActivity : AppCompatActivity() {
                     setTextColor(Color.parseColor("#777777"))
                     setLineSpacing(0f, 1.2f)
                 })
+                // « ⓘ Fiche du jeu » : ce que le jeu fait gagner, avant d'y
+                // jouer. Voir [com.example.kreyolkeyboard.carnet.FicheJeu].
+                com.example.kreyolkeyboard.carnet.JeuCarte.values()
+                    .firstOrNull { it.nom == jeu.nom && it in com.example.kreyolkeyboard.carnet.FicheJeu.JEUX }
+                    ?.let { jc ->
+                        addView(TextView(activity).apply {
+                            text = getString(R.string.jeu_fiche_lien)
+                            textSize = 13f
+                            setTypeface(null, Typeface.BOLD)
+                            gravity = Gravity.CENTER
+                            setTextColor(jc.encre)
+                            val d = resources.displayMetrics.density
+                            setPadding((8 * d).toInt(), (10 * d).toInt(), (8 * d).toInt(), (2 * d).toInt())
+                            isClickable = true
+                            setOnClickListener {
+                                com.example.kreyolkeyboard.carnet.FicheJeu.montrer(activity, jc, getString(jeu.resume))
+                            }
+                        })
+                    }
 
                 isClickable = true
                 setOnClickListener { ouvrirLeJeu(jeu) }

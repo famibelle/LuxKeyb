@@ -797,6 +797,13 @@
     <string name="dos_revenir">Toque para voltar à carta</string>
     <string name="fiche_voir_tout">Ver a ficha completa</string>
     <string name="fiche_ou_retrouver">Onde reencontrar esta palavra</string>
+    <string name="jeu_fiche_lien">ⓘ Sobre o jogo</string>
+    <string name="jeu_fiche_mots">palavras a ganhar</string>
+    <string name="jeu_fiche_possedes">já no seu caderno</string>
+    <string name="jeu_fiche_par_grille">cartas por grelha, em média</string>
+    <string name="jeu_fiche_plus_rare">a sua carta mais rara</string>
+    <string name="jeu_fiche_repartition">As suas palavras, por raridade</string>
+    <string name="jeu_fiche_garantie">Cada grelha tem pelo menos uma palavra «%1$s»</string>
     <string name="fiche_barre_sur">de %1$s</string>
     <string name="fiche_ou_retrouver_hasard">Os outros jogos escolhem as palavras ao acaso: também lha podem dar.</string>
     <string name="fiche_meme_serie">Na mesma série</string>

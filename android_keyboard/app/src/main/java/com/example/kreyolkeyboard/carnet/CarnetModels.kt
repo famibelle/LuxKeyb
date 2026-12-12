@@ -406,6 +406,13 @@ object Carnet {
         return cartes.filter { it.forme !in sauf }.mapTo(HashSet()) { rarete(context, it) }
     }
 
+    /**
+     * Les rangs de fréquence de [formes], qu'elles soient au carnet ou non :
+     * [rang] ne connaît que celles du carnet. Une lecture complète du
+     * dictionnaire : **hors du fil principal**. Voir [FicheJeu].
+     */
+    fun rangsDe(context: Context, formes: Set<String>): Map<String, Int> = lireRangs(context, formes).rangs
+
     @Synchronized
     fun rang(context: Context, forme: String): Int? {
         assurerRangs(context)
