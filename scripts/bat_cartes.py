@@ -189,7 +189,7 @@ def fiche(ensemble, lignes, pages, exporte):
     item(0, 'Jeu', f'Wuertduell · {titre} ({paquets})')
     item(0, 'Contenu', f'54 cartes : {len(lignes)} cartes à jouer et 2 cartes de règle, '
                        'à la place des jokers')
-    item(0, 'Numéros', f'n° {lignes[0]["numero"]} à {lignes[-1]["numero"]} de la collection')
+    item(0, 'Numéros', f'n° {lignes[0]["numero"]} à {lignes[-1]["numero"]}, numérotées dans la boîte')
     item(0, 'Dos', 'Commun aux 54 cartes, identique de l’une à l’autre')
 
     y[0] += mm(6)

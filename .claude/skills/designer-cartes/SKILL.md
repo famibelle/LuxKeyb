@@ -99,7 +99,7 @@ trop fort.
   avant, sans le rang de fréquence (licence du corpus, et illisible pour un
   enfant). Cinq places : le maximum connu de tous, et la cinquième, vide sur
   presque toutes les cartes, fait désirer l'ultra rare. **Médaillon** : emblème du paquet sur émail à la couleur de la
-  rareté, légende « WUERTDUELL » / paquet. **Numéro** : « Wuertduell · n° 012 ».
+  rareté, légende « WUERTDUELL » / paquet. **Numéro** : « Wuertduell · n° 012/052 », dans la boîte et sur son total (le médaillon dit la boîte).
   Écartés, à ne pas reprendre : ● ◆ ★ ✦ pour la rareté (il faut les avoir
   appris), ● ◆◆ ★★★ ✦✦✦✦ pour le coût (seul le nombre
   comptait, et c'étaient les symboles de la rareté), les symboles Montessori

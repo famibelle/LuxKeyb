@@ -501,14 +501,6 @@ def cote_b(p, ids):
     return ''.join(s)
 
 
-def numeros(p):
-    """Le numéro de collection de la première carte de la boîte (ImpressionCarte.numero)."""
-    sys.path.insert(0, os.path.join(RACINE, 'scripts'))
-    import rectos_boite
-    code = next(c for c, q in PRODUITS.items() if q is p)
-    return rectos_boite.premier_numero(code)
-
-
 def couvercle(p, ids):
     """Le dessus de la boîte (dessiné à l'endroit ; le gabarit le retourne)."""
     s = [f'<rect x="{-FP}" y="{-FP}" width="{W + 2 * FP}" height="{D + 2 * FP}" fill="url(#nuit_cote)"/>']
@@ -523,14 +515,13 @@ def couvercle(p, ids):
 def fond(p, ids):
     """Le dessous : le nom de la boîte, et le code-barres quand elle en a un."""
     s = [f'<rect x="{-FP}" y="{-FP}" width="{W + 2 * FP}" height="{D + 2 * FP}" fill="url(#nuit_cote)"/>']
-    # Pour le commerçant et le collectionneur : la boîte, ses numéros de
-    # collection, son édition (propriétaire, 2026-11-01). La place de droite
+    # Pour le commerçant et le collectionneur : la boîte, ses numéros (ceux
+    # que les cartes impriment, dans la boîte : ImpressionCarte.numeroEdition), son édition (propriétaire, 2026-11-01). La place de droite
     # reçoit le code-barres ; le lot, tamponné par l'imprimeur, trouve la sienne.
-    debut = numeros(p)
     s.append(texte(4.2, 5.4, 'WUERTDUELL', 3.0, 'url(#or_titre_fond)', famille='EBG', ancre='start',
                    extra='letter-spacing=".2"'))
     s.append(texte(4.2, 8.7, p['nom'], 2.2, CREME, 700, ancre='start'))
-    s.append(texte(4.2, 11.8, f'Cartes n° {debut} à {debut + 51}', 2.12, TEXTE_DOS, ancre='start'))
+    s.append(texte(4.2, 11.8, 'Cartes n° 001/052 à 052/052', 2.12, TEXTE_DOS, ancre='start'))
     s.append(f'<text x="4.2" y="14.5" font-family="Roboto" font-size="2.12" fill="{TEXTE_DOS}">1'
              f'<tspan font-size="1.45" dy="-.75">re</tspan><tspan dy=".75"> édition</tspan></text>')
     if p.get('ean'):

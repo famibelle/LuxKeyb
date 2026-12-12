@@ -178,8 +178,11 @@ def assembler(ensemble, export):
         images.append(im)
         pages_300.append(png(im.resize((TAILLE[0] // 2, TAILLE[1] // 2), Image.LANCZOS), 300))
         s = selection.get(mot, {})
+        # Le numéro tel que la carte l'imprime, dans la boîte et sur son total
+        # (ImpressionCarte.numeroEdition) ; le nom du fichier garde le rang
+        # dans toute la collection, qui range les rectos.
         lignes.append({
-            'numero': f'{debut + i:03d}', 'mot': mot, 'paquet': paquet,
+            'numero': f'{i + 1:03d}/{len(cartes):03d}', 'mot': mot, 'paquet': paquet,
             'nature': s.get('nature') or ('nombre' if nombre else ''), 'force': len(mot),
             'cout': cout(mot, nombre), 'rarete': rarete(mot, nombre, rang), 'sens': s.get('sens', ''),
         })

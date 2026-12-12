@@ -631,4 +631,26 @@ class CaptureNouveautesTest {
         pochette.figer(1f, 1f, 0.62f); capturer(decor, "22b_carte_sort.png")
         pochette.figer(1f, 1f, 0.85f); capturer(decor, "22c_pochette_tombe.png")
     }
+
+    /** Idée 5 : « Wuertduell · n° 027/052 » au pied de la carte imprimée. */
+    @Test
+    fun numeroImprime() {
+        assumeTrue(actif())
+        val ctx = RuntimeEnvironment.getApplication()
+        val cartes = listOf(CarteMot(forme = "Kaz", premiereFois = 0L, rencontres = 1, numero = 1),
+            CarteMot(forme = "Bam", premiereFois = 0L, rencontres = 1, numero = 2))
+        val l = 600
+        val h = 880
+        val b = Bitmap.createBitmap(l * 2 + 20, h, Bitmap.Config.ARGB_8888)
+        val toile = Canvas(b)
+        toile.drawColor(0xFFFFFFFF.toInt())
+        cartes.forEachIndexed { i, m ->
+            val v = CarteCarnet.complete(ctx, CartesPapier.corriger(CarteCarnet.contenu(ctx, m)), impression = true)
+            v.measure(View.MeasureSpec.makeMeasureSpec(l, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+            v.layout(0, 0, l, h)
+            toile.save(); toile.translate(i * (l + 20f), 0f); v.draw(toile); toile.restore()
+        }
+        dossier!!.mkdirs()
+        File(dossier, "05_numero_imprime.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
 }

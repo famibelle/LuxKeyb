@@ -268,7 +268,8 @@ chaque glose (« Stull » donnait « chaise, selles », « lénks » « gauche, 
 - Gabarit papier : écu gauche = coût en gros, écu droit = pictogramme du
   type (fait le 2026-10-27, symboles Montessori, `carnet/PictoType.kt`) à la
   place de VUES et NIVEAU, qui n'ont pas de sens hors de l'appli. Numéro de
-  collection en bas à gauche, « Wuertduell · n° 012 » (`ImpressionCarte.numero`) :
+  collection en bas à gauche, « Wuertduell · n° 012/052 », le numéro dans la
+  boîte sur le total de la boîte (`ImpressionCarte.numeroEdition`, 2026-12-12) :
   une fois une édition imprimée, ne plus réordonner `cartes_imprimees.json`.
 
 **Raretés imprimées** : fixées à la main pour le papier (pas dérivées de

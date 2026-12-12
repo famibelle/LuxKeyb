@@ -447,12 +447,13 @@ object CarteCarnet {
         // Le jeu n'y figure plus : le médaillon le dit déjà, par son emblème
         // et son nom. La date non plus : c'est une donnée technique, la carte
         // n'en montre que la saison, sur son cachet (propriétaire, 2026-10-11).
-        // Sur papier, le numéro est celui de la collection imprimée
-        // ([ImpressionCarte.numero]) : « Wuertduell · n° 012 ». Une carte hors
-        // collection ne porte que le nom du jeu.
+        // Sur papier, le numéro est celui de la carte dans sa boîte, avec le
+        // total de la boîte ([ImpressionCarte.numeroEdition]) :
+        // « Wuertduell · n° 008/052 ». Une carte hors collection ne porte que
+        // le nom du jeu.
         val serie = if (impression) {
-            ImpressionCarte.numero(c.carte.forme, c.carte.nombre, CartesPapier.ensembles(context))
-                ?.let { "${ImpressionCarte.JEU} · " + context.getString(R.string.carte_serie, "%03d".format(Locale.ROOT, it)) }
+            ImpressionCarte.numeroEdition(c.carte.forme, c.carte.nombre, CartesPapier.ensembles(context))
+                ?.let { "${ImpressionCarte.JEU} · " + context.getString(R.string.carte_serie, ImpressionCarte.numeroImprime(it)) }
                 ?: ImpressionCarte.JEU
         } else context.getString(
             R.string.carte_serie,

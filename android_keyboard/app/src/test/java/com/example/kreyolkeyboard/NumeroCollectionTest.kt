@@ -52,6 +52,20 @@ class NumeroCollectionTest {
         assertEquals(208, ImpressionCarte.numero("honnert", 100, e))
     }
 
+    /** Idée 5 : la carte imprime son numéro dans sa boîte, sur le total de la boîte. */
+    @Test
+    fun laCarteDitSonNumeroDansSaBoite() {
+        val e = ensembles()
+        assertEquals(1 to 52, ImpressionCarte.numeroEdition("Kaz", null, e))
+        assertEquals(1 to 52, ImpressionCarte.numeroEdition("Fro", null, e))
+        assertEquals(27 to 52, ImpressionCarte.numeroEdition("Bam", null, e))
+        assertEquals(52 to 52, ImpressionCarte.numeroEdition("honnert", 100, e))
+        assertEquals("027/052", ImpressionCarte.numeroImprime(27 to 52))
+        assertNull(ImpressionCarte.numeroEdition("Fierkelsmaart", null, e))
+        // Une boîte absente ne change pas le numéro des autres.
+        assertEquals(27 to 52, ImpressionCarte.numeroEdition("Bam", null, e - "B1"))
+    }
+
     @Test
     fun horsCollectionPasDeNumero() {
         val e = ensembles()

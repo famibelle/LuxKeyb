@@ -113,7 +113,8 @@ lourde.
 
 ### Sur papier (Wuertduell)
 
-5. **Le total sur le numéro imprimé : « n° 012/054 ».** Kyara imprime
+5. ✅ *Fait le 2026-12-12* (`ImpressionCarte.numeroEdition`, tag `42.2.1.5.0`) : « Wuertduell · n° 027/052 », le numéro de la carte dans sa boîte sur les 52 cartes à jouer de la boîte (les 2 cartes de règle ne sont pas numérotées). Le médaillon dit la boîte, donc deux « 027/052 » ne se confondent pas. La liste des cartes, le BAT et le dessous de la boîte disent les mêmes numéros ; le nom des fichiers des rectos garde le rang dans toute la collection. Planche : `05_numero_imprime.png`, le numéro reste sous la Force et le mot. À revoir sur un vrai BAT.
+   **Le total sur le numéro imprimé : « n° 012/054 ».** Kyara imprime
    « #1052/6736 », et les cartes du commerce font de même. Aujourd'hui
    `ImpressionCarte.numero` donne « Wuertduell · n° 012 », sans total. Le
    total serait celui de l'édition (boîte ou extension), pas de toute la

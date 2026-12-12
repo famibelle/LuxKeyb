@@ -108,8 +108,9 @@ object ImpressionCarte {
      *
      * Un numéro par carte, comme sur les cartes à collectionner : il dit ce
      * qui manque et permet une liste à cocher (idée reprise des cartes du
-     * commerce, 2026-10-27). Sans total : la collection grandit avec les
-     * extensions, et un « / 100 » imprimé serait faux à la suivante.
+     * commerce, 2026-10-27). La carte, elle, imprime son numéro dans sa boîte
+     * avec le total de la boîte ([numeroEdition]) : un « / 100 » de toute la
+     * collection serait faux à l'extension suivante.
      *
      * La carte promotionnelle (FK27, la Fierkelsmaart) est hors numérotation,
      * comme les cartes promo des grands jeux : son édition se lit déjà à
@@ -138,6 +139,33 @@ object ImpressionCarte {
         }
         return null
     }
+
+    /**
+     * Le numéro d'une carte dans sa boîte et le nombre de cartes de la boîte :
+     * « n° 008/052 » (idée 5 de `IDEES-A-EXPLORER.md`, 2026-12-12), comme
+     * les cartes du commerce. Le total est celui de l'édition, qui ne change
+     * plus une fois imprimée, pas celui de la collection, qui grandit. Le
+     * médaillon dit de quelle boîte vient la carte (son paquet n'appartient
+     * qu'à elle) : deux cartes « 008/052 » de boîtes différentes ne se
+     * confondent pas.
+     *
+     * Un ensemble manquant ne change rien aux autres. `null` pour une carte
+     * hors collection. [numero] garde le rang dans toute la collection, qui
+     * range les fichiers des rectos.
+     */
+    fun numeroEdition(forme: String, nombre: Int?, ensembles: Map<String, List<String>>): Pair<Int, Int>? {
+        val cle = if (nombre != null) "$forme#$nombre" else forme
+        for (id in COLLECTION) {
+            val cartes = ensembles[id] ?: continue
+            val i = cartes.indexOf(cle)
+            if (i >= 0) return (i + 1) to cartes.size
+        }
+        return null
+    }
+
+    /** « 008/052 » : [numeroEdition] tel qu'il s'imprime, sur trois chiffres. */
+    fun numeroImprime(n: Pair<Int, Int>): String =
+        "%03d/%03d".format(java.util.Locale.ROOT, n.first, n.second)
 
     /**
      * Les paquets du jeu imprimé, dont le médaillon de la carte porte
