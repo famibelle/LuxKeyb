@@ -283,6 +283,7 @@ object Inclinaison {
      * Coupé avec les animations réduites, comme le reste du mouvement.
      */
     fun balancer(vue: View) {
+        if (!balancementActif) return
         if (balancees.containsKey(vue)) return
         if (Pochette.animationsReduites(vue.context)) return
         perspective(vue)
@@ -291,6 +292,14 @@ object Inclinaison {
         vue.addOnAttachStateChangeListener(b)
         if (vue.isAttachedToWindow) b.armer()
     }
+
+    /**
+     * Coupé sous Robolectric : son horloge avance d'une image chaque fois
+     * qu'une image est demandée, si bien qu'une animation sans fin y fait
+     * tourner `idle()` sans fin. Le test du balancement le rallume, et
+     * n'attend alors qu'avec `idleFor`.
+     */
+    internal var balancementActif = android.os.Build.FINGERPRINT != "robolectric"
 
     /** Le balancement en degrés, de part et d'autre de l'aplomb. */
     private const val BALANCE_Y = 2.5f
@@ -346,6 +355,10 @@ object Inclinaison {
 
         override fun run() {
             if (!arme) return
+            if (!balancementActif) {
+                arme = false
+                return
+            }
             vue.postOnAnimationDelayed(this, CADENCE_MS)
             val t = android.os.SystemClock.uptimeMillis()
             val e = etat(vue)

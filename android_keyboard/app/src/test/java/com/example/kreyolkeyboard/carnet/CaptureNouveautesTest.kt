@@ -444,6 +444,11 @@ class CaptureNouveautesTest {
         poserLesCartes(decor)
         val lecteur = CarnetFragment::class.java.getDeclaredField("lecteur").apply { isAccessible = true }.get(f) as LecteurCartes
         val carte = lecteur.carteMontree!!
+        // Coupé par défaut sous Robolectric (voir `balancementActif`) : on
+        // l'arme à la main, et on n'attend plus qu'avec `idleFor`.
+        Inclinaison.balancementActif = true
+        try {
+        Inclinaison.balancer(carte)
         val avance = { ms: Long -> shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(ms)) }
         val y = mutableListOf<Float>(); val x = mutableListOf<Float>(); val h = mutableListOf<Float>()
         repeat(16) {
@@ -471,6 +476,9 @@ class CaptureNouveautesTest {
         avance(2500)
         println("BALANCE reprise : ${"%.2f".format(juste)} puis ${"%.2f".format(carte.rotationY)}")
         org.junit.Assert.assertTrue("sans à-coup", juste < 0.3f)
+        } finally {
+            Inclinaison.balancementActif = false
+        }
     }
 
     /**
