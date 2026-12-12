@@ -164,12 +164,77 @@ object FicheComplete {
             principal.post {
                 if (page.parent == null) return@post
                 colonne.removeView(attente)
-                if (donnees != null) remplir(ctx, colonne, c, donnees)
+                if (donnees != null) remplir(ctx, hote, colonne, c, donnees)
             }
         }.start()
 
         hote.addView(page, ViewGroup.LayoutParams(-1, -1))
         return page
+    }
+
+    /** Le nombre de cases de la série montrées dans la fiche. */
+    private const val CASES_SERIE = 12
+    private const val COLONNES_SERIE = 4
+
+    /**
+     * Les cases de la série [a] autour de la carte [c] : [CASES_SERIE] au
+     * plus, la carte comprise, posées en rangées de [COLONNES_SERIE]. Une
+     * carte touchée ouvre sa propre fiche par-dessus ; une case vide dit où
+     * trouver sa carte ([OuTrouver]).
+     */
+    private fun grilleSerie(ctx: Context, hote: FrameLayout, c: ContenuCarte, a: Avancement<ContenuCarte>): View {
+        val d = ctx.resources.displayMetrics.density
+        val gouttiere = (8 * d).toInt()
+        val ici = a.emplacements.indexOfFirst { e -> e.cartes.any { it.carte.forme == c.carte.forme } }.coerceAtLeast(0)
+        val debut = (ici - CASES_SERIE / 2).coerceIn(0, (a.total - CASES_SERIE).coerceAtLeast(0))
+        val fenetre = a.emplacements.subList(debut, minOf(a.total, debut + CASES_SERIE))
+        val colonne = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+        // La page occupe tout l'écran, moins ses marges de 20 dp.
+        val largeur = ctx.resources.displayMetrics.widthPixels - (40 * d).toInt()
+        val cote = (largeur - gouttiere * (COLONNES_SERIE - 1)) / COLONNES_SERIE
+        fenetre.chunked(COLONNES_SERIE).forEachIndexed { i, rang ->
+            val ligne = LinearLayout(ctx).apply { orientation = LinearLayout.HORIZONTAL }
+            rang.forEachIndexed { k, e ->
+                val premiere = e.cartes.firstOrNull()
+                val vue = if (premiere != null) {
+                    CarteCarnet.vignette(ctx, premiere, cote).apply {
+                        isClickable = true
+                        // La carte de la fiche est marquée d'un liseré.
+                        if (premiere.carte.forme == c.carte.forme) {
+                            foreground = android.graphics.drawable.GradientDrawable().apply {
+                                cornerRadius = 10 * d
+                                setStroke((3 * d).toInt(), c.rarete.couleur)
+                            }
+                        } else setOnClickListener { ouvrir(hote, premiere) }
+                    }
+                } else EmplacementVide(ctx, a.serie, e.cle).apply {
+                    isClickable = true
+                    setOnClickListener { direOuTrouver(ctx, a.serie, e.cle) }
+                }
+                ligne.addView(vue, LinearLayout.LayoutParams(cote, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                    if (k > 0) leftMargin = gouttiere
+                })
+            }
+            colonne.addView(ligne, LinearLayout.LayoutParams(-1, -2).apply { if (i > 0) topMargin = gouttiere })
+        }
+        return colonne
+    }
+
+    /** Où trouver la carte d'une case vide, lu hors du fil principal. */
+    private fun direOuTrouver(ctx: Context, serie: Serie, cle: String) {
+        val principal = Handler(Looper.getMainLooper())
+        Thread {
+            val texte = runCatching { OuTrouver.texte(ctx, serie, cle) }.getOrNull() ?: return@Thread
+            principal.post {
+                runCatching {
+                    android.app.AlertDialog.Builder(ctx)
+                        .setTitle(R.string.ou_trouver_titre)
+                        .setMessage(texte)
+                        .setPositiveButton(R.string.sa_ok, null)
+                        .show()
+                }
+            }
+        }.start()
     }
 
     /** L'étiquette de la rangée des pastilles, que [remplir] complète de la série. */
@@ -255,7 +320,7 @@ object FicheComplete {
         )
     }
 
-    private fun remplir(ctx: Context, colonne: LinearLayout, c: ContenuCarte, donnees: Donnees) {
+    private fun remplir(ctx: Context, hote: FrameLayout, colonne: LinearLayout, c: ContenuCarte, donnees: Donnees) {
         val d = ctx.resources.displayMetrics.density
         fun dp(v: Float) = (v * d).toInt()
         val res = ctx.resources
@@ -395,6 +460,16 @@ object FicheComplete {
         if (donnees.ouRetrouver.isNotEmpty()) {
             section(ctx.getString(R.string.fiche_ou_retrouver))
             donnees.ouRetrouver.forEach { puce(it) }
+        }
+
+        // Les autres cartes de sa série : idée 17 de `IDEES-A-EXPLORER.md`,
+        // reprise des « Autres persos » de Kyara. Les cartes qu'on a, et les
+        // emplacements vides avec leur indice, comme dans la vue Séries. Une
+        // fenêtre de douze cases autour de la carte : une page des paysages
+        // en compte quatre-vingt-dix.
+        donnees.serie?.takeIf { it.total > 1 }?.let { a ->
+            section(ctx.getString(R.string.fiche_meme_serie))
+            colonne.addView(grilleSerie(ctx, hote, c, a), LinearLayout.LayoutParams(-1, -2))
         }
 
         // Votre histoire avec la carte.

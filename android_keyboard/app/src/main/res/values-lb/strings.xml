@@ -797,6 +797,7 @@
     <string name="dos_revenir">Tippt, fir op d\'Kaart zréckzegoen</string>
     <string name="fiche_voir_tout">Déi ganz Fiche weisen</string>
     <string name="fiche_ou_retrouver">Wou Dir dëst Wuert erëmfannt</string>
+    <string name="fiche_meme_serie">An der selwechter Serie</string>
     <string name="fiche_identite">Steckbréif vum Wuert</string>
     <plurals name="fiche_pastille_gagnee">
         <item quantity="one">Eemol gewonnen</item>

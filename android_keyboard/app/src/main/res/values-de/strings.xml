@@ -797,6 +797,7 @@
     <string name="dos_revenir">Tippen, um zur Karte zurückzukehren</string>
     <string name="fiche_voir_tout">Den ganzen Eintrag ansehen</string>
     <string name="fiche_ou_retrouver">Wo Sie dieses Wort wiederfinden</string>
+    <string name="fiche_meme_serie">In derselben Serie</string>
     <string name="fiche_identite">Steckbrief des Wortes</string>
     <plurals name="fiche_pastille_gagnee">
         <item quantity="one">Einmal gewonnen</item>

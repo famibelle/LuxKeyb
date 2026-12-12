@@ -337,7 +337,8 @@ le verrou, le rang du mot.
     Wuertlück : 2 phrases ». `OuTrouver` sait déjà le compter pour les cases
     vides ; pour une carte possédée, cela sert à la revoir et à faire monter
     sa jauge jusqu'au sceau.
-17. **Les autres cartes de la même série.** En bas de sa fiche, Kyara montre
+17. ✅ *Fait le 2026-12-12* (`FicheComplete.grilleSerie`, tag `42.2.1.17.0`) : douze cases de la série autour de la carte, en rangées de quatre ; une carte touchée ouvre sa fiche, une case vide dit où la trouver. Pas encore de lien vers la vue Séries : le lecteur de cartes ne connaît pas le carnet.
+    **Les autres cartes de la même série.** En bas de sa fiche, Kyara montre
     « Autres persos de Grimgar » en cases « ??? · Rare · à trouver ». Chez
     nous : la série de la carte, ses cartes possédées et ses emplacements
     vides avec leur rareté ; un toucher mène à la vue Séries.
