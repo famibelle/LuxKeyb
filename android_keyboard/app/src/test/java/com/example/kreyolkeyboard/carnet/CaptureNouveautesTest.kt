@@ -556,4 +556,23 @@ class CaptureNouveautesTest {
         poserLesCartes(decor)
         capturer(decor, "14_aide_gestes.png")
     }
+
+    /** Idée 19 : la lueur qui court sur les pointillés de la pochette scellée. */
+    @Test
+    fun lueurPointilles() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val f = ouvrir()
+        val cartes = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+        f.ouvrirPochettePapier(cartes.take(3), emptySet())
+        attendre(5)
+        val decor = f.dialog!!.window!!.decorView
+        val pochette = tous(decor).filterIsInstance<Dechirure>().first()
+        pochette.phaseFigee = 0.3f
+        capturer(decor, "19a_lueur_depart.png")
+        pochette.avance = 0.35f
+        pochette.phaseFigee = 0.6f
+        capturer(decor, "19b_lueur_course.png")
+    }
 }

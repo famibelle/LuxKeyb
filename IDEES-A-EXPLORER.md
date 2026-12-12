@@ -356,7 +356,8 @@ Shōnen Mix et Isekai.*
 La déchirure existe depuis le 2026-12-12 pour le scan d'une carte en papier
 (`carnet/Dechirure.kt`). Kyara montre comment la rendre plus vivante :
 
-19. **Un point lumineux qui court sur les pointillés.** Une lueur blanche
+19. ✅ *Fait le 2026-12-12* (`Dechirure`, lueur, tag `42.2.1.19.0`) : elle part du bout de la déchirure, file au bord en 1,3 s, se repose 0,5 s ; se tait sous le doigt et en animations réduites.
+    **Un point lumineux qui court sur les pointillés.** Une lueur blanche
     parcourt la ligne de déchirure en boucle : elle montre où glisser sans
     rien à lire. Quelques lignes dans `Dechirure`, coupées avec les
     animations réduites.

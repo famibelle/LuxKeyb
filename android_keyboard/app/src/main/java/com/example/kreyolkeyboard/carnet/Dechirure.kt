@@ -66,6 +66,28 @@ class Dechirure(
         color = 0xCCFFFFFF.toInt()
         pathEffect = DashPathEffect(floatArrayOf(7f * d, 6f * d), 0f)
     }
+    /**
+     * La lueur qui court sur les pointillés : idée 19 de
+     * `IDEES-A-EXPLORER.md`, reprise de Kyara. Elle montre où glisser sans
+     * rien à lire, part du bout de la déchirure et file jusqu'au bord, puis
+     * repart après un temps de repos. Elle se tait tant que le doigt est
+     * posé (il sait déjà où aller) et n'existe pas avec les animations
+     * réduites. Un dégradé centré sur l'origine, déplacé par le canevas : rien
+     * à allouer à chaque image.
+     */
+    private val lueur = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        shader = android.graphics.RadialGradient(
+            0f, 0f, RAYON_LUEUR * d,
+            intArrayOf(0xFFFFFFFF.toInt(), 0x99FFFFFF.toInt(), 0x00FFFFFF),
+            floatArrayOf(0f, 0.28f, 1f),
+            android.graphics.Shader.TileMode.CLAMP
+        )
+    }
+    private val origineLueur = android.os.SystemClock.uptimeMillis()
+    private var doigtPose = false
+    /** Pour les captures : la position de la lueur dans sa course, de 0 à 1. */
+    internal var phaseFigee: Float? = null
+
     private val consigne = context.getString(R.string.dechirer_consigne)
     private val compte = context.resources.getQuantityString(R.plurals.dechirer_cartes, nombre, nombre)
 
@@ -114,7 +136,25 @@ class Dechirure(
         }
         // Les pointillés qui restent à déchirer.
         if (avance < 1f) {
-            c.drawLine(max(coupe, corps.left + 6f * d), ligne, corps.right - 6f * d, ligne, pointilles)
+            val debut = max(coupe, corps.left + 6f * d)
+            val fin = corps.right - 6f * d
+            c.drawLine(debut, ligne, fin, ligne, pointilles)
+            if (animations && !finie && !doigtPose && fin > debut) {
+                // 70 % de la période à courir, le reste au repos : un rythme
+                // qui appelle le geste sans clignoter.
+                val phase = phaseFigee ?: (((android.os.SystemClock.uptimeMillis() - origineLueur) %
+                    PERIODE_LUEUR) / PERIODE_LUEUR.toFloat() / 0.7f)
+                if (phase < 1f) {
+                    // Doux au départ et à l'arrivée.
+                    val k = phase * phase * (3f - 2f * phase)
+                    c.save()
+                    c.translate(debut + (fin - debut) * k, ligne)
+                    lueur.alpha = (255 * kotlin.math.sin(Math.PI * phase).toFloat().coerceIn(0f, 1f)).toInt()
+                    c.drawCircle(0f, 0f, RAYON_LUEUR * d, lueur)
+                    c.restore()
+                }
+                if (phaseFigee == null) postInvalidateOnAnimation()
+            }
         }
         // La consigne, sous la pochette.
         if (!finie) {
@@ -243,6 +283,7 @@ class Dechirure(
         when (ev.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 departX = ev.x; departY = ev.y; avanceDepart = avance; glisse = false
+                doigtPose = true
                 parent?.requestDisallowInterceptTouchEvent(true)
             }
             MotionEvent.ACTION_MOVE -> {
@@ -258,7 +299,10 @@ class Dechirure(
                     if (avance >= 1f) finir()
                 }
             }
+            MotionEvent.ACTION_CANCEL -> { doigtPose = false; invalidate() }
             MotionEvent.ACTION_UP -> {
+                doigtPose = false
+                invalidate()
                 if (!glisse) performClick()
                 else if (avance > 0.6f) finir()
             }
@@ -308,6 +352,11 @@ class Dechirure(
     })
 
     companion object {
+        /** La période de la lueur des pointillés, repos compris, en millisecondes. */
+        const val PERIODE_LUEUR = 1800L
+        /** Le rayon de la lueur, en dp. */
+        const val RAYON_LUEUR = 14f
+
         /** Pose la pochette scellée sur [hote], qui s'ouvre dans [surOuverte]. */
         fun poser(hote: ViewGroup, nombre: Int, animations: Boolean, surOuverte: () -> Unit): Dechirure =
             Dechirure(hote.context, nombre, animations, surOuverte).also {
