@@ -575,4 +575,17 @@ class CaptureNouveautesTest {
         pochette.phaseFigee = 0.6f
         capturer(decor, "19b_lueur_course.png")
     }
+
+    /** Idée 13 : la ligne des cartes à une révision d'être acquises. */
+    @Test
+    fun presqueAcquises() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        Carnet.cartes(ctx).take(4).forEach { c ->
+            repeat(Widderhuelen.BOITE_ACQUISE - 1) { Carnet.noter(ctx, c.forme, Verdict.EXACT) }
+        }
+        val f = ouvrir()
+        capturer(f.dialog!!.window!!.decorView, "13_presque_acquises.png")
+    }
 }

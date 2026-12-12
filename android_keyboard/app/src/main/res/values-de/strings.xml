@@ -172,6 +172,10 @@
     <string name="series_resume">%1$d von %2$d Plätzen belegt. Eine Serie ist vollständig, wenn jeder Platz seine Karte hat.</string>
     <string name="serie_progression">%1$d / %2$d</string>
     <string name="theme_du_jour_bandeau">🗓️ Thema des Tages: %1$s · %2$d/%3$d</string>
+    <plurals name="carnet_presque_acquises">
+        <item quantity="one">🏅 %d Karte eine Wiederholung vor dem Ziel ›</item>
+        <item quantity="other">🏅 %d Karten eine Wiederholung vor dem Ziel ›</item>
+    </plurals>
     <string name="theme_du_jour_titre">🗓️ Thema des Tages: %1$s</string>
     <string name="serie_complete">Serie vollständig: %1$s</string>
     <string name="etape_atteinte">Ihre Sammlung zählt jetzt %1$d Karten!</string>

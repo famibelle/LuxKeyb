@@ -284,7 +284,8 @@ et se calculent sur ses données : rien à cacher, rien à expliquer.
     moins une carte peu commune », par exemple. Elle ne s'affiche que si un
     test la vérifie sur **toutes** les grilles ou phrases du jeu, et le test
     casse le jour où une régénération du dictionnaire la rend fausse.
-13. **« Avant le doré » existe déjà : le dire plus haut.** La jauge de niveau
+13. ✅ *Fait le 2026-12-12* (`CarnetFragment.majPresqueAcquises`, tag `42.2.1.13.0`) : « 🏅 4 cartes à une révision d'être acquises › » sous le thème du jour, si au moins une carte est dans le dernier casier ; le toucher ouvre l'Étagère. « Acquise » plutôt que « sceau », le mot déjà affiché ailleurs.
+    **« Avant le doré » existe déjà : le dire plus haut.** La jauge de niveau
     du mot (`Ornement.dessinerBoite`) et le sceau d'un mot acquis
     (`Widderhuelen.BOITE_ACQUISE`) jouent ce rôle. Une ligne du carnet
     pourrait l'annoncer : « 4 cartes à un pas du sceau ». C'est une invitation

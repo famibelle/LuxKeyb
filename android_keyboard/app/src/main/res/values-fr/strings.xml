@@ -172,6 +172,10 @@
     <string name="series_resume">%1$d emplacements remplis sur %2$d. Une série est complète quand chaque emplacement porte sa carte.</string>
     <string name="serie_progression">%1$d / %2$d</string>
     <string name="theme_du_jour_bandeau">🗓️ Thème du jour : %1$s · %2$d/%3$d</string>
+    <plurals name="carnet_presque_acquises">
+        <item quantity="one">🏅 %d carte à une révision d\'être acquise ›</item>
+        <item quantity="other">🏅 %d cartes à une révision d\'être acquises ›</item>
+    </plurals>
     <string name="theme_du_jour_titre">🗓️ Thème du jour : %1$s</string>
     <string name="serie_complete">Série complète : %1$s</string>
     <string name="etape_atteinte">Votre carnet compte maintenant %1$d cartes !</string>

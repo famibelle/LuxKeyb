@@ -71,6 +71,13 @@ class CarnetFragment : DialogFragment() {
     companion object {
         private const val ARG_SUJET = "visite_sujet"
 
+        /**
+         * Le nombre de cartes à une révision réussie d'être acquises, d'après
+         * leurs [boites] : celles du dernier casier avant le sceau.
+         */
+        fun presqueAcquises(boites: List<Int>): Int =
+            boites.count { it == Widderhuelen.BOITE_ACQUISE - 1 }
+
         /** Le carnet ouvert sur un seul sujet de sa visite, choisi dans le sommaire « Visite guidée ». */
         fun pourSujet(sujet: VisiteGuidee.Sujet) = CarnetFragment().apply {
             arguments = android.os.Bundle().apply { putString(ARG_SUJET, sujet.name) }
@@ -201,6 +208,7 @@ class CarnetFragment : DialogFragment() {
     private var boutonARemettre: TextView? = null
     /** Le bandeau de l'Adventskalenner, du 1er décembre au 6 janvier : voir [AdventsKalenner]. */
     private var bandeauAvent: TextView? = null
+    private var bandeauPresqueAcquises: TextView? = null
     /** Le thème du jour : voir [Series.duJour]. */
     private var bandeauTheme: TextView? = null
 
@@ -384,6 +392,28 @@ class CarnetFragment : DialogFragment() {
                 remonterEnHaut()
             }
             bandeauTheme = this
+        })
+        // « 🏅 4 cartes à une révision d'être acquises » : idée 13 de
+        // `IDEES-A-EXPLORER.md`. Le « 6 avant le doré » de Kyara existe déjà
+        // chez nous (la jauge NIVEAU et le sceau d'une carte acquise), mais
+        // rien ne le disait en haut du carnet. Une invitation à réviser, sans
+        // compte à rebours ni date limite ; le toucher ouvre l'étagère, où le
+        // dernier casier montre ces cartes. Voir [majPresqueAcquises].
+        colonne.addView(TextView(ctx).apply {
+            textSize = 14f
+            setTextColor(0xFF5D4037.toInt())
+            setTypeface(null, Typeface.BOLD)
+            setBackgroundColor(0xFFF1F8E9.toInt())
+            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            isClickable = true
+            visibility = View.GONE
+            setOnClickListener {
+                tri = Tri.ETAGERE
+                surlignerTri()
+                remplirGrille()
+                remonterEnHaut()
+            }
+            bandeauPresqueAcquises = this
         })
         colonne.addView(tvResume)
 
@@ -628,6 +658,7 @@ class CarnetFragment : DialogFragment() {
                 majARemettre()
                 majAvent()
                 majTheme()
+                majPresqueAcquises()
                 ouvrir?.let { f -> prets.firstOrNull { it.carte.forme == f }?.let { montrerCarte(it) } }
                 if (ouvrir == null) racine.postDelayed({ proposerVisite() }, 600L)
             }
@@ -2030,6 +2061,14 @@ class CarnetFragment : DialogFragment() {
         bandeauTheme?.apply {
             visibility = if (a != null) View.VISIBLE else View.GONE
             a?.let { text = getString(R.string.theme_du_jour_bandeau, it.titreComplet(ctx), it.remplis, it.total) }
+        }
+    }
+
+    private fun majPresqueAcquises() {
+        val n = presqueAcquises(contenus.map { it.carte.boite })
+        bandeauPresqueAcquises?.apply {
+            visibility = if (n > 0) View.VISIBLE else View.GONE
+            if (n > 0) text = resources.getQuantityString(R.plurals.carnet_presque_acquises, n, n)
         }
     }
 
