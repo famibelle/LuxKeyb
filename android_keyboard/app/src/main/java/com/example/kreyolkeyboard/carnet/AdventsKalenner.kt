@@ -37,12 +37,17 @@ import kotlin.random.Random
  */
 object AdventsKalenner {
 
-    /** Le mot de chaque jour, du 1er au 24 décembre : tous gloses en français dans le LOD. */
+    /**
+     * Le mot de chaque jour, du 1er au 24 décembre : tous glosés en français
+     * dans le LOD. Aucun ne doit être dans [com.example.kreyolkeyboard.MotsEcartes] :
+     * les fêtes civiles (Kleeschen, Chrëschtdag) restent, les mots religieux
+     * (Engel, Krëppchen, Hellegowend) ont été remplacés par des mots d'hiver.
+     */
     val MOTS = listOf(
         "Dezember", "Wanter", "Schnéi", "Schnéiflack", "Käerz", "Kleeschen",
         "Stär", "Schal", "Händschen", "Schlitt", "Äis", "Schockela",
-        "Kichelchen", "Chrëschtmaart", "Kamäin", "Klack", "Lidd", "Engel",
-        "Chrëschtbeemchen", "Krëppchen", "Wonsch", "Kaddo", "Hellegowend", "Chrëschtdag"
+        "Kichelchen", "Chrëschtmaart", "Kamäin", "Klack", "Lidd", "Schnéimännchen",
+        "Chrëschtbeemchen", "Schlittschong", "Wonsch", "Kaddo", "Kakao", "Chrëschtdag"
     )
 
     private const val PREFS = "carnet_avent"

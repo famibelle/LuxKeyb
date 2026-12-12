@@ -166,6 +166,11 @@ lourde.
    Calendrier : la liste des mots et le décor en septembre 2027 ; pour le
    papier, le devis et les essais EN 71 (skill `conformite-jouet`) avant.
 
+   *Fait dans l'appli le 2026-12-12* (`carnet/AdventsKalenner.kt`) : 24 mots
+   vérifiés par `AdventsKalennerTest` (glosés en français, aucun écarté ;
+   Engel, Krëppchen et Hellegowend remplacés par Schnéimännchen,
+   Schlittschong et Kakao). Restent le décor des cases et le papier.
+
 ### Décidé : incliner la carte avec le doigt
 
 *Retenu par le propriétaire le 2026-12-12, à mettre en place.*
@@ -295,6 +300,81 @@ garantie, voir ci-dessous ; une très rare n'est pas chez nous un tirage
 malchanceux, c'est un mot rare), la monnaie (300 ◆) et le minuteur.
 
 À faire ensemble si on le fait : **10** et **11**, une seule fiche par jeu.
+
+### Après l'ouverture : la carte, son dos et sa fiche
+
+*Noté le 2026-12-12, d'après une vidéo de l'ouverture d'un paquet Isekai,
+du bilan, du dos d'une carte et de la fiche d'un personnage.*
+
+Déjà fait dans le carnet : la bande des cartes du paquet, « Tout révéler »
+(« Passer »), le badge « Nouveau », le dos qui s'allume avant une rare, le
+bilan en mosaïque et « Rejouer », le dos de carte avec la date d'obtention,
+le verrou, le rang du mot.
+
+14. **Une phrase d'aide sous la carte ouverte.** Kyara écrit sous la carte
+    « Bouge la souris ou le doigt pour l'incliner · touche la carte pour la
+    retourner ». L'inclinaison au doigt (`CadreOrne`, « La carte en main ») et
+    le dos de carte (`FicheDuMot`) existent, mais rien ne les annonce. Une
+    ligne sous la carte du lecteur (`LecteurCartes`), montrée les premières
+    fois seulement : « Inclinez la carte du doigt · touchez-la pour la
+    retourner ». Le moins cher et le plus utile de la série.
+15. **« Voir la fiche du mot » : une page entière.** Le dos de Kyara mène à
+    une page qui défile (tableau des informations, « Apparitions »). Notre
+    dos a la taille d'une carte et doit couper. Une page complète donnerait
+    les formes du mot en tableau (pluriel, diminutif, conjugaison), tous les
+    exemples, la famille, la série et le lien vers lod.lu.
+16. **« Où retrouver ce mot » pour une carte qu'on a.** Kyara donne pour
+    chaque carte sa chance dans chaque paquet (« Isekai 1,1 % », « Coffret
+    0,31 % »…). Chez nous : « Wuertplaz : 3 grilles · Kräizwuert : 1 grille ·
+    Wuertlück : 2 phrases ». `OuTrouver` sait déjà le compter pour les cases
+    vides ; pour une carte possédée, cela sert à la revoir et à faire monter
+    sa jauge jusqu'au sceau.
+17. **Les autres cartes de la même série.** En bas de sa fiche, Kyara montre
+    « Autres persos de Grimgar » en cases « ??? · Rare · à trouver ». Chez
+    nous : la série de la carte, ses cartes possédées et ses emplacements
+    vides avec leur rareté ; un toucher mène à la vue Séries.
+18. **Le sous-titre du bilan.** Kyara écrit « 5 nouvelles cartes » sous le
+    nom du paquet et pose « Nouveau » au-dessus de chaque carte ; notre
+    bilan met un ✨ dans un coin. À essayer sur une capture avant de trancher.
+
+Écartés : « Joueurs qui l'ont : 93 603 » (il faut un serveur), le marché,
+la cote, « Mettre en vente », « Ordre d'achat », la médiane en ◆, la pastille
+des paquets en attente, la lettre de rareté (C, U, R) dans un coin.
+
+### La pochette scellée et sa déchirure
+
+*Noté le 2026-12-12, d'après trois vidéos de l'ouverture des paquets
+Shōnen Mix et Isekai.*
+
+La déchirure existe depuis le 2026-12-12 pour le scan d'une carte en papier
+(`carnet/Dechirure.kt`). Kyara montre comment la rendre plus vivante :
+
+19. **Un point lumineux qui court sur les pointillés.** Une lueur blanche
+    parcourt la ligne de déchirure en boucle : elle montre où glisser sans
+    rien à lire. Quelques lignes dans `Dechirure`, coupées avec les
+    animations réduites.
+20. **La pochette qui respire.** Au repos, le paquet flotte et penche
+    doucement, et son reflet métallisé bouge : un objet qu'on tient, pas
+    une image.
+21. **Une déchirure qui brille sous le doigt.** Une ligne de lumière suit le
+    doigt sur le bord déchiré, et quelques éclats de papier volent quand la
+    bande part.
+22. **Les cartes qui sortent de la pochette.** La pile dépasse de la pochette
+    ouverte, la première carte monte, déjà entourée de la lueur de sa rareté,
+    puis la pochette tombe et s'efface. Chez nous, la pochette disparaît et
+    `Booster` s'ouvre à sa place : faire sortir les cartes relierait les deux
+    moments. Le plus lourd de la série.
+23. **Un emballage par édition.** Chaque paquet Kyara a sa couleur, son
+    emblème dans un médaillon, son nom, sa devise (« Un autre monde ») et une
+    pastille « 5 cartes ». Pour le Wuertduell, la boîte et chaque extension
+    (Schoul, Natur…) auraient leur pochette au scan ; voir aussi l'idée 7.
+
+Écartés : les ouvertures ×5 et ×10, « Gratuit · 10 restants », « Mythique
+garantie dans 247 boosters au plus », et la déchirure avant chaque pochette
+de jeu (déjà tranché : après une partie, le retournement est la récompense).
+
+À faire d'abord si on le fait : **14** et **19**, qui tiennent chacune en
+quelques lignes.
 
 ### Ce qu'on ne reprend pas
 
