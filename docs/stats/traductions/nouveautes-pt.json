@@ -6,6 +6,133 @@
     "Changements": "Alterações",
     "Rapidité": "Rapidez"
   },
+  "43.0.0": {
+    "intro": "O seu caderno torna-se um livro de palavras: cada carta abre-se na ficha completa da sua palavra, o pacote ganha vida e soa conforme a raridade, e o caderno pode ser pesquisado, ordenado e inclinado com a ponta do dedo.",
+    "sections": [
+      {
+        "titre": "A ficha da palavra",
+        "points": [
+          {
+            "titre": "Cada carta tem a sua ficha",
+            "texte": "Toque na carta aberta e ela vira-se para a ficha da sua palavra. «Ver a ficha completa» abre-a em página inteira, com todos os sentidos, todas as formas e até doze frases de exemplo. No topo, pastilhas indicam a sua série, a sua raridade e quantas vezes a ganhou."
+          },
+          {
+            "titre": "A palavra numa tabela",
+            "texte": "Classe gramatical, plural, particípio passado e auxiliar, pronúncia, nível A1 ou A2, sentido nas outras línguas e quantas vezes a escreveu no teclado."
+          },
+          {
+            "titre": "A conjugação, tempo a tempo",
+            "texte": "Um separador por tempo para os verbos (presente, pretérito, pretérito perfeito composto…), uma tabela para os adjetivos. As formas que já estão no seu caderno aparecem a negrito."
+          },
+          {
+            "titre": "«🔊 Ouvir»",
+            "texte": "A palavra pronunciada pelo dicionário oficial, quando toca no botão. É preciso uma ligação."
+          },
+          {
+            "titre": "Os seus sinónimos e palavras relacionadas, em cartas",
+            "texte": "As que tem, em miniatura, e as outras com a sua raridade e «por encontrar»."
+          },
+          {
+            "titre": "As outras cartas da sua série",
+            "texte": "As que tem e as casas ainda vazias. Toque numa casa vazia para saber onde encontrar a sua carta."
+          },
+          {
+            "titre": "Onde reencontrá-la",
+            "texte": "Uma barra por jogo mostra em quantas grelhas ou frases a palavra volta a aparecer, por exemplo «Kräizwuert: 7 grelhas, 2,5 % de 285»."
+          },
+          {
+            "titre": "As suas revisões ao longo do tempo",
+            "texte": "Uma curva mostra quando a carta subiu de nível e quando recomeçou do início, até ficar aprendida. É desenhada a partir desta versão e fica no seu telemóvel."
+          }
+        ]
+      },
+      {
+        "titre": "O pacote",
+        "points": [
+          {
+            "titre": "Uma casa por carta, por baixo do pacote",
+            "texte": "Cada uma ganha a cor da sua raridade quando a descobre. Quando uma carta faz avançar uma série, o pacote anuncia-o («As paisagens · 36/90»)."
+          },
+          {
+            "titre": "O balanço num relance",
+            "texte": "O pacote inteiro em miniaturas, «3 cartas novas» em grande e «✨ Nova» nas que ainda não tinha. «Jogar outra vez» lança uma nova grelha."
+          },
+          {
+            "titre": "Um som por raridade",
+            "texte": "Um sopro leve quando uma carta passa, uma nota para uma carta comum, depois sons cada vez mais ricos até ao carrilhão de uma muito rara. Nada em modo silencioso ou de vibração."
+          },
+          {
+            "titre": "O pacote de uma carta de papel rasga-se",
+            "texte": "Depois da leitura do código, chega fechado e respira suavemente, e uma luz percorre o tracejado para mostrar onde deslizar o dedo. O rasgão brilha e desfaz-se em faíscas, depois sobe uma coluna de luz da cor da melhor carta, e a primeira carta sai."
+          }
+        ]
+      },
+      {
+        "titre": "O caderno",
+        "points": [
+          {
+            "titre": "Procurar uma palavra",
+            "texte": "Um campo encontra as suas cartas pela palavra, pelas suas outras formas ou pelo sentido, sem se preocupar com os acentos."
+          },
+          {
+            "titre": "Ganha quando, e onde",
+            "texte": "Por baixo da carta aberta: «Ganha a 3 de novembro de 2026 em Wuertplaz»."
+          },
+          {
+            "titre": "A carta segue o seu dedo",
+            "texte": "Mantenha o dedo pousado um instante e incline-a. Um halo da cor da sua raridade envolve as cartas pouco comuns, raras e muito raras."
+          },
+          {
+            "titre": "Bloquear uma carta",
+            "texte": "O cadeado ao lado de «🤝 Ceder» protege-a, para não a dar por engano."
+          },
+          {
+            "titre": "As séries ordenam-se",
+            "texte": "Todas, as mais avançadas ou as completas. O tema do dia destaca uma série que começou."
+          },
+          {
+            "titre": "As cartas quase aprendidas",
+            "texte": "O caderno diz quantas cartas estão a uma só revisão de ficarem aprendidas, e mostra-as com um toque."
+          },
+          {
+            "titre": "O Adventskalenner",
+            "texte": "De 1 a 24 de dezembro, uma palavra de inverno por dia. Uma janela esquecida espera até 6 de janeiro."
+          },
+          {
+            "titre": "Os seus títulos",
+            "texte": "Em Mäi Lëtzebuergesch, onze títulos ganham-se a jogar (primeira carta, as quatro raridades, uma série completa…), e ficam seus."
+          },
+          {
+            "titre": "Uma frase de ajuda por baixo da carta",
+            "texte": "Lembra os gestos nas três primeiras vezes."
+          }
+        ]
+      },
+      {
+        "titre": "Os jogos",
+        "points": [
+          {
+            "titre": "A ficha de cada jogo",
+            "texte": "Em Spiller, «ⓘ Sobre o jogo» no Kräizwuert, Wuertplaz, Wuertlück e Zuelwuert diz quantas palavras pode ganhar, quantas já tem e a parte de cada raridade."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A ficha da palavra «goen», em três ecrãs. 1. No topo, a carta em miniatura e três pastilhas: «Nível A1 · Verbos 1 · 1/32», «Comum», «Ganha uma vez», depois a tabela de identidade: verbo, particípio passado «gaangen», auxiliar «sinn», pronúncia, nível A1, o sentido em alemão, inglês e português, a frequência e o botão «Ouvir». 2. Os sentidos, depois o separador de conjugação aberto no pretérito perfeito composto: «si gaangen», «bass gaangen»… e as outras formas da palavra, as ganhas a negrito. 3. Para a palavra «Haus»: «Onde reencontrar esta palavra», uma barra para o Kräizwuert (7 grelhas, 2,5 % de 285) e outra para o Wuertlück (2 frases); a mesma série, a carta «Haus» e onze casas vazias com a sua palavra; a curva das revisões, que sobe até ao nível 3, recomeça do 0 depois de um ponto vermelho e volta a subir até ao nível 4.",
+        "legende": "A ficha da palavra: a sua identidade, a sua conjugação, a sua série, onde reencontrá-la e as suas revisões ao longo do tempo. Os ecrãs estão em francês."
+      },
+      {
+        "alt": "A ficha do jogo Wuertplaz. Quatro blocos: 1 925 palavras a ganhar, 53 já no seu caderno, 9,3 cartas por grelha em média e a sua carta mais rara, «Ënn». Por baixo, «As suas palavras, por raridade»: muito rara 14 %, rara 20 %, pouco comum 31 %, comum 35 %.",
+        "legende": "Em Spiller, a ficha de um jogo diz o que pode ganhar com ele."
+      },
+      {
+        "alt": "Mäi Lëtzebuergesch, «🏅 Os meus títulos (5 de 11)»: «Um título ganho fica seu para sempre.» Cinco títulos ganhos, a cores: Primeira carta, Pequena coleção, Mão de sorte, As quatro raridades, Presente recebido. Seis títulos ainda a cinzento, com um cadeado: Bela coleção, Grande coleção, Série completa, Volta aos jogos, Carta de papel, Calendário completo.",
+        "legende": "Onze títulos a ganhar a jogar."
+      }
+    ]
+  },
   "42.2.1": {
     "intro": "",
     "sections": [

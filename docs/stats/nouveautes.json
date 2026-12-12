@@ -1,9 +1,156 @@
 {
- "genere_le": "2026-12-11",
- "derniere_version": "42.2.1",
- "derniere_date": "2026-12-11",
+ "genere_le": "2026-12-12",
+ "derniere_version": "43.0.0",
+ "derniere_date": "2026-12-12",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "43.0.0",
+   "date": "2026-12-12",
+   "intro": "Votre carnet devient un livre de mots : chaque carte s'ouvre sur la fiche complète de son mot, la pochette s'anime et sonne selon la rareté, et le carnet se fouille, se trie et se feuillette du bout du doigt.",
+   "sections": [
+    {
+     "emoji": "📖",
+     "titre": "La fiche du mot",
+     "points": [
+      {
+       "titre": "Chaque carte a sa fiche",
+       "texte": "Touchez la carte ouverte, elle se retourne sur la fiche de son mot. « Voir toute la fiche » l'ouvre en page entière, avec tous les sens, toutes les formes et jusqu'à douze phrases d'exemple. En tête, des pastilles disent sa série, sa rareté et combien de fois vous l'avez gagnée."
+      },
+      {
+       "titre": "Le mot en un tableau",
+       "texte": "Nature, pluriel, participe passé et auxiliaire, prononciation, niveau A1 ou A2, sens dans les autres langues, et combien de fois vous l'avez tapé au clavier."
+      },
+      {
+       "titre": "La conjugaison, temps par temps",
+       "texte": "Un onglet par temps pour les verbes (présent, prétérit, passé composé…), un tableau pour les adjectifs. Les formes déjà dans votre carnet sont en gras."
+      },
+      {
+       "titre": "« 🔊 Écouter »",
+       "texte": "Le mot prononcé par le dictionnaire officiel, quand vous touchez le bouton. Il faut une connexion."
+      },
+      {
+       "titre": "Ses synonymes et ses mots apparentés, en cartes",
+       "texte": "Ceux que vous avez en vignette, les autres avec leur rareté et « à trouver »."
+      },
+      {
+       "titre": "Les autres cartes de sa série",
+       "texte": "Celles que vous avez, et les cases encore vides. Touchez une case vide pour savoir où trouver sa carte."
+      },
+      {
+       "titre": "Où le retrouver",
+       "texte": "Une barre par jeu montre dans combien de grilles ou de phrases le mot revient, par exemple « Kräizwuert : 7 grilles, 2,5 % sur 285 »."
+      },
+      {
+       "titre": "Ses révisions dans le temps",
+       "texte": "Une courbe montre quand la carte a monté d'un niveau et quand elle est repartie du début, jusqu'à être acquise. Elle se dessine à partir de cette version, et reste sur votre téléphone."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🎁",
+     "titre": "La pochette",
+     "points": [
+      {
+       "titre": "Une case par carte, sous la pochette",
+       "texte": "Chacune prend la couleur de sa rareté quand vous la découvrez. Quand une carte fait avancer une série, la pochette l'annonce (« Les paysages · 36/90 »)."
+      },
+      {
+       "titre": "Le bilan en un coup d'œil",
+       "texte": "Tout le paquet en vignettes, « 3 nouvelles cartes » en grand et « ✨ Nouvelle » sur celles que vous n'aviez pas. « Rejouer » relance une grille."
+      },
+      {
+       "titre": "Un son par rareté",
+       "texte": "Un léger souffle quand une carte passe, une note pour une commune, puis des sons de plus en plus riches jusqu'au carillon d'une très rare. Rien en mode silencieux ou vibreur."
+      },
+      {
+       "titre": "La pochette d'une carte en papier se déchire",
+       "texte": "Après le scan, elle arrive fermée et respire doucement, et une lueur court sur les pointillés pour montrer où glisser le doigt. La déchirure brille et part en éclats, puis une colonne de lumière à la couleur de la meilleure carte monte, et la première carte sort."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "📚",
+     "titre": "Le carnet",
+     "points": [
+      {
+       "titre": "Chercher un mot",
+       "texte": "Un champ trouve vos cartes par le mot, ses autres formes ou son sens, sans se soucier des accents."
+      },
+      {
+       "titre": "Gagnée quand, et où",
+       "texte": "Sous la carte ouverte, « Gagnée le 3 novembre 2026 dans Wuertplaz »."
+      },
+      {
+       "titre": "La carte suit votre doigt",
+       "texte": "Gardez le doigt posé un instant et inclinez-la. Un halo à la couleur de sa rareté entoure les cartes peu communes, rares et très rares."
+      },
+      {
+       "titre": "Verrouiller une carte",
+       "texte": "Le cadenas à côté de « Céder » la protège, pour ne pas la donner par erreur."
+      },
+      {
+       "titre": "Les séries se trient",
+       "texte": "Toutes, les plus avancées ou les complètes. Le thème du jour met en avant une série que vous avez commencée."
+      },
+      {
+       "titre": "Les cartes presque acquises",
+       "texte": "Le carnet dit combien de cartes ne sont plus qu'à une révision d'être acquises, et les montre d'un toucher."
+      },
+      {
+       "titre": "L'Adventskalenner",
+       "texte": "Du 1er au 24 décembre, un mot de l'hiver par jour. Une case oubliée attend jusqu'au 6 janvier."
+      },
+      {
+       "titre": "Vos titres",
+       "texte": "Dans Mäi Lëtzebuergesch, onze titres se gagnent en jouant (première carte, les quatre raretés, une série complète…), et restent à vous."
+      },
+      {
+       "titre": "Une phrase d'aide sous la carte",
+       "texte": "Elle rappelle les gestes les trois premières fois."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🎲",
+     "titre": "Les jeux",
+     "points": [
+      {
+       "titre": "La fiche de chaque jeu",
+       "texte": "Dans Spiller, « ⓘ Fiche du jeu » sur Kräizwuert, Wuertplaz, Wuertlück et Zuelwuert dit combien de mots il fait gagner, combien vous en avez déjà, et la part de chaque rareté."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fiche_du_mot_43.png",
+     "alt": "La fiche du mot « goen », en trois écrans. 1. En tête, la carte en vignette et trois pastilles : « Niveau A1 · Verbes 1 · 1/32 », « Commun », « Gagnée une fois », puis le tableau d'identité : verbe, participe passé « gaangen », auxiliaire « sinn », prononciation, niveau A1, le sens en allemand, en anglais et en portugais, la fréquence, et le bouton « Écouter ». 2. Les sens en français, puis l'onglet de conjugaison ouvert sur le passé composé : « si gaangen », « bass gaangen »… et les autres formes du mot, les gagnées en gras. 3. Pour le mot « Haus » : « Où retrouver ce mot », une barre pour Kräizwuert (7 grilles, 2,5 % sur 285) et une pour Wuertlück (2 phrases) ; la même série, la carte « Haus » et onze cases vides avec leur mot ; la courbe des révisions, qui monte au niveau 3, repart de 0 après un point rouge et remonte jusqu'au niveau 4.",
+     "legende": "La fiche du mot : son identité, sa conjugaison, sa série, où le retrouver et ses révisions dans le temps."
+    },
+    {
+     "image": "Screenshots/lux_fiche_jeu_wuertplaz.png",
+     "alt": "La fiche du jeu Wuertplaz. Quatre pavés : 1 925 mots à gagner, 53 déjà dans votre carnet, 9,3 cartes par grille en moyenne, et sa carte la plus rare, « Ënn ». Dessous, « Ses mots, par rareté » : très rare 14 %, rare 20 %, peu commun 31 %, commun 35 %.",
+     "legende": "Dans Spiller, la fiche d'un jeu dit ce qu'il peut vous faire gagner."
+    },
+    {
+     "image": "Screenshots/lux_titres.png",
+     "alt": "Mäi Lëtzebuergesch, « Mes titres (5 sur 11) » : « Un titre gagné reste à vous, pour toujours. » Cinq titres gagnés, en couleur : Première carte, Petite collection, Main heureuse, Les quatre raretés, Cadeau reçu. Six titres encore grisés, avec un cadenas : Belle collection, Grande collection, Série complète, Tour des jeux, Carte en papier, Calendrier complet.",
+     "legende": "Onze titres à gagner en jouant."
+    }
+   ],
+   "image": "Screenshots/lux_fiche_du_mot_43.png",
+   "image_alt": "La fiche du mot « goen », en trois écrans. 1. En tête, la carte en vignette et trois pastilles : « Niveau A1 · Verbes 1 · 1/32 », « Commun », « Gagnée une fois », puis le tableau d'identité : verbe, participe passé « gaangen », auxiliaire « sinn », prononciation, niveau A1, le sens en allemand, en anglais et en portugais, la fréquence, et le bouton « Écouter ». 2. Les sens en français, puis l'onglet de conjugaison ouvert sur le passé composé : « si gaangen », « bass gaangen »… et les autres formes du mot, les gagnées en gras. 3. Pour le mot « Haus » : « Où retrouver ce mot », une barre pour Kräizwuert (7 grilles, 2,5 % sur 285) et une pour Wuertlück (2 phrases) ; la même série, la carte « Haus » et onze cases vides avec leur mot ; la courbe des révisions, qui monte au niveau 3, repart de 0 après un point rouge et remonte jusqu'au niveau 4.",
+   "image_legende": "La fiche du mot : son identité, sa conjugaison, sa série, où le retrouver et ses révisions dans le temps."
+  },
   {
    "version": "42.2.1",
    "date": "2026-12-11",
@@ -218,40 +365,6 @@
    "image": "Screenshots/lux_icone_touche.png",
    "image_alt": "Deux vignettes côte à côte. 1. Sur un fond clair, l'icône de l'application : un carré bleu ciel aux angles arrondis, et au centre une touche de clavier blanche en relief portant un E majuscule noir surmonté de deux points rouges, le Ë. 2. Sur un fond sombre, la même icône : le carré devient gris anthracite et la touche gris ardoise, la lettre reste blanche et les deux points restent rouges.",
    "image_legende": "La nouvelle icône, en clair et en sombre : la touche Ë, la lettre qui fait le luxembourgeois."
-  },
-  {
-   "version": "41.1.8",
-   "date": "2026-11-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Le clavier s'appelle désormais « De Lëtzebuerger Clavier »",
-       "texte": "C'est le nom que vous verrez sous l'icône, dans la liste des claviers de votre téléphone et sur Google Play. Rien d'autre ne change : vos mots, vos cartes, votre progression et vos réglages restent tels quels."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_nom_appli.gif",
-     "alt": "L'accueil de l'application : un bandeau bleu portant le nom « De Lëtzebuerger Clavier », les quatre onglets Haut, Spiller, Wierderbuch et Mäi Lëtzebuergesch, puis la carte « Configuration rapide » où l'étape 1 « Activer le clavier » est cochée et l'étape 2 « Sélectionner le clavier » dit : « Choisissez « De Lëtzebuerger Clavier » dans la liste des claviers qui s'affiche. » Un trait jaune se déroule sous le nom dans le bandeau, puis un surligneur jaune éclaire le même nom cité dans l'étape 2 : c'est le même partout.",
-     "legende": "Le nom du bandeau est celui que l'application vous demande de chercher dans votre téléphone."
-    },
-    {
-     "image": "Screenshots/lux_nom_claviers.png",
-     "alt": "L'écran « Clavier à l'écran » des paramètres du téléphone : la ligne Gboard, interrupteur éteint, puis la ligne « 🇱🇺 De Lëtzebuerger Clavier », son icône au lion rouge, interrupteur allumé en bleu.",
-     "legende": "Dans la liste des claviers du téléphone, le nom s'affiche en entier."
-    }
-   ],
-   "image": "Screenshots/lux_nom_appli.gif",
-   "image_alt": "L'accueil de l'application : un bandeau bleu portant le nom « De Lëtzebuerger Clavier », les quatre onglets Haut, Spiller, Wierderbuch et Mäi Lëtzebuergesch, puis la carte « Configuration rapide » où l'étape 1 « Activer le clavier » est cochée et l'étape 2 « Sélectionner le clavier » dit : « Choisissez « De Lëtzebuerger Clavier » dans la liste des claviers qui s'affiche. » Un trait jaune se déroule sous le nom dans le bandeau, puis un surligneur jaune éclaire le même nom cité dans l'étape 2 : c'est le même partout.",
-   "image_legende": "Le nom du bandeau est celui que l'application vous demande de chercher dans votre téléphone."
   }
  ]
 }

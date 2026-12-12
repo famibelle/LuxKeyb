@@ -1,9 +1,156 @@
 {
- "genere_le": "2026-12-11",
- "derniere_version": "42.2.1",
- "derniere_date": "2026-12-11",
+ "genere_le": "2026-12-12",
+ "derniere_version": "43.0.0",
+ "derniere_date": "2026-12-12",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "43.0.0",
+   "date": "2026-12-12",
+   "intro": "Your notebook becomes a book of words: each card opens onto the full page of its word, the pack comes alive and sounds according to rarity, and the notebook can be searched, sorted and tilted with a fingertip.",
+   "sections": [
+    {
+     "emoji": "📖",
+     "titre": "The word page",
+     "points": [
+      {
+       "titre": "Every card has its word page",
+       "texte": "Tap the open card and it turns over onto the page of its word. “See the full entry” opens it full screen, with all the meanings, all the forms and up to twelve example sentences. At the top, badges show its series, its rarity and how many times you have won it."
+      },
+      {
+       "titre": "The word in a table",
+       "texte": "Part of speech, plural, past participle and auxiliary, pronunciation, A1 or A2 level, meaning in the other languages, and how many times you have typed it on the keyboard."
+      },
+      {
+       "titre": "Conjugation, tense by tense",
+       "texte": "One tab per tense for verbs (present, preterite, perfect…), a table for adjectives. The forms already in your notebook are in bold."
+      },
+      {
+       "titre": "“🔊 Listen”",
+       "texte": "The word pronounced by the official dictionary, when you tap the button. It needs a connection."
+      },
+      {
+       "titre": "Its synonyms and related words, as cards",
+       "texte": "The ones you have as thumbnails, the others with their rarity and “to find”."
+      },
+      {
+       "titre": "The other cards in its series",
+       "texte": "The ones you have, and the slots still empty. Tap an empty slot to find out where to get its card."
+      },
+      {
+       "titre": "Where to find it again",
+       "texte": "One bar per game shows in how many grids or sentences the word comes back, for example “Kräizwuert: 7 grids, 2.5% of 285”."
+      },
+      {
+       "titre": "Its reviews over time",
+       "texte": "A curve shows when the card went up a level and when it started again from the beginning, until it is learned. It is drawn from this version on, and stays on your phone."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🎁",
+     "titre": "The pack",
+     "points": [
+      {
+       "titre": "One slot per card, under the pack",
+       "texte": "Each one takes the colour of its rarity when you discover it. When a card moves a series forward, the pack says so (“The landscapes · 36/90”)."
+      },
+      {
+       "titre": "The summary at a glance",
+       "texte": "The whole pack as thumbnails, “3 new cards” in large letters and “✨ New” on the ones you did not have. “Play again” starts a new grid."
+      },
+      {
+       "titre": "A sound for each rarity",
+       "texte": "A soft whoosh when a card goes by, one note for a common card, then richer and richer sounds up to the chime of a very rare one. Nothing in silent or vibrate mode."
+      },
+      {
+       "titre": "The pack of a paper card tears open",
+       "texte": "After the scan, it arrives sealed and breathes gently, and a glow runs along the dotted line to show where to slide your finger. The tear shines and bursts into sparks, then a column of light in the colour of the best card rises, and the first card comes out."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "📚",
+     "titre": "The notebook",
+     "points": [
+      {
+       "titre": "Search for a word",
+       "texte": "A field finds your cards by the word, its other forms or its meaning, without worrying about accents."
+      },
+      {
+       "titre": "Won when, and where",
+       "texte": "Under the open card: “Won on 3 November 2026 in Wuertplaz”."
+      },
+      {
+       "titre": "The card follows your finger",
+       "texte": "Keep your finger on it for a moment and tilt it. A halo in the colour of its rarity surrounds uncommon, rare and very rare cards."
+      },
+      {
+       "titre": "Lock a card",
+       "texte": "The padlock next to “🤝 Give” protects it, so you do not give it away by mistake."
+      },
+      {
+       "titre": "Series can be sorted",
+       "texte": "All, the most advanced or the complete ones. The theme of the day highlights a series you have started."
+      },
+      {
+       "titre": "Cards almost learned",
+       "texte": "The notebook tells you how many cards are just one review away from being learned, and shows them in one tap."
+      },
+      {
+       "titre": "The Adventskalenner",
+       "texte": "From 1 to 24 December, one winter word a day. A forgotten slot waits until 6 January."
+      },
+      {
+       "titre": "Your titles",
+       "texte": "In Mäi Lëtzebuergesch, eleven titles are won by playing (first card, all four rarities, a complete series…), and they stay yours."
+      },
+      {
+       "titre": "A help sentence under the card",
+       "texte": "It reminds you of the gestures the first three times."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🎲",
+     "titre": "The games",
+     "points": [
+      {
+       "titre": "Each game's page",
+       "texte": "In Spiller, “ⓘ Game page” on Kräizwuert, Wuertplaz, Wuertlück and Zuelwuert tells you how many words it can win you, how many you already have, and the share of each rarity."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fiche_du_mot_43.png",
+     "alt": "The page of the word “goen”, in three screens. 1. At the top, the card as a thumbnail and three badges: “Level A1 · Verbs 1 · 1/32”, “Common”, “Won once”, then the identity table: verb, past participle “gaangen”, auxiliary “sinn”, pronunciation, A1 level, the meaning in German, French and Portuguese, the frequency, and the “Listen” button. 2. The meanings, then the conjugation tab open on the perfect tense: “si gaangen”, “bass gaangen”… and the other forms of the word, the ones won in bold. 3. For the word “Haus”: “Where to find this word again”, one bar for Kräizwuert (7 grids, 2.5% of 285) and one for Wuertlück (2 sentences); the same series, the card “Haus” and eleven empty slots with their word; the review curve, which climbs to level 3, starts again from 0 after a red dot and climbs back to level 4.",
+     "legende": "The word page: its identity, its conjugation, its series, where to find it again and its reviews over time. The screens are shown in French."
+    },
+    {
+     "image": "Screenshots/lux_fiche_jeu_wuertplaz.png",
+     "alt": "The page of the game Wuertplaz. Four tiles: 1,925 words to win, 53 already in your notebook, 9.3 cards per grid on average, and its rarest card, “Ënn”. Below, “Its words, by rarity”: very rare 14%, rare 20%, uncommon 31%, common 35%.",
+     "legende": "In Spiller, a game's page tells you what it can win you."
+    },
+    {
+     "image": "Screenshots/lux_titres.png",
+     "alt": "Mäi Lëtzebuergesch, “🏅 My titles (5 of 11)”: “Each title, once earned, stays yours.” Five titles won, in colour: First card, Small collection, Lucky hand, All four rarities, Gift received. Six titles still greyed out, with a padlock: Fine collection, Great collection, Complete series, Round of the games, Paper card, Full calendar.",
+     "legende": "Eleven titles to win by playing."
+    }
+   ],
+   "image": "Screenshots/lux_fiche_du_mot_43.png",
+   "image_alt": "The page of the word “goen”, in three screens. 1. At the top, the card as a thumbnail and three badges: “Level A1 · Verbs 1 · 1/32”, “Common”, “Won once”, then the identity table: verb, past participle “gaangen”, auxiliary “sinn”, pronunciation, A1 level, the meaning in German, French and Portuguese, the frequency, and the “Listen” button. 2. The meanings, then the conjugation tab open on the perfect tense: “si gaangen”, “bass gaangen”… and the other forms of the word, the ones won in bold. 3. For the word “Haus”: “Where to find this word again”, one bar for Kräizwuert (7 grids, 2.5% of 285) and one for Wuertlück (2 sentences); the same series, the card “Haus” and eleven empty slots with their word; the review curve, which climbs to level 3, starts again from 0 after a red dot and climbs back to level 4.",
+   "image_legende": "The word page: its identity, its conjugation, its series, where to find it again and its reviews over time. The screens are shown in French."
+  },
   {
    "version": "42.2.1",
    "date": "2026-12-11",
@@ -218,40 +365,6 @@
    "image": "Screenshots/lux_icone_touche.png",
    "image_alt": "Two thumbnails side by side. 1. On a light background, the app icon: a sky-blue rounded square with, at its centre, a raised white keyboard key carrying a black capital E topped with two red dots, the Ë. 2. On a dark background, the same icon: the square turns charcoal grey and the key slate grey, the letter stays white and the dots stay red.",
    "image_legende": "The new icon, light and dark: the Ë key, the letter that makes Luxembourgish."
-  },
-  {
-   "version": "41.1.8",
-   "date": "2026-11-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The keyboard is now called « De Lëtzebuerger Clavier »",
-       "texte": "That is the name you will see under the icon, in your phone's list of keyboards and on Google Play. Nothing else changes: your words, your cards, your progress and your settings stay as they are."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_nom_appli.gif",
-     "alt": "The app's home screen: a blue bar carrying the name « De Lëtzebuerger Clavier », the four tabs Haut, Spiller, Wierderbuch and Mäi Lëtzebuergesch, then the « Configuration rapide » card where step 1, « Activer le clavier » (turn the keyboard on), is ticked and step 2, « Sélectionner le clavier » (pick the keyboard), reads: « Choisissez « De Lëtzebuerger Clavier » dans la liste des claviers qui s'affiche. » (Choose « De Lëtzebuerger Clavier » in the list of keyboards that appears.) A yellow line unrolls under the name in the bar, then a yellow highlighter lights up the same name quoted in step 2: it is the same everywhere.",
-     "legende": "The name in the bar is the one the app asks you to look for on your phone."
-    },
-    {
-     "image": "Screenshots/lux_nom_claviers.png",
-     "alt": "The phone's « Clavier à l'écran » (on-screen keyboard) settings screen: the Gboard row with its switch off, then the row « 🇱🇺 De Lëtzebuerger Clavier », its red lion icon, switch on in blue.",
-     "legende": "In the phone's list of keyboards, the name shows in full."
-    }
-   ],
-   "image": "Screenshots/lux_nom_appli.gif",
-   "image_alt": "The app's home screen: a blue bar carrying the name « De Lëtzebuerger Clavier », the four tabs Haut, Spiller, Wierderbuch and Mäi Lëtzebuergesch, then the « Configuration rapide » card where step 1, « Activer le clavier » (turn the keyboard on), is ticked and step 2, « Sélectionner le clavier » (pick the keyboard), reads: « Choisissez « De Lëtzebuerger Clavier » dans la liste des claviers qui s'affiche. » (Choose « De Lëtzebuerger Clavier » in the list of keyboards that appears.) A yellow line unrolls under the name in the bar, then a yellow highlighter lights up the same name quoted in step 2: it is the same everywhere.",
-   "image_legende": "The name in the bar is the one the app asks you to look for on your phone."
   }
  ]
 }

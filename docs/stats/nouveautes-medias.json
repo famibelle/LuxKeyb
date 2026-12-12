@@ -772,5 +772,24 @@
         "legende": "La visite dit simplement quoi faire."
       }
     ]
+  },
+  "43.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_fiche_du_mot_43.png",
+        "alt": "La fiche du mot « goen », en trois écrans. 1. En tête, la carte en vignette et trois pastilles : « Niveau A1 · Verbes 1 · 1/32 », « Commun », « Gagnée une fois », puis le tableau d'identité : verbe, participe passé « gaangen », auxiliaire « sinn », prononciation, niveau A1, le sens en allemand, en anglais et en portugais, la fréquence, et le bouton « Écouter ». 2. Les sens en français, puis l'onglet de conjugaison ouvert sur le passé composé : « si gaangen », « bass gaangen »… et les autres formes du mot, les gagnées en gras. 3. Pour le mot « Haus » : « Où retrouver ce mot », une barre pour Kräizwuert (7 grilles, 2,5 % sur 285) et une pour Wuertlück (2 phrases) ; la même série, la carte « Haus » et onze cases vides avec leur mot ; la courbe des révisions, qui monte au niveau 3, repart de 0 après un point rouge et remonte jusqu'au niveau 4.",
+        "legende": "La fiche du mot : son identité, sa conjugaison, sa série, où le retrouver et ses révisions dans le temps."
+      },
+      {
+        "image": "Screenshots/lux_fiche_jeu_wuertplaz.png",
+        "alt": "La fiche du jeu Wuertplaz. Quatre pavés : 1 925 mots à gagner, 53 déjà dans votre carnet, 9,3 cartes par grille en moyenne, et sa carte la plus rare, « Ënn ». Dessous, « Ses mots, par rareté » : très rare 14 %, rare 20 %, peu commun 31 %, commun 35 %.",
+        "legende": "Dans Spiller, la fiche d'un jeu dit ce qu'il peut vous faire gagner."
+      },
+      {
+        "image": "Screenshots/lux_titres.png",
+        "alt": "Mäi Lëtzebuergesch, « Mes titres (5 sur 11) » : « Un titre gagné reste à vous, pour toujours. » Cinq titres gagnés, en couleur : Première carte, Petite collection, Main heureuse, Les quatre raretés, Cadeau reçu. Six titres encore grisés, avec un cadenas : Belle collection, Grande collection, Série complète, Tour des jeux, Carte en papier, Calendrier complet.",
+        "legende": "Onze titres à gagner en jouant."
+      }
+    ]
   }
 }
