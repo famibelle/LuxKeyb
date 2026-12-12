@@ -411,7 +411,9 @@ class CaptureNouveautesTest {
             val rotation = carte.rotationY
             org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(16))
             decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP))
-            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
+            // Pas d'attente ensuite : le rang change dès le geste fini, et
+            // laisser tourner les images redessine la carte animée sans fin
+            // sous Robolectric.
             return rotation
         }
         // Lent : 3 dp par image, environ 190 dp/s, sur 90 dp.
