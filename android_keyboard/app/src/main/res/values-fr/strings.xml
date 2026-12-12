@@ -797,6 +797,8 @@
     <string name="dos_revenir">Touchez pour revenir à la carte</string>
     <string name="fiche_voir_tout">Voir toute la fiche</string>
     <string name="fiche_ou_retrouver">Où retrouver ce mot</string>
+    <string name="fiche_barre_sur">sur %1$s</string>
+    <string name="fiche_ou_retrouver_hasard">Les autres jeux tirent leurs mots au hasard : ils peuvent aussi vous le donner.</string>
     <string name="fiche_meme_serie">Dans la même série</string>
     <string name="fiche_identite">Identité du mot</string>
     <plurals name="fiche_pastille_gagnee">

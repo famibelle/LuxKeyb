@@ -518,7 +518,8 @@ Mäi Lëtzebuergesch compte déjà).
     « favoris », et ne quitte pas le téléphone. Les traductions montrent les
     langues autres que celle de l'interface ; en luxembourgeois, le sens
     reste en français, comme partout dans l'appli.
-27. **« Chance par booster » devient « Où le retrouver », en barres.** Les
+27. ✅ *Fait le 2026-12-12* (`FicheComplete.barre`, `OuTrouver.comptesMot`, tag `42.2.1.27.0`) : une barre à la couleur du jeu, « 2,5 % sur 285 », et une ligne pour les jeux au hasard.
+    **« Chance par booster » devient « Où le retrouver », en barres.** Les
     comptes de `OuTrouver.lignesMot`, rapportés au total du jeu
     (« Wuertplaz : 1 grille sur 120 », « Wuertlück : 2 phrases sur 1 500 »),
     une barre et un pourcentage par jeu. Les jeux qui tirent leurs mots au

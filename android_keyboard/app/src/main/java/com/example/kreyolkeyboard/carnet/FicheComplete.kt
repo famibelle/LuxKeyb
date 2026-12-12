@@ -69,7 +69,7 @@ object FicheComplete {
         val fiche: TranslationDictionary.Resultat,
         val exemples: List<TranslationDictionary.Exemple>,
         val gagnees: Set<String>,
-        val ouRetrouver: List<String>,
+        val ouRetrouver: List<OuTrouver.Compte>,
         val identite: IdentiteMot.Identite?,
         val foisTapee: Int,
         val serie: Avancement<ContenuCarte>?
@@ -170,6 +170,60 @@ object FicheComplete {
 
         hote.addView(page, ViewGroup.LayoutParams(-1, -1))
         return page
+    }
+
+    /**
+     * La barre d'un jeu : sa ligne (« 🧩 Kräizwuert : 7 grilles »), puis la
+     * part du jeu qui contient le mot, en barre et en pourcentage, avec le
+     * total (« sur 1 200 »). Une barre minuscule reste visible : une grille
+     * sur mille se trouve quand même.
+     */
+    private fun barre(ctx: Context, c: OuTrouver.Compte, accent: Int): View {
+        val d = ctx.resources.displayMetrics.density
+        val locale = ctx.resources.configuration.locales[0]
+        val part = if (c.total > 0) c.n.toFloat() / c.total else 0f
+        val pourcent = java.text.NumberFormat.getPercentInstance(locale).apply {
+            maximumFractionDigits = if (part < 0.1f) 1 else 0
+        }.format(part)
+        val bloc = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, (2 * d).toInt(), 0, (8 * d).toInt())
+        }
+        bloc.addView(TextView(ctx).apply {
+            text = OuTrouver.ligne(ctx, c)
+            textSize = 15f
+            setTextColor(TEXTE)
+        })
+        val rang = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, (4 * d).toInt(), 0, 0)
+        }
+        val fond = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = 5 * d; setColor(0xFFECE6D8.toInt())
+            }
+        }
+        val vue = part.coerceIn(0.015f, 1f)
+        fond.addView(View(ctx).apply {
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = 5 * d; setColor(c.jeu.couleur)
+            }
+        }, LinearLayout.LayoutParams(0, -1, vue))
+        fond.addView(View(ctx), LinearLayout.LayoutParams(0, -1, 1f - vue))
+        rang.addView(fond, LinearLayout.LayoutParams(0, (10 * d).toInt(), 1f))
+        rang.addView(TextView(ctx).apply {
+            text = pourcent + " " + ctx.getString(R.string.fiche_barre_sur,
+                java.text.NumberFormat.getIntegerInstance(locale).format(c.total))
+            textSize = 12f
+            setTextColor(DOUX)
+            gravity = Gravity.END
+            maxLines = 1
+            setPadding((10 * d).toInt(), 0, 0, 0)
+        }, LinearLayout.LayoutParams((112 * d).toInt(), -2))
+        bloc.addView(rang)
+        return bloc
     }
 
     /** Le nombre de cases de la série montrées dans la fiche. */
@@ -311,7 +365,7 @@ object FicheComplete {
             fiche = fiche,
             exemples = runCatching { TranslationDictionary.exemplesTraduits(ctx, fiche) }.getOrDefault(emptyList()),
             gagnees = Carnet.cartes(ctx).mapTo(HashSet()) { it.forme },
-            ouRetrouver = if (c.carte.nombre != null) emptyList() else OuTrouver.lignesMot(ctx, c.carte.forme),
+            ouRetrouver = if (c.carte.nombre != null) emptyList() else OuTrouver.comptesMot(ctx, c.carte.forme),
             identite = (TranslationDictionary.articleLod(ctx, fiche.mot)
                 ?: TranslationDictionary.articleLod(ctx, c.carte.forme))
                 ?.let { runCatching { IdentiteMot.lire(ctx, it) }.getOrNull() },
@@ -459,7 +513,17 @@ object FicheComplete {
         // Où le retrouver : les grilles et les phrases qui le contiennent.
         if (donnees.ouRetrouver.isNotEmpty()) {
             section(ctx.getString(R.string.fiche_ou_retrouver))
-            donnees.ouRetrouver.forEach { puce(it) }
+            // Une barre par jeu, rapportée à tout le jeu : idée 27, la
+            // « chance par booster » de Kyara, mais vraie, nos grilles étant
+            // fixes. Les jeux au hasard ne sont pas chiffrés.
+            donnees.ouRetrouver.forEach { colonne.addView(barre(ctx, it, accent), LinearLayout.LayoutParams(-1, -2)) }
+            colonne.addView(TextView(ctx).apply {
+                text = ctx.getString(R.string.fiche_ou_retrouver_hasard)
+                textSize = 13f
+                setTypeface(null, Typeface.ITALIC)
+                setTextColor(DOUX)
+                setPadding(0, dp(4f), 0, 0)
+            })
         }
 
         // Les autres cartes de sa série : idée 17 de `IDEES-A-EXPLORER.md`,

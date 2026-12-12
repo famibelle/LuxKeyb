@@ -42,30 +42,41 @@ object OuTrouver {
         else (listOf(context.getString(R.string.ou_trouver_dans)) + lignes.map { "•  $it" }).joinToString("\n")
     }
 
-    /** Une ligne par jeu qui contient le mot (« 🔤 Kräizwuert : 2 grilles »), vide s'il n'y en a aucun. */
-    internal fun lignesMot(context: Context, forme: String): List<String> {
-        val res = context.resources
+    /**
+     * Ce qu'un jeu contient d'un mot : [n] grilles ou phrases sur les
+     * [total] du jeu. Idée 27 de `IDEES-A-EXPLORER.md` : la « chance par
+     * booster » de Kyara, en vrai, puisque nos grilles sont fixes.
+     */
+    data class Compte(val jeu: JeuCarte, val n: Int, val total: Int, val phrases: Boolean)
+
+    /** Les jeux qui contiennent le mot [forme], avec leurs comptes ; vide s'il n'y en a aucun. */
+    internal fun comptesMot(context: Context, forme: String): List<Compte> {
         val kraizwuert = runCatching {
-            CrosswordData.loadGrids(context).count { g -> g.words.any { it.canonical == forme } }
-        }.getOrDefault(0)
+            CrosswordData.loadGrids(context).let { g -> g.count { it.words.any { w -> w.canonical == forme } } to g.size }
+        }.getOrDefault(0 to 0)
         val wuertplaz = runCatching {
-            ChasseCroiseData.loadGrids(context).count { g -> g.words.any { it.canonical == forme } }
-        }.getOrDefault(0)
+            ChasseCroiseData.loadGrids(context).let { g -> g.count { it.words.any { w -> w.canonical == forme } } to g.size }
+        }.getOrDefault(0 to 0)
         val wuertlueck = runCatching {
-            ClozeData.loadQuestions(context).count { it.answer == forme }
-        }.getOrDefault(0)
-        return listOfNotNull(
-            kraizwuert.takeIf { it > 0 }?.let {
-                "${JeuCarte.KRAIZWUERT.emoji} " + res.getQuantityString(R.plurals.ou_trouver_grilles, it, JeuCarte.KRAIZWUERT.libelle(context), it)
-            },
-            wuertplaz.takeIf { it > 0 }?.let {
-                "${JeuCarte.WUERTPLAZ.emoji} " + res.getQuantityString(R.plurals.ou_trouver_grilles, it, JeuCarte.WUERTPLAZ.libelle(context), it)
-            },
-            wuertlueck.takeIf { it > 0 }?.let {
-                "${JeuCarte.WUERTLUECK.emoji} " + res.getQuantityString(R.plurals.ou_trouver_phrases, it, it)
-            }
-        )
+            ClozeData.loadQuestions(context).let { q -> q.count { it.answer == forme } to q.size }
+        }.getOrDefault(0 to 0)
+        return listOf(
+            Compte(JeuCarte.KRAIZWUERT, kraizwuert.first, kraizwuert.second, false),
+            Compte(JeuCarte.WUERTPLAZ, wuertplaz.first, wuertplaz.second, false),
+            Compte(JeuCarte.WUERTLUECK, wuertlueck.first, wuertlueck.second, true)
+        ).filter { it.n > 0 }
     }
+
+    /** La ligne d'un compte : « 🧩 Kräizwuert : 2 grilles ». */
+    internal fun ligne(context: Context, c: Compte): String {
+        val res = context.resources
+        return "${c.jeu.emoji} " + if (c.phrases) res.getQuantityString(R.plurals.ou_trouver_phrases, c.n, c.n)
+        else res.getQuantityString(R.plurals.ou_trouver_grilles, c.n, c.jeu.libelle(context), c.n)
+    }
+
+    /** Une ligne par jeu qui contient le mot (« 🔤 Kräizwuert : 2 grilles »), vide s'il n'y en a aucun. */
+    internal fun lignesMot(context: Context, forme: String): List<String> =
+        comptesMot(context, forme).map { ligne(context, it) }
 
     private fun heure(context: Context, r: Rarete): String = context.getString(
         when (r) {
