@@ -239,13 +239,13 @@ class CarnetRareteTest {
     @Test
     fun `les identifiants de jeu sont uniques et stables`() {
         val ids = JeuCarte.values().map { it.id }
-        assertEquals(10, ids.size)
-        assertEquals(10, ids.toSet().size)
+        assertEquals(11, ids.size)
+        assertEquals(11, ids.toSet().size)
         assertEquals(
-            listOf("ws", "wm", "wr", "wl", "zw", "kw", "wp", "ac", "cd", "pp"),
+            listOf("ws", "wm", "wr", "wl", "zw", "kw", "wp", "ac", "cd", "pp", "ak"),
             ids
         )
-        assertEquals("la bienvenue, le cadeau et le papier ne sont pas des jeux", 7, JeuCarte.JEUX.size)
+        assertEquals("la bienvenue, le cadeau, le papier et l'Avent ne sont pas des jeux", 7, JeuCarte.JEUX.size)
         JeuCarte.values().forEach {
             assertEquals("l'identifiant reste court", 2, it.id.length)
             assertEquals(it, JeuCarte.parId(it.id))
@@ -260,9 +260,9 @@ class CarnetRareteTest {
      */
     @Test
     fun `chaque jeu se distingue a l'oeil`() {
-        assertEquals(10, JeuCarte.values().map { it.emoji }.toSet().size)
-        assertEquals(10, JeuCarte.values().map { it.couleur }.toSet().size)
-        assertEquals(10, JeuCarte.values().map { it.nom }.toSet().size)
+        assertEquals(11, JeuCarte.values().map { it.emoji }.toSet().size)
+        assertEquals(11, JeuCarte.values().map { it.couleur }.toSet().size)
+        assertEquals(11, JeuCarte.values().map { it.nom }.toSet().size)
     }
 
     /**

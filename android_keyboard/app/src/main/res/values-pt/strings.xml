@@ -796,7 +796,7 @@
     <string name="dos_rarete_3">Lê-se raramente: uma bela captura!</string>
     <string name="dos_famille_legende">A negrito: as formas que já estão na sua coleção.</string>
     <plurals name="dos_rencontres">
-        <item quantity="one">Encontrada %d vez nos jogos</item>
+        <item quantity="one">Encontrada uma vez nos jogos</item>
         <item quantity="other">Encontrada %d vezes nos jogos</item>
     </plurals>
     <plurals name="dos_prochaine_dans">

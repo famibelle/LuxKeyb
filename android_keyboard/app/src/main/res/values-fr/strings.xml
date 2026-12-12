@@ -796,7 +796,7 @@
     <string name="dos_rarete_3">On le lit rarement : une belle prise !</string>
     <string name="dos_famille_legende">En gras : les formes déjà dans votre carnet.</string>
     <plurals name="dos_rencontres">
-        <item quantity="one">Rencontré %d fois dans les jeux</item>
+        <item quantity="one">Rencontré une fois dans les jeux</item>
         <item quantity="other">Rencontré %d fois dans les jeux</item>
     </plurals>
     <plurals name="dos_prochaine_dans">
