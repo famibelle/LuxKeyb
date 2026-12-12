@@ -201,6 +201,8 @@ class CarnetFragment : DialogFragment() {
     private var boutonARemettre: TextView? = null
     /** Le bandeau de l'Adventskalenner, du 1er décembre au 6 janvier : voir [AdventsKalenner]. */
     private var bandeauAvent: TextView? = null
+    /** Le thème du jour : voir [Series.duJour]. */
+    private var bandeauTheme: TextView? = null
 
     private var vueCession: VueCession? = null
 
@@ -364,6 +366,24 @@ class CarnetFragment : DialogFragment() {
             visibility = View.GONE
             setOnClickListener { montrerAvent() }
             bandeauAvent = this
+        })
+        colonne.addView(TextView(ctx).apply {
+            textSize = 14f
+            setTextColor(assombrir(Carnet.COULEUR, 0.35f))
+            setTypeface(null, Typeface.BOLD)
+            setBackgroundColor(0xFFFFF3D6.toInt())
+            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            isClickable = true
+            visibility = View.GONE
+            setOnClickListener {
+                // La vue Séries montre le thème du jour en tête, quel que soit le filtre.
+                if (filtreSeries == FiltreSeries.COMPLETES) filtreSeries = FiltreSeries.TOUTES
+                tri = Tri.SERIES
+                surlignerTri()
+                remplirGrille()
+                remonterEnHaut()
+            }
+            bandeauTheme = this
         })
         colonne.addView(tvResume)
 
@@ -607,6 +627,7 @@ class CarnetFragment : DialogFragment() {
                 remplirGrille()
                 majARemettre()
                 majAvent()
+                majTheme()
                 ouvrir?.let { f -> prets.firstOrNull { it.carte.forme == f }?.let { montrerCarte(it) } }
                 if (ouvrir == null) racine.postDelayed({ proposerVisite() }, 600L)
             }
@@ -1429,13 +1450,16 @@ class CarnetFragment : DialogFragment() {
         // Les plus avancées : la part remplie décide, puis le nombre de cases
         // qui manquent (à part égale, celle à qui il manque deux cartes passe
         // avant celle à qui il en manque vingt).
-        val series = when (filtreSeries) {
+        val classees = when (filtreSeries) {
             FiltreSeries.TOUTES -> toutes
             FiltreSeries.COMPLETES -> toutes.filter { it.complete }
             FiltreSeries.EN_COURS -> toutes.filter { !it.complete && it.total > 0 }
                 .sortedWith(compareByDescending<Avancement<ContenuCarte>> { it.remplis.toFloat() / it.total }
                     .thenBy { it.total - it.remplis })
         }
+        // Le thème du jour passe en tête, sous son propre titre : voir [Series.duJour].
+        val duJour = if (filtreSeries == FiltreSeries.COMPLETES) null else Series.duJour(toutes)
+        val series = if (duJour == null) classees else listOf(duJour) + classees.filter { it !== duJour }
         // Triées, les pages d'une même série se dispersent : chacune porte
         // alors son titre complet, et l'en-tête de série disparaît.
         val trie = filtreSeries == FiltreSeries.EN_COURS
@@ -1461,7 +1485,7 @@ class CarnetFragment : DialogFragment() {
         // Les séries en pages (essentiels, niveau A1) : un en-tête les annonce
         // une fois, chaque thème garde ensuite son titre.
         val premieresPages = if (trie) emptySet()
-        else series.filter { it.serie.parPages }.distinctBy { it.serie }.toSet()
+        else series.filter { it.serie.parPages && it !== duJour }.distinctBy { it.serie }.toSet()
         series.forEach { a ->
             if (a in premieresPages) {
                 etapes += (48 * d).toInt() to { conteneurGrille.addView(TextView(ctx).apply {
@@ -1484,7 +1508,11 @@ class CarnetFragment : DialogFragment() {
                 ).apply { setMargins(0, (16 * d).toInt(), 0, (10 * d).toInt()) }
                 addView(TextView(ctx).apply {
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                    text = if (trie) a.titreComplet(ctx) else a.titre(ctx)
+                    text = when {
+                        a === duJour -> getString(R.string.theme_du_jour_titre, a.titreComplet(ctx))
+                        trie -> a.titreComplet(ctx)
+                        else -> a.titre(ctx)
+                    }
                     textSize = 15f
                     setTypeface(null, Typeface.BOLD)
                     setTextColor(accent)
@@ -1965,6 +1993,15 @@ class CarnetFragment : DialogFragment() {
     private fun montrerRemiseEnAttente() {
         val ctx = context ?: return
         Cession.remisesEnAttente(ctx).firstOrNull()?.let { montrerRemise(it) } ?: majARemettre()
+    }
+
+    private fun majTheme() {
+        val ctx = context ?: return
+        val a = if (contenus.isEmpty()) null else runCatching { Series.duJour(Series.toutes(ctx, contenus)) }.getOrNull()
+        bandeauTheme?.apply {
+            visibility = if (a != null) View.VISIBLE else View.GONE
+            a?.let { text = getString(R.string.theme_du_jour_bandeau, it.titreComplet(ctx), it.remplis, it.total) }
+        }
     }
 
     private fun majAvent() {

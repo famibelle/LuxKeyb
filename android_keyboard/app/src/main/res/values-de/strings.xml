@@ -171,6 +171,8 @@
     <string name="serie_paysages">Die Landschaften</string>
     <string name="series_resume">%1$d von %2$d Plätzen belegt. Eine Serie ist vollständig, wenn jeder Platz seine Karte hat.</string>
     <string name="serie_progression">%1$d / %2$d</string>
+    <string name="theme_du_jour_bandeau">🗓️ Thema des Tages: %1$s · %2$d/%3$d</string>
+    <string name="theme_du_jour_titre">🗓️ Thema des Tages: %1$s</string>
     <string name="serie_complete">Serie vollständig: %1$s</string>
     <string name="etape_atteinte">Ihre Sammlung zählt jetzt %1$d Karten!</string>
     <string name="serie_complete_court">Vollständig ✓</string>

@@ -397,4 +397,18 @@ class CaptureNouveautesTest {
         attendre(10)
         capturer(f.dialog!!.window!!.decorView, "22d_carte_avent.png")
     }
+
+    /** Idée 21 : le bandeau du thème du jour, puis la vue Séries qui le met en tête. */
+    @Test
+    fun themeDuJour() {
+        assumeTrue(actif())
+        remplir()
+        AdventsKalenner.maintenant = { java.util.Calendar.getInstance().apply { set(2026, java.util.Calendar.MARCH, 3) } }
+        Series.aujourdhui = { 20_515L }
+        val f = ouvrir()
+        capturer(f.dialog!!.window!!.decorView, "21a_bandeau_theme.png")
+        (champ(f, "bandeauTheme") as View).performClick()
+        attendre()
+        capturer(f.dialog!!.window!!.decorView, "21b_theme_du_jour.png")
+    }
 }
