@@ -217,6 +217,15 @@ envisagées sont moins bonnes :
   résultat dépend de la main, et un enfant lent ne pourrait plus
   feuilleter.
 
+**Revu le 2026-12-12.** À l'usage, le propriétaire changeait de carte en
+voulant l'incliner : un glissé posé sans pause ne se pense pas comme un
+« feuilleter ». La vitesse départage désormais **sur la carte** : un doigt
+qui part lentement (sous 500 dp/s, mesurés depuis le moment où il quitte
+son point d'appui) prend la carte en main et l'incline, un geste vif la
+chasse ou la repose. Hors de la carte, tout glissé feuillette comme avant,
+et l'appui maintenu un quart de seconde met toujours la carte en main
+(`VoileGlissable.lentSurLaCarte`, `Carton.prendreEnMain`).
+
 **Règles proposées :**
 - tant que le doigt tient la carte, c'est lui qui dicte l'orientation, et
   le capteur se tait ; au lâcher, la carte revient vers l'orientation du

@@ -368,6 +368,64 @@ class CaptureNouveautesTest {
     }
 
     /**
+     * Sur la carte ouverte, un glissé lent l'incline sans changer de carte, et
+     * un geste vif passe à la voisine (2026-12-12). Les gestes passent par la
+     * racine de la fenêtre, pour que le voile ait son mot à dire.
+     */
+    @Test
+    fun glisseLentInclineGesteVifFeuillette() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        val toutes = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+        val c = toutes.first { it.rarete == Rarete.TRES_RARE }
+        val autre = toutes.first { it !== c }
+        CarnetFragment::class.java.getDeclaredMethod("montrerCarte", ContenuCarte::class.java, List::class.java)
+            .apply { isAccessible = true }.invoke(f, c, listOf(c, autre))
+        attendre()
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5)
+        poserLesCartes(decor)
+        val lecteur = CarnetFragment::class.java.getDeclaredField("lecteur").apply { isAccessible = true }.get(f) as LecteurCartes
+        val rang = LecteurCartes::class.java.getDeclaredField("rang").apply { isAccessible = true }
+        val carte = lecteur.carteMontree as Carton
+        carte.sensibleAuDoigt = true
+        val o = IntArray(2); carte.getLocationOnScreen(o)
+        val x0 = o[0] + carte.width * 0.5f; val y0 = o[1] + carte.height * 0.5f
+        val dp = ctx.resources.displayMetrics.density
+        fun geste(pasDp: Float, n: Int) {
+            val t0 = android.os.SystemClock.uptimeMillis()
+            fun ev(a: Int, x: Float, dt: Long) = android.view.MotionEvent.obtain(t0, t0 + dt, a, x, y0, 0)
+            decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_DOWN, x0, 0))
+            var x = x0
+            for (i in 1..n) { x -= pasDp * dp; decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_MOVE, x, 16L * i)) }
+            decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP, x, 16L * n + 16))
+        }
+        // Lent : 3 dp par image, environ 190 dp/s, sur 90 dp.
+        var inclineeEnRoute = 0f
+        run {
+            val t0 = android.os.SystemClock.uptimeMillis()
+            fun ev(a: Int, x: Float, dt: Long) = android.view.MotionEvent.obtain(t0, t0 + dt, a, x, y0, 0)
+            decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_DOWN, x0, 0))
+            var x = x0
+            for (i in 1..30) { x -= 3f * dp; decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_MOVE, x, 16L * i)) }
+            inclineeEnRoute = carte.rotationY
+            decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP, x, 16L * 31))
+        }
+        attendre(3)
+        println("GLISSE lent : rang=${rang.get(lecteur)} rotY=$inclineeEnRoute")
+        org.junit.Assert.assertEquals("le glissé lent ne change pas de carte", 0, rang.getInt(lecteur))
+        org.junit.Assert.assertSame(carte, lecteur.carteMontree)
+        org.junit.Assert.assertTrue("le glissé lent incline la carte", inclineeEnRoute < -5f)
+        // Vif : 30 dp par image, environ 1 900 dp/s, sur 150 dp.
+        geste(30f, 5)
+        attendre(3)
+        println("GLISSE vif : rang=${rang.get(lecteur)}")
+        org.junit.Assert.assertEquals("le geste vif passe à la voisine", 1, rang.getInt(lecteur))
+    }
+
+    /**
      * Idée 22 : l'Adventskalenner au 12 décembre, sept cases ouvertes, puis
      * la case du jour ouverte, puis la carte qu'elle a donnée.
      */
