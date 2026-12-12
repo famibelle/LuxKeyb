@@ -852,6 +852,8 @@ object Booster {
                                         Rarete.TRES_RARE -> {
                                             rayonner(page, face, rarete)
                                             eclater(page, rarete)
+                                            // Et elle s'entend, si le téléphone sonne : voir [Carillon].
+                                            Carillon.jouer(page.context)
                                             // Le coup plein de l'éclat, son
                                             // rebond, puis le crépitement des
                                             // feux qui partent.
