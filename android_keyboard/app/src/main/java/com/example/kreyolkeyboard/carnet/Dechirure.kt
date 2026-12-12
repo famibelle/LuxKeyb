@@ -133,6 +133,99 @@ class Dechirure(
         reflet = kotlin.math.sin(2 * Math.PI * t / 5.4).toFloat() * 0.18f
     }
 
+    /**
+     * La déchirure qui brille : idée 21 de `IDEES-A-EXPLORER.md`, d'après la
+     * déchirure de Kyara vue image par image. La partie déjà ouverte laisse
+     * passer une lumière blanche, comme venue de l'intérieur, et un point plus
+     * vif suit le bout de la déchirure, c'est-à-dire le doigt.
+     */
+    private fun lumiere(c: Canvas, coupe: Float) {
+        if (avance <= 0f || envol >= 1f) return
+        val force = 1f - envol
+        val epais = 5f * d
+        paintLumiere.shader = LinearGradient(
+            0f, ligne - epais, 0f, ligne + epais,
+            intArrayOf(0x00FFFFFF, 0xEEFFFFFF.toInt(), 0x00FFFFFF), null, Shader.TileMode.CLAMP
+        )
+        paintLumiere.alpha = (255 * force).toInt()
+        c.drawRect(corps.left + 2f * d, ligne - epais, coupe, ligne + epais, paintLumiere)
+        if (!finie) {
+            c.save()
+            c.translate(coupe, ligne)
+            lueur.alpha = 255
+            c.scale(1.3f, 1.3f)
+            c.drawCircle(0f, 0f, RAYON_LUEUR * d, lueur)
+            c.restore()
+        }
+    }
+    private val paintLumiere = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** Un éclat de papier qui vole quand la bande part : voir [creerEclats]. */
+    private class Eclat(
+        val x: Float, val y: Float, val vx: Float, val vy: Float,
+        val angle: Float, val tourne: Float, val taille: Float, val couleur: Int
+    )
+    private val eclats = ArrayList<Eclat>()
+    private val cheminEclat = Path()
+
+    /**
+     * Des dizaines d'éclats triangulaires, aux couleurs de la pochette et
+     * blancs, jaillissent le long de la ligne vers le haut puis retombent
+     * pendant l'envol de la bande, comme chez Kyara.
+     */
+    private fun creerEclats(graine: Long) {
+        eclats.clear()
+        val r = java.util.Random(graine)
+        val teintes = intArrayOf(couleur, eclaircir(couleur, 0.3f), Color.WHITE, 0xFFFFE082.toInt())
+        repeat(NOMBRE_ECLATS) {
+            eclats += Eclat(
+                x = corps.left + r.nextFloat() * corps.width(),
+                y = ligne + (r.nextFloat() - 0.5f) * 6f * d,
+                vx = (r.nextFloat() - 0.5f) * corps.width() * 1.1f,
+                vy = -(0.5f + r.nextFloat() * 0.9f) * corps.height(),
+                angle = r.nextFloat() * 360f,
+                tourne = (r.nextFloat() - 0.5f) * 900f,
+                taille = (4f + r.nextFloat() * 6f) * d,
+                couleur = teintes[r.nextInt(teintes.size)]
+            )
+        }
+    }
+
+    private fun dessinerEclats(c: Canvas) {
+        if (eclats.isEmpty() || envol <= 0f || envol >= 1f) return
+        val t = envol * DUREE_ENVOL / 1000f
+        val g = corps.height() * 3.2f
+        val alpha = (255 * (1f - envol * envol)).toInt()
+        for (e in eclats) {
+            val x = e.x + e.vx * t
+            val y = e.y + e.vy * t + 0.5f * g * t * t
+            c.save()
+            c.translate(x, y)
+            c.rotate(e.angle + e.tourne * t)
+            cheminEclat.reset()
+            cheminEclat.moveTo(0f, -e.taille)
+            cheminEclat.lineTo(e.taille * 0.8f, e.taille * 0.6f)
+            cheminEclat.lineTo(-e.taille * 0.7f, e.taille * 0.5f)
+            cheminEclat.close()
+            paintLumiere.shader = null
+            paintLumiere.color = e.couleur
+            paintLumiere.alpha = alpha
+            c.drawPath(cheminEclat, paintLumiere)
+            c.restore()
+        }
+    }
+
+    /** Pour les captures : pose la déchirure à un instant donné. */
+    internal fun figer(avance: Float, envol: Float) {
+        this.avance = avance
+        if (envol > 0f) {
+            finie = true
+            if (eclats.isEmpty()) creerEclats(7L)
+        }
+        this.envol = envol
+        invalidate()
+    }
+
     /** Le décalage du reflet métallisé, de -0,18 à 0,18 : voir [respirer]. */
     private var reflet = 0f
 
@@ -165,6 +258,9 @@ class Dechirure(
             dessinerPochette(c, corps.top, ligne, (255 * fondu).toInt())
             c.restore()
         }
+        // La lumière de l'ouverture et les éclats : idée 21.
+        lumiere(c, coupe)
+        dessinerEclats(c)
         // Les pointillés qui restent à déchirer.
         if (avance < 1f) {
             val debut = max(coupe, corps.left + 6f * d)
@@ -362,8 +458,9 @@ class Dechirure(
             duration = (300 * reste).toLong().coerceAtLeast(1L)
             addUpdateListener { avance = it.animatedValue as Float }
             doOnEnd {
+                creerEclats(System.nanoTime())
                 ValueAnimator.ofFloat(0f, 1f).apply {
-                    duration = 450
+                    duration = DUREE_ENVOL
                     interpolator = AccelerateInterpolator()
                     addUpdateListener { envol = it.animatedValue as Float; invalidate() }
                     doOnEnd { retirer() }
@@ -386,6 +483,10 @@ class Dechirure(
     companion object {
         /** La période de la lueur des pointillés, repos compris, en millisecondes. */
         const val PERIODE_LUEUR = 1800L
+        /** L'envol de la bande et la chute des éclats, en millisecondes. */
+        const val DUREE_ENVOL = 550L
+        private const val NOMBRE_ECLATS = 48
+
         /** Le rayon de la lueur, en dp. */
         const val RAYON_LUEUR = 14f
 

@@ -371,7 +371,8 @@ La déchirure existe depuis le 2026-12-12 pour le scan d'une carte en papier
     **La pochette qui respire.** Au repos, le paquet flotte et penche
     doucement, et son reflet métallisé bouge : un objet qu'on tient, pas
     une image.
-21. **Une déchirure qui brille sous le doigt.** Une ligne de lumière suit le
+21. ✅ *Fait le 2026-12-12* (`Dechirure.lumiere`, `creerEclats`, tag `42.2.1.21.0`) : la lumière blanche de l'intérieur le long de la partie ouverte, un point vif au bout du doigt, 48 éclats triangulaires (couleurs de la pochette, blanc, or) qui jaillissent et retombent en 0,55 s.
+    **Une déchirure qui brille sous le doigt.** Une ligne de lumière suit le
     doigt sur le bord déchiré, et quelques éclats de papier volent quand la
     bande part. Vu de près (vidéo en haute définition, image par image) : la
     déchirure avance de gauche à droite en environ une seconde ; la partie

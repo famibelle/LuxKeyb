@@ -625,6 +625,8 @@ class CaptureNouveautesTest {
             pochette.instantFige = 800L + ms
             capturer(decor, nom)
         }
-        // ÉTAPES_21_22
+        pochette.figer(0.6f, 0f); capturer(decor, "21a_dechirure_lumiere.png")
+        pochette.figer(1f, 0.3f); capturer(decor, "21b_eclats.png")
+        // ÉTAPES_22
     }
 }
