@@ -71,7 +71,8 @@ object FicheComplete {
         val gagnees: Set<String>,
         val ouRetrouver: List<String>,
         val identite: IdentiteMot.Identite?,
-        val foisTapee: Int
+        val foisTapee: Int,
+        val serie: Avancement<ContenuCarte>?
     )
 
     /** Les pronoms des six personnes, tels que les tables du LOD les ordonnent. */
@@ -131,13 +132,17 @@ object FicheComplete {
             setTypeface(Typeface.SERIF, Typeface.BOLD)
             setTextColor(ENCRE)
         })
-        titre.addView(TextView(ctx).apply {
-            text = c.rarete.symbole + "  " + ctx.getString(c.rarete.libelle)
-            textSize = 15f
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(accent)
-            setPadding(0, dp(2f), 0, 0)
-        })
+        // Les pastilles : la rareté, combien de fois la carte a été gagnée,
+        // puis sa série une fois lue. Idée 25 de `IDEES-A-EXPLORER.md`, reprise
+        // des pastilles de Kyara (« Isekai · Épique · Possédée ×1 »).
+        val pastilles = Rangee(ctx, dp(6f)).apply {
+            tag = PASTILLES
+            setPadding(0, dp(6f), 0, 0)
+        }
+        pastilles.addView(pastille(ctx, c.rarete.symbole + "  " + ctx.getString(c.rarete.libelle), accent, plein = true))
+        if (c.carte.rencontres > 0) pastilles.addView(pastille(ctx,
+            ctx.resources.getQuantityString(R.plurals.fiche_pastille_gagnee, c.carte.rencontres, c.carte.rencontres), accent))
+        titre.addView(pastilles)
         entete.addView(titre, LinearLayout.LayoutParams(0, -2, 1f))
         colonne.addView(entete)
         colonne.addView(TextView(ctx).apply {
@@ -167,6 +172,72 @@ object FicheComplete {
         return page
     }
 
+    /** L'étiquette de la rangée des pastilles, que [remplir] complète de la série. */
+    private const val PASTILLES = "pastilles"
+
+    /** Une pastille de l'en-tête : pleine à la couleur du palier, ou cernée. */
+    private fun pastille(ctx: Context, texte: String, accent: Int, plein: Boolean = false) = TextView(ctx).apply {
+        val d = ctx.resources.displayMetrics.density
+        text = texte
+        textSize = 13f
+        maxLines = 1
+        ellipsize = android.text.TextUtils.TruncateAt.END
+        setTypeface(null, Typeface.BOLD)
+        setTextColor(if (plein) android.graphics.Color.WHITE else accent)
+        setPadding((10 * d).toInt(), (3 * d).toInt(), (10 * d).toInt(), (4 * d).toInt())
+        background = android.graphics.drawable.GradientDrawable().apply {
+            cornerRadius = 14 * d
+            if (plein) setColor(accent) else { setColor(0xFFFFFFFF.toInt()); setStroke((1.5f * d).toInt(), accent) }
+        }
+    }
+
+    /**
+     * Une rangée qui passe à la ligne, comme les pastilles d'une page web : la
+     * colonne de l'en-tête est étroite sur un téléphone, et une pastille de
+     * série tient rarement à côté des autres.
+     */
+    private class Rangee(context: Context, private val ecart: Int) : ViewGroup(context) {
+        override fun onMeasure(wSpec: Int, hSpec: Int) {
+            val largeur = MeasureSpec.getSize(wSpec) - paddingLeft - paddingRight
+            var x = 0; var y = 0; var ligne = 0
+            for (i in 0 until childCount) {
+                val v = getChildAt(i)
+                v.measure(MeasureSpec.makeMeasureSpec(largeur, MeasureSpec.AT_MOST), MeasureSpec.UNSPECIFIED)
+                if (x > 0 && x + v.measuredWidth > largeur) { x = 0; y += ligne + ecart; ligne = 0 }
+                x += v.measuredWidth + ecart
+                ligne = maxOf(ligne, v.measuredHeight)
+            }
+            setMeasuredDimension(MeasureSpec.getSize(wSpec), y + ligne + paddingTop + paddingBottom)
+        }
+
+        override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+            val largeur = r - l - paddingLeft - paddingRight
+            var x = 0; var y = 0; var ligne = 0
+            for (i in 0 until childCount) {
+                val v = getChildAt(i)
+                if (x > 0 && x + v.measuredWidth > largeur) { x = 0; y += ligne + ecart; ligne = 0 }
+                v.layout(paddingLeft + x, paddingTop + y, paddingLeft + x + v.measuredWidth, paddingTop + y + v.measuredHeight)
+                x += v.measuredWidth + ecart
+                ligne = maxOf(ligne, v.measuredHeight)
+            }
+        }
+    }
+
+    /**
+     * La série la plus parlante de la carte : une page des essentiels ou d'un
+     * niveau d'abord, puis les nombres, les enluminures, les paysages. Toute
+     * carte remplit une case des paysages ; seule une page à thème dit
+     * quelque chose du mot.
+     */
+    private fun serieDe(ctx: Context, c: ContenuCarte): Avancement<ContenuCarte>? {
+        val contenus = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+        val siennes = Series.toutes(ctx, contenus).filter { a ->
+            a.emplacements.any { e -> e.cartes.any { it.carte.forme == c.carte.forme } }
+        }
+        val ordre = listOf(Serie.ESSENTIELS, Serie.NIVEAU_A1, Serie.NIVEAU_A2, Serie.NOMBRES, Serie.ENLUMINURES, Serie.PAYSAGES)
+        return siennes.filter { it.serie in ordre }.minByOrNull { ordre.indexOf(it.serie) }
+    }
+
     private fun lire(ctx: Context, c: ContenuCarte): Donnees {
         TranslationDictionary.charger(ctx)
         TranslationDictionary.chargerExemples(ctx)
@@ -179,7 +250,8 @@ object FicheComplete {
             identite = (TranslationDictionary.articleLod(ctx, fiche.mot)
                 ?: TranslationDictionary.articleLod(ctx, c.carte.forme))
                 ?.let { runCatching { IdentiteMot.lire(ctx, it) }.getOrNull() },
-            foisTapee = runCatching { PreuveDeFrappe.foisTapee(ctx, c.carte.forme) }.getOrDefault(0)
+            foisTapee = runCatching { PreuveDeFrappe.foisTapee(ctx, c.carte.forme) }.getOrDefault(0),
+            serie = runCatching { serieDe(ctx, c) }.getOrNull()
         )
     }
 
@@ -209,6 +281,15 @@ object FicheComplete {
         // Les formes à marquer dans les tableaux : celles du mot qui sont au
         // carnet. Pas « ass » dans le passé composé de « goen » parce qu'on a
         // la carte « ass » : c'est l'auxiliaire, une autre carte.
+        // La série de la carte rejoint les pastilles de l'en-tête.
+        donnees.serie?.let { a ->
+            colonne.findViewWithTag<ViewGroup>(PASTILLES)?.addView(
+                // Sur deux lignes au besoin : le compte, en fin, ne doit pas tomber.
+                pastille(ctx, a.titreComplet(ctx) + " · " + a.remplis + "/" + a.total, accent)
+                    .apply { maxLines = 2; ellipsize = null }, 0
+            )
+        }
+
         val marquees = (listOf(c.carte.forme, fiche.mot) + fiche.formes).filterTo(HashSet()) { it in donnees.gagnees }
 
         // L'identité du mot, en tableau.

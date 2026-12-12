@@ -798,6 +798,10 @@
     <string name="fiche_voir_tout">Ver a ficha completa</string>
     <string name="fiche_ou_retrouver">Onde reencontrar esta palavra</string>
     <string name="fiche_identite">Identidade da palavra</string>
+    <plurals name="fiche_pastille_gagnee">
+        <item quantity="one">Ganha uma vez</item>
+        <item quantity="other">Ganha %d vezes</item>
+    </plurals>
     <string name="id_nature">Classe</string>
     <string name="id_pluriel">Plural</string>
     <string name="id_participe">Particípio passado</string>

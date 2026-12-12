@@ -482,7 +482,8 @@ fréquence (le « 9217ᵉ » de la carte) et ce que le téléphone sait de
 l'utilisateur (rencontres, révisions, mots tapés au clavier, que
 Mäi Lëtzebuergesch compte déjà).
 
-25. **Les pastilles de l'en-tête.** « Les essentiels · Famille » (la série,
+25. ✅ *Fait le 2026-12-12* (`FicheComplete`, tag `42.2.1.25.0`) : la série la plus parlante (page à thème d'abord, puis nombres, enluminures, paysages) avec son compte, la rareté en pastille pleine, « Gagnée 2 fois ».
+    **Les pastilles de l'en-tête.** « Les essentiels · Famille » (la série,
     à la place de l'univers), « ✦ Très rare », « Rencontrée ×3 ». Le numéro
     est déjà au pied de la carte (« n° 003 »).
 26. ✅ *Fait le 2026-12-12* (`IdentiteMot.kt`, actif
