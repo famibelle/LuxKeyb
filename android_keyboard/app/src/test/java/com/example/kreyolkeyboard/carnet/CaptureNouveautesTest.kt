@@ -173,4 +173,45 @@ class CaptureNouveautesTest {
         attendre(20)
         capturer(v, "03_bilan_mosaique.png")
     }
+
+    private fun tous(v: View): List<View> = listOf(v) +
+        ((v as? android.view.ViewGroup)?.let { g -> (0 until g.childCount).flatMap { tous(g.getChildAt(it)) } } ?: emptyList())
+
+    /**
+     * Les animateurs de vues ne tournent pas sous Robolectric : la carte reste
+     * à -85°, où le retournement la commence. On la pose à plat, comme à la
+     * fin du retournement, pour que son halo se montre.
+     */
+    private fun poserLesCartes(decor: View) {
+        tous(decor).filterIsInstance<HaloCarte>().forEach { h ->
+            // Son alpha suit la carte à chaque image, ce qu'un dessin direct ne déclenche pas.
+            h.alpha = 1f
+            val g = h.parent as android.view.ViewGroup
+            (0 until g.childCount).map { g.getChildAt(it) }.filter { it !is HaloCarte }.forEach {
+                it.animate().cancel(); it.rotationY = 0f; it.alpha = 1f; it.translationX = 0f
+            }
+        }
+        attendre(3)
+    }
+
+    /** Idée 9 : le halo du palier derrière la carte ouverte, décalé par l'inclinaison. */
+    @Test
+    fun haloCarte() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences("carnet_verrous", Context.MODE_PRIVATE).edit().clear().commit()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        // Le retournement et le voile s'animent : l'horloge doit avancer.
+        val horloge = { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5) }
+        ouvrirCarte(f, Rarete.TRES_RARE)
+        horloge()
+        poserLesCartes(decor)
+        capturer(decor, "09_halo_tres_rare.png")
+        ouvrirCarte(f, Rarete.RARE)
+        horloge()
+        poserLesCartes(decor)
+        capturer(decor, "09_halo_rare.png")
+    }
 }
