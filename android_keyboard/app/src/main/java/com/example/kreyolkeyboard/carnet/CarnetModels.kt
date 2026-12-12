@@ -44,7 +44,10 @@ enum class JeuCarte(
     CADEAU("cd", "Cadeau", "🎁", 0xFFB8860B.toInt()),
 
     /** Pas un jeu : une carte du jeu imprimé, versée par son code. Voir [CartesPapier]. */
-    PAPIER("pp", "Papier", "🃏", 0xFF6D4C41.toInt());
+    PAPIER("pp", "Papier", "🃏", 0xFF6D4C41.toInt()),
+
+    /** Pas un jeu : une case du calendrier de l'Avent. Voir [AdventsKalenner]. */
+    AVENT("ak", "Adventskalenner", "🎄", 0xFFB71C1C.toInt());
 
     /**
      * Le nom affiché. Les sept jeux gardent leur nom luxembourgeois dans toutes
@@ -76,7 +79,7 @@ enum class JeuCarte(
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
         /** Les sept vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
-        val JEUX: List<JeuCarte> = values().filter { it != ACCUEIL && it != CADEAU && it != PAPIER }
+        val JEUX: List<JeuCarte> = values().filter { it != ACCUEIL && it != CADEAU && it != PAPIER && it != AVENT }
     }
 }
 

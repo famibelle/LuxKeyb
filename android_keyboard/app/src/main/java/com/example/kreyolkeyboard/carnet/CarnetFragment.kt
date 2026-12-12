@@ -199,6 +199,8 @@ class CarnetFragment : DialogFragment() {
 
     /** « À remettre » : visible tant qu'une carte cédée n'a pas été dite arrivée. */
     private var boutonARemettre: TextView? = null
+    /** Le bandeau de l'Adventskalenner, du 1er décembre au 6 janvier : voir [AdventsKalenner]. */
+    private var bandeauAvent: TextView? = null
 
     private var vueCession: VueCession? = null
 
@@ -351,6 +353,17 @@ class CarnetFragment : DialogFragment() {
             visibility = View.GONE
             setOnClickListener { montrerRemiseEnAttente() }
             boutonARemettre = this
+        })
+        colonne.addView(TextView(ctx).apply {
+            textSize = 14f
+            setTextColor(0xFFFFD54F.toInt())
+            setTypeface(null, Typeface.BOLD)
+            setBackgroundColor(0xFF1B4332.toInt())
+            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            isClickable = true
+            visibility = View.GONE
+            setOnClickListener { montrerAvent() }
+            bandeauAvent = this
         })
         colonne.addView(tvResume)
 
@@ -593,6 +606,7 @@ class CarnetFragment : DialogFragment() {
                 surlignerTri()
                 remplirGrille()
                 majARemettre()
+                majAvent()
                 ouvrir?.let { f -> prets.firstOrNull { it.carte.forme == f }?.let { montrerCarte(it) } }
                 if (ouvrir == null) racine.postDelayed({ proposerVisite() }, 600L)
             }
@@ -1951,6 +1965,31 @@ class CarnetFragment : DialogFragment() {
     private fun montrerRemiseEnAttente() {
         val ctx = context ?: return
         Cession.remisesEnAttente(ctx).firstOrNull()?.let { montrerRemise(it) } ?: majARemettre()
+    }
+
+    private fun majAvent() {
+        val ctx = context ?: return
+        val texte = AdventsKalenner.bandeau(ctx)
+        bandeauAvent?.apply {
+            visibility = if (texte != null) View.VISIBLE else View.GONE
+            text = texte
+        }
+    }
+
+    /** Le calendrier par-dessus le carnet ; une case ouverte recharge le carnet derrière lui. */
+    internal fun montrerAvent() {
+        val ctx = context ?: return
+        AdventsKalenner.montrer(
+            racine, !Pochette.animationsReduites(ctx),
+            surCarte = { montrerCarte(it) },
+            surNouvelle = {
+                if (isAdded) {
+                    majAvent()
+                    // « » : aucune carte à rouvrir, et pas de visite guidée par-dessus le calendrier.
+                    chargerEnFond(ouvrir = "")
+                }
+            }
+        )
     }
 
     private fun majARemettre() {

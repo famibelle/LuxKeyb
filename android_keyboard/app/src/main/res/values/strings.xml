@@ -732,6 +732,15 @@
     <string name="carte_recue_medaillon">RECEIVED AS</string>
     <string name="jeu_papier">Paper</string>
     <string name="carte_papier_medaillon">PRINTED ON</string>
+    <string name="carte_provenance_avent">Found on %1$s in the Adventskalenner</string>
+    <string name="carte_avent_medaillon">FOUND IN</string>
+    <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d of 24 boxes opened</string>
+    <string name="avent_explication">One box a day, from 1 to 24 December. A box you missed waits for you until 6 January.</string>
+    <string name="avent_pas_encore">This box opens on %1$d December.</string>
+    <plurals name="avent_bandeau">
+        <item quantity="one">🎄 Adventskalenner: %d box to open</item>
+        <item quantity="other">🎄 Adventskalenner: %d boxes to open</item>
+    </plurals>
     <string name="papier_invalide">This code is not a de Lëtzebuerger Clavier paper card code.</string>
     <string name="papier_deja">This code has already been used on this phone.</string>
     <string name="papier_mettre_a_jour">This code comes from a box newer than the app: update it, then scan the code again.</string>

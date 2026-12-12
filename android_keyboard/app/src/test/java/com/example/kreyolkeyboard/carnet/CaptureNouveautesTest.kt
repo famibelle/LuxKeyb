@@ -366,4 +366,35 @@ class CaptureNouveautesTest {
         File(dossier, "08_inclinaison.png").outputStream().use { fond.compress(Bitmap.CompressFormat.PNG, 100, it) }
         carte.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP, w * 0.95f, h * 0.08f, 400))
     }
+
+    /**
+     * Idée 22 : l'Adventskalenner au 12 décembre, sept cases ouvertes, puis
+     * la case du jour ouverte, puis la carte qu'elle a donnée.
+     */
+    @Test
+    fun adventsKalenner() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        AdventsKalenner.maintenant = { java.util.Calendar.getInstance().apply { set(2026, java.util.Calendar.DECEMBER, 12, 18, 0) } }
+        val ouvertes = listOf(1, 2, 3, 4, 6, 8, 9)
+        ouvertes.forEach { Carnet.ajouter(ctx, AdventsKalenner.MOTS[it - 1], JeuCarte.AVENT) }
+        ctx.getSharedPreferences("carnet_avent", Context.MODE_PRIVATE).edit()
+            .putStringSet("ouvertes_2026", ouvertes.map { it.toString() }.toSet()).commit()
+        val f = ouvrir()
+        capturer(f.dialog!!.window!!.decorView, "22a_bandeau_avent.png")
+        f.montrerAvent()
+        attendre()
+        capturer(f.dialog!!.window!!.decorView, "22b_adventskalenner.png")
+        tous(f.dialog!!.window!!.decorView).first { it.contentDescription == "12" && it.hasOnClickListeners() }.performClick()
+        attendre()
+        capturer(f.dialog!!.window!!.decorView, "22c_case_ouverte.png")
+        val c = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }.first { it.carte.forme == AdventsKalenner.MOTS[11] }
+        CarnetFragment::class.java.getDeclaredMethod("montrerCarte", ContenuCarte::class.java, List::class.java)
+            .apply { isAccessible = true }.invoke(f, c, listOf(c))
+        attendre()
+        poserLesCartes(f.dialog!!.window!!.decorView)
+        attendre(10)
+        capturer(f.dialog!!.window!!.decorView, "22d_carte_avent.png")
+    }
 }

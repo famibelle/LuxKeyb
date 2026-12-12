@@ -728,6 +728,15 @@
     <string name="carte_recue_medaillon">ERHALTEN ALS</string>
     <string name="jeu_papier">Papier</string>
     <string name="carte_papier_medaillon">KARTE AUS</string>
+    <string name="carte_provenance_avent">Gefunden am %1$s im Adventskalenner</string>
+    <string name="carte_avent_medaillon">GEFUNDEN IM</string>
+    <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d von 24 Türchen geöffnet</string>
+    <string name="avent_explication">Ein Türchen pro Tag, vom 1. bis 24. Dezember. Ein vergessenes Türchen wartet bis zum 6. Januar auf Sie.</string>
+    <string name="avent_pas_encore">Dieses Türchen öffnet sich am %1$d. Dezember.</string>
+    <plurals name="avent_bandeau">
+        <item quantity="one">🎄 Adventskalenner: %d Türchen zu öffnen</item>
+        <item quantity="other">🎄 Adventskalenner: %d Türchen zu öffnen</item>
+    </plurals>
     <string name="papier_invalide">Dieser Code gehört zu keiner Papierkarte von de Lëtzebuerger Clavier.</string>
     <string name="papier_deja">Dieser Code wurde auf diesem Telefon schon benutzt.</string>
     <string name="papier_mettre_a_jour">Dieser Code stammt aus einer neueren Schachtel als die App: Aktualisieren Sie sie und scannen Sie den Code erneut.</string>

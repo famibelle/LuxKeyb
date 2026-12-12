@@ -2078,10 +2078,13 @@ object Ornement {
         val dessus = when (jeu) {
             JeuCarte.CADEAU -> R.string.carte_recue_medaillon
             JeuCarte.PAPIER -> R.string.carte_papier_medaillon
+            JeuCarte.AVENT -> R.string.carte_avent_medaillon
             else -> R.string.carte_gagne_a_medaillon
         }
         texteSurArc(c, p, context.getString(dessus), cx, cy, R_EMAIL + 2.2f, true)
-        texteSurArc(c, p, jeu.libelle(context).uppercase(), cx, cy, R_MEDAILLON - 3.6f, false)
+        // « ADVENTSKALENNER » ne tient pas sur l'arc : « ADVENT » suffit, sous le sapin.
+        val dessous = if (jeu == JeuCarte.AVENT) "ADVENT" else jeu.libelle(context).uppercase()
+        texteSurArc(c, p, dessous, cx, cy, R_MEDAILLON - 3.6f, false)
         p.typeface = android.graphics.Typeface.DEFAULT
         p.strokeCap = Paint.Cap.BUTT
         p.strokeJoin = Paint.Join.MITER
@@ -2407,6 +2410,21 @@ object Ornement {
                 trait(0f, -4.5f, 0f, 6.5f)
                 c.drawOval(cx - 5f, cy - 8f, cx - 0.3f, cy - 4.5f, p)
                 c.drawOval(cx + 0.3f, cy - 8f, cx + 5f, cy - 4.5f, p)
+            }
+            // Un sapin : trois étages et son pied.
+            JeuCarte.AVENT -> {
+                p.strokeWidth = 1.2f
+                val sapin = Path().apply {
+                    moveTo(cx, cy - 8f)
+                    lineTo(cx + 3.5f, cy - 3f); lineTo(cx + 2f, cy - 3f)
+                    lineTo(cx + 5.5f, cy + 1.5f); lineTo(cx + 3.5f, cy + 1.5f)
+                    lineTo(cx + 7f, cy + 5.5f); lineTo(cx - 7f, cy + 5.5f)
+                    lineTo(cx - 3.5f, cy + 1.5f); lineTo(cx - 5.5f, cy + 1.5f)
+                    lineTo(cx - 2f, cy - 3f); lineTo(cx - 3.5f, cy - 3f)
+                    close()
+                }
+                c.drawPath(sapin, p)
+                trait(0f, 5.5f, 0f, 8f)
             }
             // Deux cartes à jouer, l'une penchée derrière l'autre.
             JeuCarte.PAPIER -> {
