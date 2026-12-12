@@ -5,9 +5,9 @@ import android.view.MotionEvent
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
 import android.widget.FrameLayout
-import android.widget.ScrollView
 import kotlin.math.abs
 import kotlin.math.sign
 
@@ -42,6 +42,7 @@ internal class VoileGlissable(
     private var y0 = 0f
     private var axe = Axe.AUCUN
     private var suivi: VelocityTracker? = null
+    private val position = IntArray(2)
 
     private val contenu: View? get() = if (childCount > 0) getChildAt(0) else null
 
@@ -70,12 +71,34 @@ internal class VoileGlissable(
         val dx = e.rawX - x0
         val dy = e.rawY - y0
         if (abs(dy) > seuil && abs(dy) > 1.5f * abs(dx)) {
-            val defile = contenu as? ScrollView
-            val bloque = defile?.canScrollVertically(if (dy < 0) 1 else -1) != true
+            val bloque = contenu?.let { !defileSous(it, x0.toInt(), y0.toInt(), if (dy < 0) 1 else -1) } ?: true
             return if (bloque) Axe.VERTICAL else Axe.AUCUN
         }
         if (abs(dx) > seuil && abs(dx) > 1.5f * abs(dy)) return Axe.HORIZONTAL
         return Axe.AUCUN
+    }
+
+    /**
+     * Y a-t-il, sous le point d'appui ([x], [y] en coordonnées d'écran), une
+     * vue qui peut encore défiler dans le [sens] de `canScrollVertically` ?
+     *
+     * Le contenu du voile n'est pas lui-même le défilement : c'est le
+     * porte-carte, et le `ScrollView` de la fiche du mot est posé dedans, au
+     * dos de la carte. Ne regarder que le contenu disait toujours « bloqué »,
+     * et le glissé qui voulait lire la fiche chassait la carte.
+     */
+    private fun defileSous(v: View, x: Int, y: Int, sens: Int): Boolean {
+        if (v.visibility != View.VISIBLE || v.width <= 0 || v.height <= 0) return false
+        v.getLocationOnScreen(position)
+        if (x < position[0] || x >= position[0] + v.width) return false
+        if (y < position[1] || y >= position[1] + v.height) return false
+        if (v.canScrollVertically(sens)) return true
+        if (v is ViewGroup) {
+            for (i in v.childCount - 1 downTo 0) {
+                if (defileSous(v.getChildAt(i), x, y, sens)) return true
+            }
+        }
+        return false
     }
 
     override fun onInterceptTouchEvent(e: MotionEvent): Boolean {
