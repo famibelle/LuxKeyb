@@ -394,33 +394,34 @@ class CaptureNouveautesTest {
         val o = IntArray(2); carte.getLocationOnScreen(o)
         val x0 = o[0] + carte.width * 0.5f; val y0 = o[1] + carte.height * 0.5f
         val dp = ctx.resources.displayMetrics.density
-        fun geste(pasDp: Float, n: Int) {
+        // Les gestes avancent l'horloge du test image par image, comme un vrai
+        // doigt : des événements datés dans le futur sur une horloge arrêtée
+        // faisaient tourner le Choreographer de Robolectric sans fin.
+        // Rend la rotation de la carte juste avant que le doigt se lève.
+        fun geste(pasDp: Float, n: Int): Float {
             val t0 = android.os.SystemClock.uptimeMillis()
-            fun ev(a: Int, x: Float, dt: Long) = android.view.MotionEvent.obtain(t0, t0 + dt, a, x, y0, 0)
-            decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_DOWN, x0, 0))
             var x = x0
-            for (i in 1..n) { x -= pasDp * dp; decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_MOVE, x, 16L * i)) }
-            decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP, x, 16L * n + 16))
+            fun ev(a: Int) = android.view.MotionEvent.obtain(t0, android.os.SystemClock.uptimeMillis(), a, x, y0, 0)
+            decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_DOWN))
+            repeat(n) {
+                org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(16))
+                x -= pasDp * dp
+                decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_MOVE))
+            }
+            val rotation = carte.rotationY
+            org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(16))
+            decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP))
+            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
+            return rotation
         }
         // Lent : 3 dp par image, environ 190 dp/s, sur 90 dp.
-        var inclineeEnRoute = 0f
-        run {
-            val t0 = android.os.SystemClock.uptimeMillis()
-            fun ev(a: Int, x: Float, dt: Long) = android.view.MotionEvent.obtain(t0, t0 + dt, a, x, y0, 0)
-            decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_DOWN, x0, 0))
-            var x = x0
-            for (i in 1..30) { x -= 3f * dp; decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_MOVE, x, 16L * i)) }
-            inclineeEnRoute = carte.rotationY
-            decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP, x, 16L * 31))
-        }
-        attendre(3)
+        val inclineeEnRoute = geste(3f, 30)
         println("GLISSE lent : rang=${rang.get(lecteur)} rotY=$inclineeEnRoute")
         org.junit.Assert.assertEquals("le glissé lent ne change pas de carte", 0, rang.getInt(lecteur))
         org.junit.Assert.assertSame(carte, lecteur.carteMontree)
         org.junit.Assert.assertTrue("le glissé lent incline la carte", inclineeEnRoute < -5f)
         // Vif : 30 dp par image, environ 1 900 dp/s, sur 150 dp.
         geste(30f, 5)
-        attendre(3)
         println("GLISSE vif : rang=${rang.get(lecteur)}")
         org.junit.Assert.assertEquals("le geste vif passe à la voisine", 1, rang.getInt(lecteur))
     }
