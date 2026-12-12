@@ -316,7 +316,9 @@ internal class LecteurCartes(
             val suivre = android.view.ViewTreeObserver.OnPreDrawListener {
                 // Borné : pendant le retournement, rotationY passe par 90°.
                 val x = -(carte.rotationY / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course
-                val y = (carte.rotationX / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course
+                // Plus la hauteur de la carte, qui flotte : voir [Inclinaison.balancer].
+                val y = (carte.rotationX / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course +
+                    carte.translationY
                 if (translationX != x) translationX = x
                 if (translationY != y) translationY = y
                 // Pendant le retournement, la carte vue de profil n'a pas de
@@ -399,6 +401,8 @@ internal class LecteurCartes(
             // Une fois posée, la carte suit la main : le suivi ne s'arme qu'ici
             // pour ne pas écrire dans `rotationY` pendant le retournement.
             Inclinaison.suivre(carte)
+            // Et tant que personne ne la touche, elle flotte un peu.
+            Inclinaison.balancer(carte)
             (carte as? Carton)?.sensibleAuDoigt = true
             (carte as? Carton)?.enPause = false
             posee = true

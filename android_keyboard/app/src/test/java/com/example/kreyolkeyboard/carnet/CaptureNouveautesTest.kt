@@ -429,6 +429,51 @@ class CaptureNouveautesTest {
     }
 
     /**
+     * La carte ouverte flotte quand personne ne la touche (2026-12-12) : un
+     * balancement de quelques degrés, qui se tait dès qu'elle est figée (en
+     * main ou en plein retournement) et reprend ensuite.
+     */
+    @Test
+    fun balancementAuRepos() {
+        assumeTrue(actif())
+        remplir()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        ouvrirCarte(f, Rarete.RARE)
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5)
+        poserLesCartes(decor)
+        val lecteur = CarnetFragment::class.java.getDeclaredField("lecteur").apply { isAccessible = true }.get(f) as LecteurCartes
+        val carte = lecteur.carteMontree!!
+        val avance = { ms: Long -> shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(ms)) }
+        val y = mutableListOf<Float>(); val x = mutableListOf<Float>(); val h = mutableListOf<Float>()
+        repeat(16) {
+            avance(400)
+            y += carte.rotationY; x += carte.rotationX; h += carte.translationY
+        }
+        println("BALANCE rotY=" + y.joinToString { "%.2f".format(it) })
+        println("BALANCE rotX=" + x.joinToString { "%.2f".format(it) })
+        println("BALANCE dy=" + h.joinToString { "%.1f".format(it) })
+        org.junit.Assert.assertTrue("elle penche de gauche à droite", y.max() - y.min() > 1.5f)
+        org.junit.Assert.assertTrue("elle penche d'avant en arrière", x.max() - x.min() > 0.8f)
+        org.junit.Assert.assertTrue("à peine", y.all { kotlin.math.abs(it) <= 2.6f } && x.all { kotlin.math.abs(it) <= 1.6f })
+        org.junit.Assert.assertTrue("elle monte et descend", h.max() - h.min() > 2f)
+        // Figée, comme sous le doigt : le balancement n'écrit plus l'angle.
+        Inclinaison.figer(carte, true)
+        avance(100)
+        carte.rotationY = 0f; carte.rotationX = 0f
+        avance(1500)
+        org.junit.Assert.assertEquals(0f, carte.rotationY, 0f)
+        org.junit.Assert.assertEquals(0f, carte.rotationX, 0f)
+        // Rendue, elle repart en douceur : presque rien au premier tiers de seconde.
+        Inclinaison.figer(carte, false)
+        avance(100)
+        val juste = kotlin.math.abs(carte.rotationY)
+        avance(2500)
+        println("BALANCE reprise : ${"%.2f".format(juste)} puis ${"%.2f".format(carte.rotationY)}")
+        org.junit.Assert.assertTrue("sans à-coup", juste < 0.3f)
+    }
+
+    /**
      * Idée 22 : l'Adventskalenner au 12 décembre, sept cases ouvertes, puis
      * la case du jour ouverte, puis la carte qu'elle a donnée.
      */

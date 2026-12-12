@@ -12,6 +12,7 @@ import java.util.WeakHashMap
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
+import kotlin.math.sin
 
 /**
  * L'inclinaison du téléphone, rendue à la carte ouverte.
@@ -134,7 +135,7 @@ object Inclinaison {
 
     /**
      * Ce qui incline chaque vue, en degrés : `[pesanteurX, pesanteurY,
-     * appuiX, appuiY]`.
+     * appuiX, appuiY, balancementX, balancementY]`.
      *
      * ## Pourquoi une somme, et pas deux écrivains
      *
@@ -151,7 +152,7 @@ object Inclinaison {
      * le pouce sur une carte tenue en main.
      *
      * Un `FloatArray` en valeur, et non le suiveur : une [WeakHashMap] dont
-     * la valeur référencerait sa clé retiendrait la vue pour toujours. Quatre
+     * la valeur référencerait sa clé retiendrait la vue pour toujours. Six
      * flottants ne référencent rien.
      */
     private val etats = WeakHashMap<View, FloatArray>()
@@ -174,11 +175,18 @@ object Inclinaison {
     }
 
     private fun etat(vue: View): FloatArray =
-        etats.getOrPut(vue) { FloatArray(4) }
+        etats.getOrPut(vue) { FloatArray(6) }
 
+    /**
+     * La somme des sources. Une pesanteur à `NaN` est celle que [figer] vient
+     * de rendre : elle ne vaut rien tant que le capteur n'a pas reparlé, et
+     * l'écrire telle quelle laisserait la carte sans angle pendant une image.
+     */
     private fun appliquer(vue: View, e: FloatArray) {
-        vue.rotationX = e[0] + e[2]
-        vue.rotationY = e[1] + e[3]
+        val gx = if (e[0].isNaN()) 0f else e[0]
+        val gy = if (e[1].isNaN()) 0f else e[1]
+        vue.rotationX = gx + e[2] + e[4]
+        vue.rotationY = gy + e[3] + e[5]
     }
 
     /**
@@ -238,6 +246,138 @@ object Inclinaison {
         suivies[vue] = true
         vue.addOnAttachStateChangeListener(suiveur)
         if (vue.isAttachedToWindow) suiveur.armer()
+    }
+
+    /**
+     * Les vues qui se balancent déjà : voir [balancer]. Un drapeau, pour la
+     * même raison que [suivies].
+     */
+    private val balancees = WeakHashMap<View, Boolean>()
+
+    /**
+     * Fait flotter [vue], la carte ouverte, tant que personne ne la touche.
+     *
+     * ## Pourquoi
+     *
+     * Posée sur une table, une carte du carnet ne bouge plus du tout : le
+     * capteur se tait, et elle se lit comme une image plate. Un balancement
+     * très lent (deux ou trois degrés, une respiration de cinq à sept
+     * secondes) lui rend son poids d'objet, comme une carte qu'on tient à la
+     * main sans y penser. Demandé par le propriétaire le 2026-12-12.
+     *
+     * ## Comment
+     *
+     * Deux sinusoïdes de périodes qui ne se recouvrent pas, une par axe, et
+     * une troisième qui fait monter et descendre la carte de quelques dp :
+     * le mouvement ne se répète jamais tout à fait, et ne se lit pas comme
+     * une animation en boucle. Il s'ajoute à la pesanteur et à l'appui dans
+     * [etats] ; il ne les remplace pas.
+     *
+     * Il se tait dès que la carte est [figée][figer] : en main, la carte
+     * suit le doigt, et pendant le retournement c'est l'animation qui écrit
+     * l'angle. Il reprend ensuite en douceur, sur [MONTEE], sans à-coup.
+     *
+     * Le [Carton] en est prévenu ([Carton.balancer]) : son reflet, sa
+     * tranche et la profondeur du décor suivent l'angle réel de la carte.
+     *
+     * Coupé avec les animations réduites, comme le reste du mouvement.
+     */
+    fun balancer(vue: View) {
+        if (balancees.containsKey(vue)) return
+        if (Pochette.animationsReduites(vue.context)) return
+        perspective(vue)
+        val b = Balancement(vue)
+        balancees[vue] = true
+        vue.addOnAttachStateChangeListener(b)
+        if (vue.isAttachedToWindow) b.armer()
+    }
+
+    /** Le balancement en degrés, de part et d'autre de l'aplomb. */
+    private const val BALANCE_Y = 2.5f
+    private const val BALANCE_X = 1.5f
+
+    /** Les périodes, en secondes : premières entre elles, pour ne jamais boucler. */
+    private const val PERIODE_Y = 5.6
+    private const val PERIODE_X = 7.3
+    private const val PERIODE_FLOTTE = 4.6
+
+    /** De combien la carte monte et descend, en dp. */
+    private const val FLOTTE_DP = 3f
+
+    /** Le temps que met le balancement à revenir après un geste, en ms. */
+    private const val MONTEE = 1200f
+
+    /**
+     * L'intervalle entre deux écritures, en ms : trente images par seconde,
+     * la cadence du [Carton] (voir `Carton.relancer`), et le même moyen, un
+     * rappel différé plutôt qu'un rappel à chaque image. Une boucle sur le
+     * Choreographer ne s'arrêtait jamais sous Robolectric, dont l'horloge
+     * n'avance pas toute seule.
+     */
+    private const val CADENCE_MS = 1000L / 30 - 8
+
+    private class Balancement(private val vue: View) :
+        Runnable, View.OnAttachStateChangeListener {
+
+        private var arme = false
+        private var debut = -1L
+        private var flotte = 0f
+
+        fun armer() {
+            if (arme) return
+            arme = true
+            debut = -1L
+            vue.postOnAnimationDelayed(this, CADENCE_MS)
+        }
+
+        override fun onViewAttachedToWindow(v: View) = armer()
+
+        override fun onViewDetachedFromWindow(v: View) {
+            if (!arme) return
+            arme = false
+            vue.removeCallbacks(this)
+            val e = etat(vue)
+            e[4] = 0f
+            e[5] = 0f
+            flotte = 0f
+            vue.translationY = 0f
+            (vue as? Carton)?.balancer(0f, 0f)
+        }
+
+        override fun run() {
+            if (!arme) return
+            vue.postOnAnimationDelayed(this, CADENCE_MS)
+            val t = android.os.SystemClock.uptimeMillis()
+            val e = etat(vue)
+            val s = t / 1e3
+            val enveloppe = if (figees.containsKey(vue)) {
+                // Quelqu'un d'autre écrit l'angle : on lui laisse, sans rien
+                // écrire, et le balancement repartira de zéro.
+                debut = -1L
+                if (e[4] != 0f || e[5] != 0f) {
+                    e[4] = 0f
+                    e[5] = 0f
+                    (vue as? Carton)?.balancer(0f, 0f)
+                }
+                0f
+            } else {
+                if (debut < 0) debut = t
+                val a = ((t - debut) / MONTEE).coerceIn(0f, 1f)
+                val douce = a * a * (3f - 2f * a)
+                val y = BALANCE_Y * douce * sin(2 * PI * s / PERIODE_Y).toFloat()
+                val x = BALANCE_X * douce * sin(2 * PI * s / PERIODE_X + 1.3).toFloat()
+                e[4] = x
+                e[5] = y
+                appliquer(vue, e)
+                (vue as? Carton)?.balancer(y / AMPLITUDE, x / AMPLITUDE)
+                douce
+            }
+            // La hauteur, elle, n'a pas d'autre écrivain : elle rejoint son
+            // aplomb en douceur au lieu de sauter quand le doigt se pose.
+            flotte += (enveloppe - flotte) * 0.2f
+            val d = vue.resources.displayMetrics.density
+            vue.translationY = FLOTTE_DP * d * flotte * sin(2 * PI * s / PERIODE_FLOTTE).toFloat()
+        }
     }
 
     /**
