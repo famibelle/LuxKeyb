@@ -226,6 +226,11 @@
     </plurals>
     <string name="fermer">Fermer</string>
     <string name="pochette_titre">🎁 Votre pochette : %1$s</string>
+    <string name="dechirer_consigne">Glissez le doigt le long des pointillés pour ouvrir la pochette</string>
+    <plurals name="dechirer_cartes">
+        <item quantity="one">%d carte</item>
+        <item quantity="other">%d cartes</item>
+    </plurals>
     <string name="pochette_nouvelle_carte">"✨  NOUVELLE CARTE"</string>
     <string name="pochette_carte_rare">"★  CARTE RARE"</string>
     <string name="pochette_carte_tres_rare">"✦  CARTE TRÈS RARE"</string>

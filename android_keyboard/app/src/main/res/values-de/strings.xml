@@ -226,6 +226,11 @@
     </plurals>
     <string name="fermer">Schließen</string>
     <string name="pochette_titre">🎁 Ihr Kartenpäckchen: %1$s</string>
+    <string name="dechirer_consigne">Fahren Sie mit dem Finger die gestrichelte Linie entlang, um das Kartenpäckchen zu öffnen</string>
+    <plurals name="dechirer_cartes">
+        <item quantity="one">%d Karte</item>
+        <item quantity="other">%d Karten</item>
+    </plurals>
     <string name="pochette_nouvelle_carte">"✨  NEUE KARTE"</string>
     <string name="pochette_carte_rare">"★  SELTENE KARTE"</string>
     <string name="pochette_carte_tres_rare">"✦  SEHR SELTENE KARTE"</string>

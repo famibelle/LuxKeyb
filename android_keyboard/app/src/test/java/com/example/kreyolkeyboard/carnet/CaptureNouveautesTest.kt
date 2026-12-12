@@ -439,4 +439,26 @@ class CaptureNouveautesTest {
         attendre()
         capturer(page, "23_titres.png")
     }
+
+    /** Idée 6 : la pochette d'une carte en papier, scellée, à moitié déchirée, puis ouverte. */
+    @Test
+    fun dechirerLaPochette() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val f = ouvrir()
+        val cartes = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+        val contenus = (Rarete.values().mapNotNull { r -> cartes.firstOrNull { it.rarete == r } }).take(3)
+        f.ouvrirPochettePapier(contenus, setOf(contenus[0].carte.forme))
+        attendre(5)
+        val decor = f.dialog!!.window!!.decorView
+        val pochette = tous(decor).filterIsInstance<Dechirure>().first()
+        capturer(decor, "06a_pochette_scellee.png")
+        pochette.avance = 0.55f
+        capturer(decor, "06b_pochette_dechiree.png")
+        pochette.performClick()
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(2))
+        attendre()
+        capturer(decor, "06c_pochette_ouverte.png")
+    }
 }

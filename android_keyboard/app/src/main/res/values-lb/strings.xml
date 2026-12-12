@@ -226,6 +226,11 @@
     </plurals>
     <string name="fermer">Zoumaachen</string>
     <string name="pochette_titre">🎁 Äre Kaartepak: %1$s</string>
+    <string name="dechirer_consigne">Fuert mam Fanger laanscht déi gepunkt Linn, fir de Kaartepak opzemaachen</string>
+    <plurals name="dechirer_cartes">
+        <item quantity="one">%d Kaart</item>
+        <item quantity="other">%d Kaarten</item>
+    </plurals>
     <string name="pochette_nouvelle_carte">"✨  NEI KAART"</string>
     <string name="pochette_carte_rare">"★  SEELEN"</string>
     <string name="pochette_carte_tres_rare">"✦  GANZ SEELEN"</string>

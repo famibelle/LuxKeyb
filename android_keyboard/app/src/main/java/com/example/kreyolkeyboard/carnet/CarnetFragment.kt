@@ -1916,16 +1916,27 @@ class CarnetFragment : DialogFragment() {
         Thread {
             val cartes = CartesPapier.cartes(code, CartesPapier.ensembles(ctx))
                 ?.filter { cartePossible(Cession.Remise("", it.forme, it.nombre)) }
+            val neuves = HashSet<String>()
             if (!cartes.isNullOrEmpty()) {
-                cartes.forEach { Carnet.ajouter(ctx, it.forme, JeuCarte.PAPIER, it.nombre) }
+                cartes.forEach { if (Carnet.ajouter(ctx, it.forme, JeuCarte.PAPIER, it.nombre)) neuves += it.forme }
                 CartesPapier.noterUtilise(ctx, code.serie)
             }
+            // Les cartes s'ouvrent dans une pochette, comme au bout d'une partie :
+            // leur fiche se prépare ici, hors du fil principal.
+            val contenus = if (cartes.isNullOrEmpty()) emptyList() else runCatching {
+                TranslationDictionary.charger(ctx)
+                TranslationDictionary.chargerExemples(ctx)
+                Carnet.preparer(ctx)
+                val connues = Carnet.cartes(ctx).associateBy { it.forme }
+                cartes.mapNotNull { connues[it.forme] }.distinctBy { it.forme }.map { CarteCarnet.contenu(ctx, it) }
+            }.getOrDefault(emptyList())
             Handler(Looper.getMainLooper()).post {
                 if (!isAdded) return@post
                 vueCession?.fermer()
                 when {
                     cartes == null -> dire(getString(R.string.papier_mettre_a_jour))
                     cartes.isEmpty() -> dire(getString(R.string.papier_invalide))
+                    contenus.isNotEmpty() -> ouvrirPochettePapier(contenus, neuves)
                     cartes.size == 1 -> {
                         dire(getString(R.string.papier_une, cartes[0].forme))
                         chargerEnFond(ouvrir = cartes[0].forme)
@@ -1937,6 +1948,24 @@ class CarnetFragment : DialogFragment() {
                 }
             }
         }.start()
+    }
+
+    /**
+     * Une carte en papier vient d'être scannée : sa pochette arrive scellée,
+     * on la déchire du doigt ([Dechirure]), puis ses cartes s'ouvrent comme
+     * au bout d'une partie ([Booster]). Le carnet se recharge derrière.
+     */
+    internal fun ouvrirPochettePapier(contenus: List<ContenuCarte>, neuves: Set<String>) {
+        val ctx = context ?: return
+        val anime = !Pochette.animationsReduites(ctx)
+        Dechirure.poser(racine, contenus.size, anime) {
+            if (!isAdded) return@poser
+            Booster.ouvrir(
+                racine, JeuCarte.PAPIER, contenus, neuves, anime,
+                surCarnet = {},
+                surFin = { if (isAdded) chargerEnFond(ouvrir = "") }
+            )
+        }
     }
 
     private fun dire(message: String) {

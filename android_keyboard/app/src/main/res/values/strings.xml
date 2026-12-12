@@ -230,6 +230,11 @@
     </plurals>
     <string name="fermer">Close</string>
     <string name="pochette_titre">🎁 Your card pack: %1$s</string>
+    <string name="dechirer_consigne">Slide your finger along the dotted line to open the pack</string>
+    <plurals name="dechirer_cartes">
+        <item quantity="one">%d card</item>
+        <item quantity="other">%d cards</item>
+    </plurals>
     <string name="pochette_nouvelle_carte">"✨  NEW CARD"</string>
     <string name="pochette_carte_rare">"★  RARE CARD"</string>
     <string name="pochette_carte_tres_rare">"✦  VERY RARE CARD"</string>

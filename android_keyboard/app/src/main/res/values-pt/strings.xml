@@ -226,6 +226,11 @@
     </plurals>
     <string name="fermer">Fechar</string>
     <string name="pochette_titre">🎁 O seu pacote: %1$s</string>
+    <string name="dechirer_consigne">Deslize o dedo ao longo do tracejado para abrir o pacote</string>
+    <plurals name="dechirer_cartes">
+        <item quantity="one">%d carta</item>
+        <item quantity="other">%d cartas</item>
+    </plurals>
     <string name="pochette_nouvelle_carte">"✨  NOVA CARTA"</string>
     <string name="pochette_carte_rare">"★  CARTA RARA"</string>
     <string name="pochette_carte_tres_rare">"✦  CARTA MUITO RARA"</string>

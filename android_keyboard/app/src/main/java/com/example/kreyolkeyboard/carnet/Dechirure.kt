@@ -1,0 +1,318 @@
+package com.example.kreyolkeyboard.carnet
+
+import android.animation.ValueAnimator
+import android.annotation.SuppressLint
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.DashPathEffect
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.graphics.Shader
+import android.graphics.Typeface
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewConfiguration
+import android.view.ViewGroup
+import android.view.animation.AccelerateInterpolator
+import com.example.kreyolkeyboard.R
+import kotlin.math.abs
+import kotlin.math.max
+
+/**
+ * La pochette scellée d'une carte en papier, qu'on déchire du doigt avant
+ * de voir ses cartes.
+ *
+ * Repris de l'ouverture des paquets de Kyara : scanner le code d'une carte
+ * imprimée est un geste du monde réel, et l'arrivée de la carte méritait un
+ * geste aussi, plutôt qu'un simple message. On glisse le doigt le long des
+ * pointillés ; la bande du haut se détache à mesure, puis s'envole, et la
+ * pochette ordinaire ([Booster]) prend le relais.
+ *
+ * Un simple appui déchire tout seul (pour qui ne glisse pas, ou ne le peut
+ * pas), et avec les animations réduites la pochette s'ouvre sans attendre.
+ */
+@SuppressLint("ViewConstructor")
+class Dechirure(
+    context: Context,
+    private val nombre: Int,
+    private val animations: Boolean,
+    private val surOuverte: () -> Unit
+) : View(context) {
+
+    private val d = resources.displayMetrics.density
+    private val couleur = JeuCarte.PAPIER.couleur
+
+    /** Part déchirée, de 0 à 1 ; elle ne revient jamais en arrière. */
+    var avance = 0f
+        internal set(v) {
+            field = v.coerceIn(0f, 1f)
+            invalidate()
+        }
+
+    /** Envol de la bande puis fondu, de 0 à 1, une fois la déchirure finie. */
+    private var envol = 0f
+    private var finie = false
+
+    private val corps = RectF()
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val texte = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
+    private val pointilles = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 2f * d
+        color = 0xCCFFFFFF.toInt()
+        pathEffect = DashPathEffect(floatArrayOf(7f * d, 6f * d), 0f)
+    }
+    private val consigne = context.getString(R.string.dechirer_consigne)
+    private val compte = context.resources.getQuantityString(R.plurals.dechirer_cartes, nombre, nombre)
+
+    init {
+        isClickable = true
+        contentDescription = consigne
+        setBackgroundColor(0xE6101418.toInt())
+        if (!animations) post { finir() }
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
+        val lw = w * 0.62f
+        val lh = lw * 1.42f
+        corps.set((w - lw) / 2f, (h - lh) / 2f - 20f * d, (w + lw) / 2f, (h + lh) / 2f - 20f * d)
+    }
+
+    /** La hauteur de la ligne de déchirure, à 15 % du haut de la pochette. */
+    private val ligne get() = corps.top + corps.height() * 0.15f
+
+    override fun onDraw(c: Canvas) {
+        if (corps.isEmpty) return
+        val fondu = 1f - envol
+        // Le corps : tout ce qui est sous la ligne.
+        c.save()
+        c.translate(0f, envol * 40f * d)
+        p.alpha = 255
+        dessinerPochette(c, ligne, corps.bottom, (255 * fondu).toInt())
+        c.restore()
+
+        // La bande du haut : la partie déchirée se soulève autour du bout de la
+        // déchirure, le reste tient encore.
+        val coupe = corps.left + corps.width() * avance
+        if (avance < 1f) {
+            c.save()
+            c.clipRect(coupe, corps.top - 2f * d, corps.right + 2f * d, ligne + 6f * d)
+            dessinerPochette(c, corps.top, ligne, 255)
+            c.restore()
+        }
+        if (avance > 0f) {
+            c.save()
+            c.translate(envol * corps.width() * 0.6f, -envol * corps.height() * 0.5f)
+            c.rotate(-10f * avance - 30f * envol, coupe, ligne)
+            c.clipRect(corps.left - 2f * d, corps.top - 2f * d, coupe, ligne + 6f * d)
+            dessinerPochette(c, corps.top, ligne, (255 * fondu).toInt())
+            c.restore()
+        }
+        // Les pointillés qui restent à déchirer.
+        if (avance < 1f) {
+            c.drawLine(max(coupe, corps.left + 6f * d), ligne, corps.right - 6f * d, ligne, pointilles)
+        }
+        // La consigne, sous la pochette.
+        if (!finie) {
+            texte.color = Color.WHITE
+            texte.textSize = 15f * d
+            texte.typeface = Typeface.DEFAULT
+            texte.alpha = 230
+            lignes(consigne, width * 0.8f).forEachIndexed { i, l ->
+                c.drawText(l, width / 2f, corps.bottom + (36f + 20f * i) * d, texte)
+            }
+        }
+    }
+
+    /** Coupe la consigne en lignes qui tiennent dans [largeur]. */
+    private fun lignes(t: String, largeur: Float): List<String> {
+        val res = mutableListOf<String>()
+        var cour = ""
+        t.split(' ').forEach { m ->
+            val essai = if (cour.isEmpty()) m else "$cour $m"
+            if (texte.measureText(essai) > largeur && cour.isNotEmpty()) { res += cour; cour = m } else cour = essai
+        }
+        if (cour.isNotEmpty()) res += cour
+        return res
+    }
+
+    /** Dessine la pochette entière, découpée entre [haut] et [bas]. */
+    private fun dessinerPochette(c: Canvas, haut: Float, bas: Float, alpha: Int) {
+        c.save()
+        // Le bord de la bande et du corps : une déchirure en dents de scie le
+        // long de la partie déjà ouverte.
+        val chemin = Path()
+        val dent = 4f * d
+        val coupe = corps.left + corps.width() * avance
+        val bord = { y: Float, depuisHaut: Boolean ->
+            var x = corps.left
+            var i = 0
+            while (x < coupe) {
+                chemin.lineTo(x, y + if (i % 2 == 0) 0f else if (depuisHaut) dent else -dent)
+                x += dent * 1.6f; i++
+            }
+            chemin.lineTo(coupe, y)
+        }
+        if (haut == corps.top) {
+            // La bande : sertie en haut, déchirée en bas.
+            chemin.moveTo(corps.left, haut)
+            serti(chemin, haut, corps.left, corps.right)
+            chemin.lineTo(corps.right, bas)
+            chemin.lineTo(coupe, bas)
+            val pts = mutableListOf<Pair<Float, Float>>()
+            var x = coupe; var i = 0
+            while (x > corps.left) {
+                pts += x to bas + if (i % 2 == 0) 0f else dent
+                x -= dent * 1.6f; i++
+            }
+            pts.forEach { (px, py) -> chemin.lineTo(px, py) }
+            chemin.lineTo(corps.left, bas)
+            chemin.close()
+        } else {
+            // Le corps : déchiré en haut, serti en bas.
+            chemin.moveTo(corps.left, haut)
+            bord(haut, true)
+            chemin.lineTo(corps.right, haut)
+            chemin.lineTo(corps.right, bas)
+            serti(chemin, bas, corps.right, corps.left)
+            chemin.close()
+        }
+        c.clipPath(chemin)
+        p.shader = LinearGradient(
+            corps.left, corps.top, corps.right, corps.bottom,
+            intArrayOf(eclaircir(couleur, 0.25f), couleur, assombrir(couleur, 0.35f)),
+            floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP
+        )
+        p.alpha = alpha
+        c.drawRect(corps.left, corps.top - dent, corps.right, corps.bottom + dent, p)
+        // Le reflet métallisé, en biais.
+        p.shader = LinearGradient(
+            corps.left, corps.top, corps.right, corps.top + corps.width(),
+            intArrayOf(0x00FFFFFF, 0x40FFFFFF, 0x00FFFFFF), floatArrayOf(0.3f, 0.45f, 0.6f), Shader.TileMode.CLAMP
+        )
+        p.alpha = alpha
+        c.drawRect(corps, p)
+        p.shader = null
+        // L'emblème et le nom.
+        texte.alpha = alpha
+        texte.color = Color.WHITE
+        texte.alpha = alpha
+        texte.typeface = Typeface.DEFAULT
+        texte.textSize = corps.width() * 0.34f
+        c.drawText(JeuCarte.PAPIER.emoji, corps.centerX(), corps.centerY() + corps.width() * 0.06f, texte)
+        texte.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+        texte.textSize = corps.width() * 0.13f
+        texte.color = 0xFFFFE082.toInt()
+        texte.alpha = alpha
+        c.drawText("Wuertduell", corps.centerX(), corps.top + corps.height() * 0.30f, texte)
+        texte.typeface = Typeface.DEFAULT_BOLD
+        texte.textSize = corps.width() * 0.075f
+        texte.color = Color.WHITE
+        texte.alpha = alpha
+        c.drawText(compte.uppercase(), corps.centerX(), corps.bottom - corps.height() * 0.12f, texte)
+        c.restore()
+    }
+
+    /** Le bord serti d'un sachet : de petites dents régulières. */
+    private fun serti(chemin: Path, y: Float, de: Float, a: Float) {
+        val pas = 6f * d
+        val sens = if (a > de) 1f else -1f
+        val haut = y == corps.top
+        var x = de
+        var i = 0
+        while ((a - x) * sens > 0f) {
+            chemin.lineTo(x, y + (if (i % 2 == 0) 0f else 4f * d) * (if (haut) 1f else -1f))
+            x += pas / 2f * sens; i++
+        }
+        chemin.lineTo(a, y)
+    }
+
+    private var departX = 0f
+    private var departY = 0f
+    private var avanceDepart = 0f
+    private var glisse = false
+    private val seuil = ViewConfiguration.get(context).scaledTouchSlop
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(ev: MotionEvent): Boolean {
+        if (finie) return true
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                departX = ev.x; departY = ev.y; avanceDepart = avance; glisse = false
+                parent?.requestDisallowInterceptTouchEvent(true)
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val dx = ev.x - departX
+                if (!glisse && abs(dx) > seuil) glisse = true
+                if (glisse) {
+                    val avant = avance
+                    avance = max(avance, avanceDepart + abs(dx) / (corps.width() * 0.9f))
+                    // Un petit cran sous le doigt tous les cinquièmes : le papier résiste.
+                    if ((avant * 5).toInt() != (avance * 5).toInt()) {
+                        performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                    }
+                    if (avance >= 1f) finir()
+                }
+            }
+            MotionEvent.ACTION_UP -> {
+                if (!glisse) performClick()
+                else if (avance > 0.6f) finir()
+            }
+        }
+        return true
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
+        if (!finie) finir()
+        return true
+    }
+
+    /** Achève la déchirure, fait s'envoler la bande, puis passe la main. */
+    private fun finir() {
+        if (finie) return
+        finie = true
+        if (!animations) {
+            retirer()
+            return
+        }
+        performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        val reste = 1f - avance
+        ValueAnimator.ofFloat(avance, 1f).apply {
+            duration = (300 * reste).toLong().coerceAtLeast(1L)
+            addUpdateListener { avance = it.animatedValue as Float }
+            doOnEnd {
+                ValueAnimator.ofFloat(0f, 1f).apply {
+                    duration = 450
+                    interpolator = AccelerateInterpolator()
+                    addUpdateListener { envol = it.animatedValue as Float; invalidate() }
+                    doOnEnd { retirer() }
+                    start()
+                }
+            }
+            start()
+        }
+    }
+
+    private fun retirer() {
+        (parent as? ViewGroup)?.removeView(this)
+        surOuverte()
+    }
+
+    private fun ValueAnimator.doOnEnd(f: () -> Unit) = addListener(object : android.animation.AnimatorListenerAdapter() {
+        override fun onAnimationEnd(animation: android.animation.Animator) = f()
+    })
+
+    companion object {
+        /** Pose la pochette scellée sur [hote], qui s'ouvre dans [surOuverte]. */
+        fun poser(hote: ViewGroup, nombre: Int, animations: Boolean, surOuverte: () -> Unit): Dechirure =
+            Dechirure(hote.context, nombre, animations, surOuverte).also {
+                hote.addView(it, ViewGroup.LayoutParams(-1, -1))
+            }
+
+    }
+}
