@@ -627,6 +627,8 @@ class CaptureNouveautesTest {
         }
         pochette.figer(0.6f, 0f); capturer(decor, "21a_dechirure_lumiere.png")
         pochette.figer(1f, 0.3f); capturer(decor, "21b_eclats.png")
-        // ÉTAPES_22
+        pochette.figer(1f, 1f, 0.3f); capturer(decor, "22a_colonne.png")
+        pochette.figer(1f, 1f, 0.62f); capturer(decor, "22b_carte_sort.png")
+        pochette.figer(1f, 1f, 0.85f); capturer(decor, "22c_pochette_tombe.png")
     }
 }

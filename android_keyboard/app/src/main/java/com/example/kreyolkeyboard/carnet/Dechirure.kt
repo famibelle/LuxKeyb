@@ -40,6 +40,8 @@ class Dechirure(
     context: Context,
     private val nombre: Int,
     private val animations: Boolean,
+    /** Le palier le plus haut de la pochette : la couleur de la lumière qui monte (idée 22). */
+    private val meilleure: Rarete = Rarete.COMMUN,
     private val surOuverte: () -> Unit
 ) : View(context) {
 
@@ -216,14 +218,77 @@ class Dechirure(
     }
 
     /** Pour les captures : pose la déchirure à un instant donné. */
-    internal fun figer(avance: Float, envol: Float) {
+    internal fun figer(avance: Float, envol: Float, sortie: Float = 0f) {
         this.avance = avance
         if (envol > 0f) {
             finie = true
             if (eclats.isEmpty()) creerEclats(7L)
         }
         this.envol = envol
+        this.sortie = sortie
         invalidate()
+    }
+
+    /** La sortie des cartes, de 0 à 1, une fois la bande partie : voir [colonne] et [dosSortant]. */
+    private var sortie = 0f
+    private val paintColonne = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /**
+     * Les cartes qui sortent de la pochette : idée 22 de `IDEES-A-EXPLORER.md`,
+     * d'après Kyara vue image par image. Dès que la bande part, une colonne de
+     * lumière monte de l'ouverture, à la couleur du palier le plus haut de la
+     * pochette, comme [HaloRarete] le fait sur le dos : la lumière annonce la
+     * meilleure carte avant qu'on la voie. Puis le dos de la première carte
+     * sort, bordé de la même lueur, et la pochette glisse vers le bas en
+     * s'effaçant ; [Booster] prend alors le relais.
+     */
+    private fun colonne(c: Canvas) {
+        if (sortie <= 0f) return
+        val teinte = if (meilleure == Rarete.COMMUN) Color.WHITE else meilleure.couleur
+        // La colonne : elle monte vite, tient, puis s'éteint à la fin.
+        val monte = (sortie / 0.25f).coerceIn(0f, 1f)
+        val eteint = 1f - ((sortie - 0.8f) / 0.2f).coerceIn(0f, 1f)
+        val demi = corps.width() * 0.42f
+        val haut = ligne - (ligne + 0f) * monte
+        val a = (200 * monte * eteint).toInt()
+        paintColonne.shader = LinearGradient(
+            0f, ligne, 0f, haut,
+            intArrayOf(Color.argb(a, Color.red(teinte), Color.green(teinte), Color.blue(teinte)),
+                Color.argb(a / 3, Color.red(teinte), Color.green(teinte), Color.blue(teinte)), 0),
+            floatArrayOf(0f, 0.6f, 1f), Shader.TileMode.CLAMP
+        )
+        c.drawRect(corps.centerX() - demi, haut, corps.centerX() + demi, ligne, paintColonne)
+        // Le cœur plus clair de la colonne.
+        paintColonne.shader = LinearGradient(
+            0f, ligne, 0f, haut, Color.argb(a, 255, 255, 255), 0, Shader.TileMode.CLAMP
+        )
+        c.drawRect(corps.centerX() - demi * 0.35f, haut, corps.centerX() + demi * 0.35f, ligne, paintColonne)
+        paintColonne.shader = null
+    }
+
+    /** Le dos de la première carte, qui monte de l'intérieur : voir [colonne]. */
+    private fun dosSortant(c: Canvas) {
+        if (sortie <= 0f) return
+        val teinte = if (meilleure == Rarete.COMMUN) Color.WHITE else meilleure.couleur
+        val k = ((sortie - 0.1f) / 0.4f).coerceIn(0f, 1f)
+        val leve = 1f - (1f - k) * (1f - k) * (1f - k)
+        val l = corps.width() * 0.8f
+        val h = l * Ornement.HAUTEUR / Ornement.LARGEUR
+        val dessus = ligne + h * 0.15f - leve * h * 0.8f
+        c.save()
+        c.translate(corps.centerX() - l / 2f, dessus)
+        // La lueur du palier autour du dos.
+        for (i in 3 downTo 1) {
+            paintColonne.style = Paint.Style.STROKE
+            paintColonne.strokeWidth = i * 5f * d
+            paintColonne.color = teinte
+            paintColonne.alpha = (70 / i) * (255 * leve).toInt() / 255
+            c.drawRoundRect(0f, 0f, l, h, 14f * d, 14f * d, paintColonne)
+        }
+        paintColonne.style = Paint.Style.FILL
+        c.scale(l / Ornement.LARGEUR, h / Ornement.HAUTEUR)
+        Ornement.dosOrne(c, meilleure, JeuCarte.PAPIER.couleur, JeuCarte.PAPIER.nom.uppercase(), JeuCarte.PAPIER.emoji)
+        c.restore()
     }
 
     /** Le décalage du reflet métallisé, de -0,18 à 0,18 : voir [respirer]. */
@@ -234,12 +299,19 @@ class Dechirure(
         val fondu = 1f - envol
         c.save()
         respirer(c)
-        // Le corps : tout ce qui est sous la ligne.
+        // Les cartes qui sortent, derrière le corps qui les cache encore.
+        val chute = ((sortie - 0.5f) / 0.5f).coerceIn(0f, 1f)
+        colonne(c)
+        if (chute <= 0f) dosSortant(c)
+        // Le corps : tout ce qui est sous la ligne. Il reste en place pendant
+        // que la carte sort, puis glisse vers le bas en s'effaçant, et la
+        // carte, sortie, passe devant lui.
         c.save()
-        c.translate(0f, envol * 40f * d)
+        c.translate(0f, chute * chute * corps.height() * 0.6f)
         p.alpha = 255
-        dessinerPochette(c, ligne, corps.bottom, (255 * fondu).toInt())
+        dessinerPochette(c, ligne, corps.bottom, (255 * (1f - chute)).toInt())
         c.restore()
+        if (chute > 0f) dosSortant(c)
 
         // La bande du haut : la partie déchirée se soulève autour du bout de la
         // déchirure, le reste tient encore.
@@ -463,7 +535,15 @@ class Dechirure(
                     duration = DUREE_ENVOL
                     interpolator = AccelerateInterpolator()
                     addUpdateListener { envol = it.animatedValue as Float; invalidate() }
-                    doOnEnd { retirer() }
+                    doOnEnd {
+                        ValueAnimator.ofFloat(0f, 1f).apply {
+                            duration = DUREE_SORTIE
+                            interpolator = android.view.animation.LinearInterpolator()
+                            addUpdateListener { sortie = it.animatedValue as Float; invalidate() }
+                            doOnEnd { retirer() }
+                            start()
+                        }
+                    }
                     start()
                 }
             }
@@ -486,13 +566,18 @@ class Dechirure(
         /** L'envol de la bande et la chute des éclats, en millisecondes. */
         const val DUREE_ENVOL = 550L
         private const val NOMBRE_ECLATS = 48
+        /** La sortie des cartes et la chute de la pochette, en millisecondes. */
+        const val DUREE_SORTIE = 1100L
 
         /** Le rayon de la lueur, en dp. */
         const val RAYON_LUEUR = 14f
 
         /** Pose la pochette scellée sur [hote], qui s'ouvre dans [surOuverte]. */
-        fun poser(hote: ViewGroup, nombre: Int, animations: Boolean, surOuverte: () -> Unit): Dechirure =
-            Dechirure(hote.context, nombre, animations, surOuverte).also {
+        fun poser(
+            hote: ViewGroup, nombre: Int, animations: Boolean,
+            meilleure: Rarete = Rarete.COMMUN, surOuverte: () -> Unit
+        ): Dechirure =
+            Dechirure(hote.context, nombre, animations, meilleure, surOuverte).also {
                 hote.addView(it, ViewGroup.LayoutParams(-1, -1))
             }
 

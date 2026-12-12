@@ -382,7 +382,8 @@ La déchirure existe depuis le 2026-12-12 pour le scan d'une carte en papier
     aux couleurs de la pochette et blancs, jaillissent vers le haut puis
     retombent en une demi-seconde. Le bord en dents de scie reste sur la
     pochette.
-22. **Les cartes qui sortent de la pochette.** La pile dépasse de la pochette
+22. ✅ *Fait le 2026-12-12* (`Dechirure.colonne`, `dosSortant`, tag `42.2.1.22.0`) : la colonne de lumière à la couleur du meilleur palier de la pochette (blanche pour une pochette de communes), le dos de la première carte qui monte bordé de la même lueur, puis la pochette qui glisse et s'efface, en 1,1 s ; `Booster` prend le relais. Une seule carte sort, pas la pile.
+    **Les cartes qui sortent de la pochette.** La pile dépasse de la pochette
     ouverte, la première carte monte, déjà entourée de la lueur de sa rareté,
     puis la pochette tombe et s'efface. Chez nous, la pochette disparaît et
     `Booster` s'ouvre à sa place : faire sortir les cartes relierait les deux
