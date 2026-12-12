@@ -68,6 +68,8 @@ object Pochette {
         delai: Long = DELAI,
         encoreValide: () -> Boolean = { true },
         surVue: (View?) -> Unit = {},
+        /** Voir [Booster.ouvrir] : seulement pour les jeux sans bilan à eux. */
+        surRejouer: (() -> Unit)? = null,
         surFin: () -> Unit = {}
     ) {
         val ctx = fragment.context?.applicatifDansLaLangue() ?: return
@@ -113,6 +115,7 @@ object Pochette {
                         seriesCompletees = completees,
                         seriesAvancees = avancees,
                         etape = etape,
+                        surRejouer = surRejouer?.let { r -> { if (fragment.isAdded) r() } },
                         surCarnet = { montrerLeCarnet(fragment) },
                         surFin = {
                             surVue(null)

@@ -5981,7 +5981,8 @@ class SettingsActivity : AppCompatActivity() {
                 formes = gagnes.toList(),
                 neuves = HashSet(neuves),
                 encoreValide = { currentPuzzle === grille },
-                surVue = { pochette = it }
+                surVue = { pochette = it },
+                surRejouer = { generateNewPuzzle() }
             )
         }
 
@@ -9192,7 +9193,8 @@ class SettingsActivity : AppCompatActivity() {
                 formes = resolus.sorted().map { grille.words[it].canonical },
                 neuves = cartesNeuves.mapTo(HashSet()) { grille.words[it].canonical },
                 encoreValide = { session === partie },
-                surVue = { pochette = it }
+                surVue = { pochette = it },
+                surRejouer = { nouvelleGrille() }
             )
         }
 
@@ -10108,7 +10110,8 @@ class SettingsActivity : AppCompatActivity() {
                 neuves = cartesNeuves.mapTo(HashSet()) { grille.words[it].canonical },
                 delai = Pochette.DELAI,
                 encoreValide = { session === partie },
-                surVue = { pochette = it }
+                surVue = { pochette = it },
+                surRejouer = { nouvelleGrille() }
             )
         }
 

@@ -123,7 +123,7 @@ class CaptureNouveautesTest {
      * Ouvre une pochette de Wuertplaz : neuf cartes du carnet, dont trois
      * neuves qui font avancer une série, puis touche la scène [touches] fois.
      */
-    private fun pochette(touches: Int): View {
+    private fun pochette(touches: Int, rejouer: Boolean = false): View {
         val ctx = RuntimeEnvironment.getApplication()
         val activite = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
         val hote = activite.findViewById<android.view.ViewGroup>(android.R.id.content)
@@ -135,6 +135,7 @@ class CaptureNouveautesTest {
         val voile = Booster.ouvrir(
             hote, JeuCarte.WUERTPLAZ, contenus, neuves, animations = false,
             seriesAvancees = avancees.ifEmpty { mapOf(contenus[0].carte.forme to "Les paysages · 17/90") },
+            surRejouer = if (rejouer) ({}) else null,
             surCarnet = {}, surFin = {}
         )!!
         attendre(10)
@@ -159,5 +160,17 @@ class CaptureNouveautesTest {
         assumeTrue(actif())
         remplir()
         capturer(pochette(4), "01_bande_pochette_5.png")
+    }
+
+    /** Idées 3 et 4 : le bilan en mosaïque, et « Rejouer ». */
+    @Test
+    fun bilanMosaique() {
+        assumeTrue(actif())
+        remplir()
+        val v = pochette(9, rejouer = true)
+        // Les vignettes demandent leur paysage au premier dessin.
+        capturer(v, "03_bilan_mosaique.png")
+        attendre(20)
+        capturer(v, "03_bilan_mosaique.png")
     }
 }

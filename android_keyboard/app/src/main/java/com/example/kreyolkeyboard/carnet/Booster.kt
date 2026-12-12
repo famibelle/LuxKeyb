@@ -97,6 +97,12 @@ object Booster {
         etape: Int? = null,
         /** La série que chaque carte neuve fait avancer, par forme : voir [Series.avanceesPar]. */
         seriesAvancees: Map<String, String> = emptyMap(),
+        /**
+         * Relance une partie du même jeu, depuis le bilan. `null` pour les jeux
+         * qui donnent leur propre bilan après la pochette, et y offrent déjà
+         * « Rejouer » : deux boutons pour la même chose se disputeraient.
+         */
+        surRejouer: (() -> Unit)? = null,
         surCarnet: () -> Unit,
         surFin: () -> Unit
     ): View? {
@@ -490,30 +496,138 @@ object Booster {
             versCarnet.visibility = if (tout) View.VISIBLE else View.GONE
         }
 
+        /** Ramène à une carte du paquet depuis le bilan : [poser] est défini plus bas. */
+        var revenirA: (Int) -> Unit = {}
+
         /** Le bilan, une fois la dernière carte vue. */
         fun bilan(page: FrameLayout) {
             val neuves = contenus.count { it.carte.forme in nouvelles }
-            page.addView(TextView(ctx).apply {
-                layoutParams = FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT,
-                    FrameLayout.LayoutParams.WRAP_CONTENT,
-                    Gravity.CENTER
-                )
-                // Une étape de collection et une série complétée passent avant
-                // le bilan ordinaire : ce sont les événements de la partie, et
-                // chacun n'arrive qu'une fois.
-                text = (listOfNotNull(etape?.let { "🎉 " + ctx.getString(R.string.etape_atteinte, it) }) +
-                    seriesCompletees.map {
-                        "🏆 " + ctx.getString(R.string.serie_complete, it)
-                    } + ctx.getString(
+            val pile = LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+            }
+            // Une étape de collection et une série complétée passent avant
+            // le bilan ordinaire : ce sont les événements de la partie, et
+            // chacun n'arrive qu'une fois.
+            val evenements = listOfNotNull(etape?.let { "🎉 " + ctx.getString(R.string.etape_atteinte, it) }) +
+                seriesCompletees.map { "🏆 " + ctx.getString(R.string.serie_complete, it) }
+            pile.addView(TextView(ctx).apply {
+                text = (evenements + ctx.getString(
                     if (neuves > 0) R.string.pochette_bilan_neuves
                     else R.string.pochette_bilan_deja
                 )).joinToString("\n\n")
-                textSize = 15f
+                textSize = if (evenements.isEmpty()) 14f else 15f
                 gravity = Gravity.CENTER
                 setLineSpacing(0f, 1.25f)
                 setTextColor(0xFFECEFF1.toInt())
+                setPadding(dp(8f), 0, dp(8f), dp(14f))
             })
+
+            // La mosaïque : tout le paquet d'un coup d'œil, comme les cartes
+            // étalées sur la table une fois la pochette vidée. Idée 3 de
+            // `IDEES-A-EXPLORER.md`, reprise de Kyara. Les neuves portent une
+            // étincelle ; une vignette touchée rouvre sa carte.
+            val n = ordre.size
+            val colonnes = when {
+                n <= 2 -> n
+                n <= 4 -> 2
+                n <= 9 -> 3
+                else -> 4
+            }.coerceAtLeast(1)
+            val rangees = (n + colonnes - 1) / colonnes
+            val gouttiere = dp(8f)
+            val largeurDispo = largeur().toInt() - dp(8f)
+            val hauteurDispo = (scene.height.takeIf { it > 0 } ?: (ctx.resources.displayMetrics.heightPixels / 2)) -
+                dp(if (evenements.isEmpty()) 70f else 150f) - (if (surRejouer != null) dp(64f) else 0)
+            val cote = minOf(
+                (largeurDispo - gouttiere * (colonnes - 1)) / colonnes,
+                (hauteurDispo - gouttiere * (rangees - 1)) / rangees.coerceAtLeast(1),
+                dp(150f)
+            ).coerceAtLeast(dp(56f))
+            val grille = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
+            for (r in 0 until rangees) {
+                val ligne = LinearLayout(ctx).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_HORIZONTAL
+                }
+                for (k in 0 until colonnes) {
+                    val i = r * colonnes + k
+                    if (i >= n) break
+                    val c = ordre[i]
+                    val case = FrameLayout(ctx).apply {
+                        layoutParams = LinearLayout.LayoutParams(cote, cote).apply {
+                            if (k > 0) leftMargin = gouttiere
+                        }
+                        isClickable = true
+                        contentDescription = c.carte.forme +
+                            (if (c.carte.forme in nouvelles) ", " + ctx.getString(R.string.pochette_nouvelle_carte) else "")
+                        setOnClickListener { revenirA(i) }
+                    }
+                    case.addView(CarteCarnet.vignette(ctx, c, cote), FrameLayout.LayoutParams(cote, cote))
+                    if (c.carte.forme in nouvelles) case.addView(TextView(ctx).apply {
+                        text = "✨"
+                        textSize = 13f
+                        gravity = Gravity.CENTER
+                        background = GradientDrawable().apply {
+                            shape = GradientDrawable.OVAL
+                            setColor(0xFFFF8F00.toInt())
+                            setStroke(dp(1.5f), Color.WHITE)
+                        }
+                        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    }, FrameLayout.LayoutParams(dp(24f), dp(24f), Gravity.TOP or Gravity.END).apply {
+                        topMargin = dp(2f); rightMargin = dp(2f)
+                    })
+                    scene.cibles.add(case)
+                    ligne.addView(case)
+                }
+                grille.addView(ligne, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { if (r > 0) topMargin = gouttiere })
+            }
+            pile.addView(grille)
+
+            // « Rejouer » : la partie suivante d'un appui, au lieu de refermer
+            // puis de chercher le bouton du jeu. Idée 4, reprise du « Rouvrir »
+            // de Kyara.
+            surRejouer?.let { relancer ->
+                pile.addView(TextView(ctx).apply {
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply { topMargin = dp(18f) }
+                    text = "↻  " + ctx.getString(R.string.sa_rejouer)
+                    textSize = 16f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Color.WHITE)
+                    setPadding(dp(28f), dp(12f), dp(28f), dp(12f))
+                    background = GradientDrawable().apply {
+                        cornerRadius = 26f * d
+                        setColor(jeu.encre)
+                        setStroke(dp(1.5f), 0x66FFFFFF)
+                    }
+                    isClickable = true
+                    setOnClickListener {
+                        fermer()
+                        relancer()
+                    }
+                    scene.cibles.add(this)
+                })
+            }
+
+            page.addView(ScrollView(ctx).apply {
+                isVerticalScrollBarEnabled = false
+                isFillViewport = true
+                addView(FrameLayout(ctx).apply {
+                    addView(pile, FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT,
+                        Gravity.CENTER
+                    ))
+                })
+            }, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            ))
             // Le feu d'une très rare, une fois : un événement se voit autant
             // qu'il se lit.
             if (animations && (etape != null || seriesCompletees.isNotEmpty())) {
@@ -821,6 +935,8 @@ object Booster {
                     .withEndAction { scene.removeView(vieux) }.start()
             }
         }
+
+        revenirA = { i -> poser(i, -1) }
 
         /** Le plateau ramené à sa place, quand le glissement n'a pas suffi. */
         fun rebondir() {
@@ -1263,6 +1379,22 @@ class ScenePochette(context: Context) : FrameLayout(context) {
     /** Appui simple, sans déplacement. */
     var surTape: () -> Unit = {}
 
+    /**
+     * Les vues de la scène qui ont leur propre toucher (vignettes du bilan,
+     * « Rejouer ») : un appui sur l'une d'elles est le sien, pas celui de la
+     * scène, qui fermerait la pochette en même temps. Faibles : une page
+     * remplacée les emporte.
+     */
+    val cibles: MutableSet<View> = java.util.Collections.newSetFromMap(java.util.WeakHashMap())
+
+    private fun surCible(ev: MotionEvent): Boolean {
+        val r = android.graphics.Rect()
+        return cibles.any { v ->
+            v.isAttachedToWindow && v.isShown && v.getGlobalVisibleRect(r) &&
+                r.contains(ev.rawX.toInt(), ev.rawY.toInt())
+        }
+    }
+
     /** Le doigt glisse : l'écart horizontal depuis l'appui, en pixels. */
     var surGlisse: (Float) -> Unit = {}
 
@@ -1327,7 +1459,7 @@ class ScenePochette(context: Context) : FrameLayout(context) {
             MotionEvent.ACTION_UP -> {
                 val appui = tape(ev)
                 relacher()
-                if (appui) performClick()
+                if (appui && !surCible(ev)) performClick()
             }
             MotionEvent.ACTION_CANCEL -> relacher()
         }
