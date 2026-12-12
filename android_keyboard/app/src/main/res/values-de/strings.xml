@@ -785,6 +785,8 @@
     <string name="carte_verrouillee_ceder">Diese Karte ist gesperrt. Tippen Sie auf 🔒, um sie zu entsperren, und geben Sie sie dann ab.</string>
     <string name="dos_voir">Karte umdrehen</string>
     <string name="dos_revenir">Tippen, um zur Karte zurückzukehren</string>
+    <string name="fiche_voir_tout">Den ganzen Eintrag ansehen</string>
+    <string name="fiche_ou_retrouver">Wo Sie dieses Wort wiederfinden</string>
     <string name="dos_histoire">IHRE GESCHICHTE MIT DIESEM WORT</string>
     <string name="dos_niveau">Wiederholung: Stufe %1$d von %2$d</string>
     <string name="dos_acquise">Karte gelernt: Sie kommt nicht mehr zur Wiederholung.</string>

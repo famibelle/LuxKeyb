@@ -428,7 +428,7 @@ internal class LecteurCartes(
         val carte = carteMontree ?: return
         if (enRetournement || carte.width <= 0) return
         val c = cartes[rang]
-        val fiche = dos ?: FicheDuMot.vue(ctx, c, carte.width, carte.height) { retourner() }.also {
+        val fiche = dos ?: FicheDuMot.vue(ctx, c, carte.width, carte.height, surFicheComplete = { FicheComplete.ouvrir(hote, c) }) { retourner() }.also {
             it.cameraDistance = 9000f * d
             it.visibility = View.GONE
             p.addView(it)

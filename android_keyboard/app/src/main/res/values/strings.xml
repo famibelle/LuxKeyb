@@ -789,6 +789,8 @@
     <string name="carte_verrouillee_ceder">This card is locked. Tap 🔒 to unlock it, then give it away.</string>
     <string name="dos_voir">Turn the card over</string>
     <string name="dos_revenir">Tap to go back to the card</string>
+    <string name="fiche_voir_tout">See the full entry</string>
+    <string name="fiche_ou_retrouver">Where to find this word again</string>
     <string name="dos_histoire">YOUR STORY WITH THIS WORD</string>
     <string name="dos_niveau">Review: level %1$d of %2$d</string>
     <string name="dos_acquise">Card learned: it no longer comes back for review.</string>

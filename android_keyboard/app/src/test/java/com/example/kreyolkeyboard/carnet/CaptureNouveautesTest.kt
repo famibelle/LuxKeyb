@@ -461,4 +461,43 @@ class CaptureNouveautesTest {
         attendre()
         capturer(decor, "06c_pochette_ouverte.png")
     }
+
+    /** Idée 15 : la fiche du mot en page entière, ouverte depuis le dos de la carte. */
+    @Test
+    fun ficheComplete() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        // Un mot riche : plusieurs formes et plusieurs phrases.
+        val c = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }.maxByOrNull { c ->
+            val fiche = com.example.kreyolkeyboard.TranslationDictionary.fiche(ctx, c.carte.forme)
+            minOf(fiche.formes.size, 6) + minOf(com.example.kreyolkeyboard.TranslationDictionary.exemplesTraduits(ctx, fiche).size, 5) * 2
+        }!!
+        CarnetFragment::class.java.getDeclaredMethod("montrerCarte", ContenuCarte::class.java, List::class.java)
+            .apply { isAccessible = true }.invoke(f, c, listOf(c))
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5)
+        poserLesCartes(decor)
+        val lecteur = CarnetFragment::class.java.getDeclaredField("lecteur").apply { isAccessible = true }.get(f) as LecteurCartes
+        LecteurCartes::class.java.getDeclaredField("posee").apply { isAccessible = true }.setBoolean(lecteur, true)
+        lecteur.retourner()
+        val carte = lecteur.carteMontree!!
+        val dos = LecteurCartes::class.java.getDeclaredField("dos").apply { isAccessible = true }.get(lecteur) as View
+        carte.animate().cancel(); dos.animate().cancel()
+        carte.visibility = View.INVISIBLE; carte.rotationY = 0f
+        dos.visibility = View.VISIBLE; dos.rotationY = 0f
+        attendre(3)
+        tous(dos).filterIsInstance<android.widget.ScrollView>().first().scrollTo(0, 100000)
+        (LecteurCartes::class.java.getDeclaredField("provenance").apply { isAccessible = true }.get(lecteur) as View).alpha = 0f
+        capturer(decor, "15a_dos_bouton.png")
+        val texte = ctx.getString(com.example.kreyolkeyboard.R.string.fiche_voir_tout)
+        tous(dos).filterIsInstance<android.widget.TextView>().first { it.text == texte }.performClick()
+        attendre()
+        val page = tous(decor).filter { it.elevation > 30f && it is android.widget.FrameLayout }.last()
+        capturer(decor, "15b_fiche_haut.png")
+        val defile = tous(page).filterIsInstance<android.widget.ScrollView>().first()
+        defile.scrollTo(0, 100000)
+        capturer(decor, "15c_fiche_bas.png")
+    }
 }

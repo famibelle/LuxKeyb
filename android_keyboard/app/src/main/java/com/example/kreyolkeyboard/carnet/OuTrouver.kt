@@ -37,6 +37,13 @@ object OuTrouver {
 
     /** Les grilles et les phrases où le mot [forme] se gagne, comptées. */
     private fun mot(context: Context, forme: String): String {
+        val lignes = lignesMot(context, forme)
+        return if (lignes.isEmpty()) context.getString(R.string.ou_trouver_aucun)
+        else (listOf(context.getString(R.string.ou_trouver_dans)) + lignes.map { "•  $it" }).joinToString("\n")
+    }
+
+    /** Une ligne par jeu qui contient le mot (« 🔤 Kräizwuert : 2 grilles »), vide s'il n'y en a aucun. */
+    internal fun lignesMot(context: Context, forme: String): List<String> {
         val res = context.resources
         val kraizwuert = runCatching {
             CrosswordData.loadGrids(context).count { g -> g.words.any { it.canonical == forme } }
@@ -47,7 +54,7 @@ object OuTrouver {
         val wuertlueck = runCatching {
             ClozeData.loadQuestions(context).count { it.answer == forme }
         }.getOrDefault(0)
-        val lignes = listOfNotNull(
+        return listOfNotNull(
             kraizwuert.takeIf { it > 0 }?.let {
                 "${JeuCarte.KRAIZWUERT.emoji} " + res.getQuantityString(R.plurals.ou_trouver_grilles, it, JeuCarte.KRAIZWUERT.libelle(context), it)
             },
@@ -58,8 +65,6 @@ object OuTrouver {
                 "${JeuCarte.WUERTLUECK.emoji} " + res.getQuantityString(R.plurals.ou_trouver_phrases, it, it)
             }
         )
-        return if (lignes.isEmpty()) context.getString(R.string.ou_trouver_aucun)
-        else (listOf(context.getString(R.string.ou_trouver_dans)) + lignes.map { "•  $it" }).joinToString("\n")
     }
 
     private fun heure(context: Context, r: Rarete): String = context.getString(

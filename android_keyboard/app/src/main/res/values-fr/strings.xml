@@ -785,6 +785,8 @@
     <string name="carte_verrouillee_ceder">Cette carte est verrouillée. Touchez 🔒 pour la déverrouiller, puis cédez-la.</string>
     <string name="dos_voir">Retourner la carte</string>
     <string name="dos_revenir">Touchez pour revenir à la carte</string>
+    <string name="fiche_voir_tout">Voir toute la fiche</string>
+    <string name="fiche_ou_retrouver">Où retrouver ce mot</string>
     <string name="dos_histoire">VOTRE HISTOIRE AVEC CE MOT</string>
     <string name="dos_niveau">Révision : niveau %1$d sur %2$d</string>
     <string name="dos_acquise">Carte acquise : elle ne revient plus en révision.</string>

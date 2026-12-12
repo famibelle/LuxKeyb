@@ -130,6 +130,7 @@ object AdventsKalenner {
                 intArrayOf(NUIT, 0xFF1E4D36.toInt())
             )
             isClickable = true
+            tag = FicheComplete.SURCOUCHE
         }
         val colonne = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL

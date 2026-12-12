@@ -785,6 +785,8 @@
     <string name="carte_verrouillee_ceder">Esta carta está bloqueada. Toque em 🔒 para a desbloquear e depois ceda-a.</string>
     <string name="dos_voir">Virar a carta</string>
     <string name="dos_revenir">Toque para voltar à carta</string>
+    <string name="fiche_voir_tout">Ver a ficha completa</string>
+    <string name="fiche_ou_retrouver">Onde reencontrar esta palavra</string>
     <string name="dos_histoire">A SUA HISTÓRIA COM ESTA PALAVRA</string>
     <string name="dos_niveau">Revisão: nível %1$d de %2$d</string>
     <string name="dos_acquise">Carta aprendida: já não volta à revisão.</string>

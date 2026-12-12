@@ -323,6 +323,12 @@ le verrou, le rang du mot.
     dos a la taille d'une carte et doit couper. Une page complète donnerait
     les formes du mot en tableau (pluriel, diminutif, conjugaison), tous les
     exemples, la famille, la série et le lien vers lod.lu.
+    *Fait le 2026-12-12* (`carnet/FicheComplete.kt`), sans la série : la
+    carte, tous les sens, toutes les formes en grille (sans étiquette
+    grammaticale, que les données n'ont pas), douze phrases au plus, où
+    retrouver le mot (idée 16 pour une carte possédée), l'histoire et la
+    source. Bouton « Voir toute la fiche » au dos de la carte ; Retour la
+    ferme.
 16. **« Où retrouver ce mot » pour une carte qu'on a.** Kyara donne pour
     chaque carte sa chance dans chaque paquet (« Isekai 1,1 % », « Coffret
     0,31 % »…). Chez nous : « Wuertplaz : 3 grilles · Kräizwuert : 1 grille ·

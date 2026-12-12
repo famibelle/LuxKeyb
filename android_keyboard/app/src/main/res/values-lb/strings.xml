@@ -785,6 +785,8 @@
     <string name="carte_verrouillee_ceder">Dës Kaart ass gespaart. Tippt op 🔒 fir se opzespären, a gitt se dann of.</string>
     <string name="dos_voir">D\'Kaart ëmdréinen</string>
     <string name="dos_revenir">Tippt, fir op d\'Kaart zréckzegoen</string>
+    <string name="fiche_voir_tout">Déi ganz Fiche weisen</string>
+    <string name="fiche_ou_retrouver">Wou Dir dëst Wuert erëmfannt</string>
     <string name="dos_histoire">ÄR GESCHICHT MAT DËSEM WUERT</string>
     <string name="dos_niveau">Widderhuelen: Niveau %1$d vun %2$d</string>
     <string name="dos_acquise">Kaart geléiert: Si kënnt net méi bei d\'Widderhuelen.</string>

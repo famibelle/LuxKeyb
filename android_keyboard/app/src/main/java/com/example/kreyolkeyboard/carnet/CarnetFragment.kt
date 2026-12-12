@@ -2033,6 +2033,16 @@ class CarnetFragment : DialogFragment() {
         }
     }
 
+    /** Retour ferme d'abord la page posée par-dessus le carnet : voir [FicheComplete.SURCOUCHE]. */
+    private fun fermerSurcouche(auSommet: Boolean): Boolean {
+        if (!::racine.isInitialized || racine.childCount == 0) return false
+        val haut = if (auSommet) racine.getChildAt(racine.childCount - 1).takeIf { it.tag == FicheComplete.SURCOUCHE }
+        else (racine.childCount - 1 downTo 0).map { racine.getChildAt(it) }.firstOrNull { it.tag == FicheComplete.SURCOUCHE }
+        if (haut == null) return false
+        racine.removeView(haut)
+        return true
+    }
+
     private fun majAvent() {
         val ctx = context ?: return
         val texte = AdventsKalenner.bandeau(ctx)
@@ -2127,7 +2137,11 @@ class CarnetFragment : DialogFragment() {
                             vueCession?.fermer()
                             majARemettre()
                         }
+                        // La page la plus haute d'abord : une fiche ouverte depuis une
+                        // carte, ou une carte ouverte depuis le calendrier.
+                        fermerSurcouche(auSommet = true) -> Unit
                         fermerCarte() -> Unit
+                        fermerSurcouche(auSommet = false) -> Unit
                         else -> dismiss()
                     }
                 }

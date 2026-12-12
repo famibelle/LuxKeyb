@@ -48,7 +48,69 @@ object FicheDuMot {
     private const val TEXTE = 0xFF333333.toInt()
     private const val DOUX = 0xFF6D6D6D.toInt()
 
-    fun vue(context: Context, c: ContenuCarte, largeur: Int, hauteur: Int, surToucher: () -> Unit): View {
+    /** La rareté en une phrase, sans le rang qui l'a décidée. */
+    internal fun phraseRarete(context: Context, r: Rarete): String = context.getString(
+        when (r) {
+            Rarete.COMMUN -> R.string.dos_rarete_0
+            Rarete.PEU_COMMUN -> R.string.dos_rarete_1
+            Rarete.RARE -> R.string.dos_rarete_2
+            Rarete.TRES_RARE -> R.string.dos_rarete_3
+        }
+    )
+
+    /** La pastille de la nature du mot (nom, verbe…), ou `null`. */
+    internal fun pastilleNature(context: Context, mot: String): TextView? {
+        val nature = TranslationDictionary.categorie(context, mot) ?: return null
+        val d = context.resources.displayMetrics.density
+        return TextView(context).apply {
+            text = context.getString(nature)
+            textSize = 13f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(0xFF37474F.toInt())
+            setPadding((10 * d).toInt(), (3 * d).toInt(), (10 * d).toInt(), (3 * d).toInt())
+            background = GradientDrawable().apply {
+                cornerRadius = 12f * d
+                setColor(0xFFECEFF1.toInt())
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = (4 * d).toInt() }
+        }
+    }
+
+    /** L'histoire de la carte : les rencontres, la révision, la provenance. */
+    internal fun lignesHistoire(context: Context, c: ContenuCarte): List<String> {
+        val res = context.resources
+        val lignes = mutableListOf<String>()
+        val vues = c.carte.rencontres.coerceAtLeast(1)
+        lignes += res.getQuantityString(R.plurals.dos_rencontres, vues, vues)
+        val boite = c.carte.boite
+        if (boite >= Widderhuelen.BOITE_ACQUISE) {
+            lignes += context.getString(R.string.dos_acquise)
+        } else {
+            lignes += context.getString(R.string.dos_niveau, boite, Widderhuelen.BOITE_ACQUISE)
+            if (c.carte.jourEcheance != Widderhuelen.JAMAIS_PLANIFIEE) {
+                val dans = c.carte.jourEcheance - Widderhuelen.aujourdHui()
+                lignes += when {
+                    dans <= 0 -> context.getString(R.string.dos_prochaine_aujourdhui)
+                    dans == 1 -> context.getString(R.string.dos_prochaine_demain)
+                    else -> res.getQuantityString(R.plurals.dos_prochaine_dans, dans, dans)
+                }
+            }
+        }
+        CarteCarnet.provenance(context, c.carte)?.let { lignes += it }
+        return lignes
+    }
+
+    /**
+     * [surFicheComplete] : ouvre la fiche en page entière ([FicheComplete]) ;
+     * `null` pour ne pas proposer le bouton.
+     */
+    fun vue(
+        context: Context, c: ContenuCarte, largeur: Int, hauteur: Int,
+        surFicheComplete: (() -> Unit)? = null,
+        surToucher: () -> Unit
+    ): View {
         val d = context.resources.displayMetrics.density
         fun dp(v: Float) = (v * d).toInt()
         val res = context.resources
@@ -93,32 +155,9 @@ object FicheDuMot {
                 contentDescription = context.getString(c.rarete.libelle)
             })
         })
-        TranslationDictionary.categorie(context, fiche.mot)?.let { nature ->
-            colonne.addView(TextView(context).apply {
-                text = context.getString(nature)
-                textSize = 13f
-                setTypeface(null, Typeface.BOLD)
-                setTextColor(0xFF37474F.toInt())
-                setPadding(dp(10f), dp(3f), dp(10f), dp(3f))
-                background = GradientDrawable().apply {
-                    cornerRadius = 12f * d
-                    setColor(0xFFECEFF1.toInt())
-                }
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { topMargin = dp(4f) }
-            })
-        }
-        // La rareté en une phrase, sans le rang qui l'a décidée.
+        pastilleNature(context, fiche.mot)?.let { colonne.addView(it) }
         colonne.addView(TextView(context).apply {
-            text = context.getString(
-                when (c.rarete) {
-                    Rarete.COMMUN -> R.string.dos_rarete_0
-                    Rarete.PEU_COMMUN -> R.string.dos_rarete_1
-                    Rarete.RARE -> R.string.dos_rarete_2
-                    Rarete.TRES_RARE -> R.string.dos_rarete_3
-                }
-            )
+            text = phraseRarete(context, c.rarete)
             textSize = 14f
             setTypeface(null, Typeface.ITALIC)
             setTextColor(DOUX)
@@ -206,25 +245,7 @@ object FicheDuMot {
 
         // L'histoire de la carte : les rencontres et la révision.
         section(context.getString(R.string.dos_histoire))
-        val lignes = mutableListOf<String>()
-        val vues = c.carte.rencontres.coerceAtLeast(1)
-        lignes += res.getQuantityString(R.plurals.dos_rencontres, vues, vues)
-        val boite = c.carte.boite
-        if (boite >= Widderhuelen.BOITE_ACQUISE) {
-            lignes += context.getString(R.string.dos_acquise)
-        } else {
-            lignes += context.getString(R.string.dos_niveau, boite, Widderhuelen.BOITE_ACQUISE)
-            if (c.carte.jourEcheance != Widderhuelen.JAMAIS_PLANIFIEE) {
-                val dans = c.carte.jourEcheance - Widderhuelen.aujourdHui()
-                lignes += when {
-                    dans <= 0 -> context.getString(R.string.dos_prochaine_aujourdhui)
-                    dans == 1 -> context.getString(R.string.dos_prochaine_demain)
-                    else -> res.getQuantityString(R.plurals.dos_prochaine_dans, dans, dans)
-                }
-            }
-        }
-        CarteCarnet.provenance(context, c.carte)?.let { lignes += it }
-        lignes.forEach { l ->
+        lignesHistoire(context, c).forEach { l ->
             colonne.addView(TextView(context).apply {
                 text = "•  $l"
                 textSize = 14f
@@ -233,6 +254,24 @@ object FicheDuMot {
             })
         }
 
+        // La fiche entière : tous les exemples, toutes les formes, où retrouver le mot.
+        if (surFicheComplete != null) colonne.addView(TextView(context).apply {
+            text = context.getString(R.string.fiche_voir_tout)
+            textSize = 14f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            setPadding(dp(14f), dp(10f), dp(14f), dp(10f))
+            background = GradientDrawable().apply {
+                cornerRadius = 22f * d
+                setColor(accent)
+            }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(18f) }
+            isClickable = true
+            setOnClickListener { surFicheComplete() }
+        })
         // Le dictionnaire officiel, comme la fiche du Wierderbuch.
         colonne.addView(TextView(context).apply {
             text = context.getString(R.string.sa_voir_sur_le_dictionnaire_officiel)
@@ -248,7 +287,7 @@ object FicheDuMot {
             }
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = dp(18f) }
+            ).apply { topMargin = dp(if (surFicheComplete != null) 10f else 18f) }
             isClickable = true
             setOnClickListener { ouvrirLod(context, fiche.mot) }
         })
@@ -282,7 +321,7 @@ object FicheDuMot {
     }
 
     /** La page du mot sur lod.lu, ou sa recherche : voir le Wierderbuch. */
-    private fun ouvrirLod(context: Context, mot: String) {
+    internal fun ouvrirLod(context: Context, mot: String) {
         val article = TranslationDictionary.articleLod(context, mot)
         val url = if (article != null) "https://lod.lu/artikel/" + Uri.encode(article)
         else "https://lod.lu/sich/lb/" + Uri.encode(mot)
