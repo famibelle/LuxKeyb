@@ -416,8 +416,8 @@ photo : il suffit d'accepter. Il sert seulement à lire le code. Les deux
 téléphones doivent avoir la version 42.2.0 ou une plus récente.
 
 <div align="center" style="margin: 16px 0;">
-  <img src="Screenshots/lux_echange_parcours.gif" alt="Le parcours d'un échange, les deux téléphones côte à côte, quand l'appareil photo est déjà autorisé. 1. Qui donne ouvre sa carte « Mantel » et touche « Céder ». 2. Après confirmation, la carte quitte son carnet et un code s'affiche. 3. Qui reçoit touche « Recevoir » en haut de son carnet. 4. Son appareil photo s'ouvre et vise le code. 5. La carte « Mantel » s'ouvre dans son carnet. 6. Qui donne touche « C'est fait, elle est arrivée »." width="72%">
-  <br><sub>L'image de l'appareil photo est reconstituée.</sub>
+  <img src="Screenshots/lux_echange_vol.gif" alt="Un échange de carte, les deux téléphones côte à côte, quand l'appareil photo est déjà autorisé. 1. Qui donne ouvre sa carte « Mantel » et touche « Céder ». 2. Après confirmation, la carte se fond dans le code qui s'affiche sur son téléphone. 3. Qui reçoit touche « Recevoir » en haut de son carnet ; son appareil photo s'ouvre et vise le code. 4. La carte sort du code, passe en arc d'un téléphone à l'autre et s'ouvre dans le carnet de qui reçoit. 5. Qui donne touche « C'est fait, elle est arrivée »." width="72%">
+  <br><sub>Le vol de la carte est une illustration : dans l'application, elle quitte un carnet et s'ouvre dans l'autre. L'image de l'appareil photo est reconstituée.</sub>
 </div>
 
 ## La Boîte de Leitner : les cartes reviennent vous voir

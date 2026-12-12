@@ -242,8 +242,8 @@ through the Internet.
     <figcaption>Each card opens on a place in the country, at the hour of its rarity (app in French)</figcaption>
   </figure>
   <figure style="margin:0;flex:1 1 300px;max-width:420px;text-align:center;">
-    <img src="Screenshots/lux_echange_parcours.gif" style="width:100%;border-radius:8px;"
-         alt="A card exchange, the two phones side by side: the giver taps “Give” and confirms, a code appears; the receiver taps “Receive”, aims the camera at the code, and the card “Mantel” arrives in their collection">
+    <img src="Screenshots/lux_echange_vol.gif" style="width:100%;border-radius:8px;"
+         alt="A card exchange, the two phones side by side: the giver taps “Give” and confirms, a code appears; the receiver taps “Receive”, aims the camera at the code, and the card “Mantel” arrives in their collection (the card's flight is an illustration)">
     <figcaption>Giving a card: a single QR code, and it changes collection (app in French)</figcaption>
   </figure>
 </div>

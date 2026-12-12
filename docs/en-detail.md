@@ -252,8 +252,8 @@ cartes : voir la [règle du jeu](regle-du-jeu.html).
     <figcaption>Chaque carte ouvre sur un lieu du pays, à l'heure de sa rareté</figcaption>
   </figure>
   <figure style="margin:0;flex:1 1 300px;max-width:420px;text-align:center;">
-    <img src="Screenshots/lux_echange_parcours.gif" style="width:100%;border-radius:8px;"
-         alt="Un échange de carte, les deux téléphones côte à côte : qui donne touche « Céder » et confirme, un code s'affiche ; qui reçoit touche « Recevoir », vise le code avec l'appareil photo, et la carte « Mantel » arrive dans son carnet">
+    <img src="Screenshots/lux_echange_vol.gif" style="width:100%;border-radius:8px;"
+         alt="Un échange de carte, les deux téléphones côte à côte : qui donne touche « Céder » et confirme, un code s'affiche ; qui reçoit touche « Recevoir », vise le code avec l'appareil photo, et la carte « Mantel » arrive dans son carnet (le vol de la carte est une illustration)">
     <figcaption>Offrir une carte : un seul code QR, et elle change de carnet</figcaption>
   </figure>
 </div>

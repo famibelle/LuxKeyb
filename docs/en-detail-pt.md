@@ -251,8 +251,8 @@ pela Internet.
     <figcaption>Cada carta abre sobre um lugar do país, à hora da sua raridade (aplicação em francês)</figcaption>
   </figure>
   <figure style="margin:0;flex:1 1 300px;max-width:420px;text-align:center;">
-    <img src="Screenshots/lux_echange_parcours.gif" style="width:100%;border-radius:8px;"
-         alt="Uma troca de cartas, os dois telemóveis lado a lado: quem dá toca em «Ceder» e confirma, aparece um código; quem recebe toca em «Receber», aponta a câmara para o código, e a carta «Mantel» chega à sua coleção">
+    <img src="Screenshots/lux_echange_vol.gif" style="width:100%;border-radius:8px;"
+         alt="Uma troca de cartas, os dois telemóveis lado a lado: quem dá toca em «Ceder» e confirma, aparece um código; quem recebe toca em «Receber», aponta a câmara para o código, e a carta «Mantel» chega à sua coleção (o voo da carta é uma ilustração)">
     <figcaption>Ceder uma carta: um só código QR, e ela muda de coleção (aplicação em francês)</figcaption>
   </figure>
 </div>

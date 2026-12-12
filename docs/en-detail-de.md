@@ -256,8 +256,8 @@ für die andere, ohne Internet.
     <figcaption>Jede Karte öffnet sich auf einen Ort des Landes, zur Stunde ihrer Seltenheit (App auf Französisch)</figcaption>
   </figure>
   <figure style="margin:0;flex:1 1 300px;max-width:420px;text-align:center;">
-    <img src="Screenshots/lux_echange_parcours.gif" style="width:100%;border-radius:8px;"
-         alt="Ein Kartentausch, die beiden Handys nebeneinander: Wer gibt, tippt auf „Abgeben“ und bestätigt, ein Code erscheint; wer empfängt, tippt auf „Empfangen“, richtet die Kamera auf den Code, und die Karte „Mantel“ kommt in der Sammlung an">
+    <img src="Screenshots/lux_echange_vol.gif" style="width:100%;border-radius:8px;"
+         alt="Ein Kartentausch, die beiden Handys nebeneinander: Wer gibt, tippt auf „Abgeben“ und bestätigt, ein Code erscheint; wer empfängt, tippt auf „Empfangen“, richtet die Kamera auf den Code, und die Karte „Mantel“ kommt in der Sammlung an (der Flug der Karte ist eine Illustration)">
     <figcaption>Eine Karte abgeben: ein einziger QR-Code, und sie wechselt die Sammlung (App auf Französisch)</figcaption>
   </figure>
 </div>
