@@ -188,6 +188,21 @@
     <string name="emplacement_dessin">Missing card: an illustrated word</string>
     <string name="emplacement_essentiel">Missing card: a word that means “%1$s”</string>
     <string name="emplacement_paysage">Missing card: %1$s, %2$s</string>
+    <string name="ou_trouver_titre">Where to find this card?</string>
+    <string name="ou_trouver_nombre">The number %1$s is won in Zuelwuert.</string>
+    <string name="ou_trouver_jeu">Any word won in %1$s fills this slot.</string>
+    <string name="ou_trouver_paysage">This slot needs a card from %1$s (%2$s). A card\'s place comes from the meaning of its word, and the time of day from its rarity: here “%3$s”.</string>
+    <string name="ou_trouver_dessin">A word whose meaning has a drawing fills this slot. Any word game can give one.</string>
+    <string name="ou_trouver_dans">This word is in:</string>
+    <string name="ou_trouver_aucun">It is in no Kräizwuert or Wuertplaz grid, and in no Wuertlück sentence. The other games pick their words at random.</string>
+    <plurals name="ou_trouver_grilles">
+        <item quantity="one">%1$s: %2$d grid</item>
+        <item quantity="other">%1$s: %2$d grids</item>
+    </plurals>
+    <plurals name="ou_trouver_phrases">
+        <item quantity="one">Wuertlück: %1$d sentence</item>
+        <item quantity="other">Wuertlück: %1$d sentences</item>
+    </plurals>
     <string name="heure_0">morning</string>
     <string name="heure_1">afternoon</string>
     <string name="heure_2">evening</string>

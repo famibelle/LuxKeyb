@@ -184,6 +184,21 @@
     <string name="emplacement_dessin">Carte manquante : un mot illustré</string>
     <string name="emplacement_essentiel">Carte manquante : un mot qui veut dire « %1$s »</string>
     <string name="emplacement_paysage">Carte manquante : %1$s, %2$s</string>
+    <string name="ou_trouver_titre">Où trouver cette carte ?</string>
+    <string name="ou_trouver_nombre">Le nombre %1$s se gagne à Zuelwuert.</string>
+    <string name="ou_trouver_jeu">N\'importe quel mot gagné à %1$s remplit cette case.</string>
+    <string name="ou_trouver_paysage">Cette case attend une carte de %1$s, %2$s. Le lieu d\'une carte vient du sens de son mot, et l\'heure de sa rareté : ici « %3$s ».</string>
+    <string name="ou_trouver_dessin">Un mot dont le sens a un dessin remplit cette case. Chaque jeu de mots peut en donner.</string>
+    <string name="ou_trouver_dans">Ce mot se trouve dans :</string>
+    <string name="ou_trouver_aucun">Il n\'est dans aucune grille de Kräizwuert ni de Wuertplaz, ni dans les phrases de Wuertlück. Les autres jeux tirent leurs mots au hasard.</string>
+    <plurals name="ou_trouver_grilles">
+        <item quantity="one">%1$s : %2$d grille</item>
+        <item quantity="other">%1$s : %2$d grilles</item>
+    </plurals>
+    <plurals name="ou_trouver_phrases">
+        <item quantity="one">Wuertlück : %1$d phrase</item>
+        <item quantity="other">Wuertlück : %1$d phrases</item>
+    </plurals>
     <string name="heure_0">le matin</string>
     <string name="heure_1">l\'après-midi</string>
     <string name="heure_2">le soir</string>

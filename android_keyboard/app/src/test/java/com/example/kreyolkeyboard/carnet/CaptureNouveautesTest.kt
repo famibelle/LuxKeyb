@@ -231,4 +231,48 @@ class CaptureNouveautesTest {
         attendre(10)
         capturer(f.dialog!!.window!!.decorView, "18_series_avancees.png")
     }
+
+    /** Rend la fenêtre d'un dialogue à sa taille, sur [largeur] pixels. */
+    private fun capturerDialogue(d: android.app.Dialog, nom: String, largeur: Int = 620) {
+        val v = d.window!!.decorView
+        v.measure(View.MeasureSpec.makeMeasureSpec(largeur, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+        v.layout(0, 0, largeur, v.measuredHeight)
+        val b = Bitmap.createBitmap(largeur, v.measuredHeight, Bitmap.Config.ARGB_8888)
+        v.draw(Canvas(b))
+        File(dossier, nom).outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /** Idée 20 : toucher une case vide dit où trouver sa carte. */
+    @Test
+    fun ouTrouver() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val f = ouvrir()
+        val tri = Class.forName("com.example.kreyolkeyboard.carnet.CarnetFragment\$Tri")
+        CarnetFragment::class.java.getDeclaredField("tri").apply { isAccessible = true }
+            .set(f, tri.enumConstants.first { (it as Enum<*>).name == "SERIES" })
+        CarnetFragment::class.java.getDeclaredMethod("surlignerTri").apply { isAccessible = true }.invoke(f)
+        CarnetFragment::class.java.getDeclaredMethod("remplirGrille").apply { isAccessible = true }.invoke(f)
+        attendre(10)
+        capturer(f.dialog!!.window!!.decorView, "20_fond.png")
+        val formes = Carnet.cartes(ctx).map { it.forme }.toSet()
+        val mot = Essentiels.pages(ctx, Serie.ESSENTIELS).themes.flatMap { it.mots }
+            .filter { it !in formes }
+            .first { OuTrouver.texte(ctx, Serie.ESSENTIELS, it).contains("•") }
+        val dire = CarnetFragment::class.java.getDeclaredMethod("direOuTrouver", Serie::class.java, String::class.java)
+            .apply { isAccessible = true }
+        for ((serie, cle, nom) in listOf(
+            Triple(Serie.ESSENTIELS, mot, "20_ou_trouver_mot.png"),
+            Triple(Serie.NOMBRES, "17", "20_ou_trouver_nombre.png"),
+            Triple(Serie.PAYSAGES, Series.PAYSAGES.first(), "20_ou_trouver_paysage.png")
+        )) {
+            dire.invoke(f, serie, cle)
+            Thread.sleep(1500)
+            attendre(10)
+            val d = org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog()
+            capturerDialogue(d, nom)
+            d.dismiss()
+        }
+    }
 }

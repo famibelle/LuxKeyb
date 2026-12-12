@@ -184,6 +184,21 @@
     <string name="emplacement_dessin">Kaart feelt: en illustréiert Wuert</string>
     <string name="emplacement_essentiel">Kaart feelt: e Wuert, dat „%1$s“ heescht</string>
     <string name="emplacement_paysage">Kaart feelt: %1$s, %2$s</string>
+    <string name="ou_trouver_titre">Wou fannen ech dës Kaart?</string>
+    <string name="ou_trouver_nombre">D\'Zuel %1$s gewënnt een bei Zuelwuert.</string>
+    <string name="ou_trouver_jeu">All Wuert, dat Dir bei %1$s gewannt, fëllt dëst Feld.</string>
+    <string name="ou_trouver_paysage">Dëst Feld brauch eng Kaart vu(n) %1$s, %2$s. D\'Plaz vun enger Kaart kënnt vum Sënn vun hirem Wuert, an d\'Dageszäit vun hirer Raritéit: hei „%3$s“.</string>
+    <string name="ou_trouver_dessin">E Wuert, deem säi Sënn eng Zeechnung huet, fëllt dëst Feld. All Wuertspill ka sou eent ginn.</string>
+    <string name="ou_trouver_dans">Dëst Wuert steet an:</string>
+    <string name="ou_trouver_aucun">Et ass a kengem Gitter vu Kräizwuert oder Wuertplaz, an a kengem Saz vu Wuertlück. Déi aner Spiller wielen hir Wierder zoufälleg.</string>
+    <plurals name="ou_trouver_grilles">
+        <item quantity="one">%1$s: %2$d Gitter</item>
+        <item quantity="other">%1$s: %2$d Gitteren</item>
+    </plurals>
+    <plurals name="ou_trouver_phrases">
+        <item quantity="one">Wuertlück: %1$d Saz</item>
+        <item quantity="other">Wuertlück: %1$d Sätz</item>
+    </plurals>
     <string name="heure_0">moies</string>
     <string name="heure_1">nomëttes</string>
     <string name="heure_2">owes</string>

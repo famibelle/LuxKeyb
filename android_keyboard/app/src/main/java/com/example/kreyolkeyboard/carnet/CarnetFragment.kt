@@ -1512,7 +1512,10 @@ class CarnetFragment : DialogFragment() {
                                 setOnClickListener { montrerCarte(premiere, ordre) }
                             }
                         } else {
-                            EmplacementVide(ctx, a.serie, e.cle)
+                            EmplacementVide(ctx, a.serie, e.cle).apply {
+                                isClickable = true
+                                setOnClickListener { direOuTrouver(a.serie, e.cle) }
+                            }
                         }
                         ligne.addView(vue.apply {
                             layoutParams = LinearLayout.LayoutParams(
@@ -1524,6 +1527,26 @@ class CarnetFragment : DialogFragment() {
             }
         }
         poserParEtapes(etapes)
+    }
+
+    /**
+     * Dit où trouver la carte d'un emplacement vide : voir [OuTrouver]. Les
+     * grilles se lisent hors du fil principal ; la réponse s'affiche si le
+     * carnet est encore là.
+     */
+    private fun direOuTrouver(serie: Serie, cle: String) {
+        val appli = context ?: return
+        Thread {
+            val texte = runCatching { OuTrouver.texte(appli, serie, cle) }.getOrNull() ?: return@Thread
+            conteneurGrille.post {
+                if (!isAdded) return@post
+                android.app.AlertDialog.Builder(requireContext())
+                    .setTitle(R.string.ou_trouver_titre)
+                    .setMessage(texte)
+                    .setPositiveButton(R.string.sa_ok, null)
+                    .show()
+            }
+        }.start()
     }
 
     /** La rangée des trois filtres de la vue Séries, en tête de la page. */

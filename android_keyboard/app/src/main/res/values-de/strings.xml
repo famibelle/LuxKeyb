@@ -184,6 +184,21 @@
     <string name="emplacement_dessin">Fehlende Karte: ein illustriertes Wort</string>
     <string name="emplacement_essentiel">Fehlende Karte: ein Wort, das „%1$s“ bedeutet</string>
     <string name="emplacement_paysage">Fehlende Karte: %1$s, %2$s</string>
+    <string name="ou_trouver_titre">Wo finde ich diese Karte?</string>
+    <string name="ou_trouver_nombre">Die Zahl %1$s gewinnt man bei Zuelwuert.</string>
+    <string name="ou_trouver_jeu">Jedes Wort, das Sie bei %1$s gewinnen, füllt dieses Feld.</string>
+    <string name="ou_trouver_paysage">Dieses Feld braucht eine Karte von %1$s, %2$s. Der Ort einer Karte kommt von der Bedeutung ihres Wortes, die Tageszeit von ihrer Seltenheit: hier „%3$s“.</string>
+    <string name="ou_trouver_dessin">Ein Wort, dessen Bedeutung eine Zeichnung hat, füllt dieses Feld. Jedes Wortspiel kann eines geben.</string>
+    <string name="ou_trouver_dans">Dieses Wort steht in:</string>
+    <string name="ou_trouver_aucun">Es steht in keinem Gitter von Kräizwuert oder Wuertplaz und in keinem Satz von Wuertlück. Die anderen Spiele ziehen ihre Wörter zufällig.</string>
+    <plurals name="ou_trouver_grilles">
+        <item quantity="one">%1$s: %2$d Gitter</item>
+        <item quantity="other">%1$s: %2$d Gitter</item>
+    </plurals>
+    <plurals name="ou_trouver_phrases">
+        <item quantity="one">Wuertlück: %1$d Satz</item>
+        <item quantity="other">Wuertlück: %1$d Sätze</item>
+    </plurals>
     <string name="heure_0">am Morgen</string>
     <string name="heure_1">am Nachmittag</string>
     <string name="heure_2">am Abend</string>

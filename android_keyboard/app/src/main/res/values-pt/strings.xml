@@ -184,6 +184,21 @@
     <string name="emplacement_dessin">Carta em falta: uma palavra ilustrada</string>
     <string name="emplacement_essentiel">Carta em falta: uma palavra que significa « %1$s »</string>
     <string name="emplacement_paysage">Carta em falta: %1$s, %2$s</string>
+    <string name="ou_trouver_titre">Onde encontrar esta carta?</string>
+    <string name="ou_trouver_nombre">O número %1$s ganha-se em Zuelwuert.</string>
+    <string name="ou_trouver_jeu">Qualquer palavra ganha em %1$s preenche este lugar.</string>
+    <string name="ou_trouver_paysage">Este lugar precisa de uma carta de %1$s, %2$s. O lugar de uma carta vem do sentido da sua palavra, e a hora do dia da sua raridade: aqui « %3$s ».</string>
+    <string name="ou_trouver_dessin">Uma palavra cujo sentido tem um desenho preenche este lugar. Qualquer jogo de palavras pode dar uma.</string>
+    <string name="ou_trouver_dans">Esta palavra está em:</string>
+    <string name="ou_trouver_aucun">Não está em nenhuma grelha de Kräizwuert ou de Wuertplaz, nem nas frases de Wuertlück. Os outros jogos escolhem as palavras ao acaso.</string>
+    <plurals name="ou_trouver_grilles">
+        <item quantity="one">%1$s: %2$d grelha</item>
+        <item quantity="other">%1$s: %2$d grelhas</item>
+    </plurals>
+    <plurals name="ou_trouver_phrases">
+        <item quantity="one">Wuertlück: %1$d frase</item>
+        <item quantity="other">Wuertlück: %1$d frases</item>
+    </plurals>
     <string name="heure_0">de manhã</string>
     <string name="heure_1">à tarde</string>
     <string name="heure_2">ao fim do dia</string>
