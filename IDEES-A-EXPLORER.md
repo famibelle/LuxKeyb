@@ -256,6 +256,15 @@ et l'appui maintenu un quart de seconde met toujours la carte en main
 `rotationX` et `rotationY` coûtent peu, mais le reflet se redessine à
 chaque mouvement du doigt.
 
+**Le balancement au repos.** ✅ *Fait le 2026-12-12*
+(`Inclinaison.balancer`), à la demande du propriétaire : quand personne ne
+la touche, la carte ouverte flotte, 2,5° de gauche à droite, 1,5° d'avant
+en arrière et 3 dp de hauteur, sur des périodes de 5,6, 7,3 et 4,6 s. Il se
+tait sous le doigt et pendant le retournement, puis reprend en 1,2 s. Le
+reflet, la tranche et la profondeur du décor suivent ; rien en animations
+réduites. L'amplitude au doigt reste à 20° (décidé le même jour, alors que
+Kyara s'arrête vers 12 à 13°).
+
 ### L'écran « Ouvrir » : choisir un paquet en sachant ce qu'il contient
 
 *Noté le 2026-12-12, d'après une capture de la liste des paquets.*
@@ -592,6 +601,64 @@ de joueurs, qui demandent un serveur.
 Ordre proposé : **26** et **28** d'abord (peu d'écran, des données
 vérifiées, le plus utile pour apprendre), puis **31**, puis **27** et
 **30**, enfin **29** si on décide de garder l'historique des révisions.
+
+### Le retournement et le dos de la carte
+
+*Noté le 2026-12-12, d'après une vidéo de 3,7 s : une carte commune
+retournée sur son dos puis remise de face.*
+
+**Ce que fait Kyara.** Un toucher retourne la carte d'un seul demi-tour.
+Mesuré image par image (60 images par seconde) : la face part et passe
+de profil en **70 ms environ**, très vite, puis le dos arrive et ralentit
+longtemps, **350 ms** avant d'être à plat. Le geste est donc asymétrique :
+un coup sec, puis une glissade. Pendant le demi-tour, la perspective est
+bien plus marquée qu'au repos : la carte devient un trapèze franc, le bord
+proche nettement plus haut que le bord éloigné. Le dos garde exactement la
+forme et le liseré de la face : c'est le même objet, vu de l'autre côté.
+Sur ce dos, six choses seulement, en grand : le palier et le numéro
+(« Commune », « #6054/6736 ») en haut, le nom, le nom d'origine, l'univers,
+deux cases de chiffres côte à côte (« Joueurs qui l'ont », « Tu l'as
+depuis 12 décembre 2026 »), et en bas « Voir la fiche du perso ».
+
+**Ce que fait le carnet aujourd'hui.** `LecteurCartes.retourner` fait deux
+quarts de tour symétriques de 150 ms (accélération puis décélération), avec
+la caméra reculée à 9 000 dp (`Inclinaison.CAMERA`), donc presque sans
+perspective. Le dos (`FicheDuMot`) est une fiche crème qui commence par le
+mot, sa nature et la phrase sur sa fréquence, puis le sens, les exemples
+et les autres formes ; sur la capture `10_dos.png`, la liste des formes est
+coupée par le bas de la carte.
+
+32. **Un retournement en coup sec, puis une glissade.** Un seul demi-tour
+    au lieu de deux quarts égaux : environ 80 ms jusqu'au profil
+    (accélération), puis 300 à 350 ms de décélération jusqu'à plat. Rapprocher
+    la caméra **pendant le demi-tour seulement** (par exemple de 9 000 à
+    3 000 dp, puis la rendre une fois la carte à plat), pour que la carte se
+    lise comme un objet qui tourne et non comme une image qui rétrécit.
+    À vérifier : que l'inclinaison et le balancement restent figés pendant
+    le geste (`Inclinaison.figer`, déjà appelé), et la fluidité sur le
+    Galaxy A21s, puisque la fiche du dos est une vue entière et non une
+    couche.
+33. **Un dos qui tient sans défiler.** Garder au dos ce qui se lit d'un coup
+    d'œil, et laisser le reste à « Voir toute la fiche » (`FicheComplete`,
+    qui existe) :
+    - en haut, le palier à gauche et le numéro de la carte dans la
+      collection à droite, comme sur la carte imprimée (`n° 012/054`,
+      `ImpressionCarte.numero`) ;
+    - le mot en grand, sa nature, et le premier sens ;
+    - deux cases côte à côte, à la place de « Joueurs qui l'ont » (qui
+      demande un serveur) : « Gagnée le 12 décembre 2026 » et la jauge
+      vers le sceau (« 3 révisions sur 5 »), ou le nombre de fois où le
+      mot a été vu ;
+    - en bas, « Voir toute la fiche ».
+    Les exemples et les autres formes ne seraient plus coupés par le bas :
+    ils iraient dans la fiche complète, qui les montre déjà. À trancher sur
+    une capture avant et après : le dos actuel apprend plus, mais il ne
+    tient pas dans la carte. Textes à montrer avant de les écrire (skill
+    `textesPublics`).
+
+Déjà en place, à ne pas refaire : la phrase d'aide sous la carte (idée 14),
+la date d'obtention sous la carte (« Gagnée le … dans Wuertplaz »), le
+bouton vers la fiche complète (idée 15).
 
 ### Ce qu'on ne reprend pas
 
