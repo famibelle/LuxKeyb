@@ -64,7 +64,11 @@ lourde.
 
 ### Dans l'appli
 
-1. **La date et le jeu d'obtention, écrits en clair.** Kyara écrit au dos de
+1. **La date et le jeu d'obtention, écrits en clair.** *Faite le
+   2026-12-12 sur la branche `claude/busy-darwin-5em3rc`, pas encore
+   publiée : la phrase s'affiche sous la carte ouverte
+   (`CarteCarnet.provenance`, `LecteurCartes`). Textes lb, de et pt à
+   relire.* Kyara écrit au dos de
    la carte « Tu l'as depuis le 12 décembre 2026 ». Le carnet garde déjà les
    deux informations : `CarteMot.premiereFois` et `CarteMot.origine`
    (`carnet/CarnetModels.kt`). Elles se lisent aujourd'hui par le médaillon de
@@ -161,6 +165,80 @@ lourde.
    (Chrëschtdag, Kleeschen) et écarte les mots religieux (Engel, Kierch).
    Calendrier : la liste des mots et le décor en septembre 2027 ; pour le
    papier, le devis et les essais EN 71 (skill `conformite-jouet`) avant.
+
+### Décidé : incliner la carte avec le doigt
+
+*Retenu par le propriétaire le 2026-12-12, à mettre en place.*
+
+**Ce que fait Kyara.** Sur la fiche d'un personnage, la carte pivote sous
+le doigt, jusqu'à 10 à 15° environ, avec une perspective marquée : elle se
+déforme en trapèze. Le halo de rareté glisse à l'opposé de l'inclinaison,
+comme une ombre colorée, et le liseré s'éclaircit du côté de la lumière.
+Quand on lâche, la carte revient à plat.
+
+**Ce que fait le carnet aujourd'hui.** La carte ouverte suit l'inclinaison
+du **téléphone** (`Inclinaison.kt`, `AMPLITUDE` = 20°, capteur de
+pesanteur, contre-pivot). Le doigt ne fait que deux choses
+(`CadreOrne.kt`, classe `Carton`) :
+- il prend la lumière : tant que le pouce est posé, c'est lui qui dit où
+  tombe le reflet ;
+- l'appui enfonce la carte du côté pressé, puis elle remonte en dépassant
+  légèrement son aplomb.
+
+**C'est un changement de règle.** La KDoc de `Carton` (« Deux roulis, et
+pourquoi ils ne peuvent pas n'en faire qu'un ») dit l'inverse : « Le doigt
+n'a le droit d'écrire que dans le premier [roulis] : un pouce posé au bord
+droit déplace un reflet, il ne fait pas pivoter la carte de quarante
+degrés. » Le propriétaire revient sur ce choix : le doigt écrira aussi
+dans l'orientation du carton. Cette KDoc sera réécrite avec le code.
+
+**Le vrai problème : les gestes déjà pris.** Chez Kyara, la fiche ne fait
+rien d'autre. Dans le carnet, glisser sur la carte ouverte sert déjà :
+`VoileGlissable` retient tous les gestes dès l'appui, un glissé de côté
+passe à la carte voisine, un glissé vers le haut ou le bas la repose. La
+pochette de fin de partie passe aussi d'une carte à l'autre d'un glissé.
+L'inclinaison au doigt doit cohabiter avec ces gestes, sans qu'on
+change de carte en voulant l'incliner.
+
+Proposition : **appuyer et maintenir, puis glisser**. L'appui enfonce déjà
+la carte ; s'il dure environ un quart de seconde sans bouger, la carte est
+« en main » et le glissé l'incline au lieu de la chasser. Un glissé franc,
+sans pause, feuillette ou repose comme aujourd'hui. Les autres manières
+envisagées sont moins bonnes :
+- incliner dès qu'on glisse sur la carte et ne feuilleter que depuis ses
+  bords, mais la carte occupe presque tout l'écran d'un téléphone ;
+- départager à la vitesse (lent = incliner, rapide = feuilleter) : le
+  résultat dépend de la main, et un enfant lent ne pourrait plus
+  feuilleter.
+
+**Règles proposées :**
+- tant que le doigt tient la carte, c'est lui qui dicte l'orientation, et
+  le capteur se tait ; au lâcher, la carte revient vers l'orientation du
+  téléphone avec le même léger dépassement que l'appui ;
+- la carte pivote du côté du doigt : le bord qu'on appuie s'éloigne, comme
+  un carton qu'on presse à un coin ;
+- même plafond qu'aujourd'hui (`AMPLITUDE`, 20°) : au-delà, les filets
+  d'or scintillent et le bord fuyant devient illisible ;
+- le reflet et la tranche suivent, sans rien à inventer : ils lisent déjà
+  l'orientation du carton ;
+- seulement sur une carte seule à l'écran (le lecteur du carnet et de la
+  boîte, la pochette), jamais dans la grille, comme l'inclinaison
+  actuelle (`sensibleAuDoigt`) ;
+- rien quand le téléphone demande des animations réduites ;
+- la visite guidée des cartes le dit dans une bulle (skill
+  `guideUtilisateur`).
+
+**À décider avant le code :**
+1. Le geste : appui maintenu puis glissé (proposé), ou un autre.
+2. La durée de l'appui avant la prise en main (proposé : 250 ms).
+3. Le halo qui glisse à l'opposé, comme chez Kyara, en même temps ou
+   plus tard. Il donne l'effet de carte soulevée, et ne coûte qu'un calque
+   déplacé. Le carnet n'a de halo de rareté que dans la pochette
+   (`HaloRarete`), pas derrière la carte ouverte du lecteur.
+
+**À mesurer :** la fluidité sur le Galaxy A21s (skill `mesurerQualite`).
+`rotationX` et `rotationY` coûtent peu, mais le reflet se redessine à
+chaque mouvement du doigt.
 
 ### Ce qu'on ne reprend pas
 
