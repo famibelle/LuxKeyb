@@ -113,7 +113,7 @@ lourde.
 
 ### Sur papier (Wuertduell)
 
-5. ✅ *Fait le 2026-12-12* (`ImpressionCarte.numeroEdition`, tag `42.2.1.5.0`) : « Wuertduell · n° 027/052 », le numéro de la carte dans sa boîte sur les 52 cartes à jouer de la boîte (les 2 cartes de règle ne sont pas numérotées). Le médaillon dit la boîte, donc deux « 027/052 » ne se confondent pas. La liste des cartes, le BAT et le dessous de la boîte disent les mêmes numéros ; le nom des fichiers des rectos garde le rang dans toute la collection. Planche : `05_numero_imprime.png`, le numéro reste sous la Force et le mot. À revoir sur un vrai BAT.
+5. ✅ *Fait le 2026-12-12* (`ImpressionCarte.numeroEdition`, tag `43.5.0`) : « Wuertduell · n° 027/052 », le numéro de la carte dans sa boîte sur les 52 cartes à jouer de la boîte (les 2 cartes de règle ne sont pas numérotées). Le médaillon dit la boîte, donc deux « 027/052 » ne se confondent pas. La liste des cartes, le BAT et le dessous de la boîte disent les mêmes numéros ; le nom des fichiers des rectos garde le rang dans toute la collection. Planche : `05_numero_imprime.png`, le numéro reste sous la Force et le mot. À revoir sur un vrai BAT.
    **Le total sur le numéro imprimé : « n° 012/054 ».** Kyara imprime
    « #1052/6736 », et les cartes du commerce font de même. Aujourd'hui
    `ImpressionCarte.numero` donne « Wuertduell · n° 012 », sans total. Le
@@ -262,7 +262,7 @@ Chez nous, le paquet, c'est le jeu, et la rareté d'une carte est la
 fréquence de son mot, pas un tirage. Les chiffres d'un jeu sont donc fixes
 et se calculent sur ses données : rien à cacher, rien à expliquer.
 
-10. ✅ *Fait le 2026-12-12* (`carnet/FicheJeu.kt`, lien « ⓘ Fiche du jeu » sur les cartes de Kräizwuert, Wuertplaz, Wuertlück et Zuelwuert dans Spiller, tag `42.2.1.10.0`) : mots à gagner, déjà au carnet, cartes par grille en moyenne, la plus rare. Pas encore : « Voir les 1 925 mots », qui demande une vue du carnet par jeu.
+10. ✅ *Fait le 2026-12-12* (`carnet/FicheJeu.kt`, lien « ⓘ Fiche du jeu » sur les cartes de Kräizwuert, Wuertplaz, Wuertlück et Zuelwuert dans Spiller, tag `43.10.0`) : mots à gagner, déjà au carnet, cartes par grille en moyenne, la plus rare. Pas encore : « Voir les 1 925 mots », qui demande une vue du carnet par jeu.
     **La fiche d'un jeu, dans Spiller.** Chaque jeu dans un cadre, comme un
     paquet : son emblème et sa couleur (`JeuCarte`), son nom, une devise, et
     quatre pavés sur le modèle de Kyara : à peu près combien de cartes
@@ -273,7 +273,7 @@ et se calculent sur ses données : rien à cacher, rien à expliquer.
     compris (`EmplacementVide`). Les comptes existent déjà : `OuTrouver`
     compte les mots de chaque jeu dans `CrosswordData`, `ChasseCroiseData` et
     `ClozeData`.
-11. ✅ *Fait le 2026-12-12* (tag `42.2.1.11.0`) : Wuertplaz 35 / 31 / 20 / 14 %, symbole et couleur par barre ; Zuelwuert sur `Rarete.pourNombre`.
+11. ✅ *Fait le 2026-12-12* (tag `43.11.0`) : Wuertplaz 35 / 31 / 20 / 14 %, symbole et couleur par barre ; Zuelwuert sur `Rarete.pourNombre`.
     **Les chances en barres, par rareté.** Pour chaque jeu, la part des
     communes, peu communes, rares et très rares parmi les mots qu'il fait
     gagner, calculée sur les rangs de fréquence (`Carnet.rarete`). Chaque
@@ -282,13 +282,13 @@ et se calculent sur ses données : rien à cacher, rien à expliquer.
     à un joueur quel jeu choisir pour chercher une très rare. Les cartes de
     Zuelwuert se lisent sur leur valeur (`Rarete.pourNombre`) : leurs barres
     se calculent à part.
-12. ✅ *Mécanisme fait le 2026-12-12* (`FicheJeu.garantie`, `FicheJeuTest`, tag `42.2.1.12.0`), **mais aucun jeu ne tient de promesse aujourd'hui** : Kräizwuert et Wuertplaz ont chacun des grilles qui ne contiennent que des mots communs. La ligne ne s'affiche donc pas ; le test casse le jour où une régénération en fait naître une.
+12. ✅ *Mécanisme fait le 2026-12-12* (`FicheJeu.garantie`, `FicheJeuTest`, tag `43.12.0`), **mais aucun jeu ne tient de promesse aujourd'hui** : Kräizwuert et Wuertplaz ont chacun des grilles qui ne contiennent que des mots communs. La ligne ne s'affiche donc pas ; le test casse le jour où une régénération en fait naître une.
     **Une promesse vraie, si les données la tiennent.** L'équivalent de
     « Rare ou mieux, garantie » : « chaque grille de Kräizwuert contient au
     moins une carte peu commune », par exemple. Elle ne s'affiche que si un
     test la vérifie sur **toutes** les grilles ou phrases du jeu, et le test
     casse le jour où une régénération du dictionnaire la rend fausse.
-13. ✅ *Fait le 2026-12-12* (`CarnetFragment.majPresqueAcquises`, tag `42.2.1.13.0`) : « 🏅 4 cartes à une révision d'être acquises › » sous le thème du jour, si au moins une carte est dans le dernier casier ; le toucher ouvre l'Étagère. « Acquise » plutôt que « sceau », le mot déjà affiché ailleurs.
+13. ✅ *Fait le 2026-12-12* (`CarnetFragment.majPresqueAcquises`, tag `43.13.0`) : « 🏅 4 cartes à une révision d'être acquises › » sous le thème du jour, si au moins une carte est dans le dernier casier ; le toucher ouvre l'Étagère. « Acquise » plutôt que « sceau », le mot déjà affiché ailleurs.
     **« Avant le doré » existe déjà : le dire plus haut.** La jauge de niveau
     du mot (`Ornement.dessinerBoite`) et le sceau d'un mot acquis
     (`Widderhuelen.BOITE_ACQUISE`) jouent ce rôle. Une ligne du carnet
@@ -316,7 +316,7 @@ Déjà fait dans le carnet : la bande des cartes du paquet, « Tout révéler »
 bilan en mosaïque et « Rejouer », le dos de carte avec la date d'obtention,
 le verrou, le rang du mot.
 
-14. ✅ *Fait le 2026-12-12* (`LecteurCartes.aide`, tag `42.2.1.14.0`) : la phrase s'affiche aux trois premières ouvertures du lecteur et s'efface au premier retournement ; rien en animations réduites. Textes lb, de et pt à relire.
+14. ✅ *Fait le 2026-12-12* (`LecteurCartes.aide`, tag `43.14.0`) : la phrase s'affiche aux trois premières ouvertures du lecteur et s'efface au premier retournement ; rien en animations réduites. Textes lb, de et pt à relire.
     **Une phrase d'aide sous la carte ouverte.** Kyara écrit sous la carte
     « Bouge la souris ou le doigt pour l'incliner · touche la carte pour la
     retourner ». L'inclinaison au doigt (`CadreOrne`, « La carte en main ») et
@@ -341,12 +341,12 @@ le verrou, le rang du mot.
     Wuertlück : 2 phrases ». `OuTrouver` sait déjà le compter pour les cases
     vides ; pour une carte possédée, cela sert à la revoir et à faire monter
     sa jauge jusqu'au sceau.
-17. ✅ *Fait le 2026-12-12* (`FicheComplete.grilleSerie`, tag `42.2.1.17.0`) : douze cases de la série autour de la carte, en rangées de quatre ; une carte touchée ouvre sa fiche, une case vide dit où la trouver. Pas encore de lien vers la vue Séries : le lecteur de cartes ne connaît pas le carnet.
+17. ✅ *Fait le 2026-12-12* (`FicheComplete.grilleSerie`, tag `43.17.0`) : douze cases de la série autour de la carte, en rangées de quatre ; une carte touchée ouvre sa fiche, une case vide dit où la trouver. Pas encore de lien vers la vue Séries : le lecteur de cartes ne connaît pas le carnet.
     **Les autres cartes de la même série.** En bas de sa fiche, Kyara montre
     « Autres persos de Grimgar » en cases « ??? · Rare · à trouver ». Chez
     nous : la série de la carte, ses cartes possédées et ses emplacements
     vides avec leur rareté ; un toucher mène à la vue Séries.
-18. ✅ *Fait le 2026-12-12* (`Booster.bilan`, tag `42.2.1.18.0`) : « 3 nouvelles cartes » en grand au-dessus de la mosaïque, et « ✨ Nouvelle » en haut de chaque vignette neuve à la place de l'étincelle dans un coin. À trancher sur la capture : l'en-tête dit déjà « 9 cartes · 3 nouvelles ».
+18. ✅ *Fait le 2026-12-12* (`Booster.bilan`, tag `43.18.0`) : « 3 nouvelles cartes » en grand au-dessus de la mosaïque, et « ✨ Nouvelle » en haut de chaque vignette neuve à la place de l'étincelle dans un coin. À trancher sur la capture : l'en-tête dit déjà « 9 cartes · 3 nouvelles ».
     **Le sous-titre du bilan.** Kyara écrit « 5 nouvelles cartes » sous le
     nom du paquet et pose « Nouveau » au-dessus de chaque carte ; notre
     bilan met un ✨ dans un coin. À essayer sur une capture avant de trancher.
@@ -363,16 +363,16 @@ Shōnen Mix et Isekai.*
 La déchirure existe depuis le 2026-12-12 pour le scan d'une carte en papier
 (`carnet/Dechirure.kt`). Kyara montre comment la rendre plus vivante :
 
-19. ✅ *Fait le 2026-12-12* (`Dechirure`, lueur, tag `42.2.1.19.0`) : elle part du bout de la déchirure, file au bord en 1,3 s, se repose 0,5 s ; se tait sous le doigt et en animations réduites.
+19. ✅ *Fait le 2026-12-12* (`Dechirure`, lueur, tag `43.19.0`) : elle part du bout de la déchirure, file au bord en 1,3 s, se repose 0,5 s ; se tait sous le doigt et en animations réduites.
     **Un point lumineux qui court sur les pointillés.** Une lueur blanche
     parcourt la ligne de déchirure en boucle : elle montre où glisser sans
     rien à lire. Quelques lignes dans `Dechirure`, coupées avec les
     animations réduites.
-20. ✅ *Fait le 2026-12-12* (`Dechirure.respirer`, tag `42.2.1.20.0`) : 4 dp de flottement sur 3,2 s, 1,2° de penche sur 4,6 s, le reflet qui glisse sur 5,4 s ; immobile sous le doigt, dès la déchirure et en animations réduites.
+20. ✅ *Fait le 2026-12-12* (`Dechirure.respirer`, tag `43.20.0`) : 4 dp de flottement sur 3,2 s, 1,2° de penche sur 4,6 s, le reflet qui glisse sur 5,4 s ; immobile sous le doigt, dès la déchirure et en animations réduites.
     **La pochette qui respire.** Au repos, le paquet flotte et penche
     doucement, et son reflet métallisé bouge : un objet qu'on tient, pas
     une image.
-21. ✅ *Fait le 2026-12-12* (`Dechirure.lumiere`, `creerEclats`, tag `42.2.1.21.0`) : la lumière blanche de l'intérieur le long de la partie ouverte, un point vif au bout du doigt, 48 éclats triangulaires (couleurs de la pochette, blanc, or) qui jaillissent et retombent en 0,55 s.
+21. ✅ *Fait le 2026-12-12* (`Dechirure.lumiere`, `creerEclats`, tag `43.21.0`) : la lumière blanche de l'intérieur le long de la partie ouverte, un point vif au bout du doigt, 48 éclats triangulaires (couleurs de la pochette, blanc, or) qui jaillissent et retombent en 0,55 s.
     **Une déchirure qui brille sous le doigt.** Une ligne de lumière suit le
     doigt sur le bord déchiré, et quelques éclats de papier volent quand la
     bande part. Vu de près (vidéo en haute définition, image par image) : la
@@ -383,7 +383,7 @@ La déchirure existe depuis le 2026-12-12 pour le scan d'une carte en papier
     aux couleurs de la pochette et blancs, jaillissent vers le haut puis
     retombent en une demi-seconde. Le bord en dents de scie reste sur la
     pochette.
-22. ✅ *Fait le 2026-12-12* (`Dechirure.colonne`, `dosSortant`, tag `42.2.1.22.0`) : la colonne de lumière à la couleur du meilleur palier de la pochette (blanche pour une pochette de communes), le dos de la première carte qui monte bordé de la même lueur, puis la pochette qui glisse et s'efface, en 1,1 s ; `Booster` prend le relais. Une seule carte sort, pas la pile.
+22. ✅ *Fait le 2026-12-12* (`Dechirure.colonne`, `dosSortant`, tag `43.22.0`) : la colonne de lumière à la couleur du meilleur palier de la pochette (blanche pour une pochette de communes), le dos de la première carte qui monte bordé de la même lueur, puis la pochette qui glisse et s'efface, en 1,1 s ; `Booster` prend le relais. Une seule carte sort, pas la pile.
     **Les cartes qui sortent de la pochette.** La pile dépasse de la pochette
     ouverte, la première carte monte, déjà entourée de la lueur de sa rareté,
     puis la pochette tombe et s'efface. Chez nous, la pochette disparaît et
@@ -433,7 +433,7 @@ la longue vidéo du matin donnent en revanche un dessin sonore très net :
 Plus la carte est rare, plus le son est haut, long et fort, et l'étincelle
 annonce la carte avant qu'on la voie : l'oreille sait ce qui arrive.
 
-24. ✅ *Fait le 2026-12-12* (`Carillon.jouer(context, rarete)`, `jouerSouffle`, tag `42.2.1.24.0`) : un souffle de 0,15 s quand une carte passe, une note pour une commune, deux pour une peu commune, une étincelle de trois notes puis une quinte pour une rare, le carillon pour une très rare ; crêtes de 0,05 à 0,22, toujours croissantes, muet en silencieux et en vibreur. Les cinq fichiers à écouter : `24_0_souffle.wav` à `24_4_tres_rare.wav` (`CarillonTest`, avec `-Pplanche`).
+24. ✅ *Fait le 2026-12-12* (`Carillon.jouer(context, rarete)`, `jouerSouffle`, tag `43.24.0`) : un souffle de 0,15 s quand une carte passe, une note pour une commune, deux pour une peu commune, une étincelle de trois notes puis une quinte pour une rare, le carillon pour une très rare ; crêtes de 0,05 à 0,22, toujours croissantes, muet en silencieux et en vibreur. Les cinq fichiers à écouter : `24_0_souffle.wav` à `24_4_tres_rare.wav` (`CarillonTest`, avec `-Pplanche`).
     **Un son par palier dans la pochette.** Aujourd'hui, `Carillon` ne sonne
     que pour une très rare. Une échelle sur le même principe :
     - un souffle doux quand on fait passer une carte ;
@@ -491,7 +491,7 @@ fréquence (le « 9217ᵉ » de la carte) et ce que le téléphone sait de
 l'utilisateur (rencontres, révisions, mots tapés au clavier, que
 Mäi Lëtzebuergesch compte déjà).
 
-25. ✅ *Fait le 2026-12-12* (`FicheComplete`, tag `42.2.1.25.0`) : la série la plus parlante (page à thème d'abord, puis nombres, enluminures, paysages) avec son compte, la rareté en pastille pleine, « Gagnée 2 fois ».
+25. ✅ *Fait le 2026-12-12* (`FicheComplete`, tag `43.25.0`) : la série la plus parlante (page à thème d'abord, puis nombres, enluminures, paysages) avec son compte, la rareté en pastille pleine, « Gagnée 2 fois ».
     **Les pastilles de l'en-tête.** « Les essentiels · Famille » (la série,
     à la place de l'univers), « ✦ Très rare », « Rencontrée ×3 ». Le numéro
     est déjà au pied de la carte (« n° 003 »).
@@ -526,7 +526,7 @@ Mäi Lëtzebuergesch compte déjà).
     « favoris », et ne quitte pas le téléphone. Les traductions montrent les
     langues autres que celle de l'interface ; en luxembourgeois, le sens
     reste en français, comme partout dans l'appli.
-27. ✅ *Fait le 2026-12-12* (`FicheComplete.barre`, `OuTrouver.comptesMot`, tag `42.2.1.27.0`) : une barre à la couleur du jeu, « 2,5 % sur 285 », et une ligne pour les jeux au hasard.
+27. ✅ *Fait le 2026-12-12* (`FicheComplete.barre`, `OuTrouver.comptesMot`, tag `43.27.0`) : une barre à la couleur du jeu, « 2,5 % sur 285 », et une ligne pour les jeux au hasard.
     **« Chance par booster » devient « Où le retrouver », en barres.** Les
     comptes de `OuTrouver.lignesMot`, rapportés au total du jeu
     (« Wuertplaz : 1 grille sur 120 », « Wuertlück : 2 phrases sur 1 500 »),
@@ -546,19 +546,19 @@ Mäi Lëtzebuergesch compte déjà).
     passé composé « si gaangen ») ; pour un adjectif, genre par cas. Les
     formes déjà au carnet en gras, comme aujourd'hui ; chaque forme a enfin
     son étiquette, ce qui manque à la grille de `FicheComplete`.
-29. ✅ *Fait le 2026-12-12* (`HistoriqueRevision`, `CourbeRevision`, tag `42.2.1.29.0`) : chaque révision est notée sur le téléphone (jour, niveau avant, niveau après, 60 au plus par carte, oubliées quand la carte est cédée) ; la fiche du mot montre « Ses révisions dans le temps », une courbe en marches de 0 à « acquise », un point vert par réussite, un rouge quand la carte repart du début, le dernier niveau tenu en pointillé jusqu'à aujourd'hui. Le journal commence avec cette version : une carte déjà montée part du niveau qu'elle avait. Une carte qui n'a pas encore de journal dit « La courbe commencera à la prochaine révision de cette carte. »
+29. ✅ *Fait le 2026-12-12* (`HistoriqueRevision`, `CourbeRevision`, tag `43.29.0`) : chaque révision est notée sur le téléphone (jour, niveau avant, niveau après, 60 au plus par carte, oubliées quand la carte est cédée) ; la fiche du mot montre « Ses révisions dans le temps », une courbe en marches de 0 à « acquise », un point vert par réussite, un rouge quand la carte repart du début, le dernier niveau tenu en pointillé jusqu'à aujourd'hui. Le journal commence avec cette version : une carte déjà montée part du niveau qu'elle avait. Une carte qui n'a pas encore de journal dit « La courbe commencera à la prochaine révision de cette carte. »
     **Pas de cote : la révision dans le temps.** Une courbe des six niveaux
     de révision, avec les dates où la carte a monté. L'appli ne garde
     aujourd'hui que le niveau et la prochaine date (`Widderhuelen`) : la
     courbe demande de noter chaque révision, sur le téléphone seulement.
     Sinon, garder la jauge actuelle.
-30. ✅ *Fait le 2026-12-12* (`generate_identite.py` champs `sy` et `va`, `FicheComplete.grilleLies`, tag `42.2.1.30.0`) : synonymes des sens du mot (pas ceux des locutions), puis « voir aussi » du LOD, huit au plus chacun, seulement des mots qui peuvent devenir des cartes ; 3 019 articles ont des synonymes, 1 209 des mots apparentés. Vignette pour ceux qu'on a, case avec le mot, son palier et « à trouver » pour les autres.
+30. ✅ *Fait le 2026-12-12* (`generate_identite.py` champs `sy` et `va`, `FicheComplete.grilleLies`, tag `43.30.0`) : synonymes des sens du mot (pas ceux des locutions), puis « voir aussi » du LOD, huit au plus chacun, seulement des mots qui peuvent devenir des cartes ; 3 019 articles ont des synonymes, 1 209 des mots apparentés. Vignette pour ceux qu'on a, case avec le mot, son palier et « à trouver » pour les autres.
     **Les synonymes et les mots apparentés en cartes**, à la place de « Même
     univers » : celles qu'on a en vignette, les autres en case vide avec
     leur rareté (« ★ Rare · à trouver »). **Le mot s'affiche** dans la case
     vide, plutôt que « ??? » : dans un carnet pour apprendre, le mot vaut
     plus que le mystère. La série de la carte (idée 17) peut s'y ajouter.
-31. ✅ *Fait pour le mot le 2026-12-12* (`FicheComplete.ecouter`, tag `42.2.1.31.0`) : « 🔊 Écouter » sous le tableau d'identité lit `lod.lu/uploads/AAC/<id>.m4a` au toucher seulement, avec une ligne qui le dit ; rien n'est rangé dans l'appli. **Licences vérifiées sur data.public.lu** : les phrases d'exemple lues par la voix féminine sont en CC0, celles de la voix masculine en CC BY-NC 4.0, et les enregistrements des mots ne sont dans aucun jeu de données ouvert. D'où la lecture en ligne, comme le lien vers le dictionnaire, plutôt qu'un son livré. Pas encore : les phrases d'exemple (leurs fichiers ont des noms tirés de l'API, il faudrait les relever à la régénération).
+31. ✅ *Fait pour le mot le 2026-12-12* (`FicheComplete.ecouter`, tag `43.31.0`) : « 🔊 Écouter » sous le tableau d'identité lit `lod.lu/uploads/AAC/<id>.m4a` au toucher seulement, avec une ligne qui le dit ; rien n'est rangé dans l'appli. **Licences vérifiées sur data.public.lu** : les phrases d'exemple lues par la voix féminine sont en CC0, celles de la voix masculine en CC BY-NC 4.0, et les enregistrements des mots ne sont dans aucun jeu de données ouvert. D'où la lecture en ligne, comme le lien vers le dictionnaire, plutôt qu'un son livré. Pas encore : les phrases d'exemple (leurs fichiers ont des noms tirés de l'API, il faudrait les relever à la régénération).
     **Le bouton 🔊** : le mot prononcé, et chaque phrase d'exemple lue. Ce qui
     manque le plus à une fiche de mot, et que Kyara n'a pas.
 
