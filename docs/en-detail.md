@@ -238,9 +238,9 @@ fait tourbillonner. Un **sceau « GELÉIERT »** marque les mots appris, une
 
 Le carnet se range en **séries** à compléter, comme un album : les paysages,
 les 101 nombres, les illustrations, les sept jeux. Une carte se **partage** en
-image, ou s'**offre** de la main à la main : deux téléphones côte à côte, deux
-codes QR, et la carte quitte votre carnet pour entrer dans l'autre, sans passer
-par Internet et sans jamais exister en double.
+image, ou s'**offre** de la main à la main : deux téléphones côte à côte, un seul
+code QR, et la carte quitte votre carnet pour entrer dans l'autre, sans passer
+par Internet.
 
 Les cartes se jouent aussi **sur la table**, à deux, avec rien d'autre que les
 cartes : voir la [règle du jeu](regle-du-jeu.html).
@@ -252,9 +252,9 @@ cartes : voir la [règle du jeu](regle-du-jeu.html).
     <figcaption>Chaque carte ouvre sur un lieu du pays, à l'heure de sa rareté</figcaption>
   </figure>
   <figure style="margin:0;flex:1 1 300px;max-width:420px;text-align:center;">
-    <img src="Screenshots/lux_carnet_echange.png" style="width:100%;border-radius:8px;"
-         alt="Deux écrans de l'échange d'une carte : à gauche, « Recevoir une carte » et son code QR ; à droite, chez le donneur, « « Kaz » a quitté votre carnet » et le code que seul l'autre téléphone peut lire">
-    <figcaption>Offrir une carte : deux codes QR, et elle change de carnet</figcaption>
+    <img src="Screenshots/lux_echange_parcours.gif" style="width:100%;border-radius:8px;"
+         alt="Un échange de carte, les deux téléphones côte à côte : qui donne touche « Céder » et confirme, un code s'affiche ; qui reçoit touche « Recevoir », vise le code avec l'appareil photo, et la carte « Mantel » arrive dans son carnet">
+    <figcaption>Offrir une carte : un seul code QR, et elle change de carnet</figcaption>
   </figure>
 </div>
 

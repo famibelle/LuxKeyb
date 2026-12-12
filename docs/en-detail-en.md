@@ -231,9 +231,9 @@ ones you have written yourself in a message.
 
 The collection is sorted into **series** to complete, like an album: the
 landscapes, the 101 numbers, the illustrations, the seven games. A card can be
-**shared** as a picture, or **given** hand to hand: two phones side by side, two
-QR codes, and the card leaves your collection for the other one, without going
-through the Internet and without ever existing twice.
+**shared** as a picture, or **given** hand to hand: two phones side by side, a single
+QR code, and the card leaves your collection for the other one, without going
+through the Internet.
 
 <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:24px 0;">
   <figure style="margin:0;flex:1 1 300px;max-width:420px;text-align:center;">
@@ -242,9 +242,9 @@ through the Internet and without ever existing twice.
     <figcaption>Each card opens on a place in the country, at the hour of its rarity (app in French)</figcaption>
   </figure>
   <figure style="margin:0;flex:1 1 300px;max-width:420px;text-align:center;">
-    <img src="Screenshots/lux_carnet_echange.png" style="width:100%;border-radius:8px;"
-         alt="Two screens of a card exchange: on the left, “Receive a card” and its QR code; on the right, on the giver's phone, “Kaz has left your collection” and the code only the other phone can read">
-    <figcaption>Giving a card: two QR codes, and it changes collection (app in French)</figcaption>
+    <img src="Screenshots/lux_echange_parcours.gif" style="width:100%;border-radius:8px;"
+         alt="A card exchange, the two phones side by side: the giver taps “Give” and confirms, a code appears; the receiver taps “Receive”, aims the camera at the code, and the card “Mantel” arrives in their collection">
+    <figcaption>Giving a card: a single QR code, and it changes collection (app in French)</figcaption>
   </figure>
 </div>
 

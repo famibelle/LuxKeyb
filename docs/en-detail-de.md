@@ -246,8 +246,8 @@ einer Nachricht geschrieben haben.
 Die Sammlung ordnet sich in **Serien**, die man wie ein Album vervollständigt:
 die Landschaften, die 101 Zahlen, die Illustrationen, die sieben Spiele. Eine
 Karte lässt sich als Bild **teilen** oder von Hand zu Hand **abgeben**: zwei
-Handys nebeneinander, zwei QR-Codes, und die Karte verlässt Ihre Sammlung für
-die andere, ohne Internet und ohne je doppelt zu existieren.
+Handys nebeneinander, ein einziger QR-Code, und die Karte verlässt Ihre Sammlung
+für die andere, ohne Internet.
 
 <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:24px 0;">
   <figure style="margin:0;flex:1 1 300px;max-width:420px;text-align:center;">
@@ -256,9 +256,9 @@ die andere, ohne Internet und ohne je doppelt zu existieren.
     <figcaption>Jede Karte öffnet sich auf einen Ort des Landes, zur Stunde ihrer Seltenheit (App auf Französisch)</figcaption>
   </figure>
   <figure style="margin:0;flex:1 1 300px;max-width:420px;text-align:center;">
-    <img src="Screenshots/lux_carnet_echange.png" style="width:100%;border-radius:8px;"
-         alt="Zwei Bildschirme eines Kartentauschs: links „Eine Karte empfangen“ mit seinem QR-Code; rechts, beim Gebenden, „„Kaz“ hat Ihre Sammlung verlassen“ und der Code, den nur das andere Handy lesen kann">
-    <figcaption>Eine Karte abgeben: zwei QR-Codes, und sie wechselt die Sammlung (App auf Französisch)</figcaption>
+    <img src="Screenshots/lux_echange_parcours.gif" style="width:100%;border-radius:8px;"
+         alt="Ein Kartentausch, die beiden Handys nebeneinander: Wer gibt, tippt auf „Abgeben“ und bestätigt, ein Code erscheint; wer empfängt, tippt auf „Empfangen“, richtet die Kamera auf den Code, und die Karte „Mantel“ kommt in der Sammlung an">
+    <figcaption>Eine Karte abgeben: ein einziger QR-Code, und sie wechselt die Sammlung (App auf Französisch)</figcaption>
   </figure>
 </div>
 

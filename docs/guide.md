@@ -395,31 +395,29 @@ Sous une carte ouverte, deux boutons.
 pour installer le clavier. La carte reste chez vous : c'est une photo qu'on
 montre.
 
-**« 🤝 Céder »** la **donne**, comme une vraie carte qu'on tend : elle quitte
+**« 🤝 Céder »** la **donne**, comme une vraie carte qu'on tend : elle quitte
 votre carnet pour de bon et entre dans celui de l'autre. L'échange se fait de la
-main à la main, les deux téléphones côte à côte, par deux codes QR :
+main à la main, les deux téléphones côte à côte, avec un seul code QR :
 
-1. La personne qui reçoit touche **« 🎁 Recevoir »** en haut de son carnet : son
-   téléphone affiche un code.
-2. Vous ouvrez votre carte, touchez « Céder » et scannez ce code. La carte
-   quitte votre carnet à cet instant, et votre téléphone affiche à son tour un
-   code que **seul le sien** peut lire.
-3. Elle scanne ce code : la carte arrive chez elle, avec le médaillon
-   « Reçue en cadeau ».
+1. Vous ouvrez votre carte, touchez « Céder » et confirmez : la carte quitte
+   votre carnet et votre téléphone affiche un code.
+2. L'autre personne touche **« 🎁 Recevoir »** en haut de son carnet :
+   l'appareil photo s'ouvre, elle vise votre code.
+3. La carte arrive chez elle, avec le médaillon « Reçue en cadeau ». Vous
+   touchez « C'est fait, elle est arrivée ».
 
-Rien ne passe par Internet, et la carte n'existe **jamais en double** : elle
-quitte votre carnet avant d'arriver dans l'autre, et le code de remise ne
-s'ouvre que sur un seul téléphone, une seule fois. Rien ne se perd non plus :
-si vous fermez l'écran trop tôt, un bandeau en haut de votre carnet garde le
-code jusqu'à ce que vous touchiez « C'est fait, elle est arrivée ». Ce que vous
-aviez appris du mot, et votre plume, restent avec vous.
+Rien ne passe par Internet. Rien ne se perd non plus : si vous fermez l'écran
+trop tôt, un bandeau en haut de votre carnet garde le code jusqu'à ce que vous
+touchiez « C'est fait, elle est arrivée ». Ce que vous aviez appris du mot, et
+votre plume, restent avec vous.
 
-L'appareil photo n'est demandé qu'au premier scan, et seulement pour lire le
-code de l'autre téléphone : rien n'est photographié, gardé ni envoyé. Les deux
-téléphones doivent avoir la version 35.1.0 ou une plus récente.
+La première fois, le téléphone de l'autre personne demande l'accès à l'appareil
+photo : il suffit d'accepter. Il sert seulement à lire le code. Les deux
+téléphones doivent avoir la version 42.2.0 ou une plus récente.
 
 <div align="center" style="margin: 16px 0;">
-  <img src="Screenshots/lux_carnet_echange.png" alt="Deux écrans de l'échange d'une carte. À gauche, « Recevoir une carte » : un code carré et les deux étapes, avec le bouton « Scanner la carte ». À droite, chez le donneur, « « Kaz » a quitté votre carnet » : un autre code carré, « lui seul peut recevoir cette carte », et les boutons « C'est fait, elle est arrivée » et « Plus tard »" width="72%">
+  <img src="Screenshots/lux_echange_parcours.gif" alt="Le parcours d'un échange, les deux téléphones côte à côte, quand l'appareil photo est déjà autorisé. 1. Qui donne ouvre sa carte « Mantel » et touche « Céder ». 2. Après confirmation, la carte quitte son carnet et un code s'affiche. 3. Qui reçoit touche « Recevoir » en haut de son carnet. 4. Son appareil photo s'ouvre et vise le code. 5. La carte « Mantel » s'ouvre dans son carnet. 6. Qui donne touche « C'est fait, elle est arrivée »." width="72%">
+  <br><sub>L'image de l'appareil photo est reconstituée.</sub>
 </div>
 
 ## La Boîte de Leitner : les cartes reviennent vous voir
