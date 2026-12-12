@@ -376,6 +376,44 @@ de jeu (déjà tranché : après une partie, le retournement est la récompense)
 À faire d'abord si on le fait : **14** et **19**, qui tiennent chacune en
 quelques lignes.
 
+### Le son de l'ouverture
+
+*Noté le 2026-12-12, d'après les pistes son des vidéos (analysées, pas
+écoutées : instant, force, notes et durée de chaque son, rapprochés des
+images).*
+
+Les vidéos de la pochette scellée (Shōnen Mix, Isekai) sont muettes, et
+le seul son d'une des vidéos de déchirure est une notification du
+téléphone : aucun son de déchirure à reprendre. L'ouverture d'un paquet et
+la longue vidéo du matin donnent en revanche un dessin sonore très net :
+
+| Moment | Ce qu'on entend | Durée | Force |
+|---|---|---|---|
+| Carte qu'on fait passer | un souffle doux (bruit vers 2 kHz) | 0,15 s | environ 12 dB sous les révélations |
+| Commune révélée | une seule note (do 5) | 0,1 à 0,2 s | la plus faible |
+| Peu commune | deux notes à la quinte (ré 5 + la 5) | 0,3 s | un peu plus fort |
+| Rare | une étincelle aiguë, puis une quinte plus haute (sol 5 + ré 6) qui résonne | près de 1 s | +9 dB |
+| Épique | une étincelle, puis un accord majeur (mi 5 + sol# 5 + si 5) qui résonne | 1,2 s | le plus fort, +12 dB |
+
+Plus la carte est rare, plus le son est haut, long et fort, et l'étincelle
+annonce la carte avant qu'on la voie : l'oreille sait ce qui arrive.
+
+24. **Un son par palier dans la pochette.** Aujourd'hui, `Carillon` ne sonne
+    que pour une très rare. Une échelle sur le même principe :
+    - un souffle doux quand on fait passer une carte ;
+    - rien, ou un petit tintement, pour une commune ;
+    - deux notes pour une peu commune ;
+    - une étincelle puis une quinte qui résonne pour une rare ;
+    - le carillon actuel pour une très rare.
+
+    Mêmes règles que le carillon : sons fabriqués par l'appli
+    (`AudioTrack`), rien en silencieux ni en vibreur (`Carillon.permis`),
+    volume discret (le carillon culmine à 0,22). Kyara n'utilise que des
+    intervalles simples (une note, une quinte, un accord majeur) : on en
+    reprend le principe, jamais ses enregistrements. Avant de l'intégrer,
+    un fichier son par palier à faire écouter au propriétaire, comme
+    `05_carillon.wav`.
+
 ### Ce qu'on ne reprend pas
 
 La monnaie (chakra, ◆) et le marché aux enchères ; les ouvertures ×5 et ×10 ;
