@@ -411,4 +411,32 @@ class CaptureNouveautesTest {
         attendre()
         capturer(f.dialog!!.window!!.decorView, "21b_theme_du_jour.png")
     }
+
+    /** Idée 23 : la section des titres de Mäi Lëtzebuergesch. */
+    @Test
+    fun titresGagnes() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences("carnet_titres", Context.MODE_PRIVATE).edit().clear().commit()
+        Carnet.ajouter(ctx, "Kaddo", JeuCarte.CADEAU)
+        Carnet.ajouter(ctx, "Schnéi", JeuCarte.AVENT)
+        val activite = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
+        val page = android.widget.LinearLayout(activite).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setBackgroundColor(android.graphics.Color.WHITE)
+            addView(android.widget.TextView(activite).apply {
+                text = "Mäi Lëtzebuergesch"
+                textSize = 20f
+                setTypeface(null, android.graphics.Typeface.BOLD)
+                setTextColor(android.graphics.Color.WHITE)
+                setBackgroundColor(0xFF00A1DE.toInt())
+                setPadding(40, 40, 40, 40)
+            })
+            addView(Titres.section(activite))
+        }
+        activite.setContentView(page)
+        attendre()
+        capturer(page, "23_titres.png")
+    }
 }

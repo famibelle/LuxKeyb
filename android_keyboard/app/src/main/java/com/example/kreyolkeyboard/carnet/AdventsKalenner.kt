@@ -82,6 +82,11 @@ object AdventsKalenner {
         p.edit().putStringSet(cle, deja + jour.toString()).apply()
     }
 
+    /** Vrai si les 24 cases d'un calendrier, n'importe quelle année, ont été ouvertes. */
+    fun uneAnneeComplete(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).all
+            .any { (cle, v) -> cle.startsWith("ouvertes_") && (v as? Set<*>)?.size == 24 }
+
     /** Les cases qu'on peut ouvrir et qui ne le sont pas encore. */
     fun aOuvrir(context: Context, c: Calendar = maintenant()): Int {
         val o = ouvertes(context, c)

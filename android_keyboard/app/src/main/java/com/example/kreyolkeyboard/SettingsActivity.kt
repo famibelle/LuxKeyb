@@ -4550,6 +4550,8 @@ class SettingsActivity : AppCompatActivity() {
         
         // Assembler
         statsContainer.addView(levelContainer)
+        // Les titres de la collection : voir [Titres].
+        statsContainer.addView(com.example.kreyolkeyboard.carnet.Titres.section(this))
         statsContainer.addView(wordContainer)
         statsContainer.addView(wordsToDiscoverContainer)
         statsContainer.addView(top5Container)
