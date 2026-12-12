@@ -1,4 +1,13 @@
 {
+  "44.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_glisse_lent_44.gif",
+        "alt": "1. La carte très rare « gënschteg », ouverte et posée à plat. 2. Un doigt glisse lentement vers le bord droit : la carte penche de ce côté et la lumière se déplace sur son cadre doré. 3. Le doigt repart vers le bord gauche : la carte penche de l'autre côté. 4. Le doigt revient au centre et se lève : la carte se remet à plat.",
+        "legende": "Un glissé lent du doigt incline la carte ouverte et fait jouer la lumière sur son cadre."
+      }
+    ]
+  },
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
   "42.2.0": {
     "images": [

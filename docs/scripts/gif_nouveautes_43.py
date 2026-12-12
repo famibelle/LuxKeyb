@@ -12,8 +12,8 @@ se pose (comme `gif_revision.py`), palette ffmpeg.
     python3 docs/scripts/gif_nouveautes_43.py <dossier>
 
 Écrit docs/Screenshots/lux_pochette_papier_43.gif et lux_pochette_jeu_43.gif.
-La carte qui suit le doigt n'a pas de GIF : à 15°, l'inclinaison recomposée
-se voit à peine et le reflet ne suit pas le doigt sous Robolectric.
+Le glissé lent qui incline la carte a son GIF dans gif_nouveautes_44.py (la 44.0.0) :
+il fallait avancer l'horloge à chaque pas du doigt pour que le reflet suive.
 """
 import os
 import shutil

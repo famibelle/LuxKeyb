@@ -429,6 +429,66 @@ class CaptureNouveautesTest {
     }
 
     /**
+     * Le GIF de la 44.0.0 : un glissé lent sur la carte ouverte, du centre au
+     * bord droit, puis au bord gauche, puis retour au centre, et le doigt se
+     * lève. Une image toutes les quatre images du geste ; les positions du
+     * doigt vont dans `doigt.txt` pour que le script y pose un disque.
+     * L'horloge avance par `idleFor` à chaque pas, pour que la lumière
+     * suive le doigt (elle passe du capteur au pouce par une animation).
+     */
+    @Test
+    fun gifGlisseLent() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences("carnet_verrous", Context.MODE_PRIVATE).edit().clear().commit()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        ouvrirCarte(f, Rarete.TRES_RARE)
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5)
+        poserLesCartes(decor)
+        val lecteur = CarnetFragment::class.java.getDeclaredField("lecteur").apply { isAccessible = true }.get(f) as LecteurCartes
+        val carte = lecteur.carteMontree as Carton
+        carte.sensibleAuDoigt = true
+        val o = IntArray(2); carte.getLocationOnScreen(o)
+        val dp = ctx.resources.displayMetrics.density
+        val xc = o[0] + carte.width * 0.5f; val y0 = o[1] + carte.height * 0.5f
+        val demi = carte.width * 0.42f
+        val pas = 3f * dp
+        // Le chemin du doigt : centre, bord droit, bord gauche, centre.
+        val cibles = listOf(xc + demi, xc - demi, xc)
+        val t0 = android.os.SystemClock.uptimeMillis()
+        var x = xc
+        var i = 0
+        val positions = StringBuilder()
+        fun ev(a: Int) = android.view.MotionEvent.obtain(t0, android.os.SystemClock.uptimeMillis(), a, x, y0, 0)
+        fun image(posé: Boolean) {
+            cadre(decor, "glisse", i)
+            positions.append("$i ${x.toInt()} ${y0.toInt()} ${if (posé) 1 else 0} ${"%.1f".format(carte.rotationY)}\n")
+            i++
+        }
+        val frame = { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(16)) }
+        image(false)
+        decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_DOWN))
+        repeat(4) { frame() }
+        var n = 0
+        for (c in cibles) {
+            while (kotlin.math.abs(c - x) > 0.5f) {
+                x += (c - x).coerceIn(-pas, pas)
+                frame()
+                decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_MOVE))
+                if (n++ % 4 == 0) image(true)
+            }
+        }
+        frame()
+        decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP))
+        // Le rebond du lâcher, puis le repos.
+        repeat(12) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(48)); image(false) }
+        File(dossier, "gif_glisse/doigt.txt").writeText(positions.toString())
+        println("GLISSE GIF : $i images")
+    }
+
+    /**
      * La carte ouverte flotte quand personne ne la touche (2026-12-12) : un
      * balancement de quelques degrés, qui se tait dès qu'elle est figée (en
      * main ou en plein retournement) et reprend ensuite.

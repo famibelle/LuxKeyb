@@ -25,7 +25,17 @@
      "texte": "",
      "tableau": null
     }
-   ]
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_glisse_lent_44.gif",
+     "alt": "1. A carta muito rara «gënschteg», aberta e pousada a direito. 2. Um dedo desliza devagar para a borda direita: a carta inclina-se para esse lado e a luz desloca-se sobre a moldura dourada. 3. O dedo volta para a borda esquerda: a carta inclina-se para o outro lado. 4. O dedo regressa ao centro e levanta-se: a carta volta a ficar direita.",
+     "legende": "Um deslize lento do dedo inclina a carta aberta e faz a luz brincar sobre a moldura."
+    }
+   ],
+   "image": "Screenshots/lux_glisse_lent_44.gif",
+   "image_alt": "1. A carta muito rara «gënschteg», aberta e pousada a direito. 2. Um dedo desliza devagar para a borda direita: a carta inclina-se para esse lado e a luz desloca-se sobre a moldura dourada. 3. O dedo volta para a borda esquerda: a carta inclina-se para o outro lado. 4. O dedo regressa ao centro e levanta-se: a carta volta a ficar direita.",
+   "image_legende": "Um deslize lento do dedo inclina a carta aberta e faz a luz brincar sobre a moldura."
   },
   {
    "version": "43.0.0",
