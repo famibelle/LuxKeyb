@@ -240,6 +240,62 @@ envisagées sont moins bonnes :
 `rotationX` et `rotationY` coûtent peu, mais le reflet se redessine à
 chaque mouvement du doigt.
 
+### L'écran « Ouvrir » : choisir un paquet en sachant ce qu'il contient
+
+*Noté le 2026-12-12, d'après une capture de la liste des paquets.*
+
+Avant d'ouvrir, Kyara montre chaque paquet (Shōnen, Isekai, Seinen…) dans
+un cadre : son visuel, son nom et sa devise (« Un autre monde »), quatre
+pavés (un grand chiffre en couleur, une légende en gris : « 5 cartes par
+booster », « Rare ou mieux, garantie », « 246 avant Mythique sûre », « 6
+avant le doré »), puis « Chance par booster » en barres colorées par rareté
+(Rare 94,1 %, Épique 17,6 %, Légendaire 2 %, Mythique 0,33 %), et deux
+boutons, « Voir les 475 persos » et « Ouvrir ».
+
+Chez nous, le paquet, c'est le jeu, et la rareté d'une carte est la
+fréquence de son mot, pas un tirage. Les chiffres d'un jeu sont donc fixes
+et se calculent sur ses données : rien à cacher, rien à expliquer.
+
+10. **La fiche d'un jeu, dans Spiller.** Chaque jeu dans un cadre, comme un
+    paquet : son emblème et sa couleur (`JeuCarte`), son nom, une devise, et
+    quatre pavés sur le modèle de Kyara : à peu près combien de cartes
+    rapporte une partie ; combien de mots ce jeu fait gagner (« 412 mots ») ;
+    combien on en a déjà (« vous en avez 37 ») ; sa carte la plus rare. Le
+    bouton « Voir les 475 persos » devient « Voir les 412 mots de
+    Wuertplaz », qui ouvre le carnet sur ce jeu, emplacements vides
+    compris (`EmplacementVide`). Les comptes existent déjà : `OuTrouver`
+    compte les mots de chaque jeu dans `CrosswordData`, `ChasseCroiseData` et
+    `ClozeData`.
+11. **Les chances en barres, par rareté.** Pour chaque jeu, la part des
+    communes, peu communes, rares et très rares parmi les mots qu'il fait
+    gagner, calculée sur les rangs de fréquence (`Carnet.rarete`). Chaque
+    barre a son symbole (● ◆ ★ ✦), sa couleur et son pourcentage : jamais la
+    couleur seule (skill `designer-cartes`, § 2.3). C'est honnête, et ça dit
+    à un joueur quel jeu choisir pour chercher une très rare. Les cartes de
+    Zuelwuert se lisent sur leur valeur (`Rarete.pourNombre`) : leurs barres
+    se calculent à part.
+12. **Une promesse vraie, si les données la tiennent.** L'équivalent de
+    « Rare ou mieux, garantie » : « chaque grille de Kräizwuert contient au
+    moins une carte peu commune », par exemple. Elle ne s'affiche que si un
+    test la vérifie sur **toutes** les grilles ou phrases du jeu, et le test
+    casse le jour où une régénération du dictionnaire la rend fausse.
+13. **« Avant le doré » existe déjà : le dire plus haut.** La jauge de niveau
+    du mot (`Ornement.dessinerBoite`) et le sceau d'un mot acquis
+    (`Widderhuelen.BOITE_ACQUISE`) jouent ce rôle. Une ligne du carnet
+    pourrait l'annoncer : « 4 cartes à un pas du sceau ». C'est une invitation
+    à réviser, sans compte à rebours ni date limite.
+
+Les pavés et les barres valent comme modèle graphique pour d'autres écrans
+du carnet : un chiffre en couleur et sa légende se lisent d'un coup d'œil,
+et la barre dit une proportion mieux qu'un pourcentage seul.
+
+Écartés sur ce même écran : « Gratuit · 9 restants » (un quota de paquets
+pousse à revenir chaque jour), « 246 avant Mythique sûre » (un compteur de
+garantie, voir ci-dessous ; une très rare n'est pas chez nous un tirage
+malchanceux, c'est un mot rare), la monnaie (300 ◆) et le minuteur.
+
+À faire ensemble si on le fait : **10** et **11**, une seule fiche par jeu.
+
 ### Ce qu'on ne reprend pas
 
 La monnaie (chakra, ◆) et le marché aux enchères ; les ouvertures ×5 et ×10 ;
