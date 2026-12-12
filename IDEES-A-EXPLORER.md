@@ -432,7 +432,8 @@ la longue vidéo du matin donnent en revanche un dessin sonore très net :
 Plus la carte est rare, plus le son est haut, long et fort, et l'étincelle
 annonce la carte avant qu'on la voie : l'oreille sait ce qui arrive.
 
-24. **Un son par palier dans la pochette.** Aujourd'hui, `Carillon` ne sonne
+24. ✅ *Fait le 2026-12-12* (`Carillon.jouer(context, rarete)`, `jouerSouffle`, tag `42.2.1.24.0`) : un souffle de 0,15 s quand une carte passe, une note pour une commune, deux pour une peu commune, une étincelle de trois notes puis une quinte pour une rare, le carillon pour une très rare ; crêtes de 0,05 à 0,22, toujours croissantes, muet en silencieux et en vibreur. Les cinq fichiers à écouter : `24_0_souffle.wav` à `24_4_tres_rare.wav` (`CarillonTest`, avec `-Pplanche`).
+    **Un son par palier dans la pochette.** Aujourd'hui, `Carillon` ne sonne
     que pour une très rare. Une échelle sur le même principe :
     - un souffle doux quand on fait passer une carte ;
     - rien, ou un petit tintement, pour une commune ;

@@ -28,6 +28,25 @@ class CarillonTest {
         System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { ecrireWav(File(it, "05_carillon.wav"), pcm) }
     }
 
+    /** Idée 24 : plus la carte est rare, plus le son est long et fort ; le souffle reste en dessous. */
+    @Test
+    fun uneEchelleParPalier() {
+        fun crete(p: ShortArray) = p.maxOf { kotlin.math.abs(it.toInt()) }
+        val sons = Rarete.values().map { Carillon.echantillons(it) }
+        for (i in 1 until sons.size) {
+            assertTrue("palier ${Rarete.values()[i]} plus fort", crete(sons[i]) > crete(sons[i - 1]))
+            assertTrue("palier ${Rarete.values()[i]} plus long", sons[i].size >= sons[i - 1].size)
+        }
+        val souffle = Carillon.souffle()
+        assertTrue("le souffle sous le commun", crete(souffle) < crete(sons[0]))
+        assertTrue("le souffle est bref", souffle.size < 44_100 / 5)
+        for (p in sons + listOf(souffle)) assertTrue("finit dans le silence", kotlin.math.abs(p.last().toInt()) < 50)
+        System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { d ->
+            Rarete.values().forEachIndexed { i, r -> ecrireWav(File(d, "24_${i + 1}_${r.name.lowercase()}.wav"), sons[i]) }
+            ecrireWav(File(d, "24_0_souffle.wav"), souffle)
+        }
+    }
+
     @Test
     fun muetEnSilencieuxEtEnVibreur() {
         val ctx = RuntimeEnvironment.getApplication()

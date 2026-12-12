@@ -862,6 +862,9 @@ object Booster {
                                     // La carte a fini de se poser : elle suit
                                     // maintenant l'inclinaison de l'appareil.
                                     Inclinaison.suivre(face)
+                                    // Chaque palier s'entend, si le téléphone
+                                    // sonne : voir [Carillon.echantillons].
+                                    Carillon.jouer(page.context, rarete)
                                     when (rarete) {
                                         Rarete.PEU_COMMUN -> {
                                             refleter(page, face, carte)
@@ -872,8 +875,6 @@ object Booster {
                                         Rarete.TRES_RARE -> {
                                             rayonner(page, face, rarete)
                                             eclater(page, rarete)
-                                            // Et elle s'entend, si le téléphone sonne : voir [Carillon].
-                                            Carillon.jouer(page.context)
                                             // Le coup plein de l'éclat, son
                                             // rebond, puis le crépitement des
                                             // feux qui partent.
@@ -943,6 +944,8 @@ object Booster {
                 ancien?.let { scene.removeView(it) }
                 return
             }
+            // Le souffle d'une carte qu'on fait passer : voir [Carillon.souffle].
+            Carillon.jouerSouffle(ctx)
             val large = largeur()
             neuf.translationX = sens * large
             neuf.alpha = 0f
