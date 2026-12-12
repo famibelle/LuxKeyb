@@ -802,6 +802,15 @@
     <string name="fiche_ecouter_erreur">Impossible de lire l\'enregistrement : vérifiez la connexion.</string>
     <string name="fiche_mots_lies">Synonymes et mots apparentés</string>
     <string name="fiche_a_trouver">à trouver</string>
+    <string name="fiche_revisions">Ses révisions dans le temps</string>
+    <string name="fiche_revisions_acquise">acquise</string>
+    <string name="fiche_revisions_aujourdhui">aujourd\'hui</string>
+    <string name="fiche_revisions_legende">Point vert : révision réussie. Point rouge : la carte repart du début.</string>
+    <string name="fiche_revisions_vide">La courbe commencera à la prochaine révision de cette carte.</string>
+    <plurals name="fiche_revisions_nombre">
+        <item quantity="one">%d révision notée sur ce téléphone</item>
+        <item quantity="other">%d révisions notées sur ce téléphone</item>
+    </plurals>
     <string name="jeu_fiche_lien">ⓘ Fiche du jeu</string>
     <string name="jeu_fiche_mots">mots à gagner</string>
     <string name="jeu_fiche_possedes">déjà dans votre carnet</string>

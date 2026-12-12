@@ -802,6 +802,15 @@
     <string name="fiche_ecouter_erreur">Não foi possível reproduzir a gravação: verifique a ligação.</string>
     <string name="fiche_mots_lies">Sinónimos e palavras relacionadas</string>
     <string name="fiche_a_trouver">por encontrar</string>
+    <string name="fiche_revisions">As revisões ao longo do tempo</string>
+    <string name="fiche_revisions_acquise">aprendida</string>
+    <string name="fiche_revisions_aujourdhui">hoje</string>
+    <string name="fiche_revisions_legende">Ponto verde: revisão conseguida. Ponto vermelho: a carta recomeça do início.</string>
+    <string name="fiche_revisions_vide">A curva começa na próxima revisão desta carta.</string>
+    <plurals name="fiche_revisions_nombre">
+        <item quantity="one">%d revisão registada neste telemóvel</item>
+        <item quantity="other">%d revisões registadas neste telemóvel</item>
+    </plurals>
     <string name="jeu_fiche_lien">ⓘ Sobre o jogo</string>
     <string name="jeu_fiche_mots">palavras a ganhar</string>
     <string name="jeu_fiche_possedes">já no seu caderno</string>

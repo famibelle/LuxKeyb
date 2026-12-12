@@ -806,6 +806,15 @@
     <string name="fiche_ecouter_erreur">The recording could not be played. Are you connected?</string>
     <string name="fiche_mots_lies">Synonyms and related words</string>
     <string name="fiche_a_trouver">to find</string>
+    <string name="fiche_revisions">Reviews over time</string>
+    <string name="fiche_revisions_acquise">learned</string>
+    <string name="fiche_revisions_aujourdhui">today</string>
+    <string name="fiche_revisions_legende">Green dot: a successful review. Red dot: the card starts again from the beginning.</string>
+    <string name="fiche_revisions_vide">The curve will start at this card\'s next review.</string>
+    <plurals name="fiche_revisions_nombre">
+        <item quantity="one">%d review recorded on this phone</item>
+        <item quantity="other">%d reviews recorded on this phone</item>
+    </plurals>
     <string name="jeu_fiche_lien">ⓘ About this game</string>
     <string name="jeu_fiche_mots">words to win</string>
     <string name="jeu_fiche_possedes">already in your notebook</string>

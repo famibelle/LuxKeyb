@@ -653,4 +653,23 @@ class CaptureNouveautesTest {
         dossier!!.mkdirs()
         File(dossier, "05_numero_imprime.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
+
+    /** Idée 29 : la courbe des révisions dans la fiche, une chute comprise. */
+    @Test
+    fun courbeRevisions() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        Carnet.ajouter(ctx, "Haus", JeuCarte.WUERTPLAZ)
+        HistoriqueRevision.oublier(ctx, "Haus")
+        val t = Widderhuelen.aujourdHui() - 60
+        listOf(1 to Verdict.EXACT, 4 to Verdict.EXACT, 11 to Verdict.EXACT, 27 to Verdict.FAUX,
+            28 to Verdict.EXACT, 31 to Verdict.EXACT, 38 to Verdict.EXACT, 54 to Verdict.EXACT)
+            .forEach { (j, v) -> Carnet.noter(ctx, "Haus", v, aujourdHui = t + j) }
+        val f = ouvrir()
+        val hote = f.dialog!!.window!!.decorView.findViewById<android.widget.FrameLayout>(android.R.id.content)
+        val page = FicheComplete.ouvrir(hote, CarteCarnet.contenu(ctx, Carnet.cartes(ctx).first { it.forme == "Haus" }))
+        attendre()
+        capturerLongue(tous(page).filterIsInstance<android.widget.ScrollView>().first().getChildAt(0), "29_courbe_revisions.png")
+    }
 }

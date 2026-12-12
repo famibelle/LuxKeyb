@@ -802,6 +802,15 @@
     <string name="fiche_ecouter_erreur">Die Aufnahme konnte nicht abgespielt werden. Sind Sie verbunden?</string>
     <string name="fiche_mots_lies">Synonyme und verwandte Wörter</string>
     <string name="fiche_a_trouver">zu finden</string>
+    <string name="fiche_revisions">Wiederholungen im Lauf der Zeit</string>
+    <string name="fiche_revisions_acquise">gelernt</string>
+    <string name="fiche_revisions_aujourdhui">heute</string>
+    <string name="fiche_revisions_legende">Grüner Punkt: gelungene Wiederholung. Roter Punkt: Die Karte fängt wieder von vorne an.</string>
+    <string name="fiche_revisions_vide">Die Kurve beginnt bei der nächsten Wiederholung dieser Karte.</string>
+    <plurals name="fiche_revisions_nombre">
+        <item quantity="one">%d Wiederholung auf diesem Telefon notiert</item>
+        <item quantity="other">%d Wiederholungen auf diesem Telefon notiert</item>
+    </plurals>
     <string name="jeu_fiche_lien">ⓘ Über das Spiel</string>
     <string name="jeu_fiche_mots">Wörter zu gewinnen</string>
     <string name="jeu_fiche_possedes">schon in Ihrem Carnet</string>

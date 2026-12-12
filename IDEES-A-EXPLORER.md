@@ -546,7 +546,8 @@ Mäi Lëtzebuergesch compte déjà).
     passé composé « si gaangen ») ; pour un adjectif, genre par cas. Les
     formes déjà au carnet en gras, comme aujourd'hui ; chaque forme a enfin
     son étiquette, ce qui manque à la grille de `FicheComplete`.
-29. **Pas de cote : la révision dans le temps.** Une courbe des six niveaux
+29. ✅ *Fait le 2026-12-12* (`HistoriqueRevision`, `CourbeRevision`, tag `42.2.1.29.0`) : chaque révision est notée sur le téléphone (jour, niveau avant, niveau après, 60 au plus par carte, oubliées quand la carte est cédée) ; la fiche du mot montre « Ses révisions dans le temps », une courbe en marches de 0 à « acquise », un point vert par réussite, un rouge quand la carte repart du début, le dernier niveau tenu en pointillé jusqu'à aujourd'hui. Le journal commence avec cette version : une carte déjà montée part du niveau qu'elle avait. Une carte qui n'a pas encore de journal dit « La courbe commencera à la prochaine révision de cette carte. »
+    **Pas de cote : la révision dans le temps.** Une courbe des six niveaux
     de révision, avec les dates où la carte a monté. L'appli ne garde
     aujourd'hui que le niveau et la prochaine date (`Widderhuelen`) : la
     courbe demande de noter chaque révision, sur le téléphone seulement.

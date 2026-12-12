@@ -682,6 +682,38 @@ object FicheComplete {
         section(ctx.getString(R.string.dos_histoire))
         FicheDuMot.lignesHistoire(ctx, c).forEach { puce(it) }
 
+        // Ses révisions dans le temps : idée 29, le « pas de côté » de Kyara
+        // devenu la courbe des niveaux. Lue sur le téléphone seulement, et
+        // seulement depuis que le journal existe : une carte acquise sans
+        // journal n'a plus rien à dessiner.
+        val journal = HistoriqueRevision.lire(ctx, c.carte.forme)
+        if (journal.isNotEmpty() || !c.carte.acquise) {
+            section(ctx.getString(R.string.fiche_revisions))
+            if (journal.isEmpty()) {
+                colonne.addView(TextView(ctx).apply {
+                    text = ctx.getString(R.string.fiche_revisions_vide)
+                    textSize = 14f
+                    setTextColor(DOUX)
+                })
+            } else {
+                val aujourdHui = Widderhuelen.aujourdHui()
+                val jourGagnee = Widderhuelen.aujourdHui(c.carte.premiereFois)
+                colonne.addView(
+                    CourbeRevision(ctx, HistoriqueRevision.points(journal, jourGagnee), journal, aujourdHui, accent).apply {
+                        contentDescription = res.getQuantityString(R.plurals.fiche_revisions_nombre, journal.size, journal.size)
+                    },
+                    LinearLayout.LayoutParams(-1, -2)
+                )
+                colonne.addView(TextView(ctx).apply {
+                    text = res.getQuantityString(R.plurals.fiche_revisions_nombre, journal.size, journal.size) +
+                        "\n" + ctx.getString(R.string.fiche_revisions_legende)
+                    textSize = 13f
+                    setTextColor(DOUX)
+                    setPadding(0, dp(6f), 0, 0)
+                })
+            }
+        }
+
         // Le dictionnaire officiel, et d'où viennent les sens et les phrases.
         colonne.addView(TextView(ctx).apply {
             text = ctx.getString(R.string.sa_voir_sur_le_dictionnaire_officiel)

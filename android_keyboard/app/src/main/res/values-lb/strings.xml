@@ -802,6 +802,15 @@
     <string name="fiche_ecouter_erreur">D\'Opnam konnt net ofgespillt ginn. Sidd Dir verbonnen?</string>
     <string name="fiche_mots_lies">Synonymmer a verwandt Wierder</string>
     <string name="fiche_a_trouver">ze fannen</string>
+    <string name="fiche_revisions">Widderhuelungen am Laf vun der Zäit</string>
+    <string name="fiche_revisions_acquise">geléiert</string>
+    <string name="fiche_revisions_aujourdhui">haut</string>
+    <string name="fiche_revisions_legende">Grénge Punkt: gelongent Widderhuelen. Rouden Punkt: d\'Kaart fänkt nees vu vir un.</string>
+    <string name="fiche_revisions_vide">D\'Kurv fänkt beim nächste Widderhuele vun dëser Kaart un.</string>
+    <plurals name="fiche_revisions_nombre">
+        <item quantity="one">%d Widderhuelen op dësem Telefon notéiert</item>
+        <item quantity="other">%d Widderhuelungen op dësem Telefon notéiert</item>
+    </plurals>
     <string name="jeu_fiche_lien">ⓘ Iwwer d\'Spill</string>
     <string name="jeu_fiche_mots">Wierder ze gewannen</string>
     <string name="jeu_fiche_possedes">schonn an Ärem Carnet</string>

@@ -377,6 +377,7 @@ object Carnet {
             jourEcheance = Widderhuelen.echeance(aujourdHui, boite)
         )
         enregistrer(context)
+        HistoriqueRevision.noter(context, forme, HistoriqueRevision.Pas(aujourdHui, c.boite, boite))
     }
 
     /**
@@ -439,6 +440,7 @@ object Carnet {
         // suivi d'un gain la rendrait identique pour un autre jeu de formes.
         rangsPour = -1
         enregistrer(context)
+        HistoriqueRevision.oublier(context, forme)
         return true
     }
 
