@@ -1590,6 +1590,11 @@ class CarnetFragment : DialogFragment() {
     /** Dit ce qui va se passer, puis cède la carte : voir [ceder]. */
     private fun proposerCession(c: ContenuCarte) {
         val ctx = context ?: return
+        // Le lecteur refuse déjà une carte verrouillée ; tout autre chemin aussi.
+        if (Verrous.est(ctx, c.carte.forme)) {
+            dire(getString(R.string.carte_verrouillee_ceder))
+            return
+        }
         android.app.AlertDialog.Builder(ctx)
             .setTitle(getString(R.string.ceder_titre, c.carte.forme))
             .setMessage(R.string.ceder_message)

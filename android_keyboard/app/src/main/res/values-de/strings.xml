@@ -718,6 +718,11 @@
     <string name="carte_provenance_accueil">Zur Begrüßung erhalten am %1$s</string>
     <string name="carte_provenance_cadeau">Als Geschenk erhalten am %1$s</string>
     <string name="carte_provenance_papier">Am %1$s von einer Papierkarte hinzugefügt</string>
+    <string name="carte_verrouiller">Karte sperren</string>
+    <string name="carte_deverrouiller">Karte entsperren</string>
+    <string name="carte_verrou_pose">Karte gesperrt: Sie kann nicht mehr versehentlich abgegeben werden.</string>
+    <string name="carte_verrou_leve">Karte entsperrt.</string>
+    <string name="carte_verrouillee_ceder">Diese Karte ist gesperrt. Tippen Sie auf 🔒, um sie zu entsperren, und geben Sie sie dann ab.</string>
     <string name="ceder_titre">„%1$s“ abgeben?</string>
     <string name="ceder_message">Die Karte verlässt Ihr Heft, und auf Ihrem Telefon erscheint ein Code. Die andere Person tippt in ihrem Heft auf „Empfangen“ und richtet die Kamera auf diesen Code. Was Sie gelernt haben und Ihre Feder bleiben bei Ihnen.</string>
     <string name="ceder_oui">🤝 Abgeben</string>

@@ -94,4 +94,28 @@ class CaptureNouveautesTest {
         attendre(10)
         capturer(f.dialog!!.window!!.decorView, "17_recherche.png")
     }
+
+    /** Ouvre la première carte de [palier] du carnet, comme au toucher de sa vignette. */
+    private fun ouvrirCarte(f: CarnetFragment, palier: Rarete): ContenuCarte {
+        val ctx = RuntimeEnvironment.getApplication()
+        val c = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }.first { it.rarete == palier }
+        CarnetFragment::class.java.getDeclaredMethod("montrerCarte", ContenuCarte::class.java, List::class.java)
+            .apply { isAccessible = true }.invoke(f, c, listOf(c))
+        attendre()
+        return c
+    }
+
+    /** Idée 19 : une carte verrouillée, « Céder » pâli. */
+    @Test
+    fun verrou() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences("carnet_verrous", Context.MODE_PRIVATE).edit().clear().commit()
+        val f = ouvrir()
+        val c = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }.first { it.rarete == Rarete.TRES_RARE }
+        Verrous.basculer(ctx, c.carte.forme)
+        ouvrirCarte(f, Rarete.TRES_RARE)
+        capturer(f.dialog!!.window!!.decorView, "19_verrou.png")
+    }
 }

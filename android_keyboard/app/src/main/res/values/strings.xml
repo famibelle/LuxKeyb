@@ -722,6 +722,11 @@
     <string name="carte_provenance_accueil">Received as a welcome gift on %1$s</string>
     <string name="carte_provenance_cadeau">Received as a gift on %1$s</string>
     <string name="carte_provenance_papier">Added from a paper card on %1$s</string>
+    <string name="carte_verrouiller">Lock the card</string>
+    <string name="carte_deverrouiller">Unlock the card</string>
+    <string name="carte_verrou_pose">Card locked: it can no longer be given away by mistake.</string>
+    <string name="carte_verrou_leve">Card unlocked.</string>
+    <string name="carte_verrouillee_ceder">This card is locked. Tap 🔒 to unlock it, then give it away.</string>
     <string name="ceder_titre">Give « %1$s » away?</string>
     <string name="ceder_message">The card leaves your notebook and a code appears on your phone. The other person taps “Receive” in their notebook and aims at that code. What you learned and your quill stay with you.</string>
     <string name="ceder_oui">🤝 Give</string>
