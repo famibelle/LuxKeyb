@@ -311,7 +311,8 @@ Déjà fait dans le carnet : la bande des cartes du paquet, « Tout révéler »
 bilan en mosaïque et « Rejouer », le dos de carte avec la date d'obtention,
 le verrou, le rang du mot.
 
-14. **Une phrase d'aide sous la carte ouverte.** Kyara écrit sous la carte
+14. ✅ *Fait le 2026-12-12* (`LecteurCartes.aide`, tag `42.2.1.14.0`) : la phrase s'affiche aux trois premières ouvertures du lecteur et s'efface au premier retournement ; rien en animations réduites. Textes lb, de et pt à relire.
+    **Une phrase d'aide sous la carte ouverte.** Kyara écrit sous la carte
     « Bouge la souris ou le doigt pour l'incliner · touche la carte pour la
     retourner ». L'inclinaison au doigt (`CadreOrne`, « La carte en main ») et
     le dos de carte (`FicheDuMot`) existent, mais rien ne les annonce. Une

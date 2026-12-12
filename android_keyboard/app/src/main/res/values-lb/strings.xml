@@ -778,6 +778,7 @@
     <string name="carte_provenance_accueil">Zur Begréissung kritt den %1$s</string>
     <string name="carte_provenance_cadeau">Als Kaddo kritt den %1$s</string>
     <string name="carte_provenance_papier">Den %1$s vun enger Pabeierkaart derbäigesat</string>
+    <string name="carte_aide_gestes">Tippt op d\'Kaart fir se ëmzedréinen. Loosst de Fanger drop fir se ze kippen.</string>
     <string name="carte_verrouiller">D\'Kaart spären</string>
     <string name="carte_deverrouiller">D\'Kaart opspären</string>
     <string name="carte_verrou_pose">Kaart gespaart: Dir kënnt se net méi aus Versinn ofginn.</string>

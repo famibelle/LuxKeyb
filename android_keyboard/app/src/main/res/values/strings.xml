@@ -782,6 +782,7 @@
     <string name="carte_provenance_accueil">Received as a welcome gift on %1$s</string>
     <string name="carte_provenance_cadeau">Received as a gift on %1$s</string>
     <string name="carte_provenance_papier">Added from a paper card on %1$s</string>
+    <string name="carte_aide_gestes">Tap the card to turn it over. Keep your finger on it to tilt it.</string>
     <string name="carte_verrouiller">Lock the card</string>
     <string name="carte_deverrouiller">Unlock the card</string>
     <string name="carte_verrou_pose">Card locked: it can no longer be given away by mistake.</string>

@@ -778,6 +778,7 @@
     <string name="carte_provenance_accueil">Oferecida como boas-vindas a %1$s</string>
     <string name="carte_provenance_cadeau">Recebida como presente a %1$s</string>
     <string name="carte_provenance_papier">Adicionada a partir de uma carta em papel a %1$s</string>
+    <string name="carte_aide_gestes">Toque na carta para a virar. Mantenha o dedo nela para a inclinar.</string>
     <string name="carte_verrouiller">Bloquear a carta</string>
     <string name="carte_deverrouiller">Desbloquear a carta</string>
     <string name="carte_verrou_pose">Carta bloqueada: já não pode ser cedida por engano.</string>

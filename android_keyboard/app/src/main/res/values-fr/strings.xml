@@ -778,6 +778,7 @@
     <string name="carte_provenance_accueil">Offerte en bienvenue le %1$s</string>
     <string name="carte_provenance_cadeau">Reçue en cadeau le %1$s</string>
     <string name="carte_provenance_papier">Ajoutée depuis une carte en papier le %1$s</string>
+    <string name="carte_aide_gestes">Touchez la carte pour la retourner. Gardez le doigt dessus pour l\'incliner.</string>
     <string name="carte_verrouiller">Verrouiller la carte</string>
     <string name="carte_deverrouiller">Déverrouiller la carte</string>
     <string name="carte_verrou_pose">Carte verrouillée : elle ne peut plus être cédée par erreur.</string>

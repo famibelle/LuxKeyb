@@ -540,4 +540,20 @@ class CaptureNouveautesTest {
         dossier!!.mkdirs()
         File(dossier, nom).outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
+
+    /** Idée 14 : la phrase d'aide des gestes sous la carte ouverte. */
+    @Test
+    fun aideGestes() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences("lecteur_cartes", Context.MODE_PRIVATE).edit().clear().commit()
+        ctx.getSharedPreferences("carnet_verrous", Context.MODE_PRIVATE).edit().clear().commit()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        ouvrirCarte(f, Rarete.RARE)
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5)
+        poserLesCartes(decor)
+        capturer(decor, "14_aide_gestes.png")
+    }
 }

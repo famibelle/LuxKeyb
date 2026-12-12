@@ -778,6 +778,7 @@
     <string name="carte_provenance_accueil">Zur Begrüßung erhalten am %1$s</string>
     <string name="carte_provenance_cadeau">Als Geschenk erhalten am %1$s</string>
     <string name="carte_provenance_papier">Am %1$s von einer Papierkarte hinzugefügt</string>
+    <string name="carte_aide_gestes">Tippen Sie auf die Karte, um sie umzudrehen. Lassen Sie den Finger darauf, um sie zu neigen.</string>
     <string name="carte_verrouiller">Karte sperren</string>
     <string name="carte_deverrouiller">Karte entsperren</string>
     <string name="carte_verrou_pose">Karte gesperrt: Sie kann nicht mehr versehentlich abgegeben werden.</string>

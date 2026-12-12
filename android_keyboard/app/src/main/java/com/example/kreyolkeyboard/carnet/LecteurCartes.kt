@@ -47,6 +47,8 @@ internal class LecteurCartes(
     private var voile: VoileGlissable? = null
     private var porte: FrameLayout? = null
     private var provenance: TextView? = null
+    /** La phrase d'aide des gestes, les premières fois : voir [aide]. */
+    private var aideGestes: TextView? = null
     private var flechePrecedente: View? = null
     private var flecheSuivante: View? = null
 
@@ -108,6 +110,8 @@ internal class LecteurCartes(
                 Gravity.BOTTOM
             ).apply { bottomMargin = (22 * d).toInt() }
         }
+        // « Touchez la carte pour la retourner… » : voir [aide].
+        aide(marge)?.also { pied.addView(it) }
         // « Gagnée le 3 novembre 2026 dans Wuertplaz » : voir
         // [CarteCarnet.provenance]. Remplie à chaque carte par [poser].
         provenance = TextView(ctx).apply {
@@ -177,6 +181,38 @@ internal class LecteurCartes(
         v.alpha = 0f
         v.animate().alpha(1f).setDuration(160).start()
         poser(0)
+    }
+
+    /**
+     * La phrase d'aide sous la carte : « Touchez la carte pour la retourner.
+     * Gardez le doigt dessus pour l'incliner. » Idée 14 de
+     * `IDEES-A-EXPLORER.md`, reprise de Kyara : le dos de carte et la carte
+     * en main existent, mais rien ne les annonçait. Montrée aux
+     * [FOIS_AIDE] premières ouvertures du lecteur seulement, et effacée au
+     * premier retournement : le geste est alors appris. Rien quand le
+     * téléphone demande des animations réduites, puisque la carte ne s'y
+     * incline pas.
+     */
+    private fun aide(marge: Int): TextView? {
+        if (Pochette.animationsReduites(ctx)) return null
+        val prefs = ctx.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+        val vues = prefs.getInt(CLE_AIDE, 0)
+        if (vues >= FOIS_AIDE) return null
+        prefs.edit().putInt(CLE_AIDE, vues + 1).apply()
+        return TextView(ctx).apply {
+            text = ctx.getString(R.string.carte_aide_gestes)
+            textSize = 12f
+            setTypeface(typeface, android.graphics.Typeface.ITALIC)
+            setTextColor(0xCCFFFFFF.toInt())
+            setShadowLayer(6f * d, 0f, 1f * d, 0xE6000000.toInt())
+            gravity = Gravity.CENTER
+            maxLines = 2
+            setPadding(marge, 0, marge, (6 * d).toInt())
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            aideGestes = this
+        }
     }
 
     /**
@@ -437,6 +473,13 @@ internal class LecteurCartes(
         val (part, vient) = if (retournee) fiche to carte else carte to fiche
         enRetournement = true
         if (!retournee) Inclinaison.figer(carte, true)
+        // Le retournement est appris : la phrase d'aide s'en va pour de bon.
+        aideGestes?.let { a ->
+            aideGestes = null
+            a.animate().alpha(0f).setDuration(200).withEndAction { a.visibility = View.GONE }.start()
+            ctx.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+                .edit().putInt(CLE_AIDE, FOIS_AIDE).apply()
+        }
         val anime = !Pochette.animationsReduites(ctx)
         val quart = if (anime) 150L else 0L
         part.animate().cancel()
@@ -514,6 +557,11 @@ internal class LecteurCartes(
     }
 
     companion object {
+        private const val PREFS = "lecteur_cartes"
+        private const val CLE_AIDE = "aide_gestes_vue"
+        /** Le nombre d'ouvertures du lecteur qui montrent la phrase d'aide. */
+        const val FOIS_AIDE = 3
+
         /** Une carte complète a-t-elle déjà été dessinée dans ce processus ? */
         @Volatile
         private var chaud = false
