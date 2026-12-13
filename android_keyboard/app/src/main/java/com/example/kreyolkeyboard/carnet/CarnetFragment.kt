@@ -78,6 +78,13 @@ class CarnetFragment : DialogFragment() {
         fun presqueAcquises(boites: List<Int>): Int =
             boites.count { it == Widderhuelen.BOITE_ACQUISE - 1 }
 
+        private const val ARG_MOT = "carte_a_ouvrir"
+
+        /** Le carnet ouvert sur la carte de [forme] : le pont « Dans votre carnet » du Wierderbuch. */
+        fun pourMot(forme: String) = CarnetFragment().apply {
+            arguments = android.os.Bundle().apply { putString(ARG_MOT, forme) }
+        }
+
         /** Le carnet ouvert sur un seul sujet de sa visite, choisi dans le sommaire « Visite guidée ». */
         fun pourSujet(sujet: VisiteGuidee.Sujet) = CarnetFragment().apply {
             arguments = android.os.Bundle().apply { putString(ARG_SUJET, sujet.name) }
@@ -565,7 +572,11 @@ class CarnetFragment : DialogFragment() {
             addView(colonne)
         }
 
-        chargerEnFond()
+        // Une carte demandée par le Wierderbuch s'ouvre une fois, puis
+        // s'efface : une rotation qui recrée le carnet ne la rouvre pas.
+        val demandee = arguments?.getString(ARG_MOT)
+        arguments?.remove(ARG_MOT)
+        chargerEnFond(ouvrir = demandee)
         return racine
     }
 

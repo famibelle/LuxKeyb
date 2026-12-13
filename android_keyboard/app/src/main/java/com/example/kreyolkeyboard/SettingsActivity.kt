@@ -11067,6 +11067,8 @@ class SettingsActivity : AppCompatActivity() {
                 })
             }
 
+            // 🔊 viendra ici, sous la nature, une fois l'article du LOD lu.
+            val indexEcouter = colonne.childCount
             colonne.addView(titreSection(activity, getString(R.string.sa_en_francais), 30))
 
             // Le générateur assemble les acceptions avec « , » ; rien ne lui
@@ -11083,92 +11085,58 @@ class SettingsActivity : AppCompatActivity() {
                 })
             }
 
-            // Les phrases du LOD, après le sens et avant la morphologie : elles
-            // illustrent ce qu'on vient de lire. Une glose dit ce que le mot
-            // veut dire, jamais comment il s'emploie — « Haus = maison » ne
-            // fait pas deviner « ech ginn heem ». Le mot cherché est mis en
-            // gras dans la phrase, comme le LOD le balise lui-même : c'est ce
-            // qui fait lire une illustration plutôt qu'une phrase de plus.
+            // Le reste de la fiche est celui du carnet ([FicheComplete]),
+            // moins ce qui parle de la carte : tout ce qui dit le mot vaut
+            // pour n'importe quel mot du dictionnaire. Lu sur un fil de fond
+            // (l'identité, les tables, les sons), puis posé dans [suite] ; le
+            // sens, déjà connu, s'affiche tout de suite au-dessus.
             //
-            // Un mot sur cinq n'en a pas — noms propres, formes que le ZLS n'a
-            // pas illustrées. La section disparaît alors, plutôt que de poser
-            // un titre sur du vide.
+            // L'ordre est celui d'un dictionnaire, pas celui d'une fiche de
+            // carte : on vient chercher ce que le mot veut dire, donc le sens,
+            // puis les phrases qui l'illustrent, puis la grammaire.
             //
-            // Sous la phrase, sa traduction française quand le ZLS en a publié
-            // une, et rien sinon : pas de traduction approchée, pas de mention
-            // « traduction indisponible » qui ferait paraître deux fiches sur
-            // trois inachevées.
-            val exemples = TranslationDictionary.exemplesTraduits(activity, resultat)
-            if (exemples.isNotEmpty()) {
-                colonne.addView(titreSection(
-                    activity,
-                    resources.getQuantityString(R.plurals.fiche_exemples, exemples.size),
-                    26
-                ))
-                // Chacune sur son fond, séparées d'un vrai intervalle : à dix
-                // pixels l'une de l'autre et sur le blanc de la fiche, les deux
-                // phrases se lisaient comme un seul paragraphe, et la seconde
-                // paraissait continuer la première.
-                exemples.forEachIndexed { rang, exemple ->
-                    colonne.addView(TextView(activity).apply {
-                        text = SpannableStringBuilder(phraseIllustree(exemple, resultat)).apply {
-                            exemple.traduction?.let { francais ->
-                                append("\n")
-                                val debut = length
-                                // Le mot français en gras quand la traduction
-                                // l'emploie, comme le luxembourgeois l'est
-                                // au-dessus : voir [glosEnGras].
-                                append(TranslationDictionary.glosEnGras(francais, resultat.glose))
-                                setSpan(RelativeSizeSpan(0.85f), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                                setSpan(
-                                    ForegroundColorSpan(Color.parseColor("#777777")),
-                                    debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                                )
-                            }
-                        }
-                        textSize = 16f
-                        setTextColor(Color.parseColor("#333333"))
-                        setLineSpacing(0f, 1.25f)
-                        setPadding(24, 20, 24, 20)
-                        background = GradientDrawable().apply {
-                            cornerRadius = 12f
-                            setColor(Color.parseColor("#F6F7F8"))
-                        }
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply {
-                            if (rang < exemples.size - 1) bottomMargin = 14
-                        }
-                    })
+            // Les phrases du LOD gardent leur rendu d'ici : le mot cherché en
+            // gras comme le LOD le balise, et le mot français en gras dans la
+            // traduction quand elle l'emploie ([glosEnGras]). Un mot sur cinq
+            // n'a pas de phrase : la section disparaît plutôt que de poser un
+            // titre sur du vide.
+            val suite = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
+            val attente = ProgressBar(activity).apply { isIndeterminate = true }
+            suite.addView(attente, LinearLayout.LayoutParams(enDp(32), enDp(32)).apply {
+                gravity = Gravity.CENTER_HORIZONTAL; topMargin = enDp(20)
+            })
+            colonne.addView(suite, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ))
+            val style = com.example.kreyolkeyboard.carnet.FicheComplete.Style(
+                accent = BLEU_FICHE,
+                fondExemple = Color.parseColor("#F6F7F8"),
+                texteExemple = { e -> texteExemple(e, resultat) },
+                // Les gris bleutés du Wierderbuch, pas le beige du papier du carnet.
+                bordureTableau = Color.parseColor("#DDE3E8"),
+                filetTableau = Color.parseColor("#EEF1F4"),
+                bordurePuce = Color.parseColor("#DDE3E8"),
+                natureDansIdentite = false
+            ) { libelle ->
+                // Les titres d'ici sont en capitales ; certains libellés
+                // partagés avec le carnet (« Identité du mot ») ne le sont pas.
+                suite.addView(titreSection(activity, libelle.uppercase(resources.configuration.locales[0]), 26))
+            }
+            val principal = Handler(Looper.getMainLooper())
+            Thread {
+                val donnees = runCatching {
+                    com.example.kreyolkeyboard.carnet.FicheComplete.lireMot(
+                        activity, resultat.mot,
+                        rang = com.example.kreyolkeyboard.carnet.Carnet.rang(activity, resultat.mot),
+                        estNombre = false, fiche = resultat
+                    )
+                }.getOrNull()
+                principal.post {
+                    if (!isAdded) return@post
+                    suite.removeView(attente)
+                    if (donnees != null) remplirSuite(activity, colonne, suite, indexEcouter, donnees, style, dialogue)
                 }
-            }
-
-            // L'une sous l'autre, en pleine largeur : côte à côte, la seconde
-            // n'avait la place que d'un nom de domaine, « lod.lu ↗ », qui
-            // suppose de savoir déjà ce qu'est le LOD. Le libellé dit
-            // maintenant où l'on va ; l'attribution, elle, reste en pied
-            // d'onglet.
-            // Les autres formes du même mot, après le sens : on vient chercher
-            // ce que le mot veut dire, la morphologie est un second temps.
-            // C'est aussi ce qui rend le regroupement lisible — la liste ne
-            // montre plus « Forschett » et « Forschetten » l'un sous l'autre,
-            // la fiche dit qu'ils sont le même mot.
-            if (resultat.formes.isNotEmpty()) {
-                colonne.addView(titreSection(activity, getString(R.string.sa_autres_formes), 26))
-                colonne.addView(TextView(activity).apply {
-                    // Toutes, désormais. Elles étaient plafonnées à dix pour que
-                    // « sinn » et ses vingt-deux formes ne poussent pas les
-                    // boutons hors de l'écran ; le « … » qui suivait annonçait
-                    // qu'il en manquait douze sans donner aucun moyen de les
-                    // voir. La feuille s'ouvrant maintenant déployée, le
-                    // contenu défile au lieu d'être coupé.
-                    text = resultat.formes.joinToString(" · ")
-                    textSize = 16f
-                    setTextColor(Color.parseColor("#555555"))
-                    setLineSpacing(0f, 1.2f)
-                })
-            }
+            }.start()
 
             colonne.addView(LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
@@ -11205,6 +11173,70 @@ class SettingsActivity : AppCompatActivity() {
                     vue.setPadding(0, 0, 0, barres.bottom)
                     insets
                 }
+            }
+        }
+
+        /**
+         * La fiche une fois lue : 🔊 sous la nature, puis les blocs du mot
+         * communs avec le carnet, et le pont vers lui. Les mots liés ouvrent
+         * leur propre fiche.
+         */
+        private fun remplirSuite(
+            activity: SettingsActivity,
+            colonne: LinearLayout,
+            suite: LinearLayout,
+            indexEcouter: Int,
+            donnees: com.example.kreyolkeyboard.carnet.FicheComplete.Donnees,
+            style: com.example.kreyolkeyboard.carnet.FicheComplete.Style,
+            dialogue: Dialog?
+        ) {
+            val f = com.example.kreyolkeyboard.carnet.FicheComplete
+            val marquees = f.marquees(donnees)
+            val prononce = f.blocEcouter(activity, colonne, donnees, style, index = indexEcouter)
+            f.blocExemples(activity, suite, donnees, style, prononce)
+            f.blocIdentite(activity, suite, donnees, style, marquees)
+            f.blocTables(activity, suite, donnees, style, marquees)
+            f.blocFormes(activity, suite, donnees, style)
+            f.blocLiesEnPastilles(activity, suite, donnees, style) { mot ->
+                dialogue?.dismiss()
+                ouvrirFiche(activity, TranslationDictionary.fiche(activity, mot))
+            }
+            // Le pont vers le carnet : la carte si on l'a, sinon où la gagner.
+            val auCarnet = marquees.isNotEmpty()
+            if (auCarnet) {
+                suite.addView(boutonFiche(
+                    activity, getString(R.string.wb_voir_ma_carte),
+                    Color.WHITE, BLEU_FICHE, Color.parseColor("#BBD3F0")
+                ) {
+                    dialogue?.dismiss()
+                    val forme = if (donnees.forme in donnees.gagnees) donnees.forme
+                        else marquees.first()
+                    com.example.kreyolkeyboard.carnet.CarnetFragment.pourMot(forme)
+                        .show(activity.supportFragmentManager, "carnet")
+                }.apply {
+                    (layoutParams as LinearLayout.LayoutParams).topMargin = enDp(24)
+                })
+            } else {
+                f.blocOuTrouver(activity, suite, donnees, style, getString(R.string.fiche_ou_retrouver).uppercase())
+            }
+        }
+
+        /** Une phrase d'exemple et sa traduction, au rendu du Wierderbuch. */
+        private fun texteExemple(
+            exemple: TranslationDictionary.Exemple,
+            resultat: TranslationDictionary.Resultat
+        ): CharSequence = SpannableStringBuilder(phraseIllustree(exemple, resultat)).apply {
+            exemple.traduction?.let { francais ->
+                append("\n")
+                val debut = length
+                // Le mot français en gras quand la traduction l'emploie, comme
+                // le luxembourgeois l'est au-dessus : voir [glosEnGras].
+                append(TranslationDictionary.glosEnGras(francais, resultat.glose))
+                setSpan(RelativeSizeSpan(0.85f), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(
+                    ForegroundColorSpan(Color.parseColor("#777777")),
+                    debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
             }
         }
 
@@ -11318,6 +11350,8 @@ class SettingsActivity : AppCompatActivity() {
             (valeur * resources.displayMetrics.density).toInt()
 
         companion object {
+            /** Le bleu du Wierderbuch, accent de sa fiche (boutons, 🔊, tableaux). */
+            private val BLEU_FICHE = Color.parseColor("#1976D2")
             private const val LOD_ARTICLE = "https://lod.lu/artikel/"
             private const val LOD_RECHERCHE = "https://lod.lu/sich/lb/"
         }

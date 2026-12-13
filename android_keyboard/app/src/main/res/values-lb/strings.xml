@@ -937,6 +937,7 @@
     <string name="act_source">Quell: Institut national des langues Luxembourg, inll.lu. D\'Neiegkeete ginn um Site gelueden, wann Dir dës Säit opmaacht.</string>
     <!-- Wierderbuch sur tablette : le panneau de la fiche, vide -->
     <string name="wb_choisir_un_mot">Tippt op e Wuert an der Lëscht, fir seng Fiche hei opzemaachen.</string>
+    <string name="wb_voir_ma_carte">🎴 Meng Kaart am Mäi Carnet kucken</string>
     <!-- Visite guidée (reprise de KreyolKeyb 23.3.0, dictée en plus) : voir VisiteGuidee.kt -->
     <string name="visite_passer">Iwwersprangen</string>
     <string name="visite_suivant">Weider  ›</string>

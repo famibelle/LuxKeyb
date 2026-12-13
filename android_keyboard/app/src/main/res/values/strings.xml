@@ -946,6 +946,7 @@
     <string name="act_source">Source: Institut national des langues Luxembourg, inll.lu. The news is loaded from its website when you open this page.</string>
     <!-- Wierderbuch sur tablette : le panneau de la fiche, vide -->
     <string name="wb_choisir_un_mot">Tap a word in the list to open its entry here.</string>
+    <string name="wb_voir_ma_carte">🎴 See my card in Mäi Carnet</string>
     <!-- Visite guidée (reprise de KreyolKeyb 23.3.0, dictée en plus) : voir VisiteGuidee.kt -->
     <string name="visite_passer">Skip</string>
     <string name="visite_suivant">Next  ›</string>
