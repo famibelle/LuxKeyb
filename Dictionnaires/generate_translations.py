@@ -888,6 +888,13 @@ def main():
     taille = CHEMIN_EXEMPLES.stat().st_size / 1024
     print(f"💾 {CHEMIN_EXEMPLES.name} — {taille:.0f} Ko")
 
+    # Les enregistrements des phrases, alignés sur celles qu'on vient
+    # d'écrire : à refaire à chaque fois, sinon les 🔊 de la fiche liraient la
+    # phrase d'un autre rang. Voir generate_sons_exemples.py.
+    import generate_sons_exemples
+    if generate_sons_exemples.main(["--hors-ligne"] if arguments.hors_ligne else []) != 0:
+        print("⚠️  sons des exemples non régénérés")
+
     # Quatrième actif séparé : la fiche ne l'ouvre que si l'on touche « Voir
     # sur le dictionnaire officiel ». Il est aussi le seul dont le contenu
     # n'est pas du texte lisible, ce qui le rend inutile partout ailleurs.

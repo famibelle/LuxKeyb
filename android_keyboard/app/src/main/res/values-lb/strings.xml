@@ -798,7 +798,8 @@
     <string name="fiche_voir_tout">Déi ganz Fiche weisen</string>
     <string name="fiche_ou_retrouver">Wou Dir dëst Wuert erëmfannt</string>
     <string name="fiche_ecouter">Lauschteren</string>
-    <string name="fiche_ecouter_source">D\'Opnam kënnt vum offiziellen Dictionnaire (lod.lu): Dir braucht eng Verbindung.</string>
+    <string name="fiche_ecouter_source">D\'Opnamen kommen vum offiziellen Dictionnaire (lod.lu): Dir braucht eng Verbindung.</string>
+    <string name="fiche_ecouter_phrase">De Saz lauschteren</string>
     <string name="fiche_ecouter_erreur">D\'Opnam konnt net ofgespillt ginn. Sidd Dir verbonnen?</string>
     <string name="fiche_mots_lies">Synonymmer a verwandt Wierder</string>
     <string name="fiche_a_trouver">ze fannen</string>

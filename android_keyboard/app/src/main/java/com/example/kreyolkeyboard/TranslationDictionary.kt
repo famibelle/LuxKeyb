@@ -39,6 +39,7 @@ object TranslationDictionary {
     private const val ASSET = "luxemburgish_translations.json"
     private const val ASSET_FAMILLES = "luxemburgish_familles.json"
     private const val ASSET_EXEMPLES = "luxemburgish_exemples.json"
+    private const val ASSET_SONS_EXEMPLES = "luxemburgish_exemples_sons.tsv"
     private const val ASSET_LOD_IDS = "luxemburgish_lod_ids.json"
     private const val ASSET_CATEGORIES = "luxemburgish_categories.json"
     private const val TAG = "TranslationDictionary"
@@ -669,7 +670,8 @@ object TranslationDictionary {
             else Exemple(
                 phrase,
                 traductions?.getOrNull(rang),
-                vedettes?.getOrNull(rang).orEmpty()
+                vedettes?.getOrNull(rang).orEmpty(),
+                rang
             )
         }
     }
@@ -681,8 +683,45 @@ object TranslationDictionary {
     data class Exemple(
         val phrase: String,
         val traduction: String?,
-        val vedettes: List<IntRange> = emptyList()
+        val vedettes: List<IntRange> = emptyList(),
+        /** Le rang de la phrase dans l'actif, qui aligne ses autres tables : voir [sonsExemples]. */
+        val rang: Int = -1
     )
+
+    /**
+     * L'identifiant de l'enregistrement de chaque phrase d'exemple de [mot],
+     * dans l'ordre de l'actif (`null` pour une phrase sans enregistrement) :
+     * le nom du fichier que lod.lu sert pour elle. Voir
+     * `Dictionnaires/generate_sons_exemples.py` ; l'appli ne range que ces
+     * identifiants, le son se lit sur lod.lu au toucher de 🔊.
+     *
+     * L'actif (1,4 Mo) n'est lu qu'à la première fiche entière qui le
+     * demande, sur le fil qui la prépare.
+     */
+    fun sonsExemples(context: Context, mot: String): List<String?> {
+        val table = synchronized(verrouSons) {
+            sons ?: lireSons(context).also { sons = it }
+        }
+        return table[mot]?.split('|')?.map { it.ifEmpty { null } } ?: emptyList()
+    }
+
+    private val verrouSons = Any()
+    private var sons: Map<String, String>? = null
+
+    private fun lireSons(context: Context): Map<String, String> = try {
+        val table = HashMap<String, String>(32768)
+        BufferedReader(InputStreamReader(context.assets.open(ASSET_SONS_EXEMPLES))).useLines { lignes ->
+            lignes.forEach { l ->
+                val tab = l.indexOf('\t')
+                if (tab > 0) table[l.substring(0, tab)] = l.substring(tab + 1)
+            }
+        }
+        table
+    } catch (e: Exception) {
+        // Sans l'actif, les phrases s'affichent sans 🔊, comme avant.
+        Log.e(TAG, "Actif $ASSET_SONS_EXEMPLES illisible: ${e.message}", e)
+        emptyMap()
+    }
 
     /** Les mots d'une phrase, la ponctuation et les élisions retirées. */
     fun decouperEnMots(phrase: String): List<String> =

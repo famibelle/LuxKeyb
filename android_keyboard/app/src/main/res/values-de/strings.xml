@@ -798,7 +798,8 @@
     <string name="fiche_voir_tout">Den ganzen Eintrag ansehen</string>
     <string name="fiche_ou_retrouver">Wo Sie dieses Wort wiederfinden</string>
     <string name="fiche_ecouter">Anhören</string>
-    <string name="fiche_ecouter_source">Die Aufnahme stammt aus dem offiziellen Wörterbuch (lod.lu): Dafür ist eine Verbindung nötig.</string>
+    <string name="fiche_ecouter_source">Die Aufnahmen stammen aus dem offiziellen Wörterbuch (lod.lu): Dafür ist eine Verbindung nötig.</string>
+    <string name="fiche_ecouter_phrase">Satz anhören</string>
     <string name="fiche_ecouter_erreur">Die Aufnahme konnte nicht abgespielt werden. Sind Sie verbunden?</string>
     <string name="fiche_mots_lies">Synonyme und verwandte Wörter</string>
     <string name="fiche_a_trouver">zu finden</string>

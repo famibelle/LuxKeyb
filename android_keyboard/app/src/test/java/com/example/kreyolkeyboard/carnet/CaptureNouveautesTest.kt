@@ -747,6 +747,14 @@ class CaptureNouveautesTest {
         val page = tous(decor).filter { it.elevation > 30f && it is android.widget.FrameLayout }.last()
         capturer(decor, "15b_fiche_haut.png")
         val defile = tous(page).filterIsInstance<android.widget.ScrollView>().first()
+        // Idée 31 : les phrases d'exemple et leur 🔊.
+        tous(page).filterIsInstance<android.widget.TextView>().firstOrNull { it.text == "🔊" }?.let { haut ->
+            val bloc = haut.parent as View
+            val pos = IntArray(2); val base = IntArray(2)
+            bloc.getLocationInWindow(pos); defile.getLocationInWindow(base)
+            defile.scrollTo(0, defile.scrollY + pos[1] - base[1] - 260)
+            capturer(decor, "15d_fiche_exemples.png")
+        }
         defile.scrollTo(0, 100000)
         capturer(decor, "15c_fiche_bas.png")
     }

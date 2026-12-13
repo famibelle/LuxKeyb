@@ -798,7 +798,8 @@
     <string name="fiche_voir_tout">Ver a ficha completa</string>
     <string name="fiche_ou_retrouver">Onde reencontrar esta palavra</string>
     <string name="fiche_ecouter">Ouvir</string>
-    <string name="fiche_ecouter_source">A gravação vem do dicionário oficial (lod.lu): é precisa uma ligação.</string>
+    <string name="fiche_ecouter_source">As gravações vêm do dicionário oficial (lod.lu): é precisa uma ligação.</string>
+    <string name="fiche_ecouter_phrase">Ouvir a frase</string>
     <string name="fiche_ecouter_erreur">Não foi possível reproduzir a gravação: verifique a ligação.</string>
     <string name="fiche_mots_lies">Sinónimos e palavras relacionadas</string>
     <string name="fiche_a_trouver">por encontrar</string>

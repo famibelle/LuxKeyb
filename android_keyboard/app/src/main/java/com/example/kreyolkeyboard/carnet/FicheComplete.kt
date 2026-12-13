@@ -78,7 +78,9 @@ object FicheComplete {
         /** Les synonymes puis les mots apparentés, et leur rareté. */
         val lies: List<Pair<String, Rarete>> = emptyList(),
         /** Les cartes du carnet, par forme : celles des mots liés qu'on a. */
-        val cartes: Map<String, CarteMot> = emptyMap()
+        val cartes: Map<String, CarteMot> = emptyMap(),
+        /** L'enregistrement de chaque phrase de l'actif, par rang : voir [TranslationDictionary.sonsExemples]. */
+        val sons: List<String?> = emptyList()
     )
 
     /** Les pronoms des six personnes, tels que les tables du LOD les ordonnent. */
@@ -290,8 +292,46 @@ object FicheComplete {
     /** L'adresse de l'enregistrement d'un article du LOD, au format AAC. */
     fun adresseSon(idLod: String) = "https://lod.lu/uploads/AAC/${idLod.lowercase()}.m4a"
 
+    /**
+     * L'adresse de l'enregistrement d'une phrase d'exemple du LOD : le
+     * fichier porte l'identifiant de la phrase, rangé sous ses deux premiers
+     * caractères. Voir `Dictionnaires/generate_sons_exemples.py`.
+     */
+    fun adresseSonExemple(id: String) = "https://lod.lu/uploads/examples/AAC/${id.take(2)}/$id.m4a"
+
     /** Le lecteur en cours : un seul son à la fois. */
     private var lecteur: android.media.MediaPlayer? = null
+
+    /**
+     * Lit [adresse] sur lod.lu. [bouton] pâlit le temps du chargement ; un
+     * nouveau toucher, ici ou sur un autre 🔊, coupe le son en cours.
+     */
+    private fun jouer(ctx: Context, adresse: String, bouton: View) {
+        lecteur?.release()
+        bouton.alpha = 0.5f
+        lecteur = runCatching {
+            android.media.MediaPlayer().apply {
+                setAudioAttributes(
+                    android.media.AudioAttributes.Builder()
+                        .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                        .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build()
+                )
+                setDataSource(adresse)
+                setOnPreparedListener { it.start(); bouton.alpha = 1f }
+                setOnCompletionListener { it.release(); if (lecteur === it) lecteur = null }
+                setOnErrorListener { mp, _, _ ->
+                    bouton.alpha = 1f
+                    mp.release()
+                    if (lecteur === mp) lecteur = null
+                    android.widget.Toast.makeText(ctx, R.string.fiche_ecouter_erreur, android.widget.Toast.LENGTH_SHORT).show()
+                    true
+                }
+                prepareAsync()
+            }
+        }.getOrNull()
+        if (lecteur == null) bouton.alpha = 1f
+    }
 
     /** Le bouton « 🔊 Écouter », qui lit l'enregistrement de [idLod] sur lod.lu. */
     private fun ecouter(ctx: Context, idLod: String, accent: Int) = TextView(ctx).apply {
@@ -307,32 +347,22 @@ object FicheComplete {
             setStroke((1.5f * d).toInt(), accent)
         }
         contentDescription = ctx.getString(R.string.fiche_ecouter)
-        setOnClickListener { bouton ->
-            lecteur?.release()
-            bouton.alpha = 0.5f
-            lecteur = runCatching {
-                android.media.MediaPlayer().apply {
-                    setAudioAttributes(
-                        android.media.AudioAttributes.Builder()
-                            .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
-                            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH)
-                            .build()
-                    )
-                    setDataSource(adresseSon(idLod))
-                    setOnPreparedListener { it.start(); bouton.alpha = 1f }
-                    setOnCompletionListener { it.release(); if (lecteur === it) lecteur = null }
-                    setOnErrorListener { mp, _, _ ->
-                        bouton.alpha = 1f
-                        mp.release()
-                        if (lecteur === mp) lecteur = null
-                        android.widget.Toast.makeText(ctx, R.string.fiche_ecouter_erreur, android.widget.Toast.LENGTH_SHORT).show()
-                        true
-                    }
-                    prepareAsync()
-                }
-            }.getOrNull()
-            if (lecteur == null) bouton.alpha = 1f
+        setOnClickListener { jouer(ctx, adresseSon(idLod), it) }
+    }
+
+    /** Le petit 🔊 au bout d'une phrase d'exemple, qui la lit sur lod.lu. */
+    private fun ecouterPhrase(ctx: Context, id: String, accent: Int) = TextView(ctx).apply {
+        val d = ctx.resources.displayMetrics.density
+        text = "🔊"
+        textSize = 16f
+        gravity = Gravity.CENTER
+        background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(Color.WHITE)
+            setStroke((1.5f * d).toInt(), accent)
         }
+        contentDescription = ctx.getString(R.string.fiche_ecouter_phrase)
+        setOnClickListener { jouer(ctx, adresseSonExemple(id), it) }
     }
 
     /** Le nombre de cases de la série montrées dans la fiche. */
@@ -487,7 +517,8 @@ object FicheComplete {
                 val rangs = Carnet.rangsDe(ctx, mots.toSet())
                 mots.map { it to Rarete.pourRang(rangs[it]) }
             } ?: emptyList(),
-            cartes = Carnet.cartes(ctx).associateBy { it.forme }
+            cartes = Carnet.cartes(ctx).associateBy { it.forme },
+            sons = runCatching { TranslationDictionary.sonsExemples(ctx, fiche.mot) }.getOrDefault(emptyList())
         )
     }
 
@@ -544,7 +575,8 @@ object FicheComplete {
         // qu'on ne le demande pas, et rien n'est rangé dans l'appli (les
         // enregistrements des mots ne sont pas dans les données ouvertes du
         // LOD, sous CC0). Une ligne le dit sous le bouton.
-        if (donnees.idLod != null && donnees.identite?.prononciation != null) {
+        val motPrononce = donnees.idLod != null && donnees.identite?.prononciation != null
+        if (motPrononce && donnees.idLod != null) {
             colonne.addView(ecouter(ctx, donnees.idLod, accent), LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(12f) })
             colonne.addView(TextView(ctx).apply {
                 text = ctx.getString(R.string.fiche_ecouter_source)
@@ -618,7 +650,17 @@ object FicheComplete {
         if (exemples.isNotEmpty()) {
             section(res.getQuantityString(R.plurals.fiche_exemples, exemples.size))
             exemples.forEach { e ->
-                colonne.addView(TextView(ctx).apply {
+                val son = donnees.sons.getOrNull(e.rang)
+                val bloc = LinearLayout(ctx).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    setPadding(0, 0, if (son != null) dp(10f) else 0, 0)
+                    background = GradientDrawable().apply {
+                        cornerRadius = 10f * d
+                        setColor(0xFFF3EEE2.toInt())
+                    }
+                }
+                bloc.addView(TextView(ctx).apply {
                     text = SpannableStringBuilder(
                         TranslationDictionary.enGras(e.phrase, listOf(c.carte.forme) + fiche.formes)
                     ).apply {
@@ -634,11 +676,18 @@ object FicheComplete {
                     setTextColor(TEXTE)
                     setLineSpacing(0f, 1.18f)
                     setPadding(dp(12f), dp(10f), dp(12f), dp(10f))
-                    background = GradientDrawable().apply {
-                        cornerRadius = 10f * d
-                        setColor(0xFFF3EEE2.toInt())
-                    }
-                    layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8f) }
+                }, LinearLayout.LayoutParams(0, -2, 1f))
+                // 🔊 La phrase lue par le dictionnaire officiel, au toucher
+                // seulement : voir [ecouterPhrase].
+                if (son != null) bloc.addView(ecouterPhrase(ctx, son, accent), LinearLayout.LayoutParams(dp(38f), dp(38f)))
+                colonne.addView(bloc, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8f) })
+            }
+            // Sans le mot prononcé plus haut, c'est ici que se dit d'où vient le son.
+            if (!motPrononce && exemples.any { donnees.sons.getOrNull(it.rang) != null }) {
+                colonne.addView(TextView(ctx).apply {
+                    text = ctx.getString(R.string.fiche_ecouter_source)
+                    textSize = 12f
+                    setTextColor(DOUX)
                 })
             }
         }
