@@ -7,6 +7,34 @@
     "Rapidité": "Speed",
     "Confidentialité": "Privacy"
   },
+  "44.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Your cards now come in a pouch to tear open",
+            "texte": "When you finish a game, the pouch arrives sealed, like a real pack of cards. Slide your finger along the dotted line: the top strip comes away and flies off, and your cards come out. A single tap opens it too. Until now this gesture belonged to the printed cards; it is now the reward of every game you win."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The game of Wuertplaz has just been completed. Over it, a sealed kraft paper pouch with jagged edges, titled “Wuertduell”, showing a joker card and the words “7 cards”. A dotted line crosses the top, with a glint running along it. Below, the sentence inviting you to slide your finger along the dots.",
+        "legende": "The game won, the pouch arrives sealed."
+      },
+      {
+        "alt": "The same pouch as it tears: the top strip has come away and flies off at an angle, leaving some thirty white, golden and brown paper shards hanging above the jagged edge.",
+        "legende": "The strip comes away and flies off in shards."
+      },
+      {
+        "alt": "The ordinary pouch has taken over: a starry purple background, a gold and midnight blue card back marked “Wuertplaz”, the title “Your pouch: Wuertplaz” and “1 / 7 · swipe to browse”. Seven squares at the bottom stand for the cards to discover.",
+        "legende": "Then the seven cards open, as before."
+      }
+    ]
+  },
   "44.3.0": {
     "intro": "",
     "sections": [

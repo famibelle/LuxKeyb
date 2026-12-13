@@ -49,18 +49,37 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "Neu",
      "points": [
       {
-       "titre": "Vos cartes arrivent dans une pochette à déchirer",
-       "texte": "Quand vous bouclez une partie, la pochette arrive fermée, comme un vrai paquet de cartes. Glissez le doigt le long des pointillés, la bande du haut se détache et s'envole, et vos cartes sortent. Un simple appui l'ouvre aussi. Jusqu'ici ce geste était réservé aux cartes en papier ; il est maintenant la récompense de chaque partie gagnée."
+       "titre": "Ihre Karten kommen jetzt in einer Tüte zum Aufreißen",
+       "texte": "Wenn Sie eine Partie beenden, kommt die Tüte verschlossen an, wie ein echtes Kartenpäckchen. Fahren Sie mit dem Finger die Perforation entlang: Der obere Streifen löst sich und fliegt davon, und Ihre Karten kommen heraus. Ein einfaches Tippen öffnet sie auch. Bisher gehörte diese Geste den gedruckten Karten; jetzt ist sie die Belohnung für jede gewonnene Partie."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "langue": "fr"
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_scellee_1.png",
+     "alt": "Das Wuertplaz-Gitter ist gerade vollständig gelöst. Darüber eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand, Titel „Wuertduell“, mit einer Jokerkarte und der Angabe „7 Karten“. Eine Perforation läuft oben quer, ein Lichtschein wandert daran entlang. Darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren.",
+     "legende": "Partie gewonnen, die Tüte kommt verschlossen an."
+    },
+    {
+     "image": "Screenshots/lux_pochette_scellee_2.png",
+     "alt": "Dieselbe Tüte beim Aufreißen: Der obere Streifen hat sich gelöst und fliegt schräg aus dem Bild, rund dreißig weiße, goldene und braune Papierschnipsel schweben über dem gezackten Rand.",
+     "legende": "Der Streifen löst sich und zerstiebt."
+    },
+    {
+     "image": "Screenshots/lux_pochette_scellee_3.png",
+     "alt": "Die gewohnte Tüte hat übernommen: sternenbesetzter violetter Grund, eine gold-nachtblaue Kartenrückseite mit „Wuertplaz“, der Titel „Ihre Tüte: Wuertplaz“ und „1 / 7 · zum Blättern wischen“. Sieben Felder unten stehen für die zu entdeckenden Karten.",
+     "legende": "Dann öffnen sich die sieben Karten wie bisher."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_scellee_1.png",
+   "image_alt": "Das Wuertplaz-Gitter ist gerade vollständig gelöst. Darüber eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand, Titel „Wuertduell“, mit einer Jokerkarte und der Angabe „7 Karten“. Eine Perforation läuft oben quer, ein Lichtschein wandert daran entlang. Darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren.",
+   "image_legende": "Partie gewonnen, die Tüte kommt verschlossen an."
   },
   {
    "version": "44.1.0",

@@ -7,6 +7,34 @@
     "Rapidité": "Rapidez",
     "Confidentialité": "Privacidade"
   },
+  "44.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "As suas cartas chegam agora numa bolsa para rasgar",
+            "texte": "Quando termina uma partida, a bolsa chega fechada, como um verdadeiro pacote de cartas. Deslize o dedo ao longo do picotado: a tira de cima solta-se e voa, e as suas cartas saem. Um simples toque também a abre. Até aqui este gesto pertencia às cartas impressas; passa a ser a recompensa de cada partida ganha."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A grelha de Wuertplaz acaba de ser concluída. Por cima, uma bolsa de papel kraft fechada, de bordos recortados, intitulada «Wuertduell», com uma carta de joker e a indicação «7 cartas». Uma linha picotada atravessa o topo, com um brilho a percorrê-la. Em baixo, a frase que convida a deslizar o dedo pelo picotado.",
+        "legende": "Partida ganha, a bolsa chega fechada."
+      },
+      {
+        "alt": "A mesma bolsa no momento de rasgar: a tira de cima soltou-se e voa de través para fora do ecrã, deixando cerca de trinta estilhaços de papel brancos, dourados e castanhos suspensos sobre o bordo recortado.",
+        "legende": "A tira solta-se e voa em estilhaços."
+      },
+      {
+        "alt": "A bolsa habitual tomou o lugar: fundo roxo estrelado, um verso de carta dourado e azul-noite marcado «Wuertplaz», o título «A sua bolsa: Wuertplaz» e «1 / 7 · deslize para percorrer». Sete quadrados em baixo representam as cartas a descobrir.",
+        "legende": "Depois as sete cartas abrem-se, como antes."
+      }
+    ]
+  },
   "44.3.0": {
     "intro": "",
     "sections": [

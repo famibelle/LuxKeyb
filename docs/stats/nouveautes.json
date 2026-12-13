@@ -59,7 +59,27 @@
      "texte": "",
      "tableau": null
     }
-   ]
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_scellee_1.png",
+     "alt": "La grille de Wuertplaz vient d'être bouclée. Par-dessus, une pochette en papier kraft fermée, bords dentelés, portant le titre « Wuertduell », une carte joker et la mention « 7 cartes ». Une ligne de pointillés traverse le haut, avec un reflet qui la parcourt. Dessous, la phrase « Glissez le doigt le long des pointillés pour ouvrir la pochette ».",
+     "legende": "La partie gagnée, la pochette arrive fermée."
+    },
+    {
+     "image": "Screenshots/lux_pochette_scellee_2.png",
+     "alt": "La même pochette au moment de la déchirure : la bande du haut s'est détachée et part en biais hors de l'écran, laissant une trentaine d'éclats de papier blancs, dorés et bruns en suspension au-dessus du bord dentelé.",
+     "legende": "La bande se détache et s'envole en éclats."
+    },
+    {
+     "image": "Screenshots/lux_pochette_scellee_3.png",
+     "alt": "La pochette ordinaire a pris le relais : fond violet étoilé, un dos de carte doré et bleu nuit marqué « Wuertplaz », le titre « Votre pochette : Wuertplaz », la mention « 1 / 7 · glissez pour parcourir » et une pastille « Les sept jeux · 1/7 ». Sept carrés en bas indiquent les cartes à découvrir.",
+     "legende": "Puis les sept cartes s'ouvrent, comme avant."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_scellee_1.png",
+   "image_alt": "La grille de Wuertplaz vient d'être bouclée. Par-dessus, une pochette en papier kraft fermée, bords dentelés, portant le titre « Wuertduell », une carte joker et la mention « 7 cartes ». Une ligne de pointillés traverse le haut, avec un reflet qui la parcourt. Dessous, la phrase « Glissez le doigt le long des pointillés pour ouvrir la pochette ».",
+   "image_legende": "La partie gagnée, la pochette arrive fermée."
   },
   {
    "version": "44.1.0",
