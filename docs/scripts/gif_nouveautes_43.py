@@ -4,8 +4,9 @@
 Robolectric ne fait pas tourner les animations : les tests `gif*` de
 CaptureNouveautesTest figent chaque instant (la pochette qui respire, la
 déchirure, la colonne de lumière, chaque carte retournée) et les capturent en 720 × 1600. Ce script les assemble :
-filigrane « LuxKeyb » sur chaque carte visible, disque bleu là où le doigt
-se pose (comme `gif_revision.py`), palette ffmpeg.
+disque bleu là où le doigt se pose (comme `gif_revision.py`), palette
+ffmpeg. Pas de filigrane sur les GIF animés (propriétaire, 2026-12-13) : il
+reste sur les images fixes.
 
     ./gradlew :app:testDebugUnitTest --tests '*CaptureNouveautesTest.gifPochette*' \\
         -Pplanche=<dossier> -PplancheCarnet
@@ -24,7 +25,6 @@ import tempfile
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import filigrane_cartes as F  # noqa: E402
 
 RACINE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SORTIE = os.path.join(RACINE, 'Screenshots')
@@ -32,18 +32,9 @@ LARGEUR = 420
 MARGE = 16
 FOND = (245, 245, 245)
 
-# Les cartes, dans le repère des captures (720 × 1600).
-CARTE_POCHETTE = (44, 360, 678, 1296)
-CARTE_PAPIER = (44, 328, 678, 1260)
-VIGNETTES = [(x0, y0, x1, y1) for (y0, y1) in ((522, 712), (734, 924), (946, 1138))
-             for (x0, x1) in ((52, 242), (266, 456), (476, 672))]
 
-
-def charger(chemin, cartes=()):
-    im = Image.open(chemin).convert('RGBA')
-    for b in cartes:
-        F.filigrane(im, b)
-    return im
+def charger(chemin):
+    return Image.open(chemin).convert('RGBA')
 
 
 def doigt(im, x, y, r=34, t=1.0):
@@ -100,7 +91,7 @@ def papier(dossier):
         images.append((charger(os.path.join(d, '%03d.png' % k)), 70))
     # La carte ouverte : la capture de dechirerLaPochette, la même scène
     # (sous Robolectric, la pochette figée ne s'ouvre plus d'un toucher).
-    images.append((charger(os.path.join(dossier, '06c_pochette_ouverte.png'), [CARTE_PAPIER]), 2800))
+    images.append((charger(os.path.join(dossier, '06c_pochette_ouverte.png')), 2800))
     ecrire(images, 'lux_pochette_papier_43.gif')
 
 
@@ -108,8 +99,7 @@ def jeu(dossier):
     d = os.path.join(dossier, 'gif_jeu')
     images = []
     for k in range(10):
-        cartes = [CARTE_POCHETTE] if k < 9 else VIGNETTES
-        im = charger(os.path.join(d, '%03d.png' % k), cartes)
+        im = charger(os.path.join(d, '%03d.png' % k))
         images.append((im, 1100 if k < 9 else 3500))
         if k < 9:                               # le toucher qui retourne la suivante
             images.append((doigt(im, 360, 830), 250))

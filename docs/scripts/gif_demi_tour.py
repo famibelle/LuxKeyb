@@ -13,7 +13,7 @@ décélération), caméra à 9 000 dp.
     python3 docs/scripts/gif_demi_tour.py <planche> [sortie.gif] [--ralenti 3]
 
 Avec `--nouveautes`, le GIF de la page Nouveautés (44.1.0) : le nouveau geste
-seul, filigrané, un doigt qui touche la carte, le demi-tour à vitesse réelle,
+seul, sans filigrane (pas sur les GIF animés), un doigt qui touche la carte, le demi-tour à vitesse réelle,
 puis le même au ralenti (×4), dans `docs/Screenshots/lux_demi_tour_44_1.gif`.
 """
 import math
@@ -89,11 +89,8 @@ def ancien(t):
 
 def nouveautes(planche, sortie):
     sys.path.insert(0, str(Path(__file__).parent))
-    import filigrane_cartes as F
     import gif_nouveautes_43 as G43
     s = Scene(Path(planche) / "gif_retour")
-    for vue in (s.face, s.fiche):
-        F.filigrane(vue, (0, 0, vue.width, vue.height))
     loin = 9000 * s.densite
     largeur = 380
     cx, cy = s.x + s.w * 0.55, s.y + s.h * 0.62

@@ -82,7 +82,7 @@ Installer, effacer, modifier les données, piloter : sans demander ni restaurer.
 - Capture : `adb exec-out screencap -p > x.png`.
 - **L'émulateur ne se filme pas** (environ 3 images/s, lecture logicielle) : les GIF y sont **synthétisés** à partir de captures d'états, avec un disque bleu qui montre les touchers (`compose.py`, sauvegardé hors du dépôt).
 - **Le A21s se filme** : `adb exec-out screenrecord --output-format=h264 --size 720x1600 -`. Le flux n'émet une image que si l'écran change : dater chaque image à son arrivée.
-- **Toute carte visible sur une image publiée porte le filigrane « LuxKeyb »** : `python docs/scripts/filigrane_cartes.py <png>`, **une seule fois** par capture (une seconde passe le double). Sous le voile sombre de la visite, la détection automatique échoue : passer des boîtes à la main (`gif_aide.py` de la skill guideUtilisateur).
+- **Toute carte visible sur une image fixe publiée porte le filigrane « LuxKeyb »** : `python docs/scripts/filigrane_cartes.py <png>`, **une seule fois** par capture (une seconde passe le double). **Les GIF animés n'en portent pas** (Medhi, 2026-12-13) : ne pas filigraner leurs images. Sous le voile sombre de la visite, la détection automatique échoue : passer des boîtes à la main (`gif_aide.py` de la skill guideUtilisateur).
 - GIF : palette ffmpeg (`palettegen` / `paletteuse=dither=none:diff_mode=rectangle`), pas de gifsicle sur la machine.
 - Phrases de démonstration : frappe « Ech hunn op der Schueberfouer Gromperekichelcher giess », dictée « Op der Kiermes iessen ech ëmmer Gromperekichelcher mat Äppelkompott. ». Pas de sujet de maladie ni de covid dans un extrait audio.
 - Pas de créole visible : un fil SMS de démo peut en contenir, prendre un numéro neuf et cadrer serré.
@@ -93,5 +93,5 @@ Installer, effacer, modifier les données, piloter : sans demander ni restaurer.
 - [ ] Sur le A21s : premier plan vérifié avant chaque série d'entrées ; wifi intouché.
 - [ ] Notre clavier par défaut après chaque installation ou arrêt forcé.
 - [ ] Émulateur : `gradlew --stop`, fenêtre visible, `show_ime_with_hard_keyboard 1`.
-- [ ] Captures partagées avec Medhi ; cartes filigranées une seule fois.
+- [ ] Captures partagées avec Medhi ; cartes des images fixes filigranées une seule fois, GIF animés sans filigrane.
 - [ ] Sur le A21s, rien à remettre en état à la fin.

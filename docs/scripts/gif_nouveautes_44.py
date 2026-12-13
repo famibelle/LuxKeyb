@@ -4,8 +4,9 @@
 Le test `gifGlisseLent` de CaptureNouveautesTest fait glisser un doigt sur la
 carte ouverte (centre, bord droit, bord gauche, centre), une image toutes
 les quatre images du geste, et note la position du doigt dans `doigt.txt`.
-Ce script recadre sur la carte, pose le filigrane « LuxKeyb » et le disque
-bleu du doigt, et assemble avec la palette de gif_nouveautes_43.py.
+Ce script recadre sur la carte, pose le disque bleu du doigt (sans
+filigrane : pas sur les GIF animés, propriétaire, 2026-12-13), et assemble
+avec la palette de gif_nouveautes_43.py.
 
     ./gradlew :app:testDebugUnitTest --tests '*CaptureNouveautesTest.gifGlisseLent' \\
         -Pplanche=<dossier> -PplancheCarnet
@@ -21,7 +22,6 @@ import gif_nouveautes_43 as G  # noqa: E402
 
 # La carte et son halo, dans le repère des captures (720 × 1600).
 CADRAGE = (0, 190, 720, 1190)
-CARTE = (44, 250, 676, 1170)
 
 
 def glisse(dossier):
@@ -30,7 +30,7 @@ def glisse(dossier):
     images = []
     dernier = len(lignes) - 1
     for k, (i, x, y, pose, _) in enumerate(lignes):
-        im = G.charger(os.path.join(d, '%03d.png' % int(i)), [CARTE])
+        im = G.charger(os.path.join(d, '%03d.png' % int(i)))
         if pose == '1':
             im = G.doigt(im, int(x), int(y))
         im = im.crop(CADRAGE)

@@ -184,7 +184,7 @@ Le déroulé complet (commits, un tag à la fois, notes, Nouveautés, AAB) est d
    - lancer `python docs/scripts/generate_nouveautes.py` ;
    - vérifier le rendu avec Chrome sans interface ;
    - pousser directement sur `main`.
-7. **Images** : un GIF de captures, fait avec `gif_aide.py` (ce dossier). Toute carte visible porte le **filigrane « LuxKeyb »**, en boîtes données à la main puisque le voile sombre empêche la détection automatique.
+7. **Images** : un GIF de captures, fait avec `gif_aide.py` (ce dossier). Le GIF ne porte **pas de filigrane** (Medhi, 2026-12-13 : pas sur les GIF animés). Une image fixe, elle, filigrane chaque carte visible, en boîtes données à la main puisque le voile sombre empêche la détection automatique.
 8. **Rappeler à Medhi** d'envoyer l'AAB sur la Play Console.
 
 ## 7. Liste de contrôle
@@ -196,5 +196,5 @@ Le déroulé complet (commits, un tag à la fois, notes, Nouveautés, AAB) est d
 - [ ] Tags de vue présents sur chaque cible.
 - [ ] Vérifié sur appareil : visite complète, un sujet de chaque groupe, « Essayer », « ? » du carnet.
 - [ ] Guide écrit relu en entier si une fonction a changé ; planches refaites si la carte a changé.
-- [ ] Un seul tag à la fois ; nouveautés à jour, traduites, cartes filigranées.
+- [ ] Un seul tag à la fois ; nouveautés à jour, traduites, cartes filigranées sur les images fixes (pas sur les GIF).
 - [ ] `CLAUDE.md` (local, jamais committé) mis à jour si le fonctionnement change.
