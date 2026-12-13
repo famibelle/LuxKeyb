@@ -109,19 +109,34 @@ object Pochette {
                     surFin()
                     return@postDelayed
                 }
-                surVue(
-                    Booster.ouvrir(
-                        hote, jeu, contenus, neuves, anime,
-                        seriesCompletees = completees,
-                        seriesAvancees = avancees,
-                        etape = etape,
-                        surRejouer = surRejouer?.let { r -> { if (fragment.isAdded) r() } },
-                        surCarnet = { montrerLeCarnet(fragment) },
-                        surFin = {
-                            surVue(null)
-                            surFin()
-                        }
+                val cartes = {
+                    surVue(
+                        Booster.ouvrir(
+                            hote, jeu, contenus, neuves, anime,
+                            seriesCompletees = completees,
+                            seriesAvancees = avancees,
+                            etape = etape,
+                            surRejouer = surRejouer?.let { r -> { if (fragment.isAdded) r() } },
+                            surCarnet = { montrerLeCarnet(fragment) },
+                            surFin = {
+                                surVue(null)
+                                surFin()
+                            }
+                        )
                     )
+                }
+                // La pochette arrive scellée, comme celle d'une carte en
+                // papier : on la déchire avant de voir ce qu'elle contient.
+                // Le geste était réservé au scan d'une carte imprimée ; le
+                // propriétaire l'a demandé pour chaque partie gagnée
+                // (2026-12-13). La récompense se prend, elle ne se reçoit pas.
+                surVue(
+                    Dechirure.poser(
+                        hote, contenus.size, anime,
+                        contenus.maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN
+                    ) {
+                        if (fragment.isAdded && encoreValide()) cartes() else surFin()
+                    }
                 )
             }, reste.coerceAtLeast(0L))
         }.start()

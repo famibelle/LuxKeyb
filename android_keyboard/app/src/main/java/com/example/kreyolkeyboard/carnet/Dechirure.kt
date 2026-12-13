@@ -34,6 +34,12 @@ import kotlin.math.max
  *
  * Un simple appui déchire tout seul (pour qui ne glisse pas, ou ne le peut
  * pas), et avec les animations réduites la pochette s'ouvre sans attendre.
+ *
+ * **Depuis le 2026-12-13 elle précède aussi chaque partie gagnée** (demande du
+ * propriétaire) : [Pochette.ouvrir] la pose avant [Booster], pour les sept
+ * jeux. La carte d'accueil, elle, passe directement par [Booster] : elle est
+ * offerte, pas gagnée. Le geste n'est donc plus réservé au monde réel ; ce
+ * qu'il garde, c'est qu'on ne reçoit pas sa récompense, on l'ouvre.
  */
 @SuppressLint("ViewConstructor")
 class Dechirure(
@@ -612,6 +618,10 @@ class Dechirure(
         ): Dechirure =
             Dechirure(hote.context, nombre, animations, meilleure, surOuverte).also {
                 hote.addView(it, ViewGroup.LayoutParams(-1, -1))
+                // Voir [FigerOrientation] : une rotation pendant la déchirure
+                // recréait l'activité et emportait la pochette avant qu'elle
+                // ait rendu ses cartes. Le verrou est rendu au détachement.
+                FigerOrientation.tantQue(it)
             }
 
     }
