@@ -21,7 +21,17 @@
      "texte": "",
      "tableau": null
     }
-   ]
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_papier_43.gif",
+     "alt": "The pack of a paper card, animated. A finger tears open the Wuertduell pack along the dotted line. A column of light rises, and the back of a card comes out through the opening, its bottom still inside the pack. The pack then slides down, fading, and lets the card go. The card “Phas” appears.",
+     "legende": "The card rises from inside the pack, then the pack slides away and lets it go."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_papier_43.gif",
+   "image_alt": "The pack of a paper card, animated. A finger tears open the Wuertduell pack along the dotted line. A column of light rises, and the back of a card comes out through the opening, its bottom still inside the pack. The pack then slides down, fading, and lets the card go. The card “Phas” appears.",
+   "image_legende": "The card rises from inside the pack, then the pack slides away and lets it go."
   },
   {
    "version": "44.0.0",

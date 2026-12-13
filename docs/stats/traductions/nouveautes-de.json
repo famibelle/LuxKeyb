@@ -18,6 +18,12 @@
           }
         ]
       }
+    ],
+    "images": [
+      {
+        "alt": "Das Kartenpäckchen einer Papierkarte, als Animation. Ein Finger reißt das Wuertduell-Päckchen entlang der gestrichelten Linie auf. Eine Lichtsäule steigt auf, und die Rückseite einer Karte kommt aus der Öffnung, ihr unterer Teil noch im Päckchen. Dann gleitet das Päckchen verblassend nach unten und gibt die Karte frei. Die Karte „Phas“ erscheint.",
+        "legende": "Die Karte steigt aus dem Inneren des Kartenpäckchens, dann gleitet das Päckchen weg und gibt sie frei."
+      }
     ]
   },
   "44.0.0": {

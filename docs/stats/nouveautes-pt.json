@@ -21,7 +21,17 @@
      "texte": "",
      "tableau": null
     }
-   ]
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_papier_43.gif",
+     "alt": "O pacote de uma carta de papel, em animação. Um dedo rasga o pacote Wuertduell ao longo do tracejado. Sobe uma coluna de luz, e o verso de uma carta sai pela abertura, com a parte de baixo ainda dentro do pacote. Depois o pacote desliza para baixo, a desvanecer, e liberta a carta. Aparece a carta «Phas».",
+     "legende": "A carta sobe de dentro do pacote, depois o pacote desliza e liberta-a."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_papier_43.gif",
+   "image_alt": "O pacote de uma carta de papel, em animação. Um dedo rasga o pacote Wuertduell ao longo do tracejado. Sobe uma coluna de luz, e o verso de uma carta sai pela abertura, com a parte de baixo ainda dentro do pacote. Depois o pacote desliza para baixo, a desvanecer, e liberta a carta. Aparece a carta «Phas».",
+   "image_legende": "A carta sobe de dentro do pacote, depois o pacote desliza e liberta-a."
   },
   {
    "version": "44.0.0",

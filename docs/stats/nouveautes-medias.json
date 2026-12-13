@@ -1,4 +1,13 @@
 {
+  "44.0.1": {
+    "images": [
+      {
+        "image": "Screenshots/lux_pochette_papier_43.gif",
+        "alt": "La pochette d'une carte en papier, en animation. Un doigt déchire la pochette « Wuertduell · 3 cartes » le long des pointillés. Une colonne de lumière monte, et le dos d'une carte sort par l'ouverture, le bas toujours dans la pochette. La pochette glisse ensuite vers le bas en s'effaçant et libère la carte. La carte « Phas » s'affiche.",
+        "legende": "La carte monte de l'intérieur de la pochette, puis la pochette glisse et la libère."
+      }
+    ]
+  },
   "44.0.0": {
     "images": [
       {
