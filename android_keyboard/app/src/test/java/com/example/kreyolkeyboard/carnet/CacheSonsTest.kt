@@ -13,7 +13,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import com.sun.net.httpserver.HttpServer
 import java.io.File
+import java.net.InetSocketAddress
 
 /**
  * Le cache des sons déjà écoutés ([CacheSons]) : un son revient sans réseau,
@@ -94,5 +96,49 @@ class CacheSonsTest {
         assertTrue(CacheSons.connu(ctx, adresse))
         assertNotNull(CacheSons.present(ctx, adresse))
         assertTrue(f.lastModified() > 1_000_000L)
+    }
+
+    /** Un petit serveur local qui sert [corps] et note l'en-tête User-Agent reçu. */
+    private fun serveur(corps: ByteArray, agent: Array<String?>): HttpServer =
+        HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
+            createContext("/") { e ->
+                agent[0] = e.requestHeaders.getFirst("User-Agent")
+                e.sendResponseHeaders(200, corps.size.toLong())
+                e.responseBody.use { it.write(corps) }
+            }
+            start()
+        }
+
+    @Test
+    fun leTelechargementNAnnonceQueLAppli() {
+        val ctx = RuntimeEnvironment.getApplication()
+        val agent = arrayOfNulls<String>(1)
+        val corps = ByteArray(38_761) { (it % 251).toByte() }
+        val srv = serveur(corps, agent)
+        try {
+            val adresse = "http://127.0.0.1:${srv.address.port}/uploads/examples/AAC/2f/test.m4a"
+            val f = CacheSons.telecharger(ctx, adresse)
+            assertNotNull(f)
+            assertTrue(f!!.readBytes().contentEquals(corps))
+            // Ni la version d'Android ni le modèle du téléphone.
+            assertEquals(CacheSons.AGENT, agent[0])
+            assertTrue(CacheSons.connu(ctx, adresse))
+        } finally {
+            srv.stop(0)
+        }
+    }
+
+    @Test
+    fun unFichierTropLourdNEstPasGarde() {
+        val ctx = RuntimeEnvironment.getApplication()
+        val srv = serveur(ByteArray((CacheSons.TAILLE_MAX_SON + 1).toInt()), arrayOfNulls(1))
+        try {
+            val adresse = "http://127.0.0.1:${srv.address.port}/uploads/AAC/trop.m4a"
+            assertNull(CacheSons.telecharger(ctx, adresse))
+            assertFalse(CacheSons.connu(ctx, adresse))
+            assertTrue(CacheSons.dossier(ctx).listFiles()!!.none { it.name.endsWith(".part") })
+        } finally {
+            srv.stop(0)
+        }
     }
 }

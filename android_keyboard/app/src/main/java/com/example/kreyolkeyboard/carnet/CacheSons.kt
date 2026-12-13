@@ -11,7 +11,8 @@ import java.net.URL
  *
  * Le premier toucher télécharge le son depuis lod.lu, puis le lit depuis le
  * fichier ; les suivants le lisent directement, réseau ou pas. Rien n'est
- * envoyé de plus que l'adresse du son, déjà demandée pour l'écouter.
+ * envoyé de plus que l'adresse du son, sans cookie ni modèle du téléphone
+ * ([AGENT]) : voir la section 🔊 de la politique de confidentialité.
  *
  * La place est bornée : [PLAFOND] octets au plus (un son pèse 30 à 60 Ko,
  * soit quelques centaines de sons). Au-delà, les sons écoutés le moins
@@ -30,6 +31,9 @@ object CacheSons {
 
     /** Un son plus lourd n'est pas un enregistrement du LOD : on le refuse. */
     const val TAILLE_MAX_SON = 2L * 1024 * 1024
+
+    /** Le seul nom que reçoit lod.lu : celui de l'appli, sans le téléphone. */
+    const val AGENT = "LuxKeyb"
 
     private const val DOSSIER = "sons_lod"
     private const val DELAI_MS = 10_000
@@ -71,6 +75,10 @@ object CacheSons {
             val cnx = URL(adresse).openConnection() as HttpURLConnection
             cnx.connectTimeout = DELAI_MS
             cnx.readTimeout = DELAI_MS
+            // Par défaut, Android annonce sa version et le modèle du
+            // téléphone (« Dalvik/2.1.0 (Linux; U; Android 12; SM-A217F…) ») :
+            // la politique de confidentialité promet que lod.lu ne le reçoit pas.
+            cnx.setRequestProperty("User-Agent", AGENT)
             try {
                 if (cnx.responseCode != HttpURLConnection.HTTP_OK) return null
                 cnx.inputStream.use { entree ->
