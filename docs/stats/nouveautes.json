@@ -23,7 +23,7 @@
       },
       {
        "titre": "Écoutez les phrases d'exemple",
-       "texte": "Dans « Voir toute la fiche », chaque phrase d'exemple a maintenant son bouton 🔊. Touchez-le, et une voix du dictionnaire officiel (lod.lu) vous la lit : on entend le mot dans une vraie phrase, avec l'accent et la mélodie. Il faut une connexion."
+       "texte": "Dans « Voir toute la fiche », chaque phrase d'exemple a maintenant son bouton 🔊. Touchez-le, et une voix du dictionnaire officiel (lod.lu) vous la lit : on entend le mot dans une vraie phrase, avec l'accent et la mélodie. Il faut une connexion la première fois : une phrase déjà écoutée se réécoute ensuite sans réseau."
       }
      ],
      "texte": "",
