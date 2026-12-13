@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [44.0.1] - 2026-12-13
+
+### 🐛 Corrections
+
+- **La carte sort vraiment de sa pochette** : quand vous ouvrez la pochette d'une carte en papier, la carte monte de l'intérieur, puis la pochette glisse vers le bas et la libère. Avant, le bas de la carte dépassait sous la pochette, puis la carte passait d'un coup par-dessus.
+
 ## [44.0.0] - 2026-12-12
 
 La carte ouverte prend vie : elle flotte doucement quand vous la regardez, et votre doigt la penche ou la change selon qu'il glisse lentement ou vite.
