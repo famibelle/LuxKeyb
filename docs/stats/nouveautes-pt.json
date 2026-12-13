@@ -1,9 +1,28 @@
 {
- "genere_le": "2026-12-12",
- "derniere_version": "44.0.0",
- "derniere_date": "2026-12-12",
+ "genere_le": "2026-12-13",
+ "derniere_version": "44.0.1",
+ "derniere_date": "2026-12-13",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.0.1",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "A carta sai mesmo do seu pacote",
+       "texte": "Quando abre o pacote de uma carta em papel, a carta sobe por dentro, depois o pacote desliza para baixo e liberta-a. Antes, a parte de baixo da carta saía por baixo do pacote, e depois a carta passava de repente por cima dele."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "44.0.0",
    "date": "2026-12-12",
@@ -335,51 +354,6 @@
    "image": "Screenshots/lux_icone_recentree.gif",
    "image_alt": "Dois ícones da aplicação, o do modo claro sobre fundo azul e o do modo escuro sobre fundo antracite, alternando entre a versão nova e a antiga. 1. A letra «Ë» está ao centro da tecla branca, com os dois pontos vermelhos do trema bem acima dela. 2. Na versão antiga, a mesma letra está mais baixa na tecla e ligeiramente desviada para a direita, deixando um grande vazio por cima do trema.",
    "image_legende": "A letra sobe e volta ao centro; o ícone entregue é aquele com que a animação começa."
-  },
-  {
-   "version": "42.1.0",
-   "date": "2026-12-04",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O verso das suas cartas, como nas cartas em papel",
-       "texte": "Moldura dourada com volutas, fundo azul-noite gravado e, ao centro, um medalhão com o emblema do jogo e o seu nome à volta. É o traje das cartas do Wuertduell, o da caixa, e vai encontrá-lo sempre que uma carteira se abrir."
-      },
-      {
-       "titre": "O verso diz quanto vale a carta",
-       "texte": "Estanho para uma carta comum, prata com ferros nos cantos para uma rara, ouro e um halo luminoso para uma muito rara. Sabe o que vai virar antes de o virar."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "O verso tem finalmente a forma de uma carta",
-       "texte": "Era quadrado e mudava de proporção ao virar. E, como num baralho a sério, lê-se nos dois sentidos: nada indica por que ponta se segura a carta."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_dos_carte.gif",
-     "alt": "Abre-se uma carteira de cartas na aplicação depois de um jogo ganho no Wuertlück. 1. O ecrã do jogo escurece e aparece o título « Votre pochette : Wuertlück ». 2. Uma carta mostra o verso: moldura de estanho, fundo azul-noite gravado com rosáceas finas, um filete laranja logo dentro da moldura e, ao centro, um medalhão perlado de coração marfim com o emblema do jogo, um bloco de notas e um lápis; a palavra WUERTLÜCK em arco por cima do medalhão e repetida ao contrário por baixo. 3. A carta vira-se e mostra a frente: a palavra ganha, a sua paisagem e o seu sentido.",
-     "legende": "O verso adota o traje das cartas em papel e leva ao centro o emblema do jogo que ganhou a carta."
-    }
-   ],
-   "image": "Screenshots/lux_dos_carte.gif",
-   "image_alt": "Abre-se uma carteira de cartas na aplicação depois de um jogo ganho no Wuertlück. 1. O ecrã do jogo escurece e aparece o título « Votre pochette : Wuertlück ». 2. Uma carta mostra o verso: moldura de estanho, fundo azul-noite gravado com rosáceas finas, um filete laranja logo dentro da moldura e, ao centro, um medalhão perlado de coração marfim com o emblema do jogo, um bloco de notas e um lápis; a palavra WUERTLÜCK em arco por cima do medalhão e repetida ao contrário por baixo. 3. A carta vira-se e mostra a frente: a palavra ganha, a sua paisagem e o seu sentido.",
-   "image_legende": "O verso adota o traje das cartas em papel e leva ao centro o emblema do jogo que ganhou a carta."
   }
  ]
 }

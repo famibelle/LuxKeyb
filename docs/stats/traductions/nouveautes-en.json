@@ -6,6 +6,20 @@
     "Changements": "Changes",
     "Rapidité": "Speed"
   },
+  "44.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The card really comes out of its pack",
+            "texte": "When you open the pack of a paper card, the card rises from inside, then the pack slides down and lets it go. Before, the bottom of the card stuck out below the pack, then the card suddenly jumped over it."
+          }
+        ]
+      }
+    ]
+  },
   "44.0.0": {
     "intro": "The open card comes alive: it floats gently while you look at it, and your finger tilts it or changes it depending on whether it slides slowly or fast.",
     "sections": [

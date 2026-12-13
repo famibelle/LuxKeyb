@@ -1,9 +1,28 @@
 {
- "genere_le": "2026-12-12",
- "derniere_version": "44.0.0",
- "derniere_date": "2026-12-12",
+ "genere_le": "2026-12-13",
+ "derniere_version": "44.0.1",
+ "derniere_date": "2026-12-13",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.0.1",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "La carte sort vraiment de sa pochette",
+       "texte": "Quand vous ouvrez la pochette d'une carte en papier, la carte monte de l'intérieur, puis la pochette glisse vers le bas et la libère. Avant, le bas de la carte dépassait sous la pochette, puis la carte passait d'un coup par-dessus."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "44.0.0",
    "date": "2026-12-12",
@@ -335,51 +354,6 @@
    "image": "Screenshots/lux_icone_recentree.gif",
    "image_alt": "Deux icônes de l'application, celle du mode clair sur fond bleu et celle du mode sombre sur fond anthracite, qui alternent entre la nouvelle version et l'ancienne. 1. La lettre « Ë » est au milieu de la touche blanche, les deux points rouges du tréma bien au-dessus d'elle. 2. Dans l'ancienne version, la même lettre est posée plus bas dans la touche et légèrement décalée vers la droite, laissant un grand vide au-dessus du tréma.",
    "image_legende": "La lettre remonte dans la touche et se replace au milieu ; l'icône livrée est celle qui ouvre l'animation."
-  },
-  {
-   "version": "42.1.0",
-   "date": "2026-12-04",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le dos de vos cartes, comme sur les cartes en papier",
-       "texte": "Cadre doré à volutes, fond bleu nuit gravé, et au centre un médaillon qui porte l'emblème du jeu avec son nom tout autour. C'est l'habit des cartes du Wuertduell, celui de la boîte, et vous le retrouverez maintenant quand une pochette s'ouvre."
-      },
-      {
-       "titre": "Le dos dit la valeur de la carte",
-       "texte": "Étain pour une carte commune, argent avec ses ferronneries aux angles pour une rare, or et halo lumineux pour une très rare. Vous savez ce que vous allez retourner avant de l'avoir retourné."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Le dos a enfin la forme d'une carte",
-       "texte": "Il était carré et changeait de proportion au moment du retournement. Et comme sur un vrai jeu, il se lit dans les deux sens : rien n'indique par quel bout la carte est tenue."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_dos_carte.gif",
-     "alt": "Une pochette de cartes s'ouvre dans l'application, après une partie gagnée à Wuertlück. 1. L'écran du jeu s'assombrit et le titre « Votre pochette : Wuertlück » apparaît, avec la mention « 1 / 10 · glissez pour parcourir ». 2. Une carte se présente de dos : un cadre d'étain à bords biseautés, un fond bleu nuit gravé de fines rosaces, un liseré orange qui court juste en dedans du cadre, et au centre un médaillon rond à grènetis, cœur ivoire, qui porte l'emblème du jeu, un bloc-notes et un crayon ; le mot WUERTLÜCK est écrit en arc au-dessus du médaillon et répété à l'envers au-dessous. 3. La carte se retourne et montre son recto : le mot gagné, son paysage et son sens.",
-     "legende": "Le dos reprend l'habit des cartes en papier, et porte au centre l'emblème du jeu qui a fait gagner la carte."
-    }
-   ],
-   "image": "Screenshots/lux_dos_carte.gif",
-   "image_alt": "Une pochette de cartes s'ouvre dans l'application, après une partie gagnée à Wuertlück. 1. L'écran du jeu s'assombrit et le titre « Votre pochette : Wuertlück » apparaît, avec la mention « 1 / 10 · glissez pour parcourir ». 2. Une carte se présente de dos : un cadre d'étain à bords biseautés, un fond bleu nuit gravé de fines rosaces, un liseré orange qui court juste en dedans du cadre, et au centre un médaillon rond à grènetis, cœur ivoire, qui porte l'emblème du jeu, un bloc-notes et un crayon ; le mot WUERTLÜCK est écrit en arc au-dessus du médaillon et répété à l'envers au-dessous. 3. La carte se retourne et montre son recto : le mot gagné, son paysage et son sens.",
-   "image_legende": "Le dos reprend l'habit des cartes en papier, et porte au centre l'emblème du jeu qui a fait gagner la carte."
   }
  ]
 }

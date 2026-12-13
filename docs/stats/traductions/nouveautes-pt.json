@@ -6,6 +6,20 @@
     "Changements": "Alterações",
     "Rapidité": "Rapidez"
   },
+  "44.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "A carta sai mesmo do seu pacote",
+            "texte": "Quando abre o pacote de uma carta em papel, a carta sobe por dentro, depois o pacote desliza para baixo e liberta-a. Antes, a parte de baixo da carta saía por baixo do pacote, e depois a carta passava de repente por cima dele."
+          }
+        ]
+      }
+    ]
+  },
   "44.0.0": {
     "intro": "A carta aberta ganha vida: flutua suavemente enquanto a olha, e o seu dedo inclina-a ou muda-a conforme desliza devagar ou depressa.",
     "sections": [

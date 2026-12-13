@@ -1,9 +1,28 @@
 {
- "genere_le": "2026-12-12",
- "derniere_version": "44.0.0",
- "derniere_date": "2026-12-12",
+ "genere_le": "2026-12-13",
+ "derniere_version": "44.0.1",
+ "derniere_date": "2026-12-13",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.0.1",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Die Karte kommt wirklich aus ihrem Kartenpäckchen",
+       "texte": "Wenn Sie das Kartenpäckchen einer Papierkarte öffnen, steigt die Karte von innen heraus, dann gleitet das Kartenpäckchen nach unten und gibt sie frei. Vorher ragte der untere Rand der Karte unter dem Kartenpäckchen hervor, dann sprang die Karte plötzlich darüber."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "44.0.0",
    "date": "2026-12-12",
@@ -335,51 +354,6 @@
    "image": "Screenshots/lux_icone_recentree.gif",
    "image_alt": "Zwei App-Symbole, das helle auf blauem Grund und das dunkle auf anthrazitfarbenem Grund, die zwischen der neuen und der alten Fassung wechseln. 1. Der Buchstabe „Ë“ steht in der Mitte der weißen Taste, die beiden roten Punkte des Trema deutlich darüber. 2. In der alten Fassung steht derselbe Buchstabe tiefer in der Taste und leicht nach rechts versetzt, mit einer großen Lücke über dem Trema.",
    "image_legende": "Der Buchstabe rückt nach oben und wieder in die Mitte; ausgeliefert wird das Symbol, mit dem die Animation beginnt."
-  },
-  {
-   "version": "42.1.0",
-   "date": "2026-12-04",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Die Rückseite Ihrer Karten, wie bei den Papierkarten",
-       "texte": "Ein goldener Rahmen mit Voluten, ein mitternachtsblauer gravierter Grund und in der Mitte ein Medaillon mit dem Wappen des Spiels, dessen Name rundherum läuft. Es ist das Kleid der Wuertduell-Karten, das der Schachtel, und Sie treffen es nun jedes Mal, wenn sich ein Päckchen öffnet."
-      },
-      {
-       "titre": "Die Rückseite sagt, was die Karte wert ist",
-       "texte": "Zinn für eine gewöhnliche Karte, Silber mit Schmiedewerk in den Ecken für eine seltene, Gold und ein leuchtender Hof für eine sehr seltene. Sie wissen, was Sie umdrehen werden, bevor Sie es tun."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Die Rückseite hat endlich die Form einer Karte",
-       "texte": "Sie war quadratisch und wechselte beim Umdrehen die Proportion. Und wie bei einem echten Spiel liest sie sich in beide Richtungen: nichts verrät, an welchem Ende Sie die Karte halten."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_dos_carte.gif",
-     "alt": "Ein Kartenpäckchen öffnet sich in der App nach einer gewonnenen Partie Wuertlück. 1. Der Spielbildschirm verdunkelt sich, und der Titel « Votre pochette : Wuertlück » erscheint. 2. Eine Karte zeigt ihre Rückseite: ein Zinnrahmen, ein mitternachtsblauer Grund mit feinen Rosetten graviert, ein orangefarbener Streifen dicht innerhalb des Rahmens und in der Mitte ein Medaillon mit Perlrand und elfenbeinfarbenem Herz, das das Wappen des Spiels trägt, einen Notizblock und einen Bleistift; das Wort WUERTLÜCK steht im Bogen über dem Medaillon und darunter kopfstehend wiederholt. 3. Die Karte dreht sich um und zeigt ihre Vorderseite: das gewonnene Wort, seine Landschaft und seine Bedeutung.",
-     "legende": "Die Rückseite übernimmt das Kleid der Papierkarten und trägt in der Mitte das Wappen des Spiels, das die Karte gewonnen hat."
-    }
-   ],
-   "image": "Screenshots/lux_dos_carte.gif",
-   "image_alt": "Ein Kartenpäckchen öffnet sich in der App nach einer gewonnenen Partie Wuertlück. 1. Der Spielbildschirm verdunkelt sich, und der Titel « Votre pochette : Wuertlück » erscheint. 2. Eine Karte zeigt ihre Rückseite: ein Zinnrahmen, ein mitternachtsblauer Grund mit feinen Rosetten graviert, ein orangefarbener Streifen dicht innerhalb des Rahmens und in der Mitte ein Medaillon mit Perlrand und elfenbeinfarbenem Herz, das das Wappen des Spiels trägt, einen Notizblock und einen Bleistift; das Wort WUERTLÜCK steht im Bogen über dem Medaillon und darunter kopfstehend wiederholt. 3. Die Karte dreht sich um und zeigt ihre Vorderseite: das gewonnene Wort, seine Landschaft und seine Bedeutung.",
-   "image_legende": "Die Rückseite übernimmt das Kleid der Papierkarten und trägt in der Mitte das Wappen des Spiels, das die Karte gewonnen hat."
   }
  ]
 }

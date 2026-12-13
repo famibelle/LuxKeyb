@@ -1,9 +1,28 @@
 {
- "genere_le": "2026-12-12",
- "derniere_version": "44.0.0",
- "derniere_date": "2026-12-12",
+ "genere_le": "2026-12-13",
+ "derniere_version": "44.0.1",
+ "derniere_date": "2026-12-13",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.0.1",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "The card really comes out of its pack",
+       "texte": "When you open the pack of a paper card, the card rises from inside, then the pack slides down and lets it go. Before, the bottom of the card stuck out below the pack, then the card suddenly jumped over it."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "44.0.0",
    "date": "2026-12-12",
@@ -335,51 +354,6 @@
    "image": "Screenshots/lux_icone_recentree.gif",
    "image_alt": "Two app icons, the light-mode one on a blue ground and the dark-mode one on a charcoal ground, alternating between the new version and the old. 1. The letter “Ë” sits in the middle of the white key, the two red dots of the diaeresis well above it. 2. In the old version the same letter sits lower in the key and slightly to the right, leaving a large gap above the diaeresis.",
    "image_legende": "The letter moves up and back to the middle; the icon that ships is the one the animation opens on."
-  },
-  {
-   "version": "42.1.0",
-   "date": "2026-12-04",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The back of your cards, like the paper ones",
-       "texte": "A gilt frame with scrollwork, a midnight-blue engraved field, and at its centre a medallion carrying the emblem of the game with its name running around it. It is the livery of the Wuertduell cards, the one on the box, and you will meet it now whenever a pack opens."
-      },
-      {
-       "titre": "The back tells you what the card is worth",
-       "texte": "Pewter for a common card, silver with ironwork in the corners for a rare one, gold and a glowing halo for a very rare one. You know what you are about to turn over before you turn it."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The back is finally card-shaped",
-       "texte": "It used to be square and changed proportion as it flipped. And like a real deck, it reads both ways up: nothing tells you which end of the card you are holding."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_dos_carte.gif",
-     "alt": "A pack of cards opens in the app after a won game of Wuertlück. 1. The game screen dims and the title « Votre pochette : Wuertlück » appears. 2. A card shows its back: a pewter frame, a midnight-blue field engraved with fine rosettes, an orange fillet just inside the frame, and at the centre a beaded medallion with an ivory heart carrying the game's emblem, a notepad and pencil; the word WUERTLÜCK arcs above the medallion and is repeated upside down below. 3. The card flips and shows its face: the word won, its landscape and its meaning.",
-     "legende": "The back takes the livery of the paper cards, and carries at its centre the emblem of the game that won it."
-    }
-   ],
-   "image": "Screenshots/lux_dos_carte.gif",
-   "image_alt": "A pack of cards opens in the app after a won game of Wuertlück. 1. The game screen dims and the title « Votre pochette : Wuertlück » appears. 2. A card shows its back: a pewter frame, a midnight-blue field engraved with fine rosettes, an orange fillet just inside the frame, and at the centre a beaded medallion with an ivory heart carrying the game's emblem, a notepad and pencil; the word WUERTLÜCK arcs above the medallion and is repeated upside down below. 3. The card flips and shows its face: the word won, its landscape and its meaning.",
-   "image_legende": "The back takes the livery of the paper cards, and carries at its centre the emblem of the game that won it."
   }
  ]
 }

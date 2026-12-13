@@ -6,6 +6,20 @@
     "Changements": "Änderungen",
     "Rapidité": "Geschwindigkeit"
   },
+  "44.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Karte kommt wirklich aus ihrem Kartenpäckchen",
+            "texte": "Wenn Sie das Kartenpäckchen einer Papierkarte öffnen, steigt die Karte von innen heraus, dann gleitet das Kartenpäckchen nach unten und gibt sie frei. Vorher ragte der untere Rand der Karte unter dem Kartenpäckchen hervor, dann sprang die Karte plötzlich darüber."
+          }
+        ]
+      }
+    ]
+  },
   "44.0.0": {
     "intro": "Die geöffnete Karte wird lebendig: Sie schwebt sanft, während Sie sie ansehen, und Ihr Finger neigt sie oder wechselt sie, je nachdem, ob er langsam oder schnell gleitet.",
     "sections": [
