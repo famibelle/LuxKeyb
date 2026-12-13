@@ -9,17 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
-## [44.3.0] - 2026-12-14
+## [45.0.0] - 2026-12-14
 
 ### ✨ Nouveautés
 
 - **Le Wierderbuch en dit beaucoup plus sur chaque mot** : touchez un mot de la liste, sa fiche le fait entendre avec 🔊, lit ses phrases d'exemple, donne son pluriel ou sa conjugaison, sa prononciation, ses traductions en allemand, en anglais et en portugais, et ses synonymes, qu'on touche pour passer à leur fiche. C'est la fiche complète des cartes de Mäi Carnet, maintenant pour tous les mots du dictionnaire.
 - **Du dictionnaire à votre carte** : si vous avez déjà gagné la carte d'un mot, « Voir ma carte dans Mäi Carnet » l'ouvre directement. Sinon, la fiche vous dit dans quels jeux la trouver.
-
-## [44.2.0] - 2026-12-13
-
-### ✨ Nouveautés
-
 - **Vos cartes arrivent dans une pochette à déchirer** : quand vous bouclez une partie, la pochette arrive fermée, comme un vrai paquet de cartes. Glissez le doigt le long des pointillés, la bande du haut se détache et s'envole, et vos cartes sortent. Un simple appui l'ouvre aussi. Jusqu'ici ce geste était réservé aux cartes en papier ; il est maintenant la récompense de chaque partie gagnée.
 
 ## [44.1.0] - 2026-12-13
