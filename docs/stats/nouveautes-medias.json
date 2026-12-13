@@ -1,5 +1,19 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "44.3.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wierderbuch_44_3.png",
+        "alt": "La fiche du mot « gënschteg » dans le Wierderbuch, avant et maintenant. 1. Avant : le mot, « Adjectif », les sens « favorable » et « avantageux », deux phrases d'exemple, les autres formes sur une ligne et deux boutons. 2. Maintenant : sous « Adjectif », le bouton « 🔊 Écouter » ; puis les sens, les deux phrases d'exemple, chacune avec son bouton 🔊, et le début du tableau « Identité du mot » : comparatif, superlatif, prononciation.",
+        "legende": "La fiche d'avant, et le haut de la nouvelle."
+      },
+      {
+        "image": "Screenshots/lux_wierderbuch_44_3.gif",
+        "alt": "La nouvelle fiche de « gënschteg » défile de haut en bas : « 🔊 Écouter », les sens, les phrases d'exemple avec leur 🔊, le tableau « Identité du mot » (comparatif, superlatif, prononciation, traductions en allemand, anglais et portugais, fréquence), la déclinaison, les autres formes en grille, puis les boutons « Voir ma carte dans Mäi Carnet », « Copier le mot » et « Voir sur le dictionnaire officiel ».",
+        "legende": "Toute la fiche d'un mot, jusqu'au lien vers sa carte."
+      }
+    ]
+  },
   "44.1.0": {
     "images": [
       {

@@ -7,6 +7,34 @@
     "Rapidité": "Geschwindigkeit",
     "Confidentialité": "Datenschutz"
   },
+  "44.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Wierderbuch sagt viel mehr über jedes Wort",
+            "texte": "Tippen Sie auf ein Wort der Liste: Sein Eintrag lässt es mit 🔊 hören, liest seine Beispielsätze vor, zeigt seinen Plural oder seine Konjugation, seine Aussprache, seine Übersetzungen ins Deutsche, Englische und Portugiesische und seine Synonyme, die Sie antippen, um zu deren Eintrag zu wechseln. Es ist der ganze Eintrag der Karten aus Mäi Carnet, jetzt für jedes Wort des Wörterbuchs."
+          },
+          {
+            "titre": "Vom Wörterbuch zu Ihrer Karte",
+            "texte": "Haben Sie die Karte eines Wortes schon gewonnen, öffnet „Voir ma carte dans Mäi Carnet“ (meine Karte in Mäi Carnet ansehen) sie direkt. Sonst sagt Ihnen der Eintrag, in welchen Spielen Sie sie finden."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Eintrag des Wortes „gënschteg“ im Wierderbuch, vorher und jetzt. 1. Vorher: das Wort, „Adjectif“ (Adjektiv), die Bedeutungen „favorable“ und „avantageux“, zwei Beispielsätze, die anderen Formen in einer Zeile und zwei Tasten. 2. Jetzt: unter „Adjectif“ die Taste „🔊 Écouter“ (anhören); dann die Bedeutungen, die zwei Beispielsätze, jeder mit seiner 🔊-Taste, und der Anfang der Tabelle „Identité du mot“ (Steckbrief des Wortes): Komparativ, Superlativ, Aussprache. Die Bildschirme sind auf Französisch.",
+        "legende": "Der alte Eintrag und der Anfang des neuen."
+      },
+      {
+        "alt": "Der neue Eintrag von „gënschteg“ scrollt von oben nach unten: „🔊 Écouter“ (anhören), die Bedeutungen, die Beispielsätze mit ihrem 🔊, die Tabelle „Identité du mot“ (Steckbrief des Wortes: Komparativ, Superlativ, Aussprache, Übersetzungen ins Deutsche, Englische und Portugiesische, Häufigkeit), die Deklination, die anderen Formen im Raster, dann die Tasten „Voir ma carte dans Mäi Carnet“ (meine Karte ansehen), „Copier le mot“ (Wort kopieren) und „Voir sur le dictionnaire officiel“ (im offiziellen Wörterbuch ansehen). Die Bildschirme sind auf Französisch.",
+        "legende": "Der ganze Eintrag eines Wortes, bis zum Link zu seiner Karte."
+      }
+    ]
+  },
   "44.1.0": {
     "intro": "",
     "sections": [

@@ -7,6 +7,34 @@
     "Rapidité": "Rapidez",
     "Confidentialité": "Privacidade"
   },
+  "44.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wierderbuch diz muito mais sobre cada palavra",
+            "texte": "Toque numa palavra da lista: a sua ficha deixa-a ouvir com 🔊, lê as suas frases de exemplo, dá o seu plural ou a sua conjugação, a sua pronúncia, as suas traduções em alemão, inglês e português, e os seus sinónimos, em que toca para passar à ficha deles. É a ficha completa das cartas do Mäi Carnet, agora para todas as palavras do dicionário."
+          },
+          {
+            "titre": "Do dicionário à sua carta",
+            "texte": "Se já ganhou a carta de uma palavra, « Voir ma carte dans Mäi Carnet » (ver a minha carta no Mäi Carnet) abre-a diretamente. Caso contrário, a ficha diz-lhe em que jogos a encontrar."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A ficha da palavra « gënschteg » no Wierderbuch, antes e agora. 1. Antes: a palavra, « Adjectif » (adjetivo), os sentidos « favorable » e « avantageux », duas frases de exemplo, as outras formas numa linha e dois botões. 2. Agora: sob « Adjectif », o botão « 🔊 Écouter » (ouvir); depois os sentidos, as duas frases de exemplo, cada uma com o seu botão 🔊, e o início do quadro « Identité du mot » (identidade da palavra): comparativo, superlativo, pronúncia. Os ecrãs estão em francês.",
+        "legende": "A ficha de antes, e o topo da nova."
+      },
+      {
+        "alt": "A nova ficha de « gënschteg » desliza de cima para baixo: « 🔊 Écouter » (ouvir), os sentidos, as frases de exemplo com o seu 🔊, o quadro « Identité du mot » (identidade da palavra: comparativo, superlativo, pronúncia, traduções em alemão, inglês e português, frequência), a declinação, as outras formas em grelha, e depois os botões « Voir ma carte dans Mäi Carnet » (ver a minha carta), « Copier le mot » (copiar a palavra) e « Voir sur le dictionnaire officiel » (ver no dicionário oficial). Os ecrãs estão em francês.",
+        "legende": "A ficha inteira de uma palavra, até à ligação para a sua carta."
+      }
+    ]
+  },
   "44.1.0": {
     "intro": "",
     "sections": [

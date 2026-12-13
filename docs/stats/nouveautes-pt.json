@@ -1,9 +1,67 @@
 {
  "genere_le": "2026-12-13",
- "derniere_version": "44.1.0",
- "derniere_date": "2026-12-13",
+ "derniere_version": "44.3.0",
+ "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.3.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wierderbuch diz muito mais sobre cada palavra",
+       "texte": "Toque numa palavra da lista: a sua ficha deixa-a ouvir com 🔊, lê as suas frases de exemplo, dá o seu plural ou a sua conjugação, a sua pronúncia, as suas traduções em alemão, inglês e português, e os seus sinónimos, em que toca para passar à ficha deles. É a ficha completa das cartas do Mäi Carnet, agora para todas as palavras do dicionário."
+      },
+      {
+       "titre": "Do dicionário à sua carta",
+       "texte": "Se já ganhou a carta de uma palavra, « Voir ma carte dans Mäi Carnet » (ver a minha carta no Mäi Carnet) abre-a diretamente. Caso contrário, a ficha diz-lhe em que jogos a encontrar."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wierderbuch_44_3.png",
+     "alt": "A ficha da palavra « gënschteg » no Wierderbuch, antes e agora. 1. Antes: a palavra, « Adjectif » (adjetivo), os sentidos « favorable » e « avantageux », duas frases de exemplo, as outras formas numa linha e dois botões. 2. Agora: sob « Adjectif », o botão « 🔊 Écouter » (ouvir); depois os sentidos, as duas frases de exemplo, cada uma com o seu botão 🔊, e o início do quadro « Identité du mot » (identidade da palavra): comparativo, superlativo, pronúncia. Os ecrãs estão em francês.",
+     "legende": "A ficha de antes, e o topo da nova."
+    },
+    {
+     "image": "Screenshots/lux_wierderbuch_44_3.gif",
+     "alt": "A nova ficha de « gënschteg » desliza de cima para baixo: « 🔊 Écouter » (ouvir), os sentidos, as frases de exemplo com o seu 🔊, o quadro « Identité du mot » (identidade da palavra: comparativo, superlativo, pronúncia, traduções em alemão, inglês e português, frequência), a declinação, as outras formas em grelha, e depois os botões « Voir ma carte dans Mäi Carnet » (ver a minha carta), « Copier le mot » (copiar a palavra) e « Voir sur le dictionnaire officiel » (ver no dicionário oficial). Os ecrãs estão em francês.",
+     "legende": "A ficha inteira de uma palavra, até à ligação para a sua carta."
+    }
+   ],
+   "image": "Screenshots/lux_wierderbuch_44_3.png",
+   "image_alt": "A ficha da palavra « gënschteg » no Wierderbuch, antes e agora. 1. Antes: a palavra, « Adjectif » (adjetivo), os sentidos « favorable » e « avantageux », duas frases de exemplo, as outras formas numa linha e dois botões. 2. Agora: sob « Adjectif », o botão « 🔊 Écouter » (ouvir); depois os sentidos, as duas frases de exemplo, cada uma com o seu botão 🔊, e o início do quadro « Identité du mot » (identidade da palavra): comparativo, superlativo, pronúncia. Os ecrãs estão em francês.",
+   "image_legende": "A ficha de antes, e o topo da nova."
+  },
+  {
+   "version": "44.2.0",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Vos cartes arrivent dans une pochette à déchirer",
+       "texte": "Quand vous bouclez une partie, la pochette arrive fermée, comme un vrai paquet de cartes. Glissez le doigt le long des pointillés, la bande du haut se détache et s'envole, et vos cartes sortent. Un simple appui l'ouvre aussi. Jusqu'ici ce geste était réservé aux cartes en papier ; il est maintenant la récompense de chaque partie gagnée."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "langue": "fr"
+  },
   {
    "version": "44.1.0",
    "date": "2026-12-13",
@@ -308,94 +366,6 @@
    "image": "Screenshots/lux_fiche_du_mot_43.png",
    "image_alt": "A ficha da palavra «goen», em três ecrãs. 1. No topo, a carta em miniatura e três pastilhas: «Nível A1 · Verbos 1 · 1/32», «Comum», «Ganha uma vez», depois a tabela de identidade: verbo, particípio passado «gaangen», auxiliar «sinn», pronúncia, nível A1, o sentido em alemão, inglês e português, a frequência e o botão «Ouvir». 2. Os sentidos, depois o separador de conjugação aberto no pretérito perfeito composto: «si gaangen», «bass gaangen»… e as outras formas da palavra, as ganhas a negrito. 3. Para a palavra «Haus»: «Onde reencontrar esta palavra», uma barra para o Kräizwuert (7 grelhas, 2,5 % de 285) e outra para o Wuertlück (2 frases); a mesma série, a carta «Haus» e onze casas vazias com a sua palavra; a curva das revisões, que sobe até ao nível 3, recomeça do 0 depois de um ponto vermelho e volta a subir até ao nível 4.",
    "image_legende": "A ficha da palavra: a sua identidade, a sua conjugação, a sua série, onde reencontrá-la e as suas revisões ao longo do tempo. Os ecrãs estão em francês."
-  },
-  {
-   "version": "42.2.1",
-   "date": "2026-12-11",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "«Receber» pede a câmara sem rodeios",
-       "texte": "Da primeira vez, o telemóvel faz a sua pergunta assim que toca em «Receber», sem janela antes. Aceite, e a câmara abre-se para apontar para o código."
-      },
-      {
-       "titre": "Se recusou a câmara, a aplicação diz-lhe o que fazer",
-       "texte": "Toque de novo em «Receber» e autorize-a, ou, se o telemóvel já não pergunta, abra as definições com um toque."
-      },
-      {
-       "titre": "A visita das cartas diz simplesmente o que fazer",
-       "texte": "A bolha «A câmara» convida-o a aceitar o acesso para poder ler o código."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_recevoir_sans_detour.gif",
-     "alt": "Receber uma carta, em quatro ecrãs. 1. Na sua coleção, a pessoa toca em «Receber», no topo. 2. O telemóvel pergunta «Permitir que De Lëtzebuerger Clavier tire fotos e grave vídeos?»; ela escolhe «Durante a utilização da app». 3. A câmara abre-se e aponta para o código mostrado pelo outro telemóvel. 4. A carta «Mantel» abre-se na sua coleção.",
-     "legende": "«Receber», aceitar, apontar: a carta chega. A pergunta do telemóvel e a imagem da câmara são reconstituídas; o aspeto varia de um telemóvel para outro."
-    },
-    {
-     "image": "Screenshots/lux_camera_refusee.gif",
-     "alt": "Depois de uma recusa, em dois ecrãs da coleção. 1. Uma mensagem no fundo do ecrã diz: «Para ler o código, toque em «Receber» e autorize a câmara.» 2. Quando o telemóvel já não pergunta, uma janela diz «Para ler o código, autorize a câmara nas definições do telemóvel.», com os botões «Abrir as definições» e «Cancelar».",
-     "legende": "Se a câmara foi recusada, a aplicação diz o que fazer, ou abre as definições com um toque."
-    },
-    {
-     "image": "Screenshots/lux_visite_camera.png",
-     "alt": "A bolha «A câmara» da visita à coleção, passo 4 de 4: «Na primeira vez, o telemóvel pede acesso à câmara: aceite, para poder ler o código. Se fechar o ecrã antes do fim, o código fica no topo da sua coleção.»",
-     "legende": "A visita diz simplesmente o que fazer."
-    }
-   ],
-   "image": "Screenshots/lux_recevoir_sans_detour.gif",
-   "image_alt": "Receber uma carta, em quatro ecrãs. 1. Na sua coleção, a pessoa toca em «Receber», no topo. 2. O telemóvel pergunta «Permitir que De Lëtzebuerger Clavier tire fotos e grave vídeos?»; ela escolhe «Durante a utilização da app». 3. A câmara abre-se e aponta para o código mostrado pelo outro telemóvel. 4. A carta «Mantel» abre-se na sua coleção.",
-   "image_legende": "«Receber», aceitar, apontar: a carta chega. A pergunta do telemóvel e a imagem da câmara são reconstituídas; o aspeto varia de um telemóvel para outro."
-  },
-  {
-   "version": "42.2.0",
-   "date": "2026-12-11",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Dar uma carta já só precisa de um código",
-       "texte": "Toca em «Ceder»: a carta sai da sua coleção e aparece um código no seu telemóvel. A outra pessoa toca em «Receber», aponta para esse código, e a carta chega à coleção dela. Já não é preciso cada um mostrar um código e ler o do outro."
-      },
-      {
-       "titre": "«Receber» abre logo a câmara",
-       "texte": "Lê tanto o código de outro telemóvel como o de uma carta em papel, sem menu para escolher antes."
-      },
-      {
-       "titre": "A visita das cartas mostra a nova troca",
-       "texte": "A bolha «Dar, passo a passo» conta-a em três tempos, com a sua animação."
-      },
-      {
-       "titre": "Atualize os dois telemóveis antes de trocar",
-       "texte": "Uma versão mais antiga não consegue ler o novo código."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_echange_un_code.gif",
-     "alt": "A troca de uma carta, em cinco ecrãs da coleção. 1. Quem dá abriu a sua carta «Mantel» e toca no botão «Ceder», em baixo. 2. Uma janela pergunta «Ceder «Mantel»?» e explica que a carta sai da coleção e aparece um código; toca em «Ceder». 3. Aparece um grande código quadrado sob o título «Mantel» saiu do seu caderno, com os botões «Feito, já chegou» e «Mais tarde». 4. No outro telemóvel, quem recebe toca em «Receber» no topo da coleção; da primeira vez, uma janela explica que a câmara serve apenas para ler o código. 5. Depois de apontar para o código, a carta «Mantel» abre-se na coleção dessa pessoa, com o medalhão «Recebida como presente».",
-     "legende": "Um só código: quem dá mostra-o, quem recebe aponta para ele."
-    }
-   ],
-   "image": "Screenshots/lux_echange_un_code.gif",
-   "image_alt": "A troca de uma carta, em cinco ecrãs da coleção. 1. Quem dá abriu a sua carta «Mantel» e toca no botão «Ceder», em baixo. 2. Uma janela pergunta «Ceder «Mantel»?» e explica que a carta sai da coleção e aparece um código; toca em «Ceder». 3. Aparece um grande código quadrado sob o título «Mantel» saiu do seu caderno, com os botões «Feito, já chegou» e «Mais tarde». 4. No outro telemóvel, quem recebe toca em «Receber» no topo da coleção; da primeira vez, uma janela explica que a câmara serve apenas para ler o código. 5. Depois de apontar para o código, a carta «Mantel» abre-se na coleção dessa pessoa, com o medalhão «Recebida como presente».",
-   "image_legende": "Um só código: quem dá mostra-o, quem recebe aponta para ele."
   }
  ]
 }

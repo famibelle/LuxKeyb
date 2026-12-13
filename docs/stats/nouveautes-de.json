@@ -1,9 +1,67 @@
 {
  "genere_le": "2026-12-13",
- "derniere_version": "44.1.0",
- "derniere_date": "2026-12-13",
+ "derniere_version": "44.3.0",
+ "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.3.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Wierderbuch sagt viel mehr über jedes Wort",
+       "texte": "Tippen Sie auf ein Wort der Liste: Sein Eintrag lässt es mit 🔊 hören, liest seine Beispielsätze vor, zeigt seinen Plural oder seine Konjugation, seine Aussprache, seine Übersetzungen ins Deutsche, Englische und Portugiesische und seine Synonyme, die Sie antippen, um zu deren Eintrag zu wechseln. Es ist der ganze Eintrag der Karten aus Mäi Carnet, jetzt für jedes Wort des Wörterbuchs."
+      },
+      {
+       "titre": "Vom Wörterbuch zu Ihrer Karte",
+       "texte": "Haben Sie die Karte eines Wortes schon gewonnen, öffnet „Voir ma carte dans Mäi Carnet“ (meine Karte in Mäi Carnet ansehen) sie direkt. Sonst sagt Ihnen der Eintrag, in welchen Spielen Sie sie finden."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wierderbuch_44_3.png",
+     "alt": "Der Eintrag des Wortes „gënschteg“ im Wierderbuch, vorher und jetzt. 1. Vorher: das Wort, „Adjectif“ (Adjektiv), die Bedeutungen „favorable“ und „avantageux“, zwei Beispielsätze, die anderen Formen in einer Zeile und zwei Tasten. 2. Jetzt: unter „Adjectif“ die Taste „🔊 Écouter“ (anhören); dann die Bedeutungen, die zwei Beispielsätze, jeder mit seiner 🔊-Taste, und der Anfang der Tabelle „Identité du mot“ (Steckbrief des Wortes): Komparativ, Superlativ, Aussprache. Die Bildschirme sind auf Französisch.",
+     "legende": "Der alte Eintrag und der Anfang des neuen."
+    },
+    {
+     "image": "Screenshots/lux_wierderbuch_44_3.gif",
+     "alt": "Der neue Eintrag von „gënschteg“ scrollt von oben nach unten: „🔊 Écouter“ (anhören), die Bedeutungen, die Beispielsätze mit ihrem 🔊, die Tabelle „Identité du mot“ (Steckbrief des Wortes: Komparativ, Superlativ, Aussprache, Übersetzungen ins Deutsche, Englische und Portugiesische, Häufigkeit), die Deklination, die anderen Formen im Raster, dann die Tasten „Voir ma carte dans Mäi Carnet“ (meine Karte ansehen), „Copier le mot“ (Wort kopieren) und „Voir sur le dictionnaire officiel“ (im offiziellen Wörterbuch ansehen). Die Bildschirme sind auf Französisch.",
+     "legende": "Der ganze Eintrag eines Wortes, bis zum Link zu seiner Karte."
+    }
+   ],
+   "image": "Screenshots/lux_wierderbuch_44_3.png",
+   "image_alt": "Der Eintrag des Wortes „gënschteg“ im Wierderbuch, vorher und jetzt. 1. Vorher: das Wort, „Adjectif“ (Adjektiv), die Bedeutungen „favorable“ und „avantageux“, zwei Beispielsätze, die anderen Formen in einer Zeile und zwei Tasten. 2. Jetzt: unter „Adjectif“ die Taste „🔊 Écouter“ (anhören); dann die Bedeutungen, die zwei Beispielsätze, jeder mit seiner 🔊-Taste, und der Anfang der Tabelle „Identité du mot“ (Steckbrief des Wortes): Komparativ, Superlativ, Aussprache. Die Bildschirme sind auf Französisch.",
+   "image_legende": "Der alte Eintrag und der Anfang des neuen."
+  },
+  {
+   "version": "44.2.0",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Vos cartes arrivent dans une pochette à déchirer",
+       "texte": "Quand vous bouclez une partie, la pochette arrive fermée, comme un vrai paquet de cartes. Glissez le doigt le long des pointillés, la bande du haut se détache et s'envole, et vos cartes sortent. Un simple appui l'ouvre aussi. Jusqu'ici ce geste était réservé aux cartes en papier ; il est maintenant la récompense de chaque partie gagnée."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "langue": "fr"
+  },
   {
    "version": "44.1.0",
    "date": "2026-12-13",
@@ -308,94 +366,6 @@
    "image": "Screenshots/lux_fiche_du_mot_43.png",
    "image_alt": "Der Eintrag des Wortes „goen“, in drei Bildschirmen. 1. Oben die Karte als Vorschaubild und drei Plaketten: „Niveau A1 · Verben 1 · 1/32“, „Häufig“, „Einmal gewonnen“, dann der Steckbrief: Verb, Partizip „gaangen“, Hilfsverb „sinn“, Aussprache, Niveau A1, die Bedeutung auf Deutsch, Englisch und Portugiesisch, die Häufigkeit und die Schaltfläche „Anhören“. 2. Die Bedeutungen, dann der Konjugationsreiter, geöffnet auf dem Perfekt: „si gaangen“, „bass gaangen“… und die anderen Formen des Wortes, die gewonnenen fett. 3. Für das Wort „Haus“: „Wo Sie dieses Wort wiederfinden“, ein Balken für Kräizwuert (7 Gitter, 2,5 % von 285) und einer für Wuertlück (2 Sätze); dieselbe Serie, die Karte „Haus“ und elf leere Felder mit ihrem Wort; die Kurve der Wiederholungen, die bis Stufe 3 steigt, nach einem roten Punkt bei 0 neu beginnt und bis Stufe 4 wieder aufsteigt.",
    "image_legende": "Der Eintrag des Wortes: sein Steckbrief, seine Konjugation, seine Serie, wo Sie es wiederfinden und seine Wiederholungen im Lauf der Zeit. Die Bildschirme sind auf Französisch."
-  },
-  {
-   "version": "42.2.1",
-   "date": "2026-12-11",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "„Empfangen“ fragt ohne Umweg nach der Kamera",
-       "texte": "Beim ersten Mal stellt das Telefon seine Frage, sobald Sie auf „Empfangen“ tippen, ohne Fenster davor. Erlauben Sie den Zugriff, und die Kamera öffnet sich, um den Code anzuvisieren."
-      },
-      {
-       "titre": "Wenn Sie die Kamera abgelehnt haben, sagt Ihnen die App, was zu tun ist",
-       "texte": "Tippen Sie erneut auf „Empfangen“ und erlauben Sie sie, oder öffnen Sie mit einem Tipp die Einstellungen, wenn das Telefon nicht mehr fragt."
-      },
-      {
-       "titre": "Die Kartenführung sagt einfach, was zu tun ist",
-       "texte": "Die Blase „Die Kamera“ lädt Sie ein, den Zugriff zu erlauben, um den Code scannen zu können."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_recevoir_sans_detour.gif",
-     "alt": "Eine Karte empfangen, in vier Bildschirmen. 1. In ihrer Sammlung tippt die Person oben auf „Empfangen“. 2. Das Telefon fragt „De Lëtzebuerger Clavier erlauben, Bilder und Videos aufzunehmen?“; sie wählt „Während der App-Nutzung“. 3. Die Kamera öffnet sich und richtet sich auf den Code, den das andere Telefon zeigt. 4. Die Karte „Mantel“ öffnet sich in ihrer Sammlung.",
-     "legende": "„Empfangen“, erlauben, anvisieren: Die Karte kommt an. Die Frage des Telefons und das Kamerabild sind nachgestellt; sie sehen je nach Telefon anders aus."
-    },
-    {
-     "image": "Screenshots/lux_camera_refusee.gif",
-     "alt": "Nach einer Ablehnung, in zwei Bildschirmen der Sammlung. 1. Eine Meldung unten auf dem Bildschirm sagt: „Um den Code zu scannen, tippen Sie auf „Empfangen“ und erlauben Sie die Kamera.“ 2. Wenn das Telefon nicht mehr fragt, sagt ein Fenster „Um den Code zu scannen, erlauben Sie die Kamera in den Einstellungen des Telefons.“, mit den Schaltflächen „Einstellungen öffnen“ und „Abbrechen“.",
-     "legende": "Wurde die Kamera abgelehnt, sagt die App, was zu tun ist, oder öffnet die Einstellungen mit einem Tipp."
-    },
-    {
-     "image": "Screenshots/lux_visite_camera.png",
-     "alt": "Die Blase „Die Kamera“ der Tour durch die Sammlung, Schritt 4 von 4: „Beim ersten Mal fragt das Telefon nach Zugriff auf die Kamera: Erlauben Sie ihn, um den Code scannen zu können. Wenn Sie den Bildschirm vor dem Ende schließen, bleibt der Code oben in Ihrer Sammlung.“",
-     "legende": "Die Tour sagt einfach, was zu tun ist."
-    }
-   ],
-   "image": "Screenshots/lux_recevoir_sans_detour.gif",
-   "image_alt": "Eine Karte empfangen, in vier Bildschirmen. 1. In ihrer Sammlung tippt die Person oben auf „Empfangen“. 2. Das Telefon fragt „De Lëtzebuerger Clavier erlauben, Bilder und Videos aufzunehmen?“; sie wählt „Während der App-Nutzung“. 3. Die Kamera öffnet sich und richtet sich auf den Code, den das andere Telefon zeigt. 4. Die Karte „Mantel“ öffnet sich in ihrer Sammlung.",
-   "image_legende": "„Empfangen“, erlauben, anvisieren: Die Karte kommt an. Die Frage des Telefons und das Kamerabild sind nachgestellt; sie sehen je nach Telefon anders aus."
-  },
-  {
-   "version": "42.2.0",
-   "date": "2026-12-11",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Eine Karte verschenken braucht nur noch einen Code",
-       "texte": "Sie tippen auf „Abgeben“: Die Karte verlässt Ihre Sammlung, und auf Ihrem Telefon erscheint ein Code. Die andere Person tippt auf „Empfangen“, richtet die Kamera auf diesen Code, und die Karte kommt in ihrer Sammlung an. Niemand muss mehr einen Code zeigen und den des anderen scannen."
-      },
-      {
-       "titre": "„Empfangen“ öffnet sofort die Kamera",
-       "texte": "Sie liest den Code eines anderen Telefons ebenso wie den einer Papierkarte, ohne vorher ein Menü auswählen zu müssen."
-      },
-      {
-       "titre": "Die Kartenführung zeigt den neuen Austausch",
-       "texte": "Die Blase „Abgeben, Schritt für Schritt“ erklärt ihn in drei Schritten, mit ihrer Animation."
-      },
-      {
-       "titre": "Aktualisieren Sie beide Telefone vor dem Tausch",
-       "texte": "Eine ältere Version kann den neuen Code nicht lesen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_echange_un_code.gif",
-     "alt": "Der Austausch einer Karte in fünf Bildschirmen der Sammlung. 1. Die gebende Person hat ihre Karte „Mantel“ geöffnet und tippt unten auf „Abgeben“. 2. Ein Fenster fragt „„Mantel“ abgeben?“ und erklärt, dass die Karte die Sammlung verlässt und ein Code erscheint; sie tippt auf „Abgeben“. 3. Unter dem Titel „„Mantel“ hat Ihr Heft verlassen“ erscheint ein großer quadratischer Code, mit den Schaltflächen „Erledigt, sie ist angekommen“ und „Später“. 4. Auf dem anderen Telefon tippt die empfangende Person oben in ihrer Sammlung auf „Empfangen“; beim ersten Mal erklärt ein Fenster, dass die Kamera nur zum Lesen des Codes dient. 5. Nachdem sie den Code anvisiert hat, öffnet sich die Karte „Mantel“ in ihrer Sammlung, mit dem Medaillon „Erhalten als Geschenk“.",
-     "legende": "Ein einziger Code: Wer gibt, zeigt ihn; wer empfängt, richtet die Kamera darauf."
-    }
-   ],
-   "image": "Screenshots/lux_echange_un_code.gif",
-   "image_alt": "Der Austausch einer Karte in fünf Bildschirmen der Sammlung. 1. Die gebende Person hat ihre Karte „Mantel“ geöffnet und tippt unten auf „Abgeben“. 2. Ein Fenster fragt „„Mantel“ abgeben?“ und erklärt, dass die Karte die Sammlung verlässt und ein Code erscheint; sie tippt auf „Abgeben“. 3. Unter dem Titel „„Mantel“ hat Ihr Heft verlassen“ erscheint ein großer quadratischer Code, mit den Schaltflächen „Erledigt, sie ist angekommen“ und „Später“. 4. Auf dem anderen Telefon tippt die empfangende Person oben in ihrer Sammlung auf „Empfangen“; beim ersten Mal erklärt ein Fenster, dass die Kamera nur zum Lesen des Codes dient. 5. Nachdem sie den Code anvisiert hat, öffnet sich die Karte „Mantel“ in ihrer Sammlung, mit dem Medaillon „Erhalten als Geschenk“.",
-   "image_legende": "Ein einziger Code: Wer gibt, zeigt ihn; wer empfängt, richtet die Kamera darauf."
   }
  ]
 }

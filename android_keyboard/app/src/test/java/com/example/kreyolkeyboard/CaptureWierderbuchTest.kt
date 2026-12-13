@@ -69,6 +69,14 @@ class CaptureWierderbuchTest {
             .putBoolean(VisiteGuidee.VISITE_CARNET, true).commit()
         Carnet.vider(ctx)
         Carnet.ajouter(ctx, "gënschteg", JeuCarte.WUERTPLAZ)
+        // Un téléphone connecté : sans réseau, les 🔊 pas encore écoutés
+        // sont grisés, et ce n'est pas ce que voit la plupart des gens.
+        val cm = ctx.getSystemService(android.net.ConnectivityManager::class.java)
+        cm.activeNetwork?.let { reseau ->
+            val capacites = org.robolectric.shadows.ShadowNetworkCapabilities.newInstance()
+            shadowOf(capacites).addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+            shadowOf(cm).setNetworkCapabilities(reseau, capacites)
+        }
 
         val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
         val fragment = SettingsActivity.DictionaryFragment()

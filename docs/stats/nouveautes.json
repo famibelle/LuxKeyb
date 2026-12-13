@@ -1,9 +1,66 @@
 {
  "genere_le": "2026-12-13",
- "derniere_version": "44.1.0",
- "derniere_date": "2026-12-13",
+ "derniere_version": "44.3.0",
+ "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.3.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le Wierderbuch en dit beaucoup plus sur chaque mot",
+       "texte": "Touchez un mot de la liste, sa fiche le fait entendre avec 🔊, lit ses phrases d'exemple, donne son pluriel ou sa conjugaison, sa prononciation, ses traductions en allemand, en anglais et en portugais, et ses synonymes, qu'on touche pour passer à leur fiche. C'est la fiche complète des cartes de Mäi Carnet, maintenant pour tous les mots du dictionnaire."
+      },
+      {
+       "titre": "Du dictionnaire à votre carte",
+       "texte": "Si vous avez déjà gagné la carte d'un mot, « Voir ma carte dans Mäi Carnet » l'ouvre directement. Sinon, la fiche vous dit dans quels jeux la trouver."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wierderbuch_44_3.png",
+     "alt": "La fiche du mot « gënschteg » dans le Wierderbuch, avant et maintenant. 1. Avant : le mot, « Adjectif », les sens « favorable » et « avantageux », deux phrases d'exemple, les autres formes sur une ligne et deux boutons. 2. Maintenant : sous « Adjectif », le bouton « 🔊 Écouter » ; puis les sens, les deux phrases d'exemple, chacune avec son bouton 🔊, et le début du tableau « Identité du mot » : comparatif, superlatif, prononciation.",
+     "legende": "La fiche d'avant, et le haut de la nouvelle."
+    },
+    {
+     "image": "Screenshots/lux_wierderbuch_44_3.gif",
+     "alt": "La nouvelle fiche de « gënschteg » défile de haut en bas : « 🔊 Écouter », les sens, les phrases d'exemple avec leur 🔊, le tableau « Identité du mot » (comparatif, superlatif, prononciation, traductions en allemand, anglais et portugais, fréquence), la déclinaison, les autres formes en grille, puis les boutons « Voir ma carte dans Mäi Carnet », « Copier le mot » et « Voir sur le dictionnaire officiel ».",
+     "legende": "Toute la fiche d'un mot, jusqu'au lien vers sa carte."
+    }
+   ],
+   "image": "Screenshots/lux_wierderbuch_44_3.png",
+   "image_alt": "La fiche du mot « gënschteg » dans le Wierderbuch, avant et maintenant. 1. Avant : le mot, « Adjectif », les sens « favorable » et « avantageux », deux phrases d'exemple, les autres formes sur une ligne et deux boutons. 2. Maintenant : sous « Adjectif », le bouton « 🔊 Écouter » ; puis les sens, les deux phrases d'exemple, chacune avec son bouton 🔊, et le début du tableau « Identité du mot » : comparatif, superlatif, prononciation.",
+   "image_legende": "La fiche d'avant, et le haut de la nouvelle."
+  },
+  {
+   "version": "44.2.0",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Vos cartes arrivent dans une pochette à déchirer",
+       "texte": "Quand vous bouclez une partie, la pochette arrive fermée, comme un vrai paquet de cartes. Glissez le doigt le long des pointillés, la bande du haut se détache et s'envole, et vos cartes sortent. Un simple appui l'ouvre aussi. Jusqu'ici ce geste était réservé aux cartes en papier ; il est maintenant la récompense de chaque partie gagnée."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "44.1.0",
    "date": "2026-12-13",
@@ -308,94 +365,6 @@
    "image": "Screenshots/lux_fiche_du_mot_43.png",
    "image_alt": "La fiche du mot « goen », en trois écrans. 1. En tête, la carte en vignette et trois pastilles : « Niveau A1 · Verbes 1 · 1/32 », « Commun », « Gagnée une fois », puis le tableau d'identité : verbe, participe passé « gaangen », auxiliaire « sinn », prononciation, niveau A1, le sens en allemand, en anglais et en portugais, la fréquence, et le bouton « Écouter ». 2. Les sens en français, puis l'onglet de conjugaison ouvert sur le passé composé : « si gaangen », « bass gaangen »… et les autres formes du mot, les gagnées en gras. 3. Pour le mot « Haus » : « Où retrouver ce mot », une barre pour Kräizwuert (7 grilles, 2,5 % sur 285) et une pour Wuertlück (2 phrases) ; la même série, la carte « Haus » et onze cases vides avec leur mot ; la courbe des révisions, qui monte au niveau 3, repart de 0 après un point rouge et remonte jusqu'au niveau 4.",
    "image_legende": "La fiche du mot : son identité, sa conjugaison, sa série, où le retrouver et ses révisions dans le temps."
-  },
-  {
-   "version": "42.2.1",
-   "date": "2026-12-11",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "« Recevoir » demande l'appareil photo sans détour",
-       "texte": "La première fois, le téléphone pose sa question dès que vous touchez « Recevoir », sans fenêtre avant. Acceptez, et l'appareil photo s'ouvre pour viser le code."
-      },
-      {
-       "titre": "Si vous avez refusé l'appareil photo, l'application vous dit quoi faire",
-       "texte": "Toucher « Recevoir » à nouveau et l'autoriser, ou, si le téléphone ne pose plus la question, ouvrir ses réglages d'un geste."
-      },
-      {
-       "titre": "La visite des cartes dit simplement quoi faire",
-       "texte": "La bulle « L'appareil photo » vous invite à accepter l'accès pour pouvoir scanner le code."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_recevoir_sans_detour.gif",
-     "alt": "Recevoir une carte, en quatre écrans. 1. Dans son carnet, la personne touche « Recevoir », en haut. 2. Le téléphone demande « Autoriser De Lëtzebuerger Clavier à prendre des photos et à enregistrer des vidéos ? » ; elle choisit « Lorsque vous utilisez l'appli ». 3. L'appareil photo s'ouvre et vise le code affiché par l'autre téléphone. 4. La carte « Mantel » s'ouvre dans son carnet.",
-     "legende": "« Recevoir », on accepte, on vise : la carte arrive. La question du téléphone et l'image de l'appareil photo sont reconstituées ; leur apparence varie selon le téléphone."
-    },
-    {
-     "image": "Screenshots/lux_camera_refusee.gif",
-     "alt": "Après un refus, en deux écrans du carnet. 1. Un message en bas de l'écran dit : « Pour scanner le code, touchez « Recevoir » et autorisez l'appareil photo. » 2. Quand le téléphone ne pose plus la question, une fenêtre dit « Pour scanner le code, autorisez l'appareil photo dans les réglages du téléphone. », avec les boutons « Ouvrir les réglages » et « Annuler ».",
-     "legende": "Si l'appareil photo a été refusé, l'application dit quoi faire, ou ouvre les réglages d'un geste."
-    },
-    {
-     "image": "Screenshots/lux_visite_camera.png",
-     "alt": "La bulle « L'appareil photo » de la visite du carnet, étape 4 sur 4 : « La première fois, le téléphone demande l'accès à l'appareil photo : acceptez-le pour pouvoir scanner le code. Si vous fermez l'écran avant la fin, le code reste en haut de votre carnet. »",
-     "legende": "La visite dit simplement quoi faire."
-    }
-   ],
-   "image": "Screenshots/lux_recevoir_sans_detour.gif",
-   "image_alt": "Recevoir une carte, en quatre écrans. 1. Dans son carnet, la personne touche « Recevoir », en haut. 2. Le téléphone demande « Autoriser De Lëtzebuerger Clavier à prendre des photos et à enregistrer des vidéos ? » ; elle choisit « Lorsque vous utilisez l'appli ». 3. L'appareil photo s'ouvre et vise le code affiché par l'autre téléphone. 4. La carte « Mantel » s'ouvre dans son carnet.",
-   "image_legende": "« Recevoir », on accepte, on vise : la carte arrive. La question du téléphone et l'image de l'appareil photo sont reconstituées ; leur apparence varie selon le téléphone."
-  },
-  {
-   "version": "42.2.0",
-   "date": "2026-12-11",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Donner une carte ne demande plus qu'un seul code",
-       "texte": "Vous touchez « Céder », la carte quitte votre carnet et un code s'affiche sur votre téléphone. L'autre personne touche « Recevoir », vise ce code, et la carte arrive dans son carnet. Plus besoin que chacun affiche un code et scanne celui de l'autre."
-      },
-      {
-       "titre": "« Recevoir » ouvre directement l'appareil photo",
-       "texte": "Il lit aussi bien le code d'un autre téléphone que celui d'une carte en papier, sans menu à choisir avant."
-      },
-      {
-       "titre": "La visite des cartes montre le nouvel échange",
-       "texte": "La bulle « Donner, étape par étape » le raconte en trois temps, avec son animation."
-      },
-      {
-       "titre": "Mettez à jour les deux téléphones avant d'échanger",
-       "texte": "Une version plus ancienne ne sait pas lire le nouveau code."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_echange_un_code.gif",
-     "alt": "L'échange d'une carte, en cinq écrans du carnet. 1. Celui qui donne a ouvert sa carte « Mantel » et touche le bouton « Céder », en bas. 2. Une fenêtre demande « Céder « Mantel » ? » et explique que la carte quitte le carnet et qu'un code s'affiche ; il touche « Céder ». 3. Un grand code carré s'affiche sous le titre « « Mantel » a quitté votre carnet », avec les boutons « C'est fait, elle est arrivée » et « Plus tard ». 4. Sur l'autre téléphone, la personne qui reçoit touche « Recevoir » en haut de son carnet ; la première fois, une fenêtre explique que l'appareil photo sert seulement à lire le code. 5. Après avoir visé le code, la carte « Mantel » s'ouvre dans son carnet, avec le médaillon « Reçue en cadeau ».",
-     "legende": "Un seul code : celui qui donne le montre, celui qui reçoit le vise."
-    }
-   ],
-   "image": "Screenshots/lux_echange_un_code.gif",
-   "image_alt": "L'échange d'une carte, en cinq écrans du carnet. 1. Celui qui donne a ouvert sa carte « Mantel » et touche le bouton « Céder », en bas. 2. Une fenêtre demande « Céder « Mantel » ? » et explique que la carte quitte le carnet et qu'un code s'affiche ; il touche « Céder ». 3. Un grand code carré s'affiche sous le titre « « Mantel » a quitté votre carnet », avec les boutons « C'est fait, elle est arrivée » et « Plus tard ». 4. Sur l'autre téléphone, la personne qui reçoit touche « Recevoir » en haut de son carnet ; la première fois, une fenêtre explique que l'appareil photo sert seulement à lire le code. 5. Après avoir visé le code, la carte « Mantel » s'ouvre dans son carnet, avec le médaillon « Reçue en cadeau ».",
-   "image_legende": "Un seul code : celui qui donne le montre, celui qui reçoit le vise."
   }
  ]
 }

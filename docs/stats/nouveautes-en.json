@@ -1,9 +1,67 @@
 {
  "genere_le": "2026-12-13",
- "derniere_version": "44.1.0",
- "derniere_date": "2026-12-13",
+ "derniere_version": "44.3.0",
+ "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.3.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The Wierderbuch tells you much more about each word",
+       "texte": "Tap a word in the list: its entry lets you hear it with 🔊, reads its example sentences, gives its plural or its conjugation, its pronunciation, its translations into German, English and Portuguese, and its synonyms, which you can tap to go to their entry. It is the full entry of the cards in Mäi Carnet, now for every word in the dictionary."
+      },
+      {
+       "titre": "From the dictionary to your card",
+       "texte": "If you have already won a word’s card, “Voir ma carte dans Mäi Carnet” (see my card in Mäi Carnet) opens it directly. Otherwise, the entry tells you which games to find it in."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wierderbuch_44_3.png",
+     "alt": "The entry for the word “gënschteg” in the Wierderbuch, before and now. 1. Before: the word, “Adjectif” (adjective), the meanings “favorable” and “avantageux”, two example sentences, the other forms on one line and two buttons. 2. Now: under “Adjectif”, the “🔊 Écouter” (listen) button; then the meanings, the two example sentences, each with its 🔊 button, and the start of the “Identité du mot” (word identity) table: comparative, superlative, pronunciation. The screens are in French.",
+     "legende": "The old entry, and the top of the new one."
+    },
+    {
+     "image": "Screenshots/lux_wierderbuch_44_3.gif",
+     "alt": "The new entry for “gënschteg” scrolls from top to bottom: “🔊 Écouter” (listen), the meanings, the example sentences with their 🔊, the “Identité du mot” (word identity) table (comparative, superlative, pronunciation, translations into German, English and Portuguese, frequency), the declension, the other forms in a grid, then the buttons “Voir ma carte dans Mäi Carnet” (see my card), “Copier le mot” (copy the word) and “Voir sur le dictionnaire officiel” (see in the official dictionary). The screens are in French.",
+     "legende": "A word’s whole entry, down to the link to its card."
+    }
+   ],
+   "image": "Screenshots/lux_wierderbuch_44_3.png",
+   "image_alt": "The entry for the word “gënschteg” in the Wierderbuch, before and now. 1. Before: the word, “Adjectif” (adjective), the meanings “favorable” and “avantageux”, two example sentences, the other forms on one line and two buttons. 2. Now: under “Adjectif”, the “🔊 Écouter” (listen) button; then the meanings, the two example sentences, each with its 🔊 button, and the start of the “Identité du mot” (word identity) table: comparative, superlative, pronunciation. The screens are in French.",
+   "image_legende": "The old entry, and the top of the new one."
+  },
+  {
+   "version": "44.2.0",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Vos cartes arrivent dans une pochette à déchirer",
+       "texte": "Quand vous bouclez une partie, la pochette arrive fermée, comme un vrai paquet de cartes. Glissez le doigt le long des pointillés, la bande du haut se détache et s'envole, et vos cartes sortent. Un simple appui l'ouvre aussi. Jusqu'ici ce geste était réservé aux cartes en papier ; il est maintenant la récompense de chaque partie gagnée."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "langue": "fr"
+  },
   {
    "version": "44.1.0",
    "date": "2026-12-13",
@@ -308,94 +366,6 @@
    "image": "Screenshots/lux_fiche_du_mot_43.png",
    "image_alt": "The page of the word “goen”, in three screens. 1. At the top, the card as a thumbnail and three badges: “Level A1 · Verbs 1 · 1/32”, “Common”, “Won once”, then the identity table: verb, past participle “gaangen”, auxiliary “sinn”, pronunciation, A1 level, the meaning in German, French and Portuguese, the frequency, and the “Listen” button. 2. The meanings, then the conjugation tab open on the perfect tense: “si gaangen”, “bass gaangen”… and the other forms of the word, the ones won in bold. 3. For the word “Haus”: “Where to find this word again”, one bar for Kräizwuert (7 grids, 2.5% of 285) and one for Wuertlück (2 sentences); the same series, the card “Haus” and eleven empty slots with their word; the review curve, which climbs to level 3, starts again from 0 after a red dot and climbs back to level 4.",
    "image_legende": "The word page: its identity, its conjugation, its series, where to find it again and its reviews over time. The screens are shown in French."
-  },
-  {
-   "version": "42.2.1",
-   "date": "2026-12-11",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "“Receive” asks for the camera straight away",
-       "texte": "The first time, the phone asks its question as soon as you tap “Receive”, with no window before it. Accept, and the camera opens so you can aim at the code."
-      },
-      {
-       "titre": "If you refused the camera, the app tells you what to do",
-       "texte": "Tap “Receive” again and allow it, or, if the phone no longer asks, open its settings in one tap."
-      },
-      {
-       "titre": "The card tour simply says what to do",
-       "texte": "The “The camera” bubble invites you to allow access so you can scan the code."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_recevoir_sans_detour.gif",
-     "alt": "Receiving a card, in four screens. 1. In their collection, the person taps “Receive” at the top. 2. The phone asks “Allow De Lëtzebuerger Clavier to take pictures and record video?”; they choose “While using the app”. 3. The camera opens and aims at the code shown by the other phone. 4. The card “Mantel” opens in their collection.",
-     "legende": "“Receive”, accept, aim: the card arrives. The phone's question and the camera image are reconstructed; they look different from one phone to another."
-    },
-    {
-     "image": "Screenshots/lux_camera_refusee.gif",
-     "alt": "After a refusal, in two screens of the collection. 1. A message at the bottom of the screen says: “To scan the code, tap “Receive” and allow the camera.” 2. When the phone no longer asks, a window says “To scan the code, allow the camera in your phone's settings.”, with the buttons “Open settings” and “Cancel”.",
-     "legende": "If the camera was refused, the app tells you what to do, or opens the settings in one tap."
-    },
-    {
-     "image": "Screenshots/lux_visite_camera.png",
-     "alt": "The “The camera” bubble of the collection tour, step 4 of 4: “The first time, the phone asks for access to the camera: accept it so you can scan the code. If you close the screen before the end, the code stays at the top of your collection.”",
-     "legende": "The tour simply says what to do."
-    }
-   ],
-   "image": "Screenshots/lux_recevoir_sans_detour.gif",
-   "image_alt": "Receiving a card, in four screens. 1. In their collection, the person taps “Receive” at the top. 2. The phone asks “Allow De Lëtzebuerger Clavier to take pictures and record video?”; they choose “While using the app”. 3. The camera opens and aims at the code shown by the other phone. 4. The card “Mantel” opens in their collection.",
-   "image_legende": "“Receive”, accept, aim: the card arrives. The phone's question and the camera image are reconstructed; they look different from one phone to another."
-  },
-  {
-   "version": "42.2.0",
-   "date": "2026-12-11",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "Giving a card now takes a single code",
-       "texte": "You tap “Give”: the card leaves your collection and a code appears on your phone. The other person taps “Receive”, aims at that code, and the card arrives in their collection. No more each showing a code and scanning the other's."
-      },
-      {
-       "titre": "“Receive” opens the camera straight away",
-       "texte": "It reads the code of another phone as well as that of a paper card, with no menu to choose from first."
-      },
-      {
-       "titre": "The card tour shows the new exchange",
-       "texte": "The “Giving, step by step” bubble tells it in three steps, with its animation."
-      },
-      {
-       "titre": "Update both phones before swapping",
-       "texte": "An older version cannot read the new code."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_echange_un_code.gif",
-     "alt": "Swapping a card, in five screens of the collection. 1. The giver has opened their card “Mantel” and taps the “Give” button at the bottom. 2. A window asks “Give « Mantel » away?” and explains that the card leaves the collection and a code appears; they tap “Give”. 3. A large square code appears under the title “« Mantel » has left your notebook”, with the buttons “Done, it has arrived” and “Later”. 4. On the other phone, the receiver taps “Receive” at the top of their collection; the first time, a window explains that the camera is only used to read the code. 5. After aiming at the code, the card “Mantel” opens in their collection, with the “Received as Gift” medallion.",
-     "legende": "A single code: the giver shows it, the receiver aims at it."
-    }
-   ],
-   "image": "Screenshots/lux_echange_un_code.gif",
-   "image_alt": "Swapping a card, in five screens of the collection. 1. The giver has opened their card “Mantel” and taps the “Give” button at the bottom. 2. A window asks “Give « Mantel » away?” and explains that the card leaves the collection and a code appears; they tap “Give”. 3. A large square code appears under the title “« Mantel » has left your notebook”, with the buttons “Done, it has arrived” and “Later”. 4. On the other phone, the receiver taps “Receive” at the top of their collection; the first time, a window explains that the camera is only used to read the code. 5. After aiming at the code, the card “Mantel” opens in their collection, with the “Received as Gift” medallion.",
-   "image_legende": "A single code: the giver shows it, the receiver aims at it."
   }
  ]
 }

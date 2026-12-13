@@ -7,6 +7,34 @@
     "Rapidité": "Speed",
     "Confidentialité": "Privacy"
   },
+  "44.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The Wierderbuch tells you much more about each word",
+            "texte": "Tap a word in the list: its entry lets you hear it with 🔊, reads its example sentences, gives its plural or its conjugation, its pronunciation, its translations into German, English and Portuguese, and its synonyms, which you can tap to go to their entry. It is the full entry of the cards in Mäi Carnet, now for every word in the dictionary."
+          },
+          {
+            "titre": "From the dictionary to your card",
+            "texte": "If you have already won a word’s card, “Voir ma carte dans Mäi Carnet” (see my card in Mäi Carnet) opens it directly. Otherwise, the entry tells you which games to find it in."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The entry for the word “gënschteg” in the Wierderbuch, before and now. 1. Before: the word, “Adjectif” (adjective), the meanings “favorable” and “avantageux”, two example sentences, the other forms on one line and two buttons. 2. Now: under “Adjectif”, the “🔊 Écouter” (listen) button; then the meanings, the two example sentences, each with its 🔊 button, and the start of the “Identité du mot” (word identity) table: comparative, superlative, pronunciation. The screens are in French.",
+        "legende": "The old entry, and the top of the new one."
+      },
+      {
+        "alt": "The new entry for “gënschteg” scrolls from top to bottom: “🔊 Écouter” (listen), the meanings, the example sentences with their 🔊, the “Identité du mot” (word identity) table (comparative, superlative, pronunciation, translations into German, English and Portuguese, frequency), the declension, the other forms in a grid, then the buttons “Voir ma carte dans Mäi Carnet” (see my card), “Copier le mot” (copy the word) and “Voir sur le dictionnaire officiel” (see in the official dictionary). The screens are in French.",
+        "legende": "A word’s whole entry, down to the link to its card."
+      }
+    ]
+  },
   "44.1.0": {
     "intro": "",
     "sections": [
