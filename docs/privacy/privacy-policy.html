@@ -97,8 +97,8 @@
 <button type="button" class="theme-toggle fixed" aria-label="Changer de thème">🌙</button>
 <h1>Politique de Confidentialité - Lëtzebuergesch Clavier</h1>
 <p><strong>Date d'entrée en vigueur :</strong> 19 septembre 2025<br>
-<strong>Dernière mise à jour :</strong> 12 décembre 2026<br>
-<strong>Version :</strong> 3.5 (échange de cartes en un seul code)<br>
+<strong>Dernière mise à jour :</strong> 13 décembre 2026<br>
+<strong>Version :</strong> 3.6 (le bouton 🔊 du carnet)<br>
 <strong>Application :</strong> Lëtzebuergesch Clavier<br>
 <strong>Nom du package :</strong> com.potomitan.luxkeyboard</p>
 <hr>
@@ -112,7 +112,7 @@
 <h2>📱 À propos de l'Application</h2>
 <p><strong>Lëtzebuergesch Clavier</strong> est un clavier virtuel pour appareils Android qui permet de saisir du texte en luxembourgeois avec des suggestions intelligentes et des corrections automatiques.</p>
 <blockquote>
-<p><strong>En une phrase :</strong> ce que vous tapez ne quitte jamais votre téléphone. La seule exception est la <strong>dictée vocale</strong> : quand vous appuyez sur le micro, votre voix est envoyée au service <strong>LuxASR de l'Université du Luxembourg</strong>, qui la transforme en texte sans la conserver. Si vous n'appuyez jamais sur le micro, rien ne part. Tous les détails sont dans la section <a href="#dictee-vocale">🎙️ La dictée vocale</a>.</p>
+<p><strong>En une phrase :</strong> ce que vous tapez ne quitte jamais votre téléphone. La seule exception est la <strong>dictée vocale</strong> : quand vous appuyez sur le micro, votre voix est envoyée au service <strong>LuxASR de l'Université du Luxembourg</strong>, qui la transforme en texte sans la conserver. Si vous n'appuyez jamais sur le micro, rien ne part. Tous les détails sont dans la section <a href="#dictee-vocale">🎙️ La dictée vocale</a>. Le bouton 🔊 du carnet, lui, télécharge les enregistrements du dictionnaire officiel sur lod.lu, sans rien envoyer de vous (<a href="#sons-lod">🔊 Les enregistrements du dictionnaire</a>).</p>
 </blockquote>
 <h3>Fonctionnalités principales :</h3>
 <ul>
@@ -132,7 +132,7 @@
 <h2>🔒 Résumé Data Safety Google Play</h2>
 <p><strong>Cette section remplit les exigences de sécurité des données du Google Play Store et fournit un aperçu complet de nos pratiques.</strong></p>
 <h3>✅ Résumé de la Collecte de Données</h3>
-<p><strong>Nous, éditeur de l'application, ne recevons aucune donnée personnelle.</strong> Ce que vous tapez n'est ni collecté, ni partagé, ni transmis. <strong>Une seule donnée quitte le téléphone : votre voix, quand vous utilisez la dictée.</strong> Elle part directement vers l'Université du Luxembourg pour être transcrite, sans passer par nous (voir <a href="#dictee-vocale">🎙️ La dictée vocale</a>).</p>
+<p><strong>Nous, éditeur de l'application, ne recevons aucune donnée personnelle.</strong> Ce que vous tapez n'est ni collecté, ni partagé, ni transmis. <strong>Une seule donnée quitte le téléphone : votre voix, quand vous utilisez la dictée.</strong> Elle part directement vers l'Université du Luxembourg pour être transcrite, sans passer par nous (voir <a href="#dictee-vocale">🎙️ La dictée vocale</a>). Le bouton 🔊 du carnet télécharge des enregistrements publics sur lod.lu, sans rien envoyer de vous (voir <a href="#sons-lod">🔊 Les enregistrements du dictionnaire</a>).</p>
 <table>
 <thead>
 <tr>
@@ -251,14 +251,14 @@
 <li><strong>Chiffrement au repos :</strong> Non applicable (aucun stockage de données sur nos serveurs)</li>
 <li><strong>Suppression des données :</strong> Non applicable (aucune donnée collectée à supprimer)</li>
 <li><strong>Privacy by Design :</strong> L'architecture de l'app empêche toute collecte de données par conception</li>
-<li><strong>Fonctionnement hors ligne :</strong> La frappe, les suggestions, le correcteur et les jeux fonctionnent entièrement sans Internet. Seule la dictée vocale en a besoin</li>
+<li><strong>Fonctionnement hors ligne :</strong> La frappe, les suggestions, le correcteur et les jeux fonctionnent entièrement sans Internet. Seules la dictée vocale et la première écoute d'un 🔊 en ont besoin</li>
 <li><strong>Aucun suivi tiers :</strong> Pas d'analytics, pas de SDK publicitaires</li>
 <li><strong>Aucun serveur backend :</strong> Nous n'avons aucune infrastructure collectant ou stockant des données utilisateur. La dictée est traitée par le serveur de l'Université du Luxembourg, pas par un serveur à nous</li>
 <li><strong>Sandbox Android :</strong> L'app fonctionne dans le bac à sable Android avec permissions restreintes</li>
 <li><strong>Audit du code :</strong> Code open source disponible pour examen de sécurité</li>
 </ul>
 <h3>🛡️ Services et SDK Tiers</h3>
-<p><strong>Nous n'utilisons qu'un seul service tiers, et uniquement pour la dictée vocale : LuxASR, de l'Université du Luxembourg.</strong> Il ne reçoit que votre voix, et seulement quand vous appuyez sur le micro. Aucun autre service tiers n'est utilisé. Spécifiquement :</p>
+<p><strong>Nous n'utilisons que deux services extérieurs, chacun pour une seule fonction : LuxASR, de l'Université du Luxembourg, pour la dictée vocale, et lod.lu pour le 🔊 du carnet, qui ne reçoit que la demande d'un enregistrement.</strong> LuxASR ne reçoit que votre voix, et seulement quand vous appuyez sur le micro. Aucun autre service tiers n'est utilisé. Spécifiquement :</p>
 <ul>
 <li>❌ Pas de services d'analytics (Google Analytics, Firebase Analytics, etc.)</li>
 <li>❌ Pas de réseaux publicitaires (AdMob, Facebook Audience Network, etc.)</li>
@@ -272,6 +272,7 @@
 <p><strong>Les seules interactions tierces sont :</strong></p>
 <ul>
 <li><strong>LuxASR (Université du Luxembourg)</strong>, pour transcrire votre voix quand vous dictez</li>
+<li><strong>lod.lu (Zenter fir d'Lëtzebuerger Sprooch)</strong>, pour télécharger l'enregistrement d'un mot ou d'une phrase quand vous touchez 🔊 (voir <a href="#sons-lod">🔊 Les enregistrements du dictionnaire</a>)</li>
 <li><strong>Google Play Services</strong>, pour la distribution et les mises à jour de l'application, et les rapports de plantage automatiques (anonymes, gérés par Google)</li>
 </ul>
 <p>Les rapports de plantage sont standard pour toutes les applications Google Play et échappent à notre contrôle.</p>
@@ -284,7 +285,7 @@
 <li><strong>Aucun compte requis :</strong> Aucune création de compte, connexion ou inscription nécessaire</li>
 <li><strong>Désinstaller = Suppression complète :</strong> La désinstallation supprime toutes les données de l'app de l'appareil</li>
 <li><strong>Pas de sync cloud :</strong> Vos données de frappe, réglages et progression ne quittent jamais votre appareil, rien n'est stocké à distance</li>
-<li><strong>Mode hors ligne :</strong> Le clavier fonctionne sans Internet ; seule la dictée vocale en a besoin</li>
+<li><strong>Mode hors ligne :</strong> Le clavier fonctionne sans Internet ; seules la dictée vocale et la première écoute d'un 🔊 en ont besoin</li>
 <li><strong>Dictée sous votre contrôle :</strong> Rien n'est envoyé tant que vous n'appuyez pas sur le micro. Vous pouvez refuser l'accès au micro à Android, le clavier fonctionne alors exactement pareil, sans dictée</li>
 </ul>
 <hr>
@@ -326,7 +327,7 @@
 <hr>
 <p><a id="dictee-vocale"></a></p>
 <h2>🎙️ La dictée vocale (LuxASR, Université du Luxembourg)</h2>
-<p>La dictée est la seule fonction de l'application qui envoie quelque chose hors du téléphone. Voici exactement quoi, quand, à qui, et ce qu'il en advient.</p>
+<p>La dictée est la seule fonction de l'application qui envoie quelque chose de vous hors du téléphone. Voici exactement quoi, quand, à qui, et ce qu'il en advient.</p>
 <h3>Ce qui est envoyé</h3>
 <ul>
 <li><strong>Uniquement votre voix</strong>, sous forme de son (16 000 échantillons par seconde), pendant que le micro est ouvert.</li>
@@ -392,8 +393,26 @@
    - Statistiques locales pour affichage dans l'app (ex: "Vous avez appris 250 mots !")
    - Jamais envoyées nulle part</p>
 </li>
+<li>
+<p><strong>Les sons déjà écoutés :</strong>
+   - Les enregistrements du dictionnaire touchés avec 🔊, gardés dans le cache de l'application pour se réécouter sans connexion
+   - 20 Mo au plus : au-delà, les plus anciennement écoutés sont effacés
+   - Aucune information sur vous</p>
+</li>
 </ol>
 <p><strong>Toutes ces données sont automatiquement supprimées lorsque vous désinstallez l'app.</strong> Il n'y a pas de données résiduelles sur nos serveurs car nous n'avons pas de serveurs. Aucune donnée de dictée n'est gardée sur le téléphone.</p>
+<hr>
+<p><a id="sons-lod"></a></p>
+<h2>🔊 Les enregistrements du dictionnaire (lod.lu)</h2>
+<p>Dans la fiche d'un mot du carnet, le bouton 🔊 fait entendre le mot ou une phrase d'exemple. Ce sont les enregistrements du Lëtzebuerger Online Dictionnaire (LOD), le dictionnaire officiel du Zenter fir d'Lëtzebuerger Sprooch.</p>
+<h3>Ce qui est demandé</h3>
+<p>Quand vous touchez 🔊, le téléphone télécharge l'enregistrement sur <code>lod.lu</code>, en connexion chiffrée. Rien de vous n'est envoyé : ni ce que vous tapez, ni votre carnet, ni votre voix. Le site reçoit seulement ce que reçoit tout site web consulté : l'adresse IP de la connexion et le nom du fichier demandé, c'est-à-dire le mot ou la phrase écoutés. La demande ne porte ni identifiant, ni cookie, ni le modèle de votre téléphone.</p>
+<h3>Quand</h3>
+<p>Seulement quand vous touchez 🔊, et seulement la première fois pour chaque son. Si vous ne touchez jamais 🔊, l'application ne contacte jamais lod.lu.</p>
+<h3>Ce qui reste sur le téléphone</h3>
+<p>Chaque son écouté est gardé dans le cache de l'application, pour se réécouter sans connexion. Ce cache ne dépasse jamais 20 Mo : au-delà, les sons écoutés il y a le plus longtemps sont effacés. Il ne contient que des enregistrements du dictionnaire, rien sur vous. Il disparaît avec « Vider le cache » dans les paramètres d'Android, ou à la désinstallation.</p>
+<h3>À qui</h3>
+<p>Au Zenter fir d'Lëtzebuerger Sprooch, qui publie le LOD. Nous ne recevons rien. Comme tout site web, lod.lu peut garder la trace des connexions dans ses journaux, selon ses propres règles.</p>
 <hr>
 <h2>📰 La newsletter du site</h2>
 <p>Sur le site, vous pouvez vous inscrire à la newsletter avec votre adresse e-mail. Elle est conservée par Brevo, le service qui envoie la lettre, et ne sert qu'à vous l'envoyer. Rien d'autre ne vous est demandé, et rien ne passe par l'application : le clavier ne connaît pas votre adresse. Pour vous désabonner, utilisez le lien en bas de chaque lettre. Pour faire effacer votre adresse, écrivez à <a href="mailto:medhi.famibelle@gmail.com">medhi.famibelle@gmail.com</a>.</p>
@@ -483,12 +502,12 @@
 <strong>Contrôle utilisateur :</strong> Refusez-la à l'invite, ou retirez-la dans Infos app &gt; Autorisations ; le clavier fonctionne alors sans dictée<br>
 <strong>Emplacement des données :</strong> La voix est envoyée en direct à l'Université du Luxembourg pour transcription, jamais stockée sur le téléphone</p>
 <h3>5️⃣ INTERNET et ACCESS_NETWORK_STATE (Automatiques, sans invite)</h3>
-<p><strong>Ce qu'elles font :</strong> INTERNET permet d'ouvrir la connexion de la dictée ; ACCESS_NETWORK_STATE permet de savoir si un réseau est disponible<br>
-<strong>Pourquoi nous en avons besoin :</strong> Uniquement pour la dictée vocale. Sans réseau, le micro apparaît barré au lieu de vous faire attendre pour rien<br>
-<strong>Impact sur la vie privée :</strong> La seule connexion ouverte est celle de la dictée, vers <code>luxasr.uni.lu</code>, quand vous appuyez sur le micro. Ni la frappe, ni les suggestions, ni le correcteur, ni les jeux n'utilisent le réseau<br>
+<p><strong>Ce qu'elles font :</strong> INTERNET ouvre la connexion de la dictée et télécharge les enregistrements du 🔊 ; ACCESS_NETWORK_STATE dit si un réseau est disponible<br>
+<strong>Pourquoi nous en avons besoin :</strong> Pour la dictée vocale et le 🔊 du carnet. Sans réseau, le micro apparaît barré et un 🔊 pas encore écouté apparaît grisé, au lieu de vous faire attendre pour rien<br>
+<strong>Impact sur la vie privée :</strong> Deux connexions possibles, toutes deux après un geste de votre part : <code>luxasr.uni.lu</code> quand vous dictez, <code>lod.lu</code> quand vous touchez le 🔊 d'un son pas encore écouté. Ni la frappe, ni les suggestions, ni le correcteur, ni les jeux n'utilisent le réseau<br>
 <strong>Ce qu'elles NE PEUVENT PAS faire :</strong> Envoyer ce que vous tapez : le code qui gère la frappe ne contient aucun envoi réseau, ce que le code source public permet de vérifier<br>
-<strong>Contrôle utilisateur :</strong> Ne pas utiliser la dictée suffit : aucune connexion n'est alors ouverte<br>
-<strong>Emplacement des données :</strong> Aucune donnée n'est envoyée en dehors de la voix dictée</p>
+<strong>Contrôle utilisateur :</strong> Ne pas utiliser la dictée ni le 🔊 suffit : aucune connexion n'est alors ouverte<br>
+<strong>Emplacement des données :</strong> Aucune donnée n'est envoyée en dehors de la voix dictée ; le 🔊 ne fait que télécharger</p>
 <h3>6️⃣ CAMERA (Demandée au premier scan d'une carte)</h3>
 <p><strong>Ce qu'elle fait :</strong> Permet de lire le code carré (code QR) qu'affiche un autre téléphone, ou qui est imprimé sur une carte en papier, quand on reçoit une carte du carnet<br>
 <strong>Pourquoi nous en avons besoin :</strong> Uniquement pour recevoir une carte. Le clavier, la dictée et les jeux ne s'en servent pas<br>
@@ -509,11 +528,11 @@
 <li><strong>READ_CALL_LOG :</strong> Pas d'historique d'appels</li>
 <li><strong>BLUETOOTH / NFC :</strong> Pas de collecte de données sans fil</li>
 </ul>
-<p><strong>À propos de l'autorisation INTERNET :</strong> les versions précédentes ne la demandaient pas du tout. Elle n'est arrivée qu'avec la dictée vocale, et ne sert qu'à elle : ce que vous tapez ne passe jamais par le réseau.</p>
+<p><strong>À propos de l'autorisation INTERNET :</strong> les versions précédentes ne la demandaient pas du tout. Elle est arrivée avec la dictée vocale ; elle sert aussi, depuis la version 43.0.0, au 🔊 du carnet. Ce que vous tapez ne passe jamais par le réseau.</p>
 <hr>
 <h2>🤝 Partage de Données et Tiers</h2>
 <h3>Partage avec des Tiers :</h3>
-<p><strong>Nous partageons ZÉRO donnée avec des tiers</strong> car nous collectons zéro donnée. La seule chose qui quitte votre téléphone est votre voix, quand vous dictez, et elle va directement à l'Université du Luxembourg pour être transcrite (voir <a href="#dictee-vocale">🎙️ La dictée vocale</a>).</p>
+<p><strong>Nous partageons ZÉRO donnée avec des tiers</strong> car nous collectons zéro donnée. La seule chose qui quitte votre téléphone est votre voix, quand vous dictez, et elle va directement à l'Université du Luxembourg pour être transcrite (voir <a href="#dictee-vocale">🎙️ La dictée vocale</a>). Le 🔊 du carnet, lui, ne fait que télécharger des enregistrements publics sur lod.lu (voir <a href="#sons-lod">🔊 Les enregistrements du dictionnaire</a>).</p>
 <p>La newsletter du site est à part : si vous vous y inscrivez, votre adresse e-mail est gardée par Brevo pour vous l'envoyer (voir <a href="#-la-newsletter-du-site">📰 La newsletter du site</a>).</p>
 <p>Soyons explicites sur ce que nous <strong>ne faisons pas</strong> :</p>
 <ul>
@@ -587,6 +606,7 @@
 <ul>
 <li><strong>Préférences de l'App :</strong> Stockées jusqu'à ce que vous effaciez les données de l'app ou désinstalliez</li>
 <li><strong>Progression de Gamification :</strong> Stockée jusqu'à ce que vous effaciez les données de l'app ou désinstalliez</li>
+<li><strong>Sons écoutés :</strong> Gardés jusqu'à être remplacés par de plus récents, ou effacés par « Vider le cache » ou la désinstallation</li>
 </ul>
 <h3>Comment Supprimer Vos Données :</h3>
 <p><strong>Option 1 : Effacer les Préférences de l'App (Garder l'App Installée)</strong></p>
@@ -804,7 +824,7 @@ Ceci est contrôlé par la politique de confidentialité de Google, pas la nôtr
 </ul>
 <h3>Contrôle de Version :</h3>
 <ol>
-<li><strong>Numéro de Version :</strong> Chaque mise à jour incrémente la version (Actuelle : <strong>3.5</strong>)</li>
+<li><strong>Numéro de Version :</strong> Chaque mise à jour incrémente la version (Actuelle : <strong>3.6</strong>)</li>
 <li><strong>Date d'Entrée en Vigueur :</strong> Mise à jour en haut de ce document</li>
 <li><strong>Historique des Changements :</strong> Disponible sur notre dépôt GitHub</li>
 <li><strong>Changements Importants :</strong> Seront mis en évidence dans les annonces de mise à jour</li>
@@ -824,7 +844,12 @@ Ceci est contrôlé par la politique de confidentialité de Google, pas la nôtr
 <li>Option de réviser les changements avant d'accepter</li>
 </ul>
 <h3>Historique des Changements :</h3>
-<p><strong>Version 3.5 (12 décembre 2026) :</strong></p>
+<p><strong>Version 3.6 (13 décembre 2026) :</strong></p>
+<ul>
+<li>Nouvelle section : le bouton 🔊 du carnet, qui télécharge sur lod.lu les enregistrements du dictionnaire officiel (versions 43.0.0 et 44.1.0) ; ce que reçoit le site ; les sons écoutés gardés sur le téléphone, 20 Mo au plus</li>
+<li>Rien n'est collecté par nous</li>
+</ul>
+<p><strong>Version 3.5 (12 décembre 2026) :</strong></p>
 <ul>
 <li>Échange de cartes : un seul code, affiché par le téléphone du donneur et lu par l'autre (version 42.2.0) ; ce qu'il contient</li>
 <li>L'appareil photo s'ouvre après un appui sur « Recevoir » dans le carnet (version 42.2.1)</li>
@@ -1012,6 +1037,7 @@ Ceci est contrôlé par la politique de confidentialité de Google, pas la nôtr
 <li>🔒 <strong>Zéro collecte de données :</strong> Nous ne collectons, ne stockons ni ne partageons AUCUNE donnée personnelle</li>
 <li>📱 <strong>Frappe 100% hors ligne :</strong> Ce que vous tapez ne quitte jamais votre téléphone</li>
 <li>🎙️ <strong>Dictée vocale facultative :</strong> Quand vous appuyez sur le micro, votre voix part à l'Université du Luxembourg pour être transcrite, puis est effacée</li>
+<li>🔊 <strong>Écouter un mot :</strong> Le bouton 🔊 du carnet télécharge l'enregistrement sur lod.lu, sans rien envoyer de vous, et le garde pour le réécouter hors ligne</li>
 <li>🚫 <strong>Aucun suivi :</strong> Pas d'analytics, pas de pubs, pas de SDK tiers</li>
 <li>🎓 <strong>App éducative :</strong> Construite pour promouvoir l'apprentissage du luxembourgeois</li>
 <li>🆓 <strong>Complètement gratuite :</strong> Pas d'achats intégrés, pas de fonctionnalités premium</li>
@@ -1102,7 +1128,7 @@ Ceci est contrôlé par la politique de confidentialité de Google, pas la nôtr
 
 <div class="footer">
     <p><strong>Contact :</strong> medhi.famibelle@gmail.com</p>
-    <p><em>Dernière mise à jour : 12 décembre 2026</em></p>
+    <p><em>Dernière mise à jour : 13 décembre 2026</em></p>
 </div>
 </body>
 </html>
