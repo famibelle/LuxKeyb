@@ -14,6 +14,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### ✨ Nouveautés
 
 - **La carte se retourne d'un geste vif** : touchez la carte ouverte, elle bascule d'un coup sec puis se pose doucement sur sa fiche, en un seul tour, comme une vraie carte qu'on retourne du bout des doigts. Pendant le geste, on la voit tourner en relief.
+- **Le dos de la carte se lit d'un coup d'œil** : retournez une carte, son dos tient maintenant en entier, sans rien faire défiler. On y lit le mot, sa nature, son premier sens, d'où vient la carte et où elle en est de sa révision, avec une petite jauge. Tout le reste est dans « Voir toute la fiche ».
 
 ## [44.0.1] - 2026-12-13
 
