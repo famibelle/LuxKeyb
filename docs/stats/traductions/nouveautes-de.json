@@ -19,6 +19,10 @@
           {
             "titre": "Die Rückseite der Karte auf einen Blick",
             "texte": "Drehen Sie eine Karte um: Ihre Rückseite passt jetzt ganz hinein, ohne Scrollen. Dort stehen das Wort, seine Wortart, seine erste Bedeutung, woher die Karte kommt und wie weit ihre Wiederholung ist, mit einer kleinen Anzeige. Alles andere steht unter „Den ganzen Eintrag ansehen“."
+          },
+          {
+            "titre": "Die Beispielsätze anhören",
+            "texte": "In „Voir toute la fiche“ (ganzer Eintrag) hat jetzt jeder Beispielsatz seine eigene 🔊-Taste. Tippen Sie darauf, und eine Stimme aus dem offiziellen Wörterbuch (lod.lu) liest ihn Ihnen vor: Sie hören das Wort in einem echten Satz, mit Betonung und Satzmelodie. Dafür ist eine Verbindung nötig."
           }
         ]
       }
@@ -31,6 +35,11 @@
       {
         "alt": "Die Rückseite der sehr seltenen Karte „gënschteg“, vorher und jetzt. 1. Vorher: das Wort, seine Wortart, zwei Bedeutungen, zwei Beispielsätze, dann die Liste der anderen Formen, unten von der Karte abgeschnitten. 2. Jetzt: oben das Abzeichen „Très rare“ (sehr selten) und die Nummer „n° 003“; das Wort, „Adjectif“ (Adjektiv), der Satz zur Seltenheit und die Bedeutung „favorable“; zwei Felder, „Votre carte“ (Ihre Karte: gewonnen am 13. Dezember 2026 bei Wuertplaz) und „Révision“ (Wiederholung: eine Anzeige mit sechs Stufen, Stufe 0 von 6, nächste Wiederholung heute); unten die Schaltfläche „Voir toute la fiche“ (den ganzen Eintrag ansehen). Die Bildschirme sind auf Französisch.",
         "legende": "Die alte Rückseite, unten abgeschnitten, und die neue, die ganz hineinpasst."
+      },
+      {
+        "alt": "1. Die Rückseite der Karte „gënschteg“; ein Finger tippt auf „Voir toute la fiche“ (ganzer Eintrag). 2. Der Eintrag öffnet sich und scrollt bis zu „Exemples“ (Beispiele). 3. Zwei Sätze, jeder mit einer runden 🔊-Taste rechts. 4. Der Finger tippt auf das 🔊 des zweiten Satzes, „dee Restaurant huet vill Clienten, well e gënschteg läit“: Die Taste wird kurz blasser, bis der Ton da ist. Die Bildschirme sind auf Französisch.",
+        "legende": "Ein 🔊 am Ende jedes Beispielsatzes: einmal tippen, und man hört ihn.",
+        "son_legende": "Hören Sie ihn an: „dee Restaurant huet vill Clienten, well e gënschteg läit“ („dieses Restaurant hat viele Gäste, weil es günstig liegt“). Aufnahme aus dem offiziellen Wörterbuch (lod.lu)."
       }
     ]
   },

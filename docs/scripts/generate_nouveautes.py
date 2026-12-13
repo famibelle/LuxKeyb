@@ -249,6 +249,8 @@ def traduire_version(v, t, glossaire):
     for vue, tv in zip(sortie.get("images", []), t.get("images", [])):
         vue["alt"] = tv.get("alt", vue["alt"])
         vue["legende"] = tv.get("legende", vue["legende"])
+        if "son" in vue:
+            vue["son_legende"] = tv.get("son_legende", vue["son_legende"])
     if sortie.get("images"):
         sortie["image_alt"] = sortie["images"][0]["alt"]
         sortie["image_legende"] = sortie["images"][0]["legende"]
@@ -300,6 +302,9 @@ def main():
                 "image": x["image"],
                 "alt": x.get("alt", ""),
                 "legende": x.get("legende", ""),
+                # Un extrait sonore sous l'image (le 🔊 des phrases, 44.1.0).
+                **({"son": x["son"], "son_legende": x.get("son_legende", "")}
+                   if x.get("son") else {}),
             }
             for x in vues if x.get("image")
         ]

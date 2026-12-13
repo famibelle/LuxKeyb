@@ -20,6 +20,10 @@
       {
        "titre": "The back of the card at a glance",
        "texte": "Turn a card over: its back now fits in full, with nothing to scroll. It shows the word, its type, its first meaning, where the card came from and how far along its review is, with a small gauge. Everything else is in “See the full entry”."
+      },
+      {
+       "titre": "Listen to the example sentences",
+       "texte": "In “See the full entry”, every example sentence now has its own 🔊 button. Tap it and a voice from the official dictionary (lod.lu) reads it to you: you hear the word in a real sentence, with its accent and melody. A connection is needed."
       }
      ],
      "texte": "",
@@ -36,6 +40,13 @@
      "image": "Screenshots/lux_dos_carte_44_1.png",
      "alt": "The back of the very rare card “gënschteg”, before and now. 1. Before: the word, its type, two meanings, two example sentences, then the list of other forms, cut off by the bottom of the card. 2. Now: at the top, the “Très rare” (very rare) badge and the number “n° 003”; the word, “Adjectif” (adjective), the rarity sentence and the meaning “favorable”; two boxes, “Votre carte” (your card: won on 13 December 2026 in Wuertplaz) and “Révision” (review: a six-step gauge, level 0 of 6, next review today); at the bottom, the “Voir toute la fiche” (see the full entry) button. The screens are in French.",
      "legende": "The old back, cut off at the bottom, and the new one, which fits in full."
+    },
+    {
+     "image": "Screenshots/lux_phrase_son_44_1.gif",
+     "alt": "1. The back of the card “gënschteg”; a finger taps “Voir toute la fiche” (see the full entry). 2. The word sheet opens and scrolls down to “Exemples” (examples). 3. Two sentences, each with a round 🔊 button on the right. 4. The finger taps the 🔊 of the second sentence, “dee Restaurant huet vill Clienten, well e gënschteg läit”: the button fades for a moment while the sound arrives. The screens are in French.",
+     "legende": "A 🔊 at the end of every example sentence: one tap and you hear it.",
+     "son": "sons/lux_phrase_genschteg_44_1.m4a",
+     "son_legende": "Listen to it: “dee Restaurant huet vill Clienten, well e gënschteg läit” (“this restaurant has many customers because it is well located”). Recording from the official dictionary (lod.lu)."
     }
    ],
    "image": "Screenshots/lux_demi_tour_44_1.gif",

@@ -20,6 +20,10 @@
       {
        "titre": "O verso da carta num relance",
        "texte": "Vire uma carta: o verso cabe agora por inteiro, sem nada para deslizar. Mostra a palavra, a sua classe, o primeiro significado, de onde vem a carta e em que ponto está a sua revisão, com um pequeno indicador. Todo o resto está em «Ver a ficha completa»."
+      },
+      {
+       "titre": "Ouça as frases de exemplo",
+       "texte": "Em « Voir toute la fiche » (ver a ficha completa), cada frase de exemplo tem agora o seu botão 🔊. Toque nele e uma voz do dicionário oficial (lod.lu) lê-a para si: ouve a palavra numa frase verdadeira, com o sotaque e a entoação. É precisa uma ligação."
       }
      ],
      "texte": "",
@@ -36,6 +40,13 @@
      "image": "Screenshots/lux_dos_carte_44_1.png",
      "alt": "O verso da carta muito rara «gënschteg», antes e agora. 1. Antes: a palavra, a sua classe, dois significados, duas frases de exemplo e depois a lista das outras formas, cortada pelo fundo da carta. 2. Agora: em cima, a pastilha «Très rare» (muito rara) e o número «n° 003»; a palavra, «Adjectif» (adjetivo), a frase sobre a raridade e o significado «favorable»; duas caixas, «Votre carte» (a sua carta: ganha a 13 de dezembro de 2026 no Wuertplaz) e «Révision» (revisão: um indicador de seis níveis, nível 0 de 6, próxima revisão hoje); em baixo, o botão «Voir toute la fiche» (ver a ficha completa). Os ecrãs estão em francês.",
      "legende": "O verso antigo, cortado em baixo, e o novo, que cabe por inteiro."
+    },
+    {
+     "image": "Screenshots/lux_phrase_son_44_1.gif",
+     "alt": "1. O verso da carta « gënschteg »; um dedo toca em « Voir toute la fiche » (ver a ficha completa). 2. A ficha da palavra abre-se e desliza até « Exemples » (exemplos). 3. Duas frases, cada uma com um botão redondo 🔊 à direita. 4. O dedo toca no 🔊 da segunda frase, « dee Restaurant huet vill Clienten, well e gënschteg läit »: o botão fica mais claro por um instante, enquanto o som chega. Os ecrãs estão em francês.",
+     "legende": "Um 🔊 no fim de cada frase de exemplo: um toque e ouve-a.",
+     "son": "sons/lux_phrase_genschteg_44_1.m4a",
+     "son_legende": "Ouça-a: « dee Restaurant huet vill Clienten, well e gënschteg läit » (« este restaurante tem muitos clientes, porque está bem situado »). Gravação do dicionário oficial (lod.lu)."
     }
    ],
    "image": "Screenshots/lux_demi_tour_44_1.gif",

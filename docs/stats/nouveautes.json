@@ -20,6 +20,10 @@
       {
        "titre": "Le dos de la carte se lit d'un coup d'œil",
        "texte": "Retournez une carte, son dos tient maintenant en entier, sans rien faire défiler. On y lit le mot, sa nature, son premier sens, d'où vient la carte et où elle en est de sa révision, avec une petite jauge. Tout le reste est dans « Voir toute la fiche »."
+      },
+      {
+       "titre": "Écoutez les phrases d'exemple",
+       "texte": "Dans « Voir toute la fiche », chaque phrase d'exemple a maintenant son bouton 🔊. Touchez-le, et une voix du dictionnaire officiel (lod.lu) vous la lit : on entend le mot dans une vraie phrase, avec l'accent et la mélodie. Il faut une connexion."
       }
      ],
      "texte": "",
@@ -36,6 +40,13 @@
      "image": "Screenshots/lux_dos_carte_44_1.png",
      "alt": "Le dos de la carte très rare « gënschteg », avant et maintenant. 1. Avant : le mot, sa nature, deux sens, deux phrases d'exemple, puis la liste des autres formes, coupée par le bas de la carte. 2. Maintenant : en haut la pastille « Très rare » et le numéro « n° 003 » ; le mot, « Adjectif », « On le lit rarement : une belle prise ! » et le sens « favorable » ; deux cases, « Votre carte » (gagnée le 13 décembre 2026 dans Wuertplaz) et « Révision » (une jauge de six crans, niveau 0 sur 6, prochaine révision aujourd'hui) ; en bas, le bouton « Voir toute la fiche ».",
      "legende": "Le dos d'avant, coupé en bas, et le nouveau, qui tient en entier."
+    },
+    {
+     "image": "Screenshots/lux_phrase_son_44_1.gif",
+     "alt": "1. Le dos de la carte « gënschteg » ; un doigt touche « Voir toute la fiche ». 2. La fiche du mot s'ouvre et défile jusqu'aux « Exemples ». 3. Deux phrases, chacune avec un bouton rond 🔊 à droite. 4. Le doigt touche le 🔊 de la deuxième phrase, « dee Restaurant huet vill Clienten, well e gënschteg läit » : le bouton pâlit un instant, le temps que le son arrive.",
+     "legende": "Un 🔊 au bout de chaque phrase d'exemple : un toucher, et on l'entend.",
+     "son": "sons/lux_phrase_genschteg_44_1.m4a",
+     "son_legende": "Écoutez-la : « dee Restaurant huet vill Clienten, well e gënschteg läit » (« ce restaurant a beaucoup de clients, parce qu'il est bien situé »). Enregistrement du dictionnaire officiel (lod.lu)."
     }
    ],
    "image": "Screenshots/lux_demi_tour_44_1.gif",

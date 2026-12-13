@@ -78,6 +78,18 @@
       img.loading = 'lazy';
       fig.appendChild(img);
       if (vue.legende) fig.appendChild(el('figcaption', null, vue.legende));
+      // Un extrait sonore sous l'image : le lecteur du navigateur, chargé
+      // seulement quand on appuie sur lecture.
+      if (vue.son) {
+        var son = el('div', 'son');
+        var audio = el('audio');
+        audio.controls = true;
+        audio.preload = 'none';
+        audio.src = vue.son;
+        son.appendChild(audio);
+        if (vue.son_legende) son.appendChild(el('p', null, vue.son_legende));
+        fig.appendChild(son);
+      }
       body.appendChild(fig);
     });
 

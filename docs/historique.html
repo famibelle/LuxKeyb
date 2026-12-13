@@ -51,6 +51,9 @@ p{margin:0 0 12px;}
 .version .shot{margin:0 0 20px;}
 .version .shot img{width:100%;border:1px solid var(--line);border-radius:10px;display:block;}
 .version .shot figcaption{font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.5;}
+.version .shot .son{margin-top:10px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px;}
+.version .shot .son audio{width:100%;display:block;}
+.version .shot .son p{font-size:13px;color:var(--ink-soft);margin:8px 0 0;line-height:1.5;}
 
 .grp{margin-top:18px;}
 .grp:first-child{margin-top:0;}
@@ -266,6 +269,18 @@ footer.page{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);fo
       img.loading = 'lazy';
       fig.appendChild(img);
       if (vue.legende) fig.appendChild(el('figcaption', null, vue.legende));
+      // Un extrait sonore sous l'image : le lecteur du navigateur, chargé
+      // seulement quand on appuie sur lecture.
+      if (vue.son) {
+        var son = el('div', 'son');
+        var audio = el('audio');
+        audio.controls = true;
+        audio.preload = 'none';
+        audio.src = vue.son;
+        son.appendChild(audio);
+        if (vue.son_legende) son.appendChild(el('p', null, vue.son_legende));
+        fig.appendChild(son);
+      }
       body.appendChild(fig);
     });
 

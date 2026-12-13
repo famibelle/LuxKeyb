@@ -742,18 +742,39 @@ class CaptureNouveautesTest {
         (LecteurCartes::class.java.getDeclaredField("provenance").apply { isAccessible = true }.get(lecteur) as View).alpha = 0f
         capturer(decor, "15a_dos_bouton.png")
         val texte = ctx.getString(com.example.kreyolkeyboard.R.string.fiche_voir_tout)
-        tous(dos).filterIsInstance<android.widget.TextView>().first { it.text == texte }.performClick()
+        val voirTout = tous(dos).filterIsInstance<android.widget.TextView>().first { it.text == texte }
+        val centres = StringBuilder()
+        fun centre(nom: String, v: View) {
+            val p = IntArray(2); v.getLocationInWindow(p)
+            centres.append("$nom ${p[0] + v.width / 2} ${p[1] + v.height / 2}\n")
+        }
+        centre("voir_tout", voirTout)
+        voirTout.performClick()
         attendre()
         val page = tous(decor).filter { it.elevation > 30f && it is android.widget.FrameLayout }.last()
         capturer(decor, "15b_fiche_haut.png")
         val defile = tous(page).filterIsInstance<android.widget.ScrollView>().first()
         // Idée 31 : les phrases d'exemple et leur 🔊.
-        tous(page).filterIsInstance<android.widget.TextView>().firstOrNull { it.text == "🔊" }?.let { haut ->
+        val boutons = tous(page).filterIsInstance<android.widget.TextView>().filter { it.text == "🔊" }
+        boutons.firstOrNull()?.let { haut ->
             val bloc = haut.parent as View
             val pos = IntArray(2); val base = IntArray(2)
             bloc.getLocationInWindow(pos); defile.getLocationInWindow(base)
-            defile.scrollTo(0, defile.scrollY + pos[1] - base[1] - 260)
+            val cible = defile.scrollY + pos[1] - base[1] - 260
+            // Le GIF de la page Nouveautés : la fiche défile jusqu'aux
+            // exemples, une image tous les 24 px (docs/scripts/gif_phrase_son.py).
+            File(dossier, "gif_phrase").mkdirs()
+            var y = 0; var n = 0
+            while (y < cible) {
+                defile.scrollTo(0, y)
+                capturer(decor, "gif_phrase/%03d.png".format(n++))
+                y += 24
+            }
+            defile.scrollTo(0, cible)
             capturer(decor, "15d_fiche_exemples.png")
+            capturer(decor, "gif_phrase/%03d.png".format(n))
+            boutons.forEachIndexed { i, b -> centre("son_$i", b) }
+            File(dossier, "gif_phrase/centres.txt").writeText(centres.toString())
         }
         defile.scrollTo(0, 100000)
         capturer(decor, "15c_fiche_bas.png")
