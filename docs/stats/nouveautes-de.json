@@ -28,6 +28,18 @@
      ],
      "texte": "",
      "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Datenschutz",
+     "points": [
+      {
+       "titre": "Das offizielle Wörterbuch erfährt nichts über Ihr Telefon",
+       "texte": "Wenn ein Beispielsatz vorgelesen wird, nennt die Anfrage an lod.lu weder das Modell Ihres Telefons noch die Android-Version. Sie nennt nur „LuxKeyb“, genau wie es die Datenschutzerklärung verspricht."
+      }
+     ],
+     "texte": "",
+     "tableau": null
     }
    ],
    "images": [

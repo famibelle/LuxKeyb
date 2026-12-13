@@ -28,6 +28,18 @@
      ],
      "texte": "",
      "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Confidentialité",
+     "points": [
+      {
+       "titre": "Le dictionnaire officiel n'apprend rien sur votre téléphone",
+       "texte": "Quand une phrase d'exemple est lue à voix haute, la demande envoyée à lod.lu ne dit plus ni le modèle de votre téléphone ni la version d'Android. Elle dit seulement « LuxKeyb », comme le promet la politique de confidentialité."
+      }
+     ],
+     "texte": "",
+     "tableau": null
     }
    ],
    "images": [

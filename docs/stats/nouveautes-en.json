@@ -28,6 +28,18 @@
      ],
      "texte": "",
      "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Privacy",
+     "points": [
+      {
+       "titre": "The official dictionary learns nothing about your phone",
+       "texte": "When an example sentence is read aloud, the request sent to lod.lu no longer gives the model of your phone or the version of Android. It only says “LuxKeyb”, exactly as the privacy policy promises."
+      }
+     ],
+     "texte": "",
+     "tableau": null
     }
    ],
    "images": [

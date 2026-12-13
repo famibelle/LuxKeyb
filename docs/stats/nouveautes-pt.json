@@ -28,6 +28,18 @@
      ],
      "texte": "",
      "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Privacidade",
+     "points": [
+      {
+       "titre": "O dicionário oficial não fica a saber nada sobre o seu telemóvel",
+       "texte": "Quando uma frase de exemplo é lida em voz alta, o pedido enviado ao lod.lu já não indica o modelo do seu telemóvel nem a versão do Android. Indica apenas «LuxKeyb», tal como promete a política de privacidade."
+      }
+     ],
+     "texte": "",
+     "tableau": null
     }
    ],
    "images": [

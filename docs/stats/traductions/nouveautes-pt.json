@@ -4,7 +4,8 @@
     "Nouveautés": "Novidades",
     "Corrections": "Correções",
     "Changements": "Alterações",
-    "Rapidité": "Rapidez"
+    "Rapidité": "Rapidez",
+    "Confidentialité": "Privacidade"
   },
   "44.1.0": {
     "intro": "",
@@ -23,6 +24,15 @@
           {
             "titre": "Ouça as frases de exemplo",
             "texte": "Em « Voir toute la fiche » (ver a ficha completa), cada frase de exemplo tem agora o seu botão 🔊. Toque nele e uma voz do dicionário oficial (lod.lu) lê-a para si: ouve a palavra numa frase verdadeira, com o sotaque e a entoação. Da primeira vez é precisa uma ligação: uma frase já ouvida volta a ouvir-se depois sem rede."
+          }
+        ]
+      },
+      {
+        "titre": "Privacidade",
+        "points": [
+          {
+            "titre": "O dicionário oficial não fica a saber nada sobre o seu telemóvel",
+            "texte": "Quando uma frase de exemplo é lida em voz alta, o pedido enviado ao lod.lu já não indica o modelo do seu telemóvel nem a versão do Android. Indica apenas «LuxKeyb», tal como promete a política de privacidade."
           }
         ]
       }

@@ -17,6 +17,10 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **Le dos de la carte se lit d'un coup d'œil** : retournez une carte, son dos tient maintenant en entier, sans rien faire défiler. On y lit le mot, sa nature, son premier sens, d'où vient la carte et où elle en est de sa révision, avec une petite jauge. Tout le reste est dans « Voir toute la fiche ».
 - **Écoutez les phrases d'exemple** : dans « Voir toute la fiche », chaque phrase d'exemple a maintenant son bouton 🔊. Touchez-le, et une voix du dictionnaire officiel (lod.lu) vous la lit : on entend le mot dans une vraie phrase, avec l'accent et la mélodie. Il faut une connexion la première fois : une phrase déjà écoutée se réécoute ensuite sans réseau.
 
+### 🔒 Confidentialité
+
+- **Le dictionnaire officiel n'apprend rien sur votre téléphone** : quand une phrase d'exemple est lue à voix haute, la demande envoyée à lod.lu ne dit plus ni le modèle de votre téléphone ni la version d'Android. Elle dit seulement « LuxKeyb », comme le promet la politique de confidentialité.
+
 ## [44.0.1] - 2026-12-13
 
 ### 🐛 Corrections

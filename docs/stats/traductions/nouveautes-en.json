@@ -4,7 +4,8 @@
     "Nouveautés": "New",
     "Corrections": "Fixes",
     "Changements": "Changes",
-    "Rapidité": "Speed"
+    "Rapidité": "Speed",
+    "Confidentialité": "Privacy"
   },
   "44.1.0": {
     "intro": "",
@@ -23,6 +24,15 @@
           {
             "titre": "Listen to the example sentences",
             "texte": "In “See the full entry”, every example sentence now has its own 🔊 button. Tap it and a voice from the official dictionary (lod.lu) reads it to you: you hear the word in a real sentence, with its accent and melody. A connection is needed the first time: a sentence you have already heard plays again without one."
+          }
+        ]
+      },
+      {
+        "titre": "Privacy",
+        "points": [
+          {
+            "titre": "The official dictionary learns nothing about your phone",
+            "texte": "When an example sentence is read aloud, the request sent to lod.lu no longer gives the model of your phone or the version of Android. It only says “LuxKeyb”, exactly as the privacy policy promises."
           }
         ]
       }
