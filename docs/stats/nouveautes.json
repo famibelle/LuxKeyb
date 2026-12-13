@@ -16,6 +16,10 @@
       {
        "titre": "La carte se retourne d'un geste vif",
        "texte": "Touchez la carte ouverte, elle bascule d'un coup sec puis se pose doucement sur sa fiche, en un seul tour, comme une vraie carte qu'on retourne du bout des doigts. Pendant le geste, on la voit tourner en relief."
+      },
+      {
+       "titre": "Le dos de la carte se lit d'un coup d'œil",
+       "texte": "Retournez une carte, son dos tient maintenant en entier, sans rien faire défiler. On y lit le mot, sa nature, son premier sens, d'où vient la carte et où elle en est de sa révision, avec une petite jauge. Tout le reste est dans « Voir toute la fiche »."
       }
      ],
      "texte": "",
@@ -27,6 +31,11 @@
      "image": "Screenshots/lux_demi_tour_44_1.gif",
      "alt": "1. La carte rare « Noperschaft », ouverte, de face. 2. Un doigt la touche : elle bascule d'un coup sec et passe de profil, en relief. 3. Sa fiche arrive de l'autre côté et se pose doucement à plat. 4. La fiche du mot s'affiche : « Nom féminin », la traduction « voisinage » et deux phrases d'exemple. Le geste est montré deux fois, à vitesse réelle puis au ralenti.",
      "legende": "Un coup sec, puis la fiche se pose doucement. À vitesse réelle, puis au ralenti."
+    },
+    {
+     "image": "Screenshots/lux_dos_carte_44_1.png",
+     "alt": "Le dos de la carte très rare « gënschteg », avant et maintenant. 1. Avant : le mot, sa nature, deux sens, deux phrases d'exemple, puis la liste des autres formes, coupée par le bas de la carte. 2. Maintenant : en haut la pastille « Très rare » et le numéro « n° 003 » ; le mot, « Adjectif », « On le lit rarement : une belle prise ! » et le sens « favorable » ; deux cases, « Votre carte » (gagnée le 13 décembre 2026 dans Wuertplaz) et « Révision » (une jauge de six crans, niveau 0 sur 6, prochaine révision aujourd'hui) ; en bas, le bouton « Voir toute la fiche ».",
+     "legende": "Le dos d'avant, coupé en bas, et le nouveau, qui tient en entier."
     }
    ],
    "image": "Screenshots/lux_demi_tour_44_1.gif",

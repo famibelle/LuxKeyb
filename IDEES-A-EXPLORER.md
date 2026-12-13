@@ -639,7 +639,8 @@ coupée par le bas de la carte.
     le geste (`Inclinaison.figer`, déjà appelé), et la fluidité sur le
     Galaxy A21s, puisque la fiche du dos est une vue entière et non une
     couche.
-33. **Un dos qui tient sans défiler.** Garder au dos ce qui se lit d'un coup
+33. ✅ *Fait le 2026-12-13* (`FicheDuMot.vue`, version 44.1.0) : en haut le palier en pastille et le numéro de la carte (celui du pied du recto, `n° 003`, et non celui de la boîte imprimée) ; le mot, sa nature, la phrase de rareté, le premier sens ; deux cases « Votre carte » (provenance, rencontres) et « Révision » (jauge d'un cran par niveau, niveau, prochaine révision) ; en bas « Voir toute la fiche ». Les exemples, les autres formes et le lien vers le dictionnaire officiel ne sont plus que dans la fiche entière. Textes lb, de et pt à relire.
+    **Un dos qui tient sans défiler.** Garder au dos ce qui se lit d'un coup
     d'œil, et laisser le reste à « Voir toute la fiche » (`FicheComplete`,
     qui existe) :
     - en haut, le palier à gauche et le numéro de la carte dans la

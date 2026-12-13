@@ -15,6 +15,10 @@
           {
             "titre": "Die Karte dreht sich mit einer schnellen Bewegung um",
             "texte": "Tippen Sie auf die geöffnete Karte: Sie kippt mit einem kurzen Ruck und legt sich dann sanft auf ihr Wortblatt, in einer einzigen Drehung, wie eine echte Karte, die man mit den Fingerspitzen umdreht. Während der Bewegung sieht man sie räumlich drehen."
+          },
+          {
+            "titre": "Die Rückseite der Karte auf einen Blick",
+            "texte": "Drehen Sie eine Karte um: Ihre Rückseite passt jetzt ganz hinein, ohne Scrollen. Dort stehen das Wort, seine Wortart, seine erste Bedeutung, woher die Karte kommt und wie weit ihre Wiederholung ist, mit einer kleinen Anzeige. Alles andere steht unter „Den ganzen Eintrag ansehen“."
           }
         ]
       }
@@ -23,6 +27,10 @@
       {
         "alt": "1. Die seltene Karte „Noperschaft“, geöffnet, mit der Vorderseite nach oben. 2. Ein Finger tippt sie an: Sie kippt mit einem kurzen Ruck und steht seitlich, räumlich. 3. Ihr Wortblatt kommt von der anderen Seite und legt sich sanft flach. 4. Das Wortblatt erscheint: „Nom féminin“ (weibliches Substantiv), die Übersetzung „voisinage“ (Nachbarschaft) und zwei Beispielsätze. Die Bewegung wird zweimal gezeigt, in Echtzeit und dann in Zeitlupe. Die Bildschirme sind auf Französisch.",
         "legende": "Ein kurzer Ruck, dann legt sich das Wortblatt sanft hin. In Echtzeit, dann in Zeitlupe."
+      },
+      {
+        "alt": "Die Rückseite der sehr seltenen Karte „gënschteg“, vorher und jetzt. 1. Vorher: das Wort, seine Wortart, zwei Bedeutungen, zwei Beispielsätze, dann die Liste der anderen Formen, unten von der Karte abgeschnitten. 2. Jetzt: oben das Abzeichen „Très rare“ (sehr selten) und die Nummer „n° 003“; das Wort, „Adjectif“ (Adjektiv), der Satz zur Seltenheit und die Bedeutung „favorable“; zwei Felder, „Votre carte“ (Ihre Karte: gewonnen am 13. Dezember 2026 bei Wuertplaz) und „Révision“ (Wiederholung: eine Anzeige mit sechs Stufen, Stufe 0 von 6, nächste Wiederholung heute); unten die Schaltfläche „Voir toute la fiche“ (den ganzen Eintrag ansehen). Die Bildschirme sind auf Französisch.",
+        "legende": "Die alte Rückseite, unten abgeschnitten, und die neue, die ganz hineinpasst."
       }
     ]
   },

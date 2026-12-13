@@ -15,6 +15,10 @@
           {
             "titre": "A carta vira-se com um gesto rápido",
             "texte": "Toque na carta aberta: ela vira com um movimento seco e depois pousa suavemente na sua ficha, numa só volta, como uma carta verdadeira virada com a ponta dos dedos. Durante o gesto, vê-se a carta a rodar em relevo."
+          },
+          {
+            "titre": "O verso da carta num relance",
+            "texte": "Vire uma carta: o verso cabe agora por inteiro, sem nada para deslizar. Mostra a palavra, a sua classe, o primeiro significado, de onde vem a carta e em que ponto está a sua revisão, com um pequeno indicador. Todo o resto está em «Ver a ficha completa»."
           }
         ]
       }
@@ -23,6 +27,10 @@
       {
         "alt": "1. A carta rara «Noperschaft», aberta, de frente. 2. Um dedo toca-lhe: ela vira com um movimento seco e fica de perfil, em relevo. 3. A ficha chega do outro lado e pousa suavemente na horizontal. 4. Aparece a ficha da palavra: «Nom féminin» (nome feminino), a tradução «voisinage» (vizinhança) e duas frases de exemplo. O gesto é mostrado duas vezes, à velocidade real e depois em câmara lenta. Os ecrãs estão em francês.",
         "legende": "Um movimento seco, depois a ficha pousa suavemente. À velocidade real, depois em câmara lenta."
+      },
+      {
+        "alt": "O verso da carta muito rara «gënschteg», antes e agora. 1. Antes: a palavra, a sua classe, dois significados, duas frases de exemplo e depois a lista das outras formas, cortada pelo fundo da carta. 2. Agora: em cima, a pastilha «Très rare» (muito rara) e o número «n° 003»; a palavra, «Adjectif» (adjetivo), a frase sobre a raridade e o significado «favorable»; duas caixas, «Votre carte» (a sua carta: ganha a 13 de dezembro de 2026 no Wuertplaz) e «Révision» (revisão: um indicador de seis níveis, nível 0 de 6, próxima revisão hoje); em baixo, o botão «Voir toute la fiche» (ver a ficha completa). Os ecrãs estão em francês.",
+        "legende": "O verso antigo, cortado em baixo, e o novo, que cabe por inteiro."
       }
     ]
   },

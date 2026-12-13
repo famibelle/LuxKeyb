@@ -15,6 +15,10 @@
           {
             "titre": "The card turns over with a quick flick",
             "texte": "Tap the open card: it flips with a quick snap, then settles gently on its word sheet, in a single turn, like a real card turned over with your fingertips. During the gesture, you see it turn in relief."
+          },
+          {
+            "titre": "The back of the card at a glance",
+            "texte": "Turn a card over: its back now fits in full, with nothing to scroll. It shows the word, its type, its first meaning, where the card came from and how far along its review is, with a small gauge. Everything else is in “See the full entry”."
           }
         ]
       }
@@ -23,6 +27,10 @@
       {
         "alt": "1. The rare card “Noperschaft”, open, face up. 2. A finger taps it: it flips with a quick snap and turns edge-on, in relief. 3. Its word sheet arrives from the other side and settles gently flat. 4. The word sheet appears: “Nom féminin” (feminine noun), the translation “voisinage” (neighbourhood) and two example sentences. The gesture is shown twice, at real speed and then in slow motion. The screens are in French.",
         "legende": "A quick snap, then the word sheet settles gently. At real speed, then in slow motion."
+      },
+      {
+        "alt": "The back of the very rare card “gënschteg”, before and now. 1. Before: the word, its type, two meanings, two example sentences, then the list of other forms, cut off by the bottom of the card. 2. Now: at the top, the “Très rare” (very rare) badge and the number “n° 003”; the word, “Adjectif” (adjective), the rarity sentence and the meaning “favorable”; two boxes, “Votre carte” (your card: won on 13 December 2026 in Wuertplaz) and “Révision” (review: a six-step gauge, level 0 of 6, next review today); at the bottom, the “Voir toute la fiche” (see the full entry) button. The screens are in French.",
+        "legende": "The old back, cut off at the bottom, and the new one, which fits in full."
       }
     ]
   },
