@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [44.1.0] - 2026-12-13
+
+### ✨ Nouveautés
+
+- **La carte se retourne d'un geste vif** : touchez la carte ouverte, elle bascule d'un coup sec puis se pose doucement sur sa fiche, en un seul tour, comme une vraie carte qu'on retourne du bout des doigts. Pendant le geste, on la voit tourner en relief.
+
 ## [44.0.1] - 2026-12-13
 
 ### 🐛 Corrections
