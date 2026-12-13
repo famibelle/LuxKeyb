@@ -241,6 +241,12 @@ class Dechirure(
      * meilleure carte avant qu'on la voie. Puis le dos de la première carte
      * sort, bordé de la même lueur, et la pochette glisse vers le bas en
      * s'effaçant ; [Booster] prend alors le relais.
+     *
+     * La carte reste **derrière** le corps du début à la fin : c'est la
+     * pochette qu'on retire, la carte ne la traverse pas. Elle passait devant
+     * à mi-course, quand le corps commençait à tomber, et le tiers encore
+     * dedans surgissait d'un coup par-dessus (remarqué par le propriétaire,
+     * 2026-12-13).
      */
     private fun colonne(c: Canvas) {
         if (sortie <= 0f) return
@@ -266,7 +272,16 @@ class Dechirure(
         paintColonne.shader = null
     }
 
-    /** Le dos de la première carte, qui monte de l'intérieur : voir [colonne]. */
+    /**
+     * Le dos de la première carte, qui monte de l'intérieur : voir [colonne].
+     *
+     * Elle part juste sous l'ouverture : elle tient alors tout entière dans
+     * le corps (1,17 largeur de pochette de haut, pour 1,21 sous la ligne).
+     * Elle partait à 15 % de sa hauteur plus bas, et son bas dépassait sous
+     * le bord dentelé, ce qui la faisait passer derrière la pochette au lieu
+     * d'en sortir. Le dessin est en plus coupé au-dessus du bord : les dents
+     * du serti ne laissent rien voir.
+     */
     private fun dosSortant(c: Canvas) {
         if (sortie <= 0f) return
         val teinte = if (meilleure == Rarete.COMMUN) Color.WHITE else meilleure.couleur
@@ -274,8 +289,9 @@ class Dechirure(
         val leve = 1f - (1f - k) * (1f - k) * (1f - k)
         val l = corps.width() * 0.8f
         val h = l * Ornement.HAUTEUR / Ornement.LARGEUR
-        val dessus = ligne + h * 0.15f - leve * h * 0.8f
+        val dessus = ligne + h * 0.02f - leve * h * 0.67f
         c.save()
+        c.clipRect(0f, 0f, width.toFloat(), corps.bottom - 8f * d)
         c.translate(corps.centerX() - l / 2f, dessus)
         // La lueur du palier autour du dos.
         for (i in 3 downTo 1) {
@@ -302,16 +318,15 @@ class Dechirure(
         // Les cartes qui sortent, derrière le corps qui les cache encore.
         val chute = ((sortie - 0.5f) / 0.5f).coerceIn(0f, 1f)
         colonne(c)
-        if (chute <= 0f) dosSortant(c)
+        dosSortant(c)
         // Le corps : tout ce qui est sous la ligne. Il reste en place pendant
-        // que la carte sort, puis glisse vers le bas en s'effaçant, et la
-        // carte, sortie, passe devant lui.
+        // que la carte sort, puis glisse vers le bas en s'effaçant et laisse
+        // voir le bas de la carte, qui reste derrière lui : voir [colonne].
         c.save()
         c.translate(0f, chute * chute * corps.height() * 0.6f)
         p.alpha = 255
         dessinerPochette(c, ligne, corps.bottom, (255 * (1f - chute)).toInt())
         c.restore()
-        if (chute > 0f) dosSortant(c)
 
         // La bande du haut : la partie déchirée se soulève autour du bout de la
         // déchirure, le reste tient encore.
