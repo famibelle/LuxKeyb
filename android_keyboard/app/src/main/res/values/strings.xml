@@ -802,7 +802,7 @@
     <string name="fiche_voir_tout">See the full entry</string>
     <string name="fiche_ou_retrouver">Where to find this word again</string>
     <string name="fiche_ecouter">Listen</string>
-    <string name="fiche_ecouter_source">The recordings come from the official dictionary (lod.lu): they need a connection.</string>
+    <string name="fiche_ecouter_source">The recordings come from the official dictionary (lod.lu). The first listen needs a connection; after that, they play without one.</string>
     <string name="fiche_ecouter_phrase">Listen to the sentence</string>
     <string name="fiche_ecouter_erreur">The recording could not be played. Are you connected?</string>
     <string name="fiche_mots_lies">Synonyms and related words</string>

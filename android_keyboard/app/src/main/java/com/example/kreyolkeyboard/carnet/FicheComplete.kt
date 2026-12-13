@@ -302,12 +302,67 @@ object FicheComplete {
     /** Le lecteur en cours : un seul son à la fois. */
     private var lecteur: android.media.MediaPlayer? = null
 
+    /** Le numéro du dernier toucher sur un 🔊 : un téléchargement dépassé ne joue pas. */
+    private var demande = 0
+
+    /** Vrai si le téléphone a un réseau ; voir [com.example.kreyolkeyboard.stt.ReseauDictee]. */
+    private fun enLigne(ctx: Context) = com.example.kreyolkeyboard.stt.ReseauDictee(ctx) {}.disponible()
+
     /**
-     * Lit [adresse] sur lod.lu. [bouton] pâlit le temps du chargement ; un
-     * nouveau toucher, ici ou sur un autre 🔊, coupe le son en cours.
+     * L'aspect d'un 🔊 au repos : grisé hors connexion si son son n'est pas
+     * encore sur le téléphone ([CacheSons]). Il reste touchable, pour dire
+     * pourquoi il ne joue pas.
+     */
+    private fun alphaRepos(ctx: Context, adresse: String) =
+        if (CacheSons.connu(ctx, adresse) || enLigne(ctx)) 1f else ALPHA_HORS_LIGNE
+
+    private const val ALPHA_HORS_LIGNE = 0.35f
+
+    /**
+     * Lit [adresse] : depuis le téléphone si le son a déjà été écouté
+     * ([CacheSons]), sinon après l'avoir téléchargé de lod.lu et gardé.
+     * [bouton] pâlit le temps du chargement ; un nouveau toucher, ici ou sur
+     * un autre 🔊, coupe le son en cours.
      */
     private fun jouer(ctx: Context, adresse: String, bouton: View) {
         lecteur?.release()
+        lecteur = null
+        val numero = ++demande
+        val local = CacheSons.present(ctx, adresse)
+        if (local != null) {
+            lire(ctx, local, bouton)
+            return
+        }
+        if (!enLigne(ctx)) {
+            bouton.alpha = ALPHA_HORS_LIGNE
+            erreurSon(ctx)
+            return
+        }
+        bouton.alpha = 0.5f
+        val app = ctx.applicationContext
+        val principal = Handler(Looper.getMainLooper())
+        Thread {
+            val f = CacheSons.telecharger(app, adresse)
+            principal.post {
+                if (numero != demande) {
+                    bouton.alpha = 1f
+                    return@post
+                }
+                if (f == null) {
+                    bouton.alpha = alphaRepos(ctx, adresse)
+                    erreurSon(ctx)
+                } else {
+                    lire(ctx, f, bouton)
+                }
+            }
+        }.start()
+    }
+
+    private fun erreurSon(ctx: Context) =
+        android.widget.Toast.makeText(ctx, R.string.fiche_ecouter_erreur, android.widget.Toast.LENGTH_SHORT).show()
+
+    /** Lit le fichier [f] du cache. */
+    private fun lire(ctx: Context, f: java.io.File, bouton: View) {
         bouton.alpha = 0.5f
         lecteur = runCatching {
             android.media.MediaPlayer().apply {
@@ -317,14 +372,17 @@ object FicheComplete {
                         .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH)
                         .build()
                 )
-                setDataSource(adresse)
+                setDataSource(f.path)
                 setOnPreparedListener { it.start(); bouton.alpha = 1f }
                 setOnCompletionListener { it.release(); if (lecteur === it) lecteur = null }
                 setOnErrorListener { mp, _, _ ->
                     bouton.alpha = 1f
                     mp.release()
                     if (lecteur === mp) lecteur = null
-                    android.widget.Toast.makeText(ctx, R.string.fiche_ecouter_erreur, android.widget.Toast.LENGTH_SHORT).show()
+                    // Un fichier illisible ne doit pas rester : il sera
+                    // retéléchargé au prochain toucher.
+                    f.delete()
+                    erreurSon(ctx)
                     true
                 }
                 prepareAsync()
@@ -347,6 +405,7 @@ object FicheComplete {
             setStroke((1.5f * d).toInt(), accent)
         }
         contentDescription = ctx.getString(R.string.fiche_ecouter)
+        alpha = alphaRepos(ctx, adresseSon(idLod))
         setOnClickListener { jouer(ctx, adresseSon(idLod), it) }
     }
 
@@ -362,6 +421,7 @@ object FicheComplete {
             setStroke((1.5f * d).toInt(), accent)
         }
         contentDescription = ctx.getString(R.string.fiche_ecouter_phrase)
+        alpha = alphaRepos(ctx, adresseSonExemple(id))
         setOnClickListener { jouer(ctx, adresseSonExemple(id), it) }
     }
 
