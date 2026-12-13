@@ -55,7 +55,11 @@ class Dechirure(
             invalidate()
         }
 
-    /** Envol de la bande puis fondu, de 0 à 1, une fois la déchirure finie. */
+    /**
+     * Envol de la bande, de 0 à 1, une fois la déchirure finie : elle part
+     * en haut à droite, opaque, et sort de l'écran. Elle s'effaçait en route,
+     * ce qu'un morceau de papier ne fait pas (propriétaire, 2026-12-13).
+     */
     private var envol = 0f
     private var finie = false
 
@@ -312,7 +316,6 @@ class Dechirure(
 
     override fun onDraw(c: Canvas) {
         if (corps.isEmpty) return
-        val fondu = 1f - envol
         c.save()
         respirer(c)
         // Les cartes qui sortent, derrière le corps qui les cache encore.
@@ -320,13 +323,25 @@ class Dechirure(
         colonne(c)
         dosSortant(c)
         // Le corps : tout ce qui est sous la ligne. Il reste en place pendant
-        // que la carte sort, puis glisse vers le bas en s'effaçant et laisse
-        // voir le bas de la carte, qui reste derrière lui : voir [colonne].
-        c.save()
-        c.translate(0f, chute * chute * corps.height() * 0.6f)
-        p.alpha = 255
-        dessinerPochette(c, ligne, corps.bottom, (255 * (1f - chute)).toInt())
-        c.restore()
+        // que la carte sort, puis tombe, lâché : il part lentement, accélère
+        // comme un objet qui chute, pivote un peu comme un sachet vide qui
+        // n'est pas rigide, et sort par le bas de l'écran. Opaque jusqu'au
+        // bout : il s'effaçait au milieu de l'écran, ce qui se lisait comme un
+        // effet et non comme un objet (propriétaire, 2026-12-13). En tombant,
+        // il découvre le bas de la carte, qui reste derrière lui : on a tiré
+        // la carte, le sachet vide est tombé. Voir [colonne].
+        if (chute < 1f) {
+            c.save()
+            val g = chute * chute
+            // De quoi faire passer le bord du haut, coins pivotés compris,
+            // sous le bas de la vue.
+            val course = height - ligne + corps.width() * 0.25f
+            c.translate(-g * corps.width() * 0.06f, g * course)
+            c.rotate(-9f * g, corps.centerX(), (ligne + corps.bottom) / 2f)
+            p.alpha = 255
+            dessinerPochette(c, ligne, corps.bottom, 255)
+            c.restore()
+        }
 
         // La bande du haut : la partie déchirée se soulève autour du bout de la
         // déchirure, le reste tient encore.
@@ -339,10 +354,13 @@ class Dechirure(
         }
         if (avance > 0f) {
             c.save()
-            c.translate(envol * corps.width() * 0.6f, -envol * corps.height() * 0.5f)
-            c.rotate(-10f * avance - 30f * envol, coupe, ligne)
+            // Assez loin pour sortir par le haut ou par la droite, quelle que
+            // soit la taille de l'écran : la vue entière en largeur, et la
+            // hauteur de la ligne plus celle de la bande en hauteur.
+            c.translate(envol * width, -envol * (ligne + corps.height() * 0.3f))
+            c.rotate(-10f * avance - 40f * envol, coupe, ligne)
             c.clipRect(corps.left - 2f * d, corps.top - 2f * d, coupe, ligne + 6f * d)
-            dessinerPochette(c, corps.top, ligne, (255 * fondu).toInt())
+            dessinerPochette(c, corps.top, ligne, 255)
             c.restore()
         }
         // La lumière de l'ouverture et les éclats : idée 21.
