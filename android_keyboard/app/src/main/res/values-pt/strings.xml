@@ -866,6 +866,10 @@
     <string name="dos_histoire">A SUA HISTÓRIA COM ESTA PALAVRA</string>
     <string name="dos_niveau">Revisão: nível %1$d de %2$d</string>
     <string name="dos_acquise">Carta aprendida: já não volta à revisão.</string>
+    <string name="dos_case_carte">A SUA CARTA</string>
+    <string name="dos_case_revision">REVISÃO</string>
+    <string name="dos_case_niveau">Nível %1$d de %2$d</string>
+    <string name="dos_case_acquise">Carta aprendida</string>
     <string name="dos_prochaine_aujourdhui">Próxima revisão: hoje</string>
     <string name="dos_prochaine_demain">Próxima revisão: amanhã</string>
     <string name="dos_rarete_0">Lê-se todos os dias.</string>

@@ -6,11 +6,6 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
-import android.text.SpannableStringBuilder
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
-import android.text.style.RelativeSizeSpan
-import android.text.style.StyleSpan
 import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
@@ -22,22 +17,13 @@ import com.example.kreyolkeyboard.R
 import com.example.kreyolkeyboard.TranslationDictionary
 
 /**
- * Le dos de la carte ouverte : la fiche du mot. Idées 10 à 16 de
- * `IDEES-A-EXPLORER.md`, reprises de la fiche « wiki » des cartes de Kyara,
- * qui dit tout de la carte qu'on tient.
- *
- * Le recto dit le mot, un sens et une phrase ; le dos dit le reste, ce que la
- * carte n'a pas la place de porter :
- *
- * - tous les **sens**, quand le recto n'en montre que le premier ;
- * - jusqu'à trois **phrases**, avec leur traduction ;
- * - les **autres formes** du mot, celles déjà gagnées en gras : la famille se
- *   lit comme une petite série à compléter ;
- * - **votre histoire** avec le mot : combien de fois les jeux l'ont donné, où
- *   il en est dans la révision, quand il revient ;
- * - une phrase pour sa **rareté**, sans chiffre : le rang de fréquence ne dit
- *   rien à personne, « on le lit rarement » si ;
- * - le lien vers le **dictionnaire officiel**, comme la fiche du Wierderbuch.
+ * Le dos de la carte ouverte. Idées 10 à 16 de `IDEES-A-EXPLORER.md`,
+ * reprises de la fiche « wiki » des cartes de Kyara, puis idée 33 : le dos
+ * ne garde que ce qui se lit d'un coup d'œil (le mot, sa nature, sa rareté
+ * en une phrase sans chiffre, son premier sens, d'où vient la carte et où en
+ * est sa révision), et mène à la fiche entière ([FicheComplete]) pour le
+ * reste : tous les sens, les phrases, les autres formes, le dictionnaire
+ * officiel.
  *
  * Même taille que la carte, qu'elle remplace le temps d'un retournement : ce
  * n'est pas une fenêtre de plus, c'est l'autre face du même objet.
@@ -103,6 +89,23 @@ object FicheDuMot {
     }
 
     /**
+     * Le dos, qui tient dans la carte sans défiler (idée 33 de
+     * `IDEES-A-EXPLORER.md`, 2026-12-13, d'après le dos des cartes de Kyara) :
+     * ce qui se lit d'un coup d'œil, et rien d'autre. Les exemples, les autres
+     * formes, l'histoire détaillée et le dictionnaire officiel sont dans la
+     * fiche entière ([FicheComplete]) : sur le dos, la liste des formes était
+     * coupée par le bas de la carte.
+     *
+     * - en haut, le palier en pastille et le numéro de la carte, comme au pied
+     *   du recto ;
+     * - le mot en grand, sa nature, sa rareté en une phrase, son premier sens ;
+     * - deux cases côte à côte : d'où vient la carte, et où elle en est de sa
+     *   révision (une jauge d'un cran par niveau) ;
+     * - en bas, « Voir toute la fiche ».
+     *
+     * Le défilement reste possible, pour un très petit écran ou une police
+     * agrandie, mais la carte n'en a pas besoin.
+     *
      * [surFicheComplete] : ouvre la fiche en page entière ([FicheComplete]) ;
      * `null` pour ne pas proposer le bouton.
      */
@@ -116,44 +119,53 @@ object FicheDuMot {
         val res = context.resources
         val fiche = TranslationDictionary.fiche(context, c.carte.forme)
         val accent = c.rarete.couleur
+        val papier = 0xFFF3EEE2.toInt()
 
         val colonne = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20f), dp(18f), dp(20f), dp(14f))
+            setPadding(dp(20f), dp(16f), dp(20f), dp(12f))
         }
 
-        fun section(titre: String) = colonne.addView(TextView(context).apply {
-            text = titre
-            textSize = 11.5f
+        fun titre(texte: String, haut: Float = 14f) = TextView(context).apply {
+            text = texte
+            textSize = 11f
             letterSpacing = 0.08f
             setTypeface(null, Typeface.BOLD)
             setTextColor(accent)
-            setPadding(0, dp(16f), 0, dp(6f))
-        })
+            setPadding(0, dp(haut), 0, dp(4f))
+        }
 
-        // Le mot et son palier.
+        // Le palier et le numéro de la carte.
         colonne.addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             addView(TextView(context).apply {
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                text = c.carte.forme
-                textSize = 26f
-                setTypeface(Typeface.SERIF, Typeface.BOLD)
-                setTextColor(ENCRE)
-            })
-            addView(TextView(context).apply {
-                text = c.rarete.symbole
-                textSize = 18f
-                gravity = Gravity.CENTER
+                text = c.rarete.symbole + "  " + context.getString(c.rarete.libelle)
+                textSize = 12.5f
+                setTypeface(null, Typeface.BOLD)
                 setTextColor(Color.WHITE)
+                setPadding(dp(10f), dp(3f), dp(12f), dp(3f))
                 background = GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
+                    cornerRadius = 12f * d
                     setColor(accent)
                 }
-                layoutParams = LinearLayout.LayoutParams(dp(34f), dp(34f))
-                contentDescription = context.getString(c.rarete.libelle)
             })
+            addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
+            addView(TextView(context).apply {
+                text = context.getString(R.string.carte_serie, "%03d".format(java.util.Locale.ROOT, c.carte.numero))
+                textSize = 13f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(DOUX)
+            })
+        })
+
+        // Le mot, sa nature et sa rareté en une phrase.
+        colonne.addView(TextView(context).apply {
+            text = c.carte.forme
+            textSize = 30f
+            setTypeface(Typeface.SERIF, Typeface.BOLD)
+            setTextColor(ENCRE)
+            setPadding(0, dp(10f), 0, 0)
         })
         pastilleNature(context, fiche.mot)?.let { colonne.addView(it) }
         colonne.addView(TextView(context).apply {
@@ -164,97 +176,88 @@ object FicheDuMot {
             setPadding(0, dp(8f), 0, 0)
         })
 
-        // Tous les sens.
-        val sens = fiche.glose.split(", ").filter { it.isNotBlank() }
-        if (sens.isNotEmpty()) {
-            section(context.getString(R.string.sa_en_francais))
-            sens.forEach { s ->
-                colonne.addView(TextView(context).apply {
-                    text = "•  $s"
-                    textSize = 15f
-                    setTextColor(TEXTE)
-                    setLineSpacing(0f, 1.1f)
-                    setPadding(0, 0, 0, dp(3f))
-                })
-            }
-        }
-
-        // Les phrases, avec leur traduction.
-        val exemples = runCatching { TranslationDictionary.exemplesTraduits(context, fiche) }
-            .getOrDefault(emptyList()).take(3)
-        if (exemples.isNotEmpty()) {
-            section(res.getQuantityString(R.plurals.fiche_exemples, exemples.size).uppercase())
-            exemples.forEachIndexed { i, e ->
-                colonne.addView(TextView(context).apply {
-                    text = SpannableStringBuilder(
-                        TranslationDictionary.enGras(e.phrase, listOf(c.carte.forme) + fiche.formes)
-                    ).apply {
-                        e.traduction?.let { t ->
-                            append("\n")
-                            val debut = length
-                            append(t)
-                            setSpan(RelativeSizeSpan(0.88f), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                            setSpan(ForegroundColorSpan(DOUX), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                        }
-                    }
-                    textSize = 14f
-                    setTextColor(TEXTE)
-                    setLineSpacing(0f, 1.18f)
-                    setPadding(dp(10f), dp(8f), dp(10f), dp(8f))
-                    background = GradientDrawable().apply {
-                        cornerRadius = 10f * d
-                        setColor(0xFFF3EEE2.toInt())
-                    }
-                    layoutParams = LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply { if (i < exemples.size - 1) bottomMargin = dp(8f) }
-                })
-            }
-        }
-
-        // Les autres formes, les gagnées en gras.
-        val formes = (listOf(fiche.mot) + fiche.formes).distinct()
-        if (formes.size > 1) {
-            val gagnees = Carnet.cartes(context).mapTo(HashSet()) { it.forme }
-            section(context.getString(R.string.sa_autres_formes))
+        // Le premier sens, en grand : les autres sont dans la fiche entière.
+        val sens = fiche.glose.split(", ").firstOrNull { it.isNotBlank() } ?: c.glose.takeIf { it.isNotBlank() }
+        if (sens != null) {
+            colonne.addView(titre(context.getString(R.string.sa_en_francais), haut = 16f))
             colonne.addView(TextView(context).apply {
-                text = SpannableStringBuilder().apply {
-                    formes.forEachIndexed { i, f ->
-                        // Le point reste au bout de la ligne, jamais en tête de la suivante.
-                        if (i > 0) append("\u00A0·  ")
-                        val debut = length
-                        append(f)
-                        if (f in gagnees) {
-                            setSpan(StyleSpan(Typeface.BOLD), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                            setSpan(ForegroundColorSpan(ENCRE), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                        } else {
-                            setSpan(ForegroundColorSpan(0xFF9E9E9E.toInt()), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                        }
-                    }
-                }
-                textSize = 15f
-                setLineSpacing(0f, 1.2f)
+                text = sens
+                textSize = 18f
+                setTextColor(TEXTE)
+                maxLines = 2
+                ellipsize = android.text.TextUtils.TruncateAt.END
             })
-            colonne.addView(TextView(context).apply {
-                text = context.getString(R.string.dos_famille_legende)
-                textSize = 12f
-                setTextColor(DOUX)
+        }
+
+        // Deux cases : d'où vient la carte, où en est sa révision.
+        fun case(nom: String) = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(10f), dp(2f), dp(10f), dp(10f))
+            background = GradientDrawable().apply {
+                cornerRadius = 10f * d
+                setColor(papier)
+            }
+            addView(titre(nom, haut = 8f))
+        }
+        fun ligne(texte: String, taille: Float, couleur: Int) = TextView(context).apply {
+            text = texte
+            textSize = taille
+            setTextColor(couleur)
+            setLineSpacing(0f, 1.1f)
+        }
+        val carteCase = case(context.getString(R.string.dos_case_carte)).apply {
+            CarteCarnet.provenance(context, c.carte)?.let { addView(ligne(it, 13f, TEXTE)) }
+            val vues = c.carte.rencontres.coerceAtLeast(1)
+            addView(ligne(res.getQuantityString(R.plurals.dos_rencontres, vues, vues), 12f, DOUX).apply {
                 setPadding(0, dp(4f), 0, 0)
             })
         }
-
-        // L'histoire de la carte : les rencontres et la révision.
-        section(context.getString(R.string.dos_histoire))
-        lignesHistoire(context, c).forEach { l ->
-            colonne.addView(TextView(context).apply {
-                text = "•  $l"
-                textSize = 14f
-                setTextColor(TEXTE)
-                setPadding(0, 0, 0, dp(3f))
+        val boite = c.carte.boite.coerceIn(0, Widderhuelen.BOITE_ACQUISE)
+        val revisionCase = case(context.getString(R.string.dos_case_revision)).apply {
+            // La jauge : un cran par niveau, pleins jusqu'au niveau atteint.
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                for (i in 0 until Widderhuelen.BOITE_ACQUISE) {
+                    addView(View(context).apply {
+                        background = GradientDrawable().apply {
+                            cornerRadius = 3f * d
+                            setColor(if (i < boite) accent else 0xFFDDD5C3.toInt())
+                        }
+                    }, LinearLayout.LayoutParams(0, dp(8f), 1f).apply {
+                        if (i > 0) marginStart = dp(3f)
+                    })
+                }
+                contentDescription = context.getString(R.string.dos_niveau, boite, Widderhuelen.BOITE_ACQUISE)
+                setPadding(0, dp(2f), 0, dp(6f))
             })
+            if (boite >= Widderhuelen.BOITE_ACQUISE) {
+                addView(ligne(context.getString(R.string.dos_case_acquise), 13f, TEXTE))
+            } else {
+                addView(ligne(context.getString(R.string.dos_case_niveau, boite, Widderhuelen.BOITE_ACQUISE), 13f, TEXTE))
+                if (c.carte.jourEcheance != Widderhuelen.JAMAIS_PLANIFIEE) {
+                    val dans = c.carte.jourEcheance - Widderhuelen.aujourdHui()
+                    addView(ligne(when {
+                        dans <= 0 -> context.getString(R.string.dos_prochaine_aujourdhui)
+                        dans == 1 -> context.getString(R.string.dos_prochaine_demain)
+                        else -> res.getQuantityString(R.plurals.dos_prochaine_dans, dans, dans)
+                    }, 12f, DOUX).apply { setPadding(0, dp(4f), 0, 0) })
+                }
+            }
         }
+        colonne.addView(LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(carteCase, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
+            addView(revisionCase, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {
+                marginStart = dp(8f)
+            })
+        }, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(18f) })
 
-        // La fiche entière : tous les exemples, toutes les formes, où retrouver le mot.
+        // Le bas de la carte : le bouton reste au pied, quelle que soit la place.
+        colonne.addView(View(context), LinearLayout.LayoutParams(1, 0, 1f))
+
+        // La fiche entière : tous les sens, les exemples, les formes, le dictionnaire.
         if (surFicheComplete != null) colonne.addView(TextView(context).apply {
             text = context.getString(R.string.fiche_voir_tout)
             textSize = 14f
@@ -268,39 +271,22 @@ object FicheDuMot {
             }
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = dp(18f) }
+            ).apply { topMargin = dp(16f) }
             isClickable = true
             setOnClickListener { surFicheComplete() }
-        })
-        // Le dictionnaire officiel, comme la fiche du Wierderbuch.
-        colonne.addView(TextView(context).apply {
-            text = context.getString(R.string.sa_voir_sur_le_dictionnaire_officiel)
-            textSize = 14f
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(0xFF2C7A8C.toInt())
-            gravity = Gravity.CENTER
-            setPadding(dp(14f), dp(10f), dp(14f), dp(10f))
-            background = GradientDrawable().apply {
-                cornerRadius = 22f * d
-                setColor(Color.WHITE)
-                setStroke(dp(1.2f), 0xFFB9D6DD.toInt())
-            }
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = dp(if (surFicheComplete != null) 10f else 18f) }
-            isClickable = true
-            setOnClickListener { ouvrirLod(context, fiche.mot) }
         })
         colonne.addView(TextView(context).apply {
             text = "↻  " + context.getString(R.string.dos_revenir)
             textSize = 12f
             setTextColor(DOUX)
             gravity = Gravity.CENTER
-            setPadding(0, dp(12f), 0, 0)
+            setPadding(0, dp(10f), 0, 0)
         })
 
         val defile = ScrollView(context).apply {
             isVerticalScrollBarEnabled = false
+            // La colonne remplit la carte : le bouton tombe au pied.
+            isFillViewport = true
             addView(colonne)
             setOnTouchListener(Toucher(context, surToucher))
         }

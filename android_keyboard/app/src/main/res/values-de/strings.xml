@@ -866,6 +866,10 @@
     <string name="dos_histoire">IHRE GESCHICHTE MIT DIESEM WORT</string>
     <string name="dos_niveau">Wiederholung: Stufe %1$d von %2$d</string>
     <string name="dos_acquise">Karte gelernt: Sie kommt nicht mehr zur Wiederholung.</string>
+    <string name="dos_case_carte">IHRE KARTE</string>
+    <string name="dos_case_revision">WIEDERHOLUNG</string>
+    <string name="dos_case_niveau">Stufe %1$d von %2$d</string>
+    <string name="dos_case_acquise">Karte gelernt</string>
     <string name="dos_prochaine_aujourdhui">Nächste Wiederholung: heute</string>
     <string name="dos_prochaine_demain">Nächste Wiederholung: morgen</string>
     <string name="dos_rarete_0">Man liest es jeden Tag.</string>

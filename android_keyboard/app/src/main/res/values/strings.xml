@@ -870,6 +870,10 @@
     <string name="dos_histoire">YOUR STORY WITH THIS WORD</string>
     <string name="dos_niveau">Review: level %1$d of %2$d</string>
     <string name="dos_acquise">Card learned: it no longer comes back for review.</string>
+    <string name="dos_case_carte">YOUR CARD</string>
+    <string name="dos_case_revision">REVIEW</string>
+    <string name="dos_case_niveau">Level %1$d of %2$d</string>
+    <string name="dos_case_acquise">Card learned</string>
     <string name="dos_prochaine_aujourdhui">Next review: today</string>
     <string name="dos_prochaine_demain">Next review: tomorrow</string>
     <string name="dos_rarete_0">You read it every day.</string>
