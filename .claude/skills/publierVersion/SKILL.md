@@ -103,6 +103,8 @@ Elle se fait **après** la release, par un commit `docs(nouveautes): …` pouss�
 ## 6. Après
 
 - **Rappeler à Medhi d'envoyer l'AAB** (`LetzebuergeschClavier-Release-vX.Y.Z.aab`, sur la release GitHub) sur la Play Console. Claude n'y a pas accès.
+  La note du Store, les canaux et l'envoi automatique : skill `publierPlayStore`.
+  Elle n'est pas le CHANGELOG et se reprend d'une version à l'autre par défaut.
 - Mettre à jour `CLAUDE.md` (local) si le fonctionnement a changé, et la mémoire si une décision de Medhi a été prise en route.
 
 ## Liste de contrôle
