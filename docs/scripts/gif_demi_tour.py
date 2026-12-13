@@ -11,6 +11,10 @@ geste, recalculé : deux quarts de tour de 150 ms (accélération puis
 décélération), caméra à 9 000 dp.
 
     python3 docs/scripts/gif_demi_tour.py <planche> [sortie.gif] [--ralenti 3]
+
+Avec `--nouveautes`, le GIF de la page Nouveautés (44.1.0) : le nouveau geste
+seul, filigrané, un doigt qui touche la carte, le demi-tour à vitesse réelle,
+puis le même au ralenti (×4), dans `docs/Screenshots/lux_demi_tour_44_1.gif`.
 """
 import math
 import sys
@@ -83,7 +87,51 @@ def ancien(t):
     return "dos", -90 + 90 * (1 - (1 - u) ** 2)
 
 
+def nouveautes(planche, sortie):
+    sys.path.insert(0, str(Path(__file__).parent))
+    import filigrane_cartes as F
+    import gif_nouveautes_43 as G43
+    s = Scene(Path(planche) / "gif_retour")
+    for vue in (s.face, s.fiche):
+        F.filigrane(vue, (0, 0, vue.width, vue.height))
+    loin = 9000 * s.densite
+    largeur = 380
+    cx, cy = s.x + s.w * 0.55, s.y + s.h * 0.62
+
+    def cadre(im):
+        im = s.recadre(im).convert("RGB")
+        return im.resize((largeur, round(im.height * largeur / im.width)), Image.LANCZOS)
+
+    images, durees = [], []
+
+    def ajouter(im, ms):
+        images.append(cadre(im)); durees.append(ms)
+
+    angles = [(c, a, cam) for _, c, a, cam in s.mesures]
+    for lent in (1, 4):
+        ajouter(s.image("face", 0, loin, 1), 900 if lent == 1 else 500)
+        for k in range(3):
+            ajouter(G43.doigt(s.image("face", 0, loin, 1), cx, cy, t=k / 2), 60 * lent)
+        # À vitesse réelle, une image sur deux suffit (40 ms) : le GIF pesait
+        # 5 Mo. Au ralenti, toutes, à 80 ms.
+        pas = 2 if lent == 1 else 1
+        for c, a, cam in angles[::pas]:
+            ajouter(s.image(c, a, cam, 1 - abs(a) / 90), 20 * lent * pas)
+        ajouter(s.image("dos", 0, loin, 1), 1400)
+    pal = Image.new("RGB", (images[0].width, 2 * images[0].height))
+    pal.paste(images[0], (0, 0)); pal.paste(images[-1], (0, images[0].height))
+    pal = pal.quantize(colors=255, method=Image.MEDIANCUT)
+    q = [im.quantize(palette=pal, dither=Image.FLOYDSTEINBERG) for im in images]
+    q[0].save(sortie, save_all=True, append_images=q[1:], duration=durees, loop=0, optimize=True)
+    print(sortie, len(q), "images", Path(sortie).stat().st_size // 1024, "ko")
+
+
 def main():
+    if "--nouveautes" in sys.argv:
+        planche = [a for a in sys.argv[1:] if not a.startswith("--")][0]
+        racine = Path(__file__).resolve().parents[1]
+        nouveautes(planche, racine / "Screenshots" / "lux_demi_tour_44_1.gif")
+        return
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     ralenti = 3
     if "--ralenti" in sys.argv:

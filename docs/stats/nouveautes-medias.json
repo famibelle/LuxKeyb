@@ -1,4 +1,14 @@
 {
+  "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "44.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_demi_tour_44_1.gif",
+        "alt": "1. La carte rare « Noperschaft », ouverte, de face. 2. Un doigt la touche : elle bascule d'un coup sec et passe de profil, en relief. 3. Sa fiche arrive de l'autre côté et se pose doucement à plat. 4. La fiche du mot s'affiche : « Nom féminin », la traduction « voisinage » et deux phrases d'exemple. Le geste est montré deux fois, à vitesse réelle puis au ralenti.",
+        "legende": "Un coup sec, puis la fiche se pose doucement. À vitesse réelle, puis au ralenti."
+      }
+    ]
+  },
   "44.0.1": {
     "images": [
       {
@@ -17,7 +27,6 @@
       }
     ]
   },
-  "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
   "42.2.0": {
     "images": [
       {

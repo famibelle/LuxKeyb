@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-13",
- "derniere_version": "44.0.1",
+ "derniere_version": "44.1.0",
  "derniere_date": "2026-12-13",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.1.0",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "La carte se retourne d'un geste vif",
+       "texte": "Touchez la carte ouverte, elle bascule d'un coup sec puis se pose doucement sur sa fiche, en un seul tour, comme une vraie carte qu'on retourne du bout des doigts. Pendant le geste, on la voit tourner en relief."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_demi_tour_44_1.gif",
+     "alt": "1. La carte rare « Noperschaft », ouverte, de face. 2. Un doigt la touche : elle bascule d'un coup sec et passe de profil, en relief. 3. Sa fiche arrive de l'autre côté et se pose doucement à plat. 4. La fiche du mot s'affiche : « Nom féminin », la traduction « voisinage » et deux phrases d'exemple. Le geste est montré deux fois, à vitesse réelle puis au ralenti.",
+     "legende": "Un coup sec, puis la fiche se pose doucement. À vitesse réelle, puis au ralenti."
+    }
+   ],
+   "image": "Screenshots/lux_demi_tour_44_1.gif",
+   "image_alt": "1. La carte rare « Noperschaft », ouverte, de face. 2. Un doigt la touche : elle bascule d'un coup sec et passe de profil, en relief. 3. Sa fiche arrive de l'autre côté et se pose doucement à plat. 4. La fiche du mot s'affiche : « Nom féminin », la traduction « voisinage » et deux phrases d'exemple. Le geste est montré deux fois, à vitesse réelle puis au ralenti.",
+   "image_legende": "Un coup sec, puis la fiche se pose doucement. À vitesse réelle, puis au ralenti."
+  },
   {
    "version": "44.0.1",
    "date": "2026-12-13",
@@ -335,35 +364,6 @@
    "image": "Screenshots/lux_echange_un_code.gif",
    "image_alt": "L'échange d'une carte, en cinq écrans du carnet. 1. Celui qui donne a ouvert sa carte « Mantel » et touche le bouton « Céder », en bas. 2. Une fenêtre demande « Céder « Mantel » ? » et explique que la carte quitte le carnet et qu'un code s'affiche ; il touche « Céder ». 3. Un grand code carré s'affiche sous le titre « « Mantel » a quitté votre carnet », avec les boutons « C'est fait, elle est arrivée » et « Plus tard ». 4. Sur l'autre téléphone, la personne qui reçoit touche « Recevoir » en haut de son carnet ; la première fois, une fenêtre explique que l'appareil photo sert seulement à lire le code. 5. Après avoir visé le code, la carte « Mantel » s'ouvre dans son carnet, avec le médaillon « Reçue en cadeau ».",
    "image_legende": "Un seul code : celui qui donne le montre, celui qui reçoit le vise."
-  },
-  {
-   "version": "42.1.1",
-   "date": "2026-12-05",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Le « Ë » de l'icône est mieux centré",
-       "texte": "La lettre tombait un peu bas dans la touche blanche, et penchait d'un cheveu vers la droite. Elle est remontée et remise au milieu. Vous la retrouverez ainsi sur votre écran d'accueil, dans la liste de vos applications, sur le site et sur Google Play."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_icone_recentree.gif",
-     "alt": "Deux icônes de l'application, celle du mode clair sur fond bleu et celle du mode sombre sur fond anthracite, qui alternent entre la nouvelle version et l'ancienne. 1. La lettre « Ë » est au milieu de la touche blanche, les deux points rouges du tréma bien au-dessus d'elle. 2. Dans l'ancienne version, la même lettre est posée plus bas dans la touche et légèrement décalée vers la droite, laissant un grand vide au-dessus du tréma.",
-     "legende": "La lettre remonte dans la touche et se replace au milieu ; l'icône livrée est celle qui ouvre l'animation."
-    }
-   ],
-   "image": "Screenshots/lux_icone_recentree.gif",
-   "image_alt": "Deux icônes de l'application, celle du mode clair sur fond bleu et celle du mode sombre sur fond anthracite, qui alternent entre la nouvelle version et l'ancienne. 1. La lettre « Ë » est au milieu de la touche blanche, les deux points rouges du tréma bien au-dessus d'elle. 2. Dans l'ancienne version, la même lettre est posée plus bas dans la touche et légèrement décalée vers la droite, laissant un grand vide au-dessus du tréma.",
-   "image_legende": "La lettre remonte dans la touche et se replace au milieu ; l'icône livrée est celle qui ouvre l'animation."
   }
  ]
 }

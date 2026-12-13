@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-13",
- "derniere_version": "44.0.1",
+ "derniere_version": "44.1.0",
  "derniere_date": "2026-12-13",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.1.0",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Die Karte dreht sich mit einer schnellen Bewegung um",
+       "texte": "Tippen Sie auf die geöffnete Karte: Sie kippt mit einem kurzen Ruck und legt sich dann sanft auf ihr Wortblatt, in einer einzigen Drehung, wie eine echte Karte, die man mit den Fingerspitzen umdreht. Während der Bewegung sieht man sie räumlich drehen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_demi_tour_44_1.gif",
+     "alt": "1. Die seltene Karte „Noperschaft“, geöffnet, mit der Vorderseite nach oben. 2. Ein Finger tippt sie an: Sie kippt mit einem kurzen Ruck und steht seitlich, räumlich. 3. Ihr Wortblatt kommt von der anderen Seite und legt sich sanft flach. 4. Das Wortblatt erscheint: „Nom féminin“ (weibliches Substantiv), die Übersetzung „voisinage“ (Nachbarschaft) und zwei Beispielsätze. Die Bewegung wird zweimal gezeigt, in Echtzeit und dann in Zeitlupe. Die Bildschirme sind auf Französisch.",
+     "legende": "Ein kurzer Ruck, dann legt sich das Wortblatt sanft hin. In Echtzeit, dann in Zeitlupe."
+    }
+   ],
+   "image": "Screenshots/lux_demi_tour_44_1.gif",
+   "image_alt": "1. Die seltene Karte „Noperschaft“, geöffnet, mit der Vorderseite nach oben. 2. Ein Finger tippt sie an: Sie kippt mit einem kurzen Ruck und steht seitlich, räumlich. 3. Ihr Wortblatt kommt von der anderen Seite und legt sich sanft flach. 4. Das Wortblatt erscheint: „Nom féminin“ (weibliches Substantiv), die Übersetzung „voisinage“ (Nachbarschaft) und zwei Beispielsätze. Die Bewegung wird zweimal gezeigt, in Echtzeit und dann in Zeitlupe. Die Bildschirme sind auf Französisch.",
+   "image_legende": "Ein kurzer Ruck, dann legt sich das Wortblatt sanft hin. In Echtzeit, dann in Zeitlupe."
+  },
   {
    "version": "44.0.1",
    "date": "2026-12-13",
@@ -335,35 +364,6 @@
    "image": "Screenshots/lux_echange_un_code.gif",
    "image_alt": "Der Austausch einer Karte in fünf Bildschirmen der Sammlung. 1. Die gebende Person hat ihre Karte „Mantel“ geöffnet und tippt unten auf „Abgeben“. 2. Ein Fenster fragt „„Mantel“ abgeben?“ und erklärt, dass die Karte die Sammlung verlässt und ein Code erscheint; sie tippt auf „Abgeben“. 3. Unter dem Titel „„Mantel“ hat Ihr Heft verlassen“ erscheint ein großer quadratischer Code, mit den Schaltflächen „Erledigt, sie ist angekommen“ und „Später“. 4. Auf dem anderen Telefon tippt die empfangende Person oben in ihrer Sammlung auf „Empfangen“; beim ersten Mal erklärt ein Fenster, dass die Kamera nur zum Lesen des Codes dient. 5. Nachdem sie den Code anvisiert hat, öffnet sich die Karte „Mantel“ in ihrer Sammlung, mit dem Medaillon „Erhalten als Geschenk“.",
    "image_legende": "Ein einziger Code: Wer gibt, zeigt ihn; wer empfängt, richtet die Kamera darauf."
-  },
-  {
-   "version": "42.1.1",
-   "date": "2026-12-05",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Das „Ë“ im Symbol sitzt besser",
-       "texte": "Der Buchstabe saß etwas zu tief in der weißen Taste und neigte sich ein Haar nach rechts. Er ist nach oben gerückt und wieder mittig gesetzt. So sehen Sie ihn auf Ihrem Startbildschirm, in der Liste Ihrer Apps, auf der Website und bei Google Play."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_icone_recentree.gif",
-     "alt": "Zwei App-Symbole, das helle auf blauem Grund und das dunkle auf anthrazitfarbenem Grund, die zwischen der neuen und der alten Fassung wechseln. 1. Der Buchstabe „Ë“ steht in der Mitte der weißen Taste, die beiden roten Punkte des Trema deutlich darüber. 2. In der alten Fassung steht derselbe Buchstabe tiefer in der Taste und leicht nach rechts versetzt, mit einer großen Lücke über dem Trema.",
-     "legende": "Der Buchstabe rückt nach oben und wieder in die Mitte; ausgeliefert wird das Symbol, mit dem die Animation beginnt."
-    }
-   ],
-   "image": "Screenshots/lux_icone_recentree.gif",
-   "image_alt": "Zwei App-Symbole, das helle auf blauem Grund und das dunkle auf anthrazitfarbenem Grund, die zwischen der neuen und der alten Fassung wechseln. 1. Der Buchstabe „Ë“ steht in der Mitte der weißen Taste, die beiden roten Punkte des Trema deutlich darüber. 2. In der alten Fassung steht derselbe Buchstabe tiefer in der Taste und leicht nach rechts versetzt, mit einer großen Lücke über dem Trema.",
-   "image_legende": "Der Buchstabe rückt nach oben und wieder in die Mitte; ausgeliefert wird das Symbol, mit dem die Animation beginnt."
   }
  ]
 }

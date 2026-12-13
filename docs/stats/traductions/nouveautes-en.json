@@ -6,6 +6,26 @@
     "Changements": "Changes",
     "Rapidité": "Speed"
   },
+  "44.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The card turns over with a quick flick",
+            "texte": "Tap the open card: it flips with a quick snap, then settles gently on its word sheet, in a single turn, like a real card turned over with your fingertips. During the gesture, you see it turn in relief."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. The rare card “Noperschaft”, open, face up. 2. A finger taps it: it flips with a quick snap and turns edge-on, in relief. 3. Its word sheet arrives from the other side and settles gently flat. 4. The word sheet appears: “Nom féminin” (feminine noun), the translation “voisinage” (neighbourhood) and two example sentences. The gesture is shown twice, at real speed and then in slow motion. The screens are in French.",
+        "legende": "A quick snap, then the word sheet settles gently. At real speed, then in slow motion."
+      }
+    ]
+  },
   "44.0.1": {
     "intro": "",
     "sections": [

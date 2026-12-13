@@ -6,6 +6,26 @@
     "Changements": "Alterações",
     "Rapidité": "Rapidez"
   },
+  "44.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A carta vira-se com um gesto rápido",
+            "texte": "Toque na carta aberta: ela vira com um movimento seco e depois pousa suavemente na sua ficha, numa só volta, como uma carta verdadeira virada com a ponta dos dedos. Durante o gesto, vê-se a carta a rodar em relevo."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. A carta rara «Noperschaft», aberta, de frente. 2. Um dedo toca-lhe: ela vira com um movimento seco e fica de perfil, em relevo. 3. A ficha chega do outro lado e pousa suavemente na horizontal. 4. Aparece a ficha da palavra: «Nom féminin» (nome feminino), a tradução «voisinage» (vizinhança) e duas frases de exemplo. O gesto é mostrado duas vezes, à velocidade real e depois em câmara lenta. Os ecrãs estão em francês.",
+        "legende": "Um movimento seco, depois a ficha pousa suavemente. À velocidade real, depois em câmara lenta."
+      }
+    ]
+  },
   "44.0.1": {
     "intro": "",
     "sections": [

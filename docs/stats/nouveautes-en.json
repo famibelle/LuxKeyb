@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-13",
- "derniere_version": "44.0.1",
+ "derniere_version": "44.1.0",
  "derniere_date": "2026-12-13",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "44.1.0",
+   "date": "2026-12-13",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The card turns over with a quick flick",
+       "texte": "Tap the open card: it flips with a quick snap, then settles gently on its word sheet, in a single turn, like a real card turned over with your fingertips. During the gesture, you see it turn in relief."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_demi_tour_44_1.gif",
+     "alt": "1. The rare card “Noperschaft”, open, face up. 2. A finger taps it: it flips with a quick snap and turns edge-on, in relief. 3. Its word sheet arrives from the other side and settles gently flat. 4. The word sheet appears: “Nom féminin” (feminine noun), the translation “voisinage” (neighbourhood) and two example sentences. The gesture is shown twice, at real speed and then in slow motion. The screens are in French.",
+     "legende": "A quick snap, then the word sheet settles gently. At real speed, then in slow motion."
+    }
+   ],
+   "image": "Screenshots/lux_demi_tour_44_1.gif",
+   "image_alt": "1. The rare card “Noperschaft”, open, face up. 2. A finger taps it: it flips with a quick snap and turns edge-on, in relief. 3. Its word sheet arrives from the other side and settles gently flat. 4. The word sheet appears: “Nom féminin” (feminine noun), the translation “voisinage” (neighbourhood) and two example sentences. The gesture is shown twice, at real speed and then in slow motion. The screens are in French.",
+   "image_legende": "A quick snap, then the word sheet settles gently. At real speed, then in slow motion."
+  },
   {
    "version": "44.0.1",
    "date": "2026-12-13",
@@ -335,35 +364,6 @@
    "image": "Screenshots/lux_echange_un_code.gif",
    "image_alt": "Swapping a card, in five screens of the collection. 1. The giver has opened their card “Mantel” and taps the “Give” button at the bottom. 2. A window asks “Give « Mantel » away?” and explains that the card leaves the collection and a code appears; they tap “Give”. 3. A large square code appears under the title “« Mantel » has left your notebook”, with the buttons “Done, it has arrived” and “Later”. 4. On the other phone, the receiver taps “Receive” at the top of their collection; the first time, a window explains that the camera is only used to read the code. 5. After aiming at the code, the card “Mantel” opens in their collection, with the “Received as Gift” medallion.",
    "image_legende": "A single code: the giver shows it, the receiver aims at it."
-  },
-  {
-   "version": "42.1.1",
-   "date": "2026-12-05",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The “Ë” on the icon sits better",
-       "texte": "The letter sat a little low in the white key, and leaned a hair to the right. It has been moved up and set back in the middle. You will see it that way on your home screen, in your list of apps, on the website and on Google Play."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_icone_recentree.gif",
-     "alt": "Two app icons, the light-mode one on a blue ground and the dark-mode one on a charcoal ground, alternating between the new version and the old. 1. The letter “Ë” sits in the middle of the white key, the two red dots of the diaeresis well above it. 2. In the old version the same letter sits lower in the key and slightly to the right, leaving a large gap above the diaeresis.",
-     "legende": "The letter moves up and back to the middle; the icon that ships is the one the animation opens on."
-    }
-   ],
-   "image": "Screenshots/lux_icone_recentree.gif",
-   "image_alt": "Two app icons, the light-mode one on a blue ground and the dark-mode one on a charcoal ground, alternating between the new version and the old. 1. The letter “Ë” sits in the middle of the white key, the two red dots of the diaeresis well above it. 2. In the old version the same letter sits lower in the key and slightly to the right, leaving a large gap above the diaeresis.",
-   "image_legende": "The letter moves up and back to the middle; the icon that ships is the one the animation opens on."
   }
  ]
 }
