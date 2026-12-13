@@ -62,6 +62,9 @@ internal class LecteurCartes(
         private set
     private var enRetournement = false
 
+    /** Le demi-tour en cours, s'il y en a un : voir [retourner]. */
+    internal var demiTour: android.animation.ValueAnimator? = null
+
     /** La carte montrée, et vrai une fois retournée et posée : la visite du carnet l'éclaire par zones. */
     var carteMontree: View? = null
         private set
@@ -322,8 +325,12 @@ internal class LecteurCartes(
                 if (translationX != x) translationX = x
                 if (translationY != y) translationY = y
                 // Pendant le retournement, la carte vue de profil n'a pas de
-                // halo : il revient avec sa face.
-                val a = (1f - kotlin.math.abs(carte.rotationY) / 90f).coerceIn(0f, 1f)
+                // halo : il revient avec la face ou la fiche qui se pose. Sans
+                // la fiche, le halo revenait d'un coup derrière elle encore de
+                // profil, en bloc bleu, et la glissade du demi-tour le
+                // montrait longtemps.
+                val tourne = dos?.takeIf { it.visibility == View.VISIBLE }?.rotationY ?: carte.rotationY
+                val a = (1f - kotlin.math.abs(tourne) / 90f).coerceIn(0f, 1f)
                 if (alpha != a) alpha = a
                 true
             }
@@ -353,6 +360,8 @@ internal class LecteurCartes(
         carte.isClickable = true
         dos = null
         retournee = false
+        demiTour?.cancel()
+        demiTour = null
         enRetournement = false
         carte.contentDescription = c.carte.forme + ". " + ctx.getString(R.string.dos_voir)
         carte.setOnTouchListener(FicheDuMot.Toucher(ctx) { if (posee) retourner() })
@@ -461,8 +470,17 @@ internal class LecteurCartes(
 
     /**
      * Retourne la carte montrée : la face cède la place à la fiche du mot, ou
-     * l'inverse. Un quart de tour pour cacher l'une, un quart pour montrer
-     * l'autre, comme une carte qu'on tourne entre ses doigts.
+     * l'inverse, d'un seul demi-tour. Le geste est asymétrique, comme une
+     * carte qu'on retourne d'une chiquenaude : un coup sec jusqu'au profil
+     * ([COUP_SEC_MS]), puis une longue glissade qui ralentit jusqu'à plat
+     * ([GLISSADE_MS]). Voir [angleDemiTour]. Idée 32 de `IDEES-A-EXPLORER.md`,
+     * mesurée sur Kyara (2026-12-12) : 70 ms puis 350 ms.
+     *
+     * Pendant le demi-tour seulement, la caméra se rapproche (de
+     * [Inclinaison] à [CAMERA_DEMI_TOUR] au profil) : la carte se lit comme
+     * un objet qui tourne, son bord proche plus haut que l'autre, et non comme
+     * une image qui rétrécit. À plat, la caméra n'a aucun effet : elle revient
+     * donc sans saut.
      */
     fun retourner() {
         val p = porte ?: return
@@ -470,7 +488,7 @@ internal class LecteurCartes(
         if (enRetournement || carte.width <= 0) return
         val c = cartes[rang]
         val fiche = dos ?: FicheDuMot.vue(ctx, c, carte.width, carte.height, surFicheComplete = { FicheComplete.ouvrir(hote, c) }) { retourner() }.also {
-            it.cameraDistance = 9000f * d
+            it.cameraDistance = carte.cameraDistance
             it.visibility = View.GONE
             p.addView(it)
             dos = it
@@ -486,26 +504,64 @@ internal class LecteurCartes(
                 .edit().putInt(CLE_AIDE, FOIS_AIDE).apply()
         }
         val anime = !Pochette.animationsReduites(ctx)
-        val quart = if (anime) 150L else 0L
         part.animate().cancel()
-        part.animate().rotationY(90f).setDuration(quart)
-            .setInterpolator(android.view.animation.AccelerateInterpolator())
-            .withEndAction {
+        vient.animate().cancel()
+        val camera = part.cameraDistance
+        val proche = CAMERA_DEMI_TOUR * d
+        val depart = part.rotationY
+        var bascule = false
+        val finir = {
+            demiTour = null
+            if (!bascule) {
                 part.visibility = View.INVISIBLE
                 part.rotationY = 0f
-                vient.rotationY = -90f
                 vient.visibility = View.VISIBLE
-                vient.animate().rotationY(0f).setDuration(quart)
-                    .setInterpolator(DecelerateInterpolator())
-                    .withEndAction {
-                        retournee = !retournee
-                        enRetournement = false
-                        if (!retournee) Inclinaison.figer(carte, false)
-                        // Le pied ne parle que de la face : au dos, la
-                        // provenance est dans la fiche.
-                        provenance?.alpha = if (retournee) 0f else 1f
-                    }.start()
-            }.start()
+            }
+            vient.rotationY = 0f
+            part.cameraDistance = camera
+            vient.cameraDistance = camera
+            retournee = !retournee
+            enRetournement = false
+            if (!retournee) Inclinaison.figer(carte, false)
+            // Le pied ne parle que de la face : au dos, la
+            // provenance est dans la fiche.
+            provenance?.alpha = if (retournee) 0f else 1f
+        }
+        if (!anime) { finir(); return }
+        val a = android.animation.ValueAnimator.ofFloat(0f, 1f)
+        a.duration = COUP_SEC_MS + GLISSADE_MS
+        a.interpolator = android.view.animation.LinearInterpolator()
+        a.addUpdateListener { va ->
+            val angle = angleDemiTour(va.animatedFraction * a.duration)
+            // La caméra au plus près quand la carte est de profil.
+            val cam = camera + (proche - camera) * kotlin.math.sin(Math.PI * angle / 180.0).toFloat()
+            if (angle < 90f) {
+                // La carte partait parfois d'un reste d'inclinaison : il
+                // s'efface pendant le coup sec.
+                part.cameraDistance = cam
+                part.rotationY = depart * (1f - angle / 90f) + angle
+            } else {
+                if (!bascule) {
+                    bascule = true
+                    part.visibility = View.INVISIBLE
+                    part.rotationY = 0f
+                    part.cameraDistance = camera
+                    vient.visibility = View.VISIBLE
+                }
+                vient.cameraDistance = cam
+                vient.rotationY = angle - 180f
+            }
+        }
+        a.addListener(object : android.animation.AnimatorListenerAdapter() {
+            private var annule = false
+            override fun onAnimationCancel(animation: android.animation.Animator) { annule = true }
+            override fun onAnimationEnd(animation: android.animation.Animator) {
+                // Annulé : une autre carte a pris la place, celle-ci est jetée.
+                if (!annule) finir()
+            }
+        })
+        demiTour = a
+        a.start()
     }
 
     /** [action] une fois l'image suivante dessinée. */
@@ -548,6 +604,8 @@ internal class LecteurCartes(
     fun fermer(sensX: Int = 0, sensY: Int = 0) {
         val v = voile ?: return
         voile = null
+        demiTour?.cancel()
+        demiTour = null
         val p = porte
         porte = null
         if ((sensX != 0 || sensY != 0) && p != null) {
@@ -566,6 +624,33 @@ internal class LecteurCartes(
         private const val CLE_AIDE = "aide_gestes_vue"
         /** Le nombre d'ouvertures du lecteur qui montrent la phrase d'aide. */
         const val FOIS_AIDE = 3
+
+        /** Du départ au profil : le coup sec, qui accélère. */
+        const val COUP_SEC_MS = 80L
+
+        /** Du profil à plat : la glissade, qui ralentit longtemps. */
+        const val GLISSADE_MS = 330L
+
+        /** La caméra au profil, en dp : assez près pour une perspective franche. */
+        const val CAMERA_DEMI_TOUR = 3000f
+
+        /**
+         * L'angle du demi-tour, de 0 à 180°, [ms] après son départ. De 0 à
+         * 90° en [COUP_SEC_MS], en accélérant (carré du temps) ; puis de 90 à
+         * 180° en [GLISSADE_MS], en ralentissant (quartique inversée) : la
+         * carte arrive vite au profil, où elle ne se voit pas, et passe le
+         * plus clair du geste à se poser.
+         */
+        fun angleDemiTour(ms: Float): Float {
+            if (ms <= 0f) return 0f
+            if (ms < COUP_SEC_MS) {
+                val t = ms / COUP_SEC_MS
+                return 90f * t * t
+            }
+            val u = ((ms - COUP_SEC_MS) / GLISSADE_MS).coerceAtMost(1f)
+            val reste = 1f - u
+            return 90f + 90f * (1f - reste * reste * reste * reste)
+        }
 
         /** Une carte complète a-t-elle déjà été dessinée dans ce processus ? */
         @Volatile

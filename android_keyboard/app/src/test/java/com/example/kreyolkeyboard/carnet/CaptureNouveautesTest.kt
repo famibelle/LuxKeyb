@@ -9,6 +9,7 @@ import android.widget.EditText
 import androidx.fragment.app.FragmentActivity
 import com.example.kreyolkeyboard.VisiteGuidee
 import org.json.JSONObject
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -299,10 +300,10 @@ class CaptureNouveautesTest {
         posee.setBoolean(lecteur, true)
         capturer(decor, "10_face.png")
         lecteur.retourner()
-        // Les animateurs ne tournent pas ici : on pose le dos à plat.
+        // On saute au bout du demi-tour et on pose le dos à plat.
         val carte = lecteur.carteMontree!!
         val dos = LecteurCartes::class.java.getDeclaredField("dos").apply { isAccessible = true }.get(lecteur) as View
-        carte.animate().cancel(); dos.animate().cancel()
+        lecteur.demiTour?.end(); carte.animate().cancel(); dos.animate().cancel()
         carte.visibility = View.INVISIBLE; carte.rotationY = 0f
         dos.visibility = View.VISIBLE; dos.rotationY = 0f
         attendre(3)
@@ -320,6 +321,81 @@ class CaptureNouveautesTest {
      * code a donné à la carte et on la redessine en perspective, comme le
      * ferait le GPU.
      */
+    /**
+     * Idée 32 : le demi-tour de la carte ouverte, image par image (60 par
+     * seconde) : l'angle et la caméra lus sur la carte et sa fiche pendant que
+     * le vrai animateur tourne, dans `gif_retour/angles.txt`, avec la face, la
+     * fiche et le fond à plat. Robolectric ne dessine pas la perspective :
+     * `docs/scripts/gif_demi_tour.py` la refait, à côté de l'ancien geste.
+     */
+    @Test
+    fun gifDemiTour() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences("carnet_verrous", Context.MODE_PRIVATE).edit().clear().commit()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        ouvrirCarte(f, Rarete.RARE)
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5)
+        poserLesCartes(decor)
+        val lecteur = CarnetFragment::class.java.getDeclaredField("lecteur").apply { isAccessible = true }.get(f) as LecteurCartes
+        LecteurCartes::class.java.getDeclaredField("posee").apply { isAccessible = true }.setBoolean(lecteur, true)
+        val carte = lecteur.carteMontree!!
+        val w = carte.width.toFloat(); val h = carte.height.toFloat()
+        val densite = ctx.resources.displayMetrics.density
+        val dpi = ctx.resources.displayMetrics.densityDpi
+        capturer(decor, "gif_retour_tmp.png")
+        // La face à plat.
+        val face = Bitmap.createBitmap(carte.width, carte.height, Bitmap.Config.ARGB_8888)
+        carte.draw(Canvas(face))
+        // La fiche à plat : un premier demi-tour posé d'un coup la construit.
+        lecteur.retourner(); lecteur.demiTour?.end()
+        val dos = LecteurCartes::class.java.getDeclaredField("dos").apply { isAccessible = true }.get(lecteur) as View
+        attendre(3)
+        val fiche = Bitmap.createBitmap(dos.width, dos.height, Bitmap.Config.ARGB_8888)
+        dos.draw(Canvas(fiche))
+        lecteur.retourner(); lecteur.demiTour?.end()
+        attendre(2)
+        // Le fond, avec et sans le halo.
+        val halos = tous(decor).filterIsInstance<HaloCarte>()
+        carte.visibility = View.INVISIBLE; dos.visibility = View.INVISIBLE
+        halos.forEach { it.alpha = 1f }
+        capturer(decor, "gif_retour_tmp.png")
+        val fondHalo = android.graphics.BitmapFactory.decodeFile(File(dossier, "gif_retour_tmp.png").path)
+        halos.forEach { it.alpha = 0f }
+        capturer(decor, "gif_retour_tmp.png")
+        val fondNu = android.graphics.BitmapFactory.decodeFile(File(dossier, "gif_retour_tmp.png").path)
+        File(dossier, "gif_retour_tmp.png").delete()
+        carte.visibility = View.VISIBLE
+        val pos = IntArray(2); carte.getLocationInWindow(pos)
+        // Les pièces, à plat : le script `docs/scripts/gif_demi_tour.py` les
+        // redessine en perspective sous les angles lus ici.
+        val rep = File(dossier, "gif_retour").apply { deleteRecursively(); mkdirs() }
+        fun ecrire(b: Bitmap, nom: String) = File(rep, nom).outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        ecrire(face, "face.png"); ecrire(fiche, "fiche.png"); ecrire(fondNu, "fond.png"); ecrire(fondHalo, "fond_halo.png")
+        val journal = StringBuilder("carte ${pos[0]} ${pos[1]} ${carte.width} ${carte.height} dpi $dpi densite $densite\n")
+        val pas = 1000L / 60
+        // Le geste, lu sur les vues. Robolectric déroule un animateur d'un
+        // trait au premier `idle` : on le met en pause et on le place à
+        // chaque instant.
+        lecteur.retourner()
+        val anim = lecteur.demiTour!!
+        anim.pause()
+        anim.currentPlayTime = 0
+        val n = ((LecteurCartes.COUP_SEC_MS + LecteurCartes.GLISSADE_MS) / pas).toInt() + 2
+        for (k in 0..n) {
+            val montreFace = carte.visibility == View.VISIBLE
+            val v = if (montreFace) carte else dos
+            journal.append("${k * pas} ${if (montreFace) "face" else "dos"} ${v.rotationY} ${v.cameraDistance}\n")
+            if ((k + 1) * pas <= anim.duration) anim.currentPlayTime = (k + 1) * pas
+            else anim.end()
+        }
+        assertTrue("posée sur sa fiche", dos.visibility == View.VISIBLE && dos.rotationY == 0f && carte.visibility != View.VISIBLE)
+        assertTrue("caméra rendue", dos.cameraDistance == 9000f * densite && carte.cameraDistance == 9000f * densite)
+        File(rep, "angles.txt").writeText(journal.toString())
+    }
+
     @Test
     fun inclinaisonAuDoigt() {
         assumeTrue(actif())
@@ -658,7 +734,7 @@ class CaptureNouveautesTest {
         lecteur.retourner()
         val carte = lecteur.carteMontree!!
         val dos = LecteurCartes::class.java.getDeclaredField("dos").apply { isAccessible = true }.get(lecteur) as View
-        carte.animate().cancel(); dos.animate().cancel()
+        lecteur.demiTour?.end(); carte.animate().cancel(); dos.animate().cancel()
         carte.visibility = View.INVISIBLE; carte.rotationY = 0f
         dos.visibility = View.VISIBLE; dos.rotationY = 0f
         attendre(3)

@@ -628,7 +628,8 @@ mot, sa nature et la phrase sur sa fréquence, puis le sens, les exemples
 et les autres formes ; sur la capture `10_dos.png`, la liste des formes est
 coupée par le bas de la carte.
 
-32. **Un retournement en coup sec, puis une glissade.** Un seul demi-tour
+32. ✅ *Fait le 2026-12-13* (`LecteurCartes.retourner`, `angleDemiTour`, `DemiTourTest`) : un seul demi-tour, 80 ms jusqu'au profil en accélérant, puis 330 ms de glissade qui ralentit ; la caméra passe de 9 000 à 3 000 dp au profil et revient à plat. Le halo suit la face ou la fiche, pour ne pas revenir en bloc derrière la fiche encore de profil. Comparaison avant / après : `docs/scripts/gif_demi_tour.py`, d'après le test `gifDemiTour`. Reste à juger sur le Galaxy A21s.
+    **Un retournement en coup sec, puis une glissade.** Un seul demi-tour
     au lieu de deux quarts égaux : environ 80 ms jusqu'au profil
     (accélération), puis 300 à 350 ms de décélération jusqu'à plat. Rapprocher
     la caméra **pendant le demi-tour seulement** (par exemple de 9 000 à
