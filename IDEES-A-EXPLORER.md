@@ -78,21 +78,21 @@ lourde.
    À décider : l'emplacement exact, et le libellé dans les cinq langues
    (skill `textesPublics`).
 
-2. **Une bande de vignettes pendant l'ouverture de la pochette.** Chez Kyara,
+2. ✅ *Fait en 43.0.0* (`Booster`, la bande des cartes du paquet sous la scène). **Une bande de vignettes pendant l'ouverture de la pochette.** Chez Kyara,
    une bande de cinq cases se remplit en bas de l'écran à chaque carte
    retournée. `Booster.kt` n'a pas d'équivalent : on ne voit pas où on en est
    dans une grille de neuf mots, ni ce qu'on a déjà gagné. À vérifier avant
    de dessiner : la place sous la carte sur un petit écran (A21s) et en
    paysage sur tablette.
 
-3. **Annoncer la série avant la carte qui la fait avancer.** Chez Kyara, un
+3. ✅ *Fait en 43.0.0* (`Booster`, ligne « 📚 » de la série que la carte fait avancer). **Annoncer la série avant la carte qui la fait avancer.** Chez Kyara, un
    écran « Série : Kaiju No. 8 » précède une carte Épique. Le carnet fête la
    série complète (`Series.kt`) mais pas son approche. Proposition : une
    ligne « Les nombres · 17/18 » sur la carte qui fait avancer une série,
    dans le même geste qu'`annoncer`, sans écran de plus. À décider : seulement
    pour les deux ou trois dernières cartes d'une série, ou toujours.
 
-4. **Une fiche de carte qui fait découvrir le mot.** C'est la meilleure idée
+4. ✅ *Fait en 43.0.0* (`FicheDuMot`, `FicheComplete`, idées 15 à 31). **Une fiche de carte qui fait découvrir le mot.** C'est la meilleure idée
    de Kyara : obtenir la carte ouvre une fiche (identité, apparitions dans
    les œuvres, autres personnages du même univers en silhouettes). Pour un
    mot :
@@ -147,7 +147,7 @@ lourde.
 
 ### Pour Noël 2027
 
-9. **Un Adventskalenner.** Le calendrier de Kyara compte 31 cases ;
+9. ◐ *Fait dans l'appli, pas sur papier* (voir la fin du point). **Un Adventskalenner.** Le calendrier de Kyara compte 31 cases ;
    chacune ne s'ouvre que le jour même, une case manquée est barrée pour de
    bon, et il faut un compte pour ouvrir. C'est une série de jours déguisée,
    exclue par `REVISION-CARNET.md` (§ 8). Ce qui se garde :
@@ -343,7 +343,7 @@ le verrou, le rang du mot.
     ligne sous la carte du lecteur (`LecteurCartes`), montrée les premières
     fois seulement : « Inclinez la carte du doigt · touchez-la pour la
     retourner ». Le moins cher et le plus utile de la série.
-15. **« Voir la fiche du mot » : une page entière.** Le dos de Kyara mène à
+15. ✅ **« Voir la fiche du mot » : une page entière.** Le dos de Kyara mène à
     une page qui défile (tableau des informations, « Apparitions »). Notre
     dos a la taille d'une carte et doit couper. Une page complète donnerait
     les formes du mot en tableau (pluriel, diminutif, conjugaison), tous les
@@ -354,7 +354,7 @@ le verrou, le rang du mot.
     retrouver le mot (idée 16 pour une carte possédée), l'histoire et la
     source. Bouton « Voir toute la fiche » au dos de la carte ; Retour la
     ferme.
-16. **« Où retrouver ce mot » pour une carte qu'on a.** Kyara donne pour
+16. ✅ *Fait avec l'idée 27* (`FicheComplete.barre`). **« Où retrouver ce mot » pour une carte qu'on a.** Kyara donne pour
     chaque carte sa chance dans chaque paquet (« Isekai 1,1 % », « Coffret
     0,31 % »…). Chez nous : « Wuertplaz : 3 grilles · Kräizwuert : 1 grille ·
     Wuertlück : 2 phrases ». `OuTrouver` sait déjà le compter pour les cases
