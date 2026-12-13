@@ -14,15 +14,15 @@
         "points": [
           {
             "titre": "Die Karte kommt wirklich aus ihrem Kartenpäckchen",
-            "texte": "Wenn Sie das Kartenpäckchen einer Papierkarte öffnen, steigt die Karte von innen heraus, dann gleitet das Kartenpäckchen nach unten und gibt sie frei. Vorher ragte der untere Rand der Karte unter dem Kartenpäckchen hervor, dann sprang die Karte plötzlich darüber."
+            "texte": "Wenn Sie das Kartenpäckchen einer Papierkarte öffnen, fliegt der abgerissene Streifen davon, die Karte steigt von innen heraus, dann fällt das Kartenpäckchen unten aus dem Bildschirm und gibt sie frei. Vorher ragte der untere Rand der Karte unter dem Kartenpäckchen hervor, dann sprang die Karte plötzlich darüber."
           }
         ]
       }
     ],
     "images": [
       {
-        "alt": "Das Kartenpäckchen einer Papierkarte, als Animation. Ein Finger reißt das Wuertduell-Päckchen entlang der gestrichelten Linie auf. Eine Lichtsäule steigt auf, und die Rückseite einer Karte kommt aus der Öffnung, ihr unterer Teil noch im Päckchen. Dann gleitet das Päckchen verblassend nach unten und gibt die Karte frei. Die Karte „Phas“ erscheint.",
-        "legende": "Die Karte steigt aus dem Inneren des Kartenpäckchens, dann gleitet das Päckchen weg und gibt sie frei."
+        "alt": "Das Kartenpäckchen einer Papierkarte, als Animation. Ein Finger reißt das Wuertduell-Päckchen entlang der gestrichelten Linie auf, und der abgerissene Streifen fliegt aus dem Bild. Eine Lichtsäule steigt auf, und die Rückseite einer Karte kommt aus der Öffnung, ihr unterer Teil noch im Päckchen. Dann fällt das Päckchen schräg nach unten aus dem Bild und gibt die Karte frei. Die Karte „Phas“ erscheint.",
+        "legende": "Die Karte steigt aus dem Inneren des Kartenpäckchens, dann fällt das Päckchen herunter und gibt sie frei."
       }
     ]
   },

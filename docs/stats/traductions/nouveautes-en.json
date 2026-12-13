@@ -14,15 +14,15 @@
         "points": [
           {
             "titre": "The card really comes out of its pack",
-            "texte": "When you open the pack of a paper card, the card rises from inside, then the pack slides down and lets it go. Before, the bottom of the card stuck out below the pack, then the card suddenly jumped over it."
+            "texte": "When you open the pack of a paper card, the torn strip flies away, the card rises from inside, then the pack falls off the bottom of the screen and lets it go. Before, the bottom of the card stuck out below the pack, then the card suddenly jumped over it."
           }
         ]
       }
     ],
     "images": [
       {
-        "alt": "The pack of a paper card, animated. A finger tears open the Wuertduell pack along the dotted line. A column of light rises, and the back of a card comes out through the opening, its bottom still inside the pack. The pack then slides down, fading, and lets the card go. The card “Phas” appears.",
-        "legende": "The card rises from inside the pack, then the pack slides away and lets it go."
+        "alt": "The pack of a paper card, animated. A finger tears open the Wuertduell pack along the dotted line, and the torn strip flies off the screen. A column of light rises, and the back of a card comes out through the opening, its bottom still inside the pack. The pack then falls, tilting, drops off the bottom of the screen and lets the card go. The card “Phas” appears.",
+        "legende": "The card rises from inside the pack, then the pack falls away and lets it go."
       }
     ]
   },

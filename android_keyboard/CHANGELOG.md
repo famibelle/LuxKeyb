@@ -13,7 +13,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### 🐛 Corrections
 
-- **La carte sort vraiment de sa pochette** : quand vous ouvrez la pochette d'une carte en papier, la carte monte de l'intérieur, puis la pochette glisse vers le bas et la libère. Avant, le bas de la carte dépassait sous la pochette, puis la carte passait d'un coup par-dessus.
+- **La carte sort vraiment de sa pochette** : quand vous ouvrez la pochette d'une carte en papier, la bande déchirée s'envole, la carte monte de l'intérieur, puis la pochette tombe par le bas de l'écran et la libère. Avant, le bas de la carte dépassait sous la pochette, puis la carte passait d'un coup par-dessus.
 
 ## [44.0.0] - 2026-12-12
 
