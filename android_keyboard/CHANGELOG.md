@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [45.0.1] - 2026-12-14
+
+### 🐛 Corrections
+
+- **Choisir notre correcteur est enfin expliqué.** La carte « Fini le trait rouge sous vos mots » ouvrait un écran d'Android sans dire quoi y faire : son interrupteur du haut est déjà allumé sur presque tous les téléphones, et tout se joue sur « Correcteur par défaut », une ligne du bas qu'on prend pour un réglage du correcteur déjà en place. La carte donne maintenant les trois touchers, avec le nom exact à choisir.
+- **La liste des langues du correcteur nomme enfin ses langues.** Elle proposait deux lignes rigoureusement identiques, sans jamais écrire « luxembourgeois » ni « français ». Les deux sont maintenant nommées. Cela ne change rien à ce qui est corrigé : le dictionnaire luxembourgeois travaille dans les deux cas.
+
 ## [45.0.0] - 2026-12-14
 
 ### ✨ Nouveautés
