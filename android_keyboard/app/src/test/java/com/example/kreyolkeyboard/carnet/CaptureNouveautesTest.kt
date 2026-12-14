@@ -1152,6 +1152,38 @@ class CaptureNouveautesTest {
         }
     }
 
+    /**
+     * La pochette, au repos et à demi déchirée : le sachet plastifié adopté
+     * le 2026-12-14. Sert aux planches montrées au propriétaire et aux
+     * images de la page Nouveautés.
+     */
+    @Test
+    fun planchesPochette() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        val hote = champ(f, "racine") as android.view.ViewGroup
+        val contenu = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+            .first { it.rarete == Rarete.PEU_COMMUN }
+        val pochette = Dechirure.poser(
+            hote, 1, animations = true, meilleure = contenu.rarete,
+            titre = com.example.kreyolkeyboard.gamification.MotDuJour.TITRE_POCHETTE
+        ) {}
+        attendre(4)
+        pochette.instantFige = 1400L
+        pochette.phaseFigee = 0.45f
+        capturer(decor, "sachet_repos.png")
+        pochette.phaseFigee = 2f
+        pochette.figer(0.55f, 0f)
+        capturer(decor, "sachet_dechirure.png")
+        pochette.figer(1f, 0.6f)
+        capturer(decor, "sachet_eclats.png")
+        hote.removeView(pochette)
+        println("PLANCHES sachet : 3 images")
+    }
+
     /** La pochette d'un jeu : chaque toucher retourne une carte, puis le bilan. */
     @Test
     fun gifPochetteJeu() {

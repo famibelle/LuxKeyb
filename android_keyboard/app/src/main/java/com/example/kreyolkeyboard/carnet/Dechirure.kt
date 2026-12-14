@@ -57,7 +57,12 @@ class Dechirure(
 ) : View(context) {
 
     private val d = resources.displayMetrics.density
-    private val couleur = JeuCarte.PAPIER.couleur
+    /**
+     * La couleur du sachet@: le rouge du drapeau (`#ED2939`, celui des puces
+     * de suggestion). Les dos de cartes qu'il montre gardent, eux, la
+     * couleur du jeu dont ils viennent.
+     */
+    private val couleur = SACHET
 
     /** Part déchirée, de 0 à 1 ; elle ne revient jamais en arrière. */
     var avance = 0f
@@ -130,6 +135,19 @@ class Dechirure(
      */
     private fun instant(): Long = instantFige ?: (android.os.SystemClock.uptimeMillis() - origineLueur)
 
+    /**
+     * La pochette est un sachet plastifié (propriétaire, 2026-12-14, d'après
+     * un sachet de cartes du commerce) : dégradé vif, deux éclats spéculaires
+     * nets, soudures larges et cannelées en haut et en bas, fente de
+     * suspension percée dans celle du haut, bandeau de tête et éventail de
+     * dos de cartes. Elle était en papier kraft jusque là.
+     *
+     * Deux choses sont voulues : les pointillés restent, alors qu'un vrai
+     * sachet plastique n'en a pas, parce que c'est eux qui enseignent le
+     * geste ; et la couleur est le rouge du drapeau, celui des puces de
+     * suggestion, pas le vert des sachets du commerce. On reprend les codes
+     * du genre, jamais l'habillage d'une marque.
+     */
     /** Pour les captures : l'heure de l'animation, figée. */
     internal var instantFige: Long? = null
 
@@ -465,29 +483,44 @@ class Dechirure(
             chemin.close()
         }
         c.clipPath(chemin)
+        val fond = couleur
         p.shader = LinearGradient(
             corps.left, corps.top, corps.right, corps.bottom,
-            intArrayOf(eclaircir(couleur, 0.25f), couleur, assombrir(couleur, 0.35f)),
+            intArrayOf(eclaircir(fond, 0.25f), fond, assombrir(fond, 0.35f)),
             floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP
         )
         p.alpha = alpha
         c.drawRect(corps.left, corps.top - dent, corps.right, corps.bottom + dent, p)
-        // Le reflet métallisé, en biais.
+        // Le reflet métallisé, en biais. Sur le sachet plastifié il est plus
+        // franc et doublé d'un second éclat étroit : c'est ce qui distingue
+        // au premier regard un film brillant d'un papier.
         p.shader = LinearGradient(
             corps.left, corps.top, corps.right, corps.top + corps.width(),
-            intArrayOf(0x00FFFFFF, 0x40FFFFFF, 0x00FFFFFF),
+            intArrayOf(0x00FFFFFF, 0x66FFFFFF, 0x00FFFFFF),
             floatArrayOf(0.3f + reflet, 0.45f + reflet, 0.6f + reflet), Shader.TileMode.CLAMP
         )
         p.alpha = alpha
         c.drawRect(corps, p)
+        run {
+            p.shader = LinearGradient(
+                corps.left, corps.top, corps.right, corps.top + corps.width(),
+                intArrayOf(0x00FFFFFF, 0x99FFFFFF.toInt(), 0x00FFFFFF),
+                floatArrayOf(0.62f + reflet, 0.655f + reflet, 0.69f + reflet), Shader.TileMode.CLAMP
+            )
+            p.alpha = alpha
+            c.drawRect(corps, p)
+        }
         p.shader = null
+        soudure(c, corps.top, true, alpha)
+        soudure(c, corps.bottom, false, alpha)
+        oeillet(c, alpha)
         // L'emblème et le nom.
         texte.alpha = alpha
         texte.color = Color.WHITE
         texte.alpha = alpha
         texte.typeface = Typeface.DEFAULT
-        texte.textSize = corps.width() * 0.34f
-        c.drawText(JeuCarte.PAPIER.emoji, corps.centerX(), corps.centerY() + corps.width() * 0.06f, texte)
+        eventail(c, alpha)
+        bandeauDeTete(c, alpha)
         texte.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
         texte.textSize = corps.width() * 0.13f
         texte.color = 0xFFFFE082.toInt()
@@ -499,6 +532,122 @@ class Dechirure(
         texte.alpha = alpha
         c.drawText(compte.uppercase(), corps.centerX(), corps.bottom - corps.height() * 0.12f, texte)
         c.restore()
+    }
+
+    /**
+     * La bande de soudure : le ruban écrasé par la presse, juste à l'intérieur
+     * de la denture, avec ses fines cannelures verticales. C'est la pièce qui
+     * dit « sachet scellé » avant même qu'on lise le titre.
+     */
+    private fun soudure(c: Canvas, y: Float, versLeBas: Boolean, alpha: Int) {
+        // Le bas d'un sachet est serti plus large que le haut : c'est par là
+        // qu'il a été rempli puis refermé.
+        val h = (if (versLeBas) 14f else 19f) * d
+        val de = if (versLeBas) y else y - h
+        p.shader = null
+        p.color = eclaircir(couleur, 0.22f)
+        p.alpha = alpha
+        c.drawRect(corps.left, de, corps.right, de + h, p)
+        // Les cannelures de la presse : des stries fines, alternées, où la
+        // lumière s'accroche. C'est ce qui fait lire « serti » plutôt que
+        // « bande de couleur ».
+        var x = corps.left + 2f * d
+        var i = 0
+        while (x < corps.right) {
+            p.color = if (i % 2 == 0) Color.WHITE else Color.BLACK
+            p.alpha = alpha * (if (i % 2 == 0) 58 else 40) / 255
+            c.drawRect(x, de + 1.5f * d, x + 1.5f * d, de + h - 1.5f * d, p)
+            x += 3.4f * d; i++
+        }
+        // Les deux filets du pli : un trait sombre côté corps, un trait clair
+        // juste à côté, qui donnent l'épaisseur du rabat.
+        val pli = if (versLeBas) de + h else de
+        p.color = Color.BLACK
+        p.alpha = alpha * 90 / 255
+        c.drawRect(corps.left, pli - 1.2f * d, corps.right, pli, p)
+        p.color = Color.WHITE
+        p.alpha = alpha * 80 / 255
+        c.drawRect(corps.left, pli, corps.right, pli + 1.2f * d, p)
+        p.alpha = alpha
+    }
+
+    /**
+     * L'œillet de suspension, percé dans la soudure du haut : il laisse voir
+     * ce qu'il y a derrière la pochette, comme un vrai trou. Il est dessiné,
+     * pas découpé (un `CLEAR` traverserait aussi le voile et montrerait le
+     * carnet en pleine lumière).
+     */
+    private fun oeillet(c: Canvas, alpha: Int) {
+        val x = corps.centerX()
+        val y = corps.top + 9f * d
+        // La fente de suspension telle qu'elle est percée sur les sachets du
+        // commerce : un simple oblong aux bouts ronds. Essayée en trou de
+        // serrure (une fente coiffée d'un rond), elle se lisait comme une
+        // paire de lunettes à cette taille.
+        val l = 32f * d
+        val h = 10f * d
+        val trou = Path().apply {
+            addRoundRect(x - l / 2f, y - h / 2f, x + l / 2f, y + h / 2f, h / 2f, h / 2f, Path.Direction.CW)
+        }
+        p.shader = null
+        p.color = 0xFF0B0F14.toInt()
+        p.alpha = alpha * 225 / 255
+        c.drawPath(trou, p)
+        // Le bourrelet du poinçon, dessous@: la découpe a de l'épaisseur.
+        c.save()
+        c.translate(0f, 1.3f * d)
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.3f * d
+        p.color = Color.WHITE
+        p.alpha = alpha * 85 / 255
+        c.drawPath(trou, p)
+        c.restore()
+        p.style = Paint.Style.FILL
+        p.alpha = alpha
+    }
+
+    /**
+     * Le bandeau de tête : la bande de couleur sur laquelle le titre se pose,
+     * et la pastille du nombre de cartes à sa droite, comme sur les sachets
+     * du commerce où le contenu est annoncé en haut.
+     */
+    private fun bandeauDeTete(c: Canvas, alpha: Int) {
+        val y = corps.top + corps.height() * 0.30f
+        val h = corps.width() * 0.20f
+        p.shader = null
+        // Teinté, pas opaque : le brillant du sachet passe dessous, sinon le
+        // bandeau se lit comme une étiquette collée par dessus.
+        p.color = 0xFF101418.toInt()
+        p.alpha = alpha * 150 / 255
+        c.drawRect(corps.left, y - h * 0.74f, corps.right, y + h * 0.26f, p)
+        p.color = eclaircir(couleur, 0.35f)
+        p.alpha = alpha * 220 / 255
+        c.drawRect(corps.left, y + h * 0.26f, corps.right, y + h * 0.33f, p)
+        p.alpha = alpha
+    }
+
+    /**
+     * L'éventail de dos de cartes, à la place de l'emblème seul : trois cartes
+     * posées en bouquet, celle du milieu bien droite. C'est ce que montrent
+     * tous les sachets de cartes : ce qu'il y a dedans.
+     */
+    private fun eventail(c: Canvas, alpha: Int) {
+        val l = corps.width() * 0.40f
+        val h = l * Ornement.HAUTEUR / Ornement.LARGEUR
+        val cx = corps.centerX()
+        val cy = corps.centerY() + corps.height() * 0.07f
+        for ((angle, ecart) in listOf(-13f to -0.26f, 13f to 0.26f, 0f to 0f)) {
+            c.save()
+            c.translate(cx + l * ecart, cy)
+            c.rotate(angle)
+            c.translate(-l / 2f, -h / 2f)
+            c.scale(l / Ornement.LARGEUR, h / Ornement.HAUTEUR)
+            Ornement.dosOrne(
+                c, meilleure, JeuCarte.PAPIER.couleur,
+                JeuCarte.PAPIER.nom.uppercase(), JeuCarte.PAPIER.emoji
+            )
+            c.restore()
+        }
     }
 
     /** Le bord serti d'un sachet : de petites dents régulières. */
@@ -623,6 +772,13 @@ class Dechirure(
          * le serti, puisqu'il est écrit à 13 % de la largeur du sachet sans
          * être mesuré.
          */
+        /**
+         * La couleur du sachet : le rouge du drapeau
+         * (`#ED2939`, celui des puces de suggestion), et non le vert d'un
+         * sachet du commerce. On reprend la matière, pas la marque.
+         */
+        private const val SACHET = 0xFFED2939.toInt()
+
         const val TITRE = "Wuertduell"
 
         /** Pose la pochette scellée sur [hote], qui s'ouvre dans [surOuverte]. */
