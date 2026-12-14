@@ -86,7 +86,7 @@ def inclinaison(dossier):
 CADRAGE_CARTE = (30, 230, 700, 1230)
 
 
-def ecrire_leger(images, nom, largeur=300, couleurs=48):
+def ecrire_leger(images, nom, largeur=300, couleurs=48, cadence=None):
     """Comme `G.ecrire`, mais plus étroit et sur moins de couleurs.
 
     Le flottement bouge toute la carte à chaque image, donc aucune image ne
@@ -94,6 +94,14 @@ def ecrire_leger(images, nom, largeur=300, couleurs=48):
     largeur ordinaire (420) et en 256 couleurs, les neuf secondes pèsent
     6,4 Mo. En 300 points et 48 couleurs, 2,3 Mo, comme le GIF du glissé
     lent de la 44.0.0, et la gouache tient encore.
+
+    [cadence] en images par seconde force un rythme constant, et il faut la
+    donner dès qu'un film montre un mouvement lent et continu. Sans elle,
+    ffmpeg range les instants sur sa grille par défaut, de 40 ms : une durée
+    de 125 ms y devient 120, 120, 120, **160**, et le mouvement bute une
+    fois par seconde (vu sur le flottement de la pochette, 2026-12-14).
+    Prendre une cadence qui tombe juste en centièmes de seconde, l'unité des
+    durées d'un GIF : 10, 12,5, 20 ou 25 images par seconde.
     """
     tmp = tempfile.mkdtemp()
     try:
@@ -111,23 +119,36 @@ def ecrire_leger(images, nom, largeur=300, couleurs=48):
         with open(liste, 'w') as fh:
             fh.write('\n'.join(lignes) + '\n')
         sortie = os.path.join(G.SORTIE, nom)
+        # Avec une cadence, on coupe net au nombre d'images donné : la
+        # dernière ligne de la liste répète la dernière image (concat a
+        # besoin d'une entrée de plus pour dater la précédente), et sans
+        # cette coupe la boucle marquerait un temps d'arrêt d'une image.
+        rythme = ['-r', ('%g' % cadence), '-frames:v', str(len(images))] if cadence else []
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0',
                         '-i', liste, '-filter_complex',
                         '[0:v]split[a][b];[a]palettegen=stats_mode=full:max_colors=%d[p];'
-                        '[b][p]paletteuse=dither=none:diff_mode=rectangle' % couleurs,
-                        '-loop', '0', sortie], check=True)
+                        '[b][p]paletteuse=dither=none:diff_mode=rectangle' % couleurs]
+                       + rythme + ['-loop', '0', sortie], check=True)
         print(nom, '%d images' % len(images), '%d ko' % (os.path.getsize(sortie) // 1024))
     finally:
         shutil.rmtree(tmp)
 
 
 def flottement(dossier):
-    """La carte au repos : neuf secondes de vrai temps, huit images par seconde."""
+    """La carte au repos : douze images et demie par seconde.
+
+    Huit images par seconde jusqu'au 2026-12-14, et le pas du flottement se
+    voyait ; la boucle est choisie comme celle de la pochette, par
+    `gif_nouveautes_46.meilleure_boucle`.
+    """
+    import gif_nouveautes_46 as G46
     d = os.path.join(dossier, 'gif_flottement')
     n = len([f for f in os.listdir(d) if f.endswith('.png')])
-    images = [(G.charger(os.path.join(d, '%03d.png' % k)).crop(CADRAGE_CARTE), 125)
+    toutes = [G.charger(os.path.join(d, '%03d.png' % k)).crop(CADRAGE_CARTE)
               for k in range(n)]
-    ecrire_leger(images, 'lux_flottement_carte_45.gif')
+    o, longueur = G46.meilleure_boucle(toutes)
+    images = [(im, 80) for im in toutes[o:o + longueur]]
+    ecrire_leger(images, 'lux_flottement_carte_45.gif', cadence=12.5)
 
 
 if __name__ == '__main__':

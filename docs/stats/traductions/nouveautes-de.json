@@ -1,5 +1,25 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "46.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Tempo",
+        "points": [
+          {
+            "titre": "Das Tütchen ruckelt nicht mehr",
+            "texte": "Das Tütchen, das atmet, während man sich zum Aufreißen bereit macht, gravierte in **jedem** Einzelbild die drei Kartenrückseiten in seiner Mitte neu: Das ist die teuerste Zeichnung der App, und so bewegte sich das Tütchen nur etwa fünfmal pro Sekunde statt sechzigmal. Die Rückseiten werden jetzt ein für alle Mal graviert; das Tütchen atmet ruhig, und die Karte kommt ohne Haken heraus."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Das geschlossene Tütchen „Wuertduell“, vor dem abgedunkelten Carnet. 1. Es schwebt und neigt sich sanft, sein Glanzlicht gleitet schräg über die Folie. 2. Ein kleiner Lichtpunkt läuft die punktierte Linie entlang, von links nach rechts. 3. Drei gravierte Kartenrückseiten liegen fächerförmig in der Mitte, unter dem Titel, über „3 cartes“ (3 Karten). 4. Unter dem Tütchen die Anweisung „Glissez le doigt le long des pointillés pour ouvrir la pochette“ (Fahren Sie mit dem Finger die punktierte Linie entlang, um das Tütchen zu öffnen). Die Oberfläche ist auf Französisch.",
+        "legende": "Das Tütchen atmet wieder ohne Ruckeln."
+      }
+    ]
+  },
   "46.2.0": {
     "intro": "",
     "sections": [

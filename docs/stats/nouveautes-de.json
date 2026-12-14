@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.2.0",
+ "derniere_version": "46.2.1",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.1",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "⚡",
+     "titre": "Tempo",
+     "points": [
+      {
+       "titre": "Das Tütchen ruckelt nicht mehr",
+       "texte": "Das Tütchen, das atmet, während man sich zum Aufreißen bereit macht, gravierte in **jedem** Einzelbild die drei Kartenrückseiten in seiner Mitte neu: Das ist die teuerste Zeichnung der App, und so bewegte sich das Tütchen nur etwa fünfmal pro Sekunde statt sechzigmal. Die Rückseiten werden jetzt ein für alle Mal graviert; das Tütchen atmet ruhig, und die Karte kommt ohne Haken heraus."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_respire_4621.gif",
+     "alt": "Das geschlossene Tütchen „Wuertduell“, vor dem abgedunkelten Carnet. 1. Es schwebt und neigt sich sanft, sein Glanzlicht gleitet schräg über die Folie. 2. Ein kleiner Lichtpunkt läuft die punktierte Linie entlang, von links nach rechts. 3. Drei gravierte Kartenrückseiten liegen fächerförmig in der Mitte, unter dem Titel, über „3 cartes“ (3 Karten). 4. Unter dem Tütchen die Anweisung „Glissez le doigt le long des pointillés pour ouvrir la pochette“ (Fahren Sie mit dem Finger die punktierte Linie entlang, um das Tütchen zu öffnen). Die Oberfläche ist auf Französisch.",
+     "legende": "Das Tütchen atmet wieder ohne Ruckeln."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_respire_4621.gif",
+   "image_alt": "Das geschlossene Tütchen „Wuertduell“, vor dem abgedunkelten Carnet. 1. Es schwebt und neigt sich sanft, sein Glanzlicht gleitet schräg über die Folie. 2. Ein kleiner Lichtpunkt läuft die punktierte Linie entlang, von links nach rechts. 3. Drei gravierte Kartenrückseiten liegen fächerförmig in der Mitte, unter dem Titel, über „3 cartes“ (3 Karten). 4. Unter dem Tütchen die Anweisung „Glissez le doigt le long des pointillés pour ouvrir la pochette“ (Fahren Sie mit dem Finger die punktierte Linie entlang, um das Tütchen zu öffnen). Die Oberfläche ist auf Französisch.",
+   "image_legende": "Das Tütchen atmet wieder ohne Ruckeln."
+  },
   {
    "version": "46.2.0",
    "date": "2026-12-14",
@@ -200,65 +229,6 @@
    "image": "Screenshots/lux_sachet_452.gif",
    "image_alt": "Die neue Tüte, von der verschlossenen Tüte bis zur Karte. 1. Eine glänzend rote Tüte mit gezacktem Rand, oben ein breites geriffeltes Siegelband mit Aufhängeloch, unten ein zweites Siegel, der Titel „Dageswuert“ auf einem Band und drei aufgefächerte Kartenrückseiten in der Mitte. 2. Ein Finger folgt der Perforation, die das Siegel nach unten abschließt: Die Lasche löst sich samt Loch und zerstiebt in roten, weißen und goldenen Schnipseln. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus, die Tüte fällt. 4. Die Karte des Tages erscheint groß unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages). Die Bildschirme sind auf Französisch.",
    "image_legende": "Die Tüte sieht jetzt aus wie eine echte Kartentüte."
-  },
-  {
-   "version": "45.1.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Das Wort des Tages kommt jetzt in einer Tüte zum Aufreißen",
-       "texte": "Es steht nicht mehr fertig auf dem Startbildschirm: Es wartet verschlossen, und man entdeckt es, indem man die Tüte mit dem Finger aufreißt. Seine Karte kommt in Ihr Mäi Carnet, eine pro Tag."
-      },
-      {
-       "titre": "Das Wort des Tages ist endlich ein Wort, das man schreibt",
-       "texte": "Es wurde aus dem ganzen Wörterbuch gezogen, in dem die allermeisten Wörter fast nie vorkommen: Jetzt schlägt es Ihnen ein häufiges Wort vor, das Sie noch nicht geschrieben haben."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Die Karten in der Tüte neigen sich unter dem Finger",
-       "texte": "Lassen Sie den Finger auf der Karte liegen oder fahren Sie langsam darüber: Sie neigt sich, und das Licht läuft über ihr Relief. Bisher ging das nur im Mäi Carnet und in der Wiederholung, nie bei der gerade gewonnenen Karte."
-      },
-      {
-       "titre": "Die Karte bleibt ruhiger und atmet",
-       "texte": "Sie folgte der Neigung des Telefons etwas zu genau und kam im Bus nie zur Ruhe; jetzt nimmt sie sie zurückhaltend auf. Und wenn niemand sie berührt, schwebt sie sanft, wie auf dem Wasser."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pochette_motdujour_45.gif",
-     "alt": "Die Tüte des Wortes des Tages, von der verschlossenen Tüte bis zur Karte. 1. Eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand über dem Carnet: der Titel „Dageswuert“, eine Jokerkarte, die Angabe „1 carte“ (1 Karte), eine Perforation, an der ein Lichtschein entlangwandert, und darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren. 2. Ein Finger folgt der Perforation: Der obere Streifen löst sich, fliegt schräg davon und lässt Papierschnipsel in der Luft zurück. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus und die leere Tüte fällt. 4. Unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages) erscheint die Karte „Mantel“ groß, mit ihrer Bedeutung „manteau, pneu“ (Mantel, Reifen) und einem Beispielsatz. Die Bildschirme sind auf Französisch.",
-     "legende": "Das Wort des Tages kommt verschlossen an: aufreißen, und die Karte des Tages kommt heraus."
-    },
-    {
-     "image": "Screenshots/lux_inclinaison_pochette_45.gif",
-     "alt": "Die Karte „Noperschaft“ hat sich gerade in der Adventskalenner-Tüte geöffnet. Ein Finger setzt in der Mitte der Karte auf und gleitet langsam nach rechts: Die Karte neigt sich dorthin, ihre Kulisse gewinnt Tiefe und das Licht läuft über den Rahmen. Der Finger geht wieder nach links, die Karte neigt sich zur anderen Seite und liegt wieder flach, sobald der Finger abhebt. Die Bildschirme sind auf Französisch.",
-     "legende": "Der aufgelegte Finger neigt die Karte, statt sie weiterzublättern."
-    },
-    {
-     "image": "Screenshots/lux_flottement_carte_45.gif",
-     "alt": "Die geöffnete Karte „gënschteg“, neun Sekunden lang von niemandem berührt: Sie steigt und sinkt um wenige Punkte, driftet sanft hin und her, neigt sich vor und zurück und zur Seite und dreht sich ganz leicht in der Bildschirmebene. Das Licht wandert dabei über den goldenen Rahmen. Die Bildschirme sind auf Französisch.",
-     "legende": "Abgelegt ist die Karte nie ganz ruhig."
-    }
-   ],
-   "image": "Screenshots/lux_pochette_motdujour_45.gif",
-   "image_alt": "Die Tüte des Wortes des Tages, von der verschlossenen Tüte bis zur Karte. 1. Eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand über dem Carnet: der Titel „Dageswuert“, eine Jokerkarte, die Angabe „1 carte“ (1 Karte), eine Perforation, an der ein Lichtschein entlangwandert, und darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren. 2. Ein Finger folgt der Perforation: Der obere Streifen löst sich, fliegt schräg davon und lässt Papierschnipsel in der Luft zurück. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus und die leere Tüte fällt. 4. Unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages) erscheint die Karte „Mantel“ groß, mit ihrer Bedeutung „manteau, pneu“ (Mantel, Reifen) und einem Beispielsatz. Die Bildschirme sind auf Französisch.",
-   "image_legende": "Das Wort des Tages kommt verschlossen an: aufreißen, und die Karte des Tages kommt heraus."
   }
  ]
 }

@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "46.2.1": {
+    "images": [
+      {
+        "image": "Screenshots/lux_sachet_respire_4621.gif",
+        "alt": "Le sachet « Wuertduell » fermé, posé sur le carnet assombri. 1. Il flotte et penche doucement, et son reflet glisse en biais sur le plastique. 2. Un petit point de lumière court le long des pointillés, de gauche à droite. 3. Trois dos de cartes gravés sont rangés en éventail au milieu, sous le titre, au-dessus de « 3 cartes ». 4. Sous le sachet, la consigne « Glissez le doigt le long des pointillés pour ouvrir la pochette ».",
+        "legende": "Le sachet respire de nouveau sans à-coups."
+      }
+    ]
+  },
   "46.2.0": {
     "images": [
       {

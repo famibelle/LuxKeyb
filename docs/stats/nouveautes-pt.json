@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.2.0",
+ "derniere_version": "46.2.1",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.1",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "⚡",
+     "titre": "Rapidez",
+     "points": [
+      {
+       "titre": "A saqueta deixou de tremer",
+       "texte": "A saqueta que respira enquanto nos preparamos para a rasgar voltava a gravar, em cada imagem, os três versos de cartas que se veem ao meio: é o desenho mais caro da aplicação, e a saqueta avançava apenas cerca de cinco vezes por segundo em vez de sessenta. Os versos são agora gravados de uma vez por todas; a saqueta respira sem solavancos, e a carta sai sem prender."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_respire_4621.gif",
+     "alt": "A saqueta «Wuertduell» fechada, sobre o caderno escurecido. 1. Flutua e inclina-se devagar, e o seu reflexo desliza na diagonal sobre a película. 2. Um pequeno ponto de luz percorre a linha pontilhada, da esquerda para a direita. 3. Três versos de cartas gravados estão em leque ao meio, sob o título, por cima de «3 cartes» (3 cartas). 4. Por baixo da saqueta, a indicação «Glissez le doigt le long des pointillés pour ouvrir la pochette» (deslize o dedo ao longo da linha pontilhada para abrir a saqueta). Os ecrãs estão em francês.",
+     "legende": "A saqueta volta a respirar sem solavancos."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_respire_4621.gif",
+   "image_alt": "A saqueta «Wuertduell» fechada, sobre o caderno escurecido. 1. Flutua e inclina-se devagar, e o seu reflexo desliza na diagonal sobre a película. 2. Um pequeno ponto de luz percorre a linha pontilhada, da esquerda para a direita. 3. Três versos de cartas gravados estão em leque ao meio, sob o título, por cima de «3 cartes» (3 cartas). 4. Por baixo da saqueta, a indicação «Glissez le doigt le long des pointillés pour ouvrir la pochette» (deslize o dedo ao longo da linha pontilhada para abrir a saqueta). Os ecrãs estão em francês.",
+   "image_legende": "A saqueta volta a respirar sem solavancos."
+  },
   {
    "version": "46.2.0",
    "date": "2026-12-14",
@@ -200,65 +229,6 @@
    "image": "Screenshots/lux_sachet_452.gif",
    "image_alt": "O novo pacote, do saco fechado até à carta. 1. Um saco vermelho brilhante, de bordos serrilhados, com uma larga banda de selagem canelada em cima furada por uma fenda de suspensão, uma segunda selagem em baixo, o título «Dageswuert» numa faixa e três versos de cartas em leque ao centro. 2. Um dedo segue o picotado, que fecha a parte de baixo da selagem: a aba solta-se, levando a fenda, e parte em estilhaços vermelhos, brancos e dourados. 3. Uma coluna de luz sobe e a carta sai do saco, que cai. 4. A carta do dia aparece em grande sob o título «Votre pochette : Mot du jour» (o seu pacote: palavra do dia). Os ecrãs estão em francês.",
    "image_legende": "O pacote tem agora o ar de um verdadeiro pacote de cartas."
-  },
-  {
-   "version": "45.1.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A palavra do dia chega agora num pacote para rasgar",
-       "texte": "Já não aparece escrita no ecrã inicial: espera, selada, e descobre-se rasgando o pacote com o dedo. A sua carta junta-se ao Mäi Carnet, uma por dia."
-      },
-      {
-       "titre": "A palavra do dia é enfim uma palavra que se escreve",
-       "texte": "Era sorteada em todo o dicionário, onde a grande maioria das palavras quase nunca serve: agora propõe-lhe uma palavra corrente que ainda não escreveu."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "As cartas dos pacotes inclinam-se sob o dedo",
-       "texte": "Mantenha o dedo sobre a carta, ou deslize lentamente sobre ela: inclina-se, e a luz corre sobre o seu relevo. Até aqui isto só funcionava no Mäi Carnet e na revisão, nunca na carta acabada de ganhar."
-      },
-      {
-       "titre": "A carta fica mais quieta, e respira",
-       "texte": "Seguia a inclinação do telemóvel de demasiado perto, ao ponto de nunca ficar quieta num autocarro; agora acusa-a com contenção. E quando ninguém lhe toca, flutua suavemente, como pousada na água."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pochette_motdujour_45.gif",
-     "alt": "O pacote da palavra do dia, do saco fechado até à carta. 1. Um pacote de papel kraft fechado, de bordos serrilhados, sobre o caderno: o título «Dageswuert», uma carta joker, a menção «1 carte» (1 carta), uma linha picotada percorrida por um reflexo, e por baixo o convite a deslizar o dedo ao longo do picotado. 2. Um dedo segue o picotado: a tira de cima solta-se, parte de viés e deixa estilhaços de papel suspensos. 3. Uma coluna de luz sobe, a carta sai e o saco vazio cai. 4. Sob o título «Votre pochette : Mot du jour» (o seu pacote: palavra do dia), a carta «Mantel» aparece em grande, com o sentido «manteau, pneu» (casaco, pneu) e uma frase de exemplo. Os ecrãs estão em francês.",
-     "legende": "A palavra do dia chega selada: rasga-se, e sai a carta do dia."
-    },
-    {
-     "image": "Screenshots/lux_inclinaison_pochette_45.gif",
-     "alt": "A carta «Noperschaft» acaba de se abrir no pacote do Adventskalenner. Um dedo pousa no meio da carta e desliza lentamente para a direita: a carta inclina-se para esse lado, o cenário ganha profundidade e a luz corre sobre a moldura. O dedo volta para a esquerda, a carta inclina-se para o outro lado e volta a ficar plana quando o dedo se levanta. Os ecrãs estão em francês.",
-     "legende": "O dedo pousado na carta inclina-a, em vez de a fazer passar."
-    },
-    {
-     "image": "Screenshots/lux_flottement_carte_45.gif",
-     "alt": "A carta «gënschteg», aberta, sem ninguém lhe tocar durante nove segundos: sobe e desce alguns pontos, deriva suavemente de um lado para o outro, inclina-se para a frente e para trás e para os lados, e roda muito ligeiramente no plano do ecrã. A luz corre pela moldura dourada ao sabor do movimento. Os ecrãs estão em francês.",
-     "legende": "Pousada, a carta nunca está totalmente imóvel."
-    }
-   ],
-   "image": "Screenshots/lux_pochette_motdujour_45.gif",
-   "image_alt": "O pacote da palavra do dia, do saco fechado até à carta. 1. Um pacote de papel kraft fechado, de bordos serrilhados, sobre o caderno: o título «Dageswuert», uma carta joker, a menção «1 carte» (1 carta), uma linha picotada percorrida por um reflexo, e por baixo o convite a deslizar o dedo ao longo do picotado. 2. Um dedo segue o picotado: a tira de cima solta-se, parte de viés e deixa estilhaços de papel suspensos. 3. Uma coluna de luz sobe, a carta sai e o saco vazio cai. 4. Sob o título «Votre pochette : Mot du jour» (o seu pacote: palavra do dia), a carta «Mantel» aparece em grande, com o sentido «manteau, pneu» (casaco, pneu) e uma frase de exemplo. Os ecrãs estão em francês.",
-   "image_legende": "A palavra do dia chega selada: rasga-se, e sai a carta do dia."
   }
  ]
 }

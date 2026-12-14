@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.2.0",
+ "derniere_version": "46.2.1",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.1",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "⚡",
+     "titre": "Rapidité",
+     "points": [
+      {
+       "titre": "La pochette ne saccade plus",
+       "texte": "Le sachet qui respire pendant qu'on s'apprête à le déchirer regravait, à chaque image, les trois dos de cartes qu'on voit au milieu : c'est le dessin le plus coûteux de l'application, et le sachet n'avançait plus que cinq fois par seconde au lieu de soixante. Les dos sont maintenant gravés une fois pour toutes ; le sachet respire sans à-coups, et la carte en sort sans accrocher."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_respire_4621.gif",
+     "alt": "Le sachet « Wuertduell » fermé, posé sur le carnet assombri. 1. Il flotte et penche doucement, et son reflet glisse en biais sur le plastique. 2. Un petit point de lumière court le long des pointillés, de gauche à droite. 3. Trois dos de cartes gravés sont rangés en éventail au milieu, sous le titre, au-dessus de « 3 cartes ». 4. Sous le sachet, la consigne « Glissez le doigt le long des pointillés pour ouvrir la pochette ».",
+     "legende": "Le sachet respire de nouveau sans à-coups."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_respire_4621.gif",
+   "image_alt": "Le sachet « Wuertduell » fermé, posé sur le carnet assombri. 1. Il flotte et penche doucement, et son reflet glisse en biais sur le plastique. 2. Un petit point de lumière court le long des pointillés, de gauche à droite. 3. Trois dos de cartes gravés sont rangés en éventail au milieu, sous le titre, au-dessus de « 3 cartes ». 4. Sous le sachet, la consigne « Glissez le doigt le long des pointillés pour ouvrir la pochette ».",
+   "image_legende": "Le sachet respire de nouveau sans à-coups."
+  },
   {
    "version": "46.2.0",
    "date": "2026-12-14",
@@ -200,65 +229,6 @@
    "image": "Screenshots/lux_sachet_452.gif",
    "image_alt": "La nouvelle pochette, du sachet fermé à la carte. 1. Un sachet rouge brillant, bords dentelés, avec une large bande de soudure cannelée en haut percée d'une fente de suspension, une seconde soudure en bas, le titre « Dageswuert » sur un bandeau et trois dos de cartes en éventail au milieu. 2. Un doigt suit les pointillés, qui ferment le bas de la soudure du haut : le rabat se détache, emportant la fente, et part en éclats rouges, blancs et dorés. 3. Une colonne de lumière monte et la carte sort du sachet, qui tombe. 4. La carte du jour s'affiche en grand sous le titre « Votre pochette : Mot du jour ».",
    "image_legende": "La pochette a pris l'allure d'un vrai sachet de cartes."
-  },
-  {
-   "version": "45.1.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le mot du jour arrive dans une pochette à déchirer",
-       "texte": "Il ne s'affiche plus tout fait sur l'écran d'accueil : il attend, scellé, et c'est en déchirant la pochette du doigt qu'on le découvre. Sa carte rejoint votre carnet, une par jour."
-      },
-      {
-       "titre": "Le mot du jour est enfin un mot qu'on écrit",
-       "texte": "Il était tiré dans tout le dictionnaire, où l'immense majorité des mots ne servent presque jamais : il vous propose maintenant un mot courant que vous n'avez pas encore écrit."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Les cartes des pochettes s'inclinent sous le doigt",
-       "texte": "Gardez le doigt sur la carte, ou glissez lentement dessus : elle penche, et la lumière court sur son relief. Jusqu'ici cela ne marchait que dans le carnet et dans la révision, jamais sur la carte qu'on vient de gagner."
-      },
-      {
-       "titre": "La carte tient mieux en place, et respire",
-       "texte": "Elle suivait l'inclinaison du téléphone d'un peu trop près, au point de ne plus tenir en place dans un bus ; elle l'accuse maintenant avec retenue. Et quand personne ne la touche, elle flotte doucement, comme posée sur l'eau."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pochette_motdujour_45.gif",
-     "alt": "La pochette du mot du jour, du sachet fermé à la carte. 1. Une pochette en papier kraft fermée, bords dentelés, posée sur le carnet : le titre « Dageswuert », une carte joker, la mention « 1 carte », une ligne de pointillés que parcourt un reflet, et dessous « Glissez le doigt le long des pointillés pour ouvrir la pochette ». 2. Un doigt suit les pointillés : la bande du haut se détache, part en biais et laisse des éclats de papier en suspension. 3. Une colonne de lumière monte, la carte sort et le sachet vide tombe. 4. Sous le titre « Votre pochette : Mot du jour », la carte « Mantel » s'affiche en grand, avec son sens « manteau, pneu » et une phrase d'exemple.",
-     "legende": "Le mot du jour arrive scellé : on déchire, la carte du jour en sort."
-    },
-    {
-     "image": "Screenshots/lux_inclinaison_pochette_45.gif",
-     "alt": "La carte « Noperschaft » vient de s'ouvrir dans la pochette de l'Adventskalenner. Un doigt se pose au milieu de la carte et glisse lentement vers la droite : la carte penche de ce côté, son décor prend de la profondeur et la lumière court sur le cadre. Le doigt repart vers la gauche, la carte penche dans l'autre sens, puis revient à plat quand le doigt se lève.",
-     "legende": "Le doigt posé sur la carte l'incline, au lieu de la faire défiler."
-    },
-    {
-     "image": "Screenshots/lux_flottement_carte_45.gif",
-     "alt": "La carte « gënschteg », ouverte, que personne ne touche pendant neuf secondes : elle monte et redescend de quelques points, dérive doucement de gauche à droite, penche d'avant en arrière et d'un côté à l'autre, et pivote très légèrement dans le plan de l'écran. La lumière court sur le cadre doré au fil du mouvement.",
-     "legende": "Posée, la carte n'est jamais tout à fait immobile."
-    }
-   ],
-   "image": "Screenshots/lux_pochette_motdujour_45.gif",
-   "image_alt": "La pochette du mot du jour, du sachet fermé à la carte. 1. Une pochette en papier kraft fermée, bords dentelés, posée sur le carnet : le titre « Dageswuert », une carte joker, la mention « 1 carte », une ligne de pointillés que parcourt un reflet, et dessous « Glissez le doigt le long des pointillés pour ouvrir la pochette ». 2. Un doigt suit les pointillés : la bande du haut se détache, part en biais et laisse des éclats de papier en suspension. 3. Une colonne de lumière monte, la carte sort et le sachet vide tombe. 4. Sous le titre « Votre pochette : Mot du jour », la carte « Mantel » s'affiche en grand, avec son sens « manteau, pneu » et une phrase d'exemple.",
-   "image_legende": "Le mot du jour arrive scellé : on déchire, la carte du jour en sort."
   }
  ]
 }

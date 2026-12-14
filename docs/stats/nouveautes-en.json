@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.2.0",
+ "derniere_version": "46.2.1",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.1",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "⚡",
+     "titre": "Speed",
+     "points": [
+      {
+       "titre": "The pack no longer stutters",
+       "texte": "The sachet that breathes while you get ready to tear it was re-engraving, on every single frame, the three card backs you see in the middle: that is the costliest drawing in the app, and the sachet was only moving about five times a second instead of sixty. The backs are now engraved once and for all; the sachet breathes smoothly, and the card comes out of it without catching."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_respire_4621.gif",
+     "alt": "The closed “Wuertduell” sachet, resting on the dimmed carnet. 1. It floats and tilts gently, and its highlight slides diagonally across the film. 2. A small point of light runs along the dotted line, from left to right. 3. Three engraved card backs are fanned out in the middle, under the title, above “3 cartes” (3 cards). 4. Under the sachet, the instruction “Glissez le doigt le long des pointillés pour ouvrir la pochette” (slide your finger along the dotted line to open the pack). The screens are in French.",
+     "legende": "The sachet breathes smoothly again."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_respire_4621.gif",
+   "image_alt": "The closed “Wuertduell” sachet, resting on the dimmed carnet. 1. It floats and tilts gently, and its highlight slides diagonally across the film. 2. A small point of light runs along the dotted line, from left to right. 3. Three engraved card backs are fanned out in the middle, under the title, above “3 cartes” (3 cards). 4. Under the sachet, the instruction “Glissez le doigt le long des pointillés pour ouvrir la pochette” (slide your finger along the dotted line to open the pack). The screens are in French.",
+   "image_legende": "The sachet breathes smoothly again."
+  },
   {
    "version": "46.2.0",
    "date": "2026-12-14",
@@ -200,65 +229,6 @@
    "image": "Screenshots/lux_sachet_452.gif",
    "image_alt": "The new pack, from the sealed sachet to the card. 1. A glossy red sachet with zigzag edges, a wide ribbed seal at the top pierced by a hanging slot, a second seal at the bottom, the title “Dageswuert” on a banner and three card backs fanned out in the middle. 2. A finger follows the dots, which close the bottom of the top seal: the flap comes away, taking the slot with it, and bursts into red, white and gold shards. 3. A column of light rises and the card comes out of the sachet, which falls. 4. The card of the day fills the screen under the title “Votre pochette : Mot du jour” (your pack: word of the day). The screens are in French.",
    "image_legende": "The pack now looks like a real packet of cards."
-  },
-  {
-   "version": "45.1.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The word of the day now comes in a pack you tear open",
-       "texte": "It is no longer written out on the home screen: it waits, sealed, and you discover it by tearing the pack open with your finger. Its card joins your Mäi Carnet, one a day."
-      },
-      {
-       "titre": "The word of the day is at last a word people write",
-       "texte": "It used to be drawn from the whole dictionary, where the vast majority of words are almost never used: it now offers you a common word you have not written yet."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "Cards in a pack tilt under your finger",
-       "texte": "Keep your finger on the card, or slide slowly across it: it leans, and the light runs over its relief. Until now this only worked in Mäi Carnet and in the review, never on the card you had just won."
-      },
-      {
-       "titre": "The card sits still, and breathes",
-       "texte": "It followed the tilt of the phone a little too closely, to the point of never sitting still on a bus; it now answers it with restraint. And when nobody touches it, it drifts gently, as if floating on water."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pochette_motdujour_45.gif",
-     "alt": "The word of the day's pack, from the sealed sachet to the card. 1. A sealed kraft paper pack with zigzag edges, over the notebook: the title “Dageswuert”, a joker card, “1 carte” (1 card), a dotted line with a gleam running along it, and below it the invitation to slide a finger along the dots to open the pack. 2. A finger follows the dots: the top strip comes away, flies off at an angle and leaves paper shards hanging in the air. 3. A column of light rises, the card comes out and the empty sachet falls. 4. Under the title “Votre pochette : Mot du jour” (your pack: word of the day), the card “Mantel” fills the screen with its meaning “manteau, pneu” (coat, tyre) and an example sentence. The screens are in French.",
-     "legende": "The word of the day arrives sealed: you tear it open, the card comes out."
-    },
-    {
-     "image": "Screenshots/lux_inclinaison_pochette_45.gif",
-     "alt": "The card “Noperschaft” has just opened inside the Adventskalenner pack. A finger lands in the middle of the card and slides slowly to the right: the card leans that way, its scenery gains depth and the light runs along the frame. The finger goes back to the left, the card leans the other way, then settles flat when the finger lifts. The screens are in French.",
-     "legende": "A finger resting on the card tilts it, instead of flicking it away."
-    },
-    {
-     "image": "Screenshots/lux_flottement_carte_45.gif",
-     "alt": "The card “gënschteg”, open, with nobody touching it for nine seconds: it rises and sinks by a few points, drifts gently from side to side, leans back and forth and from one side to the other, and pivots very slightly in the plane of the screen. The light runs along the gilt frame as it moves. The screens are in French.",
-     "legende": "Set down, the card is never quite still."
-    }
-   ],
-   "image": "Screenshots/lux_pochette_motdujour_45.gif",
-   "image_alt": "The word of the day's pack, from the sealed sachet to the card. 1. A sealed kraft paper pack with zigzag edges, over the notebook: the title “Dageswuert”, a joker card, “1 carte” (1 card), a dotted line with a gleam running along it, and below it the invitation to slide a finger along the dots to open the pack. 2. A finger follows the dots: the top strip comes away, flies off at an angle and leaves paper shards hanging in the air. 3. A column of light rises, the card comes out and the empty sachet falls. 4. Under the title “Votre pochette : Mot du jour” (your pack: word of the day), the card “Mantel” fills the screen with its meaning “manteau, pneu” (coat, tyre) and an example sentence. The screens are in French.",
-   "image_legende": "The word of the day arrives sealed: you tear it open, the card comes out."
   }
  ]
 }
