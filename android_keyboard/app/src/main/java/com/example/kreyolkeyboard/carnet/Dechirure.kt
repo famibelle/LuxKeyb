@@ -542,7 +542,11 @@ class Dechirure(
     private fun soudure(c: Canvas, y: Float, versLeBas: Boolean, alpha: Int) {
         // Le bas d'un sachet est serti plus large que le haut : c'est par là
         // qu'il a été rempli puis refermé.
-        val h = (if (versLeBas) 14f else 19f) * d
+        // En haut, la soudure descend jusqu'aux pointillés (propriétaire,
+        // 2026-12-14) : c'est tout le rabat qu'on arrache d'un coup, et la
+        // ligne de déchirure se lit comme le bas du serti plutôt que comme
+        // un trait posé au milieu du sachet.
+        val h = if (versLeBas) ligne - corps.top else 19f * d
         val de = if (versLeBas) y else y - h
         p.shader = null
         p.color = eclaircir(couleur, 0.22f)
@@ -579,7 +583,8 @@ class Dechirure(
      */
     private fun oeillet(c: Canvas, alpha: Int) {
         val x = corps.centerX()
-        val y = corps.top + 9f * d
+        // Au milieu de la soudure du haut, qui va du bord aux pointillés.
+        val y = (corps.top + ligne) / 2f
         // La fente de suspension telle qu'elle est percée sur les sachets du
         // commerce : un simple oblong aux bouts ronds. Essayée en trou de
         // serrure (une fente coiffée d'un rond), elle se lisait comme une
