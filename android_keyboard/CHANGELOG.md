@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [45.2.0] - 2026-12-14
+
+### ✨ Améliorations
+
+- **La pochette est devenue un vrai sachet de cartes.** Film brillant, bandes de soudure cannelées en haut et en bas, fente de suspension comme sur les sachets qu'on décroche d'un présentoir : c'est l'objet qu'on achète en kiosque qui arrive sur votre écran. On l'ouvre toujours du doigt, le long des pointillés.
+- **On voit ce qu'il y a dedans.** À la place de l'emblème, trois dos de cartes en éventail, et le titre de la pochette posé sur un bandeau. Quand la bande part, elle emporte la soudure et sa fente, comme pour de vrai.
+
 ## [45.1.0] - 2026-12-14
 
 ### ✨ Nouveautés
