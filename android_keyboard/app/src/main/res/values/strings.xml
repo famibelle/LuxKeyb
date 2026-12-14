@@ -41,6 +41,9 @@
     <string name="ks_vibration">Vibrate on key press</string>
     <string name="ks_son">Sound on key press</string>
     <string name="ks_retour_frappe_note">These two settings live in the app rather than in the phone settings: on many devices, the phone\'s touch vibration setting only controls the manufacturer\'s own keyboard.</string>
+    <string name="ks_cartes">Cards</string>
+    <string name="ks_sons_cartes">Card sounds</string>
+    <string name="ks_sons_cartes_note">The pack you tear open, the card you turn over, the chime of a rare card. Nothing plays while the phone is on silent or vibrate.</string>
     <string name="ks_appui_long">Long press</string>
     <string name="ks_appui_long_intro">How long you hold a key to open its accents and symbols (è under e, à under a, ? under the full stop…).</string>
     <string name="ks_appui_long_note">If the accents open when you only meant to type the letter, choose a longer delay.</string>

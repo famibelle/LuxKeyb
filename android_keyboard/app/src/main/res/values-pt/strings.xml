@@ -37,6 +37,9 @@
     <string name="ks_vibration">Vibrar ao escrever</string>
     <string name="ks_son">Som ao escrever</string>
     <string name="ks_retour_frappe_note">Estas duas definições estão na aplicação e não nas do telemóvel: em muitos aparelhos, a definição de vibração ao toque só controla o teclado do fabricante.</string>
+    <string name="ks_cartes">As cartas</string>
+    <string name="ks_sons_cartes">Sons das cartas</string>
+    <string name="ks_sons_cartes_note">A saqueta que se rasga, a carta que se vira, o sino de uma carta rara. Não toca nada enquanto o telemóvel estiver em silêncio ou em vibração.</string>
     <string name="ks_appui_long">Toque longo</string>
     <string name="ks_appui_long_intro">O tempo que é preciso manter uma tecla premida para abrir os seus acentos e símbolos (è no e, à no a, ? no ponto…).</string>
     <string name="ks_appui_long_note">Se os acentos se abrirem quando só queria escrever a letra, escolha um tempo mais longo.</string>

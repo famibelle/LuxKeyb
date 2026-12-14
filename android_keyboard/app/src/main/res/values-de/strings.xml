@@ -37,6 +37,9 @@
     <string name="ks_vibration">Vibration beim Tippen</string>
     <string name="ks_son">Ton beim Tippen</string>
     <string name="ks_retour_frappe_note">Diese beiden Einstellungen befinden sich in der App und nicht in den Telefoneinstellungen: Auf vielen Geräten steuert die Vibrationseinstellung des Telefons nur die Tastatur des Herstellers.</string>
+    <string name="ks_cartes">Die Karten</string>
+    <string name="ks_sons_cartes">Kartenklänge</string>
+    <string name="ks_sons_cartes_note">Das Tütchen, das man aufreißt, die Karte, die man umdreht, das Glöckchen einer seltenen Karte. Es klingt nichts, solange das Telefon stumm oder auf Vibration steht.</string>
     <string name="ks_appui_long">Langes Drücken</string>
     <string name="ks_appui_long_intro">Wie lange Sie eine Taste gedrückt halten, um ihre Akzente und Symbole zu öffnen (è unter e, à unter a, ? unter dem Punkt…).</string>
     <string name="ks_appui_long_note">Wenn sich die Akzente öffnen, obwohl Sie nur den Buchstaben tippen wollten, wählen Sie eine längere Verzögerung.</string>

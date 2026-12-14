@@ -174,6 +174,21 @@ class KeyboardSettingsActivity : AppCompatActivity() {
         })
         addView(espacement())
 
+        // Les sons du carnet, séparés du son des touches : quelqu'un peut
+        // vouloir taper en silence et entendre quand même ce qu'il gagne.
+        // Voir [com.example.kreyolkeyboard.carnet.Sensations].
+        addView(carte().apply {
+            addView(titreSection(R.string.ks_cartes))
+            addView(interrupteur(
+                R.string.ks_sons_cartes,
+                KeyboardPreferences.sonsCartes(this@KeyboardSettingsActivity)
+            ) { actif ->
+                KeyboardPreferences.setSonsCartes(this@KeyboardSettingsActivity, actif)
+            })
+            addView(explication(R.string.ks_sons_cartes_note))
+        })
+        addView(espacement())
+
         addView(carte().apply {
             addView(titreSection(R.string.ks_appui_long))
             addView(explication(R.string.ks_appui_long_intro))

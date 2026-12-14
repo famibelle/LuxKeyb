@@ -47,6 +47,108 @@ class CarillonTest {
         }
     }
 
+    /**
+     * L'habillage de la 46.1.0 : chaque geste a un son, et le son existe
+     * vraiment. Le piège qu'il garde : un filtre mal réglé rend une suite de
+     * zéros, et le geste devient muet sans que rien n'échoue.
+     */
+    @Test
+    fun chaqueGesteAUnSon() {
+        fun crete(p: ShortArray) = p.maxOf { kotlin.math.abs(it.toInt()) }
+        for (g in Sensations.Geste.values()) {
+            val parametre = when (g) {
+                Sensations.Geste.DECHIRURE -> 0.6f
+                Sensations.Geste.MONTEE -> 450f
+                else -> 0f
+            }
+            val pcm = Sensations.son(g, parametre)
+            assertTrue("$g doit s'entendre", crete(pcm) > 600)
+            assertTrue("$g doit rester discret", crete(pcm) < Short.MAX_VALUE * 0.25)
+            assertTrue("$g finit dans le silence", kotlin.math.abs(pcm.last().toInt()) < 60)
+            val ms = pcm.size * 1000 / 44_100
+            val plafond = if (g == Sensations.Geste.SERIE || g == Sensations.Geste.MONTEE ||
+                g == Sensations.Geste.FIN_SESSION) 1300 else 400
+            assertTrue("$g ne dépasse pas $plafond ms (mesuré $ms)", ms <= plafond)
+        }
+    }
+
+    /**
+     * La hiérarchie des volumes, qui est tout l'habillage : le retournement
+     * est le son le plus fréquent, donc le plus discret ; une série complétée
+     * est le seul événement, donc le plus fort. Un réglage qui inverserait
+     * cet ordre s'entendrait comme une appli qui fait du bruit.
+     */
+    @Test
+    fun uneHierarchieDesVolumes() {
+        fun crete(g: Sensations.Geste, p: Float = 0f) =
+            Sensations.son(g, p).maxOf { kotlin.math.abs(it.toInt()) }
+        val retournement = crete(Sensations.Geste.RETOURNEMENT)
+        assertTrue("le retournement est le plus discret",
+            retournement < crete(Sensations.Geste.DECHIRURE, 0.6f))
+        assertTrue("la déchirure sous le rabat",
+            crete(Sensations.Geste.DECHIRURE, 0.6f) < crete(Sensations.Geste.RABAT))
+        assertTrue("le rabat sous la révision",
+            crete(Sensations.Geste.RABAT) < crete(Sensations.Geste.REVISION_SU))
+        assertTrue("une série complétée au-dessus du carillon d'une très rare",
+            crete(Sensations.Geste.SERIE) > Carillon.echantillons().maxOf { kotlin.math.abs(it.toInt()) })
+        // « Pas su » ne doit jamais sonner plus fort que « Je savais » : le
+        // son ne reproche rien à celui qui révise.
+        assertTrue("« pas su » sous « je savais »",
+            crete(Sensations.Geste.REVISION_MANQUE) <= crete(Sensations.Geste.REVISION_SU))
+        // Avec -Pplanche, une copie de chaque son à écouter.
+        System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { d ->
+            Sensations.Geste.values().forEachIndexed { i, g ->
+                val parametre = when (g) {
+                    Sensations.Geste.DECHIRURE -> 0.6f
+                    Sensations.Geste.MONTEE -> 450f
+                    else -> 0f
+                }
+                ecrireWav(File(d, "46_%02d_%s.wav".format(i + 1, g.name.lowercase())),
+                    Sensations.son(g, parametre))
+            }
+        }
+    }
+
+    /** La déchirure se tend : le grain monte avec l'avancement de la fente. */
+    @Test
+    fun laDechirureSeTend() {
+        val debut = Carillon.grainDechirure(0f)
+        val fin = Carillon.grainDechirure(1f)
+        fun crete(p: ShortArray) = p.maxOf { kotlin.math.abs(it.toInt()) }
+        assertTrue("le dernier cran s'entend un peu plus", crete(fin) > crete(debut))
+        assertTrue("un cran reste un grain", debut.size < 44_100 / 50)
+    }
+
+    /**
+     * Le sachet bout à bout, tel qu'il s'entendra : les cinq crans de la
+     * déchirure, le rabat, les éclats, puis la montée qui mène au carillon
+     * d'une très rare. Écrit seulement avec `-Pplanche`, pour juger la suite
+     * à l'oreille plutôt que son par son ; les durées sont celles du code.
+     */
+    @Test
+    fun laSuiteDuSachet() {
+        val d = System.getProperty("planche")?.takeIf { it.isNotBlank() } ?: return
+        val total = 44_100 * 4
+        val piste = ShortArray(total)
+        fun poser(pcm: ShortArray, departMs: Int) {
+            val depart = 44_100 * departMs / 1000
+            for (k in pcm.indices) {
+                val i = depart + k
+                if (i >= total) break
+                piste[i] = (piste[i] + pcm[k]).coerceIn(-32_767, 32_767).toShort()
+            }
+        }
+        // La main déchire en un peu plus d'une seconde, cinq crans.
+        for (i in 0 until 5) poser(Carillon.grainDechirure(i / 4f), 200 + i * 230)
+        poser(Carillon.rabat(), 1_380)
+        poser(Carillon.eclats(3L), 1_500)
+        // La carte se retourne : claquement, montée, puis le carillon.
+        poser(Carillon.retournement(), 2_300)
+        poser(Carillon.montee(1_000), 2_300)
+        poser(Carillon.echantillons(Rarete.TRES_RARE), 3_300)
+        ecrireWav(File(d, "46_00_suite_du_sachet.wav"), piste)
+    }
+
     @Test
     fun muetEnSilencieuxEtEnVibreur() {
         val ctx = RuntimeEnvironment.getApplication()

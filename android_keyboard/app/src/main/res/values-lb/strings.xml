@@ -37,6 +37,9 @@
     <string name="ks_vibration">Vibratioun beim Tippen</string>
     <string name="ks_son">Toun beim Tippen</string>
     <string name="ks_retour_frappe_note">Dës zwou Astellunge sinn an der App an net an deene vum Handy: Op ville Geräter steiert d\'Vibratiounsastellung vum Handy just d\'Tastatur vum Fabrikant.</string>
+    <string name="ks_cartes">D’Kaarten</string>
+    <string name="ks_sons_cartes">Kaartentéin</string>
+    <string name="ks_sons_cartes_note">D’Tütt, déi ee opräisst, d’Kaart, déi een ëmdréint, d’Gléckelchen vun enger rarer Kaart. Et kléngt näischt, soulaang den Telefon op roueg oder op Vibratioun steet.</string>
     <string name="ks_appui_long">Laang drécken</string>
     <string name="ks_appui_long_intro">Wéi laang Dir eng Tast gedréckt halt, fir hir Akzenter a Symboler opzemaachen (è ënner e, à ënner a, ? ënner dem Punkt…).</string>
     <string name="ks_appui_long_note">Wann d\'Akzenter opginn, obwuel Dir just de Buschtaf tippe wollt, wielt eng méi laang Zäit.</string>

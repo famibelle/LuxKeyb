@@ -194,6 +194,9 @@ object AdventsKalenner {
         fun ouvrir(jour: Int) {
             if (enCours) return
             enCours = true
+            // Le coup de bois de la petite porte. Une fois par case, et
+            // seulement en décembre : ce son ne s'use pas.
+            Sensations.jouer(hote, Sensations.Geste.PORTE)
             val forme = MOTS[jour - 1]
             val ctxA = ctx.applicatifDansLaLangue()
             Thread {

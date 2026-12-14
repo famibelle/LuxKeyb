@@ -41,6 +41,7 @@ object KeyboardPreferences {
     private const val KEY_FRENCH_SUGGESTIONS = "french_suggestions_enabled"
     private const val KEY_LANGUE_INTERFACE = "langue_interface"
     private const val KEY_CLAVIER_SCINDE = "clavier_scinde"
+    private const val KEY_SONS_CARTES = "sons_cartes"
 
     /** Les deux retours sont actifs par défaut, comme sur les autres claviers. */
     private const val DEFAULT_ENABLED = true
@@ -65,6 +66,20 @@ object KeyboardPreferences {
     fun setSoundEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_SOUND_ENABLED, enabled).apply()
         KeyFeedback.refresh(context)
+    }
+
+    /**
+     * Les sons des cartes : la déchirure du sachet, le claquement d'une carte
+     * qu'on retourne, le carillon d'une rareté. Séparé du son des touches :
+     * quelqu'un peut vouloir taper en silence et entendre quand même ce qu'il
+     * gagne, ou l'inverse. Actif par défaut, et de toute façon muet dès que le
+     * téléphone est en silencieux ou en vibreur (voir `Carillon.permis`).
+     */
+    fun sonsCartes(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_SONS_CARTES, DEFAULT_ENABLED)
+
+    fun setSonsCartes(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean(KEY_SONS_CARTES, enabled).apply()
     }
 
     /**

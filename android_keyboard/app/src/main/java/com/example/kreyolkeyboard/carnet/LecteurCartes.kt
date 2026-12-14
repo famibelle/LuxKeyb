@@ -329,6 +329,9 @@ internal class LecteurCartes(
     private fun poser(sens: Int) {
         val p = porte ?: return
         val c = cartes[rang]
+        // Une carte qu'on fait passer : le même souffle que dans la pochette,
+        // qui l'avait depuis la 37.x quand le lecteur n'avait rien.
+        if (sens != 0) Sensations.jouer(p, Sensations.Geste.FEUILLETAGE)
 
         p.removeAllViews()
         p.translationX = 0f
@@ -489,6 +492,9 @@ internal class LecteurCartes(
                 .edit().putInt(CLE_AIDE, FOIS_AIDE).apply()
         }
         val anime = !Pochette.animationsReduites(ctx)
+        // Le claquement sec de la chiquenaude, le son le plus discret de
+        // l'appli parce que c'est le plus fréquent.
+        Sensations.jouer(carte, Sensations.Geste.RETOURNEMENT)
         part.animate().cancel()
         vient.animate().cancel()
         val camera = part.cameraDistance

@@ -123,6 +123,46 @@ object Carillon {
     }
 
     /**
+     * Un bruit filtré, la matière « film » de l'habillage sonore : tout ce
+     * qu'on froisse, déchire ou fait glisser en sort. Un passe-bande à deux
+     * pôles sur du bruit blanc, dont le centre peut glisser de [centreDebut]
+     * à [centreFin] pendant le son : un balayage vers l'aigu s'entend comme
+     * une matière qui se tend, vers le grave comme une matière qui retombe.
+     *
+     * [graine] fixe le bruit : un son tiré au hasard à chaque fois sonne
+     * différemment d'une fois sur l'autre, ce qu'on entend tout de suite
+     * comme un défaut sur un geste répété. Seuls les éclats en changent, et
+     * c'est voulu.
+     */
+    private fun bruit(
+        dureeMs: Int,
+        centreDebut: Float,
+        centreFin: Float = centreDebut,
+        q: Double = 1.2,
+        volume: Float,
+        graine: Long = 11L,
+        enveloppe: (Float) -> Float = { sin(PI * it).toFloat() }
+    ): ShortArray {
+        val n = FREQUENCE * dureeMs / 1000
+        val r = java.util.Random(graine)
+        val sortie = FloatArray(n)
+        var x1 = 0.0; var x2 = 0.0; var y1 = 0.0; var y2 = 0.0
+        for (k in 0 until n) {
+            val t = k.toFloat() / n
+            val centre = centreDebut + (centreFin - centreDebut) * t
+            val w = 2 * PI * centre / FREQUENCE
+            val alpha = kotlin.math.sin(w) / (2 * q)
+            val b0 = alpha; val a0 = 1 + alpha
+            val a1 = -2 * kotlin.math.cos(w); val a2 = 1 - alpha
+            val x = r.nextGaussian()
+            val y = (b0 * x - b0 * x2 - a1 * y1 - a2 * y2) / a0
+            x2 = x1; x1 = x; y2 = y1; y1 = y
+            sortie[k] = y.toFloat() * enveloppe(t)
+        }
+        return normaliser(sortie, volume)
+    }
+
+    /**
      * Le souffle d'une carte qu'on fait passer : un bruit doux autour de
      * 2 kHz, 0,15 s, bien en dessous des sons de révélation (environ 12 dB).
      */
@@ -147,6 +187,164 @@ object Carillon {
         }
         return normaliser(sortie, 0.05f)
     }
+
+    // ---------------------------------------------------------------------
+    // L'habillage du sachet et de la carte (46.1.0). Trois matières, et
+    // rien d'autre : le film (bruit filtré), le métal (la clochette de
+    // [synthetiser]) et l'air (le souffle). Chaque son a sa vibration
+    // jumelle dans [Sensations] : c'est là, et nulle part ailleurs, que les
+    // deux sont mis d'accord.
+    // ---------------------------------------------------------------------
+
+    /**
+     * Un cran de déchirure, celui que le doigt sent déjà tous les cinquièmes.
+     * [avance] va de 0 à 1 : le centre monte de 2,6 à 3,8 kHz, parce qu'un
+     * film qui se déchire se tend à mesure que la fente s'allonge. Douze
+     * millisecondes : un grain, pas un crissement ; c'est leur chapelet qui
+     * fait le bruit du sachet, comme à la main.
+     */
+    fun grainDechirure(avance: Float): ShortArray {
+        val a = avance.coerceIn(0f, 1f)
+        return bruit(
+            dureeMs = 12, centreDebut = 2600f + 1200f * a, centreFin = 3000f + 1200f * a,
+            q = 0.9, volume = 0.05f + 0.02f * a, graine = 7L + (a * 5).toLong(),
+            enveloppe = { t -> exp(-t * 3.5f) }
+        )
+    }
+
+    /**
+     * Le rabat qui part : un souffle plus clair que celui du feuilletage, qui
+     * balaie vers l'aigu puis se tait. C'est la fin du geste, donc le seul
+     * bruit de film qui a le droit de s'entendre vraiment.
+     */
+    fun rabat(): ShortArray = bruit(
+        dureeMs = 170, centreDebut = 1500f, centreFin = 4200f, q = 0.8, volume = 0.09f,
+        enveloppe = { t -> (t * 4f).coerceAtMost(1f) * exp(-t * 2.2f) }
+    )
+
+    /**
+     * Les éclats qui retombent : quatre grains très brefs, tirés au hasard
+     * dans le temps et dans la hauteur. Le seul son de l'appli qui change
+     * d'une fois sur l'autre, parce que des confettis qui retombent toujours
+     * pareil ne sont plus des confettis.
+     */
+    fun eclats(graine: Long = System.nanoTime()): ShortArray {
+        val n = FREQUENCE * 280 / 1000
+        val r = java.util.Random(graine)
+        val sortie = FloatArray(n)
+        repeat(4) {
+            val depart = (r.nextFloat() * 0.72f * n).toInt()
+            val f = 2600f + r.nextFloat() * 2600f
+            val force = 0.5f + r.nextFloat() * 0.5f
+            for (k in depart until minOf(n, depart + FREQUENCE * 18 / 1000)) {
+                val t = (k - depart).toFloat() / FREQUENCE
+                sortie[k] += sin(2 * PI * f * t).toFloat() * exp(-t * 90f) * force
+            }
+        }
+        return normaliser(sortie, 0.05f)
+    }
+
+    /**
+     * La montée d'air qui précède le carillon d'une carte qui se découvre.
+     * Jusqu'ici la clochette arrivait sans préparation : le souffle monte
+     * pendant le retournement et s'éteint quand elle entre, de sorte que les
+     * deux s'entendent comme une seule phrase. [dureeMs] est la durée du
+     * retournement, donnée par l'appelant.
+     */
+    fun montee(dureeMs: Int): ShortArray = bruit(
+        dureeMs = dureeMs.coerceIn(200, 1200), centreDebut = 600f, centreFin = 2600f,
+        q = 1.6, volume = 0.06f,
+        enveloppe = { t -> t * t * (1f - (t - 0.85f).coerceAtLeast(0f) / 0.15f).coerceIn(0f, 1f) }
+    )
+
+    /**
+     * La carte qu'on retourne : un claquement sec et mat, vingt-huit
+     * millisecondes. C'est le son le plus fréquent de l'appli, donc le plus
+     * discret de tous : au moindre doute de volume, c'est lui qu'on baisse.
+     */
+    fun retournement(): ShortArray = bruit(
+        dureeMs = 28, centreDebut = 1300f, centreFin = 900f, q = 1.1, volume = 0.045f,
+        enveloppe = { t -> exp(-t * 6f) }
+    )
+
+    /**
+     * L'effeuillage d'un casier : sept grains étalés et légèrement montants.
+     * Même matière que la déchirure, beaucoup plus doux : on ouvre un paquet
+     * de cartes, on ne l'ouvre pas en force.
+     */
+    fun eventail(): ShortArray {
+        val n = FREQUENCE * 190 / 1000
+        val sortie = FloatArray(n)
+        val r = java.util.Random(23L)
+        repeat(7) { i ->
+            val depart = (i * n * 0.12f).toInt()
+            val f = 1800f + i * 180f
+            for (k in depart until minOf(n, depart + FREQUENCE * 20 / 1000)) {
+                val t = (k - depart).toFloat() / FREQUENCE
+                sortie[k] += (r.nextGaussian().toFloat() * 0.4f +
+                    sin(2 * PI * f * t).toFloat()) * exp(-t * 70f)
+            }
+        }
+        return normaliser(sortie, 0.05f)
+    }
+
+    /**
+     * « Je savais » : deux notes qui montent à la quinte, très basses en
+     * volume. « Pas su » : **une** note, seule, ni grave ni descendante. Celui
+     * qui révise se trompe la moitié du temps par construction ; le son ne
+     * doit pas le lui reprocher, donc il n'y a ni buzzer, ni chute.
+     */
+    fun reussite(): ShortArray = synthetiser(
+        listOf(Note(587.33f, 0, 1f), Note(880f, 90, 0.9f)),
+        dureeMs = 380, volume = 0.10f, amorti = 8f
+    )
+
+    fun manque(): ShortArray = synthetiser(
+        listOf(Note(587.33f, 0, 1f)), dureeMs = 260, volume = 0.07f, amorti = 11f
+    )
+
+    /** La fin d'une session de révision : trois notes qui se résolvent. */
+    fun finSession(): ShortArray = synthetiser(
+        listOf(Note(523.25f, 0, 1f), Note(659.26f, 110, 0.95f), Note(783.99f, 220, 0.9f)),
+        dureeMs = 900, volume = 0.13f, amorti = 5f
+    )
+
+    /**
+     * La petite porte de l'Adventskalenner : un coup de bois, c'est-à-dire un
+     * grain court et une note basse amortie. Une fois par case, et seulement
+     * en décembre : ce son ne s'use pas.
+     */
+    fun porte(): ShortArray {
+        val n = FREQUENCE * 220 / 1000
+        val sortie = FloatArray(n)
+        val r = java.util.Random(5L)
+        for (k in 0 until n) {
+            val t = k.toFloat() / FREQUENCE
+            val bois = sin(2 * PI * 196f * t).toFloat() * exp(-t * 22f) +
+                0.35f * sin(2 * PI * 441f * t).toFloat() * exp(-t * 34f)
+            val coup = if (k < FREQUENCE * 14 / 1000)
+                r.nextGaussian().toFloat() * exp(-t * 180f) * 0.8f else 0f
+            sortie[k] = bois + coup
+        }
+        return normaliser(sortie, 0.09f)
+    }
+
+    /**
+     * Une série complétée : le seul son qui a le droit de durer, parce que
+     * c'est le seul vrai événement de la collection. Le carillon des très
+     * rares, prolongé d'une quinte en dessous qui tient sous les quatre notes.
+     */
+    fun serie(): ShortArray = synthetiser(
+        listOf(
+            Note(329.63f, 0, 0.9f, amorti = 2.2f),
+            Note(1318.5f, 0, 1f), Note(1661.2f, 110, 0.95f),
+            Note(1975.5f, 220, 0.9f), Note(2637.0f, 330, 0.85f)
+        ),
+        dureeMs = 1250, volume = 0.24f, amorti = 3.4f
+    )
+
+    /** Joue [pcm] si le téléphone sonne. Ne bloque pas. */
+    fun jouerEchantillons(context: Context, pcm: () -> ShortArray) = lire(context, pcm)
 
     private fun normaliser(sortie: FloatArray, volume: Float): ShortArray {
         val n = sortie.size

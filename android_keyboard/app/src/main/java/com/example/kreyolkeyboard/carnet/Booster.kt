@@ -657,6 +657,11 @@ object Booster {
             // qu'il se lit.
             if (animations && (etape != null || seriesCompletees.isNotEmpty())) {
                 feter(page, Rarete.TRES_RARE, "bilan$etape${seriesCompletees.size}")
+                // Le seul son qui a le droit de durer : une série complétée
+                // est le seul vrai événement de la collection.
+                if (seriesCompletees.isNotEmpty()) {
+                    Sensations.jouer(page, Sensations.Geste.SERIE, delai = 200L)
+                }
             }
         }
 
@@ -857,6 +862,15 @@ object Booster {
                     dos.scaleX = 1f
                     dos.scaleY = 1f
                 }
+                // La carte tourne : le claquement sec, et pour une carte à
+                // cérémonie la montée d'air qui mène au carillon, calée sur
+                // la durée des deux demi-tours.
+                Sensations.jouer(dos, Sensations.Geste.RETOURNEMENT)
+                if (rarete == Rarete.RARE || rarete == Rarete.TRES_RARE) {
+                    val demiTours = (if (lente) 350 else 170) +
+                        (if (rarete == Rarete.TRES_RARE) 650 else 300)
+                    Sensations.jouer(dos, Sensations.Geste.MONTEE, demiTours.toFloat())
+                }
                 dos.animate().rotationY(dos.rotationY + 90f).setDuration(if (lente) 350L else 170L)
                     .setInterpolator(AccelerateInterpolator())
                     .withEndAction {
@@ -892,7 +906,7 @@ object Booster {
                                     aLaMain(carte, face)
                                     // Chaque palier s'entend, si le téléphone
                                     // sonne : voir [Carillon.echantillons].
-                                    Carillon.jouer(page.context, rarete)
+                                    Sensations.decouverte(page, rarete)
                                     when (rarete) {
                                         Rarete.PEU_COMMUN -> {
                                             refleter(page, face, carte)
@@ -972,8 +986,9 @@ object Booster {
                 ancien?.let { scene.removeView(it) }
                 return
             }
-            // Le souffle d'une carte qu'on fait passer : voir [Carillon.souffle].
-            Carillon.jouerSouffle(ctx)
+            // Le souffle d'une carte qu'on fait passer, et son frôlement :
+            // voir [Sensations.Geste.FEUILLETAGE].
+            Sensations.jouer(neuf, Sensations.Geste.FEUILLETAGE)
             val large = largeur()
             neuf.translationX = sens * large
             neuf.alpha = 0f

@@ -37,6 +37,9 @@
     <string name="ks_vibration">Vibration à la frappe</string>
     <string name="ks_son">Son de frappe</string>
     <string name="ks_retour_frappe_note">Ces deux réglages sont dans l\'application et non dans ceux du téléphone : sur beaucoup d\'appareils, le réglage de vibration au toucher ne gouverne que le clavier du constructeur.</string>
+    <string name="ks_cartes">Les cartes</string>
+    <string name="ks_sons_cartes">Sons des cartes</string>
+    <string name="ks_sons_cartes_note">Le sachet qu\'on déchire, la carte qu\'on retourne, le carillon d\'une carte rare. Rien ne sonne quand le téléphone est en silencieux ou en vibreur.</string>
     <string name="ks_appui_long">Appui long</string>
     <string name="ks_appui_long_intro">Le temps qu\'il faut maintenir une touche pour ouvrir ses accents et ses symboles (è sous e, à sous a, ? sous le point…).</string>
     <string name="ks_appui_long_note">Si les accents s\'ouvrent alors que vous vouliez seulement taper la lettre, choisissez un délai plus long.</string>

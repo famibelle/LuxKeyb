@@ -12,7 +12,6 @@ import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
-import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
@@ -690,9 +689,13 @@ class Dechirure(
                 if (glisse) {
                     val avant = avance
                     avance = max(avance, avanceDepart + abs(dx) / (corps.width() * 0.9f))
-                    // Un petit cran sous le doigt tous les cinquièmes : le papier résiste.
+                    // Un petit cran sous le doigt tous les cinquièmes, et son
+                    // grain : le film se tend à mesure que la fente s'allonge
+                    // (voir [Sensations.Geste.DECHIRURE]). Passe par
+                    // [Sensations] et non par `performHapticFeedback`, qui
+                    // ignorait le réglage « Vibration » de l'appli.
                     if ((avant * 5).toInt() != (avance * 5).toInt()) {
-                        performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                        Sensations.jouer(this, Sensations.Geste.DECHIRURE, avance)
                     }
                     if (avance >= 1f) finir()
                 }
@@ -722,7 +725,9 @@ class Dechirure(
             retirer()
             return
         }
-        performHapticFeedback(HapticFeedbackConstants.CONFIRM)
+        // Le rabat part, et ses éclats retombent derrière lui.
+        Sensations.jouer(this, Sensations.Geste.RABAT)
+        Sensations.jouer(this, Sensations.Geste.ECLATS, delai = 120L)
         val reste = 1f - avance
         ValueAnimator.ofFloat(avance, 1f).apply {
             duration = (300 * reste).toLong().coerceAtLeast(1L)
