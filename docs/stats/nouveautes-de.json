@@ -1,9 +1,42 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "45.1.0",
+ "derniere_version": "45.2.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "45.2.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Die Tüte ist eine echte Kartentüte geworden",
+       "texte": "Glänzende Folie, geriffelte Siegelbänder oben und unten, ein Aufhängeloch wie bei den Tüten am Ladenaufsteller: Was man am Kiosk kauft, liegt jetzt auf Ihrem Bildschirm. Geöffnet wird sie weiterhin mit dem Finger, der Perforation entlang."
+      },
+      {
+       "titre": "Man sieht, was drin ist",
+       "texte": "Statt des Emblems drei aufgefächerte Kartenrückseiten, und der Name der Tüte auf einem Band. Löst sich der Streifen, nimmt er das Siegel und sein Loch mit, genau wie im Echten."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_452.gif",
+     "alt": "Die neue Tüte, von der verschlossenen Tüte bis zur Karte. 1. Eine glänzend rote Tüte mit gezacktem Rand, oben ein breites geriffeltes Siegelband mit Aufhängeloch, unten ein zweites Siegel, der Titel „Dageswuert“ auf einem Band und drei aufgefächerte Kartenrückseiten in der Mitte. 2. Ein Finger folgt der Perforation, die das Siegel nach unten abschließt: Die Lasche löst sich samt Loch und zerstiebt in roten, weißen und goldenen Schnipseln. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus, die Tüte fällt. 4. Die Karte des Tages erscheint groß unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages). Die Bildschirme sind auf Französisch.",
+     "legende": "Die Tüte sieht jetzt aus wie eine echte Kartentüte."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_452.gif",
+   "image_alt": "Die neue Tüte, von der verschlossenen Tüte bis zur Karte. 1. Eine glänzend rote Tüte mit gezacktem Rand, oben ein breites geriffeltes Siegelband mit Aufhängeloch, unten ein zweites Siegel, der Titel „Dageswuert“ auf einem Band und drei aufgefächerte Kartenrückseiten in der Mitte. 2. Ein Finger folgt der Perforation, die das Siegel nach unten abschließt: Die Lasche löst sich samt Loch und zerstiebt in roten, weißen und goldenen Schnipseln. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus, die Tüte fällt. 4. Die Karte des Tages erscheint groß unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages). Die Bildschirme sind auf Französisch.",
+   "image_legende": "Die Tüte sieht jetzt aus wie eine echte Kartentüte."
+  },
   {
    "version": "45.1.0",
    "date": "2026-12-14",
@@ -242,39 +275,6 @@
    "image": "Screenshots/lux_pochette_papier_43.gif",
    "image_alt": "Das Kartenpäckchen einer Papierkarte, als Animation. Ein Finger reißt das Wuertduell-Päckchen entlang der gestrichelten Linie auf, und der abgerissene Streifen fliegt aus dem Bild. Eine Lichtsäule steigt auf, und die Rückseite einer Karte kommt aus der Öffnung, ihr unterer Teil noch im Päckchen. Dann fällt das Päckchen schräg nach unten aus dem Bild und gibt die Karte frei. Die Karte „Phas“ erscheint.",
    "image_legende": "Die Karte steigt aus dem Inneren des Kartenpäckchens, dann fällt das Päckchen herunter und gibt sie frei."
-  },
-  {
-   "version": "44.0.0",
-   "date": "2026-12-12",
-   "intro": "Die geöffnete Karte wird lebendig: Sie schwebt sanft, während Sie sie ansehen, und Ihr Finger neigt sie oder wechselt sie, je nachdem, ob er langsam oder schnell gleitet.",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Die geöffnete Karte schwebt sanft",
-       "texte": "Vor Ihnen liegend wiegt sie sich ein wenig und hebt und senkt sich wie eine Karte, die man in der Hand hält, und ihr Glanz bewegt sich mit. Sobald Sie sie berühren, steht sie still."
-      },
-      {
-       "titre": "Langsam wischen neigt sie, schnell wischen wechselt sie",
-       "texte": "Ein langsames Wischen über die Karte neigt sie und lässt das Licht spielen, ohne die Karte zu verlassen. Ein schnelles Wischen blättert wie bisher zur nächsten. Neben der Karte wechselt jedes Wischen die Karte."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_glisse_lent_44.gif",
-     "alt": "1. Die sehr seltene Karte „gënschteg“, geöffnet und flach. 2. Ein Finger gleitet langsam zum rechten Rand: Die Karte neigt sich zu dieser Seite, und das Licht wandert über ihren goldenen Rahmen. 3. Der Finger gleitet zurück zum linken Rand: Die Karte neigt sich zur anderen Seite. 4. Der Finger kehrt zur Mitte zurück und hebt sich: Die Karte liegt wieder flach.",
-     "legende": "Ein langsames Wischen mit dem Finger neigt die geöffnete Karte und lässt das Licht über ihren Rahmen spielen."
-    }
-   ],
-   "image": "Screenshots/lux_glisse_lent_44.gif",
-   "image_alt": "1. Die sehr seltene Karte „gënschteg“, geöffnet und flach. 2. Ein Finger gleitet langsam zum rechten Rand: Die Karte neigt sich zu dieser Seite, und das Licht wandert über ihren goldenen Rahmen. 3. Der Finger gleitet zurück zum linken Rand: Die Karte neigt sich zur anderen Seite. 4. Der Finger kehrt zur Mitte zurück und hebt sich: Die Karte liegt wieder flach.",
-   "image_legende": "Ein langsames Wischen mit dem Finger neigt die geöffnete Karte und lässt das Licht über ihren Rahmen spielen."
   }
  ]
 }

@@ -1,9 +1,42 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "45.1.0",
+ "derniere_version": "45.2.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "45.2.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The pack has become a real card packet",
+       "texte": "Glossy film, ribbed seal bands at the top and bottom, a hanging slot like the packets you lift off a shop display: the thing you buy at a kiosk now arrives on your screen. You still open it with your finger, along the dots."
+      },
+      {
+       "titre": "You can see what is inside",
+       "texte": "In place of the emblem, three card backs fanned out, and the pack's name set on a banner. When the strip comes away it takes the seal and its slot with it, just like the real thing."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_452.gif",
+     "alt": "The new pack, from the sealed sachet to the card. 1. A glossy red sachet with zigzag edges, a wide ribbed seal at the top pierced by a hanging slot, a second seal at the bottom, the title “Dageswuert” on a banner and three card backs fanned out in the middle. 2. A finger follows the dots, which close the bottom of the top seal: the flap comes away, taking the slot with it, and bursts into red, white and gold shards. 3. A column of light rises and the card comes out of the sachet, which falls. 4. The card of the day fills the screen under the title “Votre pochette : Mot du jour” (your pack: word of the day). The screens are in French.",
+     "legende": "The pack now looks like a real packet of cards."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_452.gif",
+   "image_alt": "The new pack, from the sealed sachet to the card. 1. A glossy red sachet with zigzag edges, a wide ribbed seal at the top pierced by a hanging slot, a second seal at the bottom, the title “Dageswuert” on a banner and three card backs fanned out in the middle. 2. A finger follows the dots, which close the bottom of the top seal: the flap comes away, taking the slot with it, and bursts into red, white and gold shards. 3. A column of light rises and the card comes out of the sachet, which falls. 4. The card of the day fills the screen under the title “Votre pochette : Mot du jour” (your pack: word of the day). The screens are in French.",
+   "image_legende": "The pack now looks like a real packet of cards."
+  },
   {
    "version": "45.1.0",
    "date": "2026-12-14",
@@ -242,39 +275,6 @@
    "image": "Screenshots/lux_pochette_papier_43.gif",
    "image_alt": "The pack of a paper card, animated. A finger tears open the Wuertduell pack along the dotted line, and the torn strip flies off the screen. A column of light rises, and the back of a card comes out through the opening, its bottom still inside the pack. The pack then falls, tilting, drops off the bottom of the screen and lets the card go. The card “Phas” appears.",
    "image_legende": "The card rises from inside the pack, then the pack falls away and lets it go."
-  },
-  {
-   "version": "44.0.0",
-   "date": "2026-12-12",
-   "intro": "The open card comes alive: it floats gently while you look at it, and your finger tilts it or changes it depending on whether it slides slowly or fast.",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The open card floats gently",
-       "texte": "Laid out in front of you, it sways a little and rises and falls, like a card held in your hand, and its shine moves with it. It goes still as soon as you touch it."
-      },
-      {
-       "titre": "Slide slowly to tilt it, quickly to change it",
-       "texte": "A slow slide over the card tilts it and plays with the light, without leaving the card. A quick swipe moves on to the next one, as before. Beside the card, any swipe changes card."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_glisse_lent_44.gif",
-     "alt": "1. The very rare card “gënschteg”, open and lying flat. 2. A finger slides slowly towards the right edge: the card tilts that way and the light moves across its golden frame. 3. The finger heads back to the left edge: the card tilts the other way. 4. The finger returns to the centre and lifts: the card lies flat again.",
-     "legende": "A slow slide of the finger tilts the open card and plays the light across its frame."
-    }
-   ],
-   "image": "Screenshots/lux_glisse_lent_44.gif",
-   "image_alt": "1. The very rare card “gënschteg”, open and lying flat. 2. A finger slides slowly towards the right edge: the card tilts that way and the light moves across its golden frame. 3. The finger heads back to the left edge: the card tilts the other way. 4. The finger returns to the centre and lifts: the card lies flat again.",
-   "image_legende": "A slow slide of the finger tilts the open card and plays the light across its frame."
   }
  ]
 }

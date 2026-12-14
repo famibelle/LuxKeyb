@@ -41,7 +41,7 @@ import gif_nouveautes_43 as G  # noqa: E402
 CADRAGE = (0, 280, 720, 1380)
 
 
-def mot_du_jour(dossier):
+def mot_du_jour(dossier, nom='lux_pochette_motdujour_45.gif'):
     d = os.path.join(dossier, 'gif_motdujour')
     n = len([f for f in os.listdir(d) if f.endswith('.png')])
     images = []
@@ -55,7 +55,7 @@ def mot_du_jour(dossier):
     for k in range(26, n - 1):                  # éclats, lumière, la carte sort
         images.append((G.charger(os.path.join(d, '%03d.png' % k)), 70))
     images.append((G.charger(os.path.join(d, '%03d.png' % (n - 1))), 3000))
-    G.ecrire(images, 'lux_pochette_motdujour_45.gif')
+    G.ecrire(images, nom)
 
 
 def inclinaison(dossier):

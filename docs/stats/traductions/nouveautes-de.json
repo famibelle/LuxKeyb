@@ -1,5 +1,29 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "45.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die Tüte ist eine echte Kartentüte geworden",
+            "texte": "Glänzende Folie, geriffelte Siegelbänder oben und unten, ein Aufhängeloch wie bei den Tüten am Ladenaufsteller: Was man am Kiosk kauft, liegt jetzt auf Ihrem Bildschirm. Geöffnet wird sie weiterhin mit dem Finger, der Perforation entlang."
+          },
+          {
+            "titre": "Man sieht, was drin ist",
+            "texte": "Statt des Emblems drei aufgefächerte Kartenrückseiten, und der Name der Tüte auf einem Band. Löst sich der Streifen, nimmt er das Siegel und sein Loch mit, genau wie im Echten."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die neue Tüte, von der verschlossenen Tüte bis zur Karte. 1. Eine glänzend rote Tüte mit gezacktem Rand, oben ein breites geriffeltes Siegelband mit Aufhängeloch, unten ein zweites Siegel, der Titel „Dageswuert“ auf einem Band und drei aufgefächerte Kartenrückseiten in der Mitte. 2. Ein Finger folgt der Perforation, die das Siegel nach unten abschließt: Die Lasche löst sich samt Loch und zerstiebt in roten, weißen und goldenen Schnipseln. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus, die Tüte fällt. 4. Die Karte des Tages erscheint groß unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages). Die Bildschirme sind auf Französisch.",
+        "legende": "Die Tüte sieht jetzt aus wie eine echte Kartentüte."
+      }
+    ]
+  },
   "45.1.0": {
     "intro": "",
     "sections": [

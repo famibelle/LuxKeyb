@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "45.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_sachet_452.gif",
+        "alt": "La nouvelle pochette, du sachet fermé à la carte. 1. Un sachet rouge brillant, bords dentelés, avec une large bande de soudure cannelée en haut percée d'une fente de suspension, une seconde soudure en bas, le titre « Dageswuert » sur un bandeau et trois dos de cartes en éventail au milieu. 2. Un doigt suit les pointillés, qui ferment le bas de la soudure du haut : le rabat se détache, emportant la fente, et part en éclats rouges, blancs et dorés. 3. Une colonne de lumière monte et la carte sort du sachet, qui tombe. 4. La carte du jour s'affiche en grand sous le titre « Votre pochette : Mot du jour ».",
+        "legende": "La pochette a pris l'allure d'un vrai sachet de cartes."
+      }
+    ]
+  },
   "45.1.0": {
     "images": [
       {
