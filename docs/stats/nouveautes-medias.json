@@ -1,5 +1,16 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "46.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_sachet_452.gif",
+        "alt": "La pochette du mot du jour, du sachet fermé à la carte, la même séquence que l'extrait sonore. 1. Le sachet rouge brillant, fermé. 2. Un doigt suit les pointillés et le rabat se détache en éclats. 3. Une colonne de lumière monte et la carte sort. 4. La carte s'affiche en grand.",
+        "legende": "Le même geste, maintenant avec ce qu'on entend.",
+        "son": "sons/lux_sachet_46_1.mp3",
+        "son_legende": "Écoutez le sachet : les crans de la déchirure, le rabat qui part, les éclats, le claquement de la carte qui se retourne, puis l'air qui monte jusqu'au carillon d'une carte très rare."
+      }
+    ]
+  },
   "46.0.0": {
     "images": [
       {

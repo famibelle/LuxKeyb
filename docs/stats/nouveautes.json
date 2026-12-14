@@ -1,9 +1,60 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.0.0",
+ "derniere_version": "46.1.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.1.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le sachet se déchire à l'oreille",
+       "texte": "Le film crisse sous le doigt à mesure que la fente s'allonge, le rabat part dans un souffle, les éclats retombent, puis l'air monte pendant que la carte se retourne, jusqu'au carillon de sa rareté. Chaque son a sa vibration."
+      },
+      {
+       "titre": "Le reste du carnet s'entend aussi",
+       "texte": "La carte qu'on retourne ou qu'on fait passer, un casier qui s'ouvre en éventail, les réponses de la révision, la petite porte de l'Adventskalenner, et une série complétée, le seul son qui ait le droit de durer. Rien ne sonne jamais pour vous reprocher une erreur."
+      },
+      {
+       "titre": "Un réglage « Sons des cartes »",
+       "texte": "Dans Réglages du clavier, actif au départ. Et rien ne sonne quand le téléphone est en silencieux ou en vibreur."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "La vibration du sachet suit votre réglage",
+       "texte": "La déchirure vibrait même quand la vibration était coupée dans l'application."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_452.gif",
+     "alt": "La pochette du mot du jour, du sachet fermé à la carte, la même séquence que l'extrait sonore. 1. Le sachet rouge brillant, fermé. 2. Un doigt suit les pointillés et le rabat se détache en éclats. 3. Une colonne de lumière monte et la carte sort. 4. La carte s'affiche en grand.",
+     "legende": "Le même geste, maintenant avec ce qu'on entend.",
+     "son": "sons/lux_sachet_46_1.mp3",
+     "son_legende": "Écoutez le sachet : les crans de la déchirure, le rabat qui part, les éclats, le claquement de la carte qui se retourne, puis l'air qui monte jusqu'au carillon d'une carte très rare."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_452.gif",
+   "image_alt": "La pochette du mot du jour, du sachet fermé à la carte, la même séquence que l'extrait sonore. 1. Le sachet rouge brillant, fermé. 2. Un doigt suit les pointillés et le rabat se détache en éclats. 3. Une colonne de lumière monte et la carte sort. 4. La carte s'affiche en grand.",
+   "image_legende": "Le même geste, maintenant avec ce qu'on entend."
+  },
   {
    "version": "46.0.0",
    "date": "2026-12-14",
@@ -190,63 +241,6 @@
    "image": "Screenshots/lux_correcteur_45_0_1.png",
    "image_alt": "La carte « Fini le trait rouge sous vos mots » et la liste des langues du correcteur. 1. La carte de l'accueil : sous la description, trois étapes numérotées, « touchez « Correcteur par défaut », tout en bas », « choisissez « Correcteur Lëtzebuergesch • Luxembourg » » et « confirmez l'avertissement d'Android », puis les boutons « Activer » et « Plus tard ». 2. La liste « Langues » du correcteur d'Android : « Utiliser les langues du système », coché, « Correcteur Lëtzebuergesch (luxembourgeois) » et « Correcteur Lëtzebuergesch (français) ».",
    "image_legende": "Les trois touchers sur la carte, et les deux langues enfin nommées."
-  },
-  {
-   "version": "45.0.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le Wierderbuch en dit beaucoup plus sur chaque mot",
-       "texte": "Touchez un mot de la liste, sa fiche le fait entendre avec 🔊, lit ses phrases d'exemple, donne son pluriel ou sa conjugaison, sa prononciation, ses traductions en allemand, en anglais et en portugais, et ses synonymes, qu'on touche pour passer à leur fiche. C'est la fiche complète des cartes de Mäi Carnet, maintenant pour tous les mots du dictionnaire."
-      },
-      {
-       "titre": "Du dictionnaire à votre carte",
-       "texte": "Si vous avez déjà gagné la carte d'un mot, « Voir ma carte dans Mäi Carnet » l'ouvre directement. Sinon, la fiche vous dit dans quels jeux la trouver."
-      },
-      {
-       "titre": "Vos cartes arrivent dans une pochette à déchirer",
-       "texte": "Quand vous bouclez une partie, la pochette arrive fermée, comme un vrai paquet de cartes. Glissez le doigt le long des pointillés, la bande du haut se détache et s'envole, et vos cartes sortent. Un simple appui l'ouvre aussi. Jusqu'ici ce geste était réservé aux cartes en papier ; il est maintenant la récompense de chaque partie gagnée."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wierderbuch_44_3.png",
-     "alt": "La fiche du mot « gënschteg » dans le Wierderbuch, avant et maintenant. 1. Avant : le mot, « Adjectif », les sens « favorable » et « avantageux », deux phrases d'exemple, les autres formes sur une ligne et deux boutons. 2. Maintenant : sous « Adjectif », le bouton « 🔊 Écouter » ; puis les sens, les deux phrases d'exemple, chacune avec son bouton 🔊, et le début du tableau « Identité du mot » : comparatif, superlatif, prononciation.",
-     "legende": "La fiche d'avant, et le haut de la nouvelle."
-    },
-    {
-     "image": "Screenshots/lux_wierderbuch_44_3.gif",
-     "alt": "La nouvelle fiche de « gënschteg » défile de haut en bas : « 🔊 Écouter », les sens, les phrases d'exemple avec leur 🔊, le tableau « Identité du mot » (comparatif, superlatif, prononciation, traductions en allemand, anglais et portugais, fréquence), la déclinaison, les autres formes en grille, puis les boutons « Voir ma carte dans Mäi Carnet », « Copier le mot » et « Voir sur le dictionnaire officiel ».",
-     "legende": "Toute la fiche d'un mot, jusqu'au lien vers sa carte."
-    },
-    {
-     "image": "Screenshots/lux_pochette_scellee_1.png",
-     "alt": "La grille de Wuertplaz vient d'être bouclée. Par-dessus, une pochette en papier kraft fermée, bords dentelés, portant le titre « Wuertduell », une carte joker et la mention « 7 cartes ». Une ligne de pointillés traverse le haut, avec un reflet qui la parcourt. Dessous, la phrase « Glissez le doigt le long des pointillés pour ouvrir la pochette ».",
-     "legende": "La partie gagnée, la pochette arrive fermée."
-    },
-    {
-     "image": "Screenshots/lux_pochette_scellee_2.png",
-     "alt": "La même pochette au moment de la déchirure : la bande du haut s'est détachée et part en biais hors de l'écran, laissant une trentaine d'éclats de papier blancs, dorés et bruns en suspension au-dessus du bord dentelé.",
-     "legende": "La bande se détache et s'envole en éclats."
-    },
-    {
-     "image": "Screenshots/lux_pochette_scellee_3.png",
-     "alt": "La pochette ordinaire a pris le relais : fond violet étoilé, un dos de carte doré et bleu nuit marqué « Wuertplaz », le titre « Votre pochette : Wuertplaz », la mention « 1 / 7 · glissez pour parcourir » et une pastille « Les sept jeux · 1/7 ». Sept carrés en bas indiquent les cartes à découvrir.",
-     "legende": "Puis les sept cartes s'ouvrent, comme avant."
-    }
-   ],
-   "image": "Screenshots/lux_wierderbuch_44_3.png",
-   "image_alt": "La fiche du mot « gënschteg » dans le Wierderbuch, avant et maintenant. 1. Avant : le mot, « Adjectif », les sens « favorable » et « avantageux », deux phrases d'exemple, les autres formes sur une ligne et deux boutons. 2. Maintenant : sous « Adjectif », le bouton « 🔊 Écouter » ; puis les sens, les deux phrases d'exemple, chacune avec son bouton 🔊, et le début du tableau « Identité du mot » : comparatif, superlatif, prononciation.",
-   "image_legende": "La fiche d'avant, et le haut de la nouvelle."
   }
  ]
 }

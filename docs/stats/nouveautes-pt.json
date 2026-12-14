@@ -1,9 +1,60 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.0.0",
+ "derniere_version": "46.1.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.1.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A saqueta passa a ouvir-se quando se rasga",
+       "texte": "A película estala sob o dedo à medida que a fenda cresce, a aba sai num sopro, os estilhaços caem e depois o ar sobe enquanto a carta se vira, até ao sino da sua raridade. Cada som tem a sua vibração."
+      },
+      {
+       "titre": "O resto do caderno também se ouve",
+       "texte": "A carta que se vira ou que passa, uma gaveta que se abre em leque, as duas respostas da revisão, a portinha do Adventskalenner e uma série completa, o único som que tem direito a durar. Nada soa alguma vez para censurar um erro."
+      },
+      {
+       "titre": "Uma opção «Sons das cartas»",
+       "texte": "Nas definições do teclado, ligada de início. E não toca nada enquanto o telemóvel estiver em silêncio ou em vibração."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "A saqueta passa a seguir a sua definição de vibração",
+       "texte": "Vibrava ao rasgar mesmo com a vibração desligada na aplicação."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_452.gif",
+     "alt": "A saqueta da palavra do dia, do invólucro fechado até à carta, a mesma sequência do excerto sonoro. 1. A saqueta vermelha brilhante, fechada. 2. Um dedo segue o picotado e a aba solta-se em estilhaços. 3. Uma coluna de luz sobe e a carta sai. 4. A carta ocupa o ecrã. Os ecrãs estão em francês.",
+     "legende": "O mesmo gesto, agora com o que se ouve.",
+     "son": "sons/lux_sachet_46_1.mp3",
+     "son_legende": "Ouça a saqueta: os cliques do rasgo, a aba a sair, os estilhaços, o estalido da carta a virar-se e depois o ar a subir até ao sino de uma carta muito rara."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_452.gif",
+   "image_alt": "A saqueta da palavra do dia, do invólucro fechado até à carta, a mesma sequência do excerto sonoro. 1. A saqueta vermelha brilhante, fechada. 2. Um dedo segue o picotado e a aba solta-se em estilhaços. 3. Uma coluna de luz sobe e a carta sai. 4. A carta ocupa o ecrã. Os ecrãs estão em francês.",
+   "image_legende": "O mesmo gesto, agora com o que se ouve."
+  },
   {
    "version": "46.0.0",
    "date": "2026-12-14",
@@ -190,63 +241,6 @@
    "image": "Screenshots/lux_correcteur_45_0_1.png",
    "image_alt": "O cartão «Fini le trait rouge sous vos mots» e a lista de idiomas do corretor. 1. O cartão do início: sob a descrição, três etapas numeradas, «toque em ‘Correcteur par défaut’, em baixo», «escolha ‘Correcteur Lëtzebuergesch • Luxembourg’» e «confirme o aviso do Android», depois os botões «Activer» (ativar) e «Plus tard» (mais tarde). 2. A lista «Langues» (idiomas) do corretor do Android: «Utiliser les langues du système» (usar os idiomas do sistema), assinalado, «Correcteur Lëtzebuergesch (luxembourgeois)» e «Correcteur Lëtzebuergesch (français)». Os ecrãs estão em francês.",
    "image_legende": "Os três toques no cartão, e os dois idiomas enfim nomeados."
-  },
-  {
-   "version": "45.0.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wierderbuch diz muito mais sobre cada palavra",
-       "texte": "Toque numa palavra da lista: a sua ficha deixa-a ouvir com 🔊, lê as suas frases de exemplo, dá o seu plural ou a sua conjugação, a sua pronúncia, as suas traduções em alemão, inglês e português, e os seus sinónimos, em que toca para passar à ficha deles. É a ficha completa das cartas do Mäi Carnet, agora para todas as palavras do dicionário."
-      },
-      {
-       "titre": "Do dicionário à sua carta",
-       "texte": "Se já ganhou a carta de uma palavra, « Voir ma carte dans Mäi Carnet » (ver a minha carta no Mäi Carnet) abre-a diretamente. Caso contrário, a ficha diz-lhe em que jogos a encontrar."
-      },
-      {
-       "titre": "As suas cartas chegam agora numa bolsa para rasgar",
-       "texte": "Quando termina uma partida, a bolsa chega fechada, como um verdadeiro pacote de cartas. Deslize o dedo ao longo do picotado: a tira de cima solta-se e voa, e as suas cartas saem. Um simples toque também a abre. Até aqui este gesto pertencia às cartas impressas; passa a ser a recompensa de cada partida ganha."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wierderbuch_44_3.png",
-     "alt": "A ficha da palavra « gënschteg » no Wierderbuch, antes e agora. 1. Antes: a palavra, « Adjectif » (adjetivo), os sentidos « favorable » e « avantageux », duas frases de exemplo, as outras formas numa linha e dois botões. 2. Agora: sob « Adjectif », o botão « 🔊 Écouter » (ouvir); depois os sentidos, as duas frases de exemplo, cada uma com o seu botão 🔊, e o início do quadro « Identité du mot » (identidade da palavra): comparativo, superlativo, pronúncia. Os ecrãs estão em francês.",
-     "legende": "A ficha de antes, e o topo da nova."
-    },
-    {
-     "image": "Screenshots/lux_wierderbuch_44_3.gif",
-     "alt": "A nova ficha de « gënschteg » desliza de cima para baixo: « 🔊 Écouter » (ouvir), os sentidos, as frases de exemplo com o seu 🔊, o quadro « Identité du mot » (identidade da palavra: comparativo, superlativo, pronúncia, traduções em alemão, inglês e português, frequência), a declinação, as outras formas em grelha, e depois os botões « Voir ma carte dans Mäi Carnet » (ver a minha carta), « Copier le mot » (copiar a palavra) e « Voir sur le dictionnaire officiel » (ver no dicionário oficial). Os ecrãs estão em francês.",
-     "legende": "A ficha inteira de uma palavra, até à ligação para a sua carta."
-    },
-    {
-     "image": "Screenshots/lux_pochette_scellee_1.png",
-     "alt": "A grelha de Wuertplaz acaba de ser concluída. Por cima, uma bolsa de papel kraft fechada, de bordos recortados, intitulada «Wuertduell», com uma carta de joker e a indicação «7 cartas». Uma linha picotada atravessa o topo, com um brilho a percorrê-la. Em baixo, a frase que convida a deslizar o dedo pelo picotado.",
-     "legende": "Partida ganha, a bolsa chega fechada."
-    },
-    {
-     "image": "Screenshots/lux_pochette_scellee_2.png",
-     "alt": "A mesma bolsa no momento de rasgar: a tira de cima soltou-se e voa de través para fora do ecrã, deixando cerca de trinta estilhaços de papel brancos, dourados e castanhos suspensos sobre o bordo recortado.",
-     "legende": "A tira solta-se e voa em estilhaços."
-    },
-    {
-     "image": "Screenshots/lux_pochette_scellee_3.png",
-     "alt": "A bolsa habitual tomou o lugar: fundo roxo estrelado, um verso de carta dourado e azul-noite marcado «Wuertplaz», o título «A sua bolsa: Wuertplaz» e «1 / 7 · deslize para percorrer». Sete quadrados em baixo representam as cartas a descobrir.",
-     "legende": "Depois as sete cartas abrem-se, como antes."
-    }
-   ],
-   "image": "Screenshots/lux_wierderbuch_44_3.png",
-   "image_alt": "A ficha da palavra « gënschteg » no Wierderbuch, antes e agora. 1. Antes: a palavra, « Adjectif » (adjetivo), os sentidos « favorable » e « avantageux », duas frases de exemplo, as outras formas numa linha e dois botões. 2. Agora: sob « Adjectif », o botão « 🔊 Écouter » (ouvir); depois os sentidos, as duas frases de exemplo, cada uma com o seu botão 🔊, e o início do quadro « Identité du mot » (identidade da palavra): comparativo, superlativo, pronúncia. Os ecrãs estão em francês.",
-   "image_legende": "A ficha de antes, e o topo da nova."
   }
  ]
 }

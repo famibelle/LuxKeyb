@@ -1,5 +1,43 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "46.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Tütchen reißt jetzt hörbar auf",
+            "texte": "Die Folie knistert unter dem Finger, während der Schlitz länger wird, die Lasche löst sich mit einem Rauschen, die Splitter fallen, dann steigt die Luft, während sich die Karte umdreht, bis zum Glöckchen ihrer Seltenheit. Jeder Klang hat seine eigene Vibration."
+          },
+          {
+            "titre": "Auch der Rest des Carnets ist zu hören",
+            "texte": "Die Karte, die man umdreht oder weiterschiebt, ein Fächer, der sich öffnet, die beiden Antworten beim Wiederholen, die kleine Tür des Adventskalenners und eine vollständige Serie, der einzige Klang, der dauern darf. Nichts klingt je vorwurfsvoll nach einem Fehler."
+          },
+          {
+            "titre": "Eine Einstellung „Kartenklänge“",
+            "texte": "In den Tastatureinstellungen, von Anfang an eingeschaltet. Und es klingt nichts, solange das Telefon stumm oder auf Vibration steht."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Das Tütchen folgt jetzt Ihrer Vibrationseinstellung",
+            "texte": "Es vibrierte beim Aufreißen auch dann, wenn die Vibration in der App ausgeschaltet war."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Das Tütchen des Wortes des Tages, vom verschlossenen Beutel bis zur Karte, dieselbe Abfolge wie im Tonbeispiel. 1. Der glänzende rote Beutel, geschlossen. 2. Ein Finger folgt der Perforation, die Lasche löst sich in Splittern. 3. Eine Lichtsäule steigt auf und die Karte kommt heraus. 4. Die Karte füllt den Bildschirm. Die Oberfläche ist auf Französisch.",
+        "legende": "Dieselbe Geste, jetzt mit dem, was man hört.",
+        "son_legende": "Hören Sie das Tütchen: die Rasten des Aufreißens, die davonfliegende Lasche, die Splitter, das Schnappen der sich drehenden Karte, dann die aufsteigende Luft bis zum Glöckchen einer sehr seltenen Karte."
+      }
+    ]
+  },
   "46.0.0": {
     "intro": "",
     "sections": [

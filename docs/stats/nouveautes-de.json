@@ -1,9 +1,60 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.0.0",
+ "derniere_version": "46.1.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.1.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Tütchen reißt jetzt hörbar auf",
+       "texte": "Die Folie knistert unter dem Finger, während der Schlitz länger wird, die Lasche löst sich mit einem Rauschen, die Splitter fallen, dann steigt die Luft, während sich die Karte umdreht, bis zum Glöckchen ihrer Seltenheit. Jeder Klang hat seine eigene Vibration."
+      },
+      {
+       "titre": "Auch der Rest des Carnets ist zu hören",
+       "texte": "Die Karte, die man umdreht oder weiterschiebt, ein Fächer, der sich öffnet, die beiden Antworten beim Wiederholen, die kleine Tür des Adventskalenners und eine vollständige Serie, der einzige Klang, der dauern darf. Nichts klingt je vorwurfsvoll nach einem Fehler."
+      },
+      {
+       "titre": "Eine Einstellung „Kartenklänge“",
+       "texte": "In den Tastatureinstellungen, von Anfang an eingeschaltet. Und es klingt nichts, solange das Telefon stumm oder auf Vibration steht."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Das Tütchen folgt jetzt Ihrer Vibrationseinstellung",
+       "texte": "Es vibrierte beim Aufreißen auch dann, wenn die Vibration in der App ausgeschaltet war."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_452.gif",
+     "alt": "Das Tütchen des Wortes des Tages, vom verschlossenen Beutel bis zur Karte, dieselbe Abfolge wie im Tonbeispiel. 1. Der glänzende rote Beutel, geschlossen. 2. Ein Finger folgt der Perforation, die Lasche löst sich in Splittern. 3. Eine Lichtsäule steigt auf und die Karte kommt heraus. 4. Die Karte füllt den Bildschirm. Die Oberfläche ist auf Französisch.",
+     "legende": "Dieselbe Geste, jetzt mit dem, was man hört.",
+     "son": "sons/lux_sachet_46_1.mp3",
+     "son_legende": "Hören Sie das Tütchen: die Rasten des Aufreißens, die davonfliegende Lasche, die Splitter, das Schnappen der sich drehenden Karte, dann die aufsteigende Luft bis zum Glöckchen einer sehr seltenen Karte."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_452.gif",
+   "image_alt": "Das Tütchen des Wortes des Tages, vom verschlossenen Beutel bis zur Karte, dieselbe Abfolge wie im Tonbeispiel. 1. Der glänzende rote Beutel, geschlossen. 2. Ein Finger folgt der Perforation, die Lasche löst sich in Splittern. 3. Eine Lichtsäule steigt auf und die Karte kommt heraus. 4. Die Karte füllt den Bildschirm. Die Oberfläche ist auf Französisch.",
+   "image_legende": "Dieselbe Geste, jetzt mit dem, was man hört."
+  },
   {
    "version": "46.0.0",
    "date": "2026-12-14",
@@ -190,63 +241,6 @@
    "image": "Screenshots/lux_correcteur_45_0_1.png",
    "image_alt": "Die Karte „Fini le trait rouge sous vos mots“ und die Sprachliste der Rechtschreibprüfung. 1. Die Startkarte: unter der Beschreibung drei nummerierte Schritte, „tippen Sie unten auf ‚Correcteur par défaut‘“, „wählen Sie ‚Correcteur Lëtzebuergesch • Luxembourg‘“ und „bestätigen Sie die Android-Warnung“, dann die Schaltflächen „Activer“ (aktivieren) und „Plus tard“ (später). 2. Die Android-Liste „Langues“ (Sprachen) der Rechtschreibprüfung: „Utiliser les langues du système“ (Systemsprachen verwenden), angekreuzt, „Correcteur Lëtzebuergesch (luxembourgeois)“ und „Correcteur Lëtzebuergesch (français)“. Die Bildschirme sind auf Französisch.",
    "image_legende": "Die drei Schritte auf der Karte und die beiden endlich benannten Sprachen."
-  },
-  {
-   "version": "45.0.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Das Wierderbuch sagt viel mehr über jedes Wort",
-       "texte": "Tippen Sie auf ein Wort der Liste: Sein Eintrag lässt es mit 🔊 hören, liest seine Beispielsätze vor, zeigt seinen Plural oder seine Konjugation, seine Aussprache, seine Übersetzungen ins Deutsche, Englische und Portugiesische und seine Synonyme, die Sie antippen, um zu deren Eintrag zu wechseln. Es ist der ganze Eintrag der Karten aus Mäi Carnet, jetzt für jedes Wort des Wörterbuchs."
-      },
-      {
-       "titre": "Vom Wörterbuch zu Ihrer Karte",
-       "texte": "Haben Sie die Karte eines Wortes schon gewonnen, öffnet „Voir ma carte dans Mäi Carnet“ (meine Karte in Mäi Carnet ansehen) sie direkt. Sonst sagt Ihnen der Eintrag, in welchen Spielen Sie sie finden."
-      },
-      {
-       "titre": "Ihre Karten kommen jetzt in einer Tüte zum Aufreißen",
-       "texte": "Wenn Sie eine Partie beenden, kommt die Tüte verschlossen an, wie ein echtes Kartenpäckchen. Fahren Sie mit dem Finger die Perforation entlang: Der obere Streifen löst sich und fliegt davon, und Ihre Karten kommen heraus. Ein einfaches Tippen öffnet sie auch. Bisher gehörte diese Geste den gedruckten Karten; jetzt ist sie die Belohnung für jede gewonnene Partie."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wierderbuch_44_3.png",
-     "alt": "Der Eintrag des Wortes „gënschteg“ im Wierderbuch, vorher und jetzt. 1. Vorher: das Wort, „Adjectif“ (Adjektiv), die Bedeutungen „favorable“ und „avantageux“, zwei Beispielsätze, die anderen Formen in einer Zeile und zwei Tasten. 2. Jetzt: unter „Adjectif“ die Taste „🔊 Écouter“ (anhören); dann die Bedeutungen, die zwei Beispielsätze, jeder mit seiner 🔊-Taste, und der Anfang der Tabelle „Identité du mot“ (Steckbrief des Wortes): Komparativ, Superlativ, Aussprache. Die Bildschirme sind auf Französisch.",
-     "legende": "Der alte Eintrag und der Anfang des neuen."
-    },
-    {
-     "image": "Screenshots/lux_wierderbuch_44_3.gif",
-     "alt": "Der neue Eintrag von „gënschteg“ scrollt von oben nach unten: „🔊 Écouter“ (anhören), die Bedeutungen, die Beispielsätze mit ihrem 🔊, die Tabelle „Identité du mot“ (Steckbrief des Wortes: Komparativ, Superlativ, Aussprache, Übersetzungen ins Deutsche, Englische und Portugiesische, Häufigkeit), die Deklination, die anderen Formen im Raster, dann die Tasten „Voir ma carte dans Mäi Carnet“ (meine Karte ansehen), „Copier le mot“ (Wort kopieren) und „Voir sur le dictionnaire officiel“ (im offiziellen Wörterbuch ansehen). Die Bildschirme sind auf Französisch.",
-     "legende": "Der ganze Eintrag eines Wortes, bis zum Link zu seiner Karte."
-    },
-    {
-     "image": "Screenshots/lux_pochette_scellee_1.png",
-     "alt": "Das Wuertplaz-Gitter ist gerade vollständig gelöst. Darüber eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand, Titel „Wuertduell“, mit einer Jokerkarte und der Angabe „7 Karten“. Eine Perforation läuft oben quer, ein Lichtschein wandert daran entlang. Darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren.",
-     "legende": "Partie gewonnen, die Tüte kommt verschlossen an."
-    },
-    {
-     "image": "Screenshots/lux_pochette_scellee_2.png",
-     "alt": "Dieselbe Tüte beim Aufreißen: Der obere Streifen hat sich gelöst und fliegt schräg aus dem Bild, rund dreißig weiße, goldene und braune Papierschnipsel schweben über dem gezackten Rand.",
-     "legende": "Der Streifen löst sich und zerstiebt."
-    },
-    {
-     "image": "Screenshots/lux_pochette_scellee_3.png",
-     "alt": "Die gewohnte Tüte hat übernommen: sternenbesetzter violetter Grund, eine gold-nachtblaue Kartenrückseite mit „Wuertplaz“, der Titel „Ihre Tüte: Wuertplaz“ und „1 / 7 · zum Blättern wischen“. Sieben Felder unten stehen für die zu entdeckenden Karten.",
-     "legende": "Dann öffnen sich die sieben Karten wie bisher."
-    }
-   ],
-   "image": "Screenshots/lux_wierderbuch_44_3.png",
-   "image_alt": "Der Eintrag des Wortes „gënschteg“ im Wierderbuch, vorher und jetzt. 1. Vorher: das Wort, „Adjectif“ (Adjektiv), die Bedeutungen „favorable“ und „avantageux“, zwei Beispielsätze, die anderen Formen in einer Zeile und zwei Tasten. 2. Jetzt: unter „Adjectif“ die Taste „🔊 Écouter“ (anhören); dann die Bedeutungen, die zwei Beispielsätze, jeder mit seiner 🔊-Taste, und der Anfang der Tabelle „Identité du mot“ (Steckbrief des Wortes): Komparativ, Superlativ, Aussprache. Die Bildschirme sind auf Französisch.",
-   "image_legende": "Der alte Eintrag und der Anfang des neuen."
   }
  ]
 }

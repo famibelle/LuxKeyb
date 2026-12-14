@@ -1,5 +1,43 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "46.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "You can now hear the pack tear open",
+            "texte": "The film crackles under your finger as the slit grows, the flap leaves with a swish, the shards fall, then the air rises while the card turns over, up to the chime of its rarity. Every sound has its own vibration."
+          },
+          {
+            "titre": "The rest of the carnet can be heard too",
+            "texte": "The card you turn over or pass along, a box opening out like a fan, the two answers in a review, the little door of the Adventskalenner, and a completed series, the only sound allowed to last. Nothing ever sounds to tell you off for a mistake."
+          },
+          {
+            "titre": "A “Card sounds” setting",
+            "texte": "In the keyboard settings, on to begin with. And nothing plays while the phone is on silent or vibrate."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The pack now follows your vibration setting",
+            "texte": "Tearing it vibrated even when vibration was switched off in the app."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The word-of-the-day pack, from the sealed sachet to the card, the same sequence as the sound clip. 1. The glossy red sachet, closed. 2. A finger follows the dots and the flap comes away in shards. 3. A column of light rises and the card comes out. 4. The card fills the screen. The screens are in French.",
+        "legende": "The same gesture, now with what you hear.",
+        "son_legende": "Listen to the pack: the notches of the tear, the flap leaving, the shards, the snap of the card turning over, then the air rising to the chime of a very rare card."
+      }
+    ]
+  },
   "46.0.0": {
     "intro": "",
     "sections": [
