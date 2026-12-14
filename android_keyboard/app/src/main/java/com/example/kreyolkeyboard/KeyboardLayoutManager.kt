@@ -145,17 +145,6 @@ class KeyboardLayoutManager(private val context: Context) {
         private const val SPACE_LONG_PRESS_DELAY = 1000L
 
         /**
-         * Largeur de la zone du globe, au bout droit de la barre d'espace.
-         *
-         * Un appui dedans change de clavier au lieu d'écrire une espace, comme
-         * sur le clavier de Google. 36 points : assez pour viser le globe sans
-         * tâtonner, assez étroit pour qu'on ne le touche pas en voulant une
-         * espace (la barre en fait quatre fois plus). Un glissement ou un appui
-         * long qui part de là gardent leur rôle habituel.
-         */
-        private const val LARGEUR_GLOBE_DP = 36
-
-        /**
          * Distance que le doigt parcourt sur la barre d'espace pour déplacer le
          * curseur d'un caractère (v14.0.0).
          *
@@ -722,16 +711,17 @@ class KeyboardLayoutManager(private val context: Context) {
     }
 
     /**
-     * Pose le globe 🌐 au bout droit de la barre d'espace, dans la zone de
-     * [LARGEUR_GLOBE_DP] qu'un appui bref y réserve au changement de clavier.
+     * Superpose un petit indice 🌐 dans le coin de la barre d'espace, pour rendre
+     * découvrable l'appui long sans ajouter de touche dédiée qui réduirait la
+     * largeur des touches déjà denses de la rangée du bas.
      *
-     * Il y était déjà, mais en tout petit dans le coin et sans rien faire : il
-     * n'annonçait que l'appui long d'une seconde, que personne ne découvre. Le
-     * 2026-12-14, le propriétaire a photographié son Redmi, où le bouton de
-     * changement de clavier du système vient se poser sur nos touches emoji et
-     * Entrée ; sur le même téléphone, le clavier de Google ne l'a pas, et porte
-     * son propre globe sur la barre d'espace. On fait pareil : une touche
-     * dédiée réduirait les touches déjà denses de la rangée du bas.
+     * Il reste un **indice**, et petit : le 2026-12-14 il a été agrandi et posé
+     * au bout de la barre, où un appui bref ouvrait la liste des claviers comme
+     * sur le clavier de Google. Essayé puis retiré le jour même, décision du
+     * propriétaire : cette zone prenait le tiers de la barre d'espace, et une
+     * espace manquée au milieu d'une phrase coûte plus cher que la seconde
+     * d'appui long qu'elle faisait gagner. Un globe plus franc promettrait ce
+     * raccourci qui n'existe pas : le laisser discret est la forme juste.
      */
     private fun wrapWithSpaceGlobeHint(inner: View): FrameLayout {
         val outerParams = inner.layoutParams
@@ -741,18 +731,19 @@ class KeyboardLayoutManager(private val context: Context) {
         )
         val hint = TextView(context).apply {
             text = "🌐"
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, keyHeightPx() * HINT_TEXT_HEIGHT_RATIO * 1.5f)
-            gravity = Gravity.CENTER
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, keyHeightPx() * HINT_TEXT_HEIGHT_RATIO * 1.2f)
             // Reste à 0xCC, plus franc que la signature depuis la 10.12.9 : celle-ci
             // ne dit rien à faire, l'indice si.
             setTextColor(Color.parseColor("#CCFFFFFF"))
             isClickable = false
             isFocusable = false
             layoutParams = FrameLayout.LayoutParams(
-                dpToPx(LARGEUR_GLOBE_DP),
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                Gravity.END or Gravity.CENTER_VERTICAL
-            )
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.TOP or Gravity.END
+            ).apply {
+                setMargins(0, dpToPx(2), dpToPx(4), 0)
+            }
         }
         return FrameLayout(context).apply {
             layoutParams = outerParams
@@ -990,9 +981,6 @@ class KeyboardLayoutManager(private val context: Context) {
      * même quand le doigt a quitté la barre. C'est ce qui donne au geste toute
      * la largeur de l'écran plutôt que la seule largeur de la touche.
      */
-    /** Le doigt s'est posé sur le globe : voir [LARGEUR_GLOBE_DP]. */
-    private var departSurGlobe = false
-
     private fun setupSpaceLongPress(button: View, key: String) {
         val slopPx = android.view.ViewConfiguration.get(context).scaledTouchSlop
         val stepPx = dpToPx(SPACE_CURSOR_STEP_DP).toFloat()
@@ -1004,8 +992,6 @@ class KeyboardLayoutManager(private val context: Context) {
                     isSpaceLongPressTriggered = false
                     isSpaceCursorMode = false
                     spaceCursorAnchorX = event.x
-                    departSurGlobe = accentHandler != null &&
-                        event.x > view.width - dpToPx(LARGEUR_GLOBE_DP)
                     
                     // Animation d'appui (100ms)
                     view.animate()
@@ -1066,10 +1052,6 @@ class KeyboardLayoutManager(private val context: Context) {
                             isSpaceCursorMode = false
                             interactionListener?.onSpaceCursorEnd()
                         }
-                        // Un appui bref sur le globe ouvre le choix des claviers,
-                        // comme l'appui long, mais sans la seconde d'attente.
-                        departSurGlobe && !isSpaceLongPressTriggered ->
-                            interactionListener?.onLongPress(key, view)
                         // Si relâché rapidement (pas d'appui long), c'est un clic normal
                         !isSpaceLongPressTriggered -> interactionListener?.onKeyPress(key)
                     }
