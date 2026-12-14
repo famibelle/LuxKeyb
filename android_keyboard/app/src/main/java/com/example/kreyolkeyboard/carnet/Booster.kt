@@ -656,6 +656,24 @@ object Booster {
         }
 
         /**
+         * La carte posée se met à vivre : elle suit la pesanteur, et le doigt
+         * peut la prendre en main pour l'incliner ([Carton.sensibleAuDoigt]).
+         *
+         * Le capteur suit le **carton** et non l'enveloppe qui le centre :
+         * `Inclinaison.figer`, que [Carton.prendreEnMain] appelle pour faire
+         * taire la pesanteur, est tenu par vue. Branché sur l'enveloppe, le
+         * capteur aurait continué d'écrire pendant que le doigt écrivait
+         * aussi, et la carte aurait suivi les deux à la fois.
+         *
+         * L'interrupteur n'existait que dans le lecteur du carnet et la
+         * révision ; les cinq pochettes l'avaient perdu de vue (2026-12-14).
+         */
+        fun aLaMain(carte: View, enveloppe: View) {
+            Inclinaison.suivre(if (carte is Carton) carte else enveloppe)
+            (carte as? Carton)?.sensibleAuDoigt = true
+        }
+
+        /**
          * Remplit [page] avec la page [index].
          *
          * [decouverte] dit si c'est la première fois qu'on la voit. Elle seule
@@ -723,7 +741,7 @@ object Booster {
                 annoncer(rarete, anime = false)
                 if (premiere) expliquer(rarete, anime = false)
                 // `suivre` se tait tout seul quand les animations sont coupées.
-                Inclinaison.suivre(face)
+                aLaMain(carte, face)
                 if (animations) feter(page, rarete, c.carte.forme)
                 return
             }
@@ -860,8 +878,9 @@ object Booster {
                                 .withEndAction {
                                     if (abandonnee()) return@withEndAction
                                     // La carte a fini de se poser : elle suit
-                                    // maintenant l'inclinaison de l'appareil.
-                                    Inclinaison.suivre(face)
+                                    // maintenant l'inclinaison de l'appareil,
+                                    // et le doigt peut la prendre en main.
+                                    aLaMain(carte, face)
                                     // Chaque palier s'entend, si le téléphone
                                     // sonne : voir [Carillon.echantillons].
                                     Carillon.jouer(page.context, rarete)
@@ -1436,6 +1455,48 @@ class ScenePochette(context: Context) : FrameLayout(context) {
     private var glisse = false
     private var vitesses: VelocityTracker? = null
 
+    /** Qui du doigt ou de la scène prend le geste : voir [PriseEnMain]. */
+    private val prise = PriseEnMain(context)
+
+    /** La carte est au doigt : la scène ne feuillette plus, et ne tape plus. */
+    private var enMain = false
+
+    /**
+     * Le doigt part lentement sur la carte : elle est à lui.
+     *
+     * Appelé **avant** [horizontal], parce que les deux se déclarent au même
+     * seuil : le premier interrogé gagne, et c'est la carte, comme dans le
+     * lecteur du carnet ([VoileGlissable]). Une fois prise en main, la carte
+     * demande elle-même qu'on ne l'interrompe plus
+     * (`requestDisallowInterceptTouchEvent`), donc la scène ne revoit pas le
+     * geste : le relâchement ne peut plus passer pour une tape, et la carte
+     * suivante n'arrive pas par surprise.
+     */
+    private fun carteEnMain(ev: MotionEvent): Boolean {
+        if (enMain) return true
+        if (glisse) return false
+        val carte = prise.lent(ev) ?: return false
+        carte.prendreEnMain()
+        enMain = true
+        return true
+    }
+
+    /**
+     * La scène voit passer tous les événements, même ceux qu'un enfant
+     * consomme : c'est le seul endroit où la vitesse du doigt se mesure sans
+     * trou.
+     */
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                prise.debut(ev, this)
+                enMain = false
+            }
+            MotionEvent.ACTION_MOVE -> prise.suivre(ev)
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
     private fun debut(ev: MotionEvent) {
         departX = ev.rawX
         departY = ev.rawY
@@ -1459,12 +1520,14 @@ class ScenePochette(context: Context) : FrameLayout(context) {
     }
 
     private fun tape(ev: MotionEvent): Boolean =
-        !glisse &&
+        !glisse && !enMain &&
             System.currentTimeMillis() - departT < DUREE_APPUI &&
             abs(ev.rawX - departX) <= ecart &&
             abs(ev.rawY - departY) <= ecart
 
     private fun relacher() {
+        prise.fin()
+        enMain = false
         glisse = false
         vitesses?.recycle()
         vitesses = null
@@ -1476,6 +1539,7 @@ class ScenePochette(context: Context) : FrameLayout(context) {
             MotionEvent.ACTION_DOWN -> debut(ev)
             MotionEvent.ACTION_MOVE -> {
                 vitesses?.addMovement(ev)
+                if (carteEnMain(ev)) return false
                 if (!glisse && horizontal(ev)) {
                     glisse = true
                     return true

@@ -5,12 +5,10 @@ import android.view.MotionEvent
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
-import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
 import android.widget.FrameLayout
 import android.widget.ScrollView
 import kotlin.math.abs
-import kotlin.math.hypot
 import kotlin.math.sign
 
 /**
@@ -48,22 +46,13 @@ internal class VoileGlissable(
 
     private val seuil = ViewConfiguration.get(context).scaledTouchSlop
     private val vitesseJet = 900f * resources.displayMetrics.density
-    /**
-     * Sur la carte, la vitesse au départ du doigt sous laquelle il l'incline
-     * au lieu de la chasser. Un doigt qui explore la carte va à 100 ou
-     * 250 dp/s ; un geste pour feuilleter part bien au-delà de 500.
-     */
-    private val vitesseFeuilleter = 500f * resources.displayMetrics.density
     private var x0 = 0f
     private var y0 = 0f
     private var axe = Axe.AUCUN
     private var suivi: VelocityTracker? = null
 
-    /** La carte inclinable sous le doigt posé, ou `null` : voir [lentSurLaCarte]. */
-    private var carte: Carton? = null
-    /** Le dernier instant où le doigt était encore au repos, et son écart d'alors. */
-    private var tRepos = 0L
-    private var ecartRepos = 0f
+    /** Qui du doigt ou du voile prend le geste : voir [PriseEnMain]. */
+    private val prise = PriseEnMain(context)
 
     private val contenu: View? get() = if (childCount > 0) getChildAt(0) else null
 
@@ -74,15 +63,9 @@ internal class VoileGlissable(
             axe = Axe.AUCUN
             suivi?.recycle()
             suivi = VelocityTracker.obtain()
-            tRepos = e.eventTime
-            ecartRepos = 0f
-            carte = if (Pochette.animationsReduites(context)) null else cartonSous(e.rawX, e.rawY, this)
-        } else if (e.actionMasked == MotionEvent.ACTION_MOVE) {
-            val ecart = hypot(e.rawX - x0, e.rawY - y0)
-            if (ecart <= seuil / 3f) {
-                tRepos = e.eventTime
-                ecartRepos = ecart
-            }
+            prise.debut(e, this)
+        } else {
+            prise.suivre(e)
         }
         // Coordonnées brutes : la carte suit le doigt, des coordonnées locales
         // mesureraient son propre déplacement.
@@ -100,8 +83,8 @@ internal class VoileGlissable(
     private fun axeDeclare(e: MotionEvent): Axe {
         val dx = e.rawX - x0
         val dy = e.rawY - y0
-        if (lentSurLaCarte(e, dx, dy)) {
-            carte?.prendreEnMain()
+        prise.lent(e)?.let {
+            it.prendreEnMain()
             return Axe.CARTE
         }
         if (abs(dy) > seuil && abs(dy) > 1.5f * abs(dx)) {
@@ -111,21 +94,6 @@ internal class VoileGlissable(
         }
         if (abs(dx) > seuil && abs(dx) > 1.5f * abs(dy)) return Axe.HORIZONTAL
         return Axe.AUCUN
-    }
-
-    /**
-     * Le doigt a quitté son point d'appui sur une carte inclinable, et
-     * lentement. La vitesse se mesure depuis le dernier instant où il était
-     * encore au repos, pas depuis l'appui : un doigt posé qui attend avant de
-     * partir n'en devient pas lent pour autant.
-     */
-    private fun lentSurLaCarte(e: MotionEvent, dx: Float, dy: Float): Boolean {
-        if (carte == null) return false
-        val ecart = hypot(dx, dy)
-        if (ecart <= seuil) return false
-        val duree = (e.eventTime - tRepos).coerceAtLeast(1L)
-        val vitesse = (ecart - ecartRepos) / duree * 1000f
-        return vitesse < vitesseFeuilleter
     }
 
     override fun onInterceptTouchEvent(e: MotionEvent): Boolean {
@@ -171,22 +139,6 @@ internal class VoileGlissable(
         return true
     }
 
-    /** Le [Carton] inclinable, visible, sous le point d'écran ([x], [y]). */
-    private fun cartonSous(x: Float, y: Float, v: View): Carton? {
-        if (!v.isShown) return null
-        if (v is Carton) {
-            if (!v.sensibleAuDoigt) return null
-            val o = IntArray(2)
-            v.getLocationOnScreen(o)
-            val dedans = x >= o[0] && x < o[0] + v.width && y >= o[1] && y < o[1] + v.height
-            return if (dedans) v else null
-        }
-        if (v is ViewGroup) {
-            for (i in v.childCount - 1 downTo 0) cartonSous(x, y, v.getChildAt(i))?.let { return it }
-        }
-        return null
-    }
-
     private fun suivre(d: Float, horizontal: Boolean) {
         val etendue = (if (horizontal) width else height).coerceAtLeast(1)
         if (horizontal) contenu?.translationX = d else contenu?.translationY = d
@@ -201,6 +153,7 @@ internal class VoileGlissable(
     }
 
     private fun finir() {
+        prise.fin()
         axe = Axe.AUCUN
         suivi?.recycle()
         suivi = null
