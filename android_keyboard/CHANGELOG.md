@@ -9,6 +9,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [46.2.0] - 2026-12-14
+
+### ✨ Nouveautés
+
+- **Les sept jeux s'entendent et se sentent.** Une lettre traversée, posée ou tapée fait un petit tic sous le doigt ; un mot trouvé, verrouillé ou validé sonne deux notes qui montent ; une grille bouclée donne trois secousses, et la pochette prend la suite.
+- **Se tromper ne fait aucun bruit.** Un essai qui ne passe pas se sent, par une double secousse courte, et ne s'entend pas : apprendre une langue, c'est se tromper souvent, et un son d'échec n'apprend rien que l'écran ne montre déjà.
+- **Le réglage « Sons des cartes » les gouverne tous**, et rien ne sonne quand le téléphone est en silencieux ou en vibreur.
+
+### 🐛 Corrections
+
+- **Wuertplaz suit votre réglage de vibration.** Il était le seul jeu à vibrer, et il le faisait même quand la vibration était coupée dans l'application.
+
 ## [46.1.0] - 2026-12-14
 
 ### ✨ Nouveautés
