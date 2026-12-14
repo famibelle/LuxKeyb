@@ -9,6 +9,16 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [46.2.3] - 2026-12-14
+
+### 🐛 Corrections
+
+- **Les touches du bas ne sont plus recouvertes.** Sur les téléphones récents, la barre que le système affiche pendant qu'on écrit venait se poser sur la dernière rangée : son bouton de changement de clavier tombait sur les touches emoji et Entrée, et un appui dessus changeait de clavier au lieu d'écrire. Le clavier lui réserve maintenant sa place.
+
+### ✨ Améliorations
+
+- **Le changement de clavier s'atteint au lecteur d'écran.** Sur la barre d'espace, l'action « Changer de clavier » ouvre la liste sans garder le doigt une seconde.
+
 ## [46.2.2] - 2026-12-14
 
 ### ⚡ Rapidité
