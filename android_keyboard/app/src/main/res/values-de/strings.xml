@@ -5,7 +5,7 @@
     <string name="settings_title">Einstellungen von de Lëtzebuerger Clavier</string>
     <string name="spell_checker_name">Lëtzebuergesch-Rechtschreibprüfung</string>
     <string name="spellchecker_name">Lëtzebuergesch-Rechtschreibprüfung • Luxemburg</string>
-    <string name="subtype_kreyol">De Lëtzebuerger Clavier Luxemburg</string>
+    <string name="subtype_kreyol">Lëtzebuergesch-Rechtschreibprüfung (%1$s)</string>
     <string name="disposition_suisse_allemand">Schweizerdeutsch (ü, ö und ä rechts)</string>
     <string name="disposition_luxembourg">Luxemburg (é, ä und ë als Tasten)</string>
     <string name="theme_systeme">Wie das Telefon</string>
@@ -384,7 +384,7 @@
     <string name="sa_faites_reconnaitre_vos_mots_luxembourgeois">Lassen Sie Ihre luxemburgischen Wörter in Messages, Notizen und anderswo erkennen, ohne rote Linie darunter.</string>
     <string name="sa_android_vous_previendra_qu_un">Android weist Sie darauf hin, dass eine Rechtschreibprüfung den eingegebenen Text lesen kann. Unsere vergleicht ihn mit dem Wörterbuch der App, ohne etwas zu speichern oder zu senden.</string>
     <string name="sa_dans_ecran_qui_ouvre_allumez_2">Schalten Sie auf dem Bildschirm, der sich öffnet, „Rechtschreibprüfung verwenden“ ein.</string>
-    <string name="sa_dans_ecran_qui_ouvre_allumez">Auf dem Bildschirm, der sich öffnet:\n1. „Rechtschreibprüfung verwenden“ einschalten, falls ausgeschaltet\n2. auf „Standard-Rechtschreibprüfung“ tippen\n3. „Lëtzebuergesch-Rechtschreibprüfung“ wählen\n4. die Android-Warnung bestätigen</string>
+    <string name="sa_dans_ecran_qui_ouvre_allumez">Auf dem Bildschirm, der sich öffnet:\n1. unten auf „Standard-Rechtschreibprüfung“ tippen\n2. „Lëtzebuergesch-Rechtschreibprüfung • Luxemburg“ wählen\n3. die Android-Warnung bestätigen</string>
     <string name="sa_ce_qu_android_va_vous">"ⓘ  Was Android Sie fragen wird"</string>
     <string name="sa_masquer">"▲  Ausblenden"</string>
     <string name="sa_notre_mission">🌟 Unsere Mission</string>

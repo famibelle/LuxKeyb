@@ -5,7 +5,7 @@
     <string name="settings_title">Paramètres de Lëtzebuerger Clavier</string>
     <string name="spell_checker_name">Correcteur Lëtzebuergesch</string>
     <string name="spellchecker_name">Correcteur Lëtzebuergesch • Luxembourg</string>
-    <string name="subtype_kreyol">De Lëtzebuerger Clavier Luxembourg</string>
+    <string name="subtype_kreyol">Correcteur Lëtzebuergesch (%1$s)</string>
     <string name="disposition_suisse_allemand">Suisse allemand (ü, ö et ä à droite)</string>
     <string name="disposition_luxembourg">Luxembourg (é, ä et ë en touches)</string>
     <string name="theme_systeme">Comme le téléphone</string>
@@ -384,7 +384,7 @@
     <string name="sa_faites_reconnaitre_vos_mots_luxembourgeois">Faites reconnaître vos mots luxembourgeois dans Messages, Notes et ailleurs, sans trait rouge dessous.</string>
     <string name="sa_android_vous_previendra_qu_un">Android vous préviendra qu\'un correcteur peut lire le texte saisi. Le nôtre le compare au dictionnaire de l\'application, sans rien conserver ni rien envoyer.</string>
     <string name="sa_dans_ecran_qui_ouvre_allumez_2">Dans l\'écran qui s\'ouvre, activez « Utiliser le correcteur orthographique ».</string>
-    <string name="sa_dans_ecran_qui_ouvre_allumez">Dans l\'écran qui s\'ouvre :\n1. activez « Utiliser le correcteur orthographique » s\'il est désactivé\n2. touchez « Correcteur par défaut »\n3. choisissez « Correcteur Lëtzebuergesch »\n4. confirmez l\'avertissement d\'Android</string>
+    <string name="sa_dans_ecran_qui_ouvre_allumez">Dans l\'écran qui s\'ouvre :\n1. touchez « Correcteur par défaut », tout en bas\n2. choisissez « Correcteur Lëtzebuergesch • Luxembourg »\n3. confirmez l\'avertissement d\'Android</string>
     <string name="sa_ce_qu_android_va_vous">"ⓘ  Ce qu\'Android va vous demander"</string>
     <string name="sa_masquer">"▲  Masquer"</string>
     <string name="sa_notre_mission">🌟 Notre Mission</string>

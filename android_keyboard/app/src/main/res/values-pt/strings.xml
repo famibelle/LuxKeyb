@@ -5,7 +5,7 @@
     <string name="settings_title">Definições de de Lëtzebuerger Clavier</string>
     <string name="spell_checker_name">Corretor Lëtzebuergesch</string>
     <string name="spellchecker_name">Corretor Lëtzebuergesch • Luxemburgo</string>
-    <string name="subtype_kreyol">De Lëtzebuerger Clavier Luxemburgo</string>
+    <string name="subtype_kreyol">Corretor Lëtzebuergesch (%1$s)</string>
     <string name="disposition_suisse_allemand">Suíço-alemão (ü, ö e ä à direita)</string>
     <string name="disposition_luxembourg">Luxemburgo (é, ä e ë em teclas)</string>
     <string name="theme_systeme">Igual ao telemóvel</string>
@@ -384,7 +384,7 @@
     <string name="sa_faites_reconnaitre_vos_mots_luxembourgeois">Faça com que as suas palavras luxemburguesas sejam reconhecidas nas Mensagens, nas Notas e noutros sítios, sem traço vermelho por baixo.</string>
     <string name="sa_android_vous_previendra_qu_un">O Android vai avisar que um corretor pode ler o texto escrito. O nosso compara-o com o dicionário da aplicação, sem guardar nada nem enviar nada.</string>
     <string name="sa_dans_ecran_qui_ouvre_allumez_2">No ecrã que se abre, ligue o interruptor «Utilizar o corretor ortográfico».</string>
-    <string name="sa_dans_ecran_qui_ouvre_allumez">No ecrã que se abre:\n1. ligue «Utilizar o corretor ortográfico» se estiver desligado\n2. toque em «Corretor ortográfico predefinido»\n3. escolha «Corretor Lëtzebuergesch»\n4. confirme o aviso do Android</string>
+    <string name="sa_dans_ecran_qui_ouvre_allumez">No ecrã que se abre:\n1. toque em «Corretor ortográfico predefinido», em baixo\n2. escolha «Corretor Lëtzebuergesch • Luxemburgo»\n3. confirme o aviso do Android</string>
     <string name="sa_ce_qu_android_va_vous">"ⓘ  O que o Android lhe vai pedir"</string>
     <string name="sa_masquer">"▲  Ocultar"</string>
     <string name="sa_notre_mission">🌟 A nossa missão</string>

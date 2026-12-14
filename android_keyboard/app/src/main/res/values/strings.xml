@@ -8,7 +8,7 @@
     <string name="settings_title">De Lëtzebuerger Clavier settings</string>
     <string name="spell_checker_name">Lëtzebuergesch spell checker</string>
     <string name="spellchecker_name">Lëtzebuergesch spell checker • Luxembourg</string>
-    <string name="subtype_kreyol">De Lëtzebuerger Clavier Luxembourg</string>
+    <string name="subtype_kreyol">Lëtzebuergesch spell checker (%1$s)</string>
     <string name="subtype_kreyol_description" translatable="false">Lëtzebuergesch</string>
     <string name="disposition_suisse_allemand">Swiss German (ü, ö and ä on the right)</string>
     <string name="disposition_luxembourg">Luxembourg (é, ä and ë as keys)</string>
@@ -388,7 +388,7 @@
     <string name="sa_faites_reconnaitre_vos_mots_luxembourgeois">Get your Luxembourgish words recognised in Messages, Notes and elsewhere, with no red line under them.</string>
     <string name="sa_android_vous_previendra_qu_un">Android will warn you that a spell checker can read the text you type. Ours compares it with the app\'s dictionary, without keeping or sending anything.</string>
     <string name="sa_dans_ecran_qui_ouvre_allumez_2">On the screen that opens, turn on the “Use spell checker” switch.</string>
-    <string name="sa_dans_ecran_qui_ouvre_allumez">On the screen that opens:\n1. turn on “Use spell checker” if it is off\n2. tap “Default spell checker”\n3. choose “Lëtzebuergesch spell checker”\n4. confirm the Android warning</string>
+    <string name="sa_dans_ecran_qui_ouvre_allumez">On the screen that opens:\n1. tap “Default spell checker”, at the bottom\n2. choose “Lëtzebuergesch spell checker • Luxembourg”\n3. confirm the Android warning</string>
     <string name="sa_ce_qu_android_va_vous">"ⓘ  What Android will ask you"</string>
     <string name="sa_masquer">"▲  Hide"</string>
     <string name="sa_notre_mission">🌟 Our mission</string>

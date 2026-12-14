@@ -2045,6 +2045,20 @@ class SettingsActivity : AppCompatActivity() {
                 if (coupe) getString(R.string.sa_la_correction_orthographique_est_coupee)
                 else getString(R.string.sa_android_souligne_vos_mots_luxembourgeois),
                 14f, gris).apply { setPadding(0, enDp(4), 0, 0) })
+            // Le bouton ouvre un écran d'Android qui ne dit pas quoi y faire.
+            // Son interrupteur du haut est déjà allumé sur la plupart des
+            // téléphones, et tout se joue sur « Correcteur par défaut », une
+            // ligne du bas qui porte une roue dentée et se lit comme un réglage
+            // du correcteur en place. Le mode d'emploi existait, mais il était
+            // resté dans createSpellCheckerCard(), au fond du volet replié, quand
+            // cette carte est remontée sur l'accueil : l'utilisateur arrivait
+            // devant l'écran sans rien pour le guider et repartait sans avoir
+            // choisi. Relevé sur un Redmi en 44.1.0, système en français, notre
+            // clavier par défaut, correction orthographique allumée et
+            // selected_spell_checker toujours celui de Gboard.
+            if (!coupe) addView(texteAccueil(
+                getString(R.string.sa_dans_ecran_qui_ouvre_allumez),
+                13f, gris).apply { setPadding(0, enDp(10), 0, 0) })
             // L'avertissement d'Android parle de mots de passe et de cartes
             // bancaires : dit d'avance, il fait moins peur.
             if (!coupe) addView(texteAccueil(

@@ -5,7 +5,7 @@
     <string name="settings_title">Astellunge vum Lëtzebuerger Clavier</string>
     <string name="spell_checker_name">Korrektur Lëtzebuergesch</string>
     <string name="spellchecker_name">Korrektur Lëtzebuergesch • Lëtzebuerg</string>
-    <string name="subtype_kreyol">De Lëtzebuerger Clavier Lëtzebuerg</string>
+    <string name="subtype_kreyol">Korrektur Lëtzebuergesch (%1$s)</string>
     <string name="disposition_suisse_allemand">Schwäizerdäitsch (ü, ö an ä riets)</string>
     <string name="disposition_luxembourg">Lëtzebuerg (é, ä an ë als Tasten)</string>
     <string name="theme_systeme">Wéi den Handy</string>
@@ -384,7 +384,7 @@
     <string name="sa_faites_reconnaitre_vos_mots_luxembourgeois">Loosst Är lëtzebuergesch Wierder a Messages, an den Notizen an anzwousch anescht erkennen, ouni roude Stréch drënner.</string>
     <string name="sa_android_vous_previendra_qu_un">Android warnt Iech, datt eng Korrektur den Text liese kann, deen Dir agitt. Eis vergläicht en mam Dictionnaire vun der App, ouni eppes ze späicheren oder ze schécken.</string>
     <string name="sa_dans_ecran_qui_ouvre_allumez_2">Maacht um Bildschierm, deen opgeet, de Schalter vun der Rechtschreifkorrektur un.</string>
-    <string name="sa_dans_ecran_qui_ouvre_allumez">Um Bildschierm, deen opgeet:\n1. d\'Rechtschreifkorrektur umaachen, wann se aus ass\n2. op d\'Standardkorrektur tippen\n3. „Korrektur Lëtzebuergesch“ wielen\n4. d\'Warnung vun Android confirméieren</string>
+    <string name="sa_dans_ecran_qui_ouvre_allumez">Um Bildschierm, deen opgeet:\n1. op „Standardkorrektur“ tippen, ganz ënnen\n2. „Korrektur Lëtzebuergesch • Lëtzebuerg“ wielen\n3. d\'Warnung vun Android confirméieren</string>
     <string name="sa_ce_qu_android_va_vous">"ⓘ  Wat Android Iech freet"</string>
     <string name="sa_masquer">"▲  Verstoppen"</string>
     <string name="sa_notre_mission">🌟 Eis Missioun</string>
