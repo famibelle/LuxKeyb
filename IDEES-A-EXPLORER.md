@@ -716,6 +716,12 @@ d'obtention), **4** (la fiche du mot) et **6** (les éditions courtes).
 *Noté le 2026-12-14, d'une idée du propriétaire : creuser le mot du jour en y
 mettant « une forme de pochette surprise avec des mots aléatoirement ».*
 
+**Une partie est faite, sur le mot du jour** (2026-12-14, pas encore
+publiée) : il est tiré dans les bandes (§ 1), il attend dans une pochette
+scellée sur l'accueil, et la déchirer donne sa carte au carnet, provenance
+`JeuCarte.MOT_DU_JOUR`. Reste la pochette de la semaine à plusieurs mots
+décrite ici, et la question du § 2 pour elle.
+
 ### Ce qui existe déjà, et qu'il ne faut pas refaire
 
 - **Le geste.** `Booster.ouvrir` ouvre un paquet : les cartes se retournent
@@ -768,6 +774,16 @@ Deux conséquences techniques relevées en lisant le code :
   connaissent que les formes du carnet : une carte non versée sortirait sans
   rang et « très rare » par défaut. `Carnet.rangsDe` existe pour ce cas, il
   sert déjà à `FicheJeu`.
+
+**« Mots à Découvrir » tire encore dans le tas.** *Relevé le 2026-12-14 en
+corrigeant le mot du jour.* La liste des cinq mots de Mäi Lëtzebuergesch
+(`loadVocabularyStats`) prend les clés du fichier d'usage employées deux fois
+au plus et proposables, mais sans aucune notion de rang : elle souffre donc
+exactement du défaut que le mot du jour vient de perdre, et sort surtout des
+formes au-delà du rang 9 000. Les bandes de `MotDuJour.choisir` la
+corrigeraient telle quelle, en lui passant `formesEnTete` au lieu des clés.
+Rien n'a été touché : c'est un autre écran, et le propriétaire ne l'a pas
+demandé.
 
 ### 2. Carte ou pas carte : la question à trancher
 
