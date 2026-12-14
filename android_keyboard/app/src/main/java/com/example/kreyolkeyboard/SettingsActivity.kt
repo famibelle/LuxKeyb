@@ -4971,10 +4971,21 @@ class SettingsActivity : AppCompatActivity() {
                 // l'entier nu des premières versions, si bien que le seuil ne
                 // filtrait rien du tout.
                 val dejaEmploye = wordUsages.toMap()
-                val wordsToDiscoverCandidates = jsonObject.keys().asSequence()
+                // « Mots à Découvrir » tirait dans les clés du fichier
+                // d'usage, sans aucune notion de rang : 79 % des formes
+                // livrées sont au-delà du rang 9 000, donc la liste sortait
+                // surtout des mots que personne n'écrira jamais. C'est le
+                // défaut que le mot du jour a perdu le 2026-12-14 ; elle tire
+                // maintenant dans les mêmes bandes, c'est-à-dire les
+                // [MotDuJour.BANDES] premières formes du dictionnaire trié
+                // par fréquence. Avant que ce dictionnaire ne soit lu,
+                // `formesEnTete` est vide et on retombe sur les clés.
+                val emplois = dejaEmploye.mapKeys { it.key.lowercase() }
+                val source = formesEnTete.ifEmpty { jsonObject.keys().asSequence().toList() }
+                val wordsToDiscoverCandidates = source.asSequence()
                     .filter { word ->
                         word.length >= 3 &&
-                            (dejaEmploye[word] ?: 0) <= 2 &&
+                            (emplois[word.lowercase()] ?: 0) <= 2 &&
                             TranslationDictionary.estProposable(this, word)
                     }
                     .toList()

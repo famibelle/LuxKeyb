@@ -482,9 +482,13 @@ La déchirure existe depuis le 2026-12-12 pour le scan d'une carte en papier
     pastille « 5 cartes ». Pour le Wuertduell, la boîte et chaque extension
     (Schoul, Natur…) auraient leur pochette au scan ; voir aussi l'idée 7.
 
-Écartés : les ouvertures ×5 et ×10, « Gratuit · 10 restants », « Mythique
-garantie dans 247 boosters au plus », et la déchirure avant chaque pochette
-de jeu (déjà tranché : après une partie, le retournement est la récompense).
+Écartés : les ouvertures ×5 et ×10, « Gratuit · 10 restants » et « Mythique
+garantie dans 247 boosters au plus ».
+
+*Revenu le 2026-12-13 :* la déchirure devant chaque pochette de jeu était
+écartée ici (« après une partie, le retournement est la récompense ») ; le
+propriétaire l'a demandée pour les sept jeux le lendemain, et c'est ce qui
+est publié. La récompense se prend, elle ne se reçoit pas.
 
 À faire d'abord si on le fait : **14** et **19**, qui tiennent chacune en
 quelques lignes.
@@ -857,6 +861,52 @@ jamais de rareté tirée au sort : chez nous, c'est la fréquence du mot.
 
 Textes à montrer avant d'être écrits, dans les cinq langues (skill
 `textesPublics`).
+
+---
+
+## Les travaux en attente
+
+*Relevé le 2026-12-14, après la 45.2.0.* Ce ne sont pas des sujets à
+instruire comme le reste du fichier : ce sont des travaux commencés, décidés
+ou promis, qui attendent. Chacun quitte la liste quand il est fait.
+
+### Chez le propriétaire
+
+- **Envoyer l'AAB sur la Play Console** : `LetzebuergeschClavier-Release-v45.2.0.aab`,
+  sur la release GitHub. Les 45.0.1 et 45.1.0 n'ont jamais été publiées, la
+  dernière les couvre.
+- **Faire relire le luxembourgeois** par la professeure, **« Dageswuert »** en
+  tête : le nom de la pochette du mot du jour est formé de `Dages-` (la forme
+  de liaison qu'on lit dans `Dagesuerdnung`) et de `Wuert`, tous deux attestés
+  par le LOD, mais le composé ne l'est pas. Les textes de, en et pt de
+  l'application et de la page Nouveautés sont également écrits par Claude.
+
+### À juger en main sur le A21s
+
+- **Le sachet (45.2.0)** : la force du second éclat spéculaire, et les
+  pointillés blancs qui tombent sur le double filet de pli de la soudure,
+  clair sur clair. Sur un écran plus petit et plus contrasté, il faudra
+  peut-être les assombrir d'un cran ou décaler le filet de deux points.
+- **Le flottement et la pesanteur (45.1.0)** : la carte au repos sur cinq
+  mouvements, et l'inclinaison gravitationnelle ramenée à 6°. Vus en GIF
+  seulement.
+
+### Dans le code
+
+- **La pochette de la semaine** (§ 2 et § 3 du plan ci-dessus) : elle attend
+  l'arbitrage entre a (elle ne verse rien), b (une carte sur trois) et c (le
+  mot devient une carte s'il est écrit au clavier, ce que `PreuveDeFrappe`
+  sait déjà lire). Le reste du plan est fait : le tirage par bandes et la
+  pochette du jour sont publiés.
+
+**Fait le 2026-12-14, rayé d'ici** : les deux écarts entre la pochette et le
+carnet (la carte ouverte y flotte au repos, et la ligne « Gardez le doigt
+dessus pour l'incliner » y est, comptée une seule fois pour les deux écrans) ;
+« Mots à Découvrir », qui tirait encore dans le tas et tire maintenant dans
+les mêmes bandes que le mot du jour ; et la sortie de la fiche du Wierderbuch
+(45.2.1). **Pas de sachet pour l'Adventskalenner** : tranché par le
+propriétaire le 2026-12-14, la petite porte est déjà le geste d'ouverture et
+un sachet par dessus ferait deux emballages l'un dans l'autre.
 
 ---
 

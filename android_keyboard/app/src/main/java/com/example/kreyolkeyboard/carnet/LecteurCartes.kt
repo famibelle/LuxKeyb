@@ -197,27 +197,8 @@ internal class LecteurCartes(
      * téléphone demande des animations réduites, puisque la carte ne s'y
      * incline pas.
      */
-    private fun aide(marge: Int): TextView? {
-        if (Pochette.animationsReduites(ctx)) return null
-        val prefs = ctx.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
-        val vues = prefs.getInt(CLE_AIDE, 0)
-        if (vues >= FOIS_AIDE) return null
-        prefs.edit().putInt(CLE_AIDE, vues + 1).apply()
-        return TextView(ctx).apply {
-            text = ctx.getString(R.string.carte_aide_gestes)
-            textSize = 12f
-            setTypeface(typeface, android.graphics.Typeface.ITALIC)
-            setTextColor(0xCCFFFFFF.toInt())
-            setShadowLayer(6f * d, 0f, 1f * d, 0xE6000000.toInt())
-            gravity = Gravity.CENTER
-            maxLines = 2
-            setPadding(marge, 0, marge, (6 * d).toInt())
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-            aideGestes = this
-        }
-    }
+    private fun aide(marge: Int): TextView? =
+        phraseAideGestes(ctx, marge)?.also { aideGestes = it }
 
     /**
      * Le bouton rond du verrou : 🔒 sur une carte verrouillée, 🔓 sinon.
@@ -624,6 +605,36 @@ internal class LecteurCartes(
     }
 
     companion object {
+        /**
+         * La phrase d'aide aux gestes, pour qui la montre : le lecteur sous
+         * la carte ouverte, et la pochette d'une partie gagnée, qui laisse
+         * incliner sa carte depuis la 45.1.0 sans que rien ne le dise.
+         * Comptée une fois pour les deux ([FOIS_AIDE] en tout) : c'est le
+         * même geste, l'apprendre d'un côté suffit. Rendue nulle en
+         * animations réduites, où la carte ne s'incline pas.
+         */
+        internal fun phraseAideGestes(ctx: android.content.Context, marge: Int): TextView? {
+            if (Pochette.animationsReduites(ctx)) return null
+            val prefs = ctx.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+            val vues = prefs.getInt(CLE_AIDE, 0)
+            if (vues >= FOIS_AIDE) return null
+            prefs.edit().putInt(CLE_AIDE, vues + 1).apply()
+            val d = ctx.resources.displayMetrics.density
+            return TextView(ctx).apply {
+                text = ctx.getString(R.string.carte_aide_gestes)
+                textSize = 12f
+                setTypeface(typeface, android.graphics.Typeface.ITALIC)
+                setTextColor(0xCCFFFFFF.toInt())
+                setShadowLayer(6f * d, 0f, 1f * d, 0xE6000000.toInt())
+                gravity = Gravity.CENTER
+                maxLines = 2
+                setPadding(marge, 0, marge, (6 * d).toInt())
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            }
+        }
+
         private const val PREFS = "lecteur_cartes"
         private const val CLE_AIDE = "aide_gestes_vue"
         /** Le nombre d'ouvertures du lecteur qui montrent la phrase d'aide. */

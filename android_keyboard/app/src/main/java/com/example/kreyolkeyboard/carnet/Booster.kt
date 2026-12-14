@@ -319,6 +319,11 @@ object Booster {
         }
         colonne.addView(legende)
 
+        // « Touchez la carte pour la retourner. Gardez le doigt dessus pour
+        // l'incliner. » Le lecteur la montre depuis la 37.x ; la pochette
+        // laisse incliner sa carte depuis la 45.1.0 et ne le disait pas.
+        LecteurCartes.phraseAideGestes(ctx, dp(12f))?.let { colonne.addView(it) }
+
         // Sa place est retenue dès l'ouverture d'une pochette qui en aura une :
         // apparaître en cours de route rétrécissait la scène, et la carte se
         // refaisait à sa nouvelle taille, paysage compris. Sur un Galaxy A21s
@@ -670,6 +675,10 @@ object Booster {
          */
         fun aLaMain(carte: View, enveloppe: View) {
             Inclinaison.suivre(if (carte is Carton) carte else enveloppe)
+            // Et tant que personne ne la touche, elle flotte, comme dans le
+            // lecteur : la carte qu'on vient de gagner était la seule à rester
+            // raide (écart relevé le 2026-12-14).
+            if (carte is Carton) Inclinaison.balancer(carte)
             (carte as? Carton)?.sensibleAuDoigt = true
         }
 
