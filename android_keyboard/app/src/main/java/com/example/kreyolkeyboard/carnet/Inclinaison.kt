@@ -43,12 +43,19 @@ import kotlin.math.sin
  *   joue que l'écart. Un [RAPPEL] très lent ramène ce repos vers la
  *   posture courante, sans quoi la carte resterait de travers dès que le
  *   joueur s'allonge ou change de main.
- * - **[AMPLITUDE] vaut vingt degrés.** Elle en valait dix, par crainte que
- *   les filets d'or d'un pixel scintillent et que le bord fuyant devienne
- *   illisible. Sur l'appareil, dix degrés ne se voyaient presque pas : le
- *   capteur n'atteint jamais le bout de sa course dans une main, et la carte
- *   restait sous les deux degrés. Doublée à la demande du propriétaire
- *   (2026-09-15).
+ * - **Deux amplitudes, parce que les deux gestes ne se valent pas.** La
+ *   pesanteur est subie, le doigt est voulu : une carte qui mime le
+ *   téléphone ne tient pas en place en voiture ou dans un bus, alors
+ *   qu'un pouce posé attend une réponse franche. [AMPLITUDE_PESANTEUR]
+ *   vaut donc **six degrés** et [AMPLITUDE], celle du doigt, en garde
+ *   vingt (propriétaire, 2026-12-14).
+ *
+ *   Histoire de ce chiffre : dix au départ, par crainte que les filets d'or
+ *   d'un pixel scintillent et que le bord fuyant devienne illisible ; mais
+ *   sur l'appareil dix degrés ne se voyaient presque pas, le capteur
+ *   n'atteignant jamais le bout de sa course dans une main, et la carte
+ *   restait sous les deux degrés. Doublé le 2026-09-15, puis ramené à six
+ *   pour la seule pesanteur.
  * - **La carte contre-pivote.** Quand le bord droit du téléphone descend,
  *   le bord droit de la carte vient vers le joueur. La carte résiste au
  *   geste au lieu de le suivre, comme un objet posé qui garderait son
@@ -82,6 +89,16 @@ object Inclinaison {
      * propre inclinaison.
      */
     const val AMPLITUDE = 20f
+
+    /**
+     * Le débattement de la **pesanteur**, en degrés.
+     *
+     * Beaucoup plus modéré que celui du doigt : la carte accuse l'inclinaison
+     * du téléphone, elle ne la mime plus. Tout ce qui lit le roulis pour en
+     * tirer une lumière ou une épaisseur continue de se rapporter à
+     * [AMPLITUDE] ; la pesanteur occupe simplement moins de sa course.
+     */
+    const val AMPLITUDE_PESANTEUR = 6f
 
     /**
      * Le lissage du suivi.
@@ -305,13 +322,26 @@ object Inclinaison {
     private const val BALANCE_Y = 2.5f
     private const val BALANCE_X = 1.5f
 
+    /**
+     * Le pivot dans le plan de l'écran, en degrés : la carte tangue comme un
+     * bateau vu de face. C'est le troisième axe du flottement, demandé par le
+     * propriétaire le 2026-12-14 ; il est tenu très bas, parce qu'il fait
+     * pencher le texte, ce que les deux autres rotations ne font pas.
+     */
+    private const val PIVOT = 0.7f
+
     /** Les périodes, en secondes : premières entre elles, pour ne jamais boucler. */
     private const val PERIODE_Y = 5.6
     private const val PERIODE_X = 7.3
     private const val PERIODE_FLOTTE = 4.6
+    private const val PERIODE_DERIVE = 6.7
+    private const val PERIODE_PIVOT = 8.9
 
     /** De combien la carte monte et descend, en dp. */
     private const val FLOTTE_DP = 3f
+
+    /** De combien elle dérive de gauche à droite, en dp. */
+    private const val DERIVE_DP = 2.5f
 
     /** Le temps que met le balancement à revenir après un geste, en ms. */
     private const val MONTEE = 1200f
@@ -350,6 +380,8 @@ object Inclinaison {
             e[5] = 0f
             flotte = 0f
             vue.translationY = 0f
+            vue.translationX = 0f
+            vue.rotation = 0f
             (vue as? Carton)?.balancer(0f, 0f)
         }
 
@@ -385,11 +417,18 @@ object Inclinaison {
                 (vue as? Carton)?.balancer(y / AMPLITUDE, x / AMPLITUDE)
                 douce
             }
-            // La hauteur, elle, n'a pas d'autre écrivain : elle rejoint son
-            // aplomb en douceur au lieu de sauter quand le doigt se pose.
+            // Les trois axes du flottement, eux, n'ont pas d'autre écrivain
+            // pendant le balancement : ils rejoignent leur aplomb en douceur
+            // au lieu de sauter quand le doigt se pose. La carte monte et
+            // descend, dérive de côté et pivote un peu dans le plan de
+            // l'écran ; avec le tangage et le roulis plus haut, elle flotte
+            // sur cinq mouvements, tous de périodes différentes, si bien
+            // qu'aucun cycle ne se laisse voir.
             flotte += (enveloppe - flotte) * 0.2f
             val d = vue.resources.displayMetrics.density
             vue.translationY = FLOTTE_DP * d * flotte * sin(2 * PI * s / PERIODE_FLOTTE).toFloat()
+            vue.translationX = DERIVE_DP * d * flotte * sin(2 * PI * s / PERIODE_DERIVE + 0.7).toFloat()
+            vue.rotation = PIVOT * flotte * sin(2 * PI * s / PERIODE_PIVOT + 2.1).toFloat()
         }
     }
 
@@ -448,8 +487,8 @@ object Inclinaison {
             // qu'il y ait quelque chose à recomposer : posé sur une table, le
             // capteur ne se tait jamais tout à fait, et chaque écriture coûte
             // une image entière.
-            val x = posture.tangage * AMPLITUDE
-            val y = posture.roulis * AMPLITUDE
+            val x = posture.tangage * AMPLITUDE_PESANTEUR
+            val y = posture.roulis * AMPLITUDE_PESANTEUR
             val e = etat(vue)
             if (abs(x - e[0]) < SEUIL_DEGRES && abs(y - e[1]) < SEUIL_DEGRES) return
             e[0] = x

@@ -256,6 +256,20 @@ et l'appui maintenu un quart de seconde met toujours la carte en main
 `rotationX` et `rotationY` coûtent peu, mais le reflet se redessine à
 chaque mouvement du doigt.
 
+**La pesanteur modérée, et le flottement sur cinq mouvements.** ✅ *Fait le
+2026-12-14, à la demande du propriétaire.* Les deux sources d'inclinaison ne
+partagent plus leur débattement : la pesanteur, qui est subie, descend à
+**six degrés** (`AMPLITUDE_PESANTEUR`), le doigt, qui est voulu, garde ses
+vingt (`AMPLITUDE`). Et le flottement au repos, qui jouait sur le tangage, le
+roulis et la hauteur, joue maintenant sur **les trois axes plus les deux
+rotations** : la carte monte et descend de 3 dp, dérive de 2,5 dp et pivote de
+0,7° dans le plan de l'écran, en plus de tanguer de 1,5° et de rouler de 2,5°,
+chacun sur sa propre période (4,6 / 6,7 / 8,9 / 7,3 / 5,6 s), si bien
+qu'aucun cycle ne se laisse voir. Le halo du lecteur suit la carte qui dérive
+et qui pivote, sans quoi il restait planté derrière elle. **À juger en main
+sur le A21s** : les six degrés, et le pivot dans le plan, le seul des cinq qui
+fasse pencher le texte.
+
 **Le balancement au repos.** ✅ *Fait le 2026-12-12*
 (`Inclinaison.balancer`), à la demande du propriétaire : quand personne ne
 la touche, la carte ouverte flotte, 2,5° de gauche à droite, 1,5° d'avant
