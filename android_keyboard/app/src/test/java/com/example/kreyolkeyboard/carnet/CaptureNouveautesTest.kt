@@ -997,6 +997,122 @@ class CaptureNouveautesTest {
         println("GIF papier : $i images")
     }
 
+    /**
+     * La pochette du mot du jour (45.1.0) : le sachet « Dageswuert » respire,
+     * le doigt le déchire, la carte du jour en sort.
+     *
+     * Même façon de faire que [gifPochettePapier] : Robolectric ne joue pas
+     * les animations, donc chaque instant est figé à la main. La pochette
+     * figée ne s'ouvre plus d'un toucher, et c'est pourquoi la carte est
+     * montée ici par un second appel plutôt que par le rappel de la
+     * déchirure.
+     */
+    @Test
+    fun gifMotDuJour() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        // Dans le carnet, comme [gifPochettePapier] : une activité nue ne
+        // donne jamais sa taille à la pochette, qui ne dessine alors rien.
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        val hote = champ(f, "racine") as android.view.ViewGroup
+        val contenu = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+            .first { it.rarete == Rarete.PEU_COMMUN }
+        // `animations = false` ferait disparaître la pochette aussitôt
+        // (`init` appelle `finir()`) : c'est le chemin des appareils où
+        // l'utilisateur a coupé les animations.
+        val pochette = Dechirure.poser(
+            hote, 1, animations = true, meilleure = contenu.rarete,
+            titre = com.example.kreyolkeyboard.gamification.MotDuJour.TITRE_POCHETTE
+        ) {}
+        attendre(5)
+        var i = 0
+        for (k in 0 until 16) {
+            pochette.instantFige = 800L + k * 200L
+            pochette.phaseFigee = k / 16f
+            cadre(decor, "motdujour", i++)
+        }
+        pochette.phaseFigee = 2f
+        for (k in 1..10) { pochette.figer(k / 10f, 0f); cadre(decor, "motdujour", i++) }
+        for (k in 1..8) { pochette.figer(1f, k / 8f); cadre(decor, "motdujour", i++) }
+        for (k in 1..12) { pochette.figer(1f, 1f, k / 12f); cadre(decor, "motdujour", i++) }
+        hote.removeView(pochette)
+        Booster.ouvrir(
+            hote, JeuCarte.MOT_DU_JOUR, listOf(contenu), setOf(contenu.carte.forme),
+            animations = false, surRejouer = {}, surCarnet = {}, surFin = {}
+        )
+        attendre(10)
+        cadre(decor, "motdujour", i++)
+        println("GIF mot du jour : $i images")
+    }
+
+    /**
+     * La carte d'une pochette s'incline sous le doigt (45.1.0).
+     *
+     * C'est [gifGlisseLent] joué dans la pochette, là où le geste n'existait
+     * pas : le doigt part lentement du centre, va au bord droit, revient au
+     * bord gauche, et la carte penche au lieu de se laisser feuilleter.
+     */
+    @Test
+    fun gifInclinaisonPochette() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val activite = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
+        val hote = activite.findViewById<android.view.ViewGroup>(android.R.id.content)
+        val decor = activite.window.decorView
+        val contenu = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+            .first { it.rarete == Rarete.RARE }
+        Booster.ouvrir(
+            hote, JeuCarte.AVENT, listOf(contenu), setOf(contenu.carte.forme),
+            animations = false, surRejouer = {}, surCarnet = {}, surFin = {}
+        )
+        attendre(10)
+        decor.measure(
+            View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(1600, View.MeasureSpec.EXACTLY)
+        )
+        decor.layout(0, 0, 720, 1600)
+        val carte = tous(decor).filterIsInstance<Carton>().first { it.sensibleAuDoigt }
+        val o = IntArray(2); carte.getLocationOnScreen(o)
+        val dp = ctx.resources.displayMetrics.density
+        val xc = o[0] + carte.width * 0.5f
+        val y0 = o[1] + carte.height * 0.5f
+        val demi = carte.width * 0.42f
+        val pas = 3f * dp
+        val t0 = android.os.SystemClock.uptimeMillis()
+        var x = xc
+        var i = 0
+        val positions = StringBuilder()
+        fun ev(a: Int) = android.view.MotionEvent.obtain(
+            t0, android.os.SystemClock.uptimeMillis(), a, x, y0, 0
+        )
+        fun image(pose: Boolean) {
+            cadre(decor, "inclinaison", i)
+            positions.append("$i ${x.toInt()} ${y0.toInt()} ${if (pose) 1 else 0} ${"%.1f".format(carte.rotationY)}\n")
+            i++
+        }
+        val frame = { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(16)) }
+        image(false)
+        decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_DOWN))
+        repeat(4) { frame() }
+        var n = 0
+        for (c in listOf(xc + demi, xc - demi, xc)) {
+            while (kotlin.math.abs(c - x) > 0.5f) {
+                x += (c - x).coerceIn(-pas, pas)
+                frame()
+                decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_MOVE))
+                if (n++ % 4 == 0) image(true)
+            }
+        }
+        frame()
+        decor.dispatchTouchEvent(ev(android.view.MotionEvent.ACTION_UP))
+        repeat(10) { shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(48)); image(false) }
+        File(dossier, "gif_inclinaison/doigt.txt").writeText(positions.toString())
+        println("GIF inclinaison : $i images")
+    }
+
     /** La pochette d'un jeu : chaque toucher retourne une carte, puis le bilan. */
     @Test
     fun gifPochetteJeu() {
