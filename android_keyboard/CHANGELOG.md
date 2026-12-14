@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [46.2.1] - 2026-12-14
+
+### ⚡ Rapidité
+
+- **La pochette ne saccade plus.** Le sachet qui respire pendant qu'on s'apprête à le déchirer regravait, à chaque image, les trois dos de cartes qu'on voit au milieu : c'est le dessin le plus coûteux de l'application, et le sachet n'avançait plus que cinq fois par seconde au lieu de soixante. Les dos sont maintenant gravés une fois pour toutes ; le sachet respire sans à-coups, et la carte en sort sans accrocher.
+
 ## [46.2.0] - 2026-12-14
 
 ### ✨ Nouveautés
