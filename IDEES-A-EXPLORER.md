@@ -296,6 +296,22 @@ glissé horizontal avant ses enfants, et `prendreEnMain` appelle
 `requestDisallowInterceptTouchEvent`, donc une fois la carte en main la
 pochette ne la chasse plus.
 
+**✅ Fait le 2026-12-14.** Les cinq pochettes inclinent : `Booster.ouvrir`
+allume `Carton.sensibleAuDoigt` une fois la carte posée (carte déjà vue comme
+cérémonie finie), et le capteur suit désormais le carton et non l'enveloppe
+qui le centre, sans quoi la pesanteur aurait continué d'écrire pendant que le
+doigt écrivait aussi. L'arbitrage « doigt lent contre geste vif », qui vivait
+dans `VoileGlissable`, est devenu `PriseEnMain`, partagé par le lecteur et par
+`ScenePochette` : la scène interroge la carte avant de déclarer son
+glissement, les deux se décidant au même seuil. Vérifié sur l'émulateur, case
+de l'Avent et lecteur du carnet : glissé lent, la carte penche ; glissé vif,
+elle feuillette.
+
+Restent deux écarts entre la pochette et le lecteur, à juger : la carte de la
+pochette ne flotte pas au repos (`Inclinaison.balancer`), et aucune ligne n'y
+dit « Gardez le doigt dessus pour l'incliner », comme sous la carte du
+lecteur.
+
 ### L'écran « Ouvrir » : choisir un paquet en sachant ce qu'il contient
 
 *Noté le 2026-12-12, d'après une capture de la liste des paquets.*
