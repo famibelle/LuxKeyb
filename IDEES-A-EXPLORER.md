@@ -265,6 +265,37 @@ reflet, la tranche et la profondeur du décor suivent ; rien en animations
 réduites. L'amplitude au doigt reste à 20° (décidé le même jour, alors que
 Kyara s'arrête vers 12 à 13°).
 
+**Reste à faire : la pochette et l'Adventskalenner.** *Relevé le 2026-12-14
+sur le A21s en 45.0.0, à la suite d'un « impossible de la faire s'incliner
+avec le doigt ».* Le geste marche, mais seulement à deux endroits sur cinq.
+
+Ce qui marche : le lecteur du carnet (`LecteurCartes`) et la révision
+(`VueWidderhuelen`), les deux seuls à allumer `Carton.sensibleAuDoigt`.
+Mesuré carte ouverte, doigt posé à gauche puis glissé : 337 000 pixels
+changent dès la prise en main, la carte pivote, le reflet et la tranche
+suivent.
+
+Ce qui ne marche pas, faute de cet interrupteur : tout ce qui passe par
+`Booster.ouvrir`, c'est-à-dire la pochette de fin de partie, les cases de
+l'Adventskalenner, la carte de bienvenue du premier mot et celle du carnet.
+La carte y suit le téléphone qu'on penche, jamais le doigt. La liste des
+règles ci-dessus prévoyait pourtant « la pochette » : c'est un oubli, pas un
+choix.
+
+Deux comportements voisins ne sont pas des défauts et expliquent la moitié
+des essais ratés : la face d'information d'une carte retournée est gelée
+exprès, et un glissé direct, sans la pause d'un quart de seconde ni la
+lenteur de `lentSurLaCarte`, feuillette au lieu d'incliner.
+
+Le correctif n'est pas qu'un drapeau à lever. `ScenePochette` compte un
+appui comme « carte suivante » jusqu'à `DUREE_APPUI` = 400 ms, alors que
+`PRISE_EN_MAIN` vaut 250 ms : tenir la carte 300 ms l'inclinerait puis la
+ferait défiler au relâchement. Il faut que `tape()` ignore un geste où la
+carte a été prise en main. Le reste cohabite déjà : la scène intercepte le
+glissé horizontal avant ses enfants, et `prendreEnMain` appelle
+`requestDisallowInterceptTouchEvent`, donc une fois la carte en main la
+pochette ne la chasse plus.
+
 ### L'écran « Ouvrir » : choisir un paquet en sachant ce qu'il contient
 
 *Noté le 2026-12-12, d'après une capture de la liste des paquets.*
@@ -677,6 +708,109 @@ leurs ayants droit ; les silhouettes du carnet restent dans le domaine public
 
 Les trois priorités, si on n'en garde que trois : **1** (la date et le jeu
 d'obtention), **4** (la fiche du mot) et **6** (les éditions courtes).
+
+---
+
+## La pochette surprise, et le mot du jour qui ne donne rien
+
+*Noté le 2026-12-14, d'une idée du propriétaire : creuser le mot du jour en y
+mettant « une forme de pochette surprise avec des mots aléatoirement ».*
+
+### Ce qui existe déjà, et qu'il ne faut pas refaire
+
+- **Le geste.** `Booster.ouvrir` ouvre un paquet : les cartes se retournent
+  une à une, un glissé passe à la suivante, dans les deux sens, et
+  « Passer » est toujours offert.
+- **La case du jour.** `AdventsKalenner` est déjà une pochette surprise
+  quotidienne, du 1er décembre au 6 janvier, avec la bonne doctrine : une
+  case oubliée attend, on peut en ouvrir plusieurs d'un coup, aucun jour de
+  suite n'est compté. Ses 24 mots sont fixes, pas tirés.
+- **Le mot du jour.** `SettingsActivity.getWordOfTheDay` tire sur la date
+  comme graine, parmi les clés de `luxemburgish_dict_with_usage.json`,
+  filtrées par `TranslationDictionary.estProposable` (`tirerMotTraduisible`).
+  Il s'affiche sur l'accueil et dans Mäi Lëtzebuergesch, et n'offre qu'un lien
+  vers le Wierderbuch : **c'est le seul rituel quotidien qui ne donne rien**,
+  et c'est là qu'est la place libre.
+
+### 1. Le tirage uniforme ne marche pas (mesuré le 2026-12-14)
+
+La rareté d'une carte est le rang de fréquence de son mot
+(`Rarete.pourRang`, seuils 3 000 / 6 500 / 9 000). Sur les 42 097 formes
+livrées, **33 097 sont au-delà du rang 9 000, soit 79 %** : un tirage
+vraiment uniforme sort quatre « très rares » sur cinq, c'est-à-dire des
+formes que personne n'écrit. Pour un mot par jour, c'est une curiosité ;
+pour une pochette de cinq, c'est un paquet de rebut, et le palier perd son
+sens comme il l'avait perdu dans Zuelwuert.
+
+Réserve utilisable par palier, comptée sur les actifs livrés (glose présente
+et différente du mot une fois la casse et les accents pliés, la règle de
+`gloseInstructive`) :
+
+| palier | formes | dont glose utile |
+|---|---|---|
+| commun (rang < 3 000) | 3 000 | 2 373 |
+| peu commun (< 6 500) | 3 500 | 2 482 |
+| rare (< 9 000) | 2 500 | 1 719 |
+| très rare | 33 097 | 16 124 |
+
+Donc tirer **par paliers**, pas dans le tas. Les 6 574 formes glosées sous le
+rang 9 000 suffisent à alimenter des années de pochettes sans répétition : le
+hasard reste l'attrait, il est seulement cadré.
+
+Deux conséquences techniques relevées en lisant le code :
+
+- **la graine suffit comme mémoire.** Le mot du jour tire sur la date ; une
+  pochette de la semaine tirerait sur le numéro de semaine et **n'aurait rien
+  à stocker** sinon « ouverte ou non », ce que l'Avent fait déjà
+  (`carnet_avent`).
+- **montrer un mot qui n'est pas au carnet coûte une ligne de plus.**
+  `CarteCarnet.contenu` lit `Carnet.rarete` et `Carnet.rang`, qui ne
+  connaissent que les formes du carnet : une carte non versée sortirait sans
+  rang et « très rare » par défaut. `Carnet.rangsDe` existe pour ce cas, il
+  sert déjà à `FicheJeu`.
+
+### 2. Carte ou pas carte : la question à trancher
+
+Le carnet se gagne : une grille révélée ne verse rien, un mot passé dans
+Wuertmix non plus. L'Avent est la seule exception, et elle tient parce
+qu'elle est bornée : 24 cartes une fois l'an, sur des mots choisis.
+
+Une pochette de cinq cartes par jour verserait environ 1 800 cartes par an
+sans qu'on joue. Or derrière le carnet il y a la révision : six casiers,
+1/3/7/16/35/90 jours, file plafonnée à 12. Un robinet pareil la sature
+définitivement, et l'accueil annoncerait « 12 cartes à revoir » tous les
+matins. C'est le mur que l'étalement des anciens carnets a été écrit pour
+éviter.
+
+Trois réponses possibles :
+
+a. **Elle ne verse rien** : les mots s'ouvrent, se lisent, s'envoient au
+   Wierderbuch. Le carnet garde son sens, mais la pochette n'est qu'une
+   vitrine.
+b. **Elle verse une carte sur les trois**, celle que le joueur choisit.
+   Borné, mais c'est un cadeau arbitraire de plus.
+c. **Elle ne verse rien tout de suite, et le mot devient une carte s'il est
+   écrit au clavier.** `PreuveDeFrappe` fait déjà exactement cette lecture,
+   et cela rendrait au clavier une place qu'il n'a pas dans la collection,
+   puisque toutes les cartes viennent aujourd'hui des jeux.
+
+Proposition : **c**, et **a** si c se révèle trop long à expliquer à l'écran.
+
+### 3. La forme, si on le fait
+
+Une pochette **par semaine**, pas par jour, qui attend sans s'éteindre comme
+une case d'Avent. Trois mots tirés par paliers. Le geste de `Booster`, aux
+couleurs de la saison. Sa porte dans le carnet, à côté du calendrier,
+puisque c'est la même mécanique, et une ligne sur l'accueil tant qu'elle
+n'est pas ouverte. Le mot du jour reste tel quel : le rendez-vous quotidien,
+gratuit, sans geste.
+
+Écarté d'avance, et déjà écarté sur l'écran « Ouvrir » de Kyara : le quota
+(« Gratuit · 9 restants »), le minuteur, la monnaie, les jours de suite. Et
+jamais de rareté tirée au sort : chez nous, c'est la fréquence du mot.
+
+Textes à montrer avant d'être écrits, dans les cinq langues (skill
+`textesPublics`).
 
 ---
 
