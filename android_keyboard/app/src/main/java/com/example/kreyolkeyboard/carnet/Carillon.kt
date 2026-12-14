@@ -343,6 +343,28 @@ object Carillon {
         dureeMs = 1250, volume = 0.24f, amorti = 3.4f
     )
 
+    /**
+     * Une lettre posée, traversée ou tapée dans un jeu : plus court et plus
+     * mat que le retournement d'une carte, parce qu'une partie en compte des
+     * centaines quand une carte ne se retourne qu'une fois. C'est le son le
+     * plus discret de l'appli.
+     */
+    fun tic(): ShortArray = bruit(
+        dureeMs = 18, centreDebut = 2200f, centreFin = 1600f, q = 1.0, volume = 0.035f,
+        enveloppe = { t -> exp(-t * 7f) }
+    )
+
+    /**
+     * Un mot trouvé dans un jeu : deux notes qui montent à la quarte. Parentes
+     * de celles de la révision ([reussite]) sans être les mêmes : le carnet et
+     * les jeux doivent se distinguer à l'oreille, l'un récompense la mémoire,
+     * l'autre la trouvaille.
+     */
+    fun motTrouve(): ShortArray = synthetiser(
+        listOf(Note(659.26f, 0, 1f), Note(987.77f, 80, 0.9f)),
+        dureeMs = 340, volume = 0.10f, amorti = 9f
+    )
+
     /** Joue [pcm] si le téléphone sonne. Ne bloque pas. */
     fun jouerEchantillons(context: Context, pcm: () -> ShortArray) = lire(context, pcm)
 

@@ -75,6 +75,7 @@ import com.example.kreyolkeyboard.carnet.Booster
 import com.example.kreyolkeyboard.carnet.CarteAccueil
 import com.example.kreyolkeyboard.carnet.CarteCarnet
 import com.example.kreyolkeyboard.carnet.CarnetFragment
+import com.example.kreyolkeyboard.carnet.Sensations
 import com.example.kreyolkeyboard.carnet.BoiteFragment
 import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.carnet.Pochette
@@ -5940,7 +5941,7 @@ class SettingsActivity : AppCompatActivity() {
                             
                             if (position != android.widget.AdapterView.INVALID_POSITION) {
                                 val adapter = adapter as? WordSearchGridAdapter
-                                adapter?.handleTouchEvent(position, event)
+                                adapter?.handleTouchEvent(position, event, view)
                             }
                             
                             // Réactiver l'interception après ACTION_UP ou ACTION_CANCEL
@@ -6638,6 +6639,7 @@ class SettingsActivity : AppCompatActivity() {
                 
                 scrambledAdapter?.markAsSelected(position)
                 answerAdapter?.updateLetters(reponseAffichee())
+                view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
                 
                 if (currentAnswer.all { it != null }) {
                     btnValidate.isEnabled = true
@@ -6670,8 +6672,15 @@ class SettingsActivity : AppCompatActivity() {
         
         private fun validateAnswer() {
             val answer = currentAnswer.filterNotNull().joinToString("")
-            
-            if (answer.equals(currentWord, ignoreCase = true)) {
+            val juste = answer.equals(currentWord, ignoreCase = true)
+            view?.let {
+                Sensations.jouer(
+                    it,
+                    if (juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
+                )
+            }
+
+            if (juste) {
                 score += 100
                 
                 Toast.makeText(requireContext(), getString(R.string.sa_correct_pts), Toast.LENGTH_SHORT).show()
@@ -7240,6 +7249,7 @@ class SettingsActivity : AppCompatActivity() {
             if (!WuertrietData.isValidWord(activity, guess)) {
                 // Le mot reste dans le champ : il a la bonne longueur, une
                 // lettre à changer suffit peut-être.
+                view?.let { Sensations.jouer(it, Sensations.Geste.ESSAI_RATE) }
                 afficherMessage(getString(R.string.sa_wuertriet_inconnu, saisie))
                 return
             }
@@ -7252,6 +7262,15 @@ class SettingsActivity : AppCompatActivity() {
             updateLegend(guess, states)
 
             val won = states.all { it == LetterState.CORRECT }
+            // Un essai qui ne gagne pas n'est pas une faute : il renseigne. Il
+            // a donc le tic d'une lettre posée, pas la secousse d'un refus ;
+            // seule une saisie que le jeu rejette en reçoit une.
+            view?.let {
+                Sensations.jouer(
+                    it,
+                    if (won) Sensations.Geste.MOT_TROUVE else Sensations.Geste.LETTRE
+                )
+            }
             currentAttempt++
 
             when {
@@ -7863,6 +7882,12 @@ class SettingsActivity : AppCompatActivity() {
             memoire.choisi = position
 
             val juste = choix == question.answer
+            view?.let {
+                Sensations.jouer(
+                    it,
+                    if (juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
+                )
+            }
             if (juste) {
                 score++
                 tvScore.text = "$score / ${round.size}"
@@ -8419,6 +8444,12 @@ class SettingsActivity : AppCompatActivity() {
             answered = true
             memoire.choisi = position
 
+            view?.let {
+                Sensations.jouer(
+                    it,
+                    if (choix.juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
+                )
+            }
             if (choix.juste) {
                 score++
                 tvScore.text = "$score / ${round.size}"
@@ -9086,7 +9117,12 @@ class SettingsActivity : AppCompatActivity() {
                 )
             }
             isClickable = true
-            setOnClickListener { action() }
+            setOnClickListener {
+                // Le pavé de Kräizwuert est le seul endroit des jeux où l'on
+                // écrit : il a le même tic qu'une lettre posée ailleurs.
+                Sensations.jouer(this, Sensations.Geste.LETTRE)
+                action()
+            }
         }
 
         private fun nouvelleGrille() {
@@ -9302,6 +9338,9 @@ class SettingsActivity : AppCompatActivity() {
             }
             resolus.addAll(nouveaux)
             encarter(nouveaux)
+            if (nouveaux.isNotEmpty()) {
+                view?.let { Sensations.jouer(it, Sensations.Geste.MOT_TROUVE) }
+            }
             // Un mot achevé rend la main au suivant : sans cela le pavé continue
             // d'écrire dans un mot déjà juste, et le joueur doit viser une case
             // pour repartir.
@@ -9315,6 +9354,13 @@ class SettingsActivity : AppCompatActivity() {
                     tvRetour.text = getString(R.string.sa_grille_terminee_mots_sur, grille.words.size)
                     tvRetour.setTextColor(couleurJuste)
                     tvRetour.visibility = View.VISIBLE
+                    // Trois secousses et aucun son : la pochette qui suit a les
+                    // siens (voir [Sensations.Geste.GRILLE_FINIE]).
+                    view?.let { v ->
+                        for (t in listOf(0L, 85L, 170L)) {
+                            Sensations.jouer(v, Sensations.Geste.GRILLE_FINIE, delai = t)
+                        }
+                    }
                     if (!solutionMontree) ouvrirPochette()
                 }
                 nouveaux.isNotEmpty() -> {
@@ -10165,6 +10211,7 @@ class SettingsActivity : AppCompatActivity() {
                     annoncer(getString(R.string.sa_ce_mot_ne_peut_pas), couleurFausse)
                     return
                 }
+                view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
                 partie.poser(cible)
                 apresCoup()
                 return
@@ -10211,7 +10258,7 @@ class SettingsActivity : AppCompatActivity() {
             when {
                 partie.termine() -> {
                     balayerMots(nouveaux)
-                    retourHaptique(fort = true)
+                    finDeGrille()
                     // Une note douce : trois paliers, tous félicitants. Elle
                     // suit les tâtonnements ([retraits]), pas le chrono — le
                     // jeu n'est pas contre la montre.
@@ -10391,16 +10438,33 @@ class SettingsActivity : AppCompatActivity() {
          * `performHapticFeedback`, qui ne demande aucune permission et suit le
          * réglage haptique du système ; rien à faire pour le désactiver.
          */
+        /**
+         * Un mot verrouillé, ou la grille bouclée ([fort], trois secousses).
+         *
+         * Passait par `performHapticFeedback` en direct jusqu'à la 46.2.0, et
+         * ignorait donc le réglage « Vibration » de l'appli ; c'était le seul
+         * jeu à vibrer, et il le faisait sans rien demander à personne. Il
+         * passe par [Sensations] comme le reste : le mot gagné s'entend aussi,
+         * la grille bouclée reste muette parce que la pochette suit.
+         */
         private fun retourHaptique(fort: Boolean) {
             val v = rootView ?: return
-            val effet = if (Build.VERSION.SDK_INT >= 30)
-                HapticFeedbackConstants.CONFIRM
-            else
-                HapticFeedbackConstants.LONG_PRESS
-            v.performHapticFeedback(effet)
-            if (fort) {
-                v.postDelayed({ v.performHapticFeedback(effet) }, 85)
-                v.postDelayed({ v.performHapticFeedback(effet) }, 170)
+            // Un mot verrouillé s'entend ; un coup double se sent plus fort
+            // sans sonner deux fois, deux carillons qui se chevauchent ne font
+            // qu'une bouillie.
+            Sensations.jouer(v, Sensations.Geste.MOT_TROUVE)
+            if (fort) Sensations.jouer(v, Sensations.Geste.GRILLE_FINIE, delai = 110L)
+        }
+
+        /**
+         * La grille bouclée : trois secousses et aucun son, parce que la
+         * pochette qui s'ouvre juste après a les siens (voir
+         * [Sensations.Geste.GRILLE_FINIE]).
+         */
+        private fun finDeGrille() {
+            val v = rootView ?: return
+            for (t in listOf(0L, 85L, 170L)) {
+                Sensations.jouer(v, Sensations.Geste.GRILLE_FINIE, delai = t)
             }
         }
 

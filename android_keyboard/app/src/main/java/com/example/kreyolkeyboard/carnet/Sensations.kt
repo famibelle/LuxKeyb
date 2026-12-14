@@ -40,7 +40,7 @@ object Sensations {
      * hiérarchie du geste, pas la puissance du moteur : un cran de déchirure
      * est un frôlement, une série complétée est un événement.
      */
-    enum class Geste(val vibration: Float) {
+    enum class Geste(val vibration: Float, val muet: Boolean = false) {
         /** Un cran de déchirure : le paramètre est l'avancement, de 0 à 1. */
         DECHIRURE(0.12f),
 
@@ -82,6 +82,31 @@ object Sensations {
 
         /** Une série complétée. */
         SERIE(0.85f),
+
+        // --- Les jeux (46.2.0). Une partie dure dix minutes et une carte se
+        // découvre en trois secondes : les gestes des jeux sont donc plus
+        // discrets que ceux du carnet, et **une erreur ne sonne pas**.
+
+        /** Une lettre posée, traversée ou tapée dans un jeu. */
+        LETTRE(0.05f),
+
+        /** Un mot trouvé, verrouillé ou validé dans un jeu. */
+        MOT_TROUVE(0.30f),
+
+        /**
+         * Un essai qui ne passe pas : une double secousse courte, et **aucun
+         * son**. Le joueur apprend une langue ; se tromper fait partie du
+         * travail, et un bruit d'échec ne lui apprend rien qu'il ne voie déjà
+         * à l'écran.
+         */
+        ESSAI_RATE(0.18f, muet = true),
+
+        /**
+         * Une grille bouclée : trois secousses, et aucun son non plus, parce
+         * que la pochette qui s'ouvre juste après a les siens. Deux fanfares
+         * qui se chevauchent n'en font pas une plus belle.
+         */
+        GRILLE_FINIE(0.70f, muet = true),
     }
 
     /**
@@ -103,7 +128,7 @@ object Sensations {
      *
      * Public pour les tests, qui écoutent sans haut-parleur.
      */
-    fun son(geste: Geste, parametre: Float = 0f): ShortArray = when (geste) {
+    fun son(geste: Geste, parametre: Float = 0f): ShortArray? = when (geste) {
         Geste.DECHIRURE -> Carillon.grainDechirure(parametre)
         Geste.RABAT -> Carillon.rabat()
         Geste.ECLATS -> Carillon.eclats()
@@ -116,6 +141,10 @@ object Sensations {
         Geste.FIN_SESSION -> Carillon.finSession()
         Geste.PORTE -> Carillon.porte()
         Geste.SERIE -> Carillon.serie()
+        Geste.LETTRE -> Carillon.tic()
+        Geste.MOT_TROUVE -> Carillon.motTrouve()
+        // Les deux gestes muets : voir leur déclaration.
+        Geste.ESSAI_RATE, Geste.GRILLE_FINIE -> null
     }
 
     /**
@@ -135,8 +164,9 @@ object Sensations {
         if (geste.vibration > 0f && vue.isAttachedToWindow) {
             KeyFeedback.onRevelation(vue, geste.vibration)
         }
+        if (geste.muet) return
         val ctx = vue.context ?: return
         if (!KeyboardPreferences.sonsCartes(ctx)) return
-        Carillon.jouerEchantillons(ctx) { son(geste, parametre) }
+        Carillon.jouerEchantillons(ctx) { son(geste, parametre) ?: ShortArray(0) }
     }
 }

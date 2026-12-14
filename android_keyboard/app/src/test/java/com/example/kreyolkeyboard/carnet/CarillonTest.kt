@@ -61,7 +61,13 @@ class CarillonTest {
                 Sensations.Geste.MONTEE -> 450f
                 else -> 0f
             }
-            val pcm = Sensations.son(g, parametre)
+            // Un geste muet (une erreur, une grille bouclée) n'a pas de son,
+            // mais il doit alors se sentir : rien du tout ne serait une panne.
+            if (g.muet) {
+                assertTrue("$g est muet, donc il doit vibrer", g.vibration > 0f)
+                continue
+            }
+            val pcm = Sensations.son(g, parametre)!!
             assertTrue("$g doit s'entendre", crete(pcm) > 600)
             assertTrue("$g doit rester discret", crete(pcm) < Short.MAX_VALUE * 0.25)
             assertTrue("$g finit dans le silence", kotlin.math.abs(pcm.last().toInt()) < 60)
@@ -81,7 +87,7 @@ class CarillonTest {
     @Test
     fun uneHierarchieDesVolumes() {
         fun crete(g: Sensations.Geste, p: Float = 0f) =
-            Sensations.son(g, p).maxOf { kotlin.math.abs(it.toInt()) }
+            Sensations.son(g, p)!!.maxOf { kotlin.math.abs(it.toInt()) }
         val retournement = crete(Sensations.Geste.RETOURNEMENT)
         assertTrue("le retournement est le plus discret",
             retournement < crete(Sensations.Geste.DECHIRURE, 0.6f))
@@ -95,16 +101,28 @@ class CarillonTest {
         // son ne reproche rien à celui qui révise.
         assertTrue("« pas su » sous « je savais »",
             crete(Sensations.Geste.REVISION_MANQUE) <= crete(Sensations.Geste.REVISION_SU))
+        // Les jeux se jouent dix minutes : leurs sons passent sous ceux du
+        // carnet, et la lettre posée est le son le plus discret de l'appli.
+        assertTrue("la lettre d'un jeu sous le retournement d'une carte",
+            crete(Sensations.Geste.LETTRE) < retournement)
+        assertTrue("le mot trouvé sous le carillon d'une très rare",
+            crete(Sensations.Geste.MOT_TROUVE) <
+                Carillon.echantillons().maxOf { kotlin.math.abs(it.toInt()) })
+        // Le carnet et les jeux ne récompensent pas d'un même son : l'un fête
+        // la mémoire, l'autre la trouvaille.
+        assertFalse("« mot trouvé » et « je savais » doivent se distinguer",
+            Sensations.son(Sensations.Geste.MOT_TROUVE)!!
+                .contentEquals(Sensations.son(Sensations.Geste.REVISION_SU)!!))
         // Avec -Pplanche, une copie de chaque son à écouter.
         System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { d ->
-            Sensations.Geste.values().forEachIndexed { i, g ->
+            Sensations.Geste.values().filterNot { it.muet }.forEachIndexed { i, g ->
                 val parametre = when (g) {
                     Sensations.Geste.DECHIRURE -> 0.6f
                     Sensations.Geste.MONTEE -> 450f
                     else -> 0f
                 }
                 ecrireWav(File(d, "46_%02d_%s.wav".format(i + 1, g.name.lowercase())),
-                    Sensations.son(g, parametre))
+                    Sensations.son(g, parametre)!!)
             }
         }
     }
