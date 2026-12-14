@@ -1048,6 +1048,39 @@ class CaptureNouveautesTest {
     }
 
     /**
+     * Le sachet qui respire, à douze images et demie par seconde (46.2.1).
+     *
+     * Les deux GIF de pochette ci-dessus échantillonnent le repos tous les
+     * 200 ms, ce qui donne cinq images par seconde : c'était par hasard la
+     * cadence à laquelle le sachet avançait vraiment sur un téléphone, parce
+     * qu'il regravait trois dos de cartes par image (voir `dosPret`). Celui-ci
+     * montre ce que le geste vaut une fois les dos gravés une seule fois.
+     */
+    @Test
+    fun gifSachetRespire() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        val hote = champ(f, "racine") as android.view.ViewGroup
+        val contenu = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+            .first { it.rarete == Rarete.RARE }
+        val pochette = Dechirure.poser(
+            hote, 3, animations = true, meilleure = contenu.rarete
+        ) {}
+        attendre(5)
+        var i = 0
+        // Plus d'images que la boucle n'en gardera : le script choisit la
+        // longueur qui referme le mieux le cycle.
+        for (k in 0 until 110) {
+            pochette.instantFige = 800L + k * 80L
+            cadre(decor, "sachet_respire", i++)
+        }
+        println("GIF sachet qui respire : $i images")
+    }
+
+    /**
      * La carte d'une pochette s'incline sous le doigt (45.1.0).
      *
      * C'est [gifGlisseLent] joué dans la pochette, là où le geste n'existait
