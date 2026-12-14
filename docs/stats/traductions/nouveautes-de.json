@@ -1,5 +1,46 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "45.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Wort des Tages kommt jetzt in einer Tüte zum Aufreißen",
+            "texte": "Es steht nicht mehr fertig auf dem Startbildschirm: Es wartet verschlossen, und man entdeckt es, indem man die Tüte mit dem Finger aufreißt. Seine Karte kommt in Ihr Mäi Carnet, eine pro Tag."
+          },
+          {
+            "titre": "Das Wort des Tages ist endlich ein Wort, das man schreibt",
+            "texte": "Es wurde aus dem ganzen Wörterbuch gezogen, in dem die allermeisten Wörter fast nie vorkommen: Jetzt schlägt es Ihnen ein häufiges Wort vor, das Sie noch nicht geschrieben haben."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die Karten in der Tüte neigen sich unter dem Finger",
+            "texte": "Lassen Sie den Finger auf der Karte liegen oder fahren Sie langsam darüber: Sie neigt sich, und das Licht läuft über ihr Relief. Bisher ging das nur im Mäi Carnet und in der Wiederholung, nie bei der gerade gewonnenen Karte."
+          },
+          {
+            "titre": "Die Karte bleibt ruhiger und atmet",
+            "texte": "Sie folgte der Neigung des Telefons etwas zu genau und kam im Bus nie zur Ruhe; jetzt nimmt sie sie zurückhaltend auf. Und wenn niemand sie berührt, schwebt sie sanft, wie auf dem Wasser."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Tüte des Wortes des Tages, von der verschlossenen Tüte bis zur Karte. 1. Eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand über dem Carnet: der Titel „Dageswuert“, eine Jokerkarte, die Angabe „1 carte“ (1 Karte), eine Perforation, an der ein Lichtschein entlangwandert, und darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren. 2. Ein Finger folgt der Perforation: Der obere Streifen löst sich, fliegt schräg davon und lässt Papierschnipsel in der Luft zurück. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus und die leere Tüte fällt. 4. Unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages) erscheint die Karte „Mantel“ groß, mit ihrer Bedeutung „manteau, pneu“ (Mantel, Reifen) und einem Beispielsatz. Die Bildschirme sind auf Französisch.",
+        "legende": "Das Wort des Tages kommt verschlossen an: aufreißen, und die Karte des Tages kommt heraus."
+      },
+      {
+        "alt": "Die Karte „Noperschaft“ hat sich gerade in der Adventskalenner-Tüte geöffnet. Ein Finger setzt in der Mitte der Karte auf und gleitet langsam nach rechts: Die Karte neigt sich dorthin, ihre Kulisse gewinnt Tiefe und das Licht läuft über den Rahmen. Der Finger geht wieder nach links, die Karte neigt sich zur anderen Seite und liegt wieder flach, sobald der Finger abhebt. Die Bildschirme sind auf Französisch.",
+        "legende": "Der aufgelegte Finger neigt die Karte, statt sie weiterzublättern."
+      }
+    ]
+  },
   "_sections": {
     "Nouveautés": "Neu",
     "Corrections": "Korrekturen",

@@ -1,9 +1,63 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "45.0.1",
+ "derniere_version": "45.1.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "45.1.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The word of the day now comes in a pack you tear open",
+       "texte": "It is no longer written out on the home screen: it waits, sealed, and you discover it by tearing the pack open with your finger. Its card joins your Mäi Carnet, one a day."
+      },
+      {
+       "titre": "The word of the day is at last a word people write",
+       "texte": "It used to be drawn from the whole dictionary, where the vast majority of words are almost never used: it now offers you a common word you have not written yet."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "Cards in a pack tilt under your finger",
+       "texte": "Keep your finger on the card, or slide slowly across it: it leans, and the light runs over its relief. Until now this only worked in Mäi Carnet and in the review, never on the card you had just won."
+      },
+      {
+       "titre": "The card sits still, and breathes",
+       "texte": "It followed the tilt of the phone a little too closely, to the point of never sitting still on a bus; it now answers it with restraint. And when nobody touches it, it drifts gently, as if floating on water."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_motdujour_45.gif",
+     "alt": "The word of the day's pack, from the sealed sachet to the card. 1. A sealed kraft paper pack with zigzag edges, over the notebook: the title “Dageswuert”, a joker card, “1 carte” (1 card), a dotted line with a gleam running along it, and below it the invitation to slide a finger along the dots to open the pack. 2. A finger follows the dots: the top strip comes away, flies off at an angle and leaves paper shards hanging in the air. 3. A column of light rises, the card comes out and the empty sachet falls. 4. Under the title “Votre pochette : Mot du jour” (your pack: word of the day), the card “Mantel” fills the screen with its meaning “manteau, pneu” (coat, tyre) and an example sentence. The screens are in French.",
+     "legende": "The word of the day arrives sealed: you tear it open, the card comes out."
+    },
+    {
+     "image": "Screenshots/lux_inclinaison_pochette_45.gif",
+     "alt": "The card “Noperschaft” has just opened inside the Adventskalenner pack. A finger lands in the middle of the card and slides slowly to the right: the card leans that way, its scenery gains depth and the light runs along the frame. The finger goes back to the left, the card leans the other way, then settles flat when the finger lifts. The screens are in French.",
+     "legende": "A finger resting on the card tilts it, instead of flicking it away."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_motdujour_45.gif",
+   "image_alt": "The word of the day's pack, from the sealed sachet to the card. 1. A sealed kraft paper pack with zigzag edges, over the notebook: the title “Dageswuert”, a joker card, “1 carte” (1 card), a dotted line with a gleam running along it, and below it the invitation to slide a finger along the dots to open the pack. 2. A finger follows the dots: the top strip comes away, flies off at an angle and leaves paper shards hanging in the air. 3. A column of light rises, the card comes out and the empty sachet falls. 4. Under the title “Votre pochette : Mot du jour” (your pack: word of the day), the card “Mantel” fills the screen with its meaning “manteau, pneu” (coat, tyre) and an example sentence. The screens are in French.",
+   "image_legende": "The word of the day arrives sealed: you tear it open, the card comes out."
+  },
   {
    "version": "45.0.1",
    "date": "2026-12-14",
@@ -216,188 +270,6 @@
    "image": "Screenshots/lux_glisse_lent_44.gif",
    "image_alt": "1. The very rare card “gënschteg”, open and lying flat. 2. A finger slides slowly towards the right edge: the card tilts that way and the light moves across its golden frame. 3. The finger heads back to the left edge: the card tilts the other way. 4. The finger returns to the centre and lifts: the card lies flat again.",
    "image_legende": "A slow slide of the finger tilts the open card and plays the light across its frame."
-  },
-  {
-   "version": "43.0.0",
-   "date": "2026-12-12",
-   "intro": "Your notebook becomes a book of words: each card opens onto the full page of its word, the pack comes alive and sounds according to rarity, and the notebook can be searched, sorted and tilted with a fingertip.",
-   "sections": [
-    {
-     "emoji": "📖",
-     "titre": "The word page",
-     "points": [
-      {
-       "titre": "Every card has its word page",
-       "texte": "Tap the open card and it turns over onto the page of its word. “See the full entry” opens it full screen, with all the meanings, all the forms and up to twelve example sentences. At the top, badges show its series, its rarity and how many times you have won it."
-      },
-      {
-       "titre": "The word in a table",
-       "texte": "Part of speech, plural, past participle and auxiliary, pronunciation, A1 or A2 level, meaning in the other languages, and how many times you have typed it on the keyboard."
-      },
-      {
-       "titre": "Conjugation, tense by tense",
-       "texte": "One tab per tense for verbs (present, preterite, perfect…), a table for adjectives. The forms already in your notebook are in bold."
-      },
-      {
-       "titre": "“🔊 Listen”",
-       "texte": "The word pronounced by the official dictionary, when you tap the button. It needs a connection."
-      },
-      {
-       "titre": "Its synonyms and related words, as cards",
-       "texte": "The ones you have as thumbnails, the others with their rarity and “to find”."
-      },
-      {
-       "titre": "The other cards in its series",
-       "texte": "The ones you have, and the slots still empty. Tap an empty slot to find out where to get its card."
-      },
-      {
-       "titre": "Where to find it again",
-       "texte": "One bar per game shows in how many grids or sentences the word comes back, for example “Kräizwuert: 7 grids, 2.5% of 285”."
-      },
-      {
-       "titre": "Its reviews over time",
-       "texte": "A curve shows when the card went up a level and when it started again from the beginning, until it is learned. It is drawn from this version on, and stays on your phone."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🎁",
-     "titre": "The pack",
-     "points": [
-      {
-       "titre": "One slot per card, under the pack",
-       "texte": "Each one takes the colour of its rarity when you discover it. When a card moves a series forward, the pack says so (“The landscapes · 36/90”)."
-      },
-      {
-       "titre": "The summary at a glance",
-       "texte": "The whole pack as thumbnails, “3 new cards” in large letters and “✨ New” on the ones you did not have. “Play again” starts a new grid."
-      },
-      {
-       "titre": "A sound for each rarity",
-       "texte": "A soft whoosh when a card goes by, one note for a common card, then richer and richer sounds up to the chime of a very rare one. Nothing in silent or vibrate mode."
-      },
-      {
-       "titre": "The pack of a paper card tears open",
-       "texte": "After the scan, it arrives sealed and breathes gently, and a glow runs along the dotted line to show where to slide your finger. The tear shines and bursts into sparks, then a column of light in the colour of the best card rises, and the first card comes out."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "📚",
-     "titre": "The notebook",
-     "points": [
-      {
-       "titre": "Search for a word",
-       "texte": "A field finds your cards by the word, its other forms or its meaning, without worrying about accents."
-      },
-      {
-       "titre": "Won when, and where",
-       "texte": "Under the open card: “Won on 3 November 2026 in Wuertplaz”."
-      },
-      {
-       "titre": "The card follows your finger",
-       "texte": "Keep your finger on it for a moment and tilt it. A halo in the colour of its rarity surrounds uncommon, rare and very rare cards."
-      },
-      {
-       "titre": "Lock a card",
-       "texte": "The padlock next to “🤝 Give” protects it, so you do not give it away by mistake."
-      },
-      {
-       "titre": "Series can be sorted",
-       "texte": "All, the most advanced or the complete ones. The theme of the day highlights a series you have started."
-      },
-      {
-       "titre": "Cards almost learned",
-       "texte": "The notebook tells you how many cards are just one review away from being learned, and shows them in one tap."
-      },
-      {
-       "titre": "The Adventskalenner",
-       "texte": "From 1 to 24 December, one winter word a day. A forgotten slot waits until 6 January."
-      },
-      {
-       "titre": "Your titles",
-       "texte": "In Mäi Lëtzebuergesch, eleven titles are won by playing (first card, all four rarities, a complete series…), and they stay yours."
-      },
-      {
-       "titre": "A help sentence under the card",
-       "texte": "It reminds you of the gestures the first three times."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🎲",
-     "titre": "The games",
-     "points": [
-      {
-       "titre": "Each game's page",
-       "texte": "In Spiller, “ⓘ Game page” on Kräizwuert, Wuertplaz, Wuertlück and Zuelwuert tells you how many words it can win you, how many you already have, and the share of each rarity."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fiche_du_mot_43.png",
-     "alt": "The page of the word “goen”, in three screens. 1. At the top, the card as a thumbnail and three badges: “Level A1 · Verbs 1 · 1/32”, “Common”, “Won once”, then the identity table: verb, past participle “gaangen”, auxiliary “sinn”, pronunciation, A1 level, the meaning in German, French and Portuguese, the frequency, and the “Listen” button. 2. The meanings, then the conjugation tab open on the perfect tense: “si gaangen”, “bass gaangen”… and the other forms of the word, the ones won in bold. 3. For the word “Haus”: “Where to find this word again”, one bar for Kräizwuert (7 grids, 2.5% of 285) and one for Wuertlück (2 sentences); the same series, the card “Haus” and eleven empty slots with their word; the review curve, which climbs to level 3, starts again from 0 after a red dot and climbs back to level 4.",
-     "legende": "The word page: its identity, its conjugation, its series, where to find it again and its reviews over time. The screens are shown in French."
-    },
-    {
-     "image": "Screenshots/lux_pochette_43.png",
-     "alt": "Opening a Wuertplaz card pack, in three screens. 1. “Your card pack: Wuertplaz”, card 1 of 9: “Phas”, a common card, under “New card” and “The landscapes · 36/90”; at the bottom, a row of nine slots, the first one grey. 2. The fifth card, “réckelen”, under “Very rare card”; the first five slots have taken the colour of their rarity: grey, green, blue, purple, purple. 3. The summary: “3 new cards” in large letters, the nine cards as thumbnails, “New” on the first three, and the “Play again” button.",
-     "legende": "The card pack: one slot per card, which takes its colour as you discover it, then the whole pack at a glance."
-    },
-    {
-     "image": "Screenshots/lux_pochette_jeu_43.gif",
-     "alt": "Opening a Wuertplaz card pack, animated. A finger taps the screen and the next card turns over: Phas, Mantel, Noperschaft, gënschteg, réckelen, Platz, Fro, besichen, Minutte. With each card, a slot in the bottom row takes the colour of its rarity, and “New card”, “Rare card” or “Very rare card” appears above. After the ninth, the summary: “3 new cards”, the nine thumbnails and the “Play again” button.",
-     "legende": "Each tap turns over a card and colours its slot, then the summary appears."
-    },
-    {
-     "image": "Screenshots/lux_pochette_papier_43.png",
-     "alt": "The pack of a paper card that has just been scanned, in four screens. 1. The Wuertduell pack, sealed, with a glow on the dotted line at the top; below it, “Slide your finger along the dotted line to open the pack”. 2. The top strip tears off and bursts into white and gold shards. 3. A column of light rises from the open pack, and the back of a card comes out. 4. “Your card pack: Paper”, card 1 of 3: “Phas”, under “New card”.",
-     "legende": "A scanned paper card arrives in a pack you tear open with your finger."
-    },
-    {
-     "image": "Screenshots/lux_pochette_papier_43.gif",
-     "alt": "The pack of a paper card, animated. The Wuertduell pack floats gently and a glow runs along the dotted line. A finger slides along the dotted line: the strip tears open, shining, then bursts into shards. A column of light rises, the back of a card comes out and the pack falls away. The card “Phas” appears, under “Your card pack: Paper” and “New card”.",
-     "legende": "Sliding your finger along the dotted line opens the pack of a paper card."
-    },
-    {
-     "image": "Screenshots/lux_carte_ouverte_43.png",
-     "alt": "The open card in the notebook, in three screens. 1. The very rare card “gënschteg” in a purple halo; below it, “Won on 12 December 2026 in Wuertplaz”, then the “Share” and “Give” buttons and a padlock. 2. The rare card “Noperschaft” in a blue halo, and a help line: “Tap the card to turn it over. Keep your finger on it to tilt it.” 3. The card “gënschteg”, locked: the padlock is gold and “Give” is greyed out.",
-     "legende": "Under the open card: when and where you won it, and a padlock so you do not give it away by mistake."
-    },
-    {
-     "image": "Screenshots/lux_carnet_43.png",
-     "alt": "The notebook, in four screens. 1. Searching for “ver” finds four cards, including “Verwaltung” and “ugetraff”. 2. The series sorted by “Closest to complete”: The landscapes, 36 of 90, the cards you have won in colour, the others in grey. 3. At the top, today's theme, Level A2 · School and studies, 1 of 20; further down, the theme's series, each empty slot showing its meaning. 4. At the top of the notebook, “Adventskalenner: 12 boxes to open”, today's theme and “4 cards one review away from being learnt”.",
-     "legende": "Search for a word, sort the series, follow today's theme and the cards almost learnt."
-    },
-    {
-     "image": "Screenshots/lux_adventskalenner_43.png",
-     "alt": "The Adventskalenner, in three screens. 1. At the top of the notebook, a green banner “Adventskalenner: 5 boxes to open”; the “Adventskalenner” filter shows the cards already found: Händschen, Schal, Kleeschen, Schnéiflack, Schnéi, Wanter. 2. The calendar: “One box a day, from 1 to 24 December. A box you missed waits for you until 6 January.” Twenty-four boxes in no particular order; the open ones show their card, those still to open have a gold border. 3. An open box: “Your card pack: Adventskalenner”, the card “Schockela” (chocolate), under “New card” and “The landscapes · 38/90”.",
-     "legende": "The Adventskalenner: one winter word a day, until 24 December."
-    },
-    {
-     "image": "Screenshots/lux_fiche_jeu_wuertplaz.png",
-     "alt": "The page of the game Wuertplaz. Four tiles: 1,925 words to win, 53 already in your notebook, 9.3 cards per grid on average, and its rarest card, “Ënn”. Below, “Its words, by rarity”: very rare 14%, rare 20%, uncommon 31%, common 35%.",
-     "legende": "In Spiller, a game's page tells you what it can win you."
-    },
-    {
-     "image": "Screenshots/lux_titres.png",
-     "alt": "Mäi Lëtzebuergesch, “🏅 My titles (5 of 11)”: “Each title, once earned, stays yours.” Five titles won, in colour: First card, Small collection, Lucky hand, All four rarities, Gift received. Six titles still greyed out, with a padlock: Fine collection, Great collection, Complete series, Round of the games, Paper card, Full calendar.",
-     "legende": "Eleven titles to win by playing."
-    }
-   ],
-   "image": "Screenshots/lux_fiche_du_mot_43.png",
-   "image_alt": "The page of the word “goen”, in three screens. 1. At the top, the card as a thumbnail and three badges: “Level A1 · Verbs 1 · 1/32”, “Common”, “Won once”, then the identity table: verb, past participle “gaangen”, auxiliary “sinn”, pronunciation, A1 level, the meaning in German, French and Portuguese, the frequency, and the “Listen” button. 2. The meanings, then the conjugation tab open on the perfect tense: “si gaangen”, “bass gaangen”… and the other forms of the word, the ones won in bold. 3. For the word “Haus”: “Where to find this word again”, one bar for Kräizwuert (7 grids, 2.5% of 285) and one for Wuertlück (2 sentences); the same series, the card “Haus” and eleven empty slots with their word; the review curve, which climbs to level 3, starts again from 0 after a red dot and climbs back to level 4.",
-   "image_legende": "The word page: its identity, its conjugation, its series, where to find it again and its reviews over time. The screens are shown in French."
   }
  ]
 }

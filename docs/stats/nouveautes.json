@@ -1,9 +1,63 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "45.0.1",
+ "derniere_version": "45.1.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "45.1.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le mot du jour arrive dans une pochette à déchirer",
+       "texte": "Il ne s'affiche plus tout fait sur l'écran d'accueil : il attend, scellé, et c'est en déchirant la pochette du doigt qu'on le découvre. Sa carte rejoint votre carnet, une par jour."
+      },
+      {
+       "titre": "Le mot du jour est enfin un mot qu'on écrit",
+       "texte": "Il était tiré dans tout le dictionnaire, où l'immense majorité des mots ne servent presque jamais : il vous propose maintenant un mot courant que vous n'avez pas encore écrit."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Les cartes des pochettes s'inclinent sous le doigt",
+       "texte": "Gardez le doigt sur la carte, ou glissez lentement dessus : elle penche, et la lumière court sur son relief. Jusqu'ici cela ne marchait que dans le carnet et dans la révision, jamais sur la carte qu'on vient de gagner."
+      },
+      {
+       "titre": "La carte tient mieux en place, et respire",
+       "texte": "Elle suivait l'inclinaison du téléphone d'un peu trop près, au point de ne plus tenir en place dans un bus ; elle l'accuse maintenant avec retenue. Et quand personne ne la touche, elle flotte doucement, comme posée sur l'eau."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_motdujour_45.gif",
+     "alt": "La pochette du mot du jour, du sachet fermé à la carte. 1. Une pochette en papier kraft fermée, bords dentelés, posée sur le carnet : le titre « Dageswuert », une carte joker, la mention « 1 carte », une ligne de pointillés que parcourt un reflet, et dessous « Glissez le doigt le long des pointillés pour ouvrir la pochette ». 2. Un doigt suit les pointillés : la bande du haut se détache, part en biais et laisse des éclats de papier en suspension. 3. Une colonne de lumière monte, la carte sort et le sachet vide tombe. 4. Sous le titre « Votre pochette : Mot du jour », la carte « Mantel » s'affiche en grand, avec son sens « manteau, pneu » et une phrase d'exemple.",
+     "legende": "Le mot du jour arrive scellé : on déchire, la carte du jour en sort."
+    },
+    {
+     "image": "Screenshots/lux_inclinaison_pochette_45.gif",
+     "alt": "La carte « Noperschaft » vient de s'ouvrir dans la pochette de l'Adventskalenner. Un doigt se pose au milieu de la carte et glisse lentement vers la droite : la carte penche de ce côté, son décor prend de la profondeur et la lumière court sur le cadre. Le doigt repart vers la gauche, la carte penche dans l'autre sens, puis revient à plat quand le doigt se lève.",
+     "legende": "Le doigt posé sur la carte l'incline, au lieu de la faire défiler."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_motdujour_45.gif",
+   "image_alt": "La pochette du mot du jour, du sachet fermé à la carte. 1. Une pochette en papier kraft fermée, bords dentelés, posée sur le carnet : le titre « Dageswuert », une carte joker, la mention « 1 carte », une ligne de pointillés que parcourt un reflet, et dessous « Glissez le doigt le long des pointillés pour ouvrir la pochette ». 2. Un doigt suit les pointillés : la bande du haut se détache, part en biais et laisse des éclats de papier en suspension. 3. Une colonne de lumière monte, la carte sort et le sachet vide tombe. 4. Sous le titre « Votre pochette : Mot du jour », la carte « Mantel » s'affiche en grand, avec son sens « manteau, pneu » et une phrase d'exemple.",
+   "image_legende": "Le mot du jour arrive scellé : on déchire, la carte du jour en sort."
+  },
   {
    "version": "45.0.1",
    "date": "2026-12-14",
@@ -216,188 +270,6 @@
    "image": "Screenshots/lux_glisse_lent_44.gif",
    "image_alt": "1. La carte très rare « gënschteg », ouverte et posée à plat. 2. Un doigt glisse lentement vers le bord droit : la carte penche de ce côté et la lumière se déplace sur son cadre doré. 3. Le doigt repart vers le bord gauche : la carte penche de l'autre côté. 4. Le doigt revient au centre et se lève : la carte se remet à plat.",
    "image_legende": "Un glissé lent du doigt incline la carte ouverte et fait jouer la lumière sur son cadre."
-  },
-  {
-   "version": "43.0.0",
-   "date": "2026-12-12",
-   "intro": "Votre carnet devient un livre de mots : chaque carte s'ouvre sur la fiche complète de son mot, la pochette s'anime et sonne selon la rareté, et le carnet se fouille, se trie et se feuillette du bout du doigt.",
-   "sections": [
-    {
-     "emoji": "📖",
-     "titre": "La fiche du mot",
-     "points": [
-      {
-       "titre": "Chaque carte a sa fiche",
-       "texte": "Touchez la carte ouverte, elle se retourne sur la fiche de son mot. « Voir toute la fiche » l'ouvre en page entière, avec tous les sens, toutes les formes et jusqu'à douze phrases d'exemple. En tête, des pastilles disent sa série, sa rareté et combien de fois vous l'avez gagnée."
-      },
-      {
-       "titre": "Le mot en un tableau",
-       "texte": "Nature, pluriel, participe passé et auxiliaire, prononciation, niveau A1 ou A2, sens dans les autres langues, et combien de fois vous l'avez tapé au clavier."
-      },
-      {
-       "titre": "La conjugaison, temps par temps",
-       "texte": "Un onglet par temps pour les verbes (présent, prétérit, passé composé…), un tableau pour les adjectifs. Les formes déjà dans votre carnet sont en gras."
-      },
-      {
-       "titre": "« 🔊 Écouter »",
-       "texte": "Le mot prononcé par le dictionnaire officiel, quand vous touchez le bouton. Il faut une connexion."
-      },
-      {
-       "titre": "Ses synonymes et ses mots apparentés, en cartes",
-       "texte": "Ceux que vous avez en vignette, les autres avec leur rareté et « à trouver »."
-      },
-      {
-       "titre": "Les autres cartes de sa série",
-       "texte": "Celles que vous avez, et les cases encore vides. Touchez une case vide pour savoir où trouver sa carte."
-      },
-      {
-       "titre": "Où le retrouver",
-       "texte": "Une barre par jeu montre dans combien de grilles ou de phrases le mot revient, par exemple « Kräizwuert : 7 grilles, 2,5 % sur 285 »."
-      },
-      {
-       "titre": "Ses révisions dans le temps",
-       "texte": "Une courbe montre quand la carte a monté d'un niveau et quand elle est repartie du début, jusqu'à être acquise. Elle se dessine à partir de cette version, et reste sur votre téléphone."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🎁",
-     "titre": "La pochette",
-     "points": [
-      {
-       "titre": "Une case par carte, sous la pochette",
-       "texte": "Chacune prend la couleur de sa rareté quand vous la découvrez. Quand une carte fait avancer une série, la pochette l'annonce (« Les paysages · 36/90 »)."
-      },
-      {
-       "titre": "Le bilan en un coup d'œil",
-       "texte": "Tout le paquet en vignettes, « 3 nouvelles cartes » en grand et « ✨ Nouvelle » sur celles que vous n'aviez pas. « Rejouer » relance une grille."
-      },
-      {
-       "titre": "Un son par rareté",
-       "texte": "Un léger souffle quand une carte passe, une note pour une commune, puis des sons de plus en plus riches jusqu'au carillon d'une très rare. Rien en mode silencieux ou vibreur."
-      },
-      {
-       "titre": "La pochette d'une carte en papier se déchire",
-       "texte": "Après le scan, elle arrive fermée et respire doucement, et une lueur court sur les pointillés pour montrer où glisser le doigt. La déchirure brille et part en éclats, puis une colonne de lumière à la couleur de la meilleure carte monte, et la première carte sort."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "📚",
-     "titre": "Le carnet",
-     "points": [
-      {
-       "titre": "Chercher un mot",
-       "texte": "Un champ trouve vos cartes par le mot, ses autres formes ou son sens, sans se soucier des accents."
-      },
-      {
-       "titre": "Gagnée quand, et où",
-       "texte": "Sous la carte ouverte, « Gagnée le 3 novembre 2026 dans Wuertplaz »."
-      },
-      {
-       "titre": "La carte suit votre doigt",
-       "texte": "Gardez le doigt posé un instant et inclinez-la. Un halo à la couleur de sa rareté entoure les cartes peu communes, rares et très rares."
-      },
-      {
-       "titre": "Verrouiller une carte",
-       "texte": "Le cadenas à côté de « Céder » la protège, pour ne pas la donner par erreur."
-      },
-      {
-       "titre": "Les séries se trient",
-       "texte": "Toutes, les plus avancées ou les complètes. Le thème du jour met en avant une série que vous avez commencée."
-      },
-      {
-       "titre": "Les cartes presque acquises",
-       "texte": "Le carnet dit combien de cartes ne sont plus qu'à une révision d'être acquises, et les montre d'un toucher."
-      },
-      {
-       "titre": "L'Adventskalenner",
-       "texte": "Du 1er au 24 décembre, un mot de l'hiver par jour. Une case oubliée attend jusqu'au 6 janvier."
-      },
-      {
-       "titre": "Vos titres",
-       "texte": "Dans Mäi Lëtzebuergesch, onze titres se gagnent en jouant (première carte, les quatre raretés, une série complète…), et restent à vous."
-      },
-      {
-       "titre": "Une phrase d'aide sous la carte",
-       "texte": "Elle rappelle les gestes les trois premières fois."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🎲",
-     "titre": "Les jeux",
-     "points": [
-      {
-       "titre": "La fiche de chaque jeu",
-       "texte": "Dans Spiller, « ⓘ Fiche du jeu » sur Kräizwuert, Wuertplaz, Wuertlück et Zuelwuert dit combien de mots il fait gagner, combien vous en avez déjà, et la part de chaque rareté."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fiche_du_mot_43.png",
-     "alt": "La fiche du mot « goen », en trois écrans. 1. En tête, la carte en vignette et trois pastilles : « Niveau A1 · Verbes 1 · 1/32 », « Commun », « Gagnée une fois », puis le tableau d'identité : verbe, participe passé « gaangen », auxiliaire « sinn », prononciation, niveau A1, le sens en allemand, en anglais et en portugais, la fréquence, et le bouton « Écouter ». 2. Les sens en français, puis l'onglet de conjugaison ouvert sur le passé composé : « si gaangen », « bass gaangen »… et les autres formes du mot, les gagnées en gras. 3. Pour le mot « Haus » : « Où retrouver ce mot », une barre pour Kräizwuert (7 grilles, 2,5 % sur 285) et une pour Wuertlück (2 phrases) ; la même série, la carte « Haus » et onze cases vides avec leur mot ; la courbe des révisions, qui monte au niveau 3, repart de 0 après un point rouge et remonte jusqu'au niveau 4.",
-     "legende": "La fiche du mot : son identité, sa conjugaison, sa série, où le retrouver et ses révisions dans le temps."
-    },
-    {
-     "image": "Screenshots/lux_pochette_43.png",
-     "alt": "L'ouverture d'une pochette de Wuertplaz, en trois écrans. 1. « Votre pochette : Wuertplaz », carte 1 sur 9 : « Phas », commune, sous « Nouvelle carte » et « Les paysages · 36/90 » ; en bas, une rangée de neuf cases, la première grise. 2. La cinquième carte, « réckelen », sous « Carte très rare » ; les cinq premières cases ont pris la couleur de leur rareté : gris, vert, bleu, violet, violet. 3. Le bilan : « 9 cartes · 3 nouvelles », « 3 nouvelles cartes » en grand, les neuf cartes en vignettes, « Nouvelle » sur les trois premières, et le bouton « Rejouer ».",
-     "legende": "La pochette : une case par carte, qui prend sa couleur à la découverte, puis tout le paquet d'un coup d'œil."
-    },
-    {
-     "image": "Screenshots/lux_pochette_jeu_43.gif",
-     "alt": "L'ouverture d'une pochette de Wuertplaz, en animation. Un doigt touche l'écran et la carte suivante se retourne : Phas, Mantel, Noperschaft, gënschteg, réckelen, Platz, Fro, besichen, Minutte. À chaque carte, une case de la rangée du bas prend la couleur de sa rareté, et « Nouvelle carte », « Carte rare » ou « Carte très rare » s'affiche au-dessus. Après la neuvième, le bilan : « 3 nouvelles cartes », les neuf vignettes et le bouton « Rejouer ».",
-     "legende": "Chaque toucher retourne une carte et colore sa case, puis le bilan arrive."
-    },
-    {
-     "image": "Screenshots/lux_pochette_papier_43.png",
-     "alt": "La pochette d'une carte en papier qu'on vient de scanner, en quatre écrans. 1. La pochette « Wuertduell · 3 cartes », fermée, une lueur sur les pointillés du haut ; dessous, « Glissez le doigt le long des pointillés pour ouvrir la pochette ». 2. La bande du haut se déchire et part en éclats blancs et dorés. 3. Une colonne de lumière monte de la pochette ouverte, et le dos d'une carte en sort. 4. « Votre pochette : Papier », carte 1 sur 3 : « Phas », sous « Nouvelle carte ».",
-     "legende": "Une carte en papier scannée arrive dans une pochette qu'on déchire du doigt."
-    },
-    {
-     "image": "Screenshots/lux_pochette_papier_43.gif",
-     "alt": "La pochette d'une carte en papier, en animation. La pochette « Wuertduell · 3 cartes » flotte doucement et une lueur court sur les pointillés. Un doigt glisse le long des pointillés : la bande se déchire en brillant, puis part en éclats. Une colonne de lumière monte, le dos d'une carte sort et la pochette tombe. La carte « Phas » s'affiche, sous « Votre pochette : Papier » et « Nouvelle carte ».",
-     "legende": "Glisser le doigt le long des pointillés ouvre la pochette d'une carte en papier."
-    },
-    {
-     "image": "Screenshots/lux_carte_ouverte_43.png",
-     "alt": "La carte ouverte dans le carnet, en trois écrans. 1. La carte très rare « gënschteg » dans un halo violet ; dessous, « Gagnée le 12 décembre 2026 dans Wuertplaz », puis les boutons « Partager », « Céder » et un cadenas. 2. La carte rare « Noperschaft » dans un halo bleu, et une phrase d'aide : « Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner. » 3. La carte « gënschteg » verrouillée : le cadenas est doré et « Céder » est grisé.",
-     "legende": "Sous la carte ouverte : quand et où vous l'avez gagnée, et un cadenas pour ne pas la céder par erreur."
-    },
-    {
-     "image": "Screenshots/lux_carnet_43.png",
-     "alt": "Le carnet, en quatre écrans. 1. La recherche « ver » trouve quatre cartes, dont « Verwaltung » et « ugetraff ». 2. Les séries triées par « Les plus avancées » : Les paysages, 36 sur 90, les cartes gagnées en couleur, les autres en gris. 3. En tête, « Thème du jour : Niveau A2 · École et études · 1/20 », et plus bas la série du thème, chaque case vide avec son sens en français. 4. En tête du carnet, « Adventskalenner : 12 cases à ouvrir », le thème du jour et « 4 cartes à une révision d'être acquises ».",
-     "legende": "Chercher un mot, trier les séries, suivre le thème du jour et les cartes presque acquises."
-    },
-    {
-     "image": "Screenshots/lux_adventskalenner_43.png",
-     "alt": "L'Adventskalenner, en trois écrans. 1. En tête du carnet, un bandeau vert « Adventskalenner : 5 cases à ouvrir » ; le filtre « Adventskalenner » montre les cartes déjà trouvées : Händschen, Schal, Kleeschen, Schnéiflack, Schnéi, Wanter. 2. Le calendrier : « Une case par jour, du 1er au 24 décembre. Une case oubliée vous attend jusqu'au 6 janvier. » Vingt-quatre cases dans le désordre ; les cases ouvertes montrent leur carte, celles à ouvrir sont bordées d'or. 3. Une case ouverte : « Votre pochette : Adventskalenner », la carte « Schockela » (chocolat), sous « Nouvelle carte » et « Les paysages · 38/90 ».",
-     "legende": "L'Adventskalenner : un mot de l'hiver par jour, jusqu'au 24 décembre."
-    },
-    {
-     "image": "Screenshots/lux_fiche_jeu_wuertplaz.png",
-     "alt": "La fiche du jeu Wuertplaz. Quatre pavés : 1 925 mots à gagner, 53 déjà dans votre carnet, 9,3 cartes par grille en moyenne, et sa carte la plus rare, « Ënn ». Dessous, « Ses mots, par rareté » : très rare 14 %, rare 20 %, peu commun 31 %, commun 35 %.",
-     "legende": "Dans Spiller, la fiche d'un jeu dit ce qu'il peut vous faire gagner."
-    },
-    {
-     "image": "Screenshots/lux_titres.png",
-     "alt": "Mäi Lëtzebuergesch, « Mes titres (5 sur 11) » : « Un titre gagné reste à vous, pour toujours. » Cinq titres gagnés, en couleur : Première carte, Petite collection, Main heureuse, Les quatre raretés, Cadeau reçu. Six titres encore grisés, avec un cadenas : Belle collection, Grande collection, Série complète, Tour des jeux, Carte en papier, Calendrier complet.",
-     "legende": "Onze titres à gagner en jouant."
-    }
-   ],
-   "image": "Screenshots/lux_fiche_du_mot_43.png",
-   "image_alt": "La fiche du mot « goen », en trois écrans. 1. En tête, la carte en vignette et trois pastilles : « Niveau A1 · Verbes 1 · 1/32 », « Commun », « Gagnée une fois », puis le tableau d'identité : verbe, participe passé « gaangen », auxiliaire « sinn », prononciation, niveau A1, le sens en allemand, en anglais et en portugais, la fréquence, et le bouton « Écouter ». 2. Les sens en français, puis l'onglet de conjugaison ouvert sur le passé composé : « si gaangen », « bass gaangen »… et les autres formes du mot, les gagnées en gras. 3. Pour le mot « Haus » : « Où retrouver ce mot », une barre pour Kräizwuert (7 grilles, 2,5 % sur 285) et une pour Wuertlück (2 phrases) ; la même série, la carte « Haus » et onze cases vides avec leur mot ; la courbe des révisions, qui monte au niveau 3, repart de 0 après un point rouge et remonte jusqu'au niveau 4.",
-   "image_legende": "La fiche du mot : son identité, sa conjugaison, sa série, où le retrouver et ses révisions dans le temps."
   }
  ]
 }

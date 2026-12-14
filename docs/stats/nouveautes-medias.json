@@ -1,5 +1,19 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "45.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_pochette_motdujour_45.gif",
+        "alt": "La pochette du mot du jour, du sachet fermé à la carte. 1. Une pochette en papier kraft fermée, bords dentelés, posée sur le carnet : le titre « Dageswuert », une carte joker, la mention « 1 carte », une ligne de pointillés que parcourt un reflet, et dessous « Glissez le doigt le long des pointillés pour ouvrir la pochette ». 2. Un doigt suit les pointillés : la bande du haut se détache, part en biais et laisse des éclats de papier en suspension. 3. Une colonne de lumière monte, la carte sort et le sachet vide tombe. 4. Sous le titre « Votre pochette : Mot du jour », la carte « Mantel » s'affiche en grand, avec son sens « manteau, pneu » et une phrase d'exemple.",
+        "legende": "Le mot du jour arrive scellé : on déchire, la carte du jour en sort."
+      },
+      {
+        "image": "Screenshots/lux_inclinaison_pochette_45.gif",
+        "alt": "La carte « Noperschaft » vient de s'ouvrir dans la pochette de l'Adventskalenner. Un doigt se pose au milieu de la carte et glisse lentement vers la droite : la carte penche de ce côté, son décor prend de la profondeur et la lumière court sur le cadre. Le doigt repart vers la gauche, la carte penche dans l'autre sens, puis revient à plat quand le doigt se lève.",
+        "legende": "Le doigt posé sur la carte l'incline, au lieu de la faire défiler."
+      }
+    ]
+  },
   "45.0.1": {
     "images": [
       {

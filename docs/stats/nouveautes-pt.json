@@ -1,9 +1,63 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "45.0.1",
+ "derniere_version": "45.1.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "45.1.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A palavra do dia chega agora num pacote para rasgar",
+       "texte": "Já não aparece escrita no ecrã inicial: espera, selada, e descobre-se rasgando o pacote com o dedo. A sua carta junta-se ao Mäi Carnet, uma por dia."
+      },
+      {
+       "titre": "A palavra do dia é enfim uma palavra que se escreve",
+       "texte": "Era sorteada em todo o dicionário, onde a grande maioria das palavras quase nunca serve: agora propõe-lhe uma palavra corrente que ainda não escreveu."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "As cartas dos pacotes inclinam-se sob o dedo",
+       "texte": "Mantenha o dedo sobre a carta, ou deslize lentamente sobre ela: inclina-se, e a luz corre sobre o seu relevo. Até aqui isto só funcionava no Mäi Carnet e na revisão, nunca na carta acabada de ganhar."
+      },
+      {
+       "titre": "A carta fica mais quieta, e respira",
+       "texte": "Seguia a inclinação do telemóvel de demasiado perto, ao ponto de nunca ficar quieta num autocarro; agora acusa-a com contenção. E quando ninguém lhe toca, flutua suavemente, como pousada na água."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_motdujour_45.gif",
+     "alt": "O pacote da palavra do dia, do saco fechado até à carta. 1. Um pacote de papel kraft fechado, de bordos serrilhados, sobre o caderno: o título «Dageswuert», uma carta joker, a menção «1 carte» (1 carta), uma linha picotada percorrida por um reflexo, e por baixo o convite a deslizar o dedo ao longo do picotado. 2. Um dedo segue o picotado: a tira de cima solta-se, parte de viés e deixa estilhaços de papel suspensos. 3. Uma coluna de luz sobe, a carta sai e o saco vazio cai. 4. Sob o título «Votre pochette : Mot du jour» (o seu pacote: palavra do dia), a carta «Mantel» aparece em grande, com o sentido «manteau, pneu» (casaco, pneu) e uma frase de exemplo. Os ecrãs estão em francês.",
+     "legende": "A palavra do dia chega selada: rasga-se, e sai a carta do dia."
+    },
+    {
+     "image": "Screenshots/lux_inclinaison_pochette_45.gif",
+     "alt": "A carta «Noperschaft» acaba de se abrir no pacote do Adventskalenner. Um dedo pousa no meio da carta e desliza lentamente para a direita: a carta inclina-se para esse lado, o cenário ganha profundidade e a luz corre sobre a moldura. O dedo volta para a esquerda, a carta inclina-se para o outro lado e volta a ficar plana quando o dedo se levanta. Os ecrãs estão em francês.",
+     "legende": "O dedo pousado na carta inclina-a, em vez de a fazer passar."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_motdujour_45.gif",
+   "image_alt": "O pacote da palavra do dia, do saco fechado até à carta. 1. Um pacote de papel kraft fechado, de bordos serrilhados, sobre o caderno: o título «Dageswuert», uma carta joker, a menção «1 carte» (1 carta), uma linha picotada percorrida por um reflexo, e por baixo o convite a deslizar o dedo ao longo do picotado. 2. Um dedo segue o picotado: a tira de cima solta-se, parte de viés e deixa estilhaços de papel suspensos. 3. Uma coluna de luz sobe, a carta sai e o saco vazio cai. 4. Sob o título «Votre pochette : Mot du jour» (o seu pacote: palavra do dia), a carta «Mantel» aparece em grande, com o sentido «manteau, pneu» (casaco, pneu) e uma frase de exemplo. Os ecrãs estão em francês.",
+   "image_legende": "A palavra do dia chega selada: rasga-se, e sai a carta do dia."
+  },
   {
    "version": "45.0.1",
    "date": "2026-12-14",
@@ -216,188 +270,6 @@
    "image": "Screenshots/lux_glisse_lent_44.gif",
    "image_alt": "1. A carta muito rara «gënschteg», aberta e pousada a direito. 2. Um dedo desliza devagar para a borda direita: a carta inclina-se para esse lado e a luz desloca-se sobre a moldura dourada. 3. O dedo volta para a borda esquerda: a carta inclina-se para o outro lado. 4. O dedo regressa ao centro e levanta-se: a carta volta a ficar direita.",
    "image_legende": "Um deslize lento do dedo inclina a carta aberta e faz a luz brincar sobre a moldura."
-  },
-  {
-   "version": "43.0.0",
-   "date": "2026-12-12",
-   "intro": "O seu caderno torna-se um livro de palavras: cada carta abre-se na ficha completa da sua palavra, o pacote ganha vida e soa conforme a raridade, e o caderno pode ser pesquisado, ordenado e inclinado com a ponta do dedo.",
-   "sections": [
-    {
-     "emoji": "📖",
-     "titre": "A ficha da palavra",
-     "points": [
-      {
-       "titre": "Cada carta tem a sua ficha",
-       "texte": "Toque na carta aberta e ela vira-se para a ficha da sua palavra. «Ver a ficha completa» abre-a em página inteira, com todos os sentidos, todas as formas e até doze frases de exemplo. No topo, pastilhas indicam a sua série, a sua raridade e quantas vezes a ganhou."
-      },
-      {
-       "titre": "A palavra numa tabela",
-       "texte": "Classe gramatical, plural, particípio passado e auxiliar, pronúncia, nível A1 ou A2, sentido nas outras línguas e quantas vezes a escreveu no teclado."
-      },
-      {
-       "titre": "A conjugação, tempo a tempo",
-       "texte": "Um separador por tempo para os verbos (presente, pretérito, pretérito perfeito composto…), uma tabela para os adjetivos. As formas que já estão no seu caderno aparecem a negrito."
-      },
-      {
-       "titre": "«🔊 Ouvir»",
-       "texte": "A palavra pronunciada pelo dicionário oficial, quando toca no botão. É preciso uma ligação."
-      },
-      {
-       "titre": "Os seus sinónimos e palavras relacionadas, em cartas",
-       "texte": "As que tem, em miniatura, e as outras com a sua raridade e «por encontrar»."
-      },
-      {
-       "titre": "As outras cartas da sua série",
-       "texte": "As que tem e as casas ainda vazias. Toque numa casa vazia para saber onde encontrar a sua carta."
-      },
-      {
-       "titre": "Onde reencontrá-la",
-       "texte": "Uma barra por jogo mostra em quantas grelhas ou frases a palavra volta a aparecer, por exemplo «Kräizwuert: 7 grelhas, 2,5 % de 285»."
-      },
-      {
-       "titre": "As suas revisões ao longo do tempo",
-       "texte": "Uma curva mostra quando a carta subiu de nível e quando recomeçou do início, até ficar aprendida. É desenhada a partir desta versão e fica no seu telemóvel."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🎁",
-     "titre": "O pacote",
-     "points": [
-      {
-       "titre": "Uma casa por carta, por baixo do pacote",
-       "texte": "Cada uma ganha a cor da sua raridade quando a descobre. Quando uma carta faz avançar uma série, o pacote anuncia-o («As paisagens · 36/90»)."
-      },
-      {
-       "titre": "O balanço num relance",
-       "texte": "O pacote inteiro em miniaturas, «3 cartas novas» em grande e «✨ Nova» nas que ainda não tinha. «Jogar outra vez» lança uma nova grelha."
-      },
-      {
-       "titre": "Um som por raridade",
-       "texte": "Um sopro leve quando uma carta passa, uma nota para uma carta comum, depois sons cada vez mais ricos até ao carrilhão de uma muito rara. Nada em modo silencioso ou de vibração."
-      },
-      {
-       "titre": "O pacote de uma carta de papel rasga-se",
-       "texte": "Depois da leitura do código, chega fechado e respira suavemente, e uma luz percorre o tracejado para mostrar onde deslizar o dedo. O rasgão brilha e desfaz-se em faíscas, depois sobe uma coluna de luz da cor da melhor carta, e a primeira carta sai."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "📚",
-     "titre": "O caderno",
-     "points": [
-      {
-       "titre": "Procurar uma palavra",
-       "texte": "Um campo encontra as suas cartas pela palavra, pelas suas outras formas ou pelo sentido, sem se preocupar com os acentos."
-      },
-      {
-       "titre": "Ganha quando, e onde",
-       "texte": "Por baixo da carta aberta: «Ganha a 3 de novembro de 2026 em Wuertplaz»."
-      },
-      {
-       "titre": "A carta segue o seu dedo",
-       "texte": "Mantenha o dedo pousado um instante e incline-a. Um halo da cor da sua raridade envolve as cartas pouco comuns, raras e muito raras."
-      },
-      {
-       "titre": "Bloquear uma carta",
-       "texte": "O cadeado ao lado de «🤝 Ceder» protege-a, para não a dar por engano."
-      },
-      {
-       "titre": "As séries ordenam-se",
-       "texte": "Todas, as mais avançadas ou as completas. O tema do dia destaca uma série que começou."
-      },
-      {
-       "titre": "As cartas quase aprendidas",
-       "texte": "O caderno diz quantas cartas estão a uma só revisão de ficarem aprendidas, e mostra-as com um toque."
-      },
-      {
-       "titre": "O Adventskalenner",
-       "texte": "De 1 a 24 de dezembro, uma palavra de inverno por dia. Uma janela esquecida espera até 6 de janeiro."
-      },
-      {
-       "titre": "Os seus títulos",
-       "texte": "Em Mäi Lëtzebuergesch, onze títulos ganham-se a jogar (primeira carta, as quatro raridades, uma série completa…), e ficam seus."
-      },
-      {
-       "titre": "Uma frase de ajuda por baixo da carta",
-       "texte": "Lembra os gestos nas três primeiras vezes."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🎲",
-     "titre": "Os jogos",
-     "points": [
-      {
-       "titre": "A ficha de cada jogo",
-       "texte": "Em Spiller, «ⓘ Sobre o jogo» no Kräizwuert, Wuertplaz, Wuertlück e Zuelwuert diz quantas palavras pode ganhar, quantas já tem e a parte de cada raridade."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fiche_du_mot_43.png",
-     "alt": "A ficha da palavra «goen», em três ecrãs. 1. No topo, a carta em miniatura e três pastilhas: «Nível A1 · Verbos 1 · 1/32», «Comum», «Ganha uma vez», depois a tabela de identidade: verbo, particípio passado «gaangen», auxiliar «sinn», pronúncia, nível A1, o sentido em alemão, inglês e português, a frequência e o botão «Ouvir». 2. Os sentidos, depois o separador de conjugação aberto no pretérito perfeito composto: «si gaangen», «bass gaangen»… e as outras formas da palavra, as ganhas a negrito. 3. Para a palavra «Haus»: «Onde reencontrar esta palavra», uma barra para o Kräizwuert (7 grelhas, 2,5 % de 285) e outra para o Wuertlück (2 frases); a mesma série, a carta «Haus» e onze casas vazias com a sua palavra; a curva das revisões, que sobe até ao nível 3, recomeça do 0 depois de um ponto vermelho e volta a subir até ao nível 4.",
-     "legende": "A ficha da palavra: a sua identidade, a sua conjugação, a sua série, onde reencontrá-la e as suas revisões ao longo do tempo. Os ecrãs estão em francês."
-    },
-    {
-     "image": "Screenshots/lux_pochette_43.png",
-     "alt": "A abertura de um pacote de Wuertplaz, em três ecrãs. 1. «O seu pacote: Wuertplaz», carta 1 de 9: «Phas», uma carta comum, sob «Nova carta» e «As paisagens · 36/90»; em baixo, uma fila de nove casas, a primeira cinzenta. 2. A quinta carta, «réckelen», sob «Carta muito rara»; as cinco primeiras casas ganharam a cor da sua raridade: cinzento, verde, azul, violeta, violeta. 3. O balanço: «3 cartas novas» em grande, as nove cartas em miniatura, «Nova» nas três primeiras e o botão «Jogar outra vez».",
-     "legende": "O pacote: uma casa por carta, que ganha a sua cor quando a descobre, e depois o pacote inteiro num relance."
-    },
-    {
-     "image": "Screenshots/lux_pochette_jeu_43.gif",
-     "alt": "A abertura de um pacote de Wuertplaz, em animação. Um dedo toca no ecrã e a carta seguinte vira-se: Phas, Mantel, Noperschaft, gënschteg, réckelen, Platz, Fro, besichen, Minutte. A cada carta, uma casa da fila de baixo ganha a cor da sua raridade, e «Nova carta», «Carta rara» ou «Carta muito rara» aparece por cima. Depois da nona, o balanço: «3 cartas novas», as nove miniaturas e o botão «Jogar outra vez».",
-     "legende": "Cada toque vira uma carta e pinta a sua casa, depois chega o balanço."
-    },
-    {
-     "image": "Screenshots/lux_pochette_papier_43.png",
-     "alt": "O pacote de uma carta de papel acabada de ler, em quatro ecrãs. 1. O pacote Wuertduell, fechado, com uma luz no tracejado de cima; por baixo, «Deslize o dedo ao longo do tracejado para abrir o pacote». 2. A tira de cima rasga-se e desfaz-se em estilhaços brancos e dourados. 3. Uma coluna de luz sobe do pacote aberto, e o verso de uma carta sai dele. 4. «O seu pacote: Papel», carta 1 de 3: «Phas», sob «Nova carta».",
-     "legende": "Uma carta de papel lida pela câmara chega num pacote que se rasga com o dedo."
-    },
-    {
-     "image": "Screenshots/lux_pochette_papier_43.gif",
-     "alt": "O pacote de uma carta de papel, em animação. O pacote Wuertduell flutua suavemente e uma luz percorre o tracejado. Um dedo desliza ao longo do tracejado: a tira rasga-se a brilhar e desfaz-se em estilhaços. Sobe uma coluna de luz, o verso de uma carta sai e o pacote cai. Aparece a carta «Phas», sob «O seu pacote: Papel» e «Nova carta».",
-     "legende": "Deslizar o dedo ao longo do tracejado abre o pacote de uma carta de papel."
-    },
-    {
-     "image": "Screenshots/lux_carte_ouverte_43.png",
-     "alt": "A carta aberta no caderno, em três ecrãs. 1. A carta muito rara «gënschteg» num halo violeta; por baixo, «Ganha a 12 de dezembro de 2026 em Wuertplaz», depois os botões «Partilhar», «Ceder» e um cadeado. 2. A carta rara «Noperschaft» num halo azul, e uma frase de ajuda: «Toque na carta para a virar. Mantenha o dedo nela para a inclinar.» 3. A carta «gënschteg» bloqueada: o cadeado está dourado e «Ceder» aparece a cinzento.",
-     "legende": "Por baixo da carta aberta: quando e onde a ganhou, e um cadeado para não a dar por engano."
-    },
-    {
-     "image": "Screenshots/lux_carnet_43.png",
-     "alt": "O caderno, em quatro ecrãs. 1. A pesquisa «ver» encontra quatro cartas, entre elas «Verwaltung» e «ugetraff». 2. As séries ordenadas por «Mais avançadas»: As paisagens, 36 de 90, as cartas ganhas a cores, as outras a cinzento. 3. No topo, o tema do dia, Nível A2 · Escola e estudos, 1 de 20; mais abaixo, a série do tema, cada casa vazia com o seu sentido. 4. No topo do caderno, «Adventskalenner: 12 janelas por abrir», o tema do dia e «4 cartas a uma revisão de serem aprendidas».",
-     "legende": "Procurar uma palavra, ordenar as séries, seguir o tema do dia e as cartas quase aprendidas."
-    },
-    {
-     "image": "Screenshots/lux_adventskalenner_43.png",
-     "alt": "O Adventskalenner, em três ecrãs. 1. No topo do caderno, uma faixa verde «Adventskalenner: 5 janelas por abrir»; o filtro «Adventskalenner» mostra as cartas já encontradas: Händschen, Schal, Kleeschen, Schnéiflack, Schnéi, Wanter. 2. O calendário: «Uma janela por dia, de 1 a 24 de dezembro. Uma janela esquecida espera por si até 6 de janeiro.» Vinte e quatro janelas fora de ordem; as abertas mostram a sua carta, as que faltam abrir têm moldura dourada. 3. Uma janela aberta: «O seu pacote: Adventskalenner», a carta «Schockela» (chocolate), sob «Nova carta» e «As paisagens · 38/90».",
-     "legende": "O Adventskalenner: uma palavra de inverno por dia, até 24 de dezembro."
-    },
-    {
-     "image": "Screenshots/lux_fiche_jeu_wuertplaz.png",
-     "alt": "A ficha do jogo Wuertplaz. Quatro blocos: 1 925 palavras a ganhar, 53 já no seu caderno, 9,3 cartas por grelha em média e a sua carta mais rara, «Ënn». Por baixo, «As suas palavras, por raridade»: muito rara 14 %, rara 20 %, pouco comum 31 %, comum 35 %.",
-     "legende": "Em Spiller, a ficha de um jogo diz o que pode ganhar com ele."
-    },
-    {
-     "image": "Screenshots/lux_titres.png",
-     "alt": "Mäi Lëtzebuergesch, «🏅 Os meus títulos (5 de 11)»: «Um título ganho fica seu para sempre.» Cinco títulos ganhos, a cores: Primeira carta, Pequena coleção, Mão de sorte, As quatro raridades, Presente recebido. Seis títulos ainda a cinzento, com um cadeado: Bela coleção, Grande coleção, Série completa, Volta aos jogos, Carta de papel, Calendário completo.",
-     "legende": "Onze títulos a ganhar a jogar."
-    }
-   ],
-   "image": "Screenshots/lux_fiche_du_mot_43.png",
-   "image_alt": "A ficha da palavra «goen», em três ecrãs. 1. No topo, a carta em miniatura e três pastilhas: «Nível A1 · Verbos 1 · 1/32», «Comum», «Ganha uma vez», depois a tabela de identidade: verbo, particípio passado «gaangen», auxiliar «sinn», pronúncia, nível A1, o sentido em alemão, inglês e português, a frequência e o botão «Ouvir». 2. Os sentidos, depois o separador de conjugação aberto no pretérito perfeito composto: «si gaangen», «bass gaangen»… e as outras formas da palavra, as ganhas a negrito. 3. Para a palavra «Haus»: «Onde reencontrar esta palavra», uma barra para o Kräizwuert (7 grelhas, 2,5 % de 285) e outra para o Wuertlück (2 frases); a mesma série, a carta «Haus» e onze casas vazias com a sua palavra; a curva das revisões, que sobe até ao nível 3, recomeça do 0 depois de um ponto vermelho e volta a subir até ao nível 4.",
-   "image_legende": "A ficha da palavra: a sua identidade, a sua conjugação, a sua série, onde reencontrá-la e as suas revisões ao longo do tempo. Os ecrãs estão em francês."
   }
  ]
 }

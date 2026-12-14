@@ -1,9 +1,63 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "45.0.1",
+ "derniere_version": "45.1.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "45.1.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Wort des Tages kommt jetzt in einer Tüte zum Aufreißen",
+       "texte": "Es steht nicht mehr fertig auf dem Startbildschirm: Es wartet verschlossen, und man entdeckt es, indem man die Tüte mit dem Finger aufreißt. Seine Karte kommt in Ihr Mäi Carnet, eine pro Tag."
+      },
+      {
+       "titre": "Das Wort des Tages ist endlich ein Wort, das man schreibt",
+       "texte": "Es wurde aus dem ganzen Wörterbuch gezogen, in dem die allermeisten Wörter fast nie vorkommen: Jetzt schlägt es Ihnen ein häufiges Wort vor, das Sie noch nicht geschrieben haben."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Die Karten in der Tüte neigen sich unter dem Finger",
+       "texte": "Lassen Sie den Finger auf der Karte liegen oder fahren Sie langsam darüber: Sie neigt sich, und das Licht läuft über ihr Relief. Bisher ging das nur im Mäi Carnet und in der Wiederholung, nie bei der gerade gewonnenen Karte."
+      },
+      {
+       "titre": "Die Karte bleibt ruhiger und atmet",
+       "texte": "Sie folgte der Neigung des Telefons etwas zu genau und kam im Bus nie zur Ruhe; jetzt nimmt sie sie zurückhaltend auf. Und wenn niemand sie berührt, schwebt sie sanft, wie auf dem Wasser."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_motdujour_45.gif",
+     "alt": "Die Tüte des Wortes des Tages, von der verschlossenen Tüte bis zur Karte. 1. Eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand über dem Carnet: der Titel „Dageswuert“, eine Jokerkarte, die Angabe „1 carte“ (1 Karte), eine Perforation, an der ein Lichtschein entlangwandert, und darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren. 2. Ein Finger folgt der Perforation: Der obere Streifen löst sich, fliegt schräg davon und lässt Papierschnipsel in der Luft zurück. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus und die leere Tüte fällt. 4. Unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages) erscheint die Karte „Mantel“ groß, mit ihrer Bedeutung „manteau, pneu“ (Mantel, Reifen) und einem Beispielsatz. Die Bildschirme sind auf Französisch.",
+     "legende": "Das Wort des Tages kommt verschlossen an: aufreißen, und die Karte des Tages kommt heraus."
+    },
+    {
+     "image": "Screenshots/lux_inclinaison_pochette_45.gif",
+     "alt": "Die Karte „Noperschaft“ hat sich gerade in der Adventskalenner-Tüte geöffnet. Ein Finger setzt in der Mitte der Karte auf und gleitet langsam nach rechts: Die Karte neigt sich dorthin, ihre Kulisse gewinnt Tiefe und das Licht läuft über den Rahmen. Der Finger geht wieder nach links, die Karte neigt sich zur anderen Seite und liegt wieder flach, sobald der Finger abhebt. Die Bildschirme sind auf Französisch.",
+     "legende": "Der aufgelegte Finger neigt die Karte, statt sie weiterzublättern."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_motdujour_45.gif",
+   "image_alt": "Die Tüte des Wortes des Tages, von der verschlossenen Tüte bis zur Karte. 1. Eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand über dem Carnet: der Titel „Dageswuert“, eine Jokerkarte, die Angabe „1 carte“ (1 Karte), eine Perforation, an der ein Lichtschein entlangwandert, und darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren. 2. Ein Finger folgt der Perforation: Der obere Streifen löst sich, fliegt schräg davon und lässt Papierschnipsel in der Luft zurück. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus und die leere Tüte fällt. 4. Unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages) erscheint die Karte „Mantel“ groß, mit ihrer Bedeutung „manteau, pneu“ (Mantel, Reifen) und einem Beispielsatz. Die Bildschirme sind auf Französisch.",
+   "image_legende": "Das Wort des Tages kommt verschlossen an: aufreißen, und die Karte des Tages kommt heraus."
+  },
   {
    "version": "45.0.1",
    "date": "2026-12-14",
@@ -216,188 +270,6 @@
    "image": "Screenshots/lux_glisse_lent_44.gif",
    "image_alt": "1. Die sehr seltene Karte „gënschteg“, geöffnet und flach. 2. Ein Finger gleitet langsam zum rechten Rand: Die Karte neigt sich zu dieser Seite, und das Licht wandert über ihren goldenen Rahmen. 3. Der Finger gleitet zurück zum linken Rand: Die Karte neigt sich zur anderen Seite. 4. Der Finger kehrt zur Mitte zurück und hebt sich: Die Karte liegt wieder flach.",
    "image_legende": "Ein langsames Wischen mit dem Finger neigt die geöffnete Karte und lässt das Licht über ihren Rahmen spielen."
-  },
-  {
-   "version": "43.0.0",
-   "date": "2026-12-12",
-   "intro": "Ihr Carnet wird zum Wörterbuch: Jede Karte öffnet sich auf den vollständigen Eintrag ihres Wortes, das Kartenpäckchen wird lebendig und klingt je nach Seltenheit, und das Carnet lässt sich durchsuchen, sortieren und mit der Fingerspitze neigen.",
-   "sections": [
-    {
-     "emoji": "📖",
-     "titre": "Der Eintrag des Wortes",
-     "points": [
-      {
-       "titre": "Jede Karte hat ihren Eintrag",
-       "texte": "Tippen Sie auf die geöffnete Karte, und sie dreht sich auf den Eintrag ihres Wortes um. „Den ganzen Eintrag ansehen“ öffnet ihn als ganze Seite, mit allen Bedeutungen, allen Formen und bis zu zwölf Beispielsätzen. Oben zeigen Plaketten ihre Serie, ihre Seltenheit und wie oft Sie sie gewonnen haben."
-      },
-      {
-       "titre": "Das Wort in einer Tabelle",
-       "texte": "Wortart, Plural, Partizip und Hilfsverb, Aussprache, Niveau A1 oder A2, Bedeutung in den anderen Sprachen und wie oft Sie es auf der Tastatur getippt haben."
-      },
-      {
-       "titre": "Die Konjugation, Zeit für Zeit",
-       "texte": "Ein Reiter pro Zeitform bei Verben (Präsens, Präteritum, Perfekt…), eine Tabelle bei Adjektiven. Formen, die schon in Ihrem Carnet sind, stehen fett."
-      },
-      {
-       "titre": "„🔊 Anhören“",
-       "texte": "Das Wort, gesprochen vom offiziellen Wörterbuch, wenn Sie auf die Schaltfläche tippen. Dafür ist eine Verbindung nötig."
-      },
-      {
-       "titre": "Seine Synonyme und verwandten Wörter, als Karten",
-       "texte": "Die, die Sie haben, als Vorschaubild, die anderen mit ihrer Seltenheit und „zu finden“."
-      },
-      {
-       "titre": "Die anderen Karten seiner Serie",
-       "texte": "Die, die Sie haben, und die noch leeren Felder. Tippen Sie auf ein leeres Feld, um zu erfahren, wo Sie seine Karte finden."
-      },
-      {
-       "titre": "Wo Sie es wiederfinden",
-       "texte": "Ein Balken pro Spiel zeigt, in wie vielen Gittern oder Sätzen das Wort vorkommt, zum Beispiel „Kräizwuert: 7 Gitter, 2,5 % von 285“."
-      },
-      {
-       "titre": "Seine Wiederholungen im Lauf der Zeit",
-       "texte": "Eine Kurve zeigt, wann die Karte eine Stufe aufgestiegen ist und wann sie wieder von vorne angefangen hat, bis sie gelernt ist. Sie wird ab dieser Version gezeichnet und bleibt auf Ihrem Handy."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🎁",
-     "titre": "Das Kartenpäckchen",
-     "points": [
-      {
-       "titre": "Ein Feld pro Karte, unter dem Päckchen",
-       "texte": "Jedes nimmt die Farbe seiner Seltenheit an, wenn Sie die Karte aufdecken. Bringt eine Karte eine Serie voran, sagt das Päckchen es an („Die Landschaften · 36/90“)."
-      },
-      {
-       "titre": "Die Bilanz auf einen Blick",
-       "texte": "Das ganze Päckchen als Vorschaubilder, „3 neue Karten“ groß und „✨ Neu“ auf denen, die Sie noch nicht hatten. „Nochmal spielen“ startet ein neues Gitter."
-      },
-      {
-       "titre": "Ein Klang pro Seltenheit",
-       "texte": "Ein leises Rauschen, wenn eine Karte vorbeizieht, ein Ton für eine häufige Karte, dann immer reichere Klänge bis zum Glockenspiel einer sehr seltenen. Nichts im Lautlos- oder Vibrationsmodus."
-      },
-      {
-       "titre": "Das Päckchen einer Papierkarte wird aufgerissen",
-       "texte": "Nach dem Scannen kommt es verschlossen an und atmet sanft, und ein Lichtpunkt läuft die gestrichelte Linie entlang, um zu zeigen, wo der Finger gleiten soll. Der Riss leuchtet und zerstiebt in Funken, dann steigt eine Lichtsäule in der Farbe der besten Karte auf, und die erste Karte kommt heraus."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "📚",
-     "titre": "Das Carnet",
-     "points": [
-      {
-       "titre": "Ein Wort suchen",
-       "texte": "Ein Feld findet Ihre Karten über das Wort, seine anderen Formen oder seine Bedeutung, ohne auf Akzente zu achten."
-      },
-      {
-       "titre": "Wann und wo gewonnen",
-       "texte": "Unter der geöffneten Karte: „Gewonnen am 3. November 2026 bei Wuertplaz“."
-      },
-      {
-       "titre": "Die Karte folgt Ihrem Finger",
-       "texte": "Lassen Sie den Finger einen Moment liegen und neigen Sie sie. Ein Schein in der Farbe ihrer Seltenheit umgibt ungewöhnliche, seltene und sehr seltene Karten."
-      },
-      {
-       "titre": "Eine Karte sperren",
-       "texte": "Das Schloss neben „🤝 Abgeben“ schützt sie, damit Sie sie nicht versehentlich weitergeben."
-      },
-      {
-       "titre": "Serien lassen sich sortieren",
-       "texte": "Alle, die am weitesten fortgeschrittenen oder die vollständigen. Das Thema des Tages hebt eine Serie hervor, die Sie begonnen haben."
-      },
-      {
-       "titre": "Fast gelernte Karten",
-       "texte": "Das Carnet sagt, wie viele Karten nur noch eine Wiederholung vom Ziel entfernt sind, und zeigt sie mit einem Tippen."
-      },
-      {
-       "titre": "Der Adventskalenner",
-       "texte": "Vom 1. bis 24. Dezember ein Winterwort pro Tag. Ein vergessenes Türchen wartet bis zum 6. Januar."
-      },
-      {
-       "titre": "Ihre Titel",
-       "texte": "In Mäi Lëtzebuergesch gewinnen Sie elf Titel beim Spielen (erste Karte, alle vier Seltenheiten, eine vollständige Serie…), und sie bleiben Ihre."
-      },
-      {
-       "titre": "Ein Hilfesatz unter der Karte",
-       "texte": "Er erinnert die ersten drei Male an die Gesten."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🎲",
-     "titre": "Die Spiele",
-     "points": [
-      {
-       "titre": "Der Steckbrief jedes Spiels",
-       "texte": "In Spiller zeigt „ⓘ Über das Spiel“ bei Kräizwuert, Wuertplaz, Wuertlück und Zuelwuert, wie viele Wörter es Ihnen einbringen kann, wie viele Sie schon haben und den Anteil jeder Seltenheit."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fiche_du_mot_43.png",
-     "alt": "Der Eintrag des Wortes „goen“, in drei Bildschirmen. 1. Oben die Karte als Vorschaubild und drei Plaketten: „Niveau A1 · Verben 1 · 1/32“, „Häufig“, „Einmal gewonnen“, dann der Steckbrief: Verb, Partizip „gaangen“, Hilfsverb „sinn“, Aussprache, Niveau A1, die Bedeutung auf Deutsch, Englisch und Portugiesisch, die Häufigkeit und die Schaltfläche „Anhören“. 2. Die Bedeutungen, dann der Konjugationsreiter, geöffnet auf dem Perfekt: „si gaangen“, „bass gaangen“… und die anderen Formen des Wortes, die gewonnenen fett. 3. Für das Wort „Haus“: „Wo Sie dieses Wort wiederfinden“, ein Balken für Kräizwuert (7 Gitter, 2,5 % von 285) und einer für Wuertlück (2 Sätze); dieselbe Serie, die Karte „Haus“ und elf leere Felder mit ihrem Wort; die Kurve der Wiederholungen, die bis Stufe 3 steigt, nach einem roten Punkt bei 0 neu beginnt und bis Stufe 4 wieder aufsteigt.",
-     "legende": "Der Eintrag des Wortes: sein Steckbrief, seine Konjugation, seine Serie, wo Sie es wiederfinden und seine Wiederholungen im Lauf der Zeit. Die Bildschirme sind auf Französisch."
-    },
-    {
-     "image": "Screenshots/lux_pochette_43.png",
-     "alt": "Das Öffnen eines Kartenpäckchens von Wuertplaz, in drei Bildschirmen. 1. „Ihr Kartenpäckchen: Wuertplaz“, Karte 1 von 9: „Phas“, eine häufige Karte, unter „Neue Karte“ und „Die Landschaften · 36/90“; unten eine Reihe von neun Feldern, das erste grau. 2. Die fünfte Karte, „réckelen“, unter „Sehr seltene Karte“; die ersten fünf Felder haben die Farbe ihrer Seltenheit angenommen: grau, grün, blau, violett, violett. 3. Die Bilanz: groß „3 neue Karten“, die neun Karten als Vorschaubilder, „Neu“ auf den ersten drei und die Schaltfläche „Nochmal spielen“.",
-     "legende": "Das Kartenpäckchen: ein Feld pro Karte, das beim Aufdecken seine Farbe annimmt, dann das ganze Päckchen auf einen Blick."
-    },
-    {
-     "image": "Screenshots/lux_pochette_jeu_43.gif",
-     "alt": "Das Öffnen eines Kartenpäckchens von Wuertplaz, als Animation. Ein Finger tippt auf den Bildschirm, und die nächste Karte dreht sich um: Phas, Mantel, Noperschaft, gënschteg, réckelen, Platz, Fro, besichen, Minutte. Bei jeder Karte nimmt ein Feld der unteren Reihe die Farbe ihrer Seltenheit an, und darüber erscheint „Neue Karte“, „Seltene Karte“ oder „Sehr seltene Karte“. Nach der neunten die Bilanz: „3 neue Karten“, die neun Vorschaubilder und die Schaltfläche „Nochmal spielen“.",
-     "legende": "Jedes Tippen dreht eine Karte um und färbt ihr Feld, dann kommt die Bilanz."
-    },
-    {
-     "image": "Screenshots/lux_pochette_papier_43.png",
-     "alt": "Das Päckchen einer gerade gescannten Papierkarte, in vier Bildschirmen. 1. Das Wuertduell-Päckchen, verschlossen, mit einem Lichtpunkt auf der gestrichelten Linie oben; darunter „Fahren Sie mit dem Finger die gestrichelte Linie entlang, um das Kartenpäckchen zu öffnen“. 2. Der obere Streifen reißt ab und zerspringt in weiße und goldene Splitter. 3. Eine Lichtsäule steigt aus dem offenen Päckchen, und die Rückseite einer Karte kommt heraus. 4. „Ihr Kartenpäckchen: Papier“, Karte 1 von 3: „Phas“, unter „Neue Karte“.",
-     "legende": "Eine gescannte Papierkarte kommt in einem Päckchen, das man mit dem Finger aufreißt."
-    },
-    {
-     "image": "Screenshots/lux_pochette_papier_43.gif",
-     "alt": "Das Päckchen einer Papierkarte, als Animation. Das Wuertduell-Päckchen schwebt sanft, und ein Lichtpunkt läuft die gestrichelte Linie entlang. Ein Finger fährt die gestrichelte Linie entlang: der Streifen reißt leuchtend auf und zerspringt dann in Splitter. Eine Lichtsäule steigt auf, die Rückseite einer Karte kommt heraus, und das Päckchen fällt weg. Die Karte „Phas“ erscheint, unter „Ihr Kartenpäckchen: Papier“ und „Neue Karte“.",
-     "legende": "Mit dem Finger die gestrichelte Linie entlangfahren öffnet das Päckchen einer Papierkarte."
-    },
-    {
-     "image": "Screenshots/lux_carte_ouverte_43.png",
-     "alt": "Die geöffnete Karte im Carnet, in drei Bildschirmen. 1. Die sehr seltene Karte „gënschteg“ in einem violetten Schein; darunter „Gewonnen am 12. Dezember 2026 bei Wuertplaz“, dann die Schaltflächen „Teilen“, „Abgeben“ und ein Schloss. 2. Die seltene Karte „Noperschaft“ in einem blauen Schein und ein Hilfesatz: „Tippen Sie auf die Karte, um sie umzudrehen. Lassen Sie den Finger darauf, um sie zu neigen.“ 3. Die Karte „gënschteg“, gesperrt: das Schloss ist golden und „Abgeben“ ausgegraut.",
-     "legende": "Unter der geöffneten Karte: wann und wo Sie sie gewonnen haben, und ein Schloss, damit Sie sie nicht versehentlich weitergeben."
-    },
-    {
-     "image": "Screenshots/lux_carnet_43.png",
-     "alt": "Das Carnet, in vier Bildschirmen. 1. Die Suche nach „ver“ findet vier Karten, darunter „Verwaltung“ und „ugetraff“. 2. Die Serien, sortiert nach „Fast vollständig“: Die Landschaften, 36 von 90, die gewonnenen Karten farbig, die anderen grau. 3. Oben das Thema des Tages, Niveau A2 · Schule und Studium, 1 von 20; weiter unten die Serie des Themas, jedes leere Feld mit seiner Bedeutung. 4. Oben im Carnet „Adventskalenner: 12 Türchen zu öffnen“, das Thema des Tages und „4 Karten eine Wiederholung vor dem Ziel“.",
-     "legende": "Ein Wort suchen, die Serien sortieren, dem Thema des Tages folgen und die Karten kurz vor dem Ziel sehen."
-    },
-    {
-     "image": "Screenshots/lux_adventskalenner_43.png",
-     "alt": "Der Adventskalenner, in drei Bildschirmen. 1. Oben im Carnet ein grünes Band „Adventskalenner: 5 Türchen zu öffnen“; der Filter „Adventskalenner“ zeigt die schon gefundenen Karten: Händschen, Schal, Kleeschen, Schnéiflack, Schnéi, Wanter. 2. Der Kalender: „Ein Türchen pro Tag, vom 1. bis 24. Dezember. Ein vergessenes Türchen wartet bis zum 6. Januar auf Sie.“ Vierundzwanzig Türchen durcheinander; die geöffneten zeigen ihre Karte, die noch zu öffnenden sind golden umrandet. 3. Ein geöffnetes Türchen: „Ihr Kartenpäckchen: Adventskalenner“, die Karte „Schockela“ (Schokolade), unter „Neue Karte“ und „Die Landschaften · 38/90“.",
-     "legende": "Der Adventskalenner: jeden Tag ein Winterwort, bis zum 24. Dezember."
-    },
-    {
-     "image": "Screenshots/lux_fiche_jeu_wuertplaz.png",
-     "alt": "Der Steckbrief des Spiels Wuertplaz. Vier Kacheln: 1 925 Wörter zu gewinnen, 53 schon in Ihrem Carnet, 9,3 Karten pro Gitter im Schnitt und seine seltenste Karte, „Ënn“. Darunter „Seine Wörter, nach Seltenheit“: sehr selten 14 %, selten 20 %, ungewöhnlich 31 %, häufig 35 %.",
-     "legende": "In Spiller sagt der Steckbrief eines Spiels, was es Ihnen einbringen kann."
-    },
-    {
-     "image": "Screenshots/lux_titres.png",
-     "alt": "Mäi Lëtzebuergesch, „🏅 Meine Titel (5 von 11)“: „Ein gewonnener Titel bleibt für immer Ihrer.“ Fünf gewonnene Titel, in Farbe: Erste Karte, Kleine Sammlung, Glückliche Hand, Alle vier Seltenheiten, Geschenk erhalten. Sechs Titel noch grau, mit einem Schloss: Schöne Sammlung, Große Sammlung, Vollständige Serie, Rundgang durch die Spiele, Papierkarte, Voller Kalender.",
-     "legende": "Elf Titel, die Sie beim Spielen gewinnen."
-    }
-   ],
-   "image": "Screenshots/lux_fiche_du_mot_43.png",
-   "image_alt": "Der Eintrag des Wortes „goen“, in drei Bildschirmen. 1. Oben die Karte als Vorschaubild und drei Plaketten: „Niveau A1 · Verben 1 · 1/32“, „Häufig“, „Einmal gewonnen“, dann der Steckbrief: Verb, Partizip „gaangen“, Hilfsverb „sinn“, Aussprache, Niveau A1, die Bedeutung auf Deutsch, Englisch und Portugiesisch, die Häufigkeit und die Schaltfläche „Anhören“. 2. Die Bedeutungen, dann der Konjugationsreiter, geöffnet auf dem Perfekt: „si gaangen“, „bass gaangen“… und die anderen Formen des Wortes, die gewonnenen fett. 3. Für das Wort „Haus“: „Wo Sie dieses Wort wiederfinden“, ein Balken für Kräizwuert (7 Gitter, 2,5 % von 285) und einer für Wuertlück (2 Sätze); dieselbe Serie, die Karte „Haus“ und elf leere Felder mit ihrem Wort; die Kurve der Wiederholungen, die bis Stufe 3 steigt, nach einem roten Punkt bei 0 neu beginnt und bis Stufe 4 wieder aufsteigt.",
-   "image_legende": "Der Eintrag des Wortes: sein Steckbrief, seine Konjugation, seine Serie, wo Sie es wiederfinden und seine Wiederholungen im Lauf der Zeit. Die Bildschirme sind auf Französisch."
   }
  ]
 }
