@@ -137,6 +137,9 @@ object AdventsKalenner {
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(16f), dp(20f), dp(16f), dp(24f))
         }
+        // Sans cela, la croix se range sous la barre d'état : voir
+        // [FicheComplete.ecarterDesBarres].
+        FicheComplete.ecarterDesBarres(voile, hote)
         voile.addView(ScrollView(ctx).apply {
             isFillViewport = true
             addView(colonne)

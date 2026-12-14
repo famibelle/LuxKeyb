@@ -15,6 +15,10 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - **La pochette va maintenant à pleine vitesse.** La correction précédente ne réglait que la moitié du problème : le sachet redécoupait aussi son contour dentelé à chaque image, et c'est l'opération que les téléphones modestes paient le plus cher. Le contour est désormais peint plutôt que découpé. Sur un Galaxy A21s, le sachet au repos passait de moins d'une image par seconde à vingt-deux ; il en tient maintenant soixante, tout ce que l'écran sait afficher.
 
+### 🐛 Corrections
+
+- **La fiche d'un mot se referme de nouveau.** Sur les téléphones récents, sa croix se rangeait sous la barre d'état : le doigt déroulait les notifications au lieu de fermer la page. Même correction pour l'Adventskalenner.
+
 ## [46.2.1] - 2026-12-14
 
 ### ⚡ Rapidité

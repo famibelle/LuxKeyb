@@ -20,6 +20,8 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.example.kreyolkeyboard.R
 import com.example.kreyolkeyboard.TranslationDictionary
 
@@ -63,6 +65,34 @@ object FicheComplete {
      * l'[AdventsKalenner]) : Retour ferme la plus haute avant la carte.
      */
     const val SURCOUCHE = "surcouche"
+
+    /**
+     * Écarte des barres du système une page posée par-dessus le carnet.
+     *
+     * L'appli est bord à bord (voir `BordABord`) : une page ajoutée à l'hôte
+     * commence au tout premier point de l'écran, donc **sous la barre d'état**,
+     * et la croix de fermeture se retrouve dans la zone où le doigt déroule les
+     * notifications. Signalé en vidéo sur un Redmi le 2026-12-14 : la fiche d'un
+     * mot ne se fermait plus du tout, chaque appui ouvrant le volet du système.
+     *
+     * L'écart se mesure par rapport à la place de l'hôte dans la fenêtre : s'il
+     * est déjà sous la barre (avant Android 15, ou dans un dialogue qui s'en
+     * écarte), il ne reste rien à retrancher.
+     */
+    fun ecarterDesBarres(page: View, hote: View) {
+        val encarts = ViewCompat.getRootWindowInsets(hote) ?: return
+        val barres = encarts.getInsets(
+            WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        )
+        val ou = IntArray(2).also { hote.getLocationInWindow(it) }
+        val racine = hote.rootView
+        page.setPadding(
+            maxOf(0, barres.left - ou[0]),
+            maxOf(0, barres.top - ou[1]),
+            maxOf(0, barres.right - (racine.width - ou[0] - hote.width)),
+            maxOf(0, barres.bottom - (racine.height - ou[1] - hote.height))
+        )
+    }
 
     /**
      * Ce que la page affiche, lu hors du fil principal. Le Wierderbuch lit le
@@ -115,6 +145,7 @@ object FicheComplete {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20f), dp(8f), dp(20f), dp(32f))
         }
+        ecarterDesBarres(page, hote)
         // La barre du haut garde la croix hors du texte qui défile dessous.
         val barre = dp(52f)
         page.addView(ScrollView(ctx).apply { addView(colonne) }, FrameLayout.LayoutParams(-1, -1).apply { topMargin = barre })
