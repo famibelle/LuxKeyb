@@ -11202,7 +11202,9 @@ class SettingsActivity : AppCompatActivity() {
             val colonne = LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
                 setBackgroundColor(Color.WHITE)
-                setPadding(40, 36, 40, 44)
+                // À droite, de quoi loger la croix sans que le mot passe
+                // dessous.
+                setPadding(40, 36, if (dialogue != null) enDp(60) else 40, 44)
             }
 
             colonne.addView(TextView(activity).apply {
@@ -11329,9 +11331,21 @@ class SettingsActivity : AppCompatActivity() {
                     ouvrirLod(activity, resultat.mot)
                     dialogue?.dismiss()
                 })
+
+                // Pour qui arrive au bas d'une fiche longue : la croix est
+                // restée tout en haut, et les deux boutons ci-dessus ne
+                // ferment la fiche qu'en passant, comme effet de leur action.
+                if (dialogue != null) addView(boutonFiche(
+                    activity, getString(R.string.fermer),
+                    Color.WHITE, Color.parseColor("#666666"), Color.parseColor("#DDDDDD")
+                ) {
+                    dialogue.dismiss()
+                }.apply {
+                    (layoutParams as LinearLayout.LayoutParams).topMargin = 20
+                })
             })
 
-            return ScrollView(activity).apply {
+            val defilant = ScrollView(activity).apply {
                 addView(colonne)
                 // Affichage bord à bord (Android 15) : la fenêtre passe sous la
                 // barre de navigation, le bas de la fiche doit la contourner.
@@ -11343,6 +11357,41 @@ class SettingsActivity : AppCompatActivity() {
                     vue.setPadding(0, 0, 0, barres.bottom)
                     insets
                 }
+            }
+            // Une fois chargée, la fiche prend tout l'écran : il ne reste plus
+            // rien à toucher à côté d'elle pour la fermer, et il n'y avait que
+            // le Retour du système (signalé par le propriétaire, 2026-12-14).
+            // La croix est posée par dessus le défilant, dans un cadre, donc
+            // elle ne part pas avec le texte qui défile. Dans le panneau des
+            // tablettes, il n'y a rien à fermer.
+            if (dialogue == null) return defilant
+            return FrameLayout(activity).apply {
+                addView(
+                    defilant,
+                    FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
+                )
+                addView(TextView(activity).apply {
+                    text = "✕"
+                    textSize = 18f
+                    gravity = Gravity.CENTER
+                    setTextColor(Color.parseColor("#555555"))
+                    contentDescription = getString(R.string.fermer)
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        setColor(Color.parseColor("#EFEFEF"))
+                        setStroke(2, Color.parseColor("#DDDDDD"))
+                    }
+                    isClickable = true
+                    setOnClickListener { dialogue.dismiss() }
+                    layoutParams = FrameLayout.LayoutParams(enDp(40), enDp(40)).apply {
+                        gravity = Gravity.TOP or Gravity.END
+                        topMargin = enDp(12)
+                        marginEnd = enDp(12)
+                    }
+                })
             }
         }
 
