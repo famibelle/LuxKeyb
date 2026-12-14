@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [45.2.1] - 2026-12-14
+
+### 🐛 Corrections
+
+- **La fiche d'un mot se referme d'un geste qui se voit.** Une fois chargée, elle occupait tout l'écran et il n'y avait plus que le Retour du téléphone pour en sortir : elle a maintenant une croix en haut à droite, qui reste en place quand on fait défiler, et un bouton « Fermer » tout en bas.
+
 ## [45.2.0] - 2026-12-14
 
 ### ✨ Améliorations
