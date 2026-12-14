@@ -1,9 +1,40 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.2.1",
+ "derniere_version": "46.2.2",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.2",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "⚡",
+     "titre": "Rapidez",
+     "points": [
+      {
+       "titre": "A saqueta já vai à velocidade máxima",
+       "texte": "A correção anterior resolvia apenas metade do problema: a saqueta também voltava a recortar o seu contorno serrilhado em cada imagem, e é a operação que os telemóveis mais modestos pagam mais caro. O contorno passa a ser pintado em vez de recortado. Num Galaxy A21s, a saqueta em repouso passava de menos de uma imagem por segundo para vinte e duas; agora aguenta sessenta, tudo o que o ecrã sabe mostrar."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "A ficha de uma palavra volta a fechar-se",
+       "texte": "Nos telemóveis recentes, a cruz de fecho ficava debaixo da barra de estado: o dedo abria as notificações em vez de fechar a página. Mesma correção para o Adventskalenner."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "46.2.1",
    "date": "2026-12-14",
@@ -196,39 +227,6 @@
    "image": "Screenshots/lux_fiche_fermer_4521.png",
    "image_alt": "Duas capturas lado a lado da ficha da palavra «Haus» no Wierderbuch. À esquerda, o topo da ficha: a palavra «Haus», «Nom neutre» (substantivo neutro), o botão «Écouter» (ouvir), o sentido «maison» (casa) e as frases de exemplo, com uma cruz cinzenta num círculo claro no canto superior direito. À direita, o fim da mesma ficha depois de deslizar: a cruz continua no mesmo sítio e, por baixo dos botões «Voir ma carte dans Mäi Carnet», «Copier le mot» e «Voir sur le dictionnaire officiel», há agora um botão «Fermer» (fechar). Os ecrãs estão em francês.",
    "image_legende": "Duas saídas de uma ficha, em vez de só o botão Voltar."
-  },
-  {
-   "version": "45.2.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "O pacote tornou-se um verdadeiro pacote de cartas",
-       "texte": "Película brilhante, bandas de selagem caneladas em cima e em baixo, uma fenda de suspensão como nos pacotes que se tiram de um expositor: o objecto que se compra no quiosque chega agora ao seu ecrã. Continua a abrir-se com o dedo, ao longo do picotado."
-      },
-      {
-       "titre": "Vê-se o que está lá dentro",
-       "texte": "No lugar do emblema, três versos de cartas em leque, e o nome do pacote sobre uma faixa. Quando a tira se solta, leva consigo a selagem e a sua fenda, tal como no real."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_452.gif",
-     "alt": "O novo pacote, do saco fechado até à carta. 1. Um saco vermelho brilhante, de bordos serrilhados, com uma larga banda de selagem canelada em cima furada por uma fenda de suspensão, uma segunda selagem em baixo, o título «Dageswuert» numa faixa e três versos de cartas em leque ao centro. 2. Um dedo segue o picotado, que fecha a parte de baixo da selagem: a aba solta-se, levando a fenda, e parte em estilhaços vermelhos, brancos e dourados. 3. Uma coluna de luz sobe e a carta sai do saco, que cai. 4. A carta do dia aparece em grande sob o título «Votre pochette : Mot du jour» (o seu pacote: palavra do dia). Os ecrãs estão em francês.",
-     "legende": "O pacote tem agora o ar de um verdadeiro pacote de cartas."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_452.gif",
-   "image_alt": "O novo pacote, do saco fechado até à carta. 1. Um saco vermelho brilhante, de bordos serrilhados, com uma larga banda de selagem canelada em cima furada por uma fenda de suspensão, uma segunda selagem em baixo, o título «Dageswuert» numa faixa e três versos de cartas em leque ao centro. 2. Um dedo segue o picotado, que fecha a parte de baixo da selagem: a aba solta-se, levando a fenda, e parte em estilhaços vermelhos, brancos e dourados. 3. Uma coluna de luz sobe e a carta sai do saco, que cai. 4. A carta do dia aparece em grande sob o título «Votre pochette : Mot du jour» (o seu pacote: palavra do dia). Os ecrãs estão em francês.",
-   "image_legende": "O pacote tem agora o ar de um verdadeiro pacote de cartas."
   }
  ]
 }

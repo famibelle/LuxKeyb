@@ -1,9 +1,40 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.2.1",
+ "derniere_version": "46.2.2",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.2",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "⚡",
+     "titre": "Speed",
+     "points": [
+      {
+       "titre": "The pack now runs at full speed",
+       "texte": "The previous fix only solved half the problem: the sachet was also re-cutting its serrated outline on every frame, and that is the operation modest phones pay for the most. The outline is now painted rather than cut out. On a Galaxy A21s, the resting sachet went from under one frame a second to twenty-two; it now holds sixty, everything the screen can show."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "A word's card closes again",
+       "texte": "On recent phones its close cross was tucked under the status bar: your finger pulled down the notifications instead of closing the page. Same fix for the Adventskalenner."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "46.2.1",
    "date": "2026-12-14",
@@ -196,39 +227,6 @@
    "image": "Screenshots/lux_fiche_fermer_4521.png",
    "image_alt": "Two screenshots side by side of the entry for the word “Haus” in Wierderbuch. On the left, the top of the entry: the word “Haus”, “Nom neutre” (neuter noun), the “Écouter” (listen) button, the sense “maison” (house) and its example sentences, with a grey cross in a pale circle at the top right. On the right, the bottom of the same entry after scrolling: the cross is still in the same place, and below the “Voir ma carte dans Mäi Carnet”, “Copier le mot” and “Voir sur le dictionnaire officiel” buttons there is now a “Fermer” (close) button. The screens are in French.",
    "image_legende": "Two ways out of an entry, instead of the phone’s Back button alone."
-  },
-  {
-   "version": "45.2.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The pack has become a real card packet",
-       "texte": "Glossy film, ribbed seal bands at the top and bottom, a hanging slot like the packets you lift off a shop display: the thing you buy at a kiosk now arrives on your screen. You still open it with your finger, along the dots."
-      },
-      {
-       "titre": "You can see what is inside",
-       "texte": "In place of the emblem, three card backs fanned out, and the pack's name set on a banner. When the strip comes away it takes the seal and its slot with it, just like the real thing."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_452.gif",
-     "alt": "The new pack, from the sealed sachet to the card. 1. A glossy red sachet with zigzag edges, a wide ribbed seal at the top pierced by a hanging slot, a second seal at the bottom, the title “Dageswuert” on a banner and three card backs fanned out in the middle. 2. A finger follows the dots, which close the bottom of the top seal: the flap comes away, taking the slot with it, and bursts into red, white and gold shards. 3. A column of light rises and the card comes out of the sachet, which falls. 4. The card of the day fills the screen under the title “Votre pochette : Mot du jour” (your pack: word of the day). The screens are in French.",
-     "legende": "The pack now looks like a real packet of cards."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_452.gif",
-   "image_alt": "The new pack, from the sealed sachet to the card. 1. A glossy red sachet with zigzag edges, a wide ribbed seal at the top pierced by a hanging slot, a second seal at the bottom, the title “Dageswuert” on a banner and three card backs fanned out in the middle. 2. A finger follows the dots, which close the bottom of the top seal: the flap comes away, taking the slot with it, and bursts into red, white and gold shards. 3. A column of light rises and the card comes out of the sachet, which falls. 4. The card of the day fills the screen under the title “Votre pochette : Mot du jour” (your pack: word of the day). The screens are in French.",
-   "image_legende": "The pack now looks like a real packet of cards."
   }
  ]
 }

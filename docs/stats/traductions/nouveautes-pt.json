@@ -1,4 +1,27 @@
 {
+  "46.2.2": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Rapidez",
+        "points": [
+          {
+            "titre": "A saqueta já vai à velocidade máxima",
+            "texte": "A correção anterior resolvia apenas metade do problema: a saqueta também voltava a recortar o seu contorno serrilhado em cada imagem, e é a operação que os telemóveis mais modestos pagam mais caro. O contorno passa a ser pintado em vez de recortado. Num Galaxy A21s, a saqueta em repouso passava de menos de uma imagem por segundo para vinte e duas; agora aguenta sessenta, tudo o que o ecrã sabe mostrar."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "A ficha de uma palavra volta a fechar-se",
+            "texte": "Nos telemóveis recentes, a cruz de fecho ficava debaixo da barra de estado: o dedo abria as notificações em vez de fechar a página. Mesma correção para o Adventskalenner."
+          }
+        ]
+      }
+    ]
+  },
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
   "46.2.1": {
     "intro": "",

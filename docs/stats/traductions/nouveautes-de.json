@@ -1,4 +1,27 @@
 {
+  "46.2.2": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Geschwindigkeit",
+        "points": [
+          {
+            "titre": "Die Tüte läuft jetzt mit voller Geschwindigkeit",
+            "texte": "Die vorige Korrektur löste nur die Hälfte des Problems: Die Tüte schnitt auch ihre gezackte Kontur bei jedem Bild neu aus, und genau das kostet einfache Telefone am meisten. Die Kontur wird jetzt gemalt statt ausgeschnitten. Auf einem Galaxy A21s kam die ruhende Tüte von weniger als einem Bild pro Sekunde auf zweiundzwanzig; jetzt hält sie sechzig, alles, was der Bildschirm zeigen kann."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Wortkarte lässt sich wieder schließen",
+            "texte": "Auf neueren Telefonen lag ihr Schließkreuz unter der Statusleiste: Der Finger zog die Benachrichtigungen herunter, statt die Seite zu schließen. Dieselbe Korrektur für den Adventskalenner."
+          }
+        ]
+      }
+    ]
+  },
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
   "46.2.1": {
     "intro": "",

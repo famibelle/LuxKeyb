@@ -1,4 +1,27 @@
 {
+  "46.2.2": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Speed",
+        "points": [
+          {
+            "titre": "The pack now runs at full speed",
+            "texte": "The previous fix only solved half the problem: the sachet was also re-cutting its serrated outline on every frame, and that is the operation modest phones pay for the most. The outline is now painted rather than cut out. On a Galaxy A21s, the resting sachet went from under one frame a second to twenty-two; it now holds sixty, everything the screen can show."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "A word's card closes again",
+            "texte": "On recent phones its close cross was tucked under the status bar: your finger pulled down the notifications instead of closing the page. Same fix for the Adventskalenner."
+          }
+        ]
+      }
+    ]
+  },
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
   "46.2.1": {
     "intro": "",

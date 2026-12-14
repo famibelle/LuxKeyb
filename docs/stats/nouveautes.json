@@ -1,9 +1,40 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.2.1",
+ "derniere_version": "46.2.2",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.2",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "⚡",
+     "titre": "Rapidité",
+     "points": [
+      {
+       "titre": "La pochette va maintenant à pleine vitesse",
+       "texte": "La correction précédente ne réglait que la moitié du problème : le sachet redécoupait aussi son contour dentelé à chaque image, et c'est l'opération que les téléphones modestes paient le plus cher. Le contour est désormais peint plutôt que découpé. Sur un Galaxy A21s, le sachet au repos passait de moins d'une image par seconde à vingt-deux ; il en tient maintenant soixante, tout ce que l'écran sait afficher."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "La fiche d'un mot se referme de nouveau",
+       "texte": "Sur les téléphones récents, sa croix se rangeait sous la barre d'état : le doigt déroulait les notifications au lieu de fermer la page. Même correction pour l'Adventskalenner."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "46.2.1",
    "date": "2026-12-14",
@@ -196,39 +227,6 @@
    "image": "Screenshots/lux_fiche_fermer_4521.png",
    "image_alt": "Deux captures côte à côte de la fiche du mot « Haus » dans le Wierderbuch. À gauche, le haut de la fiche : le mot « Haus », « Nom neutre », le bouton « Écouter », le sens « maison » et ses phrases d'exemple, avec une croix grise dans un rond clair en haut à droite. À droite, le bas de la même fiche après défilement : la croix est toujours à la même place, et sous les boutons « Voir ma carte dans Mäi Carnet », « Copier le mot » et « Voir sur le dictionnaire officiel » s'ajoute un bouton « Fermer ».",
    "image_legende": "Deux façons de sortir d'une fiche, au lieu du seul Retour du téléphone."
-  },
-  {
-   "version": "45.2.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "La pochette est devenue un vrai sachet de cartes",
-       "texte": "Film brillant, bandes de soudure cannelées en haut et en bas, fente de suspension comme sur les sachets qu'on décroche d'un présentoir : c'est l'objet qu'on achète en kiosque qui arrive sur votre écran. On l'ouvre toujours du doigt, le long des pointillés."
-      },
-      {
-       "titre": "On voit ce qu'il y a dedans",
-       "texte": "À la place de l'emblème, trois dos de cartes en éventail, et le titre de la pochette posé sur un bandeau. Quand la bande part, elle emporte la soudure et sa fente, comme pour de vrai."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_452.gif",
-     "alt": "La nouvelle pochette, du sachet fermé à la carte. 1. Un sachet rouge brillant, bords dentelés, avec une large bande de soudure cannelée en haut percée d'une fente de suspension, une seconde soudure en bas, le titre « Dageswuert » sur un bandeau et trois dos de cartes en éventail au milieu. 2. Un doigt suit les pointillés, qui ferment le bas de la soudure du haut : le rabat se détache, emportant la fente, et part en éclats rouges, blancs et dorés. 3. Une colonne de lumière monte et la carte sort du sachet, qui tombe. 4. La carte du jour s'affiche en grand sous le titre « Votre pochette : Mot du jour ».",
-     "legende": "La pochette a pris l'allure d'un vrai sachet de cartes."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_452.gif",
-   "image_alt": "La nouvelle pochette, du sachet fermé à la carte. 1. Un sachet rouge brillant, bords dentelés, avec une large bande de soudure cannelée en haut percée d'une fente de suspension, une seconde soudure en bas, le titre « Dageswuert » sur un bandeau et trois dos de cartes en éventail au milieu. 2. Un doigt suit les pointillés, qui ferment le bas de la soudure du haut : le rabat se détache, emportant la fente, et part en éclats rouges, blancs et dorés. 3. Une colonne de lumière monte et la carte sort du sachet, qui tombe. 4. La carte du jour s'affiche en grand sous le titre « Votre pochette : Mot du jour ».",
-   "image_legende": "La pochette a pris l'allure d'un vrai sachet de cartes."
   }
  ]
 }

@@ -1,9 +1,40 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.2.1",
+ "derniere_version": "46.2.2",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.2",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "⚡",
+     "titre": "Geschwindigkeit",
+     "points": [
+      {
+       "titre": "Die Tüte läuft jetzt mit voller Geschwindigkeit",
+       "texte": "Die vorige Korrektur löste nur die Hälfte des Problems: Die Tüte schnitt auch ihre gezackte Kontur bei jedem Bild neu aus, und genau das kostet einfache Telefone am meisten. Die Kontur wird jetzt gemalt statt ausgeschnitten. Auf einem Galaxy A21s kam die ruhende Tüte von weniger als einem Bild pro Sekunde auf zweiundzwanzig; jetzt hält sie sechzig, alles, was der Bildschirm zeigen kann."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Die Wortkarte lässt sich wieder schließen",
+       "texte": "Auf neueren Telefonen lag ihr Schließkreuz unter der Statusleiste: Der Finger zog die Benachrichtigungen herunter, statt die Seite zu schließen. Dieselbe Korrektur für den Adventskalenner."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "46.2.1",
    "date": "2026-12-14",
@@ -196,39 +227,6 @@
    "image": "Screenshots/lux_fiche_fermer_4521.png",
    "image_alt": "Zwei Screenshots nebeneinander vom Wortblatt zu „Haus“ in Wierderbuch. Links der obere Teil: das Wort „Haus“, „Nom neutre“ (sächliches Substantiv), die Schaltfläche „Écouter“ (anhören), die Bedeutung „maison“ (Haus) und ihre Beispielsätze, oben rechts ein graues Kreuz in einem hellen Kreis. Rechts derselbe Blattteil nach dem Blättern: Das Kreuz steht noch an derselben Stelle, und unter den Schaltflächen „Voir ma carte dans Mäi Carnet“, „Copier le mot“ und „Voir sur le dictionnaire officiel“ steht jetzt eine Schaltfläche „Fermer“ (schließen). Die Oberfläche ist auf Französisch.",
    "image_legende": "Zwei Wege aus einem Wortblatt statt nur der Zurück-Taste."
-  },
-  {
-   "version": "45.2.0",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Die Tüte ist eine echte Kartentüte geworden",
-       "texte": "Glänzende Folie, geriffelte Siegelbänder oben und unten, ein Aufhängeloch wie bei den Tüten am Ladenaufsteller: Was man am Kiosk kauft, liegt jetzt auf Ihrem Bildschirm. Geöffnet wird sie weiterhin mit dem Finger, der Perforation entlang."
-      },
-      {
-       "titre": "Man sieht, was drin ist",
-       "texte": "Statt des Emblems drei aufgefächerte Kartenrückseiten, und der Name der Tüte auf einem Band. Löst sich der Streifen, nimmt er das Siegel und sein Loch mit, genau wie im Echten."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_452.gif",
-     "alt": "Die neue Tüte, von der verschlossenen Tüte bis zur Karte. 1. Eine glänzend rote Tüte mit gezacktem Rand, oben ein breites geriffeltes Siegelband mit Aufhängeloch, unten ein zweites Siegel, der Titel „Dageswuert“ auf einem Band und drei aufgefächerte Kartenrückseiten in der Mitte. 2. Ein Finger folgt der Perforation, die das Siegel nach unten abschließt: Die Lasche löst sich samt Loch und zerstiebt in roten, weißen und goldenen Schnipseln. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus, die Tüte fällt. 4. Die Karte des Tages erscheint groß unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages). Die Bildschirme sind auf Französisch.",
-     "legende": "Die Tüte sieht jetzt aus wie eine echte Kartentüte."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_452.gif",
-   "image_alt": "Die neue Tüte, von der verschlossenen Tüte bis zur Karte. 1. Eine glänzend rote Tüte mit gezacktem Rand, oben ein breites geriffeltes Siegelband mit Aufhängeloch, unten ein zweites Siegel, der Titel „Dageswuert“ auf einem Band und drei aufgefächerte Kartenrückseiten in der Mitte. 2. Ein Finger folgt der Perforation, die das Siegel nach unten abschließt: Die Lasche löst sich samt Loch und zerstiebt in roten, weißen und goldenen Schnipseln. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus, die Tüte fällt. 4. Die Karte des Tages erscheint groß unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages). Die Bildschirme sind auf Französisch.",
-   "image_legende": "Die Tüte sieht jetzt aus wie eine echte Kartentüte."
   }
  ]
 }
