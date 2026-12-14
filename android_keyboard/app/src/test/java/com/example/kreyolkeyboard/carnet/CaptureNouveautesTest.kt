@@ -1142,9 +1142,11 @@ class CaptureNouveautesTest {
             // première image : sinon le GIF commence par une carte figée.
             avance(1500)
             var i = 0
-            repeat(72) {
+            // Douze images et demie par seconde, et plus d'images que la
+            // boucle n'en gardera : voir [gifFlottementPochette].
+            repeat(110) {
                 cadre(decor, "flottement", i++)
-                avance(125)
+                avance(80)
             }
             println("GIF flottement : $i images")
         } finally {
@@ -1187,9 +1189,16 @@ class CaptureNouveautesTest {
             }
             avance(500)
             var i = 0
-            repeat(72) {
+            // Douze images et demie par seconde, pas huit (46.2.1) : le
+            // flottement est un mouvement lent et continu, et à huit images
+            // le pas se voit. 80 ms tombe juste en centièmes de seconde,
+            // l'unité où un GIF range ses durées ; 125 ms, non, et ffmpeg
+            // tenait une image sur huit 40 ms de trop. On en prend plus que
+            // la boucle n'en gardera : le script choisit la longueur qui
+            // referme le mieux le cycle (`gif_nouveautes_46.py`).
+            repeat(110) {
                 cadre(decor, "flottement_pochette", i++)
-                avance(125)
+                avance(80)
             }
             println("GIF flottement pochette : $i images")
         } finally {

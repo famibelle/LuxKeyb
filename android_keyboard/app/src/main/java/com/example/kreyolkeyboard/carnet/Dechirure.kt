@@ -3,6 +3,7 @@ package com.example.kreyolkeyboard.carnet
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.DashPathEffect
@@ -334,8 +335,8 @@ class Dechirure(
             c.drawRoundRect(0f, 0f, l, h, 14f * d, 14f * d, paintColonne)
         }
         paintColonne.style = Paint.Style.FILL
-        c.scale(l / Ornement.LARGEUR, h / Ornement.HAUTEUR)
-        Ornement.dosOrne(c, meilleure, JeuCarte.PAPIER.couleur, JeuCarte.PAPIER.nom.uppercase(), JeuCarte.PAPIER.emoji)
+        paintDos.alpha = 255
+        c.drawBitmap(dosPret(l), 0f, 0f, paintDos)
         c.restore()
     }
 
@@ -637,21 +638,63 @@ class Dechirure(
      */
     private fun eventail(c: Canvas, alpha: Int) {
         val l = corps.width() * 0.40f
-        val h = l * Ornement.HAUTEUR / Ornement.LARGEUR
+        val bmp = dosPret(l)
+        val h = bmp.height.toFloat()
         val cx = corps.centerX()
         val cy = corps.centerY() + corps.height() * 0.07f
+        paintDos.alpha = alpha
         for ((angle, ecart) in listOf(-13f to -0.26f, 13f to 0.26f, 0f to 0f)) {
             c.save()
             c.translate(cx + l * ecart, cy)
             c.rotate(angle)
             c.translate(-l / 2f, -h / 2f)
-            c.scale(l / Ornement.LARGEUR, h / Ornement.HAUTEUR)
-            Ornement.dosOrne(
-                c, meilleure, JeuCarte.PAPIER.couleur,
-                JeuCarte.PAPIER.nom.uppercase(), JeuCarte.PAPIER.emoji
-            )
+            c.drawBitmap(bmp, 0f, 0f, paintDos)
             c.restore()
         }
+    }
+
+    /**
+     * Un dos gravé à la taille demandée, rendu une seule fois.
+     *
+     * [CadreOrne.dosOrne] est le dessin le plus cher de l'appli : trois
+     * rosaces guillochées, une différence de chemins, la ferronnerie des
+     * quatre angles, quarante perles et deux textes sur arc. Mesuré à 24 ms
+     * à la taille de l'éventail (Skia en logiciel, 2026-12-14). Le sachet le
+     * redessinait **trois fois par image** pendant qu'il respire, et une
+     * quatrième, plus grande, pendant que la carte sort : une image coûtait
+     * 116 ms au repos, si bien que le flottement avançait cinq fois par
+     * seconde au lieu de soixante. Filmé par le propriétaire sur un Redmi,
+     * le sachet tenait la même position cinq images de film d'affilée, puis
+     * sautait d'un coup.
+     *
+     * Rien là-dedans ne change d'une image à l'autre : ni la rareté, ni le
+     * jeu, ni la taille. On le rend donc une fois dans une image en mémoire,
+     * qu'il suffit ensuite de poser. Les deux tailles demandées pèsent
+     * ensemble moins de deux mégaoctets, rendues quand le sachet entre en
+     * scène et rendues à la mémoire quand il en sort.
+     */
+    private fun dosPret(largeur: Float): Bitmap {
+        val l = largeur.toInt().coerceAtLeast(1)
+        dosEnBoite[l]?.let { return it }
+        val h = (l * Ornement.HAUTEUR / Ornement.LARGEUR).toInt().coerceAtLeast(1)
+        val bmp = Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888)
+        val toile = Canvas(bmp)
+        toile.scale(l / Ornement.LARGEUR, h / Ornement.HAUTEUR)
+        Ornement.dosOrne(
+            toile, meilleure, JeuCarte.PAPIER.couleur,
+            JeuCarte.PAPIER.nom.uppercase(), JeuCarte.PAPIER.emoji
+        )
+        dosEnBoite[l] = bmp
+        return bmp
+    }
+
+    private val dosEnBoite = HashMap<Int, Bitmap>()
+    private val paintDos = Paint(Paint.FILTER_BITMAP_FLAG)
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        dosEnBoite.values.forEach { it.recycle() }
+        dosEnBoite.clear()
     }
 
     /** Le bord serti d'un sachet : de petites dents régulières. */
