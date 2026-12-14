@@ -1,5 +1,49 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "46.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die Karte im Tütchen bewegt sich von selbst",
+            "texte": "Die gerade gewonnene Karte stand völlig still, während dieselbe Karte in Mäi Carnet atmet: Sie schwebt jetzt, sobald man sie entdeckt, und eine Zeile darunter erinnert daran, dass ein Tippen sie umdreht und ein gehaltener Finger sie neigt."
+          },
+          {
+            "titre": "„Wörter zum Entdecken“ schlägt Wörter vor, die man wirklich schreibt",
+            "texte": "Die Liste schöpfte aus dem ganzen Wörterbuch, in dem die allermeisten Formen Wörter sind, die niemand schreibt: Sie schlägt jetzt alltägliche Wörter vor, wie das Wort des Tages."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die gerade gewonnene Karte in ihrem Tütchen, neun Sekunden lang, ohne dass jemand sie berührt. 1. Die Karte „Noperschaft“ liegt in der Bildschirmmitte unter der Überschrift „Votre pochette : Wuertmix“ (Ihr Tütchen). 2. Sie hebt und senkt sich langsam, driftet hin und her und schwankt, als hälte man sie in der Luft. 3. Darunter kursiv: „Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.“ (Tippen Sie auf die Karte, um sie umzudrehen; halten Sie den Finger darauf, um sie zu neigen). 4. Unten bleiben die Schaltflächen „Fermer“ und „Mon carnet“. Die Oberfläche ist auf Französisch.",
+        "legende": "Auch im Tütchen atmet die Karte, statt starr zu bleiben."
+      }
+    ]
+  },
+  "45.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Das Wortblatt schließt sich mit einer sichtbaren Geste",
+            "texte": "Einmal geladen füllte es den ganzen Bildschirm, und nur die Zurück-Taste des Telefons führte heraus: Jetzt gibt es oben rechts ein Kreuz, das beim Blättern an seinem Platz bleibt, und ganz unten eine Schaltfläche „Schließen“."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Screenshots nebeneinander vom Wortblatt zu „Haus“ in Wierderbuch. Links der obere Teil: das Wort „Haus“, „Nom neutre“ (sächliches Substantiv), die Schaltfläche „Écouter“ (anhören), die Bedeutung „maison“ (Haus) und ihre Beispielsätze, oben rechts ein graues Kreuz in einem hellen Kreis. Rechts derselbe Blattteil nach dem Blättern: Das Kreuz steht noch an derselben Stelle, und unter den Schaltflächen „Voir ma carte dans Mäi Carnet“, „Copier le mot“ und „Voir sur le dictionnaire officiel“ steht jetzt eine Schaltfläche „Fermer“ (schließen). Die Oberfläche ist auf Französisch.",
+        "legende": "Zwei Wege aus einem Wortblatt statt nur der Zurück-Taste."
+      }
+    ]
+  },
   "45.2.0": {
     "intro": "",
     "sections": [

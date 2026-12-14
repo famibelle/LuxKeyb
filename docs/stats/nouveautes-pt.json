@@ -1,9 +1,71 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "45.2.0",
+ "derniere_version": "46.0.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.0.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "A carta da saqueta mexe-se sozinha",
+       "texte": "A carta acabada de ganhar ficava imóvel, enquanto a mesma carta respira em Mäi Carnet: agora flutua assim que a descobrimos, e uma frase por baixo lembra que um toque a vira e que manter o dedo em cima a inclina."
+      },
+      {
+       "titre": "«Palavras a descobrir» propõe palavras que se escrevem mesmo",
+       "texte": "A lista ia buscar palavras a todo o dicionário, onde a grande maioria das formas são palavras que ninguém escreve: agora propõe palavras do dia a dia, como a palavra do dia."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_flottement_pochette_46.gif",
+     "alt": "A carta acabada de ganhar, na sua saqueta, durante nove segundos sem ninguém lhe tocar. 1. A carta «Noperschaft» está no meio do ecrã sob o título «Votre pochette : Wuertmix» (a sua saqueta). 2. Sobe e desce devagar, desliza de um lado para o outro e balança, como se estivesse suspensa no ar. 3. Por baixo, em itálico: «Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.» (toque na carta para a virar; mantenha o dedo em cima para a inclinar). 4. Em baixo ficam os botões «Fermer» e «Mon carnet». Os ecrãs estão em francês.",
+     "legende": "Também na saqueta a carta respira, em vez de ficar parada."
+    }
+   ],
+   "image": "Screenshots/lux_flottement_pochette_46.gif",
+   "image_alt": "A carta acabada de ganhar, na sua saqueta, durante nove segundos sem ninguém lhe tocar. 1. A carta «Noperschaft» está no meio do ecrã sob o título «Votre pochette : Wuertmix» (a sua saqueta). 2. Sobe e desce devagar, desliza de um lado para o outro e balança, como se estivesse suspensa no ar. 3. Por baixo, em itálico: «Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.» (toque na carta para a virar; mantenha o dedo em cima para a inclinar). 4. Em baixo ficam os botões «Fermer» e «Mon carnet». Os ecrãs estão em francês.",
+   "image_legende": "Também na saqueta a carta respira, em vez de ficar parada."
+  },
+  {
+   "version": "45.2.1",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "A ficha de uma palavra fecha-se com um gesto que se vê",
+       "texte": "Depois de carregada ocupava o ecrã todo e só o botão Voltar do telemóvel a fechava: passa a ter uma cruz no canto superior direito, que fica no lugar enquanto se desliza, e um botão «Fechar» no fim."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fiche_fermer_4521.png",
+     "alt": "Duas capturas lado a lado da ficha da palavra «Haus» no Wierderbuch. À esquerda, o topo da ficha: a palavra «Haus», «Nom neutre» (substantivo neutro), o botão «Écouter» (ouvir), o sentido «maison» (casa) e as frases de exemplo, com uma cruz cinzenta num círculo claro no canto superior direito. À direita, o fim da mesma ficha depois de deslizar: a cruz continua no mesmo sítio e, por baixo dos botões «Voir ma carte dans Mäi Carnet», «Copier le mot» e «Voir sur le dictionnaire officiel», há agora um botão «Fermer» (fechar). Os ecrãs estão em francês.",
+     "legende": "Duas saídas de uma ficha, em vez de só o botão Voltar."
+    }
+   ],
+   "image": "Screenshots/lux_fiche_fermer_4521.png",
+   "image_alt": "Duas capturas lado a lado da ficha da palavra «Haus» no Wierderbuch. À esquerda, o topo da ficha: a palavra «Haus», «Nom neutre» (substantivo neutro), o botão «Écouter» (ouvir), o sentido «maison» (casa) e as frases de exemplo, com uma cruz cinzenta num círculo claro no canto superior direito. À direita, o fim da mesma ficha depois de deslizar: a cruz continua no mesmo sítio e, por baixo dos botões «Voir ma carte dans Mäi Carnet», «Copier le mot» e «Voir sur le dictionnaire officiel», há agora um botão «Fermer» (fechar). Os ecrãs estão em francês.",
+   "image_legende": "Duas saídas de uma ficha, em vez de só o botão Voltar."
+  },
   {
    "version": "45.2.0",
    "date": "2026-12-14",
@@ -185,96 +247,6 @@
    "image": "Screenshots/lux_wierderbuch_44_3.png",
    "image_alt": "A ficha da palavra « gënschteg » no Wierderbuch, antes e agora. 1. Antes: a palavra, « Adjectif » (adjetivo), os sentidos « favorable » e « avantageux », duas frases de exemplo, as outras formas numa linha e dois botões. 2. Agora: sob « Adjectif », o botão « 🔊 Écouter » (ouvir); depois os sentidos, as duas frases de exemplo, cada uma com o seu botão 🔊, e o início do quadro « Identité du mot » (identidade da palavra): comparativo, superlativo, pronúncia. Os ecrãs estão em francês.",
    "image_legende": "A ficha de antes, e o topo da nova."
-  },
-  {
-   "version": "44.1.0",
-   "date": "2026-12-13",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A carta vira-se com um gesto rápido",
-       "texte": "Toque na carta aberta: ela vira com um movimento seco e depois pousa suavemente na sua ficha, numa só volta, como uma carta verdadeira virada com a ponta dos dedos. Durante o gesto, vê-se a carta a rodar em relevo."
-      },
-      {
-       "titre": "O verso da carta num relance",
-       "texte": "Vire uma carta: o verso cabe agora por inteiro, sem nada para deslizar. Mostra a palavra, a sua classe, o primeiro significado, de onde vem a carta e em que ponto está a sua revisão, com um pequeno indicador. Todo o resto está em «Ver a ficha completa»."
-      },
-      {
-       "titre": "Ouça as frases de exemplo",
-       "texte": "Em « Voir toute la fiche » (ver a ficha completa), cada frase de exemplo tem agora o seu botão 🔊. Toque nele e uma voz do dicionário oficial (lod.lu) lê-a para si: ouve a palavra numa frase verdadeira, com o sotaque e a entoação. Da primeira vez é precisa uma ligação: uma frase já ouvida volta a ouvir-se depois sem rede."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🔒",
-     "titre": "Privacidade",
-     "points": [
-      {
-       "titre": "O dicionário oficial não fica a saber nada sobre o seu telemóvel",
-       "texte": "Quando uma frase de exemplo é lida em voz alta, o pedido enviado ao lod.lu já não indica o modelo do seu telemóvel nem a versão do Android. Indica apenas «LuxKeyb», tal como promete a política de privacidade."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_demi_tour_44_1.gif",
-     "alt": "1. A carta rara «Noperschaft», aberta, de frente. 2. Um dedo toca-lhe: ela vira com um movimento seco e fica de perfil, em relevo. 3. A ficha chega do outro lado e pousa suavemente na horizontal. 4. Aparece a ficha da palavra: «Nom féminin» (nome feminino), a tradução «voisinage» (vizinhança) e duas frases de exemplo. O gesto é mostrado duas vezes, à velocidade real e depois em câmara lenta. Os ecrãs estão em francês.",
-     "legende": "Um movimento seco, depois a ficha pousa suavemente. À velocidade real, depois em câmara lenta."
-    },
-    {
-     "image": "Screenshots/lux_dos_carte_44_1.png",
-     "alt": "O verso da carta muito rara «gënschteg», antes e agora. 1. Antes: a palavra, a sua classe, dois significados, duas frases de exemplo e depois a lista das outras formas, cortada pelo fundo da carta. 2. Agora: em cima, a pastilha «Très rare» (muito rara) e o número «n° 003»; a palavra, «Adjectif» (adjetivo), a frase sobre a raridade e o significado «favorable»; duas caixas, «Votre carte» (a sua carta: ganha a 13 de dezembro de 2026 no Wuertplaz) e «Révision» (revisão: um indicador de seis níveis, nível 0 de 6, próxima revisão hoje); em baixo, o botão «Voir toute la fiche» (ver a ficha completa). Os ecrãs estão em francês.",
-     "legende": "O verso antigo, cortado em baixo, e o novo, que cabe por inteiro."
-    },
-    {
-     "image": "Screenshots/lux_phrase_son_44_1.gif",
-     "alt": "1. O verso da carta « gënschteg »; um dedo toca em « Voir toute la fiche » (ver a ficha completa). 2. A ficha da palavra abre-se e desliza até « Exemples » (exemplos). 3. Duas frases, cada uma com um botão redondo 🔊 à direita. 4. O dedo toca no 🔊 da segunda frase, « dee Restaurant huet vill Clienten, well e gënschteg läit »: o botão fica mais claro por um instante, enquanto o som chega. Os ecrãs estão em francês.",
-     "legende": "Um 🔊 no fim de cada frase de exemplo: um toque e ouve-a.",
-     "son": "sons/lux_phrase_genschteg_44_1.m4a",
-     "son_legende": "Ouça-a: « dee Restaurant huet vill Clienten, well e gënschteg läit » (« este restaurante tem muitos clientes, porque está bem situado »). Gravação do dicionário oficial (lod.lu)."
-    }
-   ],
-   "image": "Screenshots/lux_demi_tour_44_1.gif",
-   "image_alt": "1. A carta rara «Noperschaft», aberta, de frente. 2. Um dedo toca-lhe: ela vira com um movimento seco e fica de perfil, em relevo. 3. A ficha chega do outro lado e pousa suavemente na horizontal. 4. Aparece a ficha da palavra: «Nom féminin» (nome feminino), a tradução «voisinage» (vizinhança) e duas frases de exemplo. O gesto é mostrado duas vezes, à velocidade real e depois em câmara lenta. Os ecrãs estão em francês.",
-   "image_legende": "Um movimento seco, depois a ficha pousa suavemente. À velocidade real, depois em câmara lenta."
-  },
-  {
-   "version": "44.0.1",
-   "date": "2026-12-13",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "A carta sai mesmo do seu pacote",
-       "texte": "Quando abre o pacote de uma carta em papel, a tira rasgada voa para longe, a carta sobe por dentro, depois o pacote cai pelo fundo do ecrã e liberta-a. Antes, a parte de baixo da carta saía por baixo do pacote, e depois a carta passava de repente por cima dele."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pochette_papier_43.gif",
-     "alt": "O pacote de uma carta de papel, em animação. Um dedo rasga o pacote Wuertduell ao longo do tracejado, e a tira arrancada voa para fora do ecrã. Sobe uma coluna de luz, e o verso de uma carta sai pela abertura, com a parte de baixo ainda dentro do pacote. Depois o pacote cai, inclinando-se, sai pelo fundo do ecrã e liberta a carta. Aparece a carta «Phas».",
-     "legende": "A carta sobe de dentro do pacote, depois o pacote cai e liberta-a."
-    }
-   ],
-   "image": "Screenshots/lux_pochette_papier_43.gif",
-   "image_alt": "O pacote de uma carta de papel, em animação. Um dedo rasga o pacote Wuertduell ao longo do tracejado, e a tira arrancada voa para fora do ecrã. Sobe uma coluna de luz, e o verso de uma carta sai pela abertura, com a parte de baixo ainda dentro do pacote. Depois o pacote cai, inclinando-se, sai pelo fundo do ecrã e liberta a carta. Aparece a carta «Phas».",
-   "image_legende": "A carta sobe de dentro do pacote, depois o pacote cai e liberta-a."
   }
  ]
 }

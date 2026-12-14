@@ -1,5 +1,23 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "46.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_flottement_pochette_46.gif",
+        "alt": "La carte qu'on vient de gagner, dans sa pochette, pendant neuf secondes sans qu'on la touche. 1. La carte « Noperschaft », posée au milieu de l'écran sous le titre « Votre pochette : Wuertmix ». 2. Elle monte et descend lentement, dérive de gauche à droite et tangue, comme tenue en l'air. 3. Sous elle, en italique : « Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner. » 4. Les boutons « Fermer » et « Mon carnet » restent en bas.",
+        "legende": "Dans la pochette aussi, la carte respire au lieu de rester figée."
+      }
+    ]
+  },
+  "45.2.1": {
+    "images": [
+      {
+        "image": "Screenshots/lux_fiche_fermer_4521.png",
+        "alt": "Deux captures côte à côte de la fiche du mot « Haus » dans le Wierderbuch. À gauche, le haut de la fiche : le mot « Haus », « Nom neutre », le bouton « Écouter », le sens « maison » et ses phrases d'exemple, avec une croix grise dans un rond clair en haut à droite. À droite, le bas de la même fiche après défilement : la croix est toujours à la même place, et sous les boutons « Voir ma carte dans Mäi Carnet », « Copier le mot » et « Voir sur le dictionnaire officiel » s'ajoute un bouton « Fermer ».",
+        "legende": "Deux façons de sortir d'une fiche, au lieu du seul Retour du téléphone."
+      }
+    ]
+  },
   "45.2.0": {
     "images": [
       {

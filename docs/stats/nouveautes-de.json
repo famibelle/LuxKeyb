@@ -1,9 +1,71 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "45.2.0",
+ "derniere_version": "46.0.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.0.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Die Karte im Tütchen bewegt sich von selbst",
+       "texte": "Die gerade gewonnene Karte stand völlig still, während dieselbe Karte in Mäi Carnet atmet: Sie schwebt jetzt, sobald man sie entdeckt, und eine Zeile darunter erinnert daran, dass ein Tippen sie umdreht und ein gehaltener Finger sie neigt."
+      },
+      {
+       "titre": "„Wörter zum Entdecken“ schlägt Wörter vor, die man wirklich schreibt",
+       "texte": "Die Liste schöpfte aus dem ganzen Wörterbuch, in dem die allermeisten Formen Wörter sind, die niemand schreibt: Sie schlägt jetzt alltägliche Wörter vor, wie das Wort des Tages."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_flottement_pochette_46.gif",
+     "alt": "Die gerade gewonnene Karte in ihrem Tütchen, neun Sekunden lang, ohne dass jemand sie berührt. 1. Die Karte „Noperschaft“ liegt in der Bildschirmmitte unter der Überschrift „Votre pochette : Wuertmix“ (Ihr Tütchen). 2. Sie hebt und senkt sich langsam, driftet hin und her und schwankt, als hälte man sie in der Luft. 3. Darunter kursiv: „Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.“ (Tippen Sie auf die Karte, um sie umzudrehen; halten Sie den Finger darauf, um sie zu neigen). 4. Unten bleiben die Schaltflächen „Fermer“ und „Mon carnet“. Die Oberfläche ist auf Französisch.",
+     "legende": "Auch im Tütchen atmet die Karte, statt starr zu bleiben."
+    }
+   ],
+   "image": "Screenshots/lux_flottement_pochette_46.gif",
+   "image_alt": "Die gerade gewonnene Karte in ihrem Tütchen, neun Sekunden lang, ohne dass jemand sie berührt. 1. Die Karte „Noperschaft“ liegt in der Bildschirmmitte unter der Überschrift „Votre pochette : Wuertmix“ (Ihr Tütchen). 2. Sie hebt und senkt sich langsam, driftet hin und her und schwankt, als hälte man sie in der Luft. 3. Darunter kursiv: „Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.“ (Tippen Sie auf die Karte, um sie umzudrehen; halten Sie den Finger darauf, um sie zu neigen). 4. Unten bleiben die Schaltflächen „Fermer“ und „Mon carnet“. Die Oberfläche ist auf Französisch.",
+   "image_legende": "Auch im Tütchen atmet die Karte, statt starr zu bleiben."
+  },
+  {
+   "version": "45.2.1",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Das Wortblatt schließt sich mit einer sichtbaren Geste",
+       "texte": "Einmal geladen füllte es den ganzen Bildschirm, und nur die Zurück-Taste des Telefons führte heraus: Jetzt gibt es oben rechts ein Kreuz, das beim Blättern an seinem Platz bleibt, und ganz unten eine Schaltfläche „Schließen“."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fiche_fermer_4521.png",
+     "alt": "Zwei Screenshots nebeneinander vom Wortblatt zu „Haus“ in Wierderbuch. Links der obere Teil: das Wort „Haus“, „Nom neutre“ (sächliches Substantiv), die Schaltfläche „Écouter“ (anhören), die Bedeutung „maison“ (Haus) und ihre Beispielsätze, oben rechts ein graues Kreuz in einem hellen Kreis. Rechts derselbe Blattteil nach dem Blättern: Das Kreuz steht noch an derselben Stelle, und unter den Schaltflächen „Voir ma carte dans Mäi Carnet“, „Copier le mot“ und „Voir sur le dictionnaire officiel“ steht jetzt eine Schaltfläche „Fermer“ (schließen). Die Oberfläche ist auf Französisch.",
+     "legende": "Zwei Wege aus einem Wortblatt statt nur der Zurück-Taste."
+    }
+   ],
+   "image": "Screenshots/lux_fiche_fermer_4521.png",
+   "image_alt": "Zwei Screenshots nebeneinander vom Wortblatt zu „Haus“ in Wierderbuch. Links der obere Teil: das Wort „Haus“, „Nom neutre“ (sächliches Substantiv), die Schaltfläche „Écouter“ (anhören), die Bedeutung „maison“ (Haus) und ihre Beispielsätze, oben rechts ein graues Kreuz in einem hellen Kreis. Rechts derselbe Blattteil nach dem Blättern: Das Kreuz steht noch an derselben Stelle, und unter den Schaltflächen „Voir ma carte dans Mäi Carnet“, „Copier le mot“ und „Voir sur le dictionnaire officiel“ steht jetzt eine Schaltfläche „Fermer“ (schließen). Die Oberfläche ist auf Französisch.",
+   "image_legende": "Zwei Wege aus einem Wortblatt statt nur der Zurück-Taste."
+  },
   {
    "version": "45.2.0",
    "date": "2026-12-14",
@@ -185,96 +247,6 @@
    "image": "Screenshots/lux_wierderbuch_44_3.png",
    "image_alt": "Der Eintrag des Wortes „gënschteg“ im Wierderbuch, vorher und jetzt. 1. Vorher: das Wort, „Adjectif“ (Adjektiv), die Bedeutungen „favorable“ und „avantageux“, zwei Beispielsätze, die anderen Formen in einer Zeile und zwei Tasten. 2. Jetzt: unter „Adjectif“ die Taste „🔊 Écouter“ (anhören); dann die Bedeutungen, die zwei Beispielsätze, jeder mit seiner 🔊-Taste, und der Anfang der Tabelle „Identité du mot“ (Steckbrief des Wortes): Komparativ, Superlativ, Aussprache. Die Bildschirme sind auf Französisch.",
    "image_legende": "Der alte Eintrag und der Anfang des neuen."
-  },
-  {
-   "version": "44.1.0",
-   "date": "2026-12-13",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Die Karte dreht sich mit einer schnellen Bewegung um",
-       "texte": "Tippen Sie auf die geöffnete Karte: Sie kippt mit einem kurzen Ruck und legt sich dann sanft auf ihr Wortblatt, in einer einzigen Drehung, wie eine echte Karte, die man mit den Fingerspitzen umdreht. Während der Bewegung sieht man sie räumlich drehen."
-      },
-      {
-       "titre": "Die Rückseite der Karte auf einen Blick",
-       "texte": "Drehen Sie eine Karte um: Ihre Rückseite passt jetzt ganz hinein, ohne Scrollen. Dort stehen das Wort, seine Wortart, seine erste Bedeutung, woher die Karte kommt und wie weit ihre Wiederholung ist, mit einer kleinen Anzeige. Alles andere steht unter „Den ganzen Eintrag ansehen“."
-      },
-      {
-       "titre": "Die Beispielsätze anhören",
-       "texte": "In „Voir toute la fiche“ (ganzer Eintrag) hat jetzt jeder Beispielsatz seine eigene 🔊-Taste. Tippen Sie darauf, und eine Stimme aus dem offiziellen Wörterbuch (lod.lu) liest ihn Ihnen vor: Sie hören das Wort in einem echten Satz, mit Betonung und Satzmelodie. Beim ersten Mal ist eine Verbindung nötig: Ein schon gehörter Satz lässt sich danach auch ohne Netz wieder anhören."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🔒",
-     "titre": "Datenschutz",
-     "points": [
-      {
-       "titre": "Das offizielle Wörterbuch erfährt nichts über Ihr Telefon",
-       "texte": "Wenn ein Beispielsatz vorgelesen wird, nennt die Anfrage an lod.lu weder das Modell Ihres Telefons noch die Android-Version. Sie nennt nur „LuxKeyb“, genau wie es die Datenschutzerklärung verspricht."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_demi_tour_44_1.gif",
-     "alt": "1. Die seltene Karte „Noperschaft“, geöffnet, mit der Vorderseite nach oben. 2. Ein Finger tippt sie an: Sie kippt mit einem kurzen Ruck und steht seitlich, räumlich. 3. Ihr Wortblatt kommt von der anderen Seite und legt sich sanft flach. 4. Das Wortblatt erscheint: „Nom féminin“ (weibliches Substantiv), die Übersetzung „voisinage“ (Nachbarschaft) und zwei Beispielsätze. Die Bewegung wird zweimal gezeigt, in Echtzeit und dann in Zeitlupe. Die Bildschirme sind auf Französisch.",
-     "legende": "Ein kurzer Ruck, dann legt sich das Wortblatt sanft hin. In Echtzeit, dann in Zeitlupe."
-    },
-    {
-     "image": "Screenshots/lux_dos_carte_44_1.png",
-     "alt": "Die Rückseite der sehr seltenen Karte „gënschteg“, vorher und jetzt. 1. Vorher: das Wort, seine Wortart, zwei Bedeutungen, zwei Beispielsätze, dann die Liste der anderen Formen, unten von der Karte abgeschnitten. 2. Jetzt: oben das Abzeichen „Très rare“ (sehr selten) und die Nummer „n° 003“; das Wort, „Adjectif“ (Adjektiv), der Satz zur Seltenheit und die Bedeutung „favorable“; zwei Felder, „Votre carte“ (Ihre Karte: gewonnen am 13. Dezember 2026 bei Wuertplaz) und „Révision“ (Wiederholung: eine Anzeige mit sechs Stufen, Stufe 0 von 6, nächste Wiederholung heute); unten die Schaltfläche „Voir toute la fiche“ (den ganzen Eintrag ansehen). Die Bildschirme sind auf Französisch.",
-     "legende": "Die alte Rückseite, unten abgeschnitten, und die neue, die ganz hineinpasst."
-    },
-    {
-     "image": "Screenshots/lux_phrase_son_44_1.gif",
-     "alt": "1. Die Rückseite der Karte „gënschteg“; ein Finger tippt auf „Voir toute la fiche“ (ganzer Eintrag). 2. Der Eintrag öffnet sich und scrollt bis zu „Exemples“ (Beispiele). 3. Zwei Sätze, jeder mit einer runden 🔊-Taste rechts. 4. Der Finger tippt auf das 🔊 des zweiten Satzes, „dee Restaurant huet vill Clienten, well e gënschteg läit“: Die Taste wird kurz blasser, bis der Ton da ist. Die Bildschirme sind auf Französisch.",
-     "legende": "Ein 🔊 am Ende jedes Beispielsatzes: einmal tippen, und man hört ihn.",
-     "son": "sons/lux_phrase_genschteg_44_1.m4a",
-     "son_legende": "Hören Sie ihn an: „dee Restaurant huet vill Clienten, well e gënschteg läit“ („dieses Restaurant hat viele Gäste, weil es günstig liegt“). Aufnahme aus dem offiziellen Wörterbuch (lod.lu)."
-    }
-   ],
-   "image": "Screenshots/lux_demi_tour_44_1.gif",
-   "image_alt": "1. Die seltene Karte „Noperschaft“, geöffnet, mit der Vorderseite nach oben. 2. Ein Finger tippt sie an: Sie kippt mit einem kurzen Ruck und steht seitlich, räumlich. 3. Ihr Wortblatt kommt von der anderen Seite und legt sich sanft flach. 4. Das Wortblatt erscheint: „Nom féminin“ (weibliches Substantiv), die Übersetzung „voisinage“ (Nachbarschaft) und zwei Beispielsätze. Die Bewegung wird zweimal gezeigt, in Echtzeit und dann in Zeitlupe. Die Bildschirme sind auf Französisch.",
-   "image_legende": "Ein kurzer Ruck, dann legt sich das Wortblatt sanft hin. In Echtzeit, dann in Zeitlupe."
-  },
-  {
-   "version": "44.0.1",
-   "date": "2026-12-13",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Die Karte kommt wirklich aus ihrem Kartenpäckchen",
-       "texte": "Wenn Sie das Kartenpäckchen einer Papierkarte öffnen, fliegt der abgerissene Streifen davon, die Karte steigt von innen heraus, dann fällt das Kartenpäckchen unten aus dem Bildschirm und gibt sie frei. Vorher ragte der untere Rand der Karte unter dem Kartenpäckchen hervor, dann sprang die Karte plötzlich darüber."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pochette_papier_43.gif",
-     "alt": "Das Kartenpäckchen einer Papierkarte, als Animation. Ein Finger reißt das Wuertduell-Päckchen entlang der gestrichelten Linie auf, und der abgerissene Streifen fliegt aus dem Bild. Eine Lichtsäule steigt auf, und die Rückseite einer Karte kommt aus der Öffnung, ihr unterer Teil noch im Päckchen. Dann fällt das Päckchen schräg nach unten aus dem Bild und gibt die Karte frei. Die Karte „Phas“ erscheint.",
-     "legende": "Die Karte steigt aus dem Inneren des Kartenpäckchens, dann fällt das Päckchen herunter und gibt sie frei."
-    }
-   ],
-   "image": "Screenshots/lux_pochette_papier_43.gif",
-   "image_alt": "Das Kartenpäckchen einer Papierkarte, als Animation. Ein Finger reißt das Wuertduell-Päckchen entlang der gestrichelten Linie auf, und der abgerissene Streifen fliegt aus dem Bild. Eine Lichtsäule steigt auf, und die Rückseite einer Karte kommt aus der Öffnung, ihr unterer Teil noch im Päckchen. Dann fällt das Päckchen schräg nach unten aus dem Bild und gibt die Karte frei. Die Karte „Phas“ erscheint.",
-   "image_legende": "Die Karte steigt aus dem Inneren des Kartenpäckchens, dann fällt das Päckchen herunter und gibt sie frei."
   }
  ]
 }

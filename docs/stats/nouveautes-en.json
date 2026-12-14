@@ -1,9 +1,71 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "45.2.0",
+ "derniere_version": "46.0.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.0.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The card in the pack moves on its own",
+       "texte": "The card you have just won stayed perfectly still, while the same card breathes in Mäi Carnet: it now floats as soon as you discover it, and a line below reminds you that a tap turns it over, and that holding your finger on it tilts it."
+      },
+      {
+       "titre": "“Words to discover” offers words people really write",
+       "texte": "The list drew from the whole dictionary, where the vast majority of forms are words nobody ever writes: it now offers everyday words, like the word of the day."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_flottement_pochette_46.gif",
+     "alt": "The card you have just won, in its pack, for nine seconds with nobody touching it. 1. The card “Noperschaft” sits in the middle of the screen under the heading “Votre pochette : Wuertmix” (your pack). 2. It rises and falls slowly, drifts from side to side and rocks, as if held in the air. 3. Below it, in italics: “Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.” (tap the card to turn it over; hold your finger on it to tilt it). 4. The “Fermer” and “Mon carnet” buttons stay at the bottom. The screens are in French.",
+     "legende": "In the pack too, the card breathes instead of standing still."
+    }
+   ],
+   "image": "Screenshots/lux_flottement_pochette_46.gif",
+   "image_alt": "The card you have just won, in its pack, for nine seconds with nobody touching it. 1. The card “Noperschaft” sits in the middle of the screen under the heading “Votre pochette : Wuertmix” (your pack). 2. It rises and falls slowly, drifts from side to side and rocks, as if held in the air. 3. Below it, in italics: “Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.” (tap the card to turn it over; hold your finger on it to tilt it). 4. The “Fermer” and “Mon carnet” buttons stay at the bottom. The screens are in French.",
+   "image_legende": "In the pack too, the card breathes instead of standing still."
+  },
+  {
+   "version": "45.2.1",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "A word’s entry closes with a gesture you can see",
+       "texte": "Once loaded it filled the whole screen, and only the phone’s Back button got you out of it: it now has a cross at the top right, which stays put as you scroll, and a “Close” button at the very bottom."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fiche_fermer_4521.png",
+     "alt": "Two screenshots side by side of the entry for the word “Haus” in Wierderbuch. On the left, the top of the entry: the word “Haus”, “Nom neutre” (neuter noun), the “Écouter” (listen) button, the sense “maison” (house) and its example sentences, with a grey cross in a pale circle at the top right. On the right, the bottom of the same entry after scrolling: the cross is still in the same place, and below the “Voir ma carte dans Mäi Carnet”, “Copier le mot” and “Voir sur le dictionnaire officiel” buttons there is now a “Fermer” (close) button. The screens are in French.",
+     "legende": "Two ways out of an entry, instead of the phone’s Back button alone."
+    }
+   ],
+   "image": "Screenshots/lux_fiche_fermer_4521.png",
+   "image_alt": "Two screenshots side by side of the entry for the word “Haus” in Wierderbuch. On the left, the top of the entry: the word “Haus”, “Nom neutre” (neuter noun), the “Écouter” (listen) button, the sense “maison” (house) and its example sentences, with a grey cross in a pale circle at the top right. On the right, the bottom of the same entry after scrolling: the cross is still in the same place, and below the “Voir ma carte dans Mäi Carnet”, “Copier le mot” and “Voir sur le dictionnaire officiel” buttons there is now a “Fermer” (close) button. The screens are in French.",
+   "image_legende": "Two ways out of an entry, instead of the phone’s Back button alone."
+  },
   {
    "version": "45.2.0",
    "date": "2026-12-14",
@@ -185,96 +247,6 @@
    "image": "Screenshots/lux_wierderbuch_44_3.png",
    "image_alt": "The entry for the word “gënschteg” in the Wierderbuch, before and now. 1. Before: the word, “Adjectif” (adjective), the meanings “favorable” and “avantageux”, two example sentences, the other forms on one line and two buttons. 2. Now: under “Adjectif”, the “🔊 Écouter” (listen) button; then the meanings, the two example sentences, each with its 🔊 button, and the start of the “Identité du mot” (word identity) table: comparative, superlative, pronunciation. The screens are in French.",
    "image_legende": "The old entry, and the top of the new one."
-  },
-  {
-   "version": "44.1.0",
-   "date": "2026-12-13",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The card turns over with a quick flick",
-       "texte": "Tap the open card: it flips with a quick snap, then settles gently on its word sheet, in a single turn, like a real card turned over with your fingertips. During the gesture, you see it turn in relief."
-      },
-      {
-       "titre": "The back of the card at a glance",
-       "texte": "Turn a card over: its back now fits in full, with nothing to scroll. It shows the word, its type, its first meaning, where the card came from and how far along its review is, with a small gauge. Everything else is in “See the full entry”."
-      },
-      {
-       "titre": "Listen to the example sentences",
-       "texte": "In “See the full entry”, every example sentence now has its own 🔊 button. Tap it and a voice from the official dictionary (lod.lu) reads it to you: you hear the word in a real sentence, with its accent and melody. A connection is needed the first time: a sentence you have already heard plays again without one."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🔒",
-     "titre": "Privacy",
-     "points": [
-      {
-       "titre": "The official dictionary learns nothing about your phone",
-       "texte": "When an example sentence is read aloud, the request sent to lod.lu no longer gives the model of your phone or the version of Android. It only says “LuxKeyb”, exactly as the privacy policy promises."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_demi_tour_44_1.gif",
-     "alt": "1. The rare card “Noperschaft”, open, face up. 2. A finger taps it: it flips with a quick snap and turns edge-on, in relief. 3. Its word sheet arrives from the other side and settles gently flat. 4. The word sheet appears: “Nom féminin” (feminine noun), the translation “voisinage” (neighbourhood) and two example sentences. The gesture is shown twice, at real speed and then in slow motion. The screens are in French.",
-     "legende": "A quick snap, then the word sheet settles gently. At real speed, then in slow motion."
-    },
-    {
-     "image": "Screenshots/lux_dos_carte_44_1.png",
-     "alt": "The back of the very rare card “gënschteg”, before and now. 1. Before: the word, its type, two meanings, two example sentences, then the list of other forms, cut off by the bottom of the card. 2. Now: at the top, the “Très rare” (very rare) badge and the number “n° 003”; the word, “Adjectif” (adjective), the rarity sentence and the meaning “favorable”; two boxes, “Votre carte” (your card: won on 13 December 2026 in Wuertplaz) and “Révision” (review: a six-step gauge, level 0 of 6, next review today); at the bottom, the “Voir toute la fiche” (see the full entry) button. The screens are in French.",
-     "legende": "The old back, cut off at the bottom, and the new one, which fits in full."
-    },
-    {
-     "image": "Screenshots/lux_phrase_son_44_1.gif",
-     "alt": "1. The back of the card “gënschteg”; a finger taps “Voir toute la fiche” (see the full entry). 2. The word sheet opens and scrolls down to “Exemples” (examples). 3. Two sentences, each with a round 🔊 button on the right. 4. The finger taps the 🔊 of the second sentence, “dee Restaurant huet vill Clienten, well e gënschteg läit”: the button fades for a moment while the sound arrives. The screens are in French.",
-     "legende": "A 🔊 at the end of every example sentence: one tap and you hear it.",
-     "son": "sons/lux_phrase_genschteg_44_1.m4a",
-     "son_legende": "Listen to it: “dee Restaurant huet vill Clienten, well e gënschteg läit” (“this restaurant has many customers because it is well located”). Recording from the official dictionary (lod.lu)."
-    }
-   ],
-   "image": "Screenshots/lux_demi_tour_44_1.gif",
-   "image_alt": "1. The rare card “Noperschaft”, open, face up. 2. A finger taps it: it flips with a quick snap and turns edge-on, in relief. 3. Its word sheet arrives from the other side and settles gently flat. 4. The word sheet appears: “Nom féminin” (feminine noun), the translation “voisinage” (neighbourhood) and two example sentences. The gesture is shown twice, at real speed and then in slow motion. The screens are in French.",
-   "image_legende": "A quick snap, then the word sheet settles gently. At real speed, then in slow motion."
-  },
-  {
-   "version": "44.0.1",
-   "date": "2026-12-13",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The card really comes out of its pack",
-       "texte": "When you open the pack of a paper card, the torn strip flies away, the card rises from inside, then the pack falls off the bottom of the screen and lets it go. Before, the bottom of the card stuck out below the pack, then the card suddenly jumped over it."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pochette_papier_43.gif",
-     "alt": "The pack of a paper card, animated. A finger tears open the Wuertduell pack along the dotted line, and the torn strip flies off the screen. A column of light rises, and the back of a card comes out through the opening, its bottom still inside the pack. The pack then falls, tilting, drops off the bottom of the screen and lets the card go. The card “Phas” appears.",
-     "legende": "The card rises from inside the pack, then the pack falls away and lets it go."
-    }
-   ],
-   "image": "Screenshots/lux_pochette_papier_43.gif",
-   "image_alt": "The pack of a paper card, animated. A finger tears open the Wuertduell pack along the dotted line, and the torn strip flies off the screen. A column of light rises, and the back of a card comes out through the opening, its bottom still inside the pack. The pack then falls, tilting, drops off the bottom of the screen and lets the card go. The card “Phas” appears.",
-   "image_legende": "The card rises from inside the pack, then the pack falls away and lets it go."
   }
  ]
 }

@@ -1153,6 +1153,51 @@ class CaptureNouveautesTest {
     }
 
     /**
+     * La carte de la pochette, personne ne la touche (46.0.0) : elle flotte
+     * comme celle du lecteur, et la phrase d'aide aux gestes est sous elle.
+     * Même cadence que [gifFlottement] ; `balancementActif` doit être armé
+     * **avant** l'ouverture, puisque c'est [Booster.aLaMain] qui balance.
+     * À lancer seule, comme les autres captures de pochette : deux scènes
+     * dans la même JVM et la seconde ne s'anime plus.
+     */
+    @Test
+    fun gifFlottementPochette() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        val activite = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
+        val hote = activite.findViewById<android.view.ViewGroup>(android.R.id.content)
+        val decor = activite.window.decorView
+        val contenu = Carnet.cartes(ctx).map { CarteCarnet.contenu(ctx, it) }
+            .first { it.rarete == Rarete.RARE }
+        Inclinaison.balancementActif = true
+        try {
+            Booster.ouvrir(
+                hote, JeuCarte.WUERTMIX, listOf(contenu), setOf(contenu.carte.forme),
+                animations = false, surRejouer = {}, surCarnet = {}, surFin = {}
+            )
+            attendre(10)
+            decor.measure(
+                View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(1600, View.MeasureSpec.EXACTLY)
+            )
+            decor.layout(0, 0, 720, 1600)
+            val avance = { ms: Long ->
+                shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(ms))
+            }
+            avance(500)
+            var i = 0
+            repeat(72) {
+                cadre(decor, "flottement_pochette", i++)
+                avance(125)
+            }
+            println("GIF flottement pochette : $i images")
+        } finally {
+            Inclinaison.balancementActif = false
+        }
+    }
+
+    /**
      * La pochette, au repos et à demi déchirée : le sachet plastifié adopté
      * le 2026-12-14. Sert aux planches montrées au propriétaire et aux
      * images de la page Nouveautés.

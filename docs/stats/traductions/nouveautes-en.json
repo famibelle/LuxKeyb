@@ -1,5 +1,49 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "46.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The card in the pack moves on its own",
+            "texte": "The card you have just won stayed perfectly still, while the same card breathes in Mäi Carnet: it now floats as soon as you discover it, and a line below reminds you that a tap turns it over, and that holding your finger on it tilts it."
+          },
+          {
+            "titre": "“Words to discover” offers words people really write",
+            "texte": "The list drew from the whole dictionary, where the vast majority of forms are words nobody ever writes: it now offers everyday words, like the word of the day."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The card you have just won, in its pack, for nine seconds with nobody touching it. 1. The card “Noperschaft” sits in the middle of the screen under the heading “Votre pochette : Wuertmix” (your pack). 2. It rises and falls slowly, drifts from side to side and rocks, as if held in the air. 3. Below it, in italics: “Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.” (tap the card to turn it over; hold your finger on it to tilt it). 4. The “Fermer” and “Mon carnet” buttons stay at the bottom. The screens are in French.",
+        "legende": "In the pack too, the card breathes instead of standing still."
+      }
+    ]
+  },
+  "45.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "A word’s entry closes with a gesture you can see",
+            "texte": "Once loaded it filled the whole screen, and only the phone’s Back button got you out of it: it now has a cross at the top right, which stays put as you scroll, and a “Close” button at the very bottom."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two screenshots side by side of the entry for the word “Haus” in Wierderbuch. On the left, the top of the entry: the word “Haus”, “Nom neutre” (neuter noun), the “Écouter” (listen) button, the sense “maison” (house) and its example sentences, with a grey cross in a pale circle at the top right. On the right, the bottom of the same entry after scrolling: the cross is still in the same place, and below the “Voir ma carte dans Mäi Carnet”, “Copier le mot” and “Voir sur le dictionnaire officiel” buttons there is now a “Fermer” (close) button. The screens are in French.",
+        "legende": "Two ways out of an entry, instead of the phone’s Back button alone."
+      }
+    ]
+  },
   "45.2.0": {
     "intro": "",
     "sections": [
