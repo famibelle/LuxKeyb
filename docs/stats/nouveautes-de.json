@@ -1,9 +1,60 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.1.0",
+ "derniere_version": "46.2.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Die sieben Spiele sind zu hören und zu spüren",
+       "texte": "Ein Buchstabe, den man überstreicht, setzt oder tippt, gibt ein kleines Ticken unter dem Finger; ein gefundenes, verriegeltes oder bestätigtes Wort klingt in zwei steigenden Tönen; ein fertiges Gitter gibt drei Stöße, und dann übernimmt das Tütchen."
+      },
+      {
+       "titre": "Ein Fehler macht gar kein Geräusch",
+       "texte": "Ein Versuch, der nicht zählt, ist nur zu spüren, als kurzer Doppelstoß, und nie zu hören: Eine Sprache lernen heißt, sich oft zu irren, und ein Fehlerklang lehrt nichts, was der Bildschirm nicht schon zeigt."
+      },
+      {
+       "titre": "Eine einzige Einstellung „Kartenklänge“ regelt alles",
+       "texte": "Und es klingt nichts, solange das Telefon stumm oder auf Vibration steht."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Wuertplaz folgt Ihrer Vibrationseinstellung",
+       "texte": "Es war das einzige Spiel, das vibrierte, und es tat es auch dann, wenn die Vibration in der App ausgeschaltet war."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich.gif",
+     "alt": "Wuertsich, das Buchstabengitter. 1. Ein Finger gleitet diagonal über die Buchstaben, die darunter nacheinander gelb werden. 2. Das Wort „MANN“ ist schon gefunden, grün im Gitter und in der Liste darunter abgehakt, mit seiner Bedeutung „homme, mari“ (Mann, Ehemann). 3. Oben stehen die Sternezählung und die Zahl der Karten im Carnet. Die Oberfläche ist auf Französisch.",
+     "legende": "Jeder überstrichene Buchstabe tickt jetzt unter dem Finger.",
+     "son": "sons/lux_jeu_46_2.mp3",
+     "son_legende": "Hören Sie ein Wort im Spiel: fünf gesetzte oder überstrichene Buchstaben, dann die zwei Töne des gefundenen Wortes."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich.gif",
+   "image_alt": "Wuertsich, das Buchstabengitter. 1. Ein Finger gleitet diagonal über die Buchstaben, die darunter nacheinander gelb werden. 2. Das Wort „MANN“ ist schon gefunden, grün im Gitter und in der Liste darunter abgehakt, mit seiner Bedeutung „homme, mari“ (Mann, Ehemann). 3. Oben stehen die Sternezählung und die Zahl der Karten im Carnet. Die Oberfläche ist auf Französisch.",
+   "image_legende": "Jeder überstrichene Buchstabe tickt jetzt unter dem Finger."
+  },
   {
    "version": "46.1.0",
    "date": "2026-12-14",
@@ -208,39 +259,6 @@
    "image": "Screenshots/lux_pochette_motdujour_45.gif",
    "image_alt": "Die Tüte des Wortes des Tages, von der verschlossenen Tüte bis zur Karte. 1. Eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand über dem Carnet: der Titel „Dageswuert“, eine Jokerkarte, die Angabe „1 carte“ (1 Karte), eine Perforation, an der ein Lichtschein entlangwandert, und darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren. 2. Ein Finger folgt der Perforation: Der obere Streifen löst sich, fliegt schräg davon und lässt Papierschnipsel in der Luft zurück. 3. Eine Lichtsäule steigt auf, die Karte kommt heraus und die leere Tüte fällt. 4. Unter dem Titel „Votre pochette : Mot du jour“ (Ihre Tüte: Wort des Tages) erscheint die Karte „Mantel“ groß, mit ihrer Bedeutung „manteau, pneu“ (Mantel, Reifen) und einem Beispielsatz. Die Bildschirme sind auf Französisch.",
    "image_legende": "Das Wort des Tages kommt verschlossen an: aufreißen, und die Karte des Tages kommt heraus."
-  },
-  {
-   "version": "45.0.1",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Endlich erklärt, wie man unsere Rechtschreibprüfung auswählt",
-       "texte": "Die Karte „Fini le trait rouge sous vos mots“ (Schluss mit roten Linien unter Ihren Wörtern) öffnete einen Android-Bildschirm, ohne zu sagen, was dort zu tun ist: Der obere Schalter ist auf fast jedem Telefon bereits eingeschaltet, und alles hängt an „Correcteur par défaut“ (Standard-Rechtschreibprüfung), einer Zeile ganz unten, die wie eine Einstellung der bereits aktiven Prüfung aussieht. Die Karte nennt jetzt die drei Schritte, mit dem genauen Namen, den man wählen muss."
-      },
-      {
-       "titre": "Die Sprachliste der Rechtschreibprüfung nennt endlich ihre Sprachen",
-       "texte": "Sie bot zwei völlig identische Zeilen an, ohne jemals „luxembourgeois“ (Luxemburgisch) oder „français“ (Französisch) zu schreiben. Beide werden jetzt genannt. An der Korrektur ändert das nichts: Das luxemburgische Wörterbuch arbeitet in beiden Fällen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_correcteur_45_0_1.png",
-     "alt": "Die Karte „Fini le trait rouge sous vos mots“ und die Sprachliste der Rechtschreibprüfung. 1. Die Startkarte: unter der Beschreibung drei nummerierte Schritte, „tippen Sie unten auf ‚Correcteur par défaut‘“, „wählen Sie ‚Correcteur Lëtzebuergesch • Luxembourg‘“ und „bestätigen Sie die Android-Warnung“, dann die Schaltflächen „Activer“ (aktivieren) und „Plus tard“ (später). 2. Die Android-Liste „Langues“ (Sprachen) der Rechtschreibprüfung: „Utiliser les langues du système“ (Systemsprachen verwenden), angekreuzt, „Correcteur Lëtzebuergesch (luxembourgeois)“ und „Correcteur Lëtzebuergesch (français)“. Die Bildschirme sind auf Französisch.",
-     "legende": "Die drei Schritte auf der Karte und die beiden endlich benannten Sprachen."
-    }
-   ],
-   "image": "Screenshots/lux_correcteur_45_0_1.png",
-   "image_alt": "Die Karte „Fini le trait rouge sous vos mots“ und die Sprachliste der Rechtschreibprüfung. 1. Die Startkarte: unter der Beschreibung drei nummerierte Schritte, „tippen Sie unten auf ‚Correcteur par défaut‘“, „wählen Sie ‚Correcteur Lëtzebuergesch • Luxembourg‘“ und „bestätigen Sie die Android-Warnung“, dann die Schaltflächen „Activer“ (aktivieren) und „Plus tard“ (später). 2. Die Android-Liste „Langues“ (Sprachen) der Rechtschreibprüfung: „Utiliser les langues du système“ (Systemsprachen verwenden), angekreuzt, „Correcteur Lëtzebuergesch (luxembourgeois)“ und „Correcteur Lëtzebuergesch (français)“. Die Bildschirme sind auf Französisch.",
-   "image_legende": "Die drei Schritte auf der Karte und die beiden endlich benannten Sprachen."
   }
  ]
 }

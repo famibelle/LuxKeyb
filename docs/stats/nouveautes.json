@@ -1,9 +1,60 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.1.0",
+ "derniere_version": "46.2.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Les sept jeux s'entendent et se sentent",
+       "texte": "Une lettre traversée, posée ou tapée fait un petit tic sous le doigt ; un mot trouvé, verrouillé ou validé sonne deux notes qui montent ; une grille bouclée donne trois secousses, et la pochette prend la suite."
+      },
+      {
+       "titre": "Se tromper ne fait aucun bruit",
+       "texte": "Un essai qui ne passe pas se sent, par une double secousse courte, et ne s'entend pas : apprendre une langue, c'est se tromper souvent, et un son d'échec n'apprend rien que l'écran ne montre déjà."
+      },
+      {
+       "titre": "Le réglage « Sons des cartes » les gouverne tous",
+       "texte": "Et rien ne sonne quand le téléphone est en silencieux ou en vibreur."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Wuertplaz suit votre réglage de vibration",
+       "texte": "Il était le seul jeu à vibrer, et il le faisait même quand la vibration était coupée dans l'application."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich.gif",
+     "alt": "Wuertsich, la grille de mots cachés. 1. Un doigt glisse en diagonale sur les lettres, qui se colorent en jaune une à une sous lui. 2. Le mot « MANN » est déjà trouvé, en vert dans la grille et coché dans la liste du bas avec son sens, « homme, mari ». 3. Le compteur d'étoiles et le nombre de cartes du carnet sont en haut.",
+     "legende": "Chaque lettre traversée fait maintenant un tic sous le doigt.",
+     "son": "sons/lux_jeu_46_2.mp3",
+     "son_legende": "Écoutez un mot dans un jeu : cinq lettres posées ou traversées, puis les deux notes du mot trouvé."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich.gif",
+   "image_alt": "Wuertsich, la grille de mots cachés. 1. Un doigt glisse en diagonale sur les lettres, qui se colorent en jaune une à une sous lui. 2. Le mot « MANN » est déjà trouvé, en vert dans la grille et coché dans la liste du bas avec son sens, « homme, mari ». 3. Le compteur d'étoiles et le nombre de cartes du carnet sont en haut.",
+   "image_legende": "Chaque lettre traversée fait maintenant un tic sous le doigt."
+  },
   {
    "version": "46.1.0",
    "date": "2026-12-14",
@@ -208,39 +259,6 @@
    "image": "Screenshots/lux_pochette_motdujour_45.gif",
    "image_alt": "La pochette du mot du jour, du sachet fermé à la carte. 1. Une pochette en papier kraft fermée, bords dentelés, posée sur le carnet : le titre « Dageswuert », une carte joker, la mention « 1 carte », une ligne de pointillés que parcourt un reflet, et dessous « Glissez le doigt le long des pointillés pour ouvrir la pochette ». 2. Un doigt suit les pointillés : la bande du haut se détache, part en biais et laisse des éclats de papier en suspension. 3. Une colonne de lumière monte, la carte sort et le sachet vide tombe. 4. Sous le titre « Votre pochette : Mot du jour », la carte « Mantel » s'affiche en grand, avec son sens « manteau, pneu » et une phrase d'exemple.",
    "image_legende": "Le mot du jour arrive scellé : on déchire, la carte du jour en sort."
-  },
-  {
-   "version": "45.0.1",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Choisir notre correcteur est enfin expliqué",
-       "texte": "La carte « Fini le trait rouge sous vos mots » ouvrait un écran d'Android sans dire quoi y faire : son interrupteur du haut est déjà allumé sur presque tous les téléphones, et tout se joue sur « Correcteur par défaut », une ligne du bas qu'on prend pour un réglage du correcteur déjà en place. La carte donne maintenant les trois touchers, avec le nom exact à choisir."
-      },
-      {
-       "titre": "La liste des langues du correcteur nomme enfin ses langues",
-       "texte": "Elle proposait deux lignes rigoureusement identiques, sans jamais écrire « luxembourgeois » ni « français ». Les deux sont maintenant nommées. Cela ne change rien à ce qui est corrigé : le dictionnaire luxembourgeois travaille dans les deux cas."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_correcteur_45_0_1.png",
-     "alt": "La carte « Fini le trait rouge sous vos mots » et la liste des langues du correcteur. 1. La carte de l'accueil : sous la description, trois étapes numérotées, « touchez « Correcteur par défaut », tout en bas », « choisissez « Correcteur Lëtzebuergesch • Luxembourg » » et « confirmez l'avertissement d'Android », puis les boutons « Activer » et « Plus tard ». 2. La liste « Langues » du correcteur d'Android : « Utiliser les langues du système », coché, « Correcteur Lëtzebuergesch (luxembourgeois) » et « Correcteur Lëtzebuergesch (français) ».",
-     "legende": "Les trois touchers sur la carte, et les deux langues enfin nommées."
-    }
-   ],
-   "image": "Screenshots/lux_correcteur_45_0_1.png",
-   "image_alt": "La carte « Fini le trait rouge sous vos mots » et la liste des langues du correcteur. 1. La carte de l'accueil : sous la description, trois étapes numérotées, « touchez « Correcteur par défaut », tout en bas », « choisissez « Correcteur Lëtzebuergesch • Luxembourg » » et « confirmez l'avertissement d'Android », puis les boutons « Activer » et « Plus tard ». 2. La liste « Langues » du correcteur d'Android : « Utiliser les langues du système », coché, « Correcteur Lëtzebuergesch (luxembourgeois) » et « Correcteur Lëtzebuergesch (français) ».",
-   "image_legende": "Les trois touchers sur la carte, et les deux langues enfin nommées."
   }
  ]
 }

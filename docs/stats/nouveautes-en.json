@@ -1,9 +1,60 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.1.0",
+ "derniere_version": "46.2.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The seven games can be heard and felt",
+       "texte": "A letter crossed, placed or typed makes a small tick under your finger; a word found, locked or accepted rings two rising notes; a finished grid gives three shakes, and the pack takes over from there."
+      },
+      {
+       "titre": "Getting it wrong makes no sound at all",
+       "texte": "An attempt that does not pass is felt, as a short double shake, and never heard: learning a language means getting it wrong often, and a failure sound teaches nothing the screen does not already show."
+      },
+      {
+       "titre": "One “Card sounds” setting governs them all",
+       "texte": "And nothing plays while the phone is on silent or vibrate."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "Wuertplaz follows your vibration setting",
+       "texte": "It was the only game that vibrated, and it did so even when vibration was switched off in the app."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich.gif",
+     "alt": "Wuertsich, the word-search grid. 1. A finger slides diagonally over the letters, which turn yellow one by one under it. 2. The word “MANN” has already been found, green in the grid and ticked in the list below with its meaning, “homme, mari” (man, husband). 3. The star counter and the number of cards in the carnet are at the top. The screens are in French.",
+     "legende": "Every letter you cross now ticks under your finger.",
+     "son": "sons/lux_jeu_46_2.mp3",
+     "son_legende": "Listen to a word in a game: five letters placed or crossed, then the two notes of the word found."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich.gif",
+   "image_alt": "Wuertsich, the word-search grid. 1. A finger slides diagonally over the letters, which turn yellow one by one under it. 2. The word “MANN” has already been found, green in the grid and ticked in the list below with its meaning, “homme, mari” (man, husband). 3. The star counter and the number of cards in the carnet are at the top. The screens are in French.",
+   "image_legende": "Every letter you cross now ticks under your finger."
+  },
   {
    "version": "46.1.0",
    "date": "2026-12-14",
@@ -208,39 +259,6 @@
    "image": "Screenshots/lux_pochette_motdujour_45.gif",
    "image_alt": "The word of the day's pack, from the sealed sachet to the card. 1. A sealed kraft paper pack with zigzag edges, over the notebook: the title “Dageswuert”, a joker card, “1 carte” (1 card), a dotted line with a gleam running along it, and below it the invitation to slide a finger along the dots to open the pack. 2. A finger follows the dots: the top strip comes away, flies off at an angle and leaves paper shards hanging in the air. 3. A column of light rises, the card comes out and the empty sachet falls. 4. Under the title “Votre pochette : Mot du jour” (your pack: word of the day), the card “Mantel” fills the screen with its meaning “manteau, pneu” (coat, tyre) and an example sentence. The screens are in French.",
    "image_legende": "The word of the day arrives sealed: you tear it open, the card comes out."
-  },
-  {
-   "version": "45.0.1",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "Choosing our spell checker is explained at last",
-       "texte": "The “Fini le trait rouge sous vos mots” (no more red lines under your words) card opened an Android screen without saying what to do there: its top switch is already on for nearly every phone, and everything happens on “Correcteur par défaut” (default spell checker), a row near the bottom that reads like a setting for the checker already in place. The card now gives the three taps, with the exact name to choose."
-      },
-      {
-       "titre": "The spell checker’s language list now names its languages",
-       "texte": "It offered two strictly identical rows, without ever writing “luxembourgeois” (Luxembourgish) or “français” (French). Both are now named. This changes nothing about what gets corrected: the Luxembourgish dictionary is at work either way."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_correcteur_45_0_1.png",
-     "alt": "The “Fini le trait rouge sous vos mots” card and the spell checker’s language list. 1. The home card: under the description, three numbered steps, “tap ‘Correcteur par défaut’, at the bottom”, “choose ‘Correcteur Lëtzebuergesch • Luxembourg’” and “confirm the Android warning”, then the “Activer” (activate) and “Plus tard” (later) buttons. 2. Android’s “Langues” (languages) list for the spell checker: “Utiliser les langues du système” (use the system languages), ticked, “Correcteur Lëtzebuergesch (luxembourgeois)” and “Correcteur Lëtzebuergesch (français)”. The screens are in French.",
-     "legende": "The three taps on the card, and the two languages named at last."
-    }
-   ],
-   "image": "Screenshots/lux_correcteur_45_0_1.png",
-   "image_alt": "The “Fini le trait rouge sous vos mots” card and the spell checker’s language list. 1. The home card: under the description, three numbered steps, “tap ‘Correcteur par défaut’, at the bottom”, “choose ‘Correcteur Lëtzebuergesch • Luxembourg’” and “confirm the Android warning”, then the “Activer” (activate) and “Plus tard” (later) buttons. 2. Android’s “Langues” (languages) list for the spell checker: “Utiliser les langues du système” (use the system languages), ticked, “Correcteur Lëtzebuergesch (luxembourgeois)” and “Correcteur Lëtzebuergesch (français)”. The screens are in French.",
-   "image_legende": "The three taps on the card, and the two languages named at last."
   }
  ]
 }

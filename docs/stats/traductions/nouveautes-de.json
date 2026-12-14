@@ -1,5 +1,43 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "46.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Die sieben Spiele sind zu hören und zu spüren",
+            "texte": "Ein Buchstabe, den man überstreicht, setzt oder tippt, gibt ein kleines Ticken unter dem Finger; ein gefundenes, verriegeltes oder bestätigtes Wort klingt in zwei steigenden Tönen; ein fertiges Gitter gibt drei Stöße, und dann übernimmt das Tütchen."
+          },
+          {
+            "titre": "Ein Fehler macht gar kein Geräusch",
+            "texte": "Ein Versuch, der nicht zählt, ist nur zu spüren, als kurzer Doppelstoß, und nie zu hören: Eine Sprache lernen heißt, sich oft zu irren, und ein Fehlerklang lehrt nichts, was der Bildschirm nicht schon zeigt."
+          },
+          {
+            "titre": "Eine einzige Einstellung „Kartenklänge“ regelt alles",
+            "texte": "Und es klingt nichts, solange das Telefon stumm oder auf Vibration steht."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Wuertplaz folgt Ihrer Vibrationseinstellung",
+            "texte": "Es war das einzige Spiel, das vibrierte, und es tat es auch dann, wenn die Vibration in der App ausgeschaltet war."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertsich, das Buchstabengitter. 1. Ein Finger gleitet diagonal über die Buchstaben, die darunter nacheinander gelb werden. 2. Das Wort „MANN“ ist schon gefunden, grün im Gitter und in der Liste darunter abgehakt, mit seiner Bedeutung „homme, mari“ (Mann, Ehemann). 3. Oben stehen die Sternezählung und die Zahl der Karten im Carnet. Die Oberfläche ist auf Französisch.",
+        "legende": "Jeder überstrichene Buchstabe tickt jetzt unter dem Finger.",
+        "son_legende": "Hören Sie ein Wort im Spiel: fünf gesetzte oder überstrichene Buchstaben, dann die zwei Töne des gefundenen Wortes."
+      }
+    ]
+  },
   "46.1.0": {
     "intro": "",
     "sections": [

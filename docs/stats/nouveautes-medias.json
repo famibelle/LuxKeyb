@@ -1,5 +1,16 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "46.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertsich.gif",
+        "alt": "Wuertsich, la grille de mots cachés. 1. Un doigt glisse en diagonale sur les lettres, qui se colorent en jaune une à une sous lui. 2. Le mot « MANN » est déjà trouvé, en vert dans la grille et coché dans la liste du bas avec son sens, « homme, mari ». 3. Le compteur d'étoiles et le nombre de cartes du carnet sont en haut.",
+        "legende": "Chaque lettre traversée fait maintenant un tic sous le doigt.",
+        "son": "sons/lux_jeu_46_2.mp3",
+        "son_legende": "Écoutez un mot dans un jeu : cinq lettres posées ou traversées, puis les deux notes du mot trouvé."
+      }
+    ]
+  },
   "46.1.0": {
     "images": [
       {

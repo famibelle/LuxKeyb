@@ -1,9 +1,60 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.1.0",
+ "derniere_version": "46.2.0",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.0",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Os sete jogos ouvem-se e sentem-se",
+       "texte": "Uma letra atravessada, colocada ou escrita faz um pequeno toque sob o dedo; uma palavra encontrada, fixada ou validada soa em duas notas que sobem; uma grelha terminada dá três vibrações, e a saqueta segue a partir daí."
+      },
+      {
+       "titre": "Errar não faz barulho nenhum",
+       "texte": "Uma tentativa que não passa sente-se, numa vibração dupla e curta, e nunca se ouve: aprender uma língua é errar muitas vezes, e um som de falha não ensina nada que o ecrã já não mostre."
+      },
+      {
+       "titre": "Uma única opção «Sons das cartas» governa tudo",
+       "texte": "E não toca nada enquanto o telemóvel estiver em silêncio ou em vibração."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "Wuertplaz passa a seguir a sua definição de vibração",
+       "texte": "Era o único jogo que vibrava, e fazia-o mesmo com a vibração desligada na aplicação."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich.gif",
+     "alt": "Wuertsich, a grelha de palavras escondidas. 1. Um dedo desliza na diagonal sobre as letras, que ficam amarelas uma a uma. 2. A palavra «MANN» já está encontrada, a verde na grelha e assinalada na lista de baixo com o seu sentido, «homme, mari» (homem, marido). 3. Em cima estão o contador de estrelas e o número de cartas do caderno. Os ecrãs estão em francês.",
+     "legende": "Cada letra atravessada passa a dar um toque sob o dedo.",
+     "son": "sons/lux_jeu_46_2.mp3",
+     "son_legende": "Ouça uma palavra num jogo: cinco letras colocadas ou atravessadas e depois as duas notas da palavra encontrada."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich.gif",
+   "image_alt": "Wuertsich, a grelha de palavras escondidas. 1. Um dedo desliza na diagonal sobre as letras, que ficam amarelas uma a uma. 2. A palavra «MANN» já está encontrada, a verde na grelha e assinalada na lista de baixo com o seu sentido, «homme, mari» (homem, marido). 3. Em cima estão o contador de estrelas e o número de cartas do caderno. Os ecrãs estão em francês.",
+   "image_legende": "Cada letra atravessada passa a dar um toque sob o dedo."
+  },
   {
    "version": "46.1.0",
    "date": "2026-12-14",
@@ -208,39 +259,6 @@
    "image": "Screenshots/lux_pochette_motdujour_45.gif",
    "image_alt": "O pacote da palavra do dia, do saco fechado até à carta. 1. Um pacote de papel kraft fechado, de bordos serrilhados, sobre o caderno: o título «Dageswuert», uma carta joker, a menção «1 carte» (1 carta), uma linha picotada percorrida por um reflexo, e por baixo o convite a deslizar o dedo ao longo do picotado. 2. Um dedo segue o picotado: a tira de cima solta-se, parte de viés e deixa estilhaços de papel suspensos. 3. Uma coluna de luz sobe, a carta sai e o saco vazio cai. 4. Sob o título «Votre pochette : Mot du jour» (o seu pacote: palavra do dia), a carta «Mantel» aparece em grande, com o sentido «manteau, pneu» (casaco, pneu) e uma frase de exemplo. Os ecrãs estão em francês.",
    "image_legende": "A palavra do dia chega selada: rasga-se, e sai a carta do dia."
-  },
-  {
-   "version": "45.0.1",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "Escolher o nosso corretor está enfim explicado",
-       "texte": "O cartão «Fini le trait rouge sous vos mots» (acabou o traço vermelho debaixo das suas palavras) abria um ecrã do Android sem dizer o que fazer lá: o interruptor de cima já está ligado em quase todos os telemóveis, e tudo se joga em «Correcteur par défaut» (corretor predefinido), uma linha em baixo que se lê como uma definição do corretor já em uso. O cartão dá agora os três toques, com o nome exato a escolher."
-      },
-      {
-       "titre": "A lista de idiomas do corretor nomeia enfim os seus idiomas",
-       "texte": "Propunha duas linhas rigorosamente idênticas, sem nunca escrever «luxembourgeois» (luxemburguês) nem «français» (francês). Os dois estão agora nomeados. Isto não muda nada no que é corrigido: o dicionário luxemburguês trabalha nos dois casos."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_correcteur_45_0_1.png",
-     "alt": "O cartão «Fini le trait rouge sous vos mots» e a lista de idiomas do corretor. 1. O cartão do início: sob a descrição, três etapas numeradas, «toque em ‘Correcteur par défaut’, em baixo», «escolha ‘Correcteur Lëtzebuergesch • Luxembourg’» e «confirme o aviso do Android», depois os botões «Activer» (ativar) e «Plus tard» (mais tarde). 2. A lista «Langues» (idiomas) do corretor do Android: «Utiliser les langues du système» (usar os idiomas do sistema), assinalado, «Correcteur Lëtzebuergesch (luxembourgeois)» e «Correcteur Lëtzebuergesch (français)». Os ecrãs estão em francês.",
-     "legende": "Os três toques no cartão, e os dois idiomas enfim nomeados."
-    }
-   ],
-   "image": "Screenshots/lux_correcteur_45_0_1.png",
-   "image_alt": "O cartão «Fini le trait rouge sous vos mots» e a lista de idiomas do corretor. 1. O cartão do início: sob a descrição, três etapas numeradas, «toque em ‘Correcteur par défaut’, em baixo», «escolha ‘Correcteur Lëtzebuergesch • Luxembourg’» e «confirme o aviso do Android», depois os botões «Activer» (ativar) e «Plus tard» (mais tarde). 2. A lista «Langues» (idiomas) do corretor do Android: «Utiliser les langues du système» (usar os idiomas do sistema), assinalado, «Correcteur Lëtzebuergesch (luxembourgeois)» e «Correcteur Lëtzebuergesch (français)». Os ecrãs estão em francês.",
-   "image_legende": "Os três toques no cartão, e os dois idiomas enfim nomeados."
   }
  ]
 }
