@@ -1,9 +1,40 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.2.2",
+ "derniere_version": "46.2.3",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.3",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "As teclas de baixo já não ficam tapadas",
+       "texte": "Nos telemóveis recentes, a barra que o sistema mostra enquanto se escreve vinha pousar sobre a última fila: o seu botão de mudança de teclado caía nas teclas de emoji e Enter, e carregar nele mudava de teclado em vez de escrever. O teclado passa a reservar-lhe o lugar."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "A mudança de teclado está ao alcance do leitor de ecrã",
+       "texte": "Na barra de espaços, a ação «Mudar de teclado» abre a lista sem manter o dedo durante um segundo."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "46.2.2",
    "date": "2026-12-14",
@@ -198,35 +229,6 @@
    "image": "Screenshots/lux_flottement_pochette_46.gif",
    "image_alt": "A carta acabada de ganhar, na sua saqueta, durante nove segundos sem ninguém lhe tocar. 1. A carta «Noperschaft» está no meio do ecrã sob o título «Votre pochette : Wuertmix» (a sua saqueta). 2. Sobe e desce devagar, desliza de um lado para o outro e balança, como se estivesse suspensa no ar. 3. Por baixo, em itálico: «Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.» (toque na carta para a virar; mantenha o dedo em cima para a inclinar). 4. Em baixo ficam os botões «Fermer» e «Mon carnet». Os ecrãs estão em francês.",
    "image_legende": "Também na saqueta a carta respira, em vez de ficar parada."
-  },
-  {
-   "version": "45.2.1",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "A ficha de uma palavra fecha-se com um gesto que se vê",
-       "texte": "Depois de carregada ocupava o ecrã todo e só o botão Voltar do telemóvel a fechava: passa a ter uma cruz no canto superior direito, que fica no lugar enquanto se desliza, e um botão «Fechar» no fim."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fiche_fermer_4521.png",
-     "alt": "Duas capturas lado a lado da ficha da palavra «Haus» no Wierderbuch. À esquerda, o topo da ficha: a palavra «Haus», «Nom neutre» (substantivo neutro), o botão «Écouter» (ouvir), o sentido «maison» (casa) e as frases de exemplo, com uma cruz cinzenta num círculo claro no canto superior direito. À direita, o fim da mesma ficha depois de deslizar: a cruz continua no mesmo sítio e, por baixo dos botões «Voir ma carte dans Mäi Carnet», «Copier le mot» e «Voir sur le dictionnaire officiel», há agora um botão «Fermer» (fechar). Os ecrãs estão em francês.",
-     "legende": "Duas saídas de uma ficha, em vez de só o botão Voltar."
-    }
-   ],
-   "image": "Screenshots/lux_fiche_fermer_4521.png",
-   "image_alt": "Duas capturas lado a lado da ficha da palavra «Haus» no Wierderbuch. À esquerda, o topo da ficha: a palavra «Haus», «Nom neutre» (substantivo neutro), o botão «Écouter» (ouvir), o sentido «maison» (casa) e as frases de exemplo, com uma cruz cinzenta num círculo claro no canto superior direito. À direita, o fim da mesma ficha depois de deslizar: a cruz continua no mesmo sítio e, por baixo dos botões «Voir ma carte dans Mäi Carnet», «Copier le mot» e «Voir sur le dictionnaire officiel», há agora um botão «Fermer» (fechar). Os ecrãs estão em francês.",
-   "image_legende": "Duas saídas de uma ficha, em vez de só o botão Voltar."
   }
  ]
 }

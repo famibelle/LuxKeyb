@@ -1,4 +1,27 @@
 {
+  "46.2.3": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The bottom keys are no longer covered",
+            "texte": "On recent phones, the bar the system shows while you type was settling over the last row: its keyboard-switch button landed on the emoji and Enter keys, and pressing it changed keyboard instead of typing. The keyboard now keeps room for it."
+          }
+        ]
+      },
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Switching keyboards is reachable with a screen reader",
+            "texte": "On the space bar, the “Switch keyboard” action opens the list without holding your finger down for a second."
+          }
+        ]
+      }
+    ]
+  },
   "46.2.2": {
     "intro": "",
     "sections": [

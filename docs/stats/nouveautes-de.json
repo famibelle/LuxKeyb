@@ -1,9 +1,40 @@
 {
  "genere_le": "2026-12-14",
- "derniere_version": "46.2.2",
+ "derniere_version": "46.2.3",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "46.2.3",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Die unteren Tasten werden nicht mehr verdeckt",
+       "texte": "Auf neueren Telefonen legte sich die Leiste, die das System beim Schreiben einblendet, über die letzte Reihe: Ihre Taste zum Tastaturwechsel landete auf den Emoji- und Eingabetasten, und ein Druck darauf wechselte die Tastatur, statt zu schreiben. Die Tastatur hält jetzt Platz dafür frei."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Der Tastaturwechsel ist mit dem Screenreader erreichbar",
+       "texte": "Auf der Leertaste öffnet die Aktion „Tastatur wechseln“ die Liste, ohne den Finger eine Sekunde lang halten zu müssen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "46.2.2",
    "date": "2026-12-14",
@@ -198,35 +229,6 @@
    "image": "Screenshots/lux_flottement_pochette_46.gif",
    "image_alt": "Die gerade gewonnene Karte in ihrem Tütchen, neun Sekunden lang, ohne dass jemand sie berührt. 1. Die Karte „Noperschaft“ liegt in der Bildschirmmitte unter der Überschrift „Votre pochette : Wuertmix“ (Ihr Tütchen). 2. Sie hebt und senkt sich langsam, driftet hin und her und schwankt, als hälte man sie in der Luft. 3. Darunter kursiv: „Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.“ (Tippen Sie auf die Karte, um sie umzudrehen; halten Sie den Finger darauf, um sie zu neigen). 4. Unten bleiben die Schaltflächen „Fermer“ und „Mon carnet“. Die Oberfläche ist auf Französisch.",
    "image_legende": "Auch im Tütchen atmet die Karte, statt starr zu bleiben."
-  },
-  {
-   "version": "45.2.1",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Das Wortblatt schließt sich mit einer sichtbaren Geste",
-       "texte": "Einmal geladen füllte es den ganzen Bildschirm, und nur die Zurück-Taste des Telefons führte heraus: Jetzt gibt es oben rechts ein Kreuz, das beim Blättern an seinem Platz bleibt, und ganz unten eine Schaltfläche „Schließen“."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fiche_fermer_4521.png",
-     "alt": "Zwei Screenshots nebeneinander vom Wortblatt zu „Haus“ in Wierderbuch. Links der obere Teil: das Wort „Haus“, „Nom neutre“ (sächliches Substantiv), die Schaltfläche „Écouter“ (anhören), die Bedeutung „maison“ (Haus) und ihre Beispielsätze, oben rechts ein graues Kreuz in einem hellen Kreis. Rechts derselbe Blattteil nach dem Blättern: Das Kreuz steht noch an derselben Stelle, und unter den Schaltflächen „Voir ma carte dans Mäi Carnet“, „Copier le mot“ und „Voir sur le dictionnaire officiel“ steht jetzt eine Schaltfläche „Fermer“ (schließen). Die Oberfläche ist auf Französisch.",
-     "legende": "Zwei Wege aus einem Wortblatt statt nur der Zurück-Taste."
-    }
-   ],
-   "image": "Screenshots/lux_fiche_fermer_4521.png",
-   "image_alt": "Zwei Screenshots nebeneinander vom Wortblatt zu „Haus“ in Wierderbuch. Links der obere Teil: das Wort „Haus“, „Nom neutre“ (sächliches Substantiv), die Schaltfläche „Écouter“ (anhören), die Bedeutung „maison“ (Haus) und ihre Beispielsätze, oben rechts ein graues Kreuz in einem hellen Kreis. Rechts derselbe Blattteil nach dem Blättern: Das Kreuz steht noch an derselben Stelle, und unter den Schaltflächen „Voir ma carte dans Mäi Carnet“, „Copier le mot“ und „Voir sur le dictionnaire officiel“ steht jetzt eine Schaltfläche „Fermer“ (schließen). Die Oberfläche ist auf Französisch.",
-   "image_legende": "Zwei Wege aus einem Wortblatt statt nur der Zurück-Taste."
   }
  ]
 }

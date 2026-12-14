@@ -1,4 +1,27 @@
 {
+  "46.2.3": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "As teclas de baixo já não ficam tapadas",
+            "texte": "Nos telemóveis recentes, a barra que o sistema mostra enquanto se escreve vinha pousar sobre a última fila: o seu botão de mudança de teclado caía nas teclas de emoji e Enter, e carregar nele mudava de teclado em vez de escrever. O teclado passa a reservar-lhe o lugar."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "A mudança de teclado está ao alcance do leitor de ecrã",
+            "texte": "Na barra de espaços, a ação «Mudar de teclado» abre a lista sem manter o dedo durante um segundo."
+          }
+        ]
+      }
+    ]
+  },
   "46.2.2": {
     "intro": "",
     "sections": [

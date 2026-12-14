@@ -1,4 +1,27 @@
 {
+  "46.2.3": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die unteren Tasten werden nicht mehr verdeckt",
+            "texte": "Auf neueren Telefonen legte sich die Leiste, die das System beim Schreiben einblendet, über die letzte Reihe: Ihre Taste zum Tastaturwechsel landete auf den Emoji- und Eingabetasten, und ein Druck darauf wechselte die Tastatur, statt zu schreiben. Die Tastatur hält jetzt Platz dafür frei."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Der Tastaturwechsel ist mit dem Screenreader erreichbar",
+            "texte": "Auf der Leertaste öffnet die Aktion „Tastatur wechseln“ die Liste, ohne den Finger eine Sekunde lang halten zu müssen."
+          }
+        ]
+      }
+    ]
+  },
   "46.2.2": {
     "intro": "",
     "sections": [
