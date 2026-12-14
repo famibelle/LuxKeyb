@@ -9,6 +9,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [45.1.0] - 2026-12-14
+
+### ✨ Nouveautés
+
+- **Le mot du jour arrive dans une pochette à déchirer.** Il ne s'affiche plus tout fait sur l'écran d'accueil : il attend, scellé, et c'est en déchirant la pochette du doigt qu'on le découvre. Sa carte rejoint votre carnet, une par jour.
+- **Le mot du jour est enfin un mot qu'on écrit.** Il était tiré dans tout le dictionnaire, où l'immense majorité des mots ne servent presque jamais : il vous propose maintenant un mot courant que vous n'avez pas encore écrit.
+
+### ✨ Améliorations
+
+- **Les cartes des pochettes s'inclinent sous le doigt.** Gardez le doigt sur la carte, ou glissez lentement dessus : elle penche, et la lumière court sur son relief. Jusqu'ici cela ne marchait que dans le carnet et dans la révision, jamais sur la carte qu'on vient de gagner.
+- **La carte tient mieux en place, et respire.** Elle suivait l'inclinaison du téléphone d'un peu trop près, au point de ne plus tenir en place dans un bus ; elle l'accuse maintenant avec retenue. Et quand personne ne la touche, elle flotte doucement, comme posée sur l'eau.
+
 ## [45.0.1] - 2026-12-14
 
 ### 🐛 Corrections
