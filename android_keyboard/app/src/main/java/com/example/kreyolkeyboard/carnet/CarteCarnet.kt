@@ -144,6 +144,7 @@ object CarteCarnet {
             JeuCarte.CADEAU -> context.getString(R.string.carte_provenance_cadeau, date)
             JeuCarte.PAPIER -> context.getString(R.string.carte_provenance_papier, date)
             JeuCarte.AVENT -> context.getString(R.string.carte_provenance_avent, date)
+            JeuCarte.MOT_DU_JOUR -> context.getString(R.string.carte_provenance_mot_du_jour, date)
             else -> context.getString(R.string.carte_provenance_jeu, date, jeu.libelle(context))
         }
     }

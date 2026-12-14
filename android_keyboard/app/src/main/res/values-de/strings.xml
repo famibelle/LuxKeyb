@@ -476,6 +476,9 @@
     <string name="sa_partager_ma_carte_de_niveau_2">📤 Meine Stufenkarte teilen</string>
     <string name="sa_impossible_de_partager_pour_le">Teilen ist im Moment nicht möglich</string>
     <string name="sa_mot_du_jour">WORT DES TAGES</string>
+    <string name="sa_un_mot_vous_attend">Ein Wort wartet auf Sie</string>
+    <string name="sa_dechirez_la_pochette">Reißen Sie das Kartenpäckchen auf, um es zu entdecken</string>
+    <string name="sa_ouvrir_la_pochette">Öffnen</string>
     <string name="sa_en_francais_2">"auf Deutsch: "</string>
     <string name="sa_nouveau_mot_decouvrir">neues Wort zum Entdecken</string>
     <string name="sa_mots_les_plus_utilises">Meistverwendete Wörter</string>
@@ -767,9 +770,12 @@
     <string name="jeu_cadeau">Geschenk</string>
     <string name="carte_recue_medaillon">ERHALTEN ALS</string>
     <string name="jeu_papier">Papier</string>
+    <string name="jeu_mot_du_jour">Wort des Tages</string>
     <string name="carte_papier_medaillon">KARTE AUS</string>
     <string name="carte_provenance_avent">Gefunden am %1$s im Adventskalenner</string>
     <string name="carte_avent_medaillon">GEFUNDEN IM</string>
+    <string name="carte_provenance_mot_du_jour">Am %1$s beim Wort des Tages gefunden</string>
+    <string name="carte_mot_du_jour_medaillon">GEFUNDEN BEIM</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d von 24 Türchen geöffnet</string>
     <string name="avent_explication">Ein Türchen pro Tag, vom 1. bis 24. Dezember. Ein vergessenes Türchen wartet bis zum 6. Januar auf Sie.</string>
     <string name="avent_pas_encore">Dieses Türchen öffnet sich am %1$d. Dezember.</string>

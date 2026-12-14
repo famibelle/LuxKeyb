@@ -476,6 +476,9 @@
     <string name="sa_partager_ma_carte_de_niveau_2">📤 Partilhar o meu cartão de nível</string>
     <string name="sa_impossible_de_partager_pour_le">Não é possível partilhar de momento</string>
     <string name="sa_mot_du_jour">PALAVRA DO DIA</string>
+    <string name="sa_un_mot_vous_attend">Uma palavra espera por si</string>
+    <string name="sa_dechirez_la_pochette">Rasgue o pacote para a descobrir</string>
+    <string name="sa_ouvrir_la_pochette">Abrir</string>
     <string name="sa_en_francais_2">"em português: "</string>
     <string name="sa_nouveau_mot_decouvrir">nova palavra para descobrir</string>
     <string name="sa_mots_les_plus_utilises">Palavras mais usadas</string>
@@ -767,9 +770,12 @@
     <string name="jeu_cadeau">Presente</string>
     <string name="carte_recue_medaillon">RECEBIDA COMO</string>
     <string name="jeu_papier">Papel</string>
+    <string name="jeu_mot_du_jour">Palavra do dia</string>
     <string name="carte_papier_medaillon">CARTA EM</string>
     <string name="carte_provenance_avent">Encontrada a %1$s no Adventskalenner</string>
     <string name="carte_avent_medaillon">ACHADA NO</string>
+    <string name="carte_provenance_mot_du_jour">Encontrada a %1$s na palavra do dia</string>
+    <string name="carte_mot_du_jour_medaillon">ENCONTRADA NA</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d de 24 janelas abertas</string>
     <string name="avent_explication">Uma janela por dia, de 1 a 24 de dezembro. Uma janela esquecida espera por si até 6 de janeiro.</string>
     <string name="avent_pas_encore">Esta janela abre a %1$d de dezembro.</string>

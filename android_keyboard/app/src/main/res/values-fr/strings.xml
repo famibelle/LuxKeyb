@@ -476,6 +476,9 @@
     <string name="sa_partager_ma_carte_de_niveau_2">📤 Partager ma carte de niveau</string>
     <string name="sa_impossible_de_partager_pour_le">Impossible de partager pour le moment</string>
     <string name="sa_mot_du_jour">MOT DU JOUR</string>
+    <string name="sa_un_mot_vous_attend">Un mot vous attend</string>
+    <string name="sa_dechirez_la_pochette">Déchirez la pochette pour le découvrir</string>
+    <string name="sa_ouvrir_la_pochette">Ouvrir</string>
     <string name="sa_en_francais_2">"en français : "</string>
     <string name="sa_nouveau_mot_decouvrir">nouveau mot à découvrir</string>
     <string name="sa_mots_les_plus_utilises">Mots les plus utilisés</string>
@@ -767,9 +770,12 @@
     <string name="jeu_cadeau">Cadeau</string>
     <string name="carte_recue_medaillon">REÇUE EN</string>
     <string name="jeu_papier">Papier</string>
+    <string name="jeu_mot_du_jour">Mot du jour</string>
     <string name="carte_papier_medaillon">CARTE EN</string>
     <string name="carte_provenance_avent">Trouvée le %1$s dans l\'Adventskalenner</string>
     <string name="carte_avent_medaillon">TROUVÉE EN</string>
+    <string name="carte_provenance_mot_du_jour">Trouvée le %1$s dans le mot du jour</string>
+    <string name="carte_mot_du_jour_medaillon">TROUVÉE AU</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner : %1$d cases ouvertes sur 24</string>
     <string name="avent_explication">Une case par jour, du 1er au 24 décembre. Une case oubliée vous attend jusqu\'au 6 janvier.</string>
     <string name="avent_pas_encore">Cette case s\'ouvre le %1$d décembre.</string>

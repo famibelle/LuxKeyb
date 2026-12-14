@@ -480,6 +480,9 @@
     <string name="sa_partager_ma_carte_de_niveau_2">📤 Share my level card</string>
     <string name="sa_impossible_de_partager_pour_le">Can\'t share right now</string>
     <string name="sa_mot_du_jour">WORD OF THE DAY</string>
+    <string name="sa_un_mot_vous_attend">A word is waiting for you</string>
+    <string name="sa_dechirez_la_pochette">Tear the pack open to discover it</string>
+    <string name="sa_ouvrir_la_pochette">Open</string>
     <string name="sa_en_francais_2">"in English: "</string>
     <string name="sa_nouveau_mot_decouvrir">new word to discover</string>
     <string name="sa_mots_les_plus_utilises">Most used words</string>
@@ -771,9 +774,12 @@
     <string name="jeu_cadeau">Gift</string>
     <string name="carte_recue_medaillon">RECEIVED AS</string>
     <string name="jeu_papier">Paper</string>
+    <string name="jeu_mot_du_jour">Word of the day</string>
     <string name="carte_papier_medaillon">PRINTED ON</string>
     <string name="carte_provenance_avent">Found on %1$s in the Adventskalenner</string>
     <string name="carte_avent_medaillon">FOUND IN</string>
+    <string name="carte_provenance_mot_du_jour">Found on %1$s in the word of the day</string>
+    <string name="carte_mot_du_jour_medaillon">FOUND IN THE</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d of 24 boxes opened</string>
     <string name="avent_explication">One box a day, from 1 to 24 December. A box you missed waits for you until 6 January.</string>
     <string name="avent_pas_encore">This box opens on %1$d December.</string>

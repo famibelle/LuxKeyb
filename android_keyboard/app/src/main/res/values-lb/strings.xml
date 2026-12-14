@@ -476,6 +476,9 @@
     <string name="sa_partager_ma_carte_de_niveau_2">📤 Meng Niveaukaart deelen</string>
     <string name="sa_impossible_de_partager_pour_le">Deele geet de Moment net</string>
     <string name="sa_mot_du_jour">WUERT VUM DAG</string>
+    <string name="sa_un_mot_vous_attend">E Wuert waart op Iech</string>
+    <string name="sa_dechirez_la_pochette">Maacht de Kaartepak op, fir d\'Wuert z\'entdecken</string>
+    <string name="sa_ouvrir_la_pochette">Opmaachen</string>
     <string name="sa_en_francais_2">"op Franséisch: "</string>
     <string name="sa_nouveau_mot_decouvrir">neit Wuert fir z\'entdecken</string>
     <string name="sa_mots_les_plus_utilises">Meescht benotzt Wierder</string>
@@ -767,9 +770,12 @@
     <string name="jeu_cadeau">Kaddo</string>
     <string name="carte_recue_medaillon">KRUT ALS</string>
     <string name="jeu_papier">Pabeier</string>
+    <string name="jeu_mot_du_jour">Wuert vum Dag</string>
     <string name="carte_papier_medaillon">KAART AUS</string>
     <string name="carte_provenance_avent">Den %1$s am Adventskalenner fonnt</string>
     <string name="carte_avent_medaillon">FONNT AM</string>
+    <string name="carte_provenance_mot_du_jour">De %1$s beim Wuert vum Dag fonnt</string>
+    <string name="carte_mot_du_jour_medaillon">FONNT BEIM</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d vun 24 Diere op</string>
     <string name="avent_explication">Eng Dier pro Dag, vum 1. bis 24. Dezember. Eng vergiesse Dier waart op Iech bis den 6. Januar.</string>
     <string name="avent_pas_encore">Dës Dier geet den %1$d. Dezember op.</string>

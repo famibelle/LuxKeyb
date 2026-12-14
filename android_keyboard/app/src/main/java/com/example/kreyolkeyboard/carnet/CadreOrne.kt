@@ -2079,6 +2079,7 @@ object Ornement {
             JeuCarte.CADEAU -> R.string.carte_recue_medaillon
             JeuCarte.PAPIER -> R.string.carte_papier_medaillon
             JeuCarte.AVENT -> R.string.carte_avent_medaillon
+            JeuCarte.MOT_DU_JOUR -> R.string.carte_mot_du_jour_medaillon
             else -> R.string.carte_gagne_a_medaillon
         }
         texteSurArc(c, p, context.getString(dessus), cx, cy, R_EMAIL + 2.2f, true)
@@ -2401,6 +2402,15 @@ object Ornement {
                 c.drawRoundRect(cx - 6.5f, cy - 5.5f, cx + 6.5f, cy + 3.5f, 3f, 3f, p)
                 trait(-2.5f, 3.5f, -4.5f, 7f)
                 trait(-4.5f, 7f, 0.5f, 3.5f)
+            }
+            // Un lever de soleil : l'horizon, le demi-disque, ses rayons.
+            JeuCarte.MOT_DU_JOUR -> {
+                p.strokeWidth = 1.2f
+                trait(-7.5f, 4f, 7.5f, 4f)
+                c.drawArc(RectF(cx - 4.4f, cy - 0.4f, cx + 4.4f, cy + 8.4f), 180f, 180f, false, p)
+                trait(0f, -3.4f, 0f, -1.4f)
+                trait(-6.6f, -1f, -5.2f, 0.4f)
+                trait(6.6f, -1f, 5.2f, 0.4f)
             }
             // Un paquet-cadeau : la boîte, son ruban, le nœud.
             JeuCarte.CADEAU -> {

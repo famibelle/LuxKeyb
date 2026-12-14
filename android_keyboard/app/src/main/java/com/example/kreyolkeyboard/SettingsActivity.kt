@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import com.example.kreyolkeyboard.gamification.LuxLevels
+import com.example.kreyolkeyboard.gamification.MotDuJour
 import com.example.kreyolkeyboard.gamification.LevelUpNotifier
 import android.content.Intent
 import android.content.SharedPreferences
@@ -78,6 +79,8 @@ import com.example.kreyolkeyboard.carnet.BoiteFragment
 import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.carnet.Pochette
 import com.example.kreyolkeyboard.carnet.Series
+import com.example.kreyolkeyboard.carnet.Etapes
+import com.example.kreyolkeyboard.carnet.Dechirure
 import com.example.kreyolkeyboard.zuelen.ZuelenData
 import com.example.kreyolkeyboard.zuelen.ZuelenDifficulty
 import com.example.kreyolkeyboard.zuelen.ZuelenQuestion
@@ -223,6 +226,15 @@ class SettingsActivity : AppCompatActivity() {
         private const val ACTUALITES_INLL = false
 
         private const val ACCUEIL_PREFS = "lux_accueil_prefs"
+
+        /**
+         * Le kraft de la pochette du mot du jour, autour de la couleur de
+         * [JeuCarte.PAPIER] (le brun 600 de Material) : son brun 400 en haut,
+         * son brun 800 en bas. L'or est celui que la vraie pochette écrit.
+         */
+        private val KRAFT_CLAIR = 0xFF8D6E63.toInt()
+        private val KRAFT_SOMBRE = 0xFF4E342E.toInt()
+        private val OR_POCHETTE = 0xFFFFE082.toInt()
         private const val PREF_DERNIER_JEU_NOM = "dernier_jeu_nom"
         private const val PREF_CORRECTEUR_ACCUEIL_MASQUE = "correcteur_accueil_masque"
         private const val PREF_DERNIER_JEU_EMOJI = "dernier_jeu_emoji"
@@ -1918,20 +1930,13 @@ class SettingsActivity : AppCompatActivity() {
             }
         })
 
-        // 2. Le mot du jour, rempli en arrière-plan
+        // 2. Le mot du jour, rempli en arrière-plan. Tant que sa pochette
+        // n'est pas déchirée, la carte ne montre pas le mot : elle montre la
+        // pochette, et c'est en l'ouvrant qu'on le découvre.
         val tvMot = texteAccueil("…", 30f, encre, gras = true)
         val tvGlose = texteAccueil("", 16f, gris).apply { visibility = View.GONE }
-        val carteMot = carteAccueil(Color.WHITE).apply {
-            addView(texteAccueil(getString(R.string.sa_mot_du_jour), 12f, Color.parseColor(Encres.ORANGE), gras = true).apply {
-                letterSpacing = 0.1f
-                setPadding(0, 0, 0, enDp(4))
-            })
-            addView(tvMot)
-            addView(tvGlose)
-            addView(texteAccueil(getString(R.string.sa_voir_dans_le_wierderbuch), 14f, Color.parseColor("#1976D2")).apply {
-                setPadding(0, enDp(8), 0, 0)
-            })
-        }
+        val carteMot = carteAccueil(Color.WHITE)
+        garnirCarteDuMotDuJour(carteMot, tvMot, tvGlose)
         colonne.addView(carteMot)
 
         // 3. Le dernier jeu. « Rejouer » et non « Reprendre » : le jeu repart
@@ -1977,12 +1982,19 @@ class SettingsActivity : AppCompatActivity() {
             val decouverts = loadVocabularyStats().wordsDiscovered
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
+                motDuJourForme = forme
+                pochetteMotDuJourEnAttente?.let { attendue ->
+                    pochetteMotDuJourEnAttente = null
+                    ouvrirPochetteDuMotDuJour(attendue)
+                }
                 tvMot.text = forme
                 if (glose != null) {
                     tvGlose.text = getString(R.string.sa_en_francais_3, glose)
                     tvGlose.visibility = View.VISIBLE
                 }
-                carteMot.setOnClickListener {
+                // La carte ouverte mène au Wierderbuch ; la pochette scellée,
+                // elle, garde le toucher que lui a donné garnirCarteDuMotDuJour.
+                if (MotDuJour.estOuverte(this)) carteMot.setOnClickListener {
                     rechercheDemandee = forme
                     allerAOnglet(TAB_WIERDERBUCH)
                 }
@@ -2001,6 +2013,128 @@ class SettingsActivity : AppCompatActivity() {
         if (DeuxColonnes.actives(this)) DeuxColonnes.parPaires(colonne, 2)
 
         return colonne
+    }
+
+    /**
+     * La carte du mot du jour, dans l'un de ses deux états : la pochette
+     * scellée tant qu'elle n'a pas été déchirée, le mot et son sens ensuite.
+     *
+     * La pochette est un rappel de celle qui suit chaque partie : le kraft de
+     * [JeuCarte.PAPIER], son or, et la ligne de pointillés où passe le doigt.
+     * Elle n'essaie pas d'en être une miniature fidèle : le vrai sachet, avec
+     * son emblème, son serti et sa déchirure, arrive plein écran au toucher.
+     */
+    private fun garnirCarteDuMotDuJour(carte: LinearLayout, tvMot: TextView, tvGlose: TextView) {
+        carte.removeAllViews()
+        val etiquette = { encreEtiquette: Int ->
+            texteAccueil(getString(R.string.sa_mot_du_jour), 12f, encreEtiquette, gras = true).apply {
+                letterSpacing = 0.1f
+                setPadding(0, 0, 0, enDp(4))
+            }
+        }
+        if (MotDuJour.estOuverte(this)) {
+            (carte.background as? GradientDrawable)?.setColor(Color.WHITE)
+            carte.addView(etiquette(Color.parseColor(Encres.ORANGE)))
+            (tvMot.parent as? ViewGroup)?.removeView(tvMot)
+            (tvGlose.parent as? ViewGroup)?.removeView(tvGlose)
+            carte.addView(tvMot)
+            carte.addView(tvGlose)
+            carte.addView(texteAccueil(getString(R.string.sa_voir_dans_le_wierderbuch), 14f, Color.parseColor("#1976D2")).apply {
+                setPadding(0, enDp(8), 0, 0)
+            })
+            motDuJourForme?.let { forme ->
+                carte.setOnClickListener {
+                    rechercheDemandee = forme
+                    allerAOnglet(TAB_WIERDERBUCH)
+                }
+            }
+            return
+        }
+        val kraft = JeuCarte.PAPIER.couleur
+        (carte.background as? GradientDrawable)?.colors =
+            intArrayOf(KRAFT_CLAIR, kraft, KRAFT_SOMBRE)
+        carte.addView(etiquette(OR_POCHETTE))
+        carte.addView(View(this).apply {
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, enDp(3))
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.LINE
+                // Le pas des pointillés de la vraie pochette : 7 et 6.
+                setStroke(enDp(2), 0xCCFFFFFF.toInt(), enDp(7).toFloat(), enDp(6).toFloat())
+            }
+        })
+        carte.addView(texteAccueil(getString(R.string.sa_un_mot_vous_attend), 20f, Color.WHITE, gras = true).apply {
+            setPadding(0, enDp(12), 0, 0)
+        })
+        carte.addView(texteAccueil(getString(R.string.sa_dechirez_la_pochette), 14f, 0xFFE9DCD6.toInt()))
+        carte.addView(boutonAccueil(getString(R.string.sa_ouvrir_la_pochette), Color.WHITE, kraft) {
+            ouvrirPochetteDuMotDuJour { garnirCarteDuMotDuJour(carte, tvMot, tvGlose) }
+        })
+        carte.setOnClickListener {
+            ouvrirPochetteDuMotDuJour { garnirCarteDuMotDuJour(carte, tvMot, tvGlose) }
+        }
+    }
+
+    /**
+     * Déchire la pochette du mot du jour, et sa carte en sort.
+     *
+     * C'est le chemin d'une case de l'Adventskalenner : le mot rejoint le
+     * carnet, puis [Dechirure] et [Booster] font le reste, exactement comme à
+     * la fin d'une partie. La carte est donc une vraie carte, avec son
+     * paysage, sa rareté, sa phrase du LOD et sa provenance
+     * ([JeuCarte.MOT_DU_JOUR]).
+     *
+     * Une seule par jour, et [MotDuJour.marquerOuverte] est posé avant toute
+     * autre chose : un double toucher ne doit pas ouvrir deux pochettes.
+     */
+    private fun ouvrirPochetteDuMotDuJour(apres: () -> Unit) {
+        val forme = motDuJourForme ?: run {
+            pochetteMotDuJourEnAttente = apres
+            return
+        }
+        if (pochetteMotDuJourEnCours) return
+        pochetteMotDuJourEnCours = true
+        MotDuJour.marquerOuverte(this)
+        val ctx = applicatifDansLaLangue()
+        Thread {
+            val neuve = Carnet.ajouter(ctx, forme, JeuCarte.MOT_DU_JOUR)
+            TranslationDictionary.charger(ctx)
+            TranslationDictionary.chargerExemples(ctx)
+            Carnet.preparer(ctx)
+            val carte = Carnet.cartes(ctx).firstOrNull { it.forme == forme }
+            val contenu = carte?.let { CarteCarnet.contenu(ctx, it) }
+            val avancees = if (neuve && carte != null)
+                runCatching { Series.avanceesPar(ctx, listOf(carte)) }.getOrDefault(emptyMap())
+            else emptyMap()
+            val completees = if (neuve && carte != null) Series.aFeter(ctx, listOf(carte)) else emptyList()
+            val etape = if (neuve) Etapes.aFeter(ctx, Carnet.cartes(ctx).size) else null
+            runOnUiThread {
+                pochetteMotDuJourEnCours = false
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val hote = findViewById<ViewGroup>(android.R.id.content)
+                if (contenu == null || hote == null) {
+                    apres()
+                    return@runOnUiThread
+                }
+                val anime = !Pochette.animationsReduites(ctx)
+                Dechirure.poser(hote, 1, anime, contenu.rarete, MotDuJour.TITRE_POCHETTE) {
+                    Booster.ouvrir(
+                        hote = hote,
+                        jeu = JeuCarte.MOT_DU_JOUR,
+                        contenus = listOf(contenu),
+                        nouvelles = if (neuve) setOf(forme) else emptySet(),
+                        animations = anime,
+                        seriesCompletees = completees,
+                        seriesAvancees = avancees,
+                        etape = etape,
+                        surCarnet = { CarnetFragment().show(supportFragmentManager, "carnet") },
+                        // La carte de l'accueil ne s'ouvre qu'ici : sous le
+                        // voile de la déchirure, elle montrait déjà le mot
+                        // qu'on était en train de venir découvrir.
+                        surFin = { apres() }
+                    )
+                }
+            }
+        }.start()
     }
 
     /**
@@ -5088,6 +5222,26 @@ class SettingsActivity : AppCompatActivity() {
      */
     private var cachedTotalWords: Int? = null
     private var formesCanoniques: Map<String, String> = emptyMap()
+    /**
+     * Les premières formes du dictionnaire, par rang croissant, autant qu'en
+     * demande la dernière bande de [MotDuJour]. Le tirage du mot du jour a
+     * besoin de l'ordre, que `formesCanoniques` perd en se rangeant par clé.
+     */
+    private var formesEnTete: List<String> = emptyList()
+
+    /** Le mot du jour une fois lu, pour la pochette et le lien vers le Wierderbuch. */
+    private var motDuJourForme: String? = null
+
+    /** Une pochette du mot du jour s'assemble déjà : ne pas en ouvrir deux. */
+    private var pochetteMotDuJourEnCours = false
+
+    /**
+     * Le toucher d'une pochette demandée avant que le mot soit lu : il s'ouvre
+     * dès qu'il arrive. Le mot se lit en fond, et sur un téléphone chargé cela
+     * prend quelques secondes, pendant lesquelles « Ouvrir » ne faisait rien
+     * du tout.
+     */
+    private var pochetteMotDuJourEnAttente: (() -> Unit)? = null
 
     /**
      * Forme d'un mot telle que le dictionnaire l'écrit, majuscule des noms
@@ -5114,11 +5268,17 @@ class SettingsActivity : AppCompatActivity() {
             // par fréquence décroissante, donc pour un homographe (« Froen » /
             // « froen ») la première rencontrée est la plus courante.
             val formes = HashMap<String, String>(count * 2)
+            // Le rang d'une forme est sa position : le mot du jour se tire dans
+            // les premières, donc on les garde dans l'ordre au passage, plutôt
+            // que de relire l'actif une seconde fois.
+            val enTete = ArrayList<String>(MotDuJour.BANDES.last())
             for (i in 0 until count) {
                 val forme = jsonArray.optJSONArray(i)?.optString(0).orEmpty()
                 if (forme.isNotEmpty()) formes.putIfAbsent(forme.lowercase(), forme)
+                if (i < MotDuJour.BANDES.last()) enTete.add(forme)
             }
             formesCanoniques = formes
+            formesEnTete = enTete
 
             cachedTotalWords = count
             Log.d("SettingsActivity", "📊 Total mots dictionnaire: $count")
@@ -5475,76 +5635,72 @@ class SettingsActivity : AppCompatActivity() {
         return mots[index]
     }
 
+    /**
+     * Le mot du jour, et le nombre de fois qu'il a déjà été écrit.
+     *
+     * Le tirage lui-même est dans [MotDuJour] : un mot courant que
+     * l'utilisateur n'a pas encore écrit, figé pour la journée. Ne restent ici
+     * que les lectures de fichiers et le repli sur l'ancien tirage, uniforme
+     * sur tout le dictionnaire, pour le jour où les neuf mille premières
+     * formes seront toutes écrites.
+     */
     private fun getWordOfTheDay(): Pair<String, Int> {
         return try {
             val usageFile = File(filesDir, "luxemburgish_dict_with_usage.json")
-            
-            val allWords: List<String>
-            val usageCount: Int
-            
-            if (usageFile.exists()) {
-                val jsonString = usageFile.readText()
-                val jsonObject = JSONObject(jsonString)
-                
-                allWords = mutableListOf<String>().apply {
-                    jsonObject.keys().forEach { word -> add(word) }
-                }
-                
-                if (allWords.isEmpty()) {
-                    return Pair("Moien", 0)
-                }
-                
-                // Utiliser la date comme seed pour avoir le même mot toute la journée
-                val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                val dateString = dateFormat.format(Date())
-                val seed = dateString.hashCode().toLong()
-                val random = Random(seed)
-                
-                val selectedWord = tirerMotTraduisible(allWords, random)
-                // Le fichier d'usage porte deux formats : l'objet
-                // {"frequency", "user_count"} qu'écrit CreoleDictionaryWithUsage,
-                // et l'entier nu des toutes premières versions. optInt() ne lit
-                // que le second, si bien qu'un mot déjà employé cent fois
-                // s'annonçait quand même « nouveau mot à découvrir ».
-                usageCount = when (val brut = jsonObject.opt(selectedWord)) {
-                    is Int -> brut
-                    is JSONObject -> brut.optInt("user_count", 0)
-                    else -> 0
-                }
-                
-                return Pair(selectedWord, usageCount)
-            } else {
-                Log.d("SettingsActivity", "Fichier usage n'existe pas, création depuis assets")
-                // Charger depuis les assets
-                val jsonString = assets.open("luxemburgish_dict.json").bufferedReader().use { it.readText() }
-                val jsonArray = org.json.JSONArray(jsonString)
-                Log.d("SettingsActivity", "Dictionnaire chargé: ${jsonArray.length()} mots")
-                
-                allWords = mutableListOf<String>().apply {
-                    for (i in 0 until jsonArray.length()) {
-                        val wordArray = jsonArray.getJSONArray(i)
-                        add(wordArray.getString(0))  // Premier élément = le mot
-                    }
-                }
-                
-                if (allWords.isEmpty()) {
-                    return Pair("Moien", 0)
-                }
-                
-                // Utiliser la date comme seed
-                val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                val dateString = dateFormat.format(Date())
-                val seed = dateString.hashCode().toLong()
-                val random = Random(seed)
-                
-                val selectedWord = tirerMotTraduisible(allWords, random)
-                
-                return Pair(selectedWord, 0)
-            }
+            val usage = if (usageFile.exists()) JSONObject(usageFile.readText()) else null
+            val date = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+            // Remplit formesCanoniques et formesEnTete : le mot du jour se tire
+            // sur les rangs, que seul le dictionnaire livré porte.
+            getTotalDictionaryWords()
+            val mot = MotDuJour.duJour(this, date, formesEnTete, motsEcrits(usage)) {
+                TranslationDictionary.estProposable(this, it)
+            } ?: repliMotDuJour(usage, date) ?: return Pair("Moien", 0)
+            Pair(mot, compteurUsage(usage, mot))
         } catch (e: Exception) {
             Log.e("SettingsActivity", "Erreur mot du jour: ${e.message}")
             Pair("Moien", 0)
         }
+    }
+
+    /**
+     * Les formes déjà écrites au clavier, en minuscules comme les clés du
+     * fichier d'usage. Le critère est celui de [loadVocabularyStats] : un
+     * compteur d'emploi non nul. La présence de la clé ne dit rien, le fichier
+     * naissant d'une copie du dictionnaire entier.
+     */
+    private fun motsEcrits(usage: JSONObject?): Set<String> {
+        if (usage == null) return emptySet()
+        val ecrits = HashSet<String>()
+        usage.keys().forEach { mot -> if (compteurUsage(usage, mot) > 0) ecrits.add(mot.lowercase()) }
+        return ecrits
+    }
+
+    /**
+     * Le compteur d'emploi de [mot], dans les deux formats que le fichier
+     * porte : l'objet `{"frequency", "user_count"}` qu'écrit
+     * `CreoleDictionaryWithUsage`, et l'entier nu des toutes premières
+     * versions. `optInt()` seul ne lisait que le second, si bien qu'un mot
+     * employé cent fois s'annonçait quand même « nouveau mot à découvrir ».
+     */
+    private fun compteurUsage(usage: JSONObject?, mot: String): Int {
+        if (usage == null) return 0
+        return when (val brut = usage.opt(mot) ?: usage.opt(mot.lowercase())) {
+            is Int -> brut
+            is JSONObject -> brut.optInt("user_count", 0)
+            else -> 0
+        }
+    }
+
+    /**
+     * L'ancien tirage, uniforme sur tout le dictionnaire. Il ne sert plus que
+     * si [MotDuJour] ne trouve rien : les neuf mille premières formes toutes
+     * écrites, ou un dictionnaire illisible.
+     */
+    private fun repliMotDuJour(usage: JSONObject?, date: String): String? {
+        val mots = usage?.keys()?.asSequence()?.toList()?.takeIf { it.isNotEmpty() }
+            ?: formesCanoniques.values.toList().takeIf { it.isNotEmpty() }
+            ?: return null
+        return tirerMotTraduisible(mots, Random(date.hashCode().toLong()))
     }
     
     /**

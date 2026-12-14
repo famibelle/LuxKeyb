@@ -47,7 +47,14 @@ enum class JeuCarte(
     PAPIER("pp", "Papier", "🃏", 0xFF6D4C41.toInt()),
 
     /** Pas un jeu : une case du calendrier de l'Avent. Voir [AdventsKalenner]. */
-    AVENT("ak", "Adventskalenner", "🎄", 0xFFB71C1C.toInt());
+    AVENT("ak", "Adventskalenner", "🎄", 0xFFB71C1C.toInt()),
+
+    /**
+     * Pas un jeu : la pochette du mot du jour, ouverte depuis l'accueil. Voir
+     * [com.example.kreyolkeyboard.gamification.MotDuJour]. Sa couleur est
+     * l'orange que le mot du jour porte déjà sur l'accueil.
+     */
+    MOT_DU_JOUR("mj", "Mot du jour", "🌅", 0xFFAD5600.toInt());
 
     /**
      * Le nom affiché. Les sept jeux gardent leur nom luxembourgeois dans toutes
@@ -58,6 +65,7 @@ enum class JeuCarte(
         ACCUEIL -> context.getString(R.string.jeu_accueil)
         CADEAU -> context.getString(R.string.jeu_cadeau)
         PAPIER -> context.getString(R.string.jeu_papier)
+        MOT_DU_JOUR -> context.getString(R.string.jeu_mot_du_jour)
         else -> nom
     }
 
@@ -79,7 +87,7 @@ enum class JeuCarte(
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
         /** Les sept vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
-        val JEUX: List<JeuCarte> = values().filter { it != ACCUEIL && it != CADEAU && it != PAPIER && it != AVENT }
+        val JEUX: List<JeuCarte> = values().filter { it !in setOf(ACCUEIL, CADEAU, PAPIER, AVENT, MOT_DU_JOUR) }
     }
 }
 
