@@ -52,6 +52,11 @@
      "image": "Screenshots/lux_inclinaison_pochette_45.gif",
      "alt": "La carte « Noperschaft » vient de s'ouvrir dans la pochette de l'Adventskalenner. Un doigt se pose au milieu de la carte et glisse lentement vers la droite : la carte penche de ce côté, son décor prend de la profondeur et la lumière court sur le cadre. Le doigt repart vers la gauche, la carte penche dans l'autre sens, puis revient à plat quand le doigt se lève.",
      "legende": "Le doigt posé sur la carte l'incline, au lieu de la faire défiler."
+    },
+    {
+     "image": "Screenshots/lux_flottement_carte_45.gif",
+     "alt": "La carte « gënschteg », ouverte, que personne ne touche pendant neuf secondes : elle monte et redescend de quelques points, dérive doucement de gauche à droite, penche d'avant en arrière et d'un côté à l'autre, et pivote très légèrement dans le plan de l'écran. La lumière court sur le cadre doré au fil du mouvement.",
+     "legende": "Posée, la carte n'est jamais tout à fait immobile."
     }
    ],
    "image": "Screenshots/lux_pochette_motdujour_45.gif",

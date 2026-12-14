@@ -27,7 +27,12 @@ premier reste accrochée et le second n'incline plus rien.
 docs/Screenshots/lux_inclinaison_pochette_45.gif.
 """
 import os
+import shutil
+import subprocess
 import sys
+import tempfile
+
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gif_nouveautes_43 as G  # noqa: E402
@@ -77,12 +82,52 @@ def inclinaison(dossier):
     G.ecrire(images, 'lux_inclinaison_pochette_45.gif')
 
 
+# La carte seule, pour le flottement : le cadrage serré du lecteur.
+CADRAGE_CARTE = (30, 230, 700, 1230)
+
+
+def ecrire_leger(images, nom, largeur=300, couleurs=48):
+    """Comme `G.ecrire`, mais plus étroit et sur moins de couleurs.
+
+    Le flottement bouge toute la carte à chaque image, donc aucune image ne
+    ressemble à la précédente et la palette ne comprime presque rien : à la
+    largeur ordinaire (420) et en 256 couleurs, les neuf secondes pèsent
+    6,4 Mo. En 300 points et 48 couleurs, 2,3 Mo, comme le GIF du glissé
+    lent de la 44.0.0, et la gouache tient encore.
+    """
+    tmp = tempfile.mkdtemp()
+    try:
+        lignes = []
+        for i, (im, ms) in enumerate(images):
+            h = round(im.height * largeur / im.width)
+            f = os.path.join(tmp, 'f%03d.png' % i)
+            toile = Image.new('RGB', (2 * G.LARGEUR, h + 2 * G.MARGE), G.FOND)
+            toile.paste(im.convert('RGB').resize((largeur, h), Image.LANCZOS),
+                        (G.LARGEUR - largeur // 2, G.MARGE))
+            toile.save(f)
+            lignes += ["file '%s'" % f, 'duration %.3f' % (ms / 1000)]
+        lignes.append("file '%s'" % os.path.join(tmp, 'f%03d.png' % (len(images) - 1)))
+        liste = os.path.join(tmp, 'liste.txt')
+        with open(liste, 'w') as fh:
+            fh.write('\n'.join(lignes) + '\n')
+        sortie = os.path.join(G.SORTIE, nom)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0',
+                        '-i', liste, '-filter_complex',
+                        '[0:v]split[a][b];[a]palettegen=stats_mode=full:max_colors=%d[p];'
+                        '[b][p]paletteuse=dither=none:diff_mode=rectangle' % couleurs,
+                        '-loop', '0', sortie], check=True)
+        print(nom, '%d images' % len(images), '%d ko' % (os.path.getsize(sortie) // 1024))
+    finally:
+        shutil.rmtree(tmp)
+
+
 def flottement(dossier):
-    """La carte au repos : 72 images à 125 ms, soit neuf secondes de vrai temps."""
+    """La carte au repos : neuf secondes de vrai temps, huit images par seconde."""
     d = os.path.join(dossier, 'gif_flottement')
     n = len([f for f in os.listdir(d) if f.endswith('.png')])
-    images = [(G.charger(os.path.join(d, '%03d.png' % k)).crop(CADRAGE), 125) for k in range(n)]
-    G.ecrire(images, 'lux_flottement_carte_45.gif')
+    images = [(G.charger(os.path.join(d, '%03d.png' % k)).crop(CADRAGE_CARTE), 125)
+              for k in range(n)]
+    ecrire_leger(images, 'lux_flottement_carte_45.gif')
 
 
 if __name__ == '__main__':
