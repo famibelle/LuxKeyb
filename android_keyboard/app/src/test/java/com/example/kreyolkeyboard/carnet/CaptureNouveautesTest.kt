@@ -1113,6 +1113,45 @@ class CaptureNouveautesTest {
         println("GIF inclinaison : $i images")
     }
 
+    /**
+     * La carte au repos, personne ne la touche (45.1.0) : elle monte et
+     * descend, dérive, tangue, roule et pivote, cinq mouvements de périodes
+     * différentes (4,6 à 8,9 s). Neuf secondes à huit images par seconde :
+     * en deçà le glissement se hache, au delà le GIF pèse trop.
+     */
+    @Test
+    fun gifFlottement() {
+        assumeTrue(actif())
+        remplir()
+        val f = ouvrir()
+        val decor = f.dialog!!.window!!.decorView
+        ouvrirCarte(f, Rarete.TRES_RARE)
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(3)); attendre(5)
+        poserLesCartes(decor)
+        val lecteur = CarnetFragment::class.java.getDeclaredField("lecteur")
+            .apply { isAccessible = true }.get(f) as LecteurCartes
+        val carte = lecteur.carteMontree!!
+        // Coupé par défaut sous Robolectric (voir `balancementActif`).
+        Inclinaison.balancementActif = true
+        try {
+            Inclinaison.balancer(carte)
+            val avance = { ms: Long ->
+                shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(ms))
+            }
+            // Le temps que l'enveloppe monte (MONTEE = 1,2 s) avant la
+            // première image : sinon le GIF commence par une carte figée.
+            avance(1500)
+            var i = 0
+            repeat(72) {
+                cadre(decor, "flottement", i++)
+                avance(125)
+            }
+            println("GIF flottement : $i images")
+        } finally {
+            Inclinaison.balancementActif = false
+        }
+    }
+
     /** La pochette d'un jeu : chaque toucher retourne une carte, puis le bilan. */
     @Test
     fun gifPochetteJeu() {

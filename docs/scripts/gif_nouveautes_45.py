@@ -7,7 +7,8 @@ instant y est figé, 720 × 1600) :
 
   * la pochette du mot du jour « Dageswuert » qui respire, se déchire et
     rend sa carte ;
-  * la carte d'une pochette qui s'incline sous un doigt qui glisse lentement.
+  * la carte d'une pochette qui s'incline sous un doigt qui glisse lentement ;
+  * la carte au repos, qui flotte sur cinq mouvements.
 
 Ce script pose le disque bleu du doigt et assemble avec la palette de
 gif_nouveautes_43.py. Pas de filigrane sur les GIF animés (propriétaire,
@@ -76,7 +77,16 @@ def inclinaison(dossier):
     G.ecrire(images, 'lux_inclinaison_pochette_45.gif')
 
 
+def flottement(dossier):
+    """La carte au repos : 72 images à 125 ms, soit neuf secondes de vrai temps."""
+    d = os.path.join(dossier, 'gif_flottement')
+    n = len([f for f in os.listdir(d) if f.endswith('.png')])
+    images = [(G.charger(os.path.join(d, '%03d.png' % k)).crop(CADRAGE), 125) for k in range(n)]
+    G.ecrire(images, 'lux_flottement_carte_45.gif')
+
+
 if __name__ == '__main__':
     dossier = sys.argv[1]
     mot_du_jour(dossier)
     inclinaison(dossier)
+    flottement(dossier)
