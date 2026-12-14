@@ -54,6 +54,7 @@
     <string name="ime_astuce_accents">Long press a letter for its accents (è, ê, ü, ö…)</string>
     <string name="ime_partager">📤 Send a word to a friend</string>
     <string name="touche_supprimer">Delete</string>
+    <string name="touche_changer_clavier">Switch keyboard</string>
     <string name="touche_majuscule">Shift</string>
     <string name="touche_autres_caracteres">More characters</string>
     <string name="entree_rechercher">Search</string>

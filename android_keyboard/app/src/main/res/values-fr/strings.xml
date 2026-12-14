@@ -50,6 +50,7 @@
     <string name="ime_astuce_accents">Appui long sur une lettre pour ses accents (è, ê, ü, ö…)</string>
     <string name="ime_partager">📤 Envoyer un mot à un ami</string>
     <string name="touche_supprimer">Supprimer</string>
+    <string name="touche_changer_clavier">Changer de clavier</string>
     <string name="touche_majuscule">Majuscule</string>
     <string name="touche_autres_caracteres">Autres caractères</string>
     <string name="entree_rechercher">Rechercher</string>

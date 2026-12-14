@@ -50,6 +50,7 @@
     <string name="ime_astuce_accents">Buchstaben lange drücken für seine Akzente (è, ê, ü, ö…)</string>
     <string name="ime_partager">📤 Einem Freund ein Wort schicken</string>
     <string name="touche_supprimer">Löschen</string>
+    <string name="touche_changer_clavier">Tastatur wechseln</string>
     <string name="touche_majuscule">Umschalt</string>
     <string name="touche_autres_caracteres">Weitere Zeichen</string>
     <string name="entree_rechercher">Suchen</string>

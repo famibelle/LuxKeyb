@@ -50,6 +50,7 @@
     <string name="ime_astuce_accents">Laang op e Buschtaf drécken fir seng Akzenter (è, ê, ü, ö…)</string>
     <string name="ime_partager">📤 Engem Frënd e Wuert schécken</string>
     <string name="touche_supprimer">Läschen</string>
+    <string name="touche_changer_clavier">Tastatur wiesselen</string>
     <string name="touche_majuscule">Grouss Buschtawen</string>
     <string name="touche_autres_caracteres">Aner Zeechen</string>
     <string name="entree_rechercher">Sichen</string>
