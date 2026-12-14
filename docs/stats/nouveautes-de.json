@@ -1,11 +1,44 @@
 {
- "genere_le": "2026-12-13",
- "derniere_version": "44.3.0",
+ "genere_le": "2026-12-14",
+ "derniere_version": "45.0.1",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
   {
-   "version": "44.3.0",
+   "version": "45.0.1",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Endlich erklärt, wie man unsere Rechtschreibprüfung auswählt",
+       "texte": "Die Karte „Fini le trait rouge sous vos mots“ (Schluss mit roten Linien unter Ihren Wörtern) öffnete einen Android-Bildschirm, ohne zu sagen, was dort zu tun ist: Der obere Schalter ist auf fast jedem Telefon bereits eingeschaltet, und alles hängt an „Correcteur par défaut“ (Standard-Rechtschreibprüfung), einer Zeile ganz unten, die wie eine Einstellung der bereits aktiven Prüfung aussieht. Die Karte nennt jetzt die drei Schritte, mit dem genauen Namen, den man wählen muss."
+      },
+      {
+       "titre": "Die Sprachliste der Rechtschreibprüfung nennt endlich ihre Sprachen",
+       "texte": "Sie bot zwei völlig identische Zeilen an, ohne jemals „luxembourgeois“ (Luxemburgisch) oder „français“ (Französisch) zu schreiben. Beide werden jetzt genannt. An der Korrektur ändert das nichts: Das luxemburgische Wörterbuch arbeitet in beiden Fällen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_correcteur_45_0_1.png",
+     "alt": "Die Karte „Fini le trait rouge sous vos mots“ und die Sprachliste der Rechtschreibprüfung. 1. Die Startkarte: unter der Beschreibung drei nummerierte Schritte, „tippen Sie unten auf ‚Correcteur par défaut‘“, „wählen Sie ‚Correcteur Lëtzebuergesch • Luxembourg‘“ und „bestätigen Sie die Android-Warnung“, dann die Schaltflächen „Activer“ (aktivieren) und „Plus tard“ (später). 2. Die Android-Liste „Langues“ (Sprachen) der Rechtschreibprüfung: „Utiliser les langues du système“ (Systemsprachen verwenden), angekreuzt, „Correcteur Lëtzebuergesch (luxembourgeois)“ und „Correcteur Lëtzebuergesch (français)“. Die Bildschirme sind auf Französisch.",
+     "legende": "Die drei Schritte auf der Karte und die beiden endlich benannten Sprachen."
+    }
+   ],
+   "image": "Screenshots/lux_correcteur_45_0_1.png",
+   "image_alt": "Die Karte „Fini le trait rouge sous vos mots“ und die Sprachliste der Rechtschreibprüfung. 1. Die Startkarte: unter der Beschreibung drei nummerierte Schritte, „tippen Sie unten auf ‚Correcteur par défaut‘“, „wählen Sie ‚Correcteur Lëtzebuergesch • Luxembourg‘“ und „bestätigen Sie die Android-Warnung“, dann die Schaltflächen „Activer“ (aktivieren) und „Plus tard“ (später). 2. Die Android-Liste „Langues“ (Sprachen) der Rechtschreibprüfung: „Utiliser les langues du système“ (Systemsprachen verwenden), angekreuzt, „Correcteur Lëtzebuergesch (luxembourgeois)“ und „Correcteur Lëtzebuergesch (français)“. Die Bildschirme sind auf Französisch.",
+   "image_legende": "Die drei Schritte auf der Karte und die beiden endlich benannten Sprachen."
+  },
+  {
+   "version": "45.0.0",
    "date": "2026-12-14",
    "intro": "",
    "sections": [
@@ -20,6 +53,10 @@
       {
        "titre": "Vom Wörterbuch zu Ihrer Karte",
        "texte": "Haben Sie die Karte eines Wortes schon gewonnen, öffnet „Voir ma carte dans Mäi Carnet“ (meine Karte in Mäi Carnet ansehen) sie direkt. Sonst sagt Ihnen der Eintrag, in welchen Spielen Sie sie finden."
+      },
+      {
+       "titre": "Ihre Karten kommen jetzt in einer Tüte zum Aufreißen",
+       "texte": "Wenn Sie eine Partie beenden, kommt die Tüte verschlossen an, wie ein echtes Kartenpäckchen. Fahren Sie mit dem Finger die Perforation entlang: Der obere Streifen löst sich und fliegt davon, und Ihre Karten kommen heraus. Ein einfaches Tippen öffnet sie auch. Bisher gehörte diese Geste den gedruckten Karten; jetzt ist sie die Belohnung für jede gewonnene Partie."
       }
      ],
      "texte": "",
@@ -36,31 +73,7 @@
      "image": "Screenshots/lux_wierderbuch_44_3.gif",
      "alt": "Der neue Eintrag von „gënschteg“ scrollt von oben nach unten: „🔊 Écouter“ (anhören), die Bedeutungen, die Beispielsätze mit ihrem 🔊, die Tabelle „Identité du mot“ (Steckbrief des Wortes: Komparativ, Superlativ, Aussprache, Übersetzungen ins Deutsche, Englische und Portugiesische, Häufigkeit), die Deklination, die anderen Formen im Raster, dann die Tasten „Voir ma carte dans Mäi Carnet“ (meine Karte ansehen), „Copier le mot“ (Wort kopieren) und „Voir sur le dictionnaire officiel“ (im offiziellen Wörterbuch ansehen). Die Bildschirme sind auf Französisch.",
      "legende": "Der ganze Eintrag eines Wortes, bis zum Link zu seiner Karte."
-    }
-   ],
-   "image": "Screenshots/lux_wierderbuch_44_3.png",
-   "image_alt": "Der Eintrag des Wortes „gënschteg“ im Wierderbuch, vorher und jetzt. 1. Vorher: das Wort, „Adjectif“ (Adjektiv), die Bedeutungen „favorable“ und „avantageux“, zwei Beispielsätze, die anderen Formen in einer Zeile und zwei Tasten. 2. Jetzt: unter „Adjectif“ die Taste „🔊 Écouter“ (anhören); dann die Bedeutungen, die zwei Beispielsätze, jeder mit seiner 🔊-Taste, und der Anfang der Tabelle „Identité du mot“ (Steckbrief des Wortes): Komparativ, Superlativ, Aussprache. Die Bildschirme sind auf Französisch.",
-   "image_legende": "Der alte Eintrag und der Anfang des neuen."
-  },
-  {
-   "version": "44.2.0",
-   "date": "2026-12-13",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Ihre Karten kommen jetzt in einer Tüte zum Aufreißen",
-       "texte": "Wenn Sie eine Partie beenden, kommt die Tüte verschlossen an, wie ein echtes Kartenpäckchen. Fahren Sie mit dem Finger die Perforation entlang: Der obere Streifen löst sich und fliegt davon, und Ihre Karten kommen heraus. Ein einfaches Tippen öffnet sie auch. Bisher gehörte diese Geste den gedruckten Karten; jetzt ist sie die Belohnung für jede gewonnene Partie."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
+    },
     {
      "image": "Screenshots/lux_pochette_scellee_1.png",
      "alt": "Das Wuertplaz-Gitter ist gerade vollständig gelöst. Darüber eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand, Titel „Wuertduell“, mit einer Jokerkarte und der Angabe „7 Karten“. Eine Perforation läuft oben quer, ein Lichtschein wandert daran entlang. Darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren.",
@@ -77,9 +90,9 @@
      "legende": "Dann öffnen sich die sieben Karten wie bisher."
     }
    ],
-   "image": "Screenshots/lux_pochette_scellee_1.png",
-   "image_alt": "Das Wuertplaz-Gitter ist gerade vollständig gelöst. Darüber eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand, Titel „Wuertduell“, mit einer Jokerkarte und der Angabe „7 Karten“. Eine Perforation läuft oben quer, ein Lichtschein wandert daran entlang. Darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren.",
-   "image_legende": "Partie gewonnen, die Tüte kommt verschlossen an."
+   "image": "Screenshots/lux_wierderbuch_44_3.png",
+   "image_alt": "Der Eintrag des Wortes „gënschteg“ im Wierderbuch, vorher und jetzt. 1. Vorher: das Wort, „Adjectif“ (Adjektiv), die Bedeutungen „favorable“ und „avantageux“, zwei Beispielsätze, die anderen Formen in einer Zeile und zwei Tasten. 2. Jetzt: unter „Adjectif“ die Taste „🔊 Écouter“ (anhören); dann die Bedeutungen, die zwei Beispielsätze, jeder mit seiner 🔊-Taste, und der Anfang der Tabelle „Identité du mot“ (Steckbrief des Wortes): Komparativ, Superlativ, Aussprache. Die Bildschirme sind auf Französisch.",
+   "image_legende": "Der alte Eintrag und der Anfang des neuen."
   },
   {
    "version": "44.1.0",

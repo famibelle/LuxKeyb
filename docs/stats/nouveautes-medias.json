@@ -1,7 +1,26 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
-  "44.2.0": {
+  "45.0.1": {
     "images": [
+      {
+        "image": "Screenshots/lux_correcteur_45_0_1.png",
+        "alt": "La carte « Fini le trait rouge sous vos mots » et la liste des langues du correcteur. 1. La carte de l'accueil : sous la description, trois étapes numérotées, « touchez « Correcteur par défaut », tout en bas », « choisissez « Correcteur Lëtzebuergesch • Luxembourg » » et « confirmez l'avertissement d'Android », puis les boutons « Activer » et « Plus tard ». 2. La liste « Langues » du correcteur d'Android : « Utiliser les langues du système », coché, « Correcteur Lëtzebuergesch (luxembourgeois) » et « Correcteur Lëtzebuergesch (français) ».",
+        "legende": "Les trois touchers sur la carte, et les deux langues enfin nommées."
+      }
+    ]
+  },
+  "45.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wierderbuch_44_3.png",
+        "alt": "La fiche du mot « gënschteg » dans le Wierderbuch, avant et maintenant. 1. Avant : le mot, « Adjectif », les sens « favorable » et « avantageux », deux phrases d'exemple, les autres formes sur une ligne et deux boutons. 2. Maintenant : sous « Adjectif », le bouton « 🔊 Écouter » ; puis les sens, les deux phrases d'exemple, chacune avec son bouton 🔊, et le début du tableau « Identité du mot » : comparatif, superlatif, prononciation.",
+        "legende": "La fiche d'avant, et le haut de la nouvelle."
+      },
+      {
+        "image": "Screenshots/lux_wierderbuch_44_3.gif",
+        "alt": "La nouvelle fiche de « gënschteg » défile de haut en bas : « 🔊 Écouter », les sens, les phrases d'exemple avec leur 🔊, le tableau « Identité du mot » (comparatif, superlatif, prononciation, traductions en allemand, anglais et portugais, fréquence), la déclinaison, les autres formes en grille, puis les boutons « Voir ma carte dans Mäi Carnet », « Copier le mot » et « Voir sur le dictionnaire officiel ».",
+        "legende": "Toute la fiche d'un mot, jusqu'au lien vers sa carte."
+      },
       {
         "image": "Screenshots/lux_pochette_scellee_1.png",
         "alt": "La grille de Wuertplaz vient d'être bouclée. Par-dessus, une pochette en papier kraft fermée, bords dentelés, portant le titre « Wuertduell », une carte joker et la mention « 7 cartes ». Une ligne de pointillés traverse le haut, avec un reflet qui la parcourt. Dessous, la phrase « Glissez le doigt le long des pointillés pour ouvrir la pochette ».",
@@ -16,20 +35,6 @@
         "image": "Screenshots/lux_pochette_scellee_3.png",
         "alt": "La pochette ordinaire a pris le relais : fond violet étoilé, un dos de carte doré et bleu nuit marqué « Wuertplaz », le titre « Votre pochette : Wuertplaz », la mention « 1 / 7 · glissez pour parcourir » et une pastille « Les sept jeux · 1/7 ». Sept carrés en bas indiquent les cartes à découvrir.",
         "legende": "Puis les sept cartes s'ouvrent, comme avant."
-      }
-    ]
-  },
-  "44.3.0": {
-    "images": [
-      {
-        "image": "Screenshots/lux_wierderbuch_44_3.png",
-        "alt": "La fiche du mot « gënschteg » dans le Wierderbuch, avant et maintenant. 1. Avant : le mot, « Adjectif », les sens « favorable » et « avantageux », deux phrases d'exemple, les autres formes sur une ligne et deux boutons. 2. Maintenant : sous « Adjectif », le bouton « 🔊 Écouter » ; puis les sens, les deux phrases d'exemple, chacune avec son bouton 🔊, et le début du tableau « Identité du mot » : comparatif, superlatif, prononciation.",
-        "legende": "La fiche d'avant, et le haut de la nouvelle."
-      },
-      {
-        "image": "Screenshots/lux_wierderbuch_44_3.gif",
-        "alt": "La nouvelle fiche de « gënschteg » défile de haut en bas : « 🔊 Écouter », les sens, les phrases d'exemple avec leur 🔊, le tableau « Identité du mot » (comparatif, superlatif, prononciation, traductions en allemand, anglais et portugais, fréquence), la déclinaison, les autres formes en grille, puis les boutons « Voir ma carte dans Mäi Carnet », « Copier le mot » et « Voir sur le dictionnaire officiel ».",
-        "legende": "Toute la fiche d'un mot, jusqu'au lien vers sa carte."
       }
     ]
   },

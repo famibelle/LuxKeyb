@@ -7,35 +7,31 @@
     "Rapidité": "Rapidez",
     "Confidentialité": "Privacidade"
   },
-  "44.2.0": {
+  "45.0.1": {
     "intro": "",
     "sections": [
       {
-        "titre": "Novidades",
+        "titre": "Correções",
         "points": [
           {
-            "titre": "As suas cartas chegam agora numa bolsa para rasgar",
-            "texte": "Quando termina uma partida, a bolsa chega fechada, como um verdadeiro pacote de cartas. Deslize o dedo ao longo do picotado: a tira de cima solta-se e voa, e as suas cartas saem. Um simples toque também a abre. Até aqui este gesto pertencia às cartas impressas; passa a ser a recompensa de cada partida ganha."
+            "titre": "Escolher o nosso corretor está enfim explicado",
+            "texte": "O cartão «Fini le trait rouge sous vos mots» (acabou o traço vermelho debaixo das suas palavras) abria um ecrã do Android sem dizer o que fazer lá: o interruptor de cima já está ligado em quase todos os telemóveis, e tudo se joga em «Correcteur par défaut» (corretor predefinido), uma linha em baixo que se lê como uma definição do corretor já em uso. O cartão dá agora os três toques, com o nome exato a escolher."
+          },
+          {
+            "titre": "A lista de idiomas do corretor nomeia enfim os seus idiomas",
+            "texte": "Propunha duas linhas rigorosamente idênticas, sem nunca escrever «luxembourgeois» (luxemburguês) nem «français» (francês). Os dois estão agora nomeados. Isto não muda nada no que é corrigido: o dicionário luxemburguês trabalha nos dois casos."
           }
         ]
       }
     ],
     "images": [
       {
-        "alt": "A grelha de Wuertplaz acaba de ser concluída. Por cima, uma bolsa de papel kraft fechada, de bordos recortados, intitulada «Wuertduell», com uma carta de joker e a indicação «7 cartas». Uma linha picotada atravessa o topo, com um brilho a percorrê-la. Em baixo, a frase que convida a deslizar o dedo pelo picotado.",
-        "legende": "Partida ganha, a bolsa chega fechada."
-      },
-      {
-        "alt": "A mesma bolsa no momento de rasgar: a tira de cima soltou-se e voa de través para fora do ecrã, deixando cerca de trinta estilhaços de papel brancos, dourados e castanhos suspensos sobre o bordo recortado.",
-        "legende": "A tira solta-se e voa em estilhaços."
-      },
-      {
-        "alt": "A bolsa habitual tomou o lugar: fundo roxo estrelado, um verso de carta dourado e azul-noite marcado «Wuertplaz», o título «A sua bolsa: Wuertplaz» e «1 / 7 · deslize para percorrer». Sete quadrados em baixo representam as cartas a descobrir.",
-        "legende": "Depois as sete cartas abrem-se, como antes."
+        "alt": "O cartão «Fini le trait rouge sous vos mots» e a lista de idiomas do corretor. 1. O cartão do início: sob a descrição, três etapas numeradas, «toque em ‘Correcteur par défaut’, em baixo», «escolha ‘Correcteur Lëtzebuergesch • Luxembourg’» e «confirme o aviso do Android», depois os botões «Activer» (ativar) e «Plus tard» (mais tarde). 2. A lista «Langues» (idiomas) do corretor do Android: «Utiliser les langues du système» (usar os idiomas do sistema), assinalado, «Correcteur Lëtzebuergesch (luxembourgeois)» e «Correcteur Lëtzebuergesch (français)». Os ecrãs estão em francês.",
+        "legende": "Os três toques no cartão, e os dois idiomas enfim nomeados."
       }
     ]
   },
-  "44.3.0": {
+  "45.0.0": {
     "intro": "",
     "sections": [
       {
@@ -48,6 +44,10 @@
           {
             "titre": "Do dicionário à sua carta",
             "texte": "Se já ganhou a carta de uma palavra, « Voir ma carte dans Mäi Carnet » (ver a minha carta no Mäi Carnet) abre-a diretamente. Caso contrário, a ficha diz-lhe em que jogos a encontrar."
+          },
+          {
+            "titre": "As suas cartas chegam agora numa bolsa para rasgar",
+            "texte": "Quando termina uma partida, a bolsa chega fechada, como um verdadeiro pacote de cartas. Deslize o dedo ao longo do picotado: a tira de cima solta-se e voa, e as suas cartas saem. Um simples toque também a abre. Até aqui este gesto pertencia às cartas impressas; passa a ser a recompensa de cada partida ganha."
           }
         ]
       }
@@ -60,6 +60,18 @@
       {
         "alt": "A nova ficha de « gënschteg » desliza de cima para baixo: « 🔊 Écouter » (ouvir), os sentidos, as frases de exemplo com o seu 🔊, o quadro « Identité du mot » (identidade da palavra: comparativo, superlativo, pronúncia, traduções em alemão, inglês e português, frequência), a declinação, as outras formas em grelha, e depois os botões « Voir ma carte dans Mäi Carnet » (ver a minha carta), « Copier le mot » (copiar a palavra) e « Voir sur le dictionnaire officiel » (ver no dicionário oficial). Os ecrãs estão em francês.",
         "legende": "A ficha inteira de uma palavra, até à ligação para a sua carta."
+      },
+      {
+        "alt": "A grelha de Wuertplaz acaba de ser concluída. Por cima, uma bolsa de papel kraft fechada, de bordos recortados, intitulada «Wuertduell», com uma carta de joker e a indicação «7 cartas». Uma linha picotada atravessa o topo, com um brilho a percorrê-la. Em baixo, a frase que convida a deslizar o dedo pelo picotado.",
+        "legende": "Partida ganha, a bolsa chega fechada."
+      },
+      {
+        "alt": "A mesma bolsa no momento de rasgar: a tira de cima soltou-se e voa de través para fora do ecrã, deixando cerca de trinta estilhaços de papel brancos, dourados e castanhos suspensos sobre o bordo recortado.",
+        "legende": "A tira solta-se e voa em estilhaços."
+      },
+      {
+        "alt": "A bolsa habitual tomou o lugar: fundo roxo estrelado, um verso de carta dourado e azul-noite marcado «Wuertplaz», o título «A sua bolsa: Wuertplaz» e «1 / 7 · deslize para percorrer». Sete quadrados em baixo representam as cartas a descobrir.",
+        "legende": "Depois as sete cartas abrem-se, como antes."
       }
     ]
   },

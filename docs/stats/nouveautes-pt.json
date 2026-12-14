@@ -1,11 +1,44 @@
 {
- "genere_le": "2026-12-13",
- "derniere_version": "44.3.0",
+ "genere_le": "2026-12-14",
+ "derniere_version": "45.0.1",
  "derniere_date": "2026-12-14",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
   {
-   "version": "44.3.0",
+   "version": "45.0.1",
+   "date": "2026-12-14",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "Escolher o nosso corretor está enfim explicado",
+       "texte": "O cartão «Fini le trait rouge sous vos mots» (acabou o traço vermelho debaixo das suas palavras) abria um ecrã do Android sem dizer o que fazer lá: o interruptor de cima já está ligado em quase todos os telemóveis, e tudo se joga em «Correcteur par défaut» (corretor predefinido), uma linha em baixo que se lê como uma definição do corretor já em uso. O cartão dá agora os três toques, com o nome exato a escolher."
+      },
+      {
+       "titre": "A lista de idiomas do corretor nomeia enfim os seus idiomas",
+       "texte": "Propunha duas linhas rigorosamente idênticas, sem nunca escrever «luxembourgeois» (luxemburguês) nem «français» (francês). Os dois estão agora nomeados. Isto não muda nada no que é corrigido: o dicionário luxemburguês trabalha nos dois casos."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_correcteur_45_0_1.png",
+     "alt": "O cartão «Fini le trait rouge sous vos mots» e a lista de idiomas do corretor. 1. O cartão do início: sob a descrição, três etapas numeradas, «toque em ‘Correcteur par défaut’, em baixo», «escolha ‘Correcteur Lëtzebuergesch • Luxembourg’» e «confirme o aviso do Android», depois os botões «Activer» (ativar) e «Plus tard» (mais tarde). 2. A lista «Langues» (idiomas) do corretor do Android: «Utiliser les langues du système» (usar os idiomas do sistema), assinalado, «Correcteur Lëtzebuergesch (luxembourgeois)» e «Correcteur Lëtzebuergesch (français)». Os ecrãs estão em francês.",
+     "legende": "Os três toques no cartão, e os dois idiomas enfim nomeados."
+    }
+   ],
+   "image": "Screenshots/lux_correcteur_45_0_1.png",
+   "image_alt": "O cartão «Fini le trait rouge sous vos mots» e a lista de idiomas do corretor. 1. O cartão do início: sob a descrição, três etapas numeradas, «toque em ‘Correcteur par défaut’, em baixo», «escolha ‘Correcteur Lëtzebuergesch • Luxembourg’» e «confirme o aviso do Android», depois os botões «Activer» (ativar) e «Plus tard» (mais tarde). 2. A lista «Langues» (idiomas) do corretor do Android: «Utiliser les langues du système» (usar os idiomas do sistema), assinalado, «Correcteur Lëtzebuergesch (luxembourgeois)» e «Correcteur Lëtzebuergesch (français)». Os ecrãs estão em francês.",
+   "image_legende": "Os três toques no cartão, e os dois idiomas enfim nomeados."
+  },
+  {
+   "version": "45.0.0",
    "date": "2026-12-14",
    "intro": "",
    "sections": [
@@ -20,6 +53,10 @@
       {
        "titre": "Do dicionário à sua carta",
        "texte": "Se já ganhou a carta de uma palavra, « Voir ma carte dans Mäi Carnet » (ver a minha carta no Mäi Carnet) abre-a diretamente. Caso contrário, a ficha diz-lhe em que jogos a encontrar."
+      },
+      {
+       "titre": "As suas cartas chegam agora numa bolsa para rasgar",
+       "texte": "Quando termina uma partida, a bolsa chega fechada, como um verdadeiro pacote de cartas. Deslize o dedo ao longo do picotado: a tira de cima solta-se e voa, e as suas cartas saem. Um simples toque também a abre. Até aqui este gesto pertencia às cartas impressas; passa a ser a recompensa de cada partida ganha."
       }
      ],
      "texte": "",
@@ -36,31 +73,7 @@
      "image": "Screenshots/lux_wierderbuch_44_3.gif",
      "alt": "A nova ficha de « gënschteg » desliza de cima para baixo: « 🔊 Écouter » (ouvir), os sentidos, as frases de exemplo com o seu 🔊, o quadro « Identité du mot » (identidade da palavra: comparativo, superlativo, pronúncia, traduções em alemão, inglês e português, frequência), a declinação, as outras formas em grelha, e depois os botões « Voir ma carte dans Mäi Carnet » (ver a minha carta), « Copier le mot » (copiar a palavra) e « Voir sur le dictionnaire officiel » (ver no dicionário oficial). Os ecrãs estão em francês.",
      "legende": "A ficha inteira de uma palavra, até à ligação para a sua carta."
-    }
-   ],
-   "image": "Screenshots/lux_wierderbuch_44_3.png",
-   "image_alt": "A ficha da palavra « gënschteg » no Wierderbuch, antes e agora. 1. Antes: a palavra, « Adjectif » (adjetivo), os sentidos « favorable » e « avantageux », duas frases de exemplo, as outras formas numa linha e dois botões. 2. Agora: sob « Adjectif », o botão « 🔊 Écouter » (ouvir); depois os sentidos, as duas frases de exemplo, cada uma com o seu botão 🔊, e o início do quadro « Identité du mot » (identidade da palavra): comparativo, superlativo, pronúncia. Os ecrãs estão em francês.",
-   "image_legende": "A ficha de antes, e o topo da nova."
-  },
-  {
-   "version": "44.2.0",
-   "date": "2026-12-13",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "As suas cartas chegam agora numa bolsa para rasgar",
-       "texte": "Quando termina uma partida, a bolsa chega fechada, como um verdadeiro pacote de cartas. Deslize o dedo ao longo do picotado: a tira de cima solta-se e voa, e as suas cartas saem. Um simples toque também a abre. Até aqui este gesto pertencia às cartas impressas; passa a ser a recompensa de cada partida ganha."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
+    },
     {
      "image": "Screenshots/lux_pochette_scellee_1.png",
      "alt": "A grelha de Wuertplaz acaba de ser concluída. Por cima, uma bolsa de papel kraft fechada, de bordos recortados, intitulada «Wuertduell», com uma carta de joker e a indicação «7 cartas». Uma linha picotada atravessa o topo, com um brilho a percorrê-la. Em baixo, a frase que convida a deslizar o dedo pelo picotado.",
@@ -77,9 +90,9 @@
      "legende": "Depois as sete cartas abrem-se, como antes."
     }
    ],
-   "image": "Screenshots/lux_pochette_scellee_1.png",
-   "image_alt": "A grelha de Wuertplaz acaba de ser concluída. Por cima, uma bolsa de papel kraft fechada, de bordos recortados, intitulada «Wuertduell», com uma carta de joker e a indicação «7 cartas». Uma linha picotada atravessa o topo, com um brilho a percorrê-la. Em baixo, a frase que convida a deslizar o dedo pelo picotado.",
-   "image_legende": "Partida ganha, a bolsa chega fechada."
+   "image": "Screenshots/lux_wierderbuch_44_3.png",
+   "image_alt": "A ficha da palavra « gënschteg » no Wierderbuch, antes e agora. 1. Antes: a palavra, « Adjectif » (adjetivo), os sentidos « favorable » e « avantageux », duas frases de exemplo, as outras formas numa linha e dois botões. 2. Agora: sob « Adjectif », o botão « 🔊 Écouter » (ouvir); depois os sentidos, as duas frases de exemplo, cada uma com o seu botão 🔊, e o início do quadro « Identité du mot » (identidade da palavra): comparativo, superlativo, pronúncia. Os ecrãs estão em francês.",
+   "image_legende": "A ficha de antes, e o topo da nova."
   },
   {
    "version": "44.1.0",

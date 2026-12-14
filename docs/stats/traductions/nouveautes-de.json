@@ -7,35 +7,31 @@
     "Rapidité": "Geschwindigkeit",
     "Confidentialité": "Datenschutz"
   },
-  "44.2.0": {
+  "45.0.1": {
     "intro": "",
     "sections": [
       {
-        "titre": "Neu",
+        "titre": "Korrekturen",
         "points": [
           {
-            "titre": "Ihre Karten kommen jetzt in einer Tüte zum Aufreißen",
-            "texte": "Wenn Sie eine Partie beenden, kommt die Tüte verschlossen an, wie ein echtes Kartenpäckchen. Fahren Sie mit dem Finger die Perforation entlang: Der obere Streifen löst sich und fliegt davon, und Ihre Karten kommen heraus. Ein einfaches Tippen öffnet sie auch. Bisher gehörte diese Geste den gedruckten Karten; jetzt ist sie die Belohnung für jede gewonnene Partie."
+            "titre": "Endlich erklärt, wie man unsere Rechtschreibprüfung auswählt",
+            "texte": "Die Karte „Fini le trait rouge sous vos mots“ (Schluss mit roten Linien unter Ihren Wörtern) öffnete einen Android-Bildschirm, ohne zu sagen, was dort zu tun ist: Der obere Schalter ist auf fast jedem Telefon bereits eingeschaltet, und alles hängt an „Correcteur par défaut“ (Standard-Rechtschreibprüfung), einer Zeile ganz unten, die wie eine Einstellung der bereits aktiven Prüfung aussieht. Die Karte nennt jetzt die drei Schritte, mit dem genauen Namen, den man wählen muss."
+          },
+          {
+            "titre": "Die Sprachliste der Rechtschreibprüfung nennt endlich ihre Sprachen",
+            "texte": "Sie bot zwei völlig identische Zeilen an, ohne jemals „luxembourgeois“ (Luxemburgisch) oder „français“ (Französisch) zu schreiben. Beide werden jetzt genannt. An der Korrektur ändert das nichts: Das luxemburgische Wörterbuch arbeitet in beiden Fällen."
           }
         ]
       }
     ],
     "images": [
       {
-        "alt": "Das Wuertplaz-Gitter ist gerade vollständig gelöst. Darüber eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand, Titel „Wuertduell“, mit einer Jokerkarte und der Angabe „7 Karten“. Eine Perforation läuft oben quer, ein Lichtschein wandert daran entlang. Darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren.",
-        "legende": "Partie gewonnen, die Tüte kommt verschlossen an."
-      },
-      {
-        "alt": "Dieselbe Tüte beim Aufreißen: Der obere Streifen hat sich gelöst und fliegt schräg aus dem Bild, rund dreißig weiße, goldene und braune Papierschnipsel schweben über dem gezackten Rand.",
-        "legende": "Der Streifen löst sich und zerstiebt."
-      },
-      {
-        "alt": "Die gewohnte Tüte hat übernommen: sternenbesetzter violetter Grund, eine gold-nachtblaue Kartenrückseite mit „Wuertplaz“, der Titel „Ihre Tüte: Wuertplaz“ und „1 / 7 · zum Blättern wischen“. Sieben Felder unten stehen für die zu entdeckenden Karten.",
-        "legende": "Dann öffnen sich die sieben Karten wie bisher."
+        "alt": "Die Karte „Fini le trait rouge sous vos mots“ und die Sprachliste der Rechtschreibprüfung. 1. Die Startkarte: unter der Beschreibung drei nummerierte Schritte, „tippen Sie unten auf ‚Correcteur par défaut‘“, „wählen Sie ‚Correcteur Lëtzebuergesch • Luxembourg‘“ und „bestätigen Sie die Android-Warnung“, dann die Schaltflächen „Activer“ (aktivieren) und „Plus tard“ (später). 2. Die Android-Liste „Langues“ (Sprachen) der Rechtschreibprüfung: „Utiliser les langues du système“ (Systemsprachen verwenden), angekreuzt, „Correcteur Lëtzebuergesch (luxembourgeois)“ und „Correcteur Lëtzebuergesch (français)“. Die Bildschirme sind auf Französisch.",
+        "legende": "Die drei Schritte auf der Karte und die beiden endlich benannten Sprachen."
       }
     ]
   },
-  "44.3.0": {
+  "45.0.0": {
     "intro": "",
     "sections": [
       {
@@ -48,6 +44,10 @@
           {
             "titre": "Vom Wörterbuch zu Ihrer Karte",
             "texte": "Haben Sie die Karte eines Wortes schon gewonnen, öffnet „Voir ma carte dans Mäi Carnet“ (meine Karte in Mäi Carnet ansehen) sie direkt. Sonst sagt Ihnen der Eintrag, in welchen Spielen Sie sie finden."
+          },
+          {
+            "titre": "Ihre Karten kommen jetzt in einer Tüte zum Aufreißen",
+            "texte": "Wenn Sie eine Partie beenden, kommt die Tüte verschlossen an, wie ein echtes Kartenpäckchen. Fahren Sie mit dem Finger die Perforation entlang: Der obere Streifen löst sich und fliegt davon, und Ihre Karten kommen heraus. Ein einfaches Tippen öffnet sie auch. Bisher gehörte diese Geste den gedruckten Karten; jetzt ist sie die Belohnung für jede gewonnene Partie."
           }
         ]
       }
@@ -60,6 +60,18 @@
       {
         "alt": "Der neue Eintrag von „gënschteg“ scrollt von oben nach unten: „🔊 Écouter“ (anhören), die Bedeutungen, die Beispielsätze mit ihrem 🔊, die Tabelle „Identité du mot“ (Steckbrief des Wortes: Komparativ, Superlativ, Aussprache, Übersetzungen ins Deutsche, Englische und Portugiesische, Häufigkeit), die Deklination, die anderen Formen im Raster, dann die Tasten „Voir ma carte dans Mäi Carnet“ (meine Karte ansehen), „Copier le mot“ (Wort kopieren) und „Voir sur le dictionnaire officiel“ (im offiziellen Wörterbuch ansehen). Die Bildschirme sind auf Französisch.",
         "legende": "Der ganze Eintrag eines Wortes, bis zum Link zu seiner Karte."
+      },
+      {
+        "alt": "Das Wuertplaz-Gitter ist gerade vollständig gelöst. Darüber eine verschlossene Tüte aus Kraftpapier mit gezacktem Rand, Titel „Wuertduell“, mit einer Jokerkarte und der Angabe „7 Karten“. Eine Perforation läuft oben quer, ein Lichtschein wandert daran entlang. Darunter die Aufforderung, mit dem Finger der Perforation entlangzufahren.",
+        "legende": "Partie gewonnen, die Tüte kommt verschlossen an."
+      },
+      {
+        "alt": "Dieselbe Tüte beim Aufreißen: Der obere Streifen hat sich gelöst und fliegt schräg aus dem Bild, rund dreißig weiße, goldene und braune Papierschnipsel schweben über dem gezackten Rand.",
+        "legende": "Der Streifen löst sich und zerstiebt."
+      },
+      {
+        "alt": "Die gewohnte Tüte hat übernommen: sternenbesetzter violetter Grund, eine gold-nachtblaue Kartenrückseite mit „Wuertplaz“, der Titel „Ihre Tüte: Wuertplaz“ und „1 / 7 · zum Blättern wischen“. Sieben Felder unten stehen für die zu entdeckenden Karten.",
+        "legende": "Dann öffnen sich die sieben Karten wie bisher."
       }
     ]
   },
