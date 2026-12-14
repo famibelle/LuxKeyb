@@ -9,6 +9,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [46.1.0] - 2026-12-14
+
+### ✨ Nouveautés
+
+- **Le sachet se déchire à l'oreille.** Le film crisse sous le doigt à mesure que la fente s'allonge, le rabat part dans un souffle, les éclats retombent, puis l'air monte pendant que la carte se retourne, jusqu'au carillon de sa rareté. Chaque son a sa vibration.
+- **Le reste du carnet s'entend aussi.** La carte qu'on retourne ou qu'on fait passer, un casier qui s'ouvre en éventail, les réponses de la révision, la petite porte de l'Adventskalenner, et une série complétée, le seul son qui ait le droit de durer. Rien ne sonne jamais pour vous reprocher une erreur.
+- **Un réglage « Sons des cartes »**, dans Réglages du clavier, actif au départ. Et rien ne sonne quand le téléphone est en silencieux ou en vibreur.
+
+### 🐛 Corrections
+
+- **La vibration du sachet suit votre réglage.** La déchirure vibrait même quand la vibration était coupée dans l'application.
+
 ## [46.0.0] - 2026-12-14
 
 ### ✨ Améliorations
