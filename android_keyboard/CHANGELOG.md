@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [46.0.0] - 2026-12-14
+
+### ✨ Améliorations
+
+- **La carte de la pochette bouge toute seule.** Celle qu'on vient de gagner restait figée, alors que la même carte respire dans Mäi Carnet : elle flotte maintenant dès qu'on la découvre, et une phrase sous elle rappelle qu'on la retourne d'un doigt et qu'on l'incline en gardant le doigt dessus.
+- **« Mots à Découvrir » propose des mots qu'on écrit vraiment.** La liste piochait dans tout le dictionnaire, où l'immense majorité des formes sont des mots que personne n'écrit : elle propose maintenant des mots courants, comme le mot du jour.
+
 ## [45.2.1] - 2026-12-14
 
 ### 🐛 Corrections
