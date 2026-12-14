@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [46.2.2] - 2026-12-14
+
+### ⚡ Rapidité
+
+- **La pochette va maintenant à pleine vitesse.** La correction précédente ne réglait que la moitié du problème : le sachet redécoupait aussi son contour dentelé à chaque image, et c'est l'opération que les téléphones modestes paient le plus cher. Le contour est désormais peint plutôt que découpé. Sur un Galaxy A21s, le sachet au repos passait de moins d'une image par seconde à vingt-deux ; il en tient maintenant soixante, tout ce que l'écran sait afficher.
+
 ## [46.2.1] - 2026-12-14
 
 ### ⚡ Rapidité
