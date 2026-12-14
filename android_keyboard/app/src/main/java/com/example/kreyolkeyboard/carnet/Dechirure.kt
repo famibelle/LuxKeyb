@@ -340,6 +340,27 @@ class Dechirure(
         c.restore()
     }
 
+    /**
+     * L'image suivante du repos, demandée sur la seule zone du sachet.
+     *
+     * Une pochette est une vue plein écran posée par-dessus le carnet, et
+     * redemander toute la vue oblige le téléphone à recomposer tout l'écran,
+     * le carnet et ses cartes compris, à chaque battement. Sur le A21s, le
+     * dessin ne coûte plus que 3,5 ms sur le fil principal mais la carte
+     * graphique en passait 50 par image à refaire ce qu'on ne voit même pas
+     * bouger. La zone demandée tient compte du flottement (quelques points)
+     * et du tangage (1,2 degré autour du bas du sachet, soit jusqu'à 3 % de
+     * sa hauteur en haut).
+     */
+    private fun relancer() {
+        if (corps.isEmpty) { postInvalidateOnAnimation(); return }
+        val m = corps.height() * 0.04f + 10f * d
+        postInvalidateOnAnimation(
+            (corps.left - m).toInt(), (corps.top - m).toInt(),
+            (corps.right + m).toInt(), (corps.bottom + m).toInt()
+        )
+    }
+
     /** Le décalage du reflet métallisé, de -0,18 à 0,18 : voir [respirer]. */
     private var reflet = 0f
 
@@ -413,7 +434,7 @@ class Dechirure(
                     c.drawCircle(0f, 0f, RAYON_LUEUR * d, lueur)
                     c.restore()
                 }
-                if (phaseFigee == null && instantFige == null) postInvalidateOnAnimation()
+                if (phaseFigee == null && instantFige == null) relancer()
             }
         }
         c.restore()
@@ -482,7 +503,26 @@ class Dechirure(
             serti(chemin, bas, corps.right, corps.left)
             chemin.close()
         }
-        c.clipPath(chemin)
+        // Le contour est **rempli**, jamais découpé : `Canvas.clipPath` coûte
+        // environ 22 ms par appel sur un téléphone d'entrée de gamme (A21s,
+        // mesuré le 2026-12-14), quelle que soit la forme, parce que la carte
+        // graphique ne sait découper nativement qu'un rectangle et doit
+        // fabriquer un masque pour tout le reste. Deux appels par image, soit
+        // 45 ms, et le sachet plafonnait à vingt-deux images par seconde même
+        // une fois les dos gravés mis en mémoire (voir [dosPret]). Les trois
+        // couches qui couvraient tout le corps sont donc peintes dans le
+        // contour lui-même, ce qui donne exactement la même image.
+        //
+        // Reste un découpage **rectangulaire**, lui gratuit : il ne sert pas
+        // à denteler mais à séparer les deux moitiés du sachet, puisque la
+        // bande du haut et le corps sont dessinés par deux appels qui posent
+        // chacun, sans le savoir, les soudures, l'œillet et le bandeau de
+        // l'autre. Sans lui, le haut du sachet restait en place pendant que
+        // la bande s'envolait.
+        // Au ras de [haut] : la soudure du haut descend jusqu'aux pointillés,
+        // et elle débordait sous la ligne de déchirure dès qu'on laissait un
+        // point de marge au corps.
+        c.clipRect(corps.left - 4f * d, haut, corps.right + 4f * d, bas + dent)
         val fond = couleur
         p.shader = LinearGradient(
             corps.left, corps.top, corps.right, corps.bottom,
@@ -490,7 +530,7 @@ class Dechirure(
             floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP
         )
         p.alpha = alpha
-        c.drawRect(corps.left, corps.top - dent, corps.right, corps.bottom + dent, p)
+        c.drawPath(chemin, p)
         // Le reflet métallisé, en biais. Sur le sachet plastifié il est plus
         // franc et doublé d'un second éclat étroit : c'est ce qui distingue
         // au premier regard un film brillant d'un papier.
@@ -500,7 +540,7 @@ class Dechirure(
             floatArrayOf(0.3f + reflet, 0.45f + reflet, 0.6f + reflet), Shader.TileMode.CLAMP
         )
         p.alpha = alpha
-        c.drawRect(corps, p)
+        c.drawPath(chemin, p)
         run {
             p.shader = LinearGradient(
                 corps.left, corps.top, corps.right, corps.top + corps.width(),
@@ -508,7 +548,7 @@ class Dechirure(
                 floatArrayOf(0.62f + reflet, 0.655f + reflet, 0.69f + reflet), Shader.TileMode.CLAMP
             )
             p.alpha = alpha
-            c.drawRect(corps, p)
+            c.drawPath(chemin, p)
         }
         p.shader = null
         soudure(c, corps.top, true, alpha)
@@ -551,16 +591,44 @@ class Dechirure(
         p.shader = null
         p.color = eclaircir(couleur, 0.22f)
         p.alpha = alpha
-        c.drawRect(corps.left, de, corps.right, de + h, p)
+        // Le bord extérieur est denté comme celui du sachet : c'est le
+        // découpage du contour qui s'en chargeait avant (voir
+        // [dessinerPochette]), il est maintenant dans la forme même.
+        val bande = Path()
+        if (versLeBas) {
+            bande.moveTo(corps.left, de)
+            serti(bande, de, corps.left, corps.right)
+            bande.lineTo(corps.right, de + h)
+            bande.lineTo(corps.left, de + h)
+        } else {
+            bande.moveTo(corps.left, de)
+            bande.lineTo(corps.right, de)
+            bande.lineTo(corps.right, de + h)
+            serti(bande, de + h, corps.right, corps.left)
+        }
+        bande.close()
+        c.drawPath(bande, p)
         // Les cannelures de la presse : des stries fines, alternées, où la
         // lumière s'accroche. C'est ce qui fait lire « serti » plutôt que
         // « bande de couleur ».
         var x = corps.left + 2f * d
         var i = 0
+        // Du côté denté, chacune s'arrête où la dent s'arrête : c'est le
+        // découpage du contour qui le faisait, au pixel près, avant qu'on
+        // s'en passe. Les dents vont par deux pas de 3 points, pointe en
+        // dehors sur les pas pairs, creux de 4 points sur les impairs : on
+        // reprend la même rampe au milieu de la cannelure.
+        val profondeur = { xc: Float ->
+            val u = (((xc - corps.left) / (3f * d)) % 2f + 2f) % 2f
+            4f * d * (if (u <= 1f) u else 2f - u)
+        }
         while (x < corps.right) {
             p.color = if (i % 2 == 0) Color.WHITE else Color.BLACK
             p.alpha = alpha * (if (i % 2 == 0) 58 else 40) / 255
-            c.drawRect(x, de + 1.5f * d, x + 1.5f * d, de + h - 1.5f * d, p)
+            val creux = profondeur(x + 0.75f * d)
+            val y1 = de + if (versLeBas) creux else 1.5f * d
+            val y2 = de + h - if (versLeBas) 1.5f * d else creux
+            c.drawRect(x, y1, x + 1.5f * d, y2, p)
             x += 3.4f * d; i++
         }
         // Les deux filets du pli : un trait sombre côté corps, un trait clair
