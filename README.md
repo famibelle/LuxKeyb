@@ -14,10 +14,29 @@ luxembourgeois cesse d'être souligné en rouge dans les messages, et quand
 
 De Lëtzebuerger Clavier est porté par **LuxKeyb asbl**, association sans but
 lucratif de droit luxembourgeois (loi du 7 août 2023), inscrite au Registre de
-commerce et des sociétés sous le numéro **F16068**, avec son siège à Rambrouch.
-Son objet : promouvoir l'apprentissage et l'usage de la langue
-luxembourgeoise. L'application reste gratuite, et toutes les recettes de
-l'association servent le projet.
+commerce et des sociétés sous le numéro **F16068** depuis le 14 décembre 2026,
+avec son siège à Rambrouch.
+
+LuxKeyb asbl a pour objet de promouvoir l'apprentissage et l'usage de la langue
+luxembourgeoise. Pour cela, elle :
+
+- développe et diffuse des outils numériques gratuits, comme ce clavier ;
+- propose des jeux, des animations et des ateliers, dans les communes, les
+  fêtes locales, les bibliothèques et les structures d'accueil ;
+- organise des rencontres, des conférences et des concours ;
+- travaille avec les institutions publiques et les associations qui partagent
+  ce but.
+
+Parler luxembourgeois aide à trouver sa place au Luxembourg. L'association
+s'adresse à toutes celles et tous ceux qui vivent ou travaillent ici, quelles
+que soient leur langue maternelle, leur origine et leur niveau, du débutant à
+la personne qui veut retrouver une langue oubliée. Ses activités sont ouvertes
+à tous, sans discrimination.
+
+Pour financer son action, elle peut vendre des jeux de cartes et des supports
+pédagogiques, et facturer des animations. L'application reste gratuite, et
+toutes les recettes vont au projet. Les statuts complets sont déposés au
+Registre de commerce et des sociétés (LBR, numéro F16068).
 
 ## ⌨️ Essayer maintenant, sans rien installer
 

@@ -8,12 +8,14 @@ description: Structure juridique et administratif de LuxKeyb — créer l'asbl (
 ## 0. Où on en est
 
 **L'asbl existe.** LuxKeyb asbl, association sans but lucratif, est
-immatriculée au RCS sous le numéro **F16068** (courrier du LBR du 2026-12-14),
+immatriculée au RCS sous le numéro **F16068** le **2026-12-14**,
 siège dans la commune de Rambrouch. Deux administrateurs, dont le président.
-Reste à faire : l'inscription au RBE dans le mois de l'immatriculation, le
+Reste à faire : l'inscription au RBE avant le 2027-01-14, le
 compte bancaire, l'assurance RC, le registre des membres, et la reprise des
-engagements pris avant l'immatriculation (dans les six mois, article 34 des
-statuts). Les pièces signées et les données des fondateurs sont dans
+engagements pris avant l'immatriculation (avant le 2027-06-14, article 34
+des statuts). Une modification des statuts (objet ouvert à la diversité et à
+l'inclusion, articles 4, 5 et 7) est préparée pour une AG extraordinaire :
+ne publier le nouvel objet qu'après son dépôt au RCS. Les pièces signées et les données des fondateurs sont dans
 `administratif/`, jamais dans le dépôt.
 
 **L'identité légale peut être publique** : nom, forme, numéro RCS et commune
