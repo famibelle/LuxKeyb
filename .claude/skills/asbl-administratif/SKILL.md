@@ -5,7 +5,23 @@ description: Structure juridique et administratif de LuxKeyb — créer l'asbl (
 
 # ASBL et administratif — LuxKeyb
 
-## 0. Pourquoi d'abord
+## 0. Où on en est
+
+**L'asbl existe.** LuxKeyb asbl, association sans but lucratif, est
+immatriculée au RCS sous le numéro **F16068** (courrier du LBR du 2026-12-14),
+siège dans la commune de Rambrouch. Deux administrateurs, dont le président.
+Reste à faire : l'inscription au RBE dans le mois de l'immatriculation, le
+compte bancaire, l'assurance RC, le registre des membres, et la reprise des
+engagements pris avant l'immatriculation (dans les six mois, article 34 des
+statuts). Les pièces signées et les données des fondateurs sont dans
+`administratif/`, jamais dans le dépôt.
+
+**L'identité légale peut être publique** : nom, forme, numéro RCS et commune
+du siège figurent sur le site (pied de page, presse, FAQ, boutique). L'adresse
+complète du siège est le domicile d'un administrateur : elle va sur les
+factures et les courriers, pas dans le dépôt.
+
+## 0 bis. Pourquoi d'abord
 
 **Sans structure, il n'y a ni facture, ni subvention, ni vente.** Une commune
 ne paie une animation que sur facture d'une structure déclarée. Les
@@ -219,8 +235,9 @@ cloud est effacée après usage.
 
 - Toujours dire ce qui est **vérifié**, et par quelle source, et ce qui est
   **à faire confirmer**, et auprès de qui.
-- Ne jamais remplir un document officiel ni une page de vente avec des données
-  réelles (nom, adresse, IBAN, RCS) dans le dépôt public. Les modèles gardent
+- Ne jamais remplir un document officiel avec des données réelles de
+  personnes (nom, adresse, matricule, IBAN) dans le dépôt public. Seule
+  l'identité légale de l'asbl (§ 0) peut y figurer. Les modèles gardent
   leurs `[crochets]`.
 - Renvoyer aux montants de la skill `business-modele` plutôt que de recalculer.
 - Répondre en français par défaut.

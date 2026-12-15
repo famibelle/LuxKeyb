@@ -10,6 +10,15 @@ luxembourgeois cesse d'être souligné en rouge dans les messages, et quand
 - 🤔 Que vous doutez de l'orthographe à chaque message...
 - ➡️ Lëtzebuergesch Clavier est fait pour vous.
 
+## 🏛️ Porté par LuxKeyb asbl
+
+De Lëtzebuerger Clavier est porté par **LuxKeyb asbl**, association sans but
+lucratif de droit luxembourgeois (loi du 7 août 2023), inscrite au Registre de
+commerce et des sociétés sous le numéro **F16068**, avec son siège à Rambrouch.
+Son objet : promouvoir l'apprentissage et l'usage de la langue
+luxembourgeoise. L'application reste gratuite, et toutes les recettes de
+l'association servent le projet.
+
 ## ⌨️ Essayer maintenant, sans rien installer
 
 **[Ouvrir le clavier dans le navigateur](https://famibelle.github.io/LuxKeyb/simulateur.html)**

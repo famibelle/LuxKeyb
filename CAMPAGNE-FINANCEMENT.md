@@ -26,12 +26,13 @@ House of Entrepreneurship, un comptable).
 
 ## 2. Les préalables, avant tout lancement
 
-1. **Créer l'asbl et ouvrir son compte bancaire** (skill
-   `asbl-administratif`). La campagne se lance au nom de l'association. Lancée
-   au nom du propriétaire, l'argent arriverait sur un compte personnel, ce qui
+1. **Ouvrir le compte bancaire de l'asbl** (skill `asbl-administratif`).
+   L'asbl existe : LuxKeyb asbl, RCS Luxembourg F16068, immatriculée en
+   décembre 2026. La campagne se lance au nom de l'association. Lancée au nom
+   du propriétaire, l'argent arriverait sur un compte personnel, ce qui
    contredit le texte publié « Où va l'argent ? » (`docs/precommande.html`) :
-   « Personne ne touche de part des bénéfices » et « deviendra une asbl avant
-   la première vente ».
+   « est porté par LuxKeyb asbl » et « Personne ne touche de part des
+   bénéfices ».
 2. **Choisir la plateforme** après avoir vérifié qu'elle accepte une asbl
    luxembourgeoise :
    - **Kickstarter** accepte les créateurs installés au Luxembourg depuis 2015
