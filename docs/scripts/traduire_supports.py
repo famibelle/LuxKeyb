@@ -315,9 +315,11 @@ T = [
     ("<span>ou cherchez<br><b>De Lëtzebuerger Clavier</b></span>", {
         "lb": "<span>oder sicht<br><b>De Lëtzebuerger Clavier</b></span>", "de": "<span>oder suchen Sie<br><b>De Lëtzebuerger Clavier</b></span>",
         "en": "<span>or search for<br><b>De Lëtzebuerger Clavier</b></span>", "pt": "<span>ou procure<br><b>De Lëtzebuerger Clavier</b></span>"}),
-    ("famibelle.github.io/LuxKeyb · Fait au Luxembourg", {
-        "lb": "famibelle.github.io/LuxKeyb · Gemaach zu Lëtzebuerg", "de": "famibelle.github.io/LuxKeyb · Gemacht in Luxemburg",
-        "en": "famibelle.github.io/LuxKeyb · Made in Luxembourg", "pt": "famibelle.github.io/LuxKeyb · Feito no Luxemburgo"}),
+    ("famibelle.github.io/LuxKeyb · LuxKeyb asbl · RCS Luxembourg F16068 · Fait au Luxembourg", {
+        "lb": "famibelle.github.io/LuxKeyb · LuxKeyb asbl · RCS Luxembourg F16068 · Gemaach zu Lëtzebuerg",
+        "de": "famibelle.github.io/LuxKeyb · LuxKeyb asbl · RCS Luxembourg F16068 · Gemacht in Luxemburg",
+        "en": "famibelle.github.io/LuxKeyb · LuxKeyb asbl · RCS Luxembourg F16068 · Made in Luxembourg",
+        "pt": "famibelle.github.io/LuxKeyb · LuxKeyb asbl · RCS Luxembourg F16068 · Feito no Luxemburgo"}),
 
     # ---- Triptyque, volet 1 ----
 
@@ -484,6 +486,12 @@ T = [
         "de": '<div class="legal">Kostenlos · Was Sie tippen, bleibt auf Ihrem Telefon · famibelle.github.io/LuxKeyb</div>',
         "en": '<div class="legal">Free · What you type stays on your phone · famibelle.github.io/LuxKeyb</div>',
         "pt": '<div class="legal">Gratuito · O que escreve fica no seu telemóvel · famibelle.github.io/LuxKeyb</div>'}),
+    # Identité légale de l'asbl, mêmes formules que les pages « L'association ».
+    ("LuxKeyb asbl · association sans but lucratif · RCS Luxembourg F16068 · siège à Rambrouch", {
+        "lb": "LuxKeyb asbl · Associatioun ouni Gewënnzweck · RCS Luxembourg F16068 · Sëtz zu Rambrouch",
+        "de": "LuxKeyb asbl · gemeinnütziger Verein · RCS Luxembourg F16068 · Sitz in Rambrouch",
+        "en": "LuxKeyb asbl · non-profit association · RCS Luxembourg F16068 · registered office in Rambrouch",
+        "pt": "LuxKeyb asbl · associação sem fins lucrativos · RCS Luxembourg F16068 · sede em Rambrouch"}),
     ("À l'intérieur : l'installation pas à pas, ce qu'il fait pour vous, et comment il vous fait apprendre en jouant. Ouvrez le dépliant.", {
         "lb": "Enthalen: d'Installatioun Schrëtt fir Schrëtt, wat se fir Iech mécht, a wéi Dir beim Spillen domat léiert. Maacht d'Faltblat op.",
         "de": "Innen: die Installation Schritt für Schritt, was sie für Sie tut, und wie Sie spielend damit lernen. Klappen Sie das Faltblatt auf.",
@@ -554,6 +562,8 @@ INVARIANTS = {
     "DE LËTZEBUERGER CLAVIER", "Schreif Lëtzebuergesch.", "Schreif",
     "Lëtzebuergesch.", "ë · ä · é", "é, ä, ë", "Mir schwätze Lëtzebuergesch, elo schreiwe mir et och.",
     "Mir wëlle bleiwe wat mir sinn.", "Däi Lëtzebuergesch, op dengem Telefon.", "famibelle.github.io/LuxKeyb",
+    # Mentions légales du tract : nom de l'asbl et numéro RCS, identiques partout.
+    "famibelle.github.io/LuxKeyb · LuxKeyb asbl · RCS Luxembourg F16068",
     "· famibelle.github.io/LuxKeyb", "Web", "Ufänger", "Sproochemeeschter", "LuxAlign", "LETZ",
     "Lëtzebuerger Online Dictionnaire", "Schueb", "Schueberfouer", "op der", "Stad", "Police", "Rue",
     "letzebuergesch", "Lëtzebuergesch", "Changer de thème", "Kontakt",
