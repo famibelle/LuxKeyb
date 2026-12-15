@@ -18,6 +18,20 @@
 <link rel="stylesheet" href="assets/dossier.css">
 <script>(function(){var t=localStorage.getItem('kreyol-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 <script defer src="assets/theme.js"></script>
+<style>
+.form-asbl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;}
+.form-asbl h3{margin:0 0 4px;font-size:1.05rem;}
+.form-asbl fieldset{border:0;margin:0;padding:0;display:grid;gap:6px;}
+.form-asbl label{font-weight:600;font-size:.95rem;margin-top:6px;}
+.form-asbl label.case{font-weight:400;display:flex;gap:8px;align-items:flex-start;}
+.form-asbl input,.form-asbl select,.form-asbl textarea{font:inherit;width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);}
+.form-asbl label.case input{width:auto;margin-top:4px;}
+.form-asbl button{font:inherit;font-weight:600;margin-top:12px;padding:10px 16px;border-radius:999px;border:0;background:var(--sea);color:var(--paper);justify-self:start;}
+.form-asbl fieldset:disabled{opacity:.6;}
+.form-asbl fieldset:disabled *{cursor:not-allowed;}
+.form-note{font-size:.9rem;color:var(--ink-soft);margin:6px 0 4px;}
+.badge-bientot{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sun-soft);color:var(--ink);vertical-align:middle;margin-left:6px;}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -72,6 +86,45 @@
   <h2>Mitmachen oder unterstützen</h2>
   <p>Die Mitgliedschaft wird bald möglich sein. Sie können dann förderndes Mitglied werden und die Arbeit des Vereins unterstützen.</p>
   <p>Gemeinden, Institutionen, Unternehmen und Vereine können uns bald eine Aktion, eine Partnerschaft oder eine Unterstützung vorschlagen.</p>
+  <form class="form-asbl" aria-describedby="form-inactif-1" onsubmit="return false">
+    <h3>Förderndes Mitglied werden <span class="badge-bientot">Bald verfügbar</span></h3>
+    <p class="muted">Um den Verein zu unterstützen und seine Aktivitäten zu verfolgen.</p>
+    <p id="form-inactif-1" class="form-note">Dieses Formular ist noch nicht aktiv: Nichts, was Sie hier eingeben, wird gesendet oder gespeichert.</p>
+    <fieldset disabled>
+      <label for="adh-prenom">Vorname</label>
+      <input id="adh-prenom" name="adh-prenom" type="text" autocomplete="given-name">
+      <label for="adh-nom">Nachname</label>
+      <input id="adh-nom" name="adh-nom" type="text" autocomplete="family-name">
+      <label for="adh-email">E-Mail-Adresse</label>
+      <input id="adh-email" name="adh-email" type="email" autocomplete="email">
+      <label for="adh-commune">Wohngemeinde (freiwillig)</label>
+      <input id="adh-commune" name="adh-commune" type="text" autocomplete="address-level2">
+      <label for="adh-langue">Bevorzugte Sprache für unsere Nachrichten</label>
+      <select id="adh-langue" name="adh-langue"><option value=""></option><option>Lëtzebuergesch</option><option>Français</option><option>Deutsch</option><option>English</option><option>Português</option></select>
+      <label class="case"><input type="checkbox" name="adh-accord"> Ich bin einverstanden, dass der Verein diese Angaben zur Verwaltung meiner Mitgliedschaft speichert.</label>
+      <button type="submit">Beitreten (bald)</button>
+    </fieldset>
+  </form>
+  <form class="form-asbl" aria-describedby="form-inactif-2" onsubmit="return false">
+    <h3>Eine Aktion, eine Partnerschaft oder Unterstützung vorschlagen <span class="badge-bientot">Bald verfügbar</span></h3>
+    <p class="muted">Für Gemeinden, Institutionen, Unternehmen und Vereine.</p>
+    <p id="form-inactif-2" class="form-note">Dieses Formular ist noch nicht aktiv: Nichts, was Sie hier eingeben, wird gesendet oder gespeichert.</p>
+    <fieldset disabled>
+      <label for="part-orga">Organisation</label>
+      <input id="part-orga" name="part-orga" type="text" autocomplete="organization">
+      <label for="part-type">Art der Organisation</label>
+      <select id="part-type" name="part-type"><option value=""></option><option>Gemeinde</option><option>Öffentliche Einrichtung</option><option>Unternehmen</option><option>Verein</option><option>Andere</option></select>
+      <label for="part-contact">Ansprechperson</label>
+      <input id="part-contact" name="part-contact" type="text" autocomplete="name">
+      <label for="part-email">E-Mail-Adresse</label>
+      <input id="part-email" name="part-email" type="email" autocomplete="email">
+      <label for="part-demande">Ihr Anliegen</label>
+      <select id="part-demande" name="part-demande"><option value=""></option><option>Eine Aktion oder ein Workshop</option><option>Eine Partnerschaft</option><option>Finanzielle Unterstützung oder Sponsoring</option><option>Anderes</option></select>
+      <label for="part-message">Nachricht</label>
+      <textarea id="part-message" name="part-message" rows="4"></textarea>
+      <button type="submit">Senden (bald)</button>
+    </fieldset>
+  </form>
   <p>Zur Finanzierung kann der Verein Kartenspiele und Lernmaterial verkaufen und Aktionen in Rechnung stellen. Die App bleibt kostenlos, und alle Einnahmen fließen in das Projekt.</p>
 </section>
 
