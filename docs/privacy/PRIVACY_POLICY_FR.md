@@ -1,21 +1,23 @@
 # Politique de Confidentialité - Lëtzebuergesch Clavier
 
 **Date d'entrée en vigueur :** 19 septembre 2025  
-**Dernière mise à jour :** 13 décembre 2026  
-**Version :** 3.6 (le bouton 🔊 du carnet)  
+**Dernière mise à jour :** 15 décembre 2026  
+**Version :** 3.7 (l'éditeur devient LuxKeyb asbl)  
 **Application :** Lëtzebuergesch Clavier  
 **Nom du package :** com.potomitan.luxkeyboard
 
 ---
 
-## 🏛️ Informations sur le Développeur
+## 🏛️ Éditeur de l'application
 
-**Nom du développeur :** Famibelle Médhi  
-**Adresse :** Luxembourg, Grand-Duché de Luxembourg  
+**Éditeur et responsable du traitement :** LuxKeyb asbl, association sans but lucratif de droit luxembourgeois  
+**Numéro RCS :** F16068 (Registre de commerce et des sociétés de Luxembourg)  
+**Siège :** commune de Rambrouch, Grand-Duché de Luxembourg  
+**Développeur :** Médhi Famibelle, président du conseil d'administration de LuxKeyb asbl  
 **Email de contact :** medhi.famibelle@gmail.com  
 **URL de la politique de confidentialité :** https://famibelle.github.io/LuxKeyb/privacy/privacy-policy.html
 
-**Lëtzebuergesch Clavier** est un projet indépendant dédié à la préservation et à la promotion de la langue luxembourgeoise. Sa mission est de développer des outils technologiques qui facilitent l'usage et l'apprentissage des langues régionales et minoritaires, en particulier le luxembourgeois (Lëtzebuergesch).
+**Lëtzebuergesch Clavier** est un projet porté par LuxKeyb asbl, association sans but lucratif, dédié à la préservation et à la promotion de la langue luxembourgeoise. Sa mission est de développer des outils technologiques qui facilitent l'usage et l'apprentissage des langues régionales et minoritaires, en particulier le luxembourgeois (Lëtzebuergesch).
 
 ---
 
@@ -411,7 +413,7 @@ Soyons explicites sur ce que nous **ne faisons pas** :
 - ❌ **Aucune donnée partagée avec des plateformes de réseaux sociaux** (pas de SDK Facebook, etc.)
 - ❌ **Aucune donnée envoyée à des services cloud** (pas de Firebase, AWS, etc.)
 - ❌ **Aucune donnée partagée avec d'autres apps** sur votre appareil
-- ❌ **Aucune donnée partagée avec une société mère** (nous sommes indépendants)
+- ❌ **Aucune donnée partagée avec une société mère** (LuxKeyb asbl n'a ni société mère ni actionnaire)
 - ❌ **Aucune donnée partagée à des fins de recherche** (l'Université du Luxembourg déclare ne pas utiliser les voix dictées pour entraîner ses modèles)
 - ❌ **Aucune donnée agrégée/anonymisée partagée** (nous n'avons pas de données à agréger)
 
@@ -457,7 +459,7 @@ Si un mineur de moins de 16 ans utilise le téléphone, vous pouvez lui laisser 
 **Aucun transfert hors de l'Union européenne.** Nous ne collectons aucune donnée. La voix dictée est traitée par l'Université du Luxembourg sur son propre serveur, au Luxembourg.
 
 Pour la transparence légale :
-- **Localisation du développeur :** Luxembourg (État membre de l'Union européenne, le RGPD s'applique)  
+- **Siège de l'éditeur :** Rambrouch, Luxembourg (État membre de l'Union européenne, le RGPD s'applique)  
 - **Public visé :** Luxembourg (Union européenne)
 - **App distribuée via :** Google Play Store (distribution mondiale)
 - **Localisation des données utilisateur :** Uniquement sur l'appareil de l'utilisateur ; la voix dictée est traitée au Luxembourg, puis effacée
@@ -704,7 +706,7 @@ Nous pouvons mettre à jour cette politique pour refléter :
 
 ### Contrôle de Version :
 
-1. **Numéro de Version :** Chaque mise à jour incrémente la version (Actuelle : **3.6**)
+1. **Numéro de Version :** Chaque mise à jour incrémente la version (Actuelle : **3.7**)
 2. **Date d'Entrée en Vigueur :** Mise à jour en haut de ce document
 3. **Historique des Changements :** Disponible sur notre dépôt GitHub
 4. **Changements Importants :** Seront mis en évidence dans les annonces de mise à jour
@@ -723,6 +725,10 @@ Nous pouvons mettre à jour cette politique pour refléter :
 - Option de réviser les changements avant d'accepter
 
 ### Historique des Changements :
+
+**Version 3.7 (15 décembre 2026) :**
+- L'application est désormais éditée par LuxKeyb asbl, association sans but lucratif (RCS Luxembourg F16068, siège à Rambrouch), qui devient responsable du traitement à la place du développeur à titre personnel
+- Rien ne change dans ce que l'application collecte ou envoie
 
 **Version 3.6 (13 décembre 2026) :**
 - Nouvelle section : le bouton 🔊 du carnet, qui télécharge sur lod.lu les enregistrements du dictionnaire officiel (versions 43.0.0 et 44.1.0) ; ce que reçoit le site ; les sons écoutés gardés sur le téléphone, 20 Mo au plus
