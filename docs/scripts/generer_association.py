@@ -45,6 +45,12 @@ T = {
             "travaille avec les institutions publiques et les associations qui partagent ce but.",
         ],
         "ouverture": "Parler luxembourgeois aide à trouver sa place au Luxembourg. L'association s'adresse à toutes celles et tous ceux qui vivent ou travaillent ici, quelles que soient leur langue maternelle, leur origine et leur niveau, du débutant à la personne qui veut retrouver une langue oubliée. Ses activités sont ouvertes à tous, sans discrimination.",
+        "di_t": "Diversité et inclusion",
+        "di": [
+            f"L'association respecte l'égalité de traitement entre toutes les personnes. Elle ne fait aucune distinction fondée sur l'origine, la nationalité, la langue, le sexe, l'identité de genre, l'orientation sexuelle, l'âge, le handicap, l'état de santé, la religion ou les convictions. Elle est neutre sur le plan politique, philosophique et religieux.",
+            f"Elle veille à rendre ses activités accessibles au plus grand nombre, notamment aux personnes en situation de handicap et à celles qui disposent de faibles ressources, par exemple en adaptant la participation aux frais. Le clavier, lui, est gratuit pour tous.",
+            f"Elle travaille avec les communes et les institutions qui agissent pour le vivre-ensemble, et avec les entreprises et les organisations qui veulent faire de la langue un outil d'inclusion dans le cadre de leur politique de diversité.",
+        ],
         "faire_t": "Ce que nous faisons",
         "faire": [
             ("Le clavier", "accueil", f"gratuit, il propose les mots luxembourgeois pendant que vous écrivez, met les accents à leur place et vous laisse dicter{NB};"),
@@ -85,6 +91,12 @@ T = {
             "works with public institutions and associations that share this goal.",
         ],
         "ouverture": "Speaking Luxembourgish helps people find their place in Luxembourg. The association is for everyone who lives or works here, whatever their mother tongue, background or level, from complete beginners to people who want to rediscover a language they have forgotten. Its activities are open to all, without discrimination.",
+        "di_t": "Diversity and inclusion",
+        "di": [
+            "The association treats everyone equally. It makes no distinction based on origin, nationality, language, sex, gender identity, sexual orientation, age, disability, health, religion or beliefs. It is politically, philosophically and religiously neutral.",
+            "It makes sure its activities are accessible to as many people as possible, in particular people with disabilities and people on low incomes, for example by adapting participation fees. The keyboard itself is free for everyone.",
+            "It works with municipalities and institutions that promote living together, and with companies and organisations that want to make language a tool for inclusion as part of their diversity policy.",
+        ],
         "faire_t": "What we do",
         "faire": [
             ("The keyboard", "accueil", "free, it suggests Luxembourgish words as you type, puts the accents in the right place and lets you dictate;"),
@@ -125,6 +137,12 @@ T = {
             "arbeitet er mit öffentlichen Einrichtungen und Vereinen zusammen, die dieses Ziel teilen.",
         ],
         "ouverture": "Luxemburgisch zu sprechen hilft, in Luxemburg seinen Platz zu finden. Der Verein richtet sich an alle, die hier leben oder arbeiten, unabhängig von Muttersprache, Herkunft und Niveau, vom Anfänger bis zu denen, die eine vergessene Sprache wiederfinden möchten. Seine Aktivitäten stehen allen offen, ohne Diskriminierung.",
+        "di_t": "Vielfalt und Inklusion",
+        "di": [
+            "Der Verein behandelt alle Menschen gleich. Er unterscheidet nicht nach Herkunft, Staatsangehörigkeit, Sprache, Geschlecht, Geschlechtsidentität, sexueller Orientierung, Alter, Behinderung, Gesundheitszustand, Religion oder Weltanschauung. Er ist politisch, weltanschaulich und religiös neutral.",
+            "Er achtet darauf, dass seine Aktivitäten möglichst vielen Menschen offenstehen, insbesondere Menschen mit Behinderung und Menschen mit geringem Einkommen, zum Beispiel durch angepasste Teilnahmebeiträge. Die Tastatur selbst ist für alle kostenlos.",
+            "Er arbeitet mit Gemeinden und Institutionen zusammen, die sich für das Zusammenleben einsetzen, sowie mit Unternehmen und Organisationen, die die Sprache im Rahmen ihrer Diversitätspolitik zu einem Werkzeug der Inklusion machen wollen.",
+        ],
         "faire_t": "Was wir tun",
         "faire": [
             ("Die Tastatur", "accueil", "kostenlos, schlägt sie beim Schreiben luxemburgische Wörter vor, setzt die Akzente richtig und lässt Sie diktieren;"),
@@ -165,6 +183,12 @@ T = {
             "trabalha com as instituições públicas e as associações que partilham este objetivo.",
         ],
         "ouverture": "Falar luxemburguês ajuda a encontrar o seu lugar no Luxemburgo. A associação dirige-se a todas as pessoas que vivem ou trabalham aqui, seja qual for a sua língua materna, a sua origem e o seu nível, do principiante a quem quer reencontrar uma língua esquecida. As suas atividades estão abertas a todos, sem discriminação.",
+        "di_t": "Diversidade e inclusão",
+        "di": [
+            "A associação trata todas as pessoas por igual. Não faz qualquer distinção com base na origem, na nacionalidade, na língua, no sexo, na identidade de género, na orientação sexual, na idade, na deficiência, no estado de saúde, na religião ou nas convicções. É neutra do ponto de vista político, filosófico e religioso.",
+            "Procura tornar as suas atividades acessíveis ao maior número de pessoas, em especial às pessoas com deficiência e às que têm poucos recursos, por exemplo adaptando a participação nos custos. O teclado, esse, é gratuito para todos.",
+            "Trabalha com os municípios e as instituições que promovem a convivência, e com as empresas e organizações que querem fazer da língua uma ferramenta de inclusão no âmbito da sua política de diversidade.",
+        ],
         "faire_t": "O que fazemos",
         "faire": [
             ("O teclado", "accueil", "gratuito, propõe as palavras luxemburguesas enquanto escreve, põe os acentos no sítio certo e deixa-o ditar;"),
@@ -206,7 +230,8 @@ def page(lang):
         faire.append(f"{tete}{NB if lang == 'fr' else ''}: {texte}" if lang == "fr" else f"{tete}: {texte}")
     corps = "\n".join([
         "<section>", f"  <h2>{t['qui_t']}</h2>", *map(p, t["qui"]), "</section>", "",
-        "<section>", f"  <h2>{t['objet_t']}</h2>", p(t["objet"]), ul(t["objet_liste"]), p(t["ouverture"]), "</section>", "",
+        "<section>", f"  <h2>{t['objet_t']}</h2>", p(t["objet"]), ul(t["objet_liste"]), "</section>", "",
+        "<section>", f"  <h2>{t['di_t']}</h2>", p(t["ouverture"]), *map(p, t["di"]), "</section>", "",
         "<section>", f"  <h2>{t['faire_t']}</h2>", ul(faire), "</section>", "",
         "<section>", f"  <h2>{t['soutenir_t']}</h2>", *map(p, t["soutenir"]), p(t["financer"]), "</section>", "",
         "<section>", f"  <h2>{t['statuts_t']}</h2>", p(t["statuts"]), "</section>",
