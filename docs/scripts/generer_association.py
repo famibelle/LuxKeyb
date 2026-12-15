@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Génère la page « L'association » en quatre langues.
+
+    python docs/scripts/generer_association.py
+
+Le français est la source (table FR ci-dessous) ; association-en.html,
+association-de.html et association-pt.html sont produites avec la même
+structure. Ne jamais modifier les quatre fichiers HTML à la main : changer les
+textes ici, puis relancer.
+
+Après l'AG qui modifie l'objet, remplacer la section « objet » par le nouvel
+article 4, seulement une fois la modification déposée au RCS.
+"""
+from pathlib import Path
+
+DOCS = Path(__file__).resolve().parent.parent
+BASE = "https://famibelle.github.io/LuxKeyb/"
+NB = "&nbsp;"
+
+FICHIER = {"fr": "association.html", "en": "association-en.html",
+           "de": "association-de.html", "pt": "association-pt.html"}
+ACCUEIL = {"fr": "index.html", "en": "en.html", "de": "de.html", "pt": "pt.html"}
+BOUTIQUE = {"fr": "precommande.html", "en": "precommande-en.html",
+            "de": "precommande-de.html", "pt": "precommande-pt.html"}
+
+T = {
+    "fr": {
+        "titre": "L'association · de Lëtzebuerger Clavier",
+        "description": "De Lëtzebuerger Clavier est porté par LuxKeyb asbl, association sans but lucratif inscrite au RCS Luxembourg sous le numéro F16068 : son objet, ses activités, comment la soutenir.",
+        "accueil": "🏠 Accueil",
+        "surtitre": "LuxKeyb asbl",
+        "h1": "L'association",
+        "chapo": "De Lëtzebuerger Clavier est porté par LuxKeyb asbl, une association sans but lucratif de droit luxembourgeois.",
+        "qui_t": "Qui nous sommes",
+        "qui": [
+            f"LuxKeyb asbl est inscrite au Registre de commerce et des sociétés sous le numéro F16068 depuis le 14{NB}décembre 2026. Son siège est à Rambrouch. Elle est dirigée par deux administrateurs bénévoles.",
+            f"Personne ne touche de part des bénéfices{NB}: tout ce que l'association reçoit reste dans le projet.",
+        ],
+        "objet_t": "Notre objet",
+        "objet": f"L'association a pour objet de promouvoir l'apprentissage et l'usage de la langue luxembourgeoise. Pour cela, elle{NB}:",
+        "objet_liste": [
+            f"développe et diffuse des outils numériques gratuits, comme ce clavier{NB};",
+            f"propose des jeux, des animations et des ateliers, dans les communes, les fêtes locales, les bibliothèques et les structures d'accueil{NB};",
+            f"organise des rencontres, des conférences et des concours{NB};",
+            "travaille avec les institutions publiques et les associations qui partagent ce but.",
+        ],
+        "ouverture": "Parler luxembourgeois aide à trouver sa place au Luxembourg. L'association s'adresse à toutes celles et tous ceux qui vivent ou travaillent ici, quelles que soient leur langue maternelle, leur origine et leur niveau, du débutant à la personne qui veut retrouver une langue oubliée. Ses activités sont ouvertes à tous, sans discrimination.",
+        "faire_t": "Ce que nous faisons",
+        "faire": [
+            ("Le clavier", "accueil", f"gratuit, il propose les mots luxembourgeois pendant que vous écrivez, met les accents à leur place et vous laisse dicter{NB};"),
+            ("Le Wuertduell", "boutique", f"un jeu de cartes pour apprendre les mots en jouant, à deux ou en famille{NB};"),
+            ("Des animations", None, "des ateliers et des stands dans les communes, les bibliothèques et les fêtes locales."),
+        ],
+        "soutenir_t": "Nous rejoindre ou nous soutenir",
+        "soutenir": [
+            "Les adhésions ouvriront bientôt. Vous pourrez alors devenir membre adhérent et soutenir l'action de l'association.",
+            "Communes, institutions, entreprises et associations pourront bientôt nous proposer une animation, un partenariat ou un soutien.",
+        ],
+        "financer": "Pour financer son action, l'association peut vendre des jeux de cartes et des supports pédagogiques, et facturer des animations. L'application reste gratuite, et toutes les recettes vont au projet.",
+        "statuts_t": "Les statuts",
+        "statuts": "Les statuts de l'association sont déposés au Registre de commerce et des sociétés. Ils sont consultables sur le site de Luxembourg Business Registers (<a href=\"https://www.lbr.lu\">lbr.lu</a>), sous le numéro F16068.",
+        "pied": "LuxKeyb asbl · association sans but lucratif · RCS Luxembourg F16068 · siège à Rambrouch",
+        "confidentialite": "Confidentialité",
+        "theme": "Changer de thème",
+        "langue": "Langue",
+    },
+    "en": {
+        "titre": "The association · De Lëtzebuerger Clavier",
+        "description": "De Lëtzebuerger Clavier is run by LuxKeyb asbl, a non-profit association registered with the Luxembourg Trade and Companies Register under number F16068: its purpose, its activities, how to support it.",
+        "accueil": "🏠 Home",
+        "surtitre": "LuxKeyb asbl",
+        "h1": "The association",
+        "chapo": "De Lëtzebuerger Clavier is run by LuxKeyb asbl, a non-profit association under Luxembourg law.",
+        "qui_t": "Who we are",
+        "qui": [
+            "LuxKeyb asbl has been registered with the Luxembourg Trade and Companies Register (RCS) under number F16068 since 14 December 2026. Its registered office is in Rambrouch. It is run by two volunteer board members.",
+            "Nobody receives a share of the profits: everything the association receives stays in the project.",
+        ],
+        "objet_t": "Our purpose",
+        "objet": "The association's purpose is to promote the learning and use of the Luxembourgish language. To this end, it:",
+        "objet_liste": [
+            "develops and distributes free digital tools, such as this keyboard;",
+            "offers games, activities and workshops in municipalities, local festivals, libraries and community centres;",
+            "organises meetings, talks and competitions;",
+            "works with public institutions and associations that share this goal.",
+        ],
+        "ouverture": "Speaking Luxembourgish helps people find their place in Luxembourg. The association is for everyone who lives or works here, whatever their mother tongue, background or level, from complete beginners to people who want to rediscover a language they have forgotten. Its activities are open to all, without discrimination.",
+        "faire_t": "What we do",
+        "faire": [
+            ("The keyboard", "accueil", "free, it suggests Luxembourgish words as you type, puts the accents in the right place and lets you dictate;"),
+            ("Wuertduell", "boutique", "a card game to learn words while playing, for two or with the family;"),
+            ("Activities", None, "workshops and stands in municipalities, libraries and local festivals."),
+        ],
+        "soutenir_t": "Join or support us",
+        "soutenir": [
+            "Membership will open soon. You will then be able to become a supporting member and back the association's work.",
+            "Municipalities, institutions, companies and associations will soon be able to propose an activity, a partnership or support.",
+        ],
+        "financer": "To fund its work, the association may sell card games and learning materials, and charge for activities. The app remains free, and all income goes to the project.",
+        "statuts_t": "The articles of association",
+        "statuts": "The association's articles are filed with the Trade and Companies Register. They can be consulted on the Luxembourg Business Registers website (<a href=\"https://www.lbr.lu\">lbr.lu</a>) under number F16068.",
+        "pied": "LuxKeyb asbl · non-profit association · RCS Luxembourg F16068 · registered office in Rambrouch",
+        "confidentialite": "Privacy",
+        "theme": "Change theme",
+        "langue": "Language",
+    },
+    "de": {
+        "titre": "Der Verein · De Lëtzebuerger Clavier",
+        "description": "De Lëtzebuerger Clavier wird von LuxKeyb asbl getragen, einem gemeinnützigen Verein, eingetragen im Handels- und Gesellschaftsregister Luxemburg unter der Nummer F16068: Zweck, Tätigkeiten, Unterstützung.",
+        "accueil": "🏠 Startseite",
+        "surtitre": "LuxKeyb asbl",
+        "h1": "Der Verein",
+        "chapo": "De Lëtzebuerger Clavier wird von LuxKeyb asbl getragen, einem gemeinnützigen Verein nach luxemburgischem Recht.",
+        "qui_t": "Wer wir sind",
+        "qui": [
+            "LuxKeyb asbl ist seit dem 14. Dezember 2026 im Handels- und Gesellschaftsregister (RCS) unter der Nummer F16068 eingetragen. Der Sitz ist in Rambrouch. Der Verein wird von zwei ehrenamtlichen Vorstandsmitgliedern geleitet.",
+            "Niemand erhält einen Anteil am Gewinn: Alles, was der Verein erhält, bleibt im Projekt.",
+        ],
+        "objet_t": "Unser Zweck",
+        "objet": "Zweck des Vereins ist es, das Erlernen und den Gebrauch der luxemburgischen Sprache zu fördern. Dazu:",
+        "objet_liste": [
+            "entwickelt und verbreitet er kostenlose digitale Werkzeuge wie diese Tastatur;",
+            "bietet er Spiele, Aktionen und Workshops in Gemeinden, auf lokalen Festen, in Bibliotheken und Betreuungseinrichtungen an;",
+            "organisiert er Treffen, Vorträge und Wettbewerbe;",
+            "arbeitet er mit öffentlichen Einrichtungen und Vereinen zusammen, die dieses Ziel teilen.",
+        ],
+        "ouverture": "Luxemburgisch zu sprechen hilft, in Luxemburg seinen Platz zu finden. Der Verein richtet sich an alle, die hier leben oder arbeiten, unabhängig von Muttersprache, Herkunft und Niveau, vom Anfänger bis zu denen, die eine vergessene Sprache wiederfinden möchten. Seine Aktivitäten stehen allen offen, ohne Diskriminierung.",
+        "faire_t": "Was wir tun",
+        "faire": [
+            ("Die Tastatur", "accueil", "kostenlos, schlägt sie beim Schreiben luxemburgische Wörter vor, setzt die Akzente richtig und lässt Sie diktieren;"),
+            ("Wuertduell", "boutique", "ein Kartenspiel, um beim Spielen Wörter zu lernen, zu zweit oder mit der Familie;"),
+            ("Aktionen", None, "Workshops und Stände in Gemeinden, Bibliotheken und auf lokalen Festen."),
+        ],
+        "soutenir_t": "Mitmachen oder unterstützen",
+        "soutenir": [
+            "Die Mitgliedschaft wird bald möglich sein. Sie können dann förderndes Mitglied werden und die Arbeit des Vereins unterstützen.",
+            "Gemeinden, Institutionen, Unternehmen und Vereine können uns bald eine Aktion, eine Partnerschaft oder eine Unterstützung vorschlagen.",
+        ],
+        "financer": "Zur Finanzierung kann der Verein Kartenspiele und Lernmaterial verkaufen und Aktionen in Rechnung stellen. Die App bleibt kostenlos, und alle Einnahmen fließen in das Projekt.",
+        "statuts_t": "Die Satzung",
+        "statuts": "Die Satzung des Vereins ist beim Handels- und Gesellschaftsregister hinterlegt. Sie kann auf der Website von Luxembourg Business Registers (<a href=\"https://www.lbr.lu\">lbr.lu</a>) unter der Nummer F16068 eingesehen werden.",
+        "pied": "LuxKeyb asbl · gemeinnütziger Verein · RCS Luxembourg F16068 · Sitz in Rambrouch",
+        "confidentialite": "Datenschutz",
+        "theme": "Design wechseln",
+        "langue": "Sprache",
+    },
+    "pt": {
+        "titre": "A associação · De Lëtzebuerger Clavier",
+        "description": "De Lëtzebuerger Clavier é mantido pela LuxKeyb asbl, uma associação sem fins lucrativos registada no Registo Comercial do Luxemburgo com o número F16068: o seu objeto, as suas atividades, como apoiá-la.",
+        "accueil": "🏠 Início",
+        "surtitre": "LuxKeyb asbl",
+        "h1": "A associação",
+        "chapo": "De Lëtzebuerger Clavier é mantido pela LuxKeyb asbl, uma associação sem fins lucrativos de direito luxemburguês.",
+        "qui_t": "Quem somos",
+        "qui": [
+            "A LuxKeyb asbl está registada no Registo Comercial e das Sociedades (RCS) com o número F16068 desde 14 de dezembro de 2026. A sede é em Rambrouch. É dirigida por dois administradores voluntários.",
+            "Ninguém recebe uma parte dos lucros: tudo o que a associação recebe fica no projeto.",
+        ],
+        "objet_t": "O nosso objeto",
+        "objet": "A associação tem por objeto promover a aprendizagem e o uso da língua luxemburguesa. Para isso:",
+        "objet_liste": [
+            "desenvolve e divulga ferramentas digitais gratuitas, como este teclado;",
+            "propõe jogos, animações e oficinas nos municípios, nas festas locais, nas bibliotecas e nas estruturas de acolhimento;",
+            "organiza encontros, conferências e concursos;",
+            "trabalha com as instituições públicas e as associações que partilham este objetivo.",
+        ],
+        "ouverture": "Falar luxemburguês ajuda a encontrar o seu lugar no Luxemburgo. A associação dirige-se a todas as pessoas que vivem ou trabalham aqui, seja qual for a sua língua materna, a sua origem e o seu nível, do principiante a quem quer reencontrar uma língua esquecida. As suas atividades estão abertas a todos, sem discriminação.",
+        "faire_t": "O que fazemos",
+        "faire": [
+            ("O teclado", "accueil", "gratuito, propõe as palavras luxemburguesas enquanto escreve, põe os acentos no sítio certo e deixa-o ditar;"),
+            ("O Wuertduell", "boutique", "um jogo de cartas para aprender palavras a jogar, a dois ou em família;"),
+            ("Animações", None, "oficinas e bancas nos municípios, nas bibliotecas e nas festas locais."),
+        ],
+        "soutenir_t": "Juntar-se a nós ou apoiar-nos",
+        "soutenir": [
+            "As adesões abrirão em breve. Poderá então tornar-se membro aderente e apoiar a ação da associação.",
+            "Municípios, instituições, empresas e associações poderão em breve propor-nos uma animação, uma parceria ou um apoio.",
+        ],
+        "financer": "Para financiar a sua ação, a associação pode vender jogos de cartas e materiais pedagógicos, e faturar animações. A aplicação continua gratuita, e todas as receitas vão para o projeto.",
+        "statuts_t": "Os estatutos",
+        "statuts": "Os estatutos da associação estão depositados no Registo Comercial e das Sociedades. Podem ser consultados no site da Luxembourg Business Registers (<a href=\"https://www.lbr.lu\">lbr.lu</a>), com o número F16068.",
+        "pied": "LuxKeyb asbl · associação sem fins lucrativos · RCS Luxembourg F16068 · sede em Rambrouch",
+        "confidentialite": "Privacidade",
+        "theme": "Mudar de tema",
+        "langue": "Idioma",
+    },
+}
+
+
+def page(lang):
+    t = T[lang]
+    liens = {"accueil": ACCUEIL[lang], "boutique": BOUTIQUE[lang]}
+    alternates = "\n".join(
+        f'<link rel="alternate" hreflang="{l}" href="{BASE}{FICHIER[l]}">' for l in FICHIER
+    ) + f'\n<link rel="alternate" hreflang="x-default" href="{BASE}{FICHIER["fr"]}">'
+    langues = " ".join(
+        f'<strong aria-current="page">{l.upper()}</strong>' if l == lang
+        else f'<a href="{FICHIER[l]}" hreflang="{l}" lang="{l}">{l.upper()}</a>'
+        for l in FICHIER
+    )
+    p = lambda x: f"  <p>{x}</p>"
+    ul = lambda items: "  <ul>\n" + "\n".join(f"    <li>{i}</li>" for i in items) + "\n  </ul>"
+    faire = []
+    for nom, cle, texte in t["faire"]:
+        tete = f'<a href="{liens[cle]}"><b>{nom}</b></a>' if cle else f"<b>{nom}</b>"
+        faire.append(f"{tete}{NB if lang == 'fr' else ''}: {texte}" if lang == "fr" else f"{tete}: {texte}")
+    corps = "\n".join([
+        "<section>", f"  <h2>{t['qui_t']}</h2>", *map(p, t["qui"]), "</section>", "",
+        "<section>", f"  <h2>{t['objet_t']}</h2>", p(t["objet"]), ul(t["objet_liste"]), p(t["ouverture"]), "</section>", "",
+        "<section>", f"  <h2>{t['faire_t']}</h2>", ul(faire), "</section>", "",
+        "<section>", f"  <h2>{t['soutenir_t']}</h2>", *map(p, t["soutenir"]), p(t["financer"]), "</section>", "",
+        "<section>", f"  <h2>{t['statuts_t']}</h2>", p(t["statuts"]), "</section>",
+    ])
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t['titre']}</title>
+<meta name="description" content="{t['description']}">
+<meta property="og:title" content="{t['titre']}">
+<meta property="og:description" content="{t['description']}">
+<meta property="og:type" content="website">
+{alternates}
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/dossier.css">
+<script>(function(){{var t=localStorage.getItem('kreyol-theme');if(t)document.documentElement.setAttribute('data-theme',t);}})();</script>
+<script defer src="assets/theme.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="site">
+  <a href="{ACCUEIL[lang]}">{t['accueil']}</a> ·
+  <span aria-label="{t['langue']}">{langues}</span> ·
+  <button type="button" class="theme-toggle" aria-label="{t['theme']}">🌙</button>
+</nav>
+
+<header class="page">
+  <p class="eyebrow">{t['surtitre']}</p>
+  <h1>{t['h1']}</h1>
+  <p class="lead">{t['chapo']}</p>
+</header>
+
+{corps}
+
+<footer class="page">
+  {t['pied']}<br>
+  <a href="{ACCUEIL[lang]}">{t['accueil'][2:]}</a> ·
+  <a href="privacy/privacy-policy.html"{' hreflang="fr"' if lang != 'fr' else ''}>{t['confidentialite']}</a>
+</footer>
+
+</div>
+</body>
+</html>
+"""
+
+
+if __name__ == "__main__":
+    for lang, nom in FICHIER.items():
+        html = page(lang)
+        assert "—" not in html, f"tiret cadratin dans {nom}"
+        (DOCS / nom).write_text(html, encoding="utf-8")
+        print(f"{nom} : {len(html):,} octets")
