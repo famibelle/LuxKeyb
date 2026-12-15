@@ -211,6 +211,234 @@ T = {
 }
 
 
+FORM = {
+ "fr": {
+  "bientot": "Bientôt disponible",
+  "inactif": "Ce formulaire n'est pas encore actif : rien de ce que vous y tapez n'est envoyé ni enregistré.",
+  "adh_t": "Devenir membre adhérent",
+  "adh_d": "Pour soutenir l'association et suivre ses activités.",
+  "partner_t": "Proposer une animation, un partenariat ou un soutien",
+  "partner_d": "Pour les communes, les institutions, les entreprises et les associations.",
+  "prenom": "Prénom",
+  "nom": "Nom",
+  "email": "Adresse e-mail",
+  "commune": "Commune de résidence (facultatif)",
+  "langue_pref": "Langue préférée pour vous écrire",
+  "langues": [
+   "Lëtzebuergesch",
+   "Français",
+   "Deutsch",
+   "English",
+   "Português"
+  ],
+  "accord": "J'accepte que l'association conserve ces informations pour gérer mon adhésion.",
+  "orga": "Organisation",
+  "type": "Type d'organisation",
+  "types": [
+   "Commune",
+   "Institution publique",
+   "Entreprise",
+   "Association",
+   "Autre"
+  ],
+  "contact": "Nom de la personne à contacter",
+  "demande": "Votre demande",
+  "demandes": [
+   "Une animation ou un atelier",
+   "Un partenariat",
+   "Un soutien financier ou du mécénat",
+   "Autre"
+  ],
+  "message": "Message",
+  "envoyer_adh": "Adhérer (bientôt)",
+  "envoyer_partner": "Envoyer (bientôt)"
+ },
+ "en": {
+  "bientot": "Coming soon",
+  "inactif": "This form is not active yet: nothing you type here is sent or stored.",
+  "adh_t": "Become a supporting member",
+  "adh_d": "To support the association and follow its activities.",
+  "partner_t": "Propose an activity, a partnership or support",
+  "partner_d": "For municipalities, institutions, companies and associations.",
+  "prenom": "First name",
+  "nom": "Last name",
+  "email": "Email address",
+  "commune": "Municipality of residence (optional)",
+  "langue_pref": "Preferred language for our messages",
+  "langues": [
+   "Lëtzebuergesch",
+   "Français",
+   "Deutsch",
+   "English",
+   "Português"
+  ],
+  "accord": "I agree that the association keeps this information to manage my membership.",
+  "orga": "Organisation",
+  "type": "Type of organisation",
+  "types": [
+   "Municipality",
+   "Public institution",
+   "Company",
+   "Association",
+   "Other"
+  ],
+  "contact": "Contact person",
+  "demande": "Your request",
+  "demandes": [
+   "An activity or workshop",
+   "A partnership",
+   "Financial support or sponsorship",
+   "Other"
+  ],
+  "message": "Message",
+  "envoyer_adh": "Join (coming soon)",
+  "envoyer_partner": "Send (coming soon)"
+ },
+ "de": {
+  "bientot": "Bald verfügbar",
+  "inactif": "Dieses Formular ist noch nicht aktiv: Nichts, was Sie hier eingeben, wird gesendet oder gespeichert.",
+  "adh_t": "Förderndes Mitglied werden",
+  "adh_d": "Um den Verein zu unterstützen und seine Aktivitäten zu verfolgen.",
+  "partner_t": "Eine Aktion, eine Partnerschaft oder Unterstützung vorschlagen",
+  "partner_d": "Für Gemeinden, Institutionen, Unternehmen und Vereine.",
+  "prenom": "Vorname",
+  "nom": "Nachname",
+  "email": "E-Mail-Adresse",
+  "commune": "Wohngemeinde (freiwillig)",
+  "langue_pref": "Bevorzugte Sprache für unsere Nachrichten",
+  "langues": [
+   "Lëtzebuergesch",
+   "Français",
+   "Deutsch",
+   "English",
+   "Português"
+  ],
+  "accord": "Ich bin einverstanden, dass der Verein diese Angaben zur Verwaltung meiner Mitgliedschaft speichert.",
+  "orga": "Organisation",
+  "type": "Art der Organisation",
+  "types": [
+   "Gemeinde",
+   "Öffentliche Einrichtung",
+   "Unternehmen",
+   "Verein",
+   "Andere"
+  ],
+  "contact": "Ansprechperson",
+  "demande": "Ihr Anliegen",
+  "demandes": [
+   "Eine Aktion oder ein Workshop",
+   "Eine Partnerschaft",
+   "Finanzielle Unterstützung oder Sponsoring",
+   "Anderes"
+  ],
+  "message": "Nachricht",
+  "envoyer_adh": "Beitreten (bald)",
+  "envoyer_partner": "Senden (bald)"
+ },
+ "pt": {
+  "bientot": "Em breve",
+  "inactif": "Este formulário ainda não está ativo: nada do que escrever aqui é enviado nem guardado.",
+  "adh_t": "Tornar-se membro aderente",
+  "adh_d": "Para apoiar a associação e acompanhar as suas atividades.",
+  "partner_t": "Propor uma animação, uma parceria ou um apoio",
+  "partner_d": "Para municípios, instituições, empresas e associações.",
+  "prenom": "Nome próprio",
+  "nom": "Apelido",
+  "email": "Endereço de e-mail",
+  "commune": "Município de residência (facultativo)",
+  "langue_pref": "Língua preferida para as nossas mensagens",
+  "langues": [
+   "Lëtzebuergesch",
+   "Français",
+   "Deutsch",
+   "English",
+   "Português"
+  ],
+  "accord": "Aceito que a associação guarde estas informações para gerir a minha adesão.",
+  "orga": "Organização",
+  "type": "Tipo de organização",
+  "types": [
+   "Município",
+   "Instituição pública",
+   "Empresa",
+   "Associação",
+   "Outro"
+  ],
+  "contact": "Pessoa de contacto",
+  "demande": "O seu pedido",
+  "demandes": [
+   "Uma animação ou oficina",
+   "Uma parceria",
+   "Um apoio financeiro ou mecenato",
+   "Outro"
+  ],
+  "message": "Mensagem",
+  "envoyer_adh": "Aderir (em breve)",
+  "envoyer_partner": "Enviar (em breve)"
+ }
+}
+
+
+def formulaires(lang):
+    f = FORM[lang]
+    deux_points = "&nbsp;:" if lang == "fr" else ":"
+    def champ(id_, label, type_="text", auto=""):
+        a = f' autocomplete="{auto}"' if auto else ""
+        return f'      <label for="{id_}">{label}</label>\n      <input id="{id_}" name="{id_}" type="{type_}"{a}>'
+    def choix(id_, label, options):
+        opts = "".join(f"<option>{o}</option>" for o in options)
+        return f'      <label for="{id_}">{label}</label>\n      <select id="{id_}" name="{id_}"><option value=""></option>{opts}</select>'
+    adh = "\n".join([
+        '  <form class="form-asbl" aria-describedby="form-inactif-1" onsubmit="return false">',
+        f'    <h3>{f["adh_t"]} <span class="badge-bientot">{f["bientot"]}</span></h3>',
+        f'    <p class="muted">{f["adh_d"]}</p>',
+        f'    <p id="form-inactif-1" class="form-note">{f["inactif"]}</p>',
+        '    <fieldset disabled>',
+        champ("adh-prenom", f["prenom"], auto="given-name"),
+        champ("adh-nom", f["nom"], auto="family-name"),
+        champ("adh-email", f["email"], "email", "email"),
+        champ("adh-commune", f["commune"], auto="address-level2"),
+        choix("adh-langue", f["langue_pref"], f["langues"]),
+        f'      <label class="case"><input type="checkbox" name="adh-accord"> {f["accord"]}</label>',
+        f'      <button type="submit">{f["envoyer_adh"]}</button>',
+        '    </fieldset>',
+        '  </form>',
+    ])
+    part = "\n".join([
+        '  <form class="form-asbl" aria-describedby="form-inactif-2" onsubmit="return false">',
+        f'    <h3>{f["partner_t"]} <span class="badge-bientot">{f["bientot"]}</span></h3>',
+        f'    <p class="muted">{f["partner_d"]}</p>',
+        f'    <p id="form-inactif-2" class="form-note">{f["inactif"]}</p>',
+        '    <fieldset disabled>',
+        champ("part-orga", f["orga"], auto="organization"),
+        choix("part-type", f["type"], f["types"]),
+        champ("part-contact", f["contact"], auto="name"),
+        champ("part-email", f["email"], "email", "email"),
+        choix("part-demande", f["demande"], f["demandes"]),
+        f'      <label for="part-message">{f["message"]}</label>\n      <textarea id="part-message" name="part-message" rows="4"></textarea>',
+        f'      <button type="submit">{f["envoyer_partner"]}</button>',
+        '    </fieldset>',
+        '  </form>',
+    ])
+    return adh + "\n" + part
+
+
+STYLE = """<style>
+.form-asbl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;}
+.form-asbl h3{margin:0 0 4px;font-size:1.05rem;}
+.form-asbl fieldset{border:0;margin:0;padding:0;display:grid;gap:6px;}
+.form-asbl label{font-weight:600;font-size:.95rem;margin-top:6px;}
+.form-asbl label.case{font-weight:400;display:flex;gap:8px;align-items:flex-start;}
+.form-asbl input,.form-asbl select,.form-asbl textarea{font:inherit;width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);}
+.form-asbl label.case input{width:auto;margin-top:4px;}
+.form-asbl button{font:inherit;font-weight:600;margin-top:12px;padding:10px 16px;border-radius:999px;border:0;background:var(--sea);color:var(--paper);justify-self:start;}
+.form-asbl fieldset:disabled{opacity:.6;}
+.form-asbl fieldset:disabled *{cursor:not-allowed;}
+.form-note{font-size:.9rem;color:var(--ink-soft);margin:6px 0 4px;}
+.badge-bientot{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sun-soft);color:var(--ink);vertical-align:middle;margin-left:6px;}
+</style>"""
+
+
 def page(lang):
     t = T[lang]
     liens = {"accueil": ACCUEIL[lang], "boutique": BOUTIQUE[lang]}
@@ -233,7 +461,7 @@ def page(lang):
         "<section>", f"  <h2>{t['objet_t']}</h2>", p(t["objet"]), ul(t["objet_liste"]), "</section>", "",
         "<section>", f"  <h2>{t['di_t']}</h2>", p(t["ouverture"]), *map(p, t["di"]), "</section>", "",
         "<section>", f"  <h2>{t['faire_t']}</h2>", ul(faire), "</section>", "",
-        "<section>", f"  <h2>{t['soutenir_t']}</h2>", *map(p, t["soutenir"]), p(t["financer"]), "</section>", "",
+        "<section>", f"  <h2>{t['soutenir_t']}</h2>", *map(p, t["soutenir"]), formulaires(lang), p(t["financer"]), "</section>", "",
         "<section>", f"  <h2>{t['statuts_t']}</h2>", p(t["statuts"]), "</section>",
     ])
     return f"""<!DOCTYPE html>
@@ -252,6 +480,7 @@ def page(lang):
 <link rel="stylesheet" href="assets/dossier.css">
 <script>(function(){{var t=localStorage.getItem('kreyol-theme');if(t)document.documentElement.setAttribute('data-theme',t);}})();</script>
 <script defer src="assets/theme.js"></script>
+{STYLE}
 </head>
 <body>
 <div class="wrap">

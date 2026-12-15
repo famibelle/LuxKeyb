@@ -18,6 +18,20 @@
 <link rel="stylesheet" href="assets/dossier.css">
 <script>(function(){var t=localStorage.getItem('kreyol-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 <script defer src="assets/theme.js"></script>
+<style>
+.form-asbl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0;}
+.form-asbl h3{margin:0 0 4px;font-size:1.05rem;}
+.form-asbl fieldset{border:0;margin:0;padding:0;display:grid;gap:6px;}
+.form-asbl label{font-weight:600;font-size:.95rem;margin-top:6px;}
+.form-asbl label.case{font-weight:400;display:flex;gap:8px;align-items:flex-start;}
+.form-asbl input,.form-asbl select,.form-asbl textarea{font:inherit;width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);}
+.form-asbl label.case input{width:auto;margin-top:4px;}
+.form-asbl button{font:inherit;font-weight:600;margin-top:12px;padding:10px 16px;border-radius:999px;border:0;background:var(--sea);color:var(--paper);justify-self:start;}
+.form-asbl fieldset:disabled{opacity:.6;}
+.form-asbl fieldset:disabled *{cursor:not-allowed;}
+.form-note{font-size:.9rem;color:var(--ink-soft);margin:6px 0 4px;}
+.badge-bientot{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sun-soft);color:var(--ink);vertical-align:middle;margin-left:6px;}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -72,6 +86,45 @@
   <h2>Join or support us</h2>
   <p>Membership will open soon. You will then be able to become a supporting member and back the association's work.</p>
   <p>Municipalities, institutions, companies and associations will soon be able to propose an activity, a partnership or support.</p>
+  <form class="form-asbl" aria-describedby="form-inactif-1" onsubmit="return false">
+    <h3>Become a supporting member <span class="badge-bientot">Coming soon</span></h3>
+    <p class="muted">To support the association and follow its activities.</p>
+    <p id="form-inactif-1" class="form-note">This form is not active yet: nothing you type here is sent or stored.</p>
+    <fieldset disabled>
+      <label for="adh-prenom">First name</label>
+      <input id="adh-prenom" name="adh-prenom" type="text" autocomplete="given-name">
+      <label for="adh-nom">Last name</label>
+      <input id="adh-nom" name="adh-nom" type="text" autocomplete="family-name">
+      <label for="adh-email">Email address</label>
+      <input id="adh-email" name="adh-email" type="email" autocomplete="email">
+      <label for="adh-commune">Municipality of residence (optional)</label>
+      <input id="adh-commune" name="adh-commune" type="text" autocomplete="address-level2">
+      <label for="adh-langue">Preferred language for our messages</label>
+      <select id="adh-langue" name="adh-langue"><option value=""></option><option>Lëtzebuergesch</option><option>Français</option><option>Deutsch</option><option>English</option><option>Português</option></select>
+      <label class="case"><input type="checkbox" name="adh-accord"> I agree that the association keeps this information to manage my membership.</label>
+      <button type="submit">Join (coming soon)</button>
+    </fieldset>
+  </form>
+  <form class="form-asbl" aria-describedby="form-inactif-2" onsubmit="return false">
+    <h3>Propose an activity, a partnership or support <span class="badge-bientot">Coming soon</span></h3>
+    <p class="muted">For municipalities, institutions, companies and associations.</p>
+    <p id="form-inactif-2" class="form-note">This form is not active yet: nothing you type here is sent or stored.</p>
+    <fieldset disabled>
+      <label for="part-orga">Organisation</label>
+      <input id="part-orga" name="part-orga" type="text" autocomplete="organization">
+      <label for="part-type">Type of organisation</label>
+      <select id="part-type" name="part-type"><option value=""></option><option>Municipality</option><option>Public institution</option><option>Company</option><option>Association</option><option>Other</option></select>
+      <label for="part-contact">Contact person</label>
+      <input id="part-contact" name="part-contact" type="text" autocomplete="name">
+      <label for="part-email">Email address</label>
+      <input id="part-email" name="part-email" type="email" autocomplete="email">
+      <label for="part-demande">Your request</label>
+      <select id="part-demande" name="part-demande"><option value=""></option><option>An activity or workshop</option><option>A partnership</option><option>Financial support or sponsorship</option><option>Other</option></select>
+      <label for="part-message">Message</label>
+      <textarea id="part-message" name="part-message" rows="4"></textarea>
+      <button type="submit">Send (coming soon)</button>
+    </fieldset>
+  </form>
   <p>To fund its work, the association may sell card games and learning materials, and charge for activities. The app remains free, and all income goes to the project.</p>
 </section>
 
