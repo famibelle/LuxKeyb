@@ -469,12 +469,12 @@ def page(lang):
         tete = f'<a href="{liens[cle]}"><b>{nom}</b></a>' if cle else f"<b>{nom}</b>"
         faire.append(f"{tete}{NB if lang == 'fr' else ''}: {texte}" if lang == "fr" else f"{tete}: {texte}")
     corps = "\n".join([
-        "<section>", f"  <h2>{t['qui_t']}</h2>", *map(p, t["qui"]), "</section>", "",
-        "<section>", f"  <h2>{t['objet_t']}</h2>", p(t["objet"]), ul(t["objet_liste"]), "</section>", "",
-        "<section>", f"  <h2>{t['di_t']}</h2>", p(t["ouverture"]), *map(p, t["di"]), "</section>", "",
-        "<section>", f"  <h2>{t['faire_t']}</h2>", ul(faire), "</section>", "",
-        "<section>", f"  <h2>{t['soutenir_t']}</h2>", *map(p, t["soutenir"]), formulaires(lang), p(t["financer"]), "</section>", "",
-        "<section>", f"  <h2>{t['statuts_t']}</h2>", p(t["statuts"]), "</section>",
+        '<section id="qui">', f"  <h2>{t['qui_t']}</h2>", *map(p, t["qui"]), "</section>", "",
+        '<section id="mission">', f"  <h2>{t['objet_t']}</h2>", p(t["objet"]), ul(t["objet_liste"]), "</section>", "",
+        '<section id="inclusion">', f"  <h2>{t['di_t']}</h2>", p(t["ouverture"]), *map(p, t["di"]), "</section>", "",
+        '<section id="activites">', f"  <h2>{t['faire_t']}</h2>", ul(faire), "</section>", "",
+        '<section id="soutenir">', f"  <h2>{t['soutenir_t']}</h2>", *map(p, t["soutenir"]), formulaires(lang), p(t["financer"]), "</section>", "",
+        '<section id="statuts">', f"  <h2>{t['statuts_t']}</h2>", p(t["statuts"]), "</section>",
     ])
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
