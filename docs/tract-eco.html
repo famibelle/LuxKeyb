@@ -114,20 +114,15 @@ h1{font-size:clamp(27px,6vw,36px);font-weight:800;line-height:1.1;letter-spacing
   border-radius:999px;
   white-space:nowrap;
 }
-/* Pastille blanche : l'icône de l'application est un lion rouge cerné de
-   traits fins sur fond très clair. Posée directement sur le bleu profond, elle
-   perdrait son contour ; la pastille lui rend le fond clair pour lequel elle a
-   été dessinée, et le nom repris juste à côté porte l'identification. */
+/* Logo : l'icône de l'application telle qu'elle apparaît sur le téléphone et
+   sur Google Play, en carré arrondi (assets/logo/luxkeyb-icone.svg, produit
+   par docs/scripts/logo_supports.py). Elle porte son propre fond bleu : plus
+   de pastille blanche, qui coupait les coins du carré (2026-12-18). */
 .logo-badge{
-  width:13mm;
-  height:13mm;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  flex:0 0 auto;
+  width:13mm; height:13mm; flex:0 0 auto;
+  border-radius:22%;
 }
-.logo-badge img{width:100%;height:100%;object-fit:contain;}
+.logo-badge img{display:block;width:100%;height:100%;}
 /* Graisse 700 partout : c'est le plafond de la charte pour Fredoka, et c'est
    aussi la graisse la plus lourde embarquée dans fredoka-embed.css. Demander
    800 ne donnait donc pas un titre plus gras, mais un gras synthétique
@@ -559,7 +554,7 @@ h1{font-size:clamp(27px,6vw,36px);font-weight:800;line-height:1.1;letter-spacing
       <div class="top">
         <div class="col-left">
           <div class="badge-row">
-            <div class="logo-badge"><img src="assets/logo/luxkeyb-logo-192.png" alt="De Lëtzebuerger Clavier"></div>
+            <div class="logo-badge"><img src="assets/logo/luxkeyb-icone.svg" alt="De Lëtzebuerger Clavier"></div>
             <span class="badge">DE LËTZEBUERGER CLAVIER</span>
           </div>
           <p class="headline">Schreif Lëtzebuergesch.</p>
@@ -611,7 +606,7 @@ h1{font-size:clamp(27px,6vw,36px);font-weight:800;line-height:1.1;letter-spacing
       <div class="top">
         <div class="col-left">
           <div class="badge-row">
-            <div class="logo-badge"><img src="assets/logo/luxkeyb-logo-192.png" alt="De Lëtzebuerger Clavier"></div>
+            <div class="logo-badge"><img src="assets/logo/luxkeyb-icone.svg" alt="De Lëtzebuerger Clavier"></div>
             <span class="badge">DE LËTZEBUERGER CLAVIER</span>
           </div>
           <p class="headline">Schreif Lëtzebuergesch.</p>
