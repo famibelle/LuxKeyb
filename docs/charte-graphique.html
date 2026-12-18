@@ -60,10 +60,10 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .specimen .d3{font-size:14.5px;margin:0;opacity:.94;}
 
 .logo-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
-.logo-demo{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 3px 10px rgba(0,0,0,.18);}
-.logo-demo img{width:86%;height:86%;object-fit:contain;}
-.logo-demo.sur-bleu{background:#003876;}
-.logo-demo.carre{border-radius:14px;}
+.logo-demo{width:128px;height:128px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:#fff;border:1px solid var(--line);}
+.logo-demo img{width:96px;height:96px;display:block;}
+.logo-demo.sur-bleu{background:#003876;border-color:#003876;}
+.logo-demo.sur-bleu img{border-radius:22%;box-shadow:0 3px 10px rgba(0,0,0,.22);}
 
 .motif{height:120px;border-radius:12px;border:1px solid var(--line);
   background:linear-gradient(103deg,#003876 0 55.5%,#FFFFFF 55.5% 57.2%,#ED2939 57.2% 100%);}
@@ -228,25 +228,25 @@ figure{margin:0;}
 <section id="logo">
   <h2>5. Le logo</h2>
   <p class="section-sub">
-    Le lion rouge du Luxembourg, dessiné en traits fins sur fond très clair,
-    c'est l'icône de l'application, et elle sert de logo à tous les supports.
+    La touche « Ë », c'est l'icône de l'application, et elle sert de logo à
+    tous les supports.
   </p>
   <div class="card">
     <div class="logo-row">
-      <div class="logo-demo"><img src="assets/logo/luxkeyb-logo-192.png" alt="Le logo sur pastille blanche"></div>
-      <div class="logo-demo sur-bleu"><img src="assets/logo/luxkeyb-logo-192.png" alt="Le logo sur fond bleu profond, dans sa pastille"></div>
-      <div class="logo-demo carre"><img src="assets/logo/luxkeyb-logo-192.png" alt="Le logo en carré arrondi"></div>
+      <div class="logo-demo"><img src="assets/logo/luxkeyb-icone.svg" alt="Le logo sur fond clair"></div>
+      <div class="logo-demo sur-bleu"><img src="assets/logo/luxkeyb-icone.svg" alt="Le logo sur fond bleu profond"></div>
       <div style="flex:1 1 220px;min-width:0;font-size:14.5px;color:var(--ink-soft)">
-        Sur fond coloré, le logo se pose <b>dans une pastille claire</b> : son
-        tracé est fait de traits fins, il perdrait son contour à même l'aplat.
-        Sur fond clair, la pastille disparaît : elle n'existait que pour cela.
+        Le logo se montre <b>tel qu'il apparaît sur le téléphone et sur
+        Google Play</b> : un carré arrondi, avec son propre fond bleu. Il se
+        pose directement sur tous les fonds, clairs ou foncés. Pas de pastille
+        ronde autour : le cercle couperait ses coins.
       </div>
     </div>
     <ul class="rules" style="margin-top:10px">
-      <li><b>Taille minimale : 12 mm</b> de côté à l'impression, 40 px à l'écran. En dessous, les traits du lion se referment.</li>
-      <li><b>Zone de protection</b> : un quart de la largeur du tracé, tout autour. Dans la pastille, c'est le bord de la pastille qui la tient.</li>
-      <li><b>Ne pas</b> recolorer le lion, l'étirer, lui ajouter une ombre portée, ni le poser sur une photo.</li>
-      <li>Le fichier livré est en 192 px : c'est la plus grande taille produite par l'application. À 14 mm cela fait 348 dpi, largement au-dessus de ce que demande un tract ; pour un support plus grand, agrandir le <b>cadre</b>, pas le lion.</li>
+      <li><b>Taille minimale : 12 mm</b> de côté à l'impression, 40 px à l'écran.</li>
+      <li><b>Zone de protection</b> : un quart de la largeur du logo, tout autour.</li>
+      <li><b>Ne pas</b> recolorer la touche ni le tréma, étirer le logo, le découper en rond, ni le poser sur une photo. Sur un fond coloré, une ombre douce le détache du fond ; sur fond blanc, pas d'ombre.</li>
+      <li>Pour l'impression, prendre le <b>fichier vectoriel</b> (SVG) : il reste net à toutes les tailles. Le PNG de 192 px suffit pour l'écran.</li>
     </ul>
   </div>
 </section>
@@ -269,7 +269,8 @@ figure{margin:0;}
   <h2>7. Les fichiers</h2>
   <p class="section-sub">Tout ce qui est réutilisable, et comment le régénérer.</p>
   <ul class="files">
-    <li><a href="assets/logo/luxkeyb-logo-192.png" download>Logo PNG 192 px</a> : <span>l'icône de l'application, fond clair opaque</span></li>
+    <li><a href="assets/logo/luxkeyb-icone.svg" download>Logo SVG</a> : <span>l'icône de l'application en carré arrondi, vectorielle, pour l'impression (<code>docs/scripts/logo_supports.py</code>)</span></li>
+    <li><a href="assets/logo/luxkeyb-logo-192.png" download>Logo PNG 192 px</a> : <span>l'icône de l'application, carrée et opaque, pour l'écran</span></li>
     <li><a href="assets/drapeau-luxembourg.svg" download>Drapeau SVG</a> et <a href="assets/drapeau-luxembourg-arrondi.svg" download>sa variante à coins arrondis</a> : <span>proportions officielles 3:5, les deux couleurs de la charte</span></li>
     <li><a href="assets/fredoka-embed.css" download>Fredoka embarquée (CSS)</a> : <span>graisses 500 à 700 en base64, licence SIL OFL 1.1</span></li>
     <li><a href="assets/qr-luxkeyb-site.png" download>QR code des supports imprimés</a> : <span>980 × 980, correction d'erreur maximale, noir d'encre pour survivre à la photocopie</span></li>

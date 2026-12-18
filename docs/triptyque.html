@@ -85,12 +85,15 @@ h1{font-size:clamp(27px,6vw,36px);font-weight:800;line-height:1.1;letter-spacing
 .cover{ padding:0; background:linear-gradient(172deg, #003876 0 46%, #FFFFFF 46% 47.4%, #ED2939 47.4% 100%); color:#fff; justify-content:flex-start; }
 .cover .top{ padding:4mm 8mm 3mm; text-align:center; }
 .cover .logo-row{ display:flex; align-items:center; justify-content:center; gap:2.5mm; margin-bottom:2.5mm; }
+/* Logo : l'icône de l'application telle qu'elle apparaît sur le téléphone et
+   sur Google Play, en carré arrondi (assets/logo/luxkeyb-icone.svg, produit
+   par docs/scripts/logo_supports.py). Elle porte son propre fond bleu : plus
+   de pastille blanche, qui coupait les coins du carré (2026-12-18). */
 .cover .logo-circle{
-  width:12mm; height:12mm; border-radius:50%; background:#fff; flex:0 0 auto;
-  display:flex; align-items:center; justify-content:center; overflow:hidden;
-  box-shadow:0 3px 10px rgba(0,0,0,.18);
+  width:12mm; height:12mm; flex:0 0 auto;
+  border-radius:22%; box-shadow:0 3px 10px rgba(0,0,0,.18);
 }
-.cover .logo-circle img{ width:78%; height:78%; object-fit:contain; }
+.cover .logo-circle img{display:block;width:100%;height:100%;}
 .cover .brand-badge{
   display:inline-block; background:#fff; color:#003876; font-family:"Fredoka",sans-serif;
   font-weight:700; font-size:10.5px; letter-spacing:.03em; padding:1.6mm 4mm; border-radius:999px;
@@ -536,7 +539,7 @@ body[data-print-mode="verso"] #face-recto{ display:none; }
     <div class="panel cover">
       <div class="top">
         <div class="logo-row">
-          <div class="logo-circle"><img src="assets/logo/luxkeyb-logo-192.png" alt="De Lëtzebuerger Clavier"></div>
+          <div class="logo-circle"><img src="assets/logo/luxkeyb-icone.svg" alt="De Lëtzebuerger Clavier"></div>
           <span class="brand-badge">DE LËTZEBUERGER CLAVIER</span>
         </div>
         <h1 class="h">Vous le parlez.<br>Maintenant, vous l'écrivez.</h1>
