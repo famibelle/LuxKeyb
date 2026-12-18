@@ -120,16 +120,15 @@ h1{font-size:clamp(27px,6vw,36px);font-weight:800;line-height:1.1;letter-spacing
   max-width:156mm;
   line-height:1.3;
 }
+/* Logo : l'icône de l'application telle qu'elle apparaît sur le téléphone et
+   sur Google Play, en carré arrondi (assets/logo/luxkeyb-icone.svg, produit
+   par docs/scripts/logo_supports.py). Elle porte son propre fond bleu : plus
+   de pastille blanche, qui coupait les coins du carré (2026-12-18). */
 .logo-badge{
-  width:26mm;
-  height:26mm;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  flex:0 0 auto;
+  width:26mm; height:26mm; flex:0 0 auto;
+  border-radius:22%;
 }
-.logo-badge img{width:100%;height:100%;object-fit:contain;}
+.logo-badge img{display:block;width:100%;height:100%;}
 /* La silhouette de l'archipel remplace le drapeau, comme sur tous les
    supports. Variante à remplissage papier, celle des fonds sombres. */
 /* Les captures d'écran : une portrait derrière, le clavier en grand devant.
@@ -417,7 +416,7 @@ h1{font-size:clamp(27px,6vw,36px);font-weight:800;line-height:1.1;letter-spacing
         <p class="slogan">Mir schwätze Lëtzebuergesch, elo schreiwe mir et och.</p>
       </div>
       <div class="logo-badge">
-        <img src="assets/logo/luxkeyb-logo-192.png" alt="De Lëtzebuerger Clavier">
+        <img src="assets/logo/luxkeyb-icone.svg" alt="De Lëtzebuerger Clavier">
       </div>
     </div>
 
