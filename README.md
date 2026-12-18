@@ -34,6 +34,8 @@ cohésion sociale. Pour cela, l'association :
 - organise des rencontres, des conférences et des concours ;
 - travaille avec les acteurs publics et privés qui partagent ce but.
 
+➡️ [Lire la mission de l'association sur le site](https://famibelle.github.io/LuxKeyb/association.html#mission)
+
 Parler luxembourgeois aide à trouver sa place au Luxembourg. L'association
 s'adresse à toutes celles et tous ceux qui vivent ou travaillent ici, quelles
 que soient leur langue maternelle, leur origine et leur niveau, du débutant à
