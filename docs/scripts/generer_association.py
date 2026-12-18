@@ -12,6 +12,7 @@ Après l'AG qui modifie l'objet, remplacer la section « objet » par le nouvel
 article 4, seulement une fois la modification déposée au RCS.
 """
 from pathlib import Path
+from mentions_asbl import appliquer
 
 DOCS = Path(__file__).resolve().parent.parent
 BASE = "https://famibelle.github.io/LuxKeyb/"
@@ -68,7 +69,6 @@ T = {
         "financer": "Pour financer son action, l'association peut vendre des jeux de cartes et des supports pédagogiques, et facturer des animations et des ateliers. Elle peut aussi recevoir des subventions et l'appui de mécènes et de partenaires, en particulier au titre de la culture, de la diversité et de l'inclusion. L'application reste gratuite, et toutes les recettes vont au projet.",
         "statuts_t": "Les statuts",
         "statuts": "Les statuts de l'association sont déposés au Registre de commerce et des sociétés. Ils sont consultables sur le site de Luxembourg Business Registers (<a href=\"https://www.lbr.lu\">lbr.lu</a>), sous le numéro F16068.",
-        "pied": "LuxKeyb asbl · association sans but lucratif · RCS Luxembourg F16068 · siège à Rambrouch",
         "confidentialite": "Confidentialité",
         "theme": "Changer de thème",
         "langue": "Langue",
@@ -117,7 +117,6 @@ T = {
         "financer": "To fund its work, the association may sell card games and learning materials, and charge for activities and workshops. It may also receive grants and the support of patrons and partners, in particular for culture, diversity and inclusion. The app remains free, and all income goes to the project.",
         "statuts_t": "The articles of association",
         "statuts": "The association's articles are filed with the Trade and Companies Register. They can be consulted on the Luxembourg Business Registers website (<a href=\"https://www.lbr.lu\">lbr.lu</a>) under number F16068.",
-        "pied": "LuxKeyb asbl · non-profit association · RCS Luxembourg F16068 · registered office in Rambrouch",
         "confidentialite": "Privacy",
         "theme": "Change theme",
         "langue": "Language",
@@ -166,7 +165,6 @@ T = {
         "financer": "Zur Finanzierung kann der Verein Kartenspiele und Lernmaterial verkaufen sowie Aktionen und Workshops in Rechnung stellen. Er kann außerdem Zuschüsse und die Unterstützung von Förderern und Partnern erhalten, insbesondere für Kultur, Vielfalt und Inklusion. Die App bleibt kostenlos, und alle Einnahmen fließen in das Projekt.",
         "statuts_t": "Die Satzung",
         "statuts": "Die Satzung des Vereins ist beim Handels- und Gesellschaftsregister hinterlegt. Sie kann auf der Website von Luxembourg Business Registers (<a href=\"https://www.lbr.lu\">lbr.lu</a>) unter der Nummer F16068 eingesehen werden.",
-        "pied": "LuxKeyb asbl · gemeinnütziger Verein · RCS Luxembourg F16068 · Sitz in Rambrouch",
         "confidentialite": "Datenschutz",
         "theme": "Design wechseln",
         "langue": "Sprache",
@@ -215,7 +213,6 @@ T = {
         "financer": "Para financiar a sua ação, a associação pode vender jogos de cartas e materiais pedagógicos, e faturar animações e oficinas. Pode também receber subsídios e o apoio de mecenas e parceiros, em especial no âmbito da cultura, da diversidade e da inclusão. A aplicação continua gratuita, e todas as receitas vão para o projeto.",
         "statuts_t": "Os estatutos",
         "statuts": "Os estatutos da associação estão depositados no Registo Comercial e das Sociedades. Podem ser consultados no site da Luxembourg Business Registers (<a href=\"https://www.lbr.lu\">lbr.lu</a>), com o número F16068.",
-        "pied": "LuxKeyb asbl · associação sem fins lucrativos · RCS Luxembourg F16068 · sede em Rambrouch",
         "confidentialite": "Privacidade",
         "theme": "Mudar de tema",
         "langue": "Idioma",
@@ -512,7 +509,6 @@ def page(lang):
 {corps}
 
 <footer class="page">
-  {t['pied']}<br>
   <a href="{ACCUEIL[lang]}">{t['accueil'][2:]}</a> ·
   <a href="privacy/privacy-policy.html"{' hreflang="fr"' if lang != 'fr' else ''}>{t['confidentialite']}</a>
 </footer>
@@ -527,5 +523,6 @@ if __name__ == "__main__":
     for lang, nom in FICHIER.items():
         html = page(lang)
         assert "—" not in html, f"tiret cadratin dans {nom}"
+        html = appliquer(html, lang)
         (DOCS / nom).write_text(html, encoding="utf-8")
         print(f"{nom} : {len(html):,} octets")

@@ -482,3 +482,7 @@ données, moteur de suggestion, jeux, carnet) sont décrites dans des fichiers
 le projet, et un par dossier (`Dictionnaires/`, `carnet/`, `crossword/`,
 `chassecroise/`, `cloze/`, `zuelen/`), lu seulement quand on travaille dans ce
 dossier.
+
+---
+
+<sub>**LuxKeyb asbl** · association sans but lucratif · RCS Luxembourg F16068 · siège à Rambrouch · [L'association](https://famibelle.github.io/LuxKeyb/association.html) · [Confidentialité](https://famibelle.github.io/LuxKeyb/privacy/privacy-policy.html)</sub>

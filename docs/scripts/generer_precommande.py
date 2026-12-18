@@ -22,6 +22,7 @@ signalent.
 import pathlib
 import re
 import sys
+from mentions_asbl import appliquer
 
 DOCS = pathlib.Path(__file__).resolve().parents[1]
 SOURCE = DOCS / "precommande.html"
@@ -510,7 +511,7 @@ def main():
     source = SOURCE.read_text(encoding="utf-8")
     for langue, cfg in LANGUES.items():
         sortie = DOCS / f"precommande-{langue}.html"
-        sortie.write_text(generer(langue, cfg, source), encoding="utf-8")
+        sortie.write_text(appliquer(generer(langue, cfg, source), langue), encoding="utf-8")
         print(f"{sortie.name} : {sortie.stat().st_size:,} octets")
 
 

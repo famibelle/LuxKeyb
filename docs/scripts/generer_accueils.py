@@ -21,6 +21,7 @@ locuteur de chaque langue. Typographie : “ ” en anglais, „ “ en allemand
 import pathlib
 import re
 import sys
+from mentions_asbl import appliquer
 
 DOCS = pathlib.Path(__file__).resolve().parents[1]
 SOURCE = DOCS / "index.html"
@@ -211,8 +212,8 @@ LANGUES = {
             ('<a href="corpus.html">D\'où viennent les mots</a>', '<a href="corpus.html" hreflang="fr">Where the words come from{FR}</a>'),
             ('<a href="labs.html">Labs</a>', '<a href="labs-en.html">Labs</a>'),
             ('<a href="privacy/privacy-policy.html">Confidentialité</a>', '<a href="privacy/privacy-policy.html" hreflang="fr">Privacy{FR}</a>'),
-            ("De Lëtzebuerger Clavier est porté par LuxKeyb asbl, association sans but lucratif (RCS Luxembourg F16068), siège à Rambrouch. Les mots viennent du Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) et de textes luxembourgeois ouverts&nbsp;; la dictée passe par le service de reconnaissance vocale de l'Université du Luxembourg.",
-             "De Lëtzebuerger Clavier is run by LuxKeyb asbl, a non-profit association (RCS Luxembourg F16068) based in Rambrouch. The words come from the Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) and from open Luxembourgish texts; dictation goes through the speech recognition service of the University of Luxembourg. Pages marked FR are in French."),
+            ("De Lëtzebuerger Clavier est porté par LuxKeyb asbl. Les mots viennent du Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) et de textes luxembourgeois ouverts&nbsp;; la dictée passe par le service de reconnaissance vocale de l'Université du Luxembourg.",
+             "De Lëtzebuerger Clavier is run by LuxKeyb asbl. The words come from the Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) and from open Luxembourgish texts; dictation goes through the speech recognition service of the University of Luxembourg. Pages marked FR are in French."),
         ],
     },
     "de": {
@@ -389,8 +390,8 @@ LANGUES = {
             ('<a href="corpus.html">D\'où viennent les mots</a>', '<a href="corpus.html" hreflang="fr">Woher die Wörter kommen{FR}</a>'),
             ('<a href="labs.html">Labs</a>', '<a href="labs.html" hreflang="fr">Labs{FR}</a>'),
             ('<a href="privacy/privacy-policy.html">Confidentialité</a>', '<a href="privacy/privacy-policy.html" hreflang="fr">Datenschutz{FR}</a>'),
-            ("De Lëtzebuerger Clavier est porté par LuxKeyb asbl, association sans but lucratif (RCS Luxembourg F16068), siège à Rambrouch. Les mots viennent du Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) et de textes luxembourgeois ouverts&nbsp;; la dictée passe par le service de reconnaissance vocale de l'Université du Luxembourg.",
-             "De Lëtzebuerger Clavier wird von LuxKeyb asbl getragen, einem gemeinnützigen Verein (RCS Luxembourg F16068) mit Sitz in Rambrouch. Die Wörter stammen aus dem Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) und aus offenen luxemburgischen Texten; das Diktat läuft über den Spracherkennungsdienst der Universität Luxemburg. Mit FR markierte Seiten sind auf Französisch."),
+            ("De Lëtzebuerger Clavier est porté par LuxKeyb asbl. Les mots viennent du Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) et de textes luxembourgeois ouverts&nbsp;; la dictée passe par le service de reconnaissance vocale de l'Université du Luxembourg.",
+             "De Lëtzebuerger Clavier wird von LuxKeyb asbl getragen. Die Wörter stammen aus dem Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) und aus offenen luxemburgischen Texten; das Diktat läuft über den Spracherkennungsdienst der Universität Luxemburg. Mit FR markierte Seiten sind auf Französisch."),
         ],
     },
     "pt": {
@@ -567,8 +568,8 @@ LANGUES = {
             ('<a href="corpus.html">D\'où viennent les mots</a>', '<a href="corpus.html" hreflang="fr">De onde vêm as palavras{FR}</a>'),
             ('<a href="labs.html">Labs</a>', '<a href="labs.html" hreflang="fr">Labs{FR}</a>'),
             ('<a href="privacy/privacy-policy.html">Confidentialité</a>', '<a href="privacy/privacy-policy.html" hreflang="fr">Privacidade{FR}</a>'),
-            ("De Lëtzebuerger Clavier est porté par LuxKeyb asbl, association sans but lucratif (RCS Luxembourg F16068), siège à Rambrouch. Les mots viennent du Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) et de textes luxembourgeois ouverts&nbsp;; la dictée passe par le service de reconnaissance vocale de l'Université du Luxembourg.",
-             "De Lëtzebuerger Clavier é mantido pela LuxKeyb asbl, uma associação sem fins lucrativos (RCS Luxembourg F16068) com sede em Rambrouch. As palavras vêm do Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) e de textos luxemburgueses abertos; o ditado passa pelo serviço de reconhecimento de voz da Universidade do Luxemburgo. As páginas marcadas com FR estão em francês."),
+            ("De Lëtzebuerger Clavier est porté par LuxKeyb asbl. Les mots viennent du Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) et de textes luxembourgeois ouverts&nbsp;; la dictée passe par le service de reconnaissance vocale de l'Université du Luxembourg.",
+             "De Lëtzebuerger Clavier é mantido pela LuxKeyb asbl. As palavras vêm do Lëtzebuerger Online Dictionnaire (Zenter fir d'Lëtzebuerger Sprooch) e de textos luxemburgueses abertos; o ditado passa pelo serviço de reconhecimento de voz da Universidade do Luxemburgo. As páginas marcadas com FR estão em francês."),
         ],
     },
 }
@@ -660,7 +661,7 @@ def main():
     for langue, cfg in LANGUES.items():
         page = generer(langue, cfg, source)
         sortie = DOCS / f"{langue}.html"
-        sortie.write_text(page, encoding="utf-8")
+        sortie.write_text(appliquer(page, langue), encoding="utf-8")
         print(f"{sortie.relative_to(DOCS)} : {len(page):,} octets")
 
 
