@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supports de communication · de Lëtzebuerger Clavier</title>
-<meta name="description" content="Tract, affiche et dépliant du clavier luxembourgeois, à imprimer ou à télécharger en PDF, en couleur ou en version éco encre. Tous portent le QR code de la fiche Google Play.">
+<meta name="description" content="Tract, affiche, dépliant et kakemono du clavier luxembourgeois, à imprimer ou à télécharger en PDF, en couleur ou en version éco encre. Tous portent le QR code de la fiche Google Play.">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/theme.css">
 <!-- Fredoka porte les chiffres mis en avant du décompte, comme sur les supports
@@ -14,7 +14,7 @@
      sans ces balises, l'aperçu n'affiche que l'URL brute. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Supports de communication · de Lëtzebuerger Clavier">
-<meta property="og:description" content="Tract, affiche et dépliant à imprimer, avec le QR code de la fiche Google Play.">
+<meta property="og:description" content="Tract, affiche, dépliant et kakemono à imprimer, avec le QR code de la fiche Google Play.">
 <meta property="og:url" content="https://famibelle.github.io/LuxKeyb/supports-communication.html">
 <meta property="og:image" content="https://famibelle.github.io/LuxKeyb/Screenshots/lux_suggestions.png">
 <script>(function(){var t=localStorage.getItem('kreyol-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
@@ -100,11 +100,12 @@ a{color:var(--sea);}
 .support{display:flex;gap:16px;align-items:flex-start;}
 .support img{flex:0 0 150px;width:150px;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;}
 .support.paysage img{flex-basis:210px;width:210px;}
+.support.etroit img{flex-basis:110px;width:110px;}
 .support .body{flex:1 1 auto;min-width:0;}
 /* Le Reel est vertical (9:16) : la vidéo se lit sur place, sans son, la
    musique s'ajoute dans Instagram au moment de publier. */
 .support video{flex:0 0 150px;width:150px;height:auto;aspect-ratio:9/16;border:1px solid var(--line);border-radius:8px;background:#fff;}
-@media (max-width:520px){.support{flex-direction:column;}.support img,.support.paysage img,.support video{width:100%;max-width:280px;flex:none;}}
+@media (max-width:520px){.support{flex-direction:column;}.support img,.support.paysage img,.support video{width:100%;max-width:280px;flex:none;}.support.etroit img{max-width:170px;}}
 </style>
 </head>
 <body>
@@ -139,7 +140,8 @@ a{color:var(--sea);}
     <b>éco encre</b> sur fond blanc pour une imprimante de bureau. Tous portent
     le QR code de la fiche Google Play : on le scanne, on installe.
     Ils existent aussi en luxembourgeois, en allemand, en anglais et en
-    portugais, les langues de l'application. Pour les réseaux sociaux, une
+    portugais, les langues de l'application. Pour les stands, un kakemono de
+    85 × 200 cm est prêt à faire imprimer. Pour les réseaux sociaux, une
     courte vidéo verticale et des annonces Reddit sont prêtes à publier.
   </p>
 </header>
@@ -172,6 +174,20 @@ a{color:var(--sea);}
           <a class="btn" href="affiche-eco.html">💧 Version éco encre</a>
         </div>
         <p class="langues">Aussi en <a href="affiche-lb.html" lang="lb">🇱🇺 Lëtzebuergesch</a> <span class="a-valider">à valider</span> · <a href="affiche-de.html" lang="de">🇩🇪 Deutsch</a> <span class="a-valider">à valider</span> · <a href="affiche-en.html" lang="en">🇬🇧 English</a> · <a href="affiche-pt.html" lang="pt">🇵🇹 Português</a> <span class="a-valider">à valider</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="support etroit">
+      <img src="assets/supports-kakemono-1.jpg" alt="Aperçu : le kakemono de 85 × 200 cm" loading="lazy">
+      <div class="body">
+        <h3>🏳️ Kakemono 85 × 200 cm</h3>
+        <p class="meta">Structure enrouleur, à faire imprimer chez un imprimeur · stands, salons, marchés, fêtes de commune</p>
+        <div class="actions">
+          <a class="btn primary" href="kakemono.html">Voir</a>
+          <a class="btn" href="assets/kakemono-letzebuergesch-clavier-85x200.pdf" download>📄 PDF taille réelle</a>
+        </div>
+        <p class="langues">Aussi en <a href="kakemono-lb.html" lang="lb">🇱🇺 Lëtzebuergesch</a> <span class="a-valider">à valider</span> · <a href="kakemono-de.html" lang="de">🇩🇪 Deutsch</a> <span class="a-valider">à valider</span> · <a href="kakemono-en.html" lang="en">🇬🇧 English</a> · <a href="kakemono-pt.html" lang="pt">🇵🇹 Português</a> <span class="a-valider">à valider</span></p>
       </div>
     </div>
   </div>
