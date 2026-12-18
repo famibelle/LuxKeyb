@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Décline les supports imprimables (tract, affiche, triptyque) dans les langues
+"""Décline les supports imprimables (tract, affiche, triptyque, kakemono) dans les langues
 de l'interface du clavier : lb, de, en, pt.
 
 Les pages françaises restent la source. Chaque traduction est une table de
@@ -23,7 +23,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent
-SUPPORTS = ["tract", "tract-eco", "affiche", "affiche-eco", "triptyque", "triptyque-eco"]
+SUPPORTS = ["tract", "tract-eco", "affiche", "affiche-eco", "triptyque", "triptyque-eco", "kakemono"]
 LANGUES = ["lb", "de", "en", "pt"]
 A_VALIDER = {"lb", "de", "pt"}
 # Google ne publie pas de badge en luxembourgeois : la fiche luxembourgeoise
@@ -65,6 +65,42 @@ T = [
         "de": "Plakat, tintensparende Version · de Lëtzebuerger Clavier",
         "en": "Poster, ink-saving version · de Lëtzebuerger Clavier",
         "pt": "Cartaz, versão económica · de Lëtzebuerger Clavier"}),
+    # ---- Kakemono (2026-12-18) ----
+    ("Kakemono à faire imprimer · de Lëtzebuerger Clavier", {
+        "lb": "Roll-up fir ze drécken · de Lëtzebuerger Clavier",
+        "de": "Roll-up zum Drucken · de Lëtzebuerger Clavier",
+        "en": "Roll-up banner to print · de Lëtzebuerger Clavier",
+        "pt": "Roll-up para imprimir · de Lëtzebuerger Clavier"}),
+    ("Kakemono de 85 × 200 cm pour les stands et les salons, à faire imprimer sur une structure enrouleur. QR code vers la fiche Google Play.", {
+        "lb": "Roll-up vun 85 × 200 cm fir Stänn a Salonen, fir bei enger Drockerei drécken ze loossen. QR-Code op d'Säit am Google Play.",
+        "de": "Roll-up-Banner (85 × 200 cm) für Stände und Messen, zum Drucken in einer Druckerei. QR-Code zur Google-Play-Seite.",
+        "en": "85 × 200 cm roll-up banner for stands and fairs, to have printed by a print shop. QR code to the Google Play page.",
+        "pt": "Roll-up de 85 × 200 cm para bancas e feiras, para mandar imprimir numa gráfica. Código QR para a página do Google Play."}),
+    ("Un kakemono pour les stands", {
+        "lb": "E Roll-up fir d'Stänn",
+        "de": "Ein Roll-up für Stände",
+        "en": "A roll-up banner for stands",
+        "pt": "Um roll-up para as bancas"}),
+    ("Format 85 × 200 cm, pour une structure enrouleur. Il se voit de loin dans un salon, sur un marché ou à une fête de commune. Le QR code ouvre la fiche Google Play, où le clavier s'installe en un geste.", {
+        "lb": "Format 85 × 200 cm, fir e Roll-up-Gestell. Et gesäit een en vu wäitem op engem Salon, um Maart oder op enger Gemengefest. De QR-Code mécht d'Säit am Google Play op, wou d'Tastatur sech mat engem Klick installéiert.",
+        "de": "Format 85 × 200 cm, für ein Roll-up-System. Es ist auf Messen, Märkten und Gemeindefesten schon von Weitem zu sehen. Der QR-Code öffnet die Google-Play-Seite, auf der sich die Tastatur mit einem Fingertipp installieren lässt.",
+        "en": "85 × 200 cm, for a roll-up stand. It can be seen from afar at a fair, a market or a local festival. The QR code opens the Google Play page, where the keyboard installs in one tap.",
+        "pt": "Formato 85 × 200 cm, para uma estrutura roll-up. Vê-se de longe numa feira, num mercado ou numa festa da comuna. O código QR abre a página do Google Play, onde o teclado se instala com um toque."}),
+    ("📄 Télécharger le PDF (85 × 200 cm)", {
+        "lb": "📄 PDF eroflueden (85 × 200 cm)",
+        "de": "📄 PDF herunterladen (85 × 200 cm)",
+        "en": "📄 Download the PDF (85 × 200 cm)",
+        "pt": "📄 Descarregar o PDF (85 × 200 cm)"}),
+    ("← Retour aux supports de communication", {
+        "lb": "← Zréck op d'Kommunikatiounsmaterial",
+        "de": "← Zurück zu den Werbematerialien",
+        "en": "← Back to the communication materials",
+        "pt": "← Voltar aos materiais de comunicação"}),
+    ("À faire imprimer chez un imprimeur, sur une structure enrouleur de 85 × 200 cm. Le PDF est à la taille réelle, sans fond perdu : demandez à l'imprimeur d'ajouter celui qu'il exige en prolongeant les couleurs. Le bas est souvent caché par le pied de la structure, rien d'important n'y est placé. Les captures d'écran gardent la résolution du téléphone : nettes à deux pas, un peu douces de tout près.", {
+        "lb": "Bei enger Drockerei drécken ze loossen, op engem Roll-up-Gestell vun 85 × 200 cm. De PDF ass an der richteger Gréisst, ouni Beschnëtt: frot d'Drockerei, deen dobäizesetzen, deen si brauch, andeems d'Faarwe verlängert ginn. Ënnen ass dacks vum Fouss vum Gestell verstoppt, do steet näischt Wichteges. D'Screenshots hunn d'Opléisung vum Telefon: schaarf vun e puer Schrëtt, e bësse mëll vu ganz no.",
+        "de": "In einer Druckerei auf ein Roll-up-System von 85 × 200 cm drucken lassen. Das PDF hat Originalgröße, ohne Beschnitt: Bitten Sie die Druckerei, den benötigten Beschnitt durch Verlängern der Farben hinzuzufügen. Der untere Rand wird oft vom Fuß des Systems verdeckt, dort steht nichts Wichtiges. Die Bildschirmfotos haben die Auflösung des Telefons: scharf aus ein paar Schritten, aus nächster Nähe etwas weich.",
+        "en": "To be printed by a print shop on an 85 × 200 cm roll-up stand. The PDF is full size, without bleed: ask the printer to add the bleed they need by extending the colours. The bottom is often hidden by the base of the stand, so nothing important is placed there. The screenshots keep the phone's resolution: sharp from a couple of steps away, a little soft up close.",
+        "pt": "Para mandar imprimir numa gráfica, numa estrutura roll-up de 85 × 200 cm. O PDF está em tamanho real, sem sangria: peça à gráfica que acrescente a sangria de que precisa, prolongando as cores. A parte de baixo fica muitas vezes escondida pela base da estrutura, por isso não tem nada de importante. As capturas de ecrã mantêm a resolução do telemóvel: nítidas a dois passos, um pouco suaves de muito perto."}),
     ("Triptyque à imprimer · de Lëtzebuerger Clavier", {
         "lb": "Faltblat fir ze drécken · de Lëtzebuerger Clavier",
         "de": "Faltblatt zum Ausdrucken · de Lëtzebuerger Clavier",
@@ -629,6 +665,8 @@ def traduire(support, langue):
                     lambda m: f'href="{m.group(1)}{m.group(2) or ""}-{langue}.html"', sortie)
     sortie = re.sub(r'href="assets/(tract|affiche|triptyque)(-eco)?-letzebuergesch-clavier-A4\.pdf"',
                     lambda m: f'href="assets/{m.group(1)}{m.group(2) or ""}-{langue}-letzebuergesch-clavier-A4.pdf"', sortie)
+    sortie = sortie.replace("assets/kakemono-letzebuergesch-clavier-85x200.pdf",
+                            f"assets/kakemono-{langue}-letzebuergesch-clavier-85x200.pdf")
     sortie = sortie.replace('<html lang="fr">', f'<html lang="{langue}">')
     sortie = sortie.replace("assets/google-play-badge-fr.svg", f"assets/google-play-badge-{BADGE[langue]}.svg")
     # Les captures qui montrent du texte d'interface ou un sens traduit

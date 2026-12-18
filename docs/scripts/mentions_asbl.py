@@ -30,7 +30,7 @@ LIGNE = {
 DEBUT, FIN = "<!-- mentions-asbl -->", "<!-- /mentions-asbl -->"
 
 # Supports à imprimer ou à projeter : leur mise en page est fixe.
-EXCLUS = re.compile(r"^(affiche|tract|triptyque|carton-cartes|pitch-deck)")
+EXCLUS = re.compile(r"^(affiche|tract|triptyque|kakemono|carton-cartes|pitch-deck)")
 
 
 def bloc(langue: str) -> str:
