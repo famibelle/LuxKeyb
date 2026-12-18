@@ -12,6 +12,7 @@ Trois supports, chacun en deux versions et cinq langues, soit 30 pages et 30 PDF
 | Tract | `docs/tract.html` | A5, deux par feuille A4 |
 | Affiche | `docs/affiche.html` | A4 portrait |
 | Triptyque | `docs/triptyque.html` | A4 paysage recto-verso, plié en trois |
+| Kakemono | `docs/kakemono.html` | 85 × 200 cm, structure enrouleur ; dessiné au quart (212,5 × 500 mm) et agrandi quatre fois à l'impression (`zoom:4`, `@page` 850 × 2000 mm). Pas de version éco encre (tirage chez un imprimeur). Bas libre : la ligne de mentions doit finir au-dessus de 480 mm dans toutes les langues. PDF : `assets/kakemono[-langue]-letzebuergesch-clavier-85x200.pdf`, une page. |
 
 Chaque support a une version **éco encre** (`<support>-eco.html`) : fond blanc, sans aplat, la couleur ne garde que les titres, les puces et les traits. Les langues `lb`, `de`, `en` et `pt` sont **générées**, jamais éditées à la main.
 
