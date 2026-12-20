@@ -1069,4 +1069,15 @@
     <string name="encore_rejouer">Replay the missed question</string>
     <string name="encore_rattrape">✅ Caught up! The “%s” card is yours.</string>
     <string name="relance_regle">So close: when a bonus gives double points, the reel shows the shine right next to it, and the “Spin again” button opens a new word: the next right answer tries its luck again. One more go: if a question was missed, at the end of the game answer one word from your collection correctly to replay it and win its card. The score does not change.</string>
+    <!-- Étoiles et bouquet final (recompense/Etoiles.kt) -->
+    <plurals name="etoiles_description">
+        <item quantity="one">%d star out of 3</item>
+        <item quantity="other">%d stars out of 3</item>
+    </plurals>
+    <plurals name="bouquet_final">
+        <item quantity="one">🎆 Grand finale: a streak of %1$d, +%2$d point</item>
+        <item quantity="other">🎆 Grand finale: a streak of %1$d, +%2$d points</item>
+    </plurals>
+    <string name="etoiles_record">⭐ New record in %1$s: %2$s</string>
+    <string name="etoiles_regle">Stars: one star from 5 right answers out of 10, two from 8, three for a perfect game. Your best result shows on the difficulty button. Grand finale: the streak running at the end of the game earns one point per right answer in a row.</string>
 </resources>

@@ -78,6 +78,7 @@ import com.example.kreyolkeyboard.crossword.Fanfare
 import com.example.kreyolkeyboard.recompense.BonusSurprise
 import com.example.kreyolkeyboard.recompense.Combo
 import com.example.kreyolkeyboard.recompense.EncoreUnCoup
+import com.example.kreyolkeyboard.recompense.Etoiles
 import com.example.kreyolkeyboard.recompense.QuasiGain
 import com.example.kreyolkeyboard.recompense.RouleauBonus
 import com.example.kreyolkeyboard.recompense.JaugeCombo
@@ -7576,6 +7577,11 @@ class SettingsActivity : AppCompatActivity() {
             var revisionReussie = false
             /** Les propositions de la question rejouée, remélangées. */
             var rattrapage: List<String> = emptyList()
+            /** La fin de manche est comptée : étoiles, record et bouquet final. */
+            var finComptee = false
+            var etoiles = 0
+            var bouquet = 0
+            var record = false
         }
 
         private val memoire by lazy {
@@ -7893,7 +7899,8 @@ class SettingsActivity : AppCompatActivity() {
                             text = getString(R.string.sa_chaque_phrase_est_une_phrase) +
                                 "\n\n" + getString(R.string.combo_regle) +
                                 "\n\n" + getString(R.string.bonus_regle) +
-                                "\n\n" + getString(R.string.relance_regle)
+                                "\n\n" + getString(R.string.relance_regle) +
+                                "\n\n" + getString(R.string.etoiles_regle)
                             textSize = 14f
                             setTextColor(Color.parseColor("#333333"))
                         }
@@ -7942,6 +7949,7 @@ class SettingsActivity : AppCompatActivity() {
             memoire.manquees.clear()
             memoire.etape = EncoreUnCoup.Etape.MANCHE
             memoire.encoreJoue = false
+            memoire.finComptee = false
             jaugeCombo.montrer(combo, anime = false)
             Fanfare.retirer(pastilleCri)
             enleverPochette()
@@ -8003,11 +8011,35 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun highlightDifficulty() {
+            val ctx = context ?: return
             for (i in 0 until difficultyRow.childCount) {
                 val bouton = difficultyRow.getChildAt(i) as Button
                 val actif = bouton.tag == difficulty
                 bouton.setBackgroundColor(if (actif) couleurNeutre else couleurInerte)
+                // Le meilleur résultat de cette difficulté, en étoiles.
+                val niveau = bouton.tag as ClozeDifficulty
+                val record = Etoiles.record(ctx, cleEtoiles(niveau))
+                bouton.text = getString(niveau.label) + if (record > 0) " " + Etoiles.texte(record) else ""
             }
+        }
+
+        private fun cleEtoiles(niveau: ClozeDifficulty) = "wuertlueck_" + niveau.name
+
+        /**
+         * Compte la fin de manche une seule fois, même après une rotation :
+         * le bouquet final s'ajoute aux points, les étoiles et le record
+         * sont notés.
+         */
+        private fun compterLaFin() {
+            if (memoire.finComptee) return
+            val ctx = context ?: return
+            memoire.finComptee = true
+            memoire.bouquet = Etoiles.bouquet(combo.serie)
+            combo = combo.copy(points = combo.points + memoire.bouquet)
+            memoire.etoiles = Etoiles.pour(score, round.size)
+            memoire.record = Etoiles.noter(ctx, cleEtoiles(difficulty), memoire.etoiles)
+            jaugeCombo.montrer(combo, anime = false)
+            highlightDifficulty()
         }
 
         /**
@@ -8490,6 +8522,7 @@ class SettingsActivity : AppCompatActivity() {
         /** La pochette d'abord, le bilan de manche ensuite. */
         private fun endRound() {
             val manche = round
+            compterLaFin()
             Fanfare.retirer(pastilleCri)
             enleverPochette()
             Pochette.ouvrir(
@@ -8513,17 +8546,26 @@ class SettingsActivity : AppCompatActivity() {
             }
             val ctx = requireContext()
             val points = combo.points
+            val lignes = mutableListOf(message)
+            lignes += getString(
+                R.string.combo_bilan,
+                resources.getQuantityString(R.plurals.combo_points, points, points)
+            )
+            if (memoire.bouquet > 0) lignes += resources.getQuantityString(
+                R.plurals.bouquet_final, memoire.bouquet, combo.serie, memoire.bouquet
+            )
+            if (memoire.record) lignes += getString(
+                R.string.etoiles_record, getString(difficulty.label), Etoiles.texte(memoire.etoiles)
+            )
             BilanPartie.montrer(
                 context = ctx,
                 titre = if (score * 2 >= total) getString(R.string.sa_bravo) else getString(R.string.sa_encore_un_effort),
-                message = message + "\n" + getString(
-                    R.string.combo_bilan,
-                    resources.getQuantityString(R.plurals.combo_points, points, points)
-                ),
+                message = lignes.joinToString("\n"),
                 score = score,
                 sur = total,
                 mots = gagnes.map { BilanPartie.Mot(it, TranslationDictionary.traduire(ctx, it)) },
-                rejouer = { startNewRound() }
+                rejouer = { startNewRound() },
+                etoiles = memoire.etoiles
             )
         }
 

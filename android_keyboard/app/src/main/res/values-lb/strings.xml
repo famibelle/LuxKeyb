@@ -1060,4 +1060,15 @@
     <string name="encore_rejouer">Déi verpasste Fro nach eng Kéier spillen</string>
     <string name="encore_rattrape">✅ Nogeholl! D\'Kaart „%s“ gehéiert Iech.</string>
     <string name="relance_regle">Bal: Wann e Bonus duebel Punkten gëtt, weist d\'Rull de Glanz direkt dernieft, an de Knäppchen „Nei dréinen“ mécht en neit Wuert op: Déi nächst richteg Äntwert probéiert hiert Gléck nach eng Kéier. Nach ee Versuch: Wann eng Fro verpasst gouf, äntwert um Enn vun der Partie richteg op e Wuert aus Ärem Carnet, fir se nach eng Kéier ze spillen an hir Kaart ze gewannen. De Score ännert sech net.</string>
+    <!-- Étoiles et bouquet final (recompense/Etoiles.kt) -->
+    <plurals name="etoiles_description">
+        <item quantity="one">%d Stär vun 3</item>
+        <item quantity="other">%d Stäre vun 3</item>
+    </plurals>
+    <plurals name="bouquet_final">
+        <item quantity="one">🎆 Grousst Finale: Serie vun %1$d, +%2$d Punkt</item>
+        <item quantity="other">🎆 Grousst Finale: Serie vun %1$d, +%2$d Punkten</item>
+    </plurals>
+    <string name="etoiles_record">⭐ Neie Rekord an %1$s: %2$s</string>
+    <string name="etoiles_regle">Stären: ee Stär vu 5 richtegen Äntwerten op 10 un, zwee vun 8 un, dräi ouni Feeler. Äert bescht Resultat steet um Knäppchen vun der Schwieregkeet. Grousst Finale: Déi lafend Serie um Enn vun der Partie bréngt ee Punkt pro richteger Äntwert hannereneen.</string>
 </resources>

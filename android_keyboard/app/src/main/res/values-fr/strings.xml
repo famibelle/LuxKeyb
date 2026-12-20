@@ -1060,4 +1060,15 @@
     <string name="encore_rejouer">Rejouer la question manquée</string>
     <string name="encore_rattrape">✅ Rattrapé ! La carte « %s » est à vous.</string>
     <string name="relance_regle">Presque : quand un bonus donne des points doublés, le rouleau montre le brillant juste à côté, et le bouton « Relancer » ouvre un nouveau mot : c\'est la bonne réponse suivante qui retente sa chance. Encore un coup : si une question est manquée, en fin de partie, répondez juste à un mot de votre carnet pour la rejouer et gagner sa carte. Le score ne change pas.</string>
+    <!-- Étoiles et bouquet final (recompense/Etoiles.kt) -->
+    <plurals name="etoiles_description">
+        <item quantity="one">%d étoile sur 3</item>
+        <item quantity="other">%d étoiles sur 3</item>
+    </plurals>
+    <plurals name="bouquet_final">
+        <item quantity="one">🎆 Bouquet final : série de %1$d, +%2$d point</item>
+        <item quantity="other">🎆 Bouquet final : série de %1$d, +%2$d points</item>
+    </plurals>
+    <string name="etoiles_record">⭐ Nouveau record en %1$s : %2$s</string>
+    <string name="etoiles_regle">Étoiles : une étoile à partir de 5 bonnes réponses sur 10, deux à partir de 8, trois sans faute. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bouquet final : la série en cours à la fin de la partie rapporte un point par bonne réponse d\'affilée.</string>
 </resources>

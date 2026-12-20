@@ -68,13 +68,14 @@ object BilanPartie {
         score: Int?,
         sur: Int?,
         mots: List<Mot>,
+        etoiles: Int? = null,
         rejouer: () -> Unit
     ): AlertDialog {
         val anime = !Pochette.animationsReduites(context)
         val constructeur = AlertDialog.Builder(context)
         // Le contexte du dialogue porte son thème, clair ou sombre : le texte
         // en prend les couleurs.
-        val vue = contenu(constructeur.context, message, score, sur, mots, anime)
+        val vue = contenu(constructeur.context, message, score, sur, mots, anime, etoiles)
         return constructeur
             .setTitle(titre)
             .setView(vue)
@@ -90,7 +91,8 @@ object BilanPartie {
         score: Int?,
         sur: Int?,
         mots: List<Mot>,
-        anime: Boolean
+        anime: Boolean,
+        etoiles: Int? = null
     ): View {
         val d = context.resources.displayMetrics.density
         val principale = couleurDuTheme(context, android.R.attr.textColorPrimary, Color.parseColor("#37474F"))
@@ -98,6 +100,41 @@ object BilanPartie {
         val colonne = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding((24 * d).toInt(), (8 * d).toInt(), (24 * d).toInt(), (8 * d).toInt())
+        }
+
+        // Les étoiles, au-dessus du score : elles s'allument une à une quand
+        // le compteur s'arrête. Voir [com.example.kreyolkeyboard.recompense.Etoiles].
+        if (etoiles != null) {
+            val rang = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER
+                contentDescription = context.resources.getQuantityString(
+                    R.plurals.etoiles_description, etoiles, etoiles
+                )
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+            }
+            repeat(3) { i ->
+                val pleine = i < etoiles
+                val etoile = TextView(context).apply {
+                    text = "★"
+                    textSize = if (i == 1) 50f else 40f
+                    setTextColor(Color.parseColor(if (pleine) "#FFC107" else "#CFD8DC"))
+                    setShadowLayer(0.1f, 0f, 3 * d, Color.parseColor(if (pleine) "#E65100" else "#B0BEC5"))
+                    setPadding((4 * d).toInt(), 0, (4 * d).toInt(), 0)
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                }
+                rang.addView(etoile)
+                if (anime && pleine) {
+                    etoile.scaleX = 0f
+                    etoile.scaleY = 0f
+                    etoile.animate()
+                        .setStartDelay((score?.let { Compteur.duree(it) } ?: 0L) + i * 260L)
+                        .scaleX(1f).scaleY(1f)
+                        .setDuration(300)
+                        .setInterpolator(OvershootInterpolator(3f))
+                }
+            }
+            colonne.addView(rang)
         }
 
         if (score != null) {

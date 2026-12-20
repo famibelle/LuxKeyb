@@ -1060,4 +1060,15 @@
     <string name="encore_rejouer">Verpasste Frage noch einmal spielen</string>
     <string name="encore_rattrape">✅ Aufgeholt! Die Karte „%s“ gehört Ihnen.</string>
     <string name="relance_regle">Fast: Wenn ein Bonus doppelte Punkte bringt, zeigt die Walze den Glanz gleich daneben, und die Taste „Neu drehen“ öffnet ein neues Wort: Die nächste richtige Antwort versucht ihr Glück erneut. Noch ein Versuch: Wurde eine Frage verpasst, beantworten Sie am Ende der Partie ein Wort aus Ihrer Sammlung richtig, um sie noch einmal zu spielen und ihre Karte zu gewinnen. Die Punktzahl ändert sich nicht.</string>
+    <!-- Étoiles et bouquet final (recompense/Etoiles.kt) -->
+    <plurals name="etoiles_description">
+        <item quantity="one">%d Stern von 3</item>
+        <item quantity="other">%d Sterne von 3</item>
+    </plurals>
+    <plurals name="bouquet_final">
+        <item quantity="one">🎆 Großes Finale: Serie von %1$d, +%2$d Punkt</item>
+        <item quantity="other">🎆 Großes Finale: Serie von %1$d, +%2$d Punkte</item>
+    </plurals>
+    <string name="etoiles_record">⭐ Neuer Rekord in %1$s: %2$s</string>
+    <string name="etoiles_regle">Sterne: ein Stern ab 5 richtigen Antworten von 10, zwei ab 8, drei ohne Fehler. Ihr bestes Ergebnis steht auf der Taste der Schwierigkeit. Großes Finale: Die laufende Serie am Ende der Partie bringt einen Punkt pro richtiger Antwort in Folge.</string>
 </resources>

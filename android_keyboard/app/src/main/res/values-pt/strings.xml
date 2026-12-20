@@ -1060,4 +1060,15 @@
     <string name="encore_rejouer">Jogar outra vez a pergunta falhada</string>
     <string name="encore_rattrape">✅ Recuperada! A carta «%s» é sua.</string>
     <string name="relance_regle">Quase: quando um bónus dá pontos a dobrar, o rolo mostra o brilho mesmo ao lado, e o botão «Rodar outra vez» abre uma palavra nova: é a resposta certa seguinte que volta a tentar a sorte. Mais uma tentativa: se falhou uma pergunta, no fim da partida acerte numa palavra da sua coleção para a voltar a jogar e ganhar a carta. A pontuação não muda.</string>
+    <!-- Étoiles et bouquet final (recompense/Etoiles.kt) -->
+    <plurals name="etoiles_description">
+        <item quantity="one">%d estrela em 3</item>
+        <item quantity="other">%d estrelas em 3</item>
+    </plurals>
+    <plurals name="bouquet_final">
+        <item quantity="one">🎆 Grande final: série de %1$d, +%2$d ponto</item>
+        <item quantity="other">🎆 Grande final: série de %1$d, +%2$d pontos</item>
+    </plurals>
+    <string name="etoiles_record">⭐ Novo recorde em %1$s: %2$s</string>
+    <string name="etoiles_regle">Estrelas: uma estrela a partir de 5 respostas certas em 10, duas a partir de 8, três sem erros. O seu melhor resultado aparece no botão da dificuldade. Grande final: a série em curso no fim da partida dá um ponto por cada resposta certa seguida.</string>
 </resources>
