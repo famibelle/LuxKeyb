@@ -1,12 +1,41 @@
 {
- "genere_le": "2026-12-14",
- "derniere_version": "46.2.3",
- "derniere_date": "2026-12-14",
+ "genere_le": "2026-12-20",
+ "derniere_version": "51.0.0",
+ "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
   {
-   "version": "46.2.3",
-   "date": "2026-12-14",
+   "version": "51.0.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The card pack lights up like a fairground stall",
+       "texte": "While the card waits to be turned over, a string of bulbs blinks around it and a puck climbs a gauge up to the symbol of its rarity. For a very rare card, the bell swings. If animations are reduced on the phone, the card shows straight away."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_foire_51.png",
+     "alt": "The back of a card in a pack before it turns over, framed by a string of yellow bulbs lit every other one; below it, a white gauge carries the four symbols ● ◆ ★ ✦ and a small bell at the end. 1. A rare card: the blue puck climbs the gauge. 2. It has reached ★, which it shows in white, and different bulbs are now lit. 3. A very rare card, under the purple starry night: the purple puck sits on ✦. 4. An uncommon card: the green puck sits on ◆. 5. A common card: the grey puck stays on ●.",
+     "legende": "While the card waits, the bulbs blink and the puck climbs to its rarity."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_foire_51.png",
+   "image_alt": "The back of a card in a pack before it turns over, framed by a string of yellow bulbs lit every other one; below it, a white gauge carries the four symbols ● ◆ ★ ✦ and a small bell at the end. 1. A rare card: the blue puck climbs the gauge. 2. It has reached ★, which it shows in white, and different bulbs are now lit. 3. A very rare card, under the purple starry night: the purple puck sits on ✦. 4. An uncommon card: the green puck sits on ◆. 5. A common card: the grey puck stays on ●.",
+   "image_legende": "While the card waits, the bulbs blink and the puck climbs to its rarity."
+  },
+  {
+   "version": "50.0.1",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
@@ -14,20 +43,8 @@
      "titre": "Fixes",
      "points": [
       {
-       "titre": "The bottom keys are no longer covered",
-       "texte": "On recent phones, the bar the system shows while you type was settling over the last row: its keyboard-switch button landed on the emoji and Enter keys, and pressing it changed keyboard instead of typing. The keyboard now keeps room for it."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "Switching keyboards is reachable with a screen reader",
-       "texte": "On the space bar, the “Switch keyboard” action opens the list without holding your finger down for a second."
+       "titre": "Word sheets follow the new edition of the LOD",
+       "texte": "The Lëtzebuergesch Online Dictionnaire published an update on 18 December: the example sentences and their recordings, the pronunciations, the plurals and the conjugations in the collection now come from this edition."
       }
      ],
      "texte": "",
@@ -36,68 +53,8 @@
    ]
   },
   {
-   "version": "46.2.2",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "⚡",
-     "titre": "Speed",
-     "points": [
-      {
-       "titre": "The pack now runs at full speed",
-       "texte": "The previous fix only solved half the problem: the sachet was also re-cutting its serrated outline on every frame, and that is the operation modest phones pay for the most. The outline is now painted rather than cut out. On a Galaxy A21s, the resting sachet went from under one frame a second to twenty-two; it now holds sixty, everything the screen can show."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "A word's card closes again",
-       "texte": "On recent phones its close cross was tucked under the status bar: your finger pulled down the notifications instead of closing the page. Same fix for the Adventskalenner."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ]
-  },
-  {
-   "version": "46.2.1",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "⚡",
-     "titre": "Speed",
-     "points": [
-      {
-       "titre": "The pack no longer stutters",
-       "texte": "The sachet that breathes while you get ready to tear it was re-engraving, on every single frame, the three card backs you see in the middle: that is the costliest drawing in the app, and the sachet was only moving about five times a second instead of sixty. The backs are now engraved once and for all; the sachet breathes smoothly, and the card comes out of it without catching."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_respire_4621.gif",
-     "alt": "The closed “Wuertduell” sachet, resting on the dimmed carnet. 1. It floats and tilts gently, and its highlight slides diagonally across the film. 2. A small point of light runs along the dotted line, from left to right. 3. Three engraved card backs are fanned out in the middle, under the title, above “3 cartes” (3 cards). 4. Under the sachet, the instruction “Glissez le doigt le long des pointillés pour ouvrir la pochette” (slide your finger along the dotted line to open the pack). The screens are in French.",
-     "legende": "The sachet breathes smoothly again."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_respire_4621.gif",
-   "image_alt": "The closed “Wuertduell” sachet, resting on the dimmed carnet. 1. It floats and tilts gently, and its highlight slides diagonally across the film. 2. A small point of light runs along the dotted line, from left to right. 3. Three engraved card backs are fanned out in the middle, under the title, above “3 cartes” (3 cards). 4. Under the sachet, the instruction “Glissez le doigt le long des pointillés pour ouvrir la pochette” (slide your finger along the dotted line to open the pack). The screens are in French.",
-   "image_legende": "The sachet breathes smoothly again."
-  },
-  {
-   "version": "46.2.0",
-   "date": "2026-12-14",
+   "version": "50.0.0",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
@@ -105,28 +62,8 @@
      "titre": "New",
      "points": [
       {
-       "titre": "The seven games can be heard and felt",
-       "texte": "A letter crossed, placed or typed makes a small tick under your finger; a word found, locked or accepted rings two rising notes; a finished grid gives three shakes, and the pack takes over from there."
-      },
-      {
-       "titre": "Getting it wrong makes no sound at all",
-       "texte": "An attempt that does not pass is felt, as a short double shake, and never heard: learning a language means getting it wrong often, and a failure sound teaches nothing the screen does not already show."
-      },
-      {
-       "titre": "One “Card sounds” setting governs them all",
-       "texte": "And nothing plays while the phone is on silent or vibrate."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "Wuertplaz follows your vibration setting",
-       "texte": "It was the only game that vibrated, and it did so even when vibration was switched off in the app."
+       "titre": "An end-of-game summary that has you read the words again",
+       "texte": "In Wuertmix, Wuertlück and Zuelwuert, after the card pack, the score rolls on a wheel counter, then the words of the game drop in one by one with their translation. In Wuertriet, it is the number of tries that rolls. “Play again” is still there, next to “Close”."
       }
      ],
      "texte": "",
@@ -135,20 +72,47 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_wuertsich.gif",
-     "alt": "Wuertsich, the word-search grid. 1. A finger slides diagonally over the letters, which turn yellow one by one under it. 2. The word “MANN” has already been found, green in the grid and ticked in the list below with its meaning, “homme, mari” (man, husband). 3. The star counter and the number of cards in the carnet are at the top. The screens are in French.",
-     "legende": "Every letter you cross now ticks under your finger.",
-     "son": "sons/lux_jeu_46_2.mp3",
-     "son_legende": "Listen to a word in a game: five letters placed or crossed, then the two notes of the word found."
+     "image": "Screenshots/lux_bilan_partie_50.png",
+     "alt": "The end-of-game summary, in four screens. 1. Zuelwuert: “Bravo !”, the score rolls on a wheel and passes 6 out of 10; below, “9 bonnes réponses sur 10.” (9 correct answers out of 10) and the heading “Les mots de la partie” (The words of this game). 2. The wheel has stopped on 9; the words answered correctly drop in one by one on yellow labels, each with its number: “sechsannonzeg” 96, “eenafofzeg” 51, “eenavéierzeg” 41… 3. All nine words are in place. 4. Wuertmix: “Partie terminée!” (Game over), 3 out of 5, then “Kaffi” (coffee), “Stär” (star) and “Bréif” (letter) with their translation. At the bottom of each summary, the “Rejouer” (Play again) and “Fermer” (Close) buttons. The interface is in French.",
+     "legende": "The score rolls, then the words of the game drop in one by one with their translation."
     }
    ],
-   "image": "Screenshots/lux_wuertsich.gif",
-   "image_alt": "Wuertsich, the word-search grid. 1. A finger slides diagonally over the letters, which turn yellow one by one under it. 2. The word “MANN” has already been found, green in the grid and ticked in the list below with its meaning, “homme, mari” (man, husband). 3. The star counter and the number of cards in the carnet are at the top. The screens are in French.",
-   "image_legende": "Every letter you cross now ticks under your finger."
+   "image": "Screenshots/lux_bilan_partie_50.png",
+   "image_alt": "The end-of-game summary, in four screens. 1. Zuelwuert: “Bravo !”, the score rolls on a wheel and passes 6 out of 10; below, “9 bonnes réponses sur 10.” (9 correct answers out of 10) and the heading “Les mots de la partie” (The words of this game). 2. The wheel has stopped on 9; the words answered correctly drop in one by one on yellow labels, each with its number: “sechsannonzeg” 96, “eenafofzeg” 51, “eenavéierzeg” 41… 3. All nine words are in place. 4. Wuertmix: “Partie terminée!” (Game over), 3 out of 5, then “Kaffi” (coffee), “Stär” (star) and “Bréif” (letter) with their translation. At the bottom of each summary, the “Rejouer” (Play again) and “Fermer” (Close) buttons. The interface is in French.",
+   "image_legende": "The score rolls, then the words of the game drop in one by one with their translation."
   },
   {
-   "version": "46.1.0",
-   "date": "2026-12-14",
+   "version": "49.0.1",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "The units stop before the tens",
+       "texte": "Since Luxembourgish says the units first, the units wheel settles first, then the tens wheel, and the word drops in the same order."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_unite_4901.png",
+     "alt": "“37 + 18 =” in Zuelwuert, at four moments. 1. Both wheels are spinning. 2. The units wheel has stopped on 5; the tens wheel is still turning, between 3 and 4. 3. Both wheels show 55. 4. The answer has been chosen and the buttons fade out.",
+     "legende": "The units stop first, the way you say them in Luxembourgish."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_unite_4901.png",
+   "image_alt": "“37 + 18 =” in Zuelwuert, at four moments. 1. Both wheels are spinning. 2. The units wheel has stopped on 5; the tens wheel is still turning, between 3 and 4. 3. Both wheels show 55. 4. The answer has been chosen and the buttons fade out.",
+   "image_legende": "The units stop first, the way you say them in Luxembourgish."
+  },
+  {
+   "version": "49.0.0",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
@@ -156,28 +120,12 @@
      "titre": "New",
      "points": [
       {
-       "titre": "You can now hear the pack tear open",
-       "texte": "The film crackles under your finger as the slit grows, the flap leaves with a swish, the shards fall, then the air rises while the card turns over, up to the chime of its rarity. Every sound has its own vibration."
+       "titre": "Zuelwuert has its wheel counter",
+       "texte": "The number rolls up to the result, then its spelling in words drops in below it. At the hard level, the counter keeps its “?” until you answer."
       },
       {
-       "titre": "The rest of the carnet can be heard too",
-       "texte": "The card you turn over or pass along, a box opening out like a fan, the two answers in a review, the little door of the Adventskalenner, and a completed series, the only sound allowed to last. Nothing ever sounds to tell you off for a mistake."
-      },
-      {
-       "titre": "A “Card sounds” setting",
-       "texte": "In the keyboard settings, on to begin with. And nothing plays while the phone is on silent or vibrate."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The pack now follows your vibration setting",
-       "texte": "Tearing it vibrated even when vibration was switched off in the app."
+       "titre": "You can see the Eifel rule",
+       "texte": "When the linking “n” disappears, it drops onto a small plate and the word closes up."
       }
      ],
      "texte": "",
@@ -186,33 +134,27 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_sachet_452.gif",
-     "alt": "The word-of-the-day pack, from the sealed sachet to the card, the same sequence as the sound clip. 1. The glossy red sachet, closed. 2. A finger follows the dots and the flap comes away in shards. 3. A column of light rises and the card comes out. 4. The card fills the screen. The screens are in French.",
-     "legende": "The same gesture, now with what you hear.",
-     "son": "sons/lux_sachet_46_1.mp3",
-     "son_legende": "Listen to the pack: the notches of the tear, the flap leaving, the shards, the snap of the card turning over, then the air rising to the chime of a very rare card."
+     "image": "Screenshots/lux_zuelwuert_compteur_49.png",
+     "alt": "Zuelwuert, in six screens. 1. “34 + 21 =”: the wheel counter is rolling and still shows 34. 2. It has stopped on 55; the right answer is green and its spelling appears below the counter, “fënnefanfofzeg”, with the “n” circled. 3. The “n” drops onto a small plate. 4. The word closes up: “fënnefafofzeg”. 5. At the hard level, “19 + 22 =” keeps a “?” in place of the result. 6. Once the answer is chosen, the counter shows 41 and “eenavéierzeg” is written below it. The interface is in French.",
+     "legende": "The result rolls on a counter, then its name drops in below; the “n” of the Eifel rule drops on its own."
     }
    ],
-   "image": "Screenshots/lux_sachet_452.gif",
-   "image_alt": "The word-of-the-day pack, from the sealed sachet to the card, the same sequence as the sound clip. 1. The glossy red sachet, closed. 2. A finger follows the dots and the flap comes away in shards. 3. A column of light rises and the card comes out. 4. The card fills the screen. The screens are in French.",
-   "image_legende": "The same gesture, now with what you hear."
+   "image": "Screenshots/lux_zuelwuert_compteur_49.png",
+   "image_alt": "Zuelwuert, in six screens. 1. “34 + 21 =”: the wheel counter is rolling and still shows 34. 2. It has stopped on 55; the right answer is green and its spelling appears below the counter, “fënnefanfofzeg”, with the “n” circled. 3. The “n” drops onto a small plate. 4. The word closes up: “fënnefafofzeg”. 5. At the hard level, “19 + 22 =” keeps a “?” in place of the result. 6. Once the answer is chosen, the counter shows 41 and “eenavéierzeg” is written below it. The interface is in French.",
+   "image_legende": "The result rolls on a counter, then its name drops in below; the “n” of the Eifel rule drops on its own."
   },
   {
-   "version": "46.0.0",
-   "date": "2026-12-14",
+   "version": "48.0.0",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Improvements",
+     "titre": "New",
      "points": [
       {
-       "titre": "The card in the pack moves on its own",
-       "texte": "The card you have just won stayed perfectly still, while the same card breathes in Mäi Carnet: it now floats as soon as you discover it, and a line below reminds you that a tap turns it over, and that holding your finger on it tilts it."
-      },
-      {
-       "titre": "“Words to discover” offers words people really write",
-       "texte": "The list drew from the whole dictionary, where the vast majority of forms are words nobody ever writes: it now offers everyday words, like the word of the day."
+       "titre": "The Wuertriet tiles spin like fairground reels",
+       "texte": "After each try, the letters scroll and stop one by one on their colour. A tap on the row stops them all. If animations are reduced on the phone, the row appears at once."
       }
      ],
      "texte": "",
@@ -221,14 +163,14 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_flottement_pochette_46.gif",
-     "alt": "The card you have just won, in its pack, for nine seconds with nobody touching it. 1. The card “Noperschaft” sits in the middle of the screen under the heading “Votre pochette : Wuertmix” (your pack). 2. It rises and falls slowly, drifts from side to side and rocks, as if held in the air. 3. Below it, in italics: “Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.” (tap the card to turn it over; hold your finger on it to tilt it). 4. The “Fermer” and “Mon carnet” buttons stay at the bottom. The screens are in French.",
-     "legende": "In the pack too, the card breathes instead of standing still."
+     "image": "Screenshots/lux_wuertriet_rouleaux_48.png",
+     "alt": "Wuertriet, at four moments. 1. The first try, “FLECK”: F and L are set in grey, the next three tiles are still scrolling like reels. 2. The row has stopped: F, L and E in grey, C and K in green. 3. The second try, “STACK”: S, T and A are set in green, the last two tiles are still spinning. 4. The word is found, the whole row is green and the collection has one more card.",
+     "legende": "The letters spin like reels, then stop one by one on their colour."
     }
    ],
-   "image": "Screenshots/lux_flottement_pochette_46.gif",
-   "image_alt": "The card you have just won, in its pack, for nine seconds with nobody touching it. 1. The card “Noperschaft” sits in the middle of the screen under the heading “Votre pochette : Wuertmix” (your pack). 2. It rises and falls slowly, drifts from side to side and rocks, as if held in the air. 3. Below it, in italics: “Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.” (tap the card to turn it over; hold your finger on it to tilt it). 4. The “Fermer” and “Mon carnet” buttons stay at the bottom. The screens are in French.",
-   "image_legende": "In the pack too, the card breathes instead of standing still."
+   "image": "Screenshots/lux_wuertriet_rouleaux_48.png",
+   "image_alt": "Wuertriet, at four moments. 1. The first try, “FLECK”: F and L are set in grey, the next three tiles are still scrolling like reels. 2. The row has stopped: F, L and E in grey, C and K in green. 3. The second try, “STACK”: S, T and A are set in green, the last two tiles are still spinning. 4. The word is found, the whole row is green and the collection has one more card.",
+   "image_legende": "The letters spin like reels, then stop one by one on their colour."
   }
  ]
 }

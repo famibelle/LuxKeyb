@@ -1,12 +1,41 @@
 {
- "genere_le": "2026-12-14",
- "derniere_version": "46.2.3",
- "derniere_date": "2026-12-14",
+ "genere_le": "2026-12-20",
+ "derniere_version": "51.0.0",
+ "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
   {
-   "version": "46.2.3",
-   "date": "2026-12-14",
+   "version": "51.0.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "La pochette s'allume comme un stand de foire",
+       "texte": "Pendant que la carte attend d'être retournée, une guirlande d'ampoules clignote autour d'elle et un palet monte dans une jauge jusqu'au symbole de sa rareté. Pour une très rare, la cloche se balance. Si les animations sont réduites sur le téléphone, la carte se montre directement."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_foire_51.png",
+     "alt": "Le dos d'une carte de pochette avant son retournement, entouré d'une guirlande d'ampoules jaunes allumées une sur deux ; sous lui, une jauge blanche porte les quatre symboles ● ◆ ★ ✦ et une petite cloche au bout. 1. Une rare : le palet bleu monte dans la jauge. 2. Il est arrivé sur ★, qu'il affiche en blanc, et ce ne sont plus les mêmes ampoules qui brillent. 3. Une très rare, sous la nuit étoilée violette : le palet violet est sur ✦. 4. Une peu commune : le palet vert est sur ◆. 5. Une commune : le palet gris reste sur ●.",
+     "legende": "Pendant que la carte attend, les ampoules clignotent et le palet monte jusqu'à sa rareté."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_foire_51.png",
+   "image_alt": "Le dos d'une carte de pochette avant son retournement, entouré d'une guirlande d'ampoules jaunes allumées une sur deux ; sous lui, une jauge blanche porte les quatre symboles ● ◆ ★ ✦ et une petite cloche au bout. 1. Une rare : le palet bleu monte dans la jauge. 2. Il est arrivé sur ★, qu'il affiche en blanc, et ce ne sont plus les mêmes ampoules qui brillent. 3. Une très rare, sous la nuit étoilée violette : le palet violet est sur ✦. 4. Une peu commune : le palet vert est sur ◆. 5. Une commune : le palet gris reste sur ●.",
+   "image_legende": "Pendant que la carte attend, les ampoules clignotent et le palet monte jusqu'à sa rareté."
+  },
+  {
+   "version": "50.0.1",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
@@ -14,20 +43,8 @@
      "titre": "Corrections",
      "points": [
       {
-       "titre": "Les touches du bas ne sont plus recouvertes",
-       "texte": "Sur les téléphones récents, la barre que le système affiche pendant qu'on écrit venait se poser sur la dernière rangée : son bouton de changement de clavier tombait sur les touches emoji et Entrée, et un appui dessus changeait de clavier au lieu d'écrire. Le clavier lui réserve maintenant sa place."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Le changement de clavier s'atteint au lecteur d'écran",
-       "texte": "Sur la barre d'espace, l'action « Changer de clavier » ouvre la liste sans garder le doigt une seconde."
+       "titre": "Les fiches des mots suivent la nouvelle édition du LOD",
+       "texte": "Le Lëtzebuergesch Online Dictionnaire a publié une mise à jour le 18 décembre : les phrases d'exemple et leurs enregistrements, les prononciations, les pluriels et les conjugaisons du carnet viennent maintenant de cette édition."
       }
      ],
      "texte": "",
@@ -36,68 +53,8 @@
    ]
   },
   {
-   "version": "46.2.2",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "⚡",
-     "titre": "Rapidité",
-     "points": [
-      {
-       "titre": "La pochette va maintenant à pleine vitesse",
-       "texte": "La correction précédente ne réglait que la moitié du problème : le sachet redécoupait aussi son contour dentelé à chaque image, et c'est l'opération que les téléphones modestes paient le plus cher. Le contour est désormais peint plutôt que découpé. Sur un Galaxy A21s, le sachet au repos passait de moins d'une image par seconde à vingt-deux ; il en tient maintenant soixante, tout ce que l'écran sait afficher."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "La fiche d'un mot se referme de nouveau",
-       "texte": "Sur les téléphones récents, sa croix se rangeait sous la barre d'état : le doigt déroulait les notifications au lieu de fermer la page. Même correction pour l'Adventskalenner."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ]
-  },
-  {
-   "version": "46.2.1",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "⚡",
-     "titre": "Rapidité",
-     "points": [
-      {
-       "titre": "La pochette ne saccade plus",
-       "texte": "Le sachet qui respire pendant qu'on s'apprête à le déchirer regravait, à chaque image, les trois dos de cartes qu'on voit au milieu : c'est le dessin le plus coûteux de l'application, et le sachet n'avançait plus que cinq fois par seconde au lieu de soixante. Les dos sont maintenant gravés une fois pour toutes ; le sachet respire sans à-coups, et la carte en sort sans accrocher."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_respire_4621.gif",
-     "alt": "Le sachet « Wuertduell » fermé, posé sur le carnet assombri. 1. Il flotte et penche doucement, et son reflet glisse en biais sur le plastique. 2. Un petit point de lumière court le long des pointillés, de gauche à droite. 3. Trois dos de cartes gravés sont rangés en éventail au milieu, sous le titre, au-dessus de « 3 cartes ». 4. Sous le sachet, la consigne « Glissez le doigt le long des pointillés pour ouvrir la pochette ».",
-     "legende": "Le sachet respire de nouveau sans à-coups."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_respire_4621.gif",
-   "image_alt": "Le sachet « Wuertduell » fermé, posé sur le carnet assombri. 1. Il flotte et penche doucement, et son reflet glisse en biais sur le plastique. 2. Un petit point de lumière court le long des pointillés, de gauche à droite. 3. Trois dos de cartes gravés sont rangés en éventail au milieu, sous le titre, au-dessus de « 3 cartes ». 4. Sous le sachet, la consigne « Glissez le doigt le long des pointillés pour ouvrir la pochette ».",
-   "image_legende": "Le sachet respire de nouveau sans à-coups."
-  },
-  {
-   "version": "46.2.0",
-   "date": "2026-12-14",
+   "version": "50.0.0",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
@@ -105,28 +62,8 @@
      "titre": "Nouveautés",
      "points": [
       {
-       "titre": "Les sept jeux s'entendent et se sentent",
-       "texte": "Une lettre traversée, posée ou tapée fait un petit tic sous le doigt ; un mot trouvé, verrouillé ou validé sonne deux notes qui montent ; une grille bouclée donne trois secousses, et la pochette prend la suite."
-      },
-      {
-       "titre": "Se tromper ne fait aucun bruit",
-       "texte": "Un essai qui ne passe pas se sent, par une double secousse courte, et ne s'entend pas : apprendre une langue, c'est se tromper souvent, et un son d'échec n'apprend rien que l'écran ne montre déjà."
-      },
-      {
-       "titre": "Le réglage « Sons des cartes » les gouverne tous",
-       "texte": "Et rien ne sonne quand le téléphone est en silencieux ou en vibreur."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Wuertplaz suit votre réglage de vibration",
-       "texte": "Il était le seul jeu à vibrer, et il le faisait même quand la vibration était coupée dans l'application."
+       "titre": "Un bilan de fin de partie qui fait relire les mots",
+       "texte": "Dans Wuertmix, Wuertlück et Zuelwuert, après la pochette, le score roule sur un compteur à molettes, puis les mots de la partie tombent un à un avec leur traduction. Dans Wuertriet, ce sont les essais qui roulent. « Rejouer » reste là, à côté de « Fermer »."
       }
      ],
      "texte": "",
@@ -135,20 +72,47 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_wuertsich.gif",
-     "alt": "Wuertsich, la grille de mots cachés. 1. Un doigt glisse en diagonale sur les lettres, qui se colorent en jaune une à une sous lui. 2. Le mot « MANN » est déjà trouvé, en vert dans la grille et coché dans la liste du bas avec son sens, « homme, mari ». 3. Le compteur d'étoiles et le nombre de cartes du carnet sont en haut.",
-     "legende": "Chaque lettre traversée fait maintenant un tic sous le doigt.",
-     "son": "sons/lux_jeu_46_2.mp3",
-     "son_legende": "Écoutez un mot dans un jeu : cinq lettres posées ou traversées, puis les deux notes du mot trouvé."
+     "image": "Screenshots/lux_bilan_partie_50.png",
+     "alt": "Le bilan de fin de partie, en quatre écrans. 1. Zuelwuert : « Bravo ! », le score roule sur une molette et passe par 6 sur 10 ; dessous, « 9 bonnes réponses sur 10. » et le titre « Les mots de la partie ». 2. La molette s'est arrêtée sur 9 ; les mots réussis tombent un à un sur des étiquettes jaunes, chacun avec son nombre : « sechsannonzeg » 96, « eenafofzeg » 51, « eenavéierzeg » 41… 3. Les neuf mots sont posés. 4. Wuertmix : « Partie terminée! », 3 sur 5, puis « Kaffi » (café), « Stär » (étoile) et « Bréif » (lettre) avec leur traduction. En bas de chaque bilan, les boutons « Rejouer » et « Fermer ».",
+     "legende": "Le score roule, puis les mots de la partie tombent un à un avec leur traduction."
     }
    ],
-   "image": "Screenshots/lux_wuertsich.gif",
-   "image_alt": "Wuertsich, la grille de mots cachés. 1. Un doigt glisse en diagonale sur les lettres, qui se colorent en jaune une à une sous lui. 2. Le mot « MANN » est déjà trouvé, en vert dans la grille et coché dans la liste du bas avec son sens, « homme, mari ». 3. Le compteur d'étoiles et le nombre de cartes du carnet sont en haut.",
-   "image_legende": "Chaque lettre traversée fait maintenant un tic sous le doigt."
+   "image": "Screenshots/lux_bilan_partie_50.png",
+   "image_alt": "Le bilan de fin de partie, en quatre écrans. 1. Zuelwuert : « Bravo ! », le score roule sur une molette et passe par 6 sur 10 ; dessous, « 9 bonnes réponses sur 10. » et le titre « Les mots de la partie ». 2. La molette s'est arrêtée sur 9 ; les mots réussis tombent un à un sur des étiquettes jaunes, chacun avec son nombre : « sechsannonzeg » 96, « eenafofzeg » 51, « eenavéierzeg » 41… 3. Les neuf mots sont posés. 4. Wuertmix : « Partie terminée! », 3 sur 5, puis « Kaffi » (café), « Stär » (étoile) et « Bréif » (lettre) avec leur traduction. En bas de chaque bilan, les boutons « Rejouer » et « Fermer ».",
+   "image_legende": "Le score roule, puis les mots de la partie tombent un à un avec leur traduction."
   },
   {
-   "version": "46.1.0",
-   "date": "2026-12-14",
+   "version": "49.0.1",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "L'unité s'arrête avant la dizaine",
+       "texte": "Comme on dit l'unité d'abord en luxembourgeois, la molette des unités se fixe la première, puis celle des dizaines, et le mot tombe dans le même ordre."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_unite_4901.png",
+     "alt": "« 37 + 18 = » dans Zuelwuert, en quatre instants. 1. Les deux molettes tournent. 2. La molette des unités s'est arrêtée sur 5 ; celle des dizaines tourne encore, entre 3 et 4. 3. Les deux molettes montrent 55. 4. La réponse est choisie, les boutons s'éteignent.",
+     "legende": "L'unité s'arrête la première, comme on la dit en luxembourgeois."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_unite_4901.png",
+   "image_alt": "« 37 + 18 = » dans Zuelwuert, en quatre instants. 1. Les deux molettes tournent. 2. La molette des unités s'est arrêtée sur 5 ; celle des dizaines tourne encore, entre 3 et 4. 3. Les deux molettes montrent 55. 4. La réponse est choisie, les boutons s'éteignent.",
+   "image_legende": "L'unité s'arrête la première, comme on la dit en luxembourgeois."
+  },
+  {
+   "version": "49.0.0",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
@@ -156,28 +120,12 @@
      "titre": "Nouveautés",
      "points": [
       {
-       "titre": "Le sachet se déchire à l'oreille",
-       "texte": "Le film crisse sous le doigt à mesure que la fente s'allonge, le rabat part dans un souffle, les éclats retombent, puis l'air monte pendant que la carte se retourne, jusqu'au carillon de sa rareté. Chaque son a sa vibration."
+       "titre": "Zuelwuert a son compteur à molettes",
+       "texte": "Le nombre roule jusqu'au résultat, puis son écriture en toutes lettres tombe dessous. Au niveau difficile, le compteur garde son « ? » jusqu'à la réponse."
       },
       {
-       "titre": "Le reste du carnet s'entend aussi",
-       "texte": "La carte qu'on retourne ou qu'on fait passer, un casier qui s'ouvre en éventail, les réponses de la révision, la petite porte de l'Adventskalenner, et une série complétée, le seul son qui ait le droit de durer. Rien ne sonne jamais pour vous reprocher une erreur."
-      },
-      {
-       "titre": "Un réglage « Sons des cartes »",
-       "texte": "Dans Réglages du clavier, actif au départ. Et rien ne sonne quand le téléphone est en silencieux ou en vibreur."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "La vibration du sachet suit votre réglage",
-       "texte": "La déchirure vibrait même quand la vibration était coupée dans l'application."
+       "titre": "La règle d'Eifel se voit",
+       "texte": "Quand le « n » de la liaison disparaît, il tombe sur une petite plaquette et le mot se referme."
       }
      ],
      "texte": "",
@@ -186,33 +134,27 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_sachet_452.gif",
-     "alt": "La pochette du mot du jour, du sachet fermé à la carte, la même séquence que l'extrait sonore. 1. Le sachet rouge brillant, fermé. 2. Un doigt suit les pointillés et le rabat se détache en éclats. 3. Une colonne de lumière monte et la carte sort. 4. La carte s'affiche en grand.",
-     "legende": "Le même geste, maintenant avec ce qu'on entend.",
-     "son": "sons/lux_sachet_46_1.mp3",
-     "son_legende": "Écoutez le sachet : les crans de la déchirure, le rabat qui part, les éclats, le claquement de la carte qui se retourne, puis l'air qui monte jusqu'au carillon d'une carte très rare."
+     "image": "Screenshots/lux_zuelwuert_compteur_49.png",
+     "alt": "Zuelwuert, en six écrans. 1. « 34 + 21 = » : le compteur à molettes roule et montre encore 34. 2. Il s'est arrêté sur 55 ; la bonne réponse est verte et son écriture apparaît sous le compteur, « fënnefanfofzeg », le « n » entouré. 3. Le « n » tombe sur une petite plaquette. 4. Le mot se referme : « fënnefafofzeg ». 5. Au niveau difficile, « 19 + 22 = » garde un « ? » à la place du résultat. 6. Une fois la réponse choisie, le compteur montre 41 et « eenavéierzeg » s'écrit dessous.",
+     "legende": "Le résultat roule sur un compteur, puis son nom tombe dessous ; le « n » de la règle d'Eifel tombe à part."
     }
    ],
-   "image": "Screenshots/lux_sachet_452.gif",
-   "image_alt": "La pochette du mot du jour, du sachet fermé à la carte, la même séquence que l'extrait sonore. 1. Le sachet rouge brillant, fermé. 2. Un doigt suit les pointillés et le rabat se détache en éclats. 3. Une colonne de lumière monte et la carte sort. 4. La carte s'affiche en grand.",
-   "image_legende": "Le même geste, maintenant avec ce qu'on entend."
+   "image": "Screenshots/lux_zuelwuert_compteur_49.png",
+   "image_alt": "Zuelwuert, en six écrans. 1. « 34 + 21 = » : le compteur à molettes roule et montre encore 34. 2. Il s'est arrêté sur 55 ; la bonne réponse est verte et son écriture apparaît sous le compteur, « fënnefanfofzeg », le « n » entouré. 3. Le « n » tombe sur une petite plaquette. 4. Le mot se referme : « fënnefafofzeg ». 5. Au niveau difficile, « 19 + 22 = » garde un « ? » à la place du résultat. 6. Une fois la réponse choisie, le compteur montre 41 et « eenavéierzeg » s'écrit dessous.",
+   "image_legende": "Le résultat roule sur un compteur, puis son nom tombe dessous ; le « n » de la règle d'Eifel tombe à part."
   },
   {
-   "version": "46.0.0",
-   "date": "2026-12-14",
+   "version": "48.0.0",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Améliorations",
+     "titre": "Nouveautés",
      "points": [
       {
-       "titre": "La carte de la pochette bouge toute seule",
-       "texte": "Celle qu'on vient de gagner restait figée, alors que la même carte respire dans Mäi Carnet : elle flotte maintenant dès qu'on la découvre, et une phrase sous elle rappelle qu'on la retourne d'un doigt et qu'on l'incline en gardant le doigt dessus."
-      },
-      {
-       "titre": "« Mots à Découvrir » propose des mots qu'on écrit vraiment",
-       "texte": "La liste piochait dans tout le dictionnaire, où l'immense majorité des formes sont des mots que personne n'écrit : elle propose maintenant des mots courants, comme le mot du jour."
+       "titre": "Les cases de Wuertriet tournent comme des rouleaux de foire",
+       "texte": "Après chaque essai, les lettres défilent et s'arrêtent une à une sur leur couleur. Un toucher sur la ligne les arrête toutes. Si les animations sont réduites sur le téléphone, la ligne s'affiche d'un coup."
       }
      ],
      "texte": "",
@@ -221,14 +163,14 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_flottement_pochette_46.gif",
-     "alt": "La carte qu'on vient de gagner, dans sa pochette, pendant neuf secondes sans qu'on la touche. 1. La carte « Noperschaft », posée au milieu de l'écran sous le titre « Votre pochette : Wuertmix ». 2. Elle monte et descend lentement, dérive de gauche à droite et tangue, comme tenue en l'air. 3. Sous elle, en italique : « Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner. » 4. Les boutons « Fermer » et « Mon carnet » restent en bas.",
-     "legende": "Dans la pochette aussi, la carte respire au lieu de rester figée."
+     "image": "Screenshots/lux_wuertriet_rouleaux_48.png",
+     "alt": "Wuertriet, en quatre instants. 1. Le premier essai, « FLECK » : F et L sont posés en gris, les trois cases suivantes défilent encore comme des rouleaux. 2. La ligne est arrêtée : F, L et E en gris, C et K en vert. 3. Le deuxième essai, « STACK » : S, T et A sont posés en vert, les deux dernières cases tournent encore. 4. Le mot est trouvé, toute la ligne est verte et le carnet compte une carte de plus.",
+     "legende": "Les lettres tournent comme des rouleaux, puis s'arrêtent une à une sur leur couleur."
     }
    ],
-   "image": "Screenshots/lux_flottement_pochette_46.gif",
-   "image_alt": "La carte qu'on vient de gagner, dans sa pochette, pendant neuf secondes sans qu'on la touche. 1. La carte « Noperschaft », posée au milieu de l'écran sous le titre « Votre pochette : Wuertmix ». 2. Elle monte et descend lentement, dérive de gauche à droite et tangue, comme tenue en l'air. 3. Sous elle, en italique : « Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner. » 4. Les boutons « Fermer » et « Mon carnet » restent en bas.",
-   "image_legende": "Dans la pochette aussi, la carte respire au lieu de rester figée."
+   "image": "Screenshots/lux_wuertriet_rouleaux_48.png",
+   "image_alt": "Wuertriet, en quatre instants. 1. Le premier essai, « FLECK » : F et L sont posés en gris, les trois cases suivantes défilent encore comme des rouleaux. 2. La ligne est arrêtée : F, L et E en gris, C et K en vert. 3. Le deuxième essai, « STACK » : S, T et A sont posés en vert, les deux dernières cases tournent encore. 4. Le mot est trouvé, toute la ligne est verte et le carnet compte une carte de plus.",
+   "image_legende": "Les lettres tournent comme des rouleaux, puis s'arrêtent une à une sur leur couleur."
   }
  ]
 }

@@ -1,5 +1,59 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "51.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_pochette_foire_51.png",
+        "alt": "Le dos d'une carte de pochette avant son retournement, entouré d'une guirlande d'ampoules jaunes allumées une sur deux ; sous lui, une jauge blanche porte les quatre symboles ● ◆ ★ ✦ et une petite cloche au bout. 1. Une rare : le palet bleu monte dans la jauge. 2. Il est arrivé sur ★, qu'il affiche en blanc, et ce ne sont plus les mêmes ampoules qui brillent. 3. Une très rare, sous la nuit étoilée violette : le palet violet est sur ✦. 4. Une peu commune : le palet vert est sur ◆. 5. Une commune : le palet gris reste sur ●.",
+        "legende": "Pendant que la carte attend, les ampoules clignotent et le palet monte jusqu'à sa rareté."
+      }
+    ]
+  },
+  "50.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_bilan_partie_50.png",
+        "alt": "Le bilan de fin de partie, en quatre écrans. 1. Zuelwuert : « Bravo ! », le score roule sur une molette et passe par 6 sur 10 ; dessous, « 9 bonnes réponses sur 10. » et le titre « Les mots de la partie ». 2. La molette s'est arrêtée sur 9 ; les mots réussis tombent un à un sur des étiquettes jaunes, chacun avec son nombre : « sechsannonzeg » 96, « eenafofzeg » 51, « eenavéierzeg » 41… 3. Les neuf mots sont posés. 4. Wuertmix : « Partie terminée! », 3 sur 5, puis « Kaffi » (café), « Stär » (étoile) et « Bréif » (lettre) avec leur traduction. En bas de chaque bilan, les boutons « Rejouer » et « Fermer ».",
+        "legende": "Le score roule, puis les mots de la partie tombent un à un avec leur traduction."
+      }
+    ]
+  },
+  "49.0.1": {
+    "images": [
+      {
+        "image": "Screenshots/lux_zuelwuert_unite_4901.png",
+        "alt": "« 37 + 18 = » dans Zuelwuert, en quatre instants. 1. Les deux molettes tournent. 2. La molette des unités s'est arrêtée sur 5 ; celle des dizaines tourne encore, entre 3 et 4. 3. Les deux molettes montrent 55. 4. La réponse est choisie, les boutons s'éteignent.",
+        "legende": "L'unité s'arrête la première, comme on la dit en luxembourgeois."
+      }
+    ]
+  },
+  "49.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_zuelwuert_compteur_49.png",
+        "alt": "Zuelwuert, en six écrans. 1. « 34 + 21 = » : le compteur à molettes roule et montre encore 34. 2. Il s'est arrêté sur 55 ; la bonne réponse est verte et son écriture apparaît sous le compteur, « fënnefanfofzeg », le « n » entouré. 3. Le « n » tombe sur une petite plaquette. 4. Le mot se referme : « fënnefafofzeg ». 5. Au niveau difficile, « 19 + 22 = » garde un « ? » à la place du résultat. 6. Une fois la réponse choisie, le compteur montre 41 et « eenavéierzeg » s'écrit dessous.",
+        "legende": "Le résultat roule sur un compteur, puis son nom tombe dessous ; le « n » de la règle d'Eifel tombe à part."
+      }
+    ]
+  },
+  "48.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertriet_rouleaux_48.png",
+        "alt": "Wuertriet, en quatre instants. 1. Le premier essai, « FLECK » : F et L sont posés en gris, les trois cases suivantes défilent encore comme des rouleaux. 2. La ligne est arrêtée : F, L et E en gris, C et K en vert. 3. Le deuxième essai, « STACK » : S, T et A sont posés en vert, les deux dernières cases tournent encore. 4. Le mot est trouvé, toute la ligne est verte et le carnet compte une carte de plus.",
+        "legende": "Les lettres tournent comme des rouleaux, puis s'arrêtent une à une sur leur couleur."
+      }
+    ]
+  },
+  "47.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_kraizwuert_encouragements_47.png",
+        "alt": "Kräizwuert, quatre moments d'une même grille au niveau Normal. 1. Le mot « Bau » vient d'être trouvé : la bulle « Gutt! », traduite « bien », s'affiche sur la grille. 2. Plusieurs mots d'affilée : la bulle monte à « Fantastesch! », traduite « fantastique ». 3. La grille est pleine, 10 mots sur 10 : « Perfekt! », traduit « parfait ». 4. Le récapitulatif : les cases de « Bau » s'allument en jaune et sa définition, « construction, chantier, bâtiment », s'affiche en haut.",
+        "legende": "Kräizwuert encourage en luxembourgeois, puis rappelle les mots de la grille."
+      }
+    ]
+  },
   "46.2.1": {
     "images": [
       {

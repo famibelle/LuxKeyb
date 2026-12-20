@@ -1,12 +1,41 @@
 {
- "genere_le": "2026-12-14",
- "derniere_version": "46.2.3",
- "derniere_date": "2026-12-14",
+ "genere_le": "2026-12-20",
+ "derniere_version": "51.0.0",
+ "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
   {
-   "version": "46.2.3",
-   "date": "2026-12-14",
+   "version": "51.0.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Kartenpäckchen leuchtet wie ein Stand auf der Kirmes",
+       "texte": "Während die Karte darauf wartet, umgedreht zu werden, blinkt eine Lichterkette um sie herum, und ein Puck steigt in einer Anzeige bis zum Symbol ihrer Seltenheit. Bei einer sehr seltenen Karte schwingt die Glocke. Sind die Animationen auf dem Telefon reduziert, erscheint die Karte sofort."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pochette_foire_51.png",
+     "alt": "Die Rückseite einer Karte im Päckchen, bevor sie sich umdreht, umrahmt von einer Kette gelber Glühbirnen, von denen jede zweite leuchtet; darunter trägt eine weiße Anzeige die vier Symbole ● ◆ ★ ✦ und am Ende eine kleine Glocke. 1. Eine seltene Karte: Der blaue Puck steigt in der Anzeige. 2. Er ist bei ★ angekommen, das er weiß zeigt, und nun leuchten andere Birnen. 3. Eine sehr seltene Karte unter dem violetten Sternenhimmel: Der violette Puck steht auf ✦. 4. Eine ungewöhnliche Karte: Der grüne Puck steht auf ◆. 5. Eine häufige Karte: Der graue Puck bleibt auf ●.",
+     "legende": "Während die Karte wartet, blinken die Birnen, und der Puck steigt bis zu ihrer Seltenheit."
+    }
+   ],
+   "image": "Screenshots/lux_pochette_foire_51.png",
+   "image_alt": "Die Rückseite einer Karte im Päckchen, bevor sie sich umdreht, umrahmt von einer Kette gelber Glühbirnen, von denen jede zweite leuchtet; darunter trägt eine weiße Anzeige die vier Symbole ● ◆ ★ ✦ und am Ende eine kleine Glocke. 1. Eine seltene Karte: Der blaue Puck steigt in der Anzeige. 2. Er ist bei ★ angekommen, das er weiß zeigt, und nun leuchten andere Birnen. 3. Eine sehr seltene Karte unter dem violetten Sternenhimmel: Der violette Puck steht auf ✦. 4. Eine ungewöhnliche Karte: Der grüne Puck steht auf ◆. 5. Eine häufige Karte: Der graue Puck bleibt auf ●.",
+   "image_legende": "Während die Karte wartet, blinken die Birnen, und der Puck steigt bis zu ihrer Seltenheit."
+  },
+  {
+   "version": "50.0.1",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
@@ -14,20 +43,8 @@
      "titre": "Korrekturen",
      "points": [
       {
-       "titre": "Die unteren Tasten werden nicht mehr verdeckt",
-       "texte": "Auf neueren Telefonen legte sich die Leiste, die das System beim Schreiben einblendet, über die letzte Reihe: Ihre Taste zum Tastaturwechsel landete auf den Emoji- und Eingabetasten, und ein Druck darauf wechselte die Tastatur, statt zu schreiben. Die Tastatur hält jetzt Platz dafür frei."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Der Tastaturwechsel ist mit dem Screenreader erreichbar",
-       "texte": "Auf der Leertaste öffnet die Aktion „Tastatur wechseln“ die Liste, ohne den Finger eine Sekunde lang halten zu müssen."
+       "titre": "Die Wortsteckbriefe folgen der neuen Ausgabe des LOD",
+       "texte": "Das Lëtzebuergesch Online Dictionnaire hat am 18. Dezember eine Aktualisierung veröffentlicht: Die Beispielsätze und ihre Aufnahmen, die Aussprachen, die Pluralformen und die Konjugationen im Carnet stammen jetzt aus dieser Ausgabe."
       }
      ],
      "texte": "",
@@ -36,68 +53,8 @@
    ]
   },
   {
-   "version": "46.2.2",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "⚡",
-     "titre": "Geschwindigkeit",
-     "points": [
-      {
-       "titre": "Die Tüte läuft jetzt mit voller Geschwindigkeit",
-       "texte": "Die vorige Korrektur löste nur die Hälfte des Problems: Die Tüte schnitt auch ihre gezackte Kontur bei jedem Bild neu aus, und genau das kostet einfache Telefone am meisten. Die Kontur wird jetzt gemalt statt ausgeschnitten. Auf einem Galaxy A21s kam die ruhende Tüte von weniger als einem Bild pro Sekunde auf zweiundzwanzig; jetzt hält sie sechzig, alles, was der Bildschirm zeigen kann."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Die Wortkarte lässt sich wieder schließen",
-       "texte": "Auf neueren Telefonen lag ihr Schließkreuz unter der Statusleiste: Der Finger zog die Benachrichtigungen herunter, statt die Seite zu schließen. Dieselbe Korrektur für den Adventskalenner."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ]
-  },
-  {
-   "version": "46.2.1",
-   "date": "2026-12-14",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "⚡",
-     "titre": "Tempo",
-     "points": [
-      {
-       "titre": "Das Tütchen ruckelt nicht mehr",
-       "texte": "Das Tütchen, das atmet, während man sich zum Aufreißen bereit macht, gravierte in **jedem** Einzelbild die drei Kartenrückseiten in seiner Mitte neu: Das ist die teuerste Zeichnung der App, und so bewegte sich das Tütchen nur etwa fünfmal pro Sekunde statt sechzigmal. Die Rückseiten werden jetzt ein für alle Mal graviert; das Tütchen atmet ruhig, und die Karte kommt ohne Haken heraus."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_respire_4621.gif",
-     "alt": "Das geschlossene Tütchen „Wuertduell“, vor dem abgedunkelten Carnet. 1. Es schwebt und neigt sich sanft, sein Glanzlicht gleitet schräg über die Folie. 2. Ein kleiner Lichtpunkt läuft die punktierte Linie entlang, von links nach rechts. 3. Drei gravierte Kartenrückseiten liegen fächerförmig in der Mitte, unter dem Titel, über „3 cartes“ (3 Karten). 4. Unter dem Tütchen die Anweisung „Glissez le doigt le long des pointillés pour ouvrir la pochette“ (Fahren Sie mit dem Finger die punktierte Linie entlang, um das Tütchen zu öffnen). Die Oberfläche ist auf Französisch.",
-     "legende": "Das Tütchen atmet wieder ohne Ruckeln."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_respire_4621.gif",
-   "image_alt": "Das geschlossene Tütchen „Wuertduell“, vor dem abgedunkelten Carnet. 1. Es schwebt und neigt sich sanft, sein Glanzlicht gleitet schräg über die Folie. 2. Ein kleiner Lichtpunkt läuft die punktierte Linie entlang, von links nach rechts. 3. Drei gravierte Kartenrückseiten liegen fächerförmig in der Mitte, unter dem Titel, über „3 cartes“ (3 Karten). 4. Unter dem Tütchen die Anweisung „Glissez le doigt le long des pointillés pour ouvrir la pochette“ (Fahren Sie mit dem Finger die punktierte Linie entlang, um das Tütchen zu öffnen). Die Oberfläche ist auf Französisch.",
-   "image_legende": "Das Tütchen atmet wieder ohne Ruckeln."
-  },
-  {
-   "version": "46.2.0",
-   "date": "2026-12-14",
+   "version": "50.0.0",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
@@ -105,28 +62,8 @@
      "titre": "Neu",
      "points": [
       {
-       "titre": "Die sieben Spiele sind zu hören und zu spüren",
-       "texte": "Ein Buchstabe, den man überstreicht, setzt oder tippt, gibt ein kleines Ticken unter dem Finger; ein gefundenes, verriegeltes oder bestätigtes Wort klingt in zwei steigenden Tönen; ein fertiges Gitter gibt drei Stöße, und dann übernimmt das Tütchen."
-      },
-      {
-       "titre": "Ein Fehler macht gar kein Geräusch",
-       "texte": "Ein Versuch, der nicht zählt, ist nur zu spüren, als kurzer Doppelstoß, und nie zu hören: Eine Sprache lernen heißt, sich oft zu irren, und ein Fehlerklang lehrt nichts, was der Bildschirm nicht schon zeigt."
-      },
-      {
-       "titre": "Eine einzige Einstellung „Kartenklänge“ regelt alles",
-       "texte": "Und es klingt nichts, solange das Telefon stumm oder auf Vibration steht."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Wuertplaz folgt Ihrer Vibrationseinstellung",
-       "texte": "Es war das einzige Spiel, das vibrierte, und es tat es auch dann, wenn die Vibration in der App ausgeschaltet war."
+       "titre": "Eine Bilanz am Ende der Partie, die die Wörter noch einmal lesen lässt",
+       "texte": "In Wuertmix, Wuertlück und Zuelwuert rollt nach dem Kartenpäckchen der Punktestand auf einem Rollenzähler, dann fallen die Wörter der Partie eines nach dem anderen mit ihrer Übersetzung herein. In Wuertriet rollen die Versuche. „Noch einmal spielen“ bleibt da, neben „Schließen“."
       }
      ],
      "texte": "",
@@ -135,20 +72,47 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_wuertsich.gif",
-     "alt": "Wuertsich, das Buchstabengitter. 1. Ein Finger gleitet diagonal über die Buchstaben, die darunter nacheinander gelb werden. 2. Das Wort „MANN“ ist schon gefunden, grün im Gitter und in der Liste darunter abgehakt, mit seiner Bedeutung „homme, mari“ (Mann, Ehemann). 3. Oben stehen die Sternezählung und die Zahl der Karten im Carnet. Die Oberfläche ist auf Französisch.",
-     "legende": "Jeder überstrichene Buchstabe tickt jetzt unter dem Finger.",
-     "son": "sons/lux_jeu_46_2.mp3",
-     "son_legende": "Hören Sie ein Wort im Spiel: fünf gesetzte oder überstrichene Buchstaben, dann die zwei Töne des gefundenen Wortes."
+     "image": "Screenshots/lux_bilan_partie_50.png",
+     "alt": "Die Bilanz am Ende der Partie, in vier Bildschirmen. 1. Zuelwuert: „Bravo !“, der Punktestand rollt auf einer Rolle und kommt an 6 von 10 vorbei; darunter „9 bonnes réponses sur 10.“ (9 richtige Antworten von 10) und die Überschrift „Les mots de la partie“ (Die Wörter dieser Partie). 2. Die Rolle ist bei 9 stehen geblieben; die richtig beantworteten Wörter fallen eines nach dem anderen auf gelbe Etiketten, jedes mit seiner Zahl: „sechsannonzeg“ 96, „eenafofzeg“ 51, „eenavéierzeg“ 41 … 3. Alle neun Wörter liegen da. 4. Wuertmix: „Partie terminée!“ (Partie beendet), 3 von 5, dann „Kaffi“ (Kaffee), „Stär“ (Stern) und „Bréif“ (Brief) mit ihrer Übersetzung. Unten in jeder Bilanz die Schaltflächen „Rejouer“ (Noch einmal spielen) und „Fermer“ (Schließen). Die Oberfläche ist auf Französisch.",
+     "legende": "Der Punktestand rollt, dann fallen die Wörter der Partie eines nach dem anderen mit ihrer Übersetzung herein."
     }
    ],
-   "image": "Screenshots/lux_wuertsich.gif",
-   "image_alt": "Wuertsich, das Buchstabengitter. 1. Ein Finger gleitet diagonal über die Buchstaben, die darunter nacheinander gelb werden. 2. Das Wort „MANN“ ist schon gefunden, grün im Gitter und in der Liste darunter abgehakt, mit seiner Bedeutung „homme, mari“ (Mann, Ehemann). 3. Oben stehen die Sternezählung und die Zahl der Karten im Carnet. Die Oberfläche ist auf Französisch.",
-   "image_legende": "Jeder überstrichene Buchstabe tickt jetzt unter dem Finger."
+   "image": "Screenshots/lux_bilan_partie_50.png",
+   "image_alt": "Die Bilanz am Ende der Partie, in vier Bildschirmen. 1. Zuelwuert: „Bravo !“, der Punktestand rollt auf einer Rolle und kommt an 6 von 10 vorbei; darunter „9 bonnes réponses sur 10.“ (9 richtige Antworten von 10) und die Überschrift „Les mots de la partie“ (Die Wörter dieser Partie). 2. Die Rolle ist bei 9 stehen geblieben; die richtig beantworteten Wörter fallen eines nach dem anderen auf gelbe Etiketten, jedes mit seiner Zahl: „sechsannonzeg“ 96, „eenafofzeg“ 51, „eenavéierzeg“ 41 … 3. Alle neun Wörter liegen da. 4. Wuertmix: „Partie terminée!“ (Partie beendet), 3 von 5, dann „Kaffi“ (Kaffee), „Stär“ (Stern) und „Bréif“ (Brief) mit ihrer Übersetzung. Unten in jeder Bilanz die Schaltflächen „Rejouer“ (Noch einmal spielen) und „Fermer“ (Schließen). Die Oberfläche ist auf Französisch.",
+   "image_legende": "Der Punktestand rollt, dann fallen die Wörter der Partie eines nach dem anderen mit ihrer Übersetzung herein."
   },
   {
-   "version": "46.1.0",
-   "date": "2026-12-14",
+   "version": "49.0.1",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Die Einer halten vor den Zehnern an",
+       "texte": "Weil man im Luxemburgischen die Einer zuerst sagt, bleibt die Einerrolle zuerst stehen, dann die Zehnerrolle, und das Wort fällt in derselben Reihenfolge."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_unite_4901.png",
+     "alt": "„37 + 18 =“ in Zuelwuert, in vier Momenten. 1. Beide Rollen drehen sich. 2. Die Einerrolle ist bei 5 stehen geblieben; die Zehnerrolle dreht sich noch, zwischen 3 und 4. 3. Beide Rollen zeigen 55. 4. Die Antwort ist gewählt, die Schaltflächen werden blass.",
+     "legende": "Die Einer halten zuerst an, so wie man sie auf Luxemburgisch sagt."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_unite_4901.png",
+   "image_alt": "„37 + 18 =“ in Zuelwuert, in vier Momenten. 1. Beide Rollen drehen sich. 2. Die Einerrolle ist bei 5 stehen geblieben; die Zehnerrolle dreht sich noch, zwischen 3 und 4. 3. Beide Rollen zeigen 55. 4. Die Antwort ist gewählt, die Schaltflächen werden blass.",
+   "image_legende": "Die Einer halten zuerst an, so wie man sie auf Luxemburgisch sagt."
+  },
+  {
+   "version": "49.0.0",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
@@ -156,28 +120,12 @@
      "titre": "Neu",
      "points": [
       {
-       "titre": "Das Tütchen reißt jetzt hörbar auf",
-       "texte": "Die Folie knistert unter dem Finger, während der Schlitz länger wird, die Lasche löst sich mit einem Rauschen, die Splitter fallen, dann steigt die Luft, während sich die Karte umdreht, bis zum Glöckchen ihrer Seltenheit. Jeder Klang hat seine eigene Vibration."
+       "titre": "Zuelwuert hat seinen Rollenzähler",
+       "texte": "Die Zahl rollt bis zum Ergebnis, dann fällt ihre Schreibweise in Worten darunter. Auf der schweren Stufe behält der Zähler sein „?“ bis zur Antwort."
       },
       {
-       "titre": "Auch der Rest des Carnets ist zu hören",
-       "texte": "Die Karte, die man umdreht oder weiterschiebt, ein Fächer, der sich öffnet, die beiden Antworten beim Wiederholen, die kleine Tür des Adventskalenners und eine vollständige Serie, der einzige Klang, der dauern darf. Nichts klingt je vorwurfsvoll nach einem Fehler."
-      },
-      {
-       "titre": "Eine Einstellung „Kartenklänge“",
-       "texte": "In den Tastatureinstellungen, von Anfang an eingeschaltet. Und es klingt nichts, solange das Telefon stumm oder auf Vibration steht."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Das Tütchen folgt jetzt Ihrer Vibrationseinstellung",
-       "texte": "Es vibrierte beim Aufreißen auch dann, wenn die Vibration in der App ausgeschaltet war."
+       "titre": "Die Eifeler Regel wird sichtbar",
+       "texte": "Wenn das „n“ der Bindung verschwindet, fällt es auf ein kleines Plättchen, und das Wort schließt sich."
       }
      ],
      "texte": "",
@@ -186,33 +134,27 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_sachet_452.gif",
-     "alt": "Das Tütchen des Wortes des Tages, vom verschlossenen Beutel bis zur Karte, dieselbe Abfolge wie im Tonbeispiel. 1. Der glänzende rote Beutel, geschlossen. 2. Ein Finger folgt der Perforation, die Lasche löst sich in Splittern. 3. Eine Lichtsäule steigt auf und die Karte kommt heraus. 4. Die Karte füllt den Bildschirm. Die Oberfläche ist auf Französisch.",
-     "legende": "Dieselbe Geste, jetzt mit dem, was man hört.",
-     "son": "sons/lux_sachet_46_1.mp3",
-     "son_legende": "Hören Sie das Tütchen: die Rasten des Aufreißens, die davonfliegende Lasche, die Splitter, das Schnappen der sich drehenden Karte, dann die aufsteigende Luft bis zum Glöckchen einer sehr seltenen Karte."
+     "image": "Screenshots/lux_zuelwuert_compteur_49.png",
+     "alt": "Zuelwuert, in sechs Bildschirmen. 1. „34 + 21 =“: Der Rollenzähler rollt und zeigt noch 34. 2. Er ist bei 55 stehen geblieben; die richtige Antwort ist grün, und ihre Schreibweise erscheint unter dem Zähler, „fënnefanfofzeg“, das „n“ umrandet. 3. Das „n“ fällt auf ein kleines Plättchen. 4. Das Wort schließt sich: „fënnefafofzeg“. 5. Auf der schweren Stufe behält „19 + 22 =“ ein „?“ anstelle des Ergebnisses. 6. Ist die Antwort gewählt, zeigt der Zähler 41, und darunter steht „eenavéierzeg“. Die Oberfläche ist auf Französisch.",
+     "legende": "Das Ergebnis rollt auf einem Zähler, dann fällt sein Name darunter; das „n“ der Eifeler Regel fällt für sich."
     }
    ],
-   "image": "Screenshots/lux_sachet_452.gif",
-   "image_alt": "Das Tütchen des Wortes des Tages, vom verschlossenen Beutel bis zur Karte, dieselbe Abfolge wie im Tonbeispiel. 1. Der glänzende rote Beutel, geschlossen. 2. Ein Finger folgt der Perforation, die Lasche löst sich in Splittern. 3. Eine Lichtsäule steigt auf und die Karte kommt heraus. 4. Die Karte füllt den Bildschirm. Die Oberfläche ist auf Französisch.",
-   "image_legende": "Dieselbe Geste, jetzt mit dem, was man hört."
+   "image": "Screenshots/lux_zuelwuert_compteur_49.png",
+   "image_alt": "Zuelwuert, in sechs Bildschirmen. 1. „34 + 21 =“: Der Rollenzähler rollt und zeigt noch 34. 2. Er ist bei 55 stehen geblieben; die richtige Antwort ist grün, und ihre Schreibweise erscheint unter dem Zähler, „fënnefanfofzeg“, das „n“ umrandet. 3. Das „n“ fällt auf ein kleines Plättchen. 4. Das Wort schließt sich: „fënnefafofzeg“. 5. Auf der schweren Stufe behält „19 + 22 =“ ein „?“ anstelle des Ergebnisses. 6. Ist die Antwort gewählt, zeigt der Zähler 41, und darunter steht „eenavéierzeg“. Die Oberfläche ist auf Französisch.",
+   "image_legende": "Das Ergebnis rollt auf einem Zähler, dann fällt sein Name darunter; das „n“ der Eifeler Regel fällt für sich."
   },
   {
-   "version": "46.0.0",
-   "date": "2026-12-14",
+   "version": "48.0.0",
+   "date": "2026-12-20",
    "intro": "",
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Verbesserungen",
+     "titre": "Neu",
      "points": [
       {
-       "titre": "Die Karte im Tütchen bewegt sich von selbst",
-       "texte": "Die gerade gewonnene Karte stand völlig still, während dieselbe Karte in Mäi Carnet atmet: Sie schwebt jetzt, sobald man sie entdeckt, und eine Zeile darunter erinnert daran, dass ein Tippen sie umdreht und ein gehaltener Finger sie neigt."
-      },
-      {
-       "titre": "„Wörter zum Entdecken“ schlägt Wörter vor, die man wirklich schreibt",
-       "texte": "Die Liste schöpfte aus dem ganzen Wörterbuch, in dem die allermeisten Formen Wörter sind, die niemand schreibt: Sie schlägt jetzt alltägliche Wörter vor, wie das Wort des Tages."
+       "titre": "Die Felder von Wuertriet drehen sich wie Walzen auf der Kirmes",
+       "texte": "Nach jedem Versuch laufen die Buchstaben durch und bleiben einer nach dem anderen auf ihrer Farbe stehen. Ein Tippen auf die Zeile hält sie alle an. Sind die Animationen auf dem Telefon reduziert, erscheint die Zeile auf einmal."
       }
      ],
      "texte": "",
@@ -221,14 +163,14 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_flottement_pochette_46.gif",
-     "alt": "Die gerade gewonnene Karte in ihrem Tütchen, neun Sekunden lang, ohne dass jemand sie berührt. 1. Die Karte „Noperschaft“ liegt in der Bildschirmmitte unter der Überschrift „Votre pochette : Wuertmix“ (Ihr Tütchen). 2. Sie hebt und senkt sich langsam, driftet hin und her und schwankt, als hälte man sie in der Luft. 3. Darunter kursiv: „Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.“ (Tippen Sie auf die Karte, um sie umzudrehen; halten Sie den Finger darauf, um sie zu neigen). 4. Unten bleiben die Schaltflächen „Fermer“ und „Mon carnet“. Die Oberfläche ist auf Französisch.",
-     "legende": "Auch im Tütchen atmet die Karte, statt starr zu bleiben."
+     "image": "Screenshots/lux_wuertriet_rouleaux_48.png",
+     "alt": "Wuertriet, in vier Momenten. 1. Der erste Versuch, „FLECK“: F und L stehen grau da, die drei nächsten Felder laufen noch wie Walzen. 2. Die Zeile ist stehen geblieben: F, L und E grau, C und K grün. 3. Der zweite Versuch, „STACK“: S, T und A stehen grün da, die letzten beiden Felder drehen sich noch. 4. Das Wort ist gefunden, die ganze Zeile ist grün, und das Carnet zählt eine Karte mehr.",
+     "legende": "Die Buchstaben drehen sich wie Walzen und bleiben dann einer nach dem anderen auf ihrer Farbe stehen."
     }
    ],
-   "image": "Screenshots/lux_flottement_pochette_46.gif",
-   "image_alt": "Die gerade gewonnene Karte in ihrem Tütchen, neun Sekunden lang, ohne dass jemand sie berührt. 1. Die Karte „Noperschaft“ liegt in der Bildschirmmitte unter der Überschrift „Votre pochette : Wuertmix“ (Ihr Tütchen). 2. Sie hebt und senkt sich langsam, driftet hin und her und schwankt, als hälte man sie in der Luft. 3. Darunter kursiv: „Touchez la carte pour la retourner. Gardez le doigt dessus pour l'incliner.“ (Tippen Sie auf die Karte, um sie umzudrehen; halten Sie den Finger darauf, um sie zu neigen). 4. Unten bleiben die Schaltflächen „Fermer“ und „Mon carnet“. Die Oberfläche ist auf Französisch.",
-   "image_legende": "Auch im Tütchen atmet die Karte, statt starr zu bleiben."
+   "image": "Screenshots/lux_wuertriet_rouleaux_48.png",
+   "image_alt": "Wuertriet, in vier Momenten. 1. Der erste Versuch, „FLECK“: F und L stehen grau da, die drei nächsten Felder laufen noch wie Walzen. 2. Die Zeile ist stehen geblieben: F, L und E grau, C und K grün. 3. Der zweite Versuch, „STACK“: S, T und A stehen grün da, die letzten beiden Felder drehen sich noch. 4. Das Wort ist gefunden, die ganze Zeile ist grün, und das Carnet zählt eine Karte mehr.",
+   "image_legende": "Die Buchstaben drehen sich wie Walzen und bleiben dann einer nach dem anderen auf ihrer Farbe stehen."
   }
  ]
 }

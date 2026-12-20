@@ -1,4 +1,146 @@
 {
+  "51.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Kartenpäckchen leuchtet wie ein Stand auf der Kirmes",
+            "texte": "Während die Karte darauf wartet, umgedreht zu werden, blinkt eine Lichterkette um sie herum, und ein Puck steigt in einer Anzeige bis zum Symbol ihrer Seltenheit. Bei einer sehr seltenen Karte schwingt die Glocke. Sind die Animationen auf dem Telefon reduziert, erscheint die Karte sofort."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Rückseite einer Karte im Päckchen, bevor sie sich umdreht, umrahmt von einer Kette gelber Glühbirnen, von denen jede zweite leuchtet; darunter trägt eine weiße Anzeige die vier Symbole ● ◆ ★ ✦ und am Ende eine kleine Glocke. 1. Eine seltene Karte: Der blaue Puck steigt in der Anzeige. 2. Er ist bei ★ angekommen, das er weiß zeigt, und nun leuchten andere Birnen. 3. Eine sehr seltene Karte unter dem violetten Sternenhimmel: Der violette Puck steht auf ✦. 4. Eine ungewöhnliche Karte: Der grüne Puck steht auf ◆. 5. Eine häufige Karte: Der graue Puck bleibt auf ●.",
+        "legende": "Während die Karte wartet, blinken die Birnen, und der Puck steigt bis zu ihrer Seltenheit."
+      }
+    ]
+  },
+  "50.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Wortsteckbriefe folgen der neuen Ausgabe des LOD",
+            "texte": "Das Lëtzebuergesch Online Dictionnaire hat am 18. Dezember eine Aktualisierung veröffentlicht: Die Beispielsätze und ihre Aufnahmen, die Aussprachen, die Pluralformen und die Konjugationen im Carnet stammen jetzt aus dieser Ausgabe."
+          }
+        ]
+      }
+    ]
+  },
+  "50.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Eine Bilanz am Ende der Partie, die die Wörter noch einmal lesen lässt",
+            "texte": "In Wuertmix, Wuertlück und Zuelwuert rollt nach dem Kartenpäckchen der Punktestand auf einem Rollenzähler, dann fallen die Wörter der Partie eines nach dem anderen mit ihrer Übersetzung herein. In Wuertriet rollen die Versuche. „Noch einmal spielen“ bleibt da, neben „Schließen“."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Bilanz am Ende der Partie, in vier Bildschirmen. 1. Zuelwuert: „Bravo !“, der Punktestand rollt auf einer Rolle und kommt an 6 von 10 vorbei; darunter „9 bonnes réponses sur 10.“ (9 richtige Antworten von 10) und die Überschrift „Les mots de la partie“ (Die Wörter dieser Partie). 2. Die Rolle ist bei 9 stehen geblieben; die richtig beantworteten Wörter fallen eines nach dem anderen auf gelbe Etiketten, jedes mit seiner Zahl: „sechsannonzeg“ 96, „eenafofzeg“ 51, „eenavéierzeg“ 41 … 3. Alle neun Wörter liegen da. 4. Wuertmix: „Partie terminée!“ (Partie beendet), 3 von 5, dann „Kaffi“ (Kaffee), „Stär“ (Stern) und „Bréif“ (Brief) mit ihrer Übersetzung. Unten in jeder Bilanz die Schaltflächen „Rejouer“ (Noch einmal spielen) und „Fermer“ (Schließen). Die Oberfläche ist auf Französisch.",
+        "legende": "Der Punktestand rollt, dann fallen die Wörter der Partie eines nach dem anderen mit ihrer Übersetzung herein."
+      }
+    ]
+  },
+  "49.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Einer halten vor den Zehnern an",
+            "texte": "Weil man im Luxemburgischen die Einer zuerst sagt, bleibt die Einerrolle zuerst stehen, dann die Zehnerrolle, und das Wort fällt in derselben Reihenfolge."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "„37 + 18 =“ in Zuelwuert, in vier Momenten. 1. Beide Rollen drehen sich. 2. Die Einerrolle ist bei 5 stehen geblieben; die Zehnerrolle dreht sich noch, zwischen 3 und 4. 3. Beide Rollen zeigen 55. 4. Die Antwort ist gewählt, die Schaltflächen werden blass.",
+        "legende": "Die Einer halten zuerst an, so wie man sie auf Luxemburgisch sagt."
+      }
+    ]
+  },
+  "49.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Zuelwuert hat seinen Rollenzähler",
+            "texte": "Die Zahl rollt bis zum Ergebnis, dann fällt ihre Schreibweise in Worten darunter. Auf der schweren Stufe behält der Zähler sein „?“ bis zur Antwort."
+          },
+          {
+            "titre": "Die Eifeler Regel wird sichtbar",
+            "texte": "Wenn das „n“ der Bindung verschwindet, fällt es auf ein kleines Plättchen, und das Wort schließt sich."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zuelwuert, in sechs Bildschirmen. 1. „34 + 21 =“: Der Rollenzähler rollt und zeigt noch 34. 2. Er ist bei 55 stehen geblieben; die richtige Antwort ist grün, und ihre Schreibweise erscheint unter dem Zähler, „fënnefanfofzeg“, das „n“ umrandet. 3. Das „n“ fällt auf ein kleines Plättchen. 4. Das Wort schließt sich: „fënnefafofzeg“. 5. Auf der schweren Stufe behält „19 + 22 =“ ein „?“ anstelle des Ergebnisses. 6. Ist die Antwort gewählt, zeigt der Zähler 41, und darunter steht „eenavéierzeg“. Die Oberfläche ist auf Französisch.",
+        "legende": "Das Ergebnis rollt auf einem Zähler, dann fällt sein Name darunter; das „n“ der Eifeler Regel fällt für sich."
+      }
+    ]
+  },
+  "48.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Die Felder von Wuertriet drehen sich wie Walzen auf der Kirmes",
+            "texte": "Nach jedem Versuch laufen die Buchstaben durch und bleiben einer nach dem anderen auf ihrer Farbe stehen. Ein Tippen auf die Zeile hält sie alle an. Sind die Animationen auf dem Telefon reduziert, erscheint die Zeile auf einmal."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertriet, in vier Momenten. 1. Der erste Versuch, „FLECK“: F und L stehen grau da, die drei nächsten Felder laufen noch wie Walzen. 2. Die Zeile ist stehen geblieben: F, L und E grau, C und K grün. 3. Der zweite Versuch, „STACK“: S, T und A stehen grün da, die letzten beiden Felder drehen sich noch. 4. Das Wort ist gefunden, die ganze Zeile ist grün, und das Carnet zählt eine Karte mehr.",
+        "legende": "Die Buchstaben drehen sich wie Walzen und bleiben dann einer nach dem anderen auf ihrer Farbe stehen."
+      }
+    ]
+  },
+  "47.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Kräizwuert feuert auf Luxemburgisch an",
+            "texte": "Jedes gefundene Wort lässt seine Felder wogen; eine Serie von Wörtern steigert die Anfeuerungen, von „Gutt!“ bis „Fantastesch!“, die ersten Male mit Übersetzung."
+          },
+          {
+            "titre": "Ein Rückblick am Ende des Gitters",
+            "texte": "Die Wörter des Gitters leuchten eines nach dem anderen mit ihrer Definition auf, dann öffnet sich das Kartenpäckchen. Ein Tippen überspringt ihn. Sind die Animationen auf dem Telefon reduziert, erscheint alles ohne Bewegung."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Kräizwuert, vier Momente desselben Gitters auf der Stufe Normal. 1. Das Wort „Bau“ wurde gerade gefunden: Die Blase „Gutt!“, übersetzt „bien“ (gut), erscheint über dem Gitter. 2. Mehrere Wörter hintereinander: Die Blase steigt auf „Fantastesch!“, übersetzt „fantastique“ (fantastisch). 3. Das Gitter ist voll, 10 von 10 Wörtern: „Perfekt!“, übersetzt „parfait“ (perfekt). 4. Der Rückblick: Die Felder von „Bau“ leuchten gelb auf, und oben steht seine Definition, „construction, chantier, bâtiment“ (Bau, Baustelle, Gebäude). Die Oberfläche ist auf Französisch.",
+        "legende": "Kräizwuert feuert auf Luxemburgisch an und geht dann die Wörter des Gitters noch einmal durch."
+      }
+    ]
+  },
   "46.2.3": {
     "intro": "",
     "sections": [

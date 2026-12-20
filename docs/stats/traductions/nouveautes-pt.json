@@ -1,4 +1,146 @@
 {
+  "51.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O pacote de cartas acende-se como uma barraca de feira",
+            "texte": "Enquanto a carta espera para ser virada, uma fila de lâmpadas pisca à sua volta e uma ficha sobe num medidor até ao símbolo da sua raridade. Para uma carta muito rara, o sino balança. Se as animações estiverem reduzidas no telemóvel, a carta aparece logo."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O verso de uma carta do pacote antes de se virar, rodeado por uma fila de lâmpadas amarelas, acesas uma sim, uma não; por baixo, um medidor branco tem os quatro símbolos ● ◆ ★ ✦ e um pequeno sino na ponta. 1. Uma carta rara: a ficha azul sobe no medidor. 2. Chegou a ★, que mostra a branco, e agora estão acesas outras lâmpadas. 3. Uma carta muito rara, sob a noite estrelada violeta: a ficha violeta está em ✦. 4. Uma carta pouco comum: a ficha verde está em ◆. 5. Uma carta comum: a ficha cinzenta fica em ●.",
+        "legende": "Enquanto a carta espera, as lâmpadas piscam e a ficha sobe até à sua raridade."
+      }
+    ]
+  },
+  "50.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "As fichas das palavras seguem a nova edição do LOD",
+            "texte": "O Lëtzebuergesch Online Dictionnaire publicou uma atualização a 18 de dezembro: as frases de exemplo e as suas gravações, as pronúncias, os plurais e as conjugações do caderno vêm agora desta edição."
+          }
+        ]
+      }
+    ]
+  },
+  "50.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Um balanço no fim da partida que faz reler as palavras",
+            "texte": "No Wuertmix, no Wuertlück e no Zuelwuert, depois do pacote de cartas, a pontuação roda num contador de rodas e depois as palavras da partida caem uma a uma com a sua tradução. No Wuertriet, são as tentativas que rodam. «Jogar outra vez» continua lá, ao lado de «Fechar»."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O balanço do fim da partida, em quatro ecrãs. 1. Zuelwuert: «Bravo !», a pontuação roda numa roda e passa por 6 em 10; por baixo, «9 bonnes réponses sur 10.» (9 respostas certas em 10) e o título «Les mots de la partie» (As palavras desta partida). 2. A roda parou no 9; as palavras certas caem uma a uma em etiquetas amarelas, cada uma com o seu número: «sechsannonzeg» 96, «eenafofzeg» 51, «eenavéierzeg» 41… 3. As nove palavras estão no lugar. 4. Wuertmix: «Partie terminée!» (Partida terminada), 3 em 5, depois «Kaffi» (café), «Stär» (estrela) e «Bréif» (carta) com a sua tradução. Em baixo de cada balanço, os botões «Rejouer» (Jogar outra vez) e «Fermer» (Fechar). A interface está em francês.",
+        "legende": "A pontuação roda e depois as palavras da partida caem uma a uma com a sua tradução."
+      }
+    ]
+  },
+  "49.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "As unidades param antes das dezenas",
+            "texte": "Como em luxemburguês se dizem primeiro as unidades, a roda das unidades fixa-se primeiro, depois a das dezenas, e a palavra cai pela mesma ordem."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "«37 + 18 =» no Zuelwuert, em quatro momentos. 1. As duas rodas giram. 2. A roda das unidades parou no 5; a das dezenas ainda gira, entre 3 e 4. 3. As duas rodas mostram 55. 4. A resposta foi escolhida e os botões apagam-se.",
+        "legende": "As unidades param primeiro, tal como se dizem em luxemburguês."
+      }
+    ]
+  },
+  "49.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Zuelwuert tem o seu contador de rodas",
+            "texte": "O número roda até ao resultado e depois a sua escrita por extenso cai por baixo. No nível difícil, o contador mantém o seu «?» até à resposta."
+          },
+          {
+            "titre": "A regra de Eifel vê-se",
+            "texte": "Quando o «n» de ligação desaparece, cai numa pequena placa e a palavra fecha-se."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zuelwuert, em seis ecrãs. 1. «34 + 21 =»: o contador de rodas roda e ainda mostra 34. 2. Parou no 55; a resposta certa está a verde e a sua escrita aparece por baixo do contador, «fënnefanfofzeg», com o «n» rodeado. 3. O «n» cai numa pequena placa. 4. A palavra fecha-se: «fënnefafofzeg». 5. No nível difícil, «19 + 22 =» mantém um «?» no lugar do resultado. 6. Escolhida a resposta, o contador mostra 41 e «eenavéierzeg» escreve-se por baixo. A interface está em francês.",
+        "legende": "O resultado roda num contador e depois o seu nome cai por baixo; o «n» da regra de Eifel cai à parte."
+      }
+    ]
+  },
+  "48.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "As casas do Wuertriet giram como rolos de feira",
+            "texte": "Depois de cada tentativa, as letras desfilam e param uma a uma na sua cor. Um toque na linha para-as todas. Se as animações estiverem reduzidas no telemóvel, a linha aparece de uma vez."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertriet, em quatro momentos. 1. A primeira tentativa, «FLECK»: o F e o L estão postos a cinzento, as três casas seguintes ainda desfilam como rolos. 2. A linha parou: F, L e E a cinzento, C e K a verde. 3. A segunda tentativa, «STACK»: S, T e A estão postos a verde, as duas últimas casas ainda giram. 4. A palavra foi encontrada, a linha inteira está verde e o caderno tem mais uma carta.",
+        "legende": "As letras giram como rolos e depois param uma a uma na sua cor."
+      }
+    ]
+  },
+  "47.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Kräizwuert encoraja em luxemburguês",
+            "texte": "Cada palavra encontrada faz ondular as suas casas; uma série de palavras faz subir os encorajamentos, de «Gutt!» a «Fantastesch!», com a tradução nas primeiras vezes."
+          },
+          {
+            "titre": "Um resumo no fim da grelha",
+            "texte": "As palavras da grelha acendem-se uma a uma com a sua definição e depois o pacote de cartas abre-se. Um toque salta-o. Se as animações estiverem reduzidas no telemóvel, tudo aparece sem se mexer."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Kräizwuert, quatro momentos da mesma grelha no nível Normal. 1. A palavra «Bau» acabou de ser encontrada: o balão «Gutt!», traduzido «bien» (bem), aparece sobre a grelha. 2. Várias palavras seguidas: o balão sobe para «Fantastesch!», traduzido «fantastique» (fantástico). 3. A grelha está cheia, 10 palavras em 10: «Perfekt!», traduzido «parfait» (perfeito). 4. O resumo: as casas de «Bau» acendem-se a amarelo e a sua definição, «construction, chantier, bâtiment» (construção, obra, edifício), aparece em cima. A interface está em francês.",
+        "legende": "O Kräizwuert encoraja em luxemburguês e depois revê as palavras da grelha."
+      }
+    ]
+  },
   "46.2.3": {
     "intro": "",
     "sections": [
