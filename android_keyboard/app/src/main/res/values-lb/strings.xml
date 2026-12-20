@@ -1071,4 +1071,10 @@
     </plurals>
     <string name="etoiles_record">⭐ Neie Rekord an %1$s: %2$s</string>
     <string name="etoiles_regle">Stären: ee Stär vu 5 richtegen Äntwerten op 10 un, zwee vun 8 un, dräi ouni Feeler. Äert bescht Resultat steet um Knäppchen vun der Schwieregkeet. Grousst Finale: Déi lafend Serie um Enn vun der Partie bréngt ee Punkt pro richteger Äntwert hannereneen.</string>
+    <string name="joker_utiliser">🃏 Joker: zwou falsch Äntwerten ewechhuelen</string>
+    <string name="joker_a_gagner">🃏 Joker: Fannt e Wuert mat %1$d Buschtawen oder %2$d richteg Äntwerten hannereneen</string>
+    <string name="joker_utilise">🃏 Joker gebraucht</string>
+    <string name="joker_gagne_serie">🃏 Joker gewonnen: %1$d richteg Äntwerten hannereneen</string>
+    <string name="joker_gagne_mot">🃏 Joker gewonnen: „%1$s“, e Wuert mat %2$d Buschtawen</string>
+    <string name="joker_regle">Joker: E Wuert mat %1$d oder méi Buschtawen, oder %2$d richteg Äntwerten hannereneen, bréngen Iech e Joker. En hëlt zwou falsch Äntwerten aus der aktueller Fro ewech. Dir hutt ëmmer nëmmen een, an en hält bis um Enn vun der Partie.</string>
 </resources>

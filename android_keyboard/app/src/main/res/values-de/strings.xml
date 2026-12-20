@@ -1071,4 +1071,10 @@
     </plurals>
     <string name="etoiles_record">⭐ Neuer Rekord in %1$s: %2$s</string>
     <string name="etoiles_regle">Sterne: ein Stern ab 5 richtigen Antworten von 10, zwei ab 8, drei ohne Fehler. Ihr bestes Ergebnis steht auf der Taste der Schwierigkeit. Großes Finale: Die laufende Serie am Ende der Partie bringt einen Punkt pro richtiger Antwort in Folge.</string>
+    <string name="joker_utiliser">🃏 Joker: zwei falsche Antworten entfernen</string>
+    <string name="joker_a_gagner">🃏 Joker: Finden Sie ein Wort mit %1$d Buchstaben oder %2$d richtige Antworten in Folge</string>
+    <string name="joker_utilise">🃏 Joker eingesetzt</string>
+    <string name="joker_gagne_serie">🃏 Joker gewonnen: %1$d richtige Antworten in Folge</string>
+    <string name="joker_gagne_mot">🃏 Joker gewonnen: „%1$s“, ein Wort mit %2$d Buchstaben</string>
+    <string name="joker_regle">Joker: Ein Wort mit %1$d oder mehr Buchstaben oder %2$d richtige Antworten in Folge bringen Ihnen einen Joker. Er entfernt zwei falsche Antworten aus der aktuellen Frage. Sie haben immer nur einen, und er endet mit der Partie.</string>
 </resources>
