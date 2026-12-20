@@ -369,6 +369,10 @@ object Carnet {
      * [reussi] à faux ramène la carte en boîte 0 ; la session, elle, se charge
      * de la repasser avant la fin, sans quoi on quitterait sur un échec jamais
      * rejoué.
+     *
+     * Rend vrai quand la carte vient de passer « acquise » : c'est le
+     * jackpot de maîtrise (GAMIFICATION-CARNET.md §10), la plus grosse
+     * récompense, réservée à ce qui fait le plus progresser.
      */
     @Synchronized
     fun noter(
@@ -376,9 +380,9 @@ object Carnet {
         forme: String,
         verdict: Verdict,
         aujourdHui: Int = Widderhuelen.aujourdHui()
-    ) {
+    ): Boolean {
         charger(context)
-        val index = parForme[forme] ?: return
+        val index = parForme[forme] ?: return false
         val c = cartes[index]
         val boite = Widderhuelen.apresVerdict(c.boite, verdict)
         cartes[index] = c.copy(
@@ -387,7 +391,14 @@ object Carnet {
         )
         enregistrer(context)
         HistoriqueRevision.noter(context, forme, HistoriqueRevision.Pas(aujourdHui, c.boite, boite))
+        return c.boite < Widderhuelen.BOITE_ACQUISE && boite >= Widderhuelen.BOITE_ACQUISE
     }
+
+    /**
+     * Le jackpot de maîtrise : [forme] vient d'être acquise, sa carte devient
+     * brillante. Rend vrai si elle l'est devenue maintenant.
+     */
+    fun recompenserLaMaitrise(context: Context, forme: String): Boolean = faireBriller(context, forme)
 
     /**
      * Rareté d'une carte.

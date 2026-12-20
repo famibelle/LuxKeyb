@@ -269,7 +269,7 @@ class BoiteFragment : Fragment(), com.example.kreyolkeyboard.SettingsActivity.Je
             else -> resources.getQuantityString(R.plurals.cartes, n, n)
         }
         val vide = when {
-            acquis -> getString(R.string.casier_vide_acquis)
+            acquis -> getString(R.string.casier_vide_acquis) + "\n\n" + getString(R.string.maitrise_regle)
             i == 0 -> getString(R.string.casier_vide_premier)
             else -> getString(R.string.casier_vide_suivant)
         }
@@ -325,7 +325,9 @@ class BoiteFragment : Fragment(), com.example.kreyolkeyboard.SettingsActivity.Je
             Carnet.planifier(ctx)
             val file = Carnet.file(ctx)
             val ecrites = PreuveDeFrappe.ecritesDepuisLaDerniereFois(ctx, file.map { it.forme })
-            ecrites.forEach { Carnet.noter(ctx, it, Verdict.EXACT) }
+            // Un mot écrit au clavier qui passe « acquis » gagne lui aussi son brillant.
+            val acquisesAuClavier = ecrites.filter { Carnet.noter(ctx, it, Verdict.EXACT) }
+            acquisesAuClavier.forEach { Carnet.recompenserLaMaitrise(ctx, it) }
             val aDemander = file.filter { it.forme !in ecrites }
                 .map { CarteCarnet.contenu(ctx, it) }
             principal.post {
@@ -333,7 +335,7 @@ class BoiteFragment : Fragment(), com.example.kreyolkeyboard.SettingsActivity.Je
                 boite.isEnabled = true
                 seance.paquet = aDemander
                 seance.monteesParLeClavier = ecrites.toList()
-                seance.session = SessionWidderhuelen(aDemander)
+                seance.session = SessionWidderhuelen(aDemander).apply { acquises += acquisesAuClavier }
                 ouvrirRevision()
             }
         }.start()
@@ -350,7 +352,9 @@ class BoiteFragment : Fragment(), com.example.kreyolkeyboard.SettingsActivity.Je
             hote = racine,
             paquet = seance.paquet,
             monteesParLeClavier = seance.monteesParLeClavier,
-            surNotation = { forme, verdict -> Carnet.noter(ctx, forme, verdict) },
+            surNotation = { forme, verdict ->
+                Carnet.noter(ctx, forme, verdict).also { if (it) Carnet.recompenserLaMaitrise(ctx, forme) }
+            },
             surFin = {
                 seance.ouverte = false
                 seance.session = null

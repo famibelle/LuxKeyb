@@ -1077,4 +1077,8 @@
     <string name="joker_gagne_serie">🃏 Joker gewonnen: %1$d richteg Äntwerten hannereneen</string>
     <string name="joker_gagne_mot">🃏 Joker gewonnen: „%1$s“, e Wuert mat %2$d Buschtawen</string>
     <string name="joker_regle">Joker: E Wuert mat %1$d oder méi Buschtawen, oder %2$d richteg Äntwerten hannereneen, bréngen Iech e Joker. En hëlt zwou falsch Äntwerten aus der aktueller Fro ewech. Dir hutt ëmmer nëmmen een, an en hält bis um Enn vun der Partie.</string>
+    <string name="maitrise_titre">🏆 Geléiert!</string>
+    <string name="maitrise_gain">D\'Kaart „%s“ glänzt elo</string>
+    <string name="maitrise_bilan">🏆 Haut geléiert: %s. Dës Kaarte glänzen elo.</string>
+    <string name="maitrise_regle">Jackpot: Wann eng Widderhuelung e Wuert op „geléiert“ bréngt, kritt seng Kaart fir ëmmer e Glanz. Do ass kee Gléck derbäi: Ärt Gedächtnis gewënnt en.</string>
 </resources>
