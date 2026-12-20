@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [50.0.0] - 2026-12-20
+
+### ✨ Nouveautés
+
+- **Un bilan de fin de partie qui fait relire les mots.** Dans Wuertmix, Wuertlück et Zuelwuert, après la pochette, le score roule sur un compteur à molettes, puis les mots de la partie tombent un à un avec leur traduction. Dans Wuertriet, ce sont les essais qui roulent. « Rejouer » reste là, à côté de « Fermer ».
+
 ## [49.0.1] - 2026-12-20
 
 ### 🐛 Corrections
