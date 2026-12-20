@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [51.0.0] - 2026-12-20
+
+### ✨ Nouveautés
+
+- **La pochette s'allume comme un stand de foire.** Pendant que la carte attend d'être retournée, une guirlande d'ampoules clignote autour d'elle et un palet monte dans une jauge jusqu'au symbole de sa rareté. Pour une très rare, la cloche se balance. Si les animations sont réduites sur le téléphone, la carte se montre directement.
+
 ## [50.0.1] - 2026-12-20
 
 ### 🐛 Corrections
