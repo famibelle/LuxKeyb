@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [47.0.0] - 2026-12-20
+
+### ✨ Nouveautés
+
+- **Kräizwuert encourage en luxembourgeois.** Chaque mot trouvé fait onduler ses cases ; une série de mots fait monter les encouragements, de « Gutt! » à « Fantastesch! », avec leur traduction les premières fois.
+- **Un récapitulatif en fin de grille.** Les mots de la grille s'allument un à un avec leur définition, puis la pochette s'ouvre. Un toucher le passe. Si les animations sont réduites sur le téléphone, tout s'affiche sans bouger.
+
 ## [46.2.3] - 2026-12-14
 
 ### 🐛 Corrections
