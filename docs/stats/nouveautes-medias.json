@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "52.4.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertlueck_joker_5240.png",
+        "alt": "Le joker de Wuertlück, en quatre écrans. 1. Après une troisième bonne réponse d'affilée, la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, le bouton orange attend, au-dessus des quatre propositions bleues. 3. Le joker est joué : « Press » et « Grenz » s'éteignent, il reste « Police » et « Bank », et le bouton dit « Joker utilisé ». 4. « Bank » est vert : « Richteg ! (Bank : banque) ».",
+        "legende": "Trois bonnes réponses d'affilée ou un mot de 9 lettres donnent un joker, qui retire deux mauvaises réponses."
+      }
+    ]
+  },
   "52.3.0": {
     "images": [
       {

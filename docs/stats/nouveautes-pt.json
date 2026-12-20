@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.3.0",
+ "derniere_version": "52.4.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.4.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertlück tem um joker que retira duas respostas erradas",
+       "texte": "Ganha-se encontrando uma palavra de 9 letras ou mais, ou acertando 3 respostas seguidas. Só pode ter um de cada vez, e acaba com a partida. O botão do joker, por cima das opções, diz sempre como o ganhar."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_joker_5240.png",
+     "alt": "O joker do Wuertlück, em quatro ecrãs. 1. Depois de uma terceira resposta certa seguida, o medidor mostra «Joker gagné : 3 bonnes réponses d'affilée» e aparece um botão cor de laranja por cima das opções: «Joker : retirer deux mauvaises réponses». 2. Na pergunta seguinte, o botão cor de laranja espera por cima das quatro opções azuis. 3. O joker foi jogado: «Press» e «Grenz» apagam-se, ficam «Police» e «Bank», e o botão diz «Joker utilisé». 4. «Bank» está a verde: «Richteg ! (Bank : banque)».",
+     "legende": "Três respostas certas seguidas ou uma palavra de 9 letras dão um joker, que retira duas respostas erradas."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_joker_5240.png",
+   "image_alt": "O joker do Wuertlück, em quatro ecrãs. 1. Depois de uma terceira resposta certa seguida, o medidor mostra «Joker gagné : 3 bonnes réponses d'affilée» e aparece um botão cor de laranja por cima das opções: «Joker : retirer deux mauvaises réponses». 2. Na pergunta seguinte, o botão cor de laranja espera por cima das quatro opções azuis. 3. O joker foi jogado: «Press» e «Grenz» apagam-se, ficam «Police» e «Bank», e o botão diz «Joker utilisé». 4. «Bank» está a verde: «Richteg ! (Bank : banque)».",
+   "image_legende": "Três respostas certas seguidas ou uma palavra de 9 letras dão um joker, que retira duas respostas erradas."
+  },
   {
    "version": "52.3.0",
    "date": "2026-12-20",
@@ -148,25 +177,6 @@
    "image": "Screenshots/lux_pochette_foire_51.png",
    "image_alt": "O verso de uma carta do pacote antes de se virar, rodeado por uma fila de lâmpadas amarelas, acesas uma sim, uma não; por baixo, um medidor branco tem os quatro símbolos ● ◆ ★ ✦ e um pequeno sino na ponta. 1. Uma carta rara: a ficha azul sobe no medidor. 2. Chegou a ★, que mostra a branco, e agora estão acesas outras lâmpadas. 3. Uma carta muito rara, sob a noite estrelada violeta: a ficha violeta está em ✦. 4. Uma carta pouco comum: a ficha verde está em ◆. 5. Uma carta comum: a ficha cinzenta fica em ●.",
    "image_legende": "Enquanto a carta espera, as lâmpadas piscam e a ficha sobe até à sua raridade."
-  },
-  {
-   "version": "50.0.1",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "As fichas das palavras seguem a nova edição do LOD",
-       "texte": "O Lëtzebuergesch Online Dictionnaire publicou uma atualização a 18 de dezembro: as frases de exemplo e as suas gravações, as pronúncias, os plurais e as conjugações do caderno vêm agora desta edição."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ]
   }
  ]
 }

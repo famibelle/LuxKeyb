@@ -1,4 +1,24 @@
 {
+  "52.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertlück hat einen Joker, der zwei falsche Antworten entfernt",
+            "texte": "Sie gewinnen ihn mit einem Wort aus 9 oder mehr Buchstaben oder mit 3 richtigen Antworten in Folge. Sie haben immer nur einen, und er endet mit der Partie. Die Joker-Taste über den Antworten sagt immer, wie man ihn gewinnt."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Joker von Wuertlück, in vier Bildschirmen. 1. Nach der dritten richtigen Antwort in Folge zeigt die Leiste „Joker gagné : 3 bonnes réponses d'affilée“, und über den Antworten erscheint eine orange Taste: „Joker : retirer deux mauvaises réponses“. 2. Bei der nächsten Frage wartet die orange Taste über den vier blauen Antworten. 3. Der Joker ist gespielt: „Press“ und „Grenz“ werden blass, „Police“ und „Bank“ bleiben, und die Taste zeigt „Joker utilisé“. 4. „Bank“ ist grün: „Richteg ! (Bank : banque)“.",
+        "legende": "Drei richtige Antworten in Folge oder ein Wort mit 9 Buchstaben bringen einen Joker, der zwei falsche Antworten entfernt."
+      }
+    ]
+  },
   "52.3.0": {
     "intro": "",
     "sections": [
