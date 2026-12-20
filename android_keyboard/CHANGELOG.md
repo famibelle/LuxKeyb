@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [49.0.1] - 2026-12-20
+
+### 🐛 Corrections
+
+- **L'unité s'arrête avant la dizaine.** Comme on dit l'unité d'abord en luxembourgeois, la molette des unités se fixe la première, puis celle des dizaines, et le mot tombe dans le même ordre.
+
 ## [49.0.0] - 2026-12-20
 
 ### ✨ Nouveautés
