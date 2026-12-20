@@ -269,6 +269,8 @@ mémorise les formes promues par le clavier dans un fichier de `filesDir`, et
   raisons de la section 8 de `REVISION-CARNET.md`.
 - **Pas de carte gagnée en tapant un mot au clavier.** La règle est inchangée :
   le clavier fait avancer le calendrier, il ne remplit pas le carnet.
+- **Pas de mécanique de casino**, même si son décor est permis : voir la
+  section 10.
 
 ## 8. Ce qui reste à trancher par le propriétaire
 
@@ -290,3 +292,78 @@ du bilan, et le feu d'artifice d'une très rare, comme pour une série complét�
 Chaque palier ne se fête qu'une fois ; un carnet qui en a déjà dépassé
 plusieurs à la mise à jour n'est fêté que pour le plus haut. La marque est un
 nombre dans `carnet_series`, hors sauvegarde (`Etapes` dans `Series.kt`).
+
+## 10. Le décor du casino, jamais son mécanisme (20 décembre 2026)
+
+Des animations façon machine à sous ou fête foraine sont permises : rouleaux,
+ampoules en chenillard, compteurs qui tournent, néons, tickets à gratter. Elles
+rendent le jeu plaisant. **Ce qui fait d'une machine à sous une machine à sous
+reste interdit** : l'issue tirée au hasard, la mise et l'envie de relancer.
+
+### La règle
+
+**Le résultat est connu avant que l'animation commence.** C'est le jeu qui le
+décide (la réponse du joueur, la grille, le nombre tiré par Zuelwuert) ou la
+fréquence du mot (`Carnet.rarete`). L'animation ne fait que **montrer** ce qui
+est déjà gagné. Elle ne crée jamais de suspense sur une issue incertaine.
+
+Pour savoir si une animation est permise, on se demande : *si on la supprime,
+le joueur obtient-il exactement la même chose ?* Si oui, c'est du décor et elle
+est permise. Si non, c'est un mécanisme et elle est refusée.
+
+### Permis
+
+- Des rouleaux qui s'arrêtent sur la lettre ou le chiffre que le joueur a
+  donné : les cases de Wuertriet, le compteur de Zuelwuert.
+- Des ampoules en chenillard, un néon ou un tableau qui s'allume pour fêter ce
+  qui est acquis : un mot trouvé, une grille finie, une très rare, une série
+  complète.
+- Une jauge de foire (le « tête de Turc ») qui monte jusqu'au nombre d'étoiles
+  de la carte : elle dit « ce mot est rare », pas « tu as eu de la chance ».
+- Un ticket à gratter dont le contenu est fixé d'avance et ne peut jamais
+  être « perdu » (Adventskalenner).
+- Un jeu d'adresse qui reprend le geste des rouleaux, quand c'est le coup
+  d'œil et le vocabulaire qui décident de l'issue, pas le hasard.
+
+Le style à préférer est celui de la Schueberfouer en carton peint plutôt que
+celui de Las Vegas. Il reste dans le théâtre de papier (skill
+`direction-artistique`) et ne rappelle pas les jeux d'argent.
+
+### Refusé
+
+- **Le quasi-gain.** Un rouleau ne s'arrête jamais « juste à côté » d'une
+  carte plus rare que celle obtenue. C'est le levier le plus manipulateur des
+  vraies machines.
+- **Le tirage au hasard** d'une rareté, d'une finition ou d'un bonus : la
+  règle de la section 7 tient, même pour du cosmétique.
+- **La mise, le levier, le bouton « relancer »**, les jetons, les pièces et
+  toute monnaie (section 7).
+- **L'imagerie de machine à sous** : cerises, 7, BAR, cloches de bandit
+  manchot. Le questionnaire de classement par âge du Play Store demande s'il y
+  a du jeu d'argent simulé, et un âge relevé écarterait l'appli des écoles.
+- **Tout ce qui pousse à prolonger la session** : enchaînement automatique des
+  parties, quota, minuteur, offre qui expire.
+
+### Les conditions de toute animation de ce genre
+
+- « Passer » est offert dès le premier instant, comme dans `Booster`.
+- En animations réduites, on montre directement l'état final.
+- Les durées et les sons suivent `Sensations` : rien au-delà de 400 ms sauf la
+  très rare et la série, et aucun son ne sanctionne une erreur.
+- L'animation se déclenche sur un moment d'apprentissage (mot trouvé, carte
+  acquise), pas sur un moment d'attente.
+
+### Pourquoi
+
+Le temps passé dans l'application n'est pas la mesure du progrès. Un mot se
+retient parce qu'on le rappelle à intervalles espacés, et c'est ce que font
+les boîtes de Leitner (`REVISION-CARNET.md` §3). Une mécanique qui pousse à
+enchaîner les parties travaille contre elles. Une récompense incertaine attire
+le regard sur l'attente du résultat plutôt que sur le mot. Enfin, le public de
+LuxKeyb compte des enfants, des écoles, des maisons relais et des communes.
+Une appli qu'un parent jugerait « addictive » perdrait ces portes.
+
+L'objectif est que les gens **reviennent souvent, peu de temps à chaque fois,
+avec toute leur attention sur le mot**. Si l'on veut savoir si une animation
+aide, on mesure le nombre de mots passés « acquis » par semaine, pas le
+nombre de minutes passées dans l'appli.
