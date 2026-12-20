@@ -1036,4 +1036,11 @@
     <string name="combo_carte_en_plus">🃏 Carta extra: %s</string>
     <string name="combo_bilan">Combo: %s</string>
     <string name="combo_regle">Combo: a partir de 2 respostas certas seguidas, cada resposta vale 2 pontos, a partir de 4 vale 3. A 5.ª seguida enche a barra e dá uma carta extra: uma das outras palavras propostas. Um erro esvazia a barra, sem perder nada.</string>
+    <!-- Bonus surprise (recompense/BonusSurprise.kt) -->
+    <string name="bonus_titre">Bónus surpresa!</string>
+    <string name="bonus_brillant">✨ Um brilho na carta %s</string>
+    <string name="bonus_double">⚡ Pontos a dobrar: +%d</string>
+    <string name="bonus_chances">🎁 Depois de cada resposta certa: ✨ brilho 1 em %1$d · 🃏 carta extra 1 em %2$d · ⚡ pontos a dobrar 1 em %3$d</string>
+    <string name="bonus_regle">Bónus surpresa: depois de cada resposta certa, 1 hipótese em 5 de ganhar um bónus. 1 em 20 de a carta da palavra ganhar um brilho, 1 em 20 de ganhar uma carta extra, 1 em 10 de a resposta contar a dobrar. O acaso nunca muda a raridade de uma carta: continua a ser a da palavra.</string>
+    <string name="carte_brillante">Carta brilhante</string>
 </resources>

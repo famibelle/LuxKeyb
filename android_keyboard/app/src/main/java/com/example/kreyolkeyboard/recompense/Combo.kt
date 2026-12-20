@@ -43,6 +43,9 @@ object Combo {
         val multiplicateur: Int get() = multiplicateur(serie)
         val encoches: Int get() = encochesPleines(serie)
 
+        /** Les points de la réponse qui vient d'être comptée, comptés une seconde fois. */
+        fun doubler(): Etat = if (serie <= 0) this else copy(points = points + multiplicateur)
+
         /** L'état après une réponse. Une erreur ne remet que la série à zéro. */
         fun apres(juste: Boolean): Etat =
             if (!juste) copy(serie = 0)

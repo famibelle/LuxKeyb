@@ -1036,4 +1036,11 @@
     <string name="combo_carte_en_plus">🃏 Extrakarte: %s</string>
     <string name="combo_bilan">Combo: %s</string>
     <string name="combo_regle">Combo: Ab 2 richtigen Antworten in Folge zählt jede Antwort 2 Punkte, ab 4 zählt sie 3. Die 5. in Folge füllt die Leiste und bringt eine Extrakarte: eines der anderen vorgeschlagenen Wörter. Ein Fehler leert die Leiste, verloren geht nichts.</string>
+    <!-- Bonus surprise (recompense/BonusSurprise.kt) -->
+    <string name="bonus_titre">Überraschungsbonus!</string>
+    <string name="bonus_brillant">✨ Glanz auf der Karte %s</string>
+    <string name="bonus_double">⚡ Doppelte Punkte: +%d</string>
+    <string name="bonus_chances">🎁 Nach jeder richtigen Antwort: ✨ Glanz 1 von %1$d · 🃏 Extrakarte 1 von %2$d · ⚡ doppelte Punkte 1 von %3$d</string>
+    <string name="bonus_regle">Überraschungsbonus: Nach jeder richtigen Antwort gibt es eine Chance von 1 zu 5 auf einen Bonus. In 1 von 20 Fällen bekommt die Karte des Wortes einen Glanz, in 1 von 20 gibt es eine Extrakarte, in 1 von 10 zählt die Antwort doppelt. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die des Wortes.</string>
+    <string name="carte_brillante">Glänzende Karte</string>
 </resources>

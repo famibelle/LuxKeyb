@@ -75,6 +75,7 @@ import com.example.kreyolkeyboard.crossword.CrosswordSession
 import com.example.kreyolkeyboard.crossword.CrosswordWord
 import com.example.kreyolkeyboard.crossword.Encouragements
 import com.example.kreyolkeyboard.crossword.Fanfare
+import com.example.kreyolkeyboard.recompense.BonusSurprise
 import com.example.kreyolkeyboard.recompense.Combo
 import com.example.kreyolkeyboard.recompense.JaugeCombo
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseData
@@ -7534,6 +7535,9 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var jaugeCombo: JaugeCombo
         private var pastilleCri: View? = null
 
+        /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
+        internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
+
         private val optionButtons = mutableListOf<Button>()
 
         /**
@@ -7553,8 +7557,8 @@ class SettingsActivity : AppCompatActivity() {
             val neuves = mutableSetOf<String>()
             /** La série de bonnes réponses et les points de la manche. */
             var combo = Combo.Etat()
-            /** La carte en plus gagnée à la question en cours, avec son sens. */
-            var carteCombo: String? = null
+            /** Ce que la question en cours a rapporté de plus : carte, bonus. */
+            var annonces: List<String> = emptyList()
         }
 
         private val memoire by lazy {
@@ -7719,6 +7723,25 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     addView(jaugeCombo)
 
+                    // Les chances du bonus surprise, toujours à l'écran :
+                    // un tirage dont on ne dit pas les chances n'est pas
+                    // permis (GAMIFICATION-CARNET.md §10).
+                    addView(TextView(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { topMargin = -8; bottomMargin = 14 }
+                        text = getString(
+                            R.string.bonus_chances,
+                            BonusSurprise.Lot.BRILLANT.surN,
+                            BonusSurprise.Lot.CARTE.surN,
+                            BonusSurprise.Lot.DOUBLE.surN
+                        )
+                        textSize = 11f
+                        setTextColor(Color.parseColor("#6D4C41"))
+                        setPadding(8, 0, 8, 0)
+                    })
+
                     // Carte de la phrase
                     val sentenceCard = LinearLayout(activity).apply {
                         layoutParams = LinearLayout.LayoutParams(
@@ -7851,7 +7874,8 @@ class SettingsActivity : AppCompatActivity() {
 
                         val rulesText = TextView(activity).apply {
                             text = getString(R.string.sa_chaque_phrase_est_une_phrase) +
-                                "\n\n" + getString(R.string.combo_regle)
+                                "\n\n" + getString(R.string.combo_regle) +
+                                "\n\n" + getString(R.string.bonus_regle)
                             textSize = 14f
                             setTextColor(Color.parseColor("#333333"))
                         }
@@ -7895,7 +7919,7 @@ class SettingsActivity : AppCompatActivity() {
             gagnes.clear()
             neuves.clear()
             combo = Combo.Etat()
-            memoire.carteCombo = null
+            memoire.annonces = emptyList()
             jaugeCombo.montrer(combo, anime = false)
             Fanfare.retirer(pastilleCri)
             enleverPochette()
@@ -7921,15 +7945,15 @@ class SettingsActivity : AppCompatActivity() {
             tvScore.text = "$score / ${round.size}"
             progressBar.max = maxOf(1, round.size)
             val choisi = memoire.choisi
-            val carte = memoire.carteCombo
+            val annonces = memoire.annonces
             progressBar.progress = if (choisi >= 0) questionIndex + 1 else questionIndex
             highlightDifficulty()
             renderQuestion()
             if (choisi >= 0) {
                 answered = true
                 memoire.choisi = choisi
-                memoire.carteCombo = carte
-                jaugeCombo.montrer(combo, anime = false, carte = carte)
+                memoire.annonces = annonces
+                jaugeCombo.montrer(combo, anime = false, annonces = annonces)
                 montrerVerdict(choisi)
             }
         }
@@ -7961,7 +7985,7 @@ class SettingsActivity : AppCompatActivity() {
             val question = round[questionIndex]
             answered = false
             memoire.choisi = -1
-            memoire.carteCombo = null
+            memoire.annonces = emptyList()
             jaugeCombo.montrer(combo, anime = false)
 
             tvProgress.text = getString(R.string.sa_question, questionIndex + 1, round.size)
@@ -8051,24 +8075,28 @@ class SettingsActivity : AppCompatActivity() {
             val ctx = context ?: return
             combo = combo.apres(juste)
             val anime = !Pochette.animationsReduites(ctx)
-            var carte: String? = null
+            val annonces = mutableListOf<String>()
             if (juste && Combo.jaugePleine(combo.serie)) {
-                Combo.carteEnPlus(
-                    propositions = question.options,
-                    reponse = question.answer,
-                    dejaGagnes = gagnes,
-                    dansLeCarnet = { Carnet.contient(ctx, it) },
-                    glose = { TranslationDictionary.traduire(ctx, it) != null }
-                )?.let { forme ->
-                    encarter(forme)
-                    carte = TranslationDictionary.traduire(ctx, forme)
-                        ?.let { "$forme ($it)" } ?: forme
+                donnerUneCarte(question)?.let {
+                    annonces += getString(R.string.combo_carte_en_plus, it)
                 }
             }
-            memoire.carteCombo = carte
-            jaugeCombo.montrer(combo, anime, carte)
+            val bonus = if (juste) bonusSurprise(question) else null
+            bonus?.let { annonces += it }
+            memoire.annonces = annonces
+            jaugeCombo.montrer(combo, anime, annonces)
             if (!juste) {
                 Fanfare.retirer(pastilleCri)
+                return
+            }
+            if (bonus != null) {
+                // Le bonus prend la place du cri : un seul message à la fois.
+                poser { hote, hauteur ->
+                    Fanfare.afficher(
+                        hote, optionsContainer, getString(R.string.bonus_titre), bonus,
+                        BonusSurprise.STYLE, anime, hauteur
+                    )
+                }
                 return
             }
             val cri = if (questionIndex + 1 >= round.size && score == round.size) {
@@ -8080,6 +8108,59 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         /**
+         * Verse au carnet une carte en plus, prise parmi les autres mots de
+         * [question] (voir [Combo.carteEnPlus]). Rend la forme et son sens,
+         * prêts à afficher, ou `null` s'il n'y avait aucun mot à donner.
+         */
+        private fun donnerUneCarte(question: ClozeQuestion): String? {
+            val ctx = context ?: return null
+            val forme = Combo.carteEnPlus(
+                propositions = question.options,
+                reponse = question.answer,
+                dejaGagnes = gagnes,
+                dansLeCarnet = { Carnet.contient(ctx, it) },
+                glose = { TranslationDictionary.traduire(ctx, it) != null }
+            ) ?: return null
+            encarter(forme)
+            return TranslationDictionary.traduire(ctx, forme)?.let { "$forme ($it)" } ?: forme
+        }
+
+        /**
+         * Le tirage du bonus surprise d'une bonne réponse, appliqué : rend la
+         * ligne qui le dit, ou `null` quand le tirage ne donne rien. Un lot
+         * qui ne peut pas se donner (carte déjà brillante, aucun mot en plus)
+         * devient « points doublés » : voir [BonusSurprise].
+         */
+        private fun bonusSurprise(question: ClozeQuestion): String? {
+            val ctx = context ?: return null
+            var lot = BonusSurprise.tirer(hasard) ?: return null
+            if (lot == BonusSurprise.Lot.BRILLANT) {
+                if (Carnet.faireBriller(ctx, question.answer)) {
+                    Pochette.rafraichir(boutonCarnet, ctx)
+                    return getString(R.string.bonus_brillant, question.answer)
+                }
+                lot = BonusSurprise.Lot.DOUBLE
+            }
+            if (lot == BonusSurprise.Lot.CARTE) {
+                donnerUneCarte(question)?.let { return getString(R.string.combo_carte_en_plus, it) }
+                lot = BonusSurprise.Lot.DOUBLE
+            }
+            val avant = combo.points
+            combo = combo.doubler()
+            return getString(R.string.bonus_double, combo.points - avant)
+        }
+
+        /** Pose une pastille au-dessus des propositions, du côté opposé à la bonne réponse. */
+        private fun poser(afficher: (ViewGroup, Float) -> View) {
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            val question = round.getOrNull(questionIndex)
+            val juste = question?.options?.indexOf(question.answer) ?: -1
+            val hauteur = if (juste >= 0 && juste < optionButtons.size / 2) 0.75f else 0.25f
+            Fanfare.retirer(pastilleCri)
+            pastilleCri = afficher(hote, hauteur)
+        }
+
+        /**
          * Un cri au-dessus des propositions, avec son sens les premières fois
          * (compté par cri, pour tous les jeux, comme dans Kräizwuert). Il se
          * pose sur les boutons déjà figés, du côté opposé à la bonne réponse :
@@ -8088,21 +8169,15 @@ class SettingsActivity : AppCompatActivity() {
         private fun acclamer(cri: Encouragements.Cri?) {
             cri ?: return
             val activity = activity ?: return
-            val hote = activity.findViewById<ViewGroup>(android.R.id.content) ?: return
             val prefs = activity.getSharedPreferences(
                 Encouragements.PREFS, android.content.Context.MODE_PRIVATE
             )
             val vus = prefs.getInt(cri.name, 0)
             val glose = if (vus < Encouragements.GLOSES_MONTREES) getString(cri.glose) else null
             prefs.edit().putInt(cri.name, vus + 1).apply()
-            Fanfare.retirer(pastilleCri)
-            // Loin de la bonne réponse, qui vient de passer au vert.
-            val question = round.getOrNull(questionIndex)
-            val juste = question?.options?.indexOf(question.answer) ?: -1
-            val hauteur = if (juste >= 0 && juste < optionButtons.size / 2) 0.75f else 0.25f
-            pastilleCri = Fanfare.crier(
-                hote, optionsContainer, cri, glose, !Pochette.animationsReduites(activity), hauteur
-            )
+            poser { h, hauteur ->
+                Fanfare.crier(h, optionsContainer, cri, glose, !Pochette.animationsReduites(activity), hauteur)
+            }
         }
 
         /** Fige les propositions et donne le verdict de la proposition [position]. */

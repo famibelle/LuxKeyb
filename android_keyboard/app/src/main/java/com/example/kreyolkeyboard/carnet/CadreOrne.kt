@@ -2702,6 +2702,58 @@ object Ornement {
     }
 
     /**
+     * La finition brillante d'une carte gagnée par un bonus surprise : des
+     * bandes irisées en biais sur le métal et la face, comme une carte
+     * holographique, et quatre étincelles fixes sur le cadre.
+     *
+     * Elle ne dit **rien de la rareté**, qui reste la matière du cadre : une
+     * commune brillante garde son étain, une très rare brillante son or. Elle
+     * se voit donc sur la vignette comme sur la carte ouverte, et ses bandes
+     * glissent avec le même roulis que le reflet. Comme lui, elle ne passe
+     * pas sur le paysage (l'appelant découpe la fenêtre).
+     */
+    fun dessinerBrillant(c: Canvas, p: Paint, roulis: Float, vignette: Boolean) {
+        val haut = if (vignette) HAUTEUR_VIGNETTE else HAUTEUR
+        val dx = roulis * LARGEUR * ETALEMENT * 1.6f
+        p.style = Paint.Style.FILL
+        p.shader = LinearGradient(
+            dx, haut, dx + LARGEUR * 0.55f, haut - LARGEUR * 0.55f,
+            IRISATION_BRILLANT, null, Shader.TileMode.MIRROR
+        )
+        c.drawRoundRect(RectF(0f, 0f, LARGEUR, haut), RAYON, RAYON, p)
+        p.shader = null
+        val m = if (vignette) 13f else 16f
+        val r = if (vignette) 7f else 8.5f
+        for ((x, y) in listOf(m to m, LARGEUR - m to m, m to haut - m, LARGEUR - m to haut - m)) {
+            etincelle(c, p, x, y, r)
+        }
+    }
+
+    /** Une étincelle à quatre branches, blanche cerclée d'or pâle. */
+    private fun etincelle(c: Canvas, p: Paint, x: Float, y: Float, r: Float) {
+        val e = Path().apply {
+            moveTo(x, y - r)
+            quadTo(x, y, x + r, y)
+            quadTo(x, y, x, y + r)
+            quadTo(x, y, x - r, y)
+            quadTo(x, y, x, y - r)
+            close()
+        }
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.4f
+        p.color = 0xCCFFC107.toInt()
+        c.drawPath(e, p)
+        p.style = Paint.Style.FILL
+        p.color = Color.WHITE
+        c.drawPath(e, p)
+    }
+
+    /** Rose, or, vert d'eau, ciel, lilas : les bandes du brillant, légères. */
+    private val IRISATION_BRILLANT = intArrayOf(
+        0x00FFFFFF, 0x50FF80AB, 0x50FFE57F, 0x50A7FFEB, 0x5080D8FF, 0x50EA80FC, 0x00FFFFFF
+    )
+
+    /**
      * Le reflet spéculaire qui traverse le métal quand on incline l'appareil.
      *
      * Calé sur le **même roulis** que l'irisation de l'illustration : les
@@ -4645,6 +4697,15 @@ class CarteOrnee(
     /** La carte a été écrite au clavier : voir [Ornement.dessinerPlume]. */
     private var plume = false
 
+    /** La finition brillante d'un bonus surprise : voir [Ornement.dessinerBrillant]. */
+    private var brillant = false
+
+    fun avecBrillant(valeur: Boolean): CarteOrnee {
+        brillant = valeur
+        invalidate()
+        return this
+    }
+
     fun avecPlume(valeur: Boolean): CarteOrnee {
         plume = valeur
         oublierLesCouches()
@@ -4958,6 +5019,7 @@ class CarteOrnee(
         if (android.os.Build.VERSION.SDK_INT >= 26) canvas.clipOutPath(decoupe)
         else @Suppress("DEPRECATION") canvas.clipPath(decoupe, android.graphics.Region.Op.DIFFERENCE)
         Ornement.dessinerReflet(canvas, pinceau, rarete, roulis, vignette)
+        if (brillant) Ornement.dessinerBrillant(canvas, pinceau, roulis, vignette)
         canvas.restore()
         if (!vignette) Ornement.dessinerEclatsDesPieces(canvas, pinceau, rarete, roulis)
         canvas.restore()

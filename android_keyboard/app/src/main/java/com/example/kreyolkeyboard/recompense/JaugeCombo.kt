@@ -110,11 +110,12 @@ class JaugeCombo(context: Context, private val couleur: Int = Color.parseColor(E
     }
 
     /**
-     * Affiche [etat]. [carte] est la forme de la carte en plus et son sens,
-     * à montrer sous les encoches, ou `null`. [anime] fait sauter l'encoche
-     * qui vient de se remplir et la pastille quand le multiplicateur monte.
+     * Affiche [etat]. [annonces] sont les lignes à montrer sous les encoches,
+     * déjà rédigées : la carte en plus de la jauge pleine, un bonus surprise.
+     * [anime] fait sauter l'encoche qui vient de se remplir et la pastille
+     * quand le multiplicateur monte.
      */
-    fun montrer(etat: Combo.Etat, anime: Boolean, carte: String? = null) {
+    fun montrer(etat: Combo.Etat, anime: Boolean, annonces: List<String> = emptyList()) {
         val avant = affiche
         affiche = etat
         // Une seule bonne réponse n'est pas encore une série.
@@ -152,17 +153,15 @@ class JaugeCombo(context: Context, private val couleur: Int = Color.parseColor(E
             setStroke((4 * d).toInt(), Color.parseColor(if (etat.serie > 0) "#FFD54F" else "#E0E0E0"))
         }
 
-        if (carte != null) {
-            ligneCarte.text = context.getString(R.string.combo_carte_en_plus, carte)
+        if (annonces.isNotEmpty()) {
+            ligneCarte.text = annonces.joinToString("\n")
             ligneCarte.visibility = View.VISIBLE
         } else {
             ligneCarte.visibility = View.GONE
         }
 
-        contentDescription = listOfNotNull(
-            titre.text, points.text, "×$mult", carte?.let { ligneCarte.text }
-        ).joinToString(", ")
-        if (carte != null) announceForAccessibility(ligneCarte.text)
+        contentDescription = (listOf(titre.text, points.text, "×$mult") + annonces).joinToString(", ")
+        if (annonces.isNotEmpty()) announceForAccessibility(ligneCarte.text)
 
         if (!anime || avant == null || etat.serie <= avant.serie) return
         if (etat.serie > 0) {

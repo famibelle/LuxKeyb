@@ -1045,4 +1045,11 @@
     <string name="combo_carte_en_plus">🃏 Bonus card: %s</string>
     <string name="combo_bilan">Combo: %s</string>
     <string name="combo_regle">Combo: from 2 right answers in a row, each answer is worth 2 points, from 4 it is worth 3. The 5th in a row fills the gauge and gives a bonus card: one of the other words offered. A mistake empties the gauge, and you lose nothing.</string>
+    <!-- Bonus surprise (recompense/BonusSurprise.kt) -->
+    <string name="bonus_titre">Surprise bonus!</string>
+    <string name="bonus_brillant">✨ A shine on the %s card</string>
+    <string name="bonus_double">⚡ Double points: +%d</string>
+    <string name="bonus_chances">🎁 After each right answer: ✨ shine 1 in %1$d · 🃏 bonus card 1 in %2$d · ⚡ double points 1 in %3$d</string>
+    <string name="bonus_regle">Surprise bonus: after each right answer, 1 chance in 5 to win a bonus. 1 in 20 that the word\'s card gets a shiny finish, 1 in 20 to win a bonus card, 1 in 10 that the answer counts double. Chance never changes a card\'s rarity: it stays that of the word.</string>
+    <string name="carte_brillante">Shiny card</string>
 </resources>

@@ -1036,4 +1036,11 @@
     <string name="combo_carte_en_plus">🃏 Carte en plus : %s</string>
     <string name="combo_bilan">Combo : %s</string>
     <string name="combo_regle">Combo : à 2 bonnes réponses d\'affilée, chaque réponse vaut 2 points, à 4 elle en vaut 3. La 5ᵉ d\'affilée remplit la jauge et donne une carte en plus : l\'un des autres mots proposés. Une erreur vide la jauge, sans rien faire perdre.</string>
+    <!-- Bonus surprise (recompense/BonusSurprise.kt) -->
+    <string name="bonus_titre">Bonus surprise !</string>
+    <string name="bonus_brillant">✨ Un brillant sur la carte %s</string>
+    <string name="bonus_double">⚡ Points doublés : +%d</string>
+    <string name="bonus_chances">🎁 Après chaque bonne réponse : ✨ brillant 1 sur %1$d · 🃏 carte en plus 1 sur %2$d · ⚡ points doublés 1 sur %3$d</string>
+    <string name="bonus_regle">Bonus surprise : après chaque bonne réponse, une chance sur 5 de gagner un bonus. Une chance sur 20 qu\'un brillant se pose sur la carte du mot, une sur 20 de gagner une carte en plus, une sur 10 que la réponse compte double. Le hasard ne change jamais la rareté d\'une carte : elle reste celle du mot.</string>
+    <string name="carte_brillante">Carte brillante</string>
 </resources>

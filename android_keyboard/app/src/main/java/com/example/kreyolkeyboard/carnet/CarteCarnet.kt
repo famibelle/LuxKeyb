@@ -227,6 +227,7 @@ object CarteCarnet {
         )
             .avecBoite(c.carte.boite)
             .avecPlume(c.plume)
+            .avecBrillant(c.carte.brillant)
 
         carte.posee(
             ligne(context, c.carte.forme, taille = 18f, couleur = ENCRE, gras = true),
@@ -322,6 +323,7 @@ object CarteCarnet {
             souvenir = souvenir
         ).avecBoite(if (impression) 0 else c.carte.boite) // pour le sceau d'une carte apprise
             .avecPlume(c.plume && !impression)
+            .avecBrillant(c.carte.brillant && !impression)
         if (impression) {
             carte.ecus = context.getString(R.string.carte_ecu_cout) to context.getString(R.string.carte_ecu_type)
             carte.paquetImprime = ImpressionCarte.paquet(
@@ -374,6 +376,14 @@ object CarteCarnet {
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             },
             Ornement.PROVENANCE
+        )
+        // Le brillant est tracé sur toute la carte : une vue vide le dit.
+        if (c.carte.brillant && !impression) carte.posee(
+            View(context).apply {
+                contentDescription = context.getString(R.string.carte_brillante)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+            },
+            Ornement.GEMME
         )
         // Le poinçon de saison est gravé, lui aussi : une vue vide le dit.
         souvenir?.let {

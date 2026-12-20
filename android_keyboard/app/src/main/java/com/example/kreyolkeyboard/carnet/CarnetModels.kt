@@ -188,7 +188,8 @@ object Carnet {
                         jeux = lireJeux(o.optString("g")),
                         nombre = if (o.has("v")) o.optInt("v") else null,
                         boite = o.optInt("b", 0),
-                        jourEcheance = o.optInt("j", Widderhuelen.JAMAIS_PLANIFIEE)
+                        jourEcheance = o.optInt("j", Widderhuelen.JAMAIS_PLANIFIEE),
+                        brillant = o.optBoolean("s", false)
                     )
                 )
             }
@@ -429,6 +430,22 @@ object Carnet {
     }
 
     /**
+     * Pose la finition brillante sur la carte de [forme], gagnée par un
+     * bonus surprise. Rend faux si la carte n'est pas au carnet ou brille
+     * déjà : le bonus se reporte alors ailleurs.
+     */
+    @Synchronized
+    fun faireBriller(context: Context, forme: String): Boolean {
+        charger(context)
+        val i = parForme[forme] ?: return false
+        val c = cartes[i]
+        if (c.brillant) return false
+        cartes[i] = c.copy(brillant = true)
+        enregistrer(context)
+        return true
+    }
+
+    /**
      * Retire une carte du carnet : elle a été cédée à un autre téléphone.
      *
      * Le carnet ne faisait que grandir ; la cession, décidée par le
@@ -524,6 +541,7 @@ object Carnet {
             // frappe n'entre dans un domaine sauvegardé.
             if (it.boite != 0) o.put("b", it.boite)
             if (it.jourEcheance != Widderhuelen.JAMAIS_PLANIFIEE) o.put("j", it.jourEcheance)
+            if (it.brillant) o.put("s", true)
             tableau.put(o)
         }
         prefs(context).edit().putString(CLE_CARTES, tableau.toString()).apply()
@@ -700,7 +718,13 @@ data class CarteMot(
     val jeux: Set<JeuCarte> = setOf(JeuCarte.WUERTPLAZ),
     val nombre: Int? = null,
     val boite: Int = 0,
-    val jourEcheance: Int = Widderhuelen.JAMAIS_PLANIFIEE
+    val jourEcheance: Int = Widderhuelen.JAMAIS_PLANIFIEE,
+    /**
+     * La finition brillante, gagnée par un bonus surprise
+     * (`recompense/BonusSurprise.kt`). Elle ne touche pas à la rareté, qui
+     * reste la fréquence du mot : c'est un reflet de plus, rien d'autre.
+     */
+    val brillant: Boolean = false
 ) {
     /** Le jeu qui a fait entrer la carte au carnet. */
     val origine: JeuCarte get() = jeux.firstOrNull() ?: JeuCarte.WUERTPLAZ

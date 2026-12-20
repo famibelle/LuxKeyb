@@ -1036,4 +1036,11 @@
     <string name="combo_carte_en_plus">🃏 Extrakaart: %s</string>
     <string name="combo_bilan">Combo: %s</string>
     <string name="combo_regle">Combo: Vun 2 richtegen Äntwerten hannereneen u gëtt all Äntwert 2 Punkten, vu 4 un 3. Déi 5. hannereneen fëllt d\'Leescht a gëtt eng Extrakaart: ee vun deenen anere proposéierte Wierder. E Feeler mécht d\'Leescht eidel, mee et geet näischt verluer.</string>
+    <!-- Bonus surprise (recompense/BonusSurprise.kt) -->
+    <string name="bonus_titre">Iwwerraschungsbonus!</string>
+    <string name="bonus_brillant">✨ Glanz op der Kaart %s</string>
+    <string name="bonus_double">⚡ Duebel Punkten: +%d</string>
+    <string name="bonus_chances">🎁 No all richteger Äntwert: ✨ Glanz 1 vun %1$d · 🃏 Extrakaart 1 vun %2$d · ⚡ duebel Punkten 1 vun %3$d</string>
+    <string name="bonus_regle">Iwwerraschungsbonus: No all richteger Äntwert gëtt et eng Chance vun 1 op 5 op e Bonus. An 1 vun 20 Fäll kritt d\'Kaart vum Wuert e Glanz, an 1 vun 20 gëtt et eng Extrakaart, an 1 vun 10 zielt d\'Äntwert duebel. Den Zoufall ännert ni d\'Seltenheet vun enger Kaart: Si bleift déi vum Wuert.</string>
+    <string name="carte_brillante">Glänzeg Kaart</string>
 </resources>

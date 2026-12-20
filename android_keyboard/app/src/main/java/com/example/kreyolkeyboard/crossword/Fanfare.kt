@@ -55,6 +55,31 @@ object Fanfare {
         anime: Boolean,
         hauteur: Float = 0.5f
     ): View {
+        val couleur = Color.parseColor(cri.couleur)
+        return afficher(
+            hote, ancre, cri.mot, glose,
+            Style(titre = couleur, sousTitre = Color.parseColor("#616161"), fond = Color.WHITE, bord = couleur),
+            anime, hauteur
+        )
+    }
+
+    /** Les couleurs d'une pastille : celle d'un cri, ou celle d'un bonus. */
+    data class Style(val titre: Int, val sousTitre: Int, val fond: Int, val bord: Int, val italique: Boolean = true)
+
+    /**
+     * La pastille elle-même, pour un cri comme pour un bonus surprise
+     * (`recompense/BonusSurprise.kt`) : [titre] en grand, [sousTitre] en
+     * petit dessous s'il y en a un. Mêmes règles que [crier].
+     */
+    fun afficher(
+        hote: ViewGroup,
+        ancre: View,
+        titre: String,
+        sousTitre: String?,
+        style: Style,
+        anime: Boolean,
+        hauteur: Float = 0.5f
+    ): View {
         val ctx = hote.context
         val d = ctx.resources.displayMetrics.density
         val pastille = LinearLayout(ctx).apply {
@@ -63,8 +88,8 @@ object Fanfare {
             setPadding((22 * d).toInt(), (10 * d).toInt(), (22 * d).toInt(), (10 * d).toInt())
             background = GradientDrawable().apply {
                 cornerRadius = 28 * d
-                setColor(Color.WHITE)
-                setStroke((3 * d).toInt(), Color.parseColor(cri.couleur))
+                setColor(style.fond)
+                setStroke((3 * d).toInt(), style.bord)
             }
             elevation = 10 * d
             isClickable = false
@@ -73,18 +98,18 @@ object Fanfare {
             alpha = 0f
         }
         pastille.addView(TextView(ctx).apply {
-            text = cri.mot
+            text = titre
             textSize = 30f
             setTypeface(null, Typeface.BOLD)
-            setTextColor(Color.parseColor(cri.couleur))
+            setTextColor(style.titre)
             gravity = Gravity.CENTER
         })
-        if (glose != null) {
+        if (sousTitre != null) {
             pastille.addView(TextView(ctx).apply {
-                text = glose
+                text = sousTitre
                 textSize = 14f
-                setTypeface(null, Typeface.ITALIC)
-                setTextColor(Color.parseColor("#616161"))
+                setTypeface(null, if (style.italique) Typeface.ITALIC else Typeface.BOLD)
+                setTextColor(style.sousTitre)
                 gravity = Gravity.CENTER
             })
         }
@@ -98,7 +123,7 @@ object Fanfare {
             )
         )
         // TalkBack lit le cri et son sens, sans que la pastille prenne le focus.
-        hote.announceForAccessibility(listOfNotNull(cri.mot, glose).joinToString(" "))
+        hote.announceForAccessibility(listOfNotNull(titre, sousTitre).joinToString(" "))
 
         pastille.post {
             if (pastille.parent == null) return@post
