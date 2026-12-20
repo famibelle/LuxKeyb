@@ -1015,4 +1015,11 @@
     <string name="guide_dictee_texte">Touchez le micro, en haut à droite du clavier, et parlez luxembourgeois : vos mots s\'écrivent pendant que vous parlez. Touchez-le de nouveau quand vous avez fini.\n\nLa dictée demande une connexion Internet. La première fois, le clavier explique où va votre voix : au service LuxASR de l\'Université du Luxembourg, le temps de la dictée seulement, qui la transforme en texte sans la conserver. Il demande ensuite l\'accès au micro.\n\nDans un champ de mot de passe, la dictée ne s\'ouvre pas.</string>
     <string name="guide_echanger_titre">📤 Partager, donner, recevoir une carte</string>
     <string name="guide_echanger_texte">Une carte ouverte porte deux boutons.\n\n• Partager envoie une image de la carte par message ou sur les réseaux, avec le lien pour installer le clavier. La carte reste dans votre carnet.\n\n• Céder donne la carte à quelqu\'un, de la main à la main. Vous touchez « Céder » : la carte quitte votre carnet et votre téléphone affiche un code. L\'autre personne touche « Recevoir » en haut de son carnet et vise ce code : la carte arrive dans le sien. Ce que vous en avez appris reste avec vous.\n\nLe ? en haut du carnet rejoue ces gestes sur l\'une de vos cartes.</string>
+    <!-- Kräizwuert : sens des encouragements luxembourgeois (Gutt!, Super!…), affiché les trois premières fois. -->
+    <string name="cri_gutt">bien</string>
+    <string name="cri_super">super</string>
+    <string name="cri_wonnerbar">merveilleux</string>
+    <string name="cri_fantastesch">fantastique</string>
+    <string name="cri_gutt_gemaach">bien joué</string>
+    <string name="cri_perfekt">parfait</string>
 </resources>

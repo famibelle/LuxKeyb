@@ -1015,4 +1015,11 @@
     <string name="guide_dictee_texte">Toque no microfone, no canto superior direito do teclado, e fale luxemburguês: as suas palavras escrevem-se enquanto fala. Toque outra vez quando terminar.\n\nO ditado precisa de ligação à Internet. Da primeira vez, o teclado explica para onde vai a sua voz: para o serviço LuxASR da Universidade do Luxemburgo, só durante o ditado, que a transforma em texto sem a guardar. Depois pede acesso ao microfone.\n\nNum campo de palavra-passe, o ditado não se abre.</string>
     <string name="guide_echanger_titre">📤 Partilhar, ceder, receber uma carta</string>
     <string name="guide_echanger_texte">Uma carta aberta tem dois botões.\n\n• Partilhar envia uma imagem da carta por mensagem ou nas redes sociais, com a ligação para instalar o teclado. A carta fica na sua coleção.\n\n• Ceder dá a carta a alguém, em mão. Toca em «Ceder»: a carta sai da sua coleção e o seu telemóvel mostra um código. A outra pessoa toca em «Receber» no topo da coleção dela e aponta para esse código: a carta chega à coleção dela. O que aprendeu com ela fica consigo.\n\nO ? no topo da coleção repete estes gestos numa das suas cartas.</string>
+    <!-- Kräizwuert : sens des encouragements luxembourgeois (Gutt!, Super!…), affiché les trois premières fois. -->
+    <string name="cri_gutt">bom</string>
+    <string name="cri_super">ótimo</string>
+    <string name="cri_wonnerbar">maravilhoso</string>
+    <string name="cri_fantastesch">fantástico</string>
+    <string name="cri_gutt_gemaach">muito bem</string>
+    <string name="cri_perfekt">perfeito</string>
 </resources>

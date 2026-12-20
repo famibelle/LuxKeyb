@@ -1024,4 +1024,11 @@
     <string name="guide_dictee_texte">Tap the microphone, at the top right of the keyboard, and speak Luxembourgish: your words are written as you speak. Tap it again when you are done.\n\nVoice typing needs an Internet connection. The first time, the keyboard explains where your voice goes: to the LuxASR service of the University of Luxembourg, during voice typing only, which turns it into text without keeping it. It then asks for access to the microphone.\n\nIn a password field, voice typing does not open.</string>
     <string name="guide_echanger_titre">📤 Share, give, receive a card</string>
     <string name="guide_echanger_texte">An open card has two buttons.\n\n• Share sends a picture of the card by message or on social media, with the link to install the keyboard. The card stays in your collection.\n\n• Give hands the card to someone, from hand to hand. You tap “Give”: the card leaves your collection and your phone shows a code. The other person taps “Receive” at the top of their collection and aims at that code: the card arrives in theirs. What you learnt from it stays with you.\n\nThe ? at the top of the collection replays these gestures on one of your cards.</string>
+    <!-- Kräizwuert : sens des encouragements luxembourgeois (Gutt!, Super!…), affiché les trois premières fois. -->
+    <string name="cri_gutt">good</string>
+    <string name="cri_super">great</string>
+    <string name="cri_wonnerbar">wonderful</string>
+    <string name="cri_fantastesch">fantastic</string>
+    <string name="cri_gutt_gemaach">well done</string>
+    <string name="cri_perfekt">perfect</string>
 </resources>

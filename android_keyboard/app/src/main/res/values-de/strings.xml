@@ -1015,4 +1015,11 @@
     <string name="guide_dictee_texte">Tippen Sie auf das Mikrofon oben rechts auf der Tastatur und sprechen Sie Luxemburgisch: Ihre Worte werden geschrieben, während Sie sprechen. Tippen Sie noch einmal darauf, wenn Sie fertig sind.\n\nDie Spracheingabe braucht eine Internetverbindung. Beim ersten Mal erklärt die Tastatur, wohin Ihre Stimme geht: an den Dienst LuxASR der Universität Luxemburg, nur während der Spracheingabe, der sie in Text umwandelt, ohne sie zu speichern. Danach bittet sie um Zugriff auf das Mikrofon.\n\nIn einem Passwortfeld öffnet sich die Spracheingabe nicht.</string>
     <string name="guide_echanger_titre">📤 Eine Karte teilen, abgeben, empfangen</string>
     <string name="guide_echanger_texte">Eine geöffnete Karte hat zwei Schaltflächen.\n\n• Teilen schickt ein Bild der Karte per Nachricht oder in sozialen Netzwerken, mit dem Link zur Installation der Tastatur. Die Karte bleibt in Ihrer Sammlung.\n\n• Abgeben gibt die Karte jemandem von Hand zu Hand. Sie tippen auf „Abgeben“: Die Karte verlässt Ihre Sammlung, und Ihr Telefon zeigt einen Code. Die andere Person tippt oben in ihrer Sammlung auf „Empfangen“ und richtet die Kamera auf diesen Code: Die Karte kommt in ihrer an. Was Sie damit gelernt haben, bleibt bei Ihnen.\n\nDas ? oben in der Sammlung spielt diese Schritte an einer Ihrer Karten vor.</string>
+    <!-- Kräizwuert : sens des encouragements luxembourgeois (Gutt!, Super!…), affiché les trois premières fois. -->
+    <string name="cri_gutt">gut</string>
+    <string name="cri_super">super</string>
+    <string name="cri_wonnerbar">wunderbar</string>
+    <string name="cri_fantastesch">fantastisch</string>
+    <string name="cri_gutt_gemaach">gut gemacht</string>
+    <string name="cri_perfekt">perfekt</string>
 </resources>

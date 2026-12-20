@@ -68,6 +68,9 @@ import com.example.kreyolkeyboard.crossword.CrosswordData
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.crossword.CrosswordGrid
 import com.example.kreyolkeyboard.crossword.CrosswordSession
+import com.example.kreyolkeyboard.crossword.CrosswordWord
+import com.example.kreyolkeyboard.crossword.Encouragements
+import com.example.kreyolkeyboard.crossword.Fanfare
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseData
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseSession
 import com.example.kreyolkeyboard.carnet.Carnet
@@ -8611,11 +8614,23 @@ class SettingsActivity : AppCompatActivity() {
             val resolus = mutableSetOf<Int>()
             val cartesNeuves = mutableSetOf<Int>()
             var solutionMontree = false
+
+            /** Mots trouvés d'affilée depuis la dernière faute : voir [Encouragements.apresMots]. */
+            var serie = 0
+
+            /** Aucun mot rempli de travers de toute la grille : la condition de « Perfekt! ». */
+            var sansFaute = true
         }
 
         private val memoire by lazy {
             androidx.lifecycle.ViewModelProvider(this)[Partie::class.java]
         }
+
+        /** Le cri en cours d'affichage au-dessus de la grille, s'il y en a un. */
+        private var pastilleCri: View? = null
+
+        /** La récapitulation de fin de grille, pendant qu'elle se déroule. */
+        private var recapitulation: Fanfare.Recapitulation? = null
 
         private var session: CrosswordSession?
             get() = memoire.session
@@ -8662,6 +8677,9 @@ class SettingsActivity : AppCompatActivity() {
         private val fondJuste = Color.parseColor("#C8E6C9")
         private val fondJusteChoisi = Color.parseColor("#A5D6A7")
         private val fondFaux = Color.parseColor("#FFCDD2")
+
+        /** Le mot que la récapitulation montre : un or pâle, la lettre reste noire. */
+        private val fondRecapitulation = Color.parseColor("#FFE082")
 
         override fun onCreateView(
             inflater: LayoutInflater,
@@ -9131,6 +9149,9 @@ class SettingsActivity : AppCompatActivity() {
             resolus.clear()
             cartesNeuves.clear()
             solutionMontree = false
+            memoire.serie = 0
+            memoire.sansFaute = true
+            rangerFanfare()
             enleverPochette()
             Pochette.rafraichir(boutonCarnet, activity)
             surlignerDifficulte()
@@ -9340,6 +9361,9 @@ class SettingsActivity : AppCompatActivity() {
             encarter(nouveaux)
             if (nouveaux.isNotEmpty()) {
                 view?.let { Sensations.jouer(it, Sensations.Geste.MOT_TROUVE) }
+                memoire.serie += nouveaux.size
+                val anime = activity?.let { !Pochette.animationsReduites(it) } ?: false
+                nouveaux.forEach { Fanfare.vague(casesDu(grille.words[it]), anime) }
             }
             // Un mot achevé rend la main au suivant : sans cela le pavé continue
             // d'écrire dans un mot déjà juste, et le joueur doit viser une case
@@ -9361,7 +9385,7 @@ class SettingsActivity : AppCompatActivity() {
                             Sensations.jouer(v, Sensations.Geste.GRILLE_FINIE, delai = t)
                         }
                     }
-                    if (!solutionMontree) ouvrirPochette()
+                    if (!solutionMontree) celebrerFin()
                 }
                 nouveaux.isNotEmpty() -> {
                     val mot = grille.words[nouveaux.first()]
@@ -9372,10 +9396,24 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     tvRetour.setTextColor(couleurJuste)
                     tvRetour.visibility = View.VISIBLE
+                    if (!solutionMontree) {
+                        acclamer(
+                            Encouragements.apresMots(
+                                memoire.serie,
+                                nouveaux.size,
+                                nouveaux.maxOf { grille.words[it].length }
+                            ),
+                            loinDe = mot
+                        )
+                    }
                 }
                 else -> {
                     val choisi = partie.motSelectionne
                     if (choisi >= 0 && partie.motRempli(choisi) && !partie.motJuste(choisi)) {
+                        // La série retombe en silence : aucun cri, aucun son
+                        // ne relève une faute (règle de [Sensations]).
+                        memoire.serie = 0
+                        memoire.sansFaute = false
                         tvRetour.text = getString(R.string.sa_ce_est_pas_le_mot)
                         tvRetour.setTextColor(couleurFausse)
                         tvRetour.visibility = View.VISIBLE
@@ -9411,14 +9449,125 @@ class SettingsActivity : AppCompatActivity() {
             Pochette.rafraichir(boutonCarnet, ctx)
         }
 
+        /**
+         * Un cri au-dessus de la grille, avec son sens les premières fois
+         * (compté par cri, pour toutes les grilles). `null` ne fait rien.
+         *
+         * Le cri se pose dans la moitié de la grille opposée à [loinDe], le
+         * mot qu'on vient de trouver : il ne doit pas le cacher.
+         */
+        private fun acclamer(cri: Encouragements.Cri?, loinDe: CrosswordWord? = null) {
+            cri ?: return
+            val activity = activity ?: return
+            val hote = activity.findViewById<ViewGroup>(android.R.id.content) ?: return
+            val prefs = activity.getSharedPreferences(
+                Encouragements.PREFS, android.content.Context.MODE_PRIVATE
+            )
+            val vus = prefs.getInt(cri.name, 0)
+            val glose = if (vus < Encouragements.GLOSES_MONTREES) getString(cri.glose) else null
+            prefs.edit().putInt(cri.name, vus + 1).apply()
+            Fanfare.retirer(pastilleCri)
+            val hauteurGrille = session?.grid?.height ?: 1
+            val hauteur = loinDe?.let { mot ->
+                val milieu = mot.row + (if (mot.across) 0f else (mot.length - 1) / 2f) + 0.5f
+                if (milieu / hauteurGrille < 0.5f) 0.72f else 0.28f
+            } ?: 0.5f
+            pastilleCri = Fanfare.crier(
+                hote, conteneurGrille, cri, glose, !Pochette.animationsReduites(activity), hauteur
+            )
+        }
+
+        /** Les cases d'un mot, cadre compris, dans l'ordre de lecture. */
+        private fun casesDu(mot: CrosswordWord): List<View> {
+            val largeur = session?.grid?.width ?: return emptyList()
+            return (0 until mot.length).mapNotNull { i ->
+                lettresCase[mot.rowAt(i) * largeur + mot.colAt(i)]?.parent as? View
+            }
+        }
+
+        private fun teinter(mot: CrosswordWord, couleur: Int) {
+            val largeur = session?.grid?.width ?: return
+            for (i in 0 until mot.length) {
+                fondsCase[mot.rowAt(i) * largeur + mot.colAt(i)]?.setColor(couleur)
+            }
+        }
+
+        /**
+         * La grille finie : un cri, puis chaque mot se soulève une dernière
+         * fois en montrant son sens dans la carte de définition, puis la
+         * pochette. C'est la fête qui sert de révision : le joueur revoit
+         * en quelques secondes tout ce qu'il vient d'écrire.
+         *
+         * Toucher l'écran passe à la pochette. En animations réduites, la
+         * récapitulation n'a pas lieu et la pochette s'ouvre comme avant.
+         */
+        private fun celebrerFin() {
+            val partie = session ?: return
+            val grille = partie.grid
+            val activity = activity ?: return
+            acclamer(Encouragements.finDeGrille(memoire.sansFaute))
+            val hote = activity.findViewById<ViewGroup>(android.R.id.content)
+            if (Pochette.animationsReduites(activity) || hote == null) {
+                ouvrirPochette()
+                return
+            }
+            val ordre = Encouragements.ordreRecapitulation(grille)
+            var precedent: CrosswordWord? = null
+            recapitulation?.annuler()
+            recapitulation = Fanfare.Recapitulation(
+                hote,
+                etapes = ordre.size,
+                pas = Encouragements.pas(ordre.size),
+                montrer = { i ->
+                    if (isAdded && session === partie) {
+                        val index = ordre[i]
+                        val mot = grille.words[index]
+                        precedent?.let { teinter(it, fondJuste) }
+                        teinter(mot, fondRecapitulation)
+                        Fanfare.vague(casesDu(mot), true)
+                        tvNumero.text = "${grille.numeros[index]} " +
+                            if (mot.across) "➡️" else "⬇️"
+                        tvDefinition.text = android.text.SpannableStringBuilder().apply {
+                            append(mot.canonical)
+                            val n = mot.canonical.length
+                            val sans = android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                            setSpan(android.text.style.StyleSpan(Typeface.BOLD), 0, n, sans)
+                            setSpan(android.text.style.ForegroundColorSpan(couleurJuste), 0, n, sans)
+                            // Sur la ligne de la définition, comme en jeu : un
+                            // retour à la ligne ferait sauter la grille.
+                            append("  ·  ")
+                            append(mot.clue)
+                        }
+                        precedent = mot
+                    }
+                },
+                fin = {
+                    recapitulation = null
+                    if (isAdded && session === partie) {
+                        rafraichir()
+                        ouvrirPochette(delai = 300L)
+                    }
+                }
+            ).also { it.lancer(delai = 1_200L) }
+        }
+
+        /** Range le cri et la récapitulation en cours, sans ouvrir la pochette. */
+        private fun rangerFanfare() {
+            recapitulation?.annuler()
+            recapitulation = null
+            Fanfare.retirer(pastilleCri)
+            pastilleCri = null
+        }
+
         /** La pochette, une fois la grille entièrement trouvée. */
-        private fun ouvrirPochette() {
+        private fun ouvrirPochette(delai: Long = Pochette.DELAI) {
             val partie = session ?: return
             val grille = partie.grid
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,
                 jeu = JeuCarte.KRAIZWUERT,
+                delai = delai,
                 formes = resolus.sorted().map { grille.words[it].canonical },
                 neuves = cartesNeuves.mapTo(HashSet()) { grille.words[it].canonical },
                 encoreValide = { session === partie },
@@ -9534,6 +9683,7 @@ class SettingsActivity : AppCompatActivity() {
 
         override fun onDestroyView() {
             super.onDestroyView()
+            rangerFanfare()
             enleverPochette()
             fondsCase.clear()
             lettresCase.clear()

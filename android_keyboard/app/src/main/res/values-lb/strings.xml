@@ -1015,4 +1015,11 @@
     <string name="guide_dictee_texte">Tippt op de Mikro, uewe riets op der Tastatur, a schwätzt Lëtzebuergesch: Är Wierder ginn ugeschriwwen, wärend Dir schwätzt. Tippt nach eng Kéier drop, wann Dir fäerdeg sidd.\n\nDen Diktat brauch eng Internetverbindung. Déi éischte Kéier erkläert d\'Tastatur, wouhinner Är Stëmm geet: un de Service LuxASR vun der Universitéit Lëtzebuerg, just während dem Diktat, deen se an Text ëmwandelt, ouni se ze späicheren. Duerno freet se no Accès zum Mikro.\n\nAn engem Passwuertfeld mécht den Diktat net op.</string>
     <string name="guide_echanger_titre">📤 Eng Kaart deelen, ofginn, kréien</string>
     <string name="guide_echanger_texte">Eng opgemaachte Kaart huet zwee Knäpp.\n\n• Deelen schéckt e Bild vun der Kaart per Message oder op de soziale Netzwierker, mam Link fir d\'Tastatur z\'installéieren. D\'Kaart bleift an Ärem Carnet.\n\n• Ofginn gëtt d\'Kaart engem anere Mënsch, vun Hand zu Hand. Dir tippt op „Ofginn“: d\'Kaart geet aus Ärem Carnet an Ären Telefon weist e Code. Déi aner Persoun tippt uewen an hirem Carnet op „Kréien“ a riicht op dëse Code: d\'Kaart kënnt an hirem Carnet un. Wat Dir domat geléiert hutt, bleift bei Iech.\n\nD\'? uewen am Carnet weist dës Gesten op enger vun Äre Kaarten.</string>
+    <!-- Kräizwuert : sens des encouragements luxembourgeois (Gutt!, Super!…), affiché les trois premières fois. En interface luxembourgeoise, en français comme toutes les gloses. -->
+    <string name="cri_gutt">bien</string>
+    <string name="cri_super">super</string>
+    <string name="cri_wonnerbar">merveilleux</string>
+    <string name="cri_fantastesch">fantastique</string>
+    <string name="cri_gutt_gemaach">bien joué</string>
+    <string name="cri_perfekt">parfait</string>
 </resources>
