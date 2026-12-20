@@ -259,8 +259,10 @@ mémorise les formes promues par le clavier dans un fichier de `filesDir`, et
   sont ouvertes, avec des centaines de mots chacune, et le classement
   automatique est approximatif de l'aveu même de `generate_blasons.py`. Un
   emplacement mal rangé serait une faute visible.
-- **Pas de finition brillante tirée au hasard.** La rareté ne s'invente pas
-  (note de classe de `Carnet`), même sous forme cosmétique.
+- ~~**Pas de finition brillante tirée au hasard.**~~ Levé le 20 décembre 2026
+  pour le bonus surprise mérité (section 10). La **rareté** d'une carte, elle,
+  ne s'invente toujours pas : elle reste la fréquence du mot (note de classe
+  de `Carnet`). Le hasard ne touche qu'aux bonus.
 - **Pas de monnaie, pas d'échange de doublons, pas de fabrication.** C'est
   beaucoup de mécanique pour un clavier, et l'utilisatrice de référence n'en
   tirerait rien.
@@ -269,8 +271,8 @@ mémorise les formes promues par le clavier dans un fichier de `filesDir`, et
   raisons de la section 8 de `REVISION-CARNET.md`.
 - **Pas de carte gagnée en tapant un mot au clavier.** La règle est inchangée :
   le clavier fait avancer le calendrier, il ne remplit pas le carnet.
-- **Pas de mécanique de casino**, même si son décor est permis : voir la
-  section 10.
+- ~~**Pas de mécanique de casino**~~ : renversé le 20 décembre 2026. C'est
+  la mécanique de récompense qui compte, pas le décor : voir la section 10.
 
 ## 8. Ce qui reste à trancher par le propriétaire
 
@@ -293,77 +295,64 @@ Chaque palier ne se fête qu'une fois ; un carnet qui en a déjà dépassé
 plusieurs à la mise à jour n'est fêté que pour le plus haut. La marque est un
 nombre dans `carnet_series`, hors sauvegarde (`Etapes` dans `Series.kt`).
 
-## 10. Le décor du casino, jamais son mécanisme (20 décembre 2026)
+## 10. La mécanique de récompense du casino, au service du mot (20 décembre 2026)
 
-Des animations façon machine à sous ou fête foraine sont permises : rouleaux,
-ampoules en chenillard, compteurs qui tournent, néons, tickets à gratter. Elles
-rendent le jeu plaisant. **Ce qui fait d'une machine à sous une machine à sous
-reste interdit** : l'issue tirée au hasard, la mise et l'envie de relancer.
+Décision du propriétaire, le 20 décembre 2026 : « quand je dis Casino c'est la
+mécanique de récompense du joueur et non pas la décoration qui est
+importante ». Elle remplace la première version de cette section, rédigée le
+même jour, qui permettait le décor et refusait le mécanisme. L'idée de départ
+reste la sienne : plus les gens restent dans l'appli, plus leur
+luxembourgeois progresse.
 
-### La règle
+Le décor (rouleaux, chenillard, néons, jauges, tickets) reste permis ; il
+n'est que l'habillage. Ce qui compte, ce sont les quatre mécaniques choisies.
 
-**Le résultat est connu avant que l'animation commence.** C'est le jeu qui le
-décide (la réponse du joueur, la grille, le nombre tiré par Zuelwuert) ou la
-fréquence du mot (`Carnet.rarete`). L'animation ne fait que **montrer** ce qui
-est déjà gagné. Elle ne crée jamais de suspense sur une issue incertaine.
+### Les quatre mécaniques retenues
 
-Pour savoir si une animation est permise, on se demande : *si on la supprime,
-le joueur obtient-il exactement la même chose ?* Si oui, c'est du décor et elle
-est permise. Si non, c'est un mécanisme et elle est refusée.
+1. **Le bonus surprise mérité.** Après une bonne réponse, une chance de
+   gagner un bonus : une carte en plus, une finition brillante. C'est la
+   récompense variable des machines à sous, déclenchée par un mot réussi,
+   jamais par l'attente ni par un appui sur un bouton.
+2. **Le combo dans la partie.** Les bonnes réponses d'affilée font monter un
+   multiplicateur et une jauge, avec une grosse récompense au bout. Une
+   erreur remet le combo à zéro, sans autre pénalité.
+3. **Le jackpot de maîtrise.** Le plus gros lot (lumières, son, carte rare)
+   tombe quand un mot passe « acquis » dans les révisions
+   (`REVISION-CARNET.md`). La récompense la plus forte va à ce qui fait le
+   plus progresser.
+4. **Le quasi-gain et la relance.** Les rouleaux peuvent s'arrêter « juste à
+   côté » d'un meilleur lot, et un bouton propose de relancer. Choisi par le
+   propriétaire, contre l'avis de Claude qui le jugeait le levier le plus
+   addictif pour un public d'enfants : à appliquer avec les garde-fous
+   ci-dessous.
 
-### Permis
+### Les garde-fous
 
-- Des rouleaux qui s'arrêtent sur la lettre ou le chiffre que le joueur a
-  donné : les cases de Wuertriet, le compteur de Zuelwuert.
-- Des ampoules en chenillard, un néon ou un tableau qui s'allume pour fêter ce
-  qui est acquis : un mot trouvé, une grille finie, une très rare, une série
-  complète.
-- Une jauge de foire (le « tête de Turc ») qui monte jusqu'au nombre d'étoiles
-  de la carte : elle dit « ce mot est rare », pas « tu as eu de la chance ».
-- Un ticket à gratter dont le contenu est fixé d'avance et ne peut jamais
-  être « perdu » (Adventskalenner).
-- Un jeu d'adresse qui reprend le geste des rouleaux, quand c'est le coup
-  d'œil et le vocabulaire qui décident de l'issue, pas le hasard.
+- **Une relance se gagne par un mot.** « Relancer » ouvre une nouvelle
+  question ou une nouvelle grille : le joueur relance en rejouant, jamais en
+  touchant un levier à vide. Le quasi-gain montre ce que le **prochain mot
+  réussi** peut rapporter.
+- **La rareté d'une carte ne se tire pas.** Elle reste la fréquence du mot.
+  Le hasard ne décide que des bonus (carte en plus, finition, multiplicateur).
+- **Pas d'argent.** Ni mise, ni jeton, ni pièce, ni monnaie, ni achat
+  (section 7). Rien ne s'achète et rien ne se perd.
+- **Les chances sont affichées** pour chaque bonus tiré au hasard, en une
+  ligne sur l'écran du jeu.
+- **Pas d'imagerie de jeu d'argent** : ni cerises, ni 7, ni BAR, ni bandit
+  manchot. Le style reste celui de la Schueberfouer en carton peint (skill
+  `direction-artistique`). Le questionnaire de classement par âge du Play
+  Store demande s'il y a du jeu d'argent simulé : la réponse doit pouvoir
+  rester non.
+- **Rien ne sanctionne l'absence** : pas de série de jours, pas de rappel
+  insistant, pas de minuteur, pas d'offre qui expire (section 7).
+- **« Passer »** est offert dès le premier instant ; en animations réduites,
+  on montre directement l'état final ; les sons suivent `Sensations`, et
+  aucun son ne sanctionne une erreur.
 
-Le style à préférer est celui de la Schueberfouer en carton peint plutôt que
-celui de Las Vegas. Il reste dans le théâtre de papier (skill
-`direction-artistique`) et ne rappelle pas les jeux d'argent.
+### Comment juger une mécanique
 
-### Refusé
+On regarde ce qu'elle récompense : un mot réussi, un mot revu ou un mot
+acquis, c'est bon ; du temps passé ou un appui à vide, c'est refusé. La
+mesure du succès reste le nombre de mots passés « acquis » par semaine, et
+pas le nombre de minutes passées dans l'appli.
 
-- **Le quasi-gain.** Un rouleau ne s'arrête jamais « juste à côté » d'une
-  carte plus rare que celle obtenue. C'est le levier le plus manipulateur des
-  vraies machines.
-- **Le tirage au hasard** d'une rareté, d'une finition ou d'un bonus : la
-  règle de la section 7 tient, même pour du cosmétique.
-- **La mise, le levier, le bouton « relancer »**, les jetons, les pièces et
-  toute monnaie (section 7).
-- **L'imagerie de machine à sous** : cerises, 7, BAR, cloches de bandit
-  manchot. Le questionnaire de classement par âge du Play Store demande s'il y
-  a du jeu d'argent simulé, et un âge relevé écarterait l'appli des écoles.
-- **Tout ce qui pousse à prolonger la session** : enchaînement automatique des
-  parties, quota, minuteur, offre qui expire.
-
-### Les conditions de toute animation de ce genre
-
-- « Passer » est offert dès le premier instant, comme dans `Booster`.
-- En animations réduites, on montre directement l'état final.
-- Les durées et les sons suivent `Sensations` : rien au-delà de 400 ms sauf la
-  très rare et la série, et aucun son ne sanctionne une erreur.
-- L'animation se déclenche sur un moment d'apprentissage (mot trouvé, carte
-  acquise), pas sur un moment d'attente.
-
-### Pourquoi
-
-Le temps passé dans l'application n'est pas la mesure du progrès. Un mot se
-retient parce qu'on le rappelle à intervalles espacés, et c'est ce que font
-les boîtes de Leitner (`REVISION-CARNET.md` §3). Une mécanique qui pousse à
-enchaîner les parties travaille contre elles. Une récompense incertaine attire
-le regard sur l'attente du résultat plutôt que sur le mot. Enfin, le public de
-LuxKeyb compte des enfants, des écoles, des maisons relais et des communes.
-Une appli qu'un parent jugerait « addictive » perdrait ces portes.
-
-L'objectif est que les gens **reviennent souvent, peu de temps à chaque fois,
-avec toute leur attention sur le mot**. Si l'on veut savoir si une animation
-aide, on mesure le nombre de mots passés « acquis » par semaine, pas le
-nombre de minutes passées dans l'appli.
