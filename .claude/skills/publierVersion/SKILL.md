@@ -23,7 +23,7 @@ On ne committe et on ne pousse **que quand Medhi le demande**. « Commit et pous
 - **Y, le mineur** : +1 pour chaque fonction ajoutée ensuite dans ce même jeu ; il repart à 0 quand X monte.
 - **Z, le patch** : une correction.
 - Exemple : Wuertsich reçoit le tube néon, 47.0.0 ; la traduction dans sa liste, 47.1.0 ; une correction du néon, 47.1.1 ; Wuertmix ensuite, 48.0.0.
-- Une version par jeu ou par fonction, taguée et publiée au fur et à mesure, chacune après la fin du build de la précédente (voir « Un tag à la fois »).
+- Une version par jeu ou par fonction, publiée au fur et à mesure (voir « Pas de tag à pousser »).
 - Hors des jeux (clavier, dictionnaire, carnet), sans autre consigne : mineur pour une fonction nouvelle, patch pour une correction.
 
 **`android_keyboard/CHANGELOG.md`**, une entrée en tête, juste sous l'avertissement sur la base commune :
@@ -52,26 +52,24 @@ On ne committe et on ne pousse **que quand Medhi le demande**. « Commit et pous
 
 1. **Le commit de la fonction**, s'il n'est pas déjà fait : `feat(zone): …`, `fix(zone): …`, `docs(zone): …`, message en français, corps qui dit le pourquoi et comment ça a été vérifié (« Vérifié sur le A21s »).
 2. **Le commit de version**, qui ne touche que `CHANGELOG.md` et `build.gradle` : `chore(release): version X.Y.Z`.
-3. **Le tag**, léger, comme tous les précédents : `git tag vX.Y.Z`.
-4. **Pousser** : `git push origin main` puis `git push origin vX.Y.Z`.
+3. **Pousser `main`** : `git push origin main`. C'est tout : le workflow voit qu'aucun tag `vX.Y.Z` n'existe pour la version en tête du CHANGELOG, et la release le crée elle-même sur le commit poussé (job `release-info`, depuis le 20 décembre 2026).
 
 Chaque message se termine par les lignes d'attribution que donne la session (`Co-Authored-By`, `Claude-Session`).
 
-### Un tag à la fois, c'est la règle qui coûte le plus cher
+### Pas de tag à pousser
 
-Le job `create-release` de `.github/workflows/build-apk.yml` fait `checkout` de **`ref: main`**, pas du tag, puis exige que la première entrée du CHANGELOG soit celle du tag poussé. Si on pousse la 37.7.3 alors que le build de la 37.7.2 tourne encore, le CHANGELOG de `main` dit déjà 37.7.3 quand la 37.7.2 arrive à l'étape de release : elle échoue, sans release GitHub. C'est arrivé aux 37.7.2, 37.7.3 et 37.7.4.
+La session de Claude ne peut pas pousser de tag : le proxy refuse `git push` d'un tag (403) comme la création par l'API. C'est pourquoi le workflow crée le tag lui-même. Un tag poussé à la main depuis l'ordinateur de Medhi marche toujours, comme avant.
 
-Donc :
-- pousser un tag, **attendre que son run soit terminé et vert**, puis seulement préparer la version suivante ;
-- si Medhi veut plusieurs patchs d'affilée, les committer et les tagger quand même, mais pousser les tags un par un, chacun après la fin du run du précédent ; ou regrouper en une seule version.
-- La vraie correction (lire le CHANGELOG du tag, `ref: ${{ github.ref }}`) n'est pas faite : c'est une décision de Medhi, ne pas modifier le workflow sans son accord.
+Chaque run lit le CHANGELOG **de son propre commit** (plus `main`) : on peut pousser plusieurs versions coup sur coup sans attendre la fin du build de la précédente. Seule la version la plus haute devient « latest », celle que sert le bouton de téléchargement du site, même si les builds finissent dans le désordre.
+
+Conséquence à garder en tête : **tout push sur `main` dont le CHANGELOG annonce une version sans tag publie cette version**. Ne pas pousser une entrée de CHANGELOG avant que la version soit prête.
 
 ### Suivre le build
 
 Lancer en arrière-plan et être prévenu à la fin (le run met une quinzaine de minutes) :
 
 ```bash
-sleep 15; r=$(gh run list -L 5 | grep "vX.Y.Z" | awk -F'\t' '{print $7}' | head -1); echo "run=$r"
+sleep 15; r=$(gh api "repos/famibelle/LuxKeyb/actions/runs?head_sha=$(git rev-parse HEAD)" -q '.workflow_runs[] | select(.name | test("Build")) | .id' | head -1); echo "run=$r"
 until s=$(gh run view $r --json status,conclusion -q '.status+" "+.conclusion'); [[ $s == completed* ]]; do sleep 60; done
 echo "$s"; gh release view vX.Y.Z --json assets -q '.assets[].name'
 ```
@@ -120,6 +118,6 @@ Elle se fait **après** la release, par un commit `docs(nouveautes): …` pouss�
 - [ ] Ni `SuggestionEngine.kt` ni `BancEfficaciteTest.kt` dans `git diff --cached --stat` (s'ils appartiennent à une autre session).
 - [ ] Tests verts (`--rerun` si un asset a bougé).
 - [ ] CHANGELOG en mots de tous les jours ; `versionName` et `versionCode` à jour.
-- [ ] Un seul tag en vol ; run suivi jusqu'au bout, release vérifiée.
+- [ ] Run suivi jusqu'au bout, release vérifiée (tag créé par le workflow).
 - [ ] Page Nouveautés : image, `alt`, traductions en/de/pt, cartes filigranées sur les images fixes, GIF sans filigrane.
 - [ ] Rappel de l'AAB.
