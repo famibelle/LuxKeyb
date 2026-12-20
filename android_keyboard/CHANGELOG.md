@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [52.1.0] - 2026-12-20
+
+### ✨ Nouveautés
+
+- **Un bonus surprise après les bonnes réponses de Wuertlück.** Après chaque bonne réponse, une chance sur 5 de gagner un bonus : un brillant sur la carte du mot (1 sur 20), une carte en plus (1 sur 20), ou des points doublés (1 sur 10). Les chances sont écrites sous la jauge. Une carte brillante se reconnaît à ses reflets irisés et à ses étincelles dans les coins, dans le carnet comme dans la pochette. Le hasard ne change jamais la rareté d'une carte : elle reste celle du mot.
+
 ## [52.0.0] - 2026-12-20
 
 ### ✨ Nouveautés
