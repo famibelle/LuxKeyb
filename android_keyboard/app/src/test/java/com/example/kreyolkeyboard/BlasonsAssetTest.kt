@@ -51,7 +51,7 @@ class BlasonsAssetTest {
      * grille et n'arrivent que par un texte à trous, ce qui en fait des cartes
      * aussi valables que les autres.
      */
-    private fun lemmesJouables(avecTirages: Boolean = false): Set<String> {
+    private fun lemmesJouables(avecTirages: Boolean = false, toutesLangues: Boolean = false): Set<String> {
         val representant = HashMap<String, String>()
         val familles = actif("luxemburgish_familles.json").getJSONObject("familles")
         for (tete in familles.keys()) {
@@ -61,7 +61,13 @@ class BlasonsAssetTest {
             }
         }
         val lemmes = HashSet<String>()
-        for (nom in listOf("luxemburgish_crossword.json", "luxemburgish_chassecroise.json")) {
+        // Les grilles des quatre langues : un joueur à l'interface allemande
+        // joue `_de` (ChasseCroiseData.loadGrids). Depuis le LOD du
+        // 2026-12-18, « Coronavirus » ne sort plus que des grilles de et en.
+        val grillesDesLangues = listOf("crossword", "chassecroise").flatMap { jeu ->
+            (if (toutesLangues) listOf("", "_de", "_en", "_pt") else listOf("")).map { "luxemburgish_$jeu$it.json" }
+        }
+        for (nom in grillesDesLangues) {
             val grilles = actif(nom).getJSONArray("grilles")
             for (i in 0 until grilles.length()) {
                 val mots = grilles.getJSONObject(i).getJSONArray("mots")
@@ -164,7 +170,7 @@ class BlasonsAssetTest {
         // EssentielsAssetTest prouve que chacun a un jeu qui le donne.
         val essentiels = com.example.kreyolkeyboard.carnet.Essentiels
             .lire(File("src/main/assets/luxemburgish_essentiels.json").readText()).mots
-        val jouables = lemmesJouables(avecTirages = true) + motsImprimes() + essentiels
+        val jouables = lemmesJouables(avecTirages = true, toutesLangues = true) + motsImprimes() + essentiels
         for (lemme in blasons.keys()) {
             if (blasons.getJSONObject(lemme).optString("m").isEmpty()) continue
             assertTrue(

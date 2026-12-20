@@ -32,11 +32,13 @@ class FicheJeuTest {
     }
 
     @Test
-    fun `Wuertplaz a la courbe d'un jeu de cartes, sans garantie`() {
+    fun `Wuertplaz a la courbe d'un jeu de cartes, et promet une peu commune`() {
         val s = FicheJeu.calculer(ctx, JeuCarte.WUERTPLAZ)
-        // Mesuré le 2026-12-12 : des grilles n'ont que des mots communs, la
-        // fiche ne promet donc rien. Si cela change, relire la fiche.
-        assertNull(s.garantie)
+        // Mesuré le 2026-12-20, après le LOD du 18 décembre : chaque grille
+        // française a au moins une peu commune, la fiche le promet d'elle-même
+        // (le 2026-12-12, des grilles n'avaient que des communs). Si cela
+        // change, relire la fiche.
+        assertEquals(Rarete.PEU_COMMUN, s.garantie)
         assertTrue(s.mots.size > 1000)
         assertTrue(s.parGrille!! > 5f)
         assertEquals(1f, s.parts.values.sum(), 0.001f)

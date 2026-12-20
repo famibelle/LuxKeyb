@@ -23,6 +23,7 @@
   "bateau",
   "batiment",
   "beurre",
+  "bibliotheque",
   "biere",
   "billets",
   "boeuf",
@@ -101,6 +102,7 @@
   "globe",
   "grand_mere",
   "grand_pere",
+  "grue",
   "guepe",
   "helicoptere",
   "homme",
@@ -127,6 +129,7 @@
   "maison",
   "mallette",
   "marteau",
+  "mathematiques",
   "medicament",
   "mere",
   "merle",
@@ -201,7 +204,6 @@
   "tiroir",
   "toilettes",
   "tomate",
-  "tour_eiffel",
   "train",
   "tram",
   "tunnel",
@@ -238,13 +240,6 @@
   "aspirateur": {
    "Staubsauger": [
     "fr",
-    "de",
-    "en",
-    "pt"
-   ]
-  },
-  "bibliotheque": {
-   "Bibliothéik": [
     "de",
     "en",
     "pt"
@@ -289,11 +284,6 @@
     "de"
    ]
   },
-  "grue": {
-   "Kran": [
-    "de"
-   ]
-  },
   "hetre": {
    "Bich": [
     "fr",
@@ -310,14 +300,8 @@
     "pt"
    ]
   },
-  "mathematiques": {
-   "Mathematik": [
-    "de"
-   ]
-  },
   "or": {
    "Gold": [
-    "de",
     "en"
    ]
   },
@@ -331,16 +315,22 @@
     "fr"
    ]
   },
-  "virus": {
-   "Coronavirus": [
+  "tour_eiffel": {
+   "Paräis": [
     "fr",
     "de",
     "en",
     "pt"
    ]
+  },
+  "virus": {
+   "Coronavirus": [
+    "fr",
+    "pt"
+   ]
   }
  },
- "generated": "2026-12-05",
+ "generated": "2026-12-20",
  "langues": [
   "fr",
   "de",
