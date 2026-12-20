@@ -493,6 +493,12 @@ est publié. La récompense se prend, elle ne se reçoit pas.
 À faire d'abord si on le fait : **14** et **19**, qui tiennent chacune en
 quelques lignes.
 
+*Suite le 2026-12-20 :* une vidéo du propriétaire (un sachet du commerce
+incliné sous une lampe) a donné dix-huit idées de plus pour le sachet : le
+reflet qui suit l'inclinaison, le voile qui délave l'image, le sachet bombé,
+l'ombre portée, les plis du film, la face en couches… Elles sont détaillées
+dans `IDEES-POCHETTE.md`.
+
 ### Le son de l'ouverture
 
 *Noté le 2026-12-12, d'après les pistes son des vidéos (analysées, pas
