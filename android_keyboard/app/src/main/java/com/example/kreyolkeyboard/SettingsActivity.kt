@@ -57,6 +57,8 @@ import com.example.kreyolkeyboard.wordsearch.WordSearchWord
 import com.example.kreyolkeyboard.wordsearch.WordSearchDifficulty
 import com.example.kreyolkeyboard.wordsearch.WordSearchThemes
 import com.example.kreyolkeyboard.wordsearch.WordSearchGridAdapter
+import com.example.kreyolkeyboard.wuertriet.RouleauView
+import com.example.kreyolkeyboard.wuertriet.Rouleaux
 import com.example.kreyolkeyboard.wuertriet.WuertrietData
 import com.example.kreyolkeyboard.wuertriet.WuertrietRow
 import com.example.kreyolkeyboard.wuertriet.LetterState
@@ -6823,6 +6825,13 @@ class SettingsActivity : AppCompatActivity() {
             var gameOver = false
             val rows = mutableListOf<WuertrietRow>()
             val letterBestState = mutableMapOf<Char, LetterState>()
+
+            /**
+             * La partie est finie (gagnée : `true`, perdue : `false`), mais
+             * ses rouleaux tournaient encore : la fin reste à jouer. Une
+             * rotation pendant ce temps-là la joue dans le nouvel écran.
+             */
+            var finEnAttente: Boolean? = null
         }
 
         private val memoire by lazy {
@@ -6843,6 +6852,9 @@ class SettingsActivity : AppCompatActivity() {
 
         private lateinit var boutonCarnet: TextView
         private var pochette: View? = null
+
+        /** Les rouleaux de la rangée qui vient d'être jouée, tant qu'ils tournent. */
+        private val rouleaux = mutableListOf<RouleauView>()
 
         override fun onCreateView(
             inflater: LayoutInflater,
@@ -7152,16 +7164,43 @@ class SettingsActivity : AppCompatActivity() {
             return rootView!!
         }
 
-        private fun renderBoard() {
+        /**
+         * Dessine la grille des essais. La rangée [enRouleaux], si elle est
+         * donnée, est faite de [RouleauView] immobiles, que [faireTourner]
+         * lance ensuite ; les autres sont des cases fixes.
+         */
+        private fun renderBoard(enRouleaux: Int = -1) {
             val activity = requireActivity()
             gridBoard.removeAllViews()
-            rows.forEach { row ->
+            rouleaux.clear()
+            rows.forEachIndexed { rang, row ->
                 val rowLayout = LinearLayout(activity).apply {
                     orientation = LinearLayout.HORIZONTAL
                     layoutParams = LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
                     ).apply { bottomMargin = 6 }
+                }
+                if (rang == enRouleaux) {
+                    row.letters.forEachIndexed { index, letter ->
+                        val state = row.states[index]
+                        val rouleau = RouleauView(
+                            activity,
+                            Rouleaux.bande(letter ?: ' ', targetWord.getOrElse(index) { ' ' }, index),
+                            state.color(),
+                            lettreBlanche = state != LetterState.EMPTY
+                        ).apply {
+                            layoutParams = LinearLayout.LayoutParams(0, 88, 1f).apply {
+                                if (index > 0) marginStart = 6
+                            }
+                        }
+                        rouleaux += rouleau
+                        rowLayout.addView(rouleau)
+                    }
+                    // Toucher la rangée arrête tous les rouleaux d'un coup.
+                    rowLayout.setOnClickListener { rouleaux.toList().forEach { it.finir() } }
+                    gridBoard.addView(rowLayout)
+                    return@forEachIndexed
                 }
                 row.letters.forEachIndexed { index, letter ->
                     val state = row.states[index]
@@ -7182,6 +7221,50 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        /**
+         * Lance les rouleaux de la rangée qui vient d'être dessinée : ils
+         * s'arrêtent de gauche à droite, chacun avec le tic d'une lettre
+         * posée. Une rangée gagnante finit par un chenillard (la vague passe
+         * deux fois) et le son d'un mot trouvé. [apres] suit le dernier arrêt.
+         */
+        private fun faireTourner(gagne: Boolean, apres: () -> Unit) {
+            val tournants = rouleaux.toList()
+            if (tournants.isEmpty()) {
+                apres()
+                return
+            }
+            var arretes = 0
+            tournants.forEachIndexed { rang, rouleau ->
+                rouleau.lancer(Rouleaux.duree(rang)) {
+                    Sensations.jouer(rouleau, Sensations.Geste.LETTRE)
+                    arretes++
+                    if (arretes == tournants.size) {
+                        if (gagne) {
+                            Sensations.jouer(rouleau, Sensations.Geste.MOT_TROUVE)
+                            for (tour in 0..1) {
+                                rouleau.postDelayed({
+                                    if (rouleau.isAttachedToWindow) {
+                                        com.example.kreyolkeyboard.crossword.Fanfare.vague(tournants, true)
+                                    }
+                                }, 220L + tour * 420L)
+                            }
+                        }
+                        apres()
+                    }
+                }
+            }
+        }
+
+        /** Ce qui attendait l'arrêt des rouleaux : la légende des lettres, puis la fin de partie. */
+        private fun apresRouleaux() {
+            if (!isAdded) return
+            afficherLegende()
+            memoire.finEnAttente?.let { gagne ->
+                memoire.finEnAttente = null
+                endGame(gagne)
+            }
+        }
+
         /** Après une rotation : la même grille d'essais, la même légende. */
         private fun reprendre() {
             Pochette.rafraichir(boutonCarnet, requireActivity())
@@ -7194,6 +7277,12 @@ class SettingsActivity : AppCompatActivity() {
                 WuertrietData.MAX_ATTEMPTS
             )
             afficherLegende()
+            // Les rouleaux tournaient quand l'écran a tourné : la fin de
+            // partie qu'ils attendaient se joue maintenant.
+            memoire.finEnAttente?.let { gagne ->
+                memoire.finEnAttente = null
+                endGame(gagne)
+            }
         }
 
         private fun startNewGame() {
@@ -7201,6 +7290,7 @@ class SettingsActivity : AppCompatActivity() {
             targetWord = WuertrietData.pickRandomWord(activity)
             currentAttempt = 0
             gameOver = false
+            memoire.finEnAttente = null
             letterBestState.clear()
             enleverPochette()
             Pochette.rafraichir(boutonCarnet, activity)
@@ -7260,35 +7350,46 @@ class SettingsActivity : AppCompatActivity() {
             venuDUneSuggestion = false
 
             val states = WuertrietData.evaluateGuess(targetWord, guess)
-            rows[currentAttempt] = WuertrietRow(guess.toList(), states)
-            renderBoard()
+            val rang = currentAttempt
+            rows[rang] = WuertrietRow(guess.toList(), states)
             updateLegend(guess, states)
 
             val won = states.all { it == LetterState.CORRECT }
-            // Un essai qui ne gagne pas n'est pas une faute : il renseigne. Il
-            // a donc le tic d'une lettre posée, pas la secousse d'un refus ;
-            // seule une saisie que le jeu rejette en reçoit une.
-            view?.let {
-                Sensations.jouer(
-                    it,
-                    if (won) Sensations.Geste.MOT_TROUVE else Sensations.Geste.LETTRE
-                )
-            }
             currentAttempt++
 
-            when {
-                won -> {
-                    gameOver = true
-                    endGame(true)
+            // Tout est décidé avant que rien ne tourne : les couleurs, la
+            // légende, la fin de partie. Les rouleaux ne font que le montrer.
+            val fin: Boolean? = when {
+                won -> true
+                currentAttempt >= WuertrietData.MAX_ATTEMPTS -> false
+                else -> null
+            }
+            if (fin != null) {
+                gameOver = true
+                memoire.finEnAttente = fin
+                editGuess.isEnabled = false
+                btnSubmit.isEnabled = false
+            } else {
+                editGuess.setText("")
+                tvAttempts.text = getString(R.string.sa_essai, currentAttempt + 1, WuertrietData.MAX_ATTEMPTS)
+            }
+
+            if (Pochette.animationsReduites(activity)) {
+                renderBoard()
+                // Un essai qui ne gagne pas n'est pas une faute : il renseigne.
+                // Il a donc le tic d'une lettre posée, pas la secousse d'un
+                // refus ; seule une saisie que le jeu rejette en reçoit une.
+                view?.let {
+                    Sensations.jouer(
+                        it,
+                        if (won) Sensations.Geste.MOT_TROUVE else Sensations.Geste.LETTRE
+                    )
                 }
-                currentAttempt >= WuertrietData.MAX_ATTEMPTS -> {
-                    gameOver = true
-                    endGame(false)
-                }
-                else -> {
-                    editGuess.setText("")
-                    tvAttempts.text = getString(R.string.sa_essai, currentAttempt + 1, WuertrietData.MAX_ATTEMPTS)
-                }
+                apresRouleaux()
+            } else {
+                renderBoard(enRouleaux = rang)
+                val mot = targetWord
+                faireTourner(won) { if (isAdded && targetWord == mot) apresRouleaux() }
             }
         }
 
@@ -7313,7 +7414,8 @@ class SettingsActivity : AppCompatActivity() {
                     letterBestState[letter] = newState
                 }
             }
-            afficherLegende()
+            // La légende ne s'affiche qu'à l'arrêt des rouleaux
+            // ([apresRouleaux]) : elle donnerait les couleurs avant eux.
         }
 
         private fun afficherLegende() {
