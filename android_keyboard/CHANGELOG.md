@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [52.3.0] - 2026-12-20
+
+### ✨ Nouveautés
+
+- **Wuertlück donne des étoiles à la fin de chaque partie.** Une étoile à partir de 5 bonnes réponses sur 10, deux à partir de 8, trois sans faute. Elles s'allument une à une au-dessus du score, et votre meilleur résultat reste affiché sur le bouton de la difficulté (« Normal ★★☆ »). Un nouveau record est signalé dans le bilan. **Bouquet final :** la série de bonnes réponses en cours à la fin de la partie rapporte un point par réponse d'affilée.
+
 ## [52.2.0] - 2026-12-20
 
 ### ✨ Nouveautés
