@@ -1043,4 +1043,21 @@
     <string name="bonus_chances">🎁 Depois de cada resposta certa: ✨ brilho 1 em %1$d · 🃏 carta extra 1 em %2$d · ⚡ pontos a dobrar 1 em %3$d</string>
     <string name="bonus_regle">Bónus surpresa: depois de cada resposta certa, 1 hipótese em 5 de ganhar um bónus. 1 em 20 de a carta da palavra ganhar um brilho, 1 em 20 de ganhar uma carta extra, 1 em 10 de a resposta contar a dobrar. O acaso nunca muda a raridade de uma carta: continua a ser a da palavra.</string>
     <string name="carte_brillante">Carta brilhante</string>
+    <!-- Quasi-gain et relance (recompense/QuasiGain.kt, EncoreUnCoup.kt) -->
+    <string name="quasi_presque">Quase!</string>
+    <string name="quasi_brillant_a_cote">O brilho estava mesmo ao lado.</string>
+    <string name="quasi_relancer">🎡 Rodar outra vez: uma palavra nova</string>
+    <string name="rouleau_brillant">✨ Brilho</string>
+    <string name="rouleau_carte">🃏 Carta extra</string>
+    <string name="rouleau_double">⚡ Pontos ×2</string>
+    <string name="encore_titre">Mais uma tentativa</string>
+    <string name="encore_offre">%1$d em %2$d, falta «%3$s». Acerte numa palavra da sua coleção e volta a jogar a pergunta falhada.</string>
+    <string name="encore_reviser">Rever uma palavra: %s</string>
+    <string name="encore_question">O que quer dizer «%s»?</string>
+    <string name="encore_source">Uma palavra da sua coleção</string>
+    <string name="encore_juste">✅ Richteg! %1$s: %2$s. Volta a jogar a pergunta falhada.</string>
+    <string name="encore_faux">«%1$s» quer dizer %2$s. Desta vez não há nova tentativa, e não se perde nada.</string>
+    <string name="encore_rejouer">Jogar outra vez a pergunta falhada</string>
+    <string name="encore_rattrape">✅ Recuperada! A carta «%s» é sua.</string>
+    <string name="relance_regle">Quase: quando um bónus dá pontos a dobrar, o rolo mostra o brilho mesmo ao lado, e o botão «Rodar outra vez» abre uma palavra nova: é a resposta certa seguinte que volta a tentar a sorte. Mais uma tentativa: se falhou uma pergunta, no fim da partida acerte numa palavra da sua coleção para a voltar a jogar e ganhar a carta. A pontuação não muda.</string>
 </resources>

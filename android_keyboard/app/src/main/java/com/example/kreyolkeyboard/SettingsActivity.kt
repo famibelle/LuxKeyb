@@ -77,6 +77,9 @@ import com.example.kreyolkeyboard.crossword.Encouragements
 import com.example.kreyolkeyboard.crossword.Fanfare
 import com.example.kreyolkeyboard.recompense.BonusSurprise
 import com.example.kreyolkeyboard.recompense.Combo
+import com.example.kreyolkeyboard.recompense.EncoreUnCoup
+import com.example.kreyolkeyboard.recompense.QuasiGain
+import com.example.kreyolkeyboard.recompense.RouleauBonus
 import com.example.kreyolkeyboard.recompense.JaugeCombo
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseData
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseSession
@@ -7559,6 +7562,20 @@ class SettingsActivity : AppCompatActivity() {
             var combo = Combo.Etat()
             /** Ce que la question en cours a rapporté de plus : carte, bonus. */
             var annonces: List<String> = emptyList()
+            /** La réponse en cours a montré un quasi-gain : le bouton propose de relancer. */
+            var relance = false
+            /** Les questions manquées de la manche, dans l'ordre. */
+            val manquees = mutableListOf<Int>()
+            /** Où en est la manche : voir [EncoreUnCoup.Etape]. */
+            var etape = EncoreUnCoup.Etape.MANCHE
+            var encoreJoue = false
+            /** Le mot de carnet d'« Encore un coup », son sens et les sens proposés. */
+            var motRevise = ""
+            var sensJuste = ""
+            var sensProposes: List<String> = emptyList()
+            var revisionReussie = false
+            /** Les propositions de la question rejouée, remélangées. */
+            var rattrapage: List<String> = emptyList()
         }
 
         private val memoire by lazy {
@@ -7875,7 +7892,8 @@ class SettingsActivity : AppCompatActivity() {
                         val rulesText = TextView(activity).apply {
                             text = getString(R.string.sa_chaque_phrase_est_une_phrase) +
                                 "\n\n" + getString(R.string.combo_regle) +
-                                "\n\n" + getString(R.string.bonus_regle)
+                                "\n\n" + getString(R.string.bonus_regle) +
+                                "\n\n" + getString(R.string.relance_regle)
                             textSize = 14f
                             setTextColor(Color.parseColor("#333333"))
                         }
@@ -7920,6 +7938,10 @@ class SettingsActivity : AppCompatActivity() {
             neuves.clear()
             combo = Combo.Etat()
             memoire.annonces = emptyList()
+            memoire.relance = false
+            memoire.manquees.clear()
+            memoire.etape = EncoreUnCoup.Etape.MANCHE
+            memoire.encoreJoue = false
             jaugeCombo.montrer(combo, anime = false)
             Fanfare.retirer(pastilleCri)
             enleverPochette()
@@ -7946,13 +7968,35 @@ class SettingsActivity : AppCompatActivity() {
             progressBar.max = maxOf(1, round.size)
             val choisi = memoire.choisi
             val annonces = memoire.annonces
+            val relance = memoire.relance
             progressBar.progress = if (choisi >= 0) questionIndex + 1 else questionIndex
             highlightDifficulty()
+            when (memoire.etape) {
+                EncoreUnCoup.Etape.OFFRE -> {
+                    jaugeCombo.montrer(combo, anime = false)
+                    proposerEncoreUnCoup()
+                    return
+                }
+                EncoreUnCoup.Etape.REVISION -> {
+                    jaugeCombo.montrer(combo, anime = false)
+                    montrerRevision()
+                    if (choisi >= 0) { answered = true; memoire.choisi = choisi; verdictRevision(choisi) }
+                    return
+                }
+                EncoreUnCoup.Etape.RATTRAPAGE -> {
+                    jaugeCombo.montrer(combo, anime = false)
+                    montrerRattrapage()
+                    if (choisi >= 0) { answered = true; memoire.choisi = choisi; verdictRattrapage(choisi) }
+                    return
+                }
+                EncoreUnCoup.Etape.MANCHE -> Unit
+            }
             renderQuestion()
             if (choisi >= 0) {
                 answered = true
                 memoire.choisi = choisi
                 memoire.annonces = annonces
+                memoire.relance = relance
                 jaugeCombo.montrer(combo, anime = false, annonces = annonces)
                 montrerVerdict(choisi)
             }
@@ -7986,6 +8030,7 @@ class SettingsActivity : AppCompatActivity() {
             answered = false
             memoire.choisi = -1
             memoire.annonces = emptyList()
+            memoire.relance = false
             jaugeCombo.montrer(combo, anime = false)
 
             tvProgress.text = getString(R.string.sa_question, questionIndex + 1, round.size)
@@ -8044,6 +8089,15 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun onOptionChosen(position: Int) {
             if (answered || round.isEmpty()) return
+            when (memoire.etape) {
+                EncoreUnCoup.Etape.OFFRE -> {
+                    if (position == 0) commencerRevision() else endRound()
+                    return
+                }
+                EncoreUnCoup.Etape.REVISION -> { repondreRevision(position); return }
+                EncoreUnCoup.Etape.RATTRAPAGE -> { repondreRattrapage(position); return }
+                EncoreUnCoup.Etape.MANCHE -> Unit
+            }
             val question = round[questionIndex]
             val choix = question.options.getOrNull(position) ?: return
             answered = true
@@ -8060,6 +8114,8 @@ class SettingsActivity : AppCompatActivity() {
                 score++
                 tvScore.text = "$score / ${round.size}"
                 encarter(question.answer)
+            } else {
+                memoire.manquees += questionIndex
             }
             compterCombo(question, juste)
 
@@ -8082,7 +8138,7 @@ class SettingsActivity : AppCompatActivity() {
                 }
             }
             val bonus = if (juste) bonusSurprise(question) else null
-            bonus?.let { annonces += it }
+            bonus?.let { annonces += it.second }
             memoire.annonces = annonces
             jaugeCombo.montrer(combo, anime, annonces)
             if (!juste) {
@@ -8090,12 +8146,19 @@ class SettingsActivity : AppCompatActivity() {
                 return
             }
             if (bonus != null) {
-                // Le bonus prend la place du cri : un seul message à la fois.
-                poser { hote, hauteur ->
-                    Fanfare.afficher(
-                        hote, optionsContainer, getString(R.string.bonus_titre), bonus,
-                        BonusSurprise.STYLE, anime, hauteur
-                    )
+                // Le rouleau prend la place du cri : un seul message à la fois.
+                // Des points doublés s'arrêtent juste avant le brillant : c'est
+                // le quasi-gain, et le bouton suivant propose de relancer.
+                val (lot, gain) = bonus
+                val voisin = QuasiGain.voisin(lot)
+                memoire.relance = voisin != null
+                val titre = if (voisin != null) getString(R.string.quasi_presque) else getString(R.string.bonus_titre)
+                val texte = if (voisin == BonusSurprise.Lot.BRILLANT) gain + "\n" + getString(R.string.quasi_brillant_a_cote) else gain
+                val libelles = RouleauBonus.Libelles(
+                    getString(R.string.rouleau_brillant), getString(R.string.rouleau_carte), getString(R.string.rouleau_double)
+                )
+                poser { hote, _ ->
+                    RouleauBonus.montrer(hote, optionsContainer, lot, libelles, titre, texte, anime)
                 }
                 return
             }
@@ -8131,23 +8194,23 @@ class SettingsActivity : AppCompatActivity() {
          * qui ne peut pas se donner (carte déjà brillante, aucun mot en plus)
          * devient « points doublés » : voir [BonusSurprise].
          */
-        private fun bonusSurprise(question: ClozeQuestion): String? {
+        private fun bonusSurprise(question: ClozeQuestion): Pair<BonusSurprise.Lot, String>? {
             val ctx = context ?: return null
             var lot = BonusSurprise.tirer(hasard) ?: return null
             if (lot == BonusSurprise.Lot.BRILLANT) {
                 if (Carnet.faireBriller(ctx, question.answer)) {
                     Pochette.rafraichir(boutonCarnet, ctx)
-                    return getString(R.string.bonus_brillant, question.answer)
+                    return lot to getString(R.string.bonus_brillant, question.answer)
                 }
                 lot = BonusSurprise.Lot.DOUBLE
             }
             if (lot == BonusSurprise.Lot.CARTE) {
-                donnerUneCarte(question)?.let { return getString(R.string.combo_carte_en_plus, it) }
+                donnerUneCarte(question)?.let { return lot to getString(R.string.combo_carte_en_plus, it) }
                 lot = BonusSurprise.Lot.DOUBLE
             }
             val avant = combo.points
             combo = combo.doubler()
-            return getString(R.string.bonus_double, combo.points - avant)
+            return BonusSurprise.Lot.DOUBLE to getString(R.string.bonus_double, combo.points - avant)
         }
 
         /** Pose une pastille au-dessus des propositions, du côté opposé à la bonne réponse. */
@@ -8216,18 +8279,198 @@ class SettingsActivity : AppCompatActivity() {
 
             progressBar.progress = questionIndex + 1
             btnNext.visibility = View.VISIBLE
-            btnNext.text =
-                if (questionIndex + 1 >= round.size) getString(R.string.sa_voir_le_resultat)
-                else getString(R.string.sa_question_suivante)
+            btnNext.text = when {
+                questionIndex + 1 >= round.size -> getString(R.string.sa_voir_le_resultat)
+                memoire.relance -> getString(R.string.quasi_relancer)
+                else -> getString(R.string.sa_question_suivante)
+            }
         }
 
         private fun goToNextQuestion() {
+            when (memoire.etape) {
+                EncoreUnCoup.Etape.REVISION -> {
+                    if (memoire.revisionReussie) commencerRattrapage() else endRound()
+                    return
+                }
+                EncoreUnCoup.Etape.RATTRAPAGE, EncoreUnCoup.Etape.OFFRE -> {
+                    endRound()
+                    return
+                }
+                EncoreUnCoup.Etape.MANCHE -> Unit
+            }
             if (questionIndex + 1 >= round.size) {
-                endRound()
+                if (EncoreUnCoup.offert(memoire.manquees.size, memoire.encoreJoue) && preparerRevision()) {
+                    memoire.etape = EncoreUnCoup.Etape.OFFRE
+                    memoire.encoreJoue = true
+                    proposerEncoreUnCoup()
+                } else {
+                    endRound()
+                }
                 return
             }
             questionIndex++
             renderQuestion()
+        }
+
+        /**
+         * Choisit le mot de carnet d'« Encore un coup » et ses sens proposés.
+         * Faux s'il n'y a pas de mot à revoir ou pas assez de leurres : on va
+         * alors au bilan comme avant.
+         */
+        private fun preparerRevision(): Boolean {
+            val ctx = context ?: return false
+            val glose = { m: String -> TranslationDictionary.traduire(ctx, m) }
+            val exclus = round.flatMap { it.options }.toSet() + gagnes
+            val mot = EncoreUnCoup.motARevoir(
+                aRevoir = Carnet.file(ctx).map { it.forme },
+                carnet = Carnet.cartes(ctx).map { it.forme },
+                exclus = exclus,
+                glose = glose
+            ) ?: return false
+            val juste = EncoreUnCoup.sens(glose(mot) ?: return false)
+            val leurres = round.flatMap { it.options }.mapNotNull { glose(it)?.let(EncoreUnCoup::sens) }
+            val proposes = EncoreUnCoup.propositions(juste, leurres, kotlin.random.Random.Default)
+            if (proposes.size < EncoreUnCoup.PROPOSITIONS) return false
+            memoire.motRevise = mot
+            memoire.sensJuste = juste
+            memoire.sensProposes = proposes
+            return true
+        }
+
+        /** Les boutons de propositions, remplis avec [textes] et remis à neuf. */
+        private fun remplirBoutons(textes: List<String>, couleur: Int = couleurNeutre) {
+            optionButtons.forEachIndexed { i, bouton ->
+                val t = textes.getOrNull(i)
+                bouton.visibility = if (t == null) View.GONE else View.VISIBLE
+                bouton.text = t ?: ""
+                bouton.isEnabled = true
+                bouton.setBackgroundColor(couleur)
+            }
+        }
+
+        /** Fige les boutons : [juste] en vert, [touche] en rouge s'il est faux. */
+        private fun figerBoutons(textes: List<String>, juste: String, touche: Int) {
+            optionButtons.forEachIndexed { i, bouton ->
+                bouton.isEnabled = false
+                bouton.setBackgroundColor(
+                    when {
+                        textes.getOrNull(i) == juste -> couleurJuste
+                        i == touche -> couleurFausse
+                        else -> couleurInerte
+                    }
+                )
+            }
+        }
+
+        /** L'offre de fin de manche : réviser un mot pour rejouer une question manquée. */
+        private fun proposerEncoreUnCoup() {
+            Fanfare.retirer(pastilleCri)
+            answered = false
+            memoire.choisi = -1
+            val manquee = round[memoire.manquees.first()]
+            tvProgress.text = getString(R.string.encore_titre)
+            tvSentence.text = getString(R.string.encore_offre, score, round.size, manquee.answer)
+            tvSource.text = ""
+            tvFeedback.visibility = View.GONE
+            btnNext.visibility = View.INVISIBLE
+            remplirBoutons(listOf(
+                getString(R.string.encore_reviser, memoire.motRevise),
+                getString(R.string.sa_voir_le_resultat)
+            ))
+            optionButtons[0].setBackgroundColor(Color.parseColor(Encres.ORANGE))
+            optionButtons[1].setBackgroundColor(couleurInerte)
+        }
+
+        private fun commencerRevision() {
+            memoire.etape = EncoreUnCoup.Etape.REVISION
+            memoire.revisionReussie = false
+            montrerRevision()
+        }
+
+        private fun montrerRevision() {
+            answered = false
+            memoire.choisi = -1
+            tvProgress.text = getString(R.string.encore_titre)
+            tvSentence.text = getString(R.string.encore_question, memoire.motRevise)
+            tvSource.text = getString(R.string.encore_source)
+            tvFeedback.visibility = View.GONE
+            btnNext.visibility = View.INVISIBLE
+            remplirBoutons(memoire.sensProposes)
+        }
+
+        private fun repondreRevision(position: Int) {
+            val choix = memoire.sensProposes.getOrNull(position) ?: return
+            answered = true
+            memoire.choisi = position
+            memoire.revisionReussie = choix == memoire.sensJuste
+            view?.let {
+                Sensations.jouer(
+                    it,
+                    if (memoire.revisionReussie) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
+                )
+            }
+            verdictRevision(position)
+        }
+
+        private fun verdictRevision(position: Int) {
+            val juste = memoire.sensProposes.getOrNull(position) == memoire.sensJuste
+            figerBoutons(memoire.sensProposes, memoire.sensJuste, position)
+            tvFeedback.apply {
+                text = if (juste) getString(R.string.encore_juste, memoire.motRevise, memoire.sensJuste)
+                       else getString(R.string.encore_faux, memoire.motRevise, memoire.sensJuste)
+                setTextColor(if (juste) couleurJuste else couleurFausse)
+                visibility = View.VISIBLE
+            }
+            btnNext.visibility = View.VISIBLE
+            btnNext.text = if (juste) getString(R.string.encore_rejouer) else getString(R.string.sa_voir_le_resultat)
+        }
+
+        private fun commencerRattrapage() {
+            memoire.etape = EncoreUnCoup.Etape.RATTRAPAGE
+            memoire.rattrapage = round[memoire.manquees.first()].options.shuffled()
+            montrerRattrapage()
+        }
+
+        private fun montrerRattrapage() {
+            answered = false
+            memoire.choisi = -1
+            val question = round[memoire.manquees.first()]
+            tvProgress.text = getString(R.string.encore_titre)
+            tvSentence.text = sentenceWithBlank(question)
+            tvSource.text = getString(R.string.sa_phrase_du_corpus, question.source)
+            tvFeedback.visibility = View.GONE
+            btnNext.visibility = View.INVISIBLE
+            remplirBoutons(memoire.rattrapage)
+        }
+
+        private fun repondreRattrapage(position: Int) {
+            val question = round[memoire.manquees.first()]
+            val choix = memoire.rattrapage.getOrNull(position) ?: return
+            answered = true
+            memoire.choisi = position
+            val juste = choix == question.answer
+            view?.let {
+                Sensations.jouer(it, if (juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE)
+            }
+            // La question rattrapée donne sa carte, pas un point : le score
+            // reste celui de la manche.
+            if (juste) encarter(question.answer)
+            verdictRattrapage(position)
+        }
+
+        private fun verdictRattrapage(position: Int) {
+            val question = round[memoire.manquees.first()]
+            val juste = memoire.rattrapage.getOrNull(position) == question.answer
+            figerBoutons(memoire.rattrapage, question.answer, position)
+            tvSentence.text = sentenceWithAnswer(question)
+            tvFeedback.apply {
+                text = if (juste) getString(R.string.encore_rattrape, question.answer)
+                       else getString(R.string.sa_la_phrase_disait, question.answer)
+                setTextColor(if (juste) couleurJuste else couleurFausse)
+                visibility = View.VISIBLE
+            }
+            btnNext.visibility = View.VISIBLE
+            btnNext.text = getString(R.string.sa_voir_le_resultat)
         }
 
         /**
