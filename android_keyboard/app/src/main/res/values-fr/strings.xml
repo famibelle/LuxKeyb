@@ -1077,4 +1077,8 @@
     <string name="joker_gagne_serie">🃏 Joker gagné : %1$d bonnes réponses d\'affilée</string>
     <string name="joker_gagne_mot">🃏 Joker gagné : « %1$s », un mot de %2$d lettres</string>
     <string name="joker_regle">Joker : un mot de %1$d lettres ou plus, ou %2$d bonnes réponses d\'affilée, vous donnent un joker. Il retire deux mauvaises réponses de la question en cours. Vous n\'en tenez qu\'un à la fois, et il s\'arrête à la fin de la partie.</string>
+    <string name="maitrise_titre">🏆 Acquis !</string>
+    <string name="maitrise_gain">La carte « %s » brille désormais</string>
+    <string name="maitrise_bilan">🏆 Acquis aujourd\'hui : %s. Ces cartes brillent désormais.</string>
+    <string name="maitrise_regle">Jackpot : quand une révision fait passer un mot à « acquis », sa carte reçoit un brillant pour de bon. Aucune chance là-dedans : c\'est votre mémoire qui le gagne.</string>
 </resources>

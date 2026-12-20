@@ -1,6 +1,8 @@
 package com.example.kreyolkeyboard.carnet
 
 import com.example.kreyolkeyboard.R
+import com.example.kreyolkeyboard.crossword.Fanfare
+import com.example.kreyolkeyboard.recompense.BonusSurprise
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
@@ -63,7 +65,8 @@ class VueWidderhuelen(
     private val hote: ViewGroup,
     private val paquet: List<ContenuCarte>,
     private val monteesParLeClavier: List<String>,
-    private val surNotation: (forme: String, verdict: Verdict) -> Unit,
+    /** Note la carte ; rend vrai quand elle vient de passer « acquise ». */
+    private val surNotation: (forme: String, verdict: Verdict) -> Boolean,
     private val surFin: () -> Unit,
     /**
      * La session à poursuivre. Neuve par défaut ; après une rotation, celle
@@ -102,6 +105,9 @@ class VueWidderhuelen(
     private lateinit var tvProgres: TextView
 
     private var dos: DosRevision? = null
+
+    /** La pastille du jackpot de maîtrise, tant qu'elle est à l'écran. */
+    private var pastille: View? = null
 
     /** La face de la question posée, préparée cachée derrière le dos. */
     private var reponse: Reponse? = null
@@ -407,15 +413,37 @@ class VueWidderhuelen(
         // Deux notes qui montent, ou une note seule : jamais un buzzer, jamais
         // une chute. Celui qui révise se trompe la moitié du temps par
         // construction, le son ne doit pas le lui reprocher.
+        val acquise = session.repondre(verdict == Verdict.EXACT) && surNotation(q.mot, verdict)
         Sensations.jouer(
             scene,
-            if (verdict == Verdict.EXACT) Sensations.Geste.REVISION_SU
-            else Sensations.Geste.REVISION_MANQUE
+            when {
+                acquise -> Sensations.Geste.SERIE
+                verdict == Verdict.EXACT -> Sensations.Geste.REVISION_SU
+                else -> Sensations.Geste.REVISION_MANQUE
+            }
         )
-        if (session.repondre(verdict == Verdict.EXACT)) {
-            surNotation(q.mot, verdict)
+        if (acquise) {
+            session.acquises += q.mot
+            jackpot(q.mot)
         }
         afficherQuestion()
+    }
+
+    /**
+     * Le jackpot de maîtrise : le mot est acquis, sa carte brille désormais.
+     * Pas de tirage, pas de chance : c'est la mémoire qui l'a gagné.
+     */
+    private fun jackpot(mot: String) {
+        Fanfare.retirer(pastille)
+        pastille = Fanfare.afficher(
+            racine, scene,
+            ctx.getString(R.string.maitrise_titre),
+            ctx.getString(R.string.maitrise_gain, mot),
+            BonusSurprise.STYLE,
+            !Pochette.animationsReduites(ctx),
+            hauteur = 0.1f,
+            tenue = TENUE_JACKPOT
+        )
     }
 
     /**
@@ -458,6 +486,17 @@ class VueWidderhuelen(
                     textSize = 14f
                     gravity = Gravity.CENTER
                     setTextColor(Color.parseColor("#757575"))
+                    setLineSpacing(0f, 1.2f)
+                })
+            }
+            if (session.acquises.isNotEmpty()) {
+                addView(TextView(ctx).apply {
+                    layoutParams = pleineLargeur().apply { topMargin = dp(18f) }
+                    text = ctx.getString(R.string.maitrise_bilan, session.acquises.joinToString(", "))
+                    textSize = 15f
+                    gravity = Gravity.CENTER
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Color.parseColor("#E65100"))
                     setLineSpacing(0f, 1.2f)
                 })
             }
@@ -553,5 +592,8 @@ class VueWidderhuelen(
 
         /** La part de la largeur de la carte qu'un balayage doit parcourir. */
         const val PART_BALAYAGE = 0.3f
+
+        /** Le jackpot reste plus longtemps qu'un cri : c'est la plus grosse récompense. */
+        const val TENUE_JACKPOT = 2_500L
     }
 }

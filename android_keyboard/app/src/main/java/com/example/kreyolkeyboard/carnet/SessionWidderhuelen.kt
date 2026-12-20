@@ -52,6 +52,9 @@ class SessionWidderhuelen(file: List<ContenuCarte>) {
     /** Formes ratées, dans l'ordre. Une forme ne peut y figurer qu'une fois. */
     val ratees: MutableList<String> = ArrayList()
 
+    /** Formes passées « acquises » pendant la session : le jackpot de maîtrise. */
+    val acquises: MutableList<String> = ArrayList()
+
     val fini: Boolean get() = courante == null
 
     /** Rang de la question courante, pour l'afficher « 3 / 12 ». */

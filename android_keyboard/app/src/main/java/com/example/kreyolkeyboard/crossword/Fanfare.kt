@@ -78,7 +78,9 @@ object Fanfare {
         sousTitre: String?,
         style: Style,
         anime: Boolean,
-        hauteur: Float = 0.5f
+        hauteur: Float = 0.5f,
+        /** Combien de temps elle reste posée ; plus long pour un jackpot. */
+        tenue: Long = TENUE
     ): View {
         val ctx = hote.context
         val d = ctx.resources.displayMetrics.density
@@ -133,7 +135,7 @@ object Fanfare {
             pastille.y = (a[1] - h[1]) + ancre.height * hauteur - pastille.height / 2f
             if (!anime) {
                 pastille.alpha = 1f
-                pastille.postDelayed({ retirer(pastille) }, TENUE_FIXE)
+                pastille.postDelayed({ retirer(pastille) }, maxOf(TENUE_FIXE, tenue))
                 return@post
             }
             pastille.scaleX = 0.4f
@@ -144,7 +146,7 @@ object Fanfare {
                 .setInterpolator(OvershootInterpolator(2.5f))
                 .withEndAction {
                     pastille.animate()
-                        .setStartDelay(TENUE)
+                        .setStartDelay(tenue)
                         .alpha(0f)
                         .translationYBy(-40 * d)
                         .setDuration(SORTIE)

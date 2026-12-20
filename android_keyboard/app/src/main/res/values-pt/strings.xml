@@ -1077,4 +1077,8 @@
     <string name="joker_gagne_serie">🃏 Joker ganho: %1$d respostas certas seguidas</string>
     <string name="joker_gagne_mot">🃏 Joker ganho: «%1$s», uma palavra de %2$d letras</string>
     <string name="joker_regle">Joker: uma palavra de %1$d letras ou mais, ou %2$d respostas certas seguidas, dão-lhe um joker. Ele retira duas respostas erradas da pergunta em curso. Só pode ter um de cada vez, e acaba com a partida.</string>
+    <string name="maitrise_titre">🏆 Aprendido!</string>
+    <string name="maitrise_gain">A carta «%s» brilha agora</string>
+    <string name="maitrise_bilan">🏆 Aprendido hoje: %s. Estas cartas brilham agora.</string>
+    <string name="maitrise_regle">Jackpot: quando uma revisão leva uma palavra a «aprendido», a carta recebe um brilho para sempre. Não há sorte nenhuma: é a sua memória que o ganha.</string>
 </resources>

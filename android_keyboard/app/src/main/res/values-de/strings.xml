@@ -1077,4 +1077,8 @@
     <string name="joker_gagne_serie">🃏 Joker gewonnen: %1$d richtige Antworten in Folge</string>
     <string name="joker_gagne_mot">🃏 Joker gewonnen: „%1$s“, ein Wort mit %2$d Buchstaben</string>
     <string name="joker_regle">Joker: Ein Wort mit %1$d oder mehr Buchstaben oder %2$d richtige Antworten in Folge bringen Ihnen einen Joker. Er entfernt zwei falsche Antworten aus der aktuellen Frage. Sie haben immer nur einen, und er endet mit der Partie.</string>
+    <string name="maitrise_titre">🏆 Gelernt!</string>
+    <string name="maitrise_gain">Die Karte „%s“ glänzt jetzt</string>
+    <string name="maitrise_bilan">🏆 Heute gelernt: %s. Diese Karten glänzen jetzt.</string>
+    <string name="maitrise_regle">Jackpot: Wenn eine Wiederholung ein Wort auf „gelernt“ bringt, bekommt seine Karte dauerhaft Glanz. Kein Glück dabei: Ihr Gedächtnis gewinnt ihn.</string>
 </resources>
