@@ -1081,4 +1081,7 @@
     <string name="maitrise_gain">Die Karte „%s“ glänzt jetzt</string>
     <string name="maitrise_bilan">🏆 Heute gelernt: %s. Diese Karten glänzen jetzt.</string>
     <string name="maitrise_regle">Jackpot: Wenn eine Wiederholung ein Wort auf „gelernt“ bringt, bekommt seine Karte dauerhaft Glanz. Kein Glück dabei: Ihr Gedächtnis gewinnt ihn.</string>
+    <string name="combo_regle_nombres">Combo: Ab 2 richtigen Antworten in Folge zählt jede Antwort 2 Punkte, ab 4 zählt sie 3. Ein Fehler leert die Leiste, verloren geht nichts.</string>
+    <string name="bonus_chances_nombres">🎁 Nach jeder richtigen Antwort: ✨ Glanz 1 von %1$d · ⚡ doppelte Punkte %2$d von %3$d</string>
+    <string name="bonus_regle_nombres">Überraschungsbonus: Nach jeder richtigen Antwort gibt es eine Chance von 1 zu 5 auf einen Bonus. In 1 von 20 Fällen bekommt die Karte der Zahl einen Glanz, in 3 von 20 zählt die Antwort doppelt. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die der Zahl.</string>
 </resources>
