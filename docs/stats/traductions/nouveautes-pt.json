@@ -1,4 +1,24 @@
 {
+  "52.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertlück dá estrelas no fim de cada partida",
+            "texte": "Uma estrela a partir de 5 respostas certas em 10, duas a partir de 8, três sem erros. Acendem-se uma a uma por cima da pontuação, e o seu melhor resultado fica no botão da dificuldade («Normal ★★☆»). Um novo recorde é anunciado no balanço. Grande final: a série em curso no fim da partida dá um ponto por cada resposta seguida."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "As estrelas do Wuertlück, em dois ecrãs. 1. O balanço de uma partida sem erros: três estrelas douradas por cima do contador «10 / 10», depois «Sans faute : 10 sur 10 !», «Combo : 36 points», «Bouquet final : série de 10, +10 points» e «Nouveau record en Normal : ★★★», com as palavras da partida e a sua tradução por baixo. 2. O jogo depois da partida: os botões de dificuldade mostram «Facile ★★☆» e «Normal ★★★»; o medidor do combo está cheio, «COMBO · 10 D'AFFILÉE», 36 pontos, ×3.",
+        "legende": "Uma a três estrelas por partida, e o melhor resultado fica no botão da dificuldade."
+      }
+    ]
+  },
   "52.2.0": {
     "intro": "",
     "sections": [

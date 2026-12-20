@@ -1,4 +1,24 @@
 {
+  "52.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertlück gives stars at the end of each game",
+            "texte": "One star from 5 right answers out of 10, two from 8, three for a perfect game. They light up one by one above the score, and your best result stays on the difficulty button (“Normal ★★☆”). A new record is announced in the summary. Grand finale: the streak still running at the end of the game earns one point per answer in a row."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück's stars, in two screens. 1. The summary of a perfect game: three gold stars above the counter “10 / 10”, then “Sans faute : 10 sur 10 !”, “Combo : 36 points”, “Bouquet final : série de 10, +10 points” and “Nouveau record en Normal : ★★★”, with the words of the game and their translation below. 2. The game after the round: the difficulty buttons read “Facile ★★☆” and “Normal ★★★”; the combo gauge is full, “COMBO · 10 D'AFFILÉE”, 36 points, ×3.",
+        "legende": "One to three stars per game, and the best result stays on the difficulty button."
+      }
+    ]
+  },
   "52.2.0": {
     "intro": "",
     "sections": [

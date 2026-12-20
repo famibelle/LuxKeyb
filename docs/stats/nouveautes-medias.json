@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "52.3.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
+        "alt": "Les étoiles de Wuertlück, en deux écrans. 1. Le bilan d'une partie sans faute : trois étoiles dorées au-dessus du compteur « 10 / 10 », puis « Sans faute : 10 sur 10 ! », « Combo : 36 points », « Bouquet final : série de 10, +10 points » et « Nouveau record en Normal : ★★★ », avec dessous les mots de la partie et leur traduction. 2. Le jeu après la partie : les boutons de difficulté disent « Facile ★★☆ » et « Normal ★★★ » ; la jauge du combo est pleine, « COMBO · 10 D'AFFILÉE », 36 points, ×3.",
+        "legende": "Une à trois étoiles par partie, et le meilleur résultat reste sur le bouton de la difficulté."
+      }
+    ]
+  },
   "52.2.0": {
     "images": [
       {

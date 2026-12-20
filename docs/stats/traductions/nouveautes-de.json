@@ -1,4 +1,24 @@
 {
+  "52.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertlück vergibt am Ende jeder Partie Sterne",
+            "texte": "Ein Stern ab 5 richtigen Antworten von 10, zwei ab 8, drei ohne Fehler. Sie leuchten nacheinander über dem Ergebnis auf, und Ihr bestes Ergebnis bleibt auf der Taste des Schwierigkeitsgrads stehen („Normal ★★☆“). Ein neuer Rekord wird in der Bilanz gemeldet. Großes Finale: Die laufende Serie am Ende der Partie bringt einen Punkt pro Antwort in Folge."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Sterne von Wuertlück, in zwei Bildschirmen. 1. Die Bilanz einer fehlerfreien Partie: drei goldene Sterne über dem Zähler „10 / 10“, dann „Sans faute : 10 sur 10 !“, „Combo : 36 points“, „Bouquet final : série de 10, +10 points“ und „Nouveau record en Normal : ★★★“, darunter die Wörter der Partie mit Übersetzung. 2. Das Spiel nach der Partie: Die Tasten der Schwierigkeitsgrade zeigen „Facile ★★☆“ und „Normal ★★★“; die Combo-Leiste ist voll, „COMBO · 10 D'AFFILÉE“, 36 Punkte, ×3.",
+        "legende": "Ein bis drei Sterne pro Partie, und das beste Ergebnis bleibt auf der Taste des Schwierigkeitsgrads."
+      }
+    ]
+  },
   "52.2.0": {
     "intro": "",
     "sections": [

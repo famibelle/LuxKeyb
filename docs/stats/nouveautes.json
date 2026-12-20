@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.2.0",
+ "derniere_version": "52.3.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.3.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertlück donne des étoiles à la fin de chaque partie",
+       "texte": "Une étoile à partir de 5 bonnes réponses sur 10, deux à partir de 8, trois sans faute. Elles s'allument une à une au-dessus du score, et votre meilleur résultat reste affiché sur le bouton de la difficulté (« Normal ★★☆ »). Un nouveau record est signalé dans le bilan. <strong>Bouquet final :</strong> la série de bonnes réponses en cours à la fin de la partie rapporte un point par réponse d'affilée."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
+     "alt": "Les étoiles de Wuertlück, en deux écrans. 1. Le bilan d'une partie sans faute : trois étoiles dorées au-dessus du compteur « 10 / 10 », puis « Sans faute : 10 sur 10 ! », « Combo : 36 points », « Bouquet final : série de 10, +10 points » et « Nouveau record en Normal : ★★★ », avec dessous les mots de la partie et leur traduction. 2. Le jeu après la partie : les boutons de difficulté disent « Facile ★★☆ » et « Normal ★★★ » ; la jauge du combo est pleine, « COMBO · 10 D'AFFILÉE », 36 points, ×3.",
+     "legende": "Une à trois étoiles par partie, et le meilleur résultat reste sur le bouton de la difficulté."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
+   "image_alt": "Les étoiles de Wuertlück, en deux écrans. 1. Le bilan d'une partie sans faute : trois étoiles dorées au-dessus du compteur « 10 / 10 », puis « Sans faute : 10 sur 10 ! », « Combo : 36 points », « Bouquet final : série de 10, +10 points » et « Nouveau record en Normal : ★★★ », avec dessous les mots de la partie et leur traduction. 2. Le jeu après la partie : les boutons de difficulté disent « Facile ★★☆ » et « Normal ★★★ » ; la jauge du combo est pleine, « COMBO · 10 D'AFFILÉE », 36 points, ×3.",
+   "image_legende": "Une à trois étoiles par partie, et le meilleur résultat reste sur le bouton de la difficulté."
+  },
   {
    "version": "52.2.0",
    "date": "2026-12-20",
@@ -138,35 +167,6 @@
      "tableau": null
     }
    ]
-  },
-  {
-   "version": "50.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Un bilan de fin de partie qui fait relire les mots",
-       "texte": "Dans Wuertmix, Wuertlück et Zuelwuert, après la pochette, le score roule sur un compteur à molettes, puis les mots de la partie tombent un à un avec leur traduction. Dans Wuertriet, ce sont les essais qui roulent. « Rejouer » reste là, à côté de « Fermer »."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_bilan_partie_50.png",
-     "alt": "Le bilan de fin de partie, en quatre écrans. 1. Zuelwuert : « Bravo ! », le score roule sur une molette et passe par 6 sur 10 ; dessous, « 9 bonnes réponses sur 10. » et le titre « Les mots de la partie ». 2. La molette s'est arrêtée sur 9 ; les mots réussis tombent un à un sur des étiquettes jaunes, chacun avec son nombre : « sechsannonzeg » 96, « eenafofzeg » 51, « eenavéierzeg » 41… 3. Les neuf mots sont posés. 4. Wuertmix : « Partie terminée! », 3 sur 5, puis « Kaffi » (café), « Stär » (étoile) et « Bréif » (lettre) avec leur traduction. En bas de chaque bilan, les boutons « Rejouer » et « Fermer ».",
-     "legende": "Le score roule, puis les mots de la partie tombent un à un avec leur traduction."
-    }
-   ],
-   "image": "Screenshots/lux_bilan_partie_50.png",
-   "image_alt": "Le bilan de fin de partie, en quatre écrans. 1. Zuelwuert : « Bravo ! », le score roule sur une molette et passe par 6 sur 10 ; dessous, « 9 bonnes réponses sur 10. » et le titre « Les mots de la partie ». 2. La molette s'est arrêtée sur 9 ; les mots réussis tombent un à un sur des étiquettes jaunes, chacun avec son nombre : « sechsannonzeg » 96, « eenafofzeg » 51, « eenavéierzeg » 41… 3. Les neuf mots sont posés. 4. Wuertmix : « Partie terminée! », 3 sur 5, puis « Kaffi » (café), « Stär » (étoile) et « Bréif » (lettre) avec leur traduction. En bas de chaque bilan, les boutons « Rejouer » et « Fermer ».",
-   "image_legende": "Le score roule, puis les mots de la partie tombent un à un avec leur traduction."
   }
  ]
 }

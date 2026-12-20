@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.2.0",
+ "derniere_version": "52.3.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.3.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertlück dá estrelas no fim de cada partida",
+       "texte": "Uma estrela a partir de 5 respostas certas em 10, duas a partir de 8, três sem erros. Acendem-se uma a uma por cima da pontuação, e o seu melhor resultado fica no botão da dificuldade («Normal ★★☆»). Um novo recorde é anunciado no balanço. Grande final: a série em curso no fim da partida dá um ponto por cada resposta seguida."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
+     "alt": "As estrelas do Wuertlück, em dois ecrãs. 1. O balanço de uma partida sem erros: três estrelas douradas por cima do contador «10 / 10», depois «Sans faute : 10 sur 10 !», «Combo : 36 points», «Bouquet final : série de 10, +10 points» e «Nouveau record en Normal : ★★★», com as palavras da partida e a sua tradução por baixo. 2. O jogo depois da partida: os botões de dificuldade mostram «Facile ★★☆» e «Normal ★★★»; o medidor do combo está cheio, «COMBO · 10 D'AFFILÉE», 36 pontos, ×3.",
+     "legende": "Uma a três estrelas por partida, e o melhor resultado fica no botão da dificuldade."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
+   "image_alt": "As estrelas do Wuertlück, em dois ecrãs. 1. O balanço de uma partida sem erros: três estrelas douradas por cima do contador «10 / 10», depois «Sans faute : 10 sur 10 !», «Combo : 36 points», «Bouquet final : série de 10, +10 points» e «Nouveau record en Normal : ★★★», com as palavras da partida e a sua tradução por baixo. 2. O jogo depois da partida: os botões de dificuldade mostram «Facile ★★☆» e «Normal ★★★»; o medidor do combo está cheio, «COMBO · 10 D'AFFILÉE», 36 pontos, ×3.",
+   "image_legende": "Uma a três estrelas por partida, e o melhor resultado fica no botão da dificuldade."
+  },
   {
    "version": "52.2.0",
    "date": "2026-12-20",
@@ -138,35 +167,6 @@
      "tableau": null
     }
    ]
-  },
-  {
-   "version": "50.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Um balanço no fim da partida que faz reler as palavras",
-       "texte": "No Wuertmix, no Wuertlück e no Zuelwuert, depois do pacote de cartas, a pontuação roda num contador de rodas e depois as palavras da partida caem uma a uma com a sua tradução. No Wuertriet, são as tentativas que rodam. «Jogar outra vez» continua lá, ao lado de «Fechar»."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_bilan_partie_50.png",
-     "alt": "O balanço do fim da partida, em quatro ecrãs. 1. Zuelwuert: «Bravo !», a pontuação roda numa roda e passa por 6 em 10; por baixo, «9 bonnes réponses sur 10.» (9 respostas certas em 10) e o título «Les mots de la partie» (As palavras desta partida). 2. A roda parou no 9; as palavras certas caem uma a uma em etiquetas amarelas, cada uma com o seu número: «sechsannonzeg» 96, «eenafofzeg» 51, «eenavéierzeg» 41… 3. As nove palavras estão no lugar. 4. Wuertmix: «Partie terminée!» (Partida terminada), 3 em 5, depois «Kaffi» (café), «Stär» (estrela) e «Bréif» (carta) com a sua tradução. Em baixo de cada balanço, os botões «Rejouer» (Jogar outra vez) e «Fermer» (Fechar). A interface está em francês.",
-     "legende": "A pontuação roda e depois as palavras da partida caem uma a uma com a sua tradução."
-    }
-   ],
-   "image": "Screenshots/lux_bilan_partie_50.png",
-   "image_alt": "O balanço do fim da partida, em quatro ecrãs. 1. Zuelwuert: «Bravo !», a pontuação roda numa roda e passa por 6 em 10; por baixo, «9 bonnes réponses sur 10.» (9 respostas certas em 10) e o título «Les mots de la partie» (As palavras desta partida). 2. A roda parou no 9; as palavras certas caem uma a uma em etiquetas amarelas, cada uma com o seu número: «sechsannonzeg» 96, «eenafofzeg» 51, «eenavéierzeg» 41… 3. As nove palavras estão no lugar. 4. Wuertmix: «Partie terminée!» (Partida terminada), 3 em 5, depois «Kaffi» (café), «Stär» (estrela) e «Bréif» (carta) com a sua tradução. Em baixo de cada balanço, os botões «Rejouer» (Jogar outra vez) e «Fermer» (Fechar). A interface está em francês.",
-   "image_legende": "A pontuação roda e depois as palavras da partida caem uma a uma com a sua tradução."
   }
  ]
 }

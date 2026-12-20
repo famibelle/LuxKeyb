@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.2.0",
+ "derniere_version": "52.3.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.3.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertlück gives stars at the end of each game",
+       "texte": "One star from 5 right answers out of 10, two from 8, three for a perfect game. They light up one by one above the score, and your best result stays on the difficulty button (“Normal ★★☆”). A new record is announced in the summary. Grand finale: the streak still running at the end of the game earns one point per answer in a row."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
+     "alt": "Wuertlück's stars, in two screens. 1. The summary of a perfect game: three gold stars above the counter “10 / 10”, then “Sans faute : 10 sur 10 !”, “Combo : 36 points”, “Bouquet final : série de 10, +10 points” and “Nouveau record en Normal : ★★★”, with the words of the game and their translation below. 2. The game after the round: the difficulty buttons read “Facile ★★☆” and “Normal ★★★”; the combo gauge is full, “COMBO · 10 D'AFFILÉE”, 36 points, ×3.",
+     "legende": "One to three stars per game, and the best result stays on the difficulty button."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
+   "image_alt": "Wuertlück's stars, in two screens. 1. The summary of a perfect game: three gold stars above the counter “10 / 10”, then “Sans faute : 10 sur 10 !”, “Combo : 36 points”, “Bouquet final : série de 10, +10 points” and “Nouveau record en Normal : ★★★”, with the words of the game and their translation below. 2. The game after the round: the difficulty buttons read “Facile ★★☆” and “Normal ★★★”; the combo gauge is full, “COMBO · 10 D'AFFILÉE”, 36 points, ×3.",
+   "image_legende": "One to three stars per game, and the best result stays on the difficulty button."
+  },
   {
    "version": "52.2.0",
    "date": "2026-12-20",
@@ -138,35 +167,6 @@
      "tableau": null
     }
    ]
-  },
-  {
-   "version": "50.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "An end-of-game summary that has you read the words again",
-       "texte": "In Wuertmix, Wuertlück and Zuelwuert, after the card pack, the score rolls on a wheel counter, then the words of the game drop in one by one with their translation. In Wuertriet, it is the number of tries that rolls. “Play again” is still there, next to “Close”."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_bilan_partie_50.png",
-     "alt": "The end-of-game summary, in four screens. 1. Zuelwuert: “Bravo !”, the score rolls on a wheel and passes 6 out of 10; below, “9 bonnes réponses sur 10.” (9 correct answers out of 10) and the heading “Les mots de la partie” (The words of this game). 2. The wheel has stopped on 9; the words answered correctly drop in one by one on yellow labels, each with its number: “sechsannonzeg” 96, “eenafofzeg” 51, “eenavéierzeg” 41… 3. All nine words are in place. 4. Wuertmix: “Partie terminée!” (Game over), 3 out of 5, then “Kaffi” (coffee), “Stär” (star) and “Bréif” (letter) with their translation. At the bottom of each summary, the “Rejouer” (Play again) and “Fermer” (Close) buttons. The interface is in French.",
-     "legende": "The score rolls, then the words of the game drop in one by one with their translation."
-    }
-   ],
-   "image": "Screenshots/lux_bilan_partie_50.png",
-   "image_alt": "The end-of-game summary, in four screens. 1. Zuelwuert: “Bravo !”, the score rolls on a wheel and passes 6 out of 10; below, “9 bonnes réponses sur 10.” (9 correct answers out of 10) and the heading “Les mots de la partie” (The words of this game). 2. The wheel has stopped on 9; the words answered correctly drop in one by one on yellow labels, each with its number: “sechsannonzeg” 96, “eenafofzeg” 51, “eenavéierzeg” 41… 3. All nine words are in place. 4. Wuertmix: “Partie terminée!” (Game over), 3 out of 5, then “Kaffi” (coffee), “Stär” (star) and “Bréif” (letter) with their translation. At the bottom of each summary, the “Rejouer” (Play again) and “Fermer” (Close) buttons. The interface is in French.",
-   "image_legende": "The score rolls, then the words of the game drop in one by one with their translation."
   }
  ]
 }

@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.2.0",
+ "derniere_version": "52.3.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.3.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertlück vergibt am Ende jeder Partie Sterne",
+       "texte": "Ein Stern ab 5 richtigen Antworten von 10, zwei ab 8, drei ohne Fehler. Sie leuchten nacheinander über dem Ergebnis auf, und Ihr bestes Ergebnis bleibt auf der Taste des Schwierigkeitsgrads stehen („Normal ★★☆“). Ein neuer Rekord wird in der Bilanz gemeldet. Großes Finale: Die laufende Serie am Ende der Partie bringt einen Punkt pro Antwort in Folge."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
+     "alt": "Die Sterne von Wuertlück, in zwei Bildschirmen. 1. Die Bilanz einer fehlerfreien Partie: drei goldene Sterne über dem Zähler „10 / 10“, dann „Sans faute : 10 sur 10 !“, „Combo : 36 points“, „Bouquet final : série de 10, +10 points“ und „Nouveau record en Normal : ★★★“, darunter die Wörter der Partie mit Übersetzung. 2. Das Spiel nach der Partie: Die Tasten der Schwierigkeitsgrade zeigen „Facile ★★☆“ und „Normal ★★★“; die Combo-Leiste ist voll, „COMBO · 10 D'AFFILÉE“, 36 Punkte, ×3.",
+     "legende": "Ein bis drei Sterne pro Partie, und das beste Ergebnis bleibt auf der Taste des Schwierigkeitsgrads."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
+   "image_alt": "Die Sterne von Wuertlück, in zwei Bildschirmen. 1. Die Bilanz einer fehlerfreien Partie: drei goldene Sterne über dem Zähler „10 / 10“, dann „Sans faute : 10 sur 10 !“, „Combo : 36 points“, „Bouquet final : série de 10, +10 points“ und „Nouveau record en Normal : ★★★“, darunter die Wörter der Partie mit Übersetzung. 2. Das Spiel nach der Partie: Die Tasten der Schwierigkeitsgrade zeigen „Facile ★★☆“ und „Normal ★★★“; die Combo-Leiste ist voll, „COMBO · 10 D'AFFILÉE“, 36 Punkte, ×3.",
+   "image_legende": "Ein bis drei Sterne pro Partie, und das beste Ergebnis bleibt auf der Taste des Schwierigkeitsgrads."
+  },
   {
    "version": "52.2.0",
    "date": "2026-12-20",
@@ -138,35 +167,6 @@
      "tableau": null
     }
    ]
-  },
-  {
-   "version": "50.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Eine Bilanz am Ende der Partie, die die Wörter noch einmal lesen lässt",
-       "texte": "In Wuertmix, Wuertlück und Zuelwuert rollt nach dem Kartenpäckchen der Punktestand auf einem Rollenzähler, dann fallen die Wörter der Partie eines nach dem anderen mit ihrer Übersetzung herein. In Wuertriet rollen die Versuche. „Noch einmal spielen“ bleibt da, neben „Schließen“."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_bilan_partie_50.png",
-     "alt": "Die Bilanz am Ende der Partie, in vier Bildschirmen. 1. Zuelwuert: „Bravo !“, der Punktestand rollt auf einer Rolle und kommt an 6 von 10 vorbei; darunter „9 bonnes réponses sur 10.“ (9 richtige Antworten von 10) und die Überschrift „Les mots de la partie“ (Die Wörter dieser Partie). 2. Die Rolle ist bei 9 stehen geblieben; die richtig beantworteten Wörter fallen eines nach dem anderen auf gelbe Etiketten, jedes mit seiner Zahl: „sechsannonzeg“ 96, „eenafofzeg“ 51, „eenavéierzeg“ 41 … 3. Alle neun Wörter liegen da. 4. Wuertmix: „Partie terminée!“ (Partie beendet), 3 von 5, dann „Kaffi“ (Kaffee), „Stär“ (Stern) und „Bréif“ (Brief) mit ihrer Übersetzung. Unten in jeder Bilanz die Schaltflächen „Rejouer“ (Noch einmal spielen) und „Fermer“ (Schließen). Die Oberfläche ist auf Französisch.",
-     "legende": "Der Punktestand rollt, dann fallen die Wörter der Partie eines nach dem anderen mit ihrer Übersetzung herein."
-    }
-   ],
-   "image": "Screenshots/lux_bilan_partie_50.png",
-   "image_alt": "Die Bilanz am Ende der Partie, in vier Bildschirmen. 1. Zuelwuert: „Bravo !“, der Punktestand rollt auf einer Rolle und kommt an 6 von 10 vorbei; darunter „9 bonnes réponses sur 10.“ (9 richtige Antworten von 10) und die Überschrift „Les mots de la partie“ (Die Wörter dieser Partie). 2. Die Rolle ist bei 9 stehen geblieben; die richtig beantworteten Wörter fallen eines nach dem anderen auf gelbe Etiketten, jedes mit seiner Zahl: „sechsannonzeg“ 96, „eenafofzeg“ 51, „eenavéierzeg“ 41 … 3. Alle neun Wörter liegen da. 4. Wuertmix: „Partie terminée!“ (Partie beendet), 3 von 5, dann „Kaffi“ (Kaffee), „Stär“ (Stern) und „Bréif“ (Brief) mit ihrer Übersetzung. Unten in jeder Bilanz die Schaltflächen „Rejouer“ (Noch einmal spielen) und „Fermer“ (Schließen). Die Oberfläche ist auf Französisch.",
-   "image_legende": "Der Punktestand rollt, dann fallen die Wörter der Partie eines nach dem anderen mit ihrer Übersetzung herein."
   }
  ]
 }
