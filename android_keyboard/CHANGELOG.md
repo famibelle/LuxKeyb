@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [52.5.0] - 2026-12-20
+
+### ✨ Nouveautés
+
+- **Jackpot de maîtrise dans les révisions.** Quand une révision fait passer un mot à « acquis », sa carte reçoit un brillant pour de bon, une pastille dorée « Acquis ! » le dit et le bilan de la session liste les mots acquis. Aucun tirage : c'est votre mémoire qui le gagne. Un mot que vous avez écrit vous-même au clavier et qui passe « acquis » gagne aussi son brillant.
+
 ## [52.4.0] - 2026-12-20
 
 ### ✨ Nouveautés
