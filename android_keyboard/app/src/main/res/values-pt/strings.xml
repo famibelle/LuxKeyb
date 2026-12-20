@@ -1023,4 +1023,17 @@
     <string name="cri_fantastesch">fantástico</string>
     <string name="cri_gutt_gemaach">muito bem</string>
     <string name="cri_perfekt">perfeito</string>
+    <!-- Combo des jeux (recompense/Combo.kt) -->
+    <string name="combo_titre">Combo</string>
+    <plurals name="combo_serie">
+        <item quantity="one">%d seguidas</item>
+        <item quantity="other">%d seguidas</item>
+    </plurals>
+    <plurals name="combo_points">
+        <item quantity="one">%d ponto</item>
+        <item quantity="other">%d pontos</item>
+    </plurals>
+    <string name="combo_carte_en_plus">🃏 Carta extra: %s</string>
+    <string name="combo_bilan">Combo: %s</string>
+    <string name="combo_regle">Combo: a partir de 2 respostas certas seguidas, cada resposta vale 2 pontos, a partir de 4 vale 3. A 5.ª seguida enche a barra e dá uma carta extra: uma das outras palavras propostas. Um erro esvazia a barra, sem perder nada.</string>
 </resources>

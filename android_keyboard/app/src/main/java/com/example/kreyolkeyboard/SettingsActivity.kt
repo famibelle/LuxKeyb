@@ -75,6 +75,8 @@ import com.example.kreyolkeyboard.crossword.CrosswordSession
 import com.example.kreyolkeyboard.crossword.CrosswordWord
 import com.example.kreyolkeyboard.crossword.Encouragements
 import com.example.kreyolkeyboard.crossword.Fanfare
+import com.example.kreyolkeyboard.recompense.Combo
+import com.example.kreyolkeyboard.recompense.JaugeCombo
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseData
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseSession
 import com.example.kreyolkeyboard.carnet.BilanPartie
@@ -7529,6 +7531,8 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var optionsContainer: LinearLayout
         private lateinit var btnNext: Button
         private lateinit var difficultyRow: LinearLayout
+        private lateinit var jaugeCombo: JaugeCombo
+        private var pastilleCri: View? = null
 
         private val optionButtons = mutableListOf<Button>()
 
@@ -7547,6 +7551,10 @@ class SettingsActivity : AppCompatActivity() {
             var difficulty = ClozeDifficulty.NORMALE
             val gagnes = mutableListOf<String>()
             val neuves = mutableSetOf<String>()
+            /** La série de bonnes réponses et les points de la manche. */
+            var combo = Combo.Etat()
+            /** La carte en plus gagnée à la question en cours, avec son sens. */
+            var carteCombo: String? = null
         }
 
         private val memoire by lazy {
@@ -7568,6 +7576,9 @@ class SettingsActivity : AppCompatActivity() {
         private var difficulty: ClozeDifficulty
             get() = memoire.difficulty
             set(valeur) { memoire.difficulty = valeur }
+        private var combo: Combo.Etat
+            get() = memoire.combo
+            set(valeur) { memoire.combo = valeur }
 
         private lateinit var boutonCarnet: TextView
 
@@ -7697,6 +7708,16 @@ class SettingsActivity : AppCompatActivity() {
                         progress = 0
                     }
                     addView(progressBar)
+
+                    // Le combo : les bonnes réponses d'affilée font monter
+                    // les points, et la cinquième donne une carte en plus.
+                    jaugeCombo = JaugeCombo(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = 16 }
+                    }
+                    addView(jaugeCombo)
 
                     // Carte de la phrase
                     val sentenceCard = LinearLayout(activity).apply {
@@ -7829,7 +7850,8 @@ class SettingsActivity : AppCompatActivity() {
                         addView(rulesTitle)
 
                         val rulesText = TextView(activity).apply {
-                            text = getString(R.string.sa_chaque_phrase_est_une_phrase)
+                            text = getString(R.string.sa_chaque_phrase_est_une_phrase) +
+                                "\n\n" + getString(R.string.combo_regle)
                             textSize = 14f
                             setTextColor(Color.parseColor("#333333"))
                         }
@@ -7872,6 +7894,10 @@ class SettingsActivity : AppCompatActivity() {
             answered = false
             gagnes.clear()
             neuves.clear()
+            combo = Combo.Etat()
+            memoire.carteCombo = null
+            jaugeCombo.montrer(combo, anime = false)
+            Fanfare.retirer(pastilleCri)
             enleverPochette()
             Pochette.rafraichir(boutonCarnet, activity)
             tvScore.text = "0 / ${ClozeData.QUESTIONS_PER_ROUND}"
@@ -7895,12 +7921,15 @@ class SettingsActivity : AppCompatActivity() {
             tvScore.text = "$score / ${round.size}"
             progressBar.max = maxOf(1, round.size)
             val choisi = memoire.choisi
+            val carte = memoire.carteCombo
             progressBar.progress = if (choisi >= 0) questionIndex + 1 else questionIndex
             highlightDifficulty()
             renderQuestion()
             if (choisi >= 0) {
                 answered = true
                 memoire.choisi = choisi
+                memoire.carteCombo = carte
+                jaugeCombo.montrer(combo, anime = false, carte = carte)
                 montrerVerdict(choisi)
             }
         }
@@ -7932,6 +7961,8 @@ class SettingsActivity : AppCompatActivity() {
             val question = round[questionIndex]
             answered = false
             memoire.choisi = -1
+            memoire.carteCombo = null
+            jaugeCombo.montrer(combo, anime = false)
 
             tvProgress.text = getString(R.string.sa_question, questionIndex + 1, round.size)
             tvSource.text = getString(R.string.sa_phrase_du_corpus, question.source)
@@ -8006,8 +8037,72 @@ class SettingsActivity : AppCompatActivity() {
                 tvScore.text = "$score / ${round.size}"
                 encarter(question.answer)
             }
+            compterCombo(question, juste)
 
             montrerVerdict(position)
+        }
+
+        /**
+         * Fait avancer le combo après une réponse : la jauge, le cri quand
+         * les bonnes réponses s'enchaînent, et la carte en plus quand la
+         * jauge est pleine. Une erreur vide la jauge, sans cri ni son de plus.
+         */
+        private fun compterCombo(question: ClozeQuestion, juste: Boolean) {
+            val ctx = context ?: return
+            combo = combo.apres(juste)
+            val anime = !Pochette.animationsReduites(ctx)
+            var carte: String? = null
+            if (juste && Combo.jaugePleine(combo.serie)) {
+                Combo.carteEnPlus(
+                    propositions = question.options,
+                    reponse = question.answer,
+                    dejaGagnes = gagnes,
+                    dansLeCarnet = { Carnet.contient(ctx, it) },
+                    glose = { TranslationDictionary.traduire(ctx, it) != null }
+                )?.let { forme ->
+                    encarter(forme)
+                    carte = TranslationDictionary.traduire(ctx, forme)
+                        ?.let { "$forme ($it)" } ?: forme
+                }
+            }
+            memoire.carteCombo = carte
+            jaugeCombo.montrer(combo, anime, carte)
+            if (!juste) {
+                Fanfare.retirer(pastilleCri)
+                return
+            }
+            val cri = if (questionIndex + 1 >= round.size && score == round.size) {
+                Encouragements.Cri.PERFEKT
+            } else {
+                Encouragements.apresMots(combo.serie, 1, question.answer.length)
+            }
+            acclamer(cri)
+        }
+
+        /**
+         * Un cri au-dessus des propositions, avec son sens les premières fois
+         * (compté par cri, pour tous les jeux, comme dans Kräizwuert). Il se
+         * pose sur les boutons déjà figés, du côté opposé à la bonne réponse :
+         * la phrase complétée et le mot en vert restent lisibles.
+         */
+        private fun acclamer(cri: Encouragements.Cri?) {
+            cri ?: return
+            val activity = activity ?: return
+            val hote = activity.findViewById<ViewGroup>(android.R.id.content) ?: return
+            val prefs = activity.getSharedPreferences(
+                Encouragements.PREFS, android.content.Context.MODE_PRIVATE
+            )
+            val vus = prefs.getInt(cri.name, 0)
+            val glose = if (vus < Encouragements.GLOSES_MONTREES) getString(cri.glose) else null
+            prefs.edit().putInt(cri.name, vus + 1).apply()
+            Fanfare.retirer(pastilleCri)
+            // Loin de la bonne réponse, qui vient de passer au vert.
+            val question = round.getOrNull(questionIndex)
+            val juste = question?.options?.indexOf(question.answer) ?: -1
+            val hauteur = if (juste >= 0 && juste < optionButtons.size / 2) 0.75f else 0.25f
+            pastilleCri = Fanfare.crier(
+                hote, optionsContainer, cri, glose, !Pochette.animationsReduites(activity), hauteur
+            )
         }
 
         /** Fige les propositions et donne le verdict de la proposition [position]. */
@@ -8077,6 +8172,7 @@ class SettingsActivity : AppCompatActivity() {
         /** La pochette d'abord, le bilan de manche ensuite. */
         private fun endRound() {
             val manche = round
+            Fanfare.retirer(pastilleCri)
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,
@@ -8098,10 +8194,14 @@ class SettingsActivity : AppCompatActivity() {
                 else -> resources.getQuantityString(R.plurals.score_bonnes_reponses_relance, score, score, total)
             }
             val ctx = requireContext()
+            val points = combo.points
             BilanPartie.montrer(
                 context = ctx,
                 titre = if (score * 2 >= total) getString(R.string.sa_bravo) else getString(R.string.sa_encore_un_effort),
-                message = message,
+                message = message + "\n" + getString(
+                    R.string.combo_bilan,
+                    resources.getQuantityString(R.plurals.combo_points, points, points)
+                ),
                 score = score,
                 sur = total,
                 mots = gagnes.map { BilanPartie.Mot(it, TranslationDictionary.traduire(ctx, it)) },
@@ -8116,6 +8216,8 @@ class SettingsActivity : AppCompatActivity() {
 
         override fun onDestroyView() {
             super.onDestroyView()
+            Fanfare.retirer(pastilleCri)
+            pastilleCri = null
             enleverPochette()
             optionButtons.clear()
             rootView = null

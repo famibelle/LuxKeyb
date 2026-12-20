@@ -1032,4 +1032,17 @@
     <string name="cri_fantastesch">fantastic</string>
     <string name="cri_gutt_gemaach">well done</string>
     <string name="cri_perfekt">perfect</string>
+    <!-- Combo des jeux (recompense/Combo.kt) -->
+    <string name="combo_titre">Combo</string>
+    <plurals name="combo_serie">
+        <item quantity="one">%d in a row</item>
+        <item quantity="other">%d in a row</item>
+    </plurals>
+    <plurals name="combo_points">
+        <item quantity="one">%d point</item>
+        <item quantity="other">%d points</item>
+    </plurals>
+    <string name="combo_carte_en_plus">🃏 Bonus card: %s</string>
+    <string name="combo_bilan">Combo: %s</string>
+    <string name="combo_regle">Combo: from 2 right answers in a row, each answer is worth 2 points, from 4 it is worth 3. The 5th in a row fills the gauge and gives a bonus card: one of the other words offered. A mistake empties the gauge, and you lose nothing.</string>
 </resources>

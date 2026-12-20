@@ -1023,4 +1023,17 @@
     <string name="cri_fantastesch">fantastique</string>
     <string name="cri_gutt_gemaach">bien joué</string>
     <string name="cri_perfekt">parfait</string>
+    <!-- Combo des jeux (recompense/Combo.kt) -->
+    <string name="combo_titre">Combo</string>
+    <plurals name="combo_serie">
+        <item quantity="one">%d hannereneen</item>
+        <item quantity="other">%d hannereneen</item>
+    </plurals>
+    <plurals name="combo_points">
+        <item quantity="one">%d Punkt</item>
+        <item quantity="other">%d Punkten</item>
+    </plurals>
+    <string name="combo_carte_en_plus">🃏 Extrakaart: %s</string>
+    <string name="combo_bilan">Combo: %s</string>
+    <string name="combo_regle">Combo: Vun 2 richtegen Äntwerten hannereneen u gëtt all Äntwert 2 Punkten, vu 4 un 3. Déi 5. hannereneen fëllt d\'Leescht a gëtt eng Extrakaart: ee vun deenen anere proposéierte Wierder. E Feeler mécht d\'Leescht eidel, mee et geet näischt verluer.</string>
 </resources>
