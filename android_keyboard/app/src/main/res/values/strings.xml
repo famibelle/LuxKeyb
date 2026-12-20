@@ -582,6 +582,7 @@
     <string name="sa_question_suivante">➡️ Next question</string>
     <string name="sa_bravo">🎉 Well done!</string>
     <string name="sa_encore_un_effort">💪 Keep going</string>
+    <string name="bilan_mots_de_la_partie">Words from this game</string>
     <string name="sa_rejouer">Play again</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Across</string>

@@ -77,6 +77,7 @@ import com.example.kreyolkeyboard.crossword.Encouragements
 import com.example.kreyolkeyboard.crossword.Fanfare
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseData
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseSession
+import com.example.kreyolkeyboard.carnet.BilanPartie
 import com.example.kreyolkeyboard.carnet.Carnet
 import com.example.kreyolkeyboard.carnet.Booster
 import com.example.kreyolkeyboard.carnet.CarteAccueil
@@ -6762,14 +6763,16 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun montrerLeBilan() {
-            AlertDialog.Builder(requireContext())
-                .setTitle(getString(R.string.sa_partie_terminee))
-                .setMessage(getString(R.string.sa_score_final_mots_reussis, score, wordsCorrect, gameWords.size))
-                .setPositiveButton(getString(R.string.sa_rejouer)) { _, _ ->
-                    startNewGame()
-                }
-                .setNegativeButton(getString(R.string.sa_ok), null)
-                .show()
+            val ctx = requireContext()
+            BilanPartie.montrer(
+                context = ctx,
+                titre = getString(R.string.sa_partie_terminee),
+                message = getString(R.string.sa_score_final_mots_reussis, score, wordsCorrect, gameWords.size),
+                score = wordsCorrect,
+                sur = gameWords.size,
+                mots = gagnes.map { BilanPartie.Mot(it, TranslationDictionary.traduire(ctx, it)) },
+                rejouer = { startNewGame() }
+            )
         }
 
         /**
@@ -7485,15 +7488,18 @@ class SettingsActivity : AppCompatActivity() {
             val glose = TranslationDictionary.traduire(requireContext(), targetWord)
             val motEtGlose = targetWord.uppercase() + (glose?.let { "\n« $it »" } ?: "")
 
-            AlertDialog.Builder(requireContext())
-                .setTitle(if (won) getString(R.string.sa_bravo) else getString(R.string.sa_domaj))
-                .setMessage(
-                    if (won) resources.getQuantityString(R.plurals.trouve_en_essais, currentAttempt, currentAttempt, motEtGlose)
-                    else getString(R.string.sa_le_mot_etait, motEtGlose)
-                )
-                .setPositiveButton(getString(R.string.sa_rejouer)) { _, _ -> startNewGame() }
-                .setNegativeButton(getString(R.string.sa_ok), null)
-                .show()
+            // Le mot et sa traduction sont déjà dans le message : pas de liste
+            // de mots dessous, seulement les essais au compteur.
+            BilanPartie.montrer(
+                context = requireContext(),
+                titre = if (won) getString(R.string.sa_bravo) else getString(R.string.sa_domaj),
+                message = if (won) resources.getQuantityString(R.plurals.trouve_en_essais, currentAttempt, currentAttempt, motEtGlose)
+                    else getString(R.string.sa_le_mot_etait, motEtGlose),
+                score = if (won) currentAttempt else null,
+                sur = WuertrietData.MAX_ATTEMPTS,
+                mots = emptyList(),
+                rejouer = { startNewGame() }
+            )
         }
 
         private fun enleverPochette() {
@@ -8091,12 +8097,16 @@ class SettingsActivity : AppCompatActivity() {
                 score * 2 >= total -> resources.getQuantityString(R.plurals.score_bonnes_reponses, score, score, total)
                 else -> resources.getQuantityString(R.plurals.score_bonnes_reponses_relance, score, score, total)
             }
-            AlertDialog.Builder(requireContext())
-                .setTitle(if (score * 2 >= total) getString(R.string.sa_bravo) else getString(R.string.sa_encore_un_effort))
-                .setMessage(message)
-                .setPositiveButton(getString(R.string.sa_rejouer)) { _, _ -> startNewRound() }
-                .setNegativeButton(getString(R.string.sa_ok), null)
-                .show()
+            val ctx = requireContext()
+            BilanPartie.montrer(
+                context = ctx,
+                titre = if (score * 2 >= total) getString(R.string.sa_bravo) else getString(R.string.sa_encore_un_effort),
+                message = message,
+                score = score,
+                sur = total,
+                mots = gagnes.map { BilanPartie.Mot(it, TranslationDictionary.traduire(ctx, it)) },
+                rejouer = { startNewRound() }
+            )
         }
 
         private fun enleverPochette() {
@@ -8816,12 +8826,16 @@ class SettingsActivity : AppCompatActivity() {
                 score * 2 >= total -> resources.getQuantityString(R.plurals.score_bonnes_reponses, score, score, total)
                 else -> resources.getQuantityString(R.plurals.score_bonnes_reponses_relance, score, score, total)
             }
-            AlertDialog.Builder(requireContext())
-                .setTitle(if (score * 2 >= total) getString(R.string.sa_bravo) else getString(R.string.sa_encore_un_effort))
-                .setMessage(message)
-                .setPositiveButton(getString(R.string.sa_rejouer)) { _, _ -> startNewRound() }
-                .setNegativeButton(getString(R.string.sa_ok), null)
-                .show()
+            // Le nombre est la traduction de son écriture en lettres.
+            BilanPartie.montrer(
+                context = requireContext(),
+                titre = if (score * 2 >= total) getString(R.string.sa_bravo) else getString(R.string.sa_encore_un_effort),
+                message = message,
+                score = score,
+                sur = total,
+                mots = gagnes.map { (forme, valeur) -> BilanPartie.Mot(forme, valeur.toString()) },
+                rejouer = { startNewRound() }
+            )
         }
 
         private fun enleverPochette() {
