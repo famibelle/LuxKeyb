@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [50.0.1] - 2026-12-20
+
+### 🐛 Corrections
+
+- **Les fiches des mots suivent la nouvelle édition du LOD.** Le Lëtzebuergesch Online Dictionnaire a publié une mise à jour le 18 décembre : les phrases d'exemple et leurs enregistrements, les prononciations, les pluriels et les conjugaisons du carnet viennent maintenant de cette édition.
+
 ## [50.0.0] - 2026-12-20
 
 ### ✨ Nouveautés
