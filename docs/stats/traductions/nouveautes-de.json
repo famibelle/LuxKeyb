@@ -1,4 +1,24 @@
 {
+  "52.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertlück belohnt richtige Antworten in Folge",
+            "texte": "Eine Leiste mit fünf Kerben füllt sich mit jeder richtigen Antwort: ab 2 in Folge zählt eine Antwort 2 Punkte, ab 4 zählt sie 3, und die fünfte bringt eine Extrakarte, eines der anderen vorgeschlagenen Wörter. Ein Fehler leert die Leiste, verloren geht nichts. Luxemburgische Rufe begleiten die Serie (Gutt!, Wonnerbar!, Fantastesch!), und die Bilanz zeigt die Punkte der Partie."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Eine Partie Wuertlück in fünf Bildschirmen. Über dem Satz eine weiße Leiste mit fünf Kerben, die Punktzahl und ein oranger Kreis mit dem Multiplikator. 1. Zwei richtige Antworten in Folge: zwei orange Kerben, „3 points“, „×2“ und die Blase „Gutt!“, übersetzt „bien“. 2. Vier in Folge: „8 points“, „×3“ und „Wonnerbar!“, übersetzt „merveilleux“. 3. Fünf in Folge: Die Leiste ist voll, darunter steht „Carte en plus : wunnen (habiter)“, dazu „Fantastesch!“, übersetzt „fantastique“. 4. Ein Fehler: die richtige Antwort „Chef“ grün, „Betrib“ rot; die Leiste ist leer, der graue Kreis zeigt „×1“, aber die 14 Punkte bleiben. 5. Die Bilanz: 9 von 10, „Combo : 19 points“ und die zehn Wörter der Partie mit ihrer Übersetzung, darunter „wunnen“.",
+        "legende": "Richtige Antworten in Folge treiben die Punkte hoch; die fünfte bringt eine Extrakarte."
+      }
+    ]
+  },
   "51.0.0": {
     "intro": "",
     "sections": [

@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "52.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertlueck_combo_52.png",
+        "alt": "Une partie de Wuertlück, en cinq écrans. Au-dessus de la phrase, une jauge blanche à cinq encoches, le nombre de points et un rond orange avec le multiplicateur. 1. Deux bonnes réponses d'affilée : deux encoches orange, « 3 points », « ×2 », et la bulle « Gutt! », traduite « bien ». 2. Quatre d'affilée : « 8 points », « ×3 », et « Wonnerbar! », traduit « merveilleux ». 3. Cinq d'affilée : la jauge est pleine, « Carte en plus : wunnen (habiter) » s'affiche dessous, et « Fantastesch! », traduit « fantastique ». 4. Une erreur : la bonne réponse « Chef » en vert, « Betrib » en rouge ; la jauge est vide, le rond gris dit « ×1 », mais les 14 points restent. 5. Le bilan : 9 sur 10, « Combo : 19 points », et les dix mots de la partie avec leur traduction, dont « wunnen ».",
+        "legende": "Les bonnes réponses d'affilée font monter les points ; la cinquième donne une carte en plus."
+      }
+    ]
+  },
   "51.0.0": {
     "images": [
       {

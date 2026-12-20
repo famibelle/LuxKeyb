@@ -1,4 +1,24 @@
 {
+  "52.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertlück rewards right answers in a row",
+            "texte": "A five-notch gauge fills up with every right answer: from 2 in a row, an answer is worth 2 points, from 4 it is worth 3, and the fifth gives a bonus card, taken from the other words offered. A mistake empties the gauge and you lose nothing. Luxembourgish cheers go with the streak (Gutt!, Wonnerbar!, Fantastesch!), and the summary shows the points of the game."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A game of Wuertlück, in five screens. Above the sentence, a white gauge with five notches, the number of points and an orange circle with the multiplier. 1. Two right answers in a row: two orange notches, “3 points”, “×2”, and the bubble “Gutt!”, translated “bien”. 2. Four in a row: “8 points”, “×3”, and “Wonnerbar!”, translated “merveilleux”. 3. Five in a row: the gauge is full, “Carte en plus : wunnen (habiter)” appears below it, and “Fantastesch!”, translated “fantastique”. 4. A mistake: the right answer “Chef” in green, “Betrib” in red; the gauge is empty, the grey circle says “×1”, but the 14 points stay. 5. The summary: 9 out of 10, “Combo : 19 points”, and the ten words of the game with their translation, including “wunnen”.",
+        "legende": "Right answers in a row raise the points; the fifth gives a bonus card."
+      }
+    ]
+  },
   "51.0.0": {
     "intro": "",
     "sections": [

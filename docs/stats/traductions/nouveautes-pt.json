@@ -1,4 +1,24 @@
 {
+  "52.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertlück recompensa as respostas certas seguidas",
+            "texte": "Uma barra de cinco entalhes enche-se a cada resposta certa: a partir de 2 seguidas, uma resposta vale 2 pontos, a partir de 4 vale 3, e a quinta dá uma carta extra, tirada das outras palavras propostas. Um erro esvazia a barra sem perder nada. Gritos em luxemburguês acompanham a série (Gutt!, Wonnerbar!, Fantastesch!), e o balanço mostra os pontos da partida."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Uma partida de Wuertlück, em cinco ecrãs. Por cima da frase, uma barra branca com cinco entalhes, o número de pontos e um círculo laranja com o multiplicador. 1. Duas respostas certas seguidas: dois entalhes laranja, «3 points», «×2» e a bolha «Gutt!», traduzida «bien». 2. Quatro seguidas: «8 points», «×3» e «Wonnerbar!», traduzida «merveilleux». 3. Cinco seguidas: a barra está cheia, por baixo aparece «Carte en plus : wunnen (habiter)», e «Fantastesch!», traduzida «fantastique». 4. Um erro: a resposta certa «Chef» a verde, «Betrib» a vermelho; a barra está vazia, o círculo cinzento diz «×1», mas os 14 pontos ficam. 5. O balanço: 9 em 10, «Combo : 19 points», e as dez palavras da partida com a tradução, entre elas «wunnen».",
+        "legende": "As respostas certas seguidas fazem subir os pontos; a quinta dá uma carta extra."
+      }
+    ]
+  },
   "51.0.0": {
     "intro": "",
     "sections": [
