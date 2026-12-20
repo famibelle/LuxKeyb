@@ -1080,4 +1080,10 @@
     </plurals>
     <string name="etoiles_record">⭐ New record in %1$s: %2$s</string>
     <string name="etoiles_regle">Stars: one star from 5 right answers out of 10, two from 8, three for a perfect game. Your best result shows on the difficulty button. Grand finale: the streak running at the end of the game earns one point per right answer in a row.</string>
+    <string name="joker_utiliser">🃏 Joker: remove two wrong answers</string>
+    <string name="joker_a_gagner">🃏 Joker: find a word of %1$d letters or %2$d right answers in a row</string>
+    <string name="joker_utilise">🃏 Joker used</string>
+    <string name="joker_gagne_serie">🃏 Joker won: %1$d right answers in a row</string>
+    <string name="joker_gagne_mot">🃏 Joker won: “%1$s”, a word of %2$d letters</string>
+    <string name="joker_regle">Joker: a word of %1$d letters or more, or %2$d right answers in a row, give you a joker. It removes two wrong answers from the current question. You hold only one at a time, and it ends with the game.</string>
 </resources>

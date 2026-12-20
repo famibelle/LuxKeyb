@@ -1071,4 +1071,10 @@
     </plurals>
     <string name="etoiles_record">⭐ Nouveau record en %1$s : %2$s</string>
     <string name="etoiles_regle">Étoiles : une étoile à partir de 5 bonnes réponses sur 10, deux à partir de 8, trois sans faute. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bouquet final : la série en cours à la fin de la partie rapporte un point par bonne réponse d\'affilée.</string>
+    <string name="joker_utiliser">🃏 Joker : retirer deux mauvaises réponses</string>
+    <string name="joker_a_gagner">🃏 Joker : trouvez un mot de %1$d lettres ou %2$d bonnes réponses d\'affilée</string>
+    <string name="joker_utilise">🃏 Joker utilisé</string>
+    <string name="joker_gagne_serie">🃏 Joker gagné : %1$d bonnes réponses d\'affilée</string>
+    <string name="joker_gagne_mot">🃏 Joker gagné : « %1$s », un mot de %2$d lettres</string>
+    <string name="joker_regle">Joker : un mot de %1$d lettres ou plus, ou %2$d bonnes réponses d\'affilée, vous donnent un joker. Il retire deux mauvaises réponses de la question en cours. Vous n\'en tenez qu\'un à la fois, et il s\'arrête à la fin de la partie.</string>
 </resources>
