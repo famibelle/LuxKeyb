@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.3.0",
+ "derniere_version": "52.4.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.4.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertlück hat einen Joker, der zwei falsche Antworten entfernt",
+       "texte": "Sie gewinnen ihn mit einem Wort aus 9 oder mehr Buchstaben oder mit 3 richtigen Antworten in Folge. Sie haben immer nur einen, und er endet mit der Partie. Die Joker-Taste über den Antworten sagt immer, wie man ihn gewinnt."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_joker_5240.png",
+     "alt": "Der Joker von Wuertlück, in vier Bildschirmen. 1. Nach der dritten richtigen Antwort in Folge zeigt die Leiste „Joker gagné : 3 bonnes réponses d'affilée“, und über den Antworten erscheint eine orange Taste: „Joker : retirer deux mauvaises réponses“. 2. Bei der nächsten Frage wartet die orange Taste über den vier blauen Antworten. 3. Der Joker ist gespielt: „Press“ und „Grenz“ werden blass, „Police“ und „Bank“ bleiben, und die Taste zeigt „Joker utilisé“. 4. „Bank“ ist grün: „Richteg ! (Bank : banque)“.",
+     "legende": "Drei richtige Antworten in Folge oder ein Wort mit 9 Buchstaben bringen einen Joker, der zwei falsche Antworten entfernt."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_joker_5240.png",
+   "image_alt": "Der Joker von Wuertlück, in vier Bildschirmen. 1. Nach der dritten richtigen Antwort in Folge zeigt die Leiste „Joker gagné : 3 bonnes réponses d'affilée“, und über den Antworten erscheint eine orange Taste: „Joker : retirer deux mauvaises réponses“. 2. Bei der nächsten Frage wartet die orange Taste über den vier blauen Antworten. 3. Der Joker ist gespielt: „Press“ und „Grenz“ werden blass, „Police“ und „Bank“ bleiben, und die Taste zeigt „Joker utilisé“. 4. „Bank“ ist grün: „Richteg ! (Bank : banque)“.",
+   "image_legende": "Drei richtige Antworten in Folge oder ein Wort mit 9 Buchstaben bringen einen Joker, der zwei falsche Antworten entfernt."
+  },
   {
    "version": "52.3.0",
    "date": "2026-12-20",
@@ -148,25 +177,6 @@
    "image": "Screenshots/lux_pochette_foire_51.png",
    "image_alt": "Die Rückseite einer Karte im Päckchen, bevor sie sich umdreht, umrahmt von einer Kette gelber Glühbirnen, von denen jede zweite leuchtet; darunter trägt eine weiße Anzeige die vier Symbole ● ◆ ★ ✦ und am Ende eine kleine Glocke. 1. Eine seltene Karte: Der blaue Puck steigt in der Anzeige. 2. Er ist bei ★ angekommen, das er weiß zeigt, und nun leuchten andere Birnen. 3. Eine sehr seltene Karte unter dem violetten Sternenhimmel: Der violette Puck steht auf ✦. 4. Eine ungewöhnliche Karte: Der grüne Puck steht auf ◆. 5. Eine häufige Karte: Der graue Puck bleibt auf ●.",
    "image_legende": "Während die Karte wartet, blinken die Birnen, und der Puck steigt bis zu ihrer Seltenheit."
-  },
-  {
-   "version": "50.0.1",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Die Wortsteckbriefe folgen der neuen Ausgabe des LOD",
-       "texte": "Das Lëtzebuergesch Online Dictionnaire hat am 18. Dezember eine Aktualisierung veröffentlicht: Die Beispielsätze und ihre Aufnahmen, die Aussprachen, die Pluralformen und die Konjugationen im Carnet stammen jetzt aus dieser Ausgabe."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ]
   }
  ]
 }

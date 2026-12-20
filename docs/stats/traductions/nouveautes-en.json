@@ -1,4 +1,24 @@
 {
+  "52.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertlück has a joker that removes two wrong answers",
+            "texte": "You win it by finding a word of 9 letters or more, or by getting 3 right answers in a row. You hold only one at a time, and it ends with the game. The joker button, above the options, always says how to win it."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück's joker, in four screens. 1. After a third right answer in a row, the gauge says “Joker gagné : 3 bonnes réponses d'affilée” and an orange button appears above the options: “Joker : retirer deux mauvaises réponses”. 2. On the next question, the orange button waits above the four blue options. 3. The joker is played: “Press” and “Grenz” fade out, “Police” and “Bank” remain, and the button says “Joker utilisé”. 4. “Bank” is green: “Richteg ! (Bank : banque)”.",
+        "legende": "Three right answers in a row or a 9-letter word give a joker, which removes two wrong answers."
+      }
+    ]
+  },
   "52.3.0": {
     "intro": "",
     "sections": [

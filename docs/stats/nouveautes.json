@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.3.0",
+ "derniere_version": "52.4.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.4.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertlück a un joker qui retire deux mauvaises réponses",
+       "texte": "Il se gagne en trouvant un mot de 9 lettres ou plus, ou en enchaînant 3 bonnes réponses. Vous n'en tenez qu'un à la fois, et il s'arrête à la fin de la partie. Le bouton du joker, au-dessus des propositions, dit toujours comment le gagner."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_joker_5240.png",
+     "alt": "Le joker de Wuertlück, en quatre écrans. 1. Après une troisième bonne réponse d'affilée, la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, le bouton orange attend, au-dessus des quatre propositions bleues. 3. Le joker est joué : « Press » et « Grenz » s'éteignent, il reste « Police » et « Bank », et le bouton dit « Joker utilisé ». 4. « Bank » est vert : « Richteg ! (Bank : banque) ».",
+     "legende": "Trois bonnes réponses d'affilée ou un mot de 9 lettres donnent un joker, qui retire deux mauvaises réponses."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_joker_5240.png",
+   "image_alt": "Le joker de Wuertlück, en quatre écrans. 1. Après une troisième bonne réponse d'affilée, la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, le bouton orange attend, au-dessus des quatre propositions bleues. 3. Le joker est joué : « Press » et « Grenz » s'éteignent, il reste « Police » et « Bank », et le bouton dit « Joker utilisé ». 4. « Bank » est vert : « Richteg ! (Bank : banque) ».",
+   "image_legende": "Trois bonnes réponses d'affilée ou un mot de 9 lettres donnent un joker, qui retire deux mauvaises réponses."
+  },
   {
    "version": "52.3.0",
    "date": "2026-12-20",
@@ -148,25 +177,6 @@
    "image": "Screenshots/lux_pochette_foire_51.png",
    "image_alt": "Le dos d'une carte de pochette avant son retournement, entouré d'une guirlande d'ampoules jaunes allumées une sur deux ; sous lui, une jauge blanche porte les quatre symboles ● ◆ ★ ✦ et une petite cloche au bout. 1. Une rare : le palet bleu monte dans la jauge. 2. Il est arrivé sur ★, qu'il affiche en blanc, et ce ne sont plus les mêmes ampoules qui brillent. 3. Une très rare, sous la nuit étoilée violette : le palet violet est sur ✦. 4. Une peu commune : le palet vert est sur ◆. 5. Une commune : le palet gris reste sur ●.",
    "image_legende": "Pendant que la carte attend, les ampoules clignotent et le palet monte jusqu'à sa rareté."
-  },
-  {
-   "version": "50.0.1",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Les fiches des mots suivent la nouvelle édition du LOD",
-       "texte": "Le Lëtzebuergesch Online Dictionnaire a publié une mise à jour le 18 décembre : les phrases d'exemple et leurs enregistrements, les prononciations, les pluriels et les conjugaisons du carnet viennent maintenant de cette édition."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ]
   }
  ]
 }

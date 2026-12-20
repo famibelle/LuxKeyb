@@ -1,4 +1,24 @@
 {
+  "52.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertlück tem um joker que retira duas respostas erradas",
+            "texte": "Ganha-se encontrando uma palavra de 9 letras ou mais, ou acertando 3 respostas seguidas. Só pode ter um de cada vez, e acaba com a partida. O botão do joker, por cima das opções, diz sempre como o ganhar."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O joker do Wuertlück, em quatro ecrãs. 1. Depois de uma terceira resposta certa seguida, o medidor mostra «Joker gagné : 3 bonnes réponses d'affilée» e aparece um botão cor de laranja por cima das opções: «Joker : retirer deux mauvaises réponses». 2. Na pergunta seguinte, o botão cor de laranja espera por cima das quatro opções azuis. 3. O joker foi jogado: «Press» e «Grenz» apagam-se, ficam «Police» e «Bank», e o botão diz «Joker utilisé». 4. «Bank» está a verde: «Richteg ! (Bank : banque)».",
+        "legende": "Três respostas certas seguidas ou uma palavra de 9 letras dão um joker, que retira duas respostas erradas."
+      }
+    ]
+  },
   "52.3.0": {
     "intro": "",
     "sections": [
