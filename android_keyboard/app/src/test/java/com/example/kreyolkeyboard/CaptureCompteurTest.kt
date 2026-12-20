@@ -62,8 +62,8 @@ class CaptureCompteurTest {
     private fun champ(f: Any, nom: String) =
         classe.getDeclaredField(nom).apply { isAccessible = true }.get(f)
 
-    private fun poserCompteur(c: CompteurView, valeur: Float) {
-        CompteurView::class.java.getDeclaredField("valeur").apply { isAccessible = true }.setFloat(c, valeur)
+    private fun poserCompteur(c: CompteurView, temps: Float) {
+        CompteurView::class.java.getDeclaredField("temps").apply { isAccessible = true }.setFloat(c, temps)
         c.invalidate()
     }
 
@@ -100,8 +100,11 @@ class CaptureCompteurTest {
         // On repose la question pour la voir rouler.
         methode("renderQuestion", Boolean::class.javaPrimitiveType!!).invoke(fragment, true)
         val q = manche()[index()]
-        poserCompteur(compteur, q.nombre * 0.62f)
+        poserCompteur(compteur, Compteur.arret(0) * 0.6f)
         capturer(decor, "1_compteur_roule.png")
+        // L'unité est fixée, la dizaine tourne encore.
+        poserCompteur(compteur, (Compteur.arret(0) + Compteur.arret(1)) / 2f)
+        capturer(decor, "1b_unite_fixee.png")
         avancer(1_500)
         capturer(decor, "2_compteur_arrete.png")
 

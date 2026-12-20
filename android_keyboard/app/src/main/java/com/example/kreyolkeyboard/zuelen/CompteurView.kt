@@ -11,7 +11,7 @@ import android.graphics.Shader
 import android.graphics.Typeface
 import android.util.TypedValue
 import android.view.View
-import android.view.animation.DecelerateInterpolator
+import android.view.animation.LinearInterpolator
 import kotlin.math.floor
 
 /**
@@ -19,7 +19,7 @@ import kotlin.math.floor
  * chiffre, aux chiffres blancs, ombrée en haut et en bas comme un cylindre.
  *
  * Trois états : le nombre immobile ([montrer]), le nombre qui roule depuis 0
- * ([rouler]), et le point d'interrogation du niveau difficile ([cacher]),
+ * ([rouler], l'unité s'arrêtant la première), et le point d'interrogation du niveau difficile ([cacher]),
  * qui tient sur une seule roue.
  */
 class CompteurView(context: Context) : View(context) {
@@ -42,7 +42,8 @@ class CompteurView(context: Context) : View(context) {
     private val ecart = 4 * d
 
     private var nombre = 0
-    private var valeur = 0f
+    /** Le temps écoulé depuis le départ du compteur, en ms. */
+    private var temps = 0f
     private var inconnu = false
     private var animateur: ValueAnimator? = null
 
@@ -51,7 +52,7 @@ class CompteurView(context: Context) : View(context) {
         arreter()
         inconnu = false
         nombre = n
-        valeur = n.toFloat()
+        temps = Compteur.duree(n).toFloat()
         contentDescription = n.toString()
         requestLayout()
         invalidate()
@@ -66,15 +67,21 @@ class CompteurView(context: Context) : View(context) {
         invalidate()
     }
 
-    /** Roule de 0 jusqu'à [n] en [Compteur.DUREE] ms, en ralentissant. */
+    /**
+     * Roule de 0 jusqu'à [n] : la roue des unités s'arrête la première, à
+     * [Compteur.DUREE_ROUE], puis chaque roue vers la gauche, comme le
+     * nombre se dit en luxembourgeois. Le ralenti de chaque roue est dans
+     * [Compteur.position].
+     */
     fun rouler(n: Int) {
         montrer(n)
-        valeur = 0f
-        animateur = ValueAnimator.ofFloat(0f, n.toFloat()).apply {
-            duration = Compteur.DUREE
-            interpolator = DecelerateInterpolator(1.8f)
+        val duree = Compteur.duree(n)
+        temps = 0f
+        animateur = ValueAnimator.ofFloat(0f, duree.toFloat()).apply {
+            duration = duree
+            interpolator = LinearInterpolator()
             addUpdateListener {
-                valeur = it.animatedValue as Float
+                temps = it.animatedValue as Float
                 invalidate()
             }
             start()
@@ -127,7 +134,7 @@ class CompteurView(context: Context) : View(context) {
                 canvas.drawText("?", x, milieu, chiffres)
             } else {
                 // La roue de gauche porte le chiffre le plus fort.
-                val position = Compteur.position(valeur, n - 1 - i)
+                val position = Compteur.position(nombre, n - 1 - i, temps)
                 val fraction = position - floor(position)
                 val actuel = Compteur.chiffre(position)
                 // Le chiffre courant monte et sort par le haut, le suivant

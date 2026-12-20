@@ -8581,6 +8581,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             tvConsigne.visibility = View.VISIBLE
             motTombe.animate().cancel()
+            for (i in 0 until motTombe.childCount) motTombe.getChildAt(i).animate().cancel()
             motTombe.visibility = View.INVISIBLE
             tvConsigne.text = if (question.montreLeProduit)
                 getString(R.string.sa_comment_ecrit_ce_nombre)
@@ -8651,7 +8652,12 @@ class SettingsActivity : AppCompatActivity() {
             if (!question.montreLeProduit) {
                 if (bouge) compteur.rouler(question.nombre) else compteur.montrer(question.nombre)
             }
-            faireTomber(question.nombre, bouge, delai = if (!question.montreLeProduit && bouge) Compteur.DUREE else 0L)
+            // Le mot tombe dans l'ordre où il se dit : l'unité quand sa roue
+            // s'arrête, la dizaine quand la sienne s'arrête.
+            if (!question.montreLeProduit && bouge)
+                faireTomber(question.nombre, bouge, Compteur.arret(0), Compteur.arret(1))
+            else
+                faireTomber(question.nombre, bouge, 0L, Compteur.ECART)
 
             // C'est ici que le jeu enseigne : la raison de la faute commise,
             // pas seulement le verdict. Une bonne réponse rappelle la forme.
@@ -8682,19 +8688,24 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         /**
-         * La bonne graphie tombe sous le compteur. Quand la règle d'Eifel fait
-         * tomber le n de la liaison (`sechsafofzeg`), le mot arrive d'abord
-         * avec son n sur une plaquette (`sechsanfofzeg`), puis la plaquette
-         * tombe et le mot se referme : la règle se voit au lieu de se lire.
+         * La bonne graphie tombe sous le compteur, dans l'ordre où elle se
+         * dit : l'unité et sa liaison après [delaiUnites], la dizaine après
+         * [delaiDizaines] (`fënnefa`, puis `fofzeg`). Quand la règle d'Eifel
+         * fait tomber le n de la liaison (`sechsafofzeg`), le mot arrive
+         * d'abord avec son n sur une plaquette (`sechsanfofzeg`), puis la
+         * plaquette tombe et le mot se referme : la règle se voit au lieu de
+         * se lire.
          */
-        private fun faireTomber(nombre: Int, anime: Boolean, delai: Long) {
+        private fun faireTomber(nombre: Int, anime: Boolean, delaiUnites: Long, delaiDizaines: Long) {
             val ctx = context ?: return
             val morceaux = Compteur.morceaux(nombre)
             val d = resources.displayMetrics.density
             motTombe.animate().cancel()
+            for (i in 0 until motTombe.childCount) motTombe.getChildAt(i).animate().cancel()
             motTombe.removeAllViews()
             motTombe.contentDescription = morceaux.mot
-            motTombe.addView(lettresDuMot(ctx, morceaux.avant))
+            val avant = lettresDuMot(ctx, morceaux.avant)
+            motTombe.addView(avant)
             val plaquette = morceaux.plaquette.takeIf { it.isNotEmpty() && anime }?.let {
                 lettresDuMot(ctx, it).apply {
                     setTextColor(Color.parseColor("#AD5600"))
@@ -8707,23 +8718,29 @@ class SettingsActivity : AppCompatActivity() {
                 }
             }
             plaquette?.let { motTombe.addView(it) }
-            if (morceaux.apres.isNotEmpty()) motTombe.addView(lettresDuMot(ctx, morceaux.apres))
+            val apres = morceaux.apres.takeIf { it.isNotEmpty() }?.let { lettresDuMot(ctx, it) }
+            apres?.let { motTombe.addView(it) }
             tvConsigne.visibility = View.INVISIBLE
             motTombe.visibility = View.VISIBLE
 
-            if (!anime) {
-                motTombe.alpha = 1f
-                motTombe.translationY = 0f
-                return
-            }
-            motTombe.alpha = 0f
-            motTombe.translationY = -28 * d
-            motTombe.animate()
+            motTombe.alpha = 1f
+            motTombe.translationY = 0f
+            if (!anime) return
+
+            // Chaque morceau tombe à son tour ; la plaquette arrive avec
+            // l'unité, dont elle est la liaison.
+            fun tomber(vue: View, delai: Long) = vue.apply {
+                alpha = 0f
+                translationY = -28 * d
+            }.animate()
                 .setStartDelay(delai)
                 .alpha(1f).translationY(0f)
                 .setDuration(320)
                 .setInterpolator(android.view.animation.OvershootInterpolator(2f))
-                .withEndAction {
+            val unites = tomber(avant, delaiUnites)
+            plaquette?.let { tomber(it, delaiUnites) }
+            val dernier = apres?.let { tomber(it, delaiDizaines) } ?: unites
+            dernier.withEndAction {
                     plaquette ?: return@withEndAction
                     plaquette.animate()
                         .setStartDelay(450)
