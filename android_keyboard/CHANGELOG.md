@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [52.2.0] - 2026-12-20
+
+### ✨ Nouveautés
+
+- **Wuertlück fait tourner un rouleau de foire quand un bonus tombe.** Le rouleau défile et s'arrête sur le lot gagné. Quand ce sont des points doublés, le brillant s'arrête juste à côté (« Presque ! ») et le bouton devient « Relancer : un nouveau mot » : c'est la bonne réponse suivante qui retente sa chance. Le rouleau ne tourne que pour un gain, et un appui le fait partir. En fin de partie, s'il manque une question, « Encore un coup » : répondez juste à un mot de votre carnet pour rejouer la question manquée et gagner sa carte. Le score ne change pas.
+
 ## [52.1.0] - 2026-12-20
 
 ### ✨ Nouveautés
