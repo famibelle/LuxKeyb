@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [52.0.0] - 2026-12-20
+
+### ✨ Nouveautés
+
+- **Wuertlück récompense les bonnes réponses d'affilée.** Une jauge à cinq encoches se remplit à chaque bonne réponse : à 2 d'affilée, une réponse vaut 2 points, à 4 elle en vaut 3, et la cinquième donne une carte en plus, prise parmi les autres mots proposés. Une erreur vide la jauge sans rien faire perdre. Des cris en luxembourgeois accompagnent la série (Gutt!, Wonnerbar!, Fantastesch!), et le bilan affiche les points de la partie.
+
 ## [51.0.0] - 2026-12-20
 
 ### ✨ Nouveautés
