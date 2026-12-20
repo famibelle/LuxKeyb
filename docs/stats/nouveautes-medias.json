@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "52.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertlueck_relance_5220.png",
+        "alt": "Le quasi-gain et « Encore un coup » dans Wuertlück, en cinq écrans. 1. Après une bonne réponse, un rouleau de foire brun à ampoules s'est arrêté sur « Points ×2 », encadré d'orange ; juste dessous, on lit « Brillant ». Sous le rouleau : « Presque ! », « Points doublés : +1 », « Le brillant était juste à côté. » 2. Le rouleau est parti ; le bouton du bas dit « Relancer : un nouveau mot ». 3. En fin de partie : « 9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée. », avec les boutons « Réviser un mot : Hond » et « Voir le résultat ». 4. « Que veut dire « Hond » ? » : la réponse « chien » est verte, et « Richteg ! Hond : chien. Vous rejouez la question manquée. » 5. La phrase manquée revient ; « Press » est vert et « Rattrapé ! La carte « Press » est à vous. »",
+        "legende": "Le rouleau montre ce qui était juste à côté ; en fin de partie, un mot du carnet permet de rattraper une question manquée."
+      }
+    ]
+  },
   "52.1.0": {
     "images": [
       {

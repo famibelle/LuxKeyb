@@ -1,4 +1,24 @@
 {
+  "52.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertlück spins a fairground reel when a bonus comes up",
+            "texte": "The reel rolls and stops on the prize won. When it is double points, the shine stops right next to it (“So close!”) and the button becomes “Spin again: a new word”: the next right answer tries its luck again. The reel only spins for a win, and a tap sends it away. At the end of the game, if a question was missed, “One more go”: answer one word from your collection correctly to replay the missed question and win its card. The score does not change."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück's near miss and “One more go”, in five screens. 1. After a right answer, a brown fairground reel with light bulbs has stopped on “Points ×2”, framed in orange; just below it reads “Brillant”. Under the reel: “Presque !”, “Points doublés : +1”, “Le brillant était juste à côté.” 2. The reel is gone; the bottom button says “Relancer : un nouveau mot”. 3. At the end of the game: “9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.”, with the buttons “Réviser un mot : Hond” and “Voir le résultat”. 4. “Que veut dire « Hond » ?”: the answer “chien” is green, and “Richteg ! Hond : chien. Vous rejouez la question manquée.” 5. The missed sentence comes back; “Press” is green and “Rattrapé ! La carte « Press » est à vous.”",
+        "legende": "The reel shows what was right next to it; at the end of the game, a word from your collection lets you make up for a missed question."
+      }
+    ]
+  },
   "52.1.0": {
     "intro": "",
     "sections": [

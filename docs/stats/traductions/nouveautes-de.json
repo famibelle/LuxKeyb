@@ -1,4 +1,24 @@
 {
+  "52.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertlück dreht eine Jahrmarktswalze, wenn ein Bonus fällt",
+            "texte": "Die Walze läuft und hält beim gewonnenen Preis. Bei doppelten Punkten bleibt der Glanz gleich daneben stehen („Fast!“), und die Taste wird zu „Neu drehen: ein neues Wort“: Die nächste richtige Antwort versucht ihr Glück erneut. Die Walze dreht sich nur bei einem Gewinn, und ein Tippen lässt sie verschwinden. Am Ende der Partie, wenn eine Frage verpasst wurde, „Noch ein Versuch“: Beantworten Sie ein Wort aus Ihrer Sammlung richtig, um die verpasste Frage noch einmal zu spielen und ihre Karte zu gewinnen. Die Punktzahl ändert sich nicht."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Beinahe-Gewinn und „Noch ein Versuch“ in Wuertlück, in fünf Bildschirmen. 1. Nach einer richtigen Antwort ist eine braune Jahrmarktswalze mit Glühbirnen bei „Points ×2“ stehen geblieben, orange umrahmt; gleich darunter steht „Brillant“. Unter der Walze: „Presque !“, „Points doublés : +1“, „Le brillant était juste à côté.“ 2. Die Walze ist weg; die untere Taste zeigt „Relancer : un nouveau mot“. 3. Am Ende der Partie: „9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.“, mit den Tasten „Réviser un mot : Hond“ und „Voir le résultat“. 4. „Que veut dire « Hond » ?“: Die Antwort „chien“ ist grün, dazu „Richteg ! Hond : chien. Vous rejouez la question manquée.“ 5. Der verpasste Satz kommt zurück; „Press“ ist grün und „Rattrapé ! La carte « Press » est à vous.“",
+        "legende": "Die Walze zeigt, was gleich daneben lag; am Ende der Partie holt ein Wort aus der Sammlung eine verpasste Frage nach."
+      }
+    ]
+  },
   "52.1.0": {
     "intro": "",
     "sections": [

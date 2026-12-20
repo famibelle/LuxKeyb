@@ -1,4 +1,24 @@
 {
+  "52.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertlück faz girar um rolo de feira quando cai um bónus",
+            "texte": "O rolo roda e para no prémio ganho. Quando são pontos a dobrar, o brilho fica mesmo ao lado («Quase!») e o botão passa a «Rodar outra vez: uma palavra nova»: é a resposta certa seguinte que volta a tentar a sorte. O rolo só gira quando há um ganho, e um toque fá-lo desaparecer. No fim da partida, se falhou uma pergunta, «Mais uma tentativa»: acerte numa palavra da sua coleção para voltar a jogar a pergunta falhada e ganhar a carta. A pontuação não muda."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O quase-ganho e «Mais uma tentativa» no Wuertlück, em cinco ecrãs. 1. Depois de uma resposta certa, um rolo de feira castanho com lâmpadas parou em «Points ×2», com moldura laranja; logo abaixo lê-se «Brillant». Por baixo do rolo: «Presque !», «Points doublés : +1», «Le brillant était juste à côté.» 2. O rolo desapareceu; o botão de baixo diz «Relancer : un nouveau mot». 3. No fim da partida: «9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.», com os botões «Réviser un mot : Hond» e «Voir le résultat». 4. «Que veut dire « Hond » ?»: a resposta «chien» está a verde, e «Richteg ! Hond : chien. Vous rejouez la question manquée.» 5. A frase falhada volta; «Press» está a verde e «Rattrapé ! La carte « Press » est à vous.»",
+        "legende": "O rolo mostra o que estava mesmo ao lado; no fim da partida, uma palavra da coleção permite recuperar uma pergunta falhada."
+      }
+    ]
+  },
   "52.1.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.1.0",
+ "derniere_version": "52.2.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.2.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertlück faz girar um rolo de feira quando cai um bónus",
+       "texte": "O rolo roda e para no prémio ganho. Quando são pontos a dobrar, o brilho fica mesmo ao lado («Quase!») e o botão passa a «Rodar outra vez: uma palavra nova»: é a resposta certa seguinte que volta a tentar a sorte. O rolo só gira quando há um ganho, e um toque fá-lo desaparecer. No fim da partida, se falhou uma pergunta, «Mais uma tentativa»: acerte numa palavra da sua coleção para voltar a jogar a pergunta falhada e ganhar a carta. A pontuação não muda."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_relance_5220.png",
+     "alt": "O quase-ganho e «Mais uma tentativa» no Wuertlück, em cinco ecrãs. 1. Depois de uma resposta certa, um rolo de feira castanho com lâmpadas parou em «Points ×2», com moldura laranja; logo abaixo lê-se «Brillant». Por baixo do rolo: «Presque !», «Points doublés : +1», «Le brillant était juste à côté.» 2. O rolo desapareceu; o botão de baixo diz «Relancer : un nouveau mot». 3. No fim da partida: «9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.», com os botões «Réviser un mot : Hond» e «Voir le résultat». 4. «Que veut dire « Hond » ?»: a resposta «chien» está a verde, e «Richteg ! Hond : chien. Vous rejouez la question manquée.» 5. A frase falhada volta; «Press» está a verde e «Rattrapé ! La carte « Press » est à vous.»",
+     "legende": "O rolo mostra o que estava mesmo ao lado; no fim da partida, uma palavra da coleção permite recuperar uma pergunta falhada."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_relance_5220.png",
+   "image_alt": "O quase-ganho e «Mais uma tentativa» no Wuertlück, em cinco ecrãs. 1. Depois de uma resposta certa, um rolo de feira castanho com lâmpadas parou em «Points ×2», com moldura laranja; logo abaixo lê-se «Brillant». Por baixo do rolo: «Presque !», «Points doublés : +1», «Le brillant était juste à côté.» 2. O rolo desapareceu; o botão de baixo diz «Relancer : un nouveau mot». 3. No fim da partida: «9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.», com os botões «Réviser un mot : Hond» e «Voir le résultat». 4. «Que veut dire « Hond » ?»: a resposta «chien» está a verde, e «Richteg ! Hond : chien. Vous rejouez la question manquée.» 5. A frase falhada volta; «Press» está a verde e «Rattrapé ! La carte « Press » est à vous.»",
+   "image_legende": "O rolo mostra o que estava mesmo ao lado; no fim da partida, uma palavra da coleção permite recuperar uma pergunta falhada."
+  },
   {
    "version": "52.1.0",
    "date": "2026-12-20",
@@ -138,35 +167,6 @@
    "image": "Screenshots/lux_bilan_partie_50.png",
    "image_alt": "O balanço do fim da partida, em quatro ecrãs. 1. Zuelwuert: «Bravo !», a pontuação roda numa roda e passa por 6 em 10; por baixo, «9 bonnes réponses sur 10.» (9 respostas certas em 10) e o título «Les mots de la partie» (As palavras desta partida). 2. A roda parou no 9; as palavras certas caem uma a uma em etiquetas amarelas, cada uma com o seu número: «sechsannonzeg» 96, «eenafofzeg» 51, «eenavéierzeg» 41… 3. As nove palavras estão no lugar. 4. Wuertmix: «Partie terminée!» (Partida terminada), 3 em 5, depois «Kaffi» (café), «Stär» (estrela) e «Bréif» (carta) com a sua tradução. Em baixo de cada balanço, os botões «Rejouer» (Jogar outra vez) e «Fermer» (Fechar). A interface está em francês.",
    "image_legende": "A pontuação roda e depois as palavras da partida caem uma a uma com a sua tradução."
-  },
-  {
-   "version": "49.0.1",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "As unidades param antes das dezenas",
-       "texte": "Como em luxemburguês se dizem primeiro as unidades, a roda das unidades fixa-se primeiro, depois a das dezenas, e a palavra cai pela mesma ordem."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_unite_4901.png",
-     "alt": "«37 + 18 =» no Zuelwuert, em quatro momentos. 1. As duas rodas giram. 2. A roda das unidades parou no 5; a das dezenas ainda gira, entre 3 e 4. 3. As duas rodas mostram 55. 4. A resposta foi escolhida e os botões apagam-se.",
-     "legende": "As unidades param primeiro, tal como se dizem em luxemburguês."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_unite_4901.png",
-   "image_alt": "«37 + 18 =» no Zuelwuert, em quatro momentos. 1. As duas rodas giram. 2. A roda das unidades parou no 5; a das dezenas ainda gira, entre 3 e 4. 3. As duas rodas mostram 55. 4. A resposta foi escolhida e os botões apagam-se.",
-   "image_legende": "As unidades param primeiro, tal como se dizem em luxemburguês."
   }
  ]
 }

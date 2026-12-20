@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.1.0",
+ "derniere_version": "52.2.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.2.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertlück spins a fairground reel when a bonus comes up",
+       "texte": "The reel rolls and stops on the prize won. When it is double points, the shine stops right next to it (“So close!”) and the button becomes “Spin again: a new word”: the next right answer tries its luck again. The reel only spins for a win, and a tap sends it away. At the end of the game, if a question was missed, “One more go”: answer one word from your collection correctly to replay the missed question and win its card. The score does not change."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_relance_5220.png",
+     "alt": "Wuertlück's near miss and “One more go”, in five screens. 1. After a right answer, a brown fairground reel with light bulbs has stopped on “Points ×2”, framed in orange; just below it reads “Brillant”. Under the reel: “Presque !”, “Points doublés : +1”, “Le brillant était juste à côté.” 2. The reel is gone; the bottom button says “Relancer : un nouveau mot”. 3. At the end of the game: “9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.”, with the buttons “Réviser un mot : Hond” and “Voir le résultat”. 4. “Que veut dire « Hond » ?”: the answer “chien” is green, and “Richteg ! Hond : chien. Vous rejouez la question manquée.” 5. The missed sentence comes back; “Press” is green and “Rattrapé ! La carte « Press » est à vous.”",
+     "legende": "The reel shows what was right next to it; at the end of the game, a word from your collection lets you make up for a missed question."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_relance_5220.png",
+   "image_alt": "Wuertlück's near miss and “One more go”, in five screens. 1. After a right answer, a brown fairground reel with light bulbs has stopped on “Points ×2”, framed in orange; just below it reads “Brillant”. Under the reel: “Presque !”, “Points doublés : +1”, “Le brillant était juste à côté.” 2. The reel is gone; the bottom button says “Relancer : un nouveau mot”. 3. At the end of the game: “9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.”, with the buttons “Réviser un mot : Hond” and “Voir le résultat”. 4. “Que veut dire « Hond » ?”: the answer “chien” is green, and “Richteg ! Hond : chien. Vous rejouez la question manquée.” 5. The missed sentence comes back; “Press” is green and “Rattrapé ! La carte « Press » est à vous.”",
+   "image_legende": "The reel shows what was right next to it; at the end of the game, a word from your collection lets you make up for a missed question."
+  },
   {
    "version": "52.1.0",
    "date": "2026-12-20",
@@ -138,35 +167,6 @@
    "image": "Screenshots/lux_bilan_partie_50.png",
    "image_alt": "The end-of-game summary, in four screens. 1. Zuelwuert: “Bravo !”, the score rolls on a wheel and passes 6 out of 10; below, “9 bonnes réponses sur 10.” (9 correct answers out of 10) and the heading “Les mots de la partie” (The words of this game). 2. The wheel has stopped on 9; the words answered correctly drop in one by one on yellow labels, each with its number: “sechsannonzeg” 96, “eenafofzeg” 51, “eenavéierzeg” 41… 3. All nine words are in place. 4. Wuertmix: “Partie terminée!” (Game over), 3 out of 5, then “Kaffi” (coffee), “Stär” (star) and “Bréif” (letter) with their translation. At the bottom of each summary, the “Rejouer” (Play again) and “Fermer” (Close) buttons. The interface is in French.",
    "image_legende": "The score rolls, then the words of the game drop in one by one with their translation."
-  },
-  {
-   "version": "49.0.1",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The units stop before the tens",
-       "texte": "Since Luxembourgish says the units first, the units wheel settles first, then the tens wheel, and the word drops in the same order."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_unite_4901.png",
-     "alt": "“37 + 18 =” in Zuelwuert, at four moments. 1. Both wheels are spinning. 2. The units wheel has stopped on 5; the tens wheel is still turning, between 3 and 4. 3. Both wheels show 55. 4. The answer has been chosen and the buttons fade out.",
-     "legende": "The units stop first, the way you say them in Luxembourgish."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_unite_4901.png",
-   "image_alt": "“37 + 18 =” in Zuelwuert, at four moments. 1. Both wheels are spinning. 2. The units wheel has stopped on 5; the tens wheel is still turning, between 3 and 4. 3. Both wheels show 55. 4. The answer has been chosen and the buttons fade out.",
-   "image_legende": "The units stop first, the way you say them in Luxembourgish."
   }
  ]
 }

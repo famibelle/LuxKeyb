@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.1.0",
+ "derniere_version": "52.2.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.2.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertlück dreht eine Jahrmarktswalze, wenn ein Bonus fällt",
+       "texte": "Die Walze läuft und hält beim gewonnenen Preis. Bei doppelten Punkten bleibt der Glanz gleich daneben stehen („Fast!“), und die Taste wird zu „Neu drehen: ein neues Wort“: Die nächste richtige Antwort versucht ihr Glück erneut. Die Walze dreht sich nur bei einem Gewinn, und ein Tippen lässt sie verschwinden. Am Ende der Partie, wenn eine Frage verpasst wurde, „Noch ein Versuch“: Beantworten Sie ein Wort aus Ihrer Sammlung richtig, um die verpasste Frage noch einmal zu spielen und ihre Karte zu gewinnen. Die Punktzahl ändert sich nicht."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_relance_5220.png",
+     "alt": "Der Beinahe-Gewinn und „Noch ein Versuch“ in Wuertlück, in fünf Bildschirmen. 1. Nach einer richtigen Antwort ist eine braune Jahrmarktswalze mit Glühbirnen bei „Points ×2“ stehen geblieben, orange umrahmt; gleich darunter steht „Brillant“. Unter der Walze: „Presque !“, „Points doublés : +1“, „Le brillant était juste à côté.“ 2. Die Walze ist weg; die untere Taste zeigt „Relancer : un nouveau mot“. 3. Am Ende der Partie: „9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.“, mit den Tasten „Réviser un mot : Hond“ und „Voir le résultat“. 4. „Que veut dire « Hond » ?“: Die Antwort „chien“ ist grün, dazu „Richteg ! Hond : chien. Vous rejouez la question manquée.“ 5. Der verpasste Satz kommt zurück; „Press“ ist grün und „Rattrapé ! La carte « Press » est à vous.“",
+     "legende": "Die Walze zeigt, was gleich daneben lag; am Ende der Partie holt ein Wort aus der Sammlung eine verpasste Frage nach."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_relance_5220.png",
+   "image_alt": "Der Beinahe-Gewinn und „Noch ein Versuch“ in Wuertlück, in fünf Bildschirmen. 1. Nach einer richtigen Antwort ist eine braune Jahrmarktswalze mit Glühbirnen bei „Points ×2“ stehen geblieben, orange umrahmt; gleich darunter steht „Brillant“. Unter der Walze: „Presque !“, „Points doublés : +1“, „Le brillant était juste à côté.“ 2. Die Walze ist weg; die untere Taste zeigt „Relancer : un nouveau mot“. 3. Am Ende der Partie: „9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.“, mit den Tasten „Réviser un mot : Hond“ und „Voir le résultat“. 4. „Que veut dire « Hond » ?“: Die Antwort „chien“ ist grün, dazu „Richteg ! Hond : chien. Vous rejouez la question manquée.“ 5. Der verpasste Satz kommt zurück; „Press“ ist grün und „Rattrapé ! La carte « Press » est à vous.“",
+   "image_legende": "Die Walze zeigt, was gleich daneben lag; am Ende der Partie holt ein Wort aus der Sammlung eine verpasste Frage nach."
+  },
   {
    "version": "52.1.0",
    "date": "2026-12-20",
@@ -138,35 +167,6 @@
    "image": "Screenshots/lux_bilan_partie_50.png",
    "image_alt": "Die Bilanz am Ende der Partie, in vier Bildschirmen. 1. Zuelwuert: „Bravo !“, der Punktestand rollt auf einer Rolle und kommt an 6 von 10 vorbei; darunter „9 bonnes réponses sur 10.“ (9 richtige Antworten von 10) und die Überschrift „Les mots de la partie“ (Die Wörter dieser Partie). 2. Die Rolle ist bei 9 stehen geblieben; die richtig beantworteten Wörter fallen eines nach dem anderen auf gelbe Etiketten, jedes mit seiner Zahl: „sechsannonzeg“ 96, „eenafofzeg“ 51, „eenavéierzeg“ 41 … 3. Alle neun Wörter liegen da. 4. Wuertmix: „Partie terminée!“ (Partie beendet), 3 von 5, dann „Kaffi“ (Kaffee), „Stär“ (Stern) und „Bréif“ (Brief) mit ihrer Übersetzung. Unten in jeder Bilanz die Schaltflächen „Rejouer“ (Noch einmal spielen) und „Fermer“ (Schließen). Die Oberfläche ist auf Französisch.",
    "image_legende": "Der Punktestand rollt, dann fallen die Wörter der Partie eines nach dem anderen mit ihrer Übersetzung herein."
-  },
-  {
-   "version": "49.0.1",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Die Einer halten vor den Zehnern an",
-       "texte": "Weil man im Luxemburgischen die Einer zuerst sagt, bleibt die Einerrolle zuerst stehen, dann die Zehnerrolle, und das Wort fällt in derselben Reihenfolge."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_unite_4901.png",
-     "alt": "„37 + 18 =“ in Zuelwuert, in vier Momenten. 1. Beide Rollen drehen sich. 2. Die Einerrolle ist bei 5 stehen geblieben; die Zehnerrolle dreht sich noch, zwischen 3 und 4. 3. Beide Rollen zeigen 55. 4. Die Antwort ist gewählt, die Schaltflächen werden blass.",
-     "legende": "Die Einer halten zuerst an, so wie man sie auf Luxemburgisch sagt."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_unite_4901.png",
-   "image_alt": "„37 + 18 =“ in Zuelwuert, in vier Momenten. 1. Beide Rollen drehen sich. 2. Die Einerrolle ist bei 5 stehen geblieben; die Zehnerrolle dreht sich noch, zwischen 3 und 4. 3. Beide Rollen zeigen 55. 4. Die Antwort ist gewählt, die Schaltflächen werden blass.",
-   "image_legende": "Die Einer halten zuerst an, so wie man sie auf Luxemburgisch sagt."
   }
  ]
 }
