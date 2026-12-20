@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [49.0.0] - 2026-12-20
+
+### ✨ Nouveautés
+
+- **Zuelwuert a son compteur à molettes.** Le nombre roule jusqu'au résultat, puis son écriture en toutes lettres tombe dessous. Au niveau difficile, le compteur garde son « ? » jusqu'à la réponse.
+- **La règle d'Eifel se voit.** Quand le « n » de la liaison disparaît, il tombe sur une petite plaquette et le mot se referme.
+
 ## [48.0.0] - 2026-12-20
 
 ### ✨ Nouveautés
