@@ -1,4 +1,24 @@
 {
+  "52.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Um bónus surpresa depois das respostas certas no Wuertlück",
+            "texte": "Depois de cada resposta certa, 1 hipótese em 5 de ganhar um bónus: um brilho na carta da palavra (1 em 20), uma carta extra (1 em 20) ou pontos a dobrar (1 em 10). As hipóteses estão escritas por baixo da barra. Uma carta brilhante reconhece-se pelos reflexos irisados e pelas faíscas nos cantos, na caderneta como no pacote. O acaso nunca muda a raridade de uma carta: continua a ser a da palavra."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O bónus surpresa do Wuertlück, em quatro imagens. Por baixo da barra do combo, uma linha dá as hipóteses: «Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10». 1. Uma placa castanha com letras douradas, «Bonus surprise !», anuncia «Un brillant sur la carte Liewe». 2. «Carte en plus : Taux (taux d'intérêt, taux)». 3. «Points doublés : +3», e a barra sobe para 11 pontos. 4. A carta «Liewe» duas vezes: à esquerda tal como é, à direita brilhante, coberta de reflexos irisados cor-de-rosa, dourados e azuis, com uma faísca branca em cada canto.",
+        "legende": "Depois de uma resposta certa, 1 hipótese em 5 de ganhar um brilho, uma carta ou pontos a dobrar; as hipóteses estão escritas no ecrã."
+      }
+    ]
+  },
   "52.0.0": {
     "intro": "",
     "sections": [

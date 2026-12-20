@@ -1,4 +1,24 @@
 {
+  "52.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Ein Überraschungsbonus nach richtigen Antworten in Wuertlück",
+            "texte": "Nach jeder richtigen Antwort gibt es eine Chance von 1 zu 5 auf einen Bonus: Glanz auf der Karte des Wortes (1 von 20), eine Extrakarte (1 von 20) oder doppelte Punkte (1 von 10). Die Chancen stehen unter der Leiste. Eine glänzende Karte erkennt man an ihren schillernden Reflexen und den Funken in den Ecken, im Kartenheft wie im Päckchen. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die des Wortes."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Überraschungsbonus von Wuertlück in vier Bildern. Unter der Combo-Leiste stehen die Chancen: „Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10“. 1. Ein braunes Schild mit goldenen Buchstaben, „Bonus surprise !“, kündigt „Un brillant sur la carte Liewe“ an. 2. „Carte en plus : Taux (taux d'intérêt, taux)“. 3. „Points doublés : +3“, und die Leiste steigt auf 11 Punkte. 4. Die Karte „Liewe“ zweimal: links unverändert, rechts glänzend, mit rosa, goldenen und blauen schillernden Reflexen und einem weißen Funken in jeder Ecke.",
+        "legende": "Nach einer richtigen Antwort eine Chance von 1 zu 5 auf Glanz, eine Karte oder doppelte Punkte; die Chancen stehen auf dem Bildschirm."
+      }
+    ]
+  },
   "52.0.0": {
     "intro": "",
     "sections": [

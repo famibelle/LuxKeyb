@@ -1,4 +1,24 @@
 {
+  "52.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "A surprise bonus after right answers in Wuertlück",
+            "texte": "After each right answer, a 1 in 5 chance to win a bonus: a shine on the word's card (1 in 20), a bonus card (1 in 20), or double points (1 in 10). The odds are written under the gauge. A shiny card stands out with its iridescent reflections and the sparkles in its corners, in the collection as in the card pack. Chance never changes a card's rarity: it stays that of the word."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück's surprise bonus, in four images. Under the combo gauge, a line gives the odds: “Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10”. 1. A brown badge with golden letters, “Bonus surprise !”, announces “Un brillant sur la carte Liewe”. 2. “Carte en plus : Taux (taux d'intérêt, taux)”. 3. “Points doublés : +3”, and the gauge goes up to 11 points. 4. The “Liewe” card twice: on the left as it is, on the right shiny, covered in pink, gold and blue iridescent reflections, with a white sparkle in each corner.",
+        "legende": "After a right answer, a 1 in 5 chance to win a shine, a card or double points; the odds are written on screen."
+      }
+    ]
+  },
   "52.0.0": {
     "intro": "",
     "sections": [

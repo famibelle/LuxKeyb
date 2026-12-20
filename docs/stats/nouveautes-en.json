@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.0.0",
+ "derniere_version": "52.1.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.1.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "A surprise bonus after right answers in Wuertlück",
+       "texte": "After each right answer, a 1 in 5 chance to win a bonus: a shine on the word's card (1 in 20), a bonus card (1 in 20), or double points (1 in 10). The odds are written under the gauge. A shiny card stands out with its iridescent reflections and the sparkles in its corners, in the collection as in the card pack. Chance never changes a card's rarity: it stays that of the word."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
+     "alt": "Wuertlück's surprise bonus, in four images. Under the combo gauge, a line gives the odds: “Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10”. 1. A brown badge with golden letters, “Bonus surprise !”, announces “Un brillant sur la carte Liewe”. 2. “Carte en plus : Taux (taux d'intérêt, taux)”. 3. “Points doublés : +3”, and the gauge goes up to 11 points. 4. The “Liewe” card twice: on the left as it is, on the right shiny, covered in pink, gold and blue iridescent reflections, with a white sparkle in each corner.",
+     "legende": "After a right answer, a 1 in 5 chance to win a shine, a card or double points; the odds are written on screen."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
+   "image_alt": "Wuertlück's surprise bonus, in four images. Under the combo gauge, a line gives the odds: “Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10”. 1. A brown badge with golden letters, “Bonus surprise !”, announces “Un brillant sur la carte Liewe”. 2. “Carte en plus : Taux (taux d'intérêt, taux)”. 3. “Points doublés : +3”, and the gauge goes up to 11 points. 4. The “Liewe” card twice: on the left as it is, on the right shiny, covered in pink, gold and blue iridescent reflections, with a white sparkle in each corner.",
+   "image_legende": "After a right answer, a 1 in 5 chance to win a shine, a card or double points; the odds are written on screen."
+  },
   {
    "version": "52.0.0",
    "date": "2026-12-20",
@@ -138,39 +167,6 @@
    "image": "Screenshots/lux_zuelwuert_unite_4901.png",
    "image_alt": "“37 + 18 =” in Zuelwuert, at four moments. 1. Both wheels are spinning. 2. The units wheel has stopped on 5; the tens wheel is still turning, between 3 and 4. 3. Both wheels show 55. 4. The answer has been chosen and the buttons fade out.",
    "image_legende": "The units stop first, the way you say them in Luxembourgish."
-  },
-  {
-   "version": "49.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Zuelwuert has its wheel counter",
-       "texte": "The number rolls up to the result, then its spelling in words drops in below it. At the hard level, the counter keeps its “?” until you answer."
-      },
-      {
-       "titre": "You can see the Eifel rule",
-       "texte": "When the linking “n” disappears, it drops onto a small plate and the word closes up."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_compteur_49.png",
-     "alt": "Zuelwuert, in six screens. 1. “34 + 21 =”: the wheel counter is rolling and still shows 34. 2. It has stopped on 55; the right answer is green and its spelling appears below the counter, “fënnefanfofzeg”, with the “n” circled. 3. The “n” drops onto a small plate. 4. The word closes up: “fënnefafofzeg”. 5. At the hard level, “19 + 22 =” keeps a “?” in place of the result. 6. Once the answer is chosen, the counter shows 41 and “eenavéierzeg” is written below it. The interface is in French.",
-     "legende": "The result rolls on a counter, then its name drops in below; the “n” of the Eifel rule drops on its own."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_compteur_49.png",
-   "image_alt": "Zuelwuert, in six screens. 1. “34 + 21 =”: the wheel counter is rolling and still shows 34. 2. It has stopped on 55; the right answer is green and its spelling appears below the counter, “fënnefanfofzeg”, with the “n” circled. 3. The “n” drops onto a small plate. 4. The word closes up: “fënnefafofzeg”. 5. At the hard level, “19 + 22 =” keeps a “?” in place of the result. 6. Once the answer is chosen, the counter shows 41 and “eenavéierzeg” is written below it. The interface is in French.",
-   "image_legende": "The result rolls on a counter, then its name drops in below; the “n” of the Eifel rule drops on its own."
   }
  ]
 }

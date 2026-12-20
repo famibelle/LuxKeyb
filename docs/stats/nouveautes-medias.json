@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "52.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
+        "alt": "Le bonus surprise de Wuertlück, en quatre images. Sous la jauge du combo, une ligne donne les chances : « Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10 ». 1. Une pastille brune aux lettres dorées, « Bonus surprise ! », annonce « Un brillant sur la carte Liewe ». 2. « Carte en plus : Taux (taux d'intérêt, taux) ». 3. « Points doublés : +3 », et la jauge passe à 11 points. 4. La carte « Liewe » deux fois : à gauche telle quelle, à droite brillante, couverte de reflets irisés roses, dorés et bleus, avec une étincelle blanche dans chaque coin.",
+        "legende": "Après une bonne réponse, une chance sur 5 de gagner un brillant, une carte ou des points doublés ; les chances sont écrites à l'écran."
+      }
+    ]
+  },
   "52.0.0": {
     "images": [
       {

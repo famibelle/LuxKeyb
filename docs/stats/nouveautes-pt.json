@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-20",
- "derniere_version": "52.0.0",
+ "derniere_version": "52.1.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.1.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Um bónus surpresa depois das respostas certas no Wuertlück",
+       "texte": "Depois de cada resposta certa, 1 hipótese em 5 de ganhar um bónus: um brilho na carta da palavra (1 em 20), uma carta extra (1 em 20) ou pontos a dobrar (1 em 10). As hipóteses estão escritas por baixo da barra. Uma carta brilhante reconhece-se pelos reflexos irisados e pelas faíscas nos cantos, na caderneta como no pacote. O acaso nunca muda a raridade de uma carta: continua a ser a da palavra."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
+     "alt": "O bónus surpresa do Wuertlück, em quatro imagens. Por baixo da barra do combo, uma linha dá as hipóteses: «Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10». 1. Uma placa castanha com letras douradas, «Bonus surprise !», anuncia «Un brillant sur la carte Liewe». 2. «Carte en plus : Taux (taux d'intérêt, taux)». 3. «Points doublés : +3», e a barra sobe para 11 pontos. 4. A carta «Liewe» duas vezes: à esquerda tal como é, à direita brilhante, coberta de reflexos irisados cor-de-rosa, dourados e azuis, com uma faísca branca em cada canto.",
+     "legende": "Depois de uma resposta certa, 1 hipótese em 5 de ganhar um brilho, uma carta ou pontos a dobrar; as hipóteses estão escritas no ecrã."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
+   "image_alt": "O bónus surpresa do Wuertlück, em quatro imagens. Por baixo da barra do combo, uma linha dá as hipóteses: «Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10». 1. Uma placa castanha com letras douradas, «Bonus surprise !», anuncia «Un brillant sur la carte Liewe». 2. «Carte en plus : Taux (taux d'intérêt, taux)». 3. «Points doublés : +3», e a barra sobe para 11 pontos. 4. A carta «Liewe» duas vezes: à esquerda tal como é, à direita brilhante, coberta de reflexos irisados cor-de-rosa, dourados e azuis, com uma faísca branca em cada canto.",
+   "image_legende": "Depois de uma resposta certa, 1 hipótese em 5 de ganhar um brilho, uma carta ou pontos a dobrar; as hipóteses estão escritas no ecrã."
+  },
   {
    "version": "52.0.0",
    "date": "2026-12-20",
@@ -138,39 +167,6 @@
    "image": "Screenshots/lux_zuelwuert_unite_4901.png",
    "image_alt": "«37 + 18 =» no Zuelwuert, em quatro momentos. 1. As duas rodas giram. 2. A roda das unidades parou no 5; a das dezenas ainda gira, entre 3 e 4. 3. As duas rodas mostram 55. 4. A resposta foi escolhida e os botões apagam-se.",
    "image_legende": "As unidades param primeiro, tal como se dizem em luxemburguês."
-  },
-  {
-   "version": "49.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Zuelwuert tem o seu contador de rodas",
-       "texte": "O número roda até ao resultado e depois a sua escrita por extenso cai por baixo. No nível difícil, o contador mantém o seu «?» até à resposta."
-      },
-      {
-       "titre": "A regra de Eifel vê-se",
-       "texte": "Quando o «n» de ligação desaparece, cai numa pequena placa e a palavra fecha-se."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_compteur_49.png",
-     "alt": "Zuelwuert, em seis ecrãs. 1. «34 + 21 =»: o contador de rodas roda e ainda mostra 34. 2. Parou no 55; a resposta certa está a verde e a sua escrita aparece por baixo do contador, «fënnefanfofzeg», com o «n» rodeado. 3. O «n» cai numa pequena placa. 4. A palavra fecha-se: «fënnefafofzeg». 5. No nível difícil, «19 + 22 =» mantém um «?» no lugar do resultado. 6. Escolhida a resposta, o contador mostra 41 e «eenavéierzeg» escreve-se por baixo. A interface está em francês.",
-     "legende": "O resultado roda num contador e depois o seu nome cai por baixo; o «n» da regra de Eifel cai à parte."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_compteur_49.png",
-   "image_alt": "Zuelwuert, em seis ecrãs. 1. «34 + 21 =»: o contador de rodas roda e ainda mostra 34. 2. Parou no 55; a resposta certa está a verde e a sua escrita aparece por baixo do contador, «fënnefanfofzeg», com o «n» rodeado. 3. O «n» cai numa pequena placa. 4. A palavra fecha-se: «fënnefafofzeg». 5. No nível difícil, «19 + 22 =» mantém um «?» no lugar do resultado. 6. Escolhida a resposta, o contador mostra 41 e «eenavéierzeg» escreve-se por baixo. A interface está em francês.",
-   "image_legende": "O resultado roda num contador e depois o seu nome cai por baixo; o «n» da regra de Eifel cai à parte."
   }
  ]
 }
