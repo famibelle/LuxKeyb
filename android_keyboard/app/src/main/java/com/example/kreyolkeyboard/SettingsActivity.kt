@@ -58,6 +58,8 @@ import com.example.kreyolkeyboard.wordsearch.WordSearchDifficulty
 import com.example.kreyolkeyboard.wordsearch.WordSearchThemes
 import com.example.kreyolkeyboard.wordsearch.WordSearchGridAdapter
 import com.example.kreyolkeyboard.wuertriet.RouleauView
+import com.example.kreyolkeyboard.zuelen.Compteur
+import com.example.kreyolkeyboard.zuelen.CompteurView
 import com.example.kreyolkeyboard.wuertriet.Rouleaux
 import com.example.kreyolkeyboard.wuertriet.WuertrietData
 import com.example.kreyolkeyboard.wuertriet.WuertrietRow
@@ -8131,6 +8133,12 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var btnNext: Button
         private lateinit var difficultyRow: LinearLayout
 
+        /** Le nombre de la question, sur ses roues : voir [Compteur]. */
+        private lateinit var compteur: CompteurView
+
+        /** La bonne graphie, qui tombe sous le compteur une fois la réponse donnée. */
+        private lateinit var motTombe: LinearLayout
+
         private val optionButtons = mutableListOf<Button>()
 
         /**
@@ -8317,9 +8325,18 @@ class SettingsActivity : AppCompatActivity() {
                             setColor(Color.WHITE)
                         }
 
+                        // L'opération en texte, puis le nombre sur son compteur.
+                        val ligneOperation = LinearLayout(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.WRAP_CONTENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            )
+                            orientation = LinearLayout.HORIZONTAL
+                            gravity = Gravity.CENTER_VERTICAL
+                        }
                         tvOperation = TextView(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT,
                                 LinearLayout.LayoutParams.WRAP_CONTENT
                             )
                             textSize = 34f
@@ -8327,18 +8344,47 @@ class SettingsActivity : AppCompatActivity() {
                             setTypeface(null, Typeface.BOLD)
                             setTextColor(Color.parseColor("#212121"))
                         }
-                        addView(tvOperation)
+                        ligneOperation.addView(tvOperation)
+                        compteur = CompteurView(activity)
+                        ligneOperation.addView(compteur)
+                        addView(ligneOperation)
 
-                        tvConsigne = TextView(activity).apply {
+                        // La consigne et le mot qui tombe occupent la même
+                        // place, réservée pour le plus haut des deux : sans
+                        // cela, les propositions descendraient d'un cran au
+                        // moment où l'on vient d'en toucher une.
+                        val sousLeNombre = FrameLayout(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
                                 LinearLayout.LayoutParams.MATCH_PARENT,
                                 LinearLayout.LayoutParams.WRAP_CONTENT
                             ).apply { topMargin = 10 }
+                        }
+                        tvConsigne = TextView(activity).apply {
+                            layoutParams = FrameLayout.LayoutParams(
+                                FrameLayout.LayoutParams.MATCH_PARENT,
+                                FrameLayout.LayoutParams.WRAP_CONTENT,
+                                Gravity.CENTER
+                            )
                             textSize = 13f
                             gravity = Gravity.CENTER
                             setTextColor(Color.parseColor("#9E9E9E"))
                         }
-                        addView(tvConsigne)
+                        sousLeNombre.addView(tvConsigne)
+                        motTombe = LinearLayout(activity).apply {
+                            layoutParams = FrameLayout.LayoutParams(
+                                FrameLayout.LayoutParams.WRAP_CONTENT,
+                                FrameLayout.LayoutParams.WRAP_CONTENT,
+                                Gravity.CENTER
+                            )
+                            orientation = LinearLayout.HORIZONTAL
+                            gravity = Gravity.CENTER_VERTICAL
+                            visibility = View.INVISIBLE
+                            // Une ligne vide à la taille du mot, pour que la
+                            // place soit réservée dès la question.
+                            addView(lettresDuMot(activity, " "))
+                        }
+                        sousLeNombre.addView(motTombe)
+                        addView(sousLeNombre)
                     }
                     addView(operationCard)
 
@@ -8499,11 +8545,11 @@ class SettingsActivity : AppCompatActivity() {
             val choisi = memoire.choisi
             progressBar.progress = if (choisi >= 0) questionIndex + 1 else questionIndex
             highlightDifficulty()
-            renderQuestion()
+            renderQuestion(anime = false)
             if (choisi >= 0) {
                 answered = true
                 memoire.choisi = choisi
-                montrerVerdict(choisi)
+                montrerVerdict(choisi, anime = false)
             }
         }
 
@@ -8515,13 +8561,27 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        private fun renderQuestion() {
+        /**
+         * Pose la question. Le nombre roule sur son compteur quand il est
+         * donné ([anime], hors animations réduites) ; au niveau difficile,
+         * le compteur montre « ? » jusqu'à la réponse.
+         */
+        private fun renderQuestion(anime: Boolean = true) {
             val question = round[questionIndex]
             answered = false
             memoire.choisi = -1
 
             tvProgress.text = getString(R.string.sa_question, questionIndex + 1, round.size)
-            tvOperation.text = question.enonce
+            tvOperation.text = question.avantLeNombre
+            tvOperation.visibility = if (question.avantLeNombre.isEmpty()) View.GONE else View.VISIBLE
+            when {
+                !question.montreLeProduit -> compteur.cacher()
+                anime && !Pochette.animationsReduites(requireContext()) -> compteur.rouler(question.nombre)
+                else -> compteur.montrer(question.nombre)
+            }
+            tvConsigne.visibility = View.VISIBLE
+            motTombe.animate().cancel()
+            motTombe.visibility = View.INVISIBLE
             tvConsigne.text = if (question.montreLeProduit)
                 getString(R.string.sa_comment_ecrit_ce_nombre)
             else
@@ -8564,8 +8624,13 @@ class SettingsActivity : AppCompatActivity() {
             montrerVerdict(position)
         }
 
-        /** Fige les propositions et donne le verdict de la proposition [position]. */
-        private fun montrerVerdict(position: Int) {
+        /**
+         * Fige les propositions et donne le verdict de la proposition
+         * [position]. [anime] fait rouler le compteur du niveau difficile et
+         * tomber la bonne graphie ; après une rotation, tout se pose sans
+         * bouger.
+         */
+        private fun montrerVerdict(position: Int, anime: Boolean = true) {
             val question = round[questionIndex]
             val choix = question.options.getOrNull(position) ?: return
             optionButtons.forEachIndexed { i, bouton ->
@@ -8582,7 +8647,11 @@ class SettingsActivity : AppCompatActivity() {
 
             // Le résultat reste caché pendant la question au niveau difficile ;
             // une fois répondu il n'y a plus de raison de le taire.
-            tvOperation.text = question.solution
+            val bouge = anime && !Pochette.animationsReduites(requireContext())
+            if (!question.montreLeProduit) {
+                if (bouge) compteur.rouler(question.nombre) else compteur.montrer(question.nombre)
+            }
+            faireTomber(question.nombre, bouge, delai = if (!question.montreLeProduit && bouge) Compteur.DUREE else 0L)
 
             // C'est ici que le jeu enseigne : la raison de la faute commise,
             // pas seulement le verdict. Une bonne réponse rappelle la forme.
@@ -8601,6 +8670,85 @@ class SettingsActivity : AppCompatActivity() {
             btnNext.text =
                 if (questionIndex + 1 >= round.size) getString(R.string.sa_voir_le_resultat)
                 else getString(R.string.sa_question_suivante)
+        }
+
+        /** Une lettre ou un morceau du mot qui tombe, à la taille du mot. */
+        private fun lettresDuMot(ctx: android.content.Context, texte: String) = TextView(ctx).apply {
+            text = texte
+            textSize = 24f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(couleurJuste)
+            includeFontPadding = false
+        }
+
+        /**
+         * La bonne graphie tombe sous le compteur. Quand la règle d'Eifel fait
+         * tomber le n de la liaison (`sechsafofzeg`), le mot arrive d'abord
+         * avec son n sur une plaquette (`sechsanfofzeg`), puis la plaquette
+         * tombe et le mot se referme : la règle se voit au lieu de se lire.
+         */
+        private fun faireTomber(nombre: Int, anime: Boolean, delai: Long) {
+            val ctx = context ?: return
+            val morceaux = Compteur.morceaux(nombre)
+            val d = resources.displayMetrics.density
+            motTombe.animate().cancel()
+            motTombe.removeAllViews()
+            motTombe.contentDescription = morceaux.mot
+            motTombe.addView(lettresDuMot(ctx, morceaux.avant))
+            val plaquette = morceaux.plaquette.takeIf { it.isNotEmpty() && anime }?.let {
+                lettresDuMot(ctx, it).apply {
+                    setTextColor(Color.parseColor("#AD5600"))
+                    setPadding((3 * d).toInt(), 0, (3 * d).toInt(), 0)
+                    background = GradientDrawable().apply {
+                        cornerRadius = 4 * d
+                        setColor(Color.parseColor("#FFF3E0"))
+                        setStroke((1 * d).toInt(), Color.parseColor("#AD5600"))
+                    }
+                }
+            }
+            plaquette?.let { motTombe.addView(it) }
+            if (morceaux.apres.isNotEmpty()) motTombe.addView(lettresDuMot(ctx, morceaux.apres))
+            tvConsigne.visibility = View.INVISIBLE
+            motTombe.visibility = View.VISIBLE
+
+            if (!anime) {
+                motTombe.alpha = 1f
+                motTombe.translationY = 0f
+                return
+            }
+            motTombe.alpha = 0f
+            motTombe.translationY = -28 * d
+            motTombe.animate()
+                .setStartDelay(delai)
+                .alpha(1f).translationY(0f)
+                .setDuration(320)
+                .setInterpolator(android.view.animation.OvershootInterpolator(2f))
+                .withEndAction {
+                    plaquette ?: return@withEndAction
+                    plaquette.animate()
+                        .setStartDelay(450)
+                        .translationY(36 * d).rotation(35f).alpha(0f)
+                        .setDuration(380)
+                        .setInterpolator(android.view.animation.AccelerateInterpolator())
+                        .withEndAction {
+                            // La place du n se referme.
+                            val depart = plaquette.width
+                            ValueAnimator.ofInt(depart, 0).apply {
+                                duration = 160
+                                addUpdateListener {
+                                    plaquette.layoutParams = plaquette.layoutParams.apply {
+                                        width = it.animatedValue as Int
+                                    }
+                                }
+                                addListener(object : android.animation.AnimatorListenerAdapter() {
+                                    override fun onAnimationEnd(animation: android.animation.Animator) {
+                                        plaquette.visibility = View.GONE
+                                    }
+                                })
+                                start()
+                            }
+                        }
+                }
         }
 
         private fun goToNextQuestion() {

@@ -95,6 +95,14 @@ data class ZuelenQuestion(
         get() = if (operation == ZuelenOperation.AUCUNE) "$nombre"
         else "$gauche ${operation.signe} $droite = " + if (montreLeProduit) "$nombre" else "?"
 
+    /**
+     * Ce qui précède le nombre dans l'énoncé : « 7 × 8 = », ou rien quand le
+     * nombre est seul. Le nombre lui-même est affiché par le compteur.
+     */
+    val avantLeNombre: String
+        get() = if (operation == ZuelenOperation.AUCUNE) ""
+        else "$gauche ${operation.signe} $droite = "
+
     /** L'énoncé une fois répondu : le résultat n'a plus de raison d'être tu. */
     val solution: String
         get() = if (operation == ZuelenOperation.AUCUNE) "$nombre"
