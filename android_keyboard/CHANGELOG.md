@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [48.0.0] - 2026-12-20
+
+### ✨ Nouveautés
+
+- **Les cases de Wuertriet tournent comme des rouleaux de foire.** Après chaque essai, les lettres défilent et s'arrêtent une à une sur leur couleur. Un toucher sur la ligne les arrête toutes. Si les animations sont réduites sur le téléphone, la ligne s'affiche d'un coup.
+
 ## [47.0.0] - 2026-12-20
 
 ### ✨ Nouveautés
