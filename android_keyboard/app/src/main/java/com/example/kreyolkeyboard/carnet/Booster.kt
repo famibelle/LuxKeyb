@@ -802,7 +802,24 @@ object Booster {
             face.visibility = View.INVISIBLE
             face.setLayerType(View.LAYER_TYPE_HARDWARE, null)
             page.addView(face)
+            // La foire autour du dos : le chenillard derrière lui, la jauge à
+            // sa droite. Ils montrent la rareté déjà tirée et s'effacent au
+            // retournement (voir [Foire]).
+            val chenillard = Chenillard(ctx, dos).apply {
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
+            }
+            val jauge = Jauge(ctx, dos, rarete).apply {
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
+            }
+            page.addView(chenillard)
             page.addView(dos)
+            page.addView(jauge)
 
             // La cérémonie appartient à cette page-là. Si le joueur glisse
             // pendant qu'elle se joue, la page quitte la scène et tout ce qui
@@ -844,6 +861,9 @@ object Booster {
                 }
             }
             if (rarete != Rarete.TRES_RARE) halo?.animate()?.alpha(1f)?.setDuration(attente)?.start()
+            chenillard.allumer()
+            // Le palet arrive un peu avant le retournement : on le voit posé.
+            jauge.monter((attente * 0.8f).toLong())
 
             val lente = rarete == Rarete.TRES_RARE
             dos.postDelayed({
@@ -876,6 +896,8 @@ object Booster {
                     .withEndAction {
                         if (abandonnee()) return@withEndAction
                         page.removeView(dos)
+                        chenillard.eteindre()
+                        jauge.effacer()
                         // Le halo reste derrière la carte révélée et s'efface
                         // doucement : la lueur ne s'éteint pas au moment où
                         // elle a enfin quelque chose à éclairer.
