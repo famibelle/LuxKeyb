@@ -17,7 +17,14 @@ On ne committe et on ne pousse **que quand Medhi le demande**. « Commit et pous
 
 ## 2. La version
 
-**Numéro** : un patch (Z) pour une correction ou une petite amélioration, un mineur (Y) pour une fonction nouvelle. Le majeur ne bouge que sur décision de Medhi.
+**Numéro** (règle de Medhi, 20 décembre 2026, à partir de la 47.0.0) :
+
+- **X, le majeur** : +1 pour chaque jeu modifié ou ajouté. Une pièce commune à plusieurs jeux (le bilan de fin de partie, la pochette) compte une seule fois.
+- **Y, le mineur** : +1 pour chaque fonction ajoutée ensuite dans ce même jeu ; il repart à 0 quand X monte.
+- **Z, le patch** : une correction.
+- Exemple : Wuertsich reçoit le tube néon, 47.0.0 ; la traduction dans sa liste, 47.1.0 ; une correction du néon, 47.1.1 ; Wuertmix ensuite, 48.0.0.
+- Une version par jeu ou par fonction, taguée et publiée au fur et à mesure, chacune après la fin du build de la précédente (voir « Un tag à la fois »).
+- Hors des jeux (clavier, dictionnaire, carnet), sans autre consigne : mineur pour une fonction nouvelle, patch pour une correction.
 
 **`android_keyboard/CHANGELOG.md`**, une entrée en tête, juste sous l'avertissement sur la base commune :
 
