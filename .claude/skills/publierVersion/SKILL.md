@@ -62,6 +62,8 @@ La session de Claude ne peut pas pousser de tag : le proxy refuse `git push` d'u
 
 Chaque run lit le CHANGELOG **de son propre commit** (plus `main`) : on peut pousser plusieurs versions coup sur coup sans attendre la fin du build de la précédente. Seule la version la plus haute devient « latest », celle que sert le bouton de téléchargement du site, même si les builds finissent dans le désordre.
 
+Les notes d'une release reprennent **toutes les sections du CHANGELOG plus récentes que la dernière release**, chacune sous son titre. Si le build d'une version échoue, elle n'a jamais sa release : la suivante porte ses notes (vécu de 47.0.0 à 50.0.0, quand le LOD du 18 décembre 2026 a désaligné les actifs, voir la skill regenererDictionnaire).
+
 Conséquence à garder en tête : **tout push sur `main` dont le CHANGELOG annonce une version sans tag publie cette version**. Ne pas pousser une entrée de CHANGELOG avant que la version soit prête.
 
 ### Suivre le build

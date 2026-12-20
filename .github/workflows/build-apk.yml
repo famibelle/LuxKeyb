@@ -1023,6 +1023,8 @@ jobs:
       
     - name: 📝 Extract Release Notes from CHANGELOG
       id: changelog
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         echo "📖 Extraction des notes de release depuis android_keyboard/CHANGELOG.md..."
 
@@ -1040,9 +1042,27 @@ jobs:
           exit 1
         fi
 
-        # Extraire la section de la version actuelle du CHANGELOG
-        # On prend tout depuis le premier ## jusqu'au prochain ## ou fin de fichier
-        RELEASE_NOTES=$(awk '/^## / {if (found) exit; found=1; next} found' android_keyboard/CHANGELOG.md | sed '/^## /q' | sed '$d')
+        # Les sections à publier : toutes celles qui sont plus récentes que
+        # la dernière release. Une version dont le build a échoué n'a jamais
+        # eu sa release (47.0.0 à 50.0.0, décembre 2026) : la suivante porte
+        # alors ses notes, chacune sous son titre. Une seule section : sans
+        # titre, comme toujours.
+        PRECEDENTE=$(gh release view --json tagName -q .tagName 2>/dev/null || echo v0)
+        PRECEDENTE="${PRECEDENTE#v}"
+        N=0
+        if [ "$(printf '%s\n%s\n' "$PRECEDENTE" "$TAG_VERSION" | sort -V | tail -1)" = "$TAG_VERSION" ] && [ "$PRECEDENTE" != "$TAG_VERSION" ]; then
+          for V in $(sed -n 's/^## \[\(.*\)\].*/\1/p' android_keyboard/CHANGELOG.md); do
+            [ "$(printf '%s\n%s\n' "$PRECEDENTE" "$V" | sort -V | tail -1)" = "$V" ] && [ "$V" != "$PRECEDENTE" ] || break
+            N=$((N + 1))
+          done
+        fi
+        [ "$N" -ge 1 ] || N=1
+        echo "📚 Dernière release : v$PRECEDENTE ; sections publiées : $N"
+        if [ "$N" -eq 1 ]; then
+          RELEASE_NOTES=$(awk '/^## / {if (found) exit; found=1; next} found' android_keyboard/CHANGELOG.md)
+        else
+          RELEASE_NOTES=$(awk -v n="$N" '/^## / {k++; if (k > n) exit} k >= 1' android_keyboard/CHANGELOG.md)
+        fi
         
         # Si le CHANGELOG n'a pas de contenu, utiliser un message par défaut
         if [ -z "$RELEASE_NOTES" ]; then
