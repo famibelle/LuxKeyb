@@ -1,4 +1,24 @@
 {
+  "73.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertmix scrambles words from the official dictionary, sorted by level",
+            "texte": "Length still makes the difficulty, and the level now follows the LOD's learning order, like Kräizwuert: “Easy” only offers words from the A1 and A2 textbooks, “Normal” common words, “Hard” goes up to rare ones."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The end of a Wuertmix round: 10 out of 10, and the words of the round with their translation, Kaddo, Zwerg, méindes, Summer, stramm.",
+        "legende": "Wuertmix now draws its words from the LOD, by level."
+      }
+    ]
+  },
   "73.3.0": {
     "intro": "",
     "sections": [

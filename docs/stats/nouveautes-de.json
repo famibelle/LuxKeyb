@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.3.0",
+ "derniere_version": "73.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertmix mischt Wörter aus dem offiziellen Wörterbuch, nach Niveau geordnet",
+       "texte": "Die Länge macht weiterhin die Schwierigkeit, und das Niveau folgt jetzt der Lernreihenfolge des LOD, wie bei Kräizwuert: „Leicht“ bietet nur Wörter aus den Lehrbüchern A1 und A2, „Normal“ häufige Wörter, „Schwer“ geht bis zu den seltenen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7340.png",
+     "alt": "Das Ende einer Wuertmix-Runde: 10 von 10 und die Wörter der Runde mit ihrer Übersetzung, Kaddo, Zwerg, méindes, Summer, stramm.",
+     "legende": "Wuertmix nimmt seine Wörter jetzt aus dem LOD, nach Niveau."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7340.png",
+   "image_alt": "Das Ende einer Wuertmix-Runde: 10 von 10 und die Wörter der Runde mit ihrer Übersetzung, Kaddo, Zwerg, méindes, Summer, stramm.",
+   "image_legende": "Wuertmix nimmt seine Wörter jetzt aus dem LOD, nach Niveau.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.4.0"
+  },
   {
    "version": "73.3.0",
    "date": "2026-12-21",
@@ -181,36 +211,6 @@
    "image_alt": "Der Block mit dem Wort des Tages im Reiter Mäi Lëtzebuergesch: WORT DES TAGES, „Ein Wort wartet auf Sie“, „Reißen Sie das Kartenpäckchen auf, um es zu entdecken“ und eine braune Schaltfläche „Öffnen“.",
    "image_legende": "Das Wort des Tages bleibt verborgen, bis sein Päckchen aufgerissen ist.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
-  },
-  {
-   "version": "72.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Wuertmix: Ein Wort passt in eine einzige Reihe",
-       "texte": "Eine Antwort mit sechs oder mehr Buchstaben wurde nach dem fünften Feld getrennt, und ihr letzter Buchstabe rutschte allein in die nächste Zeile. Das Wort behält jetzt seine ganze Reihe, egal wie lang es ist; seine Felder werden schmaler, wenn es lang ist. In einem Ausdruck behält auch jedes Wort seine ganze Reihe."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_7200.png",
-     "alt": "Vier Antwortgitter von Wuertmix untereinander: valve mit sechs Feldern, lundi mit sieben, liberté mit zehn und bassin mit dreizehn, jedes Wort in einer einzigen Reihe, die Felder schmaler, je länger das Wort ist.",
-     "legende": "Sechs, sieben, zehn oder dreizehn Buchstaben: Das Wort bleibt in einer Reihe."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_7200.png",
-   "image_alt": "Vier Antwortgitter von Wuertmix untereinander: valve mit sechs Feldern, lundi mit sieben, liberté mit zehn und bassin mit dreizehn, jedes Wort in einer einzigen Reihe, die Felder schmaler, je länger das Wort ist.",
-   "image_legende": "Sechs, sieben, zehn oder dreizehn Buchstaben: Das Wort bleibt in einer Reihe.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.0"
   }
  ]
 }

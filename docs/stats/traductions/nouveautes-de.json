@@ -1,4 +1,24 @@
 {
+  "73.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertmix mischt Wörter aus dem offiziellen Wörterbuch, nach Niveau geordnet",
+            "texte": "Die Länge macht weiterhin die Schwierigkeit, und das Niveau folgt jetzt der Lernreihenfolge des LOD, wie bei Kräizwuert: „Leicht“ bietet nur Wörter aus den Lehrbüchern A1 und A2, „Normal“ häufige Wörter, „Schwer“ geht bis zu den seltenen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Das Ende einer Wuertmix-Runde: 10 von 10 und die Wörter der Runde mit ihrer Übersetzung, Kaddo, Zwerg, méindes, Summer, stramm.",
+        "legende": "Wuertmix nimmt seine Wörter jetzt aus dem LOD, nach Niveau."
+      }
+    ]
+  },
   "73.3.0": {
     "intro": "",
     "sections": [

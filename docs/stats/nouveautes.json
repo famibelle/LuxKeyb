@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.3.0",
+ "derniere_version": "73.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertmix mélange des mots du dictionnaire officiel, rangés par niveau",
+       "texte": "La longueur fait toujours la difficulté, et le niveau suit maintenant l'ordre d'apprentissage du LOD, comme Kräizwuert : « Facile » ne propose que des mots des manuels A1 et A2, « Normal » des mots communs, « Difficile » va jusqu'aux mots rares."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7340.png",
+     "alt": "La fin d'une partie de Wuertmix : 10 sur 10, et les mots de la partie avec leur traduction, Kaddo, Zwerg, méindes, Summer, stramm.",
+     "legende": "Wuertmix tire maintenant ses mots du LOD, par niveau."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7340.png",
+   "image_alt": "La fin d'une partie de Wuertmix : 10 sur 10, et les mots de la partie avec leur traduction, Kaddo, Zwerg, méindes, Summer, stramm.",
+   "image_legende": "Wuertmix tire maintenant ses mots du LOD, par niveau.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.4.0"
+  },
   {
    "version": "73.3.0",
    "date": "2026-12-21",
@@ -181,36 +211,6 @@
    "image_alt": "Le bloc du mot du jour dans l'onglet Mäi Lëtzebuergesch : MOT DU JOUR, « Un mot vous attend », « Déchirez la pochette pour le découvrir » et un bouton brun « Ouvrir ».",
    "image_legende": "Le mot du jour reste caché tant que sa pochette n'est pas déchirée.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
-  },
-  {
-   "version": "72.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Wuertmix : un mot tient sur une seule rangée",
-       "texte": "Une réponse de six lettres et plus se coupait après la cinquième case, et sa dernière lettre passait seule à la ligne. Le mot garde maintenant toute sa rangée, quelle que soit sa longueur ; ses cases se resserrent quand il est long. Dans une expression, chaque mot garde aussi sa rangée entière."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_7200.png",
-     "alt": "Quatre grilles de réponse de Wuertmix l'une sous l'autre : valve en six cases, lundi en sept, liberté en dix et bassin en treize, chaque mot sur une seule rangée, les cases plus étroites à mesure que le mot s'allonge.",
-     "legende": "Six, sept, dix ou treize lettres : le mot reste sur une rangée."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_7200.png",
-   "image_alt": "Quatre grilles de réponse de Wuertmix l'une sous l'autre : valve en six cases, lundi en sept, liberté en dix et bassin en treize, chaque mot sur une seule rangée, les cases plus étroites à mesure que le mot s'allonge.",
-   "image_legende": "Six, sept, dix ou treize lettres : le mot reste sur une rangée.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.0"
   }
  ]
 }

@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "73.4.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertmix_7340.png",
+        "alt": "La fin d'une partie de Wuertmix : 10 sur 10, et les mots de la partie avec leur traduction, Kaddo, Zwerg, méindes, Summer, stramm.",
+        "legende": "Wuertmix tire maintenant ses mots du LOD, par niveau."
+      }
+    ]
+  },
   "73.3.0": {
     "images": [
       {
