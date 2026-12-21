@@ -371,8 +371,22 @@ l'autre de moins d'une demi-seconde se tait.
 
 Le son suit le réglage « sons des cartes » et le téléphone en silencieux ; la
 vibration suit le retour tactile. En animations réduites, l'image ne bouge
-pas, mais le son et la vibration restent. 60.0.0 l'applique à Wuertlück et au
-bilan partagé ; les autres jeux suivent, un par version.
+pas, mais le son et la vibration restent. Une version par jeu :
+
+| Version | Jeu | Palier | Grand moment |
+|---|---|---|---|
+| 60.0.0 | Wuertlück, bilan partagé | combo, joker, objectif, question rattrapée | bonus, jauge pleine, sans-faute, record |
+| 61.0.0 | Zuelwuert | combo, joker | bonus, sans-faute ; chaque roue claque en s'arrêtant |
+| 62.0.0 | Wuertmix | combo, objectif | bonus, partie sans faute |
+| 63.0.0 | Wuertriet | mot trouvé en trois étoiles | brillant ; la réussite sonne au mot trouvé, plus à chaque roue |
+| 64.0.0 | Wuertsich | — | bonus ; la grille finie garde ses secousses |
+| 65.0.0 | Kräizwuert | cri d'encouragement | brillant, grille finie ; chaque pas de la récapitulation est un effleurement |
+| 66.0.0 | Wuertplaz | coup double | brillant, grille finie |
+| 67.0.0 | Chemin | niveau franchi (pastille « Niveau 2 réussi ! ») | région ouverte (pastille dorée « Nouvelle région ! ») |
+
+Les étoiles gagnées sur le chemin sonnent au retour, une note chacune ; une
+partie qui n'améliore pas le niveau ne fait rien. `ReponsesDuTelephoneTest`
+rejoue chaque jeu et vérifie la suite des crans.
 
 ### Où en est chaque jeu (21 décembre 2026, versions 52 à 58)
 

@@ -1119,6 +1119,8 @@
     <string name="chemin_objectif_theme_simple">Goal: %1$d words from the theme “%2$s”.</string>
     <string name="chemin_en_jeu">🗺️ Level %1$d · %2$s: %3$d / %4$d</string>
     <string name="chemin_objectif_atteint">Goal reached!</string>
+    <string name="chemin_niveau_reussi">Level %d cleared!</string>
+    <string name="chemin_nouvelle_region">New region!</string>
     <string name="chemin_objectif_mots">%1$d words: %2$s</string>
     <string name="chemin_regle_theme">A theme level is won by finding its words: reaching the goal is worth at least one star.</string>
 </resources>

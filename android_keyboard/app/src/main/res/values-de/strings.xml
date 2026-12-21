@@ -1110,6 +1110,8 @@
     <string name="chemin_objectif_theme_simple">Ziel: %1$d Wörter aus dem Thema „%2$s“.</string>
     <string name="chemin_en_jeu">🗺️ Level %1$d · %2$s: %3$d / %4$d</string>
     <string name="chemin_objectif_atteint">Ziel erreicht!</string>
+    <string name="chemin_niveau_reussi">Level %d geschafft!</string>
+    <string name="chemin_nouvelle_region">Neue Region!</string>
     <string name="chemin_objectif_mots">%1$d Wörter: %2$s</string>
     <string name="chemin_regle_theme">Ein Themen-Level gewinnt man, indem man seine Wörter findet: Das erreichte Ziel ist mindestens einen Stern wert.</string>
 </resources>

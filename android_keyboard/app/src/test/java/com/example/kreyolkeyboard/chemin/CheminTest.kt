@@ -134,4 +134,36 @@ class CheminTest {
         Etoiles.noter(ctx, cinq.cle, 0)
         assertEquals(1, Chemin.etoiles(ctx, 5))
     }
+
+    @Test
+    fun `le gain d une partie se lit une seule fois`() {
+        assertNull(Chemin.prendreGain(ctx))
+        val un = Chemin.niveau(1)!!
+        Chemin.lancer(ctx, 1)
+        Etoiles.noter(ctx, un.cle, 2)
+        val g = Chemin.prendreGain(ctx)!!
+        assertEquals(Chemin.Gain(1, 0, 2), g)
+        assertTrue(g.franchi)
+        assertFalse(g.ouvreUneRegion)
+        assertNull(Chemin.prendreGain(ctx))
+        // Rejouer moins bien ne gagne rien, mieux gagne la troisième étoile.
+        Chemin.lancer(ctx, 1)
+        Etoiles.noter(ctx, un.cle, 1)
+        assertNull(Chemin.prendreGain(ctx))
+        Chemin.lancer(ctx, 1)
+        Etoiles.noter(ctx, un.cle, 3)
+        val mieux = Chemin.prendreGain(ctx)!!
+        assertEquals(Chemin.Gain(1, 2, 3), mieux)
+        assertFalse(mieux.franchi)
+    }
+
+    @Test
+    fun `franchir le dernier niveau d une region ouvre la suivante`() {
+        assertEquals(Chemin.Monde.values()[1], Chemin.Gain(6, 0, 1).region)
+        assertTrue(Chemin.Gain(12, 0, 3).ouvreUneRegion)
+        assertNull(Chemin.Gain(6, 1, 2).region)
+        assertNull(Chemin.Gain(5, 0, 3).region)
+        // Le dernier niveau du chemin n'ouvre rien : il n'y a plus de région.
+        assertFalse(Chemin.Gain(36, 0, 3).ouvreUneRegion)
+    }
 }

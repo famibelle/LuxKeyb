@@ -228,8 +228,39 @@ object Chemin {
             if (!atteint) return false
             gagnees = maxOf(1, etoiles)
         }
-        if (gagnees <= etoiles(ctx, niveau.numero)) return false
-        prefs(ctx).edit().putInt("n_${niveau.numero}", gagnees.coerceAtMost(3)).apply()
+        val avant = etoiles(ctx, niveau.numero)
+        if (gagnees <= avant) return false
+        val apres = gagnees.coerceAtMost(3)
+        prefs(ctx).edit()
+            .putInt("n_${niveau.numero}", apres)
+            .putString(GAIN, "${niveau.numero}:$avant:$apres")
+            .apply()
         return true
+    }
+
+    private const val GAIN = "gain"
+
+    /**
+     * Ce qu'une partie a fait gagner au chemin, à fêter au retour (67.0.0) :
+     * les étoiles du [numero] passées de [avant] à [apres].
+     */
+    data class Gain(val numero: Int, val avant: Int, val apres: Int) {
+        /** Le niveau est franchi pour la première fois. */
+        val franchi: Boolean get() = avant == 0 && apres > 0
+
+        /** Le dernier niveau d'une région, franchi : la suivante s'ouvre. */
+        val ouvreUneRegion: Boolean
+            get() = franchi && numero % PAR_MONDE == 0 && numero < NIVEAUX.size
+
+        /** La région qui s'ouvre, s'il y en a une. */
+        val region: Monde? get() = if (ouvreUneRegion) Monde.values().getOrNull(numero / PAR_MONDE) else null
+    }
+
+    /** Le dernier gain, rendu une seule fois : il est effacé en le lisant. */
+    fun prendreGain(ctx: Context): Gain? {
+        val brut = prefs(ctx).getString(GAIN, null) ?: return null
+        prefs(ctx).edit().remove(GAIN).apply()
+        val (n, a, b) = brut.split(":").mapNotNull { it.toIntOrNull() }.takeIf { it.size == 3 } ?: return null
+        return Gain(n, a, b)
     }
 }

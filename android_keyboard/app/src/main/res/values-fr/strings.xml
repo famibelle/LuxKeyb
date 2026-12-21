@@ -1110,6 +1110,8 @@
     <string name="chemin_objectif_theme_simple">Objectif : %1$d mots du thème « %2$s ».</string>
     <string name="chemin_en_jeu">🗺️ Niveau %1$d · %2$s : %3$d / %4$d</string>
     <string name="chemin_objectif_atteint">Objectif atteint !</string>
+    <string name="chemin_niveau_reussi">Niveau %d réussi !</string>
+    <string name="chemin_nouvelle_region">Nouvelle région !</string>
     <string name="chemin_objectif_mots">%1$d mots : %2$s</string>
     <string name="chemin_regle_theme">Un niveau à thème se gagne en trouvant ses mots : l\'objectif atteint vaut au moins une étoile.</string>
 </resources>

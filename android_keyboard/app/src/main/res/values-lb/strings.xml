@@ -1110,6 +1110,8 @@
     <string name="chemin_objectif_theme_simple">Zil: %1$d Wierder aus dem Thema „%2$s“.</string>
     <string name="chemin_en_jeu">🗺️ Niveau %1$d · %2$s: %3$d / %4$d</string>
     <string name="chemin_objectif_atteint">Zil erreecht!</string>
+    <string name="chemin_niveau_reussi">Niveau %d gepackt!</string>
+    <string name="chemin_nouvelle_region">Nei Regioun!</string>
     <string name="chemin_objectif_mots">%1$d Wierder: %2$s</string>
     <string name="chemin_regle_theme">En Niveau mat Thema gewënnt een, andeems ee seng Wierder fënnt: Dat erreecht Zil ass mindestens e Stär wäert.</string>
 </resources>

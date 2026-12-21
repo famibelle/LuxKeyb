@@ -15,6 +15,10 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.example.kreyolkeyboard.R
 import com.example.kreyolkeyboard.SettingsActivity
+import com.example.kreyolkeyboard.carnet.Pochette
+import com.example.kreyolkeyboard.carnet.Sensations
+import com.example.kreyolkeyboard.crossword.Fanfare
+import com.example.kreyolkeyboard.recompense.BonusSurprise
 import com.example.kreyolkeyboard.recompense.Etoiles
 
 /**
@@ -145,7 +149,50 @@ class CheminFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         majTout()
+        feter()
     }
+
+    /**
+     * Au retour d'une partie, fête ce qu'elle a fait gagner au chemin
+     * (67.0.0) : une note par étoile gagnée, puis un palier pour un niveau
+     * franchi, ou un grand moment pour une région qui s'ouvre, avec sa
+     * pastille. Rien si la partie n'a rien amélioré.
+     */
+    private fun feter() {
+        val ctx = context ?: return
+        val gain = Chemin.prendreGain(ctx) ?: return
+        val v = vue ?: return
+        selection = Chemin.actuel(ctx)
+        majTout()
+        defilement?.post { centrerSur(gain.numero) }
+        var t = 250L
+        for (rang in gain.avant until gain.apres) {
+            Sensations.jouer(v, Sensations.Geste.ETOILE, rang.toFloat(), delai = t)
+            t += 220L
+        }
+        when {
+            gain.ouvreUneRegion -> Sensations.jouer(v, Sensations.Geste.GRAND_MOMENT, delai = t + 130L)
+            gain.franchi -> Sensations.jouer(v, Sensations.Geste.PALIER, delai = t + 130L)
+        }
+        val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+        val ancre = defilement ?: return
+        val anime = !Pochette.animationsReduites(ctx)
+        val region = gain.region
+        v.post {
+            if (!isAdded) return@post
+            Fanfare.retirer(pastille)
+            pastille = if (region != null) Fanfare.afficher(
+                hote, ancre, getString(R.string.chemin_nouvelle_region), region.nom,
+                BonusSurprise.STYLE, anime, 0.4f, tenue = 1_600L
+            ) else Fanfare.afficher(
+                hote, ancre, getString(R.string.chemin_niveau_reussi, gain.numero), Etoiles.texte(gain.apres),
+                CheminEnJeu.STYLE, anime, 0.4f
+            )
+        }
+    }
+
+    /** La pastille du dernier gain, à retirer si l'écran s'en va avant elle. */
+    private var pastille: View? = null
 
     private fun centrerSur(numero: Int) {
         val v = vue ?: return
@@ -155,6 +202,8 @@ class CheminFragment : Fragment() {
     }
 
     private fun choisir(numero: Int) {
+        // Toucher un niveau est un effleurement (67.0.0).
+        vue?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
         selection = numero
         majTout()
     }
@@ -226,6 +275,8 @@ class CheminFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        Fanfare.retirer(pastille)
+        pastille = null
         vue = null
         defilement = null
         tvTotal = null

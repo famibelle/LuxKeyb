@@ -1110,6 +1110,8 @@
     <string name="chemin_objectif_theme_simple">Objetivo: %1$d palavras do tema «%2$s».</string>
     <string name="chemin_en_jeu">🗺️ Nível %1$d · %2$s: %3$d / %4$d</string>
     <string name="chemin_objectif_atteint">Objetivo alcançado!</string>
+    <string name="chemin_niveau_reussi">Nível %d superado!</string>
+    <string name="chemin_nouvelle_region">Nova região!</string>
     <string name="chemin_objectif_mots">%1$d palavras: %2$s</string>
     <string name="chemin_regle_theme">Um nível com tema ganha-se encontrando as suas palavras: o objetivo alcançado vale pelo menos uma estrela.</string>
 </resources>
