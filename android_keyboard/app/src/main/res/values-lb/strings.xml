@@ -1098,4 +1098,18 @@
     <string name="bonus_regle_brillant">Iwwerraschungsbonus: All fonnt Wuert huet eng Chance vun 1 op 5, datt seng Kaart e Glanz kritt. Den Zoufall ännert ni d\'Seltenheet vun enger Kaart: Si bleift déi vum Wuert.</string>
     <string name="etoiles_regle_grille">Stären: dräi fir e Gitter ouni falsch ausgefëllt Wuert, zwee mat engem oder zwee, ee wann et méi sinn. E Gitter, vun deem d\'Léisung gewise gouf, gëtt keng. Äert bescht Resultat steet um Knäppchen vum Schwieregkeetsgrad. Iwwerraschungsbonus: All fonnt Wuert huet eng Chance vun 1 op 20 op e Glanz op senger Kaart.</string>
     <string name="etoiles_regle_wuertplaz">Stären: dräi fir e Gitter, dat fäerdeg gëtt, ouni e Wuert zeréckzehuelen, zwee mat engem oder zwee Mol zeréckgeholl, ee wann et méi sinn. E Gitter, vun deem d\'Léisung gewise gouf, gëtt keng. Äert bescht Resultat steet um Knäppchen vum Schwieregkeetsgrad. Iwwerraschungsbonus: All Wuert, dat fest gëtt, huet eng Chance vun 1 op 20 op e Glanz op senger Kaart.</string>
+    <string name="chemin_titre">Meng Rees</string>
+    <string name="chemin_progres">Niveau %1$d vun %2$d · ★ %3$d</string>
+    <string name="chemin_accroche">Niveauen quer duerch d\'Land, eng Regioun pro Welt.</string>
+    <string name="chemin_retour">‹  Meng Rees</string>
+    <string name="chemin_niveau">Niveau %1$d · %2$s</string>
+    <string name="chemin_objectif">Zil: eng Partie op %s, mat mindestens engem Stär.</string>
+    <string name="chemin_objectif_simple">Zil: eng Partie, mat mindestens engem Stär.</string>
+    <string name="chemin_ferme">Gewannt e Stär um Niveau %d, fir dësen opzemaachen.</string>
+    <string name="chemin_jouer">Spillen</string>
+    <string name="chemin_rejouer">Nach eng Kéier spille fir méi Stären</string>
+    <string name="chemin_pour_souffler">🍃 fir ze verschnaufen</string>
+    <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
+    <string name="chemin_monde_ferme">%1$s · geet op um Niveau %2$d</string>
+    <string name="chemin_regle">All Niveau ass eng Partie vun engem Spill, op engem feste Schwieregkeetsgrad. E Stär mécht den nächsten Niveau op; spillt en Niveau nach eng Kéier, wann Dir wëllt, fir der méi ze gewannen. Ausserhalb vum Wee bleiwen all Spiller op.</string>
 </resources>

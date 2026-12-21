@@ -1098,4 +1098,18 @@
     <string name="bonus_regle_brillant">Überraschungsbonus: Jedes gefundene Wort hat eine Chance von 1 zu 5, dass seine Karte einen Glanz bekommt. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die des Wortes.</string>
     <string name="etoiles_regle_grille">Sterne: drei für ein Gitter ohne falsch ausgefülltes Wort, zwei bei einem oder zwei, einer darüber hinaus. Ein Gitter, dessen Lösung angezeigt wurde, gibt keine. Ihr bestes Ergebnis steht auf der Taste des Schwierigkeitsgrads. Überraschungsbonus: Jedes gefundene Wort hat eine Chance von 1 zu 20 auf einen Glanz auf seiner Karte.</string>
     <string name="etoiles_regle_wuertplaz">Sterne: drei für ein Gitter, das ohne Zurücknehmen eines Wortes fertig wird, zwei bei ein oder zwei Rücknahmen, einer darüber hinaus. Ein Gitter, dessen Lösung angezeigt wurde, gibt keine. Ihr bestes Ergebnis steht auf der Taste des Schwierigkeitsgrads. Überraschungsbonus: Jedes eingerastete Wort hat eine Chance von 1 zu 20 auf einen Glanz auf seiner Karte.</string>
+    <string name="chemin_titre">Meine Reise</string>
+    <string name="chemin_progres">Level %1$d von %2$d · ★ %3$d</string>
+    <string name="chemin_accroche">Level quer durchs Land, eine Region pro Welt.</string>
+    <string name="chemin_retour">‹  Meine Reise</string>
+    <string name="chemin_niveau">Level %1$d · %2$s</string>
+    <string name="chemin_objectif">Ziel: eine Partie auf Stufe %s, mit mindestens einem Stern.</string>
+    <string name="chemin_objectif_simple">Ziel: eine Partie, mit mindestens einem Stern.</string>
+    <string name="chemin_ferme">Gewinnen Sie einen Stern in Level %d, um dieses zu öffnen.</string>
+    <string name="chemin_jouer">Spielen</string>
+    <string name="chemin_rejouer">Erneut spielen für mehr Sterne</string>
+    <string name="chemin_pour_souffler">🍃 zum Durchatmen</string>
+    <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
+    <string name="chemin_monde_ferme">%1$s · öffnet ab Level %2$d</string>
+    <string name="chemin_regle">Jedes Level ist eine Partie eines Spiels in einem festen Schwierigkeitsgrad. Ein Stern öffnet das nächste Level; spielen Sie ein Level erneut, wann Sie möchten, um mehr zu gewinnen. Außerhalb des Weges bleiben alle Spiele offen.</string>
 </resources>

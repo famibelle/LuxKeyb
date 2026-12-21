@@ -257,6 +257,7 @@ class SettingsActivity : AppCompatActivity() {
         private const val PREF_DERNIER_JEU_EMOJI = "dernier_jeu_emoji"
         /** Nom de la Boîte de Leitner dans GamesFragment.jeux : le bouton « Réviser » l'ouvre. */
         private const val JEU_LEITNER = "Boîte de Leitner"
+        private const val JEU_CHEMIN = "Chemin"
 
         /** Code de la demande de permission POST_NOTIFICATIONS (pastille de niveau). */
         private const val REQUEST_NOTIFICATIONS = 4201
@@ -7930,6 +7931,9 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Un niveau du chemin s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.chemin.Chemin
+                .difficulteDemandee(requireContext(), "wuertlueck")?.let { difficulty = ClozeDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
 
             rootView = ScrollView(activity).apply {
@@ -9073,6 +9077,9 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Un niveau du chemin s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.chemin.Chemin
+                .difficulteDemandee(requireContext(), "zuelwuert")?.let { difficulty = ZuelenDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
 
             rootView = ScrollView(activity).apply {
@@ -10026,6 +10033,9 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Un niveau du chemin s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.chemin.Chemin
+                .difficulteDemandee(requireContext(), "kraizwuert")?.let { difficulte = CrosswordDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
 
             rootView = ScrollView(activity).apply {
@@ -11232,6 +11242,9 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Un niveau du chemin s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.chemin.Chemin
+                .difficulteDemandee(requireContext(), "wuertplaz")?.let { difficulte = CrosswordDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
 
             rootView = ScrollView(activity).apply {
@@ -13321,6 +13334,12 @@ class SettingsActivity : AppCompatActivity() {
         private var tvCarnetDetail: TextView? = null
         private var tvCarnetRevision: TextView? = null
 
+        /** La bannière du chemin des niveaux, sous celle du carnet. */
+        private var tvCheminProgres: TextView? = null
+
+        /** Le libellé de la barre de retour : « Tous les jeux », ou le chemin. */
+        private var tvBarreRetour: TextView? = null
+
         private val retourAuChoix = object : androidx.activity.OnBackPressedCallback(false) {
             override fun handleOnBackPressed() = fermerLeJeu()
         }
@@ -13357,6 +13376,17 @@ class SettingsActivity : AppCompatActivity() {
             Jeu("🔡", "Wuertplaz", R.string.sa_casez_les_mots_donnes_dans,
                 "#00796B") { ChasseCroiseFragment() }
         )
+
+        /**
+         * Le chemin des niveaux s'ouvre dans le même cadre qu'un jeu, mais par
+         * sa bannière et non par une carte : il ne fait que proposer un ordre
+         * entre les jeux (voir [com.example.kreyolkeyboard.chemin.Chemin]).
+         */
+        private val chemin = Jeu("🗺️", JEU_CHEMIN, R.string.chemin_accroche, "#00695C",
+            titre = R.string.chemin_titre) { com.example.kreyolkeyboard.chemin.CheminFragment() }
+
+        /** Tout ce qui s'ouvre dans le cadre : les jeux, puis le chemin. */
+        private val ouvrables get() = jeux + chemin
 
         override fun onCreateView(
             inflater: android.view.LayoutInflater,
@@ -13398,10 +13428,13 @@ class SettingsActivity : AppCompatActivity() {
             rootView = colonne
             // Après une rotation, on rouvre le jeu qui était ouvert, et le
             // même : le système l'a restauré dans son cadre, avec sa partie.
-            activity.jeuOuvert.takeIf { it in jeux.indices }?.let { i ->
+            val ouvert = activity.jeuOuvert.takeIf { it in ouvrables.indices }
+            ouvert?.let { i ->
                 val restaure = childFragmentManager.findFragmentById(R.id.conteneur_jeu)
-                if (restaure != null) ouvrirLeJeu(jeux[i], restaure) else ouvrirLeJeu(jeux[i])
+                if (restaure != null) ouvrirLeJeu(ouvrables[i], restaure) else ouvrirLeJeu(ouvrables[i])
             }
+            // Aucun jeu ouvert : plus aucun niveau n'est en cours.
+            if (ouvert == null) com.example.kreyolkeyboard.chemin.Chemin.quitter(activity)
             return colonne
         }
 
@@ -13416,12 +13449,13 @@ class SettingsActivity : AppCompatActivity() {
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 )
-                addView(TextView(activity).apply {
+                tvBarreRetour = TextView(activity).apply {
                     text = getString(R.string.sa_tous_les_jeux)
                     textSize = 16f
                     setTypeface(null, Typeface.BOLD)
                     setTextColor(Color.parseColor("#1976D2"))
-                })
+                }
+                addView(tvBarreRetour)
                 setOnClickListener { fermerLeJeu() }
             }
 
@@ -13451,6 +13485,7 @@ class SettingsActivity : AppCompatActivity() {
             })
 
             colonne.addView(banniereCarnet(activity))
+            colonne.addView(banniereChemin(activity))
 
             // Deux cartes par ligne : une carte pleine largeur par jeu aurait
             // poussé les derniers hors de l'écran, là où on ne les découvre
@@ -13583,6 +13618,83 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         /**
+         * La bannière du chemin des niveaux : où l'on en est et le total
+         * d'étoiles. Comme celle du carnet, elle ne lit que les préférences.
+         */
+        private fun banniereChemin(activity: SettingsActivity): View {
+            val d = resources.displayMetrics.density
+            fun dp(v: Float) = (v * d).toInt()
+            val accent = Color.parseColor(chemin.couleur)
+            return LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(16f), dp(14f), dp(16f), dp(14f))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(18f) }
+                background = GradientDrawable().apply {
+                    cornerRadius = 16f * d
+                    setColor(accent)
+                }
+                addView(TextView(activity).apply {
+                    text = chemin.emoji
+                    textSize = 30f
+                    setPadding(0, 0, dp(14f), 0)
+                })
+                addView(LinearLayout(activity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                    addView(TextView(activity).apply {
+                        text = getString(R.string.chemin_titre)
+                        textSize = 18f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.WHITE)
+                    })
+                    tvCheminProgres = TextView(activity).apply {
+                        textSize = 13f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.WHITE)
+                    }
+                    addView(tvCheminProgres)
+                    addView(TextView(activity).apply {
+                        text = getString(R.string.chemin_accroche)
+                        textSize = 13f
+                        setTextColor(0xFFB2DFDB.toInt())
+                        setPadding(0, dp(2f), 0, 0)
+                    })
+                })
+                addView(TextView(activity).apply {
+                    text = getString(R.string.sa_ouvrir)
+                    textSize = 14f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(accent)
+                    setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
+                    background = GradientDrawable().apply {
+                        cornerRadius = 20f * d
+                        setColor(Color.WHITE)
+                    }
+                })
+                isClickable = true
+                setOnClickListener { ouvrirLeJeu(chemin) }
+            }
+        }
+
+        private fun majBanniereChemin() {
+            val ctx = context ?: return
+            val c = com.example.kreyolkeyboard.chemin.Chemin
+            tvCheminProgres?.text = getString(R.string.chemin_progres, c.actuel(ctx), c.NIVEAUX.size, c.total(ctx))
+        }
+
+        /**
+         * Un niveau lancé depuis le chemin : le jeu du niveau s'ouvre, et la
+         * barre de retour ramène au chemin.
+         */
+        fun jouerDepuisLeChemin(nom: String) {
+            jeux.firstOrNull { it.nom == nom }?.let { ouvrirLeJeu(it) }
+        }
+
+        /**
          * Remet la bannière à jour.
          *
          * Appelée à la construction et à chaque retour sur le hub : une partie
@@ -13591,6 +13703,7 @@ class SettingsActivity : AppCompatActivity() {
          */
         private fun majBanniereCarnet() {
             val ctx = context ?: return
+            majBanniereChemin()
             val total = Carnet.taille(ctx)
             tvCarnetTotal?.text = when (total) {
                 0 -> getString(R.string.sa_les_mots_que_vous_gagnez)
@@ -13705,9 +13818,14 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun ouvrirLeJeu(jeu: Jeu, fragment: Fragment = jeu.fabrique()) {
             val conteneur = conteneurJeu ?: return
-            (activity as? SettingsActivity)?.jeuOuvert = jeux.indexOf(jeu)
-            // La Boîte de Leitner a sa propre carte sur l'accueil
-            if (jeu.nom != JEU_LEITNER) (activity as? SettingsActivity)?.retenirDernierJeu(jeu.emoji, jeu.nom)
+            (activity as? SettingsActivity)?.jeuOuvert = ouvrables.indexOf(jeu)
+            // La Boîte de Leitner a sa propre carte sur l'accueil ; le chemin
+            // n'est pas un jeu à reprendre.
+            if (jeu.nom != JEU_LEITNER && jeu !== chemin) (activity as? SettingsActivity)?.retenirDernierJeu(jeu.emoji, jeu.nom)
+            // Un jeu lancé depuis le chemin y ramène.
+            val depuisLeChemin = jeu !== chemin &&
+                com.example.kreyolkeyboard.chemin.Chemin.enCours(requireContext()) != null
+            tvBarreRetour?.text = getString(if (depuisLeChemin) R.string.chemin_retour else R.string.sa_tous_les_jeux)
             if (!fragment.isAdded) {
                 childFragmentManager.beginTransaction().apply {
                     // Un seul jeu à la fois dans le cadre.
@@ -13723,6 +13841,17 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun fermerLeJeu() {
             val conteneur = conteneurJeu ?: return
+            // La fin d'un niveau du chemin : retour au chemin, qui montre ses
+            // étoiles, plutôt qu'au choix des jeux.
+            val ctx = context
+            if (ctx != null && com.example.kreyolkeyboard.chemin.Chemin.enCours(ctx) != null) {
+                com.example.kreyolkeyboard.chemin.Chemin.quitter(ctx)
+                val sur = (activity as? SettingsActivity)?.jeuOuvert ?: -1
+                if (sur != ouvrables.indexOf(chemin)) {
+                    ouvrirLeJeu(chemin)
+                    return
+                }
+            }
             (activity as? SettingsActivity)?.jeuOuvert = -1
             // Le hub redevient visible sans repasser par onResume : la
             // bannière se remettrait à jour au prochain onglet, c'est-à-dire
@@ -13746,6 +13875,8 @@ class SettingsActivity : AppCompatActivity() {
             tvCarnetTotal = null
             tvCarnetDetail = null
             tvCarnetRevision = null
+            tvCheminProgres = null
+            tvBarreRetour = null
         }
     }
 

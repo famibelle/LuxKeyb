@@ -349,6 +349,44 @@ n'est que l'habillage. Ce qui compte, ce sont les quatre mécaniques choisies.
   on montre directement l'état final ; les sons suivent `Sensations`, et
   aucun son ne sanctionne une erreur.
 
+### Où en est chaque jeu (21 décembre 2026, versions 52 à 58)
+
+| Jeu | Ce qu'il a reçu | Pourquoi pas le reste |
+|---|---|---|
+| Wuertlück | combo et jauge, bonus surprise (brillant, carte en plus, points doublés), quasi-gain et relance, étoiles et bouquet final, joker (mot de 9 lettres ou plus) | — |
+| Révisions | jackpot de maîtrise quand un mot passe « acquis » | — |
+| Zuelwuert | combo, bonus surprise sans carte en plus, étoiles et record par difficulté, joker gagné par une série de 3 | offrir un nombre non écrit n'apprendrait rien : la case de la carte compte double |
+| Wuertmix | combo (seul « Passer » le casse), bonus sans carte en plus, étoiles et record | — |
+| Wuertriet | étoiles selon les essais, série de mots trouvés d'une partie à l'autre, brillant 1 sur 5 | un seul mot par partie : ni combo ni points ; la série ne retombe que sur un mot manqué, jamais avec le temps |
+| Wuertsich | bonus surprise (brillant ou points doublés) | aucune erreur possible : ni combo ni étoiles |
+| Kräizwuert | étoiles selon les mots remplis de travers, record par difficulté, brillant 1 sur 20 | ses cris d'encouragement tenaient déjà lieu de combo |
+| Wuertplaz | record par difficulté sur ses étoiles existantes, brillant 1 sur 20 | le « coup double » tenait déjà lieu de combo |
+
+Une grille dont la solution a été affichée ne donne ni étoiles ni brillant.
+
+### Le chemin des niveaux (59.0.0)
+
+« Mon voyage » s'ouvre par une bannière du hub, sous celle du carnet. Six
+mondes, une région chacun (Guttland, Mëllerdall, Éislek, Musel, Minett,
+Stad), de six niveaux : 36 niveaux. Un niveau est une partie d'un jeu qui
+donne des étoiles (Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz, Wuertmix), à
+une difficulté fixée ; le jeu s'ouvre à cette difficulté. La difficulté monte
+de monde en monde, et le niveau le plus dur de chaque monde est suivi d'un
+niveau facile « pour souffler ».
+
+- **Une étoile ouvre le niveau suivant.** Le chemin ne ferme que son propre
+  ordre : hors du chemin, tous les jeux et toutes les difficultés restent
+  ouverts.
+- **Les étoiles d'un niveau sont celles du jeu**, notées par `Etoiles.noter`
+  avec la clé du niveau, pendant que le niveau est lancé. Le meilleur
+  résultat est gardé ; rejouer un niveau, c'est revoir ses mots.
+- **Rien ne se perd** : pas de vies, pas de minuteur, pas de niveau réglé
+  pour qu'on échoue de peu.
+- Wuertriet (ses étoiles se comptent au mot) et Wuertsich (sans étoiles)
+  n'y sont pas.
+- Reste à faire : les objectifs à thème de la maquette (« trouve 3 mots de
+  la cuisine »), qui demandent à chaque jeu de tirer ses mots dans un thème.
+
 ### Comment juger une mécanique
 
 On regarde ce qu'elle récompense : un mot réussi, un mot revu ou un mot

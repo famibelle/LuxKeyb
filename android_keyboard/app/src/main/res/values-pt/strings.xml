@@ -1098,4 +1098,18 @@
     <string name="bonus_regle_brillant">Bónus surpresa: cada palavra encontrada tem 1 hipótese em 5 de receber um brilho na sua carta. O acaso nunca muda a raridade de uma carta: continua a ser a da palavra.</string>
     <string name="etoiles_regle_grille">Estrelas: três para uma grelha sem nenhuma palavra preenchida errada, duas com uma ou duas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão da dificuldade. Bónus surpresa: cada palavra encontrada tem 1 hipótese em 20 de receber um brilho na sua carta.</string>
     <string name="etoiles_regle_wuertplaz">Estrelas: três para uma grelha terminada sem retirar nenhuma palavra, duas com uma ou duas retiradas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão da dificuldade. Bónus surpresa: cada palavra fixada tem 1 hipótese em 20 de receber um brilho na sua carta.</string>
+    <string name="chemin_titre">A minha viagem</string>
+    <string name="chemin_progres">Nível %1$d de %2$d · ★ %3$d</string>
+    <string name="chemin_accroche">Níveis através do país, uma região por mundo.</string>
+    <string name="chemin_retour">‹  A minha viagem</string>
+    <string name="chemin_niveau">Nível %1$d · %2$s</string>
+    <string name="chemin_objectif">Objetivo: uma partida em %s, com pelo menos uma estrela.</string>
+    <string name="chemin_objectif_simple">Objetivo: uma partida, com pelo menos uma estrela.</string>
+    <string name="chemin_ferme">Ganhe uma estrela no nível %d para abrir este.</string>
+    <string name="chemin_jouer">Jogar</string>
+    <string name="chemin_rejouer">Jogar de novo para mais estrelas</string>
+    <string name="chemin_pour_souffler">🍃 para respirar</string>
+    <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
+    <string name="chemin_monde_ferme">%1$s · abre no nível %2$d</string>
+    <string name="chemin_regle">Cada nível é uma partida de um jogo, numa dificuldade fixa. Uma estrela abre o nível seguinte; jogue de novo um nível quando quiser para ganhar mais. Fora do caminho, todos os jogos continuam abertos.</string>
 </resources>

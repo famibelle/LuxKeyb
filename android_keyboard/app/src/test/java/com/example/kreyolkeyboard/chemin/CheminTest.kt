@@ -1,0 +1,109 @@
+package com.example.kreyolkeyboard.chemin
+
+import android.content.Context
+import com.example.kreyolkeyboard.recompense.Etoiles
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class CheminTest {
+
+    private val ctx: Context get() = RuntimeEnvironment.getApplication()
+
+    @Before
+    fun vider() {
+        ctx.getSharedPreferences("chemin", Context.MODE_PRIVATE).edit().clear().commit()
+        ctx.getSharedPreferences("etoiles", Context.MODE_PRIVATE).edit().clear().commit()
+    }
+
+    @Test
+    fun `six mondes de six niveaux numerotes dans l ordre`() {
+        assertEquals(36, Chemin.NIVEAUX.size)
+        assertEquals((1..36).toList(), Chemin.NIVEAUX.map { it.numero })
+        Chemin.Monde.values().forEach { m -> assertEquals(6, Chemin.NIVEAUX.count { it.monde == m }) }
+        assertEquals(Chemin.Monde.GUTTLAND, Chemin.NIVEAUX.first().monde)
+    }
+
+    @Test
+    fun `chaque monde souffle en facile juste apres son niveau le plus dur`() {
+        Chemin.Monde.values().forEach { m ->
+            val niveaux = Chemin.NIVEAUX.filter { it.monde == m }
+            val souffle = niveaux.single { it.pourSouffler }
+            assertEquals(Chemin.Palier.FACILE, souffle.palier)
+            val avant = niveaux[niveaux.indexOf(souffle) - 1]
+            assertEquals(niveaux.maxOf { it.palier.ordinal }, avant.palier.ordinal)
+        }
+    }
+
+    @Test
+    fun `deux niveaux voisins ne sont jamais le meme jeu et tous les jeux y passent`() {
+        Chemin.NIVEAUX.zipWithNext().forEach { (a, b) -> assertTrue(a.jeu != b.jeu) }
+        assertEquals(Chemin.JeuDuChemin.values().toSet(), Chemin.NIVEAUX.map { it.jeu }.toSet())
+    }
+
+    @Test
+    fun `les cles sont celles que les jeux notent`() {
+        val k = Chemin.NIVEAUX.first { it.jeu == Chemin.JeuDuChemin.KRAIZWUERT && it.palier == Chemin.Palier.NORMALE }
+        assertEquals("kraizwuert_NORMALE", k.cle)
+        assertEquals("wuertmix", Chemin.NIVEAUX.first { it.jeu == Chemin.JeuDuChemin.WUERTMIX }.cle)
+    }
+
+    @Test
+    fun `une etoile ouvre le niveau suivant`() {
+        assertTrue(Chemin.ouvert(ctx, 1))
+        assertFalse(Chemin.ouvert(ctx, 2))
+        assertEquals(1, Chemin.actuel(ctx))
+        val un = Chemin.niveau(1)!!
+        Chemin.lancer(ctx, 1)
+        Etoiles.noter(ctx, un.cle, 1)
+        assertEquals(1, Chemin.etoiles(ctx, 1))
+        assertTrue(Chemin.ouvert(ctx, 2))
+        assertEquals(2, Chemin.actuel(ctx))
+    }
+
+    @Test
+    fun `seules les etoiles du niveau lance comptent, et seulement si c est mieux`() {
+        val un = Chemin.niveau(1)!!
+        // Hors du chemin : rien.
+        Etoiles.noter(ctx, un.cle, 3)
+        assertEquals(0, Chemin.etoiles(ctx, 1))
+        Chemin.lancer(ctx, 1)
+        // Un autre jeu ou une autre difficulté : rien.
+        Etoiles.noter(ctx, "autre_NORMALE", 3)
+        assertEquals(0, Chemin.etoiles(ctx, 1))
+        // Le record du jeu est déjà à 3, le niveau prend quand même les siennes.
+        Etoiles.noter(ctx, un.cle, 2)
+        assertEquals(2, Chemin.etoiles(ctx, 1))
+        Etoiles.noter(ctx, un.cle, 1)
+        assertEquals(2, Chemin.etoiles(ctx, 1))
+        assertEquals(2, Chemin.total(ctx))
+    }
+
+    @Test
+    fun `un niveau ferme ne se lance pas et quitter arrete le niveau`() {
+        Chemin.lancer(ctx, 5)
+        assertNull(Chemin.enCours(ctx))
+        Chemin.lancer(ctx, 1)
+        assertEquals(1, Chemin.enCours(ctx)?.numero)
+        Chemin.quitter(ctx)
+        assertNull(Chemin.enCours(ctx))
+    }
+
+    @Test
+    fun `la difficulte demandee ne vaut que pour le jeu du niveau`() {
+        val un = Chemin.niveau(1)!!
+        Chemin.lancer(ctx, 1)
+        assertEquals(un.palier.ordinal + 1, Chemin.difficulteDemandee(ctx, un.jeu.prefixe))
+        val autre = Chemin.JeuDuChemin.values().first { it != un.jeu && it.aDesDifficultes }
+        assertNull(Chemin.difficulteDemandee(ctx, autre.prefixe))
+    }
+}

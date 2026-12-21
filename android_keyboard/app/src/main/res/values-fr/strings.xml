@@ -1098,4 +1098,18 @@
     <string name="bonus_regle_brillant">Bonus surprise : chaque mot trouvé a une chance sur 5 de recevoir un brillant sur sa carte. Le hasard ne change jamais la rareté d\'une carte : elle reste celle du mot.</string>
     <string name="etoiles_regle_grille">Étoiles : trois pour une grille sans mot rempli de travers, deux avec un ou deux, une au-delà. Une grille dont la solution a été affichée n\'en donne pas. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bonus surprise : chaque mot trouvé a une chance sur 20 de recevoir un brillant sur sa carte.</string>
     <string name="etoiles_regle_wuertplaz">Étoiles : trois pour une grille finie sans reprendre un mot, deux avec une ou deux reprises, une au-delà. Une grille dont la solution a été affichée n\'en donne pas. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bonus surprise : chaque mot verrouillé a une chance sur 20 de recevoir un brillant sur sa carte.</string>
+    <string name="chemin_titre">Mon voyage</string>
+    <string name="chemin_progres">Niveau %1$d sur %2$d · ★ %3$d</string>
+    <string name="chemin_accroche">Des niveaux à travers le pays, une région par monde.</string>
+    <string name="chemin_retour">‹  Mon voyage</string>
+    <string name="chemin_niveau">Niveau %1$d · %2$s</string>
+    <string name="chemin_objectif">Objectif : une partie en %s, avec au moins une étoile.</string>
+    <string name="chemin_objectif_simple">Objectif : une partie, avec au moins une étoile.</string>
+    <string name="chemin_ferme">Gagnez une étoile au niveau %d pour ouvrir celui-ci.</string>
+    <string name="chemin_jouer">Jouer</string>
+    <string name="chemin_rejouer">Rejouer pour plus d\'étoiles</string>
+    <string name="chemin_pour_souffler">🍃 pour souffler</string>
+    <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
+    <string name="chemin_monde_ferme">%1$s · s\'ouvre au niveau %2$d</string>
+    <string name="chemin_regle">Chaque niveau est une partie d\'un jeu, à une difficulté donnée. Une étoile ouvre le niveau suivant ; rejouez un niveau quand vous voulez pour en gagner plus. Hors du chemin, tous les jeux restent ouverts.</string>
 </resources>

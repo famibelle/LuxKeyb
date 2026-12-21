@@ -1107,4 +1107,18 @@
     <string name="bonus_regle_brillant">Surprise bonus: each word found has 1 chance in 5 of getting a shine on its card. Chance never changes a card\'s rarity: it stays that of the word.</string>
     <string name="etoiles_regle_grille">Stars: three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word found has 1 chance in 20 of getting a shine on its card.</string>
     <string name="etoiles_regle_wuertplaz">Stars: three for a grid finished without taking back a word, two with one or two take-backs, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word locked in has 1 chance in 20 of getting a shine on its card.</string>
+    <string name="chemin_titre">My journey</string>
+    <string name="chemin_progres">Level %1$d of %2$d · ★ %3$d</string>
+    <string name="chemin_accroche">Levels across the country, one region per world.</string>
+    <string name="chemin_retour">‹  My journey</string>
+    <string name="chemin_niveau">Level %1$d · %2$s</string>
+    <string name="chemin_objectif">Goal: one game in %s, with at least one star.</string>
+    <string name="chemin_objectif_simple">Goal: one game, with at least one star.</string>
+    <string name="chemin_ferme">Win a star on level %d to open this one.</string>
+    <string name="chemin_jouer">Play</string>
+    <string name="chemin_rejouer">Play again for more stars</string>
+    <string name="chemin_pour_souffler">🍃 a breather</string>
+    <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
+    <string name="chemin_monde_ferme">%1$s · opens at level %2$d</string>
+    <string name="chemin_regle">Each level is one game at a set difficulty. One star opens the next level; replay a level whenever you like to win more. Outside the path, every game stays open.</string>
 </resources>

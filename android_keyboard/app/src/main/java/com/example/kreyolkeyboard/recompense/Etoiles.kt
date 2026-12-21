@@ -41,6 +41,8 @@ object Etoiles {
 
     /** Garde [etoiles] si c'est mieux que le record ; rend vrai si c'est un nouveau record. */
     fun noter(context: Context, cle: String, etoiles: Int): Boolean {
+        // Le chemin des niveaux garde les siennes, même sans record du jeu.
+        com.example.kreyolkeyboard.chemin.Chemin.surEtoiles(context, cle, etoiles)
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (etoiles <= prefs.getInt(cle, 0)) return false
         prefs.edit().putInt(cle, etoiles).apply()
