@@ -5,6 +5,7 @@ import android.graphics.Color
 import com.example.kreyolkeyboard.Encres
 import com.example.kreyolkeyboard.TranslationDictionary
 import com.example.kreyolkeyboard.carnet.Essentiels
+import com.example.kreyolkeyboard.carnet.Vivier
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -64,15 +65,20 @@ object WuertrietData {
     private const val ASSET_FORMES_LOD = "luxemburgish_lod_forms.json"
 
     private var cachedWords: List<String>? = null
+    private var motsTirables: List<String>? = null
     private var formesCanoniques: Map<String, String> = emptyMap()
+
+    /** Le rang du LOD au-delà duquel un mot n'est plus tiré : celui des rares. */
+    private const val RANG_MAX = 9000
     private var motsAcceptes: Set<String>? = null
 
     /**
-     * Charge et met en cache les mots de 5 lettres (lettres accentuées créoles autorisées,
-     * mots composés avec tiret exclus) depuis le dictionnaire.
+     * Charge et met en cache les mots de 5 lettres (lettres accentuées autorisées,
+     * mots composés avec tiret exclus) du dictionnaire du clavier.
      *
-     * Ce sont les mots que le jeu **tire**, et eux seuls : ceux qu'il accepte
-     * sont dans [chargerMotsAcceptes], qui est une liste plus large.
+     * Jusqu'à la 73.4.0, c'étaient les mots que le jeu tirait. Ce sont
+     * maintenant une part de ceux qu'il **accepte** ([chargerMotsAcceptes]) ;
+     * il tire dans le vivier du LOD ([motsATirer]).
      *
      * `@Synchronized` parce que [chargerMotsAcceptes] est préchargé sur un fil
      * de fond au début de la partie, pendant que le fil principal peut déjà
@@ -114,8 +120,34 @@ object WuertrietData {
     }
 
     /**
-     * Les mots que le jeu **accepte** : ceux du dictionnaire, et en plus les
-     * formes de cinq lettres que le LOD donne au clavier.
+     * Les mots que le jeu **tire** (73.5.0) : les lemmes de cinq lettres du
+     * vivier du LOD, jusqu'aux rares (rang 9 000), en minuscules comme la
+     * partie. Un mot très rare ne se devine pas en six essais : il ne suffit
+     * pas de connaître ses lettres, il faut avoir l'idée de le proposer.
+     *
+     * Leur forme canonique rejoint celle du dictionnaire, avec la même règle :
+     * la forme en minuscules l'emporte quand elle existe.
+     */
+    @Synchronized
+    fun motsATirer(context: Context): List<String> {
+        motsTirables?.let { return it }
+        loadWords(context)
+        val canoniques = HashMap(formesCanoniques)
+        val tirables = LinkedHashSet<String>()
+        for (m in Vivier.mots(context)) {
+            if (m.niveau > 1 && m.rang >= RANG_MAX) continue
+            val mot = m.forme.lowercase()
+            if (mot.length != WORD_LENGTH || !mot.all { it.isLetter() }) continue
+            tirables.add(mot)
+            if (m.forme == mot) canoniques[mot] = mot else canoniques.putIfAbsent(mot, m.forme)
+        }
+        formesCanoniques = canoniques
+        return tirables.toList().also { if (it.isNotEmpty()) motsTirables = it }
+    }
+
+    /**
+     * Les mots que le jeu **accepte** : ceux du dictionnaire et du vivier, et
+     * en plus les formes de cinq lettres que le LOD donne au clavier.
      *
      * Le clavier reconnaît deux vocabulaires. `luxemburgish_dict.json` est un
      * relevé de fréquences du corpus ; le niveau `suggest` de
@@ -154,6 +186,7 @@ object WuertrietData {
         motsAcceptes?.let { return it }
 
         val acceptes = HashSet(loadWords(context))
+        acceptes.addAll(motsATirer(context))
         try {
             val contenu = context.assets.open(ASSET_FORMES_LOD)
                 .bufferedReader().use { it.readText() }
@@ -197,7 +230,7 @@ object WuertrietData {
             Essentiels.manquantsPour(context, 1) { Essentiels.pourWuertriet(it) && estAuDictionnaire(context, it) }
                 .firstOrNull()?.let { return it.lowercase() }
         }
-        val words = TranslationDictionary.filtrerMotsTraduits(context, loadWords(context))
+        val words = TranslationDictionary.filtrerMotsTraduits(context, motsATirer(context))
         return words.random()
     }
 
@@ -210,7 +243,7 @@ object WuertrietData {
      * donc classée parmi les plus rares.
      */
     fun formeCanonique(context: Context, word: String): String {
-        loadWords(context)
+        motsATirer(context)
         return formesCanoniques[word.lowercase()] ?: word
     }
 
@@ -228,7 +261,8 @@ object WuertrietData {
      * jamais pour être accepté.
      */
     fun estAuDictionnaire(context: Context, word: String): Boolean {
-        return loadWords(context).contains(word.lowercase())
+        val mot = word.lowercase()
+        return loadWords(context).contains(mot) || motsATirer(context).contains(mot)
     }
 
     /**
