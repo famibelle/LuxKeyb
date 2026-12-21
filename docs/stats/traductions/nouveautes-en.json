@@ -1,4 +1,24 @@
 {
+  "73.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertriet makes you guess words from the official dictionary",
+            "texte": "The word to find is now a five-letter word from the LOD, up to rare words: no more conjugated forms or words impossible to find in six tries. The game still accepts every word the keyboard knows."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The end of a Wuertriet game: found in 2 tries, Affer (victim, offering), and a shine on the Affer card.",
+        "legende": "Wuertriet now draws its words from the LOD."
+      }
+    ]
+  },
   "73.4.0": {
     "intro": "",
     "sections": [

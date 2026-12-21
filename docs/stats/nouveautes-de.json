@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.4.0",
+ "derniere_version": "73.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertriet lässt Wörter aus dem offiziellen Wörterbuch raten",
+       "texte": "Das gesuchte Wort ist jetzt ein Wort mit fünf Buchstaben aus dem LOD, bis zu den seltenen: keine konjugierten Formen mehr und keine Wörter, die in sechs Versuchen nicht zu finden sind. Das Spiel nimmt weiterhin jedes Wort an, das die Tastatur kennt."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_7350.png",
+     "alt": "Das Ende einer Wuertriet-Partie: in 2 Versuchen gefunden, Affer (Opfer, Opfergabe), und ein Glanz auf der Karte Affer.",
+     "legende": "Wuertriet nimmt seine Wörter jetzt aus dem LOD."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_7350.png",
+   "image_alt": "Das Ende einer Wuertriet-Partie: in 2 Versuchen gefunden, Affer (Opfer, Opfergabe), und ein Glanz auf der Karte Affer.",
+   "image_legende": "Wuertriet nimmt seine Wörter jetzt aus dem LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.5.0"
+  },
   {
    "version": "73.4.0",
    "date": "2026-12-21",
@@ -177,40 +207,6 @@
    "image_alt": "Die Identitätstabelle der Karte Haus: Substantiv, Plural Haiser, Niveau A2 und die Zeile Rang: Unter den ersten 1 000 Wörtern zum Lernen.",
    "image_legende": "Der Rang einer Karte kommt jetzt aus dem LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.0.0"
-  },
-  {
-   "version": "72.0.1",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Das Wort des Tages bleibt in seinem Päckchen, bis man es öffnet",
-       "texte": "Der Reiter „Mäi Lëtzebuergesch“ zeigte es offen, und der Startbildschirm konnte es am Tag nach einer Öffnung zeigen, mit dem schon aufgerissenen Päckchen vom Vortag. Überall wartet das Wort jetzt hinter „Ein Wort wartet auf Sie“; die Schaltfläche „Öffnen“ des Reiters reißt dasselbe Päckchen auf wie der Startbildschirm, und das Wort zeigt sich an beiden Stellen."
-      },
-      {
-       "titre": "Wuertmix: Das letzte Feld eines langen Wortes ragt nicht mehr über die Matte hinaus",
-       "texte": "Nach einem kurzen Wort stand ein Wort mit sieben oder mehr Buchstaben rechts um ein paar Pixel über."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_motdujour_7201.png",
-     "alt": "Der Block mit dem Wort des Tages im Reiter Mäi Lëtzebuergesch: WORT DES TAGES, „Ein Wort wartet auf Sie“, „Reißen Sie das Kartenpäckchen auf, um es zu entdecken“ und eine braune Schaltfläche „Öffnen“.",
-     "legende": "Das Wort des Tages bleibt verborgen, bis sein Päckchen aufgerissen ist."
-    }
-   ],
-   "image": "Screenshots/lux_motdujour_7201.png",
-   "image_alt": "Der Block mit dem Wort des Tages im Reiter Mäi Lëtzebuergesch: WORT DES TAGES, „Ein Wort wartet auf Sie“, „Reißen Sie das Kartenpäckchen auf, um es zu entdecken“ und eine braune Schaltfläche „Öffnen“.",
-   "image_legende": "Das Wort des Tages bleibt verborgen, bis sein Päckchen aufgerissen ist.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
   }
  ]
 }
