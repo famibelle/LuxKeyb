@@ -1958,6 +1958,7 @@ class SettingsActivity : AppCompatActivity() {
         val tvGlose = texteAccueil("", 16f, gris).apply { visibility = View.GONE }
         val carteMot = carteAccueil(Color.WHITE)
         garnirCarteDuMotDuJour(carteMot, tvMot, tvGlose)
+        motDuJourAReveler["accueil"] = { garnirCarteDuMotDuJour(carteMot, tvMot, tvGlose) }
         colonne.addView(carteMot)
 
         // 3. Le dernier jeu. « Rejouer » et non « Reprendre » : le jeu repart
@@ -2013,12 +2014,11 @@ class SettingsActivity : AppCompatActivity() {
                     tvGlose.text = getString(R.string.sa_en_francais_3, glose)
                     tvGlose.visibility = View.VISIBLE
                 }
-                // La carte ouverte mène au Wierderbuch ; la pochette scellée,
-                // elle, garde le toucher que lui a donné garnirCarteDuMotDuJour.
-                if (MotDuJour.estOuverte(this)) carteMot.setOnClickListener {
-                    rechercheDemandee = forme
-                    allerAOnglet(TAB_WIERDERBUCH)
-                }
+                // La carte se regarnit une fois le mot lu : le premier jour
+                // d'un mot neuf, elle a été dessinée avec la pochette d'hier,
+                // déjà ouverte, et montrait le nouveau mot sans pochette. Le
+                // tirage vient de sceller la sienne (72.0.1).
+                garnirCarteDuMotDuJour(carteMot, tvMot, tvGlose)
 
                 val niveau = LuxLevels.LEVELS[getCurrentLevelIndex(decouverts)]
                 tvNiveau.text = "${niveau.emoji}  ${niveau.name}"
@@ -2108,6 +2108,13 @@ class SettingsActivity : AppCompatActivity() {
      * autre chose : un double toucher ne doit pas ouvrir deux pochettes.
      */
     private fun ouvrirPochetteDuMotDuJour(apres: () -> Unit) {
+        // Déjà déchirée ailleurs (l'accueil ou « Mäi Lëtzebuergesch ») : on
+        // ne la rouvre pas, on montre le mot.
+        if (MotDuJour.estOuverte(this) && !pochetteMotDuJourEnCours) {
+            apres()
+            motDuJourAReveler.values.toList().forEach { it() }
+            return
+        }
         val forme = motDuJourForme ?: run {
             pochetteMotDuJourEnAttente = apres
             return
@@ -2134,6 +2141,7 @@ class SettingsActivity : AppCompatActivity() {
                 val hote = findViewById<ViewGroup>(android.R.id.content)
                 if (contenu == null || hote == null) {
                     apres()
+                    motDuJourAReveler.values.toList().forEach { it() }
                     return@runOnUiThread
                 }
                 val anime = !Pochette.animationsReduites(ctx)
@@ -2151,7 +2159,10 @@ class SettingsActivity : AppCompatActivity() {
                         // La carte de l'accueil ne s'ouvre qu'ici : sous le
                         // voile de la déchirure, elle montrait déjà le mot
                         // qu'on était en train de venir découvrir.
-                        surFin = { apres() }
+                        surFin = {
+                            apres()
+                            motDuJourAReveler.values.toList().forEach { it() }
+                        }
                     )
                 }
             }
@@ -4611,6 +4622,37 @@ class SettingsActivity : AppCompatActivity() {
         wordContainer.addView(wordText)
         wordContainer.addView(wordGloss)
         wordContainer.addView(wordUsage)
+
+        // Tant que la pochette n'est pas déchirée, le mot reste caché ici
+        // aussi : cet onglet le montrait en clair et gâchait la surprise de
+        // l'accueil (72.0.1). Le même bouton ouvre la même pochette.
+        if (!MotDuJour.estOuverte(this)) {
+            if (motDuJourForme == null) motDuJourForme = formeAffichee(wordOfDay)
+            val mot = wordText.text
+            val usage = wordUsage.text
+            val avecGlose = wordGloss.visibility
+            val kraft = JeuCarte.PAPIER.couleur
+            lateinit var bouton: Button
+            val reveler = {
+                wordText.text = mot
+                wordText.textSize = 48f
+                wordGloss.visibility = avecGlose
+                wordUsage.text = usage
+                (bouton.parent as? ViewGroup)?.removeView(bouton)
+            }
+            wordText.text = getString(R.string.sa_un_mot_vous_attend)
+            wordText.textSize = 24f
+            wordGloss.visibility = View.GONE
+            wordUsage.text = getString(R.string.sa_dechirez_la_pochette)
+            // Blanc sur le kraft #6D4C41 : 7,61:1.
+            bouton = boutonAccueil(getString(R.string.sa_ouvrir_la_pochette), kraft, Color.WHITE) {
+                ouvrirPochetteDuMotDuJour { reveler() }
+            }.apply {
+                (layoutParams as? LinearLayout.LayoutParams)?.gravity = Gravity.CENTER_HORIZONTAL
+            }
+            wordContainer.addView(bouton)
+            motDuJourAReveler["stats"] = { if (bouton.parent != null) reveler() }
+        }
         
         // === Top 5 - Liste simple ===
         val top5Container = LinearLayout(this).apply {
@@ -5263,6 +5305,14 @@ class SettingsActivity : AppCompatActivity() {
 
     /** Le mot du jour une fois lu, pour la pochette et le lien vers le Wierderbuch. */
     private var motDuJourForme: String? = null
+
+    /**
+     * Ce qui montre le mot du jour ailleurs que là où sa pochette s'ouvre :
+     * la carte de l'accueil et le bloc de « Mäi Lëtzebuergesch », chacun sous
+     * sa clé, remplacé à chaque reconstruction. Une fois la pochette
+     * déchirée d'un côté, l'autre se découvre aussi (72.0.1).
+     */
+    private val motDuJourAReveler = mutableMapOf<String, () -> Unit>()
 
     /** Une pochette du mot du jour s'assemble déjà : ne pas en ouvrir deux. */
     private var pochetteMotDuJourEnCours = false
@@ -6924,6 +6974,11 @@ class SettingsActivity : AppCompatActivity() {
             } else {
                 gridAnswer.stretchMode = GridView.STRETCH_COLUMN_WIDTH
                 gridAnswer.horizontalSpacing = ((if (colonnes > 7) 3 else 5) * d).toInt()
+                // La GridView part de la largeur demandée et lui ajoute sa part
+                // du reste : partie des 52 dp d'un mot court, ce reste est
+                // négatif, s'arrondit vers zéro, et la dernière case dépassait
+                // du tapis de quelques pixels. Partir de 1 px le rend positif.
+                gridAnswer.columnWidth = 1
             }
 
             // La hauteur des grilles : 60 dp par rangée, 8 dp entre deux.
