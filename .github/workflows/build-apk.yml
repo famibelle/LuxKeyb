@@ -253,9 +253,9 @@ jobs:
           fi
         done
 
-        # Le jeu affiche ces crédits : les définitions viennent du LOD, les mots
-        # des deux corpus sous Creative Commons.
-        if ! jq -e '.attribution | length >= 3' "$A/luxemburgish_crossword.json" > /dev/null; then
+        # Le jeu affiche ces crédits : depuis la 73.2.0, les mots, leur rang et
+        # les définitions viennent tous du LOD.
+        if ! jq -e '.attribution | length >= 1 and (join(" ") | test("LOD"))' "$A/luxemburgish_crossword.json" > /dev/null; then
           echo "::error::luxemburgish_crossword.json ne porte pas l'attribution de ses sources."
           exit 1
         fi
@@ -300,7 +300,8 @@ jobs:
           exit 1
         fi
 
-        if ! jq -e '.attribution | length >= 3' "$A/luxemburgish_chassecroise.json" > /dev/null; then
+        # Même règle depuis la 73.3.0 : mots, rang et gloses viennent du LOD.
+        if ! jq -e '.attribution | length >= 1 and (join(" ") | test("LOD"))' "$A/luxemburgish_chassecroise.json" > /dev/null; then
           echo "::error::luxemburgish_chassecroise.json ne porte pas l'attribution de ses sources."
           exit 1
         fi
