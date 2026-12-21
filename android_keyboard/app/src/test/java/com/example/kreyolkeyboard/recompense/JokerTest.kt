@@ -45,4 +45,14 @@ class JokerTest {
     fun `avec deux propositions il ne retire que la mauvaise`() {
         assertEquals(listOf(0), Joker.retirer(listOf("Woch", "Deeg"), "Deeg", Random(1)))
     }
+
+    @Test
+    fun `dans Zuelwuert seule la serie compte`() {
+        assertFalse(Joker.gagneParLaSerie(1, tenu = false, utiliseIci = false))
+        assertFalse(Joker.gagneParLaSerie(2, tenu = false, utiliseIci = false))
+        assertTrue(Joker.gagneParLaSerie(3, tenu = false, utiliseIci = false))
+        assertFalse(Joker.gagneParLaSerie(3, tenu = true, utiliseIci = false))
+        assertFalse(Joker.gagneParLaSerie(3, tenu = false, utiliseIci = true))
+        assertFalse(Joker.gagneParLaSerie(0, tenu = false, utiliseIci = false))
+    }
 }

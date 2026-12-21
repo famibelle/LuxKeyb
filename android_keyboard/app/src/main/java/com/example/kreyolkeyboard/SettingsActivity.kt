@@ -8687,6 +8687,7 @@ class SettingsActivity : AppCompatActivity() {
         /** Le nombre de la question, sur ses roues : voir [Compteur]. */
         private lateinit var compteur: CompteurView
         private lateinit var jaugeCombo: JaugeCombo
+        private lateinit var btnJoker: Button
         private var pastilleBonus: View? = null
 
         /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
@@ -8721,6 +8722,9 @@ class SettingsActivity : AppCompatActivity() {
             var etoiles = 0
             var bouquet = 0
             var record = false
+            /** Le joker est en main ; [retirees] : les propositions qu'il a retirées à la question en cours. */
+            var joker = false
+            var retirees: List<Int> = emptyList()
         }
 
         private val memoire by lazy {
@@ -8984,6 +8988,20 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     addView(operationCard)
 
+                    // Le joker : gagné par trois bonnes réponses d'affilée, il
+                    // retire deux mauvaises orthographes.
+                    btnJoker = Button(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = 12 }
+                        textSize = 13f
+                        isAllCaps = false
+                        setTypeface(null, Typeface.BOLD)
+                        setOnClickListener { utiliserJoker() }
+                    }
+                    addView(btnJoker)
+
                     // Une proposition par ligne : « fënnefasiwwenzeg » et son
                     // leurre allemand ne tiennent pas côte à côte.
                     optionsContainer = LinearLayout(activity).apply {
@@ -9076,7 +9094,8 @@ class SettingsActivity : AppCompatActivity() {
                             text = getString(R.string.sa_une_multiplication_et_quatre_facons) +
                                 "\n\n" + getString(R.string.combo_regle_nombres) +
                                 "\n\n" + getString(R.string.bonus_regle_nombres) +
-                                "\n\n" + getString(R.string.etoiles_regle)
+                                "\n\n" + getString(R.string.etoiles_regle) +
+                                "\n\n" + getString(R.string.joker_regle_nombres, Joker.SERIE)
                             textSize = 14f
                             setLineSpacing(0f, 1.2f)
                             setTextColor(Color.parseColor("#333333"))
@@ -9127,6 +9146,8 @@ class SettingsActivity : AppCompatActivity() {
             combo = Combo.Etat()
             memoire.annonces = emptyList()
             memoire.finComptee = false
+            memoire.joker = false
+            memoire.retirees = emptyList()
             jaugeCombo.montrer(combo, anime = false)
             Fanfare.retirer(pastilleBonus)
             enleverPochette()
@@ -9148,9 +9169,12 @@ class SettingsActivity : AppCompatActivity() {
             progressBar.max = maxOf(1, round.size)
             val choisi = memoire.choisi
             val annonces = memoire.annonces
+            val retirees = memoire.retirees
             progressBar.progress = if (choisi >= 0) questionIndex + 1 else questionIndex
             highlightDifficulty()
             renderQuestion(anime = false)
+            memoire.retirees = retirees
+            appliquerJoker()
             if (choisi >= 0) {
                 answered = true
                 memoire.choisi = choisi
@@ -9198,6 +9222,10 @@ class SettingsActivity : AppCompatActivity() {
             combo = combo.apres(juste)
             val anime = !Pochette.animationsReduites(ctx)
             val annonces = mutableListOf<String>()
+            if (juste && Joker.gagneParLaSerie(combo.serie, memoire.joker, memoire.retirees.isNotEmpty())) {
+                memoire.joker = true
+                annonces += getString(R.string.joker_gagne_serie, combo.serie)
+            }
             var lot = if (juste) BonusSurprise.tirerSansCarte(hasard) else null
             if (lot == BonusSurprise.Lot.BRILLANT) {
                 if (Carnet.faireBriller(ctx, forme)) {
@@ -9266,9 +9294,53 @@ class SettingsActivity : AppCompatActivity() {
                     bouton.visibility = View.VISIBLE
                     bouton.text = proposition.texte
                     bouton.isEnabled = true
+                    bouton.alpha = 1f
                     bouton.setBackgroundColor(couleurNeutre)
                 }
             }
+            memoire.retirees = emptyList()
+            majJoker()
+        }
+
+        /** Le bouton du joker, selon qu'on le tient, qu'il a servi ou qu'il reste à gagner. */
+        private fun majJoker() {
+            if (round.isEmpty()) {
+                btnJoker.visibility = View.GONE
+                return
+            }
+            btnJoker.visibility = View.VISIBLE
+            val tenu = memoire.joker && memoire.retirees.isEmpty()
+            btnJoker.text = when {
+                memoire.retirees.isNotEmpty() -> getString(R.string.joker_utilise)
+                memoire.joker -> getString(R.string.joker_utiliser)
+                else -> getString(R.string.joker_a_gagner_serie, Joker.SERIE)
+            }
+            btnJoker.isEnabled = tenu && !answered
+            btnJoker.setBackgroundColor(if (tenu) Color.parseColor(Encres.ORANGE) else Color.parseColor("#E0E0E0"))
+            btnJoker.setTextColor(if (tenu) Color.WHITE else Color.parseColor("#616161"))
+        }
+
+        /** Joue le joker : deux mauvaises orthographes s'éteignent. */
+        private fun utiliserJoker() {
+            if (!memoire.joker || answered || round.isEmpty()) return
+            val question = round[questionIndex]
+            val textes = question.options.map { it.texte }
+            val juste = question.options.firstOrNull { it.juste }?.texte ?: return
+            memoire.retirees = Joker.retirer(textes, juste, hasard)
+            memoire.joker = false
+            appliquerJoker()
+        }
+
+        /** Éteint les propositions retirées par le joker. */
+        private fun appliquerJoker() {
+            memoire.retirees.forEach { i ->
+                optionButtons.getOrNull(i)?.apply {
+                    isEnabled = false
+                    alpha = 0.35f
+                    setBackgroundColor(couleurInerte)
+                }
+            }
+            majJoker()
         }
 
         private fun onOptionChosen(position: Int) {
@@ -9292,6 +9364,7 @@ class SettingsActivity : AppCompatActivity() {
             compterCombo(choix.texte, choix.juste)
 
             montrerVerdict(position)
+            majJoker()
         }
 
         /**

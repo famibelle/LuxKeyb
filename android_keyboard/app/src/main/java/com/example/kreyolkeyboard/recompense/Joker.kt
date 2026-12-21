@@ -24,6 +24,14 @@ object Joker {
     fun gagne(serie: Int, mot: String, tenu: Boolean, utiliseIci: Boolean): Boolean =
         !tenu && !utiliseIci && serie > 0 && (serie % SERIE == 0 || mot.length >= MOT_LONG)
 
+    /**
+     * La version de Zuelwuert : seule la série compte. Presque tous les
+     * nombres écrits en lettres ont 9 lettres ou plus, le mot long y
+     * donnerait le joker à chaque réponse.
+     */
+    fun gagneParLaSerie(serie: Int, tenu: Boolean, utiliseIci: Boolean): Boolean =
+        !tenu && !utiliseIci && serie > 0 && serie % SERIE == 0
+
     /** Ce qui l'a fait gagner, pour le dire : le mot long passe avant la série. */
     fun parMotLong(mot: String) = mot.length >= MOT_LONG
 

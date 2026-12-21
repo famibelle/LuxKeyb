@@ -1084,4 +1084,6 @@
     <string name="combo_regle_nombres">Combo: a partir de 2 respostas certas seguidas, cada resposta vale 2 pontos, a partir de 4 vale 3. Um erro esvazia a barra, sem perder nada.</string>
     <string name="bonus_chances_nombres">🎁 Depois de cada resposta certa: ✨ brilho 1 em %1$d · ⚡ pontos a dobrar %2$d em %3$d</string>
     <string name="bonus_regle_nombres">Bónus surpresa: depois de cada resposta certa, 1 hipótese em 5 de ganhar um bónus. 1 em 20 de a carta do número ganhar um brilho, 3 em 20 de a resposta contar a dobrar. O acaso nunca muda a raridade de uma carta: continua a ser a do número.</string>
+    <string name="joker_a_gagner_serie">🃏 Joker: %1$d respostas certas seguidas para o ganhar</string>
+    <string name="joker_regle_nombres">Joker: %1$d respostas certas seguidas dão-lhe um joker. Ele retira duas grafias erradas da pergunta em curso. Só pode ter um de cada vez, e acaba com a partida.</string>
 </resources>

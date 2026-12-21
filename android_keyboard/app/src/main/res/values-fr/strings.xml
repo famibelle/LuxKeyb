@@ -1084,4 +1084,6 @@
     <string name="combo_regle_nombres">Combo : à 2 bonnes réponses d\'affilée, chaque réponse vaut 2 points, à 4 elle en vaut 3. Une erreur vide la jauge, sans rien faire perdre.</string>
     <string name="bonus_chances_nombres">🎁 Après chaque bonne réponse : ✨ brillant 1 sur %1$d · ⚡ points doublés %2$d sur %3$d</string>
     <string name="bonus_regle_nombres">Bonus surprise : après chaque bonne réponse, une chance sur 5 de gagner un bonus. Une chance sur 20 qu\'un brillant se pose sur la carte du nombre, trois sur 20 que la réponse compte double. Le hasard ne change jamais la rareté d\'une carte : elle reste celle du nombre.</string>
+    <string name="joker_a_gagner_serie">🃏 Joker : %1$d bonnes réponses d\'affilée pour le gagner</string>
+    <string name="joker_regle_nombres">Joker : %1$d bonnes réponses d\'affilée vous donnent un joker. Il retire deux mauvaises orthographes de la question en cours. Vous n\'en tenez qu\'un à la fois, et il s\'arrête à la fin de la partie.</string>
 </resources>

@@ -1093,4 +1093,6 @@
     <string name="combo_regle_nombres">Combo: from 2 right answers in a row, each answer is worth 2 points, from 4 it is worth 3. A mistake empties the gauge, and you lose nothing.</string>
     <string name="bonus_chances_nombres">🎁 After each right answer: ✨ shine 1 in %1$d · ⚡ double points %2$d in %3$d</string>
     <string name="bonus_regle_nombres">Surprise bonus: after each right answer, 1 chance in 5 to win a bonus. 1 in 20 that the number\'s card gets a shiny finish, 3 in 20 that the answer counts double. Chance never changes a card\'s rarity: it stays that of the number.</string>
+    <string name="joker_a_gagner_serie">🃏 Joker: %1$d right answers in a row to win it</string>
+    <string name="joker_regle_nombres">Joker: %1$d right answers in a row give you a joker. It removes two wrong spellings from the current question. You hold only one at a time, and it ends with the game.</string>
 </resources>

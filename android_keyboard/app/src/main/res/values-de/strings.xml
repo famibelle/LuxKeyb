@@ -1084,4 +1084,6 @@
     <string name="combo_regle_nombres">Combo: Ab 2 richtigen Antworten in Folge zählt jede Antwort 2 Punkte, ab 4 zählt sie 3. Ein Fehler leert die Leiste, verloren geht nichts.</string>
     <string name="bonus_chances_nombres">🎁 Nach jeder richtigen Antwort: ✨ Glanz 1 von %1$d · ⚡ doppelte Punkte %2$d von %3$d</string>
     <string name="bonus_regle_nombres">Überraschungsbonus: Nach jeder richtigen Antwort gibt es eine Chance von 1 zu 5 auf einen Bonus. In 1 von 20 Fällen bekommt die Karte der Zahl einen Glanz, in 3 von 20 zählt die Antwort doppelt. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die der Zahl.</string>
+    <string name="joker_a_gagner_serie">🃏 Joker: %1$d richtige Antworten in Folge, um ihn zu gewinnen</string>
+    <string name="joker_regle_nombres">Joker: %1$d richtige Antworten in Folge bringen Ihnen einen Joker. Er entfernt zwei falsche Schreibweisen aus der aktuellen Frage. Sie haben immer nur einen, und er endet mit der Partie.</string>
 </resources>
