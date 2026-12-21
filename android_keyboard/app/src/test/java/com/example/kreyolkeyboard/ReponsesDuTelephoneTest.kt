@@ -229,11 +229,14 @@ class ReponsesDuTelephoneTest {
                 poser(mot.reversed())
                 valider.invoke(fragment)
                 assertEquals(listOf(G.ESSAI_RATE), reponses())
+                // La réponse fausse se secoue, puis se vide (71.4.0).
+                looper.idleFor(Duration.ofMillis(600))
             }
             journal.clear()
             poser(mot)
             valider.invoke(fragment)
-            looper.idleFor(Duration.ofMillis(1_000))
+            // Le mot suivant vient seul, après la récompense (71.4.0).
+            looper.idleFor(Duration.ofMillis(4_000))
             assertEquals("mot ${i + 1} : un seul geste (${reponses()})", 1, reponses().size)
             gestes += reponses().single()
         }

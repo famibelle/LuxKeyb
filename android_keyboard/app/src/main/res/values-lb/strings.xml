@@ -1115,6 +1115,7 @@
     <string name="etoiles_regle_grille">Stären: dräi fir e Gitter ouni falsch ausgefëllt Wuert, zwee mat engem oder zwee, ee wann et méi sinn. E Gitter, vun deem d\'Léisung gewise gouf, gëtt keng. Äert bescht Resultat steet um Knäppchen vum Schwieregkeetsgrad. Iwwerraschungsbonus: All fonnt Wuert huet eng Chance vun 1 op 20 op e Glanz op senger Kaart.</string>
     <string name="etoiles_regle_wuertplaz">Stären: dräi fir e Gitter, dat fäerdeg gëtt, ouni e Wuert zeréckzehuelen, zwee mat engem oder zwee Mol zeréckgeholl, ee wann et méi sinn. E Gitter, vun deem d\'Léisung gewise gouf, gëtt keng. Äert bescht Resultat steet um Knäppchen vum Schwieregkeetsgrad. Iwwerraschungsbonus: All Wuert, dat fest gëtt, huet eng Chance vun 1 op 20 op e Glanz op senger Kaart.</string>
     <string name="wuertplaz_glisser_regle">Dir kënnt e Wuert och mam Fanger op seng Plaz zéien: d\'Plazen, wou et hikënnt, liichten ënnerwee op.</string>
+    <string name="wuertmix_regle">Setzt d\'Buschtawen an déi richteg Reiefolleg: D\'Wuert gëtt eleng iwwerpréift, soubal säi leschte Buschtaf geluecht ass. Ass et net richteg, ginn d\'Buschtawen zréck, ouni Strof, an Dir probéiert nach eng Kéier. Dat nächst Wuert kënnt eleng; tippt op den Teppech, fir et méi fréi ze ruffen.</string>
     <string name="chemin_titre">Meng Rees</string>
     <string name="chemin_progres">Niveau %1$d vun %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Niveauen quer duerch d\'Land, eng Regioun pro Welt.</string>

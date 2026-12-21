@@ -1124,6 +1124,7 @@
     <string name="etoiles_regle_grille">Stars: three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word found has 1 chance in 20 of getting a shine on its card.</string>
     <string name="etoiles_regle_wuertplaz">Stars: three for a grid finished without taking back a word, two with one or two take-backs, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word locked in has 1 chance in 20 of getting a shine on its card.</string>
     <string name="wuertplaz_glisser_regle">You can also drag a word with your finger to its place: the slots where it fits light up on the way.</string>
+    <string name="wuertmix_regle">Put the letters in order: the word checks itself as soon as its last letter is placed. If it isn\'t right, the letters go back, with no penalty, and you try again. The next word comes on its own; tap the mat to call it sooner.</string>
     <string name="chemin_titre">My journey</string>
     <string name="chemin_progres">Level %1$d of %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Levels across the country, one region per world.</string>

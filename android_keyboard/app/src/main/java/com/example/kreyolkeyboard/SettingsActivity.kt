@@ -6488,11 +6488,17 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var tvTranslation: TextView
         private lateinit var gridScrambled: GridView
         private lateinit var gridAnswer: GridView
-        private lateinit var btnValidate: Button
         private lateinit var btnSkip: Button
         private lateinit var btnHint: Button
         private lateinit var btnClear: Button
-        private lateinit var progressBar: ProgressBar
+        /** Une perle par mot de la manche (71.4.0, comme Zuelwuert). */
+        private lateinit var perles: com.example.kreyolkeyboard.table.Perles
+        /** Le bleu de Wuertmix. */
+        private val couleurJeu = Color.parseColor("#1976D2")
+        /** Le mot suivant, programmé après un mot trouvé (71.4.0). */
+        private var avance: Runnable? = null
+        /** La réponse fausse se secoue : les gestes attendent qu'elle se vide. */
+        private var enSecousse = false
         private lateinit var jaugeCombo: JaugeCombo
         private lateinit var tvRecord: TextView
         private var pastilleBonus: View? = null
@@ -6532,6 +6538,15 @@ class SettingsActivity : AppCompatActivity() {
             var etoiles = 0
             var bouquet = 0
             var record = false
+            /** L'état de chaque mot de la manche, pour les perles (71.4.0). */
+            val perles = mutableListOf<com.example.kreyolkeyboard.table.Perles.Etat>()
+            /** Le mot en cours a connu un essai faux ou un indice. */
+            var essaiSurMot = false
+            /** Les réponses complètes qui n'étaient pas le mot. */
+            var ratees = 0
+            var serieMax = 0
+            /** Le mot en cours est trouvé : le suivant va venir. */
+            var trouve = false
         }
 
         private val memoire by lazy {
@@ -6615,10 +6630,7 @@ class SettingsActivity : AppCompatActivity() {
                         setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
                         maxLines = 1
                     }
-                    progressBar = TableDeJeu.barre(activity, bleu).apply {
-                        max = 10
-                        progress = 0
-                    }
+                    perles = com.example.kreyolkeyboard.table.Perles(activity, bleu)
                     tvScore = TextView(activity).apply {
                         text = getString(R.string.sa_score_2)
                         textSize = 14f
@@ -6626,7 +6638,7 @@ class SettingsActivity : AppCompatActivity() {
                         setTextColor(Color.parseColor(TableDeJeu.ENCRE))
                         maxLines = 1
                     }
-                    addView(TableDeJeu.ligneProgression(activity, tvWordNumber, progressBar, tvScore))
+                    addView(TableDeJeu.ligneProgression(activity, tvWordNumber, perles, tvScore))
 
                     // Le meilleur résultat, en étoiles.
                     tvRecord = TextView(activity).apply {
@@ -6673,6 +6685,8 @@ class SettingsActivity : AppCompatActivity() {
                             LinearLayout.LayoutParams.WRAP_CONTENT
                         ).apply { bottomMargin = dp(12f) }
                         TableDeJeu.poserTapis(this, bleu)
+                        // Un mot trouvé, un toucher sur le tapis appelle le suivant.
+                        setOnClickListener { passer() }
 
                         // Traduction du mot caché. Contrairement aux autres jeux
                         // ce n'est pas un simple rappel de vocabulaire mais la
@@ -6779,12 +6793,8 @@ class SettingsActivity : AppCompatActivity() {
                         addView(btnSkip)
                     })
 
-                    // Le seul bouton plein de l'écran.
-                    btnValidate = TableDeJeu.boutonPlein(activity, getString(R.string.sa_valider), bleu).apply {
-                        isEnabled = false
-                        setOnClickListener { validateAnswer() }
-                    }
-                    addView(btnValidate)
+                    // Plus de bouton « Valider » (71.4.0) : le mot se vérifie
+                    // seul dès que sa dernière lettre est posée.
                 }
 
                 addView(mainLayout)
@@ -6800,10 +6810,12 @@ class SettingsActivity : AppCompatActivity() {
                             // Après une rotation : le même mot, avec les
                             // lettres déjà placées.
                             Pochette.rafraichir(boutonCarnet, requireContext())
-                            progressBar.max = gameWords.size
                             jaugeCombo.montrer(combo, anime = false, annonces = memoire.annonces)
                             montrerRecord()
-                            if (currentWordIndex < gameWords.size) afficherMot()
+                            if (currentWordIndex < gameWords.size) {
+                                afficherMot()
+                                if (memoire.trouve) programmerAvance()
+                            }
                         }
                     }
                 }
@@ -6821,6 +6833,13 @@ class SettingsActivity : AppCompatActivity() {
             combo = Combo.Etat()
             memoire.annonces = emptyList()
             memoire.finComptee = false
+            memoire.ratees = 0
+            memoire.serieMax = 0
+            memoire.trouve = false
+            memoire.essaiSurMot = false
+            memoire.perles.clear()
+            annulerAvance()
+            enSecousse = false
             jaugeCombo.montrer(combo, anime = false)
             Fanfare.retirer(pastilleBonus)
             montrerRecord()
@@ -6839,7 +6858,7 @@ class SettingsActivity : AppCompatActivity() {
                 return
             }
             
-            progressBar.max = gameWords.size
+            repeat(gameWords.size) { memoire.perles += com.example.kreyolkeyboard.table.Perles.Etat.A_VENIR }
             loadNextWord()
         }
         
@@ -6850,6 +6869,8 @@ class SettingsActivity : AppCompatActivity() {
             }
             
             currentWord = gameWords[currentWordIndex]
+            memoire.trouve = false
+            memoire.essaiSurMot = false
 
             // Les cases données d'avance (la première et la dernière lettre,
             // l'espace et la ponctuation d'une expression) sont posées ; le
@@ -6869,11 +6890,11 @@ class SettingsActivity : AppCompatActivity() {
             scrambledAdapter = com.example.kreyolkeyboard.wordscramble.ScrambledLettersAdapter(requireContext(), scrambledLetters)
             val (cases, colonnes) = com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord)
             answerAdapter = com.example.kreyolkeyboard.wordscramble.AnswerLettersAdapter(requireContext(), reponseAffichee(), casesDonnees())
+                .also { it.juste = memoire.trouve }
             
             gridScrambled.adapter = scrambledAdapter
             gridAnswer.adapter = answerAdapter
             selectedPositions.forEach { scrambledAdapter?.markAsSelected(it) }
-            btnValidate.isEnabled = currentAnswer.all { it != null }
             
             gridScrambled.numColumns = minOf(scrambledLetters.size, 5).coerceAtLeast(1)
             gridAnswer.numColumns = colonnes
@@ -6896,11 +6917,11 @@ class SettingsActivity : AppCompatActivity() {
             
             tvWordNumber.text = getString(R.string.sa_mot, currentWordIndex + 1, gameWords.size)
             tvScore.text = getString(R.string.sa_score, score)
-            progressBar.progress = currentWordIndex
+            majPerles()
 
             val glose = TranslationDictionary.traduire(requireContext(), currentWord)
             if (glose != null) {
-                tvTranslation.text = "💡 $glose"
+                tvTranslation.text = if (memoire.trouve) bulleDuMot(glose) else "💡 $glose"
                 tvTranslation.visibility = View.VISIBLE
             } else {
                 // Le tirage ne propose normalement que des mots traduits ; ce
@@ -6931,7 +6952,8 @@ class SettingsActivity : AppCompatActivity() {
 
         /** Les règles, derrière le « ? » de l'en-tête. */
         private fun texteDesRegles(): String =
-            getString(R.string.combo_regle_mots) +
+            getString(R.string.wuertmix_regle) +
+                "\n\n" + getString(R.string.combo_regle_mots) +
                 "\n\n" + getString(R.string.bonus_regle_mots) +
                 "\n\n" + getString(R.string.etoiles_regle_mots)
 
@@ -6940,6 +6962,7 @@ class SettingsActivity : AppCompatActivity() {
             com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord).first.getOrElse(position) { -1 }
 
         private fun addLetterToAnswer(position: Int) {
+            if (memoire.trouve || enSecousse) return
             val emptyIndex = currentAnswer.indexOfFirst { it == null }
             if (emptyIndex != -1) {
                 currentAnswer[emptyIndex] = scrambledLetters[position]
@@ -6949,9 +6972,8 @@ class SettingsActivity : AppCompatActivity() {
                 answerAdapter?.updateLetters(reponseAffichee())
                 view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
                 
-                if (currentAnswer.all { it != null }) {
-                    btnValidate.isEnabled = true
-                }
+                // La dernière lettre posée, le mot se vérifie seul (71.4.0).
+                if (currentAnswer.all { it != null }) validateAnswer()
             }
         }
         
@@ -6963,6 +6985,7 @@ class SettingsActivity : AppCompatActivity() {
          * au mélange une autre lettre que celle touchée.
          */
         private fun removeLetterFromAnswer(index: Int) {
+            if (memoire.trouve || enSecousse) return
             val fixes = com.example.kreyolkeyboard.wordscramble.MiseEnPage.fixes(currentWord)
             if (index !in currentAnswer.indices || index in fixes || currentAnswer[index] == null) return
             val libres = currentAnswer.indices.filter { it !in fixes }
@@ -6975,47 +6998,168 @@ class SettingsActivity : AppCompatActivity() {
             scrambledAdapter?.clearSelections()
             selectedPositions.forEach { scrambledAdapter?.markAsSelected(it) }
             answerAdapter?.updateLetters(reponseAffichee())
-            btnValidate.isEnabled = false
             // Retirer une lettre est un effleurement, comme la poser.
             view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
         }
         
         private fun validateAnswer() {
+            if (memoire.trouve || enSecousse) return
             val answer = currentAnswer.filterNotNull().joinToString("")
             val juste = answer.equals(currentWord, ignoreCase = true)
             // Un essai qui ne passe pas ne fait rien (60.0.0) ; un mot trouvé
             // ne joue qu'un geste, au cran le plus haut (62.0.0).
-            if (!juste) view?.let { Sensations.jouer(it, Sensations.Geste.ESSAI_RATE) }
-
-            if (juste) {
-                score += 100
-                
-                Toast.makeText(requireContext(), getString(R.string.sa_correct_pts), Toast.LENGTH_SHORT).show()
-
-                encarter(currentWord)
-                wordsCorrect++
-                var geste = compterCombo(currentWord, juste = true)
-                // L'objectif du chemin atteint a sa pastille, sauf si un bonus
-                // vient d'avoir la sienne : la dorée reste.
-                CheminEnJeu.apresMot(tvObjectif, "wuertmix", currentWord)?.let { pastille ->
-                    if (geste != Sensations.Geste.GRAND_MOMENT) {
-                        activity?.findViewById<ViewGroup>(android.R.id.content)?.let { hote ->
-                            Fanfare.retirer(pastilleBonus)
-                            pastilleBonus = pastille(hote, gridScrambled, 0.5f)
-                        }
-                    }
-                    geste = Sensations.plusFort(geste, Sensations.Geste.PALIER)
-                }
-                view?.let { Sensations.jouer(it, geste) }
-                currentWordIndex++
-                loadNextWord()
-            } else {
-                Toast.makeText(requireContext(), getString(R.string.sa_essaie_encore), Toast.LENGTH_SHORT).show()
-                clearAnswer()
+            if (!juste) {
+                view?.let { Sensations.jouer(it, Sensations.Geste.ESSAI_RATE) }
+                // Ni message ni rouge (71.4.0) : la réponse se secoue, ses
+                // lettres reviennent, et l'on réessaie.
+                memoire.ratees++
+                memoire.essaiSurMot = true
+                rootView?.announceForAccessibility(getString(R.string.sa_essaie_encore))
+                secouer()
+                return
             }
+
+            score += 100
+            encarter(currentWord)
+            wordsCorrect++
+            val avant = combo.points
+            var geste = compterCombo(currentWord, juste = true)
+            memoire.serieMax = maxOf(memoire.serieMax, combo.serie)
+            // L'objectif du chemin atteint a sa pastille, sauf si un bonus
+            // vient d'avoir la sienne : la dorée reste.
+            CheminEnJeu.apresMot(tvObjectif, "wuertmix", currentWord)?.let { pastille ->
+                if (geste != Sensations.Geste.GRAND_MOMENT) {
+                    activity?.findViewById<ViewGroup>(android.R.id.content)?.let { hote ->
+                        Fanfare.retirer(pastilleBonus)
+                        pastilleBonus = pastille(hote, gridScrambled, 0.5f)
+                    }
+                }
+                geste = Sensations.plusFort(geste, Sensations.Geste.PALIER)
+            }
+            // Le mot trouvé monte d'un demi-ton à chaque mot de la série (71.4.0).
+            val transposition = if (geste == Sensations.Geste.GRAND_MOMENT) 0f
+                else (combo.serie - 1).coerceAtLeast(0).toFloat()
+            view?.let { Sensations.jouer(it, geste, transposition) }
+            memoire.perles[currentWordIndex] =
+                if (memoire.essaiSurMot) com.example.kreyolkeyboard.table.Perles.Etat.APRES_ESSAI
+                else com.example.kreyolkeyboard.table.Perles.Etat.JUSTE
+            memoire.trouve = true
+            answerAdapter?.juste = true
+            tvScore.text = getString(R.string.sa_score, score)
+            majPerles()
+            TranslationDictionary.traduire(requireContext(), currentWord)?.let {
+                tvTranslation.text = bulleDuMot(it)
+                tvTranslation.visibility = View.VISIBLE
+            }
+            recompenser(combo.points - avant)
+            programmerAvance()
+        }
+
+        /** La bulle du mot trouvé : le mot en bleu gras, puis son sens. */
+        private fun bulleDuMot(glose: String): CharSequence =
+            SpannableStringBuilder(currentWord).apply {
+                setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                // Le bleu des pilules : 5,09:1 au moins sur blanc.
+                setSpan(ForegroundColorSpan(Color.parseColor("#1565C0")), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                append(" · ").append(glose)
+            }
+
+        /** Les perles de la manche, le mot en cours cerclé. */
+        private fun majPerles() {
+            perles.montrer(memoire.perles.toList(), if (memoire.trouve) -1 else currentWordIndex)
+        }
+
+        /**
+         * La réponse fausse se secoue, puis ses lettres retournent au
+         * mélange. Ni son ni rouge : on réessaie.
+         */
+        private fun secouer() {
+            val ctx = context ?: return
+            if (Pochette.animationsReduites(ctx)) { clearAnswer(); return }
+            enSecousse = true
+            val d = resources.displayMetrics.density
+            val g = gridAnswer
+            g.animate().cancel()
+            g.animate().translationX(-10 * d).setDuration(60).withEndAction {
+                g.animate().translationX(8 * d).setDuration(80).withEndAction {
+                    g.animate().translationX(-5 * d).setDuration(70).withEndAction {
+                        g.animate().translationX(0f).setDuration(60).withEndAction {
+                            enSecousse = false
+                            if (isAdded) clearAnswer()
+                        }.start()
+                    }.start()
+                }.start()
+            }.start()
+        }
+
+        /**
+         * La récompense en images d'un mot trouvé (71.4.0, comme Wuertlück) :
+         * une gerbe jaillit de la réponse, les points gagnés s'envolent vers
+         * la jauge, et la bulle du sens saute en montrant le mot. Rien en
+         * animations réduites.
+         */
+        private fun recompenser(points: Int) {
+            val ctx = context ?: return
+            if (Pochette.animationsReduites(ctx)) return
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            gridAnswer.post {
+                if (!isAdded) return@post
+                val o = IntArray(2).also { gridAnswer.getLocationInWindow(it) }
+                val boite = android.graphics.RectF(
+                    o[0].toFloat(), o[1].toFloat(),
+                    (o[0] + gridAnswer.width).toFloat(), (o[1] + gridAnswer.height).toFloat()
+                )
+                com.example.kreyolkeyboard.table.Gerbe.lancer(
+                    hote, boite.centerX(), boite.centerY(),
+                    com.example.kreyolkeyboard.table.Gerbe.couleursJuste(couleurJeu)
+                )
+                if (points > 0) com.example.kreyolkeyboard.table.Gerbe.envoler(hote, "+$points", boite, jaugeCombo.vuePoints)
+                com.example.kreyolkeyboard.table.Gerbe.sauter(tvTranslation)
+            }
+        }
+
+        /**
+         * Après un mot trouvé, le suivant vient seul (71.4.0) ; un toucher
+         * sur le tapis l'appelle plus tôt. Une annonce de bonus allonge
+         * l'attente ; avec un lecteur d'écran, elle laisse le temps
+         * d'entendre le mot et son sens.
+         */
+        private fun programmerAvance() {
+            annulerAvance()
+            val vue = view ?: return
+            val ctx = context ?: return
+            var delai = 2_200L
+            if (memoire.annonces.isNotEmpty()) delai += 1_000L
+            val lecteur = (ctx.getSystemService(android.content.Context.ACCESSIBILITY_SERVICE) as? android.view.accessibility.AccessibilityManager)
+                ?.isTouchExplorationEnabled == true
+            if (lecteur) delai += 2_000L
+            val r = Runnable { avance = null; if (isAdded) avancer() }
+            avance = r
+            vue.postDelayed(r, delai)
+        }
+
+        private fun annulerAvance() {
+            avance?.let { view?.removeCallbacks(it) }
+            avance = null
+        }
+
+        /** Le mot suivant, une fois le mot en cours trouvé. */
+        private fun avancer() {
+            annulerAvance()
+            if (!memoire.trouve) return
+            currentWordIndex++
+            loadNextWord()
+        }
+
+        /** Un toucher sur le tapis après un mot trouvé : la suite tout de suite. */
+        private fun passer() {
+            if (memoire.trouve) avancer()
         }
         
         private fun skipWord() {
+            // Le mot trouvé, « Passer » appelle simplement le suivant.
+            if (memoire.trouve) { avancer(); return }
+            if (enSecousse) return
             val glose = TranslationDictionary.traduire(requireContext(), currentWord)
             val revelation = if (glose != null) getString(R.string.sa_le_mot_etait_2, currentWord, glose)
                              else getString(R.string.sa_le_mot_etait, currentWord)
@@ -7026,6 +7170,7 @@ class SettingsActivity : AppCompatActivity() {
         }
         
         private fun showHint() {
+            if (memoire.trouve || enSecousse) return
             val firstEmpty = currentAnswer.indexOfFirst { it == null }
             if (firstEmpty != -1) {
                 val correctLetter = currentWord[firstEmpty]
@@ -7035,6 +7180,8 @@ class SettingsActivity : AppCompatActivity() {
                 } ?: -1
                 
                 if (posInScrambled != -1) {
+                    // Un mot aidé n'est plus trouvé du premier coup : sa perle le dira.
+                    memoire.essaiSurMot = true
                     addLetterToAnswer(posInScrambled)
                     score -= 20
                     tvScore.text = getString(R.string.sa_score, score)
@@ -7044,6 +7191,7 @@ class SettingsActivity : AppCompatActivity() {
         }
         
         private fun clearAnswer() {
+            if (memoire.trouve) return
             val fixes = com.example.kreyolkeyboard.wordscramble.MiseEnPage.fixes(currentWord)
             currentAnswer.clear()
             selectedPositions.clear()
@@ -7051,7 +7199,6 @@ class SettingsActivity : AppCompatActivity() {
             
             scrambledAdapter?.clearSelections()
             answerAdapter?.updateLetters(reponseAffichee())
-            btnValidate.isEnabled = false
         }
         
         /**
@@ -7078,16 +7225,23 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun montrerLeBilan() {
             val ctx = requireContext()
-            val points = combo.points
             val lignes = mutableListOf(getString(R.string.sa_score_final_mots_reussis, score, wordsCorrect, gameWords.size))
-            lignes += getString(
-                R.string.combo_bilan,
-                resources.getQuantityString(R.plurals.combo_points, points, points)
-            )
             if (memoire.bouquet > 0) lignes += resources.getQuantityString(
                 R.plurals.bouquet_final, memoire.bouquet, combo.serie, memoire.bouquet
             )
-            if (memoire.record) lignes += getString(R.string.etoiles_record_simple, Etoiles.texte(memoire.etoiles))
+            // Les chiffres de la manche (71.4.0, comme Wuertlück) : la
+            // précision compte chaque réponse complète et chaque mot passé ;
+            // les points du combo et la plus longue série suivent. Le record
+            // a sa pastille.
+            val passes = (gameWords.size - wordsCorrect).coerceAtLeast(0)
+            val tentes = wordsCorrect + memoire.ratees + passes
+            val precision = if (tentes > 0) wordsCorrect.toDouble() / tentes else 0.0
+            val pourcent = java.text.NumberFormat.getPercentInstance(resources.configuration.locales[0]).format(precision)
+            val cases = listOf(
+                BilanPartie.Case(pourcent, getString(R.string.bilan_precision)),
+                BilanPartie.Case(combo.points.toString(), getString(R.string.bilan_points)),
+                BilanPartie.Case(memoire.serieMax.toString(), getString(R.string.bilan_meilleure_serie))
+            )
             BilanPartie.montrer(
                 context = ctx,
                 titre = getString(R.string.sa_partie_terminee),
@@ -7097,6 +7251,9 @@ class SettingsActivity : AppCompatActivity() {
                 mots = gagnes.map { BilanPartie.Mot(it, TranslationDictionary.traduire(ctx, it)) },
                 etoiles = memoire.etoiles,
                 record = memoire.record,
+                cases = cases,
+                badgeRecord = true,
+                confettis = memoire.etoiles >= 1,
                 rejouer = { startNewGame() }
             )
         }
@@ -7189,6 +7346,7 @@ class SettingsActivity : AppCompatActivity() {
         
         override fun onDestroyView() {
             super.onDestroyView()
+            annulerAvance()
             Fanfare.retirer(pastilleBonus)
             enleverPochette()
             rootView = null
