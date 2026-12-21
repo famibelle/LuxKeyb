@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "62.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertmix_6200.png",
+        "alt": "Deux écrans de Wuertmix. 1. Mot 4 sur 10 : la jauge « Combo · 3 d'affilée » à ×2 avec « Un brillant sur la carte Elteren », et la pastille dorée « Bonus surprise ! » sur les lettres. 2. Le bilan « Partie terminée ! » : deux étoiles sur trois, 9 sur 10, « Nouveau record », et les mots de la partie avec leur sens.",
+        "legende": "Chaque mot trouvé sonne, le bonus plus fort."
+      }
+    ]
+  },
   "61.0.0": {
     "images": [
       {

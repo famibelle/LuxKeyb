@@ -1,4 +1,33 @@
 {
+  "62.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertmix antwortet auf jede Geste",
+            "texte": "Einen Buchstaben setzen oder entfernen macht einen Tick; ein geordnetes Wort klingt; die Combo, die auf ×2 oder ×3 steigt, und das erreichte Ziel des Weges sind eine Stufe; der Überraschungsbonus und das letzte Wort einer Partie ohne übersprungenes Wort ein großer Moment unter dem goldenen Schild. Ein falscher Versuch bewirkt nichts, und ein Rekord klingt in der Bilanz."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": null,
+            "texte": "In Wuertmix verdeckt das Schild des Weg-Ziels nicht mehr das goldene Schild eines Bonus, der mit demselben Wort gewonnen wurde."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme von Wuertmix. 1. Wort 4 von 10: die Anzeige „Combo · 3 d'affilée“ auf ×2 mit „Un brillant sur la carte Elteren“ und das goldene Schild „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz „Partie terminée !“: zwei von drei Sternen, 9 von 10, „Nouveau record“ und die Wörter der Partie mit ihrer Bedeutung.",
+        "legende": "Jedes gefundene Wort klingt, der Bonus lauter."
+      }
+    ]
+  },
   "61.0.0": {
     "intro": "",
     "sections": [

@@ -1,4 +1,33 @@
 {
+  "62.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertmix responde a cada gesto",
+            "texte": "Pôr ou tirar uma letra faz um tique; uma palavra posta em ordem soa; o combo que passa a ×2 ou ×3 e o objetivo do caminho alcançado são um patamar; o bónus surpresa e a última palavra de uma partida sem palavras saltadas, um grande momento sob o selo dourado. Uma tentativa errada não faz nada, e o recorde soa no balanço."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": null,
+            "texte": "No Wuertmix, o selo do objetivo do caminho já não esconde o selo dourado de um bónus ganho na mesma palavra."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs do Wuertmix. 1. Palavra 4 de 10: o medidor «Combo · 3 d'affilée» a ×2 com «Un brillant sur la carte Elteren», e o selo dourado «Bonus surprise !» por cima das letras. 2. O balanço «Partie terminée !»: duas estrelas em três, 9 em 10, «Nouveau record» e as palavras da partida com o seu significado.",
+        "legende": "Cada palavra encontrada soa, o bónus mais alto."
+      }
+    ]
+  },
   "61.0.0": {
     "intro": "",
     "sections": [

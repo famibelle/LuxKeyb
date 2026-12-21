@@ -11,11 +11,11 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "Neu",
      "points": [
       {
-       "titre": "Wuertmix répond à chaque geste",
-       "texte": "Poser ou retirer une lettre fait un tic ; un mot remis dans l'ordre sonne ; le combo qui passe à ×2 ou ×3 et l'objectif du chemin atteint font un palier ; le bonus surprise et le dernier mot d'une partie sans mot passé, un grand moment sous la pastille dorée. Un essai de travers ne fait rien, et le record sonne au bilan."
+       "titre": "Wuertmix antwortet auf jede Geste",
+       "texte": "Einen Buchstaben setzen oder entfernen macht einen Tick; ein geordnetes Wort klingt; die Combo, die auf ×2 oder ×3 steigt, und das erreichte Ziel des Weges sind eine Stufe; der Überraschungsbonus und das letzte Wort einer Partie ohne übersprungenes Wort ein großer Moment unter dem goldenen Schild. Ein falscher Versuch bewirkt nichts, und ein Rekord klingt in der Bilanz."
       }
      ],
      "texte": "",
@@ -23,18 +23,27 @@
     },
     {
      "emoji": "🐛",
-     "titre": "Corrections",
+     "titre": "Korrekturen",
      "points": [
       {
        "titre": null,
-       "texte": "Dans Wuertmix, la pastille de l'objectif du chemin ne cache plus la pastille dorée d'un bonus gagné sur le même mot."
+       "texte": "In Wuertmix verdeckt das Schild des Weg-Ziels nicht mehr das goldene Schild eines Bonus, der mit demselben Wort gewonnen wurde."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "langue": "fr"
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_6200.png",
+     "alt": "Zwei Bildschirme von Wuertmix. 1. Wort 4 von 10: die Anzeige „Combo · 3 d'affilée“ auf ×2 mit „Un brillant sur la carte Elteren“ und das goldene Schild „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz „Partie terminée !“: zwei von drei Sternen, 9 von 10, „Nouveau record“ und die Wörter der Partie mit ihrer Bedeutung.",
+     "legende": "Jedes gefundene Wort klingt, der Bonus lauter."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_6200.png",
+   "image_alt": "Zwei Bildschirme von Wuertmix. 1. Wort 4 von 10: die Anzeige „Combo · 3 d'affilée“ auf ×2 mit „Un brillant sur la carte Elteren“ und das goldene Schild „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz „Partie terminée !“: zwei von drei Sternen, 9 von 10, „Nouveau record“ und die Wörter der Partie mit ihrer Bedeutung.",
+   "image_legende": "Jedes gefundene Wort klingt, der Bonus lauter."
   },
   {
    "version": "61.0.0",

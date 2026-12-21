@@ -11,11 +11,11 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "Novidades",
      "points": [
       {
-       "titre": "Wuertmix répond à chaque geste",
-       "texte": "Poser ou retirer une lettre fait un tic ; un mot remis dans l'ordre sonne ; le combo qui passe à ×2 ou ×3 et l'objectif du chemin atteint font un palier ; le bonus surprise et le dernier mot d'une partie sans mot passé, un grand moment sous la pastille dorée. Un essai de travers ne fait rien, et le record sonne au bilan."
+       "titre": "O Wuertmix responde a cada gesto",
+       "texte": "Pôr ou tirar uma letra faz um tique; uma palavra posta em ordem soa; o combo que passa a ×2 ou ×3 e o objetivo do caminho alcançado são um patamar; o bónus surpresa e a última palavra de uma partida sem palavras saltadas, um grande momento sob o selo dourado. Uma tentativa errada não faz nada, e o recorde soa no balanço."
       }
      ],
      "texte": "",
@@ -23,18 +23,27 @@
     },
     {
      "emoji": "🐛",
-     "titre": "Corrections",
+     "titre": "Correções",
      "points": [
       {
        "titre": null,
-       "texte": "Dans Wuertmix, la pastille de l'objectif du chemin ne cache plus la pastille dorée d'un bonus gagné sur le même mot."
+       "texte": "No Wuertmix, o selo do objetivo do caminho já não esconde o selo dourado de um bónus ganho na mesma palavra."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "langue": "fr"
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_6200.png",
+     "alt": "Dois ecrãs do Wuertmix. 1. Palavra 4 de 10: o medidor «Combo · 3 d'affilée» a ×2 com «Un brillant sur la carte Elteren», e o selo dourado «Bonus surprise !» por cima das letras. 2. O balanço «Partie terminée !»: duas estrelas em três, 9 em 10, «Nouveau record» e as palavras da partida com o seu significado.",
+     "legende": "Cada palavra encontrada soa, o bónus mais alto."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_6200.png",
+   "image_alt": "Dois ecrãs do Wuertmix. 1. Palavra 4 de 10: o medidor «Combo · 3 d'affilée» a ×2 com «Un brillant sur la carte Elteren», e o selo dourado «Bonus surprise !» por cima das letras. 2. O balanço «Partie terminée !»: duas estrelas em três, 9 em 10, «Nouveau record» e as palavras da partida com o seu significado.",
+   "image_legende": "Cada palavra encontrada soa, o bónus mais alto."
   },
   {
    "version": "61.0.0",

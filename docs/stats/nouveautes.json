@@ -33,7 +33,17 @@
      "texte": "",
      "tableau": null
     }
-   ]
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_6200.png",
+     "alt": "Deux écrans de Wuertmix. 1. Mot 4 sur 10 : la jauge « Combo · 3 d'affilée » à ×2 avec « Un brillant sur la carte Elteren », et la pastille dorée « Bonus surprise ! » sur les lettres. 2. Le bilan « Partie terminée ! » : deux étoiles sur trois, 9 sur 10, « Nouveau record », et les mots de la partie avec leur sens.",
+     "legende": "Chaque mot trouvé sonne, le bonus plus fort."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_6200.png",
+   "image_alt": "Deux écrans de Wuertmix. 1. Mot 4 sur 10 : la jauge « Combo · 3 d'affilée » à ×2 avec « Un brillant sur la carte Elteren », et la pastille dorée « Bonus surprise ! » sur les lettres. 2. Le bilan « Partie terminée ! » : deux étoiles sur trois, 9 sur 10, « Nouveau record », et les mots de la partie avec leur sens.",
+   "image_legende": "Chaque mot trouvé sonne, le bonus plus fort."
   },
   {
    "version": "61.0.0",
