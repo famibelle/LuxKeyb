@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertlück se joue sur la table de jeu.** La phrase à trous s'affiche sur une carte blanche posée sur le tapis orange du jeu, et les quatre propositions sont des tuiles : blanches tant qu'on peut les toucher, vertes ou rouges au verdict, creusées une fois éteintes. Le choix de la difficulté devient une pilule à trois segments, le joker un bouton cerné qui dit toujours comment le gagner. Les règles et les crédits des corpus passent derrière le « ? » de l'en-tête, la nouvelle partie derrière son icône : « Question suivante » est désormais le seul bouton plein de l'écran.
+
 ## [69.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
