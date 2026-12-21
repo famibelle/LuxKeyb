@@ -16,22 +16,20 @@ import kotlin.math.sin
 
 /**
  * La foire autour du dos de la carte, pendant l'attente qui précède le
- * retournement : un chenillard d'ampoules, et une jauge de fête foraine dont
- * le palet monte jusqu'à la rareté de la carte.
+ * retournement : une jauge de fête foraine dont le palet monte jusqu'à la
+ * rareté de la carte. Le chenillard d'ampoules qui l'accompagnait est parti en
+ * 60.0.0 : décor, pas mécanique.
  *
  * C'est du **décor** (`GAMIFICATION-CARNET.md` §10) : la rareté est tirée
  * avant que la pochette s'ouvre. La jauge la montre, elle ne la décide pas ; son
  * palet monte en ralentissant et **ne dépasse jamais** le palier de la carte,
- * puis ne redescend pas : pas de palet qui frôle l'étoile et retombe. Les deux
- * s'effacent au retournement ; sous animations réduites, la pochette arrive
- * face visible et ils n'apparaissent pas.
+ * puis ne redescend pas : pas de palet qui frôle l'étoile et retombe. Elle
+ * s'efface au retournement ; sous animations réduites, la pochette arrive
+ * face visible et elle n'apparaît pas.
  *
  * Tout ce qui décide est ici, sans vue, pour être testé.
  */
 object Foire {
-
-    /** La durée d'un état du chenillard : une ampoule sur deux, puis l'autre. */
-    const val BATTEMENT = 160L
 
     /** Le palier de la jauge pour [rarete], du bas (0, commune) au haut. */
     fun palier(rarete: Rarete): Int = rarete.ordinal
@@ -53,108 +51,11 @@ object Foire {
     /** La hauteur du palier de [rarete], de 0 à 1. */
     fun cible(rarete: Rarete): Float = palier(rarete).toFloat() / (PALIERS - 1)
 
-    /** L'ampoule de rang [rang] est-elle allumée à l'instant [ms] ? */
-    fun allumee(rang: Int, ms: Long): Boolean = ((ms / BATTEMENT) + rang) % 2 == 0L
-
     /** Le cadre de [cible] tel qu'il se voit, translation comprise. */
     internal fun cadre(cible: View): RectF {
         val l = cible.left + cible.translationX
         val t = cible.top + cible.translationY
         return RectF(l, t, l + cible.width, t + cible.height)
-    }
-}
-
-/**
- * Le chenillard : des ampoules autour de [cible], une sur deux allumée, qui
- * échangent à chaque [Foire.BATTEMENT]. Posé dans le même parent que [cible],
- * sur toute sa surface.
- */
-class Chenillard(context: Context, private val cible: View) : View(context) {
-
-    private val d = resources.displayMetrics.density
-    private val allumee = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#FFD54F") }
-    private val lueur = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#55FFC107") }
-    private val eteinte = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#8D6E63") }
-    private val socle = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.parseColor("#4E342E")
-        style = Paint.Style.STROKE
-    }
-    private var animateur: ValueAnimator? = null
-    private var depart = 0L
-
-    /** L'instant affiché, en ms depuis l'allumage ; posé à la main par les tests. */
-    internal var instant = 0L
-
-    init {
-        isClickable = false
-        importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
-    }
-
-    /** Allume le chenillard ; il tourne jusqu'à [eteindre]. */
-    fun allumer() {
-        depart = System.currentTimeMillis()
-        animateur?.cancel()
-        animateur = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = 1000L
-            repeatCount = ValueAnimator.INFINITE
-            interpolator = LinearInterpolator()
-            addUpdateListener {
-                instant = System.currentTimeMillis() - depart
-                invalidate()
-            }
-            start()
-        }
-    }
-
-    /** S'efface en [duree] ms puis s'arrête. */
-    fun eteindre(duree: Long = 220L) {
-        animate().alpha(0f).setDuration(duree).withEndAction {
-            animateur?.cancel()
-            animateur = null
-            (parent as? android.view.ViewGroup)?.removeView(this)
-        }.start()
-    }
-
-    override fun onDetachedFromWindow() {
-        animateur?.cancel()
-        animateur = null
-        super.onDetachedFromWindow()
-    }
-
-    override fun onDraw(canvas: Canvas) {
-        super.onDraw(canvas)
-        if (cible.width == 0) return
-        val r = Foire.cadre(cible)
-        val marge = 11 * d
-        r.inset(-marge, -marge)
-        // Le socle sombre où sont vissées les ampoules : un cadre, pas un
-        // fond, pour laisser voir le halo derrière la carte.
-        val epaisseur = 14 * d
-        val milieu = RectF(r).apply { inset(epaisseur / 2, epaisseur / 2) }
-        socle.strokeWidth = epaisseur
-        canvas.drawRoundRect(milieu, 8 * d, 8 * d, socle)
-        val rayon = 4.2f * d
-        val pas = 17 * d
-        var rang = 0
-        fun ampoule(x: Float, y: Float) {
-            if (Foire.allumee(rang, instant)) {
-                canvas.drawCircle(x, y, rayon * 2f, lueur)
-                canvas.drawCircle(x, y, rayon, allumee)
-            } else canvas.drawCircle(x, y, rayon, eteinte)
-            rang++
-        }
-        fun cote(x0: Float, y0: Float, x1: Float, y1: Float) {
-            val longueur = kotlin.math.hypot(x1 - x0, y1 - y0)
-            val n = max(1, (longueur / pas).toInt())
-            for (i in 0 until n) {
-                val f = i.toFloat() / n
-                ampoule(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f)
-            }
-        }
-        cote(milieu.left, milieu.top, milieu.right, milieu.top)
-        cote(milieu.right, milieu.top, milieu.right, milieu.bottom)
-        cote(milieu.right, milieu.bottom, milieu.left, milieu.bottom)
-        cote(milieu.left, milieu.bottom, milieu.left, milieu.top)
     }
 }
 

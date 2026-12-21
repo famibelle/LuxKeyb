@@ -1043,13 +1043,7 @@
     <string name="bonus_chances">🎁 Après chaque bonne réponse : ✨ brillant 1 sur %1$d · 🃏 carte en plus 1 sur %2$d · ⚡ points doublés 1 sur %3$d</string>
     <string name="bonus_regle">Bonus surprise : après chaque bonne réponse, une chance sur 5 de gagner un bonus. Une chance sur 20 qu\'un brillant se pose sur la carte du mot, une sur 20 de gagner une carte en plus, une sur 10 que la réponse compte double. Le hasard ne change jamais la rareté d\'une carte : elle reste celle du mot.</string>
     <string name="carte_brillante">Carte brillante</string>
-    <!-- Quasi-gain et relance (recompense/QuasiGain.kt, EncoreUnCoup.kt) -->
-    <string name="quasi_presque">Presque !</string>
-    <string name="quasi_brillant_a_cote">Le brillant était juste à côté.</string>
-    <string name="quasi_relancer">🎡 Relancer : un nouveau mot</string>
-    <string name="rouleau_brillant">✨ Brillant</string>
-    <string name="rouleau_carte">🃏 Carte en plus</string>
-    <string name="rouleau_double">⚡ Points ×2</string>
+    <!-- Encore un coup (recompense/EncoreUnCoup.kt) -->
     <string name="encore_titre">Encore un coup</string>
     <string name="encore_offre">%1$d sur %2$d, il manque « %3$s ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.</string>
     <string name="encore_reviser">Réviser un mot : %s</string>
@@ -1059,7 +1053,7 @@
     <string name="encore_faux">« %1$s » veut dire %2$s. Pas de nouvelle chance cette fois, et rien n\'est perdu.</string>
     <string name="encore_rejouer">Rejouer la question manquée</string>
     <string name="encore_rattrape">✅ Rattrapé ! La carte « %s » est à vous.</string>
-    <string name="relance_regle">Presque : quand un bonus donne des points doublés, le rouleau montre le brillant juste à côté, et le bouton « Relancer » ouvre un nouveau mot : c\'est la bonne réponse suivante qui retente sa chance. Encore un coup : si une question est manquée, en fin de partie, répondez juste à un mot de votre carnet pour la rejouer et gagner sa carte. Le score ne change pas.</string>
+    <string name="encore_regle">Encore un coup : si une question est manquée, en fin de partie, répondez juste à un mot de votre carnet pour la rejouer et gagner sa carte. Le score ne change pas.</string>
     <!-- Étoiles et bouquet final (recompense/Etoiles.kt) -->
     <plurals name="etoiles_description">
         <item quantity="one">%d étoile sur 3</item>

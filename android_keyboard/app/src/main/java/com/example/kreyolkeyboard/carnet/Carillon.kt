@@ -289,19 +289,16 @@ object Carillon {
     }
 
     /**
-     * « Je savais » : deux notes qui montent à la quinte, très basses en
-     * volume. « Pas su » : **une** note, seule, ni grave ni descendante. Celui
-     * qui révise se trompe la moitié du temps par construction ; le son ne
-     * doit pas le lui reprocher, donc il n'y a ni buzzer, ni chute.
+     * « Je savais » : deux notes qui montent à la quinte, très basses en
+     * volume. « Pas su » n'a plus aucun son depuis la 60.0.0 : celui qui
+     * révise se trompe la moitié du temps par construction, et rien ne doit
+     * le lui reprocher.
      */
     fun reussite(): ShortArray = synthetiser(
         listOf(Note(587.33f, 0, 1f), Note(880f, 90, 0.9f)),
         dureeMs = 380, volume = 0.10f, amorti = 8f
     )
 
-    fun manque(): ShortArray = synthetiser(
-        listOf(Note(587.33f, 0, 1f)), dureeMs = 260, volume = 0.07f, amorti = 11f
-    )
 
     /** La fin d'une session de révision : trois notes qui se résolvent. */
     fun finSession(): ShortArray = synthetiser(
@@ -364,6 +361,43 @@ object Carillon {
         listOf(Note(659.26f, 0, 1f), Note(987.77f, 80, 0.9f)),
         dureeMs = 340, volume = 0.10f, amorti = 9f
     )
+
+    /**
+     * Le palier d'un jeu (60.0.0) : trois notes qui montent en accord parfait
+     * (sol, si, ré), au-dessus du mot trouvé et sous le grand moment. On
+     * l'entend quand le combo passe à ×2 ou à ×3, quand un joker se gagne,
+     * quand l'objectif du chemin est atteint.
+     */
+    fun palier(): ShortArray = synthetiser(
+        listOf(Note(783.99f, 0, 1f), Note(987.77f, 65, 0.95f), Note(1174.66f, 130, 0.9f)),
+        dureeMs = 400, volume = 0.13f, amorti = 7f
+    )
+
+    /**
+     * Le grand moment d'un jeu (60.0.0), celui de la pastille bordée d'or :
+     * une étincelle, puis l'accord de do qui monte sur une quinte grave qui
+     * tient. Plus bref et plus doux que la série complétée, qui reste le seul
+     * événement de la collection.
+     */
+    fun grandMoment(): ShortArray = synthetiser(
+        listOf(
+            Note(4186.01f, 0, 0.3f, amorti = 38f), Note(5274.04f, 30, 0.3f, amorti = 38f),
+            Note(261.63f, 60, 0.7f, amorti = 3f),
+            Note(1046.5f, 60, 1f), Note(1318.51f, 140, 0.95f),
+            Note(1567.98f, 220, 0.9f), Note(2093.0f, 300, 0.85f)
+        ),
+        dureeMs = 1000, volume = 0.18f, amorti = 4.2f
+    )
+
+    /**
+     * Une étoile qui s'allume au bilan (60.0.0) : une note de clochette, do,
+     * mi puis sol selon son [rang] (0 à 2). Trois étoiles font l'accord.
+     */
+    fun etoile(rang: Int): ShortArray {
+        val notes = floatArrayOf(1046.5f, 1318.51f, 1567.98f)
+        val r = rang.coerceIn(0, notes.lastIndex)
+        return synthetiser(listOf(Note(notes[r], 0, 1f)), dureeMs = 300, volume = 0.10f + 0.01f * r, amorti = 10f)
+    }
 
     /** Joue [pcm] si le téléphone sonne. Ne bloque pas. */
     fun jouerEchantillons(context: Context, pcm: () -> ShortArray) = lire(context, pcm)

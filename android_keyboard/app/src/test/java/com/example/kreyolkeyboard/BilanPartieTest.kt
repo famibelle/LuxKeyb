@@ -31,4 +31,21 @@ class BilanPartieTest {
             assertEquals(BilanPartie.PAS, BilanPartie.departDuMot(5, rang + 1) - BilanPartie.departDuMot(5, rang))
         }
     }
+
+    /**
+     * 60.0.0 : une note par étoile pleine, au sommet de son rebond, dans
+     * l'ordre ; aucune sans étoile ; serrées en animations réduites.
+     */
+    @Test
+    fun uneNoteParEtoile() {
+        assertTrue(BilanPartie.instantsDesEtoiles(7, 0, anime = true).isEmpty())
+        val t = BilanPartie.instantsDesEtoiles(7, 3, anime = true)
+        assertEquals(3, t.size)
+        assertTrue("après le compteur", t.first() >= Compteur.duree(7))
+        assertEquals(listOf(260L, 260L), t.zipWithNext { a, b -> b - a })
+        val fixe = BilanPartie.instantsDesEtoiles(7, 2, anime = false)
+        assertEquals(2, fixe.size)
+        assertTrue("tout de suite après l'ouverture", fixe.last() < 600L)
+        assertEquals(3, BilanPartie.instantsDesEtoiles(null, 5, anime = true).size)
+    }
 }

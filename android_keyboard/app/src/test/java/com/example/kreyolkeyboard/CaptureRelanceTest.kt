@@ -15,7 +15,6 @@ import com.example.kreyolkeyboard.cloze.ClozeQuestion
 import com.example.kreyolkeyboard.crossword.Encouragements
 import com.example.kreyolkeyboard.crossword.Fanfare
 import com.example.kreyolkeyboard.recompense.BonusSurprise
-import com.example.kreyolkeyboard.recompense.QuasiGain
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -70,27 +69,6 @@ class CaptureRelanceTest {
         ((v as? ViewGroup)?.let { g -> (0 until g.childCount).flatMap { tous(g.getChildAt(it)) } } ?: emptyList())
 
     /** Attend que le rouleau soit posé, puis le fige à [part] de sa course (1 = arrêté). */
-    private fun figerRouleau(fragment: SettingsActivity.ClozeFragment, lot: BonusSurprise.Lot, part: Float) {
-        val champ = classe.getDeclaredField("pastilleCri").apply { isAccessible = true }
-        val looper = shadowOf(Looper.getMainLooper())
-        repeat(200) {
-            val r = champ.get(fragment) as? ViewGroup ?: return
-            if (r.width > 0 && r.x != 0f) {
-                tous(r).forEach { it.animate().cancel() }
-                r.alpha = 1f
-                val colonne = tous(r).filterIsInstance<LinearLayout>().first { it.childCount == QuasiGain.bande(lot).size }
-                val caseH = colonne.getChildAt(0).height
-                colonne.translationY = -(QuasiGain.arret(lot) - 1) * caseH * part
-                val textes = (r.getChildAt(r.childCount - 2) as TextView) to (r.getChildAt(r.childCount - 1) as TextView)
-                val fini = if (part >= 1f) 1f else 0f
-                textes.first.alpha = fini; textes.first.scaleX = 1f; textes.first.scaleY = 1f
-                textes.second.alpha = fini
-                return
-            }
-            if (looper.isIdle) return
-            looper.runOneTask()
-        }
-    }
 
     @Test
     fun relance() {
@@ -100,6 +78,11 @@ class CaptureRelanceTest {
             .putBoolean(VisiteGuidee.VISITE_CARNET, true).commit()
         ctx.getSharedPreferences(Encouragements.PREFS, Context.MODE_PRIVATE).edit().clear().commit()
         Carnet.vider(ctx)
+        // Robolectric joue une animation d'un seul saut : la pastille dorée
+        // entrerait et sortirait d'un coup. Sans animation, elle reste posée.
+        android.provider.Settings.Global.putFloat(
+            ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f
+        )
         // Un carnet d'avant, où « Encore un coup » trouvera un mot à revoir.
         listOf("Hond", "Kaz", "Mëllech", "Bréif", "Stär", "Fënster").forEach { Carnet.ajouter(ctx, it, JeuCarte.WUERTPLAZ) }
 
@@ -125,13 +108,13 @@ class CaptureRelanceTest {
             val juste = q.options.indexOf(q.answer)
             choisir.invoke(fragment, if (i == 2) (juste + 1) % q.options.size else juste)
             if (i == 0) {
-                figerRouleau(fragment, BonusSurprise.Lot.DOUBLE, 0.55f)
-                capturer(decor, "1_rouleau_tourne.png")
-                figerRouleau(fragment, BonusSurprise.Lot.DOUBLE, 1f)
-                capturer(decor, "2_presque.png")
+                // 60.0.0 : le bonus s'annonce par la pastille dorée, sans
+                // rouleau ni relance.
+                looper.idleFor(Duration.ofMillis(400))
+                assertTrue("la pastille dorée du bonus", champ.get(fragment) != null)
+                capturer(decor, "1_bonus_dore.png")
                 Fanfare.retirer(champ.get(fragment) as? View)
-                assertEquals(ctx.getString(R.string.quasi_relancer), boutonSuivant.text.toString())
-                capturer(decor, "3_relancer.png")
+                assertEquals(ctx.getString(R.string.sa_question_suivante), boutonSuivant.text.toString())
             }
             Fanfare.retirer(champ.get(fragment) as? View)
             looper.idleFor(Duration.ofMillis(3_000))

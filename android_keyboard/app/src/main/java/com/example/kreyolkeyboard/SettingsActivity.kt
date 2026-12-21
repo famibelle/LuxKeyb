@@ -81,8 +81,6 @@ import com.example.kreyolkeyboard.recompense.Combo
 import com.example.kreyolkeyboard.recompense.EncoreUnCoup
 import com.example.kreyolkeyboard.recompense.Etoiles
 import com.example.kreyolkeyboard.recompense.Joker
-import com.example.kreyolkeyboard.recompense.QuasiGain
-import com.example.kreyolkeyboard.recompense.RouleauBonus
 import com.example.kreyolkeyboard.recompense.JaugeCombo
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseData
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseSession
@@ -7888,8 +7886,6 @@ class SettingsActivity : AppCompatActivity() {
             var combo = Combo.Etat()
             /** Ce que la question en cours a rapporté de plus : carte, bonus. */
             var annonces: List<String> = emptyList()
-            /** La réponse en cours a montré un quasi-gain : le bouton propose de relancer. */
-            var relance = false
             /** Les questions manquées de la manche, dans l'ordre. */
             val manquees = mutableListOf<Int>()
             /** Où en est la manche : voir [EncoreUnCoup.Etape]. */
@@ -8247,7 +8243,7 @@ class SettingsActivity : AppCompatActivity() {
                             text = getString(R.string.sa_chaque_phrase_est_une_phrase) +
                                 "\n\n" + getString(R.string.combo_regle) +
                                 "\n\n" + getString(R.string.bonus_regle) +
-                                "\n\n" + getString(R.string.relance_regle) +
+                                "\n\n" + getString(R.string.encore_regle) +
                                 "\n\n" + getString(R.string.etoiles_regle) +
                                 "\n\n" + getString(R.string.joker_regle, Joker.MOT_LONG, Joker.SERIE)
                             textSize = 14f
@@ -8298,7 +8294,6 @@ class SettingsActivity : AppCompatActivity() {
             neuves.clear()
             combo = Combo.Etat()
             memoire.annonces = emptyList()
-            memoire.relance = false
             memoire.manquees.clear()
             memoire.etape = EncoreUnCoup.Etape.MANCHE
             memoire.encoreJoue = false
@@ -8331,7 +8326,6 @@ class SettingsActivity : AppCompatActivity() {
             progressBar.max = maxOf(1, round.size)
             val choisi = memoire.choisi
             val annonces = memoire.annonces
-            val relance = memoire.relance
             val retirees = memoire.retirees
             progressBar.progress = if (choisi >= 0) questionIndex + 1 else questionIndex
             highlightDifficulty()
@@ -8362,7 +8356,6 @@ class SettingsActivity : AppCompatActivity() {
                 answered = true
                 memoire.choisi = choisi
                 memoire.annonces = annonces
-                memoire.relance = relance
                 jaugeCombo.montrer(combo, anime = false, annonces = annonces)
                 montrerVerdict(choisi)
             }
@@ -8420,7 +8413,6 @@ class SettingsActivity : AppCompatActivity() {
             answered = false
             memoire.choisi = -1
             memoire.annonces = emptyList()
-            memoire.relance = false
             jaugeCombo.montrer(combo, anime = false)
 
             tvProgress.text = getString(R.string.sa_question, questionIndex + 1, round.size)
@@ -8536,12 +8528,6 @@ class SettingsActivity : AppCompatActivity() {
             memoire.choisi = position
 
             val juste = choix == question.answer
-            view?.let {
-                Sensations.jouer(
-                    it,
-                    if (juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
-                )
-            }
             if (juste) {
                 score++
                 tvScore.text = "$score / ${round.size}"
@@ -8549,13 +8535,20 @@ class SettingsActivity : AppCompatActivity() {
             } else {
                 memoire.manquees += questionIndex
             }
-            compterCombo(question, juste)
+            // Un seul son pour la réponse : le cran le plus haut de ce qu'elle
+            // a déclenché (60.0.0). Une erreur n'en a aucun.
+            var geste = compterCombo(question, juste)
             if (juste) {
-                // L'objectif du chemin atteint prend la place du cri ou du rouleau.
+                // L'objectif du chemin atteint prend la place du cri, pas
+                // celle de la pastille dorée d'un bonus.
                 CheminEnJeu.apresMot(tvObjectif, "wuertlueck", question.answer)?.let { pastille ->
-                    poser { hote, hauteur -> pastille(hote, optionsContainer, hauteur) }
+                    if (geste != Sensations.Geste.GRAND_MOMENT) {
+                        poser { hote, hauteur -> pastille(hote, optionsContainer, hauteur) }
+                    }
+                    geste = Sensations.plusFort(geste, Sensations.Geste.PALIER)
                 }
             }
+            view?.let { Sensations.jouer(it, geste) }
 
             montrerVerdict(position)
             majJoker()
@@ -8564,19 +8557,28 @@ class SettingsActivity : AppCompatActivity() {
         /**
          * Fait avancer le combo après une réponse : la jauge, le cri quand
          * les bonnes réponses s'enchaînent, et la carte en plus quand la
-         * jauge est pleine. Une erreur vide la jauge, sans cri ni son de plus.
+         * jauge est pleine. Une erreur vide la jauge, sans cri ni son.
+         *
+         * Rend le geste à faire sentir : le cran le plus haut de ce que la
+         * réponse a déclenché (voir [Sensations.Geste]).
          */
-        private fun compterCombo(question: ClozeQuestion, juste: Boolean) {
-            val ctx = context ?: return
+        private fun compterCombo(question: ClozeQuestion, juste: Boolean): Sensations.Geste {
             combo = combo.apres(juste)
+            val ctx = context ?: return Sensations.Geste.ESSAI_RATE
             val anime = !Pochette.animationsReduites(ctx)
             val annonces = mutableListOf<String>()
+            var geste = if (juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
+            if (juste && Combo.palierAtteint(combo.serie)) {
+                geste = Sensations.plusFort(geste, Sensations.Geste.PALIER)
+            }
             if (juste && Combo.jaugePleine(combo.serie)) {
                 donnerUneCarte(question)?.let {
                     annonces += getString(R.string.combo_carte_en_plus, it)
+                    geste = Sensations.Geste.GRAND_MOMENT
                 }
             }
             if (juste && Joker.gagne(combo.serie, question.answer, memoire.joker, memoire.retirees.isNotEmpty())) {
+                geste = Sensations.plusFort(geste, Sensations.Geste.PALIER)
                 memoire.joker = true
                 annonces += if (Joker.parMotLong(question.answer)) {
                     getString(R.string.joker_gagne_mot, question.answer, question.answer.length)
@@ -8590,31 +8592,28 @@ class SettingsActivity : AppCompatActivity() {
             jaugeCombo.montrer(combo, anime, annonces)
             if (!juste) {
                 Fanfare.retirer(pastilleCri)
-                return
+                return geste
             }
             if (bonus != null) {
-                // Le rouleau prend la place du cri : un seul message à la fois.
-                // Des points doublés s'arrêtent juste avant le brillant : c'est
-                // le quasi-gain, et le bouton suivant propose de relancer.
-                val (lot, gain) = bonus
-                val voisin = QuasiGain.voisin(lot)
-                memoire.relance = voisin != null
-                val titre = if (voisin != null) getString(R.string.quasi_presque) else getString(R.string.bonus_titre)
-                val texte = if (voisin == BonusSurprise.Lot.BRILLANT) gain + "\n" + getString(R.string.quasi_brillant_a_cote) else gain
-                val libelles = RouleauBonus.Libelles(
-                    getString(R.string.rouleau_brillant), getString(R.string.rouleau_carte), getString(R.string.rouleau_double)
-                )
-                poser { hote, _ ->
-                    RouleauBonus.montrer(hote, optionsContainer, lot, libelles, titre, texte, anime)
+                // La pastille dorée prend la place du cri : un seul message à
+                // la fois (60.0.0 : elle remplace le rouleau à ampoules).
+                val gain = bonus.second
+                poser { hote, hauteur ->
+                    Fanfare.afficher(
+                        hote, optionsContainer, getString(R.string.bonus_titre), gain,
+                        BonusSurprise.STYLE, anime, hauteur
+                    )
                 }
-                return
+                return Sensations.Geste.GRAND_MOMENT
             }
             val cri = if (questionIndex + 1 >= round.size && score == round.size) {
+                geste = Sensations.Geste.GRAND_MOMENT
                 Encouragements.Cri.PERFEKT
             } else {
                 Encouragements.apresMots(combo.serie, 1, question.answer.length)
             }
             acclamer(cri)
+            return geste
         }
 
         /**
@@ -8728,7 +8727,6 @@ class SettingsActivity : AppCompatActivity() {
             btnNext.visibility = View.VISIBLE
             btnNext.text = when {
                 questionIndex + 1 >= round.size -> getString(R.string.sa_voir_le_resultat)
-                memoire.relance -> getString(R.string.quasi_relancer)
                 else -> getString(R.string.sa_question_suivante)
             }
         }
@@ -8899,7 +8897,8 @@ class SettingsActivity : AppCompatActivity() {
             memoire.choisi = position
             val juste = choix == question.answer
             view?.let {
-                Sensations.jouer(it, if (juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE)
+                // La question rattrapée gagne une carte : un palier.
+                Sensations.jouer(it, if (juste) Sensations.Geste.PALIER else Sensations.Geste.ESSAI_RATE)
             }
             // La question rattrapée donne sa carte, pas un point : le score
             // reste celui de la manche.
@@ -8982,7 +8981,8 @@ class SettingsActivity : AppCompatActivity() {
                 sur = total,
                 mots = gagnes.map { BilanPartie.Mot(it, TranslationDictionary.traduire(ctx, it)) },
                 rejouer = { startNewRound() },
-                etoiles = memoire.etoiles
+                etoiles = memoire.etoiles,
+                record = memoire.record
             )
         }
 

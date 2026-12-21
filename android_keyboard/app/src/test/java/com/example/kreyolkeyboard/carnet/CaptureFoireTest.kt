@@ -9,6 +9,7 @@ import androidx.fragment.app.FragmentActivity
 import com.example.kreyolkeyboard.VisiteGuidee
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,10 +21,10 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Le chenillard et la jauge de la pochette ([Foire]), rendus par le vrai
+ * La jauge de la pochette ([Foire]), rendus par le vrai
  * [Booster] dans un téléphone de 360 × 800 dp. Robolectric joue une animation
- * d'un seul saut : l'instant du chenillard et la hauteur du palet sont donc
- * posés à la main. Ne tourne qu'avec `-Pplanche=<dossier> -PplancheCarnet`.
+ * d'un seul saut : la hauteur du palet est donc
+ * posée à la main. Ne tourne qu'avec `-Pplanche=<dossier> -PplancheCarnet`.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
@@ -85,21 +86,21 @@ class CaptureFoireTest {
 
     private fun poser(decor: View, instant: Long, progression: Float) {
         val vues = tous(decor)
-        vues.filterIsInstance<Chenillard>().forEach { it.instant = instant }
         vues.filterIsInstance<Jauge>().forEach { it.progression = progression }
         // La lueur monte avec le palet, comme dans l'appli.
         vues.filterIsInstance<HaloRarete>().forEach { it.alpha = progression }
     }
 
     @Test
-    fun chenillardEtJauge() {
+    fun jaugeSansChenillard() {
         assumeTrue(actif())
         remplir()
         var decor = pochette(Rarete.RARE)
-        assertEquals(1, tous(decor).filterIsInstance<Chenillard>().size)
+        // 60.0.0 : le chenillard d'ampoules est parti, la jauge reste.
+        assertTrue(tous(decor).none { it.javaClass.simpleName == "Chenillard" })
         assertEquals(1, tous(decor).filterIsInstance<Jauge>().size)
         poser(decor, 0L, 0.35f); capturer(decor, "1_rare_monte.png")
-        poser(decor, Foire.BATTEMENT, 1f); capturer(decor, "2_rare_arrive.png")
+        poser(decor, 0L, 1f); capturer(decor, "2_rare_arrive.png")
         decor = pochette(Rarete.TRES_RARE)
         poser(decor, 0L, 1f); capturer(decor, "3_tres_rare.png")
         decor = pochette(Rarete.PEU_COMMUN)

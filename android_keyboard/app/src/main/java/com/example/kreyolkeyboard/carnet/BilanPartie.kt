@@ -69,6 +69,7 @@ object BilanPartie {
         sur: Int?,
         mots: List<Mot>,
         etoiles: Int? = null,
+        record: Boolean = false,
         rejouer: () -> Unit
     ): AlertDialog {
         val anime = !Pochette.animationsReduites(context)
@@ -76,13 +77,40 @@ object BilanPartie {
         // Le contexte du dialogue porte son thème, clair ou sombre : le texte
         // en prend les couleurs.
         val vue = contenu(constructeur.context, message, score, sur, mots, anime, etoiles)
-        return constructeur
+        val dialogue = constructeur
             .setTitle(titre)
             .setView(vue)
             .setPositiveButton(context.getString(R.string.fermer), null)
             .setNegativeButton(context.getString(R.string.sa_rejouer)) { _, _ -> rejouer() }
             .show()
+        faireSonner(vue, score, etoiles, record, anime)
+        return dialogue
     }
+
+    /**
+     * Les sons du bilan (60.0.0) : une note par étoile, au moment où elle
+     * s'allume, puis le grand moment s'il y a un record. Rien sans étoile.
+     * En animations réduites, les étoiles sont déjà là : les notes suivent
+     * l'ouverture, plus serrées.
+     */
+    private fun faireSonner(vue: View, score: Int?, etoiles: Int?, record: Boolean, anime: Boolean) {
+        val instants = instantsDesEtoiles(score, etoiles ?: 0, anime)
+        instants.forEachIndexed { i, t -> Sensations.jouer(vue, Sensations.Geste.ETOILE, i.toFloat(), delai = t) }
+        if (record && instants.isNotEmpty()) {
+            Sensations.jouer(vue, Sensations.Geste.GRAND_MOMENT, delai = instants.last() + 350L)
+        }
+    }
+
+    /**
+     * Quand chaque étoile pleine sonne, en millisecondes après l'ouverture :
+     * au sommet de son rebond quand elle s'anime, sinon tout de suite après
+     * l'ouverture. Public pour les tests.
+     */
+    fun instantsDesEtoiles(score: Int?, etoiles: Int, anime: Boolean): List<Long> =
+        (0 until etoiles.coerceIn(0, 3)).map { i ->
+            if (anime) (score?.let { Compteur.duree(it) } ?: 0L) + i * 260L + 180L
+            else 150L + i * 200L
+        }
 
     /** Le contenu du bilan, à part pour être capturé sans fenêtre. */
     fun contenu(

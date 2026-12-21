@@ -1,5 +1,6 @@
 package com.example.kreyolkeyboard.carnet
 
+import android.os.SystemClock
 import android.view.View
 import com.example.kreyolkeyboard.KeyFeedback
 import com.example.kreyolkeyboard.KeyboardPreferences
@@ -40,7 +41,7 @@ object Sensations {
      * hiérarchie du geste, pas la puissance du moteur : un cran de déchirure
      * est un frôlement, une série complétée est un événement.
      */
-    enum class Geste(val vibration: Float, val muet: Boolean = false) {
+    enum class Geste(val vibration: Float, val muet: Boolean = false, val cran: Int = 0) {
         /** Un cran de déchirure : le paramètre est l'avancement, de 0 à 1. */
         DECHIRURE(0.12f),
 
@@ -71,8 +72,11 @@ object Sensations {
         /** « Je savais » : deux notes qui montent. */
         REVISION_SU(0.30f),
 
-        /** « Pas su » : une note seule, jamais un buzzer. */
-        REVISION_MANQUE(0.12f),
+        /**
+         * « Pas su » : **rien**, ni son ni vibration (60.0.0). Se tromper en
+         * révisant fait partie du travail ; la bonne réponse affichée suffit.
+         */
+        REVISION_MANQUE(0f, muet = true),
 
         /** Le bilan de fin de session. */
         FIN_SESSION(0.45f),
@@ -87,19 +91,42 @@ object Sensations {
         // découvre en trois secondes : les gestes des jeux sont donc plus
         // discrets que ceux du carnet, et **une erreur ne sonne pas**.
 
-        /** Une lettre posée, traversée ou tapée dans un jeu. */
-        LETTRE(0.05f),
+        // L'échelle de la 60.0.0 : quatre crans, du plus fréquent au plus
+        // rare. Un geste ne joue que **le cran le plus haut** de ce qu'il a
+        // déclenché (voir [plusFort]) : un mot trouvé qui donne aussi un bonus
+        // ne sonne qu'une fois, en grand moment.
 
-        /** Un mot trouvé, verrouillé ou validé dans un jeu. */
-        MOT_TROUVE(0.30f),
+        /** Cran 1, l'effleurement : une lettre posée, traversée ou tapée. */
+        LETTRE(0.05f, cran = 1),
+
+        /** Cran 2, la réussite : un mot trouvé, verrouillé ou validé. */
+        MOT_TROUVE(0.30f, cran = 2),
 
         /**
-         * Un essai qui ne passe pas : une double secousse courte, et **aucun
-         * son**. Le joueur apprend une langue ; se tromper fait partie du
-         * travail, et un bruit d'échec ne lui apprend rien qu'il ne voie déjà
-         * à l'écran.
+         * Cran 3, le palier : le combo qui passe à ×2 ou à ×3, un joker
+         * gagné, l'objectif du chemin atteint, une question rattrapée.
          */
-        ESSAI_RATE(0.18f, muet = true),
+        PALIER(0.45f, cran = 3),
+
+        /**
+         * Cran 4, le grand moment, celui de la pastille bordée d'or : un bonus
+         * surprise, une carte en plus, un sans-faute, un record.
+         */
+        GRAND_MOMENT(0.75f, cran = 4),
+
+        /**
+         * Une étoile qui s'allume au bilan : une note par étoile, de plus en
+         * plus haute. Le paramètre est son rang, de 0 à 2.
+         */
+        ETOILE(0.25f),
+
+        /**
+         * Un essai qui ne passe pas : **rien**, ni son ni vibration (60.0.0 ;
+         * jusque-là, une double secousse). Le joueur apprend une langue ; se
+         * tromper fait partie du travail, et la correction affichée à l'écran
+         * lui dit tout ce qu'un signal d'échec pourrait lui dire.
+         */
+        ESSAI_RATE(0f, muet = true),
 
         /**
          * Une grille bouclée : trois secousses, et aucun son non plus, parce
@@ -137,14 +164,16 @@ object Sensations {
         Geste.FEUILLETAGE -> Carillon.souffle()
         Geste.EVENTAIL -> Carillon.eventail()
         Geste.REVISION_SU -> Carillon.reussite()
-        Geste.REVISION_MANQUE -> Carillon.manque()
         Geste.FIN_SESSION -> Carillon.finSession()
         Geste.PORTE -> Carillon.porte()
         Geste.SERIE -> Carillon.serie()
         Geste.LETTRE -> Carillon.tic()
         Geste.MOT_TROUVE -> Carillon.motTrouve()
+        Geste.PALIER -> Carillon.palier()
+        Geste.GRAND_MOMENT -> Carillon.grandMoment()
+        Geste.ETOILE -> Carillon.etoile(parametre.toInt())
         // Les deux gestes muets : voir leur déclaration.
-        Geste.ESSAI_RATE, Geste.GRILLE_FINIE -> null
+        Geste.ESSAI_RATE, Geste.REVISION_MANQUE, Geste.GRILLE_FINIE -> null
     }
 
     /**
@@ -161,6 +190,7 @@ object Sensations {
             vue.postDelayed({ if (vue.isAttachedToWindow) jouer(vue, geste, parametre) }, delai)
             return
         }
+        if (geste.cran >= Geste.PALIER.cran && rafale(SystemClock.uptimeMillis())) return
         if (geste.vibration > 0f && vue.isAttachedToWindow) {
             KeyFeedback.onRevelation(vue, geste.vibration)
         }
@@ -169,4 +199,27 @@ object Sensations {
         if (!KeyboardPreferences.sonsCartes(ctx)) return
         Carillon.jouerEchantillons(ctx) { son(geste, parametre) ?: ShortArray(0) }
     }
+
+    /** Le plus haut des deux crans : ce qu'un seul geste du joueur fait entendre. */
+    fun plusFort(a: Geste, b: Geste): Geste = if (b.cran > a.cran) b else a
+
+    /** L'écart sous lequel un second palier ou grand moment se tait. */
+    const val ECART_RAFALE = 500L
+
+    private var dernierFort = Long.MIN_VALUE / 2
+
+    /**
+     * Un palier ou un grand moment qui suit l'autre de moins de
+     * [ECART_RAFALE] se tait : à Wuertsich, des mots trouvés très vite ne
+     * doivent pas faire une sirène. Rend `true` s'il faut se taire, et retient
+     * [maintenant] sinon.
+     */
+    internal fun rafale(maintenant: Long): Boolean {
+        if (maintenant - dernierFort < ECART_RAFALE) return true
+        dernierFort = maintenant
+        return false
+    }
+
+    /** Pour les tests : oublie le dernier palier joué. */
+    internal fun oublierRafale() { dernierFort = Long.MIN_VALUE / 2 }
 }

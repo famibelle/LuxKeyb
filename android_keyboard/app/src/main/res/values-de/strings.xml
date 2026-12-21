@@ -1043,13 +1043,7 @@
     <string name="bonus_chances">🎁 Nach jeder richtigen Antwort: ✨ Glanz 1 von %1$d · 🃏 Extrakarte 1 von %2$d · ⚡ doppelte Punkte 1 von %3$d</string>
     <string name="bonus_regle">Überraschungsbonus: Nach jeder richtigen Antwort gibt es eine Chance von 1 zu 5 auf einen Bonus. In 1 von 20 Fällen bekommt die Karte des Wortes einen Glanz, in 1 von 20 gibt es eine Extrakarte, in 1 von 10 zählt die Antwort doppelt. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die des Wortes.</string>
     <string name="carte_brillante">Glänzende Karte</string>
-    <!-- Quasi-gain et relance (recompense/QuasiGain.kt, EncoreUnCoup.kt) -->
-    <string name="quasi_presque">Fast!</string>
-    <string name="quasi_brillant_a_cote">Der Glanz war gleich daneben.</string>
-    <string name="quasi_relancer">🎡 Neu drehen: ein neues Wort</string>
-    <string name="rouleau_brillant">✨ Glanz</string>
-    <string name="rouleau_carte">🃏 Extrakarte</string>
-    <string name="rouleau_double">⚡ Punkte ×2</string>
+    <!-- Encore un coup (recompense/EncoreUnCoup.kt) -->
     <string name="encore_titre">Noch ein Versuch</string>
     <string name="encore_offre">%1$d von %2$d, es fehlt „%3$s“. Beantworten Sie ein Wort aus Ihrer Sammlung richtig, dann spielen Sie die verpasste Frage noch einmal.</string>
     <string name="encore_reviser">Ein Wort wiederholen: %s</string>
@@ -1059,7 +1053,7 @@
     <string name="encore_faux">„%1$s“ bedeutet %2$s. Diesmal kein neuer Versuch, und verloren ist nichts.</string>
     <string name="encore_rejouer">Verpasste Frage noch einmal spielen</string>
     <string name="encore_rattrape">✅ Aufgeholt! Die Karte „%s“ gehört Ihnen.</string>
-    <string name="relance_regle">Fast: Wenn ein Bonus doppelte Punkte bringt, zeigt die Walze den Glanz gleich daneben, und die Taste „Neu drehen“ öffnet ein neues Wort: Die nächste richtige Antwort versucht ihr Glück erneut. Noch ein Versuch: Wurde eine Frage verpasst, beantworten Sie am Ende der Partie ein Wort aus Ihrer Sammlung richtig, um sie noch einmal zu spielen und ihre Karte zu gewinnen. Die Punktzahl ändert sich nicht.</string>
+    <string name="encore_regle">Noch ein Versuch: Wurde eine Frage verpasst, beantworten Sie am Ende der Partie ein Wort aus Ihrer Sammlung richtig, um sie noch einmal zu spielen und ihre Karte zu gewinnen. Die Punktzahl ändert sich nicht.</string>
     <!-- Étoiles et bouquet final (recompense/Etoiles.kt) -->
     <plurals name="etoiles_description">
         <item quantity="one">%d Stern von 3</item>
