@@ -143,7 +143,7 @@ rare `#1E88E5` ★, très rare `#8E24AA` ✦. Le symbole répété est obligatoi
 commun et peu commun se confondent en deutéranopie.
 
 **Les états d'un jeu** : neutre `#1976D2` (ou la couleur du jeu), juste
-`Encres.VERT`, faux `#E53935`, choisi `#E3F2FD`. Juste et faux s'accompagnent
+`Encres.VERT`, faux `#E53935` (sur la table de jeu : `#C62828`, 5,62:1 sous du blanc), choisi `#E3F2FD`. Sur la table de jeu (Wuertlück, 70.0.0), une proposition à toucher est une tuile blanche à encre noire, une proposition éteinte un creux à encre atténuée. Juste et faux s'accompagnent
 toujours d'un mot ou d'un signe (✓ ✗), jamais de la couleur seule.
 
 ### 2.5 Ce qu'on ne fait pas
