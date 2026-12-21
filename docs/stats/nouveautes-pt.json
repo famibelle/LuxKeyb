@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.2.0",
+ "derniere_version": "70.3.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.3.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Kräizwuert joga-se na mesa de jogo",
+       "texte": "A definição da palavra escolhida aparece num cartão branco por cima da grelha, pousada com ela no tapete cor-de-rosa do jogo, e cada casa está em relevo; a palavra escolhida passa a ser realçada no cor-de-rosa do Kräizwuert. As teclas do teclado de letras ganham relevo como as do teclado, a dificuldade escolhe-se numa pílula com três segmentos, uma barra mostra as palavras certas, e uma definição resolvida fica riscada em vez de acinzentada, o que a mantém legível. «Solução» passa a botão contornado; a nova grelha e as regras, com os créditos das definições, passam para os ícones do cabeçalho."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7030.png",
+     "alt": "O Kräizwuert antes e depois, com 4 de 10 palavras encontradas e o grito «Wonnerbar!» no ecrã. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e azul, a definição numa faixa branca, uma grelha de casas planas com a palavra escolhida a azul, o teclado de letras, depois os botões «Nouvelle grille» roxo e «Solution» cinzento e a lista das definições, as resolvidas em cinzento-claro. À direita, o novo: o cabeçalho do Kräizwuert a cor-de-rosa com os ícones «?» e nova grelha, a dificuldade numa pílula com «Normal» a cor-de-rosa, 4 de 10 palavras à volta de uma barra cor-de-rosa, a definição «voiture · 5 lettres» num cartão branco por cima da grelha sobre um tapete cor-de-rosa claro, casas em relevo com as palavras encontradas a verde e a palavra escolhida a cor-de-rosa, a mensagem «aktuell — s'écrit en minuscules.», o teclado de letras com teclas em relevo e um botão contornado «Solution».",
+     "legende": "Antes à esquerda, agora à direita."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7030.png",
+   "image_alt": "O Kräizwuert antes e depois, com 4 de 10 palavras encontradas e o grito «Wonnerbar!» no ecrã. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e azul, a definição numa faixa branca, uma grelha de casas planas com a palavra escolhida a azul, o teclado de letras, depois os botões «Nouvelle grille» roxo e «Solution» cinzento e a lista das definições, as resolvidas em cinzento-claro. À direita, o novo: o cabeçalho do Kräizwuert a cor-de-rosa com os ícones «?» e nova grelha, a dificuldade numa pílula com «Normal» a cor-de-rosa, 4 de 10 palavras à volta de uma barra cor-de-rosa, a definição «voiture · 5 lettres» num cartão branco por cima da grelha sobre um tapete cor-de-rosa claro, casas em relevo com as palavras encontradas a verde e a palavra escolhida a cor-de-rosa, a mensagem «aktuell — s'écrit en minuscules.», o teclado de letras com teclas em relevo e um botão contornado «Solution».",
+   "image_legende": "Antes à esquerda, agora à direita."
+  },
   {
    "version": "70.2.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_wuertriet_6800.png",
    "image_alt": "O Wuertriet antes e depois. À esquerda, o ecrã antigo: uma grelha de casas cinzentas planas e um campo «Votre mot de 5 lettres». À direita, o novo: duas tentativas jogadas (KAFFI, FUERE) em peças verdes, amarelas e cinzentas com ✓ e ↔, a fila em curso rodeada a verde onde se escrevem A e F, as casas vazias escavadas num tapete verde, «Touchez la grille pour écrire votre mot», as letras já jogadas em pequenas peças e um único botão «Valider».",
    "image_legende": "Antes à esquerda, agora à direita."
-  },
-  {
-   "version": "67.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O caminho festeja o que um jogo lhe fez ganhar",
-       "texte": "De volta ao caminho, cada estrela ganha soa, depois um nível superado pela primeira vez é um patamar com o selo «Niveau 2 réussi !»; o último nível de uma região é um grande momento com o selo dourado «Nouvelle région !» e o seu nome. Um jogo que não melhora o nível não faz nada, e tocar num nível do caminho é um toque leve."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_6700.png",
-     "alt": "Dois ecrãs do caminho «Mon voyage». 1. De volta de um jogo: o selo verde «Niveau 2 réussi ! ★★☆» pousa no caminho, o nível 3 abre-se. 2. Nível 6 superado: o selo dourado «Nouvelle région ! Mëllerdall», o nível 7 abre-se.",
-     "legende": "Um nível superado é um patamar, uma região aberta um grande momento."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_6700.png",
-   "image_alt": "Dois ecrãs do caminho «Mon voyage». 1. De volta de um jogo: o selo verde «Niveau 2 réussi ! ★★☆» pousa no caminho, o nível 3 abre-se. 2. Nível 6 superado: o selo dourado «Nouvelle région ! Mëllerdall», o nível 7 abre-se.",
-   "image_legende": "Um nível superado é um patamar, uma região aberta um grande momento."
   }
  ]
 }

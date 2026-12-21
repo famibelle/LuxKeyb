@@ -1,4 +1,24 @@
 {
+  "70.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Kräizwuert is played on the game table",
+            "texte": "The clue for the chosen word appears on a white card above the grid, laid with it on the game's pink mat, and every square is raised; the chosen word is now highlighted in Kräizwuert's pink. The keys of the letter pad get raised like those of the keyboard, the difficulty is chosen in a three-segment pill, a bar shows the correct words, and a solved clue is struck through rather than greyed out, which keeps it readable. “Solution” becomes an outlined button; a new grid and the rules, with the credits for the clues, move to the header icons."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Kräizwuert before and after, with 4 of 10 words found and the “Wonnerbar!” cheer on screen. On the left, the old screen: grey and blue difficulty buttons, the clue on a white strip, a grid of flat squares with the chosen word in blue, the letter pad, then purple “Nouvelle grille” and grey “Solution” buttons and the list of clues, the solved ones in pale grey. On the right, the new one: the Kräizwuert header in pink with the “?” and new-grid icons, the difficulty as a pill with “Normal” in pink, 4 of 10 words around a pink bar, the clue “voiture · 5 lettres” on a white card above the grid on a pale pink mat, raised squares with the found words in green and the chosen word in pink, the message “aktuell — s'écrit en minuscules.”, the letter pad in raised keys and an outlined “Solution” button.",
+        "legende": "Before on the left, now on the right."
+      }
+    ]
+  },
   "70.2.0": {
     "intro": "",
     "sections": [

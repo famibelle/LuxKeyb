@@ -1,4 +1,24 @@
 {
+  "70.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Kräizwuert joga-se na mesa de jogo",
+            "texte": "A definição da palavra escolhida aparece num cartão branco por cima da grelha, pousada com ela no tapete cor-de-rosa do jogo, e cada casa está em relevo; a palavra escolhida passa a ser realçada no cor-de-rosa do Kräizwuert. As teclas do teclado de letras ganham relevo como as do teclado, a dificuldade escolhe-se numa pílula com três segmentos, uma barra mostra as palavras certas, e uma definição resolvida fica riscada em vez de acinzentada, o que a mantém legível. «Solução» passa a botão contornado; a nova grelha e as regras, com os créditos das definições, passam para os ícones do cabeçalho."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O Kräizwuert antes e depois, com 4 de 10 palavras encontradas e o grito «Wonnerbar!» no ecrã. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e azul, a definição numa faixa branca, uma grelha de casas planas com a palavra escolhida a azul, o teclado de letras, depois os botões «Nouvelle grille» roxo e «Solution» cinzento e a lista das definições, as resolvidas em cinzento-claro. À direita, o novo: o cabeçalho do Kräizwuert a cor-de-rosa com os ícones «?» e nova grelha, a dificuldade numa pílula com «Normal» a cor-de-rosa, 4 de 10 palavras à volta de uma barra cor-de-rosa, a definição «voiture · 5 lettres» num cartão branco por cima da grelha sobre um tapete cor-de-rosa claro, casas em relevo com as palavras encontradas a verde e a palavra escolhida a cor-de-rosa, a mensagem «aktuell — s'écrit en minuscules.», o teclado de letras com teclas em relevo e um botão contornado «Solution».",
+        "legende": "Antes à esquerda, agora à direita."
+      }
+    ]
+  },
   "70.2.0": {
     "intro": "",
     "sections": [

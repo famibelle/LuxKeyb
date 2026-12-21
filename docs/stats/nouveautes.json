@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.2.0",
+ "derniere_version": "70.3.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.3.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Kräizwuert se joue sur la table de jeu",
+       "texte": "La définition du mot choisi s'affiche en carte blanche au-dessus de la grille, posée avec elle sur le tapis rose du jeu, et chaque case est en relief ; le mot choisi se surligne désormais dans le rose de Kräizwuert. Les touches du pavé prennent du relief comme celles du clavier, la difficulté se choisit dans une pilule à trois segments, une barre montre les mots justes, et une définition résolue est barrée plutôt que grisée, ce qui la garde lisible. « Solution » devient un bouton cerné ; la nouvelle grille et les règles, avec les crédits des définitions, passent dans les icônes de l'en-tête."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7030.png",
+     "alt": "Kräizwuert avant et après, avec 4 mots trouvés sur 10 et le cri « Wonnerbar ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et bleu, la définition sur un bandeau blanc, une grille de cases plates avec le mot choisi en bleu, le pavé de lettres, puis les boutons « Nouvelle grille » violet et « Solution » gris et la liste des définitions, celles résolues en gris pâle. À droite, le nouveau : l'en-tête de Kräizwuert en rose avec les icônes « ? » et nouvelle grille, la difficulté en pilule avec « Normal » en rose, 4 mots sur 10 autour d'une barre rose, la définition « voiture · 5 lettres » en carte blanche au-dessus de la grille sur un tapis rose pâle, des cases en relief avec les mots trouvés en vert et le mot choisi en rose, le message « aktuell — s'écrit en minuscules. », le pavé en touches de relief et un bouton cerné « Solution ».",
+     "legende": "À gauche avant, à droite maintenant."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7030.png",
+   "image_alt": "Kräizwuert avant et après, avec 4 mots trouvés sur 10 et le cri « Wonnerbar ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et bleu, la définition sur un bandeau blanc, une grille de cases plates avec le mot choisi en bleu, le pavé de lettres, puis les boutons « Nouvelle grille » violet et « Solution » gris et la liste des définitions, celles résolues en gris pâle. À droite, le nouveau : l'en-tête de Kräizwuert en rose avec les icônes « ? » et nouvelle grille, la difficulté en pilule avec « Normal » en rose, 4 mots sur 10 autour d'une barre rose, la définition « voiture · 5 lettres » en carte blanche au-dessus de la grille sur un tapis rose pâle, des cases en relief avec les mots trouvés en vert et le mot choisi en rose, le message « aktuell — s'écrit en minuscules. », le pavé en touches de relief et un bouton cerné « Solution ».",
+   "image_legende": "À gauche avant, à droite maintenant."
+  },
   {
    "version": "70.2.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_wuertriet_6800.png",
    "image_alt": "Wuertriet avant et après. À gauche, l'ancien écran : une grille de cases grises plates et un champ « Votre mot de 5 lettres ». À droite, le nouveau : deux essais joués (KAFFI, FUERE) en tuiles vertes, jaunes et grises avec ✓ et ↔, la rangée en cours cerclée de vert où s'écrivent A et F, les cases vides creusées sur un tapis vert, « Touchez la grille pour écrire votre mot », les lettres déjà jouées en petites tuiles et un seul bouton « Valider ».",
    "image_legende": "À gauche avant, à droite maintenant."
-  },
-  {
-   "version": "67.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le chemin fête ce qu'une partie lui a fait gagner",
-       "texte": "Au retour sur le chemin, chaque étoile gagnée sonne, puis un niveau franchi pour la première fois fait un palier et la pastille « Niveau 2 réussi ! » ; le dernier niveau d'une région fait un grand moment et la pastille dorée « Nouvelle région ! » avec son nom. Une partie qui n'améliore pas le niveau ne fait rien, et toucher un niveau sur le chemin est un simple effleurement."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_6700.png",
-     "alt": "Deux écrans du chemin « Mon voyage ». 1. Retour d'une partie : la pastille verte « Niveau 2 réussi ! ★★☆ » se pose sur le chemin, le niveau 3 s'ouvre. 2. Le niveau 6 franchi : la pastille dorée « Nouvelle région ! Mëllerdall », le niveau 7 s'ouvre.",
-     "legende": "Un niveau franchi fait un palier, une région ouverte un grand moment."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_6700.png",
-   "image_alt": "Deux écrans du chemin « Mon voyage ». 1. Retour d'une partie : la pastille verte « Niveau 2 réussi ! ★★☆ » se pose sur le chemin, le niveau 3 s'ouvre. 2. Le niveau 6 franchi : la pastille dorée « Nouvelle région ! Mëllerdall », le niveau 7 s'ouvre.",
-   "image_legende": "Un niveau franchi fait un palier, une région ouverte un grand moment."
   }
  ]
 }
