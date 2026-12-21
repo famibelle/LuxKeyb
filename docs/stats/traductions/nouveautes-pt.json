@@ -1,4 +1,24 @@
 {
+  "70.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Zuelwuert joga-se na mesa de jogo",
+            "texte": "A conta e o seu contador mecânico aparecem num cartão branco pousado no tapete do jogo, e as quatro grafias são peças em que se toca: brancas enquanto se pode escolher, verdes ou vermelhas no veredicto, escavadas depois de o joker as apagar. Como no Wuertlück, a dificuldade escolhe-se numa pílula com três segmentos, o joker é um botão contornado, e as regras, com a origem das grafias, passam para trás do «?» do cabeçalho."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O Zuelwuert antes e depois, na primeira pergunta. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e verde-azulados, a conta 41 + 17 = 58 num cartão branco, um botão de joker cinzento, quatro respostas planas verde-azuladas, depois um botão roxo «Nouvelle partie» e o cartão das regras. À direita, o novo: o cabeçalho do Zuelwuert com os ícones «?» e novo jogo, a dificuldade numa pílula com «Normal» em verde-azulado escuro, uma barra de progresso fina, a conta 20 + 53 = 73 num cartão branco sobre um tapete verde-azulado claro, o botão de joker contornado e quatro peças brancas: «dreiundsiebzig», «dräia-siwwenzeg», «dräiasiwwenzeg» e «dräi a siwwenzeg».",
+        "legende": "Antes à esquerda, agora à direita."
+      }
+    ]
+  },
   "70.0.0": {
     "intro": "",
     "sections": [

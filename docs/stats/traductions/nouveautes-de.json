@@ -1,4 +1,24 @@
 {
+  "70.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Zuelwuert wird auf dem Spieltisch gespielt",
+            "texte": "Die Rechnung und ihr mechanisches Zählwerk stehen auf einer weißen Karte, die auf der Spielmatte liegt, und die vier Schreibweisen sind Spielsteine zum Antippen: weiß, solange man wählen kann, grün oder rot beim Urteil, vertieft, sobald der Joker sie ausschaltet. Wie in Wuertlück wählt man den Schwierigkeitsgrad in einer Pille mit drei Segmenten, der Joker ist eine umrandete Schaltfläche, und die Regeln samt Herkunft der Schreibweisen wandern hinter das „?“ in der Kopfzeile."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zuelwuert vorher und nachher, bei der ersten Frage. Links der alte Bildschirm: graue und petrolfarbene Schaltflächen für den Schwierigkeitsgrad, die Rechnung 41 + 17 = 58 auf einer weißen Karte, eine graue Joker-Schaltfläche, vier flache petrolfarbene Antworten, dann eine violette Schaltfläche „Nouvelle partie“ und die Regelkarte. Rechts der neue: die Kopfzeile von Zuelwuert mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in dunklem Petrol, ein dünner Fortschrittsbalken, die Rechnung 20 + 53 = 73 auf einer weißen Karte auf einer hellen petrolfarbenen Matte, die umrandete Joker-Schaltfläche und vier weiße Spielsteine: „dreiundsiebzig“, „dräia-siwwenzeg“, „dräiasiwwenzeg“ und „dräi a siwwenzeg“.",
+        "legende": "Links vorher, rechts jetzt."
+      }
+    ]
+  },
   "70.0.0": {
     "intro": "",
     "sections": [

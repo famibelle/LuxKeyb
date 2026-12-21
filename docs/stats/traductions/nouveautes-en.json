@@ -1,4 +1,24 @@
 {
+  "70.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Zuelwuert is played on the game table",
+            "texte": "The sum and its mechanical counter appear on a white card laid on the game's mat, and the four spellings are tiles you tap: white while you can choose, green or red at the verdict, hollowed out once the joker switches them off. As in Wuertlück, the difficulty is chosen in a three-segment pill, the joker is an outlined button, and the rules, with where the spellings come from, move behind the “?” in the header."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zuelwuert before and after, at the first question. On the left, the old screen: grey and teal difficulty buttons, the sum 41 + 17 = 58 on a white card, a grey joker button, four flat teal answers, then a purple “Nouvelle partie” button and the rules card. On the right, the new one: the Zuelwuert header with the “?” and new-game icons, the difficulty as a pill with “Normal” in dark teal, a thin progress bar, the sum 20 + 53 = 73 on a white card on a light teal mat, the outlined joker button and four white tiles: “dreiundsiebzig”, “dräia-siwwenzeg”, “dräiasiwwenzeg” and “dräi a siwwenzeg”.",
+        "legende": "Before on the left, now on the right."
+      }
+    ]
+  },
   "70.0.0": {
     "intro": "",
     "sections": [

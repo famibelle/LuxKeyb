@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.0.0",
+ "derniere_version": "70.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Zuelwuert joga-se na mesa de jogo",
+       "texte": "A conta e o seu contador mecânico aparecem num cartão branco pousado no tapete do jogo, e as quatro grafias são peças em que se toca: brancas enquanto se pode escolher, verdes ou vermelhas no veredicto, escavadas depois de o joker as apagar. Como no Wuertlück, a dificuldade escolhe-se numa pílula com três segmentos, o joker é um botão contornado, e as regras, com a origem das grafias, passam para trás do «?» do cabeçalho."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_7010.png",
+     "alt": "O Zuelwuert antes e depois, na primeira pergunta. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e verde-azulados, a conta 41 + 17 = 58 num cartão branco, um botão de joker cinzento, quatro respostas planas verde-azuladas, depois um botão roxo «Nouvelle partie» e o cartão das regras. À direita, o novo: o cabeçalho do Zuelwuert com os ícones «?» e novo jogo, a dificuldade numa pílula com «Normal» em verde-azulado escuro, uma barra de progresso fina, a conta 20 + 53 = 73 num cartão branco sobre um tapete verde-azulado claro, o botão de joker contornado e quatro peças brancas: «dreiundsiebzig», «dräia-siwwenzeg», «dräiasiwwenzeg» e «dräi a siwwenzeg».",
+     "legende": "Antes à esquerda, agora à direita."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_7010.png",
+   "image_alt": "O Zuelwuert antes e depois, na primeira pergunta. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e verde-azulados, a conta 41 + 17 = 58 num cartão branco, um botão de joker cinzento, quatro respostas planas verde-azuladas, depois um botão roxo «Nouvelle partie» e o cartão das regras. À direita, o novo: o cabeçalho do Zuelwuert com os ícones «?» e novo jogo, a dificuldade numa pílula com «Normal» em verde-azulado escuro, uma barra de progresso fina, a conta 20 + 53 = 73 num cartão branco sobre um tapete verde-azulado claro, o botão de joker contornado e quatro peças brancas: «dreiundsiebzig», «dräia-siwwenzeg», «dräiasiwwenzeg» e «dräi a siwwenzeg».",
+   "image_legende": "Antes à esquerda, agora à direita."
+  },
   {
    "version": "70.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_wuertplaz_6600.png",
    "image_alt": "Dois ecrãs do Wuertplaz. 1. Cinco palavras em dez: ZEECHE acabou de ser fixada («Zeeche : signe, signe (convenu)») e o selo dourado «Bonus surprise ! Un brillant sur la carte Zeeche» pousa na grelha. 2. A grelha terminada: «Grille terminée, 10 mots» e «Nouveau record : ★★☆ bien joué», todas as palavras riscadas a verde.",
    "image_legende": "A jogada dupla, o brilho e a grelha terminada sobem um nível."
-  },
-  {
-   "version": "65.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Kräizwuert soa no nível que a palavra merece",
-       "texte": "Uma palavra bem preenchida soa; uma série que dura, duas palavras de uma vez ou uma palavra longa, que a grelha saúda com um grito («Super!», «Wonnerbar!»), são um patamar; o brilho e a grelha terminada, um grande momento. A grelha terminada mantém os seus três abanões, cada palavra relembrada pela recapitulação faz um tique, e uma palavra mal preenchida não faz nada."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_6500.png",
-     "alt": "Dois ecrãs do Kräizwuert. 1. Duas palavras em dez: DIER acabou de ser preenchida, e o selo dourado «Bonus surprise ! Un brillant sur la carte Dier» pousa na grelha. 2. A grelha terminada, toda verde: «Grille terminée, 10 mots sur 10 ! ★★☆» e «Nouveau record en Normal : ★★☆».",
-     "legende": "O brilho e a grelha terminada são grandes momentos."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_6500.png",
-   "image_alt": "Dois ecrãs do Kräizwuert. 1. Duas palavras em dez: DIER acabou de ser preenchida, e o selo dourado «Bonus surprise ! Un brillant sur la carte Dier» pousa na grelha. 2. A grelha terminada, toda verde: «Grille terminée, 10 mots sur 10 ! ★★☆» e «Nouveau record en Normal : ★★☆».",
-   "image_legende": "O brilho e a grelha terminada são grandes momentos."
   }
  ]
 }

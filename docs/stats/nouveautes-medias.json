@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_zuelwuert_7010.png",
+        "alt": "Zuelwuert avant et après, à la première question. À gauche, l'ancien écran : des boutons de difficulté gris et sarcelle, l'opération 41 + 17 = 58 sur une carte blanche, un bouton de joker gris, quatre réponses à plat en sarcelle, puis un bouton violet « Nouvelle partie » et la carte des règles. À droite, le nouveau : l'en-tête de Zuelwuert avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en sarcelle foncé, une fine barre de progression, l'opération 20 + 53 = 73 sur une carte blanche posée sur un tapis sarcelle clair, le bouton de joker cerné et quatre tuiles blanches : « dreiundsiebzig », « dräia-siwwenzeg », « dräiasiwwenzeg » et « dräi a siwwenzeg ».",
+        "legende": "À gauche avant, à droite maintenant."
+      }
+    ]
+  },
   "70.0.0": {
     "images": [
       {
