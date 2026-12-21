@@ -9,6 +9,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [60.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Le téléphone répond à chaque geste, et plus fort aux grands moments.** Quatre crans : un tic pour une lettre, deux notes pour un mot trouvé, trois notes et une vibration nette pour un palier (combo ×2 ou ×3, joker gagné, objectif du chemin atteint, question rattrapée), une étincelle et un accord sous la pastille dorée pour un grand moment (bonus surprise, carte en plus, sans-faute, record). Un geste ne sonne qu'une fois, au cran le plus haut. Wuertlück reçoit les quatre crans ; les autres jeux suivent, un par version.
+- **Les étoiles du bilan sonnent en s'allumant** : do, mi, sol, puis l'accord du grand moment pour un record.
+
+### 🔧 Changements
+
+- **Une erreur ne fait plus rien** : ni son, ni vibration, dans les jeux comme en révision. La bonne réponse affichée suffit.
+- **Le décor de foire s'en va.** Le bonus surprise de Wuertlück s'annonce par la pastille dorée, comme dans les autres jeux, à la place du rouleau à ampoules et de son bouton « Relancer ». Le chenillard d'ampoules autour de la pochette disparaît ; la jauge de rareté reste.
+
 ## [59.1.0] - 2026-12-21
 
 ### ✨ Nouveautés
