@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [59.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Mon voyage, le chemin des niveaux.** Une route à travers le pays, du Guttland à la Stad : six régions de six niveaux. Chaque niveau est une partie de Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz ou Wuertmix, à une difficulté donnée, et le jeu s'ouvre à cette difficulté. Une étoile ouvre le niveau suivant ; un niveau se rejoue pour en gagner plus. Après le niveau le plus difficile de chaque région vient un niveau facile, pour souffler. Hors du chemin, tous les jeux restent ouverts. Le chemin s'ouvre par sa bannière, dans l'onglet des jeux.
+
 ## [58.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
