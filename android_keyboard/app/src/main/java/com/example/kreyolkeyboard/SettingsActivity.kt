@@ -6986,6 +6986,10 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var tvAttempts: TextView
         private lateinit var legendContainer: LinearLayout
         private lateinit var tvMessage: TextView
+        private lateinit var tvSerie: TextView
+
+        /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
+        internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
 
         /**
          * Le champ vient d'être rempli d'un bloc, et non lettre à lettre :
@@ -7013,6 +7017,12 @@ class SettingsActivity : AppCompatActivity() {
              * rotation pendant ce temps-là la joue dans le nouvel écran.
              */
             var finEnAttente: Boolean? = null
+
+            /** La fin est comptée : étoiles, série, brillant. Une seule fois, même après une rotation. */
+            var finComptee = false
+            var etoiles = 0
+            var serie: Etoiles.Serie? = null
+            var brillant = false
         }
 
         private val memoire by lazy {
@@ -7107,6 +7117,28 @@ class SettingsActivity : AppCompatActivity() {
                         addView(tvAttempts)
                     }
                     addView(headerRow)
+
+                    // La série de mots trouvés d'une partie à l'autre, et les
+                    // chances du brillant (GAMIFICATION-CARNET.md §10).
+                    tvSerie = TextView(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = 4 }
+                        textSize = 13f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.parseColor("#BF360C"))
+                    }
+                    addView(tvSerie)
+                    addView(TextView(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = 12 }
+                        text = getString(R.string.bonus_chances_brillant, BonusSurprise.TIRAGES / BonusSurprise.gagnantes)
+                        textSize = 11f
+                        setTextColor(Color.parseColor("#6D4C41"))
+                    })
 
                     // Grille de la partie (6 essais x 5 lettres) : un simple LinearLayout,
                     // pas une GridView — une GridView (AbsListView) vole le geste de scroll
@@ -7316,7 +7348,9 @@ class SettingsActivity : AppCompatActivity() {
                         addView(rulesTitle)
 
                         val rulesText = TextView(activity).apply {
-                            text = getString(R.string.sa_devine_le_mot_luxembourgeois_de, WuertrietData.WORD_LENGTH, WuertrietData.MAX_ATTEMPTS)
+                            text = getString(R.string.sa_devine_le_mot_luxembourgeois_de, WuertrietData.WORD_LENGTH, WuertrietData.MAX_ATTEMPTS) +
+                                "\n\n" + getString(R.string.etoiles_regle_essais) +
+                                "\n\n" + getString(R.string.bonus_regle_brillant)
                             textSize = 14f
                             setTextColor(Color.parseColor("#333333"))
                         }
@@ -7449,6 +7483,7 @@ class SettingsActivity : AppCompatActivity() {
         /** Après une rotation : la même grille d'essais, la même légende. */
         private fun reprendre() {
             Pochette.rafraichir(boutonCarnet, requireActivity())
+            majSerie()
             renderBoard()
             editGuess.isEnabled = !gameOver
             btnSubmit.isEnabled = !gameOver
@@ -7472,6 +7507,9 @@ class SettingsActivity : AppCompatActivity() {
             currentAttempt = 0
             gameOver = false
             memoire.finEnAttente = null
+            memoire.finComptee = false
+            memoire.brillant = false
+            majSerie()
             letterBestState.clear()
             enleverPochette()
             Pochette.rafraichir(boutonCarnet, activity)
@@ -7643,6 +7681,7 @@ class SettingsActivity : AppCompatActivity() {
             // dictionnaire : « Affer », pas une seconde carte « affer ».
             val forme = WuertrietData.formeCanonique(requireContext(), mot)
             val neuve = won && Carnet.ajouter(requireContext(), forme, JeuCarte.WUERTRIET)
+            compterLaFin(won, forme)
             if (won) Pochette.rafraichir(boutonCarnet, requireContext())
 
             enleverPochette()
@@ -7666,16 +7705,50 @@ class SettingsActivity : AppCompatActivity() {
 
             // Le mot et sa traduction sont déjà dans le message : pas de liste
             // de mots dessous, seulement les essais au compteur.
+            val lignes = mutableListOf(
+                if (won) resources.getQuantityString(R.plurals.trouve_en_essais, currentAttempt, currentAttempt, motEtGlose)
+                else getString(R.string.sa_le_mot_etait, motEtGlose)
+            )
+            memoire.serie?.let { s ->
+                lignes += getString(R.string.serie_en_cours, s.longueur, s.record)
+                if (s.nouveauRecord && s.longueur > 1) lignes += getString(R.string.serie_record, s.longueur)
+            }
+            if (memoire.brillant) lignes += getString(
+                R.string.bonus_brillant, WuertrietData.formeCanonique(requireContext(), targetWord)
+            )
             BilanPartie.montrer(
                 context = requireContext(),
                 titre = if (won) getString(R.string.sa_bravo) else getString(R.string.sa_domaj),
-                message = if (won) resources.getQuantityString(R.plurals.trouve_en_essais, currentAttempt, currentAttempt, motEtGlose)
-                    else getString(R.string.sa_le_mot_etait, motEtGlose),
+                message = lignes.joinToString("\n"),
                 score = if (won) currentAttempt else null,
                 sur = WuertrietData.MAX_ATTEMPTS,
                 mots = emptyList(),
+                etoiles = if (won) memoire.etoiles else null,
                 rejouer = { startNewGame() }
             )
+        }
+
+        private val cleSerie = "wuertriet"
+
+        /** La série en cours et son record, sous le titre. */
+        private fun majSerie() {
+            val ctx = context ?: return
+            val s = Etoiles.serie(ctx, cleSerie)
+            tvSerie.text = getString(R.string.serie_en_cours, s.longueur, s.record)
+        }
+
+        /**
+         * Compte la fin une seule fois : les étoiles selon les essais, la
+         * série, et le tirage du brillant pour un mot trouvé.
+         */
+        private fun compterLaFin(won: Boolean, forme: String) {
+            if (memoire.finComptee) return
+            val ctx = context ?: return
+            memoire.finComptee = true
+            memoire.etoiles = Etoiles.pourEssais(currentAttempt, won)
+            memoire.serie = Etoiles.noterSerie(ctx, cleSerie, won)
+            memoire.brillant = won && BonusSurprise.tirerBrillantSeul(hasard) && Carnet.faireBriller(ctx, forme)
+            majSerie()
         }
 
         private fun enleverPochette() {

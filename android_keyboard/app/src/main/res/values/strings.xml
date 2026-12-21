@@ -1100,4 +1100,9 @@
     <string name="etoiles_regle_mots" formatted="false">Stars: one star from half the words found, two from 80%, three when every word is found. Your best result shows under the progress bar. Grand finale: the streak still running at the end of the game earns one point per word found in a row.</string>
     <string name="etoiles_meilleur">Best result: %s</string>
     <string name="etoiles_record_simple">⭐ New record: %s</string>
+    <string name="etoiles_regle_essais">Stars: three if you find the word in 3 tries or fewer, two in 4 or 5, one on the 6th. Streak: the words found in a row, from one game to the next; a missed word resets it, a break never does.</string>
+    <string name="serie_en_cours">🔥 Streak: %1$d · record: %2$d</string>
+    <string name="serie_record">⭐ New streak record: %d</string>
+    <string name="bonus_chances_brillant">🎁 Word found: ✨ shine 1 in %d</string>
+    <string name="bonus_regle_brillant">Surprise bonus: each word found has 1 chance in 5 of getting a shine on its card. Chance never changes a card\'s rarity: it stays that of the word.</string>
 </resources>

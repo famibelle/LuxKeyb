@@ -1091,4 +1091,9 @@
     <string name="etoiles_regle_mots" formatted="false">Estrelas: uma estrela a partir de metade das palavras encontradas, duas a partir de 80 %, três quando todas as palavras são encontradas. O seu melhor resultado aparece por baixo da barra de progresso. Grande final: a série em curso no fim da partida dá um ponto por cada palavra encontrada seguida.</string>
     <string name="etoiles_meilleur">Melhor resultado: %s</string>
     <string name="etoiles_record_simple">⭐ Novo recorde: %s</string>
+    <string name="etoiles_regle_essais">Estrelas: três se encontrar a palavra em 3 tentativas ou menos, duas em 4 ou 5, uma à 6.ª. Série: as palavras encontradas seguidas, de uma partida para a outra; uma palavra falhada põe-na a zero, uma pausa nunca.</string>
+    <string name="serie_en_cours">🔥 Série: %1$d · recorde: %2$d</string>
+    <string name="serie_record">⭐ Novo recorde de série: %d</string>
+    <string name="bonus_chances_brillant">🎁 Palavra encontrada: ✨ brilho 1 em %d</string>
+    <string name="bonus_regle_brillant">Bónus surpresa: cada palavra encontrada tem 1 hipótese em 5 de receber um brilho na sua carta. O acaso nunca muda a raridade de uma carta: continua a ser a da palavra.</string>
 </resources>

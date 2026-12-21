@@ -1091,4 +1091,9 @@
     <string name="etoiles_regle_mots" formatted="false">Stären: ee Stär vun der Hallschent vun de fonnte Wierder un, zwee vun 80 % un, dräi wann all Wierder fonnt sinn. Äert bescht Resultat steet ënner der Fortschrëttsbar. Grousse Finale: D\'Serie, déi um Enn vun der Partie leeft, bréngt ee Punkt pro Wuert hannereneen.</string>
     <string name="etoiles_meilleur">Bescht Resultat: %s</string>
     <string name="etoiles_record_simple">⭐ Neie Rekord: %s</string>
+    <string name="etoiles_regle_essais">Stären: dräi, wann Dir d\'Wuert an 3 Versich oder manner fannt, zwee an 4 oder 5, ee beim 6. Serie: d\'Wierder, déi Dir hannereneen fannt, vun enger Partie zur nächster; e verpasst Wuert setzt se op null, eng Paus ni.</string>
+    <string name="serie_en_cours">🔥 Serie: %1$d · Rekord: %2$d</string>
+    <string name="serie_record">⭐ Neie Serierekord: %d</string>
+    <string name="bonus_chances_brillant">🎁 Wuert fonnt: ✨ Glanz 1 vun %d</string>
+    <string name="bonus_regle_brillant">Iwwerraschungsbonus: All fonnt Wuert huet eng Chance vun 1 op 5, datt seng Kaart e Glanz kritt. Den Zoufall ännert ni d\'Seltenheet vun enger Kaart: Si bleift déi vum Wuert.</string>
 </resources>

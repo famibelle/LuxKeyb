@@ -75,6 +75,13 @@ object BonusSurprise {
     fun tirerSansCarte(hasard: Random = Random.Default): Lot? =
         tirer(hasard)?.let { if (it == Lot.CARTE) Lot.DOUBLE else it }
 
+    /**
+     * Le tirage d'un jeu sans points ni carte en plus (Wuertriet, un mot par
+     * partie) : toutes les cases gagnantes y donnent le brillant, soit
+     * [gagnantes] sur [TIRAGES].
+     */
+    fun tirerBrillantSeul(hasard: Random = Random.Default): Boolean = tirer(hasard) != null
+
     /** Les cases des points doublés quand il n'y a pas de carte en plus : 3 sur [TIRAGES]. */
     val casesDoubleSansCarte: Int get() = Lot.DOUBLE.cases + Lot.CARTE.cases
 }
