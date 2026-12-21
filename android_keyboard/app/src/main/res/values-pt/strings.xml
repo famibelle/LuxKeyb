@@ -1081,4 +1081,7 @@
     <string name="maitrise_gain">A carta «%s» brilha agora</string>
     <string name="maitrise_bilan">🏆 Aprendido hoje: %s. Estas cartas brilham agora.</string>
     <string name="maitrise_regle">Jackpot: quando uma revisão leva uma palavra a «aprendido», a carta recebe um brilho para sempre. Não há sorte nenhuma: é a sua memória que o ganha.</string>
+    <string name="combo_regle_nombres">Combo: a partir de 2 respostas certas seguidas, cada resposta vale 2 pontos, a partir de 4 vale 3. Um erro esvazia a barra, sem perder nada.</string>
+    <string name="bonus_chances_nombres">🎁 Depois de cada resposta certa: ✨ brilho 1 em %1$d · ⚡ pontos a dobrar %2$d em %3$d</string>
+    <string name="bonus_regle_nombres">Bónus surpresa: depois de cada resposta certa, 1 hipótese em 5 de ganhar um bónus. 1 em 20 de a carta do número ganhar um brilho, 3 em 20 de a resposta contar a dobrar. O acaso nunca muda a raridade de uma carta: continua a ser a do número.</string>
 </resources>

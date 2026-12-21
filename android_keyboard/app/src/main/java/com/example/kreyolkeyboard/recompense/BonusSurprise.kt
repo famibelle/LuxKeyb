@@ -66,4 +66,15 @@ object BonusSurprise {
 
     /** Le tirage d'une bonne réponse. */
     fun tirer(hasard: Random = Random.Default): Lot? = lot(hasard.nextInt(TIRAGES))
+
+    /**
+     * Le tirage d'un jeu qui n'a pas de carte en plus à donner (Zuelwuert :
+     * offrir un nombre qu'on n'a pas écrit n'apprendrait rien) : la case de
+     * la carte y compte double, et les chances affichées le disent.
+     */
+    fun tirerSansCarte(hasard: Random = Random.Default): Lot? =
+        tirer(hasard)?.let { if (it == Lot.CARTE) Lot.DOUBLE else it }
+
+    /** Les cases des points doublés quand il n'y a pas de carte en plus : 3 sur [TIRAGES]. */
+    val casesDoubleSansCarte: Int get() = Lot.DOUBLE.cases + Lot.CARTE.cases
 }

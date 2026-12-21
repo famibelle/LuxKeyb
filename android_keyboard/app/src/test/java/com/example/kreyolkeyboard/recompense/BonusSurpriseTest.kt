@@ -45,4 +45,18 @@ class BonusSurpriseTest {
         // Sans série, il n'y a rien à doubler.
         assertEquals(etat.apres(false), etat.apres(false).doubler())
     }
+
+    @Test
+    fun `sans carte en plus la case de la carte compte double`() {
+        val tirages = (0 until BonusSurprise.TIRAGES).map { case ->
+            BonusSurprise.tirerSansCarte(object : kotlin.random.Random() {
+                override fun nextBits(bitCount: Int) = 0
+                override fun nextInt(until: Int) = case
+            })
+        }
+        assertEquals(1, tirages.count { it == BonusSurprise.Lot.BRILLANT })
+        assertEquals(BonusSurprise.casesDoubleSansCarte, tirages.count { it == BonusSurprise.Lot.DOUBLE })
+        assertEquals(0, tirages.count { it == BonusSurprise.Lot.CARTE })
+        assertEquals(3, BonusSurprise.casesDoubleSansCarte)
+    }
 }

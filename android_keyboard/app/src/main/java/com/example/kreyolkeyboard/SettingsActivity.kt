@@ -8686,6 +8686,11 @@ class SettingsActivity : AppCompatActivity() {
 
         /** Le nombre de la question, sur ses roues : voir [Compteur]. */
         private lateinit var compteur: CompteurView
+        private lateinit var jaugeCombo: JaugeCombo
+        private var pastilleBonus: View? = null
+
+        /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
+        internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
 
         /** La bonne graphie, qui tombe sous le compteur une fois la réponse donnée. */
         private lateinit var motTombe: LinearLayout
@@ -8707,6 +8712,15 @@ class SettingsActivity : AppCompatActivity() {
             var difficulty = ZuelenDifficulty.NORMALE
             val gagnes = LinkedHashMap<String, Int>()
             val neuves = mutableSetOf<String>()
+            /** La série de bonnes réponses et les points de la manche. */
+            var combo = Combo.Etat()
+            /** Ce que la question en cours a rapporté de plus : le bonus. */
+            var annonces: List<String> = emptyList()
+            /** La fin de manche est comptée : étoiles, record et bouquet final. */
+            var finComptee = false
+            var etoiles = 0
+            var bouquet = 0
+            var record = false
         }
 
         private val memoire by lazy {
@@ -8728,6 +8742,9 @@ class SettingsActivity : AppCompatActivity() {
         private var difficulty: ZuelenDifficulty
             get() = memoire.difficulty
             set(valeur) { memoire.difficulty = valeur }
+        private var combo: Combo.Etat
+            get() = memoire.combo
+            set(valeur) { memoire.combo = valeur }
 
         private lateinit var boutonCarnet: TextView
 
@@ -8861,6 +8878,34 @@ class SettingsActivity : AppCompatActivity() {
                         progress = 0
                     }
                     addView(progressBar)
+
+                    // Le combo, comme dans Wuertlück : les bonnes réponses
+                    // d'affilée font monter les points.
+                    jaugeCombo = JaugeCombo(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = 16 }
+                    }
+                    addView(jaugeCombo)
+
+                    // Les chances du bonus surprise, toujours à l'écran
+                    // (GAMIFICATION-CARNET.md §10).
+                    addView(TextView(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { topMargin = -8; bottomMargin = 14 }
+                        text = getString(
+                            R.string.bonus_chances_nombres,
+                            BonusSurprise.Lot.BRILLANT.surN,
+                            BonusSurprise.casesDoubleSansCarte,
+                            BonusSurprise.TIRAGES
+                        )
+                        textSize = 11f
+                        setTextColor(Color.parseColor("#6D4C41"))
+                        setPadding(8, 0, 8, 0)
+                    })
 
                     // Carte de l'opération
                     val operationCard = LinearLayout(activity).apply {
@@ -9028,7 +9073,10 @@ class SettingsActivity : AppCompatActivity() {
                         })
 
                         addView(TextView(activity).apply {
-                            text = getString(R.string.sa_une_multiplication_et_quatre_facons)
+                            text = getString(R.string.sa_une_multiplication_et_quatre_facons) +
+                                "\n\n" + getString(R.string.combo_regle_nombres) +
+                                "\n\n" + getString(R.string.bonus_regle_nombres) +
+                                "\n\n" + getString(R.string.etoiles_regle)
                             textSize = 14f
                             setLineSpacing(0f, 1.2f)
                             setTextColor(Color.parseColor("#333333"))
@@ -9076,6 +9124,11 @@ class SettingsActivity : AppCompatActivity() {
             answered = false
             gagnes.clear()
             neuves.clear()
+            combo = Combo.Etat()
+            memoire.annonces = emptyList()
+            memoire.finComptee = false
+            jaugeCombo.montrer(combo, anime = false)
+            Fanfare.retirer(pastilleBonus)
             enleverPochette()
             context?.let { Pochette.rafraichir(boutonCarnet, it) }
             tvScore.text = "0 / ${round.size.coerceAtLeast(1)}"
@@ -9094,22 +9147,83 @@ class SettingsActivity : AppCompatActivity() {
             tvScore.text = "$score / ${round.size}"
             progressBar.max = maxOf(1, round.size)
             val choisi = memoire.choisi
+            val annonces = memoire.annonces
             progressBar.progress = if (choisi >= 0) questionIndex + 1 else questionIndex
             highlightDifficulty()
             renderQuestion(anime = false)
             if (choisi >= 0) {
                 answered = true
                 memoire.choisi = choisi
+                memoire.annonces = annonces
+                jaugeCombo.montrer(combo, anime = false, annonces = annonces)
                 montrerVerdict(choisi, anime = false)
             }
         }
 
         private fun highlightDifficulty() {
+            val ctx = context ?: return
             for (i in 0 until difficultyRow.childCount) {
                 val bouton = difficultyRow.getChildAt(i) as Button
                 val actif = bouton.tag == difficulty
                 bouton.setBackgroundColor(if (actif) couleurNeutre else couleurInerte)
+                // Le meilleur résultat de cette difficulté, en étoiles.
+                val niveau = bouton.tag as ZuelenDifficulty
+                val record = Etoiles.record(ctx, cleEtoiles(niveau))
+                bouton.text = getString(niveau.label) + if (record > 0) " " + Etoiles.texte(record) else ""
             }
+        }
+
+        private fun cleEtoiles(niveau: ZuelenDifficulty) = "zuelwuert_" + niveau.name
+
+        /** Compte la fin de manche une seule fois : bouquet final, étoiles, record. */
+        private fun compterLaFin() {
+            if (memoire.finComptee) return
+            val ctx = context ?: return
+            memoire.finComptee = true
+            memoire.bouquet = Etoiles.bouquet(combo.serie)
+            combo = combo.copy(points = combo.points + memoire.bouquet)
+            memoire.etoiles = Etoiles.pour(score, round.size)
+            memoire.record = Etoiles.noter(ctx, cleEtoiles(difficulty), memoire.etoiles)
+            jaugeCombo.montrer(combo, anime = false)
+            highlightDifficulty()
+        }
+
+        /**
+         * Fait avancer le combo après une réponse, et tire le bonus surprise
+         * d'une bonne réponse : un brillant sur la carte du nombre, ou les
+         * points doublés. Une erreur vide la jauge, sans rien de plus.
+         */
+        private fun compterCombo(forme: String, juste: Boolean) {
+            val ctx = context ?: return
+            combo = combo.apres(juste)
+            val anime = !Pochette.animationsReduites(ctx)
+            val annonces = mutableListOf<String>()
+            var lot = if (juste) BonusSurprise.tirerSansCarte(hasard) else null
+            if (lot == BonusSurprise.Lot.BRILLANT) {
+                if (Carnet.faireBriller(ctx, forme)) {
+                    Pochette.rafraichir(boutonCarnet, ctx)
+                    annonces += getString(R.string.bonus_brillant, forme)
+                } else {
+                    lot = BonusSurprise.Lot.DOUBLE
+                }
+            }
+            if (lot == BonusSurprise.Lot.DOUBLE) {
+                val avant = combo.points
+                combo = combo.doubler()
+                annonces += getString(R.string.bonus_double, combo.points - avant)
+            }
+            memoire.annonces = annonces
+            jaugeCombo.montrer(combo, anime, annonces)
+            Fanfare.retirer(pastilleBonus)
+            if (lot == null) return
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            val question = round.getOrNull(questionIndex)
+            val juste = question?.options?.indexOfFirst { it.juste } ?: -1
+            val hauteur = if (juste >= 0 && juste < optionButtons.size / 2) 0.75f else 0.25f
+            pastilleBonus = Fanfare.afficher(
+                hote, optionsContainer, getString(R.string.bonus_titre), annonces.last(),
+                BonusSurprise.STYLE, anime, hauteur
+            )
         }
 
         /**
@@ -9121,6 +9235,9 @@ class SettingsActivity : AppCompatActivity() {
             val question = round[questionIndex]
             answered = false
             memoire.choisi = -1
+
+            memoire.annonces = emptyList()
+            jaugeCombo.montrer(combo, anime = false)
 
             tvProgress.text = getString(R.string.sa_question, questionIndex + 1, round.size)
             tvOperation.text = question.avantLeNombre
@@ -9172,6 +9289,7 @@ class SettingsActivity : AppCompatActivity() {
                 tvScore.text = "$score / ${round.size}"
                 encarter(choix.texte, question.nombre)
             }
+            compterCombo(choix.texte, choix.juste)
 
             montrerVerdict(position)
         }
@@ -9347,6 +9465,8 @@ class SettingsActivity : AppCompatActivity() {
         /** La pochette d'abord, le bilan de manche ensuite. */
         private fun endRound() {
             val manche = round
+            compterLaFin()
+            Fanfare.retirer(pastilleBonus)
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,
@@ -9367,14 +9487,27 @@ class SettingsActivity : AppCompatActivity() {
                 score * 2 >= total -> resources.getQuantityString(R.plurals.score_bonnes_reponses, score, score, total)
                 else -> resources.getQuantityString(R.plurals.score_bonnes_reponses_relance, score, score, total)
             }
+            val points = combo.points
+            val lignes = mutableListOf(message)
+            lignes += getString(
+                R.string.combo_bilan,
+                resources.getQuantityString(R.plurals.combo_points, points, points)
+            )
+            if (memoire.bouquet > 0) lignes += resources.getQuantityString(
+                R.plurals.bouquet_final, memoire.bouquet, combo.serie, memoire.bouquet
+            )
+            if (memoire.record) lignes += getString(
+                R.string.etoiles_record, getString(difficulty.label), Etoiles.texte(memoire.etoiles)
+            )
             // Le nombre est la traduction de son écriture en lettres.
             BilanPartie.montrer(
                 context = requireContext(),
                 titre = if (score * 2 >= total) getString(R.string.sa_bravo) else getString(R.string.sa_encore_un_effort),
-                message = message,
+                message = lignes.joinToString("\n"),
                 score = score,
                 sur = total,
                 mots = gagnes.map { (forme, valeur) -> BilanPartie.Mot(forme, valeur.toString()) },
+                etoiles = memoire.etoiles,
                 rejouer = { startNewRound() }
             )
         }
@@ -9386,6 +9519,7 @@ class SettingsActivity : AppCompatActivity() {
 
         override fun onDestroyView() {
             super.onDestroyView()
+            Fanfare.retirer(pastilleBonus)
             enleverPochette()
             optionButtons.clear()
             rootView = null

@@ -1081,4 +1081,7 @@
     <string name="maitrise_gain">D\'Kaart „%s“ glänzt elo</string>
     <string name="maitrise_bilan">🏆 Haut geléiert: %s. Dës Kaarte glänzen elo.</string>
     <string name="maitrise_regle">Jackpot: Wann eng Widderhuelung e Wuert op „geléiert“ bréngt, kritt seng Kaart fir ëmmer e Glanz. Do ass kee Gléck derbäi: Ärt Gedächtnis gewënnt en.</string>
+    <string name="combo_regle_nombres">Combo: Vun 2 richtegen Äntwerten hannereneen u gëtt all Äntwert 2 Punkten, vu 4 un 3. E Feeler mécht d\'Leescht eidel, mee et geet näischt verluer.</string>
+    <string name="bonus_chances_nombres">🎁 No all richteger Äntwert: ✨ Glanz 1 vun %1$d · ⚡ duebel Punkten %2$d vun %3$d</string>
+    <string name="bonus_regle_nombres">Iwwerraschungsbonus: No all richteger Äntwert gëtt et eng Chance vun 1 op 5 op e Bonus. An 1 vun 20 Fäll kritt d\'Kaart vun der Zuel e Glanz, an 3 vun 20 zielt d\'Äntwert duebel. Den Zoufall ännert ni d\'Seltenheet vun enger Kaart: Si bleift déi vun der Zuel.</string>
 </resources>

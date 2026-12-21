@@ -1090,4 +1090,7 @@
     <string name="maitrise_gain">The “%s” card now shines</string>
     <string name="maitrise_bilan">🏆 Learnt today: %s. These cards now shine.</string>
     <string name="maitrise_regle">Jackpot: when a review takes a word to “learnt”, its card gets a shine for good. No luck involved: your memory wins it.</string>
+    <string name="combo_regle_nombres">Combo: from 2 right answers in a row, each answer is worth 2 points, from 4 it is worth 3. A mistake empties the gauge, and you lose nothing.</string>
+    <string name="bonus_chances_nombres">🎁 After each right answer: ✨ shine 1 in %1$d · ⚡ double points %2$d in %3$d</string>
+    <string name="bonus_regle_nombres">Surprise bonus: after each right answer, 1 chance in 5 to win a bonus. 1 in 20 that the number\'s card gets a shiny finish, 3 in 20 that the answer counts double. Chance never changes a card\'s rarity: it stays that of the number.</string>
 </resources>
