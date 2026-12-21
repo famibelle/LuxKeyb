@@ -1,4 +1,24 @@
 {
+  "53.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Zuelwuert tem um joker que retira duas grafias erradas",
+            "texte": "Ganha-se acertando 3 respostas seguidas. Só pode ter um de cada vez, e acaba com a partida. O botão do joker, por cima das opções, diz sempre como o ganhar."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O joker do Zuelwuert, em quatro ecrãs. 1. Depois de uma terceira resposta certa seguida (5 × 5 = 25), o medidor mostra «Joker gagné : 3 bonnes réponses d'affilée» e aparece um botão cor de laranja por cima das opções: «Joker : retirer deux mauvaises réponses». 2. Na pergunta seguinte, 14 + 51 = 65, o botão cor de laranja espera por cima das quatro grafias. 3. O joker foi jogado: «sechsafofzeg» e «fënnef a sechzeg» apagam-se, ficam «fünfundsechzig» e «fënnefasechzeg», e o botão diz «Joker utilisé». 4. «fënnefasechzeg» está a verde: «Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.»",
+        "legende": "Três respostas certas seguidas dão um joker, que retira duas grafias erradas."
+      }
+    ]
+  },
   "53.0.0": {
     "intro": "",
     "sections": [

@@ -1,4 +1,24 @@
 {
+  "53.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Zuelwuert has a joker that removes two wrong spellings",
+            "texte": "You win it by getting 3 right answers in a row. You hold only one at a time, and it ends with the game. The joker button, above the options, always says how to win it."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zuelwuert's joker, in four screens. 1. After a third right answer in a row (5 × 5 = 25), the gauge says “Joker gagné : 3 bonnes réponses d'affilée” and an orange button appears above the options: “Joker : retirer deux mauvaises réponses”. 2. On the next question, 14 + 51 = 65, the orange button waits above the four spellings. 3. The joker is played: “sechsafofzeg” and “fënnef a sechzeg” fade out, “fünfundsechzig” and “fënnefasechzeg” remain, and the button says “Joker utilisé”. 4. “fënnefasechzeg” is green: “Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.”",
+        "legende": "Three right answers in a row give a joker, which removes two wrong spellings."
+      }
+    ]
+  },
   "53.0.0": {
     "intro": "",
     "sections": [

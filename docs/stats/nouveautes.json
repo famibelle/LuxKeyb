@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "53.0.0",
+ "derniere_version": "53.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "53.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Zuelwuert a un joker qui retire deux mauvaises orthographes",
+       "texte": "Il se gagne en enchaînant 3 bonnes réponses. Vous n'en tenez qu'un à la fois, et il s'arrête à la fin de la partie. Le bouton du joker, au-dessus des propositions, dit toujours comment le gagner."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_joker_5310.png",
+     "alt": "Le joker de Zuelwuert, en quatre écrans. 1. Après une troisième bonne réponse d'affilée (5 × 5 = 25), la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, 14 + 51 = 65, le bouton orange attend au-dessus des quatre orthographes. 3. Le joker est joué : « sechsafofzeg » et « fënnef a sechzeg » s'éteignent, il reste « fünfundsechzig » et « fënnefasechzeg », et le bouton dit « Joker utilisé ». 4. « fënnefasechzeg » est vert : « Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord. »",
+     "legende": "Trois bonnes réponses d'affilée donnent un joker, qui retire deux mauvaises orthographes."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_joker_5310.png",
+   "image_alt": "Le joker de Zuelwuert, en quatre écrans. 1. Après une troisième bonne réponse d'affilée (5 × 5 = 25), la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, 14 + 51 = 65, le bouton orange attend au-dessus des quatre orthographes. 3. Le joker est joué : « sechsafofzeg » et « fënnef a sechzeg » s'éteignent, il reste « fünfundsechzig » et « fënnefasechzeg », et le bouton dit « Joker utilisé ». 4. « fënnefasechzeg » est vert : « Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord. »",
+   "image_legende": "Trois bonnes réponses d'affilée donnent un joker, qui retire deux mauvaises orthographes."
+  },
   {
    "version": "53.0.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_relance_5220.png",
    "image_alt": "Le quasi-gain et « Encore un coup » dans Wuertlück, en cinq écrans. 1. Après une bonne réponse, un rouleau de foire brun à ampoules s'est arrêté sur « Points ×2 », encadré d'orange ; juste dessous, on lit « Brillant ». Sous le rouleau : « Presque ! », « Points doublés : +1 », « Le brillant était juste à côté. » 2. Le rouleau est parti ; le bouton du bas dit « Relancer : un nouveau mot ». 3. En fin de partie : « 9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée. », avec les boutons « Réviser un mot : Hond » et « Voir le résultat ». 4. « Que veut dire « Hond » ? » : la réponse « chien » est verte, et « Richteg ! Hond : chien. Vous rejouez la question manquée. » 5. La phrase manquée revient ; « Press » est vert et « Rattrapé ! La carte « Press » est à vous. »",
    "image_legende": "Le rouleau montre ce qui était juste à côté ; en fin de partie, un mot du carnet permet de rattraper une question manquée."
-  },
-  {
-   "version": "52.1.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Un bonus surprise après les bonnes réponses de Wuertlück",
-       "texte": "Après chaque bonne réponse, une chance sur 5 de gagner un bonus : un brillant sur la carte du mot (1 sur 20), une carte en plus (1 sur 20), ou des points doublés (1 sur 10). Les chances sont écrites sous la jauge. Une carte brillante se reconnaît à ses reflets irisés et à ses étincelles dans les coins, dans le carnet comme dans la pochette. Le hasard ne change jamais la rareté d'une carte : elle reste celle du mot."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
-     "alt": "Le bonus surprise de Wuertlück, en quatre images. Sous la jauge du combo, une ligne donne les chances : « Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10 ». 1. Une pastille brune aux lettres dorées, « Bonus surprise ! », annonce « Un brillant sur la carte Liewe ». 2. « Carte en plus : Taux (taux d'intérêt, taux) ». 3. « Points doublés : +3 », et la jauge passe à 11 points. 4. La carte « Liewe » deux fois : à gauche telle quelle, à droite brillante, couverte de reflets irisés roses, dorés et bleus, avec une étincelle blanche dans chaque coin.",
-     "legende": "Après une bonne réponse, une chance sur 5 de gagner un brillant, une carte ou des points doublés ; les chances sont écrites à l'écran."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
-   "image_alt": "Le bonus surprise de Wuertlück, en quatre images. Sous la jauge du combo, une ligne donne les chances : « Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10 ». 1. Une pastille brune aux lettres dorées, « Bonus surprise ! », annonce « Un brillant sur la carte Liewe ». 2. « Carte en plus : Taux (taux d'intérêt, taux) ». 3. « Points doublés : +3 », et la jauge passe à 11 points. 4. La carte « Liewe » deux fois : à gauche telle quelle, à droite brillante, couverte de reflets irisés roses, dorés et bleus, avec une étincelle blanche dans chaque coin.",
-   "image_legende": "Après une bonne réponse, une chance sur 5 de gagner un brillant, une carte ou des points doublés ; les chances sont écrites à l'écran."
   }
  ]
 }

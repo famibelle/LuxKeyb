@@ -1,4 +1,24 @@
 {
+  "53.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Zuelwuert hat einen Joker, der zwei falsche Schreibweisen entfernt",
+            "texte": "Sie gewinnen ihn mit 3 richtigen Antworten in Folge. Sie haben immer nur einen, und er endet mit der Partie. Die Joker-Taste über den Antworten sagt immer, wie man ihn gewinnt."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Joker von Zuelwuert, in vier Bildschirmen. 1. Nach der dritten richtigen Antwort in Folge (5 × 5 = 25) zeigt die Leiste „Joker gagné : 3 bonnes réponses d'affilée“, und über den Antworten erscheint eine orange Taste: „Joker : retirer deux mauvaises réponses“. 2. Bei der nächsten Frage, 14 + 51 = 65, wartet die orange Taste über den vier Schreibweisen. 3. Der Joker ist gespielt: „sechsafofzeg“ und „fënnef a sechzeg“ werden blass, „fünfundsechzig“ und „fënnefasechzeg“ bleiben, und die Taste zeigt „Joker utilisé“. 4. „fënnefasechzeg“ ist grün: „Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.“",
+        "legende": "Drei richtige Antworten in Folge bringen einen Joker, der zwei falsche Schreibweisen entfernt."
+      }
+    ]
+  },
   "53.0.0": {
     "intro": "",
     "sections": [
