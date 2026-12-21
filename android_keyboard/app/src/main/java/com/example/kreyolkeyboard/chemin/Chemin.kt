@@ -1,0 +1,160 @@
+package com.example.kreyolkeyboard.chemin
+
+import android.content.Context
+
+/**
+ * Le chemin des niveaux : une route à travers le pays, une région par monde.
+ *
+ * Chaque niveau est une partie d'un jeu qui donne des étoiles, à une
+ * difficulté fixée. Une étoile ouvre le niveau suivant ; un niveau se rejoue
+ * quand on veut, pour en gagner plus, et rejouer c'est revoir ses mots. Après
+ * le niveau le plus difficile de chaque monde vient un niveau « pour
+ * souffler », en facile.
+ *
+ * Le chemin ne propose qu'un ordre : en dehors de lui, les jeux restent tous
+ * ouverts, à toutes les difficultés (GAMIFICATION-CARNET.md §10). Rien ne se
+ * perd avec le temps, rien ne se tire au hasard.
+ *
+ * Les étoiles arrivent par [surEtoiles], appelé par
+ * [com.example.kreyolkeyboard.recompense.Etoiles.noter] : chaque jeu note
+ * déjà ses étoiles par une clé « jeu_DIFFICULTÉ » ; quand cette clé est celle
+ * du niveau lancé depuis le chemin, le niveau les garde.
+ */
+object Chemin {
+
+    /** Les régions, du premier monde au dernier. Leurs noms sont luxembourgeois dans toutes les langues. */
+    enum class Monde(val nom: String, val couleurHaut: Long, val couleurBas: Long) {
+        GUTTLAND("Guttland", 0xFFFFF8E1, 0xFFFFF3C4),
+        MELLERDALL("Mëllerdall", 0xFFE8F5E9, 0xFFFFF8E1),
+        EISLEK("Éislek", 0xFFE0F2F1, 0xFFE8F5E9),
+        MUSEL("Musel", 0xFFE3F2FD, 0xFFE0F2F1),
+        MINETT("Minett", 0xFFFBE9E7, 0xFFE3F2FD),
+        STAD("Stad", 0xFFEDE7F6, 0xFFFBE9E7)
+    }
+
+    /**
+     * Un jeu du chemin : son nom (celui du hub) et le début de sa clé
+     * d'étoiles. Wuertriet et Wuertsich n'y sont pas : le premier compte ses
+     * étoiles au mot, le second n'en donne pas.
+     */
+    enum class JeuDuChemin(val nom: String, val prefixe: String, val aDesDifficultes: Boolean = true) {
+        WUERTLUECK("Wuertlück", "wuertlueck"),
+        KRAIZWUERT("Kräizwuert", "kraizwuert"),
+        ZUELWUERT("Zuelwuert", "zuelwuert"),
+        WUERTPLAZ("Wuertplaz", "wuertplaz"),
+        WUERTMIX("Wuertmix", "wuertmix", aDesDifficultes = false)
+    }
+
+    /** Les difficultés, dans l'ordre des trois boutons de chaque jeu. */
+    enum class Palier(val nomCle: String) { FACILE("FACILE"), NORMALE("NORMALE"), DIFFICILE("DIFFICILE") }
+
+    data class Niveau(
+        /** De 1 au dernier, dans l'ordre du chemin. */
+        val numero: Int,
+        val monde: Monde,
+        val jeu: JeuDuChemin,
+        val palier: Palier,
+        /** Le niveau facile qui suit le plus difficile de son monde. */
+        val pourSouffler: Boolean
+    ) {
+        /** La clé d'étoiles que le jeu note à la fin d'une partie de ce niveau. */
+        val cle: String get() = if (jeu.aDesDifficultes) jeu.prefixe + "_" + palier.nomCle else jeu.prefixe
+    }
+
+    const val PAR_MONDE = 6
+
+    /** Les étoiles d'un niveau, au plus. */
+    const val etoilesMax = 3
+
+    /** Le rang du niveau pour souffler dans son monde : juste après le plus difficile. */
+    const val RANG_SOUFFLE = 4
+
+    /**
+     * Les paliers de chaque monde, rang par rang. La difficulté monte de monde
+     * en monde ; le rang 3 est le sommet de chacun, le rang 4 la respiration.
+     */
+    private val PALIERS: List<List<Palier>> = run {
+        val f = Palier.FACILE; val n = Palier.NORMALE; val d = Palier.DIFFICILE
+        listOf(
+            listOf(f, f, n, n, f, n),
+            listOf(f, n, n, d, f, n),
+            listOf(n, n, d, d, f, n),
+            listOf(n, n, d, d, f, n),
+            listOf(n, d, d, d, f, n),
+            listOf(n, d, d, d, f, d)
+        )
+    }
+
+    val NIVEAUX: List<Niveau> = Monde.values().flatMapIndexed { m, monde ->
+        (0 until PAR_MONDE).map { rang ->
+            val i = m * PAR_MONDE + rang
+            Niveau(
+                numero = i + 1,
+                monde = monde,
+                // Les jeux tournent ; le décalage par monde évite qu'un monde
+                // commence toujours par le même.
+                jeu = JeuDuChemin.values()[(i + m) % JeuDuChemin.values().size],
+                palier = PALIERS[m][rang],
+                pourSouffler = rang == RANG_SOUFFLE
+            )
+        }
+    }
+
+    fun niveau(numero: Int): Niveau? = NIVEAUX.getOrNull(numero - 1)
+
+    // ---- Ce qui est gardé : les étoiles de chaque niveau et le niveau lancé.
+
+    private const val PREFS = "chemin"
+    private const val EN_COURS = "en_cours"
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    fun etoiles(ctx: Context, numero: Int): Int = prefs(ctx).getInt("n_$numero", 0)
+
+    /** Les étoiles de tout le chemin, celles du compteur en tête. */
+    fun total(ctx: Context): Int = NIVEAUX.sumOf { etoiles(ctx, it.numero) }
+
+    fun totalDuMonde(ctx: Context, monde: Monde): Int =
+        NIVEAUX.filter { it.monde == monde }.sumOf { etoiles(ctx, it.numero) }
+
+    /** Ouvert : le premier niveau, et tout niveau dont le précédent a au moins une étoile. */
+    fun ouvert(ctx: Context, numero: Int): Boolean =
+        numero == 1 || (numero in 2..NIVEAUX.size && etoiles(ctx, numero - 1) > 0)
+
+    fun mondeOuvert(ctx: Context, monde: Monde): Boolean =
+        ouvert(ctx, monde.ordinal * PAR_MONDE + 1)
+
+    /** Le niveau où l'on en est : le premier ouvert sans étoile, sinon le dernier. */
+    fun actuel(ctx: Context): Int =
+        NIVEAUX.firstOrNull { ouvert(ctx, it.numero) && etoiles(ctx, it.numero) == 0 }?.numero ?: NIVEAUX.size
+
+    /** Le niveau lancé depuis le chemin, s'il y en a un en cours. */
+    fun enCours(ctx: Context): Niveau? = niveau(prefs(ctx).getInt(EN_COURS, 0))
+
+    /** Lance [numero] : les étoiles du jeu iront à ce niveau jusqu'à [quitter]. */
+    fun lancer(ctx: Context, numero: Int) {
+        if (niveau(numero) != null && ouvert(ctx, numero)) prefs(ctx).edit().putInt(EN_COURS, numero).apply()
+    }
+
+    fun quitter(ctx: Context) {
+        prefs(ctx).edit().remove(EN_COURS).apply()
+    }
+
+    /**
+     * La difficulté à ouvrir pour le jeu [prefixe], s'il est lancé depuis le
+     * chemin : 1 facile, 2 normal, 3 difficile, comme les `level` des jeux.
+     */
+    fun difficulteDemandee(ctx: Context, prefixe: String): Int? =
+        enCours(ctx)?.takeIf { it.jeu.prefixe == prefixe && it.jeu.aDesDifficultes }?.let { it.palier.ordinal + 1 }
+
+    /**
+     * Les étoiles d'une partie, venues de `Etoiles.noter`. Gardées par le
+     * niveau en cours si la clé est la sienne, et seulement si c'est mieux.
+     * Rend vrai si le niveau a gagné des étoiles.
+     */
+    fun surEtoiles(ctx: Context, cle: String, etoiles: Int): Boolean {
+        val niveau = enCours(ctx) ?: return false
+        if (niveau.cle != cle || etoiles <= etoiles(ctx, niveau.numero)) return false
+        prefs(ctx).edit().putInt("n_${niveau.numero}", etoiles.coerceAtMost(3)).apply()
+        return true
+    }
+}
