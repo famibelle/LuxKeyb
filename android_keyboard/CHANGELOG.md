@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [64.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertsich répond à chaque mot.** Chaque lettre traversée fait un tic ; un mot trouvé sonne ; un mot qui gagne un bonus sonne en grand moment, sous la pastille dorée, et lui seul. La grille finie vibre avant que la pochette s'ouvre. Un tracé qui ne forme pas un mot ne fait rien, et des mots trouvés très vite ne font pas une sirène : deux grands moments à moins d'une demi-seconde ne sonnent qu'une fois.
+
 ## [63.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
