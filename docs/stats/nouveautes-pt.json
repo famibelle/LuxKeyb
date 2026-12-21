@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "54.0.0",
+ "derniere_version": "55.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "55.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertriet dá estrelas e conta a sua série",
+       "texte": "Três estrelas se encontrar a palavra em 3 tentativas ou menos, duas em 4 ou 5, uma à 6.ª. A série conta as palavras encontradas seguidas de uma partida para a outra, com o seu recorde, mostrados por baixo do título; uma palavra falhada põe-na a zero, uma pausa nunca. Cada palavra encontrada tem 1 hipótese em 5 de receber um brilho na sua carta, com as hipóteses mostradas."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
+     "alt": "As recompensas do Wuertriet, em três ecrãs. 1. Uma partida nova: por baixo do título, «Série : 3 · record : 3» e «Mot trouvé : brillant 1 sur 5». 2. O balanço: três estrelas douradas por cima de «2 / 6», depois «Trouvé en 2 essais : AFFER», «victime, offrande», «Série : 4 · record : 4», «Nouveau record de série : 4» e «Un brillant sur la carte Affer». 3. A grelha depois da partida, AFFER a verde, e por baixo do título «Série : 4 · record : 4».",
+     "legende": "Estrelas segundo as tentativas, uma série de uma partida para a outra e um brilho a ganhar."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
+   "image_alt": "As recompensas do Wuertriet, em três ecrãs. 1. Uma partida nova: por baixo do título, «Série : 3 · record : 3» e «Mot trouvé : brillant 1 sur 5». 2. O balanço: três estrelas douradas por cima de «2 / 6», depois «Trouvé en 2 essais : AFFER», «victime, offrande», «Série : 4 · record : 4», «Nouveau record de série : 4» e «Un brillant sur la carte Affer». 3. A grelha depois da partida, AFFER a verde, e por baixo do título «Série : 4 · record : 4».",
+   "image_legende": "Estrelas segundo as tentativas, uma série de uma partida para a outra e um brilho a ganhar."
+  },
   {
    "version": "54.0.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_joker_5240.png",
    "image_alt": "O joker do Wuertlück, em quatro ecrãs. 1. Depois de uma terceira resposta certa seguida, o medidor mostra «Joker gagné : 3 bonnes réponses d'affilée» e aparece um botão cor de laranja por cima das opções: «Joker : retirer deux mauvaises réponses». 2. Na pergunta seguinte, o botão cor de laranja espera por cima das quatro opções azuis. 3. O joker foi jogado: «Press» e «Grenz» apagam-se, ficam «Police» e «Bank», e o botão diz «Joker utilisé». 4. «Bank» está a verde: «Richteg ! (Bank : banque)».",
    "image_legende": "Três respostas certas seguidas ou uma palavra de 9 letras dão um joker, que retira duas respostas erradas."
-  },
-  {
-   "version": "52.3.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertlück dá estrelas no fim de cada partida",
-       "texte": "Uma estrela a partir de 5 respostas certas em 10, duas a partir de 8, três sem erros. Acendem-se uma a uma por cima da pontuação, e o seu melhor resultado fica no botão da dificuldade («Normal ★★☆»). Um novo recorde é anunciado no balanço. Grande final: a série em curso no fim da partida dá um ponto por cada resposta seguida."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
-     "alt": "As estrelas do Wuertlück, em dois ecrãs. 1. O balanço de uma partida sem erros: três estrelas douradas por cima do contador «10 / 10», depois «Sans faute : 10 sur 10 !», «Combo : 36 points», «Bouquet final : série de 10, +10 points» e «Nouveau record en Normal : ★★★», com as palavras da partida e a sua tradução por baixo. 2. O jogo depois da partida: os botões de dificuldade mostram «Facile ★★☆» e «Normal ★★★»; o medidor do combo está cheio, «COMBO · 10 D'AFFILÉE», 36 pontos, ×3.",
-     "legende": "Uma a três estrelas por partida, e o melhor resultado fica no botão da dificuldade."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
-   "image_alt": "As estrelas do Wuertlück, em dois ecrãs. 1. O balanço de uma partida sem erros: três estrelas douradas por cima do contador «10 / 10», depois «Sans faute : 10 sur 10 !», «Combo : 36 points», «Bouquet final : série de 10, +10 points» e «Nouveau record en Normal : ★★★», com as palavras da partida e a sua tradução por baixo. 2. O jogo depois da partida: os botões de dificuldade mostram «Facile ★★☆» e «Normal ★★★»; o medidor do combo está cheio, «COMBO · 10 D'AFFILÉE», 36 pontos, ×3.",
-   "image_legende": "Uma a três estrelas por partida, e o melhor resultado fica no botão da dificuldade."
   }
  ]
 }

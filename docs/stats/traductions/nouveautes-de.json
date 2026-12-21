@@ -1,4 +1,24 @@
 {
+  "55.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertriet vergibt Sterne und zählt Ihre Serie",
+            "texte": "Drei Sterne, wenn Sie das Wort in 3 Versuchen oder weniger finden, zwei in 4 oder 5, einer im 6. Die Serie zählt die in Folge gefundenen Wörter von einer Partie zur nächsten, mit ihrem Rekord, unter dem Titel angezeigt; ein verpasstes Wort setzt sie auf null, eine Pause nie. Jedes gefundene Wort hat eine Chance von 1 zu 5 auf einen Glanz auf seiner Karte, die Chancen werden angezeigt."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Belohnungen von Wuertriet, in drei Bildschirmen. 1. Eine neue Partie: unter dem Titel „Série : 3 · record : 3“ und „Mot trouvé : brillant 1 sur 5“. 2. Die Bilanz: drei goldene Sterne über „2 / 6“, dann „Trouvé en 2 essais : AFFER“, „victime, offrande“, „Série : 4 · record : 4“, „Nouveau record de série : 4“ und „Un brillant sur la carte Affer“. 3. Das Gitter nach der Partie, AFFER in Grün, und unter dem Titel „Série : 4 · record : 4“.",
+        "legende": "Sterne nach Versuchen, eine Serie von Partie zu Partie und ein Glanz zu gewinnen."
+      }
+    ]
+  },
   "54.0.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "54.0.0",
+ "derniere_version": "55.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "55.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertriet donne des étoiles et compte votre série",
+       "texte": "Trois étoiles si vous trouvez le mot en 3 essais ou moins, deux en 4 ou 5, une au 6ᵉ. La série compte les mots trouvés d'affilée d'une partie à l'autre, avec son record, affichés sous le titre ; un mot manqué la remet à zéro, une pause jamais. Chaque mot trouvé a une chance sur 5 de recevoir un brillant sur sa carte, chances affichées."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
+     "alt": "Les récompenses de Wuertriet, en trois écrans. 1. Une partie neuve : sous le titre, « Série : 3 · record : 3 » et « Mot trouvé : brillant 1 sur 5 ». 2. Le bilan : trois étoiles dorées au-dessus de « 2 / 6 », puis « Trouvé en 2 essais : AFFER », « victime, offrande », « Série : 4 · record : 4 », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ». 3. La grille après la partie, AFFER en vert, et sous le titre « Série : 4 · record : 4 ».",
+     "legende": "Des étoiles selon les essais, une série d'une partie à l'autre et un brillant à gagner."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
+   "image_alt": "Les récompenses de Wuertriet, en trois écrans. 1. Une partie neuve : sous le titre, « Série : 3 · record : 3 » et « Mot trouvé : brillant 1 sur 5 ». 2. Le bilan : trois étoiles dorées au-dessus de « 2 / 6 », puis « Trouvé en 2 essais : AFFER », « victime, offrande », « Série : 4 · record : 4 », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ». 3. La grille après la partie, AFFER en vert, et sous le titre « Série : 4 · record : 4 ».",
+   "image_legende": "Des étoiles selon les essais, une série d'une partie à l'autre et un brillant à gagner."
+  },
   {
    "version": "54.0.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_joker_5240.png",
    "image_alt": "Le joker de Wuertlück, en quatre écrans. 1. Après une troisième bonne réponse d'affilée, la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, le bouton orange attend, au-dessus des quatre propositions bleues. 3. Le joker est joué : « Press » et « Grenz » s'éteignent, il reste « Police » et « Bank », et le bouton dit « Joker utilisé ». 4. « Bank » est vert : « Richteg ! (Bank : banque) ».",
    "image_legende": "Trois bonnes réponses d'affilée ou un mot de 9 lettres donnent un joker, qui retire deux mauvaises réponses."
-  },
-  {
-   "version": "52.3.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertlück donne des étoiles à la fin de chaque partie",
-       "texte": "Une étoile à partir de 5 bonnes réponses sur 10, deux à partir de 8, trois sans faute. Elles s'allument une à une au-dessus du score, et votre meilleur résultat reste affiché sur le bouton de la difficulté (« Normal ★★☆ »). Un nouveau record est signalé dans le bilan. <strong>Bouquet final :</strong> la série de bonnes réponses en cours à la fin de la partie rapporte un point par réponse d'affilée."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
-     "alt": "Les étoiles de Wuertlück, en deux écrans. 1. Le bilan d'une partie sans faute : trois étoiles dorées au-dessus du compteur « 10 / 10 », puis « Sans faute : 10 sur 10 ! », « Combo : 36 points », « Bouquet final : série de 10, +10 points » et « Nouveau record en Normal : ★★★ », avec dessous les mots de la partie et leur traduction. 2. Le jeu après la partie : les boutons de difficulté disent « Facile ★★☆ » et « Normal ★★★ » ; la jauge du combo est pleine, « COMBO · 10 D'AFFILÉE », 36 points, ×3.",
-     "legende": "Une à trois étoiles par partie, et le meilleur résultat reste sur le bouton de la difficulté."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
-   "image_alt": "Les étoiles de Wuertlück, en deux écrans. 1. Le bilan d'une partie sans faute : trois étoiles dorées au-dessus du compteur « 10 / 10 », puis « Sans faute : 10 sur 10 ! », « Combo : 36 points », « Bouquet final : série de 10, +10 points » et « Nouveau record en Normal : ★★★ », avec dessous les mots de la partie et leur traduction. 2. Le jeu après la partie : les boutons de difficulté disent « Facile ★★☆ » et « Normal ★★★ » ; la jauge du combo est pleine, « COMBO · 10 D'AFFILÉE », 36 points, ×3.",
-   "image_legende": "Une à trois étoiles par partie, et le meilleur résultat reste sur le bouton de la difficulté."
   }
  ]
 }
