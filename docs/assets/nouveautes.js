@@ -110,6 +110,16 @@
       body.appendChild(g);
     });
 
+    // La release GitHub de la version : ses notes, l'APK et l'AAB.
+    if (v.release) {
+      var r = el('p', 'release');
+      var a = el('a', null, (T.release || 'Release v{v} on GitHub').replace('{v}', v.version));
+      a.href = v.release;
+      a.rel = 'noopener';
+      r.appendChild(a);
+      body.appendChild(r);
+    }
+
     d.appendChild(body);
     return d;
   }

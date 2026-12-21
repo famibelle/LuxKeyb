@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.10.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertsich_7100.png",
+        "alt": "Le bilan de fin de grille de Wuertsich. À gauche, « Bravo ! » avec des confettis qui jaillissent sur le compteur à 270, puis trois cases : 83 % de précision, 1 indice pris, 5 / 5 mots. À droite, le même bilan une fois les confettis partis : « Félicitations ! Tous les mots trouvés ! » et les mots de la grille avec leur traduction, jonk « jeune », Wanter « hiver », Termen « terme », ganzer « entier », Éierung « hommage, distinction », puis les boutons « Rejouer » et « Fermer ».",
+        "legende": "À gauche les confettis, à droite le bilan."
+      }
+    ]
+  },
   "70.9.0": {
     "images": [
       {

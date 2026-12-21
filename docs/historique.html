@@ -110,6 +110,7 @@ footer.page{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);fo
 .barre select,.barre .lien{font:inherit;font-size:13.5px;}
 .barre select{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:5px 8px;}
 .barre .lien{background:none;border:0;padding:0;color:var(--sea);cursor:pointer;text-decoration:underline;}
+.version .release{font-size:14px;margin:4px 0 0;}
 .version .permalien{font-size:12px;color:var(--ink-soft);text-decoration:none;margin-left:2px;}
 .version .permalien:hover{color:var(--sea);}
 .version:target,.version.cible{border-color:var(--sea);}
@@ -301,6 +302,16 @@ footer.page{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);fo
       });
       body.appendChild(g);
     });
+
+    // La release GitHub de la version : ses notes, l'APK et l'AAB.
+    if (v.release) {
+      var r = el('p', 'release');
+      var a = el('a', null, '📦 La release v' + v.version + ' sur GitHub');
+      a.href = v.release;
+      a.rel = 'noopener';
+      r.appendChild(a);
+      body.appendChild(r);
+    }
 
     d.appendChild(body);
     return d;

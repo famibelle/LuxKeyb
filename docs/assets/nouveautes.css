@@ -30,6 +30,7 @@ p{margin:0 0 12px;}
 .version > summary:hover{background:var(--stripe);}
 .version > summary:focus-visible{outline:2px solid var(--sea);outline-offset:-2px;}
 .version .num{font-size:17px;font-weight:800;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;}
+.version .release{font-size:14px;margin:4px 0 0;}
 .version .date{font-size:13px;color:var(--ink-soft);}
 .version .count{font-size:12px;color:var(--ink-soft);margin-left:auto;}
 .version .chev{font-size:12px;color:var(--ink-soft);transition:transform .15s ease;}

@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.9.0",
+ "derniere_version": "70.10.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.10.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertsich has its end-of-grid summary",
+       "texte": "Once the pack has been opened, the finished grid is celebrated under a shower of confetti in the flag's colours: the grid's points roll on the counter, and three boxes tell how it was played, the accuracy of your traces (those that found a word), the hints used and the words found. Below, the grid's words come back with their translations, to read one last time, and “Play again” opens a new grid. No timer and no daily streak."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7100.png",
+     "alt": "Wuertsich's end-of-grid summary. On the left, “Bravo!” with confetti bursting over the counter at 270, then three boxes: 83 % accuracy, 1 hint used, 5 / 5 words. On the right, the same summary once the confetti has gone: “Well done! All words found!” and the grid's words with their French translations, jonk “jeune”, Wanter “hiver”, Termen “terme”, ganzer “entier”, Éierung “hommage, distinction”, then the “Play again” and “Close” buttons.",
+     "legende": "On the left the confetti, on the right the summary."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7100.png",
+   "image_alt": "Wuertsich's end-of-grid summary. On the left, “Bravo!” with confetti bursting over the counter at 270, then three boxes: 83 % accuracy, 1 hint used, 5 / 5 words. On the right, the same summary once the confetti has gone: “Well done! All words found!” and the grid's words with their French translations, jonk “jeune”, Wanter “hiver”, Termen “terme”, ganzer “entier”, Éierung “hommage, distinction”, then the “Play again” and “Close” buttons.",
+   "image_legende": "On the left the confetti, on the right the summary.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
+  },
   {
    "version": "70.9.0",
    "date": "2026-12-21",
@@ -31,7 +61,8 @@
    ],
    "image": "Screenshots/lux_wuertsich_7090.png",
    "image_alt": "Wuertsich before and after, at the first word found. On the left, the old screen: the grey banner “Word found: OKTOBER (+70 pts)” over the header and the word in green under its capsule. On the right, the new one: the word FLEESCH, traced diagonally, in its green capsule, the label “FLEESCH · viande, chair” outlined in brown above the grid, a green “+35” badge leaving from under the grid towards the score, and in the list the “💡 Hint · 1” button, FLEESCH struck through in yellow, then HÉIEREN, BESTAND, PAIE and SOZIAL to find.",
-   "image_legende": "Before on the left, now on the right."
+   "image_legende": "Before on the left, now on the right.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
   },
   {
    "version": "70.8.0",
@@ -60,7 +91,8 @@
    ],
    "image": "Screenshots/lux_wuertsich_7080.png",
    "image_alt": "Wuertsich before and after, at 3 of 5 words. On the left, the old screen: the letters of the words found in dark green, a word being traced in yellow squares, and the list with green ticks. On the right, the new one: ZÄITCHE in sky blue, OKTOBER in yellow and MUSSEN in pink in the grid, a pale orange capsule stretched over P-E-C-H for the word being traced, and in the list OKTOBER, MUSSEN and ZÄITCHE in the same colours, ticked and struck through, then PECHT and KRUNN still in white chips.",
-   "image_legende": "Before on the left, now on the right."
+   "image_legende": "Before on the left, now on the right.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
   },
   {
    "version": "70.7.0",
@@ -89,7 +121,8 @@
    ],
    "image": "Screenshots/lux_wuertluck_7070.png",
    "image_alt": "Wuertlück's end-of-round summary. On the left, “Bravo!” with confetti bursting above two gold stars out of three, the gold “New record” badge, the score 9 / 10, then three boxes: 91 % accuracy, 29 points, best streak 8, the line “9 correct answers out of 10”, the final bouquet, the “Read the sentences again” button and the round's words with their French translations: Jonker, “jeune”; brauchen, “avoir besoin de”; Jore, “an”. On the right, “This round's sentences”: the numbered sentences, the word found in green, such as “Vill Jonker fanne keen Zougang zu klassescher Musek.”, each followed by the word and its meaning.",
-   "image_legende": "On the left the summary, on the right the sentences to read again."
+   "image_legende": "On the left the summary, on the right the sentences to read again.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
   },
   {
    "version": "70.6.0",
@@ -118,7 +151,8 @@
    ],
    "image": "Screenshots/lux_wuertluck_7060.png",
    "image_alt": "Two moments of Wuertlück. On the left, the third correct answer in a row: the word Streck set in green in the sentence “Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.”, green and gold sparkles bursting around it, a green “+2” badge rising towards the combo counter at 5 points ×2, the bubble “Streck · linge à repasser, trajet, ligne” under the sentence and the “Super!” cheer over the tiles. On the right, the joker just played: the tile Dënschdeg crumbling into wood chips, Mëttwoch shaking, chips falling under the “Joker used” button.",
-   "image_legende": "On the left a word found, on the right the joker played."
+   "image_legende": "On the left a word found, on the right the joker played.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.6.0"
   },
   {
    "version": "70.5.0",
@@ -147,36 +181,8 @@
    ],
    "image": "Screenshots/lux_wuertluck_7050.png",
    "image_alt": "Wuertlück before and after, on the first sentence. On the left, the old screen: a thin progress bar, the sentence “Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.” with a blank line, and the four answers as white buttons stacked one under another. On the right, the new one: a row of beads, the first one wooden, the sentence “Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…” with the word hëllefen set in green in its gap, the bubble “hëllefen · aider” below, then the wooden tiles: maachen dimmed after a miss, erklären and mellen still free.",
-   "image_legende": "Before on the left, now on the right."
-  },
-  {
-   "version": "70.4.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertplaz is played on the game table",
-       "texte": "The translation you win and the grid sit together on the game's sea-green mat, every square raised, and the words to place become wooden tiles you pick up: outlined once chosen, hollowed out once placed, green once won, with a darker ink that reads better. The notebook entry joins the header, as in the six other games, with the rules and credits behind the “?” and a new grid behind its icon; the difficulty is chosen in a pill, a bar shows the correct words, and “Solution” becomes an outlined button. With Wuertplaz, all seven games now share the same table."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7040.png",
-     "alt": "Wuertplaz before and after, at 5 of 10 words with the “Bonus surprise!” card on screen. On the left, the old screen: grey and sea-green difficulty buttons, the translation on a green strip, a grid of flat squares and the words to place as white labels, the placed ones struck through in grey. On the right, the new one: the Wuertplaz header with the Notebook, “?” and new-grid icons, the difficulty as a pill with “Normal” in sea green, 5 of 10 words around a sea-green bar, the green card “Mille : moulin” and the grid of raised squares on a pale sea-green mat, then the words to place as wooden tiles: KAZ, RAND, LOFT, PRESS and WÉIST, with MILLE and KONTE won in green.",
-     "legende": "Before on the left, now on the right."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7040.png",
-   "image_alt": "Wuertplaz before and after, at 5 of 10 words with the “Bonus surprise!” card on screen. On the left, the old screen: grey and sea-green difficulty buttons, the translation on a green strip, a grid of flat squares and the words to place as white labels, the placed ones struck through in grey. On the right, the new one: the Wuertplaz header with the Notebook, “?” and new-grid icons, the difficulty as a pill with “Normal” in sea green, 5 of 10 words around a sea-green bar, the green card “Mille : moulin” and the grid of raised squares on a pale sea-green mat, then the words to place as wooden tiles: KAZ, RAND, LOFT, PRESS and WÉIST, with MILLE and KONTE won in green.",
-   "image_legende": "Before on the left, now on the right."
+   "image_legende": "Before on the left, now on the right.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.5.0"
   }
  ]
 }
