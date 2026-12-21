@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [73.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Les mots à apprendre viennent maintenant du dictionnaire officiel, le LOD.** Le mot du jour, les « Mots à découvrir » et la rareté des cartes ne lisent plus la fréquence des journaux mais l'ordre d'apprentissage du LOD : d'abord les mots des manuels A1 et A2, puis ceux qui ont le plus d'exemples. Les 3 000 premiers sont communs, au-delà de 9 000 très rares. La fiche d'une carte le dit : « Parmi les 1 000 premiers mots à apprendre ».
+- **Le mot du jour sort d'abord des manuels.** Celui qui commence reçoit Waasser, Schoul ou Kanner avant les mots savants.
+- **La rareté de certaines cartes déjà gagnées change.** Un mot fréquent dans la presse mais absent des manuels devient plus rare ; un mot des manuels devient commun. Les cartes restent dans le carnet, avec leurs révisions. Le clavier, lui, garde son dictionnaire : ses prédictions et ses corrections ne changent pas.
+
 ## [72.0.1] - 2026-12-21
 
 ### 🐛 Corrections
