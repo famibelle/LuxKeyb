@@ -12,9 +12,9 @@ français, et au joueur d'écrire les mots luxembourgeois lettre par lettre.
     python generate_crossword.py --strict
 
 Comme `generate_cloze.py`, ce script ne reconstruit rien : il **consomme** les
-actifs déjà livrés — le dictionnaire de fréquences pour les mots, la table des
-traductions pour les définitions. Il faut donc l'exécuter APRÈS
-`LuxembourgishComplet.py` et `generate_translations.py`. À la différence de
+actifs déjà livrés — le vivier du LOD pour les mots et leur rang (73.2.0),
+la table des traductions pour les définitions. Il faut donc l'exécuter APRÈS
+`generate_translations.py` et `generate_vivier_lod.py`. À la différence de
 `generate_cloze.py`, il ne touche pas aux corpus Hugging Face : tout ce dont il
 a besoin tient dans les assets, et il tourne en quelques secondes hors ligne.
 
@@ -51,10 +51,10 @@ Quatre choix qui décident de la qualité des grilles :
    (« Maison » → « maison médicale de garde »). Ces acceptions-là sont retirées
    de la définition ; s'il n'en reste aucune, le mot sort du vivier.
 
-Attribution : les définitions viennent du Lëtzebuerger Online Dictionnaire
-(ZLS, CC0), les mots et leurs fréquences des corpus LuxAlign (CC BY-NC 4.0) et
-LETZ (CC BY 4.0). Voir CORPUS.md. Le jeu affiche ces crédits ; ne pas les
-retirer.
+Attribution : les mots, leur rang et les définitions viennent tous du
+Lëtzebuerger Online Dictionnaire (ZLS, CC0) depuis la 73.2.0 ; jusque-là, les
+mots et leurs fréquences venaient des corpus LuxAlign (CC BY-NC 4.0) et LETZ
+(CC BY 4.0). Voir CORPUS.md. Le jeu affiche ces crédits ; ne pas les retirer.
 
 Fait avec ❤️ pour préserver le Luxembourgeois
 """
@@ -80,6 +80,7 @@ if sys.platform.startswith('win'):
 RACINE_ASSETS = Path(__file__).resolve().parent.parent / \
     "android_keyboard/app/src/main/assets"
 CHEMIN_DICT = RACINE_ASSETS / "luxemburgish_dict.json"
+CHEMIN_VIVIER = RACINE_ASSETS / "luxemburgish_vivier.json"
 CHEMIN_TRADUCTIONS = RACINE_ASSETS / "luxemburgish_translations.json"
 CHEMIN_GRILLES = RACINE_ASSETS / "luxemburgish_crossword.json"
 
@@ -104,13 +105,6 @@ def regler_langue(langue):
         CHEMIN_TRADUCTIONS = RACINE_ASSETS / f"luxemburgish_translations_{langue}.json"
         CHEMIN_GRILLES = RACINE_ASSETS / f"luxemburgish_crossword_{langue}.json"
     _NOMS_PROPRES = None
-    # L'allemand perd au filtre des définitions transparentes une bonne part
-    # de ses mots les plus courants (« Schoul » → Schule) : à 800 occurrences
-    # il ne reste que 155 mots faciles, sous le plancher de 200. À 600 il en
-    # reste 226, l'équivalent des 219 du français : le niveau garde son sens,
-    # les mots les plus courants que le jeu peut demander.
-    if langue == "de":
-        NIVEAUX[1]["freq_min"] = 600
 
 
 def langue_demandee():
@@ -185,14 +179,28 @@ LONGUEUR_MIN_MINUSCULE = 5
 LONGUEUR_MAX_ACCEPTION = 42
 ACCEPTIONS_MAX = 3
 
-# Les trois niveaux : un plancher de fréquence, une taille de grille et un
-# nombre de mots visé. La difficulté porte sur la rareté du vocabulaire, pas
+# Les trois niveaux : une borne sur le vivier du LOD, une taille de grille et
+# un nombre de mots visé. La difficulté porte sur la rareté du vocabulaire, pas
 # sur la taille de la grille — celle-ci suit seulement le nombre de mots.
+#
+# Depuis la 73.2.0 la rareté est le rang du LOD, celui des cartes du carnet :
+# « Facile » ne demande que les mots des manuels A1 et A2, « Normal » les mots
+# communs (les 3 000 premiers), « Difficile » va jusqu'aux rares (9 000). Les
+# très rares n'entrent dans aucune grille : un mot qu'on ne connaît pas ne se
+# devine pas à sa définition. Les bornes sont cumulatives, comme l'étaient les
+# planchers de fréquence.
 NIVEAUX = {
-    1: {"nom": "Facile", "freq_min": 800, "taille": 9, "mots": 8},
-    2: {"nom": "Normal", "freq_min": 150, "taille": 10, "mots": 10},
-    3: {"nom": "Difficile", "freq_min": 20, "taille": 11, "mots": 12},
+    1: {"nom": "Facile", "niveau_lod_max": 1, "taille": 9, "mots": 8},
+    2: {"nom": "Normal", "rang_max": 3000, "taille": 10, "mots": 10},
+    3: {"nom": "Difficile", "rang_max": 9000, "taille": 11, "mots": 12},
 }
+
+
+def admis(entree, reglage):
+    """Le mot du vivier [entree] entre-t-il au niveau [reglage] ?"""
+    if "niveau_lod_max" in reglage:
+        return entree["niv"] <= reglage["niveau_lod_max"]
+    return entree["rang"] <= reglage["rang_max"]
 
 # Grilles livrées par niveau. Une partie en consomme une : cent grilles font
 # cent parties avant de revoir la première.
@@ -243,6 +251,25 @@ def charger_actifs():
     print(f"   ✅ {len(dico)} entrées de dictionnaire")
     print(f"   ✅ {len(table)} formes glosées")
     return dico, table, traductions.get("attribution", [])
+
+
+def charger_vivier_lod():
+    """Les mots du vivier du LOD : forme → (rang, niveau du manuel).
+
+    Le rang est celui de la table `rangs`, celui qui fait la rareté des cartes,
+    pour que « Normal » demande exactement les mots que le carnet dit communs.
+    Le niveau vaut 0 pour l'A1, 1 pour l'A2, 2 pour les autres.
+    """
+    with open(CHEMIN_VIVIER, "r", encoding="utf-8") as f:
+        vivier = json.load(f)
+    rangs = dict(vivier["rangs"])
+    mots = {}
+    for forme, _nature, niveau, _exemples in vivier["mots"]:
+        rang = rangs.get(forme)
+        if rang is not None:
+            mots[forme] = (rang, niveau)
+    print(f"   ✅ {len(mots)} mots dans le vivier du LOD")
+    return mots
 
 
 def definition_de(mot, glose):
@@ -377,8 +404,9 @@ def sans_noms_propres(acceptions):
 def construire_vivier(dico, table):
     """Les mots jouables, par niveau de difficulté.
 
-    Le filtre est le même que celui des autres jeux — une forme du dictionnaire
-    de fréquences, glosée par une glose qui apprend quelque chose — plus trois
+    [dico] est le vivier du LOD (forme → (rang, niveau), voir
+    [charger_vivier_lod]). Le filtre est le même que celui des autres jeux —
+    un mot du vivier, glosé par une glose qui apprend quelque chose — plus trois
     exigences propres à la grille : elle s'écrit dans l'alphabet du pavé, sa
     définition ne la contient pas, et ce n'est pas un nom propre (voir
     [est_nom_propre]).
@@ -389,7 +417,7 @@ def construire_vivier(dico, table):
     rejets = Counter()
     vivier = []
 
-    for mot, freq in dico.items():
+    for mot, (rang, niv) in dico.items():
         if not (LONGUEUR_MIN <= len(mot) <= LONGUEUR_MAX):
             rejets["longueur"] += 1
             continue
@@ -439,7 +467,8 @@ def construire_vivier(dico, table):
             "m": majuscule,
             "f": mot,
             "g": definition,
-            "freq": freq,
+            "rang": rang,
+            "niv": niv,
         })
 
     for motif, nombre in rejets.most_common():
@@ -447,10 +476,11 @@ def construire_vivier(dico, table):
 
     par_niveau = {}
     for niveau, reglage in NIVEAUX.items():
-        mots = [e for e in vivier if e["freq"] >= reglage["freq_min"]]
+        mots = [e for e in vivier if admis(e, reglage)]
         par_niveau[niveau] = mots
-        print(f"   ✅ {reglage['nom']:<10} {len(mots):>6} mots "
-              f"(fréquence ≥ {reglage['freq_min']})")
+        borne = ("manuels A1-A2" if "niveau_lod_max" in reglage
+                 else f"rang ≤ {reglage['rang_max']}")
+        print(f"   ✅ {reglage['nom']:<10} {len(mots):>6} mots ({borne})")
     return par_niveau
 
 
@@ -786,12 +816,8 @@ def sauvegarder(grilles, attribution_lod):
         "version": 1,
         "generated": datetime.now().strftime("%Y-%m-%d"),
         # Les crédits voyagent dans l'actif, comme pour les autres jeux : les
-        # définitions sont celles du LOD, les mots et leurs fréquences viennent
-        # des deux corpus sous Creative Commons.
-        "attribution": list(attribution_lod) + [
-            "fredxlpy/LuxAlign — CC BY-NC 4.0 — Philippy, Guo, Klein, Bissyandé (COLING 2025)",
-            "fredxlpy/LETZ — CC BY 4.0 — Philippy, Haddadan, Guo (SIGUL 2024)",
-        ],
+        # mots, leur rang et les définitions sont ceux du LOD (73.2.0).
+        "attribution": list(attribution_lod),
         "grilles": grilles,
     }
     with open(CHEMIN_GRILLES, "w", encoding="utf-8") as f:
@@ -815,11 +841,12 @@ def main():
     rng = random.Random(GRAINE)
 
     try:
-        dico, table, attribution = charger_actifs()
+        _, table, attribution = charger_actifs()
+        dico = charger_vivier_lod()
     except Exception as e:
         print(f"\n❌ Actifs illisibles : {e}")
-        print("   Lancez d'abord `python LuxembourgishComplet.py --strict` "
-              "puis `python generate_translations.py --strict`.")
+        print("   Lancez d'abord `python generate_translations.py --strict` "
+              "puis `python generate_vivier_lod.py --strict`.")
         return 1
 
     par_niveau = construire_vivier(dico, table)

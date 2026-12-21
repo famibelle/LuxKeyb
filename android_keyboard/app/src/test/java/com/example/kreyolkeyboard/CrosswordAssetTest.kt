@@ -85,12 +85,11 @@ class CrosswordAssetTest(private val langue: String) {
     fun `l'actif porte l'attribution de ses sources`() {
         val sources = charger().getJSONArray("attribution")
         val texte = (0 until sources.length()).joinToString(" ") { sources.getString(it) }
-        // Les définitions viennent du LOD (CC0, le ZLS est cité par courtoisie),
-        // les mots des deux corpus dont la citation est une obligation de
-        // licence — CC BY-NC pour LuxAlign, CC BY pour LETZ.
+        // Depuis la 73.2.0, les mots, leur rang et les définitions viennent
+        // tous du LOD (CC0, le ZLS est cité par courtoisie). Les corpus sous
+        // licence NC n'y entrent plus : les citer ferait croire le contraire.
         assertTrue("LOD non cité", texte.contains("LOD"))
-        assertTrue("LuxAlign non cité", texte.contains("LuxAlign"))
-        assertTrue("LETZ non cité", texte.contains("LETZ"))
+        assertTrue("LuxAlign cité alors qu'il ne fournit plus rien", !texte.contains("LuxAlign"))
     }
 
     @Test
@@ -243,31 +242,38 @@ class CrosswordAssetTest(private val langue: String) {
     }
 
     /**
-     * Les réponses sont des formes du dictionnaire livré, casse comprise.
+     * Les réponses sont des lemmes du vivier du LOD, casse comprise, et chaque
+     * niveau tient sa borne (73.2.0) : « Facile » les manuels A1-A2,
+     * « Normal » les 3 000 premiers rangs, « Difficile » les 9 000 premiers.
      *
-     * C'est la même exigence que pour Wuertlück : proposer « joer » là où le
-     * corpus écrit « Joer » apprendrait une faute, et c'est ici plus grave
-     * puisque le jeu affiche cette forme comme la bonne orthographe.
+     * Proposer « joer » là où le LOD écrit « Joer » apprendrait une faute,
+     * d'autant plus grave que le jeu affiche cette forme comme la bonne
+     * orthographe.
      */
     @Test
-    fun `les reponses sont des mots du dictionnaire livre`() {
-        val dictionnaire = File("src/main/assets/luxemburgish_dict.json")
-        assertTrue("luxemburgish_dict.json manquant", dictionnaire.exists())
-        val formes = JSONArray(dictionnaire.readText()).let { tableau ->
-            (0 until tableau.length())
-                .map { tableau.getJSONArray(it).getString(0) }
-                .toSet()
+    fun `les reponses sont des mots du vivier LOD a la borne de leur niveau`() {
+        val vivier = JSONObject(File("src/main/assets/luxemburgish_vivier.json").readText())
+        val niveaux = vivier.getJSONArray("mots").let { t ->
+            (0 until t.length()).associate { t.getJSONArray(it).let { m -> m.getString(0) to m.getInt(2) } }
         }
-
+        val rangs = vivier.getJSONArray("rangs").let { t ->
+            (0 until t.length()).associate { t.getJSONArray(it).let { m -> m.getString(0) to m.getInt(1) } }
+        }
         val grilles = grilles()
         for (i in 0 until grilles.length()) {
-            val mots = grilles.getJSONObject(i).getJSONArray("mots")
+            val grille = grilles.getJSONObject(i)
+            val niveau = grille.getInt("l")
+            val mots = grille.getJSONArray("mots")
             for (j in 0 until mots.length()) {
                 val canonique = mots.getJSONObject(j).getString("f")
-                assertTrue(
-                    "grille #$i : « $canonique » hors dictionnaire",
-                    formes.contains(canonique)
-                )
+                val manuel = niveaux[canonique]
+                assertTrue("grille #$i : « $canonique » hors du vivier", manuel != null)
+                val rang = rangs.getValue(canonique)
+                when (niveau) {
+                    1 -> assertTrue("grille facile #$i : « $canonique » hors des manuels A1-A2", manuel!! <= 1)
+                    2 -> assertTrue("grille normale #$i : « $canonique » au rang $rang", rang <= 3000)
+                    else -> assertTrue("grille difficile #$i : « $canonique » au rang $rang", rang <= 9000)
+                }
             }
         }
     }

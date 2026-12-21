@@ -11758,8 +11758,11 @@ class SettingsActivity : AppCompatActivity() {
             // reprend la hauteur qu'il occupait.
             val budgetHauteur = (resources.displayMetrics.heightPixels *
                 (if (deuxColonnes) DeuxColonnes.PART_HAUTEUR else 0.40f)).toInt()
+            // Chaque case a 1 px de marge de chaque côté : à compter, sinon une
+            // grille qui occupe sa dernière colonne déborde du tapis (comme
+            // Wuertplaz, corrigé avant elle).
             val cote = minOf(
-                disponible / grille.width,
+                disponible / grille.width - 2,
                 budgetHauteur / grille.height,
                 (44 * densite).toInt()
             )

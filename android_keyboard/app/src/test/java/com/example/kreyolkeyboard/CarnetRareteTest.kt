@@ -103,22 +103,24 @@ class CarnetRareteTest {
     }
 
     /**
-     * Les mêmes seuils appliqués à Kräizwuert, qui pourra alimenter le carnet
-     * plus tard : ses grilles faciles plafonnent volontairement dans les mots
-     * les plus fréquents, donc son commun est plus lourd — mais les quatre
-     * paliers doivent tout de même exister.
+     * Les mêmes seuils appliqués à Kräizwuert. Depuis la 73.2.0 ses niveaux
+     * sont bornés sur le rang du LOD (manuels A1-A2, 3 000, 9 000) : aucune de
+     * ses réponses n'est très rare, par construction — un mot qu'on ne connaît
+     * pas ne se devine pas à sa définition. Les trois autres paliers doivent
+     * exister.
      */
     @Test
     fun `les memes seuils tiennent pour le vivier de Kraizwuert`() {
         val rangs = rangs()
         val formes = formesDe("luxemburgish_crossword.json")
         val parts = formes.groupingBy { Rarete.pourRang(rangs[it]) }.eachCount()
-        Rarete.values().forEach {
+        listOf(Rarete.COMMUN, Rarete.PEU_COMMUN, Rarete.RARE).forEach {
             assertTrue(
-                "aucun palier ne doit être vide : ${it.libelle}",
+                "aucun de ces paliers ne doit être vide : ${it.name}",
                 (parts[it] ?: 0) > 0
             )
         }
+        assertEquals("Kräizwuert ne demande aucun mot très rare", 0, parts[Rarete.TRES_RARE] ?: 0)
         assertTrue(
             "le commun ne doit pas tout absorber",
             (parts[Rarete.COMMUN] ?: 0) * 100 / formes.size <= 75
