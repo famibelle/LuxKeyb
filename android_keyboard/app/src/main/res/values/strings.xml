@@ -1095,4 +1095,9 @@
     <string name="bonus_regle_nombres">Surprise bonus: after each right answer, 1 chance in 5 to win a bonus. 1 in 20 that the number\'s card gets a shiny finish, 3 in 20 that the answer counts double. Chance never changes a card\'s rarity: it stays that of the number.</string>
     <string name="joker_a_gagner_serie">🃏 Joker: %1$d right answers in a row to win it</string>
     <string name="joker_regle_nombres">Joker: %1$d right answers in a row give you a joker. It removes two wrong spellings from the current question. You hold only one at a time, and it ends with the game.</string>
+    <string name="combo_regle_mots">Combo: from 2 words found in a row, each word is worth 2 combo points, from 4 it is worth 3. Skipping a word empties the gauge, and you lose nothing.</string>
+    <string name="bonus_regle_mots">Surprise bonus: after each word found, 1 chance in 5 to win a bonus. 1 in 20 that the word\'s card gets a shiny finish, 3 in 20 that the word counts double. Chance never changes a card\'s rarity: it stays that of the word.</string>
+    <string name="etoiles_regle_mots" formatted="false">Stars: one star from half the words found, two from 80%, three when every word is found. Your best result shows under the progress bar. Grand finale: the streak still running at the end of the game earns one point per word found in a row.</string>
+    <string name="etoiles_meilleur">Best result: %s</string>
+    <string name="etoiles_record_simple">⭐ New record: %s</string>
 </resources>

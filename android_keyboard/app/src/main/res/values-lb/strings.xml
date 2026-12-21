@@ -1086,4 +1086,9 @@
     <string name="bonus_regle_nombres">Iwwerraschungsbonus: No all richteger Äntwert gëtt et eng Chance vun 1 op 5 op e Bonus. An 1 vun 20 Fäll kritt d\'Kaart vun der Zuel e Glanz, an 3 vun 20 zielt d\'Äntwert duebel. Den Zoufall ännert ni d\'Seltenheet vun enger Kaart: Si bleift déi vun der Zuel.</string>
     <string name="joker_a_gagner_serie">🃏 Joker: %1$d richteg Äntwerten hannereneen, fir en ze gewannen</string>
     <string name="joker_regle_nombres">Joker: %1$d richteg Äntwerten hannereneen bréngen Iech e Joker. En hëlt zwou falsch Schreifweisen aus der aktueller Fro ewech. Dir hutt ëmmer nëmmen een, an en hält bis um Enn vun der Partie.</string>
+    <string name="combo_regle_mots">Combo: Vun 2 fonnte Wierder hannereneen u gëtt all Wuert 2 Combo-Punkten, vu 4 un 3. E Wuert iwwersprangen mécht d\'Leescht eidel, mee et geet näischt verluer.</string>
+    <string name="bonus_regle_mots">Iwwerraschungsbonus: No all fonnte Wuert gëtt et eng Chance vun 1 op 5 op e Bonus. An 1 vun 20 Fäll kritt d\'Kaart vum Wuert e Glanz, an 3 vun 20 zielt d\'Wuert duebel. Den Zoufall ännert ni d\'Seltenheet vun enger Kaart: Si bleift déi vum Wuert.</string>
+    <string name="etoiles_regle_mots" formatted="false">Stären: ee Stär vun der Hallschent vun de fonnte Wierder un, zwee vun 80 % un, dräi wann all Wierder fonnt sinn. Äert bescht Resultat steet ënner der Fortschrëttsbar. Grousse Finale: D\'Serie, déi um Enn vun der Partie leeft, bréngt ee Punkt pro Wuert hannereneen.</string>
+    <string name="etoiles_meilleur">Bescht Resultat: %s</string>
+    <string name="etoiles_record_simple">⭐ Neie Rekord: %s</string>
 </resources>
