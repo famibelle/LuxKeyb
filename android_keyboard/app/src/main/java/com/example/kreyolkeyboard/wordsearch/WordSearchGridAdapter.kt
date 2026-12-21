@@ -27,6 +27,9 @@ class WordSearchGridAdapter(
     /** La gélule du tracé, posée sur la grille par l'écran (70.8.0). */
     var gelule: Gelule? = null
 
+    /** Chaque tracé rendu d'au moins deux cases, et s'il a donné un mot : la précision du bilan (70.10.0). */
+    var surTrace: ((Boolean) -> Unit)? = null
+
     /** Faux en animations réduites : la gélule s'efface sans fondu. */
     var anime: Boolean = true
 
@@ -161,6 +164,7 @@ class WordSearchGridAdapter(
         val selectedWord = getSelectedWord()
         val trouve = isValidWord(selectedWord)
         gelule?.lacher(trouve, anime)
+        if (selectedCells.size > 1) surTrace?.invoke(trouve)
         if (trouve) {
             // Le son du mot trouvé part de l'écran du jeu, qui sait s'il
             // gagne aussi un bonus ou finit la grille (64.0.0) ; c'est aussi

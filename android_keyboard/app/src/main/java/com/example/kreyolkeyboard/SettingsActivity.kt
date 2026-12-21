@@ -5818,6 +5818,11 @@ class SettingsActivity : AppCompatActivity() {
             /** Les indices qui restent pour la grille, et les rangs des mots qu'ils ont montrés (70.9.0). */
             var indicesRestants = INDICES
             val indices = mutableSetOf<Int>()
+            /** Les tracés de la grille (au moins deux cases) et ceux qui ont donné un mot, pour le bilan (70.10.0). */
+            var traces = 0
+            var tracesJustes = 0
+            /** Les points de la grille en cours ; [score] les cumule d'une grille à l'autre. */
+            var pointsGrille = 0
         }
 
         companion object {
@@ -6088,6 +6093,9 @@ class SettingsActivity : AppCompatActivity() {
                 memoire.ordre.clear()
                 memoire.indices.clear()
                 memoire.indicesRestants = INDICES
+                memoire.traces = 0
+                memoire.tracesJustes = 0
+                memoire.pointsGrille = 0
                 currentPuzzle = WordSearchGenerator.generatePuzzle(
                     context = activity,
                     theme = "lux", // Thème unique
@@ -6127,6 +6135,10 @@ class SettingsActivity : AppCompatActivity() {
             gelule.effacer()
             adapter.setOnWordFoundListener { word ->
                 onWordFound(word)
+            }
+            adapter.surTrace = { juste ->
+                memoire.traces++
+                if (juste) memoire.tracesJustes++
             }
             majIndices()
             gridView.adapter = adapter
@@ -6372,7 +6384,40 @@ class SettingsActivity : AppCompatActivity() {
                 neuves = HashSet(neuves),
                 encoreValide = { currentPuzzle === grille },
                 surVue = { pochette = it },
-                surRejouer = { generateNewPuzzle() }
+                surFin = { if (isAdded && currentPuzzle === grille) montrerLeBilan() }
+            )
+        }
+
+        /**
+         * Le bilan d'une grille finie (70.10.0), après la pochette : les
+         * points de la grille au compteur, une pluie de confettis, trois cases
+         * (précision des tracés, indices pris, mots trouvés) et les mots avec
+         * leur sens. Ni chronomètre ni série de jours.
+         */
+        private fun montrerLeBilan() {
+            val ctx = context ?: return
+            val grille = currentPuzzle ?: return
+            val total = grille.words.size
+            // Les tracés comptés par la grille ; un mot donné autrement (une
+            // reprise après rotation) compte comme un tracé juste.
+            val traces = maxOf(memoire.traces, memoire.tracesJustes, wordsFound)
+            val justes = maxOf(memoire.tracesJustes, wordsFound)
+            val precision = if (traces > 0) justes.toDouble() / traces else 1.0
+            val pourcent = java.text.NumberFormat.getPercentInstance(resources.configuration.locales[0]).format(precision)
+            BilanPartie.montrer(
+                context = ctx,
+                titre = getString(R.string.sa_bravo),
+                message = getString(R.string.sa_felicitations_tous_les_mots_trouves),
+                score = memoire.pointsGrille,
+                sur = null,
+                mots = gagnes.map { BilanPartie.Mot(it, TranslationDictionary.traduire(ctx, it)) },
+                cases = listOf(
+                    BilanPartie.Case(pourcent, getString(R.string.bilan_precision)),
+                    BilanPartie.Case((INDICES - memoire.indicesRestants).toString(), getString(R.string.bilan_indices)),
+                    BilanPartie.Case("$wordsFound / $total", getString(R.string.bilan_mots))
+                ),
+                confettis = true,
+                rejouer = { generateNewPuzzle() }
             )
         }
 
@@ -6426,6 +6471,7 @@ class SettingsActivity : AppCompatActivity() {
             // Le score se cumule d'une grille à l'autre, et survit à une
             // rotation : il est gardé avec la partie, plus relu dans le texte.
             memoire.score += points
+            memoire.pointsGrille += points
             tvScore.text = "⭐ ${memoire.score}"
         }
     }

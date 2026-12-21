@@ -595,6 +595,8 @@
     <string name="bilan_nouveau_record">Nouveau record</string>
     <string name="bilan_relire">📖 Relire les phrases</string>
     <string name="bilan_phrases_titre">Les phrases de la partie</string>
+    <string name="bilan_indices">Indices pris</string>
+    <string name="bilan_mots">Mots</string>
     <string name="sa_rejouer">Rejouer</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Horizontalement</string>
