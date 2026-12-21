@@ -1,4 +1,24 @@
 {
+  "70.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertplaz joga-se na mesa de jogo",
+            "texte": "A tradução ganha e a grelha estão pousadas juntas no tapete verde-água do jogo, cada casa em relevo, e as palavras a colocar passam a peças de madeira que se pegam: contornadas quando escolhidas, escavadas quando colocadas, verdes quando ganhas, com uma tinta mais escura que se lê melhor. A entrada do caderno passa para o cabeçalho, como nos outros seis jogos, com as regras e os créditos atrás do «?» e a nova grelha no seu ícone; a dificuldade escolhe-se numa pílula, uma barra mostra as palavras certas, e «Solução» passa a botão contornado. Com o Wuertplaz, os sete jogos estão agora todos na mesma mesa."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O Wuertplaz antes e depois, com 5 de 10 palavras e o cartão «Bonus surprise!» no ecrã. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e verde-água, a tradução numa faixa verde, uma grelha de casas planas e as palavras a colocar em etiquetas brancas, as colocadas riscadas a cinzento. À direita, o novo: o cabeçalho do Wuertplaz com caderno, «?» e nova grelha, a dificuldade numa pílula com «Normal» a verde-água, 5 de 10 palavras à volta de uma barra verde-água, o cartão verde «Mille : moulin» e a grelha de casas em relevo sobre um tapete verde-água claro, depois as palavras a colocar em peças de madeira: KAZ, RAND, LOFT, PRESS e WÉIST, com MILLE e KONTE ganhas a verde.",
+        "legende": "Antes à esquerda, agora à direita."
+      }
+    ]
+  },
   "70.3.0": {
     "intro": "",
     "sections": [

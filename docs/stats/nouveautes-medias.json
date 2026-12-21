@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.4.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertplaz_7040.png",
+        "alt": "Wuertplaz avant et après, à 5 mots sur 10 avec la carte « Bonus surprise ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et vert d'eau, la traduction sur un bandeau vert, une grille de cases plates et les mots à poser en étiquettes blanches, ceux posés barrés en gris. À droite, le nouveau : l'en-tête de Wuertplaz avec le carnet, le « ? » et la nouvelle grille, la difficulté en pilule avec « Normal » en vert d'eau, 5 mots sur 10 autour d'une barre vert d'eau, la carte verte « Mille : moulin » et la grille de cases en relief sur un tapis vert d'eau pâle, puis les mots à poser en tuiles de bois : KAZ, RAND, LOFT, PRESS et WÉIST, avec MILLE et KONTE gagnés en vert.",
+        "legende": "À gauche avant, à droite maintenant."
+      }
+    ]
+  },
   "70.3.0": {
     "images": [
       {

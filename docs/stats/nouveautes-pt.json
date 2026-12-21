@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.3.0",
+ "derniere_version": "70.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertplaz joga-se na mesa de jogo",
+       "texte": "A tradução ganha e a grelha estão pousadas juntas no tapete verde-água do jogo, cada casa em relevo, e as palavras a colocar passam a peças de madeira que se pegam: contornadas quando escolhidas, escavadas quando colocadas, verdes quando ganhas, com uma tinta mais escura que se lê melhor. A entrada do caderno passa para o cabeçalho, como nos outros seis jogos, com as regras e os créditos atrás do «?» e a nova grelha no seu ícone; a dificuldade escolhe-se numa pílula, uma barra mostra as palavras certas, e «Solução» passa a botão contornado. Com o Wuertplaz, os sete jogos estão agora todos na mesma mesa."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7040.png",
+     "alt": "O Wuertplaz antes e depois, com 5 de 10 palavras e o cartão «Bonus surprise!» no ecrã. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e verde-água, a tradução numa faixa verde, uma grelha de casas planas e as palavras a colocar em etiquetas brancas, as colocadas riscadas a cinzento. À direita, o novo: o cabeçalho do Wuertplaz com caderno, «?» e nova grelha, a dificuldade numa pílula com «Normal» a verde-água, 5 de 10 palavras à volta de uma barra verde-água, o cartão verde «Mille : moulin» e a grelha de casas em relevo sobre um tapete verde-água claro, depois as palavras a colocar em peças de madeira: KAZ, RAND, LOFT, PRESS e WÉIST, com MILLE e KONTE ganhas a verde.",
+     "legende": "Antes à esquerda, agora à direita."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7040.png",
+   "image_alt": "O Wuertplaz antes e depois, com 5 de 10 palavras e o cartão «Bonus surprise!» no ecrã. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e verde-água, a tradução numa faixa verde, uma grelha de casas planas e as palavras a colocar em etiquetas brancas, as colocadas riscadas a cinzento. À direita, o novo: o cabeçalho do Wuertplaz com caderno, «?» e nova grelha, a dificuldade numa pílula com «Normal» a verde-água, 5 de 10 palavras à volta de uma barra verde-água, o cartão verde «Mille : moulin» e a grelha de casas em relevo sobre um tapete verde-água claro, depois as palavras a colocar em peças de madeira: KAZ, RAND, LOFT, PRESS e WÉIST, com MILLE e KONTE ganhas a verde.",
+   "image_legende": "Antes à esquerda, agora à direita."
+  },
   {
    "version": "70.3.0",
    "date": "2026-12-21",
@@ -147,39 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertmix_6900.png",
    "image_alt": "O Wuertmix antes e depois. À esquerda, o ecrã antigo: «Score: 300» como título, casas azuis e cinzentas e quatro botões em laranja, amarelo, verde e cinzento. À direita, o novo: o cabeçalho do Wuertmix, a palavra 4 de 10 e a pontuação à volta de uma barra azul, o combo a ×2, a tradução «obéir (à), écouter» num balão, a resposta com F e T gravados e o G colocado como peça de madeira, as letras E, O, L, L em peças de madeira ligeiramente tortas, botões contornados «Effacer», «Indice» e «Passer» e um único botão «Valider».",
-   "image_legende": "Antes à esquerda, agora à direita."
-  },
-  {
-   "version": "68.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertriet joga-se numa verdadeira mesa de jogo",
-       "texte": "O tabuleiro assenta num tapete verde, as casas vazias são escavadas e as letras jogadas ficam em relevo. Continua a escrever com o teclado LuxKeyb e as suas sugestões de cinco letras, mas as letras aparecem agora diretamente na fila em curso: basta tocar na grelha. O cabeçalho é igual em todos os jogos: o nome, a coleção, «?» para as regras e ↻ para um novo jogo."
-      },
-      {
-       "titre": "As letras mal colocadas e ausentes leem-se melhor",
-       "texte": "O amarelo leva agora uma letra escura e o cinzento é mais escuro; um ✓ ou um ↔ no canto indica o lugar de cada letra sem depender da cor."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_6800.png",
-     "alt": "O Wuertriet antes e depois. À esquerda, o ecrã antigo: uma grelha de casas cinzentas planas e um campo «Votre mot de 5 lettres». À direita, o novo: duas tentativas jogadas (KAFFI, FUERE) em peças verdes, amarelas e cinzentas com ✓ e ↔, a fila em curso rodeada a verde onde se escrevem A e F, as casas vazias escavadas num tapete verde, «Touchez la grille pour écrire votre mot», as letras já jogadas em pequenas peças e um único botão «Valider».",
-     "legende": "Antes à esquerda, agora à direita."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_6800.png",
-   "image_alt": "O Wuertriet antes e depois. À esquerda, o ecrã antigo: uma grelha de casas cinzentas planas e um campo «Votre mot de 5 lettres». À direita, o novo: duas tentativas jogadas (KAFFI, FUERE) em peças verdes, amarelas e cinzentas com ✓ e ↔, a fila em curso rodeada a verde onde se escrevem A e F, as casas vazias escavadas num tapete verde, «Touchez la grille pour écrire votre mot», as letras já jogadas em pequenas peças e um único botão «Valider».",
    "image_legende": "Antes à esquerda, agora à direita."
   }
  ]

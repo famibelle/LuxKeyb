@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.3.0",
+ "derniere_version": "70.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertplaz se joue sur la table de jeu",
+       "texte": "La traduction gagnée et la grille sont posées ensemble sur le tapis vert d'eau du jeu, chaque case en relief, et les mots à placer deviennent des tuiles de bois qu'on prend : cernées une fois choisies, creusées une fois posées, vertes une fois gagnées, avec une encre plus foncée qui se lit mieux. L'entrée du carnet rejoint l'en-tête, comme dans les six autres jeux, avec les règles et les crédits derrière le « ? » et la nouvelle grille dans son icône ; la difficulté se choisit dans une pilule, une barre montre les mots justes, et « Solution » devient un bouton cerné. Avec Wuertplaz, les sept jeux sont désormais tous sur la même table."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7040.png",
+     "alt": "Wuertplaz avant et après, à 5 mots sur 10 avec la carte « Bonus surprise ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et vert d'eau, la traduction sur un bandeau vert, une grille de cases plates et les mots à poser en étiquettes blanches, ceux posés barrés en gris. À droite, le nouveau : l'en-tête de Wuertplaz avec le carnet, le « ? » et la nouvelle grille, la difficulté en pilule avec « Normal » en vert d'eau, 5 mots sur 10 autour d'une barre vert d'eau, la carte verte « Mille : moulin » et la grille de cases en relief sur un tapis vert d'eau pâle, puis les mots à poser en tuiles de bois : KAZ, RAND, LOFT, PRESS et WÉIST, avec MILLE et KONTE gagnés en vert.",
+     "legende": "À gauche avant, à droite maintenant."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7040.png",
+   "image_alt": "Wuertplaz avant et après, à 5 mots sur 10 avec la carte « Bonus surprise ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et vert d'eau, la traduction sur un bandeau vert, une grille de cases plates et les mots à poser en étiquettes blanches, ceux posés barrés en gris. À droite, le nouveau : l'en-tête de Wuertplaz avec le carnet, le « ? » et la nouvelle grille, la difficulté en pilule avec « Normal » en vert d'eau, 5 mots sur 10 autour d'une barre vert d'eau, la carte verte « Mille : moulin » et la grille de cases en relief sur un tapis vert d'eau pâle, puis les mots à poser en tuiles de bois : KAZ, RAND, LOFT, PRESS et WÉIST, avec MILLE et KONTE gagnés en vert.",
+   "image_legende": "À gauche avant, à droite maintenant."
+  },
   {
    "version": "70.3.0",
    "date": "2026-12-21",
@@ -147,39 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertmix_6900.png",
    "image_alt": "Wuertmix avant et après. À gauche, l'ancien écran : « Score : 300 » en titre, des cases bleues et grises et quatre boutons orange, jaune, vert et gris. À droite, le nouveau : l'en-tête de Wuertmix, le mot 4 sur 10 et le score autour d'une barre bleue, le combo à ×2, la traduction « obéir (à), écouter » dans une bulle, la réponse avec F et T gravés et le G posé en tuile de bois, les lettres E, O, L, L en tuiles de bois un peu de travers, les boutons cernés « Effacer », « Indice » et « Passer » et un seul bouton « Valider ».",
-   "image_legende": "À gauche avant, à droite maintenant."
-  },
-  {
-   "version": "68.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertriet se joue sur une vraie table de jeu",
-       "texte": "Le plateau est posé sur un tapis vert, les cases vides sont creusées et les lettres jouées en relief. On écrit toujours avec le clavier LuxKeyb et ses suggestions de cinq lettres, mais les lettres s'écrivent directement dans la rangée en cours : il suffit de toucher la grille. L'en-tête est le même pour tous les jeux : le nom, le carnet, « ? » pour les règles et ↻ pour une nouvelle partie."
-      },
-      {
-       "titre": "Les lettres mal placées et absentes se lisent mieux",
-       "texte": "Le jaune porte désormais une lettre sombre et le gris est plus foncé ; un ✓ ou un ↔ dans le coin dit la place de chaque lettre sans compter sur la couleur."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_6800.png",
-     "alt": "Wuertriet avant et après. À gauche, l'ancien écran : une grille de cases grises plates et un champ « Votre mot de 5 lettres ». À droite, le nouveau : deux essais joués (KAFFI, FUERE) en tuiles vertes, jaunes et grises avec ✓ et ↔, la rangée en cours cerclée de vert où s'écrivent A et F, les cases vides creusées sur un tapis vert, « Touchez la grille pour écrire votre mot », les lettres déjà jouées en petites tuiles et un seul bouton « Valider ».",
-     "legende": "À gauche avant, à droite maintenant."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_6800.png",
-   "image_alt": "Wuertriet avant et après. À gauche, l'ancien écran : une grille de cases grises plates et un champ « Votre mot de 5 lettres ». À droite, le nouveau : deux essais joués (KAFFI, FUERE) en tuiles vertes, jaunes et grises avec ✓ et ↔, la rangée en cours cerclée de vert où s'écrivent A et F, les cases vides creusées sur un tapis vert, « Touchez la grille pour écrire votre mot », les lettres déjà jouées en petites tuiles et un seul bouton « Valider ».",
    "image_legende": "À gauche avant, à droite maintenant."
   }
  ]

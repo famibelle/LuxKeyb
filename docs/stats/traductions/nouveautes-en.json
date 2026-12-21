@@ -1,4 +1,24 @@
 {
+  "70.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertplaz is played on the game table",
+            "texte": "The translation you win and the grid sit together on the game's sea-green mat, every square raised, and the words to place become wooden tiles you pick up: outlined once chosen, hollowed out once placed, green once won, with a darker ink that reads better. The notebook entry joins the header, as in the six other games, with the rules and credits behind the “?” and a new grid behind its icon; the difficulty is chosen in a pill, a bar shows the correct words, and “Solution” becomes an outlined button. With Wuertplaz, all seven games now share the same table."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertplaz before and after, at 5 of 10 words with the “Bonus surprise!” card on screen. On the left, the old screen: grey and sea-green difficulty buttons, the translation on a green strip, a grid of flat squares and the words to place as white labels, the placed ones struck through in grey. On the right, the new one: the Wuertplaz header with the Notebook, “?” and new-grid icons, the difficulty as a pill with “Normal” in sea green, 5 of 10 words around a sea-green bar, the green card “Mille : moulin” and the grid of raised squares on a pale sea-green mat, then the words to place as wooden tiles: KAZ, RAND, LOFT, PRESS and WÉIST, with MILLE and KONTE won in green.",
+        "legende": "Before on the left, now on the right."
+      }
+    ]
+  },
   "70.3.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.3.0",
+ "derniere_version": "70.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertplaz is played on the game table",
+       "texte": "The translation you win and the grid sit together on the game's sea-green mat, every square raised, and the words to place become wooden tiles you pick up: outlined once chosen, hollowed out once placed, green once won, with a darker ink that reads better. The notebook entry joins the header, as in the six other games, with the rules and credits behind the “?” and a new grid behind its icon; the difficulty is chosen in a pill, a bar shows the correct words, and “Solution” becomes an outlined button. With Wuertplaz, all seven games now share the same table."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7040.png",
+     "alt": "Wuertplaz before and after, at 5 of 10 words with the “Bonus surprise!” card on screen. On the left, the old screen: grey and sea-green difficulty buttons, the translation on a green strip, a grid of flat squares and the words to place as white labels, the placed ones struck through in grey. On the right, the new one: the Wuertplaz header with the Notebook, “?” and new-grid icons, the difficulty as a pill with “Normal” in sea green, 5 of 10 words around a sea-green bar, the green card “Mille : moulin” and the grid of raised squares on a pale sea-green mat, then the words to place as wooden tiles: KAZ, RAND, LOFT, PRESS and WÉIST, with MILLE and KONTE won in green.",
+     "legende": "Before on the left, now on the right."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7040.png",
+   "image_alt": "Wuertplaz before and after, at 5 of 10 words with the “Bonus surprise!” card on screen. On the left, the old screen: grey and sea-green difficulty buttons, the translation on a green strip, a grid of flat squares and the words to place as white labels, the placed ones struck through in grey. On the right, the new one: the Wuertplaz header with the Notebook, “?” and new-grid icons, the difficulty as a pill with “Normal” in sea green, 5 of 10 words around a sea-green bar, the green card “Mille : moulin” and the grid of raised squares on a pale sea-green mat, then the words to place as wooden tiles: KAZ, RAND, LOFT, PRESS and WÉIST, with MILLE and KONTE won in green.",
+   "image_legende": "Before on the left, now on the right."
+  },
   {
    "version": "70.3.0",
    "date": "2026-12-21",
@@ -147,39 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertmix_6900.png",
    "image_alt": "Wuertmix before and after. On the left, the old screen: “Score: 300” as the title, blue and grey squares, and four buttons in orange, yellow, green and grey. On the right, the new one: the Wuertmix header, word 4 of 10 and the score around a blue bar, the combo at ×2, the translation “obéir (à), écouter” in a bubble, the answer with F and T engraved and G placed as a wooden tile, the letters E, O, L, L as wooden tiles slightly askew, outlined “Effacer”, “Indice” and “Passer” buttons and a single “Valider” button.",
-   "image_legende": "Before on the left, now on the right."
-  },
-  {
-   "version": "68.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertriet is played on a real game table",
-       "texte": "The board sits on a green mat, empty squares are hollowed out and played letters stand out in relief. You still type with the LuxKeyb keyboard and its five-letter suggestions, but the letters now appear directly in the current row: just tap the grid. The header is the same in every game: the name, the collection, “?” for the rules and ↻ for a new game."
-      },
-      {
-       "titre": "Misplaced and missing letters are easier to read",
-       "texte": "Yellow now carries a dark letter and grey is darker; a ✓ or a ↔ in the corner tells each letter's place without relying on colour."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_6800.png",
-     "alt": "Wuertriet before and after. On the left, the old screen: a grid of flat grey squares and a field “Votre mot de 5 lettres”. On the right, the new one: two guesses played (KAFFI, FUERE) in green, yellow and grey tiles with ✓ and ↔, the current row circled in green where A and F are being typed, the empty squares hollowed out on a green mat, “Touchez la grille pour écrire votre mot”, the letters already played as small tiles and a single “Valider” button.",
-     "legende": "Before on the left, now on the right."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_6800.png",
-   "image_alt": "Wuertriet before and after. On the left, the old screen: a grid of flat grey squares and a field “Votre mot de 5 lettres”. On the right, the new one: two guesses played (KAFFI, FUERE) in green, yellow and grey tiles with ✓ and ↔, the current row circled in green where A and F are being typed, the empty squares hollowed out on a green mat, “Touchez la grille pour écrire votre mot”, the letters already played as small tiles and a single “Valider” button.",
    "image_legende": "Before on the left, now on the right."
   }
  ]

@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.3.0",
+ "derniere_version": "70.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertplaz wird auf dem Spieltisch gespielt",
+       "texte": "Die gewonnene Übersetzung und das Raster liegen zusammen auf der meergrünen Spielmatte, jedes Feld ist erhaben, und die zu legenden Wörter werden Holzsteine, die man aufnimmt: umrandet, sobald sie gewählt sind, vertieft, sobald sie gelegt sind, grün, sobald sie gewonnen sind, mit einer dunkleren, besser lesbaren Schrift. Der Zugang zum Heft wandert in die Kopfzeile, wie in den sechs anderen Spielen, mit den Regeln und Quellenangaben hinter dem „?“ und dem neuen Raster hinter seinem Symbol; der Schwierigkeitsgrad wird in einer Pille gewählt, ein Balken zeigt die richtigen Wörter, und „Lösung“ wird eine umrandete Schaltfläche. Mit Wuertplaz stehen jetzt alle sieben Spiele auf demselben Tisch."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7040.png",
+     "alt": "Wuertplaz vorher und nachher, bei 5 von 10 Wörtern mit der Karte „Bonus surprise!“ auf dem Bildschirm. Links der alte Bildschirm: graue und meergrüne Schaltflächen für den Schwierigkeitsgrad, die Übersetzung auf einem grünen Streifen, ein Raster aus flachen Feldern und die zu legenden Wörter als weiße Etiketten, die gelegten grau durchgestrichen. Rechts der neue: die Kopfzeile von Wuertplaz mit Heft, „?“ und neuem Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Meergrün, 5 von 10 Wörtern um einen meergrünen Balken, die grüne Karte „Mille : moulin“ und das Raster aus erhabenen Feldern auf einer hellen meergrünen Matte, dann die zu legenden Wörter als Holzsteine: KAZ, RAND, LOFT, PRESS und WÉIST, dazu MILLE und KONTE grün gewonnen.",
+     "legende": "Links vorher, rechts jetzt."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7040.png",
+   "image_alt": "Wuertplaz vorher und nachher, bei 5 von 10 Wörtern mit der Karte „Bonus surprise!“ auf dem Bildschirm. Links der alte Bildschirm: graue und meergrüne Schaltflächen für den Schwierigkeitsgrad, die Übersetzung auf einem grünen Streifen, ein Raster aus flachen Feldern und die zu legenden Wörter als weiße Etiketten, die gelegten grau durchgestrichen. Rechts der neue: die Kopfzeile von Wuertplaz mit Heft, „?“ und neuem Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Meergrün, 5 von 10 Wörtern um einen meergrünen Balken, die grüne Karte „Mille : moulin“ und das Raster aus erhabenen Feldern auf einer hellen meergrünen Matte, dann die zu legenden Wörter als Holzsteine: KAZ, RAND, LOFT, PRESS und WÉIST, dazu MILLE und KONTE grün gewonnen.",
+   "image_legende": "Links vorher, rechts jetzt."
+  },
   {
    "version": "70.3.0",
    "date": "2026-12-21",
@@ -147,39 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertmix_6900.png",
    "image_alt": "Wuertmix vorher und nachher. Links der alte Bildschirm: „Score: 300“ als Titel, blaue und graue Felder und vier Schaltflächen in Orange, Gelb, Grün und Grau. Rechts der neue: die Kopfzeile von Wuertmix, Wort 4 von 10 und die Punktzahl um einen blauen Balken, die Combo auf ×2, die Übersetzung „obéir (à), écouter“ in einer Sprechblase, die Antwort mit eingraviertem F und T und dem als Holzstein gelegten G, die Buchstaben E, O, L, L als leicht schräge Holzsteine, umrandete Schaltflächen „Effacer“, „Indice“ und „Passer“ und eine einzige Schaltfläche „Valider“.",
-   "image_legende": "Links vorher, rechts jetzt."
-  },
-  {
-   "version": "68.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertriet wird auf einem echten Spieltisch gespielt",
-       "texte": "Das Spielbrett liegt auf einer grünen Unterlage, leere Felder sind vertieft und gespielte Buchstaben erhaben. Getippt wird weiterhin mit der LuxKeyb-Tastatur und ihren Vorschlägen aus fünf Buchstaben, doch die Buchstaben erscheinen jetzt direkt in der aktuellen Reihe: einfach auf das Raster tippen. Die Kopfzeile ist in allen Spielen gleich: der Name, die Sammlung, „?“ für die Regeln und ↻ für ein neues Spiel."
-      },
-      {
-       "titre": "Falsch platzierte und fehlende Buchstaben sind besser lesbar",
-       "texte": "Gelb trägt jetzt einen dunklen Buchstaben, Grau ist dunkler; ein ✓ oder ein ↔ in der Ecke zeigt die Stelle jedes Buchstabens, ohne sich auf die Farbe zu verlassen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_6800.png",
-     "alt": "Wuertriet vorher und nachher. Links der alte Bildschirm: ein Raster aus flachen grauen Feldern und ein Feld „Votre mot de 5 lettres“. Rechts der neue: zwei gespielte Versuche (KAFFI, FUERE) in grünen, gelben und grauen Steinen mit ✓ und ↔, die aktuelle Reihe grün umrandet, in der A und F getippt werden, die leeren Felder vertieft auf einer grünen Unterlage, „Touchez la grille pour écrire votre mot“, die bereits gespielten Buchstaben als kleine Steine und eine einzige Schaltfläche „Valider“.",
-     "legende": "Links vorher, rechts jetzt."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_6800.png",
-   "image_alt": "Wuertriet vorher und nachher. Links der alte Bildschirm: ein Raster aus flachen grauen Feldern und ein Feld „Votre mot de 5 lettres“. Rechts der neue: zwei gespielte Versuche (KAFFI, FUERE) in grünen, gelben und grauen Steinen mit ✓ und ↔, die aktuelle Reihe grün umrandet, in der A und F getippt werden, die leeren Felder vertieft auf einer grünen Unterlage, „Touchez la grille pour écrire votre mot“, die bereits gespielten Buchstaben als kleine Steine und eine einzige Schaltfläche „Valider“.",
    "image_legende": "Links vorher, rechts jetzt."
   }
  ]
