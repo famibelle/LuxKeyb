@@ -254,7 +254,9 @@ class TableWuertmixTest {
             .invoke(fragment) as SettingsActivity.WordScrambleFragment.Partie
         val reponse = classe.getDeclaredField("gridAnswer").apply { isAccessible = true }.get(fragment) as GridView
         val suivant = classe.getDeclaredMethod("loadNextWord").apply { isAccessible = true }
-        val mots = listOf("Ventil", "Méindeg", "Fräiheeten", "Schwammbaseng", "Wéi vill kascht dat?")
+        // « Haus » d'abord : la grille garde ses cases de 52 dp, et le mot
+        // long qui suit doit quand même tenir dans le tapis.
+        val mots = listOf("Haus", "Ventil", "Méindeg", "Fräiheeten", "Haus", "Schwammbaseng", "Wéi vill kascht dat?")
         memoire.gameWords = mots
         mots.forEachIndexed { i, mot ->
             memoire.currentWordIndex = i
