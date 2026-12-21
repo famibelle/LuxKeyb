@@ -125,7 +125,9 @@ class ReponsesDuTelephoneTest {
                 it.javaClass.getDeclaredMethod("getRound").apply { isAccessible = true }.invoke(it) as List<ZuelenQuestion>
             },
             { q, juste -> q.options.indexOfFirst { it.juste == juste } },
-            faux = setOf(6)
+            faux = setOf(6),
+            // 71.1.0 : après une orthographe qui n'entre pas, on réessaie.
+            reessayer = true
         )
         assertEquals(
             listOf(

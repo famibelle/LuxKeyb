@@ -595,6 +595,8 @@
     <string name="bilan_nouveau_record">Neuer Rekord</string>
     <string name="bilan_relire">📖 Die Sätze noch einmal lesen</string>
     <string name="bilan_phrases_titre">Die Sätze dieser Runde</string>
+    <string name="bilan_relire_nombres">📖 Die Zahlen noch einmal lesen</string>
+    <string name="bilan_nombres_titre">Die Zahlen dieser Runde</string>
     <string name="bilan_indices">Genutzte Tipps</string>
     <string name="bilan_mots">Wörter</string>
     <string name="sa_rejouer">Nochmal spielen</string>

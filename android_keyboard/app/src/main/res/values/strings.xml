@@ -599,6 +599,8 @@
     <string name="bilan_nouveau_record">New record</string>
     <string name="bilan_relire">📖 Read the sentences again</string>
     <string name="bilan_phrases_titre">This round\'s sentences</string>
+    <string name="bilan_relire_nombres">📖 Read the numbers again</string>
+    <string name="bilan_nombres_titre">This round\'s numbers</string>
     <string name="bilan_indices">Hints used</string>
     <string name="bilan_mots">Words</string>
     <string name="sa_rejouer">Play again</string>

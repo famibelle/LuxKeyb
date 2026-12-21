@@ -6207,8 +6207,10 @@ private abstract class Sujet(
             else -> 0xFFFFFF
         }
         val opacite = intArrayOf(107, 115, 110, 64)[heure.rang]
+        // Une carte mesurée à zéro (avant sa mise en page) n'a pas de halo à
+        // dessiner, mais RadialGradient refuse un rayon nul.
         halo = RadialGradient(
-            haloX, haloY, haloR,
+            haloX, haloY, maxOf(haloR, 1f),
             intArrayOf((opacite shl 24) or couleurHalo, couleurHalo),
             null, Shader.TileMode.CLAMP
         )

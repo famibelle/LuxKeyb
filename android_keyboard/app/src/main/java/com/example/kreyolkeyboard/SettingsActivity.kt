@@ -9553,11 +9553,18 @@ class SettingsActivity : AppCompatActivity() {
 
         private lateinit var tvScore: TextView
         private lateinit var tvProgress: TextView
-        private lateinit var progressBar: ProgressBar
+        /** La manche en perles, une par question (71.1.0). */
+        private lateinit var perles: com.example.kreyolkeyboard.table.Perles
         private lateinit var tvOperation: TextView
         private lateinit var tvConsigne: TextView
         private lateinit var tvFeedback: TextView
         private lateinit var optionsContainer: LinearLayout
+        /** La fente sous le compteur, où l'on pose la tuile de l'orthographe (71.1.0). */
+        private lateinit var fente: FrameLayout
+        /** Une tuile vole vers la fente : le jeu attend qu'elle se pose. */
+        private var enVol = false
+        /** La question suivante, qui vient seule après la réponse (71.1.0). */
+        private var avance: Runnable? = null
         private lateinit var btnNext: Button
         private lateinit var difficultyRow: LinearLayout
 
@@ -9602,6 +9609,13 @@ class SettingsActivity : AppCompatActivity() {
             /** Le joker est en main ; [retirees] : les propositions qu'il a retirées à la question en cours. */
             var joker = false
             var retirees: List<Int> = emptyList()
+            /** Les tuiles déjà essayées à la question en cours, qui ne sont pas entrées (71.1.0). */
+            val essais = mutableListOf<Int>()
+            /** Une perle par question : ce que la question a donné. */
+            val perles = mutableListOf<com.example.kreyolkeyboard.table.Perles.Etat>()
+            /** La plus longue série de la manche, et les tuiles posées à tort, pour le bilan. */
+            var serieMax = 0
+            var ratees = 0
         }
 
         private val memoire by lazy {
@@ -9644,8 +9658,6 @@ class SettingsActivity : AppCompatActivity() {
         /** Sa version qui porte du texte : 6,61:1 sous du blanc. */
         private val couleurJeu = Color.parseColor("#00695C")
         private val couleurJuste = Color.parseColor(Encres.VERT)
-        // Rouge foncé : 5,62:1 sous du blanc, 5,31:1 en texte sur le papier.
-        private val couleurFausse = Color.parseColor("#C62828")
 
         override fun onCreateView(
             inflater: LayoutInflater,
@@ -9709,10 +9721,7 @@ class SettingsActivity : AppCompatActivity() {
                         setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
                         maxLines = 1
                     }
-                    progressBar = TableDeJeu.barre(activity, couleurDecor).apply {
-                        max = ZuelenData.QUESTIONS_PER_ROUND
-                        progress = 0
-                    }
+                    perles = com.example.kreyolkeyboard.table.Perles(activity, couleurJeu)
                     tvScore = TextView(activity).apply {
                         text = "0 / ${ZuelenData.QUESTIONS_PER_ROUND}"
                         textSize = 14f
@@ -9720,7 +9729,7 @@ class SettingsActivity : AppCompatActivity() {
                         setTextColor(Color.parseColor(TableDeJeu.ENCRE))
                         maxLines = 1
                     }
-                    addView(TableDeJeu.ligneProgression(activity, tvProgress, progressBar, tvScore))
+                    addView(TableDeJeu.ligneProgression(activity, tvProgress, perles, tvScore))
 
                     // Le combo, comme dans Wuertlück : les bonnes réponses
                     // d'affilée font monter les points.
@@ -9753,6 +9762,11 @@ class SettingsActivity : AppCompatActivity() {
                             LinearLayout.LayoutParams.WRAP_CONTENT
                         ).apply { bottomMargin = dp(10f) }
                         TableDeJeu.poserTapis(this, couleurDecor)
+                        // La tuile qui vole jusqu'à la fente ne doit pas être rognée.
+                        clipChildren = false
+                        clipToPadding = false
+                        // Un toucher sur la table après la réponse : la suite tout de suite.
+                        setOnClickListener { passer() }
 
                         val operationCard = LinearLayout(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
@@ -9763,6 +9777,7 @@ class SettingsActivity : AppCompatActivity() {
                             gravity = Gravity.CENTER_HORIZONTAL
                             setPadding(dp(14f), dp(14f), dp(14f), dp(12f))
                             TableDeJeu.carte(this)
+                            setOnClickListener { passer() }
 
                             // L'opération en texte, puis le nombre sur son compteur.
                             val ligneOperation = LinearLayout(activity).apply {
@@ -9792,12 +9807,17 @@ class SettingsActivity : AppCompatActivity() {
                             // place, réservée pour le plus haut des deux : sans
                             // cela, les propositions descendraient d'un cran au
                             // moment où l'on vient d'en toucher une.
+                            // C'est aussi la fente où se pose la tuile (71.1.0) :
+                            // un creux dans la carte, cerclé quand une tuile le vise.
                             val sousLeNombre = FrameLayout(activity).apply {
                                 layoutParams = LinearLayout.LayoutParams(
                                     LinearLayout.LayoutParams.MATCH_PARENT,
                                     LinearLayout.LayoutParams.WRAP_CONTENT
-                                ).apply { topMargin = dp(6f) }
+                                ).apply { topMargin = dp(8f) }
+                                minimumHeight = dp(52f)
+                                setPadding(dp(10f), dp(8f), dp(10f), dp(8f))
                             }
+                            fente = sousLeNombre
                             tvConsigne = TextView(activity).apply {
                                 layoutParams = FrameLayout.LayoutParams(
                                     FrameLayout.LayoutParams.MATCH_PARENT,
@@ -9838,27 +9858,40 @@ class SettingsActivity : AppCompatActivity() {
                         }
                         addView(btnJoker)
 
-                        // Une proposition par ligne : « fënnefasiwwenzeg » et son
-                        // leurre allemand ne tiennent pas côte à côte.
+                        // Une tuile de bois par ligne (71.1.0) : « fënnefasiwwenzeg »
+                        // et son leurre allemand ne tiennent pas côte à côte. On la
+                        // touche et elle vole jusqu'à la fente, ou on l'y glisse.
+                        // Elles se dessinent au-dessus de la carte, qui a son
+                        // élévation : sans quoi la tuile volerait dessous.
                         optionsContainer = LinearLayout(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
                                 LinearLayout.LayoutParams.MATCH_PARENT,
                                 LinearLayout.LayoutParams.WRAP_CONTENT
                             )
                             orientation = LinearLayout.VERTICAL
+                            clipChildren = false
+                            clipToPadding = false
+                            translationZ = dp(4f).toFloat()
                         }
                         repeat(ZuelenData.OPTIONS_PER_QUESTION) { position ->
-                            val bouton = TableDeJeu.boutonProposition(activity).apply {
+                            val tuile = TableDeJeu.tuileBois(activity).apply {
                                 layoutParams = LinearLayout.LayoutParams(
                                     LinearLayout.LayoutParams.MATCH_PARENT,
-                                    LinearLayout.LayoutParams.WRAP_CONTENT
+                                    dp(56f)
                                 ).apply {
                                     if (position < ZuelenData.OPTIONS_PER_QUESTION - 1) bottomMargin = dp(8f)
                                 }
-                                setOnClickListener { onOptionChosen(position) }
                             }
-                            optionButtons.add(bouton)
-                            optionsContainer.addView(bouton)
+                            com.example.kreyolkeyboard.table.Glisser.brancher(
+                                tuile,
+                                cible = { boiteDeLaFente() },
+                                survol = { vise -> peindreFente(if (vise) EtatFente.VISEE else EtatFente.VIDE) },
+                                poser = { poserTuile(position) },
+                                actif = { peutJouer() },
+                                prise = { view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) } }
+                            )
+                            optionButtons.add(tuile)
+                            optionsContainer.addView(tuile)
                         }
                         addView(optionsContainer)
                     })
@@ -9877,10 +9910,13 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     addView(tvFeedback)
 
+                    // Plus de bouton « Suivant » pendant la manche (71.1.0) :
+                        // la question suivante vient seule. Il ne reste que pour
+                        // un lecteur d'écran, qui n'a pas à courir après le délai.
                     btnNext = TableDeJeu.boutonPlein(
                         activity, getString(R.string.sa_question_suivante), couleurJeu
                     ).apply {
-                        visibility = View.INVISIBLE
+                        visibility = View.GONE
                         setOnClickListener { goToNextQuestion() }
                     }
                     addView(btnNext)
@@ -9918,13 +9954,17 @@ class SettingsActivity : AppCompatActivity() {
             memoire.finComptee = false
             memoire.joker = false
             memoire.retirees = emptyList()
+            memoire.essais.clear()
+            memoire.perles.clear()
+            repeat(round.size) { memoire.perles += com.example.kreyolkeyboard.table.Perles.Etat.A_VENIR }
+            memoire.serieMax = 0
+            memoire.ratees = 0
+            annulerAvance()
             jaugeCombo.montrer(combo, anime = false)
             Fanfare.retirer(pastilleBonus)
             enleverPochette()
             context?.let { Pochette.rafraichir(boutonCarnet, it) }
             tvScore.text = "0 / ${round.size.coerceAtLeast(1)}"
-            progressBar.max = maxOf(1, round.size)
-            progressBar.progress = 0
             highlightDifficulty()
             if (round.isNotEmpty()) renderQuestion()
         }
@@ -9936,14 +9976,15 @@ class SettingsActivity : AppCompatActivity() {
         private fun reprendre() {
             context?.let { Pochette.rafraichir(boutonCarnet, it) }
             tvScore.text = "$score / ${round.size}"
-            progressBar.max = maxOf(1, round.size)
             val choisi = memoire.choisi
             val annonces = memoire.annonces
             val retirees = memoire.retirees
-            progressBar.progress = if (choisi >= 0) questionIndex + 1 else questionIndex
+            val essais = memoire.essais.toList()
             highlightDifficulty()
             renderQuestion(anime = false)
             memoire.retirees = retirees
+            memoire.essais += essais
+            essais.forEach { optionButtons.getOrNull(it)?.let { t -> eteindreSansBouger(t) } }
             appliquerJoker()
             if (choisi >= 0) {
                 answered = true
@@ -9951,6 +9992,7 @@ class SettingsActivity : AppCompatActivity() {
                 memoire.annonces = annonces
                 jaugeCombo.montrer(combo, anime = false, annonces = annonces)
                 montrerVerdict(choisi, anime = false)
+                programmerAvance()
             }
         }
 
@@ -9994,6 +10036,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun compterCombo(forme: String, juste: Boolean): Sensations.Geste {
             val ctx = context ?: return Sensations.Geste.ESSAI_RATE
             combo = combo.apres(juste)
+            memoire.serieMax = maxOf(memoire.serieMax, combo.serie)
             val anime = !Pochette.animationsReduites(ctx)
             val annonces = mutableListOf<String>()
             var geste = if (juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
@@ -10046,6 +10089,10 @@ class SettingsActivity : AppCompatActivity() {
 
             memoire.annonces = emptyList()
             jaugeCombo.montrer(combo, anime = false)
+            memoire.essais.clear()
+            annulerAvance()
+            enVol = false
+            peindreFente(EtatFente.VIDE)
 
             tvProgress.text = getString(R.string.sa_question, questionIndex + 1, round.size)
             tvOperation.text = question.avantLeNombre
@@ -10064,21 +10111,23 @@ class SettingsActivity : AppCompatActivity() {
             else
                 getString(R.string.sa_calculez_puis_choisissez_orthographe)
             tvFeedback.visibility = View.GONE
-            btnNext.visibility = View.INVISIBLE
+            btnNext.visibility = View.GONE
 
-            optionButtons.forEachIndexed { position, bouton ->
+            optionButtons.forEachIndexed { position, tuile ->
+                com.example.kreyolkeyboard.table.Glisser.remettre(tuile)
                 val proposition = question.options.getOrNull(position)
                 if (proposition == null) {
-                    bouton.visibility = View.GONE
+                    tuile.visibility = View.GONE
                 } else {
-                    bouton.visibility = View.VISIBLE
-                    bouton.text = proposition.texte
-                    bouton.isEnabled = true
-                    bouton.alpha = 1f
-                    TableDeJeu.proposition(bouton)
+                    tuile.visibility = View.VISIBLE
+                    tuile.text = proposition.texte
+                    tuile.isEnabled = true
+                    tuile.contentDescription = null
+                    TableDeJeu.peindreTuile(tuile, TableDeJeu.EtatTuile.LIBRE)
                 }
             }
             memoire.retirees = emptyList()
+            majPerles()
             majJoker()
         }
 
@@ -10101,47 +10150,243 @@ class SettingsActivity : AppCompatActivity() {
 
         /** Joue le joker : deux mauvaises orthographes s'éteignent. */
         private fun utiliserJoker() {
-            if (!memoire.joker || answered || round.isEmpty()) return
+            if (!memoire.joker || answered || enVol || round.isEmpty()) return
             val question = round[questionIndex]
-            val textes = question.options.map { it.texte }
+            // Le joker ne retire pas une tuile déjà essayée : éteinte, elle ne trompe plus.
+            val restantes = question.options.indices.filter { it !in memoire.essais }
             val juste = question.options.firstOrNull { it.juste }?.texte ?: return
-            memoire.retirees = Joker.retirer(textes, juste, hasard)
+            memoire.retirees = Joker.retirer(restantes.map { question.options[it].texte }, juste, hasard)
+                .map { restantes[it] }
             memoire.joker = false
             view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
-            appliquerJoker()
+            appliquerJoker(anime = !Pochette.animationsReduites(requireContext()))
         }
 
-        /** Éteint les propositions retirées par le joker. */
-        private fun appliquerJoker() {
-            memoire.retirees.forEach { i ->
-                optionButtons.getOrNull(i)?.apply {
-                    isEnabled = false
-                    alpha = 0.5f
-                    TableDeJeu.proposition(this, eteinte = true)
+        /**
+         * Éteint les propositions retirées par le joker. [anime] quand on
+         * vient de le jouer (71.1.0, comme Wuertlück) : le joker scintille et
+         * les deux tuiles tombent en miettes avant de laisser leur place
+         * creuse ; à la reprise d'une partie, elles sont creuses tout de suite.
+         */
+        private fun appliquerJoker(anime: Boolean = false) {
+            val hote = if (anime) activity?.findViewById<ViewGroup>(android.R.id.content) else null
+            if (hote != null && btnJoker.isAttachedToWindow) {
+                val ou = IntArray(2).also { btnJoker.getLocationInWindow(it) }
+                com.example.kreyolkeyboard.table.Gerbe.lancer(
+                    hote, ou[0] + btnJoker.width / 2f, ou[1] + btnJoker.height / 2f,
+                    intArrayOf(Color.parseColor("#FFD54F"), Color.parseColor("#FFB300"), couleurJeu),
+                    nombre = 14, vitesse = 0.6f, montee = 0.9f, pesanteur = 0.6f, duree = 600L, graine = 3
+                )
+            }
+            memoire.retirees.forEachIndexed { k, i ->
+                optionButtons.getOrNull(i)?.let { t ->
+                    t.isEnabled = false
+                    if (hote != null && t.isAttachedToWindow && t.visibility == View.VISIBLE) {
+                        com.example.kreyolkeyboard.table.Gerbe.emietter(hote, t, 120L + k * 140L) {
+                            if (isAdded) TableDeJeu.peindreTuile(t, TableDeJeu.EtatTuile.VIDE)
+                        }
+                    } else {
+                        TableDeJeu.peindreTuile(t, TableDeJeu.EtatTuile.VIDE)
+                    }
                 }
             }
             majJoker()
+        }
+
+        /** Les états de la fente sous le compteur. */
+        private enum class EtatFente { VIDE, VISEE, REMPLIE }
+
+        /**
+         * Peint la fente : un creux pendant la question, cerclé de la
+         * couleur du jeu quand une tuile la vise, une plaque blanche cerclée
+         * de vert une fois la bonne orthographe posée.
+         */
+        private fun peindreFente(etat: EtatFente) {
+            val ctx = context ?: return
+            val d = resources.displayMetrics.density
+            fente.background = when (etat) {
+                EtatFente.VIDE -> TableDeJeu.creux(ctx, 10f)
+                EtatFente.VISEE -> GradientDrawable().apply {
+                    cornerRadius = 10 * d
+                    setColor(Color.parseColor(TableDeJeu.CREUX))
+                    setStroke((2 * d).toInt(), couleurJeu)
+                }
+                EtatFente.REMPLIE -> GradientDrawable().apply {
+                    cornerRadius = 10 * d
+                    setColor(Color.WHITE)
+                    setStroke((2 * d).toInt(), couleurJuste)
+                }
+            }
+        }
+
+        /** La boîte de la fente, en coordonnées de fenêtre. */
+        private fun boiteDeLaFente(): android.graphics.RectF? {
+            if (!fente.isAttachedToWindow || fente.width == 0) return null
+            val ou = IntArray(2).also { fente.getLocationInWindow(it) }
+            return android.graphics.RectF(
+                ou[0].toFloat(), ou[1].toFloat(),
+                (ou[0] + fente.width).toFloat(), (ou[1] + fente.height).toFloat()
+            )
+        }
+
+        /** Le jeu accepte une tuile : une question en cours, pas encore résolue, rien en vol. */
+        private fun peutJouer(): Boolean = round.isNotEmpty() && !answered && !enVol
+
+        /**
+         * Pose la tuile [position] : elle vole jusqu'à la fente, puis la
+         * réponse se juge ([onOptionChosen]). Sans animation, tout de suite.
+         */
+        private fun poserTuile(position: Int) {
+            if (!peutJouer()) return
+            val tuile = optionButtons.getOrNull(position) ?: return
+            if (position in memoire.essais || position in memoire.retirees) return
+            val boite = boiteDeLaFente()
+            val anime = !Pochette.animationsReduites(requireContext())
+            if (boite == null || !anime) { onOptionChosen(position); return }
+            enVol = true
+            com.example.kreyolkeyboard.table.Glisser.voler(tuile, boite, anime) {
+                enVol = false
+                if (isAdded) onOptionChosen(position)
+            }
+        }
+
+        /** La tuile [position], qui n'est pas entrée : elle se dandine, revient et s'éteint. */
+        private fun eteindre(position: Int) {
+            val tuile = optionButtons.getOrNull(position) ?: return
+            val ctx = context ?: return
+            peindreFente(EtatFente.VIDE)
+            if (tuile.translationX == 0f && tuile.translationY == 0f) {
+                eteindreSansBouger(tuile)
+                return
+            }
+            enVol = true
+            com.example.kreyolkeyboard.table.Glisser.refuser(tuile, !Pochette.animationsReduites(ctx)) {
+                enVol = false
+                if (isAdded) eteindreSansBouger(tuile)
+            }
+        }
+
+        private fun eteindreSansBouger(tuile: Button) {
+            com.example.kreyolkeyboard.table.Glisser.remettre(tuile)
+            tuile.isEnabled = false
+            TableDeJeu.peindreTuile(tuile, TableDeJeu.EtatTuile.ETEINTE)
+        }
+
+        /** Les perles de la manche, la question en cours cerclée. */
+        private fun majPerles() {
+            perles.montrer(memoire.perles.toList(), if (answered) -1 else questionIndex)
+        }
+
+        /**
+         * Après la réponse, la question suivante vient seule (71.1.0) ; un
+         * toucher sur la table l'appelle plus tôt. Le délai laisse le temps
+         * de lire la décomposition du nombre, et plus quand le compteur roule,
+         * que la règle d'Eifel se joue ou qu'une annonce passe. Avec un
+         * lecteur d'écran, c'est le bouton qui fait avancer.
+         */
+        private fun programmerAvance() {
+            annulerAvance()
+            val vue = view ?: return
+            val ctx = context ?: return
+            if (lecteurDEcran(ctx)) {
+                btnNext.visibility = View.VISIBLE
+                btnNext.text =
+                    if (questionIndex + 1 >= round.size) TableDeJeu.sansEmoji(getString(R.string.sa_voir_le_resultat))
+                    else TableDeJeu.sansEmoji(getString(R.string.sa_question_suivante))
+                return
+            }
+            val question = round.getOrNull(questionIndex) ?: return
+            var delai = 2_600L
+            if (!question.montreLeProduit) delai += Compteur.arret(1)
+            if (Compteur.morceaux(question.nombre).plaquette.isNotEmpty()) delai += 1_000L
+            if (memoire.essais.isNotEmpty()) delai += 1_200L
+            if (memoire.annonces.isNotEmpty()) delai += 1_000L
+            val r = Runnable { avance = null; if (isAdded && answered) goToNextQuestion() }
+            avance = r
+            vue.postDelayed(r, delai)
+        }
+
+        private fun lecteurDEcran(ctx: android.content.Context): Boolean =
+            (ctx.getSystemService(android.content.Context.ACCESSIBILITY_SERVICE) as? android.view.accessibility.AccessibilityManager)
+                ?.isTouchExplorationEnabled == true
+
+        private fun annulerAvance() {
+            avance?.let { view?.removeCallbacks(it) }
+            avance = null
+        }
+
+        /** Un toucher sur la table après la réponse : la suite tout de suite. */
+        private fun passer() {
+            if (answered && !enVol && round.isNotEmpty()) goToNextQuestion()
+        }
+
+        /**
+         * La récompense en images d'une bonne réponse du premier coup
+         * (71.1.0, comme Wuertlück) : une gerbe jaillit de la fente et les
+         * points gagnés s'envolent vers la jauge. Rien en animations réduites.
+         */
+        private fun recompenser(points: Int) {
+            val ctx = context ?: return
+            if (Pochette.animationsReduites(ctx)) return
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            fente.post {
+                if (!isAdded) return@post
+                val boite = boiteDeLaFente() ?: return@post
+                com.example.kreyolkeyboard.table.Gerbe.lancer(
+                    hote, boite.centerX(), boite.centerY(),
+                    com.example.kreyolkeyboard.table.Gerbe.couleursJuste(couleurJeu)
+                )
+                if (points > 0) com.example.kreyolkeyboard.table.Gerbe.envoler(hote, "+$points", boite, jaugeCombo.vuePoints)
+            }
         }
 
         private fun onOptionChosen(position: Int) {
             if (answered || round.isEmpty()) return
             val question = round[questionIndex]
             val choix = question.options.getOrNull(position) ?: return
+            if (position in memoire.essais || position in memoire.retirees) return
+
+            // Une orthographe qui n'entre pas (71.1.0) : la tuile revient et
+            // s'éteint, et l'on peut réessayer. La question compte comme
+            // manquée dès le premier essai, le combo retombe, et rien ne sonne.
+            if (!choix.juste) {
+                val premier = memoire.essais.isEmpty()
+                memoire.essais += position
+                memoire.ratees++
+                if (premier) compterCombo(choix.texte, false)
+                view?.let { Sensations.jouer(it, Sensations.Geste.ESSAI_RATE) }
+                eteindre(position)
+                majJoker()
+                return
+            }
+
             answered = true
             memoire.choisi = position
-
-            if (choix.juste) {
-                score++
-                tvScore.text = "$score / ${round.size}"
-                encarter(choix.texte, question.nombre)
+            // Retrouvée après un essai : le nombre s'écrit et s'explique, mais
+            // l'orthographe a été cherchée par élimination. Ni point, ni carte,
+            // ni combo : le geste d'une tuile posée, sans plus.
+            if (memoire.essais.isNotEmpty()) {
+                memoire.perles[questionIndex] = com.example.kreyolkeyboard.table.Perles.Etat.APRES_ESSAI
+                view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
+                montrerVerdict(position)
+                majJoker()
+                programmerAvance()
+                return
             }
-            // Un seul son pour la réponse, au cran le plus haut (61.0.0) ;
-            // une erreur n'en a aucun.
-            val geste = compterCombo(choix.texte, choix.juste)
-            view?.let { Sensations.jouer(it, geste) }
+            memoire.perles[questionIndex] = com.example.kreyolkeyboard.table.Perles.Etat.JUSTE
+            score++
+            tvScore.text = "$score / ${round.size}"
+            encarter(choix.texte, question.nombre)
+            val pointsAvant = combo.points
+            // Un seul son pour la réponse, au cran le plus haut (61.0.0), qui
+            // monte d'un demi-ton à chaque bonne réponse de la série (71.1.0).
+            val geste = compterCombo(choix.texte, true)
+            view?.let { Sensations.jouer(it, geste, (combo.serie - 1).toFloat()) }
 
             montrerVerdict(position)
+            recompenser(combo.points - pointsAvant)
             majJoker()
+            programmerAvance()
         }
 
         /**
@@ -10153,14 +10398,24 @@ class SettingsActivity : AppCompatActivity() {
         private fun montrerVerdict(position: Int, anime: Boolean = true) {
             val question = round[questionIndex]
             val choix = question.options.getOrNull(position) ?: return
-            optionButtons.forEachIndexed { i, bouton ->
-                val proposition = question.options.getOrNull(i)
-                bouton.isEnabled = false
+            // La bonne tuile est entrée dans la fente : elle y devient le mot
+            // qui tombe ; les autres se figent, éteintes (71.1.0).
+            optionButtons.forEachIndexed { i, tuile ->
+                tuile.isEnabled = false
                 when {
-                    proposition?.juste == true -> TableDeJeu.proposition(bouton, couleurJuste)
-                    i == position -> TableDeJeu.proposition(bouton, couleurFausse)
-                    else -> TableDeJeu.proposition(bouton, eteinte = true)
+                    i == position -> {
+                        com.example.kreyolkeyboard.table.Glisser.remettre(tuile)
+                        tuile.visibility = View.INVISIBLE
+                    }
+                    i in memoire.retirees -> TableDeJeu.peindreTuile(tuile, TableDeJeu.EtatTuile.VIDE)
+                    question.options.getOrNull(i) != null -> TableDeJeu.peindreTuile(tuile, TableDeJeu.EtatTuile.ETEINTE)
                 }
+            }
+            peindreFente(EtatFente.REMPLIE)
+            if (anime && !Pochette.animationsReduites(requireContext())) {
+                fente.scaleX = 1.06f; fente.scaleY = 1.06f
+                fente.animate().scaleX(1f).scaleY(1f).setDuration(320)
+                    .setInterpolator(android.view.animation.OvershootInterpolator(2f)).start()
             }
 
             // Le résultat reste caché pendant la question au niveau difficile ;
@@ -10185,21 +10440,23 @@ class SettingsActivity : AppCompatActivity() {
 
             // C'est ici que le jeu enseigne : la raison de la faute commise,
             // pas seulement le verdict. Une bonne réponse rappelle la forme.
+            // Du premier coup, la décomposition du nombre, en vert. Après un
+            // essai, ce qui clochait dans la première tuile essayée, puis la
+            // décomposition, à l'encre de la table : ni croix, ni rouge (71.1.0).
             tvFeedback.apply {
-                val raison = choix.raison.texte(requireContext())
-                text = if (choix.juste)
-                    getString(R.string.zuelen_juste, raison)
-                else
-                    getString(R.string.zuelen_faux, raison, question.reponse)
-                setTextColor(if (choix.juste) couleurJuste else couleurFausse)
+                val ctx = requireContext()
+                val raison = choix.raison.texte(ctx)
+                val essai = memoire.essais.firstOrNull()?.let { question.options.getOrNull(it) }
+                if (essai == null) {
+                    text = getString(R.string.zuelen_juste, raison)
+                    setTextColor(couleurJuste)
+                } else {
+                    text = essai.raison.texte(ctx) + "\n" + raison
+                    setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                }
                 visibility = View.VISIBLE
             }
-
-            progressBar.progress = questionIndex + 1
-            btnNext.visibility = View.VISIBLE
-            btnNext.text =
-                if (questionIndex + 1 >= round.size) TableDeJeu.sansEmoji(getString(R.string.sa_voir_le_resultat))
-                else TableDeJeu.sansEmoji(getString(R.string.sa_question_suivante))
+            majPerles()
         }
 
         /** Une lettre ou un morceau du mot qui tombe, à la taille du mot. */
@@ -10302,6 +10559,10 @@ class SettingsActivity : AppCompatActivity() {
                 "\n\n" + getString(R.string.sa_orthographes_verifiees_contre_le_letzebuerger)
 
         private fun goToNextQuestion() {
+            // On n'avance qu'après la bonne réponse, et une seule fois :
+            // l'avance programmée et un toucher ne se cumulent pas (71.1.0).
+            if (!answered || memoire.finComptee) return
+            annulerAvance()
             if (questionIndex + 1 >= round.size) {
                 endRound()
                 return
@@ -10351,18 +10612,22 @@ class SettingsActivity : AppCompatActivity() {
                 score * 2 >= total -> resources.getQuantityString(R.plurals.score_bonnes_reponses, score, score, total)
                 else -> resources.getQuantityString(R.plurals.score_bonnes_reponses_relance, score, score, total)
             }
-            val points = combo.points
             val lignes = mutableListOf(message)
-            lignes += getString(
-                R.string.combo_bilan,
-                resources.getQuantityString(R.plurals.combo_points, points, points)
-            )
             if (memoire.bouquet > 0) lignes += resources.getQuantityString(
                 R.plurals.bouquet_final, memoire.bouquet, combo.serie, memoire.bouquet
             )
-            if (memoire.record) lignes += getString(
-                R.string.etoiles_record, getString(difficulty.label), Etoiles.texte(memoire.etoiles)
+            // Les chiffres de la manche (71.1.0, comme Wuertlück) : la
+            // précision compte les tuiles posées, les points du combo et la
+            // plus longue série suivent. Le record a sa pastille.
+            val posees = total + memoire.ratees
+            val precision = if (posees > 0) total.toDouble() / posees else 0.0
+            val pourcent = java.text.NumberFormat.getPercentInstance(resources.configuration.locales[0]).format(precision)
+            val cases = listOf(
+                BilanPartie.Case(pourcent, getString(R.string.bilan_precision)),
+                BilanPartie.Case(combo.points.toString(), getString(R.string.bilan_points)),
+                BilanPartie.Case(memoire.serieMax.toString(), getString(R.string.bilan_meilleure_serie))
             )
+            val manche = round
             // Le nombre est la traduction de son écriture en lettres.
             BilanPartie.montrer(
                 context = requireContext(),
@@ -10373,8 +10638,65 @@ class SettingsActivity : AppCompatActivity() {
                 mots = gagnes.map { (forme, valeur) -> BilanPartie.Mot(forme, valeur.toString()) },
                 etoiles = memoire.etoiles,
                 record = memoire.record,
+                cases = cases,
+                badgeRecord = true,
+                confettis = memoire.etoiles >= 1,
+                relire = { relireLesNombres(manche) },
+                relireTexte = getString(R.string.bilan_relire_nombres),
+                // La sarcelle du jeu sur un dialogue clair (6,61:1), une
+                // sarcelle pâle sur un dialogue sombre (5,39:1 sur #424242).
+                relireCouleurs = couleurJeu to Color.parseColor("#80CBC4"),
                 rejouer = { startNewRound() }
             )
+        }
+
+        /**
+         * « Relire les nombres » (71.1.0) : les opérations de la manche,
+         * leur nombre écrit en vert et sa décomposition dessous. Ce que la
+         * partie a fait écrire, à relire sans enjeu : ni point ni chrono.
+         */
+        private fun relireLesNombres(manche: List<ZuelenQuestion>) {
+            val ctx = context ?: return
+            val d = resources.displayMetrics.density
+            val constructeur = android.app.AlertDialog.Builder(ctx)
+            val dc = constructeur.context
+            val encre = dc.obtainStyledAttributes(intArrayOf(android.R.attr.textColorPrimary)).let {
+                try { it.getColor(0, Color.parseColor("#1C1C1C")) } finally { it.recycle() }
+            }
+            val encreAttenuee = dc.obtainStyledAttributes(intArrayOf(android.R.attr.textColorSecondary)).let {
+                try { it.getColor(0, Color.parseColor("#5F5F5F")) } finally { it.recycle() }
+            }
+            // Le vert sur un dialogue clair (5,13:1), pâle sur un sombre (4,99:1).
+            val vert = if (BilanPartie.sombre(encre)) Color.parseColor("#81C784") else couleurJuste
+            val colonne = LinearLayout(dc).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding((24 * d).toInt(), (8 * d).toInt(), (24 * d).toInt(), (8 * d).toInt())
+            }
+            manche.forEachIndexed { i, q ->
+                val juste = q.options.firstOrNull { it.juste } ?: return@forEachIndexed
+                val ligne = android.text.SpannableStringBuilder("${i + 1}. ${q.solution}  ")
+                val debut = ligne.length
+                ligne.append(juste.texte)
+                ligne.setSpan(ForegroundColorSpan(vert), debut, ligne.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                ligne.setSpan(StyleSpan(Typeface.BOLD), debut, ligne.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                colonne.addView(TextView(dc).apply {
+                    text = ligne
+                    textSize = 16f
+                    setTextColor(encre)
+                    setPadding(0, if (i == 0) 0 else (12 * d).toInt(), 0, 0)
+                })
+                colonne.addView(TextView(dc).apply {
+                    text = juste.raison.texte(ctx)
+                    textSize = 14f
+                    setTextColor(encreAttenuee)
+                    setPadding((18 * d).toInt(), (2 * d).toInt(), 0, 0)
+                })
+            }
+            constructeur
+                .setTitle(getString(R.string.bilan_nombres_titre))
+                .setView(ScrollView(dc).apply { addView(colonne) })
+                .setPositiveButton(getString(R.string.fermer), null)
+                .show()
         }
 
         private fun enleverPochette() {
@@ -10386,6 +10708,7 @@ class SettingsActivity : AppCompatActivity() {
             super.onDestroyView()
             Fanfare.retirer(pastilleBonus)
             enleverPochette()
+            annulerAvance()
             optionButtons.clear()
             rootView = null
         }

@@ -78,6 +78,12 @@ object BilanPartie {
         confettis: Boolean = false,
         /** Le bouton « Relire les phrases » et ce qu'il ouvre (70.7.0). */
         relire: (() -> Unit)? = null,
+        /**
+         * Le libellé du bouton « Relire » et sa couleur sur un dialogue clair
+         * puis sombre (71.1.0) ; par défaut, les phrases et l'orange de Wuertlück.
+         */
+        relireTexte: String? = null,
+        relireCouleurs: Pair<Int, Int>? = null,
         rejouer: () -> Unit
     ): AlertDialog {
         val anime = !Pochette.animationsReduites(context)
@@ -86,7 +92,8 @@ object BilanPartie {
         // en prend les couleurs.
         val vue = contenu(
             constructeur.context, message, score, sur, mots, anime, etoiles,
-            cases = cases, badgeRecord = badgeRecord && record, relire = relire
+            cases = cases, badgeRecord = badgeRecord && record, relire = relire,
+            relireTexte = relireTexte, relireCouleurs = relireCouleurs
         )
         val dialogue = constructeur
             .setTitle(titre)
@@ -168,7 +175,9 @@ object BilanPartie {
         etoiles: Int? = null,
         cases: List<Case> = emptyList(),
         badgeRecord: Boolean = false,
-        relire: (() -> Unit)? = null
+        relire: (() -> Unit)? = null,
+        relireTexte: String? = null,
+        relireCouleurs: Pair<Int, Int>? = null
     ): View {
         val d = context.resources.displayMetrics.density
         val principale = couleurDuTheme(context, android.R.attr.textColorPrimary, Color.parseColor("#37474F"))
@@ -263,9 +272,10 @@ object BilanPartie {
         if (relire != null) {
             // L'orange du jeu sur un dialogue clair (5,11:1), un orange pâle
             // sur un dialogue sombre (5,81:1 sur #424242), mesurés.
-            val orange = Color.parseColor(if (sombre(principale)) "#FFB74D" else com.example.kreyolkeyboard.Encres.ORANGE)
+            val orange = relireCouleurs?.let { if (sombre(principale)) it.second else it.first }
+                ?: Color.parseColor(if (sombre(principale)) "#FFB74D" else com.example.kreyolkeyboard.Encres.ORANGE)
             colonne.addView(TextView(context).apply {
-                text = context.getString(R.string.bilan_relire)
+                text = relireTexte ?: context.getString(R.string.bilan_relire)
                 textSize = 15f
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(orange)
