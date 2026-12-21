@@ -500,7 +500,9 @@ l'ombre portée, les plis du film, la face en couches… Elles sont détaillées
 dans `IDEES-POCHETTE.md`. Le 2026-12-21, un enregistrement du sachet qu'on
 manipule y a ajouté cinq idées de son (section E) : le froissement sous le
 doigt, le coup sourd quand on appuie, et la comparaison avec le grain de
-déchirure.
+déchirure. Les trois cartes du sachet ont donné treize idées pour nos cartes
+(le mot de base et ses formes comme des stades, le bandeau d'identité, le
+fond pailleté des rares, une variante brodée…) : `IDEES-CARTES.md`.
 
 ### Le son de l'ouverture
 

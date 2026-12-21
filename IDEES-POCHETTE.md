@@ -11,6 +11,9 @@ Ce fichier détaille ce que la vidéo montre et que notre pochette
 idées à reprendre une par une, avec pour chacune ce qu'on voit, ce qui
 existe, ce qu'on ferait, ce que ça coûte et comment le vérifier.
 
+Les trois cartes sorties de ce sachet ont leur propre note :
+`IDEES-CARTES.md`.
+
 Il est à la racine, comme `IDEES-A-EXPLORER.md` : une note modifiée ici ne
 déclenche pas de build d'APK. Quand une idée est faite, on la marque
 « ✅ Fait le … » avec le fichier et le tag, comme dans `IDEES-A-EXPLORER.md`,
