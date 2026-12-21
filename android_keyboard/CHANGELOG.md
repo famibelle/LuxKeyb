@@ -9,6 +9,17 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [58.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertplaz garde votre record.** Les étoiles de fin de grille (trois sans reprendre un mot, deux avec une ou deux reprises, une au-delà) s'inscrivent sur le bouton de la difficulté, et un nouveau record est annoncé.
+- **Bonus surprise dans Wuertplaz.** Chaque mot verrouillé a une chance sur 20 de recevoir un brillant sur sa carte. Les chances s'affichent sous les boutons de difficulté.
+
+### 🐛 Corrections
+
+- La fin de grille de Wuertplaz répétait « Grille terminée » une fois par étoile. Elle l'écrit une fois, suivi des étoiles.
+
 ## [57.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
