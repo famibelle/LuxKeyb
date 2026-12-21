@@ -80,4 +80,15 @@ object Etoiles {
         prefs.edit().putInt(cle + "_serie", longueur).putInt(cle + "_serie_record", maxOf(ancien, longueur)).apply()
         return Serie(longueur, maxOf(ancien, longueur), nouveau)
     }
+
+    /**
+     * Les étoiles d'une grille de Kräizwuert, selon les mots remplis de
+     * travers au moins une fois : aucun pour trois, un ou deux pour deux,
+     * davantage pour une. Une grille finie en donne toujours au moins une.
+     */
+    fun pourFautes(motsRates: Int): Int = when {
+        motsRates <= 0 -> 3
+        motsRates <= 2 -> 2
+        else -> 1
+    }
 }

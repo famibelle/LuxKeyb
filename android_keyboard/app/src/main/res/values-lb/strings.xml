@@ -1096,4 +1096,5 @@
     <string name="serie_record">⭐ Neie Serierekord: %d</string>
     <string name="bonus_chances_brillant">🎁 Wuert fonnt: ✨ Glanz 1 vun %d</string>
     <string name="bonus_regle_brillant">Iwwerraschungsbonus: All fonnt Wuert huet eng Chance vun 1 op 5, datt seng Kaart e Glanz kritt. Den Zoufall ännert ni d\'Seltenheet vun enger Kaart: Si bleift déi vum Wuert.</string>
+    <string name="etoiles_regle_grille">Stären: dräi fir e Gitter ouni falsch ausgefëllt Wuert, zwee mat engem oder zwee, ee wann et méi sinn. E Gitter, vun deem d\'Léisung gewise gouf, gëtt keng. Äert bescht Resultat steet um Knäppchen vum Schwieregkeetsgrad. Iwwerraschungsbonus: All fonnt Wuert huet eng Chance vun 1 op 20 op e Glanz op senger Kaart.</string>
 </resources>

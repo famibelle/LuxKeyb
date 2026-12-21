@@ -1096,4 +1096,5 @@
     <string name="serie_record">⭐ Neuer Serienrekord: %d</string>
     <string name="bonus_chances_brillant">🎁 Wort gefunden: ✨ Glanz 1 von %d</string>
     <string name="bonus_regle_brillant">Überraschungsbonus: Jedes gefundene Wort hat eine Chance von 1 zu 5, dass seine Karte einen Glanz bekommt. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die des Wortes.</string>
+    <string name="etoiles_regle_grille">Sterne: drei für ein Gitter ohne falsch ausgefülltes Wort, zwei bei einem oder zwei, einer darüber hinaus. Ein Gitter, dessen Lösung angezeigt wurde, gibt keine. Ihr bestes Ergebnis steht auf der Taste des Schwierigkeitsgrads. Überraschungsbonus: Jedes gefundene Wort hat eine Chance von 1 zu 20 auf einen Glanz auf seiner Karte.</string>
 </resources>
