@@ -6,10 +6,39 @@ import android.graphics.Typeface
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AbsListView
 import android.widget.BaseAdapter
 import android.widget.FrameLayout
 import android.widget.TextView
-import com.example.kreyolkeyboard.Encres
+import com.example.kreyolkeyboard.table.TableDeJeu
+
+/** La hauteur d'une case, bord de la tuile compris (68.0.0). */
+private const val HAUTEUR_CASE = 60f
+
+/**
+ * Les tuiles de bois sont posées un peu de travers, chacune à sa façon,
+ * comme sorties d'un sac : un angle par place, toujours le même.
+ */
+private val PENTES = floatArrayOf(-4f, 3f, -2f, 4f, -3f)
+
+private fun case(context: Context): Pair<FrameLayout, TextView> {
+    val d = context.resources.displayMetrics.density
+    val cadre = FrameLayout(context).apply {
+        layoutParams = AbsListView.LayoutParams(AbsListView.LayoutParams.MATCH_PARENT, (HAUTEUR_CASE * d).toInt())
+    }
+    val lettre = TextView(context).apply {
+        layoutParams = FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        )
+        gravity = Gravity.CENTER
+        // La face de la tuile s'arrête 3 dp au-dessus de son bord.
+        setPadding(0, 0, 0, (3 * d).toInt())
+        textSize = 26f
+        setTypeface(null, Typeface.BOLD)
+    }
+    cadre.addView(lettre)
+    return cadre to lettre
+}
 
 /**
  * Adaptateur pour afficher les lettres mélangées
@@ -28,34 +57,20 @@ class ScrambledLettersAdapter(
     override fun getItemId(position: Int): Long = position.toLong()
     
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val frameLayout = FrameLayout(context).apply {
-            layoutParams = ViewGroup.LayoutParams(120, 120)
-            setPadding(8, 8, 8, 8)
-        }
-        
-        val tvLetter = TextView(context).apply {
-            layoutParams = FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-            )
-            gravity = Gravity.CENTER
-            text = letters[position].toString().uppercase()
-            textSize = 24f
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(Color.WHITE)
-        }
-        
-        // Griser les lettres déjà utilisées
+        val (cadre, lettre) = case(context)
         if (selectedPositions.contains(position)) {
-            tvLetter.alpha = 0.3f
-            tvLetter.setBackgroundColor(Color.parseColor("#BDBDBD"))
+            // La lettre est partie dans la réponse : il reste sa place vide.
+            cadre.background = TableDeJeu.creux(context)
+            lettre.text = ""
+            cadre.contentDescription = null
         } else {
-            tvLetter.alpha = 1.0f
-            tvLetter.setBackgroundColor(Color.parseColor(Encres.VERT))
+            // Une tuile de bois, encre brune (8,02:1), un peu de travers.
+            cadre.background = TableDeJeu.bois(context)
+            lettre.text = letters[position].toString().uppercase()
+            lettre.setTextColor(Color.parseColor(TableDeJeu.ENCRE_BOIS))
+            cadre.rotation = PENTES[position % PENTES.size]
         }
-        
-        frameLayout.addView(tvLetter)
-        return frameLayout
+        return cadre
     }
     
     fun markAsSelected(position: Int) {
@@ -80,7 +95,9 @@ class ScrambledLettersAdapter(
  */
 class AnswerLettersAdapter(
     private val context: Context,
-    private var letters: List<Char?>
+    private var letters: List<Char?>,
+    /** Les cases dont la lettre est donnée d'avance : gravée dans son creux, elle ne se retire pas. */
+    private val donnees: Set<Int> = emptySet()
 ) : BaseAdapter() {
     
     override fun getCount(): Int = letters.size
@@ -90,37 +107,26 @@ class AnswerLettersAdapter(
     override fun getItemId(position: Int): Long = position.toLong()
     
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val frameLayout = FrameLayout(context).apply {
-            layoutParams = ViewGroup.LayoutParams(120, 120)
-            setPadding(8, 8, 8, 8)
-        }
-        
-        val tvLetter = TextView(context).apply {
-            layoutParams = FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-            )
-            gravity = Gravity.CENTER
-            textSize = 24f
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(Color.BLACK)
-        }
-        
+        val (cadre, lettre) = case(context)
         val letter = letters[position]
-        if (letter == ' ') {
+        when {
             // Le blanc qui finit la rangée d'un mot court, dans une expression.
-            tvLetter.text = ""
-        } else if (letter != null) {
-            tvLetter.text = letter.toString().uppercase()
-            tvLetter.setBackgroundColor(Color.parseColor("#2196F3"))
-            tvLetter.setTextColor(Color.WHITE)
-        } else {
-            tvLetter.text = "_"
-            tvLetter.setBackgroundColor(Color.parseColor("#E0E0E0"))
+            letter == ' ' -> lettre.text = ""
+            // Donnée d'avance : gravée dans le creux (6,57:1).
+            letter != null && position in donnees -> {
+                cadre.background = TableDeJeu.creux(context)
+                lettre.text = letter.toString().uppercase()
+                lettre.setTextColor(Color.parseColor(TableDeJeu.GRAVEE))
+            }
+            // Posée par le joueur : la tuile de bois, droite cette fois.
+            letter != null -> {
+                cadre.background = TableDeJeu.bois(context)
+                lettre.text = letter.toString().uppercase()
+                lettre.setTextColor(Color.parseColor(TableDeJeu.ENCRE_BOIS))
+            }
+            else -> cadre.background = TableDeJeu.creux(context)
         }
-        
-        frameLayout.addView(tvLetter)
-        return frameLayout
+        return cadre
     }
     
     fun updateLetters(newLetters: List<Char?>) {

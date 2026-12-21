@@ -122,4 +122,37 @@ class CaptureWuertmixRecompensesTest {
         looper.idleFor(Duration.ofMillis(500))
         capturer(activite, "4_record.png")
     }
+
+    /** Le plateau en plein mot (68.0.0) : trois mots trouvés, une lettre posée sur le quatrième. */
+    @Test
+    fun plateau() {
+        assumeTrue(actif())
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences(VisiteGuidee.PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean(VisiteGuidee.VISITE_CARNET, true).commit()
+        ctx.getSharedPreferences("etoiles", Context.MODE_PRIVATE).edit().clear()
+            .putInt("wuertmix", 1).commit()
+        android.provider.Settings.Global.putFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+        val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val fragment = SettingsActivity.WordScrambleFragment()
+        fragment.hasard = Ecrit()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "wuertmix").commitNow()
+        val looper = shadowOf(Looper.getMainLooper())
+        looper.idleFor(Duration.ofMillis(1_500))
+        val memoire = classe.getDeclaredMethod("getMemoire").apply { isAccessible = true }
+            .invoke(fragment) as SettingsActivity.WordScrambleFragment.Partie
+        val valider = classe.getDeclaredMethod("validateAnswer").apply { isAccessible = true }
+        repeat(3) {
+            val mot = memoire.currentWord
+            memoire.currentAnswer.clear()
+            mot.forEach { memoire.currentAnswer.add(it) }
+            valider.invoke(fragment)
+            looper.idleFor(Duration.ofMillis(2_500))
+        }
+        val poser = classe.getDeclaredMethod("addLetterToAnswer", Int::class.javaPrimitiveType).apply { isAccessible = true }
+        poser.invoke(fragment, 0)
+        looper.idleFor(Duration.ofMillis(300))
+        capturer(activite, "0_plateau.png")
+    }
 }

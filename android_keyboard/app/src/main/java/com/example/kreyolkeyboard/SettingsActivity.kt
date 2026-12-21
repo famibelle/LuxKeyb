@@ -6375,97 +6375,69 @@ class SettingsActivity : AppCompatActivity() {
         ): View {
             val activity = requireActivity() as SettingsActivity
             
+            val dp = { v: Float -> TableDeJeu.dp(activity, v) }
+            val bleu = Color.parseColor("#1976D2")
+            // Le bleu des pilules en contour : 5,09:1 au moins, sur blanc comme sur le tapis.
+            val bleuEncre = Color.parseColor("#1565C0")
+
             rootView = ScrollView(activity).apply {
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                // La table de jeu commune (68.0.0) : le papier, le tapis bleu
+                // de Wuertmix, des tuiles de bois qu'on pose dans des creux.
+                setBackgroundColor(Color.parseColor(TableDeJeu.PAPIER))
                 isFillViewport = true
-                
+
                 val mainLayout = LinearLayout(activity).apply {
                     layoutParams = ViewGroup.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT
                     )
                     orientation = LinearLayout.VERTICAL
-                    setPadding(32, 16, 32, 16)
-                    
-                    // En-tête avec score
-                    val headerLayout = LinearLayout(activity).apply {
+                    setPadding(dp(16f), dp(4f), dp(16f), dp(16f))
+
+                    // L'en-tête commun : jusqu'ici Wuertmix n'avait que son
+                    // score en titre.
+                    boutonCarnet = Pochette.bouton(this@WordScrambleFragment, bleu, petit = true)
+                    addView(TableDeJeu.enTete(
+                        activity, "🔤 Wuertmix", bleu, boutonCarnet,
+                        regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
+                        nouvelle = { startNewGame() }
+                    ))
+
+                    // Le mot en cours à gauche, le score à droite, la barre entre les deux.
+                    tvWordNumber = TextView(activity).apply {
+                        text = getString(R.string.sa_mot_2)
+                        textSize = 13f
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                        maxLines = 1
+                    }
+                    progressBar = TableDeJeu.barre(activity, bleu).apply {
+                        max = 10
+                        progress = 0
+                    }
+                    tvScore = TextView(activity).apply {
+                        text = getString(R.string.sa_score_2)
+                        textSize = 14f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                        maxLines = 1
+                    }
+                    addView(TableDeJeu.ligneProgression(activity, tvWordNumber, progressBar, tvScore))
+
+                    // Le meilleur résultat, en étoiles.
+                    tvRecord = TextView(activity).apply {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER
-                        setBackgroundColor(Color.WHITE)
-                        setPadding(24, 24, 24, 24)
-                        elevation = 8f
-                        (layoutParams as LinearLayout.LayoutParams).bottomMargin = 32
-                        
-                        tvScore = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                            )
-                            text = getString(R.string.sa_score_2)
-                            textSize = 24f
-                            setTypeface(null, Typeface.BOLD)
-                            gravity = Gravity.CENTER
-                            setTextColor(Color.parseColor(Encres.VERT))
-                        }
-                        addView(tvScore)
-
-                        boutonCarnet = Pochette.bouton(
-                            this@WordScrambleFragment,
-                            Color.parseColor("#1976D2"),
-                            petit = true
-                        )
-                        addView(boutonCarnet)
+                        ).apply { bottomMargin = dp(6f) }
+                        textSize = 13f
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                        visibility = View.GONE
                     }
-                    addView(headerLayout)
-                    
-                    // Numéro du mot et progression
-                    val progressLayout = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        orientation = LinearLayout.VERTICAL
-                        (layoutParams as LinearLayout.LayoutParams).bottomMargin = 32
-                        
-                        tvWordNumber = TextView(activity).apply {
-                            text = getString(R.string.sa_mot_2)
-                            textSize = 16f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#333333"))
-                            setPadding(0, 0, 0, 16)
-                        }
-                        addView(tvWordNumber)
-                        
-                        progressBar = ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                16
-                            )
-                            max = 10
-                            progress = 0
-                        }
-                        addView(progressBar)
-
-                        // Le meilleur résultat, en étoiles.
-                        tvRecord = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { topMargin = 8 }
-                            textSize = 13f
-                            setTextColor(Color.parseColor("#6D4C41"))
-                            visibility = View.GONE
-                        }
-                        addView(tvRecord)
-                    }
-                    addView(progressLayout)
+                    addView(tvRecord)
 
                     // Le combo, comme dans Wuertlück : les mots trouvés
                     // d'affilée font monter les points.
@@ -6473,230 +6445,147 @@ class SettingsActivity : AppCompatActivity() {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 16 }
+                        ).apply { bottomMargin = dp(8f) }
                     }
                     addView(jaugeCombo)
 
                     // Les chances du bonus surprise, toujours à l'écran
-                    // (GAMIFICATION-CARNET.md §10).
-                    addView(TextView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = -8; bottomMargin = 20 }
-                        text = getString(
+                    // (GAMIFICATION-CARNET.md §10), en une puce.
+                    addView(TableDeJeu.puceChance(
+                        activity,
+                        getString(
                             R.string.bonus_chances_nombres,
                             BonusSurprise.Lot.BRILLANT.surN,
                             BonusSurprise.casesDoubleSansCarte,
                             BonusSurprise.TIRAGES
                         )
-                        textSize = 11f
-                        setTextColor(Color.parseColor("#6D4C41"))
-                        setPadding(8, 0, 8, 0)
-                    })
+                    ))
 
                     tvObjectif = CheminEnJeu.ligne(activity).also { addView(it) }
-                    
-                    // Titre
-                    val title = TextView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        text = getString(R.string.sa_remets_les_lettres_dans_ordre)
-                        textSize = 18f
-                        setTypeface(null, Typeface.BOLD)
-                        gravity = Gravity.CENTER
-                        setTextColor(Color.parseColor("#1976D2"))
-                        (layoutParams as LinearLayout.LayoutParams).bottomMargin = 32
-                    }
-                    addView(title)
 
-                    // Traduction du mot caché. Contrairement aux autres jeux
-                    // ce n'est pas un simple rappel de vocabulaire mais la
-                    // consigne elle-même : sans elle, remettre des lettres
-                    // dans l'ordre se joue par permutations, pas par le sens.
-                    tvTranslation = TextView(activity).apply {
+                    // Le tapis : la traduction en bulle, la réponse en creux,
+                    // puis les lettres de bois à poser.
+                    addView(LinearLayout(activity).apply {
+                        orientation = LinearLayout.VERTICAL
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        textSize = 16f
-                        gravity = Gravity.CENTER
-                        setTextColor(Color.parseColor("#555555"))
-                        (layoutParams as LinearLayout.LayoutParams).bottomMargin = 24
-                        visibility = View.GONE
-                    }
-                    addView(tvTranslation)
-                    
-                    // Label lettres disponibles
-                    val labelScrambled = TextView(activity).apply {
-                        text = getString(R.string.sa_lettres_disponibles)
-                        textSize = 14f
-                        setTypeface(null, Typeface.BOLD)
-                        setTextColor(Color.parseColor("#333333"))
-                        setPadding(0, 0, 0, 16)
-                    }
-                    addView(labelScrambled)
-                    
-                    // Grille des lettres mélangées
-                    gridScrambled = GridView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        numColumns = 5
-                        verticalSpacing = 16
-                        horizontalSpacing = 16
-                        stretchMode = GridView.STRETCH_COLUMN_WIDTH
-                        gravity = Gravity.CENTER
-                        (layoutParams as LinearLayout.LayoutParams).bottomMargin = 48
-                        
-                        setOnItemClickListener { _, _, position, _ ->
-                            if (!selectedPositions.contains(position)) {
-                                addLetterToAnswer(position)
+                        ).apply { bottomMargin = dp(12f) }
+                        TableDeJeu.poserTapis(this, bleu)
+
+                        // Traduction du mot caché. Contrairement aux autres jeux
+                        // ce n'est pas un simple rappel de vocabulaire mais la
+                        // consigne elle-même : sans elle, remettre des lettres
+                        // dans l'ordre se joue par permutations, pas par le sens.
+                        tvTranslation = TextView(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.WRAP_CONTENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { bottomMargin = dp(14f) }
+                            textSize = 18f
+                            setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                            setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
+                            background = GradientDrawable().apply {
+                                cornerRadius = dp(14f).toFloat()
+                                setColor(Color.WHITE)
+                            }
+                            elevation = dp(1f).toFloat()
+                            visibility = View.GONE
+                        }
+                        addView(tvTranslation)
+
+                        // La réponse : des creux, les lettres données d'avance gravées dedans.
+                        gridAnswer = GridView(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            )
+                            numColumns = 5
+                            verticalSpacing = dp(8f)
+                            horizontalSpacing = dp(6f)
+                            stretchMode = GridView.STRETCH_COLUMN_WIDTH
+                            gravity = Gravity.CENTER
+                            contentDescription = sansDeuxPoints(getString(R.string.sa_ta_reponse))
+                            setOnItemClickListener { _, _, position, _ ->
+                                val index = caractereSous(position)
+                                if (index >= 0) removeLetterFromAnswer(index)
                             }
                         }
-                    }
-                    addView(gridScrambled)
-                    
-                    // Label réponse
-                    val labelAnswer = TextView(activity).apply {
-                        text = getString(R.string.sa_ta_reponse)
-                        textSize = 14f
-                        setTypeface(null, Typeface.BOLD)
-                        setTextColor(Color.parseColor("#333333"))
-                        setPadding(0, 0, 0, 16)
-                    }
-                    addView(labelAnswer)
-                    
-                    // Grille de la réponse
-                    gridAnswer = GridView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        numColumns = 5
-                        verticalSpacing = 16
-                        horizontalSpacing = 16
-                        stretchMode = GridView.STRETCH_COLUMN_WIDTH
-                        gravity = Gravity.CENTER
-                        (layoutParams as LinearLayout.LayoutParams).bottomMargin = 48
-                        
-                        setOnItemClickListener { _, _, position, _ ->
-                            val index = caractereSous(position)
-                            if (index >= 0) removeLetterFromAnswer(index)
-                        }
-                    }
-                    addView(gridAnswer)
-                    
-                    // Boutons d'action ligne 1
-                    val buttonRow1 = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER
-                        (layoutParams as LinearLayout.LayoutParams).bottomMargin = 24
-                        
-                        btnClear = Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0,
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                1f
-                            ).apply { setMargins(8, 0, 8, 0) }
-                            text = getString(R.string.sa_effacer)
-                            setBackgroundColor(Color.parseColor(Encres.ORANGE))
-                            setTextColor(Color.WHITE)
-                            setOnClickListener { clearAnswer() }
-                        }
-                        addView(btnClear)
-                        
-                        btnHint = Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0,
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                1f
-                            ).apply { setMargins(8, 0, 8, 0) }
-                            text = getString(R.string.sa_indice)
-                            setBackgroundColor(Color.parseColor("#FFC107"))
-                            setTextColor(Color.WHITE)
-                            setOnClickListener { showHint() }
-                        }
-                        addView(btnHint)
-                    }
-                    addView(buttonRow1)
-                    
-                    // Boutons d'action ligne 2
-                    val buttonRow2 = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER
-                        
-                        btnValidate = Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0,
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                1f
-                            ).apply { setMargins(8, 0, 8, 0) }
-                            text = getString(R.string.sa_valider)
-                            setBackgroundColor(Color.parseColor(Encres.VERT))
-                            setTextColor(Color.WHITE)
-                            setTypeface(null, Typeface.BOLD)
-                            isEnabled = false
-                            setOnClickListener { validateAnswer() }
-                        }
-                        addView(btnValidate)
-                        
-                        btnSkip = Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0,
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                1f
-                            ).apply { setMargins(8, 0, 8, 0) }
-                            text = getString(R.string.sa_passer)
-                            setBackgroundColor(Color.parseColor("#9E9E9E"))
-                            setTextColor(Color.WHITE)
-                            setOnClickListener { skipWord() }
-                        }
-                        addView(btnSkip)
-                    }
-                    addView(buttonRow2)
+                        addView(gridAnswer)
 
-                    // Les règles des récompenses.
+                        // Un filet pointillé sépare la réponse des lettres à poser.
+                        addView(View(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT, dp(18f)
+                            )
+                            background = GradientDrawable().apply {
+                                shape = GradientDrawable.LINE
+                                setStroke(dp(1.5f), Color.parseColor("#C9D8EC"), dp(5f).toFloat(), dp(4f).toFloat())
+                            }
+                        })
+
+                        // Les lettres mélangées, en tuiles de bois.
+                        gridScrambled = GridView(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { topMargin = dp(6f) }
+                            numColumns = 5
+                            verticalSpacing = dp(8f)
+                            horizontalSpacing = dp(6f)
+                            stretchMode = GridView.NO_STRETCH
+                            columnWidth = dp(52f)
+                            gravity = Gravity.CENTER
+                            contentDescription = sansDeuxPoints(getString(R.string.sa_lettres_disponibles))
+                            setOnItemClickListener { _, _, position, _ ->
+                                if (!selectedPositions.contains(position)) {
+                                    addLetterToAnswer(position)
+                                }
+                            }
+                        }
+                        addView(gridScrambled)
+
+                        addView(TextView(activity).apply {
+                            text = getString(R.string.sa_remets_les_lettres_dans_ordre)
+                            textSize = 13f
+                            gravity = Gravity.CENTER
+                            // 5,65:1 sur le tapis bleu.
+                            setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                            setPadding(0, dp(6f), 0, 0)
+                        })
+                    })
+
+                    // Les actions secondaires, en pilules cernées.
                     addView(LinearLayout(activity).apply {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = 32 }
-                        orientation = LinearLayout.VERTICAL
-                        setPadding(24, 20, 24, 20)
-                        background = GradientDrawable().apply {
-                            cornerRadius = 12f
-                            setColor(Color.WHITE)
+                        ).apply { bottomMargin = dp(10f) }
+                        orientation = LinearLayout.HORIZONTAL
+                        fun place(b: Button, premier: Boolean) = b.apply {
+                            layoutParams = LinearLayout.LayoutParams(0, dp(48f), 1f).apply {
+                                if (!premier) marginStart = dp(8f)
+                            }
                         }
-                        addView(TextView(activity).apply {
-                            text = getString(R.string.sa_regles_du_jeu)
-                            textSize = 16f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#333333"))
-                            setPadding(0, 0, 0, 12)
-                        })
-                        addView(TextView(activity).apply {
-                            text = getString(R.string.combo_regle_mots) +
-                                "\n\n" + getString(R.string.bonus_regle_mots) +
-                                "\n\n" + getString(R.string.etoiles_regle_mots)
-                            textSize = 14f
-                            setLineSpacing(0f, 1.2f)
-                            setTextColor(Color.parseColor("#333333"))
-                        })
+                        btnClear = place(TableDeJeu.boutonContour(activity, getString(R.string.sa_effacer), bleuEncre), true)
+                            .apply { setOnClickListener { clearAnswer() } }
+                        addView(btnClear)
+                        btnHint = place(TableDeJeu.boutonContour(activity, getString(R.string.sa_indice), bleuEncre), false)
+                            .apply { setOnClickListener { showHint() } }
+                        addView(btnHint)
+                        btnSkip = place(TableDeJeu.boutonContour(activity, getString(R.string.sa_passer), bleuEncre), false)
+                            .apply { setOnClickListener { skipWord() } }
+                        addView(btnSkip)
                     })
+
+                    // Le seul bouton plein de l'écran.
+                    btnValidate = TableDeJeu.boutonPlein(activity, getString(R.string.sa_valider), bleu).apply {
+                        isEnabled = false
+                        setOnClickListener { validateAnswer() }
+                    }
+                    addView(btnValidate)
                 }
-                
+
                 addView(mainLayout)
 
                 post {
@@ -6778,7 +6667,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun afficherMot() {
             scrambledAdapter = com.example.kreyolkeyboard.wordscramble.ScrambledLettersAdapter(requireContext(), scrambledLetters)
             val (cases, colonnes) = com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord)
-            answerAdapter = com.example.kreyolkeyboard.wordscramble.AnswerLettersAdapter(requireContext(), reponseAffichee())
+            answerAdapter = com.example.kreyolkeyboard.wordscramble.AnswerLettersAdapter(requireContext(), reponseAffichee(), casesDonnees())
             
             gridScrambled.adapter = scrambledAdapter
             gridAnswer.adapter = answerAdapter
@@ -6787,12 +6676,22 @@ class SettingsActivity : AppCompatActivity() {
             
             gridScrambled.numColumns = minOf(scrambledLetters.size, 5).coerceAtLeast(1)
             gridAnswer.numColumns = colonnes
-            
-            // Ajuster la hauteur des grilles
+            // Jusqu'à cinq colonnes, des cases de 52 dp centrées ; une
+            // expression plus large se partage la largeur du tapis.
+            val d = resources.displayMetrics.density
+            if (colonnes <= 5) {
+                gridAnswer.stretchMode = GridView.NO_STRETCH
+                gridAnswer.columnWidth = (52 * d).toInt()
+            } else {
+                gridAnswer.stretchMode = GridView.STRETCH_COLUMN_WIDTH
+            }
+
+            // La hauteur des grilles : 60 dp par rangée, 8 dp entre deux.
             val numRowsScrambled = (scrambledLetters.size + 4) / 5
             val numRowsAnswer = (cases.size + colonnes - 1) / colonnes
-            gridScrambled.layoutParams.height = numRowsScrambled * 136 // 120 + 16 spacing
-            gridAnswer.layoutParams.height = numRowsAnswer * 136
+            val rangee = (68 * d).toInt()
+            gridScrambled.layoutParams.height = numRowsScrambled * rangee
+            gridAnswer.layoutParams.height = numRowsAnswer * rangee
             
             tvWordNumber.text = getString(R.string.sa_mot, currentWordIndex + 1, gameWords.size)
             tvScore.text = getString(R.string.sa_score, score)
@@ -6818,6 +6717,22 @@ class SettingsActivity : AppCompatActivity() {
         private fun reponseAffichee(): List<Char?> =
             com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord).first
                 .map { i -> if (i < 0) ' ' else currentAnswer[i] }
+
+        /** Les cases de la grille de réponse qui portent une lettre donnée d'avance. */
+        private fun casesDonnees(): Set<Int> {
+            val fixes = com.example.kreyolkeyboard.wordscramble.MiseEnPage.fixes(currentWord)
+            return com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord).first
+                .withIndex().filter { it.value >= 0 && it.value in fixes }.map { it.index }.toSet()
+        }
+
+        /** Un libellé sans ses deux-points, pour TalkBack. */
+        private fun sansDeuxPoints(texte: String): String = texte.trimEnd(' ', '\u00a0', ':')
+
+        /** Les règles, derrière le « ? » de l'en-tête. */
+        private fun texteDesRegles(): String =
+            getString(R.string.combo_regle_mots) +
+                "\n\n" + getString(R.string.bonus_regle_mots) +
+                "\n\n" + getString(R.string.etoiles_regle_mots)
 
         /** Le caractère du mot sous la case [position] de la grille, ou -1. */
         private fun caractereSous(position: Int): Int =
