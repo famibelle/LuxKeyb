@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.7.0",
+ "derniere_version": "70.8.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.8.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertsich wird mit dem Textmarker gezogen, und jedes Wort behält seine Farbe",
+       "texte": "Der Finger färbt die Felder nicht mehr einzeln: Eine hellorange Kapsel dehnt sich unter ihm von Buchstabe zu Buchstabe, gerade oder diagonal, und lässt die Buchstaben durchscheinen. Ein gefundenes Wort färbt sie kurz grün, dann bekommen seine Buchstaben eine eigene Farbe, gelb, rosa, himmelblau, hellgrün, lila, orange, mintgrün oder pfirsich, mit einer dunklen Schrift derselben Farbfamilie. Am Ende ist das Raster ein Flickenteppich aus allem, was man gefunden hat. In der Liste bekommt das Wort dieselbe Farbe und wird abgehakt und durchgestrichen, neben seiner Übersetzung. Ein Zug, der nichts ergibt, verschwindet lautlos, und ein schon gefundenes Wort zählt nicht mehr doppelt."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7080.png",
+     "alt": "Wuertsich vorher und nachher, bei 3 von 5 Wörtern. Links der alte Bildschirm: die Buchstaben der gefundenen Wörter dunkelgrün, ein Wort im Zug auf gelben Feldern und die Liste mit grünen Haken. Rechts der neue: ZÄITCHE himmelblau, OKTOBER gelb und MUSSEN rosa im Raster, eine hellorange Kapsel über P-E-C-H für das Wort im Zug, und in der Liste OKTOBER, MUSSEN und ZÄITCHE in denselben Farben, abgehakt und durchgestrichen, dann PECHT und KRUNN noch in weißen Etiketten.",
+     "legende": "Links vorher, rechts jetzt."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7080.png",
+   "image_alt": "Wuertsich vorher und nachher, bei 3 von 5 Wörtern. Links der alte Bildschirm: die Buchstaben der gefundenen Wörter dunkelgrün, ein Wort im Zug auf gelben Feldern und die Liste mit grünen Haken. Rechts der neue: ZÄITCHE himmelblau, OKTOBER gelb und MUSSEN rosa im Raster, eine hellorange Kapsel über P-E-C-H für das Wort im Zug, und in der Liste OKTOBER, MUSSEN und ZÄITCHE in denselben Farben, abgehakt und durchgestrichen, dann PECHT und KRUNN noch in weißen Etiketten.",
+   "image_legende": "Links vorher, rechts jetzt."
+  },
   {
    "version": "70.7.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_kraizwuert_7030.png",
    "image_alt": "Kräizwuert vorher und nachher, mit 4 von 10 gefundenen Wörtern und dem Ruf „Wonnerbar!“ auf dem Bildschirm. Links der alte Bildschirm: graue und blaue Schaltflächen für den Schwierigkeitsgrad, die Definition auf einem weißen Streifen, ein Raster aus flachen Feldern mit dem gewählten Wort in Blau, das Buchstabenfeld, dann die Schaltflächen „Nouvelle grille“ in Violett und „Solution“ in Grau und die Liste der Definitionen, die gelösten in Hellgrau. Rechts der neue: die Kopfzeile von Kräizwuert in Rosa mit den Symbolen „?“ und neues Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Rosa, 4 von 10 Wörtern um einen rosa Balken, die Definition „voiture · 5 lettres“ auf einer weißen Karte über dem Raster auf einer hellrosa Matte, erhabene Felder mit den gefundenen Wörtern in Grün und dem gewählten Wort in Rosa, die Meldung „aktuell — s'écrit en minuscules.“, das Buchstabenfeld mit erhabenen Tasten und eine umrandete Schaltfläche „Solution“.",
-   "image_legende": "Links vorher, rechts jetzt."
-  },
-  {
-   "version": "70.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertsich wird auf dem Spieltisch gespielt",
-       "texte": "Das Raster liegt auf der violetten Spielmatte, jeder Buchstabe ist ein Spielstein: Er wird beim Ziehen unter dem Finger gelb und dann dunkelgrün, sobald das Wort gefunden ist, viel besser lesbar als das alte Hellgrün. Die Kopfzeile zeigt endlich den Namen des Spiels, mit der Zahl der gefundenen Wörter und der Punktzahl um einen Fortschrittsbalken, und die gesuchten Wörter stehen mit ihrer Übersetzung auf einer weißen Karte. Eine Spielregel, die fehlte, kommt zur Bonusregel hinter das „?“; das neue Raster wandert in das Symbol der Kopfzeile."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7020.png",
-     "alt": "Wuertsich vorher und nachher. Links der alte Bildschirm: „Mots luxembourgeois“ als Titel, ein Raster aus flachen Feldern mit gefundenen Wörtern in Hellgrün unter weißen Buchstaben, eine große violette Schaltfläche „Nouvelle grille“, die Wortliste und unten die Bonusregel. Rechts der neue: die Kopfzeile von Wuertsich mit den Symbolen „?“ und neues Raster, 3 von 5 gefundenen Wörtern und 240 Punkte um einen violetten Balken, das Raster aus Buchstabensteinen auf einer hellvioletten Matte, REENEN in Dunkelgrün und TRAPEE gelb beim Ziehen, und die gesuchten Wörter auf einer weißen Karte: WAND, FLEESCH und REENEN abgehakt, TRAPEEZ und DRÉCK noch zu finden.",
-     "legende": "Links vorher, rechts jetzt."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7020.png",
-   "image_alt": "Wuertsich vorher und nachher. Links der alte Bildschirm: „Mots luxembourgeois“ als Titel, ein Raster aus flachen Feldern mit gefundenen Wörtern in Hellgrün unter weißen Buchstaben, eine große violette Schaltfläche „Nouvelle grille“, die Wortliste und unten die Bonusregel. Rechts der neue: die Kopfzeile von Wuertsich mit den Symbolen „?“ und neues Raster, 3 von 5 gefundenen Wörtern und 240 Punkte um einen violetten Balken, das Raster aus Buchstabensteinen auf einer hellvioletten Matte, REENEN in Dunkelgrün und TRAPEE gelb beim Ziehen, und die gesuchten Wörter auf einer weißen Karte: WAND, FLEESCH und REENEN abgehakt, TRAPEEZ und DRÉCK noch zu finden.",
    "image_legende": "Links vorher, rechts jetzt."
   }
  ]

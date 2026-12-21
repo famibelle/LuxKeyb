@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.7.0",
+ "derniere_version": "70.8.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.8.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertsich is traced with a highlighter, and every word keeps its colour",
+       "texte": "Your finger no longer colours the squares one by one: a pale orange capsule stretches under it from letter to letter, in a straight line or diagonally, and lets you read the letters through it. A word you find turns it green for a moment, then its letters take a colour of their own, yellow, pink, sky blue, lime green, lilac, orange, mint or peach, with a dark ink of the same family. By the end, the grid is a patchwork of what you found. In the list, the word takes the same colour and is struck through, ticked, next to its translation. A trace that finds nothing fades away silently, and a word already found no longer counts twice."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7080.png",
+     "alt": "Wuertsich before and after, at 3 of 5 words. On the left, the old screen: the letters of the words found in dark green, a word being traced in yellow squares, and the list with green ticks. On the right, the new one: ZÄITCHE in sky blue, OKTOBER in yellow and MUSSEN in pink in the grid, a pale orange capsule stretched over P-E-C-H for the word being traced, and in the list OKTOBER, MUSSEN and ZÄITCHE in the same colours, ticked and struck through, then PECHT and KRUNN still in white chips.",
+     "legende": "Before on the left, now on the right."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7080.png",
+   "image_alt": "Wuertsich before and after, at 3 of 5 words. On the left, the old screen: the letters of the words found in dark green, a word being traced in yellow squares, and the list with green ticks. On the right, the new one: ZÄITCHE in sky blue, OKTOBER in yellow and MUSSEN in pink in the grid, a pale orange capsule stretched over P-E-C-H for the word being traced, and in the list OKTOBER, MUSSEN and ZÄITCHE in the same colours, ticked and struck through, then PECHT and KRUNN still in white chips.",
+   "image_legende": "Before on the left, now on the right."
+  },
   {
    "version": "70.7.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_kraizwuert_7030.png",
    "image_alt": "Kräizwuert before and after, with 4 of 10 words found and the “Wonnerbar!” cheer on screen. On the left, the old screen: grey and blue difficulty buttons, the clue on a white strip, a grid of flat squares with the chosen word in blue, the letter pad, then purple “Nouvelle grille” and grey “Solution” buttons and the list of clues, the solved ones in pale grey. On the right, the new one: the Kräizwuert header in pink with the “?” and new-grid icons, the difficulty as a pill with “Normal” in pink, 4 of 10 words around a pink bar, the clue “voiture · 5 lettres” on a white card above the grid on a pale pink mat, raised squares with the found words in green and the chosen word in pink, the message “aktuell — s'écrit en minuscules.”, the letter pad in raised keys and an outlined “Solution” button.",
-   "image_legende": "Before on the left, now on the right."
-  },
-  {
-   "version": "70.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertsich is played on the game table",
-       "texte": "The grid sits on the game's purple mat, each letter a tile: it turns yellow under your finger as you trace, then dark green once the word is found, far easier to read than the old light green. The header finally shows the name of the game, with the number of words found and the score around a progress bar, and the words to find appear on a white card with their translation. A rule of the game, which was missing, joins the bonus rule behind the “?”; a new grid moves to the header icon."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7020.png",
-     "alt": "Wuertsich before and after. On the left, the old screen: “Mots luxembourgeois” as the title, a grid of flat squares with found words in light green under white letters, a large purple “Nouvelle grille” button, the word list and the bonus rule at the bottom. On the right, the new one: the Wuertsich header with the “?” and new-grid icons, 3 of 5 words found and 240 points around a purple bar, the grid of letter tiles on a light purple mat with REENEN in dark green and TRAPEE being traced in yellow, and the words to find on a white card: WAND, FLEESCH and REENEN ticked, TRAPEEZ and DRÉCK still to find.",
-     "legende": "Before on the left, now on the right."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7020.png",
-   "image_alt": "Wuertsich before and after. On the left, the old screen: “Mots luxembourgeois” as the title, a grid of flat squares with found words in light green under white letters, a large purple “Nouvelle grille” button, the word list and the bonus rule at the bottom. On the right, the new one: the Wuertsich header with the “?” and new-grid icons, 3 of 5 words found and 240 points around a purple bar, the grid of letter tiles on a light purple mat with REENEN in dark green and TRAPEE being traced in yellow, and the words to find on a white card: WAND, FLEESCH and REENEN ticked, TRAPEEZ and DRÉCK still to find.",
    "image_legende": "Before on the left, now on the right."
   }
  ]

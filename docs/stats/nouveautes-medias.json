@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.8.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertsich_7080.png",
+        "alt": "Wuertsich avant et après, à 3 mots sur 5. À gauche, l'ancien écran : les lettres des mots trouvés en vert foncé, un mot en cours de tracé sur des cases jaunes et la liste avec des coches vertes. À droite, le nouveau : ZÄITCHE en bleu ciel, OKTOBER en jaune et MUSSEN en rose dans la grille, une gélule orange pâle posée sur P-E-C-H pour le mot en cours de tracé, et dans la liste OKTOBER, MUSSEN et ZÄITCHE des mêmes couleurs, cochés et barrés, puis PECHT et KRUNN encore en puces blanches.",
+        "legende": "À gauche avant, à droite maintenant."
+      }
+    ]
+  },
   "70.7.0": {
     "images": [
       {

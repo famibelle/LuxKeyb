@@ -1,4 +1,24 @@
 {
+  "70.8.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertsich is traced with a highlighter, and every word keeps its colour",
+            "texte": "Your finger no longer colours the squares one by one: a pale orange capsule stretches under it from letter to letter, in a straight line or diagonally, and lets you read the letters through it. A word you find turns it green for a moment, then its letters take a colour of their own, yellow, pink, sky blue, lime green, lilac, orange, mint or peach, with a dark ink of the same family. By the end, the grid is a patchwork of what you found. In the list, the word takes the same colour and is struck through, ticked, next to its translation. A trace that finds nothing fades away silently, and a word already found no longer counts twice."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertsich before and after, at 3 of 5 words. On the left, the old screen: the letters of the words found in dark green, a word being traced in yellow squares, and the list with green ticks. On the right, the new one: ZÄITCHE in sky blue, OKTOBER in yellow and MUSSEN in pink in the grid, a pale orange capsule stretched over P-E-C-H for the word being traced, and in the list OKTOBER, MUSSEN and ZÄITCHE in the same colours, ticked and struck through, then PECHT and KRUNN still in white chips.",
+        "legende": "Before on the left, now on the right."
+      }
+    ]
+  },
   "70.7.0": {
     "intro": "",
     "sections": [
