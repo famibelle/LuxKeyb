@@ -1,4 +1,24 @@
 {
+  "70.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertlück wird mit Holzsteinen gespielt",
+            "texte": "Die vier Antwortknöpfe werden Holzsteine, die man in die Lücke im Satz zieht oder antippt, damit sie sich hineinsetzen. Die Lücke ist in den Satz eingetieft, wird orange umrandet, wenn ein Stein darüber schwebt, und das richtige Wort setzt sich grün hinein, gefolgt von seiner Übersetzung in einer Blase. Ein Stein, der nicht passt, wird grau, ohne Ton, und man versucht es noch einmal: Ein Wort, das nach einem Fehlversuch gefunden wird, vervollständigt den Satz, bringt aber weder Punkt noch Karte. Nach einer richtigen Antwort gleitet der nächste Satz von selbst herein; ein Tippen auf den Tisch holt ihn früher. Eine Perlenreihe ersetzt den Fortschrittsbalken: in der Farbe des Spiels für ein Wort, das auf Anhieb gefunden wurde, aus Holz für ein Wort nach einem Fehlversuch."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück vorher und nachher, beim ersten Satz. Links der alte Bildschirm: ein dünner Fortschrittsbalken, der Satz „Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.“ mit einer leeren Linie und die vier Antworten als weiße Schaltflächen untereinander. Rechts der neue: eine Perlenreihe, die erste aus Holz, der Satz „Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…“ mit dem Wort hëllefen grün in seiner Lücke, darunter die Blase „hëllefen · aider“, dann die Holzsteine: maachen nach einem Fehlversuch grau, erklären und mellen noch frei.",
+        "legende": "Links vorher, rechts jetzt."
+      }
+    ]
+  },
   "70.4.0": {
     "intro": "",
     "sections": [

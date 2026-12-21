@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.5.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertluck_7050.png",
+        "alt": "Wuertlück avant et après, sur la première phrase. À gauche, l'ancien écran : une fine barre de progression, la phrase « Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol. » avec un trait vide, et les quatre réponses en boutons blancs empilés. À droite, le nouveau : une rangée de perles, la première en bois, la phrase « Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht… » avec le mot hëllefen posé en vert dans son trou, la bulle « hëllefen · aider » dessous, puis les tuiles de bois : maachen éteinte après un essai, erklären et mellen encore libres.",
+        "legende": "À gauche avant, à droite maintenant."
+      }
+    ]
+  },
   "70.4.0": {
     "images": [
       {

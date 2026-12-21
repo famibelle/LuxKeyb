@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.4.0",
+ "derniere_version": "70.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertlück wird mit Holzsteinen gespielt",
+       "texte": "Die vier Antwortknöpfe werden Holzsteine, die man in die Lücke im Satz zieht oder antippt, damit sie sich hineinsetzen. Die Lücke ist in den Satz eingetieft, wird orange umrandet, wenn ein Stein darüber schwebt, und das richtige Wort setzt sich grün hinein, gefolgt von seiner Übersetzung in einer Blase. Ein Stein, der nicht passt, wird grau, ohne Ton, und man versucht es noch einmal: Ein Wort, das nach einem Fehlversuch gefunden wird, vervollständigt den Satz, bringt aber weder Punkt noch Karte. Nach einer richtigen Antwort gleitet der nächste Satz von selbst herein; ein Tippen auf den Tisch holt ihn früher. Eine Perlenreihe ersetzt den Fortschrittsbalken: in der Farbe des Spiels für ein Wort, das auf Anhieb gefunden wurde, aus Holz für ein Wort nach einem Fehlversuch."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7050.png",
+     "alt": "Wuertlück vorher und nachher, beim ersten Satz. Links der alte Bildschirm: ein dünner Fortschrittsbalken, der Satz „Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.“ mit einer leeren Linie und die vier Antworten als weiße Schaltflächen untereinander. Rechts der neue: eine Perlenreihe, die erste aus Holz, der Satz „Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…“ mit dem Wort hëllefen grün in seiner Lücke, darunter die Blase „hëllefen · aider“, dann die Holzsteine: maachen nach einem Fehlversuch grau, erklären und mellen noch frei.",
+     "legende": "Links vorher, rechts jetzt."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7050.png",
+   "image_alt": "Wuertlück vorher und nachher, beim ersten Satz. Links der alte Bildschirm: ein dünner Fortschrittsbalken, der Satz „Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.“ mit einer leeren Linie und die vier Antworten als weiße Schaltflächen untereinander. Rechts der neue: eine Perlenreihe, die erste aus Holz, der Satz „Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…“ mit dem Wort hëllefen grün in seiner Lücke, darunter die Blase „hëllefen · aider“, dann die Holzsteine: maachen nach einem Fehlversuch grau, erklären und mellen noch frei.",
+   "image_legende": "Links vorher, rechts jetzt."
+  },
   {
    "version": "70.4.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertluck_7000.png",
    "image_alt": "Wuertlück vorher und nachher, bei Frage 3 von 10 nach einer falschen Antwort. Links der alte Bildschirm: der Titel in Blau, graue und blaue Schaltflächen für den Schwierigkeitsgrad, eine orange Joker-Schaltfläche, flache graue, grüne und rote Antworten, dann eine blaue Schaltfläche „Question suivante“ und eine violette „Nouvelle partie“. Rechts der neue: die Kopfzeile von Wuertlück in Orange mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in Orange, ein dünner orangefarbener Fortschrittsbalken, der Satz auf einer weißen Karte auf einer orangefarbenen Matte, die umrandete Joker-Schaltfläche und die Antworten als Spielsteine: „Hond“ in Grün, „Dealer“ in Rot, „Owend“ und „Auto“ grau vertieft.",
-   "image_legende": "Links vorher, rechts jetzt."
-  },
-  {
-   "version": "69.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertmix wird auf dem Spieltisch gespielt",
-       "texte": "Die Übersetzung steht in einer Sprechblase, die zu legenden Buchstaben sind Holzsteine, die man antippt, um sie in die Vertiefungen der Antwort zu setzen, und die vorgegebenen Buchstaben sind dort eingraviert. Die Kopfzeile zeigt endlich den Namen des Spiels, mit dem aktuellen Wort und der Punktzahl um einen Fortschrittsbalken. Löschen, Hinweis und Überspringen werden umrandete, besser lesbare Schaltflächen; Bestätigen bleibt die einzige gefüllte Schaltfläche."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_6900.png",
-     "alt": "Wuertmix vorher und nachher. Links der alte Bildschirm: „Score: 300“ als Titel, blaue und graue Felder und vier Schaltflächen in Orange, Gelb, Grün und Grau. Rechts der neue: die Kopfzeile von Wuertmix, Wort 4 von 10 und die Punktzahl um einen blauen Balken, die Combo auf ×2, die Übersetzung „obéir (à), écouter“ in einer Sprechblase, die Antwort mit eingraviertem F und T und dem als Holzstein gelegten G, die Buchstaben E, O, L, L als leicht schräge Holzsteine, umrandete Schaltflächen „Effacer“, „Indice“ und „Passer“ und eine einzige Schaltfläche „Valider“.",
-     "legende": "Links vorher, rechts jetzt."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_6900.png",
-   "image_alt": "Wuertmix vorher und nachher. Links der alte Bildschirm: „Score: 300“ als Titel, blaue und graue Felder und vier Schaltflächen in Orange, Gelb, Grün und Grau. Rechts der neue: die Kopfzeile von Wuertmix, Wort 4 von 10 und die Punktzahl um einen blauen Balken, die Combo auf ×2, die Übersetzung „obéir (à), écouter“ in einer Sprechblase, die Antwort mit eingraviertem F und T und dem als Holzstein gelegten G, die Buchstaben E, O, L, L als leicht schräge Holzsteine, umrandete Schaltflächen „Effacer“, „Indice“ und „Passer“ und eine einzige Schaltfläche „Valider“.",
    "image_legende": "Links vorher, rechts jetzt."
   }
  ]

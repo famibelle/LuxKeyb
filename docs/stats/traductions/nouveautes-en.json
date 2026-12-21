@@ -1,4 +1,24 @@
 {
+  "70.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertlück is played with wooden tiles",
+            "texte": "The four answer buttons become wooden tiles that you drag into the gap in the sentence, or tap so they settle into it. The gap, hollowed into the sentence, is outlined in orange when a tile hovers over it, and the right word slots in in green, followed by its translation in a bubble. A tile that does not fit goes dim, silently, and you try again: a word found after a miss completes the sentence but earns neither a point nor a card. After a correct answer, the next sentence slides in on its own; a tap on the table brings it sooner. A row of beads replaces the progress bar: filled with the game's colour for a word found first time, wooden for a word found after a miss."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück before and after, on the first sentence. On the left, the old screen: a thin progress bar, the sentence “Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.” with a blank line, and the four answers as white buttons stacked one under another. On the right, the new one: a row of beads, the first one wooden, the sentence “Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…” with the word hëllefen set in green in its gap, the bubble “hëllefen · aider” below, then the wooden tiles: maachen dimmed after a miss, erklären and mellen still free.",
+        "legende": "Before on the left, now on the right."
+      }
+    ]
+  },
   "70.4.0": {
     "intro": "",
     "sections": [

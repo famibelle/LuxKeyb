@@ -1,4 +1,24 @@
 {
+  "70.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertlück joga-se com peças de madeira",
+            "texte": "Os quatro botões de resposta passam a peças de madeira que se arrastam para o buraco da frase, ou que se tocam para que lá se pousem. O buraco, escavado na frase, fica contornado a laranja quando uma peça passa por cima, e a palavra certa encaixa a verde, seguida da sua tradução numa bolha. Uma peça que não entra apaga-se, sem som, e tenta-se de novo: uma palavra encontrada depois de um erro completa a frase, mas não dá ponto nem carta. Depois de uma resposta certa, a frase seguinte chega sozinha a deslizar; um toque na mesa chama-a mais cedo. Uma fila de pérolas substitui a barra de progresso: da cor do jogo para uma palavra encontrada à primeira, de madeira para uma palavra encontrada depois de um erro."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O Wuertlück antes e depois, na primeira frase. À esquerda, o ecrã antigo: uma barra de progresso fina, a frase «Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.» com uma linha em branco e as quatro respostas em botões brancos uns por baixo dos outros. À direita, o novo: uma fila de pérolas, a primeira de madeira, a frase «Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…» com a palavra hëllefen a verde no seu buraco, por baixo a bolha «hëllefen · aider», depois as peças de madeira: maachen apagada depois de um erro, erklären e mellen ainda livres.",
+        "legende": "Antes à esquerda, agora à direita."
+      }
+    ]
+  },
   "70.4.0": {
     "intro": "",
     "sections": [

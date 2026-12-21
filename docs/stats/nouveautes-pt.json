@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.4.0",
+ "derniere_version": "70.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertlück joga-se com peças de madeira",
+       "texte": "Os quatro botões de resposta passam a peças de madeira que se arrastam para o buraco da frase, ou que se tocam para que lá se pousem. O buraco, escavado na frase, fica contornado a laranja quando uma peça passa por cima, e a palavra certa encaixa a verde, seguida da sua tradução numa bolha. Uma peça que não entra apaga-se, sem som, e tenta-se de novo: uma palavra encontrada depois de um erro completa a frase, mas não dá ponto nem carta. Depois de uma resposta certa, a frase seguinte chega sozinha a deslizar; um toque na mesa chama-a mais cedo. Uma fila de pérolas substitui a barra de progresso: da cor do jogo para uma palavra encontrada à primeira, de madeira para uma palavra encontrada depois de um erro."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7050.png",
+     "alt": "O Wuertlück antes e depois, na primeira frase. À esquerda, o ecrã antigo: uma barra de progresso fina, a frase «Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.» com uma linha em branco e as quatro respostas em botões brancos uns por baixo dos outros. À direita, o novo: uma fila de pérolas, a primeira de madeira, a frase «Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…» com a palavra hëllefen a verde no seu buraco, por baixo a bolha «hëllefen · aider», depois as peças de madeira: maachen apagada depois de um erro, erklären e mellen ainda livres.",
+     "legende": "Antes à esquerda, agora à direita."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7050.png",
+   "image_alt": "O Wuertlück antes e depois, na primeira frase. À esquerda, o ecrã antigo: uma barra de progresso fina, a frase «Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.» com uma linha em branco e as quatro respostas em botões brancos uns por baixo dos outros. À direita, o novo: uma fila de pérolas, a primeira de madeira, a frase «Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…» com a palavra hëllefen a verde no seu buraco, por baixo a bolha «hëllefen · aider», depois as peças de madeira: maachen apagada depois de um erro, erklären e mellen ainda livres.",
+   "image_legende": "Antes à esquerda, agora à direita."
+  },
   {
    "version": "70.4.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertluck_7000.png",
    "image_alt": "O Wuertlück antes e depois, na pergunta 3 de 10 após uma resposta errada. À esquerda, o ecrã antigo: o título a azul, botões de dificuldade cinzentos e azuis, um botão de joker laranja, respostas planas cinzentas, verde e vermelha, depois um botão azul «Question suivante» e um roxo «Nouvelle partie». À direita, o novo: o cabeçalho do Wuertlück a laranja com os ícones «?» e novo jogo, a dificuldade numa pílula com «Normal» a laranja, uma barra de progresso laranja fina, a frase num cartão branco sobre um tapete laranja, o botão de joker contornado e as respostas em peças: «Hond» a verde, «Dealer» a vermelho, «Owend» e «Auto» escavadas a cinzento.",
-   "image_legende": "Antes à esquerda, agora à direita."
-  },
-  {
-   "version": "69.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertmix joga-se na mesa de jogo",
-       "texte": "A tradução aparece num balão, as letras a colocar são peças de madeira em que se toca para as pôr nas casas escavadas da resposta, e as letras dadas à partida estão lá gravadas. O cabeçalho mostra finalmente o nome do jogo, com a palavra em curso e a pontuação à volta de uma barra de progresso. Apagar, Dica e Saltar passam a botões contornados, mais legíveis; Validar continua a ser o único botão cheio."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_6900.png",
-     "alt": "O Wuertmix antes e depois. À esquerda, o ecrã antigo: «Score: 300» como título, casas azuis e cinzentas e quatro botões em laranja, amarelo, verde e cinzento. À direita, o novo: o cabeçalho do Wuertmix, a palavra 4 de 10 e a pontuação à volta de uma barra azul, o combo a ×2, a tradução «obéir (à), écouter» num balão, a resposta com F e T gravados e o G colocado como peça de madeira, as letras E, O, L, L em peças de madeira ligeiramente tortas, botões contornados «Effacer», «Indice» e «Passer» e um único botão «Valider».",
-     "legende": "Antes à esquerda, agora à direita."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_6900.png",
-   "image_alt": "O Wuertmix antes e depois. À esquerda, o ecrã antigo: «Score: 300» como título, casas azuis e cinzentas e quatro botões em laranja, amarelo, verde e cinzento. À direita, o novo: o cabeçalho do Wuertmix, a palavra 4 de 10 e a pontuação à volta de uma barra azul, o combo a ×2, a tradução «obéir (à), écouter» num balão, a resposta com F e T gravados e o G colocado como peça de madeira, as letras E, O, L, L em peças de madeira ligeiramente tortas, botões contornados «Effacer», «Indice» e «Passer» e um único botão «Valider».",
    "image_legende": "Antes à esquerda, agora à direita."
   }
  ]

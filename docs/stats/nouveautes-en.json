@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.4.0",
+ "derniere_version": "70.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertlück is played with wooden tiles",
+       "texte": "The four answer buttons become wooden tiles that you drag into the gap in the sentence, or tap so they settle into it. The gap, hollowed into the sentence, is outlined in orange when a tile hovers over it, and the right word slots in in green, followed by its translation in a bubble. A tile that does not fit goes dim, silently, and you try again: a word found after a miss completes the sentence but earns neither a point nor a card. After a correct answer, the next sentence slides in on its own; a tap on the table brings it sooner. A row of beads replaces the progress bar: filled with the game's colour for a word found first time, wooden for a word found after a miss."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7050.png",
+     "alt": "Wuertlück before and after, on the first sentence. On the left, the old screen: a thin progress bar, the sentence “Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.” with a blank line, and the four answers as white buttons stacked one under another. On the right, the new one: a row of beads, the first one wooden, the sentence “Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…” with the word hëllefen set in green in its gap, the bubble “hëllefen · aider” below, then the wooden tiles: maachen dimmed after a miss, erklären and mellen still free.",
+     "legende": "Before on the left, now on the right."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7050.png",
+   "image_alt": "Wuertlück before and after, on the first sentence. On the left, the old screen: a thin progress bar, the sentence “Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.” with a blank line, and the four answers as white buttons stacked one under another. On the right, the new one: a row of beads, the first one wooden, the sentence “Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…” with the word hëllefen set in green in its gap, the bubble “hëllefen · aider” below, then the wooden tiles: maachen dimmed after a miss, erklären and mellen still free.",
+   "image_legende": "Before on the left, now on the right."
+  },
   {
    "version": "70.4.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertluck_7000.png",
    "image_alt": "Wuertlück before and after, at question 3 of 10 after a wrong answer. On the left, the old screen: the title in blue, grey and blue difficulty buttons, an orange joker button, flat grey, green and red answers, then a blue “Question suivante” button and a purple “Nouvelle partie” button. On the right, the new one: the Wuertlück header in orange with the “?” and new-game icons, the difficulty as a pill with “Normal” in orange, a thin orange progress bar, the sentence on a white card on an orange mat, the outlined joker button, and the answers as tiles: “Hond” in green, “Dealer” in red, “Owend” and “Auto” hollowed out in grey.",
-   "image_legende": "Before on the left, now on the right."
-  },
-  {
-   "version": "69.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertmix is played on the game table",
-       "texte": "The translation appears in a speech bubble, the letters to place are wooden tiles you tap to put them in the hollow slots of the answer, and the letters given in advance are engraved there. The header finally shows the name of the game, with the current word and the score around a progress bar. Clear, Hint and Skip become outlined buttons, easier to read; Validate stays the only solid button."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_6900.png",
-     "alt": "Wuertmix before and after. On the left, the old screen: “Score: 300” as the title, blue and grey squares, and four buttons in orange, yellow, green and grey. On the right, the new one: the Wuertmix header, word 4 of 10 and the score around a blue bar, the combo at ×2, the translation “obéir (à), écouter” in a bubble, the answer with F and T engraved and G placed as a wooden tile, the letters E, O, L, L as wooden tiles slightly askew, outlined “Effacer”, “Indice” and “Passer” buttons and a single “Valider” button.",
-     "legende": "Before on the left, now on the right."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_6900.png",
-   "image_alt": "Wuertmix before and after. On the left, the old screen: “Score: 300” as the title, blue and grey squares, and four buttons in orange, yellow, green and grey. On the right, the new one: the Wuertmix header, word 4 of 10 and the score around a blue bar, the combo at ×2, the translation “obéir (à), écouter” in a bubble, the answer with F and T engraved and G placed as a wooden tile, the letters E, O, L, L as wooden tiles slightly askew, outlined “Effacer”, “Indice” and “Passer” buttons and a single “Valider” button.",
    "image_legende": "Before on the left, now on the right."
   }
  ]

@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.4.0",
+ "derniere_version": "70.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertlück se joue avec des tuiles de bois",
+       "texte": "Les quatre boutons de réponse deviennent des tuiles de bois qu'on glisse dans le trou de la phrase, ou qu'on touche pour qu'elles s'y posent. Le trou, creusé dans la phrase, se cerne d'orange quand une tuile le survole, et le mot juste s'y loge en vert, suivi de sa traduction dans une bulle. Une tuile qui n'entre pas s'éteint, sans bruit, et l'on réessaie : le mot trouvé après un essai complète la phrase, mais ne rapporte ni point ni carte. Après une bonne réponse, la phrase suivante arrive seule en glissant ; une touche sur la table l'appelle plus tôt. Une rangée de perles remplace la barre de progression : pleine de la couleur du jeu pour un mot trouvé du premier coup, en bois pour un mot trouvé après un essai."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7050.png",
+     "alt": "Wuertlück avant et après, sur la première phrase. À gauche, l'ancien écran : une fine barre de progression, la phrase « Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol. » avec un trait vide, et les quatre réponses en boutons blancs empilés. À droite, le nouveau : une rangée de perles, la première en bois, la phrase « Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht… » avec le mot hëllefen posé en vert dans son trou, la bulle « hëllefen · aider » dessous, puis les tuiles de bois : maachen éteinte après un essai, erklären et mellen encore libres.",
+     "legende": "À gauche avant, à droite maintenant."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7050.png",
+   "image_alt": "Wuertlück avant et après, sur la première phrase. À gauche, l'ancien écran : une fine barre de progression, la phrase « Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol. » avec un trait vide, et les quatre réponses en boutons blancs empilés. À droite, le nouveau : une rangée de perles, la première en bois, la phrase « Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht… » avec le mot hëllefen posé en vert dans son trou, la bulle « hëllefen · aider » dessous, puis les tuiles de bois : maachen éteinte après un essai, erklären et mellen encore libres.",
+   "image_legende": "À gauche avant, à droite maintenant."
+  },
   {
    "version": "70.4.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertluck_7000.png",
    "image_alt": "Wuertlück avant et après, à la question 3 sur 10 après une mauvaise réponse. À gauche, l'ancien écran : le titre en bleu, des boutons de difficulté gris et bleu, un bouton de joker orange, des réponses à plat grises, verte et rouge, puis un bouton bleu « Question suivante » et un bouton violet « Nouvelle partie ». À droite, le nouveau : l'en-tête de Wuertlück en orange avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en orange, une fine barre de progression orange, la phrase sur une carte blanche posée sur un tapis orange, le bouton de joker cerné, et les réponses en tuiles : « Hond » en vert, « Dealer » en rouge, « Owend » et « Auto » creusées en gris.",
-   "image_legende": "À gauche avant, à droite maintenant."
-  },
-  {
-   "version": "69.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertmix se joue sur la table de jeu",
-       "texte": "La traduction s'affiche en bulle, les lettres à poser sont des tuiles de bois qu'on touche pour les placer dans les creux de la réponse, et les lettres données d'avance y sont gravées. L'en-tête montre enfin le nom du jeu, avec le mot en cours et le score autour d'une barre de progression. Effacer, Indice et Passer deviennent des boutons cernés, plus lisibles ; Valider reste le seul bouton plein."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_6900.png",
-     "alt": "Wuertmix avant et après. À gauche, l'ancien écran : « Score : 300 » en titre, des cases bleues et grises et quatre boutons orange, jaune, vert et gris. À droite, le nouveau : l'en-tête de Wuertmix, le mot 4 sur 10 et le score autour d'une barre bleue, le combo à ×2, la traduction « obéir (à), écouter » dans une bulle, la réponse avec F et T gravés et le G posé en tuile de bois, les lettres E, O, L, L en tuiles de bois un peu de travers, les boutons cernés « Effacer », « Indice » et « Passer » et un seul bouton « Valider ».",
-     "legende": "À gauche avant, à droite maintenant."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_6900.png",
-   "image_alt": "Wuertmix avant et après. À gauche, l'ancien écran : « Score : 300 » en titre, des cases bleues et grises et quatre boutons orange, jaune, vert et gris. À droite, le nouveau : l'en-tête de Wuertmix, le mot 4 sur 10 et le score autour d'une barre bleue, le combo à ×2, la traduction « obéir (à), écouter » dans une bulle, la réponse avec F et T gravés et le G posé en tuile de bois, les lettres E, O, L, L en tuiles de bois un peu de travers, les boutons cernés « Effacer », « Indice » et « Passer » et un seul bouton « Valider ».",
    "image_legende": "À gauche avant, à droite maintenant."
   }
  ]
