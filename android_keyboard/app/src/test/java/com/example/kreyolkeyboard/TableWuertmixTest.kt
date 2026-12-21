@@ -231,4 +231,43 @@ class TableWuertmixTest {
         assertTrue(lus.contains(ctx.getString(R.string.bilan_meilleure_serie)))
         assertTrue(lus.contains(n.toString()))
     }
+
+    /**
+     * Un mot tient sur une seule rangée (71.4.1) : coupé en deux, « VE… / N »
+     * ne se lisait plus comme un mot. Ses cases rétrécissent s'il est long,
+     * et aucune ne sort du tapis.
+     */
+    @Test
+    fun unMotTientSurUneSeuleRangee() {
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences(VisiteGuidee.PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean(VisiteGuidee.VISITE_CARNET, true).commit()
+        KeyboardPreferences.setSonsCartes(ctx, false)
+        val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val fragment = SettingsActivity.WordScrambleFragment()
+        fragment.hasard = Rien()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "wuertmix").commitNow()
+        avancer(2_000)
+        val decor = activite.window.decorView
+        val memoire = classe.getDeclaredMethod("getMemoire").apply { isAccessible = true }
+            .invoke(fragment) as SettingsActivity.WordScrambleFragment.Partie
+        val reponse = classe.getDeclaredField("gridAnswer").apply { isAccessible = true }.get(fragment) as GridView
+        val suivant = classe.getDeclaredMethod("loadNextWord").apply { isAccessible = true }
+        val mots = listOf("Ventil", "Méindeg", "Fräiheeten", "Schwammbaseng", "Wéi vill kascht dat?")
+        memoire.gameWords = mots
+        mots.forEachIndexed { i, mot ->
+            memoire.currentWordIndex = i
+            suivant.invoke(fragment)
+            avancer(500)
+            val cases = (0 until reponse.childCount).map { reponse.getChildAt(it) }
+            assertEquals("toutes les cases de « $mot » sont dessinées", reponse.adapter.count, cases.size)
+            val rangees = cases.map { it.top }.distinct()
+            val attendues = if (' ' in mot) mot.split(' ').size else 1
+            assertEquals("« $mot » : une rangée par mot", attendues, rangees.size)
+            assertTrue("« $mot » ne sort pas du tapis : ${cases.map { it.left to it.right }} dans ${reponse.width}, colonnes ${reponse.numColumns}, largeur ${reponse.columnWidth}", cases.all { it.left >= 0 && it.right <= reponse.width })
+            assertTrue("« $mot » : la grille montre toutes ses rangées", cases.all { it.bottom <= reponse.height })
+            capturer(decor, "long_${i}_${mot.substringBefore(' ')}.png")
+        }
+    }
 }

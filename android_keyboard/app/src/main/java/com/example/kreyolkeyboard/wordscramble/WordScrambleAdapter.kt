@@ -41,6 +41,19 @@ private fun case(context: Context): Pair<FrameLayout, TextView> {
 }
 
 /**
+ * Une case de la réponse plus étroite que la tuile de 52 dp (un mot de six
+ * lettres et plus tient sur une rangée, 71.4.1) : elle garde la proportion
+ * de la tuile, et sa lettre la moitié de sa largeur.
+ */
+private fun ajuster(cadre: FrameLayout, lettre: TextView, parent: ViewGroup?) {
+    val largeur = (parent as? android.widget.GridView)?.columnWidth ?: return
+    val d = cadre.resources.displayMetrics.density
+    if (largeur <= 0 || largeur >= 52 * d) return
+    cadre.layoutParams.height = minOf((HAUTEUR_CASE * d).toInt(), (largeur * 60f / 52f).toInt())
+    lettre.textSize = (largeur / d) * 0.5f
+}
+
+/**
  * Adaptateur pour afficher les lettres mélangées
  */
 class ScrambledLettersAdapter(
@@ -112,6 +125,7 @@ class AnswerLettersAdapter(
     
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
         val (cadre, lettre) = case(context)
+        ajuster(cadre, lettre, parent)
         val letter = letters[position]
         when {
             // Le blanc qui finit la rangée d'un mot court, dans une expression.

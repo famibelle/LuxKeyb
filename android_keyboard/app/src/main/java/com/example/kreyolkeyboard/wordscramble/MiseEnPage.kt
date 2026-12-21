@@ -7,7 +7,8 @@ package com.example.kreyolkeyboard.wordscramble
  * Une expression ne se mélange pas comme un mot : ses espaces et sa
  * ponctuation sont donnés d'avance, et chacun de ses mots commence une
  * rangée de la grille de réponse, pour qu'on la lise comme on l'écrit. Un
- * mot seul garde la grille d'avant : cinq colonnes au plus.
+ * mot, seul ou dans une expression, n'est jamais coupé : il tient sur sa
+ * rangée, et ses cases rétrécissent s'il est long (71.4.1).
  *
  * Sans `Context` ni vue, pour être testé sur la JVM.
  */
@@ -34,7 +35,9 @@ object MiseEnPage {
      * termine la rangée d'un mot plus court que la plus longue.
      */
     fun cases(mot: String): Pair<List<Int>, Int> {
-        if (' ' !in mot) return mot.indices.toList() to minOf(mot.length, 5).coerceAtLeast(1)
+        // Un mot tient sur une seule rangée, quelle que soit sa longueur :
+        // coupé en deux, « VE… / N » ne se lit plus comme un mot.
+        if (' ' !in mot) return mot.indices.toList() to mot.length.coerceAtLeast(1)
         val morceaux = mutableListOf<List<Int>>()
         var courant = mutableListOf<Int>()
         for (i in mot.indices) {
@@ -44,7 +47,7 @@ object MiseEnPage {
             } else courant += i
         }
         if (courant.isNotEmpty()) morceaux += courant
-        val colonnes = morceaux.maxOf { it.size }.coerceIn(5, 10)
+        val colonnes = morceaux.maxOf { it.size }.coerceAtLeast(5)
         val cases = morceaux.flatMap { m ->
             val reste = (colonnes - m.size % colonnes) % colonnes
             m + List(reste) { -1 }

@@ -11,7 +11,9 @@ class MiseEnPageTest {
     fun unMotGardeSaGrilleDAvant() {
         assertEquals(setOf(0, 3), MiseEnPage.fixes("Haus"))
         assertEquals(listOf(0, 1, 2, 3) to 4, MiseEnPage.cases("Haus"))
-        assertEquals(5, MiseEnPage.cases("Méindeg").second)
+        // Un mot tient sur une seule rangée (71.4.1).
+        assertEquals(7, MiseEnPage.cases("Méindeg").second)
+        assertEquals((0 until 10).toList() to 10, MiseEnPage.cases("Fräiheeten"))
     }
 
     @Test
@@ -32,5 +34,7 @@ class MiseEnPageTest {
         assertEquals(24, cases.size)
         assertEquals(listOf(0, 1, 2, -1, -1, -1), cases.take(6))
         assertEquals(true, 19 in MiseEnPage.fixes("Wéi vill kascht dat?"))
+        // Un mot de plus de dix lettres ne se coupe pas non plus.
+        assertEquals(12, MiseEnPage.cases("Gudde Wanderwochen").second)
     }
 }

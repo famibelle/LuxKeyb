@@ -6885,6 +6885,21 @@ class SettingsActivity : AppCompatActivity() {
             afficherMot()
         }
 
+        /**
+         * La hauteur d'une rangée de la réponse, écart compris : 68 dp pour
+         * des cases de 52 dp, moins quand un long mot les rétrécit (71.4.1).
+         */
+        private fun hauteurDeRangee(colonnes: Int): Int {
+            val d = resources.displayMetrics.density
+            val largeurCase = if (colonnes > 5 && gridAnswer.width > 0)
+                (gridAnswer.width - gridAnswer.paddingLeft - gridAnswer.paddingRight -
+                    (colonnes - 1) * gridAnswer.horizontalSpacing) / colonnes
+            else 0
+            return if (largeurCase in 1 until (52 * d).toInt())
+                minOf((60 * d).toInt(), largeurCase * 60 / 52) + (8 * d).toInt()
+            else (68 * d).toInt()
+        }
+
         /** Montre le mot en cours dans l'état où il est. */
         private fun afficherMot() {
             scrambledAdapter = com.example.kreyolkeyboard.wordscramble.ScrambledLettersAdapter(requireContext(), scrambledLetters)
@@ -6898,14 +6913,17 @@ class SettingsActivity : AppCompatActivity() {
             
             gridScrambled.numColumns = minOf(scrambledLetters.size, 5).coerceAtLeast(1)
             gridAnswer.numColumns = colonnes
-            // Jusqu'à cinq colonnes, des cases de 52 dp centrées ; une
-            // expression plus large se partage la largeur du tapis.
+            // Jusqu'à cinq colonnes, des cases de 52 dp centrées ; un mot ou
+            // une expression plus large se partage la largeur du tapis, sur
+            // une seule rangée par mot (71.4.1), les cases plus serrées.
             val d = resources.displayMetrics.density
             if (colonnes <= 5) {
                 gridAnswer.stretchMode = GridView.NO_STRETCH
                 gridAnswer.columnWidth = (52 * d).toInt()
+                gridAnswer.horizontalSpacing = (6 * d).toInt()
             } else {
                 gridAnswer.stretchMode = GridView.STRETCH_COLUMN_WIDTH
+                gridAnswer.horizontalSpacing = ((if (colonnes > 7) 3 else 5) * d).toInt()
             }
 
             // La hauteur des grilles : 60 dp par rangée, 8 dp entre deux.
@@ -6913,7 +6931,14 @@ class SettingsActivity : AppCompatActivity() {
             val numRowsAnswer = (cases.size + colonnes - 1) / colonnes
             val rangee = (68 * d).toInt()
             gridScrambled.layoutParams.height = numRowsScrambled * rangee
-            gridAnswer.layoutParams.height = numRowsAnswer * rangee
+            gridAnswer.layoutParams.height = numRowsAnswer * hauteurDeRangee(colonnes)
+            // Avant la première mise en page, la largeur du tapis n'est pas
+            // connue : la hauteur se reprend une fois qu'elle l'est.
+            if (gridAnswer.width == 0 && colonnes > 5) gridAnswer.post {
+                if (!isAdded || com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord).second != colonnes) return@post
+                gridAnswer.layoutParams.height = numRowsAnswer * hauteurDeRangee(colonnes)
+                gridAnswer.requestLayout()
+            }
             
             tvWordNumber.text = getString(R.string.sa_mot, currentWordIndex + 1, gameWords.size)
             tvScore.text = getString(R.string.sa_score, score)
