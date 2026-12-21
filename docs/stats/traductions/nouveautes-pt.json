@@ -1,4 +1,24 @@
 {
+  "71.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertmix verifica-se sozinho e festeja cada palavra",
+            "texte": "Acabou o botão «Validar»: a palavra verifica-se assim que a última letra é colocada. Se não estiver certa, a resposta abana e as letras voltam, sem som nem mensagem, e tenta-se outra vez. Se estiver, as peças ficam verdes, salta uma chuva de brilhos, os pontos voam até ao combo, e a bolha do sentido mostra finalmente a palavra luxemburguesa ao lado da tradução; o carrilhão sobe meio tom a cada palavra seguida. A palavra seguinte chega sozinha; um toque no tapete chama-a mais cedo. Pérolas acompanham a partida, cheias para uma palavra encontrada à primeira, douradas depois de uma tentativa ou de uma pista. No fim, o balanço dá a precisão, os pontos e a melhor série sob uma chuva de confettis."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animação de uma palavra do Wuertmix, «vote». As letras são colocadas como V E T T O N: a resposta abana e esvazia-se. Depois V O T T E N: as peças ficam verdes, saltam brilhos, «+1» voa até ao combo e a bolha mostra «Votten · vote». A palavra seguinte chega sozinha.",
+        "legende": "A palavra verifica-se na última letra: abanada e esvaziada quando errada, verde e festejada quando certa."
+      }
+    ]
+  },
   "71.3.0": {
     "intro": "",
     "sections": [

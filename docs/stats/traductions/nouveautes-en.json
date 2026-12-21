@@ -1,4 +1,24 @@
 {
+  "71.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertmix checks itself and celebrates every word",
+            "texte": "No more “Check” button: the word is checked as soon as its last letter is placed. If it isn't right, the answer shakes and its letters go back, with no sound and no message, and you try again. If it is, its tiles turn green, a burst of glitter goes off, its points fly up to the combo, and the meaning bubble finally shows the Luxembourgish word next to its translation; the chime rises a semitone with each word in a row. The next word comes on its own; a tap on the mat brings it sooner. Beads follow the round, full for a word found first time, golden after a try or a hint. At the end, the summary gives your accuracy, points and best streak under a shower of confetti."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation of a Wuertmix word, “vote”. The letters are placed as V E T T O N: the answer shakes and empties. Then V O T T E N: the tiles turn green, glitter bursts out, “+1” flies to the combo and the bubble shows “Votten · vote”. The next word comes on its own.",
+        "legende": "The word checks itself at its last letter: shaken and emptied when wrong, green and celebrated when right."
+      }
+    ]
+  },
   "71.3.0": {
     "intro": "",
     "sections": [

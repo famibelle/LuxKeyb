@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.3.0",
+ "derniere_version": "71.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertmix se vérifie tout seul et fête chaque mot",
+       "texte": "Plus de bouton « Valider » : le mot se vérifie dès que sa dernière lettre est posée. S'il n'est pas juste, la réponse se secoue et ses lettres reviennent, sans son ni message, et l'on réessaie. S'il est juste, ses tuiles passent au vert, une gerbe de paillettes jaillit, ses points s'envolent jusqu'au combo, et la bulle du sens montre enfin le mot luxembourgeois à côté de sa traduction ; le carillon monte d'un demi-ton à chaque mot d'affilée. Le mot suivant arrive seul ; toucher le tapis l'appelle plus tôt. Des perles suivent la manche, pleines pour un mot trouvé du premier coup, dorées après un essai ou un indice. À la fin, le bilan donne la précision, les points et la meilleure série sous une pluie de confettis."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7140.gif",
+     "alt": "Animation d'un mot de Wuertmix, « vote ». Les lettres sont posées V E T T O N : la réponse se secoue et se vide. Puis V O T T E N : les tuiles passent au vert, une gerbe jaillit, « +1 » s'envole vers le combo et la bulle montre « Votten · vote ». Le mot suivant arrive seul.",
+     "legende": "Le mot se vérifie à sa dernière lettre : secoué et vidé s'il est faux, vert et fêté s'il est juste."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7140.gif",
+   "image_alt": "Animation d'un mot de Wuertmix, « vote ». Les lettres sont posées V E T T O N : la réponse se secoue et se vide. Puis V O T T E N : les tuiles passent au vert, une gerbe jaillit, « +1 » s'envole vers le combo et la bulle montre « Votten · vote ». Le mot suivant arrive seul.",
+   "image_legende": "Le mot se vérifie à sa dernière lettre : secoué et vidé s'il est faux, vert et fêté s'il est juste.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
+  },
   {
    "version": "71.3.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "Wuertsich avant et après, au premier mot trouvé. À gauche, l'ancien écran : le bandeau gris « Mot trouvé : OKTOBER (+70 pts) » sur l'en-tête et le mot en vert sous sa gélule. À droite, le nouveau : le mot FLEESCH, tracé en diagonale, dans sa gélule verte, l'étiquette « FLEESCH · viande, chair » cernée de brun au-dessus de la grille, une pastille verte « +35 » qui part de sous la grille vers le score, et dans la liste le bouton « 💡 Indice · 1 », FLEESCH barré en jaune, puis HÉIEREN, BESTAND, PAIE et SOZIAL à trouver.",
    "image_legende": "À gauche avant, à droite maintenant.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
-  },
-  {
-   "version": "70.8.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertsich se trace au surligneur, et chaque mot garde sa couleur",
-       "texte": "Le doigt ne colore plus les cases une à une : une gélule orange pâle s'étire sous lui d'une lettre à l'autre, en ligne droite ou en diagonale, et laisse lire les lettres à travers. Un mot trouvé la fait virer au vert un instant, puis ses lettres prennent une couleur à lui, jaune, rose, bleu ciel, vert anis, lilas, orange, menthe ou pêche, avec une encre foncée de la même famille. À la fin, la grille est un patchwork de ce qu'on a trouvé. Dans la liste, le mot prend la même couleur et se barre, coché, à côté de sa traduction. Un tracé qui ne donne rien s'efface sans bruit, et un mot déjà trouvé ne se compte plus deux fois."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7080.png",
-     "alt": "Wuertsich avant et après, à 3 mots sur 5. À gauche, l'ancien écran : les lettres des mots trouvés en vert foncé, un mot en cours de tracé sur des cases jaunes et la liste avec des coches vertes. À droite, le nouveau : ZÄITCHE en bleu ciel, OKTOBER en jaune et MUSSEN en rose dans la grille, une gélule orange pâle posée sur P-E-C-H pour le mot en cours de tracé, et dans la liste OKTOBER, MUSSEN et ZÄITCHE des mêmes couleurs, cochés et barrés, puis PECHT et KRUNN encore en puces blanches.",
-     "legende": "À gauche avant, à droite maintenant."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7080.png",
-   "image_alt": "Wuertsich avant et après, à 3 mots sur 5. À gauche, l'ancien écran : les lettres des mots trouvés en vert foncé, un mot en cours de tracé sur des cases jaunes et la liste avec des coches vertes. À droite, le nouveau : ZÄITCHE en bleu ciel, OKTOBER en jaune et MUSSEN en rose dans la grille, une gélule orange pâle posée sur P-E-C-H pour le mot en cours de tracé, et dans la liste OKTOBER, MUSSEN et ZÄITCHE des mêmes couleurs, cochés et barrés, puis PECHT et KRUNN encore en puces blanches.",
-   "image_legende": "À gauche avant, à droite maintenant.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
   }
  ]
 }

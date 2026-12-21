@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.3.0",
+ "derniere_version": "71.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertmix checks itself and celebrates every word",
+       "texte": "No more “Check” button: the word is checked as soon as its last letter is placed. If it isn't right, the answer shakes and its letters go back, with no sound and no message, and you try again. If it is, its tiles turn green, a burst of glitter goes off, its points fly up to the combo, and the meaning bubble finally shows the Luxembourgish word next to its translation; the chime rises a semitone with each word in a row. The next word comes on its own; a tap on the mat brings it sooner. Beads follow the round, full for a word found first time, golden after a try or a hint. At the end, the summary gives your accuracy, points and best streak under a shower of confetti."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7140.gif",
+     "alt": "Animation of a Wuertmix word, “vote”. The letters are placed as V E T T O N: the answer shakes and empties. Then V O T T E N: the tiles turn green, glitter bursts out, “+1” flies to the combo and the bubble shows “Votten · vote”. The next word comes on its own.",
+     "legende": "The word checks itself at its last letter: shaken and emptied when wrong, green and celebrated when right."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7140.gif",
+   "image_alt": "Animation of a Wuertmix word, “vote”. The letters are placed as V E T T O N: the answer shakes and empties. Then V O T T E N: the tiles turn green, glitter bursts out, “+1” flies to the combo and the bubble shows “Votten · vote”. The next word comes on its own.",
+   "image_legende": "The word checks itself at its last letter: shaken and emptied when wrong, green and celebrated when right.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
+  },
   {
    "version": "71.3.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "Wuertsich before and after, at the first word found. On the left, the old screen: the grey banner “Word found: OKTOBER (+70 pts)” over the header and the word in green under its capsule. On the right, the new one: the word FLEESCH, traced diagonally, in its green capsule, the label “FLEESCH · viande, chair” outlined in brown above the grid, a green “+35” badge leaving from under the grid towards the score, and in the list the “💡 Hint · 1” button, FLEESCH struck through in yellow, then HÉIEREN, BESTAND, PAIE and SOZIAL to find.",
    "image_legende": "Before on the left, now on the right.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
-  },
-  {
-   "version": "70.8.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertsich is traced with a highlighter, and every word keeps its colour",
-       "texte": "Your finger no longer colours the squares one by one: a pale orange capsule stretches under it from letter to letter, in a straight line or diagonally, and lets you read the letters through it. A word you find turns it green for a moment, then its letters take a colour of their own, yellow, pink, sky blue, lime green, lilac, orange, mint or peach, with a dark ink of the same family. By the end, the grid is a patchwork of what you found. In the list, the word takes the same colour and is struck through, ticked, next to its translation. A trace that finds nothing fades away silently, and a word already found no longer counts twice."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7080.png",
-     "alt": "Wuertsich before and after, at 3 of 5 words. On the left, the old screen: the letters of the words found in dark green, a word being traced in yellow squares, and the list with green ticks. On the right, the new one: ZÄITCHE in sky blue, OKTOBER in yellow and MUSSEN in pink in the grid, a pale orange capsule stretched over P-E-C-H for the word being traced, and in the list OKTOBER, MUSSEN and ZÄITCHE in the same colours, ticked and struck through, then PECHT and KRUNN still in white chips.",
-     "legende": "Before on the left, now on the right."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7080.png",
-   "image_alt": "Wuertsich before and after, at 3 of 5 words. On the left, the old screen: the letters of the words found in dark green, a word being traced in yellow squares, and the list with green ticks. On the right, the new one: ZÄITCHE in sky blue, OKTOBER in yellow and MUSSEN in pink in the grid, a pale orange capsule stretched over P-E-C-H for the word being traced, and in the list OKTOBER, MUSSEN and ZÄITCHE in the same colours, ticked and struck through, then PECHT and KRUNN still in white chips.",
-   "image_legende": "Before on the left, now on the right.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
   }
  ]
 }

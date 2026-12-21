@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.3.0",
+ "derniere_version": "71.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertmix verifica-se sozinho e festeja cada palavra",
+       "texte": "Acabou o botão «Validar»: a palavra verifica-se assim que a última letra é colocada. Se não estiver certa, a resposta abana e as letras voltam, sem som nem mensagem, e tenta-se outra vez. Se estiver, as peças ficam verdes, salta uma chuva de brilhos, os pontos voam até ao combo, e a bolha do sentido mostra finalmente a palavra luxemburguesa ao lado da tradução; o carrilhão sobe meio tom a cada palavra seguida. A palavra seguinte chega sozinha; um toque no tapete chama-a mais cedo. Pérolas acompanham a partida, cheias para uma palavra encontrada à primeira, douradas depois de uma tentativa ou de uma pista. No fim, o balanço dá a precisão, os pontos e a melhor série sob uma chuva de confettis."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7140.gif",
+     "alt": "Animação de uma palavra do Wuertmix, «vote». As letras são colocadas como V E T T O N: a resposta abana e esvazia-se. Depois V O T T E N: as peças ficam verdes, saltam brilhos, «+1» voa até ao combo e a bolha mostra «Votten · vote». A palavra seguinte chega sozinha.",
+     "legende": "A palavra verifica-se na última letra: abanada e esvaziada quando errada, verde e festejada quando certa."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7140.gif",
+   "image_alt": "Animação de uma palavra do Wuertmix, «vote». As letras são colocadas como V E T T O N: a resposta abana e esvazia-se. Depois V O T T E N: as peças ficam verdes, saltam brilhos, «+1» voa até ao combo e a bolha mostra «Votten · vote». A palavra seguinte chega sozinha.",
+   "image_legende": "A palavra verifica-se na última letra: abanada e esvaziada quando errada, verde e festejada quando certa.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
+  },
   {
    "version": "71.3.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "O Wuertsich antes e depois, na primeira palavra encontrada. À esquerda, o ecrã antigo: a faixa cinzenta «Palavra encontrada: OKTOBER (+70 pts)» sobre o cabeçalho e a palavra a verde sob a sua cápsula. À direita, o novo: a palavra FLEESCH, traçada em diagonal, na sua cápsula verde, a etiqueta «FLEESCH · viande, chair» contornada a castanho por cima da grelha, uma pastilha verde «+35» a partir de baixo da grelha para a pontuação, e na lista o botão «💡 Pista · 1», FLEESCH riscada a amarelo, depois HÉIEREN, BESTAND, PAIE e SOZIAL por encontrar.",
    "image_legende": "Antes à esquerda, agora à direita.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
-  },
-  {
-   "version": "70.8.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertsich traça-se com marcador, e cada palavra guarda a sua cor",
-       "texte": "O dedo já não pinta as casas uma a uma: uma cápsula laranja-clara estica-se por baixo dele de letra em letra, em linha reta ou em diagonal, e deixa ler as letras através. Uma palavra encontrada fá-la ficar verde por um instante, depois as suas letras ganham uma cor só delas, amarelo, rosa, azul-céu, verde-lima, lilás, laranja, menta ou pêssego, com uma tinta escura da mesma família. No fim, a grelha é uma manta de retalhos do que se encontrou. Na lista, a palavra ganha a mesma cor e fica riscada, assinalada, ao lado da tradução. Um traço que não dá nada apaga-se sem som, e uma palavra já encontrada deixa de contar duas vezes."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7080.png",
-     "alt": "O Wuertsich antes e depois, com 3 de 5 palavras. À esquerda, o ecrã antigo: as letras das palavras encontradas a verde-escuro, uma palavra a ser traçada em casas amarelas e a lista com visto verde. À direita, o novo: ZÄITCHE a azul-céu, OKTOBER a amarelo e MUSSEN a rosa na grelha, uma cápsula laranja-clara sobre P-E-C-H para a palavra a ser traçada, e na lista OKTOBER, MUSSEN e ZÄITCHE nas mesmas cores, assinaladas e riscadas, depois PECHT e KRUNN ainda em etiquetas brancas.",
-     "legende": "Antes à esquerda, agora à direita."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7080.png",
-   "image_alt": "O Wuertsich antes e depois, com 3 de 5 palavras. À esquerda, o ecrã antigo: as letras das palavras encontradas a verde-escuro, uma palavra a ser traçada em casas amarelas e a lista com visto verde. À direita, o novo: ZÄITCHE a azul-céu, OKTOBER a amarelo e MUSSEN a rosa na grelha, uma cápsula laranja-clara sobre P-E-C-H para a palavra a ser traçada, e na lista OKTOBER, MUSSEN e ZÄITCHE nas mesmas cores, assinaladas e riscadas, depois PECHT e KRUNN ainda em etiquetas brancas.",
-   "image_legende": "Antes à esquerda, agora à direita.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
   }
  ]
 }

@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.3.0",
+ "derniere_version": "71.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertmix prüft selbst und feiert jedes Wort",
+       "texte": "Kein „Prüfen“-Knopf mehr: Das Wort wird geprüft, sobald sein letzter Buchstabe liegt. Ist es nicht richtig, schüttelt sich die Antwort und ihre Buchstaben kehren zurück, ohne Ton und ohne Meldung, und man versucht es noch einmal. Ist es richtig, werden seine Plättchen grün, Glitzer sprüht, seine Punkte fliegen zur Combo, und die Bedeutungsblase zeigt endlich das luxemburgische Wort neben seiner Übersetzung; das Glockenspiel steigt mit jedem Wort in Folge um einen Halbton. Das nächste Wort kommt von selbst; ein Tippen auf die Matte holt es früher. Perlen begleiten die Runde, voll für ein Wort beim ersten Versuch, golden nach einem Versuch oder einem Tipp. Am Ende zeigt die Bilanz Genauigkeit, Punkte und beste Serie unter einem Konfettiregen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7140.gif",
+     "alt": "Animation eines Wuertmix-Wortes, „vote“. Die Buchstaben werden als V E T T O N gelegt: Die Antwort schüttelt sich und leert sich. Dann V O T T E N: Die Plättchen werden grün, Glitzer sprüht, „+1“ fliegt zur Combo und die Blase zeigt „Votten · vote“. Das nächste Wort kommt von selbst.",
+     "legende": "Das Wort prüft sich beim letzten Buchstaben: geschüttelt und geleert, wenn falsch, grün und gefeiert, wenn richtig."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7140.gif",
+   "image_alt": "Animation eines Wuertmix-Wortes, „vote“. Die Buchstaben werden als V E T T O N gelegt: Die Antwort schüttelt sich und leert sich. Dann V O T T E N: Die Plättchen werden grün, Glitzer sprüht, „+1“ fliegt zur Combo und die Blase zeigt „Votten · vote“. Das nächste Wort kommt von selbst.",
+   "image_legende": "Das Wort prüft sich beim letzten Buchstaben: geschüttelt und geleert, wenn falsch, grün und gefeiert, wenn richtig.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
+  },
   {
    "version": "71.3.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "Wuertsich vorher und nachher, beim ersten gefundenen Wort. Links der alte Bildschirm: die graue Leiste „Wort gefunden: OKTOBER (+70 Pkt.)“ über der Kopfzeile und das Wort grün unter seiner Kapsel. Rechts der neue: das diagonal gezogene Wort FLEESCH in seiner grünen Kapsel, das braun umrandete Etikett „FLEESCH · viande, chair“ über dem Raster, eine grüne Plakette „+35“, die unter dem Raster zum Punktestand startet, und in der Liste der Knopf „💡 Tipp · 1“, FLEESCH gelb durchgestrichen, dann HÉIEREN, BESTAND, PAIE und SOZIAL zum Finden.",
    "image_legende": "Links vorher, rechts jetzt.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
-  },
-  {
-   "version": "70.8.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertsich wird mit dem Textmarker gezogen, und jedes Wort behält seine Farbe",
-       "texte": "Der Finger färbt die Felder nicht mehr einzeln: Eine hellorange Kapsel dehnt sich unter ihm von Buchstabe zu Buchstabe, gerade oder diagonal, und lässt die Buchstaben durchscheinen. Ein gefundenes Wort färbt sie kurz grün, dann bekommen seine Buchstaben eine eigene Farbe, gelb, rosa, himmelblau, hellgrün, lila, orange, mintgrün oder pfirsich, mit einer dunklen Schrift derselben Farbfamilie. Am Ende ist das Raster ein Flickenteppich aus allem, was man gefunden hat. In der Liste bekommt das Wort dieselbe Farbe und wird abgehakt und durchgestrichen, neben seiner Übersetzung. Ein Zug, der nichts ergibt, verschwindet lautlos, und ein schon gefundenes Wort zählt nicht mehr doppelt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7080.png",
-     "alt": "Wuertsich vorher und nachher, bei 3 von 5 Wörtern. Links der alte Bildschirm: die Buchstaben der gefundenen Wörter dunkelgrün, ein Wort im Zug auf gelben Feldern und die Liste mit grünen Haken. Rechts der neue: ZÄITCHE himmelblau, OKTOBER gelb und MUSSEN rosa im Raster, eine hellorange Kapsel über P-E-C-H für das Wort im Zug, und in der Liste OKTOBER, MUSSEN und ZÄITCHE in denselben Farben, abgehakt und durchgestrichen, dann PECHT und KRUNN noch in weißen Etiketten.",
-     "legende": "Links vorher, rechts jetzt."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7080.png",
-   "image_alt": "Wuertsich vorher und nachher, bei 3 von 5 Wörtern. Links der alte Bildschirm: die Buchstaben der gefundenen Wörter dunkelgrün, ein Wort im Zug auf gelben Feldern und die Liste mit grünen Haken. Rechts der neue: ZÄITCHE himmelblau, OKTOBER gelb und MUSSEN rosa im Raster, eine hellorange Kapsel über P-E-C-H für das Wort im Zug, und in der Liste OKTOBER, MUSSEN und ZÄITCHE in denselben Farben, abgehakt und durchgestrichen, dann PECHT und KRUNN noch in weißen Etiketten.",
-   "image_legende": "Links vorher, rechts jetzt.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
   }
  ]
 }
