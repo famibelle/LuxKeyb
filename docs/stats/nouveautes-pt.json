@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "58.0.0",
+ "derniere_version": "59.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "59.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A minha viagem, o caminho dos níveis",
+       "texte": "Uma estrada através do país, do Guttland à Stad: seis regiões de seis níveis. Cada nível é uma partida de Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz ou Wuertmix numa dificuldade fixa, e o jogo abre nessa dificuldade. Uma estrela abre o nível seguinte; um nível pode ser jogado de novo para ganhar mais. Depois do nível mais difícil de cada região vem um fácil, para respirar. Fora do caminho, todos os jogos continuam abertos. O caminho abre-se pela sua faixa, no separador dos jogos."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_niveaux_5900.png",
+     "alt": "O caminho dos níveis, em dois ecrãs. 1. O separador dos jogos: por baixo da faixa roxa do caderno, uma faixa verde «Mon voyage», «Niveau 12 sur 36 · 25 estrelas», «Des niveaux à travers le pays, une région par monde» e o botão «Ouvrir». 2. O caminho: uma estrada pontilhada que sobe de um círculo para o seguinte. O nível 10 é verde-escuro; o 11, verde-claro com duas estrelas, tem a etiqueta «pour souffler»; o 12, branco com um anel laranja, é o nível atual. Por cima, a placa cinzenta «Éislek · s'ouvre au niveau 13» e dois círculos cinzentos fechados com um cadeado. Em baixo, a ficha «Niveau 12 · Zuelwuert», «Objectif : une partie en Normal, avec au moins une étoile», o botão laranja «Jouer» e a regra do caminho.",
+     "legende": "A minha viagem: uma estrada de níveis através do país."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_niveaux_5900.png",
+   "image_alt": "O caminho dos níveis, em dois ecrãs. 1. O separador dos jogos: por baixo da faixa roxa do caderno, uma faixa verde «Mon voyage», «Niveau 12 sur 36 · 25 estrelas», «Des niveaux à travers le pays, une région par monde» e o botão «Ouvrir». 2. O caminho: uma estrada pontilhada que sobe de um círculo para o seguinte. O nível 10 é verde-escuro; o 11, verde-claro com duas estrelas, tem a etiqueta «pour souffler»; o 12, branco com um anel laranja, é o nível atual. Por cima, a placa cinzenta «Éislek · s'ouvre au niveau 13» e dois círculos cinzentos fechados com um cadeado. Em baixo, a ficha «Niveau 12 · Zuelwuert», «Objectif : une partie en Normal, avec au moins une étoile», o botão laranja «Jouer» e a regra do caminho.",
+   "image_legende": "A minha viagem: uma estrada de níveis através do país."
+  },
   {
    "version": "58.0.0",
    "date": "2026-12-21",
@@ -168,35 +197,6 @@
    "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
    "image_alt": "As recompensas do Wuertmix, em três ecrãs. 1. Palavra 4 de 10: por baixo de «Meilleur résultat : ★☆☆», a barra diz «COMBO · 3 D'AFFILÉE», 5 pontos, ×2, e «Un brillant sur la carte Drauwe»; um selo castanho com rebordo dourado anuncia «Bonus surprise !» por cima das letras. 2. O balanço: duas estrelas douradas em três por cima de «9 / 10», depois «Score final : 900», «Mots réussis : 9/10», «Combo : 22 points», «Bouquet final : série de 3, +3 points» e «Nouveau record : ★★☆», com as palavras da partida e a sua tradução. 3. O jogo depois da partida: «Meilleur résultat : ★★☆», e por baixo dos botões, o cartão «Règles du jeu».",
    "image_legende": "O Wuertmix tem agora o seu combo, o seu bónus surpresa e as suas estrelas."
-  },
-  {
-   "version": "53.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Zuelwuert tem um joker que retira duas grafias erradas",
-       "texte": "Ganha-se acertando 3 respostas seguidas. Só pode ter um de cada vez, e acaba com a partida. O botão do joker, por cima das opções, diz sempre como o ganhar."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_joker_5310.png",
-     "alt": "O joker do Zuelwuert, em quatro ecrãs. 1. Depois de uma terceira resposta certa seguida (5 × 5 = 25), o medidor mostra «Joker gagné : 3 bonnes réponses d'affilée» e aparece um botão cor de laranja por cima das opções: «Joker : retirer deux mauvaises réponses». 2. Na pergunta seguinte, 14 + 51 = 65, o botão cor de laranja espera por cima das quatro grafias. 3. O joker foi jogado: «sechsafofzeg» e «fënnef a sechzeg» apagam-se, ficam «fünfundsechzig» e «fënnefasechzeg», e o botão diz «Joker utilisé». 4. «fënnefasechzeg» está a verde: «Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.»",
-     "legende": "Três respostas certas seguidas dão um joker, que retira duas grafias erradas."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_joker_5310.png",
-   "image_alt": "O joker do Zuelwuert, em quatro ecrãs. 1. Depois de uma terceira resposta certa seguida (5 × 5 = 25), o medidor mostra «Joker gagné : 3 bonnes réponses d'affilée» e aparece um botão cor de laranja por cima das opções: «Joker : retirer deux mauvaises réponses». 2. Na pergunta seguinte, 14 + 51 = 65, o botão cor de laranja espera por cima das quatro grafias. 3. O joker foi jogado: «sechsafofzeg» e «fënnef a sechzeg» apagam-se, ficam «fünfundsechzig» e «fënnefasechzeg», e o botão diz «Joker utilisé». 4. «fënnefasechzeg» está a verde: «Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.»",
-   "image_legende": "Três respostas certas seguidas dão um joker, que retira duas grafias erradas."
   }
  ]
 }

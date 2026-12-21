@@ -1,4 +1,24 @@
 {
+  "59.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "My journey, the path of levels",
+            "texte": "A road across the country, from the Guttland to the Stad: six regions of six levels. Each level is one game of Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz or Wuertmix at a set difficulty, and the game opens at that difficulty. One star opens the next level; replay a level to win more. After the hardest level of each region comes an easy one, a breather. Outside the path, every game stays open. The path opens from its banner in the games tab."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The path of levels, in two screens. 1. The games tab: under the purple notebook banner, a green banner “Mon voyage”, “Niveau 12 sur 36 · 25 stars”, “Des niveaux à travers le pays, une région par monde”, and the “Ouvrir” button. 2. The path: a dotted road climbing from one circle to the next. Level 10 is dark green; 11, light green with two stars, carries the label “pour souffler”; 12, white with an orange ring, is the current level. Above, the grey sign “Éislek · s'ouvre au niveau 13” and two grey circles closed by a padlock. At the bottom, the card “Niveau 12 · Zuelwuert”, “Objectif : une partie en Normal, avec au moins une étoile”, the orange “Jouer” button and the rule of the path.",
+        "legende": "My journey: a road of levels across the country."
+      }
+    ]
+  },
   "58.0.0": {
     "intro": "",
     "sections": [

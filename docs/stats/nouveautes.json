@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "58.0.0",
+ "derniere_version": "59.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "59.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Mon voyage, le chemin des niveaux",
+       "texte": "Une route à travers le pays, du Guttland à la Stad : six régions de six niveaux. Chaque niveau est une partie de Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz ou Wuertmix, à une difficulté donnée, et le jeu s'ouvre à cette difficulté. Une étoile ouvre le niveau suivant ; un niveau se rejoue pour en gagner plus. Après le niveau le plus difficile de chaque région vient un niveau facile, pour souffler. Hors du chemin, tous les jeux restent ouverts. Le chemin s'ouvre par sa bannière, dans l'onglet des jeux."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_niveaux_5900.png",
+     "alt": "Le chemin des niveaux, en deux écrans. 1. L'onglet des jeux : sous la bannière violette du carnet, une bannière verte « Mon voyage », « Niveau 12 sur 36 · 25 étoiles », « Des niveaux à travers le pays, une région par monde », et le bouton « Ouvrir ». 2. Le chemin : une route en pointillés qui monte d'un rond à l'autre. Le niveau 10 est vert foncé, le 11, vert clair avec deux étoiles, porte l'étiquette « pour souffler », le 12, blanc cerclé d'orange, est le niveau en cours. Au-dessus, le panneau gris « Éislek · s'ouvre au niveau 13 » et deux ronds gris fermés d'un cadenas. En bas, la fiche « Niveau 12 · Zuelwuert », « Objectif : une partie en Normal, avec au moins une étoile », le bouton orange « Jouer » et la règle du chemin.",
+     "legende": "Mon voyage : une route de niveaux à travers le pays."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_niveaux_5900.png",
+   "image_alt": "Le chemin des niveaux, en deux écrans. 1. L'onglet des jeux : sous la bannière violette du carnet, une bannière verte « Mon voyage », « Niveau 12 sur 36 · 25 étoiles », « Des niveaux à travers le pays, une région par monde », et le bouton « Ouvrir ». 2. Le chemin : une route en pointillés qui monte d'un rond à l'autre. Le niveau 10 est vert foncé, le 11, vert clair avec deux étoiles, porte l'étiquette « pour souffler », le 12, blanc cerclé d'orange, est le niveau en cours. Au-dessus, le panneau gris « Éislek · s'ouvre au niveau 13 » et deux ronds gris fermés d'un cadenas. En bas, la fiche « Niveau 12 · Zuelwuert », « Objectif : une partie en Normal, avec au moins une étoile », le bouton orange « Jouer » et la règle du chemin.",
+   "image_legende": "Mon voyage : une route de niveaux à travers le pays."
+  },
   {
    "version": "58.0.0",
    "date": "2026-12-21",
@@ -168,35 +197,6 @@
    "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
    "image_alt": "Les récompenses de Wuertmix, en trois écrans. 1. Mot 4 sur 10 : sous « Meilleur résultat : ★☆☆ », la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte Drauwe » ; une pastille brune bordée d'or annonce « Bonus surprise ! » au-dessus des lettres. 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Score final : 900 », « Mots réussis : 9/10 », « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record : ★★☆ », avec les mots de la partie et leur traduction. 3. Le jeu après la partie : « Meilleur résultat : ★★☆ », et sous les boutons, la carte « Règles du jeu ».",
    "image_legende": "Wuertmix a désormais son combo, son bonus surprise et ses étoiles."
-  },
-  {
-   "version": "53.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Zuelwuert a un joker qui retire deux mauvaises orthographes",
-       "texte": "Il se gagne en enchaînant 3 bonnes réponses. Vous n'en tenez qu'un à la fois, et il s'arrête à la fin de la partie. Le bouton du joker, au-dessus des propositions, dit toujours comment le gagner."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_joker_5310.png",
-     "alt": "Le joker de Zuelwuert, en quatre écrans. 1. Après une troisième bonne réponse d'affilée (5 × 5 = 25), la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, 14 + 51 = 65, le bouton orange attend au-dessus des quatre orthographes. 3. Le joker est joué : « sechsafofzeg » et « fënnef a sechzeg » s'éteignent, il reste « fünfundsechzig » et « fënnefasechzeg », et le bouton dit « Joker utilisé ». 4. « fënnefasechzeg » est vert : « Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord. »",
-     "legende": "Trois bonnes réponses d'affilée donnent un joker, qui retire deux mauvaises orthographes."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_joker_5310.png",
-   "image_alt": "Le joker de Zuelwuert, en quatre écrans. 1. Après une troisième bonne réponse d'affilée (5 × 5 = 25), la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, 14 + 51 = 65, le bouton orange attend au-dessus des quatre orthographes. 3. Le joker est joué : « sechsafofzeg » et « fënnef a sechzeg » s'éteignent, il reste « fünfundsechzig » et « fënnefasechzeg », et le bouton dit « Joker utilisé ». 4. « fënnefasechzeg » est vert : « Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord. »",
-   "image_legende": "Trois bonnes réponses d'affilée donnent un joker, qui retire deux mauvaises orthographes."
   }
  ]
 }

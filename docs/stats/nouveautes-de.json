@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "58.0.0",
+ "derniere_version": "59.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "59.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Meine Reise, der Weg der Level",
+       "texte": "Eine Straße quer durchs Land, vom Guttland bis zur Stad: sechs Regionen mit je sechs Leveln. Jedes Level ist eine Partie Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz oder Wuertmix in einem festen Schwierigkeitsgrad, und das Spiel öffnet sich in diesem Schwierigkeitsgrad. Ein Stern öffnet das nächste Level; ein Level lässt sich erneut spielen, um mehr zu gewinnen. Nach dem schwersten Level jeder Region kommt ein leichtes zum Durchatmen. Außerhalb des Weges bleiben alle Spiele offen. Der Weg öffnet sich über sein Banner im Spiele-Tab."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_niveaux_5900.png",
+     "alt": "Der Weg der Level, in zwei Bildschirmen. 1. Der Spiele-Tab: Unter dem violetten Banner des Carnet ein grünes Banner „Mon voyage“, „Niveau 12 sur 36 · 25 Sterne“, „Des niveaux à travers le pays, une région par monde“ und die Taste „Ouvrir“. 2. Der Weg: eine gepunktete Straße, die von Kreis zu Kreis ansteigt. Level 10 ist dunkelgrün, 11, hellgrün mit zwei Sternen, trägt das Schild „pour souffler“, 12, weiß mit orangem Ring, ist das aktuelle Level. Darüber das graue Schild „Éislek · s'ouvre au niveau 13“ und zwei graue, mit einem Schloss verschlossene Kreise. Unten die Karte „Niveau 12 · Zuelwuert“, „Objectif : une partie en Normal, avec au moins une étoile“, die orange Taste „Jouer“ und die Regel des Weges.",
+     "legende": "Meine Reise: eine Straße aus Leveln quer durchs Land."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_niveaux_5900.png",
+   "image_alt": "Der Weg der Level, in zwei Bildschirmen. 1. Der Spiele-Tab: Unter dem violetten Banner des Carnet ein grünes Banner „Mon voyage“, „Niveau 12 sur 36 · 25 Sterne“, „Des niveaux à travers le pays, une région par monde“ und die Taste „Ouvrir“. 2. Der Weg: eine gepunktete Straße, die von Kreis zu Kreis ansteigt. Level 10 ist dunkelgrün, 11, hellgrün mit zwei Sternen, trägt das Schild „pour souffler“, 12, weiß mit orangem Ring, ist das aktuelle Level. Darüber das graue Schild „Éislek · s'ouvre au niveau 13“ und zwei graue, mit einem Schloss verschlossene Kreise. Unten die Karte „Niveau 12 · Zuelwuert“, „Objectif : une partie en Normal, avec au moins une étoile“, die orange Taste „Jouer“ und die Regel des Weges.",
+   "image_legende": "Meine Reise: eine Straße aus Leveln quer durchs Land."
+  },
   {
    "version": "58.0.0",
    "date": "2026-12-21",
@@ -168,35 +197,6 @@
    "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
    "image_alt": "Die Belohnungen von Wuertmix, in drei Bildschirmen. 1. Wort 4 von 10: Unter „Meilleur résultat : ★☆☆“ zeigt die Leiste „COMBO · 3 D'AFFILÉE“, 5 Punkte, ×2, und „Un brillant sur la carte Drauwe“; ein braunes Schild mit goldenem Rand meldet „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz: zwei von drei goldenen Sternen über „9 / 10“, dann „Score final : 900“, „Mots réussis : 9/10“, „Combo : 22 points“, „Bouquet final : série de 3, +3 points“ und „Nouveau record : ★★☆“, mit den Wörtern der Partie und ihrer Übersetzung. 3. Das Spiel nach der Partie: „Meilleur résultat : ★★☆“, und unter den Tasten die Karte „Règles du jeu“.",
    "image_legende": "Wuertmix hat jetzt seine Combo, seinen Überraschungsbonus und seine Sterne."
-  },
-  {
-   "version": "53.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Zuelwuert hat einen Joker, der zwei falsche Schreibweisen entfernt",
-       "texte": "Sie gewinnen ihn mit 3 richtigen Antworten in Folge. Sie haben immer nur einen, und er endet mit der Partie. Die Joker-Taste über den Antworten sagt immer, wie man ihn gewinnt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_joker_5310.png",
-     "alt": "Der Joker von Zuelwuert, in vier Bildschirmen. 1. Nach der dritten richtigen Antwort in Folge (5 × 5 = 25) zeigt die Leiste „Joker gagné : 3 bonnes réponses d'affilée“, und über den Antworten erscheint eine orange Taste: „Joker : retirer deux mauvaises réponses“. 2. Bei der nächsten Frage, 14 + 51 = 65, wartet die orange Taste über den vier Schreibweisen. 3. Der Joker ist gespielt: „sechsafofzeg“ und „fënnef a sechzeg“ werden blass, „fünfundsechzig“ und „fënnefasechzeg“ bleiben, und die Taste zeigt „Joker utilisé“. 4. „fënnefasechzeg“ ist grün: „Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.“",
-     "legende": "Drei richtige Antworten in Folge bringen einen Joker, der zwei falsche Schreibweisen entfernt."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_joker_5310.png",
-   "image_alt": "Der Joker von Zuelwuert, in vier Bildschirmen. 1. Nach der dritten richtigen Antwort in Folge (5 × 5 = 25) zeigt die Leiste „Joker gagné : 3 bonnes réponses d'affilée“, und über den Antworten erscheint eine orange Taste: „Joker : retirer deux mauvaises réponses“. 2. Bei der nächsten Frage, 14 + 51 = 65, wartet die orange Taste über den vier Schreibweisen. 3. Der Joker ist gespielt: „sechsafofzeg“ und „fënnef a sechzeg“ werden blass, „fünfundsechzig“ und „fënnefasechzeg“ bleiben, und die Taste zeigt „Joker utilisé“. 4. „fënnefasechzeg“ ist grün: „Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.“",
-   "image_legende": "Drei richtige Antworten in Folge bringen einen Joker, der zwei falsche Schreibweisen entfernt."
   }
  ]
 }

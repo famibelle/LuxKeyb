@@ -9,6 +9,16 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [59.1.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Des objectifs à thème sur le chemin.** Les niveaux de Wuertlück et de Wuertmix demandent maintenant de trouver 3 mots d'un thème : Famille, Loisirs, Météo, Manger et boire, Corps et santé, Métiers… La partie fait passer cinq mots du thème devant, une ligne suit l'objectif sous les chances du bonus, et une pastille fête l'objectif atteint. Un niveau à thème se gagne par son objectif, qui vaut au moins une étoile.
+
+### 🐛 Corrections
+
+- Le panneau d'une région fermée dit après quel niveau elle s'ouvre (« s'ouvre après le niveau 12 »), et non plus le numéro de son premier niveau.
+
 ## [59.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
