@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [53.1.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Zuelwuert a un joker qui retire deux mauvaises orthographes.** Il se gagne en enchaînant 3 bonnes réponses. Vous n'en tenez qu'un à la fois, et il s'arrête à la fin de la partie. Le bouton du joker, au-dessus des propositions, dit toujours comment le gagner.
+
 ## [53.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
