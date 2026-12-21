@@ -139,5 +139,28 @@ pochette, étoiles).
   mot. **Pas de « série de jours »** : la maquette en montrait une, elle est
   écartée (`GAMIFICATION-CARNET.md`, rien ne sanctionne l'absence).
 
-Ce qui reste du plan pour les six autres jeux : les points 1 à 5 de § 3, avec
-les mêmes pièces (`table/`), et le plateau en plein écran.
+## 6. Wuertsich, le jeu de la vidéo (70.8.0 à 70.10.0)
+
+Wuertsich est un jeu de mots cachés, comme la vidéo : il en reprend le plus.
+
+- **70.8.0, le surligneur** (`wordsearch/Gelule.kt`) : le tracé est une
+  gélule orange pâle, translucide, qui s'étire sous le doigt ; un mot trouvé
+  la fait virer au vert menthe un instant, puis ses lettres prennent la
+  couleur du mot (`CouleursDesMots`, huit paires pastel et encre, 5,34:1 au
+  moins), reprise dans la liste où le mot se barre. Un mot déjà trouvé ne se
+  compte plus deux fois.
+- **70.9.0, l'étiquette et l'indice** : le bandeau gris laisse place à
+  l'étiquette « MOT · sens » qui surgit au-dessus du mot et monte en
+  s'effaçant (`Gerbe.etiquette`) ; les points filent de sous le mot au score.
+  Le carillon monte d'un demi-ton par mot de la grille. Deux indices par
+  grille entourent d'orange la première lettre d'un mot (`Gelule.reperes`),
+  avec leur son (`Carillon.indice`, la gamme glissée de la vidéo resserrée
+  dans les 400 ms des sons de jeu) ; le mot indiqué rapporte la moitié de ses
+  points, pas moins de carte.
+- **70.10.0, le bilan** : après la pochette, le bilan commun avec les points
+  de la grille, des confettis et trois cases (précision des tracés, indices
+  pris, mots trouvés). Pas de chronomètre ni de série de jours.
+
+Ce qui reste du plan pour les cinq autres jeux : les points 1 à 5 de § 3, avec
+les mêmes pièces (`table/`, `wordsearch/Gelule.kt`), et le plateau en plein
+écran.

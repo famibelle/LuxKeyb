@@ -595,6 +595,8 @@
     <string name="bilan_nouveau_record">Neie Rekord</string>
     <string name="bilan_relire">📖 D\'Sätz nach eng Kéier liesen</string>
     <string name="bilan_phrases_titre">D\'Sätz vun dëser Partie</string>
+    <string name="bilan_indices">Benotzt Hiweiser</string>
+    <string name="bilan_mots">Wierder</string>
     <string name="sa_rejouer">Nach eng Kéier spillen</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Horizontal</string>
