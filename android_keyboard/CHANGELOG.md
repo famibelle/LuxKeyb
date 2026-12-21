@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [71.5.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertriet monte la gamme et fête le mot trouvé.** À l'arrêt des rouleaux, chaque lettre bien placée joue une note de clochette, de plus en plus haute : un mot presque trouvé s'entend monter. Le mot trouvé fait jaillir une gerbe de paillettes, et son étiquette « mot · sens » surgit au-dessus de la grille. Un indice par partie donne la première lettre du mot : elle passe au vert parmi les lettres jouées et s'écrit en tête de la rangée. Un mot refusé, trop court ou inconnu, s'écrit désormais en gris, sans rouge. À la fin, après la pochette, le bilan donne les essais, la série et l'indice pris sous une pluie de confettis, puis le mot retombe avec son sens.
+
 ## [71.4.0] - 2026-12-21
 
 ### ✨ Nouveautés
