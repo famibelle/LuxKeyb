@@ -26,8 +26,12 @@ object Vivier {
     private const val ACTIF = "luxemburgish_vivier.json"
     private const val TAG = "Vivier"
 
-    /** Un mot du vivier. [niveau] : 0 pour A1, 1 pour A2, 2 pour les autres. */
-    data class Mot(val forme: String, val nature: Char, val niveau: Int, val exemples: Int)
+    /**
+     * Un mot du vivier. [niveau] : 0 pour A1, 1 pour A2, 2 pour les autres.
+     * [rang] : sa place dans la table `rangs`, celle qui fait la rareté des
+     * cartes ([Rarete.pourRang]).
+     */
+    data class Mot(val forme: String, val nature: Char, val niveau: Int, val exemples: Int, val rang: Int = Int.MAX_VALUE)
 
     @Volatile
     private var mots: List<Mot>? = null
@@ -76,6 +80,21 @@ object Vivier {
             val exemples = champs[3].toIntOrNull() ?: continue
             if (forme.isNotEmpty()) resultat.add(Mot(forme, nature, niveau, exemples))
         }
-        return resultat
+        // Le rang de chaque mot, dans la table qui suit : une paire
+        // `["Haus",906]` par ligne.
+        val rangs = HashMap<String, Int>(resultat.size * 2)
+        val formes = resultat.mapTo(HashSet()) { it.forme }
+        var j = fin + 8
+        while (j < texte.length && rangs.size < formes.size) {
+            val ouvre = texte.indexOf("[\"", j)
+            if (ouvre < 0) break
+            val ferme = texte.indexOf('"', ouvre + 2)
+            val crochet = texte.indexOf(']', ferme)
+            if (ferme < 0 || crochet < 0) break
+            j = crochet + 1
+            val forme = texte.substring(ouvre + 2, ferme)
+            if (forme in formes) texte.substring(ferme + 2, crochet).trim().toIntOrNull()?.let { rangs.putIfAbsent(forme, it) }
+        }
+        return resultat.map { m -> rangs[m.forme]?.let { m.copy(rang = it) } ?: m }
     }
 }
