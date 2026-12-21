@@ -1,9 +1,54 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "57.0.0",
+ "derniere_version": "58.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "58.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertplaz keeps your record",
+       "texte": "The stars at the end of a grid (three without taking back a word, two with one or two take-backs, one beyond that) now show on the difficulty button, and a new record is announced."
+      },
+      {
+       "titre": "Surprise bonus in Wuertplaz",
+       "texte": "Each word locked in has 1 chance in 20 of getting a shine on its card. The odds are shown under the difficulty buttons."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": null,
+       "texte": "The end of a Wuertplaz grid repeated “Grille terminée” once per star. It now says it once, followed by the stars."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
+     "alt": "Wuertplaz's rewards, in two screens. 1. The word UFÄNKE has just been locked in: the green card gives its meaning, “commencer, allumer”, and a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte ufänke”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished after one take-back: “Grille terminée, 10 mots”, then “Nouveau record :” two stars out of three, “bien joué”, and the Normal button now carries its two stars.",
+     "legende": "A record per difficulty and a shine to win on each word."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
+   "image_alt": "Wuertplaz's rewards, in two screens. 1. The word UFÄNKE has just been locked in: the green card gives its meaning, “commencer, allumer”, and a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte ufänke”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished after one take-back: “Grille terminée, 10 mots”, then “Nouveau record :” two stars out of three, “bien joué”, and the Normal button now carries its two stars.",
+   "image_legende": "A record per difficulty and a shine to win on each word."
+  },
   {
    "version": "57.0.0",
    "date": "2026-12-21",
@@ -11,15 +56,15 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "New",
      "points": [
       {
-       "titre": "Kräizwuert donne des étoiles",
-       "texte": "Trois pour une grille sans mot rempli de travers, deux avec un ou deux, une au-delà. Une grille dont la solution a été affichée n'en donne pas. Le meilleur résultat s'affiche sur le bouton de chaque difficulté."
+       "titre": "Kräizwuert gives stars",
+       "texte": "Three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on each difficulty button."
       },
       {
-       "titre": "Bonus surprise dans Kräizwuert",
-       "texte": "Chaque mot trouvé a une chance sur 20 de recevoir un brillant sur sa carte. Les chances s'affichent sous les boutons de difficulté."
+       "titre": "Surprise bonus in Kräizwuert",
+       "texte": "Each word found has 1 chance in 20 of getting a shine on its card. The odds are shown under the difficulty buttons."
       }
      ],
      "texte": "",
@@ -29,14 +74,13 @@
    "images": [
     {
      "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
-     "alt": "Les récompenses de Kräizwuert, en deux écrans. 1. Le mot ZENTRUM vient d'être trouvé : une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte Zentrum ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie avec un mot rempli de travers : « Grille terminée, 10 mots sur 10 ! » et deux étoiles sur trois, « Nouveau record en Normal », et le bouton Normal porte désormais ses deux étoiles.",
-     "legende": "Des étoiles pour chaque grille et un brillant à gagner sur chaque mot."
+     "alt": "Kräizwuert's rewards, in two screens. 1. The word ZENTRUM has just been found: a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte Zentrum”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished with one word filled in wrong: “Grille terminée, 10 mots sur 10 !” with two stars out of three, “Nouveau record en Normal”, and the Normal button now carries its two stars.",
+     "legende": "Stars for each grid and a shine to win on each word."
     }
    ],
    "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
-   "image_alt": "Les récompenses de Kräizwuert, en deux écrans. 1. Le mot ZENTRUM vient d'être trouvé : une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte Zentrum ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie avec un mot rempli de travers : « Grille terminée, 10 mots sur 10 ! » et deux étoiles sur trois, « Nouveau record en Normal », et le bouton Normal porte désormais ses deux étoiles.",
-   "image_legende": "Des étoiles pour chaque grille et un brillant à gagner sur chaque mot.",
-   "langue": "fr"
+   "image_alt": "Kräizwuert's rewards, in two screens. 1. The word ZENTRUM has just been found: a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte Zentrum”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished with one word filled in wrong: “Grille terminée, 10 mots sur 10 !” with two stars out of three, “Nouveau record en Normal”, and the Normal button now carries its two stars.",
+   "image_legende": "Stars for each grid and a shine to win on each word."
   },
   {
    "version": "56.0.0",
@@ -153,35 +197,6 @@
    "image": "Screenshots/lux_zuelwuert_joker_5310.png",
    "image_alt": "Zuelwuert's joker, in four screens. 1. After a third right answer in a row (5 × 5 = 25), the gauge says “Joker gagné : 3 bonnes réponses d'affilée” and an orange button appears above the options: “Joker : retirer deux mauvaises réponses”. 2. On the next question, 14 + 51 = 65, the orange button waits above the four spellings. 3. The joker is played: “sechsafofzeg” and “fënnef a sechzeg” fade out, “fünfundsechzig” and “fënnefasechzeg” remain, and the button says “Joker utilisé”. 4. “fënnefasechzeg” is green: “Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.”",
    "image_legende": "Three right answers in a row give a joker, which removes two wrong spellings."
-  },
-  {
-   "version": "53.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Zuelwuert gets Wuertlück's rewards",
-       "texte": "The combo raises your points when right answers follow each other, and a mistake empties the gauge without losing anything. After each right answer, a surprise bonus can come up: a shine on the number's card (1 chance in 20) or double points (3 in 20), with the odds shown under the gauge. At the end of the game, one to three stars, the record on the difficulty button and the grand finale of the running streak."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
-     "alt": "Zuelwuert's rewards, in three screens. 1. Question 3 of 10, 59 + 23 = 82: the gauge says “COMBO · 3 D'AFFILÉE”, 5 points, ×2, and “Un brillant sur la carte zweeanachtzeg”; a brown badge with a gold border announces “Bonus surprise !”. Under the gauge: “Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20”. 2. The summary: two gold stars out of three above “9 / 10”, then “Combo : 22 points”, “Bouquet final : série de 3, +3 points” and “Nouveau record en Normal : ★★☆”, with the numbers written during the game. 3. The difficulty buttons read “Facile ★★★” and “Normal ★★☆”.",
-     "legende": "Zuelwuert now has its combo, surprise bonus and stars."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
-   "image_alt": "Zuelwuert's rewards, in three screens. 1. Question 3 of 10, 59 + 23 = 82: the gauge says “COMBO · 3 D'AFFILÉE”, 5 points, ×2, and “Un brillant sur la carte zweeanachtzeg”; a brown badge with a gold border announces “Bonus surprise !”. Under the gauge: “Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20”. 2. The summary: two gold stars out of three above “9 / 10”, then “Combo : 22 points”, “Bouquet final : série de 3, +3 points” and “Nouveau record en Normal : ★★☆”, with the numbers written during the game. 3. The difficulty buttons read “Facile ★★★” and “Normal ★★☆”.",
-   "image_legende": "Zuelwuert now has its combo, surprise bonus and stars."
   }
  ]
 }

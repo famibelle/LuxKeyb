@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "58.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
+        "alt": "Les récompenses de Wuertplaz, en deux écrans. 1. Le mot UFÄNKE vient d'être verrouillé : la carte verte donne son sens, « commencer, allumer », et une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte ufänke ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie après une reprise : « Grille terminée, 10 mots » puis « Nouveau record : » deux étoiles sur trois, « bien joué », et le bouton Normal porte désormais ses deux étoiles.",
+        "legende": "Un record par difficulté et un brillant à gagner sur chaque mot."
+      }
+    ]
+  },
   "57.0.0": {
     "images": [
       {

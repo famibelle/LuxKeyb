@@ -1,4 +1,37 @@
 {
+  "58.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertplaz keeps your record",
+            "texte": "The stars at the end of a grid (three without taking back a word, two with one or two take-backs, one beyond that) now show on the difficulty button, and a new record is announced."
+          },
+          {
+            "titre": "Surprise bonus in Wuertplaz",
+            "texte": "Each word locked in has 1 chance in 20 of getting a shine on its card. The odds are shown under the difficulty buttons."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": null,
+            "texte": "The end of a Wuertplaz grid repeated “Grille terminée” once per star. It now says it once, followed by the stars."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertplaz's rewards, in two screens. 1. The word UFÄNKE has just been locked in: the green card gives its meaning, “commencer, allumer”, and a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte ufänke”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished after one take-back: “Grille terminée, 10 mots”, then “Nouveau record :” two stars out of three, “bien joué”, and the Normal button now carries its two stars.",
+        "legende": "A record per difficulty and a shine to win on each word."
+      }
+    ]
+  },
   "57.0.0": {
     "intro": "",
     "sections": [
@@ -7,7 +40,11 @@
         "points": [
           {
             "titre": "Kräizwuert gives stars",
-            "texte": "Three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on each difficulty button. And each word found has 1 chance in 20 of getting a shine on its card; the odds are shown under the difficulty buttons."
+            "texte": "Three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on each difficulty button."
+          },
+          {
+            "titre": "Surprise bonus in Kräizwuert",
+            "texte": "Each word found has 1 chance in 20 of getting a shine on its card. The odds are shown under the difficulty buttons."
           }
         ]
       }

@@ -1,9 +1,54 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "57.0.0",
+ "derniere_version": "58.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "58.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertplaz garde votre record",
+       "texte": "Les étoiles de fin de grille (trois sans reprendre un mot, deux avec une ou deux reprises, une au-delà) s'inscrivent sur le bouton de la difficulté, et un nouveau record est annoncé."
+      },
+      {
+       "titre": "Bonus surprise dans Wuertplaz",
+       "texte": "Chaque mot verrouillé a une chance sur 20 de recevoir un brillant sur sa carte. Les chances s'affichent sous les boutons de difficulté."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": null,
+       "texte": "La fin de grille de Wuertplaz répétait « Grille terminée » une fois par étoile. Elle l'écrit une fois, suivi des étoiles."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
+     "alt": "Les récompenses de Wuertplaz, en deux écrans. 1. Le mot UFÄNKE vient d'être verrouillé : la carte verte donne son sens, « commencer, allumer », et une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte ufänke ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie après une reprise : « Grille terminée, 10 mots » puis « Nouveau record : » deux étoiles sur trois, « bien joué », et le bouton Normal porte désormais ses deux étoiles.",
+     "legende": "Un record par difficulté et un brillant à gagner sur chaque mot."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
+   "image_alt": "Les récompenses de Wuertplaz, en deux écrans. 1. Le mot UFÄNKE vient d'être verrouillé : la carte verte donne son sens, « commencer, allumer », et une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte ufänke ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie après une reprise : « Grille terminée, 10 mots » puis « Nouveau record : » deux étoiles sur trois, « bien joué », et le bouton Normal porte désormais ses deux étoiles.",
+   "image_legende": "Un record par difficulté et un brillant à gagner sur chaque mot."
+  },
   {
    "version": "57.0.0",
    "date": "2026-12-21",
@@ -152,35 +197,6 @@
    "image": "Screenshots/lux_zuelwuert_joker_5310.png",
    "image_alt": "Le joker de Zuelwuert, en quatre écrans. 1. Après une troisième bonne réponse d'affilée (5 × 5 = 25), la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, 14 + 51 = 65, le bouton orange attend au-dessus des quatre orthographes. 3. Le joker est joué : « sechsafofzeg » et « fënnef a sechzeg » s'éteignent, il reste « fünfundsechzig » et « fënnefasechzeg », et le bouton dit « Joker utilisé ». 4. « fënnefasechzeg » est vert : « Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord. »",
    "image_legende": "Trois bonnes réponses d'affilée donnent un joker, qui retire deux mauvaises orthographes."
-  },
-  {
-   "version": "53.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Zuelwuert reçoit les récompenses de Wuertlück",
-       "texte": "Le combo fait monter les points quand les bonnes réponses s'enchaînent, et une erreur vide la jauge sans rien faire perdre. Après chaque bonne réponse, un bonus surprise peut tomber : un brillant sur la carte du nombre (1 chance sur 20) ou les points doublés (3 sur 20), chances affichées sous la jauge. En fin de partie, une à trois étoiles, le record sur le bouton de la difficulté et le bouquet final de la série en cours."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
-     "alt": "Les récompenses de Zuelwuert, en trois écrans. 1. Question 3 sur 10, 59 + 23 = 82 : la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte zweeanachtzeg » ; une pastille brune bordée d'or annonce « Bonus surprise ! ». Sous la jauge : « Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20 ». 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record en Normal : ★★☆ », avec les nombres écrits de la partie. 3. Les boutons de difficulté disent « Facile ★★★ » et « Normal ★★☆ ».",
-     "legende": "Zuelwuert a désormais son combo, son bonus surprise et ses étoiles."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
-   "image_alt": "Les récompenses de Zuelwuert, en trois écrans. 1. Question 3 sur 10, 59 + 23 = 82 : la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte zweeanachtzeg » ; une pastille brune bordée d'or annonce « Bonus surprise ! ». Sous la jauge : « Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20 ». 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record en Normal : ★★☆ », avec les nombres écrits de la partie. 3. Les boutons de difficulté disent « Facile ★★★ » et « Normal ★★☆ ».",
-   "image_legende": "Zuelwuert a désormais son combo, son bonus surprise et ses étoiles."
   }
  ]
 }
