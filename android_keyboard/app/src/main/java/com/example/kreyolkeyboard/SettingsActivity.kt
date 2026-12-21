@@ -9557,13 +9557,21 @@ class SettingsActivity : AppCompatActivity() {
          * Fait avancer le combo après une réponse, et tire le bonus surprise
          * d'une bonne réponse : un brillant sur la carte du nombre, ou les
          * points doublés. Une erreur vide la jauge, sans rien de plus.
+         *
+         * Rend le geste à faire sentir : le cran le plus haut de ce que la
+         * réponse a déclenché (voir [Sensations.Geste]).
          */
-        private fun compterCombo(forme: String, juste: Boolean) {
-            val ctx = context ?: return
+        private fun compterCombo(forme: String, juste: Boolean): Sensations.Geste {
+            val ctx = context ?: return Sensations.Geste.ESSAI_RATE
             combo = combo.apres(juste)
             val anime = !Pochette.animationsReduites(ctx)
             val annonces = mutableListOf<String>()
+            var geste = if (juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
+            if (juste && Combo.palierAtteint(combo.serie)) geste = Sensations.Geste.PALIER
+            // Le sans-faute, à la dernière question : un grand moment.
+            if (juste && questionIndex + 1 >= round.size && score == round.size) geste = Sensations.Geste.GRAND_MOMENT
             if (juste && Joker.gagneParLaSerie(combo.serie, memoire.joker, memoire.retirees.isNotEmpty())) {
+                geste = Sensations.plusFort(geste, Sensations.Geste.PALIER)
                 memoire.joker = true
                 annonces += getString(R.string.joker_gagne_serie, combo.serie)
             }
@@ -9584,8 +9592,8 @@ class SettingsActivity : AppCompatActivity() {
             memoire.annonces = annonces
             jaugeCombo.montrer(combo, anime, annonces)
             Fanfare.retirer(pastilleBonus)
-            if (lot == null) return
-            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            if (lot == null) return geste
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return Sensations.Geste.GRAND_MOMENT
             val question = round.getOrNull(questionIndex)
             val juste = question?.options?.indexOfFirst { it.juste } ?: -1
             val hauteur = if (juste >= 0 && juste < optionButtons.size / 2) 0.75f else 0.25f
@@ -9593,6 +9601,7 @@ class SettingsActivity : AppCompatActivity() {
                 hote, optionsContainer, getString(R.string.bonus_titre), annonces.last(),
                 BonusSurprise.STYLE, anime, hauteur
             )
+            return Sensations.Geste.GRAND_MOMENT
         }
 
         /**
@@ -9669,6 +9678,7 @@ class SettingsActivity : AppCompatActivity() {
             val juste = question.options.firstOrNull { it.juste }?.texte ?: return
             memoire.retirees = Joker.retirer(textes, juste, hasard)
             memoire.joker = false
+            view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
             appliquerJoker()
         }
 
@@ -9691,18 +9701,15 @@ class SettingsActivity : AppCompatActivity() {
             answered = true
             memoire.choisi = position
 
-            view?.let {
-                Sensations.jouer(
-                    it,
-                    if (choix.juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
-                )
-            }
             if (choix.juste) {
                 score++
                 tvScore.text = "$score / ${round.size}"
                 encarter(choix.texte, question.nombre)
             }
-            compterCombo(choix.texte, choix.juste)
+            // Un seul son pour la réponse, au cran le plus haut (61.0.0) ;
+            // une erreur n'en a aucun.
+            val geste = compterCombo(choix.texte, choix.juste)
+            view?.let { Sensations.jouer(it, geste) }
 
             montrerVerdict(position)
             majJoker()
@@ -9741,6 +9748,13 @@ class SettingsActivity : AppCompatActivity() {
                 faireTomber(question.nombre, bouge, Compteur.arret(0), Compteur.arret(1))
             else
                 faireTomber(question.nombre, bouge, 0L, Compteur.ECART)
+            // Après une bonne réponse, chaque roue claque en s'arrêtant,
+            // l'unité d'abord (61.0.0). Après une erreur, le compteur se tait.
+            if (choix.juste && bouge && !question.montreLeProduit) view?.let { v ->
+                for (rang in 0 until Compteur.roues(question.nombre)) {
+                    Sensations.jouer(v, Sensations.Geste.LETTRE, delai = Compteur.arret(rang))
+                }
+            }
 
             // C'est ici que le jeu enseigne : la raison de la faute commise,
             // pas seulement le verdict. Une bonne réponse rappelle la forme.
@@ -9922,6 +9936,7 @@ class SettingsActivity : AppCompatActivity() {
                 sur = total,
                 mots = gagnes.map { (forme, valeur) -> BilanPartie.Mot(forme, valeur.toString()) },
                 etoiles = memoire.etoiles,
+                record = memoire.record,
                 rejouer = { startNewRound() }
             )
         }
