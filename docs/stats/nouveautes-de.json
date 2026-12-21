@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "63.0.0",
+ "derniere_version": "64.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "64.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertsich antwortet auf jedes Wort",
+       "texte": "Jeder überquerte Buchstabe macht einen Tick; ein gefundenes Wort klingt; ein Wort, das einen Bonus gewinnt, klingt als großer Moment unter dem goldenen Schild, und nur so. Das fertige Raster vibriert, bevor sich das Kartenpäckchen öffnet. Eine Spur, die kein Wort ergibt, bewirkt nichts, und sehr schnell gefundene Wörter machen keine Sirene: Zwei große Momente mit weniger als einer halben Sekunde Abstand klingen nur einmal."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_6400.png",
+     "alt": "Zwei Bildschirme von Wuertsich, dasselbe Raster. 1. PRÄIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : PRÄIS (+50 pts)“ und das goldene Schild „Bonus surprise ! Un brillant sur la carte Präis“. 2. Dann SPÉIT: „Bonus surprise ! Points doublés : +50“. Darunter die Liste der zu findenden Wörter mit ihrer Bedeutung.",
+     "legende": "Ein Wort, das einen Bonus gewinnt, klingt lauter."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_6400.png",
+   "image_alt": "Zwei Bildschirme von Wuertsich, dasselbe Raster. 1. PRÄIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : PRÄIS (+50 pts)“ und das goldene Schild „Bonus surprise ! Un brillant sur la carte Präis“. 2. Dann SPÉIT: „Bonus surprise ! Points doublés : +50“. Darunter die Liste der zu findenden Wörter mit ihrer Bedeutung.",
+   "image_legende": "Ein Wort, das einen Bonus gewinnt, klingt lauter."
+  },
   {
    "version": "63.0.0",
    "date": "2026-12-21",
@@ -192,35 +221,6 @@
    "image": "Screenshots/lux_chemin_themes_5910.png",
    "image_alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „De Bouf huet dem Papp de Meter gebrach“ wurde gerade mit Papp ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
    "image_legende": "3 Wörter aus einem Thema finden, um das Level zu gewinnen."
-  },
-  {
-   "version": "59.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Meine Reise, der Weg der Level",
-       "texte": "Eine Straße quer durchs Land, vom Guttland bis zur Stad: sechs Regionen mit je sechs Leveln. Jedes Level ist eine Partie Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz oder Wuertmix in einem festen Schwierigkeitsgrad, und das Spiel öffnet sich in diesem Schwierigkeitsgrad. Ein Stern öffnet das nächste Level; ein Level lässt sich erneut spielen, um mehr zu gewinnen. Nach dem schwersten Level jeder Region kommt ein leichtes zum Durchatmen. Außerhalb des Weges bleiben alle Spiele offen. Der Weg öffnet sich über sein Banner im Spiele-Tab."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_niveaux_5900.png",
-     "alt": "Der Weg der Level, in zwei Bildschirmen. 1. Der Spiele-Tab: Unter dem violetten Banner des Carnet ein grünes Banner „Mon voyage“, „Niveau 12 sur 36 · 25 Sterne“, „Des niveaux à travers le pays, une région par monde“ und die Taste „Ouvrir“. 2. Der Weg: eine gepunktete Straße, die von Kreis zu Kreis ansteigt. Level 10 ist dunkelgrün, 11, hellgrün mit zwei Sternen, trägt das Schild „pour souffler“, 12, weiß mit orangem Ring, ist das aktuelle Level. Darüber das graue Schild „Éislek · s'ouvre au niveau 13“ und zwei graue, mit einem Schloss verschlossene Kreise. Unten die Karte „Niveau 12 · Zuelwuert“, „Objectif : une partie en Normal, avec au moins une étoile“, die orange Taste „Jouer“ und die Regel des Weges.",
-     "legende": "Meine Reise: eine Straße aus Leveln quer durchs Land."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_niveaux_5900.png",
-   "image_alt": "Der Weg der Level, in zwei Bildschirmen. 1. Der Spiele-Tab: Unter dem violetten Banner des Carnet ein grünes Banner „Mon voyage“, „Niveau 12 sur 36 · 25 Sterne“, „Des niveaux à travers le pays, une région par monde“ und die Taste „Ouvrir“. 2. Der Weg: eine gepunktete Straße, die von Kreis zu Kreis ansteigt. Level 10 ist dunkelgrün, 11, hellgrün mit zwei Sternen, trägt das Schild „pour souffler“, 12, weiß mit orangem Ring, ist das aktuelle Level. Darüber das graue Schild „Éislek · s'ouvre au niveau 13“ und zwei graue, mit einem Schloss verschlossene Kreise. Unten die Karte „Niveau 12 · Zuelwuert“, „Objectif : une partie en Normal, avec au moins une étoile“, die orange Taste „Jouer“ und die Regel des Weges.",
-   "image_legende": "Meine Reise: eine Straße aus Leveln quer durchs Land."
   }
  ]
 }

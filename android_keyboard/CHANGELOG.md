@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [65.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Kräizwuert sonne au cran que le mot mérite.** Un mot rempli juste sonne ; une série qui dure, deux mots d'un coup ou un mot long, que la grille salue d'un cri (« Super ! », « Wonnerbar ! »), font un palier ; le brillant et la grille finie, un grand moment. La grille finie garde ses trois secousses, chaque mot rappelé par la récapitulation fait un tic, et un mot rempli de travers ne fait rien.
+
 ## [64.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
