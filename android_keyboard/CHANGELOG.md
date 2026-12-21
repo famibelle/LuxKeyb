@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [56.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertsich a son bonus surprise.** Chaque mot trouvé dans la grille peut recevoir un brillant sur sa carte (1 chance sur 20) ou voir ses points doublés (3 sur 20). Les chances s'affichent sous le titre et la règle sous la liste des mots.
+
 ## [55.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
