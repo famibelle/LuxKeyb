@@ -11,18 +11,27 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "New",
      "points": [
       {
-       "titre": "Le chemin fête ce qu'une partie lui a fait gagner",
-       "texte": "Au retour sur le chemin, chaque étoile gagnée sonne, puis un niveau franchi pour la première fois fait un palier et la pastille « Niveau 2 réussi ! » ; le dernier niveau d'une région fait un grand moment et la pastille dorée « Nouvelle région ! » avec son nom. Une partie qui n'améliore pas le niveau ne fait rien, et toucher un niveau sur le chemin est un simple effleurement."
+       "titre": "The path celebrates what a game won it",
+       "texte": "Back on the path, each star won chimes, then a level cleared for the first time makes a step and the badge “Niveau 2 réussi !”; the last level of a region makes a big moment and the gold badge “Nouvelle région !” with its name. A game that does not improve the level does nothing, and touching a level on the path is a light tap."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "langue": "fr"
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_6700.png",
+     "alt": "Two screens of the “Mon voyage” path. 1. Back from a game: the green badge “Niveau 2 réussi ! ★★☆” lands on the path, level 3 opens. 2. Level 6 cleared: the gold badge “Nouvelle région ! Mëllerdall”, level 7 opens.",
+     "legende": "A level cleared makes a step, a region opened a big moment."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_6700.png",
+   "image_alt": "Two screens of the “Mon voyage” path. 1. Back from a game: the green badge “Niveau 2 réussi ! ★★☆” lands on the path, level 3 opens. 2. Level 6 cleared: the gold badge “Nouvelle région ! Mëllerdall”, level 7 opens.",
+   "image_legende": "A level cleared makes a step, a region opened a big moment."
   },
   {
    "version": "66.0.0",

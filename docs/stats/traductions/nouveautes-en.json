@@ -1,4 +1,24 @@
 {
+  "67.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The path celebrates what a game won it",
+            "texte": "Back on the path, each star won chimes, then a level cleared for the first time makes a step and the badge “Niveau 2 réussi !”; the last level of a region makes a big moment and the gold badge “Nouvelle région !” with its name. A game that does not improve the level does nothing, and touching a level on the path is a light tap."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two screens of the “Mon voyage” path. 1. Back from a game: the green badge “Niveau 2 réussi ! ★★☆” lands on the path, level 3 opens. 2. Level 6 cleared: the gold badge “Nouvelle région ! Mëllerdall”, level 7 opens.",
+        "legende": "A level cleared makes a step, a region opened a big moment."
+      }
+    ]
+  },
   "66.0.0": {
     "intro": "",
     "sections": [

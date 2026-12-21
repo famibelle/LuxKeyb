@@ -1,4 +1,24 @@
 {
+  "67.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O caminho festeja o que um jogo lhe fez ganhar",
+            "texte": "De volta ao caminho, cada estrela ganha soa, depois um nível superado pela primeira vez é um patamar com o selo «Niveau 2 réussi !»; o último nível de uma região é um grande momento com o selo dourado «Nouvelle région !» e o seu nome. Um jogo que não melhora o nível não faz nada, e tocar num nível do caminho é um toque leve."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs do caminho «Mon voyage». 1. De volta de um jogo: o selo verde «Niveau 2 réussi ! ★★☆» pousa no caminho, o nível 3 abre-se. 2. Nível 6 superado: o selo dourado «Nouvelle région ! Mëllerdall», o nível 7 abre-se.",
+        "legende": "Um nível superado é um patamar, uma região aberta um grande momento."
+      }
+    ]
+  },
   "66.0.0": {
     "intro": "",
     "sections": [

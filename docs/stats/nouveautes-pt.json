@@ -11,18 +11,27 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "Novidades",
      "points": [
       {
-       "titre": "Le chemin fête ce qu'une partie lui a fait gagner",
-       "texte": "Au retour sur le chemin, chaque étoile gagnée sonne, puis un niveau franchi pour la première fois fait un palier et la pastille « Niveau 2 réussi ! » ; le dernier niveau d'une région fait un grand moment et la pastille dorée « Nouvelle région ! » avec son nom. Une partie qui n'améliore pas le niveau ne fait rien, et toucher un niveau sur le chemin est un simple effleurement."
+       "titre": "O caminho festeja o que um jogo lhe fez ganhar",
+       "texte": "De volta ao caminho, cada estrela ganha soa, depois um nível superado pela primeira vez é um patamar com o selo «Niveau 2 réussi !»; o último nível de uma região é um grande momento com o selo dourado «Nouvelle région !» e o seu nome. Um jogo que não melhora o nível não faz nada, e tocar num nível do caminho é um toque leve."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "langue": "fr"
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_6700.png",
+     "alt": "Dois ecrãs do caminho «Mon voyage». 1. De volta de um jogo: o selo verde «Niveau 2 réussi ! ★★☆» pousa no caminho, o nível 3 abre-se. 2. Nível 6 superado: o selo dourado «Nouvelle région ! Mëllerdall», o nível 7 abre-se.",
+     "legende": "Um nível superado é um patamar, uma região aberta um grande momento."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_6700.png",
+   "image_alt": "Dois ecrãs do caminho «Mon voyage». 1. De volta de um jogo: o selo verde «Niveau 2 réussi ! ★★☆» pousa no caminho, o nível 3 abre-se. 2. Nível 6 superado: o selo dourado «Nouvelle région ! Mëllerdall», o nível 7 abre-se.",
+   "image_legende": "Um nível superado é um patamar, uma região aberta um grande momento."
   },
   {
    "version": "66.0.0",

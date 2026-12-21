@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "67.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_6700.png",
+        "alt": "Deux écrans du chemin « Mon voyage ». 1. Retour d'une partie : la pastille verte « Niveau 2 réussi ! ★★☆ » se pose sur le chemin, le niveau 3 s'ouvre. 2. Le niveau 6 franchi : la pastille dorée « Nouvelle région ! Mëllerdall », le niveau 7 s'ouvre.",
+        "legende": "Un niveau franchi fait un palier, une région ouverte un grand moment."
+      }
+    ]
+  },
   "66.0.0": {
     "images": [
       {
