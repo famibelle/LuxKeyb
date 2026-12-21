@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [72.0.1] - 2026-12-21
+
+### 🐛 Corrections
+
+- **Le mot du jour reste dans sa pochette tant qu'on ne l'a pas ouverte.** L'onglet « Mäi Lëtzebuergesch » le montrait en clair, et l'accueil pouvait le montrer, le lendemain d'une ouverture, avec la pochette de la veille déjà déchirée. Partout, le mot attend maintenant derrière « Un mot vous attend » ; le bouton « Ouvrir » de l'onglet déchire la même pochette que l'accueil, et le mot se découvre des deux côtés.
+- **Wuertmix : la dernière case d'un mot long ne dépasse plus du tapis.** Après un mot court, un mot de sept lettres ou plus débordait de quelques pixels à droite.
+
 ## [72.0.0] - 2026-12-21
 
 ### 🐛 Corrections
