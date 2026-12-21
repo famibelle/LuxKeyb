@@ -103,6 +103,8 @@ class CaptureRelanceTest {
         val champ = classe.getDeclaredField("pastilleCri").apply { isAccessible = true }
         val boutonSuivant = classe.getDeclaredField("btnNext").apply { isAccessible = true }.get(fragment) as Button
         val decor = activite.window.decorView
+        // 70.0.0 : la table de jeu, avant la première réponse.
+        capturer(decor, "0_plateau.png")
 
         manche.forEachIndexed { i, q ->
             val juste = q.options.indexOf(q.answer)
@@ -114,10 +116,14 @@ class CaptureRelanceTest {
                 assertTrue("la pastille dorée du bonus", champ.get(fragment) != null)
                 capturer(decor, "1_bonus_dore.png")
                 Fanfare.retirer(champ.get(fragment) as? View)
-                assertEquals(ctx.getString(R.string.sa_question_suivante), boutonSuivant.text.toString())
+                assertEquals(com.example.kreyolkeyboard.table.TableDeJeu.sansEmoji(ctx.getString(R.string.sa_question_suivante)), boutonSuivant.text.toString())
             }
             Fanfare.retirer(champ.get(fragment) as? View)
             looper.idleFor(Duration.ofMillis(3_000))
+            if (i == 2) {
+                Fanfare.retirer(champ.get(fragment) as? View)
+                capturer(decor, "2_faux.png")
+            }
             suivante.invoke(fragment)
         }
         // La dernière « suivante » ouvre l'offre.
