@@ -263,7 +263,7 @@
     <string name="carte_glose_nombre">d\'Zuel %1$d</string>
     <string name="carte_gagne_a">gewonnen an %1$s</string>
     <string name="carte_rang">%1$d.</string>
-    <string name="carte_hors_corpus">net am Korpus</string>
+    <string name="carte_hors_corpus">net am LOD</string>
     <string name="carte_sens_inconnu">Bedeitung net verzeechent</string>
     <string name="citation">„%1$s“</string>
     <string name="carte_meme_famille">Selwecht Famill: %1$s</string>
@@ -454,13 +454,13 @@
     <string name="sa_chaque_mot_gagne_dans_un">All Wuert, dat Dir an engem Spill gewannt, gëtt eng Kaart a kënnt an „Mäi Carnet“ (Tab Spiller). Tippt op eng Kaart, fir se grouss opzemaachen; tippt niewendrun oder wëscht se no uewen oder no ënnen ewech, fir se zouzemaachen.\n\nD\'Biller hei ënnendrënner erklären d\'Kaart „Waasser“ Stéck fir Stéck: All Nummer verweist op d\'Erklärung nom Bild.</string>
     <string name="sa_le_haut_de_la_carte_2">Den ieweschten Deel vun der Kaart</string>
     <string name="sa_le_haut_de_la_carte">🔷 Den ieweschten Deel vun der Kaart</string>
-    <string name="sa_le_mot_tel_que_vous">1. D\'Wuert, sou wéi Dir et am Spill begéint hutt, mat sengem grousse Buschtaf, wann et e Substantiv ass.\n\n2. De ronnen Tëppel: d\'Zuel vun de Buschtawe vum Wuert. „Waasser“ huet der 7.\n\n3. D\'Landschaft: eng Plaz zu Lëtzebuerg, no der Bedeitung vum Wuert gewielt. Hir Dageszäit weist, wéi rar d\'Wuert ass: de Moien fir e geleefegt Wuert, d\'Stärennuecht fir e ganz rart. D\'Bild hält d\'Joreszäit fest, wou Dir d\'Kaart gewonnen hutt. Am Virdergrond eng Zeechnung vum Objet, wann d\'Wuert een nennt, soss eng Linn aus de Kläng vum Wuert.\n\n4. De Kader: Och säi Metall weist, wéi seelen d\'Wuert ass. Zinn fir Heefeg, Bronze fir Net sou heefeg, Sëlwer fir Seelen, Gold fir Ganz seelen. D\'Seelenheet kënnt dovun, wéi dacks d\'Wuert am Lëtzebuergesche gebraucht gëtt: Déi 3.000 heefegst Wierder sinn heefeg, déi no der Plaz 9.000 ganz seelen. Bei den Zuelen aus Zuelwuert zielt, wéi schwéier se ze schreiwe sinn.</string>
+    <string name="sa_le_mot_tel_que_vous">1. D\'Wuert, sou wéi Dir et am Spill begéint hutt, mat sengem grousse Buschtaf, wann et e Substantiv ass.\n\n2. De ronnen Tëppel: d\'Zuel vun de Buschtawe vum Wuert. „Waasser“ huet der 7.\n\n3. D\'Landschaft: eng Plaz zu Lëtzebuerg, no der Bedeitung vum Wuert gewielt. Hir Dageszäit weist, wéi rar d\'Wuert ass: de Moien fir e geleefegt Wuert, d\'Stärennuecht fir e ganz rart. D\'Bild hält d\'Joreszäit fest, wou Dir d\'Kaart gewonnen hutt. Am Virdergrond eng Zeechnung vum Objet, wann d\'Wuert een nennt, soss eng Linn aus de Kläng vum Wuert.\n\n4. De Kader: Och säi Metall weist, wéi seelen d\'Wuert ass. Zinn fir Heefeg, Bronze fir Net sou heefeg, Sëlwer fir Seelen, Gold fir Ganz seelen. D\'Seelenheet kënnt vun der Plaz vum Wuert am offiziellen Dictionnaire, dem LOD: fir d\'éischt d\'Wierder aus de Léierbicher A1 an A2, dann déi mat de meeschte Beispiller. Déi éischt 3.000 sinn heefeg, déi no der Plaz 9.000 ganz seelen. Bei den Zuelen aus Zuelwuert zielt, wéi schwéier se ze schreiwe sinn.</string>
     <string name="sa_le_texte_de_la_carte_2">Den Text vun der Kaart</string>
     <string name="sa_le_texte_de_la_carte">📜 Den Text vun der Kaart</string>
     <string name="sa_la_ligne_de_nature_ce">5. D\'Zeil mat der Wuertaart: wat d\'Wuert laut dem offiziellen Dictionnaire vum ZLS ass („Sächlecht Substantiv“, „Verb“, „Adjektiv“…), an duerno d\'Spill, an deem Dir et gewonnen hutt.\n\n6. D\'Bedeitung, fett: déi franséisch Iwwersetzung vum Wuert.\n\n7. De Saz an Italic: e Beispill fir d\'Wuert am Gebrauch, aus dem offizielle Dictionnaire. Bei enger Zuel ass et hir Zerleeung.\n\n8. Déi méi kleng Zeil: déi franséisch Iwwersetzung vun deem Saz, just wann den ZLS eng publizéiert huet. Soss weist d\'Kaart amplaz „Selwecht Famill:“ an déi aner Forme vum Wuert (Plural, Konjugatiounen…).</string>
     <string name="sa_le_bas_de_la_carte_2">Den ënneschten Deel vun der Kaart</string>
     <string name="sa_le_bas_de_la_carte">🛡️ Den ënneschten Deel vun der Kaart</string>
-    <string name="sa_ecu_vues_combien_de_fois">9. D\'Wope GESINN: wéi dacks Dir dëst Wuert gewonnen hutt, iwwer all Spiller.\n\n10. De Medaillon: d\'Spill, dat Iech d\'Kaart ginn huet, un hirem Emblem an hirer Faarf ze erkennen, an hiren Numm ronderëm.\n\n11. D\'Wope NIVEAU: sechs Felder, eent fir all Fach vun der Leitner-Këscht. All gelongen Widderhuelung fëllt e Feld, an all sechs si voll, wann d\'Wuert geléiert ass.\n\n12. D\'Nummer vun der Kaart an Ärer Sammlung, mat engem klenge Stempel, deen d\'Joreszäit weist, wou Dir se gewonnen hutt.\n\n13. Seelenheet a Rang: een bis fënnef voll Stären (wat der méi sinn, wat d\'Kaart méi seelen ass), d\'Stuf a Wierder, dann d\'Plaz vum Wuert ënner deenen heefegste Wierder vun der Sprooch („Heefeg · 856.“ fir „Waasser“), oder „net am Korpus“, wann et do net virkënnt.</string>
+    <string name="sa_ecu_vues_combien_de_fois">9. D\'Wope GESINN: wéi dacks Dir dëst Wuert gewonnen hutt, iwwer all Spiller.\n\n10. De Medaillon: d\'Spill, dat Iech d\'Kaart ginn huet, un hirem Emblem an hirer Faarf ze erkennen, an hiren Numm ronderëm.\n\n11. D\'Wope NIVEAU: sechs Felder, eent fir all Fach vun der Leitner-Këscht. All gelongen Widderhuelung fëllt e Feld, an all sechs si voll, wann d\'Wuert geléiert ass.\n\n12. D\'Nummer vun der Kaart an Ärer Sammlung, mat engem klenge Stempel, deen d\'Joreszäit weist, wou Dir se gewonnen hutt.\n\n13. Seelenheet a Rang: een bis fënnef voll Stären (wat der méi sinn, wat d\'Kaart méi seelen ass), d\'Stuf a Wierder, dann d\'Plaz vum Wuert am LOD, vun den éischte Wierder, déi ee léiert, bis zu de seelensten („Heefeg · 12.“ fir „Waasser“), oder „net am LOD“, wann den Dictionnaire et net kennt.</string>
     <string name="sa_la_petite_carte_dans_la">Déi kleng Kaart, am Gitter vum Carnet</string>
     <string name="sa_dans_la_grille_du_carnet">🗂️ Am Gitter vum Carnet</string>
     <string name="sa_la_petite_carte_ne_garde">Déi kleng Kaart weist just dat Wichtegst, fir ze wielen, wéi eng een opmécht:\n\nA. D\'Wuert.\n\nB. D\'Emoji vum Spill oder vun de Spiller, an deenen Dir et gewonnen hutt, an duerno den Ufank vun der Bedeitung.\n\nC. Sechs Stréch, ee pro Fach vun der Leitner-Këscht: Si fëllen sech, sou wéi d\'Kaart weiderkënnt. Hei huet „Waasser“ der eent hannert sech.</string>
@@ -875,8 +875,8 @@
     <string name="id_langue_de">Op Däitsch</string>
     <string name="id_langue_en">Op Englesch</string>
     <string name="id_langue_pt">Op Portugisesch</string>
-    <string name="id_frequence">Heefegkeet</string>
-    <string name="id_frequence_valeur">Ënnert den %1$s meescht geliesene Wierder</string>
+    <string name="id_frequence">Rang</string>
+    <string name="id_frequence_valeur">Ënnert den éischten %1$s Wierder fir ze léieren</string>
     <string name="id_clavier">Um Clavier</string>
     <string name="id_sans_pluriel">Kee Plural</string>
     <string name="id_sans_singulier">Kee Singulier</string>

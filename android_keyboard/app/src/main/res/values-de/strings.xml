@@ -263,7 +263,7 @@
     <string name="carte_glose_nombre">die Zahl %1$d</string>
     <string name="carte_gagne_a">gewonnen in %1$s</string>
     <string name="carte_rang">%1$d.</string>
-    <string name="carte_hors_corpus">nicht im Korpus</string>
+    <string name="carte_hors_corpus">nicht im LOD</string>
     <string name="carte_sens_inconnu">Bedeutung nicht verzeichnet</string>
     <string name="citation">„%1$s“</string>
     <string name="carte_meme_famille">Gleiche Familie: %1$s</string>
@@ -454,13 +454,13 @@
     <string name="sa_chaque_mot_gagne_dans_un">Jedes in einem Spiel gewonnene Wort wird zu einer Karte und kommt in „Mäi Carnet“ (Tab Spiller). Tippen Sie auf eine Karte, um sie groß zu öffnen; tippen Sie daneben oder wischen Sie sie nach oben oder unten weg, um sie zu schließen.\n\nDie Bilder unten erklären die Karte „Waasser“ (Wasser) Teil für Teil: Jede Nummer verweist auf die Erklärung nach dem Bild.</string>
     <string name="sa_le_haut_de_la_carte_2">Der obere Teil der Karte</string>
     <string name="sa_le_haut_de_la_carte">🔷 Der obere Teil der Karte</string>
-    <string name="sa_le_mot_tel_que_vous">1. Das Wort, so wie Sie ihm im Spiel begegnet sind, großgeschrieben, wenn es ein Substantiv ist.\n\n2. Der runde Punkt: die Anzahl der Buchstaben des Wortes. „Waasser“ hat 7.\n\n3. Die Landschaft: ein Ort in Luxemburg, nach der Bedeutung des Wortes gewählt. Ihre Tageszeit zeigt die Seltenheit: Morgen für ein häufiges Wort, Sternennacht für ein sehr seltenes. Das Bild bewahrt die Jahreszeit, in der Sie die Karte gewonnen haben. Im Vordergrund eine Zeichnung des Gegenstands, wenn das Wort einen bezeichnet, sonst eine Linie aus den Lauten des Wortes.\n\n4. Der Rahmen: Auch sein Metall zeigt die Seltenheit. Zinn für Häufig, Bronze für Ungewöhnlich, Silber für Selten, Gold für Sehr selten. Die Seltenheit ergibt sich aus der Häufigkeit des Wortes im Luxemburgischen: Die 3.000 häufigsten Wörter sind häufig, die jenseits von Rang 9.000 sehr selten. Bei den Zahlen aus Zuelwuert zählt, wie schwer sie zu schreiben sind.</string>
+    <string name="sa_le_mot_tel_que_vous">1. Das Wort, so wie Sie ihm im Spiel begegnet sind, großgeschrieben, wenn es ein Substantiv ist.\n\n2. Der runde Punkt: die Anzahl der Buchstaben des Wortes. „Waasser“ hat 7.\n\n3. Die Landschaft: ein Ort in Luxemburg, nach der Bedeutung des Wortes gewählt. Ihre Tageszeit zeigt die Seltenheit: Morgen für ein häufiges Wort, Sternennacht für ein sehr seltenes. Das Bild bewahrt die Jahreszeit, in der Sie die Karte gewonnen haben. Im Vordergrund eine Zeichnung des Gegenstands, wenn das Wort einen bezeichnet, sonst eine Linie aus den Lauten des Wortes.\n\n4. Der Rahmen: Auch sein Metall zeigt die Seltenheit. Zinn für Häufig, Bronze für Ungewöhnlich, Silber für Selten, Gold für Sehr selten. Die Seltenheit ergibt sich aus der Stelle des Wortes im offiziellen Wörterbuch, dem LOD: zuerst die Wörter der Lehrbücher A1 und A2, dann die mit den meisten Beispielen. Die ersten 3.000 sind häufig, die jenseits von Rang 9.000 sehr selten. Bei den Zahlen aus Zuelwuert zählt, wie schwer sie zu schreiben sind.</string>
     <string name="sa_le_texte_de_la_carte_2">Der Text der Karte</string>
     <string name="sa_le_texte_de_la_carte">📜 Der Text der Karte</string>
     <string name="sa_la_ligne_de_nature_ce">5. Die Wortartzeile: was das Wort laut dem offiziellen Wörterbuch des ZLS ist („Neutrum“, „Verb“, „Adjektiv“…), dann das Spiel, in dem Sie es gewonnen haben.\n\n6. Die Bedeutung, fett: die deutsche Übersetzung des Wortes.\n\n7. Der kursive Satz: ein Beispiel für das Wort im Gebrauch, aus dem offiziellen Wörterbuch. Bei einer Zahl ist es ihre Zerlegung.\n\n8. Die kleinere Zeile: die deutsche Übersetzung dieses Satzes, nur wenn der ZLS eine veröffentlicht hat. Sonst zeigt die Karte stattdessen „Gleiche Familie:“ und die anderen Formen des Wortes (Plural, Konjugationen…).</string>
     <string name="sa_le_bas_de_la_carte_2">Der untere Teil der Karte</string>
     <string name="sa_le_bas_de_la_carte">🛡️ Der untere Teil der Karte</string>
-    <string name="sa_ecu_vues_combien_de_fois">9. Das Wappen GESEHEN: wie oft Sie dieses Wort gewonnen haben, über alle Spiele hinweg.\n\n10. Das Medaillon: das Spiel, das Ihnen die Karte gegeben hat, erkennbar an seinem Emblem und seiner Farbe und am Rand benannt.\n\n11. Das Wappen STUFE: sechs Felder, eines für jedes Fach der Lernkartei. Mit jeder erfolgreichen Wiederholung füllt sich ein Feld, und alle sechs sind voll, wenn das Wort gelernt ist.\n\n12. Die Nummer der Karte in Ihrer Sammlung, gefolgt von einem kleinen Stempel, der die Jahreszeit zeigt, in der Sie sie gewonnen haben.\n\n13. Seltenheit und Rang: ein bis fünf gefüllte Sterne (je mehr, desto seltener die Karte), die Stufe in Worten, dann die Stelle des Wortes unter den häufigsten Wörtern der Sprache („Häufig · 856.“ für „Waasser“), oder „nicht im Korpus“, wenn es dort nicht vorkommt.</string>
+    <string name="sa_ecu_vues_combien_de_fois">9. Das Wappen GESEHEN: wie oft Sie dieses Wort gewonnen haben, über alle Spiele hinweg.\n\n10. Das Medaillon: das Spiel, das Ihnen die Karte gegeben hat, erkennbar an seinem Emblem und seiner Farbe und am Rand benannt.\n\n11. Das Wappen STUFE: sechs Felder, eines für jedes Fach der Lernkartei. Mit jeder erfolgreichen Wiederholung füllt sich ein Feld, und alle sechs sind voll, wenn das Wort gelernt ist.\n\n12. Die Nummer der Karte in Ihrer Sammlung, gefolgt von einem kleinen Stempel, der die Jahreszeit zeigt, in der Sie sie gewonnen haben.\n\n13. Seltenheit und Rang: ein bis fünf gefüllte Sterne (je mehr, desto seltener die Karte), die Stufe in Worten, dann die Stelle des Wortes im LOD, von den ersten Wörtern zum Lernen bis zu den seltensten („Häufig · 12.“ für „Waasser“), oder „nicht im LOD“, wenn das Wörterbuch es nicht kennt.</string>
     <string name="sa_la_petite_carte_dans_la">Die kleine Karte im Raster der Sammlung</string>
     <string name="sa_dans_la_grille_du_carnet">🗂️ Im Raster der Sammlung</string>
     <string name="sa_la_petite_carte_ne_garde">Die kleine Karte zeigt nur das Nötigste, um zu entscheiden, welche Sie öffnen:\n\nA. Das Wort.\n\nB. Das Emoji des Spiels oder der Spiele, in denen Sie es gewonnen haben, dann der Anfang der Bedeutung.\n\nC. Sechs Striche, einer pro Fach der Lernkartei: Sie füllen sich, während die Karte vorankommt. Hier hat „Waasser“ eins hinter sich.</string>
@@ -875,8 +875,8 @@
     <string name="id_langue_de">Auf Deutsch</string>
     <string name="id_langue_en">Auf Englisch</string>
     <string name="id_langue_pt">Auf Portugiesisch</string>
-    <string name="id_frequence">Häufigkeit</string>
-    <string name="id_frequence_valeur">Unter den %1$s meistgelesenen Wörtern</string>
+    <string name="id_frequence">Rang</string>
+    <string name="id_frequence_valeur">Unter den ersten %1$s Wörtern zum Lernen</string>
     <string name="id_clavier">Auf der Tastatur</string>
     <string name="id_sans_pluriel">Kein Plural</string>
     <string name="id_sans_singulier">Kein Singular</string>

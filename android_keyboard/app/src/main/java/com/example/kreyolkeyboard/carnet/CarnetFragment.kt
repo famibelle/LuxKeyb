@@ -45,7 +45,7 @@ import com.journeyapps.barcodescanner.ScanOptions
  *   pas un cinquième onglet — la barre en porte quatre et `REAL_COUNT` pilote
  *   le modulo du pager cyclique.
  * - **Le chargement est fait sur un fil de fond.** Ouvrir le carnet demande de
- *   relever les rangs de fréquence (balayage de `luxemburgish_dict.json`, 1,27
+ *   relever les rangs du LOD (balayage de `luxemburgish_vivier.json`, 1,4
  *   Mo) et de charger les phrases d'exemple du LOD (2,6 Mo) : sur le fil
  *   principal, c'est un gel visible au moment précis où l'écran doit
  *   apparaître.

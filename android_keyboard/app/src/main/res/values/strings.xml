@@ -267,7 +267,7 @@
     <string name="carte_glose_nombre">the number %1$d</string>
     <string name="carte_gagne_a">won in %1$s</string>
     <string name="carte_rang">#%1$d</string>
-    <string name="carte_hors_corpus">not in corpus</string>
+    <string name="carte_hors_corpus">not in the LOD</string>
     <string name="carte_sens_inconnu">meaning not listed</string>
     <string name="citation">“%1$s”</string>
     <string name="carte_meme_famille">Same family: %1$s</string>
@@ -458,13 +458,13 @@
     <string name="sa_chaque_mot_gagne_dans_un">Every word won in a game becomes a card, kept in “Mäi Carnet” (Spiller tab). Tap a card to open it full size; tap beside it, or flick it up or down, to close it.\n\nThe images below go through the “Waasser” (water) card part by part: each number points to the explanation after the image.</string>
     <string name="sa_le_haut_de_la_carte_2">The top of the card</string>
     <string name="sa_le_haut_de_la_carte">🔷 The top of the card</string>
-    <string name="sa_le_mot_tel_que_vous">1. The word, as you met it in the game, with its capital if it is a noun.\n\n2. The round badge: the number of letters in the word. “Waasser” has 7.\n\n3. The landscape: a place in Luxembourg, chosen from the meaning of the word. Its time of day tells the rarity: morning for a common word, starry night for a very rare one. The scenery keeps the season when you won the card. In front, a drawing of the object when the word names one, otherwise a line drawn from the sounds of the word.\n\n4. The frame: its metal tells the rarity too. Pewter for Common, bronze for Uncommon, silver for Rare, gold for Very rare. Rarity comes from how often the word is used in Luxembourgish: the 3,000 most common words are common, those beyond number 9,000 very rare. For Zuelwuert numbers, what counts is how hard they are to spell.</string>
+    <string name="sa_le_mot_tel_que_vous">1. The word, as you met it in the game, with its capital if it is a noun.\n\n2. The round badge: the number of letters in the word. “Waasser” has 7.\n\n3. The landscape: a place in Luxembourg, chosen from the meaning of the word. Its time of day tells the rarity: morning for a common word, starry night for a very rare one. The scenery keeps the season when you won the card. In front, a drawing of the object when the word names one, otherwise a line drawn from the sounds of the word.\n\n4. The frame: its metal tells the rarity too. Pewter for Common, bronze for Uncommon, silver for Rare, gold for Very rare. Rarity comes from the word\'s place in the official dictionary, the LOD: first the words of the A1 and A2 course books, then those with the most examples. The first 3,000 are common, those beyond number 9,000 very rare. For Zuelwuert numbers, what counts is how hard they are to spell.</string>
     <string name="sa_le_texte_de_la_carte_2">The text of the card</string>
     <string name="sa_le_texte_de_la_carte">📜 The text of the card</string>
     <string name="sa_la_ligne_de_nature_ce">5. The word-class line: what the word is according to the official ZLS dictionary (“Neuter noun”, “Verb”, “Adjective”…), then the game where you won it.\n\n6. The meaning, in bold: the English translation of the word.\n\n7. The sentence in italics: an example of the word in use, taken from the official dictionary. For a number, it is how the number is built.\n\n8. The smaller line: the English translation of that sentence, only when the ZLS has published one. Otherwise, the card shows “Same family:” and the other forms of the word (plural, conjugations…).</string>
     <string name="sa_le_bas_de_la_carte_2">The bottom of the card</string>
     <string name="sa_le_bas_de_la_carte">🛡️ The bottom of the card</string>
-    <string name="sa_ecu_vues_combien_de_fois">9. The SEEN shield: how many times you have won this word, across all games.\n\n10. The medallion: the game that gave you the card, recognisable by its emblem and colour, and named around the edge.\n\n11. The LEVEL shield: six squares, one for each compartment of the Leitner box. A square fills up with each successful review, and all six are full when the word is learnt.\n\n12. The card\'s number in your collection, followed by a small hallmark showing the season when you won it.\n\n13. Rarity and rank: one to five filled stars (the more there are, the rarer the card), the tier in words, then the word\'s place among the most frequent words of the language (“Common · #856” for “Waasser”), or “not in corpus” if it does not appear there.</string>
+    <string name="sa_ecu_vues_combien_de_fois">9. The SEEN shield: how many times you have won this word, across all games.\n\n10. The medallion: the game that gave you the card, recognisable by its emblem and colour, and named around the edge.\n\n11. The LEVEL shield: six squares, one for each compartment of the Leitner box. A square fills up with each successful review, and all six are full when the word is learnt.\n\n12. The card\'s number in your collection, followed by a small hallmark showing the season when you won it.\n\n13. Rarity and rank: one to five filled stars (the more there are, the rarer the card), the tier in words, then the word\'s place in the LOD, from the first words to learn to the rarest (“Common · #12” for “Waasser”), or “not in the LOD” if the dictionary does not have it.</string>
     <string name="sa_la_petite_carte_dans_la">The small card, in the collection grid</string>
     <string name="sa_dans_la_grille_du_carnet">🗂️ In the collection grid</string>
     <string name="sa_la_petite_carte_ne_garde">The small card keeps only what you need to choose which one to open:\n\nA. The word.\n\nB. The emoji of the game or games where you won it, then the start of its meaning.\n\nC. Six bars, one per Leitner box compartment: they fill up as the card progresses. Here, “Waasser” has passed one.</string>
@@ -879,8 +879,8 @@
     <string name="id_langue_de">In German</string>
     <string name="id_langue_en">In English</string>
     <string name="id_langue_pt">In Portuguese</string>
-    <string name="id_frequence">Frequency</string>
-    <string name="id_frequence_valeur">Among the %1$s most-read words</string>
+    <string name="id_frequence">Rank</string>
+    <string name="id_frequence_valeur">Among the first %1$s words to learn</string>
     <string name="id_clavier">On the keyboard</string>
     <string name="id_sans_pluriel">No plural</string>
     <string name="id_sans_singulier">No singular</string>

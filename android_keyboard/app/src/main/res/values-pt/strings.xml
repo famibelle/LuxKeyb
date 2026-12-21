@@ -263,7 +263,7 @@
     <string name="carte_glose_nombre">o número %1$d</string>
     <string name="carte_gagne_a">ganha em %1$s</string>
     <string name="carte_rang">%1$dª</string>
-    <string name="carte_hors_corpus">fora do corpus</string>
+    <string name="carte_hors_corpus">fora do LOD</string>
     <string name="carte_sens_inconnu">sentido não registado</string>
     <string name="citation">«%1$s»</string>
     <string name="carte_meme_famille">Mesma família: %1$s</string>
@@ -454,13 +454,13 @@
     <string name="sa_chaque_mot_gagne_dans_un">Cada palavra ganha num jogo torna-se uma carta, guardada em «Mäi Carnet» (separador Spiller). Toque numa carta para a abrir em grande; toque ao lado, ou afaste-a deslizando para cima ou para baixo, para a fechar.\n\nAs imagens abaixo explicam a carta «Waasser» (a água) parte a parte: cada número remete para a explicação a seguir à imagem.</string>
     <string name="sa_le_haut_de_la_carte_2">A parte de cima da carta</string>
     <string name="sa_le_haut_de_la_carte">🔷 A parte de cima da carta</string>
-    <string name="sa_le_mot_tel_que_vous">1. A palavra, tal como a encontrou no jogo, com maiúscula se for um nome.\n\n2. O círculo: o número de letras da palavra. «Waasser» tem 7.\n\n3. A paisagem: um lugar do Luxemburgo, escolhido conforme o sentido da palavra. A hora do dia indica a raridade: manhã para uma palavra comum, noite estrelada para uma muito rara. O cenário guarda a estação em que ganhou a carta. Em primeiro plano, o desenho do objeto quando a palavra designa um, senão uma linha tirada dos sons da palavra.\n\n4. A moldura: o metal também indica a raridade. Estanho para Comum, bronze para Pouco comum, prata para Rara, ouro para Muito rara. A raridade vem da frequência da palavra em luxemburguês: as 3000 palavras mais correntes são comuns, as que estão para lá da 9000.ª muito raras. Para os números de Zuelwuert, conta a dificuldade da sua ortografia.</string>
+    <string name="sa_le_mot_tel_que_vous">1. A palavra, tal como a encontrou no jogo, com maiúscula se for um nome.\n\n2. O círculo: o número de letras da palavra. «Waasser» tem 7.\n\n3. A paisagem: um lugar do Luxemburgo, escolhido conforme o sentido da palavra. A hora do dia indica a raridade: manhã para uma palavra comum, noite estrelada para uma muito rara. O cenário guarda a estação em que ganhou a carta. Em primeiro plano, o desenho do objeto quando a palavra designa um, senão uma linha tirada dos sons da palavra.\n\n4. A moldura: o metal também indica a raridade. Estanho para Comum, bronze para Pouco comum, prata para Rara, ouro para Muito rara. A raridade vem do lugar da palavra no dicionário oficial, o LOD: primeiro as palavras dos manuais A1 e A2, depois as que têm mais exemplos. As 3000 primeiras são comuns, as que estão para lá da 9000.ª muito raras. Para os números de Zuelwuert, conta a dificuldade da sua ortografia.</string>
     <string name="sa_le_texte_de_la_carte_2">O texto da carta</string>
     <string name="sa_le_texte_de_la_carte">📜 O texto da carta</string>
     <string name="sa_la_ligne_de_nature_ce">5. A linha da classe: o que a palavra é segundo o dicionário oficial do ZLS («Nome neutro», «Verbo», «Adjetivo»…), e depois o jogo onde a ganhou.\n\n6. O sentido, a negrito: a tradução portuguesa da palavra.\n\n7. A frase em itálico: um exemplo da palavra em uso, tirado do dicionário oficial. Para um número, é a sua decomposição.\n\n8. A linha mais pequena: a tradução dessa frase, quando o ZLS a publicou, o que nunca acontece em português. A carta mostra então «Mesma família:» e as outras formas da palavra (plural, conjugações…).</string>
     <string name="sa_le_bas_de_la_carte_2">A parte de baixo da carta</string>
     <string name="sa_le_bas_de_la_carte">🛡️ A parte de baixo da carta</string>
-    <string name="sa_ecu_vues_combien_de_fois">9. O escudo VISTA: quantas vezes ganhou esta palavra, em todos os jogos.\n\n10. O medalhão: o jogo que lhe deu a carta, reconhecível pelo emblema e pela cor, e com o nome à volta.\n\n11. O escudo NÍVEL: seis casas, uma por compartimento da Caixa de Leitner. Uma casa enche-se a cada revisão certa, e as seis ficam cheias quando a palavra está aprendida.\n\n12. O número da carta na sua coleção, seguido de uma pequena punção que marca a estação em que a ganhou.\n\n13. A raridade e a posição: de uma a cinco estrelas cheias (quantas mais, mais rara é a carta), o nível por extenso, depois o lugar da palavra entre as mais frequentes da língua («Comum · 856.ª» para «Waasser»), ou «fora do corpus» se não estiver lá.</string>
+    <string name="sa_ecu_vues_combien_de_fois">9. O escudo VISTA: quantas vezes ganhou esta palavra, em todos os jogos.\n\n10. O medalhão: o jogo que lhe deu a carta, reconhecível pelo emblema e pela cor, e com o nome à volta.\n\n11. O escudo NÍVEL: seis casas, uma por compartimento da Caixa de Leitner. Uma casa enche-se a cada revisão certa, e as seis ficam cheias quando a palavra está aprendida.\n\n12. O número da carta na sua coleção, seguido de uma pequena punção que marca a estação em que a ganhou.\n\n13. A raridade e a posição: de uma a cinco estrelas cheias (quantas mais, mais rara é a carta), o nível por extenso, depois o lugar da palavra no LOD, das primeiras palavras a aprender às mais raras («Comum · 12.ª» para «Waasser»), ou «fora do LOD» se o dicionário não a conhecer.</string>
     <string name="sa_la_petite_carte_dans_la">A carta pequena, na grelha da coleção</string>
     <string name="sa_dans_la_grille_du_carnet">🗂️ Na grelha da coleção</string>
     <string name="sa_la_petite_carte_ne_garde">A carta pequena só guarda o essencial para escolher qual abrir:\n\nA. A palavra.\n\nB. O emoji do jogo ou dos jogos onde a ganhou, e depois o início do sentido.\n\nC. Seis traços, um por compartimento da Caixa de Leitner: vão-se preenchendo à medida que a carta avança. Aqui, «Waasser» já passou um.</string>
@@ -875,8 +875,8 @@
     <string name="id_langue_de">Em alemão</string>
     <string name="id_langue_en">Em inglês</string>
     <string name="id_langue_pt">Em português</string>
-    <string name="id_frequence">Frequência</string>
-    <string name="id_frequence_valeur">Entre as %1$s palavras mais lidas</string>
+    <string name="id_frequence">Posição</string>
+    <string name="id_frequence_valeur">Entre as %1$s primeiras palavras a aprender</string>
     <string name="id_clavier">No teclado</string>
     <string name="id_sans_pluriel">Sem plural</string>
     <string name="id_sans_singulier">Sem singular</string>

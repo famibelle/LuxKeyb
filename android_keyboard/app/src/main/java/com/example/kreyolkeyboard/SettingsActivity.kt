@@ -5297,7 +5297,7 @@ class SettingsActivity : AppCompatActivity() {
     private var cachedTotalWords: Int? = null
     private var formesCanoniques: Map<String, String> = emptyMap()
     /**
-     * Les premières formes du dictionnaire, par rang croissant, autant qu'en
+     * Les premiers mots du vivier LOD, par rang croissant, autant qu'en
      * demande la dernière bande de [MotDuJour]. Le tirage du mot du jour a
      * besoin de l'ordre, que `formesCanoniques` perd en se rangeant par clé.
      */
@@ -5350,17 +5350,18 @@ class SettingsActivity : AppCompatActivity() {
             // par fréquence décroissante, donc pour un homographe (« Froen » /
             // « froen ») la première rencontrée est la plus courante.
             val formes = HashMap<String, String>(count * 2)
-            // Le rang d'une forme est sa position : le mot du jour se tire dans
-            // les premières, donc on les garde dans l'ordre au passage, plutôt
-            // que de relire l'actif une seconde fois.
-            val enTete = ArrayList<String>(MotDuJour.BANDES.last())
             for (i in 0 until count) {
                 val forme = jsonArray.optJSONArray(i)?.optString(0).orEmpty()
                 if (forme.isNotEmpty()) formes.putIfAbsent(forme.lowercase(), forme)
-                if (i < MotDuJour.BANDES.last()) enTete.add(forme)
             }
+            // Le mot du jour et « Mots à découvrir » se tirent dans les
+            // premiers mots du vivier LOD (73.0.0), du plus élémentaire au
+            // plus rare, et non plus dans le dictionnaire du clavier. Leur
+            // forme s'affiche telle que le LOD l'écrit.
+            val vivier = com.example.kreyolkeyboard.carnet.Vivier.formes(this)
+            vivier.forEach { formes.putIfAbsent(it.lowercase(), it) }
             formesCanoniques = formes
-            formesEnTete = enTete
+            formesEnTete = vivier.take(MotDuJour.BANDES.last())
 
             cachedTotalWords = count
             Log.d("SettingsActivity", "📊 Total mots dictionnaire: $count")

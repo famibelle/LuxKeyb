@@ -11,7 +11,7 @@ elle ne déclenche pas le build APK que le filtre `android_keyboard/**` de
 
 Le carnet a déjà presque tout ce qu'un jeu de cartes possède :
 - la pochette qui paie la partie ;
-- quatre paliers de rareté lus sur la fréquence ;
+- quatre paliers de rareté lus sur le rang du mot (la fréquence du corpus jusqu'à la 72, le rang dans le LOD depuis la 73.0.0) ;
 - un cadre qui s'orne avec le palier ;
 - un dessin sur environ 4 % des cartes ;
 - la boîte de Leitner en bois ;
@@ -152,7 +152,7 @@ d'avoir rempli la page.
 
 ## 4. Le sceau : la maîtrise se voit sur la carte
 
-La rareté reste lue sur la fréquence, sans exception. La maîtrise devient un
+La rareté reste lue sur le rang du mot (le LOD depuis la 73.0.0), sans exception. La maîtrise devient un
 **second axe**, porté par la carte elle-même et non par la ligne de série :
 - **Boîtes 0 à 5** : rien ne change ;
 - **Acquise** (boîte 6) : un **sceau de cire rouge** posé sur l'angle bas droit
@@ -261,7 +261,7 @@ mémorise les formes promues par le clavier dans un fichier de `filesDir`, et
   emplacement mal rangé serait une faute visible.
 - ~~**Pas de finition brillante tirée au hasard.**~~ Levé le 20 décembre 2026
   pour le bonus surprise mérité (section 10). La **rareté** d'une carte, elle,
-  ne s'invente toujours pas : elle reste la fréquence du mot (note de classe
+  ne s'invente toujours pas : elle reste le rang du mot dans le LOD (note de classe
   de `Carnet`). Le hasard ne touche qu'aux bonus.
 - **Pas de monnaie, pas d'échange de doublons, pas de fabrication.** C'est
   beaucoup de mécanique pour un clavier, et l'utilisatrice de référence n'en
@@ -336,7 +336,7 @@ Une mauvaise réponse reste neutre et silencieuse.
 
 - **Un second essai se gagne par un mot.** « Encore un coup » se mérite en
   répondant juste à un mot du carnet, jamais en touchant un levier à vide.
-- **La rareté d'une carte ne se tire pas.** Elle reste la fréquence du mot.
+- **La rareté d'une carte ne se tire pas.** Elle reste le rang du mot dans le LOD.
   Le hasard ne décide que des bonus (carte en plus, finition, multiplicateur).
 - **Pas d'argent.** Ni mise, ni jeton, ni pièce, ni monnaie, ni achat
   (section 7). Rien ne s'achète et rien ne se perd.
