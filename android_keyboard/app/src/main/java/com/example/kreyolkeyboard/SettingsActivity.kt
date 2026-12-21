@@ -10906,6 +10906,7 @@ class SettingsActivity : AppCompatActivity() {
         private var pochette: View? = null
 
         private lateinit var tvProgres: TextView
+        private lateinit var barreMots: ProgressBar
         private lateinit var tvRetour: TextView
         private lateinit var conteneurGrille: LinearLayout
         private lateinit var conteneurMots: LinearLayout
@@ -10975,10 +10976,11 @@ class SettingsActivity : AppCompatActivity() {
          */
         private val cartesNeuves get() = memoire.cartesNeuves
 
+        /** Le vert d'eau de Wuertplaz : 5,32:1 sous du blanc. */
         private val couleurNeutre = Color.parseColor("#00796B")
         private val couleurJuste = Color.parseColor(Encres.VERT)
-        private val couleurFausse = Color.parseColor("#E53935")
-        private val couleurInerte = Color.parseColor("#BDBDBD")
+        // Rouge foncé : la lettre fausse se lit à 4,94:1 sur son fond rose pâle.
+        private val couleurFausse = Color.parseColor("#C62828")
         private val fondCase = Color.WHITE
         private val fondPose = Color.parseColor("#E0F2F1")
         private val fondPossible = Color.parseColor("#B2DFDB")
@@ -10994,13 +10996,18 @@ class SettingsActivity : AppCompatActivity() {
             if (savedInstanceState == null) com.example.kreyolkeyboard.chemin.Chemin
                 .difficulteDemandee(requireContext(), "wuertplaz")?.let { difficulte = CrosswordDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
+            val dp = { v: Float -> TableDeJeu.dp(activity, v) }
 
             rootView = ScrollView(activity).apply {
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                // La table de jeu commune (70.4.0) : le papier, la ligne de
+                // récompense et la grille sur le tapis vert d'eau, les mots à
+                // poser en tuiles de bois.
+                setBackgroundColor(Color.parseColor(TableDeJeu.PAPIER))
+                isFillViewport = true
 
                 val colonne = LinearLayout(activity).apply {
                     layoutParams = ViewGroup.LayoutParams(
@@ -11008,55 +11015,23 @@ class SettingsActivity : AppCompatActivity() {
                         ViewGroup.LayoutParams.WRAP_CONTENT
                     )
                     orientation = LinearLayout.VERTICAL
-                    setPadding(24, 10, 24, 16)
+                    setPadding(dp(12f), dp(4f), dp(12f), dp(16f))
 
-                    val entete = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 8 }
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER_VERTICAL
-
-                        addView(TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                            )
-                            text = "🔡 Wuertplaz"
-                            textSize = 18f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(couleurNeutre)
-                        })
-
-                        tvProgres = TextView(activity).apply {
-                            textSize = 14f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#333333"))
-                        }
-                        addView(tvProgres)
-                    }
+                    // L'en-tête commun. L'entrée du carnet y rejoint celle des
+                    // six autres jeux ; elle reste visible même quand rien n'a
+                    // été gagné, l'idée venue de Wuertplaz.
+                    boutonCarnet = Pochette.bouton(this@ChasseCroiseFragment, couleurNeutre, petit = true)
+                    val entete = TableDeJeu.enTete(
+                        activity, "🔡 Wuertplaz", couleurNeutre, boutonCarnet,
+                        regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
+                        nouvelle = { nouvelleGrille() }
+                    )
                     addView(entete)
 
-                    ligneDifficulte = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 10 }
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER
-                    }
+                    ligneDifficulte = TableDeJeu.segments(activity)
                     CrosswordDifficulty.values().forEach { niveau ->
-                        ligneDifficulte.addView(Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                            ).apply { setMargins(4, 0, 4, 0) }
+                        ligneDifficulte.addView(TableDeJeu.segment(activity).apply {
                             setText(niveau.label)
-                            textSize = 12f
-                            isAllCaps = false
-                            minHeight = 0
-                            minimumHeight = 0
-                            setPadding(0, 14, 0, 14)
-                            setTextColor(Color.WHITE)
                             tag = niveau
                             setOnClickListener {
                                 difficulte = niveau
@@ -11066,19 +11041,37 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     addView(ligneDifficulte)
 
+                    // Les mots justes sur le total, autour d'une barre vert d'eau.
+                    tvProgres = TextView(activity).apply {
+                        textSize = 13f
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                        maxLines = 1
+                    }
+                    barreMots = TableDeJeu.barre(activity, couleurNeutre)
+                    val progression = TableDeJeu.ligneProgression(
+                        activity, tvProgres, barreMots,
+                        // Rien à droite : une vue sans taille, sinon elle prendrait la ligne.
+                        View(activity).apply { layoutParams = LinearLayout.LayoutParams(0, 0) }
+                    )
+                    addView(progression)
+
                     // Les chances du brillant, toujours à l'écran
-                    // (GAMIFICATION-CARNET.md §10).
-                    val chances = TextView(activity).apply {
+                    // (GAMIFICATION-CARNET.md §10), en une puce.
+                    val chances = TableDeJeu.puceChance(
+                        activity, getString(R.string.bonus_chances_brillant, BonusSurprise.Lot.BRILLANT.surN)
+                    )
+                    addView(chances)
+
+                    val tapis = LinearLayout(activity).apply {
+                        orientation = LinearLayout.VERTICAL
+                        gravity = Gravity.CENTER_HORIZONTAL
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 8 }
-                        text = getString(R.string.bonus_chances_brillant, BonusSurprise.Lot.BRILLANT.surN)
-                        textSize = 11f
-                        gravity = Gravity.CENTER
-                        setTextColor(Color.parseColor("#6D4C41"))
+                        ).apply { bottomMargin = dp(12f) }
+                        TableDeJeu.poserTapis(this, couleurNeutre)
+                        setPadding(dp(8f), dp(10f), dp(8f), dp(10f))
                     }
-                    addView(chances)
 
                     // La ligne de récompense, au-dessus de la grille : c'est ce
                     // que le joueur gagne, et c'est la seule chose que ce jeu
@@ -11098,23 +11091,20 @@ class SettingsActivity : AppCompatActivity() {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 10 }
+                        ).apply { bottomMargin = dp(10f) }
                         textSize = 15f
                         gravity = Gravity.CENTER
                         setTypeface(null, Typeface.BOLD)
                         setLineSpacing(0f, 1.2f)
-                        setPadding(16, 14, 16, 14)
+                        setPadding(dp(8f), dp(7f), dp(8f), dp(7f))
                         minLines = 2
                         maxLines = 2
                         ellipsize = android.text.TextUtils.TruncateAt.END
-                        background = GradientDrawable().apply {
-                            cornerRadius = 12f
-                            setColor(Color.WHITE)
-                        }
+                        TableDeJeu.carte(this)
                         visibility = View.INVISIBLE
                         text = " "
                     }
-                    addView(tvRetour)
+                    tapis.addView(tvRetour)
 
                     // Un LinearLayout et non une GridView : celle-ci vole le
                     // geste de défilement vertical à la ScrollView parente,
@@ -11123,16 +11113,17 @@ class SettingsActivity : AppCompatActivity() {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.WRAP_CONTENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = 14 }
+                        ).apply { gravity = Gravity.CENTER_HORIZONTAL }
                         orientation = LinearLayout.VERTICAL
                     }
-                    addView(conteneurGrille)
+                    tapis.addView(conteneurGrille)
+                    addView(tapis)
 
                     conteneurMots = LinearLayout(activity).apply {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 14 }
+                        ).apply { bottomMargin = dp(8f) }
                         orientation = LinearLayout.VERTICAL
                     }
                     addView(conteneurMots)
@@ -11148,136 +11139,43 @@ class SettingsActivity : AppCompatActivity() {
                     // rester lisible après coup. La liste grandit vers le bas,
                     // sous les pastilles : elle ne déplace ni la grille ni les
                     // mots à poser, dont les appuis suivants dépendent.
-                    //
-                    // La ligne porte aussi l'entrée du carnet, et c'est
-                    // délibérément là : le bouton dit « cette liste a une
-                    // maison permanente » à l'endroit exact où la liste vit.
-                    // Il reste visible même quand rien n'a encore été gagné,
-                    // pour qu'un joueur qui revient retrouve sa collection
-                    // sans avoir à finir une grille d'abord.
                     titreGagnes = TextView(activity).apply {
                         layoutParams = LinearLayout.LayoutParams(
-                            0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                        )
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = dp(4f) }
                         text = getString(R.string.sa_ce_que_vous_avez_gagne_2)
                         textSize = 15f
                         setTypeface(null, Typeface.BOLD)
                         setTextColor(couleurNeutre)
                         visibility = View.INVISIBLE
                     }
-
-                    boutonCarnet = TextView(activity).apply {
-                        text = getString(R.string.carnet_bouton)
-                        textSize = 13f
-                        setTypeface(null, Typeface.BOLD)
-                        setTextColor(Color.WHITE)
-                        setPadding(20, 10, 20, 10)
-                        background = GradientDrawable().apply {
-                            cornerRadius = 20f * resources.displayMetrics.density
-                            setColor(couleurNeutre)
-                        }
-                        isClickable = true
-                        setOnClickListener { ouvrirCarnet() }
-                    }
-
-                    addView(LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 8 }
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER_VERTICAL
-                        addView(titreGagnes)
-                        addView(boutonCarnet)
-                    })
+                    addView(titreGagnes)
 
                     conteneurGagnes = LinearLayout(activity).apply {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 14 }
+                        ).apply { bottomMargin = dp(12f) }
                         orientation = LinearLayout.VERTICAL
                     }
                     addView(conteneurGagnes)
 
-                    val ligneBoutons = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 16 }
-                        orientation = LinearLayout.HORIZONTAL
-
-                        addView(Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                            ).apply { rightMargin = 8 }
-                            text = getString(R.string.sa_nouvelle_grille)
-                            textSize = 13f
-                            isAllCaps = false
-                            setBackgroundColor(Color.parseColor("#00796B"))
-                            setTextColor(Color.WHITE)
-                            setTypeface(null, Typeface.BOLD)
-                            setOnClickListener { nouvelleGrille() }
-                        })
-                        addView(Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                            )
-                            text = getString(R.string.sa_solution)
-                            textSize = 13f
-                            isAllCaps = false
-                            setBackgroundColor(couleurInerte)
-                            setTextColor(Color.WHITE)
-                            setTypeface(null, Typeface.BOLD)
-                            setOnClickListener { montrerLaSolution() }
-                        })
-                    }
-                    addView(ligneBoutons)
-
-                    val carteRegles = LinearLayout(activity).apply {
+                    // La solution, en pilule cernée : on la demande, elle ne
+                    // s'impose pas. La nouvelle grille est dans l'en-tête.
+                    addView(TableDeJeu.boutonContour(activity, TableDeJeu.sansEmoji(getString(R.string.sa_solution)), couleurNeutre).apply {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
                         )
-                        orientation = LinearLayout.VERTICAL
-                        setPadding(24, 20, 24, 20)
-                        background = GradientDrawable().apply {
-                            cornerRadius = 12f
-                            setColor(Color.WHITE)
-                        }
-
-                        addView(TextView(activity).apply {
-                            text = getString(R.string.sa_regles_du_jeu)
-                            textSize = 16f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(couleurNeutre)
-                            setPadding(0, 0, 0, 12)
-                        })
-                        addView(TextView(activity).apply {
-                            text = getString(R.string.sa_tous_les_mots_vous_sont) +
-                                "\n\n" + getString(R.string.etoiles_regle_wuertplaz)
-                            textSize = 14f
-                            setLineSpacing(0f, 1.2f)
-                            setTextColor(Color.parseColor("#333333"))
-                        })
-                        addView(TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { topMargin = 16 }
-                            text = getString(R.string.sa_traductions_et_vocabulaire) +
-                                ChasseCroiseData.attribution(activity)
-                            textSize = 11f
-                            setTextColor(Color.parseColor("#757575"))
-                        })
-                    }
-                    addView(carteRegles)
+                        setOnClickListener { montrerLaSolution() }
+                    })
 
                     if (DeuxColonnes.actives(activity)) {
                         DeuxColonnes.repartir(
                             this,
-                            enHaut = listOf(entete, ligneDifficulte, chances),
-                            aGauche = listOf(tvRetour, conteneurGrille)
+                            enHaut = listOf(entete, ligneDifficulte, progression, chances),
+                            aGauche = listOf(tapis)
                         )
                     }
                 }
@@ -11357,9 +11255,8 @@ class SettingsActivity : AppCompatActivity() {
             val ctx = context ?: return
             for (i in 0 until ligneDifficulte.childCount) {
                 val bouton = ligneDifficulte.getChildAt(i) as Button
-                bouton.setBackgroundColor(
-                    if (bouton.tag == difficulte) couleurNeutre else couleurInerte
-                )
+                // Le segment actif en vert d'eau, texte blanc (5,32:1).
+                TableDeJeu.marquerSegment(bouton, bouton.tag == difficulte, couleurNeutre)
                 // Le meilleur résultat de cette difficulté, en étoiles.
                 val niveau = bouton.tag as CrosswordDifficulty
                 val record = Etoiles.record(ctx, cleEtoiles(niveau))
@@ -11417,7 +11314,9 @@ class SettingsActivity : AppCompatActivity() {
 
             val densite = resources.displayMetrics.density
             val deuxColonnes = DeuxColonnes.actives(activity)
-            val disponible = ((LargeurLecture.largeurEcran(activity) - (48 * 2)) *
+            // La largeur de l'écran moins les marges du papier et du tapis.
+            val disponible = ((LargeurLecture.largeurEcran(activity) - 2 * TableDeJeu.dp(activity, 12f) -
+                2 * TableDeJeu.dp(activity, 8f)) *
                 (if (deuxColonnes) DeuxColonnes.PART_GRILLE else 1f)).toInt()
             // En deux colonnes, la liste des mots n'est plus sous la grille.
             val budgetHauteur = (resources.displayMetrics.heightPixels *
@@ -11445,12 +11344,19 @@ class SettingsActivity : AppCompatActivity() {
                     }
 
                     if (grille.estCaseJouable(r, c)) {
+                        // Une case en relief sur le tapis : sa face (le fond
+                        // qu'on recolore) posée sur un bord beige de 2 dp.
                         val fond = GradientDrawable().apply {
-                            cornerRadius = 3f * densite
+                            cornerRadius = 4f * densite
                             setColor(fondCase)
-                            setStroke((1f * densite).toInt(), Color.parseColor("#9E9E9E"))
                         }
-                        cadre.background = fond
+                        cadre.background = android.graphics.drawable.LayerDrawable(arrayOf(
+                            GradientDrawable().apply {
+                                cornerRadius = 4f * densite
+                                setColor(Color.parseColor(TableDeJeu.BORD_BLANC))
+                            },
+                            fond
+                        )).apply { setLayerInset(1, 0, 0, 0, (2 * densite).toInt()) }
 
                         val lettre = TextView(activity).apply {
                             layoutParams = FrameLayout.LayoutParams(
@@ -11460,7 +11366,8 @@ class SettingsActivity : AppCompatActivity() {
                             gravity = Gravity.CENTER
                             textSize = 16f
                             setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#212121"))
+                            setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                            setPadding(0, 0, 0, (2 * densite).toInt())
                         }
                         cadre.addView(lettre)
 
@@ -11496,7 +11403,7 @@ class SettingsActivity : AppCompatActivity() {
             val grille = partie.grid
             val densite = resources.displayMetrics.density
             // En deux colonnes, la liste n'a que la colonne de droite.
-            val largeurDispo = ((LargeurLecture.largeurEcran(activity) - (48 * 2)) *
+            val largeurDispo = ((LargeurLecture.largeurEcran(activity) - 2 * TableDeJeu.dp(activity, 12f)) *
                 (if (DeuxColonnes.actives(activity)) 1f - DeuxColonnes.PART_GRILLE else 1f)).toInt()
             val ecart = (8 * densite).toInt()
 
@@ -11508,7 +11415,7 @@ class SettingsActivity : AppCompatActivity() {
                         text = getString(R.string.sa_lettres, longueur)
                         textSize = 12f
                         setTypeface(null, Typeface.BOLD)
-                        setTextColor(Color.parseColor("#757575"))
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
                         setPadding(2, 4, 0, 6)
                     })
 
@@ -11550,16 +11457,9 @@ class SettingsActivity : AppCompatActivity() {
                 textSize = 15f
                 setTypeface(null, Typeface.BOLD)
                 gravity = Gravity.CENTER
-                setPadding(22, 12, 22, 12)
-                setTextColor(Color.parseColor("#212121"))
-                background = GradientDrawable().apply {
-                    cornerRadius = 8f * resources.displayMetrics.density
-                    setColor(Color.WHITE)
-                    setStroke(
-                        (1f * resources.displayMetrics.density).toInt(),
-                        Color.parseColor("#D0D0D0")
-                    )
-                }
+                // Une tuile de bois qu'on prend pour la poser, comme les
+                // lettres de Wuertmix ; rafraichir() la repeint selon son état.
+                peindreChip(this, Etat.LIBRE)
                 isClickable = true
                 setOnClickListener {
                     val partie = session ?: return@setOnClickListener
@@ -11716,7 +11616,45 @@ class SettingsActivity : AppCompatActivity() {
             Pochette.rafraichir(boutonCarnet, ctx)
         }
 
-        private fun ouvrirCarnet() = Pochette.montrerLeCarnet(this)
+        /** Les états d'un mot à poser. */
+        private enum class Etat { LIBRE, CHOISI, POSE, GAGNE }
+
+        /**
+         * Libre : tuile de bois, encre brune (8,02:1). Choisi : la même, cernée
+         * de vert d'eau. Posé : un creux, barré, encre atténuée (6,57:1).
+         * Gagné : vert pâle, encre vert d'eau foncé (7,31:1 ; le vert d'eau
+         * du jeu n'y tenait que 3,96:1).
+         */
+        private fun peindreChip(chip: TextView, etat: Etat) {
+            val ctx = chip.context
+            val bois = Color.parseColor(TableDeJeu.BOIS)
+            val boisBord = Color.parseColor(TableDeJeu.BOIS_BORD)
+            val boisClair = Color.parseColor(TableDeJeu.BOIS_CLAIR)
+            chip.background = when (etat) {
+                Etat.LIBRE -> TableDeJeu.bois(ctx)
+                Etat.CHOISI -> TableDeJeu.tuile(ctx, bois, boisBord, contour = couleurNeutre, degrade = boisClair)
+                Etat.POSE -> TableDeJeu.creux(ctx)
+                Etat.GAGNE -> TableDeJeu.tuile(ctx, fondJuste)
+            }
+            chip.setTextColor(
+                when (etat) {
+                    Etat.LIBRE, Etat.CHOISI -> Color.parseColor(TableDeJeu.ENCRE_BOIS)
+                    Etat.POSE -> Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)
+                    Etat.GAGNE -> Color.parseColor("#004D40")
+                }
+            )
+            // Le fond remet le rembourrage à zéro ; 3 dp de plus en bas pour
+            // le bord de la tuile.
+            val d = { v: Float -> TableDeJeu.dp(ctx, v) }
+            chip.setPadding(d(11f), d(6f), d(11f), d(if (etat == Etat.POSE) 6f else 9f))
+        }
+
+        /** Les règles et les crédits des traductions, derrière le « ? » de l'en-tête. */
+        private fun texteDesRegles(): String =
+            getString(R.string.sa_tous_les_mots_vous_sont) +
+                "\n\n" + getString(R.string.etoiles_regle_wuertplaz) +
+                "\n\n" + getString(R.string.sa_traductions_et_vocabulaire) +
+                ChasseCroiseData.attribution(requireContext())
 
         /**
          * La pochette de fin de grille.
@@ -12001,7 +11939,7 @@ class SettingsActivity : AppCompatActivity() {
             rafraichir()
             annoncer(
                 getString(R.string.sa_solution_affichee_cette_grille_ne),
-                Color.parseColor("#757575")
+                Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)
             )
         }
 
@@ -12050,7 +11988,7 @@ class SettingsActivity : AppCompatActivity() {
                     )
                     vue.setTextColor(
                         if (cle in fautives) couleurFausse
-                        else Color.parseColor("#212121")
+                        else Color.parseColor(TableDeJeu.ENCRE)
                     )
                 }
             }
@@ -12065,27 +12003,12 @@ class SettingsActivity : AppCompatActivity() {
                 val gagne = partie.grid.words.indices.any {
                     partie.motDe(it) == index && partie.verrouille(it)
                 }
-                (chip.background as? GradientDrawable)?.apply {
-                    setColor(
-                        when {
-                            gagne -> fondJuste
-                            pose -> Color.parseColor("#EEEEEE")
-                            choisi -> fondPossible
-                            else -> Color.WHITE
-                        }
-                    )
-                    setStroke(
-                        ((if (choisi) 2f else 1f) * resources.displayMetrics.density).toInt(),
-                        if (choisi) couleurNeutre else Color.parseColor("#D0D0D0")
-                    )
-                }
-                chip.setTextColor(
-                    when {
-                        gagne -> couleurNeutre
-                        pose -> Color.parseColor("#9E9E9E")
-                        else -> Color.parseColor("#212121")
-                    }
-                )
+                peindreChip(chip, when {
+                    gagne -> Etat.GAGNE
+                    pose -> Etat.POSE
+                    choisi -> Etat.CHOISI
+                    else -> Etat.LIBRE
+                })
                 chip.paintFlags = if (pose) {
                     chip.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
                 } else {
@@ -12094,6 +12017,8 @@ class SettingsActivity : AppCompatActivity() {
             }
 
             tvProgres.text = getString(R.string.sa_mots, partie.motsJustes(), grille.words.size)
+            barreMots.max = grille.words.size.coerceAtLeast(1)
+            barreMots.progress = partie.motsJustes()
             rafraichirGagnes(partie)
         }
 
@@ -12117,8 +12042,7 @@ class SettingsActivity : AppCompatActivity() {
             conteneurGagnes.removeAllViews()
 
             val n = resolus.size
-            // INVISIBLE et non GONE : le bouton du carnet partage sa ligne, et
-            // la ligne ne doit pas se replier quand le titre s'efface.
+            // INVISIBLE et non GONE : la place du titre reste réservée.
             titreGagnes.visibility = if (n == 0) View.INVISIBLE else View.VISIBLE
             // Le compteur vit dans le titre : c'est là que l'œil va quand la
             // liste grandit, et il n'ajoute aucune vue à la mise en page.
@@ -12155,7 +12079,7 @@ class SettingsActivity : AppCompatActivity() {
                     text = ligne
                     textSize = 14f
                     setLineSpacing(0f, 1.15f)
-                    setTextColor(Color.parseColor("#333333"))
+                    setTextColor(Color.parseColor(TableDeJeu.ENCRE))
                 }
                 conteneurGagnes.addView(tv)
                 if (nouveau && !animationsReduites()) animerEntreeLigne(tv)
