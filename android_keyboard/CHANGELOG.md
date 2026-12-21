@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.8.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertsich se trace au surligneur, et chaque mot garde sa couleur.** Le doigt ne colore plus les cases une à une : une gélule orange pâle s'étire sous lui d'une lettre à l'autre, en ligne droite ou en diagonale, et laisse lire les lettres à travers. Un mot trouvé la fait virer au vert un instant, puis ses lettres prennent une couleur à lui, jaune, rose, bleu ciel, vert anis, lilas, orange, menthe ou pêche, avec une encre foncée de la même famille. À la fin, la grille est un patchwork de ce qu'on a trouvé. Dans la liste, le mot prend la même couleur et se barre, coché, à côté de sa traduction. Un tracé qui ne donne rien s'efface sans bruit, et un mot déjà trouvé ne se compte plus deux fois.
+
 ## [70.7.0] - 2026-12-21
 
 ### ✨ Nouveautés
