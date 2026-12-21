@@ -37,7 +37,7 @@ class WuertrietAcceptationTest {
         return fichier
     }
 
-    /** Les mots que le jeu tire : le dictionnaire du corpus, et lui seul. */
+    /** Les mots du dictionnaire du clavier : le jeu les tirait jusqu'à la 73.5.0, il les accepte toujours. */
     private fun dictionnaire(): Set<String> {
         val tableau = JSONArray(actif("luxemburgish_dict.json").readText())
         val mots = HashSet<String>()

@@ -76,26 +76,18 @@ class BlasonsAssetTest {
                 }
             }
         }
-        // Wuertsich, Wuertmix et Wuertriet tirent leurs mots parmi les formes
-        // glosées du dictionnaire (TranslationDictionary.filtrerMotsTraduits),
-        // de 3 à 10 lettres à eux trois. « Kamera » n'est dans aucune grille
-        // depuis la régénération du 2026-10-03, mais Wuertsich le donne.
+        // Wuertsich, Wuertmix et Wuertriet tirent leurs mots dans le vivier du
+        // LOD (73.1.0 à 73.5.0), glosés (TranslationDictionary.filtrerMotsTraduits),
+        // de 3 à 10 lettres à eux trois. Un mot hors des grilles peut donc
+        // encore sortir d'un de ces jeux.
         if (avecTirages) {
-        val traductions = actif("luxemburgish_translations.json")
-        val table = traductions.getJSONObject("translations")
-        val exclus = listOf("noms_propres", "fragments").flatMap { cle ->
-            val liste = traductions.getJSONArray(cle)
-            (0 until liste.length()).map { liste.getString(it) }
-        }.toSet()
-        val dico = org.json.JSONArray(java.io.File("src/main/assets/luxemburgish_dict.json").readText())
-        for (i in 0 until dico.length()) {
-            val forme = dico.getJSONArray(i).getString(0)
-            if (forme.length !in 3..10 || forme in exclus || !table.has(forme)) continue
-            val plie = AccentTolerantMatcher.normalize(forme)
-            val glose = table.getString(forme)
-            if (glose.split(",").none { AccentTolerantMatcher.normalize(it.trim()) != plie }) continue
-            lemmes.add(representant[forme] ?: forme)
-        }
+            val table = actif("luxemburgish_translations.json").getJSONObject("translations")
+            val vivier = actif("luxemburgish_vivier.json").getJSONArray("mots")
+            for (i in 0 until vivier.length()) {
+                val forme = vivier.getJSONArray(i).getString(0)
+                if (forme.length !in 3..10 || !(table.has(forme) || table.has(forme.lowercase()))) continue
+                lemmes.add(representant[forme] ?: representant[forme.lowercase()] ?: forme)
+            }
         }
 
         val items = actif("luxemburgish_cloze.json").getJSONArray("items")

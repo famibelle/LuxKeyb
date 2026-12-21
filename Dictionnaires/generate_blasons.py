@@ -983,7 +983,7 @@ def main():
               'portera) : ' + ', '.join(absents))
 
     # Un enluminé hors des grilles peut encore sortir de Wuertsich, Wuertmix
-    # ou Wuertriet, qui tirent dans le dictionnaire glosé, sauf s'il est un
+    # ou Wuertriet, qui tirent dans le vivier glosé du LOD, sauf s'il est un
     # nom propre : ces jeux les écartent. « Paräis » est sorti des grilles
     # le 2026-10-13, et son meuble ne pouvait plus orner aucune carte
     # (BlasonsAssetTest). L'entrée de MEUBLES reste : si une régénération le
@@ -994,9 +994,17 @@ def main():
     # passer devant ceux qui manquent au carnet (carnet/Essentiels.kt).
     with open(os.path.join(ACTIFS, 'luxemburgish_essentiels.json'), encoding='utf-8') as f:
         essentiels = {m for t in json.load(f)['themes'] for m in t['mots']}
-    injouables = {m for m in absents if m in noms_propres and m not in essentiels}
+    # Un mot écarté (MotsEcartes.kt : religion, partis, registre) hors des
+    # grilles ne sort d'aucun jeu non plus : le vivier du LOD, où tirent
+    # Wuertsich, Wuertmix et Wuertriet depuis la 73.5.0, l'exclut. « Engel »
+    # et « Kierch » gardaient leur meuble pour rien.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from generate_vivier_lod import mots_ecartes, plier
+    ecartes = mots_ecartes()
+    injouables = {m for m in absents
+                  if (m in noms_propres or plier(m) in ecartes) and m not in essentiels}
     if injouables:
-        print('meuble retiré, nom propre hors des grilles : ' + ', '.join(sorted(injouables)))
+        print('meuble retiré, nom propre ou mot écarté hors des grilles : ' + ', '.join(sorted(injouables)))
 
     blasons = {}
     for lemme in sorted(set(champs) | (set(MEUBLES) - injouables)):
