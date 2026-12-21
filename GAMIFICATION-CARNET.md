@@ -95,7 +95,7 @@ Les quatre dessins perdus, et pourquoi :
 | `Engel` | ange | `MotsEcartes`, religion : jamais proposé |
 | `Kierch` | église | `MotsEcartes`, religion : jamais proposé |
 | `Paräis` | tour Eiffel | glosé « Paris » : nom propre, hors des tirages |
-| `Coronavirus` | virus | 11 lettres, glosé par lui-même : hors de tout vivier |
+| `Coronavirus` | virus | 11 lettres, glosé par lui-même : hors de tout vivier (le dessin passe à `Virus` à la 73.3.0) |
 
 Quatre lemmes ne se gagnent que sous une forme fléchie (`Pizza` par `Pizzaen`,
 `Restaurant` par `Restaurante`, `Su` par `Suen`, `Tunnel` par `Tunnellen`).

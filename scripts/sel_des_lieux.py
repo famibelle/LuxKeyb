@@ -4,7 +4,7 @@ atteinte par au moins trois mots de Wuertplaz, dans les quatre langues.
 
 Refait en Python le calcul de `SeriesPaysagesAssetTest` : la forme d'une
 grille remonte à son représentant de famille, qui donne son champ ; son rang
-dans le dictionnaire donne sa rareté ; `Lieu.pour` tire son lieu parmi ceux
+dans le vivier du LOD donne sa rareté ; `Lieu.pour` tire son lieu parmi ceux
 du champ (FNV-1a sur « sel + mot », sur les unités UTF-16 comme Kotlin).
 La répartition est lue dans `Lieu.choix` (Paysages.kt).
 
@@ -43,6 +43,13 @@ def repartition():
     return choix, sel
 
 
+def rangs():
+    """Le rang de chaque forme, celui qui fait la rareté des cartes : la table
+    `rangs` du vivier du LOD depuis la 73.0.0 (`Carnet.lireRangs`)."""
+    vivier = json.loads((ACTIFS / "luxemburgish_vivier.json").read_text(encoding="utf-8"))
+    return {forme: rang for forme, rang in vivier["rangs"]}
+
+
 def seuils():
     t = CARNET.read_text(encoding="utf-8")
     return [int(re.search(rf"const val {n} = ([\d_]+)", t).group(1).replace("_", ""))
@@ -54,12 +61,16 @@ def album(choix):
     return [(l, r) for ls in choix.values() for i, l in enumerate(ls) for r in range(4) if r < 3 or i == 0]
 
 
-def tirage_des_cases():
+def tirage_des_cases(champ_de_tete=None):
     """(cases de l'album, case_de) où case_de(forme) → (lieu, rareté).
 
     Le calcul de `SeriesPaysagesAssetTest`, pour une forme de grille, avec le
     sel actuel : `generate_chassecroise.py` s'en sert pour garantir que chaque
     case reste atteinte par assez de mots.
+
+    [champ_de_tete], s'il est donné, remplace la lecture des blasons livrés :
+    `generate_chassecroise.py` y prévoit le champ que `generate_blasons.py`
+    donnera aux mots de la nouvelle grille française (73.3.0).
     """
     choix, sel = repartition()
     familles = json.loads((ACTIFS / "luxemburgish_familles.json").read_text())["familles"]
@@ -70,16 +81,17 @@ def tirage_des_cases():
                 rep.setdefault(f, t)
     blasons = json.loads((ACTIFS / "luxemburgish_blasons.json").read_text())["blasons"]
     champ = {k: (v.get("c") or None) for k, v in blasons.items()}
-    rang = {}
-    for i, e in enumerate(json.loads((ACTIFS / "luxemburgish_dict.json").read_text())):
-        rang.setdefault(e[0], i)
+    if champ_de_tete is None:
+        def champ_de_tete(tete, _forme):
+            return champ.get(tete)
+    rang = rangs()
     s = seuils()
 
     def case_de(forme):
         r = rang.get(forme)
         r = 3 if r is None else 0 if r < s[0] else 1 if r < s[1] else 2 if r < s[2] else 3
         tete = rep.get(forme, forme)
-        ls = choix[champ.get(tete)]
+        ls = choix[champ_de_tete(tete, forme)]
         lieu = ls[0] if len(ls) == 1 or r == 3 else ls[(hachage(sel + tete) >> 1) % len(ls)]
         return (lieu, r)
 
@@ -96,9 +108,7 @@ def mots_des_grilles():
                 rep.setdefault(f, t)
     blasons = json.loads((ACTIFS / "luxemburgish_blasons.json").read_text())["blasons"]
     champ = {k: (v.get("c") or None) for k, v in blasons.items()}
-    rang = {}
-    for i, e in enumerate(json.loads((ACTIFS / "luxemburgish_dict.json").read_text())):
-        rang.setdefault(e[0], i)
+    rang = rangs()
     s = seuils()
 
     def rarete(r):

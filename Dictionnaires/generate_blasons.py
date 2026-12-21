@@ -693,7 +693,7 @@ MEUBLES = {
     'Bësch':          'foret',            # forêt
     'Nuecht':         'lune',             # nuit, poste de nuit
     'Wanter':         'flocon',           # hiver
-    'Coronavirus':    'virus',            # coronavirus
+    'Virus':          'virus',            # virus (sur « Coronavirus » jusqu'à la 73.3.0 : rang LOD 21 474, hors des grilles)
     'Café':           'cafe',             # café
     # la boîte de départ du Wuertduell : chacun de ses noms porte un dessin
     # (scripts/silhouettes_boite.py)

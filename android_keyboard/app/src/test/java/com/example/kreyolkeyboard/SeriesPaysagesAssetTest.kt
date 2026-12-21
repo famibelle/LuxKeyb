@@ -23,7 +23,7 @@ import java.io.File
  *
  * Le calcul refait celui de la carte : la forme gagnée remonte à son
  * représentant de famille (`TranslationDictionary.fiche`), qui donne son champ
- * (`Armorial`), et son rang dans le dictionnaire donne sa rareté.
+ * (`Armorial`), et son rang dans le vivier du LOD donne sa rareté.
  */
 class SeriesPaysagesAssetTest {
 
@@ -44,9 +44,10 @@ class SeriesPaysagesAssetTest {
         b.keys().asSequence().associateWith { Champ.parId(b.getJSONObject(it).optString("c").ifEmpty { null }) }
     }
 
+    /** Le rang qui fait la rareté des cartes : celui du vivier du LOD (73.0.0). */
     private val rangs: Map<String, Int> by lazy {
-        val d = JSONArray(File("src/main/assets/luxemburgish_dict.json").readText())
-        HashMap<String, Int>().also { m -> for (i in 0 until d.length()) m.putIfAbsent(d.getJSONArray(i).getString(0), i) }
+        val d = actif("luxemburgish_vivier.json").getJSONArray("rangs")
+        HashMap<String, Int>().also { m -> for (i in 0 until d.length()) d.getJSONArray(i).let { m.putIfAbsent(it.getString(0), it.getInt(1)) } }
     }
 
     private fun cases(asset: String): Map<String, Int> {

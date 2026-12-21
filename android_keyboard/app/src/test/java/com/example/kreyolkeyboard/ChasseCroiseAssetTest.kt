@@ -90,12 +90,11 @@ class ChasseCroiseAssetTest(private val langue: String) {
     fun `l'actif porte l'attribution de ses sources`() {
         val sources = charger().getJSONArray("attribution")
         val texte = (0 until sources.length()).joinToString(" ") { sources.getString(it) }
-        // Les gloses viennent du LOD (CC0, le ZLS est cité par courtoisie), les
-        // mots des deux corpus dont la citation est une obligation de licence —
-        // CC BY-NC pour LuxAlign, CC BY pour LETZ.
+        // Depuis la 73.3.0, les mots, leur rang et les gloses viennent tous du
+        // LOD (CC0, le ZLS est cité par courtoisie). Les corpus sous licence NC
+        // n'y entrent plus : les citer ferait croire le contraire.
         assertTrue("LOD non cité", texte.contains("LOD"))
-        assertTrue("LuxAlign non cité", texte.contains("LuxAlign"))
-        assertTrue("LETZ non cité", texte.contains("LETZ"))
+        assertTrue("LuxAlign cité alors qu'il ne fournit plus rien", !texte.contains("LuxAlign"))
     }
 
     @Test
@@ -359,31 +358,27 @@ class ChasseCroiseAssetTest(private val langue: String) {
     }
 
     /**
-     * Les mots sont des formes du dictionnaire livré, casse comprise.
+     * Les mots sont des lemmes du vivier du LOD, casse comprise, dans les
+     * 10 500 premiers rangs (73.3.0) : les 9 000 de Kräizwuert, plus la
+     * tranche de très rares qui remplit la nuit de l'album des paysages.
      *
-     * Même exigence que pour Kräizwuert : afficher « joer » là où le corpus
-     * écrit « Joer » apprendrait une faute, et le jeu montre justement cette
-     * forme en récompense.
+     * Afficher « joer » là où le LOD écrit « Joer » apprendrait une faute, et
+     * le jeu montre justement cette forme en récompense.
      */
     @Test
-    fun `les mots sont des formes du dictionnaire livre`() {
-        val dictionnaire = File("src/main/assets/luxemburgish_dict.json")
-        assertTrue("luxemburgish_dict.json manquant", dictionnaire.exists())
-        val formes = JSONArray(dictionnaire.readText()).let { tableau ->
-            (0 until tableau.length())
-                .map { tableau.getJSONArray(it).getString(0) }
-                .toSet()
+    fun `les mots sont des lemmes du vivier LOD`() {
+        val vivier = JSONObject(File("src/main/assets/luxemburgish_vivier.json").readText())
+        val lemmes = vivier.getJSONArray("mots").let { t -> (0 until t.length()).map { t.getJSONArray(it).getString(0) }.toSet() }
+        val rangs = vivier.getJSONArray("rangs").let { t ->
+            (0 until t.length()).associate { t.getJSONArray(it).let { m -> m.getString(0) to m.getInt(1) } }
         }
-
         val grilles = grilles()
         for (i in 0 until grilles.length()) {
             val mots = grilles.getJSONObject(i).getJSONArray("mots")
             for (j in 0 until mots.length()) {
                 val canonique = mots.getJSONObject(j).getString("f")
-                assertTrue(
-                    "grille #$i : « $canonique » hors dictionnaire",
-                    formes.contains(canonique)
-                )
+                assertTrue("grille #$i : « $canonique » hors du vivier", canonique in lemmes)
+                assertTrue("grille #$i : « $canonique » au rang ${rangs[canonique]}", rangs.getValue(canonique) <= 10_500)
             }
         }
     }
