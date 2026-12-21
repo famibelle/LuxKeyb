@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "58.0.0",
+ "derniere_version": "59.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "59.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "My journey, the path of levels",
+       "texte": "A road across the country, from the Guttland to the Stad: six regions of six levels. Each level is one game of Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz or Wuertmix at a set difficulty, and the game opens at that difficulty. One star opens the next level; replay a level to win more. After the hardest level of each region comes an easy one, a breather. Outside the path, every game stays open. The path opens from its banner in the games tab."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_niveaux_5900.png",
+     "alt": "The path of levels, in two screens. 1. The games tab: under the purple notebook banner, a green banner “Mon voyage”, “Niveau 12 sur 36 · 25 stars”, “Des niveaux à travers le pays, une région par monde”, and the “Ouvrir” button. 2. The path: a dotted road climbing from one circle to the next. Level 10 is dark green; 11, light green with two stars, carries the label “pour souffler”; 12, white with an orange ring, is the current level. Above, the grey sign “Éislek · s'ouvre au niveau 13” and two grey circles closed by a padlock. At the bottom, the card “Niveau 12 · Zuelwuert”, “Objectif : une partie en Normal, avec au moins une étoile”, the orange “Jouer” button and the rule of the path.",
+     "legende": "My journey: a road of levels across the country."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_niveaux_5900.png",
+   "image_alt": "The path of levels, in two screens. 1. The games tab: under the purple notebook banner, a green banner “Mon voyage”, “Niveau 12 sur 36 · 25 stars”, “Des niveaux à travers le pays, une région par monde”, and the “Ouvrir” button. 2. The path: a dotted road climbing from one circle to the next. Level 10 is dark green; 11, light green with two stars, carries the label “pour souffler”; 12, white with an orange ring, is the current level. Above, the grey sign “Éislek · s'ouvre au niveau 13” and two grey circles closed by a padlock. At the bottom, the card “Niveau 12 · Zuelwuert”, “Objectif : une partie en Normal, avec au moins une étoile”, the orange “Jouer” button and the rule of the path.",
+   "image_legende": "My journey: a road of levels across the country."
+  },
   {
    "version": "58.0.0",
    "date": "2026-12-21",
@@ -168,35 +197,6 @@
    "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
    "image_alt": "Wuertmix's rewards, in three screens. 1. Word 4 of 10: under “Meilleur résultat : ★☆☆”, the gauge says “COMBO · 3 D'AFFILÉE”, 5 points, ×2, and “Un brillant sur la carte Drauwe”; a brown badge with a gold border announces “Bonus surprise !” above the letters. 2. The summary: two gold stars out of three above “9 / 10”, then “Score final : 900”, “Mots réussis : 9/10”, “Combo : 22 points”, “Bouquet final : série de 3, +3 points” and “Nouveau record : ★★☆”, with the words of the game and their translation. 3. The game after the round: “Meilleur résultat : ★★☆”, and under the buttons, the “Règles du jeu” card.",
    "image_legende": "Wuertmix now has its combo, surprise bonus and stars."
-  },
-  {
-   "version": "53.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Zuelwuert has a joker that removes two wrong spellings",
-       "texte": "You win it by getting 3 right answers in a row. You hold only one at a time, and it ends with the game. The joker button, above the options, always says how to win it."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_joker_5310.png",
-     "alt": "Zuelwuert's joker, in four screens. 1. After a third right answer in a row (5 × 5 = 25), the gauge says “Joker gagné : 3 bonnes réponses d'affilée” and an orange button appears above the options: “Joker : retirer deux mauvaises réponses”. 2. On the next question, 14 + 51 = 65, the orange button waits above the four spellings. 3. The joker is played: “sechsafofzeg” and “fënnef a sechzeg” fade out, “fünfundsechzig” and “fënnefasechzeg” remain, and the button says “Joker utilisé”. 4. “fënnefasechzeg” is green: “Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.”",
-     "legende": "Three right answers in a row give a joker, which removes two wrong spellings."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_joker_5310.png",
-   "image_alt": "Zuelwuert's joker, in four screens. 1. After a third right answer in a row (5 × 5 = 25), the gauge says “Joker gagné : 3 bonnes réponses d'affilée” and an orange button appears above the options: “Joker : retirer deux mauvaises réponses”. 2. On the next question, 14 + 51 = 65, the orange button waits above the four spellings. 3. The joker is played: “sechsafofzeg” and “fënnef a sechzeg” fade out, “fünfundsechzig” and “fënnefasechzeg” remain, and the button says “Joker utilisé”. 4. “fënnefasechzeg” is green: “Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.”",
-   "image_legende": "Three right answers in a row give a joker, which removes two wrong spellings."
   }
  ]
 }

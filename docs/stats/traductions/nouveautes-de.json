@@ -1,4 +1,24 @@
 {
+  "59.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Meine Reise, der Weg der Level",
+            "texte": "Eine Straße quer durchs Land, vom Guttland bis zur Stad: sechs Regionen mit je sechs Leveln. Jedes Level ist eine Partie Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz oder Wuertmix in einem festen Schwierigkeitsgrad, und das Spiel öffnet sich in diesem Schwierigkeitsgrad. Ein Stern öffnet das nächste Level; ein Level lässt sich erneut spielen, um mehr zu gewinnen. Nach dem schwersten Level jeder Region kommt ein leichtes zum Durchatmen. Außerhalb des Weges bleiben alle Spiele offen. Der Weg öffnet sich über sein Banner im Spiele-Tab."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Weg der Level, in zwei Bildschirmen. 1. Der Spiele-Tab: Unter dem violetten Banner des Carnet ein grünes Banner „Mon voyage“, „Niveau 12 sur 36 · 25 Sterne“, „Des niveaux à travers le pays, une région par monde“ und die Taste „Ouvrir“. 2. Der Weg: eine gepunktete Straße, die von Kreis zu Kreis ansteigt. Level 10 ist dunkelgrün, 11, hellgrün mit zwei Sternen, trägt das Schild „pour souffler“, 12, weiß mit orangem Ring, ist das aktuelle Level. Darüber das graue Schild „Éislek · s'ouvre au niveau 13“ und zwei graue, mit einem Schloss verschlossene Kreise. Unten die Karte „Niveau 12 · Zuelwuert“, „Objectif : une partie en Normal, avec au moins une étoile“, die orange Taste „Jouer“ und die Regel des Weges.",
+        "legende": "Meine Reise: eine Straße aus Leveln quer durchs Land."
+      }
+    ]
+  },
   "58.0.0": {
     "intro": "",
     "sections": [
