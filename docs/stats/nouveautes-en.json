@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "53.0.0",
+ "derniere_version": "53.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "53.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Zuelwuert has a joker that removes two wrong spellings",
+       "texte": "You win it by getting 3 right answers in a row. You hold only one at a time, and it ends with the game. The joker button, above the options, always says how to win it."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_joker_5310.png",
+     "alt": "Zuelwuert's joker, in four screens. 1. After a third right answer in a row (5 × 5 = 25), the gauge says “Joker gagné : 3 bonnes réponses d'affilée” and an orange button appears above the options: “Joker : retirer deux mauvaises réponses”. 2. On the next question, 14 + 51 = 65, the orange button waits above the four spellings. 3. The joker is played: “sechsafofzeg” and “fënnef a sechzeg” fade out, “fünfundsechzig” and “fënnefasechzeg” remain, and the button says “Joker utilisé”. 4. “fënnefasechzeg” is green: “Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.”",
+     "legende": "Three right answers in a row give a joker, which removes two wrong spellings."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_joker_5310.png",
+   "image_alt": "Zuelwuert's joker, in four screens. 1. After a third right answer in a row (5 × 5 = 25), the gauge says “Joker gagné : 3 bonnes réponses d'affilée” and an orange button appears above the options: “Joker : retirer deux mauvaises réponses”. 2. On the next question, 14 + 51 = 65, the orange button waits above the four spellings. 3. The joker is played: “sechsafofzeg” and “fënnef a sechzeg” fade out, “fünfundsechzig” and “fënnefasechzeg” remain, and the button says “Joker utilisé”. 4. “fënnefasechzeg” is green: “Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.”",
+   "image_legende": "Three right answers in a row give a joker, which removes two wrong spellings."
+  },
   {
    "version": "53.0.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_relance_5220.png",
    "image_alt": "Wuertlück's near miss and “One more go”, in five screens. 1. After a right answer, a brown fairground reel with light bulbs has stopped on “Points ×2”, framed in orange; just below it reads “Brillant”. Under the reel: “Presque !”, “Points doublés : +1”, “Le brillant était juste à côté.” 2. The reel is gone; the bottom button says “Relancer : un nouveau mot”. 3. At the end of the game: “9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.”, with the buttons “Réviser un mot : Hond” and “Voir le résultat”. 4. “Que veut dire « Hond » ?”: the answer “chien” is green, and “Richteg ! Hond : chien. Vous rejouez la question manquée.” 5. The missed sentence comes back; “Press” is green and “Rattrapé ! La carte « Press » est à vous.”",
    "image_legende": "The reel shows what was right next to it; at the end of the game, a word from your collection lets you make up for a missed question."
-  },
-  {
-   "version": "52.1.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "A surprise bonus after right answers in Wuertlück",
-       "texte": "After each right answer, a 1 in 5 chance to win a bonus: a shine on the word's card (1 in 20), a bonus card (1 in 20), or double points (1 in 10). The odds are written under the gauge. A shiny card stands out with its iridescent reflections and the sparkles in its corners, in the collection as in the card pack. Chance never changes a card's rarity: it stays that of the word."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
-     "alt": "Wuertlück's surprise bonus, in four images. Under the combo gauge, a line gives the odds: “Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10”. 1. A brown badge with golden letters, “Bonus surprise !”, announces “Un brillant sur la carte Liewe”. 2. “Carte en plus : Taux (taux d'intérêt, taux)”. 3. “Points doublés : +3”, and the gauge goes up to 11 points. 4. The “Liewe” card twice: on the left as it is, on the right shiny, covered in pink, gold and blue iridescent reflections, with a white sparkle in each corner.",
-     "legende": "After a right answer, a 1 in 5 chance to win a shine, a card or double points; the odds are written on screen."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
-   "image_alt": "Wuertlück's surprise bonus, in four images. Under the combo gauge, a line gives the odds: “Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10”. 1. A brown badge with golden letters, “Bonus surprise !”, announces “Un brillant sur la carte Liewe”. 2. “Carte en plus : Taux (taux d'intérêt, taux)”. 3. “Points doublés : +3”, and the gauge goes up to 11 points. 4. The “Liewe” card twice: on the left as it is, on the right shiny, covered in pink, gold and blue iridescent reflections, with a white sparkle in each corner.",
-   "image_legende": "After a right answer, a 1 in 5 chance to win a shine, a card or double points; the odds are written on screen."
   }
  ]
 }

@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "53.0.0",
+ "derniere_version": "53.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "53.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Zuelwuert hat einen Joker, der zwei falsche Schreibweisen entfernt",
+       "texte": "Sie gewinnen ihn mit 3 richtigen Antworten in Folge. Sie haben immer nur einen, und er endet mit der Partie. Die Joker-Taste über den Antworten sagt immer, wie man ihn gewinnt."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_joker_5310.png",
+     "alt": "Der Joker von Zuelwuert, in vier Bildschirmen. 1. Nach der dritten richtigen Antwort in Folge (5 × 5 = 25) zeigt die Leiste „Joker gagné : 3 bonnes réponses d'affilée“, und über den Antworten erscheint eine orange Taste: „Joker : retirer deux mauvaises réponses“. 2. Bei der nächsten Frage, 14 + 51 = 65, wartet die orange Taste über den vier Schreibweisen. 3. Der Joker ist gespielt: „sechsafofzeg“ und „fënnef a sechzeg“ werden blass, „fünfundsechzig“ und „fënnefasechzeg“ bleiben, und die Taste zeigt „Joker utilisé“. 4. „fënnefasechzeg“ ist grün: „Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.“",
+     "legende": "Drei richtige Antworten in Folge bringen einen Joker, der zwei falsche Schreibweisen entfernt."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_joker_5310.png",
+   "image_alt": "Der Joker von Zuelwuert, in vier Bildschirmen. 1. Nach der dritten richtigen Antwort in Folge (5 × 5 = 25) zeigt die Leiste „Joker gagné : 3 bonnes réponses d'affilée“, und über den Antworten erscheint eine orange Taste: „Joker : retirer deux mauvaises réponses“. 2. Bei der nächsten Frage, 14 + 51 = 65, wartet die orange Taste über den vier Schreibweisen. 3. Der Joker ist gespielt: „sechsafofzeg“ und „fënnef a sechzeg“ werden blass, „fünfundsechzig“ und „fënnefasechzeg“ bleiben, und die Taste zeigt „Joker utilisé“. 4. „fënnefasechzeg“ ist grün: „Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord.“",
+   "image_legende": "Drei richtige Antworten in Folge bringen einen Joker, der zwei falsche Schreibweisen entfernt."
+  },
   {
    "version": "53.0.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_relance_5220.png",
    "image_alt": "Der Beinahe-Gewinn und „Noch ein Versuch“ in Wuertlück, in fünf Bildschirmen. 1. Nach einer richtigen Antwort ist eine braune Jahrmarktswalze mit Glühbirnen bei „Points ×2“ stehen geblieben, orange umrahmt; gleich darunter steht „Brillant“. Unter der Walze: „Presque !“, „Points doublés : +1“, „Le brillant était juste à côté.“ 2. Die Walze ist weg; die untere Taste zeigt „Relancer : un nouveau mot“. 3. Am Ende der Partie: „9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.“, mit den Tasten „Réviser un mot : Hond“ und „Voir le résultat“. 4. „Que veut dire « Hond » ?“: Die Antwort „chien“ ist grün, dazu „Richteg ! Hond : chien. Vous rejouez la question manquée.“ 5. Der verpasste Satz kommt zurück; „Press“ ist grün und „Rattrapé ! La carte « Press » est à vous.“",
    "image_legende": "Die Walze zeigt, was gleich daneben lag; am Ende der Partie holt ein Wort aus der Sammlung eine verpasste Frage nach."
-  },
-  {
-   "version": "52.1.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Ein Überraschungsbonus nach richtigen Antworten in Wuertlück",
-       "texte": "Nach jeder richtigen Antwort gibt es eine Chance von 1 zu 5 auf einen Bonus: Glanz auf der Karte des Wortes (1 von 20), eine Extrakarte (1 von 20) oder doppelte Punkte (1 von 10). Die Chancen stehen unter der Leiste. Eine glänzende Karte erkennt man an ihren schillernden Reflexen und den Funken in den Ecken, im Kartenheft wie im Päckchen. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die des Wortes."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
-     "alt": "Der Überraschungsbonus von Wuertlück in vier Bildern. Unter der Combo-Leiste stehen die Chancen: „Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10“. 1. Ein braunes Schild mit goldenen Buchstaben, „Bonus surprise !“, kündigt „Un brillant sur la carte Liewe“ an. 2. „Carte en plus : Taux (taux d'intérêt, taux)“. 3. „Points doublés : +3“, und die Leiste steigt auf 11 Punkte. 4. Die Karte „Liewe“ zweimal: links unverändert, rechts glänzend, mit rosa, goldenen und blauen schillernden Reflexen und einem weißen Funken in jeder Ecke.",
-     "legende": "Nach einer richtigen Antwort eine Chance von 1 zu 5 auf Glanz, eine Karte oder doppelte Punkte; die Chancen stehen auf dem Bildschirm."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
-   "image_alt": "Der Überraschungsbonus von Wuertlück in vier Bildern. Unter der Combo-Leiste stehen die Chancen: „Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10“. 1. Ein braunes Schild mit goldenen Buchstaben, „Bonus surprise !“, kündigt „Un brillant sur la carte Liewe“ an. 2. „Carte en plus : Taux (taux d'intérêt, taux)“. 3. „Points doublés : +3“, und die Leiste steigt auf 11 Punkte. 4. Die Karte „Liewe“ zweimal: links unverändert, rechts glänzend, mit rosa, goldenen und blauen schillernden Reflexen und einem weißen Funken in jeder Ecke.",
-   "image_legende": "Nach einer richtigen Antwort eine Chance von 1 zu 5 auf Glanz, eine Karte oder doppelte Punkte; die Chancen stehen auf dem Bildschirm."
   }
  ]
 }

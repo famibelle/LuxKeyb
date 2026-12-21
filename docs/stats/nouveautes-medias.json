@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "53.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_zuelwuert_joker_5310.png",
+        "alt": "Le joker de Zuelwuert, en quatre écrans. 1. Après une troisième bonne réponse d'affilée (5 × 5 = 25), la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, 14 + 51 = 65, le bouton orange attend au-dessus des quatre orthographes. 3. Le joker est joué : « sechsafofzeg » et « fënnef a sechzeg » s'éteignent, il reste « fünfundsechzig » et « fënnefasechzeg », et le bouton dit « Joker utilisé ». 4. « fënnefasechzeg » est vert : « Richteg ! 65 = fënnef + a + sechzeg, l'unité d'abord. »",
+        "legende": "Trois bonnes réponses d'affilée donnent un joker, qui retire deux mauvaises orthographes."
+      }
+    ]
+  },
   "53.0.0": {
     "images": [
       {
