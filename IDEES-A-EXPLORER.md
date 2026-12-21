@@ -502,7 +502,11 @@ manipule y a ajouté cinq idées de son (section E) : le froissement sous le
 doigt, le coup sourd quand on appuie, et la comparaison avec le grain de
 déchirure. Les trois cartes du sachet ont donné treize idées pour nos cartes
 (le mot de base et ses formes comme des stades, le bandeau d'identité, le
-fond pailleté des rares, une variante brodée…) : `IDEES-CARTES.md`.
+fond pailleté des rares, une variante brodée…) : `IDEES-CARTES.md`. Le
+magazine pour enfants qui offrait ce sachet a donné douze idées de jeux, de
+supports et de diffusion (observer puis répondre, la phrase cachée, le
+théâtre de papier à découper, la pochette découverte offerte, les dessins
+d'enfants…) : `IDEES-MAGAZINE.md`.
 
 ### Le son de l'ouverture
 

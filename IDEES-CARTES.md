@@ -15,6 +15,9 @@ sachet) et la section « Ce qu'on peut reprendre de Kyara » de
 Les scans ne sont pas dans le dépôt : ce sont les cartes d'une marque, qu'on
 étudie sans les reproduire.
 
+Le sachet était offert en couverture d'un magazine pour enfants : voir
+`IDEES-MAGAZINE.md`.
+
 **Règles qui ne bougent pas** (skill `designer-cartes`) :
 - on reprend les **codes du genre**, jamais l'habillage d'une marque : ni
   logo, ni personnage, ni nom, ni typographie, ni mise en page recopiée ;

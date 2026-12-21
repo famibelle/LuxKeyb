@@ -12,7 +12,8 @@ idées à reprendre une par une, avec pour chacune ce qu'on voit, ce qui
 existe, ce qu'on ferait, ce que ça coûte et comment le vérifier.
 
 Les trois cartes sorties de ce sachet ont leur propre note :
-`IDEES-CARTES.md`.
+`IDEES-CARTES.md`. Le magazine qui l'offrait en couverture a la sienne :
+`IDEES-MAGAZINE.md`.
 
 Il est à la racine, comme `IDEES-A-EXPLORER.md` : une note modifiée ici ne
 déclenche pas de build d'APK. Quand une idée est faite, on la marque
