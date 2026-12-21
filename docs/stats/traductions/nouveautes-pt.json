@@ -1,4 +1,24 @@
 {
+  "57.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Kräizwuert dá estrelas",
+            "texte": "Três para uma grelha sem nenhuma palavra preenchida errada, duas com uma ou duas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão de cada dificuldade. E cada palavra encontrada tem 1 hipótese em 20 de receber um brilho na sua carta; as hipóteses aparecem por baixo dos botões de dificuldade."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "As recompensas do Kräizwuert, em dois ecrãs. 1. A palavra ZENTRUM acabou de ser encontrada: um selo castanho com rebordo dourado, «Bonus surprise !», anuncia «Un brillant sur la carte Zentrum». Por baixo dos botões de dificuldade, a linha «Mot trouvé : brillant 1 sur 20». 2. A grelha está terminada com uma palavra preenchida errada: «Grille terminée, 10 mots sur 10 !» com duas estrelas em três, «Nouveau record en Normal», e o botão Normal passa a mostrar as suas duas estrelas.",
+        "legende": "Estrelas para cada grelha e um brilho a ganhar em cada palavra."
+      }
+    ]
+  },
   "56.0.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "56.0.0",
+ "derniere_version": "57.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "57.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Kräizwuert donne des étoiles",
+       "texte": "Trois pour une grille sans mot rempli de travers, deux avec un ou deux, une au-delà. Une grille dont la solution a été affichée n'en donne pas. Le meilleur résultat s'affiche sur le bouton de chaque difficulté."
+      },
+      {
+       "titre": "Bonus surprise dans Kräizwuert",
+       "texte": "Chaque mot trouvé a une chance sur 20 de recevoir un brillant sur sa carte. Les chances s'affichent sous les boutons de difficulté."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
+     "alt": "Les récompenses de Kräizwuert, en deux écrans. 1. Le mot ZENTRUM vient d'être trouvé : une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte Zentrum ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie avec un mot rempli de travers : « Grille terminée, 10 mots sur 10 ! » et deux étoiles sur trois, « Nouveau record en Normal », et le bouton Normal porte désormais ses deux étoiles.",
+     "legende": "Des étoiles pour chaque grille et un brillant à gagner sur chaque mot."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
+   "image_alt": "Les récompenses de Kräizwuert, en deux écrans. 1. Le mot ZENTRUM vient d'être trouvé : une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte Zentrum ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie avec un mot rempli de travers : « Grille terminée, 10 mots sur 10 ! » et deux étoiles sur trois, « Nouveau record en Normal », et le bouton Normal porte désormais ses deux étoiles.",
+   "image_legende": "Des étoiles pour chaque grille et un brillant à gagner sur chaque mot.",
+   "langue": "fr"
+  },
   {
    "version": "56.0.0",
    "date": "2026-12-21",
@@ -148,35 +182,6 @@
    "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
    "image_alt": "Zuelwuert's rewards, in three screens. 1. Question 3 of 10, 59 + 23 = 82: the gauge says “COMBO · 3 D'AFFILÉE”, 5 points, ×2, and “Un brillant sur la carte zweeanachtzeg”; a brown badge with a gold border announces “Bonus surprise !”. Under the gauge: “Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20”. 2. The summary: two gold stars out of three above “9 / 10”, then “Combo : 22 points”, “Bouquet final : série de 3, +3 points” and “Nouveau record en Normal : ★★☆”, with the numbers written during the game. 3. The difficulty buttons read “Facile ★★★” and “Normal ★★☆”.",
    "image_legende": "Zuelwuert now has its combo, surprise bonus and stars."
-  },
-  {
-   "version": "52.5.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Mastery jackpot in reviews",
-       "texte": "When a review takes a word to “learnt”, its card gets a shine for good, a gold “Learnt!” badge says so and the session summary lists the words learnt. No draw involved: your memory wins it. A word you typed yourself on the keyboard that reaches “learnt” gets its shine too."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_revisions_jackpot_5250.png",
-     "alt": "The mastery jackpot in reviews, in two screens. 1. Widderhuelen, card 2 of 2: above the next card, a brown badge with a gold border says “Acquis !” and “La carte « Hond » brille désormais”. 2. The session summary: “Session terminée”, “2 sur 2 retrouvés.” and, in orange, “Acquis aujourd'hui : Hond. Ces cartes brillent désormais.”",
-     "legende": "A word that becomes “learnt” in a review gets a shine for good."
-    }
-   ],
-   "image": "Screenshots/lux_revisions_jackpot_5250.png",
-   "image_alt": "The mastery jackpot in reviews, in two screens. 1. Widderhuelen, card 2 of 2: above the next card, a brown badge with a gold border says “Acquis !” and “La carte « Hond » brille désormais”. 2. The session summary: “Session terminée”, “2 sur 2 retrouvés.” and, in orange, “Acquis aujourd'hui : Hond. Ces cartes brillent désormais.”",
-   "image_legende": "A word that becomes “learnt” in a review gets a shine for good."
   }
  ]
 }
