@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.4.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertplaz se joue sur la table de jeu.** La traduction gagnée et la grille sont posées ensemble sur le tapis vert d'eau du jeu, chaque case en relief, et les mots à placer deviennent des tuiles de bois qu'on prend : cernées une fois choisies, creusées une fois posées, vertes une fois gagnées, avec une encre plus foncée qui se lit mieux. L'entrée du carnet rejoint l'en-tête, comme dans les six autres jeux, avec les règles et les crédits derrière le « ? » et la nouvelle grille dans son icône ; la difficulté se choisit dans une pilule, une barre montre les mots justes, et « Solution » devient un bouton cerné. Avec Wuertplaz, les sept jeux sont désormais tous sur la même table.
+
 ## [70.3.0] - 2026-12-21
 
 ### ✨ Nouveautés
