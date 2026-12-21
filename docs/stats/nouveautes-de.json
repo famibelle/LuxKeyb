@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "56.0.0",
+ "derniere_version": "57.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "57.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Kräizwuert donne des étoiles",
+       "texte": "Trois pour une grille sans mot rempli de travers, deux avec un ou deux, une au-delà. Une grille dont la solution a été affichée n'en donne pas. Le meilleur résultat s'affiche sur le bouton de chaque difficulté."
+      },
+      {
+       "titre": "Bonus surprise dans Kräizwuert",
+       "texte": "Chaque mot trouvé a une chance sur 20 de recevoir un brillant sur sa carte. Les chances s'affichent sous les boutons de difficulté."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
+     "alt": "Les récompenses de Kräizwuert, en deux écrans. 1. Le mot ZENTRUM vient d'être trouvé : une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte Zentrum ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie avec un mot rempli de travers : « Grille terminée, 10 mots sur 10 ! » et deux étoiles sur trois, « Nouveau record en Normal », et le bouton Normal porte désormais ses deux étoiles.",
+     "legende": "Des étoiles pour chaque grille et un brillant à gagner sur chaque mot."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
+   "image_alt": "Les récompenses de Kräizwuert, en deux écrans. 1. Le mot ZENTRUM vient d'être trouvé : une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte Zentrum ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie avec un mot rempli de travers : « Grille terminée, 10 mots sur 10 ! » et deux étoiles sur trois, « Nouveau record en Normal », et le bouton Normal porte désormais ses deux étoiles.",
+   "image_legende": "Des étoiles pour chaque grille et un brillant à gagner sur chaque mot.",
+   "langue": "fr"
+  },
   {
    "version": "56.0.0",
    "date": "2026-12-21",
@@ -148,35 +182,6 @@
    "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
    "image_alt": "Die Belohnungen von Zuelwuert, in drei Bildschirmen. 1. Frage 3 von 10, 59 + 23 = 82: Die Leiste zeigt „COMBO · 3 D'AFFILÉE“, 5 Punkte, ×2, und „Un brillant sur la carte zweeanachtzeg“; ein braunes Schild mit goldenem Rand meldet „Bonus surprise !“. Unter der Leiste: „Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20“. 2. Die Bilanz: zwei von drei goldenen Sternen über „9 / 10“, dann „Combo : 22 points“, „Bouquet final : série de 3, +3 points“ und „Nouveau record en Normal : ★★☆“, mit den geschriebenen Zahlen der Partie. 3. Die Tasten der Schwierigkeitsgrade zeigen „Facile ★★★“ und „Normal ★★☆“.",
    "image_legende": "Zuelwuert hat jetzt seine Combo, seinen Überraschungsbonus und seine Sterne."
-  },
-  {
-   "version": "52.5.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Meisterschafts-Jackpot in den Wiederholungen",
-       "texte": "Wenn eine Wiederholung ein Wort auf „gelernt“ bringt, bekommt seine Karte dauerhaft Glanz, ein goldenes „Gelernt!“ sagt es an, und die Bilanz der Sitzung listet die gelernten Wörter. Keine Ziehung: Ihr Gedächtnis gewinnt ihn. Ein Wort, das Sie selbst über die Tastatur geschrieben haben und das „gelernt“ erreicht, bekommt ebenfalls seinen Glanz."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_revisions_jackpot_5250.png",
-     "alt": "Der Meisterschafts-Jackpot in den Wiederholungen, in zwei Bildschirmen. 1. Widderhuelen, Karte 2 von 2: Über der nächsten Karte zeigt ein braunes Schild mit goldenem Rand „Acquis !“ und „La carte « Hond » brille désormais“. 2. Die Bilanz der Sitzung: „Session terminée“, „2 sur 2 retrouvés.“ und in Orange „Acquis aujourd'hui : Hond. Ces cartes brillent désormais.“",
-     "legende": "Ein Wort, das in der Wiederholung „gelernt“ wird, bekommt dauerhaft Glanz."
-    }
-   ],
-   "image": "Screenshots/lux_revisions_jackpot_5250.png",
-   "image_alt": "Der Meisterschafts-Jackpot in den Wiederholungen, in zwei Bildschirmen. 1. Widderhuelen, Karte 2 von 2: Über der nächsten Karte zeigt ein braunes Schild mit goldenem Rand „Acquis !“ und „La carte « Hond » brille désormais“. 2. Die Bilanz der Sitzung: „Session terminée“, „2 sur 2 retrouvés.“ und in Orange „Acquis aujourd'hui : Hond. Ces cartes brillent désormais.“",
-   "image_legende": "Ein Wort, das in der Wiederholung „gelernt“ wird, bekommt dauerhaft Glanz."
   }
  ]
 }

@@ -1,4 +1,24 @@
 {
+  "57.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Kräizwuert vergibt Sterne",
+            "texte": "Drei für ein Gitter ohne falsch ausgefülltes Wort, zwei bei einem oder zwei, einer darüber hinaus. Ein Gitter, dessen Lösung angezeigt wurde, gibt keine. Ihr bestes Ergebnis steht auf der Taste jedes Schwierigkeitsgrads. Und jedes gefundene Wort hat eine Chance von 1 zu 20 auf einen Glanz auf seiner Karte; die Chancen stehen unter den Tasten der Schwierigkeitsgrade."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Belohnungen von Kräizwuert, in zwei Bildschirmen. 1. Das Wort ZENTRUM wurde gerade gefunden: Ein braunes Schild mit goldenem Rand, „Bonus surprise !“, meldet „Un brillant sur la carte Zentrum“. Unter den Tasten der Schwierigkeitsgrade die Zeile „Mot trouvé : brillant 1 sur 20“. 2. Das Gitter ist mit einem falsch ausgefüllten Wort fertig: „Grille terminée, 10 mots sur 10 !“ mit zwei von drei Sternen, „Nouveau record en Normal“, und die Taste Normal trägt nun ihre zwei Sterne.",
+        "legende": "Sterne für jedes Gitter und ein Glanz für jedes Wort zu gewinnen."
+      }
+    ]
+  },
   "56.0.0": {
     "intro": "",
     "sections": [

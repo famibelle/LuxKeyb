@@ -1,4 +1,24 @@
 {
+  "57.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Kräizwuert gives stars",
+            "texte": "Three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on each difficulty button. And each word found has 1 chance in 20 of getting a shine on its card; the odds are shown under the difficulty buttons."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Kräizwuert's rewards, in two screens. 1. The word ZENTRUM has just been found: a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte Zentrum”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished with one word filled in wrong: “Grille terminée, 10 mots sur 10 !” with two stars out of three, “Nouveau record en Normal”, and the Normal button now carries its two stars.",
+        "legende": "Stars for each grid and a shine to win on each word."
+      }
+    ]
+  },
   "56.0.0": {
     "intro": "",
     "sections": [
