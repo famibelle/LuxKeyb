@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.9.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertsich dit le sens du mot trouvé, et donne des indices.** Le bandeau gris qui annonçait chaque mot laisse place à une étiquette « MOT · traduction » qui surgit au-dessus du mot dans la grille, cernée de sa couleur, et monte en s'effaçant ; les points partent de sous le mot et filent jusqu'au score. Le carillon du mot trouvé monte d'un demi-ton à chaque mot de la grille. Et un bouton « 💡 Indice » s'ajoute à la liste : deux par grille, chacun entoure d'orange la première lettre d'un mot qui reste à trouver, sur une petite gamme qui glisse vers le haut et finit en scintillement. Le mot indiqué rapporte la moitié de ses points, mais rejoint le carnet comme les autres. La règle, derrière le « ? », le dit aussi.
+
 ## [70.8.0] - 2026-12-21
 
 ### ✨ Nouveautés

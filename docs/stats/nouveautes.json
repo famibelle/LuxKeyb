@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.7.0",
+ "derniere_version": "70.8.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.8.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertsich se trace au surligneur, et chaque mot garde sa couleur",
+       "texte": "Le doigt ne colore plus les cases une à une : une gélule orange pâle s'étire sous lui d'une lettre à l'autre, en ligne droite ou en diagonale, et laisse lire les lettres à travers. Un mot trouvé la fait virer au vert un instant, puis ses lettres prennent une couleur à lui, jaune, rose, bleu ciel, vert anis, lilas, orange, menthe ou pêche, avec une encre foncée de la même famille. À la fin, la grille est un patchwork de ce qu'on a trouvé. Dans la liste, le mot prend la même couleur et se barre, coché, à côté de sa traduction. Un tracé qui ne donne rien s'efface sans bruit, et un mot déjà trouvé ne se compte plus deux fois."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7080.png",
+     "alt": "Wuertsich avant et après, à 3 mots sur 5. À gauche, l'ancien écran : les lettres des mots trouvés en vert foncé, un mot en cours de tracé sur des cases jaunes et la liste avec des coches vertes. À droite, le nouveau : ZÄITCHE en bleu ciel, OKTOBER en jaune et MUSSEN en rose dans la grille, une gélule orange pâle posée sur P-E-C-H pour le mot en cours de tracé, et dans la liste OKTOBER, MUSSEN et ZÄITCHE des mêmes couleurs, cochés et barrés, puis PECHT et KRUNN encore en puces blanches.",
+     "legende": "À gauche avant, à droite maintenant."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7080.png",
+   "image_alt": "Wuertsich avant et après, à 3 mots sur 5. À gauche, l'ancien écran : les lettres des mots trouvés en vert foncé, un mot en cours de tracé sur des cases jaunes et la liste avec des coches vertes. À droite, le nouveau : ZÄITCHE en bleu ciel, OKTOBER en jaune et MUSSEN en rose dans la grille, une gélule orange pâle posée sur P-E-C-H pour le mot en cours de tracé, et dans la liste OKTOBER, MUSSEN et ZÄITCHE des mêmes couleurs, cochés et barrés, puis PECHT et KRUNN encore en puces blanches.",
+   "image_legende": "À gauche avant, à droite maintenant."
+  },
   {
    "version": "70.7.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_kraizwuert_7030.png",
    "image_alt": "Kräizwuert avant et après, avec 4 mots trouvés sur 10 et le cri « Wonnerbar ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et bleu, la définition sur un bandeau blanc, une grille de cases plates avec le mot choisi en bleu, le pavé de lettres, puis les boutons « Nouvelle grille » violet et « Solution » gris et la liste des définitions, celles résolues en gris pâle. À droite, le nouveau : l'en-tête de Kräizwuert en rose avec les icônes « ? » et nouvelle grille, la difficulté en pilule avec « Normal » en rose, 4 mots sur 10 autour d'une barre rose, la définition « voiture · 5 lettres » en carte blanche au-dessus de la grille sur un tapis rose pâle, des cases en relief avec les mots trouvés en vert et le mot choisi en rose, le message « aktuell — s'écrit en minuscules. », le pavé en touches de relief et un bouton cerné « Solution ».",
-   "image_legende": "À gauche avant, à droite maintenant."
-  },
-  {
-   "version": "70.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertsich se joue sur la table de jeu",
-       "texte": "La grille est posée sur le tapis violet du jeu, chaque lettre en tuile : elle jaunit sous le doigt pendant le tracé, puis passe au vert foncé une fois le mot trouvé, bien plus lisible que l'ancien vert clair. L'en-tête montre enfin le nom du jeu, avec le nombre de mots trouvés et le score autour d'une barre de progression, et les mots à trouver s'affichent en carte blanche avec leur traduction. Une règle du jeu, qui manquait, rejoint celle du bonus derrière le « ? » ; la nouvelle grille passe dans l'icône de l'en-tête."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7020.png",
-     "alt": "Wuertsich avant et après. À gauche, l'ancien écran : « Mots luxembourgeois » en titre, une grille de cases plates avec les mots trouvés en vert clair sous des lettres blanches, un grand bouton violet « Nouvelle grille », la liste des mots et la règle du bonus en bas. À droite, le nouveau : l'en-tête de Wuertsich avec les icônes « ? » et nouvelle grille, 3 mots trouvés sur 5 et 240 points autour d'une barre violette, la grille de tuiles de lettres sur un tapis violet clair avec REENEN en vert foncé et TRAPEE en cours de tracé en jaune, et les mots à trouver en carte blanche : WAND, FLEESCH et REENEN cochés, TRAPEEZ et DRÉCK encore à trouver.",
-     "legende": "À gauche avant, à droite maintenant."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7020.png",
-   "image_alt": "Wuertsich avant et après. À gauche, l'ancien écran : « Mots luxembourgeois » en titre, une grille de cases plates avec les mots trouvés en vert clair sous des lettres blanches, un grand bouton violet « Nouvelle grille », la liste des mots et la règle du bonus en bas. À droite, le nouveau : l'en-tête de Wuertsich avec les icônes « ? » et nouvelle grille, 3 mots trouvés sur 5 et 240 points autour d'une barre violette, la grille de tuiles de lettres sur un tapis violet clair avec REENEN en vert foncé et TRAPEE en cours de tracé en jaune, et les mots à trouver en carte blanche : WAND, FLEESCH et REENEN cochés, TRAPEEZ et DRÉCK encore à trouver.",
    "image_legende": "À gauche avant, à droite maintenant."
   }
  ]

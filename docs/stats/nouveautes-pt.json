@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.7.0",
+ "derniere_version": "70.8.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.8.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertsich traça-se com marcador, e cada palavra guarda a sua cor",
+       "texte": "O dedo já não pinta as casas uma a uma: uma cápsula laranja-clara estica-se por baixo dele de letra em letra, em linha reta ou em diagonal, e deixa ler as letras através. Uma palavra encontrada fá-la ficar verde por um instante, depois as suas letras ganham uma cor só delas, amarelo, rosa, azul-céu, verde-lima, lilás, laranja, menta ou pêssego, com uma tinta escura da mesma família. No fim, a grelha é uma manta de retalhos do que se encontrou. Na lista, a palavra ganha a mesma cor e fica riscada, assinalada, ao lado da tradução. Um traço que não dá nada apaga-se sem som, e uma palavra já encontrada deixa de contar duas vezes."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7080.png",
+     "alt": "O Wuertsich antes e depois, com 3 de 5 palavras. À esquerda, o ecrã antigo: as letras das palavras encontradas a verde-escuro, uma palavra a ser traçada em casas amarelas e a lista com visto verde. À direita, o novo: ZÄITCHE a azul-céu, OKTOBER a amarelo e MUSSEN a rosa na grelha, uma cápsula laranja-clara sobre P-E-C-H para a palavra a ser traçada, e na lista OKTOBER, MUSSEN e ZÄITCHE nas mesmas cores, assinaladas e riscadas, depois PECHT e KRUNN ainda em etiquetas brancas.",
+     "legende": "Antes à esquerda, agora à direita."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7080.png",
+   "image_alt": "O Wuertsich antes e depois, com 3 de 5 palavras. À esquerda, o ecrã antigo: as letras das palavras encontradas a verde-escuro, uma palavra a ser traçada em casas amarelas e a lista com visto verde. À direita, o novo: ZÄITCHE a azul-céu, OKTOBER a amarelo e MUSSEN a rosa na grelha, uma cápsula laranja-clara sobre P-E-C-H para a palavra a ser traçada, e na lista OKTOBER, MUSSEN e ZÄITCHE nas mesmas cores, assinaladas e riscadas, depois PECHT e KRUNN ainda em etiquetas brancas.",
+   "image_legende": "Antes à esquerda, agora à direita."
+  },
   {
    "version": "70.7.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_kraizwuert_7030.png",
    "image_alt": "O Kräizwuert antes e depois, com 4 de 10 palavras encontradas e o grito «Wonnerbar!» no ecrã. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e azul, a definição numa faixa branca, uma grelha de casas planas com a palavra escolhida a azul, o teclado de letras, depois os botões «Nouvelle grille» roxo e «Solution» cinzento e a lista das definições, as resolvidas em cinzento-claro. À direita, o novo: o cabeçalho do Kräizwuert a cor-de-rosa com os ícones «?» e nova grelha, a dificuldade numa pílula com «Normal» a cor-de-rosa, 4 de 10 palavras à volta de uma barra cor-de-rosa, a definição «voiture · 5 lettres» num cartão branco por cima da grelha sobre um tapete cor-de-rosa claro, casas em relevo com as palavras encontradas a verde e a palavra escolhida a cor-de-rosa, a mensagem «aktuell — s'écrit en minuscules.», o teclado de letras com teclas em relevo e um botão contornado «Solution».",
-   "image_legende": "Antes à esquerda, agora à direita."
-  },
-  {
-   "version": "70.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertsich joga-se na mesa de jogo",
-       "texte": "A grelha está pousada no tapete roxo do jogo, cada letra numa peça: fica amarela debaixo do dedo durante o traçado e depois verde-escura quando a palavra é encontrada, muito mais legível do que o antigo verde-claro. O cabeçalho mostra finalmente o nome do jogo, com o número de palavras encontradas e a pontuação à volta de uma barra de progresso, e as palavras a encontrar aparecem num cartão branco com a sua tradução. Uma regra do jogo, que faltava, junta-se à do bónus atrás do «?»; a nova grelha passa para o ícone do cabeçalho."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7020.png",
-     "alt": "O Wuertsich antes e depois. À esquerda, o ecrã antigo: «Mots luxembourgeois» como título, uma grelha de casas planas com as palavras encontradas em verde-claro sob letras brancas, um grande botão roxo «Nouvelle grille», a lista de palavras e a regra do bónus em baixo. À direita, o novo: o cabeçalho do Wuertsich com os ícones «?» e nova grelha, 3 de 5 palavras encontradas e 240 pontos à volta de uma barra roxa, a grelha de peças de letras sobre um tapete roxo-claro com REENEN a verde-escuro e TRAPEE a amarelo durante o traçado, e as palavras a encontrar num cartão branco: WAND, FLEESCH e REENEN assinaladas, TRAPEEZ e DRÉCK ainda por encontrar.",
-     "legende": "Antes à esquerda, agora à direita."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7020.png",
-   "image_alt": "O Wuertsich antes e depois. À esquerda, o ecrã antigo: «Mots luxembourgeois» como título, uma grelha de casas planas com as palavras encontradas em verde-claro sob letras brancas, um grande botão roxo «Nouvelle grille», a lista de palavras e a regra do bónus em baixo. À direita, o novo: o cabeçalho do Wuertsich com os ícones «?» e nova grelha, 3 de 5 palavras encontradas e 240 pontos à volta de uma barra roxa, a grelha de peças de letras sobre um tapete roxo-claro com REENEN a verde-escuro e TRAPEE a amarelo durante o traçado, e as palavras a encontrar num cartão branco: WAND, FLEESCH e REENEN assinaladas, TRAPEEZ e DRÉCK ainda por encontrar.",
    "image_legende": "Antes à esquerda, agora à direita."
   }
  ]

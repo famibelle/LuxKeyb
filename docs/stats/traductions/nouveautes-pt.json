@@ -1,4 +1,24 @@
 {
+  "70.8.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertsich traça-se com marcador, e cada palavra guarda a sua cor",
+            "texte": "O dedo já não pinta as casas uma a uma: uma cápsula laranja-clara estica-se por baixo dele de letra em letra, em linha reta ou em diagonal, e deixa ler as letras através. Uma palavra encontrada fá-la ficar verde por um instante, depois as suas letras ganham uma cor só delas, amarelo, rosa, azul-céu, verde-lima, lilás, laranja, menta ou pêssego, com uma tinta escura da mesma família. No fim, a grelha é uma manta de retalhos do que se encontrou. Na lista, a palavra ganha a mesma cor e fica riscada, assinalada, ao lado da tradução. Um traço que não dá nada apaga-se sem som, e uma palavra já encontrada deixa de contar duas vezes."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O Wuertsich antes e depois, com 3 de 5 palavras. À esquerda, o ecrã antigo: as letras das palavras encontradas a verde-escuro, uma palavra a ser traçada em casas amarelas e a lista com visto verde. À direita, o novo: ZÄITCHE a azul-céu, OKTOBER a amarelo e MUSSEN a rosa na grelha, uma cápsula laranja-clara sobre P-E-C-H para a palavra a ser traçada, e na lista OKTOBER, MUSSEN e ZÄITCHE nas mesmas cores, assinaladas e riscadas, depois PECHT e KRUNN ainda em etiquetas brancas.",
+        "legende": "Antes à esquerda, agora à direita."
+      }
+    ]
+  },
   "70.7.0": {
     "intro": "",
     "sections": [

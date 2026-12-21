@@ -1,4 +1,24 @@
 {
+  "70.8.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertsich wird mit dem Textmarker gezogen, und jedes Wort behält seine Farbe",
+            "texte": "Der Finger färbt die Felder nicht mehr einzeln: Eine hellorange Kapsel dehnt sich unter ihm von Buchstabe zu Buchstabe, gerade oder diagonal, und lässt die Buchstaben durchscheinen. Ein gefundenes Wort färbt sie kurz grün, dann bekommen seine Buchstaben eine eigene Farbe, gelb, rosa, himmelblau, hellgrün, lila, orange, mintgrün oder pfirsich, mit einer dunklen Schrift derselben Farbfamilie. Am Ende ist das Raster ein Flickenteppich aus allem, was man gefunden hat. In der Liste bekommt das Wort dieselbe Farbe und wird abgehakt und durchgestrichen, neben seiner Übersetzung. Ein Zug, der nichts ergibt, verschwindet lautlos, und ein schon gefundenes Wort zählt nicht mehr doppelt."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertsich vorher und nachher, bei 3 von 5 Wörtern. Links der alte Bildschirm: die Buchstaben der gefundenen Wörter dunkelgrün, ein Wort im Zug auf gelben Feldern und die Liste mit grünen Haken. Rechts der neue: ZÄITCHE himmelblau, OKTOBER gelb und MUSSEN rosa im Raster, eine hellorange Kapsel über P-E-C-H für das Wort im Zug, und in der Liste OKTOBER, MUSSEN und ZÄITCHE in denselben Farben, abgehakt und durchgestrichen, dann PECHT und KRUNN noch in weißen Etiketten.",
+        "legende": "Links vorher, rechts jetzt."
+      }
+    ]
+  },
   "70.7.0": {
     "intro": "",
     "sections": [
