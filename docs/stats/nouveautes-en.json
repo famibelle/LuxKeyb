@@ -1,9 +1,70 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "60.0.0",
+ "derniere_version": "62.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "62.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertmix répond à chaque geste",
+       "texte": "Poser ou retirer une lettre fait un tic ; un mot remis dans l'ordre sonne ; le combo qui passe à ×2 ou ×3 et l'objectif du chemin atteint font un palier ; le bonus surprise et le dernier mot d'une partie sans mot passé, un grand moment sous la pastille dorée. Un essai de travers ne fait rien, et le record sonne au bilan."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": null,
+       "texte": "Dans Wuertmix, la pastille de l'objectif du chemin ne cache plus la pastille dorée d'un bonus gagné sur le même mot."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "version": "61.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Zuelwuert answers every gesture",
+       "texte": "A right answer chimes; the combo reaching ×2 or ×3 and a joker won make a step; the surprise bonus and a perfect game, a big moment under the gold badge. After a right answer, each wheel of the counter clicks as it stops, the units first, as the number is said. A mistake does nothing, and a record chimes in the summary."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_6100.png",
+     "alt": "Two Zuelwuert screens. 1. Question 3 of 10: 23 + 59 = 82 on the counter, “zweeanachtzeg” in green, the “Combo · 3 d'affilée” gauge at ×2 with “Joker gagné” and “Un brillant sur la carte zweeanachtzeg”, and the gold “Bonus surprise !” badge. 2. The summary: two stars out of three, 9 out of 10, and “Nouveau record en Normal”.",
+     "legende": "The counter clicks, the bonus and the record chime."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_6100.png",
+   "image_alt": "Two Zuelwuert screens. 1. Question 3 of 10: 23 + 59 = 82 on the counter, “zweeanachtzeg” in green, the “Combo · 3 d'affilée” gauge at ×2 with “Joker gagné” and “Un brillant sur la carte zweeanachtzeg”, and the gold “Bonus surprise !” badge. 2. The summary: two stars out of three, 9 out of 10, and “Nouveau record en Normal”.",
+   "image_legende": "The counter clicks, the bonus and the record chime."
+  },
   {
    "version": "60.0.0",
    "date": "2026-12-21",
@@ -167,68 +228,6 @@
    "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
    "image_alt": "Wuertplaz's rewards, in two screens. 1. The word UFÄNKE has just been locked in: the green card gives its meaning, “commencer, allumer”, and a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte ufänke”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished after one take-back: “Grille terminée, 10 mots”, then “Nouveau record :” two stars out of three, “bien joué”, and the Normal button now carries its two stars.",
    "image_legende": "A record per difficulty and a shine to win on each word."
-  },
-  {
-   "version": "57.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Kräizwuert gives stars",
-       "texte": "Three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on each difficulty button."
-      },
-      {
-       "titre": "Surprise bonus in Kräizwuert",
-       "texte": "Each word found has 1 chance in 20 of getting a shine on its card. The odds are shown under the difficulty buttons."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
-     "alt": "Kräizwuert's rewards, in two screens. 1. The word ZENTRUM has just been found: a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte Zentrum”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished with one word filled in wrong: “Grille terminée, 10 mots sur 10 !” with two stars out of three, “Nouveau record en Normal”, and the Normal button now carries its two stars.",
-     "legende": "Stars for each grid and a shine to win on each word."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
-   "image_alt": "Kräizwuert's rewards, in two screens. 1. The word ZENTRUM has just been found: a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte Zentrum”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished with one word filled in wrong: “Grille terminée, 10 mots sur 10 !” with two stars out of three, “Nouveau record en Normal”, and the Normal button now carries its two stars.",
-   "image_legende": "Stars for each grid and a shine to win on each word."
-  },
-  {
-   "version": "56.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertsich has its surprise bonus",
-       "texte": "Each word found in the grid can get a shine on its card (1 chance in 20) or have its points doubled (3 in 20). The odds are shown under the title and the rule under the word list."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_bonus_5600.png",
-     "alt": "Wuertsich's surprise bonus, in two screens. 1. The word KÉIS has just been found: the banner says “Mot trouvé : KÉIS (+40 pts)” and “Un brillant sur la carte Kéis”, and a brown badge with a gold border, “Bonus surprise !”, lands on the grid. 2. The word EENT: “Points doublés : +40”. Under the list of words to find, the rule of the surprise bonus.",
-     "legende": "Each word found can win a shine or double points."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_bonus_5600.png",
-   "image_alt": "Wuertsich's surprise bonus, in two screens. 1. The word KÉIS has just been found: the banner says “Mot trouvé : KÉIS (+40 pts)” and “Un brillant sur la carte Kéis”, and a brown badge with a gold border, “Bonus surprise !”, lands on the grid. 2. The word EENT: “Points doublés : +40”. Under the list of words to find, the rule of the surprise bonus.",
-   "image_legende": "Each word found can win a shine or double points."
   }
  ]
 }

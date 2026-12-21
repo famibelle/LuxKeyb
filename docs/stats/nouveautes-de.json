@@ -1,9 +1,70 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "60.0.0",
+ "derniere_version": "62.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "62.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertmix répond à chaque geste",
+       "texte": "Poser ou retirer une lettre fait un tic ; un mot remis dans l'ordre sonne ; le combo qui passe à ×2 ou ×3 et l'objectif du chemin atteint font un palier ; le bonus surprise et le dernier mot d'une partie sans mot passé, un grand moment sous la pastille dorée. Un essai de travers ne fait rien, et le record sonne au bilan."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": null,
+       "texte": "Dans Wuertmix, la pastille de l'objectif du chemin ne cache plus la pastille dorée d'un bonus gagné sur le même mot."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "version": "61.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Zuelwuert antwortet auf jede Geste",
+       "texte": "Eine richtige Antwort klingt; die Combo, die auf ×2 oder ×3 steigt, und ein gewonnener Joker sind eine Stufe; der Überraschungsbonus und eine fehlerfreie Partie ein großer Moment unter dem goldenen Schild. Nach einer richtigen Antwort klickt jedes Rad des Zählers beim Anhalten, die Einer zuerst, so wie die Zahl gesprochen wird. Ein Fehler bewirkt nichts, und ein Rekord klingt in der Bilanz."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_6100.png",
+     "alt": "Zwei Bildschirme von Zuelwuert. 1. Frage 3 von 10: 23 + 59 = 82 auf dem Zähler, „zweeanachtzeg“ in Grün, die Anzeige „Combo · 3 d'affilée“ auf ×2 mit „Joker gagné“ und „Un brillant sur la carte zweeanachtzeg“, und das goldene Schild „Bonus surprise !“. 2. Die Bilanz: zwei von drei Sternen, 9 von 10 und „Nouveau record en Normal“.",
+     "legende": "Der Zähler klickt, Bonus und Rekord klingen."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_6100.png",
+   "image_alt": "Zwei Bildschirme von Zuelwuert. 1. Frage 3 von 10: 23 + 59 = 82 auf dem Zähler, „zweeanachtzeg“ in Grün, die Anzeige „Combo · 3 d'affilée“ auf ×2 mit „Joker gagné“ und „Un brillant sur la carte zweeanachtzeg“, und das goldene Schild „Bonus surprise !“. 2. Die Bilanz: zwei von drei Sternen, 9 von 10 und „Nouveau record en Normal“.",
+   "image_legende": "Der Zähler klickt, Bonus und Rekord klingen."
+  },
   {
    "version": "60.0.0",
    "date": "2026-12-21",
@@ -167,68 +228,6 @@
    "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
    "image_alt": "Die Belohnungen von Wuertplaz, in zwei Bildschirmen. 1. Das Wort UFÄNKE ist gerade eingerastet: Die grüne Karte gibt seine Bedeutung, „commencer, allumer“, und ein braunes Schild mit goldenem Rand, „Bonus surprise !“, meldet „Un brillant sur la carte ufänke“. Unter den Tasten der Schwierigkeitsgrade die Zeile „Mot trouvé : brillant 1 sur 20“. 2. Das Gitter ist nach einer Rücknahme fertig: „Grille terminée, 10 mots“, dann „Nouveau record :“ zwei von drei Sternen, „bien joué“, und die Taste Normal trägt nun ihre zwei Sterne.",
    "image_legende": "Ein Rekord je Schwierigkeitsgrad und ein Glanz für jedes Wort zu gewinnen."
-  },
-  {
-   "version": "57.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Kräizwuert vergibt Sterne",
-       "texte": "Drei für ein Gitter ohne falsch ausgefülltes Wort, zwei bei einem oder zwei, einer darüber hinaus. Ein Gitter, dessen Lösung angezeigt wurde, gibt keine. Ihr bestes Ergebnis steht auf der Taste jedes Schwierigkeitsgrads."
-      },
-      {
-       "titre": "Überraschungsbonus in Kräizwuert",
-       "texte": "Jedes gefundene Wort hat eine Chance von 1 zu 20 auf einen Glanz auf seiner Karte. Die Chancen stehen unter den Tasten der Schwierigkeitsgrade."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
-     "alt": "Die Belohnungen von Kräizwuert, in zwei Bildschirmen. 1. Das Wort ZENTRUM wurde gerade gefunden: Ein braunes Schild mit goldenem Rand, „Bonus surprise !“, meldet „Un brillant sur la carte Zentrum“. Unter den Tasten der Schwierigkeitsgrade die Zeile „Mot trouvé : brillant 1 sur 20“. 2. Das Gitter ist mit einem falsch ausgefüllten Wort fertig: „Grille terminée, 10 mots sur 10 !“ mit zwei von drei Sternen, „Nouveau record en Normal“, und die Taste Normal trägt nun ihre zwei Sterne.",
-     "legende": "Sterne für jedes Gitter und ein Glanz für jedes Wort zu gewinnen."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
-   "image_alt": "Die Belohnungen von Kräizwuert, in zwei Bildschirmen. 1. Das Wort ZENTRUM wurde gerade gefunden: Ein braunes Schild mit goldenem Rand, „Bonus surprise !“, meldet „Un brillant sur la carte Zentrum“. Unter den Tasten der Schwierigkeitsgrade die Zeile „Mot trouvé : brillant 1 sur 20“. 2. Das Gitter ist mit einem falsch ausgefüllten Wort fertig: „Grille terminée, 10 mots sur 10 !“ mit zwei von drei Sternen, „Nouveau record en Normal“, und die Taste Normal trägt nun ihre zwei Sterne.",
-   "image_legende": "Sterne für jedes Gitter und ein Glanz für jedes Wort zu gewinnen."
-  },
-  {
-   "version": "56.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertsich hat seinen Überraschungsbonus",
-       "texte": "Jedes im Gitter gefundene Wort kann einen Glanz auf seiner Karte bekommen (1 von 20) oder doppelte Punkte (3 von 20). Die Chancen stehen unter dem Titel, die Regel unter der Wortliste."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_bonus_5600.png",
-     "alt": "Der Überraschungsbonus von Wuertsich, in zwei Bildschirmen. 1. Das Wort KÉIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : KÉIS (+40 pts)“ und „Un brillant sur la carte Kéis“, und ein braunes Schild mit goldenem Rand, „Bonus surprise !“, legt sich auf das Gitter. 2. Das Wort EENT: „Points doublés : +40“. Unter der Liste der gesuchten Wörter die Regel des Überraschungsbonus.",
-     "legende": "Jedes gefundene Wort kann einen Glanz oder doppelte Punkte gewinnen."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_bonus_5600.png",
-   "image_alt": "Der Überraschungsbonus von Wuertsich, in zwei Bildschirmen. 1. Das Wort KÉIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : KÉIS (+40 pts)“ und „Un brillant sur la carte Kéis“, und ein braunes Schild mit goldenem Rand, „Bonus surprise !“, legt sich auf das Gitter. 2. Das Wort EENT: „Points doublés : +40“. Unter der Liste der gesuchten Wörter die Regel des Überraschungsbonus.",
-   "image_legende": "Jedes gefundene Wort kann einen Glanz oder doppelte Punkte gewinnen."
   }
  ]
 }

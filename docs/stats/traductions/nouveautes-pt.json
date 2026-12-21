@@ -1,4 +1,24 @@
 {
+  "61.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Zuelwuert responde a cada gesto",
+            "texte": "Uma resposta certa soa; o combo que passa a ×2 ou ×3 e o joker ganho são um patamar; o bónus surpresa e a partida sem erros, um grande momento sob o selo dourado. Depois de uma resposta certa, cada roda do contador estala ao parar, as unidades primeiro, como o número se diz. Um erro não faz nada, e o recorde soa no balanço."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs do Zuelwuert. 1. Pergunta 3 de 10: 23 + 59 = 82 no contador, «zweeanachtzeg» a verde, o medidor «Combo · 3 d'affilée» a ×2 com «Joker gagné» e «Un brillant sur la carte zweeanachtzeg», e o selo dourado «Bonus surprise !». 2. O balanço: duas estrelas em três, 9 em 10 e «Nouveau record en Normal».",
+        "legende": "O contador estala, o bónus e o recorde soam."
+      }
+    ]
+  },
   "60.0.0": {
     "intro": "",
     "sections": [

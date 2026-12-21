@@ -1,4 +1,24 @@
 {
+  "61.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Zuelwuert answers every gesture",
+            "texte": "A right answer chimes; the combo reaching ×2 or ×3 and a joker won make a step; the surprise bonus and a perfect game, a big moment under the gold badge. After a right answer, each wheel of the counter clicks as it stops, the units first, as the number is said. A mistake does nothing, and a record chimes in the summary."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two Zuelwuert screens. 1. Question 3 of 10: 23 + 59 = 82 on the counter, “zweeanachtzeg” in green, the “Combo · 3 d'affilée” gauge at ×2 with “Joker gagné” and “Un brillant sur la carte zweeanachtzeg”, and the gold “Bonus surprise !” badge. 2. The summary: two stars out of three, 9 out of 10, and “Nouveau record en Normal”.",
+        "legende": "The counter clicks, the bonus and the record chime."
+      }
+    ]
+  },
   "60.0.0": {
     "intro": "",
     "sections": [
