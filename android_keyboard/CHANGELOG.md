@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [73.3.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertplaz case des mots du dictionnaire officiel.** Les grilles prennent maintenant leurs mots dans le LOD, jusqu'aux mots rares et une poignée de très rares. La difficulté reste celle de la grille (combien de mots partagent la même longueur), pas celle du vocabulaire. Chaque grille promet de nouveau au moins une carte peu commune, et chaque paysage de l'album reste atteignable, nuit comprise.
+- **Le dessin du virus passe sur la carte « Virus ».** Il ornait « Coronavirus », que plus aucune grille ne donne.
+
 ## [73.2.0] - 2026-12-21
 
 ### ✨ Nouveautés

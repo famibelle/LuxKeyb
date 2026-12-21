@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.1.0",
+ "derniere_version": "73.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Kräizwuert fragt Wörter aus dem offiziellen Wörterbuch ab, nach Niveau geordnet",
+       "texte": "Die Gitter kommen jetzt aus dem LOD, und die Schwierigkeit folgt der Lernreihenfolge: „Leicht“ fragt nur Wörter aus den Lehrbüchern A1 und A2 ab, „Normal“ häufige Wörter, „Schwer“ geht bis zu den seltenen. Keine konjugierten Formen mehr und keine Wörter, die niemand lernt. Die leichten Gitter schöpfen aus dreimal mehr Wörtern als vorher."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Kräizwuert: Die letzte Spalte ragt nicht mehr über die Matte hinaus",
+       "texte": "Ein Gitter, das seine ganze Breite nutzte, wurde am rechten Rand abgeschnitten."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7320.png",
+     "alt": "Ein fertiges Kräizwuert-Gitter auf Normal: Verloscht, Hautdokter, Generéis, Zeitung, Opginn und weitere, alle zehn Spalten auf der Matte.",
+     "legende": "Kräizwuert nimmt seine Wörter jetzt aus dem LOD, nach Niveau."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7320.png",
+   "image_alt": "Ein fertiges Kräizwuert-Gitter auf Normal: Verloscht, Hautdokter, Generéis, Zeitung, Opginn und weitere, alle zehn Spalten auf der Matte.",
+   "image_legende": "Kräizwuert nimmt seine Wörter jetzt aus dem LOD, nach Niveau.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
+  },
   {
    "version": "73.1.0",
    "date": "2026-12-21",
@@ -165,36 +207,6 @@
    "image_alt": "Animation einer Wuertriet-Runde. Der Tipp verrät den ersten Buchstaben, E, der grün wird. ENGEM wird gespielt: Wenn die Walzen anhalten, sind E, E und M grün und steigen drei Töne hinauf. Dann EISEM: fünf grüne Buchstaben, Glitzer und das Schild „eisem · notre“ über dem Gitter.",
    "image_legende": "Jeder richtige Buchstabe steigt einen Ton; das gefundene Wort bekommt Glitzer und seine Bedeutung.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.5.0"
-  },
-  {
-   "version": "71.4.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertmix prüft selbst und feiert jedes Wort",
-       "texte": "Kein „Prüfen“-Knopf mehr: Das Wort wird geprüft, sobald sein letzter Buchstabe liegt. Ist es nicht richtig, schüttelt sich die Antwort und ihre Buchstaben kehren zurück, ohne Ton und ohne Meldung, und man versucht es noch einmal. Ist es richtig, werden seine Plättchen grün, Glitzer sprüht, seine Punkte fliegen zur Combo, und die Bedeutungsblase zeigt endlich das luxemburgische Wort neben seiner Übersetzung; das Glockenspiel steigt mit jedem Wort in Folge um einen Halbton. Das nächste Wort kommt von selbst; ein Tippen auf die Matte holt es früher. Perlen begleiten die Runde, voll für ein Wort beim ersten Versuch, golden nach einem Versuch oder einem Tipp. Am Ende zeigt die Bilanz Genauigkeit, Punkte und beste Serie unter einem Konfettiregen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_7140.gif",
-     "alt": "Animation eines Wuertmix-Wortes, „vote“. Die Buchstaben werden als V E T T O N gelegt: Die Antwort schüttelt sich und leert sich. Dann V O T T E N: Die Plättchen werden grün, Glitzer sprüht, „+1“ fliegt zur Combo und die Blase zeigt „Votten · vote“. Das nächste Wort kommt von selbst.",
-     "legende": "Das Wort prüft sich beim letzten Buchstaben: geschüttelt und geleert, wenn falsch, grün und gefeiert, wenn richtig."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_7140.gif",
-   "image_alt": "Animation eines Wuertmix-Wortes, „vote“. Die Buchstaben werden als V E T T O N gelegt: Die Antwort schüttelt sich und leert sich. Dann V O T T E N: Die Plättchen werden grün, Glitzer sprüht, „+1“ fliegt zur Combo und die Blase zeigt „Votten · vote“. Das nächste Wort kommt von selbst.",
-   "image_legende": "Das Wort prüft sich beim letzten Buchstaben: geschüttelt und geleert, wenn falsch, grün und gefeiert, wenn richtig.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
   }
  ]
 }

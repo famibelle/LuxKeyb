@@ -1,4 +1,33 @@
 {
+  "73.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Kräizwuert asks for words from the official dictionary, sorted by level",
+            "texte": "The grids now come from the LOD, and the difficulty follows the learning order: “Easy” only asks for words from the A1 and A2 textbooks, “Normal” for common words, “Hard” goes up to rare ones. No more conjugated forms or words nobody learns. Easy grids draw from five times more words than before."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "Kräizwuert: the last column no longer sticks out of the mat",
+            "texte": "A grid that used its full width was cut off on the right edge."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A finished Normal Kräizwuert grid: Verloscht, Hautdokter, Generéis, Zeitung, Opginn and others, all ten columns on the mat.",
+        "legende": "Kräizwuert now draws its words from the LOD, by level."
+      }
+    ]
+  },
   "73.1.0": {
     "intro": "",
     "sections": [

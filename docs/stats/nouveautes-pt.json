@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.1.0",
+ "derniere_version": "73.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Kräizwuert pede palavras do dicionário oficial, ordenadas por nível",
+       "texte": "As grelhas vêm agora do LOD, e a dificuldade segue a ordem de aprendizagem: «Fácil» só pede palavras dos manuais A1 e A2, «Normal» palavras comuns, «Difícil» vai até às raras. Acabaram-se as formas conjugadas e as palavras que ninguém aprende. As grelhas fáceis vão buscar palavras a um conjunto cinco vezes maior do que antes."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "Kräizwuert: a última coluna já não sai do tapete",
+       "texte": "Uma grelha que ocupava toda a largura era cortada na margem direita."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7320.png",
+     "alt": "Uma grelha Normal do Kräizwuert terminada: Verloscht, Hautdokter, Generéis, Zeitung, Opginn e outras, as dez colunas no tapete.",
+     "legende": "O Kräizwuert tira agora as suas palavras do LOD, por nível."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7320.png",
+   "image_alt": "Uma grelha Normal do Kräizwuert terminada: Verloscht, Hautdokter, Generéis, Zeitung, Opginn e outras, as dez colunas no tapete.",
+   "image_legende": "O Kräizwuert tira agora as suas palavras do LOD, por nível.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
+  },
   {
    "version": "73.1.0",
    "date": "2026-12-21",
@@ -165,36 +207,6 @@
    "image_alt": "Animação de uma partida do Wuertriet. A pista dá a primeira letra, E, que fica verde. Joga-se ENGEM: quando os rolos param, E, E e M ficam verdes e sobem três notas. Depois EISEM: cinco letras verdes, uma chuva de brilhos e a etiqueta «eisem · notre» por cima da grelha.",
    "image_legende": "Cada letra certa sobe uma nota; a palavra encontrada tem os seus brilhos e o seu sentido.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.5.0"
-  },
-  {
-   "version": "71.4.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertmix verifica-se sozinho e festeja cada palavra",
-       "texte": "Acabou o botão «Validar»: a palavra verifica-se assim que a última letra é colocada. Se não estiver certa, a resposta abana e as letras voltam, sem som nem mensagem, e tenta-se outra vez. Se estiver, as peças ficam verdes, salta uma chuva de brilhos, os pontos voam até ao combo, e a bolha do sentido mostra finalmente a palavra luxemburguesa ao lado da tradução; o carrilhão sobe meio tom a cada palavra seguida. A palavra seguinte chega sozinha; um toque no tapete chama-a mais cedo. Pérolas acompanham a partida, cheias para uma palavra encontrada à primeira, douradas depois de uma tentativa ou de uma pista. No fim, o balanço dá a precisão, os pontos e a melhor série sob uma chuva de confettis."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_7140.gif",
-     "alt": "Animação de uma palavra do Wuertmix, «vote». As letras são colocadas como V E T T O N: a resposta abana e esvazia-se. Depois V O T T E N: as peças ficam verdes, saltam brilhos, «+1» voa até ao combo e a bolha mostra «Votten · vote». A palavra seguinte chega sozinha.",
-     "legende": "A palavra verifica-se na última letra: abanada e esvaziada quando errada, verde e festejada quando certa."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_7140.gif",
-   "image_alt": "Animação de uma palavra do Wuertmix, «vote». As letras são colocadas como V E T T O N: a resposta abana e esvazia-se. Depois V O T T E N: as peças ficam verdes, saltam brilhos, «+1» voa até ao combo e a bolha mostra «Votten · vote». A palavra seguinte chega sozinha.",
-   "image_legende": "A palavra verifica-se na última letra: abanada e esvaziada quando errada, verde e festejada quando certa.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
   }
  ]
 }
