@@ -1,4 +1,24 @@
 {
+  "73.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertsich hides words from the official dictionary",
+            "texte": "The words to find now come from the LOD: nouns, verbs, adjectives and adverbs, each with its translation and at least one example sentence. No more place names, acronyms or rare conjugated forms that the grid used to take from the keyboard's dictionary. The essentials missing from your collection still come first."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A Wuertsich grid with Wunneng, Pai and Foto found, Defekt being traced, and Geiereg still to find.",
+        "legende": "Wuertsich now draws its words from the LOD."
+      }
+    ]
+  },
   "73.0.0": {
     "intro": "",
     "sections": [

@@ -1,4 +1,24 @@
 {
+  "73.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertsich versteckt Wörter aus dem offiziellen Wörterbuch",
+            "texte": "Die gesuchten Wörter kommen jetzt aus dem LOD: Substantive, Verben, Adjektive und Adverbien, jedes mit seiner Übersetzung und mindestens einem Beispielsatz. Schluss mit Ortsnamen, Abkürzungen und seltenen konjugierten Formen, die das Gitter aus dem Wörterbuch der Tastatur zog. Die Grundwörter, die in der Sammlung fehlen, kommen weiterhin zuerst."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Ein Wuertsich-Gitter: Wunneng, Pai und Foto gefunden, Defekt wird gerade gezogen, Geiereg fehlt noch.",
+        "legende": "Wuertsich nimmt seine Wörter jetzt aus dem LOD."
+      }
+    ]
+  },
   "73.0.0": {
     "intro": "",
     "sections": [

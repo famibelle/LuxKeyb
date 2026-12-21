@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.0.0",
+ "derniere_version": "73.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertsich versteckt Wörter aus dem offiziellen Wörterbuch",
+       "texte": "Die gesuchten Wörter kommen jetzt aus dem LOD: Substantive, Verben, Adjektive und Adverbien, jedes mit seiner Übersetzung und mindestens einem Beispielsatz. Schluss mit Ortsnamen, Abkürzungen und seltenen konjugierten Formen, die das Gitter aus dem Wörterbuch der Tastatur zog. Die Grundwörter, die in der Sammlung fehlen, kommen weiterhin zuerst."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7310.png",
+     "alt": "Ein Wuertsich-Gitter: Wunneng, Pai und Foto gefunden, Defekt wird gerade gezogen, Geiereg fehlt noch.",
+     "legende": "Wuertsich nimmt seine Wörter jetzt aus dem LOD."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7310.png",
+   "image_alt": "Ein Wuertsich-Gitter: Wunneng, Pai und Foto gefunden, Defekt wird gerade gezogen, Geiereg fehlt noch.",
+   "image_legende": "Wuertsich nimmt seine Wörter jetzt aus dem LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.1.0"
+  },
   {
    "version": "73.0.0",
    "date": "2026-12-21",
@@ -165,48 +195,6 @@
    "image_alt": "Animation eines Wuertmix-Wortes, „vote“. Die Buchstaben werden als V E T T O N gelegt: Die Antwort schüttelt sich und leert sich. Dann V O T T E N: Die Plättchen werden grün, Glitzer sprüht, „+1“ fliegt zur Combo und die Blase zeigt „Votten · vote“. Das nächste Wort kommt von selbst.",
    "image_legende": "Das Wort prüft sich beim letzten Buchstaben: geschüttelt und geleert, wenn falsch, grün und gefeiert, wenn richtig.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
-  },
-  {
-   "version": "71.3.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertplaz: Die Wörter werden an ihren Platz gezogen",
-       "texte": "Ein Wort aus der Liste nimmt man mit dem Finger und legt es auf das Gitter; unterwegs leuchtet die Stelle, an die es passt, stärker auf. Auf einem Feld losgelassen, das es nicht will, wackelt es und kehrt zurück, ohne Ton und ohne Rot. Ein Wort und dann ein Feld antippen geht weiterhin, und das Wort fliegt dann an seinen Platz. Jedes gewonnene Wort bekommt seine eigene Farbe, im Gitter, auf seinem Plättchen und in der Liste der Bedeutungen; Glitzer und das Schild „Wort · Bedeutung“ feiern es, und das Glockenspiel steigt mit jedem Wort in Folge um einen Halbton. Ein falsch gelegtes Wort wird grau, ohne Kreuz und ohne Rot. Am Ende, nach dem Päckchen, zeigt die Bilanz Rücknahmen, beste Serie und Wörter unter einem Konfettiregen, dann fällt jedes Wort mit seiner Bedeutung zurück."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Ein Gitter mit elf Spalten ragt nicht mehr über die Matte hinaus",
-       "texte": "Der Rand der Felder wurde nicht mitgezählt, und die letzte Spalte war auf einem schmalen Telefon abgeschnitten."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7130.gif",
-     "alt": "Animation eines Wuertplaz-Gitters. Das Wort INHALTLECH wird auf eine kurze Stelle gezogen, wackelt und kehrt zurück, mit „Dieses Wort passt hier nicht hin.“ Dann wird NEEL an seinen Platz gezogen: Das lange Wort inhaltlech rastet gelb ein, mit seinem Schild „inhaltlech · lié au contenu“. Dann ZELT: Drei Wörter rasten auf einmal ein, „Art · Neel · Zelt“, jedes in seiner Farbe, mit Glitzer und dem Schild „Art · sorte, espèce“.",
-     "legende": "Ein Wort an seinen Platz ziehen: Die Stelle leuchtet auf, ein abgelehntes Wort kehrt von selbst zurück."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7130.gif",
-   "image_alt": "Animation eines Wuertplaz-Gitters. Das Wort INHALTLECH wird auf eine kurze Stelle gezogen, wackelt und kehrt zurück, mit „Dieses Wort passt hier nicht hin.“ Dann wird NEEL an seinen Platz gezogen: Das lange Wort inhaltlech rastet gelb ein, mit seinem Schild „inhaltlech · lié au contenu“. Dann ZELT: Drei Wörter rasten auf einmal ein, „Art · Neel · Zelt“, jedes in seiner Farbe, mit Glitzer und dem Schild „Art · sorte, espèce“.",
-   "image_legende": "Ein Wort an seinen Platz ziehen: Die Stelle leuchtet auf, ein abgelehntes Wort kehrt von selbst zurück.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
   }
  ]
 }
