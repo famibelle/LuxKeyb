@@ -606,7 +606,7 @@
     <string name="sa_sans_une_seule_reprise">sem uma única correção</string>
     <string name="sa_bien_joue">bem jogado</string>
     <string name="sa_grille_bouclee">grelha concluída</string>
-    <string name="sa_grille_terminee_mots">🎉 Grelha concluída: %1$s palavras\n⭐</string>
+    <string name="sa_grille_terminee_mots">🎉 Grelha concluída: %1$s palavras</string>
     <string name="sa_un_mot_est_la_mauvaise">❌ Há uma palavra no sítio errado. Retire-a e tente outra vez.</string>
     <string name="sa_mot_gagne">Palavra ganha: %1$s, %2$s</string>
     <string name="sa_solution_affichee_cette_grille_ne">💡 Solução mostrada: esta grelha não conta.</string>
@@ -1097,4 +1097,5 @@
     <string name="bonus_chances_brillant">🎁 Palavra encontrada: ✨ brilho 1 em %d</string>
     <string name="bonus_regle_brillant">Bónus surpresa: cada palavra encontrada tem 1 hipótese em 5 de receber um brilho na sua carta. O acaso nunca muda a raridade de uma carta: continua a ser a da palavra.</string>
     <string name="etoiles_regle_grille">Estrelas: três para uma grelha sem nenhuma palavra preenchida errada, duas com uma ou duas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão da dificuldade. Bónus surpresa: cada palavra encontrada tem 1 hipótese em 20 de receber um brilho na sua carta.</string>
+    <string name="etoiles_regle_wuertplaz">Estrelas: três para uma grelha terminada sem retirar nenhuma palavra, duas com uma ou duas retiradas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão da dificuldade. Bónus surpresa: cada palavra fixada tem 1 hipótese em 20 de receber um brilho na sua carta.</string>
 </resources>

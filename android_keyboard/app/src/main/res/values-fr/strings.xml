@@ -606,7 +606,7 @@
     <string name="sa_sans_une_seule_reprise">sans une seule reprise</string>
     <string name="sa_bien_joue">bien joué</string>
     <string name="sa_grille_bouclee">grille bouclée</string>
-    <string name="sa_grille_terminee_mots">🎉 Grille terminée — %1$s mots\n⭐</string>
+    <string name="sa_grille_terminee_mots">🎉 Grille terminée — %1$s mots</string>
     <string name="sa_un_mot_est_la_mauvaise">❌ Un mot est à la mauvaise place. Retirez-le et reprenez.</string>
     <string name="sa_mot_gagne">Mot gagné : %1$s, %2$s</string>
     <string name="sa_solution_affichee_cette_grille_ne">💡 Solution affichée : cette grille ne compte pas.</string>
@@ -1097,4 +1097,5 @@
     <string name="bonus_chances_brillant">🎁 Mot trouvé : ✨ brillant 1 sur %d</string>
     <string name="bonus_regle_brillant">Bonus surprise : chaque mot trouvé a une chance sur 5 de recevoir un brillant sur sa carte. Le hasard ne change jamais la rareté d\'une carte : elle reste celle du mot.</string>
     <string name="etoiles_regle_grille">Étoiles : trois pour une grille sans mot rempli de travers, deux avec un ou deux, une au-delà. Une grille dont la solution a été affichée n\'en donne pas. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bonus surprise : chaque mot trouvé a une chance sur 20 de recevoir un brillant sur sa carte.</string>
+    <string name="etoiles_regle_wuertplaz">Étoiles : trois pour une grille finie sans reprendre un mot, deux avec une ou deux reprises, une au-delà. Une grille dont la solution a été affichée n\'en donne pas. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bonus surprise : chaque mot verrouillé a une chance sur 20 de recevoir un brillant sur sa carte.</string>
 </resources>

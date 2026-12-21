@@ -11169,6 +11169,12 @@ class SettingsActivity : AppCompatActivity() {
             val cartesNeuves = mutableSetOf<Int>()
         }
 
+        /** Le brillant en cours d'affichage au-dessus de la grille, s'il y en a un. */
+        private var pastilleBonus: View? = null
+
+        /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
+        internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
+
         private val memoire by lazy {
             androidx.lifecycle.ViewModelProvider(this)[Partie::class.java]
         }
@@ -11298,6 +11304,20 @@ class SettingsActivity : AppCompatActivity() {
                         })
                     }
                     addView(ligneDifficulte)
+
+                    // Les chances du brillant, toujours à l'écran
+                    // (GAMIFICATION-CARNET.md §10).
+                    val chances = TextView(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = 8 }
+                        text = getString(R.string.bonus_chances_brillant, BonusSurprise.Lot.BRILLANT.surN)
+                        textSize = 11f
+                        gravity = Gravity.CENTER
+                        setTextColor(Color.parseColor("#6D4C41"))
+                    }
+                    addView(chances)
 
                     // La ligne de récompense, au-dessus de la grille : c'est ce
                     // que le joueur gagne, et c'est la seule chose que ce jeu
@@ -11473,7 +11493,8 @@ class SettingsActivity : AppCompatActivity() {
                             setPadding(0, 0, 0, 12)
                         })
                         addView(TextView(activity).apply {
-                            text = getString(R.string.sa_tous_les_mots_vous_sont)
+                            text = getString(R.string.sa_tous_les_mots_vous_sont) +
+                                "\n\n" + getString(R.string.etoiles_regle_wuertplaz)
                             textSize = 14f
                             setLineSpacing(0f, 1.2f)
                             setTextColor(Color.parseColor("#333333"))
@@ -11494,7 +11515,7 @@ class SettingsActivity : AppCompatActivity() {
                     if (DeuxColonnes.actives(activity)) {
                         DeuxColonnes.repartir(
                             this,
-                            enHaut = listOf(entete, ligneDifficulte),
+                            enHaut = listOf(entete, ligneDifficulte, chances),
                             aGauche = listOf(tvRetour, conteneurGrille)
                         )
                     }
@@ -11521,6 +11542,8 @@ class SettingsActivity : AppCompatActivity() {
             gagnesAffiches.clear()
             cartesNeuves.clear()
             retraits = 0
+            Fanfare.retirer(pastilleBonus)
+            pastilleBonus = null
             enleverConfettis()
             enleverPochette()
             surlignerDifficulte()
@@ -11570,12 +11593,46 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun surlignerDifficulte() {
+            val ctx = context ?: return
             for (i in 0 until ligneDifficulte.childCount) {
                 val bouton = ligneDifficulte.getChildAt(i) as Button
                 bouton.setBackgroundColor(
                     if (bouton.tag == difficulte) couleurNeutre else couleurInerte
                 )
+                // Le meilleur résultat de cette difficulté, en étoiles.
+                val niveau = bouton.tag as CrosswordDifficulty
+                val record = Etoiles.record(ctx, cleEtoiles(niveau))
+                bouton.text = getString(niveau.label) + if (record > 0) " " + Etoiles.texte(record) else ""
             }
+        }
+
+        private fun cleEtoiles(niveau: CrosswordDifficulty) = "wuertplaz_" + niveau.name
+
+        /**
+         * Le brillant des mots qui viennent d'être verrouillés : 1 chance sur
+         * 20 par mot. Rend la forme qui brille désormais, ou `null`.
+         */
+        private fun tirerBrillant(nouveaux: List<Int>): String? {
+            val ctx = context ?: return null
+            val grille = session?.grid ?: return null
+            var gagne: String? = null
+            nouveaux.forEach { i ->
+                val forme = grille.words[i].canonical
+                if (BonusSurprise.tirerBrillant(hasard) && Carnet.faireBriller(ctx, forme)) gagne = forme
+            }
+            if (gagne != null) majBoutonCarnet()
+            return gagne
+        }
+
+        /** La pastille du brillant, posée sur la grille ; la carte du sens reste lisible au-dessus. */
+        private fun montrerBrillant(forme: String) {
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            Fanfare.retirer(pastilleBonus)
+            pastilleBonus = Fanfare.afficher(
+                hote, conteneurGrille, getString(R.string.bonus_titre),
+                getString(R.string.bonus_brillant, forme), BonusSurprise.STYLE,
+                !animationsReduites()
+            )
         }
 
         /**
@@ -11820,6 +11877,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             resolus.addAll(nouveaux)
             encarter(nouveaux)
+            val brillant = tirerBrillant(nouveaux)
             rafraichir()
 
             when {
@@ -11834,10 +11892,15 @@ class SettingsActivity : AppCompatActivity() {
                         retraits <= 2 -> 2 to getString(R.string.sa_bien_joue)
                         else -> 1 to getString(R.string.sa_grille_bouclee)
                     }
+                    val record = context?.let { Etoiles.noter(it, cleEtoiles(difficulte), etoiles) } ?: false
+                    surlignerDifficulte()
+                    val note = if (record) getString(R.string.etoiles_record_simple, Etoiles.texte(etoiles))
+                        else Etoiles.texte(etoiles)
                     annoncerCarte(
-                        getString(R.string.sa_grille_terminee_mots, grille.words.size).repeat(etoiles) + "  $mention",
+                        getString(R.string.sa_grille_terminee_mots, grille.words.size) + "\n$note  $mention",
                         couleurJuste
                     )
+                    brillant?.let { montrerBrillant(it) }
                     lancerConfettis()
                     ouvrirPochette()
                     annoncerA11y(
@@ -11845,7 +11908,10 @@ class SettingsActivity : AppCompatActivity() {
                             resources.getQuantityString(R.plurals.etoiles_sur_3, etoiles, etoiles))
                     )
                 }
-                nouveaux.isNotEmpty() -> celebrerGains(nouveaux)
+                nouveaux.isNotEmpty() -> {
+                    celebrerGains(nouveaux)
+                    brillant?.let { montrerBrillant(it) }
+                }
                 grille.words.indices.any { partie.fautif(it) } -> {
                     annoncer(
                         getString(R.string.sa_un_mot_est_la_mauvaise),
@@ -12336,6 +12402,8 @@ class SettingsActivity : AppCompatActivity() {
 
         override fun onDestroyView() {
             super.onDestroyView()
+            Fanfare.retirer(pastilleBonus)
+            pastilleBonus = null
             enleverConfettis()
             enleverPochette()
             fondsCase.clear()
