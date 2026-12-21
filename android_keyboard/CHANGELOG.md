@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [57.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Kräizwuert donne des étoiles.** Trois pour une grille sans mot rempli de travers, deux avec un ou deux, une au-delà. Une grille dont la solution a été affichée n'en donne pas. Le meilleur résultat s'affiche sur le bouton de chaque difficulté.
+- **Bonus surprise dans Kräizwuert.** Chaque mot trouvé a une chance sur 20 de recevoir un brillant sur sa carte. Les chances s'affichent sous les boutons de difficulté.
+
 ## [56.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
