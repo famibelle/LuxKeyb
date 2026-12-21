@@ -533,6 +533,7 @@
     <string name="sa_nouvelle_grille_2">🔄 New grid</string>
     <string name="sa_mots_trouver">📝 Words to find:</string>
     <string name="wuertsich_regle">Find the words of the list in the grid: slide your finger from their first letter to their last. They read left to right, top to bottom or diagonally downwards. Each word you find goes into your notebook.</string>
+    <string name="wuertsich_trouve">found</string>
     <string name="sa_erreur_lors_de_la_generation">Error while creating the grid</string>
     <string name="sa_mots_luxembourgeois">🎯 Luxembourgish words</string>
     <string name="sa_felicitations_tous_les_mots_trouves">🎉 Well done! All words found!</string>

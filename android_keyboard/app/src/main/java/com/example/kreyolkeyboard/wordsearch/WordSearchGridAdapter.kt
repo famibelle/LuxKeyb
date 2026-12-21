@@ -6,7 +6,6 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import android.graphics.Color
-import com.example.kreyolkeyboard.Encres
 import com.example.kreyolkeyboard.table.TableDeJeu
 import android.util.TypedValue
 import android.view.Gravity
@@ -18,12 +17,19 @@ class WordSearchGridAdapter(
     private val context: Context,
     private val puzzle: WordSearchPuzzle,
     /**
-     * Cases des mots déjà trouvés. Fournies par l'écran pour survivre à une
-     * rotation : l'adaptateur, lui, est refait avec la vue.
+     * Le rang, dans la grille, du mot trouvé qui colore la case [Int], ou
+     * `null` si aucun mot trouvé ne la couvre (70.8.0). Tenu par l'écran pour
+     * survivre à une rotation : l'adaptateur, lui, est refait avec la vue.
      */
-    private val foundCells: MutableSet<Int> = mutableSetOf()
+    private val teinte: (Int) -> Int? = { null }
 ) : BaseAdapter() {
-    
+
+    /** La gélule du tracé, posée sur la grille par l'écran (70.8.0). */
+    var gelule: Gelule? = null
+
+    /** Faux en animations réduites : la gélule s'efface sans fondu. */
+    var anime: Boolean = true
+
     private val selectedCells = mutableSetOf<Int>()
     private var isSelecting = false
     private var selectionStart = -1
@@ -72,12 +78,12 @@ class WordSearchGridAdapter(
         textView.text = getCharAt(position).toString()
         
         // La table de jeu (70.2.0) : chaque lettre est une tuile en relief.
-        // Trouvée, elle passe au vert foncé, lettre blanche (5,13:1 ; le vert
-        // clair d'avant ne tenait que 2,01:1) ; en cours de tracé, au jaune,
-        // lettre noire (13,18:1).
+        // Trouvée, elle prend la couleur de son mot (70.8.0), encre foncée de
+        // la même famille (5,34:1 au moins) ; le tracé en cours, lui, est la
+        // gélule posée par-dessus.
+        val rang = teinte(position)
         val (fond, encre) = when {
-            foundCells.contains(position) -> Color.parseColor(Encres.VERT) to Color.WHITE
-            selectedCells.contains(position) -> Color.parseColor("#FFE082") to Color.parseColor(TableDeJeu.ENCRE)
+            rang != null -> CouleursDesMots.fond(rang) to CouleursDesMots.encre(rang)
             else -> Color.WHITE to Color.parseColor(TableDeJeu.ENCRE)
         }
         textView.background = if (fond == Color.WHITE)
@@ -131,7 +137,7 @@ class WordSearchGridAdapter(
         selectionStart = position
         selectedCells.clear()
         selectedCells.add(position)
-        notifyDataSetChanged()
+        gelule?.tracer(position, position)
     }
     
     private fun updateSelection(position: Int) {
@@ -143,7 +149,7 @@ class WordSearchGridAdapter(
         // Ne pas filtrer les cellules déjà trouvées - on peut les traverser
         selectedCells.clear()
         selectedCells.addAll(cellsInLine)
-        notifyDataSetChanged()
+        gelule?.tracer(selectionStart, cellsInLine.last())
     }
     
     private fun endSelection(position: Int, vue: android.view.View? = null) {
@@ -153,11 +159,12 @@ class WordSearchGridAdapter(
         
         // Vérifier si la sélection forme un mot valide
         val selectedWord = getSelectedWord()
-        if (isValidWord(selectedWord)) {
-            // Mot trouvé ! Ajouter seulement les nouvelles cellules
-            foundCells.addAll(selectedCells)
+        val trouve = isValidWord(selectedWord)
+        gelule?.lacher(trouve, anime)
+        if (trouve) {
             // Le son du mot trouvé part de l'écran du jeu, qui sait s'il
-            // gagne aussi un bonus ou finit la grille (64.0.0).
+            // gagne aussi un bonus ou finit la grille (64.0.0) ; c'est aussi
+            // lui qui retient le mot, et donc sa couleur.
             onWordFoundListener?.invoke(selectedWord)
         } else if (vue != null && selectedCells.size > 1) {
             // Un tracé rendu pour rien : ni son, ni secousse (60.0.0).
@@ -165,7 +172,7 @@ class WordSearchGridAdapter(
         }
         
         selectedCells.clear()
-        notifyDataSetChanged()
+        if (trouve) notifyDataSetChanged()
     }
     
     private fun getCellsInLine(start: Int, end: Int): List<Int> {
@@ -222,7 +229,9 @@ class WordSearchGridAdapter(
         val normalizedWord = word.uppercase()
         val reversedWord = normalizedWord.reversed()
         
+        // Un mot déjà trouvé ne se compte pas deux fois.
         return puzzle.words.any { puzzleWord ->
+            if (puzzleWord.isFound) return@any false
             val puzzleWordUpper = puzzleWord.word.uppercase()
             puzzleWordUpper == normalizedWord || puzzleWordUpper == reversedWord
         }

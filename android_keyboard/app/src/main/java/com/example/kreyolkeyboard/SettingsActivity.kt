@@ -110,6 +110,7 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
+import android.text.style.StrikethroughSpan
 import com.google.android.play.core.review.ReviewManagerFactory
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -5807,7 +5808,8 @@ class SettingsActivity : AppCompatActivity() {
          */
         class Partie : androidx.lifecycle.ViewModel() {
             var puzzle: WordSearchPuzzle? = null
-            val casesTrouvees = mutableSetOf<Int>()
+            /** Les rangs des mots trouvés, dans l'ordre : le dernier colore les cases partagées (70.8.0). */
+            val ordre = mutableListOf<Int>()
             var startTime: Long = 0
             var wordsFound = 0
             var score = 0
@@ -5829,6 +5831,9 @@ class SettingsActivity : AppCompatActivity() {
             get() = memoire.wordsFound
             set(valeur) { memoire.wordsFound = valeur }
         private lateinit var gridView: GridView
+
+        /** La gélule du tracé, par-dessus la grille (70.8.0). */
+        private lateinit var gelule: com.example.kreyolkeyboard.wordsearch.Gelule
         private lateinit var wordsListContainer: LinearLayout
         private lateinit var tvTheme: TextView
         private lateinit var tvScore: TextView
@@ -5980,7 +5985,19 @@ class SettingsActivity : AppCompatActivity() {
                             true // Consommer l'événement
                         }
                     }
-                    tapis.addView(gridView)
+                    // La gélule se pose par-dessus la grille, à sa taille.
+                    val cadre = android.widget.FrameLayout(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(gridView.layoutParams.width, gridView.layoutParams.height)
+                        clipChildren = false
+                    }
+                    gelule = com.example.kreyolkeyboard.wordsearch.Gelule(activity, gridView)
+                    cadre.addView(gridView, android.widget.FrameLayout.LayoutParams(
+                        android.widget.FrameLayout.LayoutParams.MATCH_PARENT, android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+                    ))
+                    cadre.addView(gelule, android.widget.FrameLayout.LayoutParams(
+                        android.widget.FrameLayout.LayoutParams.MATCH_PARENT, android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+                    ))
+                    tapis.addView(cadre)
                     addView(tapis)
 
                     // Les mots à trouver, avec leur traduction, en carte blanche.
@@ -6043,7 +6060,7 @@ class SettingsActivity : AppCompatActivity() {
                 val activity = requireActivity() as SettingsActivity
 
                 // Générer une nouvelle grille 8x8 avec des mots aléatoires du dictionnaire
-                memoire.casesTrouvees.clear()
+                memoire.ordre.clear()
                 currentPuzzle = WordSearchGenerator.generatePuzzle(
                     context = activity,
                     theme = "lux", // Thème unique
@@ -6077,7 +6094,10 @@ class SettingsActivity : AppCompatActivity() {
             val activity = requireActivity() as SettingsActivity
             
             // Configurer l'adaptateur de la grille
-            val adapter = WordSearchGridAdapter(activity, puzzle, memoire.casesTrouvees)
+            val adapter = WordSearchGridAdapter(activity, puzzle) { position -> teinte(position) }
+            adapter.gelule = gelule
+            adapter.anime = !Pochette.animationsReduites(activity)
+            gelule.effacer()
             adapter.setOnWordFoundListener { word ->
                 onWordFound(word)
             }
@@ -6088,6 +6108,15 @@ class SettingsActivity : AppCompatActivity() {
             displayWordsList(puzzle.words)
         }
         
+        /**
+         * Le rang du mot trouvé qui colore la case [position] : le dernier
+         * trouvé, quand deux mots se croisent.
+         */
+        private fun teinte(position: Int): Int? {
+            val grille = currentPuzzle ?: return null
+            return memoire.ordre.lastOrNull { grille.words.getOrNull(it)?.cases(grille.gridSize)?.contains(position) == true }
+        }
+
         private fun displayWordsList(words: List<WordSearchWord>) {
             wordsListContainer.removeAllViews()
             val activity = requireActivity() as SettingsActivity
@@ -6097,34 +6126,50 @@ class SettingsActivity : AppCompatActivity() {
             barreMots.max = words.size.coerceAtLeast(1)
             barreMots.progress = trouves
             
-            words.forEach { word ->
+            // Les mots à trouver en puces (70.8.0) : blanches et cernées
+            // tant qu'on cherche, puis de la couleur du mot dans la grille,
+            // barrées, encre foncée de la même famille. La liste se lit comme
+            // un tableau de chasse.
+            val d = { v: Float -> TableDeJeu.dp(activity, v) }
+            words.forEachIndexed { rang, word ->
+                val glose = TranslationDictionary.traduire(activity, word.canonical)
+                val ligne = SpannableStringBuilder(if (word.isFound) "✓ " else "").append(word.word.uppercase())
+                val finMot = ligne.length
+                if (word.isFound) ligne.setSpan(StrikethroughSpan(), ligne.length - word.word.length, finMot, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                ligne.setSpan(StyleSpan(Typeface.BOLD), 0, finMot, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                if (glose != null) {
+                    val debut = ligne.length
+                    ligne.append("  ").append(glose)
+                    if (!word.isFound) ligne.setSpan(
+                        ForegroundColorSpan(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)),
+                        debut, ligne.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+                    ligne.setSpan(RelativeSizeSpan(0.85f), debut, ligne.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
                 val wordView = TextView(activity).apply {
-                    // Le mot est déjà donné : afficher sa traduction n'aide pas
-                    // à le trouver dans la grille, mais c'est la seule chose
-                    // qui distingue une grille de vocabulaire d'un exercice de
-                    // repérage de lettres.
-                    val puce = if (word.isFound) "✅ " else "📝 "
-                    val glose = TranslationDictionary.traduire(activity, word.canonical)
-                    val ligne = SpannableStringBuilder(puce).append(word.word.uppercase())
-                    if (glose != null) {
-                        val debut = ligne.length
-                        ligne.append("  ").append(glose)
-                        ligne.setSpan(
-                            ForegroundColorSpan(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)),
-                            debut, ligne.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                        )
-                        ligne.setSpan(
-                            RelativeSizeSpan(0.85f),
-                            debut, ligne.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                        )
-                    }
                     text = ligne
                     textSize = 14f
-                    setPadding(TableDeJeu.dp(activity, 8f), TableDeJeu.dp(activity, 6f), TableDeJeu.dp(activity, 8f), TableDeJeu.dp(activity, 6f))
-                    setTextColor(if (word.isFound) Color.parseColor(Encres.VERT) else Color.parseColor(TableDeJeu.ENCRE))
-                    setTypeface(null, if (word.isFound) Typeface.BOLD else Typeface.NORMAL)
+                    setPadding(d(12f), d(6f), d(12f), d(7f))
+                    background = android.graphics.drawable.GradientDrawable().apply {
+                        cornerRadius = d(16f).toFloat()
+                        if (word.isFound) {
+                            setColor(com.example.kreyolkeyboard.wordsearch.CouleursDesMots.fond(rang))
+                        } else {
+                            setColor(Color.WHITE)
+                            setStroke(d(1.5f), Color.parseColor(TableDeJeu.BORD_BLANC))
+                        }
+                    }
+                    setTextColor(
+                        if (word.isFound) com.example.kreyolkeyboard.wordsearch.CouleursDesMots.encre(rang)
+                        else Color.parseColor(TableDeJeu.ENCRE)
+                    )
+                    contentDescription = listOfNotNull(
+                        word.word, glose, if (word.isFound) getString(R.string.wuertsich_trouve) else null
+                    ).joinToString(", ")
                 }
-                wordsListContainer.addView(wordView)
+                wordsListContainer.addView(wordView, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = d(3f); bottomMargin = d(3f) })
             }
         }
         
@@ -6134,6 +6179,9 @@ class SettingsActivity : AppCompatActivity() {
             // Mettre à jour la liste
             val trouve = currentPuzzle?.words?.find { it.word.equals(word, ignoreCase = true) }
             trouve?.isFound = true
+            // Le mot prend sa couleur dans la grille (70.8.0).
+            currentPuzzle?.words?.indexOf(trouve)?.takeIf { it >= 0 && it !in memoire.ordre }?.let { memoire.ordre += it }
+            (gridView.adapter as? android.widget.BaseAdapter)?.notifyDataSetChanged()
             displayWordsList(currentPuzzle?.words ?: emptyList())
 
             encarter(trouve?.canonical)
