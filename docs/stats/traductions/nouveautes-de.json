@@ -1,4 +1,24 @@
 {
+  "73.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertriet lässt Wörter aus dem offiziellen Wörterbuch raten",
+            "texte": "Das gesuchte Wort ist jetzt ein Wort mit fünf Buchstaben aus dem LOD, bis zu den seltenen: keine konjugierten Formen mehr und keine Wörter, die in sechs Versuchen nicht zu finden sind. Das Spiel nimmt weiterhin jedes Wort an, das die Tastatur kennt."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Das Ende einer Wuertriet-Partie: in 2 Versuchen gefunden, Affer (Opfer, Opfergabe), und ein Glanz auf der Karte Affer.",
+        "legende": "Wuertriet nimmt seine Wörter jetzt aus dem LOD."
+      }
+    ]
+  },
   "73.4.0": {
     "intro": "",
     "sections": [

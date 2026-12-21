@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.4.0",
+ "derniere_version": "73.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertriet faz adivinhar palavras do dicionário oficial",
+       "texte": "A palavra a encontrar é agora uma palavra de cinco letras do LOD, até às raras: acabaram-se as formas conjugadas e as palavras impossíveis de encontrar em seis tentativas. O jogo continua a aceitar todas as palavras que o teclado conhece."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_7350.png",
+     "alt": "O fim de uma partida de Wuertriet: encontrada em 2 tentativas, Affer (vítima, oferenda), e um brilho na carta Affer.",
+     "legende": "O Wuertriet tira agora as suas palavras do LOD."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_7350.png",
+   "image_alt": "O fim de uma partida de Wuertriet: encontrada em 2 tentativas, Affer (vítima, oferenda), e um brilho na carta Affer.",
+   "image_legende": "O Wuertriet tira agora as suas palavras do LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.5.0"
+  },
   {
    "version": "73.4.0",
    "date": "2026-12-21",
@@ -177,40 +207,6 @@
    "image_alt": "A tabela de identidade da carta Haus: nome, plural Haiser, nível A2 e a linha Posição: Entre as primeiras 1 000 palavras a aprender.",
    "image_legende": "A posição de uma carta vem agora do LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.0.0"
-  },
-  {
-   "version": "72.0.1",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "A palavra do dia fica na sua saqueta até a abrir",
-       "texte": "O separador «Mäi Lëtzebuergesch» mostrava-a às claras, e o ecrã inicial podia mostrá-la, no dia seguinte a uma abertura, com a saqueta da véspera já rasgada. Em todo o lado, a palavra espera agora atrás de «Uma palavra espera por si»; o botão «Abrir» do separador rasga a mesma saqueta que o ecrã inicial, e a palavra revela-se nos dois."
-      },
-      {
-       "titre": "Wuertmix: a última casa de uma palavra longa já não sai do tapete",
-       "texte": "Depois de uma palavra curta, uma palavra de sete letras ou mais passava alguns píxeis para a direita."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_motdujour_7201.png",
-     "alt": "O bloco da palavra do dia no separador Mäi Lëtzebuergesch: PALAVRA DO DIA, «Uma palavra espera por si», «Rasgue o pacote para a descobrir» e um botão castanho «Abrir».",
-     "legende": "A palavra do dia fica escondida até a sua saqueta ser rasgada."
-    }
-   ],
-   "image": "Screenshots/lux_motdujour_7201.png",
-   "image_alt": "O bloco da palavra do dia no separador Mäi Lëtzebuergesch: PALAVRA DO DIA, «Uma palavra espera por si», «Rasgue o pacote para a descobrir» e um botão castanho «Abrir».",
-   "image_legende": "A palavra do dia fica escondida até a sua saqueta ser rasgada.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
   }
  ]
 }

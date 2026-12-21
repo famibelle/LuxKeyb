@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "73.5.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertriet_7350.png",
+        "alt": "La fin d'une partie de Wuertriet : trouvé en 2 essais, Affer (victime, offrande), et un brillant sur la carte Affer.",
+        "legende": "Wuertriet tire maintenant ses mots du LOD."
+      }
+    ]
+  },
   "73.4.0": {
     "images": [
       {

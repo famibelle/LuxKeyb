@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [73.6.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertlück pose les phrases d'exemple du dictionnaire officiel.** Chaque phrase est maintenant un exemple du LOD, écrit par les lexicographes du Zenter fir d'Lëtzebuerger Sprooch, et non plus un extrait de presse. Le mot manquant est le mot de l'article, et la carte gagnée porte ce mot. Les trois autres propositions sont de la même nature et, pour un nom, du même genre : l'article ne trahit plus la réponse, il faut comprendre la phrase.
+- **La difficulté tient au mot et à la phrase.** « Facile » demande des mots des manuels A1 et A2 dans des phrases simples, « Normal » des mots communs, « Difficile » va jusqu'aux mots rares. Chaque thème du chemin des niveaux garde ses phrases à chaque difficulté.
+
 ## [73.5.0] - 2026-12-21
 
 ### ✨ Nouveautés

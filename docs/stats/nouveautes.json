@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.4.0",
+ "derniere_version": "73.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertriet fait deviner des mots du dictionnaire officiel",
+       "texte": "Le mot à trouver est maintenant un mot de cinq lettres du LOD, jusqu'aux mots rares : plus de forme conjuguée ni de mot introuvable en six essais. Le jeu accepte toujours tous les mots que le clavier connaît."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_7350.png",
+     "alt": "La fin d'une partie de Wuertriet : trouvé en 2 essais, Affer (victime, offrande), et un brillant sur la carte Affer.",
+     "legende": "Wuertriet tire maintenant ses mots du LOD."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_7350.png",
+   "image_alt": "La fin d'une partie de Wuertriet : trouvé en 2 essais, Affer (victime, offrande), et un brillant sur la carte Affer.",
+   "image_legende": "Wuertriet tire maintenant ses mots du LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.5.0"
+  },
   {
    "version": "73.4.0",
    "date": "2026-12-21",
@@ -177,40 +207,6 @@
    "image_alt": "Le tableau d'identité de la carte Haus : nom neutre, pluriel Haiser, niveau A2 et la ligne Rang : Parmi les 1 000 premiers mots à apprendre.",
    "image_legende": "Le rang d'une carte vient maintenant du LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.0.0"
-  },
-  {
-   "version": "72.0.1",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Le mot du jour reste dans sa pochette tant qu'on ne l'a pas ouverte",
-       "texte": "L'onglet « Mäi Lëtzebuergesch » le montrait en clair, et l'accueil pouvait le montrer, le lendemain d'une ouverture, avec la pochette de la veille déjà déchirée. Partout, le mot attend maintenant derrière « Un mot vous attend » ; le bouton « Ouvrir » de l'onglet déchire la même pochette que l'accueil, et le mot se découvre des deux côtés."
-      },
-      {
-       "titre": "Wuertmix : la dernière case d'un mot long ne dépasse plus du tapis",
-       "texte": "Après un mot court, un mot de sept lettres ou plus débordait de quelques pixels à droite."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_motdujour_7201.png",
-     "alt": "Le bloc du mot du jour dans l'onglet Mäi Lëtzebuergesch : MOT DU JOUR, « Un mot vous attend », « Déchirez la pochette pour le découvrir » et un bouton brun « Ouvrir ».",
-     "legende": "Le mot du jour reste caché tant que sa pochette n'est pas déchirée."
-    }
-   ],
-   "image": "Screenshots/lux_motdujour_7201.png",
-   "image_alt": "Le bloc du mot du jour dans l'onglet Mäi Lëtzebuergesch : MOT DU JOUR, « Un mot vous attend », « Déchirez la pochette pour le découvrir » et un bouton brun « Ouvrir ».",
-   "image_legende": "Le mot du jour reste caché tant que sa pochette n'est pas déchirée.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
   }
  ]
 }

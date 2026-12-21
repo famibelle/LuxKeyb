@@ -1,4 +1,24 @@
 {
+  "73.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertriet faz adivinhar palavras do dicionário oficial",
+            "texte": "A palavra a encontrar é agora uma palavra de cinco letras do LOD, até às raras: acabaram-se as formas conjugadas e as palavras impossíveis de encontrar em seis tentativas. O jogo continua a aceitar todas as palavras que o teclado conhece."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O fim de uma partida de Wuertriet: encontrada em 2 tentativas, Affer (vítima, oferenda), e um brilho na carta Affer.",
+        "legende": "O Wuertriet tira agora as suas palavras do LOD."
+      }
+    ]
+  },
   "73.4.0": {
     "intro": "",
     "sections": [
