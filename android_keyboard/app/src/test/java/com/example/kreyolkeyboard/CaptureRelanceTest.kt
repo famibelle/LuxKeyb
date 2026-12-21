@@ -123,8 +123,14 @@ class CaptureRelanceTest {
             if (i == 2) {
                 Fanfare.retirer(champ.get(fragment) as? View)
                 capturer(decor, "2_faux.png")
+                // 70.5.0 : la tuile s'est éteinte, on réessaie avec la bonne.
+                choisir.invoke(fragment, juste)
+                looper.idleFor(Duration.ofMillis(300))
+                capturer(decor, "3_retrouve.png")
+                looper.idleFor(Duration.ofMillis(3_000))
             }
             suivante.invoke(fragment)
+            looper.idleFor(Duration.ofMillis(1_000))
         }
         // La dernière « suivante » ouvre l'offre.
         capturer(decor, "4_encore_un_coup.png")

@@ -567,6 +567,7 @@
     <string name="sa_domaj">😔 Domaj!</string>
     <string name="sa_le_mot_etait">D\'Wuert war: %1$s</string>
     <string name="sa_chaque_phrase_est_une_phrase">All Saz ass e richtege lëtzebuergesche Saz, an deem e Wuert feelt. Vun de véier Virschléi ass just een dee vum Auteur: Déi aner dräi si Wierder, déi de Korpus op där selwechter Plaz kennt, si klénge also richteg, soulaang een net de ganze Saz liest.\n\nD\'Schwieregkeet hänkt dovun of, wéi heefeg dat Wuert ass, dat feelt: heefeg bei „Liicht“, seelen bei „Schwéier“.</string>
+    <string name="wuertlueck_tuiles_regle">D\'Plättercher: Zitt e Plättchen an d\'Lach am Saz, oder tippt drop, an et setzt sech eran. Wann et net passt, gëtt et gro an Dir probéiert nach eng Kéier; e Wuert, dat Dir no engem Feeler fannt, fëllt de Saz, bréngt awer weder e Punkt nach eng Kaart. No enger richteger Äntwert kënnt de nächste Saz vun eleng: Tippt op den Dësch, fir e méi fréi ze kréien.</string>
     <string name="sa_phrases_extraites_des_corpus">Sätz aus de Korpora:\n</string>
     <string name="sa_les_phrases_du_wuertluck_ont">D\'Sätz vum Wuertlück konnten net geluede ginn.</string>
     <string name="sa_phrase_du_corpus">Saz aus dem Korpus %1$s</string>

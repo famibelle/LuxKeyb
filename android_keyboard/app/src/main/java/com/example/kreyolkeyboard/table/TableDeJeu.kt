@@ -283,8 +283,8 @@ object TableDeJeu {
             }
         }
 
-    /** La ligne sous l'en-tête : [gauche], la [barre], [droite]. */
-    fun ligneProgression(ctx: Context, gauche: View, barre: ProgressBar, droite: View): LinearLayout =
+    /** La ligne sous l'en-tête : [gauche], la [barre] (ou les [Perles]), [droite]. */
+    fun ligneProgression(ctx: Context, gauche: View, barre: View, droite: View): LinearLayout =
         LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -295,6 +295,54 @@ object TableDeJeu {
             addView(barre)
             addView(droite)
         }
+
+    /** L'état d'une tuile de bois sur la table : voir [peindreTuile]. */
+    enum class EtatTuile { LIBRE, ETEINTE, VIDE }
+
+    /**
+     * Une tuile de bois qu'on prend et qu'on pose (Wuertlück, 70.5.0) : 60 dp
+     * de haut, mot gras 18 sp en encre de bois (8,02:1 sur le bois, 10,05:1
+     * sur son reflet clair), qui rétrécit jusqu'à 13 sp pour un mot long
+     * plutôt que de se couper.
+     */
+    fun tuileBois(ctx: Context): Button = Button(ctx).apply {
+        textSize = 18f
+        setTypeface(null, Typeface.BOLD)
+        isAllCaps = false
+        maxLines = 1
+        stateListAnimator = null
+        minHeight = dp(ctx, 60f)
+        minimumHeight = dp(ctx, 60f)
+        androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+            this, 12, 18, 1, TypedValue.COMPLEX_UNIT_SP
+        )
+        peindreTuile(this, EtatTuile.LIBRE)
+    }
+
+    /**
+     * [LIBRE] : la tuile de bois en relief ; [ETEINTE] : un creux, le mot en
+     * encre atténuée (5,04:1 sur le creux), pour un essai qui n'est pas entré ;
+     * [VIDE] : le creux seul, la place d'une tuile que le joker a retirée.
+     */
+    fun peindreTuile(bouton: Button, etat: EtatTuile) {
+        val ctx = bouton.context
+        when (etat) {
+            EtatTuile.LIBRE -> {
+                bouton.background = bois(ctx)
+                bouton.setTextColor(Color.parseColor(ENCRE_BOIS))
+            }
+            EtatTuile.ETEINTE -> {
+                bouton.background = creux(ctx, 10f)
+                bouton.setTextColor(Color.parseColor(ENCRE_ATTENUEE))
+            }
+            EtatTuile.VIDE -> {
+                bouton.background = creux(ctx, 10f)
+                bouton.setTextColor(Color.TRANSPARENT)
+            }
+        }
+        bouton.isEnabled = etat == EtatTuile.LIBRE
+        bouton.setPadding(dp(ctx, 6f), dp(ctx, 6f), dp(ctx, 6f), dp(ctx, 9f))
+    }
 
     /** Le bord d'une tuile blanche : un beige qui la détache du tapis. */
     const val BORD_BLANC = "#E0D9CC"

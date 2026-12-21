@@ -567,6 +567,7 @@
     <string name="sa_domaj">😔 Domaj!</string>
     <string name="sa_le_mot_etait">A palavra era: %1$s</string>
     <string name="sa_chaque_phrase_est_une_phrase">Cada frase é uma frase luxemburguesa verdadeira a que falta uma palavra. Das quatro propostas, só uma é a que o autor escreveu: as outras três são palavras que o corpus atesta no mesmo sítio, por isso soam bem enquanto não se lê a frase toda.\n\nA dificuldade depende da frequência da palavra em falta: corrente em «Fácil», rara em «Difícil».</string>
+    <string name="wuertlueck_tuiles_regle">As peças: arraste uma peça para o espaço da frase, ou toque-lhe, e ela encaixa. Se não couber, fica cinzenta e tenta outra vez; uma palavra encontrada depois de um erro completa a frase, mas não dá ponto nem carta. Depois de uma resposta certa, a frase seguinte chega sozinha: toque na mesa para a chamar mais cedo.</string>
     <string name="sa_phrases_extraites_des_corpus">Frases tiradas dos corpora:\n</string>
     <string name="sa_les_phrases_du_wuertluck_ont">Não foi possível carregar as frases do Wuertlück.</string>
     <string name="sa_phrase_du_corpus">Frase do corpus %1$s</string>

@@ -7796,7 +7796,8 @@ class SettingsActivity : AppCompatActivity() {
         /** L'objectif du niveau à thème du chemin, s'il y en a un en cours. */
         private var tvObjectif: TextView? = null
         private lateinit var tvProgress: TextView
-        private lateinit var progressBar: ProgressBar
+        /** La manche en perles, une par question (70.5.0). */
+        private lateinit var perles: com.example.kreyolkeyboard.table.Perles
         private lateinit var tvSentence: TextView
         private lateinit var tvSource: TextView
         private lateinit var tvFeedback: TextView
@@ -7811,6 +7812,30 @@ class SettingsActivity : AppCompatActivity() {
         internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
 
         private val optionButtons = mutableListOf<Button>()
+
+        /**
+         * Les quatre tuiles de bois de la manche (70.5.0) : on les glisse
+         * dans le trou de la phrase ou on les touche. Les boutons d'avant
+         * ([optionButtons]) ne servent plus qu'à « Encore un coup ».
+         */
+        private val tuiles = mutableListOf<Button>()
+        private lateinit var grilleTuiles: LinearLayout
+        private lateinit var carteDePhrase: LinearLayout
+        private lateinit var tapis: LinearLayout
+
+        /** Le mot retrouvé et son sens, sous la phrase, une fois la question réussie. */
+        private lateinit var tvGlose: TextView
+
+        /** Le trou de la phrase en cours, et sa place dans le texte. */
+        private var trou: com.example.kreyolkeyboard.table.Trou? = null
+        private var debutTrou = 0
+
+        /** Une tuile vole vers le trou, ou la phrase suivante arrive : on attend. */
+        private var enVol = false
+        private var enTransition = false
+
+        /** La question suivante, programmée après une bonne réponse. */
+        private var avance: Runnable? = null
 
         /**
          * Ce qui doit survivre à une rotation : la manche, la question en
@@ -7851,6 +7876,10 @@ class SettingsActivity : AppCompatActivity() {
             /** Le joker est en main ; [retirees] : les propositions qu'il a retirées à la question en cours. */
             var joker = false
             var retirees: List<Int> = emptyList()
+            /** Les tuiles déjà essayées à la question en cours, qui ne sont pas entrées. */
+            val essais = mutableListOf<Int>()
+            /** Une perle par question : ce que la question a donné. */
+            val perles = mutableListOf<com.example.kreyolkeyboard.table.Perles.Etat>()
         }
 
         private val memoire by lazy {
@@ -7955,10 +7984,7 @@ class SettingsActivity : AppCompatActivity() {
                         setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
                         maxLines = 1
                     }
-                    progressBar = TableDeJeu.barre(activity, couleurJeu).apply {
-                        max = ClozeData.QUESTIONS_PER_ROUND
-                        progress = 0
-                    }
+                    perles = com.example.kreyolkeyboard.table.Perles(activity, couleurJeu)
                     tvScore = TextView(activity).apply {
                         text = "0 / ${ClozeData.QUESTIONS_PER_ROUND}"
                         textSize = 14f
@@ -7966,7 +7992,7 @@ class SettingsActivity : AppCompatActivity() {
                         setTextColor(Color.parseColor(TableDeJeu.ENCRE))
                         maxLines = 1
                     }
-                    addView(TableDeJeu.ligneProgression(activity, tvProgress, progressBar, tvScore))
+                    addView(TableDeJeu.ligneProgression(activity, tvProgress, perles, tvScore))
 
                     // Le combo : les bonnes réponses d'affilée font monter
                     // les points, et la cinquième donne une carte en plus.
@@ -7995,13 +8021,18 @@ class SettingsActivity : AppCompatActivity() {
 
                     // Le tapis : la phrase en carte blanche, le joker, puis
                     // les quatre propositions en tuiles.
-                    addView(LinearLayout(activity).apply {
+                    tapis = LinearLayout(activity).apply {
                         orientation = LinearLayout.VERTICAL
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
                         ).apply { bottomMargin = dp(10f) }
                         TableDeJeu.poserTapis(this, couleurJeu)
+                        // Une tuile qui vole vers le trou sort de sa grille : rien ne la rogne.
+                        clipChildren = false
+                        clipToPadding = false
+                        // Après une bonne réponse, toucher la table fait venir la phrase suivante.
+                        setOnClickListener { passer() }
 
                         val sentenceCard = LinearLayout(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
@@ -8017,8 +8048,8 @@ class SettingsActivity : AppCompatActivity() {
                                     LinearLayout.LayoutParams.MATCH_PARENT,
                                     LinearLayout.LayoutParams.WRAP_CONTENT
                                 )
-                                textSize = 18f
-                                setLineSpacing(0f, 1.25f)
+                                textSize = 20f
+                                setLineSpacing(0f, 1.45f)
                                 setTextColor(Color.parseColor(TableDeJeu.ENCRE))
                             }
                             addView(tvSentence)
@@ -8036,19 +8067,56 @@ class SettingsActivity : AppCompatActivity() {
                             }
                             addView(tvSource)
                         }
+                        carteDePhrase = sentenceCard
+                        sentenceCard.setOnClickListener { passer() }
                         addView(sentenceCard)
 
-                        // Le joker : gagné par un mot long ou une série de trois,
-                        // il retire deux mauvaises réponses. Le bouton dit toujours
-                        // comment le gagner.
-                        btnJoker = TableDeJeu.boutonJoker(activity).apply {
+                        // Le mot retrouvé et son sens : la récompense est la leçon.
+                        tvGlose = TextView(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.WRAP_CONTENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dp(12f) }
+                            textSize = 15f
+                            gravity = Gravity.CENTER
+                            setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                            setPadding(dp(14f), dp(6f), dp(14f), dp(6f))
+                            background = android.graphics.drawable.GradientDrawable().apply {
+                                cornerRadius = dp(16f).toFloat()
+                                setColor(Color.WHITE)
+                                setStroke(dp(1f), Color.parseColor(TableDeJeu.FILET))
+                            }
+                            visibility = View.INVISIBLE
+                        }
+                        addView(tvGlose)
+
+                        // Les quatre tuiles de bois, deux par deux, sous le pouce.
+                        // Elles se dessinent au-dessus de la carte de la phrase,
+                        // qui a son élévation : sans quoi la tuile volerait dessous.
+                        grilleTuiles = LinearLayout(activity).apply {
+                            orientation = LinearLayout.VERTICAL
+                            clipChildren = false
+                            clipToPadding = false
+                            translationZ = dp(4f).toFloat()
                             layoutParams = LinearLayout.LayoutParams(
                                 LinearLayout.LayoutParams.MATCH_PARENT,
                                 LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { bottomMargin = dp(10f) }
-                            setOnClickListener { utiliserJoker() }
+                            ).apply { bottomMargin = dp(12f) }
                         }
-                        addView(btnJoker)
+                        repeat(4) { position ->
+                            val tuile = TableDeJeu.tuileBois(activity)
+                            com.example.kreyolkeyboard.table.Glisser.brancher(
+                                tuile,
+                                cible = { boiteDuTrou() },
+                                survol = { vise -> trou?.let { it.vise = vise; tvSentence.invalidate() } },
+                                poser = { poserTuile(position) },
+                                actif = { peutJouer() },
+                                prise = { view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) } }
+                            )
+                            tuiles.add(tuile)
+                        }
+                        addView(grilleTuiles)
+
 
                         // Les quatre propositions, une par ligne : les mots
                         // luxembourgeois composés sont longs, deux colonnes les
@@ -8072,7 +8140,20 @@ class SettingsActivity : AppCompatActivity() {
                             optionsContainer.addView(bouton)
                         }
                         addView(optionsContainer)
-                    })
+
+                        // Le joker : gagné par un mot long ou une série de trois,
+                        // il retire deux mauvaises réponses. Le bouton dit toujours
+                        // comment le gagner.
+                        btnJoker = TableDeJeu.boutonJoker(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { topMargin = dp(2f) }
+                            setOnClickListener { utiliserJoker() }
+                        }
+                        addView(btnJoker)
+                    }
+                    addView(tapis)
 
                     // Le verdict, sur le papier : le vert y tient 4,84:1,
                     // le rouge 5,31:1 (sur le tapis, le vert tomberait à 4,58:1).
@@ -8131,13 +8212,17 @@ class SettingsActivity : AppCompatActivity() {
             memoire.finComptee = false
             memoire.joker = false
             memoire.retirees = emptyList()
+            memoire.essais.clear()
+            memoire.perles.clear()
+            repeat(round.size) { memoire.perles += com.example.kreyolkeyboard.table.Perles.Etat.A_VENIR }
+            annulerAvance()
+            enVol = false
+            enTransition = false
             jaugeCombo.montrer(combo, anime = false)
             Fanfare.retirer(pastilleCri)
             enleverPochette()
             Pochette.rafraichir(boutonCarnet, activity)
             tvScore.text = "0 / ${ClozeData.QUESTIONS_PER_ROUND}"
-            progressBar.max = maxOf(1, round.size)
-            progressBar.progress = 0
             highlightDifficulty()
 
             if (round.isEmpty()) {
@@ -8154,11 +8239,10 @@ class SettingsActivity : AppCompatActivity() {
         private fun reprendre() {
             Pochette.rafraichir(boutonCarnet, requireActivity())
             tvScore.text = "$score / ${round.size}"
-            progressBar.max = maxOf(1, round.size)
             val choisi = memoire.choisi
             val annonces = memoire.annonces
             val retirees = memoire.retirees
-            progressBar.progress = if (choisi >= 0) questionIndex + 1 else questionIndex
+            val essais = memoire.essais.toList()
             highlightDifficulty()
             when (memoire.etape) {
                 EncoreUnCoup.Etape.OFFRE -> {
@@ -8183,12 +8267,15 @@ class SettingsActivity : AppCompatActivity() {
             renderQuestion()
             memoire.retirees = retirees
             appliquerJoker()
+            memoire.essais += essais
+            essais.forEach { tuiles.getOrNull(it)?.let { t -> TableDeJeu.peindreTuile(t, TableDeJeu.EtatTuile.ETEINTE) } }
             if (choisi >= 0) {
                 answered = true
                 memoire.choisi = choisi
                 memoire.annonces = annonces
                 jaugeCombo.montrer(combo, anime = false, annonces = annonces)
                 montrerVerdict(choisi)
+                programmerAvance()
             }
         }
 
@@ -8238,6 +8325,8 @@ class SettingsActivity : AppCompatActivity() {
             optionButtons.forEach {
                 it.visibility = View.GONE
             }
+            grilleTuiles.visibility = View.GONE
+            tvGlose.visibility = View.GONE
         }
 
         private fun renderQuestion() {
@@ -8247,26 +8336,118 @@ class SettingsActivity : AppCompatActivity() {
             memoire.annonces = emptyList()
             jaugeCombo.montrer(combo, anime = false)
 
+            memoire.essais.clear()
+            annulerAvance()
+
             tvProgress.text = getString(R.string.sa_question, questionIndex + 1, round.size)
             tvSource.text = getString(R.string.sa_phrase_du_corpus, question.source)
             tvSentence.text = sentenceWithBlank(question)
             tvFeedback.visibility = View.GONE
-            btnNext.visibility = View.INVISIBLE
-
-            optionButtons.forEachIndexed { position, bouton ->
-                val proposition = question.options.getOrNull(position)
-                if (proposition == null) {
-                    bouton.visibility = View.GONE
-                } else {
-                    bouton.visibility = View.VISIBLE
-                    bouton.text = proposition
-                    bouton.isEnabled = true
-                    bouton.alpha = 1f
-                    peindre(bouton, couleurNeutre)
-                }
-            }
+            // Plus de bouton « Suivant » pendant la manche : la phrase
+            // suivante vient seule après une bonne réponse (70.5.0).
+            btnNext.visibility = View.GONE
+            tvGlose.visibility = View.INVISIBLE
+            optionsContainer.visibility = View.GONE
+            grilleTuiles.visibility = View.VISIBLE
+            poserLesTuiles(question.options)
+            majPerles()
             memoire.retirees = emptyList()
             majJoker()
+        }
+
+        /**
+         * Pose les tuiles de [propositions] deux par deux, ou une par ligne
+         * quand un mot dépasse 15 lettres (17 phrases sur 1 600) : un mot
+         * composé coupé en deux ne se lirait plus.
+         */
+        private fun poserLesTuiles(propositions: List<String>) {
+            val ctx = context ?: return
+            val parLigne = if ((propositions.maxOfOrNull { it.length } ?: 0) > 15) 1 else 2
+            grilleTuiles.removeAllViews()
+            var ligne: LinearLayout? = null
+            tuiles.forEachIndexed { i, tuile ->
+                com.example.kreyolkeyboard.table.Glisser.remettre(tuile)
+                (tuile.parent as? ViewGroup)?.removeView(tuile)
+                val mot = propositions.getOrNull(i) ?: return@forEachIndexed
+                if (ligne == null || ligne!!.childCount == parLigne) {
+                    ligne = LinearLayout(ctx).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        clipChildren = false
+                        clipToPadding = false
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { if (grilleTuiles.childCount > 0) topMargin = TableDeJeu.dp(ctx, 10f) }
+                    }
+                    grilleTuiles.addView(ligne)
+                }
+                tuile.text = mot
+                tuile.visibility = View.VISIBLE
+                TableDeJeu.peindreTuile(tuile, TableDeJeu.EtatTuile.LIBRE)
+                ligne!!.addView(tuile, LinearLayout.LayoutParams(0, TableDeJeu.dp(ctx, 60f), 1f).apply {
+                    if (ligne!!.childCount > 0) marginStart = TableDeJeu.dp(ctx, 10f)
+                })
+            }
+        }
+
+        /** Les perles de la manche, la question en cours cerclée. */
+        private fun majPerles() {
+            val courante = if (memoire.etape == EncoreUnCoup.Etape.MANCHE && !answered) questionIndex else -1
+            perles.montrer(memoire.perles.toList(), courante)
+        }
+
+        /** Le jeu accepte une tuile : la manche, pas encore répondu, rien en vol. */
+        private fun peutJouer(): Boolean =
+            memoire.etape == EncoreUnCoup.Etape.MANCHE && round.isNotEmpty() &&
+                !answered && !enVol && !enTransition
+
+        /** La boîte du trou de la phrase en cours, en coordonnées de fenêtre. */
+        private fun boiteDuTrou(): android.graphics.RectF? =
+            if (trou == null) null else com.example.kreyolkeyboard.table.Trou.boite(tvSentence, debutTrou)
+
+        /**
+         * Pose la tuile [position] : elle vole jusqu'au trou, puis la réponse
+         * se juge ([onOptionChosen]). Sans animation, elle se juge tout de suite.
+         */
+        private fun poserTuile(position: Int) {
+            if (!peutJouer()) return
+            val tuile = tuiles.getOrNull(position) ?: return
+            if (position in memoire.essais || position in memoire.retirees) return
+            val boite = boiteDuTrou()
+            val anime = !Pochette.animationsReduites(requireContext())
+            if (boite == null || !anime) { onOptionChosen(position); return }
+            enVol = true
+            com.example.kreyolkeyboard.table.Glisser.voler(tuile, boite, anime) {
+                enVol = false
+                if (isAdded) onOptionChosen(position)
+            }
+        }
+
+        /** Après une bonne réponse, la phrase suivante vient seule ; un toucher l'appelle plus tôt. */
+        private fun programmerAvance() {
+            if (memoire.etape != EncoreUnCoup.Etape.MANCHE) return
+            annulerAvance()
+            val vue = view ?: return
+            // Plus longtemps quand la jauge annonce un gain ou qu'une pastille
+            // passe : on a le temps de les lire.
+            val delai = when {
+                memoire.annonces.isNotEmpty() -> 2_800L
+                pastilleCri?.parent != null -> 1_900L
+                else -> 1_500L
+            }
+            val r = Runnable { avance = null; if (isAdded && answered) goToNextQuestion() }
+            avance = r
+            vue.postDelayed(r, delai)
+        }
+
+        private fun annulerAvance() {
+            avance?.let { view?.removeCallbacks(it) }
+            avance = null
+        }
+
+        /** Un toucher sur la table après une bonne réponse : la suite tout de suite. */
+        private fun passer() {
+            if (memoire.etape == EncoreUnCoup.Etape.MANCHE && answered && !enTransition) goToNextQuestion()
         }
 
         /** Le bouton du joker, selon qu'on le tient, qu'il a servi ou qu'il reste à gagner. */
@@ -8288,9 +8469,12 @@ class SettingsActivity : AppCompatActivity() {
 
         /** Joue le joker : deux mauvaises réponses s'éteignent. */
         private fun utiliserJoker() {
-            if (!memoire.joker || answered || round.isEmpty() || memoire.etape != EncoreUnCoup.Etape.MANCHE) return
+            if (!memoire.joker || answered || enVol || round.isEmpty() || memoire.etape != EncoreUnCoup.Etape.MANCHE) return
             val question = round[questionIndex]
-            memoire.retirees = Joker.retirer(question.options, question.answer, hasard)
+            // Le joker ne retire pas une tuile déjà essayée : elle est éteinte, elle ne trompe plus.
+            val restantes = question.options.filterIndexed { i, _ -> i !in memoire.essais }
+            memoire.retirees = Joker.retirer(restantes, question.answer, hasard)
+                .map { question.options.indexOf(restantes[it]) }
             memoire.joker = false
             appliquerJoker()
         }
@@ -8303,24 +8487,22 @@ class SettingsActivity : AppCompatActivity() {
                     alpha = 0.5f
                     peindre(this, couleurInerte)
                 }
+                // Sur la table, la tuile retirée laisse sa place creuse.
+                tuiles.getOrNull(i)?.let { TableDeJeu.peindreTuile(it, TableDeJeu.EtatTuile.VIDE) }
             }
             majJoker()
         }
 
         /** La phrase avec son trou matérialisé, en gras et en couleur. */
         private fun sentenceWithBlank(question: ClozeQuestion): CharSequence {
-            val trou = "_____"
-            val texte = question.before + trou + question.after
-            return SpannableString(texte).apply {
-                val debut = question.before.length
-                setSpan(
-                    ForegroundColorSpan(couleurJeu),
-                    debut, debut + trou.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-                setSpan(
-                    StyleSpan(Typeface.BOLD),
-                    debut, debut + trou.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
+            // Le trou est un creux dans la ligne (70.5.0), de la largeur du
+            // plus long mot proposé : la tuile qu'on y glisse s'y loge.
+            val creux = com.example.kreyolkeyboard.table.Trou(requireContext(), question.options, couleurJeu)
+            trou = creux
+            debutTrou = question.before.length
+            tvSentence.contentDescription = question.before + " … " + question.after
+            return SpannableString(question.before + "\uFFFC" + question.after).apply {
+                setSpan(creux, debutTrou, debutTrou + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
         }
 
@@ -8355,17 +8537,41 @@ class SettingsActivity : AppCompatActivity() {
             }
             val question = round[questionIndex]
             val choix = question.options.getOrNull(position) ?: return
+            if (position in memoire.essais || position in memoire.retirees) return
+            val juste = choix == question.answer
+
+            // Un essai qui n'entre pas (70.5.0) : la tuile revient et s'éteint,
+            // et l'on peut réessayer. La question compte comme manquée dès le
+            // premier essai, le combo retombe, et rien ne sonne.
+            if (!juste) {
+                val premier = memoire.essais.isEmpty()
+                memoire.essais += position
+                if (premier) {
+                    memoire.manquees += questionIndex
+                    compterCombo(question, false)
+                }
+                view?.let { Sensations.jouer(it, Sensations.Geste.ESSAI_RATE) }
+                eteindre(position)
+                return
+            }
+
             answered = true
             memoire.choisi = position
-
-            val juste = choix == question.answer
-            if (juste) {
-                score++
-                tvScore.text = "$score / ${round.size}"
-                encarter(question.answer)
-            } else {
-                memoire.manquees += questionIndex
+            // Retrouvé après un essai : la phrase se complète et se traduit,
+            // mais le mot a été cherché par élimination, pas trouvé. Ni point,
+            // ni carte, ni combo : le geste d'une tuile posée, sans plus.
+            if (memoire.essais.isNotEmpty()) {
+                memoire.perles[questionIndex] = com.example.kreyolkeyboard.table.Perles.Etat.APRES_ESSAI
+                view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
+                montrerVerdict(position)
+                majJoker()
+                programmerAvance()
+                return
             }
+            memoire.perles[questionIndex] = com.example.kreyolkeyboard.table.Perles.Etat.JUSTE
+            score++
+            tvScore.text = "$score / ${round.size}"
+            encarter(question.answer)
             // Un seul son pour la réponse : le cran le plus haut de ce qu'elle
             // a déclenché (60.0.0). Une erreur n'en a aucun.
             var geste = compterCombo(question, juste)
@@ -8374,7 +8580,7 @@ class SettingsActivity : AppCompatActivity() {
                 // celle de la pastille dorée d'un bonus.
                 CheminEnJeu.apresMot(tvObjectif, "wuertlueck", question.answer)?.let { pastille ->
                     if (geste != Sensations.Geste.GRAND_MOMENT) {
-                        poser { hote, hauteur -> pastille(hote, optionsContainer, hauteur) }
+                        poser { hote, hauteur -> pastille(hote, ancre(), hauteur) }
                     }
                     geste = Sensations.plusFort(geste, Sensations.Geste.PALIER)
                 }
@@ -8383,7 +8589,27 @@ class SettingsActivity : AppCompatActivity() {
 
             montrerVerdict(position)
             majJoker()
+            programmerAvance()
         }
+
+        /** La tuile [position], qui n'est pas entrée : elle revient à sa place et s'éteint. */
+        private fun eteindre(position: Int) {
+            val tuile = tuiles.getOrNull(position) ?: return
+            val ctx = context ?: return
+            val apres = { if (isAdded) TableDeJeu.peindreTuile(tuile, TableDeJeu.EtatTuile.ETEINTE) }
+            val anime = !Pochette.animationsReduites(ctx)
+            if (tuile.translationX == 0f && tuile.translationY == 0f) {
+                com.example.kreyolkeyboard.table.Glisser.remettre(tuile)
+                apres()
+                return
+            }
+            enVol = true
+            com.example.kreyolkeyboard.table.Glisser.refuser(tuile, anime) { enVol = false; apres() }
+        }
+
+        /** Ce que les pastilles visent : les tuiles pendant la manche, les boutons après. */
+        private fun ancre(): View =
+            if (grilleTuiles.visibility == View.VISIBLE) grilleTuiles else optionsContainer
 
         /**
          * Fait avancer le combo après une réponse : la jauge, le cri quand
@@ -8431,7 +8657,7 @@ class SettingsActivity : AppCompatActivity() {
                 val gain = bonus.second
                 poser { hote, hauteur ->
                     Fanfare.afficher(
-                        hote, optionsContainer, getString(R.string.bonus_titre), gain,
+                        hote, ancre(), getString(R.string.bonus_titre), gain,
                         BonusSurprise.STYLE, anime, hauteur
                     )
                 }
@@ -8516,13 +8742,14 @@ class SettingsActivity : AppCompatActivity() {
             val glose = if (vus < Encouragements.GLOSES_MONTREES) getString(cri.glose) else null
             prefs.edit().putInt(cri.name, vus + 1).apply()
             poser { h, hauteur ->
-                Fanfare.crier(h, optionsContainer, cri, glose, !Pochette.animationsReduites(activity), hauteur)
+                Fanfare.crier(h, ancre(), cri, glose, !Pochette.animationsReduites(activity), hauteur)
             }
         }
 
         /** Fige les propositions et donne le verdict de la proposition [position]. */
         private fun montrerVerdict(position: Int) {
             val question = round[questionIndex]
+            if (memoire.etape == EncoreUnCoup.Etape.MANCHE) { montrerTrouRempli(question, position); return }
             val juste = question.options.getOrNull(position) == question.answer
             // Toutes les propositions se figent : la bonne en vert, celle qu'on
             // a touchée en rouge si elle était fausse. Voir la bonne réponse
@@ -8555,7 +8782,7 @@ class SettingsActivity : AppCompatActivity() {
                 visibility = View.VISIBLE
             }
 
-            progressBar.progress = questionIndex + 1
+            majPerles()
             btnNext.visibility = View.VISIBLE
             btnNext.text = when {
                 questionIndex + 1 >= round.size -> TableDeJeu.sansEmoji(getString(R.string.sa_voir_le_resultat))
@@ -8563,7 +8790,44 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        /**
+         * La bonne tuile est entrée (70.5.0) : elle devient le mot vert dans
+         * le trou, les autres se figent, et le sens du mot s'affiche dessous.
+         */
+        private fun montrerTrouRempli(question: ClozeQuestion, position: Int) {
+            val ctx = requireContext()
+            tuiles.forEachIndexed { i, t ->
+                t.isEnabled = false
+                if (i == position) { com.example.kreyolkeyboard.table.Glisser.remettre(t); t.visibility = View.INVISIBLE }
+            }
+            trou?.let { creux ->
+                creux.vise = false
+                creux.mot = question.answer
+                tvSentence.invalidate()
+                if (!Pochette.animationsReduites(ctx)) {
+                    android.animation.ValueAnimator.ofFloat(1.12f, 0.96f, 1f).apply {
+                        duration = 320
+                        addUpdateListener { creux.echelle = it.animatedValue as Float; tvSentence.invalidate() }
+                        start()
+                    }
+                }
+            }
+            tvSentence.contentDescription = question.completed
+            val glose = TranslationDictionary.traduire(ctx, question.answer)
+            tvGlose.text = SpannableString(question.answer + (glose?.let { " · $it" } ?: "")).apply {
+                setSpan(StyleSpan(Typeface.BOLD), 0, question.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(ForegroundColorSpan(couleurJuste), 0, question.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+            tvGlose.visibility = View.VISIBLE
+            tvSentence.announceForAccessibility(getString(R.string.sa_richteg, glose?.let { " (${question.answer} : $it)" } ?: ""))
+            majPerles()
+        }
+
         private fun goToNextQuestion() {
+            // Pendant la manche, on n'avance qu'après la bonne réponse, et une
+            // seule fois : l'avance programmée et un toucher ne se cumulent pas.
+            if (memoire.etape == EncoreUnCoup.Etape.MANCHE && (!answered || enTransition)) return
+            annulerAvance()
             when (memoire.etape) {
                 EncoreUnCoup.Etape.REVISION -> {
                     if (memoire.revisionReussie) commencerRattrapage() else endRound()
@@ -8585,8 +8849,50 @@ class SettingsActivity : AppCompatActivity() {
                 }
                 return
             }
-            questionIndex++
-            renderQuestion()
+            enchainer()
+        }
+
+        /**
+         * La phrase suivante (70.5.0) : la carte part à gauche, la nouvelle
+         * arrive de droite et les tuiles se redistribuent une à une. L'état
+         * change tout de suite ; seule l'image prend son temps.
+         */
+        private fun enchainer() {
+            val ctx = context ?: return
+            val anime = !Pochette.animationsReduites(ctx) && carteDePhrase.width > 0
+            if (!anime) {
+                questionIndex++
+                renderQuestion()
+                return
+            }
+            enTransition = true
+            val largeur = carteDePhrase.width.toFloat()
+            tvGlose.animate().alpha(0f).setDuration(150).start()
+            grilleTuiles.animate().alpha(0f).translationY(TableDeJeu.dp(ctx, 30f).toFloat()).setDuration(200).start()
+            carteDePhrase.animate().translationX(-largeur * 1.1f).rotation(-4f).alpha(0f)
+                .setDuration(230).setInterpolator(android.view.animation.AccelerateInterpolator())
+                .withEndAction {
+                    if (!isAdded) return@withEndAction
+                    questionIndex++
+                    renderQuestion()
+                    tvGlose.alpha = 1f
+                    grilleTuiles.alpha = 1f
+                    grilleTuiles.translationY = 0f
+                    carteDePhrase.translationX = largeur * 1.1f
+                    carteDePhrase.rotation = 4f
+                    carteDePhrase.animate().translationX(0f).rotation(0f).alpha(1f).setDuration(380)
+                        .setInterpolator(android.view.animation.OvershootInterpolator(1.1f)).start()
+                    val bas = TableDeJeu.dp(ctx, 60f).toFloat()
+                    tuiles.forEachIndexed { k, t ->
+                        if (t.parent == null) return@forEachIndexed
+                        t.translationY = bas; t.alpha = 0f; t.scaleX = 0.6f; t.scaleY = 0.6f
+                        t.animate().translationY(0f).alpha(1f).scaleX(1f).scaleY(1f)
+                            .setStartDelay(120L + k * 60L).setDuration(320)
+                            .setInterpolator(android.view.animation.OvershootInterpolator(1.6f))
+                            .withEndAction { t.animate().setStartDelay(0) }.start()
+                    }
+                    enTransition = false
+                }.start()
         }
 
         /**
@@ -8616,6 +8922,13 @@ class SettingsActivity : AppCompatActivity() {
 
         /** Les boutons de propositions, remplis avec [textes] et remis à neuf. */
         private fun remplirBoutons(textes: List<String>, couleur: Int = couleurNeutre) {
+            // « Encore un coup » garde ses boutons, une ligne chacun : les sens
+            // proposés sont des phrases françaises, pas des tuiles.
+            grilleTuiles.visibility = View.GONE
+            tvGlose.visibility = View.GONE
+            optionsContainer.visibility = View.VISIBLE
+            trou = null
+            majPerles()
             optionButtons.forEachIndexed { i, bouton ->
                 val t = textes.getOrNull(i)
                 bouton.visibility = if (t == null) View.GONE else View.VISIBLE
@@ -8656,6 +8969,7 @@ class SettingsActivity : AppCompatActivity() {
         /** Les règles et les crédits des corpus, derrière le « ? » de l'en-tête. */
         private fun texteDesRegles(): String =
             getString(R.string.sa_chaque_phrase_est_une_phrase) +
+                "\n\n" + getString(R.string.wuertlueck_tuiles_regle) +
                 "\n\n" + getString(R.string.combo_regle) +
                 "\n\n" + getString(R.string.bonus_regle) +
                 "\n\n" + getString(R.string.encore_regle) +
@@ -8853,7 +9167,9 @@ class SettingsActivity : AppCompatActivity() {
             Fanfare.retirer(pastilleCri)
             pastilleCri = null
             enleverPochette()
+            annulerAvance()
             optionButtons.clear()
+            tuiles.clear()
             rootView = null
         }
     }
