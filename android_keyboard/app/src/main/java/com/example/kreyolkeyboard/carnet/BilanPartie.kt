@@ -70,13 +70,24 @@ object BilanPartie {
         mots: List<Mot>,
         etoiles: Int? = null,
         record: Boolean = false,
+        /** Les cases de chiffres sous le score (70.7.0) ; aucune par défaut. */
+        cases: List<Case> = emptyList(),
+        /** La pastille « Nouveau record » près des étoiles (70.7.0). */
+        badgeRecord: Boolean = false,
+        /** Une pluie de confettis quand les étoiles se sont allumées (70.7.0). */
+        confettis: Boolean = false,
+        /** Le bouton « Relire les phrases » et ce qu'il ouvre (70.7.0). */
+        relire: (() -> Unit)? = null,
         rejouer: () -> Unit
     ): AlertDialog {
         val anime = !Pochette.animationsReduites(context)
         val constructeur = AlertDialog.Builder(context)
         // Le contexte du dialogue porte son thème, clair ou sombre : le texte
         // en prend les couleurs.
-        val vue = contenu(constructeur.context, message, score, sur, mots, anime, etoiles)
+        val vue = contenu(
+            constructeur.context, message, score, sur, mots, anime, etoiles,
+            cases = cases, badgeRecord = badgeRecord && record, relire = relire
+        )
         val dialogue = constructeur
             .setTitle(titre)
             .setView(vue)
@@ -84,7 +95,41 @@ object BilanPartie {
             .setNegativeButton(context.getString(R.string.sa_rejouer)) { _, _ -> rejouer() }
             .show()
         faireSonner(vue, score, etoiles, record, anime)
+        if (confettis && anime) lancerConfettis(dialogue, vue, score, etoiles ?: 0)
         return dialogue
+    }
+
+    /** Une case de chiffres du bilan : la valeur en grand, son nom dessous. */
+    data class Case(val valeur: String, val libelle: String)
+
+    /** Les couleurs des confettis : le drapeau, l'or, le vert des mots trouvés. */
+    private val CONFETTIS = intArrayOf(
+        Color.parseColor("#ED2939"), Color.parseColor("#00A1DE"), Color.parseColor("#FFC107"),
+        Color.parseColor("#2E7D32"), Color.parseColor("#FF8C00"), Color.WHITE
+    )
+
+    /**
+     * La pluie de confettis (70.7.0) : deux gerbes qui jaillissent des
+     * étoiles quand la dernière s'est allumée, dans la carte du bilan. Elle
+     * ne cache rien longtemps (moins de deux secondes) et ne fait aucun son
+     * de plus : les étoiles et le record ont déjà les leurs.
+     */
+    private fun lancerConfettis(dialogue: AlertDialog, vue: View, score: Int?, etoiles: Int) {
+        val instant = (instantsDesEtoiles(score, etoiles, anime = true).lastOrNull()
+            ?: (score?.let { Compteur.duree(it) } ?: 0L)) + 120L
+        vue.postDelayed({
+            val hote = dialogue.window?.decorView?.findViewById<android.view.ViewGroup>(android.R.id.content)
+            if (!dialogue.isShowing || hote == null || !vue.isAttachedToWindow) return@postDelayed
+            val ou = IntArray(2).also { vue.getLocationInWindow(it) }
+            val d = vue.resources.displayMetrics.density
+            val y = ou[1] + 40 * d
+            for ((k, x) in listOf(ou[0] + vue.width * 0.3f, ou[0] + vue.width * 0.7f).withIndex()) {
+                com.example.kreyolkeyboard.table.Gerbe.lancer(
+                    hote, x, y, CONFETTIS, nombre = 36, vitesse = 1.25f, montee = 0.85f,
+                    pesanteur = 0.75f, duree = 1_700L, graine = 21 + k
+                )
+            }
+        }, instant)
     }
 
     /**
@@ -120,7 +165,10 @@ object BilanPartie {
         sur: Int?,
         mots: List<Mot>,
         anime: Boolean,
-        etoiles: Int? = null
+        etoiles: Int? = null,
+        cases: List<Case> = emptyList(),
+        badgeRecord: Boolean = false,
+        relire: (() -> Unit)? = null
     ): View {
         val d = context.resources.displayMetrics.density
         val principale = couleurDuTheme(context, android.R.attr.textColorPrimary, Color.parseColor("#37474F"))
@@ -163,6 +211,9 @@ object BilanPartie {
                 }
             }
             colonne.addView(rang)
+            if (badgeRecord) colonne.addView(pastilleRecord(context, anime, score, etoiles), LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = (2 * d).toInt(); bottomMargin = (6 * d).toInt() })
         }
 
         if (score != null) {
@@ -184,12 +235,54 @@ object BilanPartie {
             ).apply { bottomMargin = (12 * d).toInt() })
         }
 
+        if (cases.isNotEmpty()) {
+            val rangee = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
+            cases.forEachIndexed { i, c ->
+                rangee.addView(caseDeChiffre(context, c, principale, secondaire), LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                ).apply { if (i > 0) leftMargin = (8 * d).toInt() })
+            }
+            colonne.addView(rangee, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = (14 * d).toInt() })
+            if (anime) {
+                rangee.alpha = 0f
+                rangee.translationY = 12 * d
+                rangee.animate().setStartDelay(score?.let { Compteur.duree(it) } ?: 0L)
+                    .alpha(1f).translationY(0f).setDuration(280)
+            }
+        }
+
         colonne.addView(TextView(context).apply {
             text = message
             textSize = 16f
             setTextColor(principale)
             setLineSpacing(0f, 1.15f)
         })
+
+        if (relire != null) {
+            // L'orange du jeu sur un dialogue clair (5,11:1), un orange pâle
+            // sur un dialogue sombre (5,81:1 sur #424242), mesurés.
+            val orange = Color.parseColor(if (sombre(principale)) "#FFB74D" else com.example.kreyolkeyboard.Encres.ORANGE)
+            colonne.addView(TextView(context).apply {
+                text = context.getString(R.string.bilan_relire)
+                textSize = 15f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(orange)
+                gravity = Gravity.CENTER
+                minHeight = (48 * d).toInt()
+                setPadding((18 * d).toInt(), (8 * d).toInt(), (18 * d).toInt(), (8 * d).toInt())
+                background = GradientDrawable().apply {
+                    cornerRadius = 24 * d
+                    setStroke((2 * d).toInt(), orange)
+                }
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { relire() }
+            }, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = (14 * d).toInt() })
+        }
 
         if (mots.isNotEmpty()) {
             colonne.addView(TextView(context).apply {
@@ -218,6 +311,72 @@ object BilanPartie {
         }
         return ScrollView(context).apply { addView(colonne) }
     }
+
+    /**
+     * Une case de chiffres : un fond teinté de la couleur du texte, la valeur
+     * en 24 sp gras et son nom en 12 sp. Lue d'un seul tenant par TalkBack.
+     */
+    private fun caseDeChiffre(context: Context, c: Case, principale: Int, secondaire: Int): View {
+        val d = context.resources.displayMetrics.density
+        return LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding((6 * d).toInt(), (10 * d).toInt(), (6 * d).toInt(), (10 * d).toInt())
+            background = GradientDrawable().apply {
+                cornerRadius = 12 * d
+                setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(principale, 0x14))
+            }
+            contentDescription = "${c.valeur} ${c.libelle}"
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+            addView(TextView(context).apply {
+                text = c.valeur
+                textSize = 24f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(principale)
+                gravity = Gravity.CENTER
+                maxLines = 1
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            })
+            addView(TextView(context).apply {
+                text = c.libelle
+                textSize = 12f
+                setTextColor(secondaire)
+                gravity = Gravity.CENTER
+                maxLines = 2
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            })
+        }
+    }
+
+    /**
+     * La pastille « Nouveau record » sous les étoiles : or, encre brune
+     * (8,02:1 sur `#E6C07B`, mesuré). Elle saute quand la dernière étoile
+     * s'est allumée.
+     */
+    private fun pastilleRecord(context: Context, anime: Boolean, score: Int?, etoiles: Int): View {
+        val d = context.resources.displayMetrics.density
+        return TextView(context).apply {
+            text = context.getString(R.string.bilan_nouveau_record)
+            textSize = 14f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.parseColor("#3E2723"))
+            setPadding((14 * d).toInt(), (4 * d).toInt(), (14 * d).toInt(), (5 * d).toInt())
+            background = GradientDrawable().apply {
+                cornerRadius = 16 * d
+                setColor(Color.parseColor("#E6C07B"))
+                setStroke((2 * d).toInt(), Color.parseColor("#FFC107"))
+            }
+            if (anime) {
+                scaleX = 0f
+                scaleY = 0f
+                animate().setStartDelay((instantsDesEtoiles(score, etoiles, true).lastOrNull() ?: 0L) + 200L)
+                    .scaleX(1f).scaleY(1f).setDuration(320).setInterpolator(OvershootInterpolator(3f))
+            }
+        }
+    }
+
+    /** Vrai quand [encre] est claire : le dialogue est sombre. */
+    fun sombre(encre: Int): Boolean = androidx.core.graphics.ColorUtils.calculateLuminance(encre) > 0.5
 
     private fun couleurDuTheme(context: Context, attribut: Int, sinon: Int): Int {
         val a = context.obtainStyledAttributes(intArrayOf(attribut))

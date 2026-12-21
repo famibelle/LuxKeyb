@@ -109,3 +109,35 @@ phrases du corpus (LuxAlign, LETZ) avec leurs traductions de l'appli.
 Prototype jouable dans le navigateur, avec une démonstration commentée.
 Les fichiers de travail sont hors du dépôt ; la maquette est publiée comme
 page privée du propriétaire.
+
+## 5. Ce qui est dans l'appli (Wuertlück, 70.5.0 à 70.7.0)
+
+La maquette est passée dans l'appli en trois versions, sans rien retirer des
+mécaniques déjà là (combo, bonus surprise, joker, chemin, encore un coup,
+pochette, étoiles).
+
+- **70.5.0, la table** : quatre tuiles de bois (`table/TableDeJeu.tuileBois`)
+  qu'on glisse ou qu'on touche (`table/Glisser.kt`) jusqu'au trou creusé dans
+  la phrase (`table/Trou.kt`, un `ReplacementSpan` de la largeur du plus long
+  mot, pour que la ligne ne bouge pas). Une tuile qui n'entre pas s'éteint,
+  sans son, et l'on réessaie : un mot trouvé après un essai complète la
+  phrase sans point, carte ni combo. Plus de bouton « Suivant » pendant la
+  manche : la phrase suivante arrive seule (1,5 s, plus si une pastille ou
+  une annonce est à lire), un toucher sur la table l'appelle plus tôt. Des
+  perles (`table/Perles.kt`) remplacent la barre de progression.
+- **70.6.0, la récompense** (`table/Gerbe.kt`) : une gerbe de paillettes
+  jaillit du trou, les points gagnés s'envolent jusqu'au compteur du combo,
+  la bulle « mot · traduction » sort du mot. Le carillon du mot trouvé monte
+  d'un demi-ton par bonne réponse d'affilée, jusqu'à la quinte
+  (`Carillon.motTrouve(transposition)`). Le joker scintille et ses tuiles
+  tombent en miettes. Rien de tout cela en animations réduites.
+- **70.7.0, la fin de manche** : le bilan commun (`carnet/BilanPartie.kt`)
+  reçoit, pour Wuertlück seulement, trois cases de chiffres (précision des
+  tuiles posées, points du combo, meilleure série), la pastille « Nouveau
+  record », une pluie de confettis quand au moins une étoile s'allume, et
+  « Relire les phrases », qui rouvre les phrases complétées avec le sens du
+  mot. **Pas de « série de jours »** : la maquette en montrait une, elle est
+  écartée (`GAMIFICATION-CARNET.md`, rien ne sanctionne l'absence).
+
+Ce qui reste du plan pour les six autres jeux : les points 1 à 5 de § 3, avec
+les mêmes pièces (`table/`), et le plateau en plein écran.
