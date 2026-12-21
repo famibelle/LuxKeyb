@@ -12076,12 +12076,7 @@ class SettingsActivity : AppCompatActivity() {
 
         private var rootView: ScrollView? = null
 
-        // Les confettis de fin de grille sont posés dans le cadre de contenu de
-        // l'activité (android.R.id.content), au-dessus de tout : ils ne
-        // défilent pas et ne décalent rien. Suivi ici pour être retirés.
-        private var confetti: ConfettiView? = null
-
-        /** La pochette de fin de grille, posée au même endroit. */
+        /** La pochette de fin de grille, posée dans le cadre de contenu de l'activité. */
         private var pochette: View? = null
 
         private lateinit var tvProgres: TextView
@@ -12105,7 +12100,30 @@ class SettingsActivity : AppCompatActivity() {
             val gagnesAffiches = mutableSetOf<Int>()
             var retraits = 0
             val cartesNeuves = mutableSetOf<Int>()
+            /** Le rang de chaque mot gagné, qui lui donne sa couleur (71.3.0). */
+            val rangs = LinkedHashMap<Int, Int>()
+            /** Les mots verrouillés d'affilée, sans reprise ni mot fautif. */
+            var serie = 0
+            var serieMax = 0
+            var etoiles = 0
+            var record = false
         }
+
+        companion object {
+            /**
+             * Les couleurs des mots gagnés : celles de Wuertsich, sans la
+             * menthe, qui est ici celle des emplacements possibles.
+             */
+            private val RANGS_COULEUR = intArrayOf(0, 1, 2, 3, 4, 5, 7)
+            fun fondDuRang(rang: Int) = com.example.kreyolkeyboard.wordsearch.CouleursDesMots.fond(RANGS_COULEUR[Math.floorMod(rang, RANGS_COULEUR.size)])
+            fun encreDuRang(rang: Int) = com.example.kreyolkeyboard.wordsearch.CouleursDesMots.encre(RANGS_COULEUR[Math.floorMod(rang, RANGS_COULEUR.size)])
+        }
+
+        /** Une tuile est en vol vers la grille : les gestes attendent qu'elle se pose. */
+        private var enVol = false
+
+        /** Les cases de l'emplacement que vise la tuile tenue au doigt. */
+        private var viseeCases: Set<Int> = emptySet()
 
         /** Le brillant en cours d'affichage au-dessus de la grille, s'il y en a un. */
         private var pastilleBonus: View? = null
@@ -12159,12 +12177,14 @@ class SettingsActivity : AppCompatActivity() {
         private val couleurNeutre = Color.parseColor("#00796B")
         private val couleurJuste = Color.parseColor(Encres.VERT)
         // Rouge foncé : la lettre fausse se lit à 4,94:1 sur son fond rose pâle.
-        private val couleurFausse = Color.parseColor("#C62828")
         private val fondCase = Color.WHITE
         private val fondPose = Color.parseColor("#E0F2F1")
         private val fondPossible = Color.parseColor("#B2DFDB")
         private val fondJuste = Color.parseColor("#C8E6C9")
-        private val fondFaux = Color.parseColor("#FFCDD2")
+        /** Un mot à la mauvaise place : gris, sans rouge (71.3.0) ; l'encre atténuée y tient 4,98:1. */
+        private val fondFaux = Color.parseColor("#E3E3E3")
+        /** L'emplacement que vise la tuile tenue : la menthe appuyée ; l'encre y tient 9,14:1. */
+        private val fondVise = Color.parseColor("#80CBC4")
 
         override fun onCreateView(
             inflater: LayoutInflater,
@@ -12195,6 +12215,9 @@ class SettingsActivity : AppCompatActivity() {
                     )
                     orientation = LinearLayout.VERTICAL
                     setPadding(dp(12f), dp(4f), dp(12f), dp(16f))
+                    // La tuile qu'on glisse monte au-dessus de la grille.
+                    clipChildren = false
+                    clipToPadding = false
 
                     // L'en-tête commun. L'entrée du carnet y rejoint celle des
                     // six autres jeux ; elle reste visible même quand rien n'a
@@ -12304,6 +12327,11 @@ class SettingsActivity : AppCompatActivity() {
                             LinearLayout.LayoutParams.WRAP_CONTENT
                         ).apply { bottomMargin = dp(8f) }
                         orientation = LinearLayout.VERTICAL
+                        clipChildren = false
+                        clipToPadding = false
+                        // Au-dessus du tapis (2 dp), sinon la tuile glissée passe dessous.
+                        // Sans fond, la liste ne porte pas d'ombre.
+                        elevation = dp(3f).toFloat()
                     }
                     addView(conteneurMots)
 
@@ -12380,9 +12408,15 @@ class SettingsActivity : AppCompatActivity() {
             gagnesAffiches.clear()
             cartesNeuves.clear()
             retraits = 0
+            memoire.rangs.clear()
+            memoire.serie = 0
+            memoire.serieMax = 0
+            memoire.etoiles = 0
+            memoire.record = false
+            enVol = false
+            viseeCases = emptySet()
             Fanfare.retirer(pastilleBonus)
             pastilleBonus = null
-            enleverConfettis()
             enleverPochette()
             surlignerDifficulte()
             majBoutonCarnet()
@@ -12405,7 +12439,7 @@ class SettingsActivity : AppCompatActivity() {
                 tvProgres.text = ""
                 annoncer(
                     getString(R.string.sa_aucune_grille_disponible_actif_luxemburgish),
-                    couleurFausse
+                    Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)
                 )
                 return
             }
@@ -12500,8 +12534,10 @@ class SettingsActivity : AppCompatActivity() {
             // En deux colonnes, la liste des mots n'est plus sous la grille.
             val budgetHauteur = (resources.displayMetrics.heightPixels *
                 (if (deuxColonnes) DeuxColonnes.PART_HAUTEUR else 0.38f)).toInt()
+            // Chaque case a 1 px de marge de chaque côté : à compter, sinon une
+            // grille de onze colonnes déborde du tapis.
             val cote = minOf(
-                disponible / grille.width,
+                disponible / grille.width - 2,
                 budgetHauteur / grille.height,
                 (44 * densite).toInt()
             )
@@ -12624,6 +12660,8 @@ class SettingsActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
             orientation = LinearLayout.HORIZONTAL
+            clipChildren = false
+            clipToPadding = false
         }
 
         private fun chipMot(activity: SettingsActivity, texte: String, index: Int) =
@@ -12640,14 +12678,132 @@ class SettingsActivity : AppCompatActivity() {
                 // lettres de Wuertmix ; rafraichir() la repeint selon son état.
                 peindreChip(this, Etat.LIBRE)
                 isClickable = true
-                setOnClickListener {
-                    val partie = session ?: return@setOnClickListener
-                    if (partie.estPose(index)) return@setOnClickListener
-                    partie.choisir(index)
-                    tvRetour.visibility = View.INVISIBLE
-                    rafraichir()
+                // On la touche pour la choisir, puis une case ; ou on la
+                // glisse du doigt jusqu'à sa place (71.3.0, comme Wuertlück).
+                val tuile = this
+                com.example.kreyolkeyboard.table.Glisser.brancherLibre(
+                    tuile,
+                    survol = { x, y -> viser(index, x, y) },
+                    lacher = { x, y -> lacher(tuile, index, x, y) },
+                    toucher = {
+                        val partie = session
+                        if (partie != null && !partie.estPose(index)) {
+                            partie.choisir(index)
+                            tvRetour.visibility = View.INVISIBLE
+                            rafraichir()
+                        }
+                    },
+                    actif = { val partie = session; partie != null && !enVol && !partie.estPose(index) },
+                    prise = {
+                        val partie = session
+                        tvRetour.visibility = View.INVISIBLE
+                        if (partie != null && partie.motChoisi != index) {
+                            partie.choisir(index)
+                            rafraichir()
+                        }
+                        view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
+                    }
+                )
+            }
+
+        /** La case de la grille sous le doigt (coordonnées d'écran), ou `null`. */
+        private fun caseSous(x: Float, y: Float): Pair<Int, Int>? {
+            if (x.isNaN()) return null
+            val grille = session?.grid ?: return null
+            val o = IntArray(2)
+            for ((cle, lettre) in lettresCase) {
+                val cadre = lettre.parent as? View ?: continue
+                cadre.getLocationInWindow(o)
+                if (x >= o[0] && x < o[0] + cadre.width && y >= o[1] && y < o[1] + cadre.height) {
+                    return (cle / grille.width) to (cle % grille.width)
                 }
             }
+            return null
+        }
+
+        /** L'emplacement sous le doigt qui accepte le mot [index], ou `null`. */
+        private fun emplacementSous(index: Int, x: Float, y: Float): Int? {
+            val partie = session ?: return null
+            val (r, c) = caseSous(x, y) ?: return null
+            return partie.grid.motsSur(r, c).firstOrNull { partie.peutPoser(it, index) }
+        }
+
+        /** Le survol d'une tuile tenue : l'emplacement visé s'appuie, s'il veut d'elle. */
+        private fun viser(index: Int, x: Float, y: Float) {
+            val partie = session ?: return
+            val cible = emplacementSous(index, x, y)
+            val cases = if (cible == null) emptySet() else {
+                val mot = partie.grid.words[cible]
+                (0 until mot.length).mapTo(HashSet()) { mot.rowAt(it) * partie.grid.width + mot.colAt(it) }
+            }
+            if (cases != viseeCases) {
+                viseeCases = cases
+                rafraichir()
+            }
+        }
+
+        /**
+         * La tuile lâchée : sur un emplacement qui l'accepte, elle s'y pose ;
+         * sur une case qui n'en veut pas, elle se dandine et revient, sans
+         * son ni rouge ; ailleurs, elle revient simplement, toujours choisie.
+         */
+        private fun lacher(tuile: View, index: Int, x: Float, y: Float) {
+            val partie = session ?: return
+            val anime = !animationsReduites()
+            val cible = emplacementSous(index, x, y)
+            when {
+                cible != null -> poserEnVol(tuile, cible)
+                caseSous(x, y) != null -> {
+                    enVol = true
+                    com.example.kreyolkeyboard.table.Glisser.refuser(tuile, anime) { enVol = false }
+                    annoncer(getString(R.string.sa_ce_mot_ne_peut_pas), Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                }
+                else -> {
+                    enVol = true
+                    com.example.kreyolkeyboard.table.Glisser.ramener(tuile, anime) { enVol = false }
+                }
+            }
+            if (partie.motChoisi < 0) rafraichir()
+        }
+
+        /**
+         * Le mot choisi vole jusqu'à l'emplacement [cible], puis s'y écrit ;
+         * sa tuile retrouve alors sa place dans la liste, en creux.
+         */
+        private fun poserEnVol(tuile: View?, cible: Int) {
+            val partie = session ?: return
+            val boite = boiteDuMot(partie.grid.words[cible])
+            val poser = {
+                tuile?.let { com.example.kreyolkeyboard.table.Glisser.remettre(it) }
+                enVol = false
+                if (isAdded && session === partie && partie.poser(cible)) {
+                    view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
+                    apresCoup()
+                }
+            }
+            if (tuile == null || boite == null || animationsReduites()) {
+                poser()
+                return
+            }
+            enVol = true
+            com.example.kreyolkeyboard.table.Glisser.voler(tuile, boite, true) { poser() }
+        }
+
+        /** Les cases d'un mot, en coordonnées de fenêtre. */
+        private fun boiteDuMot(mot: CrosswordWord): android.graphics.RectF? {
+            val largeur = session?.grid?.width ?: return null
+            val boite = android.graphics.RectF()
+            var vide = true
+            val o = IntArray(2)
+            for (i in 0 until mot.length) {
+                val cadre = lettresCase[mot.rowAt(i) * largeur + mot.colAt(i)]?.parent as? View ?: continue
+                cadre.getLocationInWindow(o)
+                val r = android.graphics.RectF(o[0].toFloat(), o[1].toFloat(), (o[0] + cadre.width).toFloat(), (o[1] + cadre.height).toFloat())
+                if (vide) boite.set(r) else boite.union(r)
+                vide = false
+            }
+            return if (vide) null else boite
+        }
 
         /**
          * Une case touchée : on pose le mot choisi, ou on retire celui qui est
@@ -12667,23 +12823,29 @@ class SettingsActivity : AppCompatActivity() {
             val partie = session ?: return
             val emplacements = partie.grid.motsSur(r, c)
 
+            if (enVol) return
             if (partie.motChoisi >= 0) {
                 val cible = emplacements.firstOrNull {
                     partie.peutPoser(it, partie.motChoisi)
                 }
                 if (cible == null) {
-                    annoncer(getString(R.string.sa_ce_mot_ne_peut_pas), couleurFausse)
+                    // Ni croix ni rouge : la tuile se dandine à sa place (71.3.0).
+                    annoncer(getString(R.string.sa_ce_mot_ne_peut_pas), Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                    chipsParMot[partie.motChoisi]?.let {
+                        enVol = true
+                        com.example.kreyolkeyboard.table.Glisser.refuser(it, !animationsReduites()) { enVol = false }
+                    }
                     return
                 }
-                view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
-                partie.poser(cible)
-                apresCoup()
+                poserEnVol(chipsParMot[partie.motChoisi], cible)
                 return
             }
 
             val occupe = emplacements.firstOrNull { it in partie.occupes } ?: return
             if (partie.retirer(occupe)) {
                 retraits++
+                // Une reprise remet la série à zéro, en silence.
+                memoire.serie = 0
                 tvRetour.visibility = View.INVISIBLE
                 rafraichir()
             } else {
@@ -12716,8 +12878,14 @@ class SettingsActivity : AppCompatActivity() {
                 it !in resolus && partie.verrouille(it)
             }
             resolus.addAll(nouveaux)
+            nouveaux.forEach { memoire.rangs.getOrPut(it) { memoire.rangs.size } }
+            if (nouveaux.isNotEmpty()) {
+                memoire.serie += nouveaux.size
+                memoire.serieMax = maxOf(memoire.serieMax, memoire.serie)
+            }
             encarter(nouveaux)
             val brillant = tirerBrillant(nouveaux)
+            viseeCases = emptySet()
             rafraichir()
 
             when {
@@ -12736,6 +12904,8 @@ class SettingsActivity : AppCompatActivity() {
                         else -> 1 to getString(R.string.sa_grille_bouclee)
                     }
                     val record = context?.let { Etoiles.noter(it, cleEtoiles(difficulte), etoiles) } ?: false
+                    memoire.etoiles = etoiles
+                    memoire.record = record
                     surlignerDifficulte()
                     val note = if (record) getString(R.string.etoiles_record_simple, Etoiles.texte(etoiles))
                         else Etoiles.texte(etoiles)
@@ -12744,7 +12914,8 @@ class SettingsActivity : AppCompatActivity() {
                         couleurJuste
                     )
                     brillant?.let { montrerBrillant(it) }
-                    lancerConfettis()
+                    if (!animationsReduites()) nouveaux.forEach { gerbe(it) }
+                    // Les confettis attendent le bilan, après la pochette (71.3.0).
                     ouvrirPochette()
                     annoncerA11y(
                         getString(R.string.wuertplaz_terminee_a11y, grille.words.size,
@@ -12756,9 +12927,11 @@ class SettingsActivity : AppCompatActivity() {
                     brillant?.let { montrerBrillant(it) }
                 }
                 grille.words.indices.any { partie.fautif(it) } -> {
+                    // La série retombe en silence ; le message à l'encre de la table.
+                    memoire.serie = 0
                     annoncer(
                         getString(R.string.sa_un_mot_est_la_mauvaise),
-                        couleurFausse
+                        Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)
                     )
                 }
                 else -> tvRetour.visibility = View.INVISIBLE
@@ -12804,7 +12977,7 @@ class SettingsActivity : AppCompatActivity() {
          * Gagné : vert pâle, encre vert d'eau foncé (7,31:1 ; le vert d'eau
          * du jeu n'y tenait que 3,96:1).
          */
-        private fun peindreChip(chip: TextView, etat: Etat) {
+        private fun peindreChip(chip: TextView, etat: Etat, rang: Int? = null) {
             val ctx = chip.context
             val bois = Color.parseColor(TableDeJeu.BOIS)
             val boisBord = Color.parseColor(TableDeJeu.BOIS_BORD)
@@ -12813,13 +12986,13 @@ class SettingsActivity : AppCompatActivity() {
                 Etat.LIBRE -> TableDeJeu.bois(ctx)
                 Etat.CHOISI -> TableDeJeu.tuile(ctx, bois, boisBord, contour = couleurNeutre, degrade = boisClair)
                 Etat.POSE -> TableDeJeu.creux(ctx)
-                Etat.GAGNE -> TableDeJeu.tuile(ctx, fondJuste)
+                Etat.GAGNE -> TableDeJeu.tuile(ctx, rang?.let { fondDuRang(it) } ?: fondJuste)
             }
             chip.setTextColor(
                 when (etat) {
                     Etat.LIBRE, Etat.CHOISI -> Color.parseColor(TableDeJeu.ENCRE_BOIS)
                     Etat.POSE -> Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)
-                    Etat.GAGNE -> Color.parseColor("#004D40")
+                    Etat.GAGNE -> rang?.let { encreDuRang(it) } ?: Color.parseColor("#004D40")
                 }
             )
             // Le fond remet le rembourrage à zéro ; 3 dp de plus en bas pour
@@ -12831,6 +13004,7 @@ class SettingsActivity : AppCompatActivity() {
         /** Les règles et les crédits des traductions, derrière le « ? » de l'en-tête. */
         private fun texteDesRegles(): String =
             getString(R.string.sa_tous_les_mots_vous_sont) +
+                "\n\n" + getString(R.string.wuertplaz_glisser_regle) +
                 "\n\n" + getString(R.string.etoiles_regle_wuertplaz) +
                 "\n\n" + getString(R.string.sa_traductions_et_vocabulaire) +
                 ChasseCroiseData.attribution(requireContext())
@@ -12855,7 +13029,37 @@ class SettingsActivity : AppCompatActivity() {
                 delai = Pochette.DELAI,
                 encoreValide = { session === partie },
                 surVue = { pochette = it },
-                surRejouer = { nouvelleGrille() }
+                surFin = { if (isAdded && session === partie) montrerLeBilan() }
+            )
+        }
+
+        /**
+         * Le bilan de la grille (71.3.0), après la pochette : les reprises,
+         * la meilleure série et les mots, sous les confettis ; puis chaque mot
+         * retombe avec son sens, dans l'ordre où il a été gagné.
+         */
+        private fun montrerLeBilan() {
+            val partie = session ?: return
+            val grille = partie.grid
+            val total = grille.words.size
+            val cases = listOf(
+                BilanPartie.Case(retraits.toString(), getString(R.string.bilan_reprises)),
+                BilanPartie.Case(memoire.serieMax.toString(), getString(R.string.bilan_meilleure_serie)),
+                BilanPartie.Case("${partie.motsJustes()} / $total", getString(R.string.bilan_mots))
+            )
+            BilanPartie.montrer(
+                context = requireContext(),
+                titre = getString(R.string.sa_bravo),
+                message = getString(R.string.sa_grille_terminee_mots_sur, total),
+                score = null,
+                sur = null,
+                mots = resolus.map { BilanPartie.Mot(grille.words[it].canonical, grille.words[it].clue) },
+                etoiles = memoire.etoiles,
+                record = memoire.record,
+                cases = cases,
+                badgeRecord = true,
+                confettis = memoire.etoiles >= 1,
+                rejouer = { nouvelleGrille() }
             )
         }
 
@@ -12887,6 +13091,10 @@ class SettingsActivity : AppCompatActivity() {
                     else -> Sensations.Geste.MOT_TROUVE
                 }
             )
+            if (!animationsReduites()) {
+                nouveaux.forEach { gerbe(it) }
+                if (!brillant) etiquette(nouveaux.first())
+            }
 
             if (combo) {
                 val formes = nouveaux.take(3)
@@ -12965,8 +13173,44 @@ class SettingsActivity : AppCompatActivity() {
             val v = rootView ?: return
             // Un seul son par coup, au cran le plus haut (66.0.0) : le coup
             // double est un palier, le brillant un grand moment. Deux
-            // carillons qui se chevauchent ne font qu'une bouillie.
-            Sensations.jouer(v, geste)
+            // carillons qui se chevauchent ne font qu'une bouillie. Le mot
+            // monte d'un demi-ton à chaque mot de la série (71.3.0).
+            val transposition = if (geste == Sensations.Geste.GRAND_MOMENT) 0f
+                else (memoire.serie - 1).coerceAtLeast(0).toFloat()
+            Sensations.jouer(v, geste, transposition)
+        }
+
+        /** Une gerbe de paillettes jaillit du mot gagné (71.3.0, comme Wuertsich). */
+        private fun gerbe(index: Int) {
+            val mot = session?.grid?.words?.getOrNull(index) ?: return
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            conteneurGrille.post {
+                if (!isAdded) return@post
+                val boite = boiteDuMot(mot) ?: return@post
+                com.example.kreyolkeyboard.table.Gerbe.lancer(
+                    hote, boite.centerX(), boite.centerY(),
+                    com.example.kreyolkeyboard.table.Gerbe.couleursJuste(couleurNeutre)
+                )
+            }
+        }
+
+        /** L'étiquette « mot · sens » surgit au-dessus du mot, dans sa couleur, et monte en s'effaçant. */
+        private fun etiquette(index: Int) {
+            val mot = session?.grid?.words?.getOrNull(index) ?: return
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            conteneurGrille.post {
+                if (!isAdded) return@post
+                val boite = boiteDuMot(mot) ?: return@post
+                val encre = encreDuRang(memoire.rangs[index] ?: 0)
+                val texte = SpannableStringBuilder(mot.canonical).apply {
+                    setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    val debut = length
+                    append(" · ").append(mot.clue)
+                    setSpan(ForegroundColorSpan(Color.parseColor(TableDeJeu.ENCRE)), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                val d = resources.displayMetrics.density
+                com.example.kreyolkeyboard.table.Gerbe.etiquette(hote, boite.centerX(), boite.top - 18 * d, texte, encre, encre)
+            }
         }
 
         /**
@@ -13070,35 +13314,6 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        /**
-         * Les confettis de fin de grille : posés dans le cadre de contenu de
-         * l'activité, au-dessus de tout, sans défilement ni décalage. Sautés
-         * quand les animations système sont coupées.
-         */
-        private fun lancerConfettis() {
-            if (animationsReduites()) return
-            val hote = activity?.findViewById<ViewGroup>(android.R.id.content)
-                ?: return
-            enleverConfettis()
-            val vue = ConfettiView(hote.context)
-            vue.layoutParams = ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
-            )
-            vue.isClickable = false
-            confetti = vue
-            hote.addView(vue)
-            vue.demarrer { enleverConfettis() }
-        }
-
-        private fun enleverConfettis() {
-            confetti?.let {
-                it.stopper()
-                (it.parent as? ViewGroup)?.removeView(it)
-            }
-            confetti = null
-        }
-
         private fun annoncer(texte: String, couleur: Int) {
             tvRetour.animate().cancel()
             tvRetour.alpha = 1f
@@ -13136,6 +13351,9 @@ class SettingsActivity : AppCompatActivity() {
 
             val gagnees = grille.words.indices
                 .filter { partie.verrouille(it) }.flatMap { casesDe(it) }.toSet()
+            // Le rang d'une case gagnée : celui du premier mot gagné qui la porte.
+            fun rangDe(r: Int, c: Int): Int? =
+                grille.motsSur(r, c).filter { partie.verrouille(it) }.mapNotNull { memoire.rangs[it] }.minOrNull()
             val fautives = grille.words.indices
                 .filter { partie.fautif(it) }.flatMap { casesDe(it) }.toSet()
             // Les emplacements où le mot choisi pourrait aller. C'est ce qui
@@ -13156,18 +13374,23 @@ class SettingsActivity : AppCompatActivity() {
                     val lettre = partie.lettreAt(r, c)
                     vue.text = lettre?.toString() ?: ""
 
+                    val rang = if (cle in gagnees) rangDe(r, c) else null
                     fond.setColor(
                         when {
                             cle in fautives -> fondFaux
-                            cle in gagnees -> fondJuste
+                            cle in gagnees -> rang?.let { fondDuRang(it) } ?: fondJuste
+                            cle in viseeCases -> fondVise
                             cle in possibles -> fondPossible
                             lettre != null -> fondPose
                             else -> fondCase
                         }
                     )
                     vue.setTextColor(
-                        if (cle in fautives) couleurFausse
-                        else Color.parseColor(TableDeJeu.ENCRE)
+                        when {
+                            cle in fautives -> Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)
+                            rang != null -> encreDuRang(rang)
+                            else -> Color.parseColor(TableDeJeu.ENCRE)
+                        }
                     )
                 }
             }
@@ -13179,15 +13402,16 @@ class SettingsActivity : AppCompatActivity() {
                 // premier est acquis et ne bougera plus, le second peut
                 // encore être repris. Les deux étaient gris, donc rien ne
                 // disait lesquels étaient encore en jeu.
-                val gagne = partie.grid.words.indices.any {
+                val ou = partie.grid.words.indices.firstOrNull {
                     partie.motDe(it) == index && partie.verrouille(it)
                 }
+                val gagne = ou != null
                 peindreChip(chip, when {
                     gagne -> Etat.GAGNE
                     pose -> Etat.POSE
                     choisi -> Etat.CHOISI
                     else -> Etat.LIBRE
-                })
+                }, ou?.let { memoire.rangs[it] })
                 chip.paintFlags = if (pose) {
                     chip.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
                 } else {
@@ -13246,7 +13470,7 @@ class SettingsActivity : AppCompatActivity() {
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                 )
                 ligne.setSpan(
-                    ForegroundColorSpan(couleurNeutre), marque.length,
+                    ForegroundColorSpan(memoire.rangs[index]?.let { encreDuRang(it) } ?: couleurNeutre), marque.length,
                     marque.length + mot.canonical.length,
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                 )
@@ -13270,7 +13494,6 @@ class SettingsActivity : AppCompatActivity() {
             super.onDestroyView()
             Fanfare.retirer(pastilleBonus)
             pastilleBonus = null
-            enleverConfettis()
             enleverPochette()
             fondsCase.clear()
             lettresCase.clear()
@@ -13278,99 +13501,8 @@ class SettingsActivity : AppCompatActivity() {
             // La partie, elle, reste : voir [Partie].
             rootView = null
         }
-
-        /**
-         * Les confettis de fin de grille.
-         *
-         * Un `ValueAnimator` fait tomber une quarantaine de rectangles pendant
-         * ~1,8 s, chacun avec sa vitesse, sa dérive et sa rotation, en
-         * s'effaçant sur la fin. Aucune dépendance, aucune image : `onDraw`
-         * seul. La vue se retire d'elle-même à la fin (voir [demarrer]).
-         */
-        private class ConfettiView(context: Context) : View(context) {
-
-            private class Bout(
-                val x0: Float, val vx: Float,
-                val vy: Float, val delai: Float,
-                val rot0: Float, val vrot: Float,
-                val cote: Float, val couleur: Int
-            )
-
-            private val bouts = ArrayList<Bout>()
-            private val pinceau = Paint(Paint.ANTI_ALIAS_FLAG)
-            private var t = 0f
-            private var anim: ValueAnimator? = null
-
-            private val palette = intArrayOf(
-                Color.parseColor("#00796B"), Color.parseColor("#4CAF50"),
-                Color.parseColor("#80CBC4"), Color.parseColor("#FFB74D"),
-                Color.parseColor("#A5D6A7"), Color.parseColor("#26A69A")
-            )
-
-            fun demarrer(surFin: () -> Unit) {
-                val d = resources.displayMetrics.density
-                val w = if (width > 0) width
-                    else resources.displayMetrics.widthPixels
-                val alea = java.util.Random()
-                bouts.clear()
-                repeat(42) {
-                    bouts.add(
-                        Bout(
-                            x0 = alea.nextFloat() * w,
-                            vx = (alea.nextFloat() - 0.5f) * 240f * d,
-                            vy = (900f + alea.nextFloat() * 700f) * d,
-                            delai = alea.nextFloat() * 0.35f,
-                            rot0 = alea.nextFloat() * 360f,
-                            vrot = (alea.nextFloat() - 0.5f) * 900f,
-                            cote = (5f + alea.nextFloat() * 6f) * d,
-                            couleur = palette[alea.nextInt(palette.size)]
-                        )
-                    )
-                }
-                anim?.cancel()
-                anim = ValueAnimator.ofFloat(0f, 1.8f).apply {
-                    duration = 1800
-                    addUpdateListener { t = it.animatedValue as Float; invalidate() }
-                    addListener(object : android.animation.AnimatorListenerAdapter() {
-                        override fun onAnimationEnd(animation: android.animation.Animator) {
-                            surFin()
-                        }
-                    })
-                    start()
-                }
-            }
-
-            fun stopper() {
-                anim?.cancel()
-                anim = null
-            }
-
-            override fun onDraw(canvas: Canvas) {
-                val h = height.toFloat()
-                for (b in bouts) {
-                    val u = (t - b.delai).coerceAtLeast(0f)
-                    if (u <= 0f) continue
-                    val x = b.x0 + b.vx * u
-                    val y = 0.5f * b.vy * u * u          // chute accélérée
-                    if (y - b.cote > h) continue
-                    pinceau.color = b.couleur
-                    pinceau.alpha =
-                        (255 * (1f - (t / 1.8f)).coerceIn(0f, 1f)).toInt()
-                    canvas.save()
-                    canvas.rotate(b.rot0 + b.vrot * u, x, y)
-                    canvas.drawRect(
-                        x - b.cote / 2, y - b.cote / 2,
-                        x + b.cote / 2, y + b.cote / 2, pinceau
-                    )
-                    canvas.restore()
-                }
-            }
-        }
     }
 
-    // Fragment « Wierderbuch » : un champ de saisie et une liste de résultats.
-    // C'est le seul onglet qui ne joue à rien — on y cherche un mot, dans un
-    // sens ou dans l'autre, et on lit sa traduction.
     class DictionaryFragment : Fragment() {
 
         private var rootView: ScrollView? = null

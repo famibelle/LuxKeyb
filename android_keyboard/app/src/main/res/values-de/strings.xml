@@ -600,6 +600,7 @@
     <string name="bilan_nombres_titre">Die Zahlen dieser Runde</string>
     <string name="bilan_indices">Genutzte Tipps</string>
     <string name="bilan_mots">Wörter</string>
+    <string name="bilan_reprises">Zurückgenommen</string>
     <string name="sa_rejouer">Nochmal spielen</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Waagerecht</string>
@@ -618,7 +619,7 @@
     <string name="sa_nouvelle_grille">🔄 Neues Raster</string>
     <string name="sa_solution">💡 Lösung</string>
     <string name="sa_regles_du_jeu">📜 Spielregeln</string>
-    <string name="sa_tous_les_mots_vous_sont">Alle Wörter sind vorgegeben: Es geht darum, ihren Platz zu finden. Tippen Sie auf ein Wort in der Liste und dann auf ein Feld im Raster: Die Stellen, an die es passt, leuchten auf. Tippen Sie auf ein bereits gesetztes Wort, um es zurückzunehmen.\n\nEin Wort, das einem bereits geschriebenen Buchstaben widerspricht, lässt sich nicht setzen: Das ist der Bleistift, keine Korrektur.\n\nSobald alle Kreuzungen eines Wortes besetzt sind, rastet es ein und verrät Ihnen seine Bedeutung auf Deutsch. Das ist die Belohnung, deshalb kommt sie erst in diesem Moment. Ein gewonnenes Wort wird grün und lässt sich nicht mehr zurücknehmen; seine Bedeutung bleibt unter der Wortliste lesbar.\n\nZum Spielen sind keine Luxemburgischkenntnisse nötig: Es geht ums Kombinieren von Längen und Kreuzungen. Die Schwierigkeit hängt von der Größe des Rasters ab und davon, wie viele Wörter dieselbe Länge haben.</string>
+    <string name="sa_tous_les_mots_vous_sont">Alle Wörter sind vorgegeben: Es geht darum, ihren Platz zu finden. Tippen Sie auf ein Wort in der Liste und dann auf ein Feld im Raster: Die Stellen, an die es passt, leuchten auf. Tippen Sie auf ein bereits gesetztes Wort, um es zurückzunehmen.\n\nEin Wort, das einem bereits geschriebenen Buchstaben widerspricht, lässt sich nicht setzen: Das ist der Bleistift, keine Korrektur.\n\nSobald alle Kreuzungen eines Wortes besetzt sind, rastet es ein und verrät Ihnen seine Bedeutung auf Deutsch. Das ist die Belohnung, deshalb kommt sie erst in diesem Moment. Ein gewonnenes Wort bekommt seine eigene Farbe und lässt sich nicht mehr zurücknehmen; seine Bedeutung bleibt unter der Wortliste lesbar.\n\nZum Spielen sind keine Luxemburgischkenntnisse nötig: Es geht ums Kombinieren von Längen und Kreuzungen. Die Schwierigkeit hängt von der Größe des Rasters ab und davon, wie viele Wörter dieselbe Länge haben.</string>
     <string name="sa_traductions_et_vocabulaire">Übersetzungen und Wortschatz:\n</string>
     <string name="sa_aucune_grille_disponible_actif_luxemburgish">Kein Raster verfügbar: Die Datei luxemburgish_chassecroise.json fehlt in der App.</string>
     <string name="sa_lettres">%1$s Buchstaben</string>
@@ -628,7 +629,7 @@
     <string name="sa_bien_joue">gut gespielt</string>
     <string name="sa_grille_bouclee">Raster gelöst</string>
     <string name="sa_grille_terminee_mots">🎉 Raster gelöst: %1$s Wörter</string>
-    <string name="sa_un_mot_est_la_mauvaise">❌ Ein Wort steht an der falschen Stelle. Nehmen Sie es heraus und versuchen Sie es erneut.</string>
+    <string name="sa_un_mot_est_la_mauvaise">Ein Wort steht an der falschen Stelle. Nehmen Sie es heraus und versuchen Sie es erneut.</string>
     <string name="sa_mot_gagne">Wort gewonnen: %1$s, %2$s</string>
     <string name="sa_solution_affichee_cette_grille_ne">💡 Lösung angezeigt: Dieses Raster zählt nicht.</string>
     <string name="sa_mots">%1$s / %2$s Wörter</string>
@@ -1113,6 +1114,7 @@
     <string name="bonus_regle_brillant">Überraschungsbonus: Jedes gefundene Wort hat eine Chance von 1 zu 5, dass seine Karte einen Glanz bekommt. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die des Wortes.</string>
     <string name="etoiles_regle_grille">Sterne: drei für ein Gitter ohne falsch ausgefülltes Wort, zwei bei einem oder zwei, einer darüber hinaus. Ein Gitter, dessen Lösung angezeigt wurde, gibt keine. Ihr bestes Ergebnis steht auf der Taste des Schwierigkeitsgrads. Überraschungsbonus: Jedes gefundene Wort hat eine Chance von 1 zu 20 auf einen Glanz auf seiner Karte.</string>
     <string name="etoiles_regle_wuertplaz">Sterne: drei für ein Gitter, das ohne Zurücknehmen eines Wortes fertig wird, zwei bei ein oder zwei Rücknahmen, einer darüber hinaus. Ein Gitter, dessen Lösung angezeigt wurde, gibt keine. Ihr bestes Ergebnis steht auf der Taste des Schwierigkeitsgrads. Überraschungsbonus: Jedes eingerastete Wort hat eine Chance von 1 zu 20 auf einen Glanz auf seiner Karte.</string>
+    <string name="wuertplaz_glisser_regle">Sie können ein Wort auch mit dem Finger an seinen Platz ziehen: Die Stellen, an die es passt, leuchten unterwegs auf.</string>
     <string name="chemin_titre">Meine Reise</string>
     <string name="chemin_progres">Level %1$d von %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Level quer durchs Land, eine Region pro Welt.</string>
