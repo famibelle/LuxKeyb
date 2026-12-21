@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.2.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertsich se joue sur la table de jeu.** La grille est posée sur le tapis violet du jeu, chaque lettre en tuile : elle jaunit sous le doigt pendant le tracé, puis passe au vert foncé une fois le mot trouvé, bien plus lisible que l'ancien vert clair. L'en-tête montre enfin le nom du jeu, avec le nombre de mots trouvés et le score autour d'une barre de progression, et les mots à trouver s'affichent en carte blanche avec leur traduction. Une règle du jeu, qui manquait, rejoint celle du bonus derrière le « ? » ; la nouvelle grille passe dans l'icône de l'en-tête.
+
 ## [70.1.0] - 2026-12-21
 
 ### ✨ Nouveautés
