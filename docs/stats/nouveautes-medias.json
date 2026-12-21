@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertsich_7020.png",
+        "alt": "Wuertsich avant et après. À gauche, l'ancien écran : « Mots luxembourgeois » en titre, une grille de cases plates avec les mots trouvés en vert clair sous des lettres blanches, un grand bouton violet « Nouvelle grille », la liste des mots et la règle du bonus en bas. À droite, le nouveau : l'en-tête de Wuertsich avec les icônes « ? » et nouvelle grille, 3 mots trouvés sur 5 et 240 points autour d'une barre violette, la grille de tuiles de lettres sur un tapis violet clair avec REENEN en vert foncé et TRAPEE en cours de tracé en jaune, et les mots à trouver en carte blanche : WAND, FLEESCH et REENEN cochés, TRAPEEZ et DRÉCK encore à trouver.",
+        "legende": "À gauche avant, à droite maintenant."
+      }
+    ]
+  },
   "70.1.0": {
     "images": [
       {

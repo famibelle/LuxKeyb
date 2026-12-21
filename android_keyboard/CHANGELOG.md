@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.3.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Kräizwuert se joue sur la table de jeu.** La définition du mot choisi s'affiche en carte blanche au-dessus de la grille, posée avec elle sur le tapis rose du jeu, et chaque case est en relief ; le mot choisi se surligne désormais dans le rose de Kräizwuert. Les touches du pavé prennent du relief comme celles du clavier, la difficulté se choisit dans une pilule à trois segments, une barre montre les mots justes, et une définition résolue est barrée plutôt que grisée, ce qui la garde lisible. « Solution » devient un bouton cerné ; la nouvelle grille et les règles, avec les crédits des définitions, passent dans les icônes de l'en-tête.
+
 ## [70.2.0] - 2026-12-21
 
 ### ✨ Nouveautés

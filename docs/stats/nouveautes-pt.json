@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.1.0",
+ "derniere_version": "70.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertsich joga-se na mesa de jogo",
+       "texte": "A grelha está pousada no tapete roxo do jogo, cada letra numa peça: fica amarela debaixo do dedo durante o traçado e depois verde-escura quando a palavra é encontrada, muito mais legível do que o antigo verde-claro. O cabeçalho mostra finalmente o nome do jogo, com o número de palavras encontradas e a pontuação à volta de uma barra de progresso, e as palavras a encontrar aparecem num cartão branco com a sua tradução. Uma regra do jogo, que faltava, junta-se à do bónus atrás do «?»; a nova grelha passa para o ícone do cabeçalho."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7020.png",
+     "alt": "O Wuertsich antes e depois. À esquerda, o ecrã antigo: «Mots luxembourgeois» como título, uma grelha de casas planas com as palavras encontradas em verde-claro sob letras brancas, um grande botão roxo «Nouvelle grille», a lista de palavras e a regra do bónus em baixo. À direita, o novo: o cabeçalho do Wuertsich com os ícones «?» e nova grelha, 3 de 5 palavras encontradas e 240 pontos à volta de uma barra roxa, a grelha de peças de letras sobre um tapete roxo-claro com REENEN a verde-escuro e TRAPEE a amarelo durante o traçado, e as palavras a encontrar num cartão branco: WAND, FLEESCH e REENEN assinaladas, TRAPEEZ e DRÉCK ainda por encontrar.",
+     "legende": "Antes à esquerda, agora à direita."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7020.png",
+   "image_alt": "O Wuertsich antes e depois. À esquerda, o ecrã antigo: «Mots luxembourgeois» como título, uma grelha de casas planas com as palavras encontradas em verde-claro sob letras brancas, um grande botão roxo «Nouvelle grille», a lista de palavras e a regra do bónus em baixo. À direita, o novo: o cabeçalho do Wuertsich com os ícones «?» e nova grelha, 3 de 5 palavras encontradas e 240 pontos à volta de uma barra roxa, a grelha de peças de letras sobre um tapete roxo-claro com REENEN a verde-escuro e TRAPEE a amarelo durante o traçado, e as palavras a encontrar num cartão branco: WAND, FLEESCH e REENEN assinaladas, TRAPEEZ e DRÉCK ainda por encontrar.",
+   "image_legende": "Antes à esquerda, agora à direita."
+  },
   {
    "version": "70.1.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_chemin_6700.png",
    "image_alt": "Dois ecrãs do caminho «Mon voyage». 1. De volta de um jogo: o selo verde «Niveau 2 réussi ! ★★☆» pousa no caminho, o nível 3 abre-se. 2. Nível 6 superado: o selo dourado «Nouvelle région ! Mëllerdall», o nível 7 abre-se.",
    "image_legende": "Um nível superado é um patamar, uma região aberta um grande momento."
-  },
-  {
-   "version": "66.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertplaz soa no nível que a jogada merece",
-       "texte": "Uma palavra fixada soa; uma jogada dupla, que fixa várias palavras de uma vez, é um patamar; o brilho e a grelha terminada, um grande momento. A grelha terminada mantém os seus três abanões, e uma palavra colocada que não fixa nada não faz nada."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_6600.png",
-     "alt": "Dois ecrãs do Wuertplaz. 1. Cinco palavras em dez: ZEECHE acabou de ser fixada («Zeeche : signe, signe (convenu)») e o selo dourado «Bonus surprise ! Un brillant sur la carte Zeeche» pousa na grelha. 2. A grelha terminada: «Grille terminée, 10 mots» e «Nouveau record : ★★☆ bien joué», todas as palavras riscadas a verde.",
-     "legende": "A jogada dupla, o brilho e a grelha terminada sobem um nível."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_6600.png",
-   "image_alt": "Dois ecrãs do Wuertplaz. 1. Cinco palavras em dez: ZEECHE acabou de ser fixada («Zeeche : signe, signe (convenu)») e o selo dourado «Bonus surprise ! Un brillant sur la carte Zeeche» pousa na grelha. 2. A grelha terminada: «Grille terminée, 10 mots» e «Nouveau record : ★★☆ bien joué», todas as palavras riscadas a verde.",
-   "image_legende": "A jogada dupla, o brilho e a grelha terminada sobem um nível."
   }
  ]
 }
