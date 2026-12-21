@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.10.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertsich a son bilan de fin de grille.** Une fois la pochette ouverte, la grille finie se fête sous une pluie de confettis aux couleurs du drapeau : les points de la grille roulent au compteur, et trois cases disent comment elle s'est jouée, la précision des tracés (ceux qui ont donné un mot), les indices pris et les mots trouvés. Dessous, les mots de la grille reviennent avec leur traduction, à relire une dernière fois, et « Rejouer » ouvre une nouvelle grille. Ni chronomètre ni série de jours.
+
 ## [70.9.0] - 2026-12-21
 
 ### ✨ Nouveautés
