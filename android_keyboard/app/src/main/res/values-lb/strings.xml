@@ -528,6 +528,7 @@
     <string name="sa_chargement">⏳ Gëtt gelueden...</string>
     <string name="sa_nouvelle_grille_2">🔄 Neit Gitter</string>
     <string name="sa_mots_trouver">📝 Wierder fir ze fannen:</string>
+    <string name="wuertsich_regle">Fannt d\'Wierder vun der Lëscht am Gitter: Zitt de Fanger vun hirem éischten bis bei hire leschte Buschtaf. Si stinn vu lénks no riets, vun uewen no ënnen oder schréi no ënnen. All Wuert, dat Dir fannt, kënnt an Äre Carnet.</string>
     <string name="sa_erreur_lors_de_la_generation">Feeler beim Maache vum Gitter</string>
     <string name="sa_mots_luxembourgeois">🎯 Lëtzebuergesch Wierder</string>
     <string name="sa_felicitations_tous_les_mots_trouves">🎉 Gratulatioun! All d\'Wierder fonnt!</string>

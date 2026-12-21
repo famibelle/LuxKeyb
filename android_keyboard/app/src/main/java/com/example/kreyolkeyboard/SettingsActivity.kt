@@ -5832,6 +5832,7 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var wordsListContainer: LinearLayout
         private lateinit var tvTheme: TextView
         private lateinit var tvScore: TextView
+        private lateinit var barreMots: ProgressBar
         private lateinit var boutonCarnet: TextView
         private var pastilleBonus: View? = null
 
@@ -5854,91 +5855,87 @@ class SettingsActivity : AppCompatActivity() {
         ): View {
             val activity = requireActivity() as SettingsActivity
             
-            // ScrollView pour permettre le défilement si nécessaire
+            val dp = { v: Float -> TableDeJeu.dp(activity, v) }
+            // Le violet de Wuertsich porte du texte : 6,30:1 sous du blanc.
+            val violet = Color.parseColor("#9C27B0")
+
+            // La table de jeu commune (70.2.0) : le papier, la grille sur
+            // son tapis violet, les mots à trouver en carte blanche.
             return ScrollView(activity).apply {
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
-                
+                setBackgroundColor(Color.parseColor(TableDeJeu.PAPIER))
+                isFillViewport = true
+
                 val mainLayout = LinearLayout(activity).apply {
                     orientation = LinearLayout.VERTICAL
-                    setPadding(8, 8, 8, 8) // Réduction du padding de 16 à 8
+                    setPadding(dp(16f), dp(4f), dp(16f), dp(16f))
                     layoutParams = LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
                     )
-                    
-                    // En-tête avec thème et score
-                    val headerLayout = LinearLayout(activity).apply {
-                        orientation = LinearLayout.HORIZONTAL
-                        setPadding(8, 4, 8, 8) // Réduction du padding
-                        gravity = Gravity.CENTER_VERTICAL
-                        
-                        tvTheme = TextView(activity).apply {
-                            text = getString(R.string.sa_chargement)
-                            textSize = 16f
-                            setTextColor(Color.parseColor("#9C27B0"))
-                            setTypeface(null, Typeface.BOLD)
-                            layoutParams = LinearLayout.LayoutParams(
-                                0,
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                1f
-                            )
-                        }
-                        addView(tvTheme)
-                        
-                        tvScore = TextView(activity).apply {
-                            text = "⭐ 0"
-                            textSize = 16f
-                            setTextColor(Color.parseColor(Encres.ORANGE))
-                            setTypeface(null, Typeface.BOLD)
-                            gravity = Gravity.END
-                        }
-                        addView(tvScore)
 
-                        // L'entrée du carnet, dans l'en-tête de chaque jeu.
-                        // Elle reste visible même quand rien n'a été gagné :
-                        // un joueur qui revient doit retrouver sa collection
-                        // sans avoir à finir une grille d'abord.
-                        boutonCarnet = Pochette.bouton(
-                            this@WordSearchFragment,
-                            Color.parseColor("#9C27B0"),
-                            petit = true
-                        ).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { leftMargin = 12 }
-                        }
-                        addView(boutonCarnet)
+                    // L'en-tête commun. L'entrée du carnet y reste visible
+                    // même quand rien n'a été gagné : un joueur qui revient
+                    // doit retrouver sa collection sans finir une grille.
+                    boutonCarnet = Pochette.bouton(this@WordSearchFragment, violet, petit = true)
+                    val enTete = TableDeJeu.enTete(
+                        activity, "🎲 Wuertsich", violet, boutonCarnet,
+                        regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
+                        nouvelle = { generateNewPuzzle() }
+                    )
+                    addView(enTete)
+
+                    // Les mots trouvés à gauche, le score à droite, la barre entre les deux.
+                    tvTheme = TextView(activity).apply {
+                        textSize = 13f
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                        maxLines = 1
                     }
-                    addView(headerLayout)
+                    barreMots = TableDeJeu.barre(activity, violet)
+                    tvScore = TextView(activity).apply {
+                        text = "⭐ 0"
+                        textSize = 14f
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                        setTypeface(null, Typeface.BOLD)
+                        maxLines = 1
+                    }
+                    val progression = TableDeJeu.ligneProgression(activity, tvTheme, barreMots, tvScore)
+                    addView(progression)
 
                     // Les chances du bonus surprise, toujours à l'écran
-                    // (GAMIFICATION-CARNET.md §10).
-                    val chances = TextView(activity).apply {
-                        text = getString(
+                    // (GAMIFICATION-CARNET.md §10), en une puce.
+                    val chances = TableDeJeu.puceChance(
+                        activity,
+                        getString(
                             R.string.bonus_chances_nombres,
                             BonusSurprise.Lot.BRILLANT.surN,
                             BonusSurprise.casesDoubleSansCarte,
                             BonusSurprise.TIRAGES
                         )
-                        textSize = 11f
-                        setTextColor(Color.parseColor("#6D4C41"))
-                        setPadding(8, 0, 8, 6)
-                    }
+                    )
                     addView(chances)
-                    
-                    // Grille de mots mêlés
+
+                    // La grille sur son tapis.
+                    val deuxColonnes = DeuxColonnes.actives(activity)
+                    val tapis = LinearLayout(activity).apply {
+                        orientation = LinearLayout.VERTICAL
+                        gravity = Gravity.CENTER_HORIZONTAL
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = dp(12f) }
+                        TableDeJeu.poserTapis(this, violet)
+                    }
                     gridView = GridView(activity).apply {
-                        // Calculer la taille disponible pour la grille
+                        // La largeur utile : l'écran moins les marges du
+                        // papier et du tapis.
                         val screenWidth = LargeurLecture.largeurEcran(activity)
-                        val deuxColonnes = DeuxColonnes.actives(activity)
-                        val availableWidth = ((screenWidth - 48) *
+                        val availableWidth = ((screenWidth - 2 * dp(16f) - 2 * dp(12f)) *
                             (if (deuxColonnes) DeuxColonnes.PART_GRILLE else 1f)).toInt()
-                        
+                        val espace = dp(4f)
+
                         // La grille est toujours 8x8
                         val gridSize = 8
-                        // Calculer la taille d'une cellule en fonction de la largeur
-                        var cellSize = availableWidth / gridSize
+                        var cellSize = (availableWidth - espace * (gridSize - 1)) / gridSize
                         // Sur tablette, la largeur seule donnait des cases de
                         // trois centimètres et une grille plus haute que
                         // l'écran : la hauteur borne aussi. Un téléphone
@@ -5951,99 +5948,69 @@ class SettingsActivity : AppCompatActivity() {
                                 (if (deuxColonnes) DeuxColonnes.PART_HAUTEUR else 0.5f)).toInt()
                             cellSize = minOf(cellSize, budgetHauteur / gridSize)
                         }
-                        // Hauteur de la grille = 8 cellules + espacements + padding
-                        val gridHeight = (cellSize * gridSize) + (4 * (gridSize - 1)) + 24
-                        
-                        layoutParams = if (cellSize * gridSize < availableWidth) {
-                            LinearLayout.LayoutParams(gridHeight, gridHeight)
-                                .apply { gravity = Gravity.CENTER_HORIZONTAL }
-                        } else {
-                            LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                gridHeight
-                            )
-                        }
-                        setPadding(12, 12, 12, 12)
+                        val cote = cellSize * gridSize + espace * (gridSize - 1)
+                        layoutParams = LinearLayout.LayoutParams(cote, cote)
+                        setPadding(0, 0, 0, 0)
                         stretchMode = GridView.STRETCH_COLUMN_WIDTH
-                        setBackgroundColor(Color.parseColor("#F5F5F5")) // Fond gris très clair
-                        verticalSpacing = 4 // Espacement vertical entre les lignes
-                        horizontalSpacing = 4 // Espacement horizontal entre les colonnes
-                        
-                        // 🔧 FIX: Gérer les touches au niveau de la GridView pour permettre le swipe entre cellules
+                        verticalSpacing = espace
+                        horizontalSpacing = espace
+                        // Pas de reflet de sélection : la case se colore elle-même.
+                        selector = android.graphics.drawable.ColorDrawable(Color.TRANSPARENT)
+
+                        // Les touches se gèrent au niveau de la grille pour
+                        // permettre le glissement d'une case à l'autre.
                         setOnTouchListener { view, event ->
                             // Demander au parent de ne pas intercepter les événements
                             parent?.requestDisallowInterceptTouchEvent(true)
-                            
+
                             // Calculer quelle cellule est touchée
                             val position = pointToPosition(event.x.toInt(), event.y.toInt())
-                            
+
                             if (position != android.widget.AdapterView.INVALID_POSITION) {
                                 val adapter = adapter as? WordSearchGridAdapter
                                 adapter?.handleTouchEvent(position, event, view)
                             }
-                            
+
                             // Réactiver l'interception après ACTION_UP ou ACTION_CANCEL
                             if (event.action == android.view.MotionEvent.ACTION_UP ||
                                 event.action == android.view.MotionEvent.ACTION_CANCEL) {
                                 parent?.requestDisallowInterceptTouchEvent(false)
                             }
-                            
+
                             true // Consommer l'événement
                         }
                     }
-                    addView(gridView)
-                    
-                    // Bouton nouvelle grille
-                    val btnNewGame = Button(activity).apply {
-                        text = getString(R.string.sa_nouvelle_grille_2)
-                        textSize = 14f
-                        setTextColor(Color.WHITE)
-                        setBackgroundColor(Color.parseColor("#9C27B0"))
-                        setPadding(24, 10, 24, 10) // Réduction du padding vertical
-                        setTypeface(null, Typeface.BOLD)
+                    tapis.addView(gridView)
+                    addView(tapis)
+
+                    // Les mots à trouver, avec leur traduction, en carte blanche.
+                    wordsListContainer = LinearLayout(activity).apply {
+                        orientation = LinearLayout.VERTICAL
+                        setPadding(dp(8f), dp(4f), dp(8f), dp(4f))
+                    }
+                    addView(LinearLayout(activity).apply {
+                        orientation = LinearLayout.VERTICAL
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply {
-                            setMargins(0, 8, 0, 8) // Réduction des marges de 16 à 8
-                        }
-                        setOnClickListener {
-                            generateNewPuzzle()
-                        }
-                    }
-                    addView(btnNewGame)
-                    
-                    // Liste des mots à trouver
-                    val wordsTitle = TextView(activity).apply {
-                        text = getString(R.string.sa_mots_trouver)
-                        textSize = 14f // Réduction de 16 à 14
-                        setTextColor(Color.parseColor("#333333"))
-                        setTypeface(null, Typeface.BOLD)
-                        setPadding(8, 4, 8, 4) // Réduction du padding
-                    }
-                    addView(wordsTitle)
-                    
-                    wordsListContainer = LinearLayout(activity).apply {
-                        orientation = LinearLayout.VERTICAL
-                        setPadding(8, 4, 8, 8) // Réduction du padding
-                        setBackgroundColor(Color.parseColor("#FFFFFF"))
-                    }
-                    addView(wordsListContainer)
-
-                    // La règle du bonus surprise.
-                    addView(TextView(activity).apply {
-                        text = getString(R.string.bonus_regle_mots)
-                        textSize = 12f
-                        setLineSpacing(0f, 1.2f)
-                        setTextColor(Color.parseColor("#616161"))
-                        setPadding(8, 12, 8, 8)
+                        )
+                        setPadding(dp(8f), dp(10f), dp(8f), dp(6f))
+                        TableDeJeu.carte(this)
+                        addView(TextView(activity).apply {
+                            text = getString(R.string.sa_mots_trouver)
+                            textSize = 14f
+                            setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                            setTypeface(null, Typeface.BOLD)
+                            setPadding(dp(8f), 0, dp(8f), dp(2f))
+                        })
+                        addView(wordsListContainer)
                     })
 
-                    if (DeuxColonnes.actives(activity)) {
+                    if (deuxColonnes) {
                         DeuxColonnes.repartir(
                             this,
-                            enHaut = listOf(headerLayout, chances),
-                            aGauche = listOf(gridView)
+                            enHaut = listOf(enTete, progression, chances),
+                            aGauche = listOf(tapis)
                         )
                     }
                 }
@@ -6117,9 +6084,6 @@ class SettingsActivity : AppCompatActivity() {
             gridView.adapter = adapter
             gridView.numColumns = puzzle.gridSize
             
-            // Afficher le titre simple sans thème
-            tvTheme.text = getString(R.string.sa_mots_luxembourgeois)
-            
             // Afficher la liste des mots
             displayWordsList(puzzle.words)
         }
@@ -6127,6 +6091,11 @@ class SettingsActivity : AppCompatActivity() {
         private fun displayWordsList(words: List<WordSearchWord>) {
             wordsListContainer.removeAllViews()
             val activity = requireActivity() as SettingsActivity
+            // La progression : les mots trouvés sur les mots de la grille.
+            val trouves = words.count { it.isFound }
+            tvTheme.text = "$trouves / ${words.size}"
+            barreMots.max = words.size.coerceAtLeast(1)
+            barreMots.progress = trouves
             
             words.forEach { word ->
                 val wordView = TextView(activity).apply {
@@ -6141,7 +6110,7 @@ class SettingsActivity : AppCompatActivity() {
                         val debut = ligne.length
                         ligne.append("  ").append(glose)
                         ligne.setSpan(
-                            ForegroundColorSpan(Color.parseColor("#777777")),
+                            ForegroundColorSpan(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)),
                             debut, ligne.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                         )
                         ligne.setSpan(
@@ -6151,8 +6120,8 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     text = ligne
                     textSize = 14f
-                    setPadding(12, 8, 12, 8)
-                    setTextColor(if (word.isFound) Color.parseColor(Encres.VERT) else Color.parseColor("#333333"))
+                    setPadding(TableDeJeu.dp(activity, 8f), TableDeJeu.dp(activity, 6f), TableDeJeu.dp(activity, 8f), TableDeJeu.dp(activity, 6f))
+                    setTextColor(if (word.isFound) Color.parseColor(Encres.VERT) else Color.parseColor(TableDeJeu.ENCRE))
                     setTypeface(null, if (word.isFound) Typeface.BOLD else Typeface.NORMAL)
                 }
                 wordsListContainer.addView(wordView)
@@ -6267,6 +6236,10 @@ class SettingsActivity : AppCompatActivity() {
             enleverPochette()
         }
         
+        /** La règle du jeu et celle du bonus, derrière le « ? » de l'en-tête. */
+        private fun texteDesRegles(): String =
+            getString(R.string.wuertsich_regle) + "\n\n" + getString(R.string.bonus_regle_mots)
+
         private fun updateScore(points: Int) {
             // Le score se cumule d'une grille à l'autre, et survit à une
             // rotation : il est gardé avec la partie, plus relu dans le texte.

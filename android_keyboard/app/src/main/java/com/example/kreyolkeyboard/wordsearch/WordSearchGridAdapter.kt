@@ -6,6 +6,8 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.TextView
 import android.graphics.Color
+import com.example.kreyolkeyboard.Encres
+import com.example.kreyolkeyboard.table.TableDeJeu
 import android.util.TypedValue
 import android.view.Gravity
 
@@ -52,8 +54,9 @@ class WordSearchGridAdapter(
             // Taille dynamique basée sur la largeur utile du parent : ses
             // marges et les espacements entre colonnes déduits, sans quoi la
             // dernière colonne et la dernière rangée débordaient de 20 px.
+            val espace = (parent as? android.widget.GridView)?.horizontalSpacing ?: 4
             val utile = parent?.let {
-                it.width - it.paddingLeft - it.paddingRight - 4 * (puzzle.gridSize - 1)
+                it.width - it.paddingLeft - it.paddingRight - espace * (puzzle.gridSize - 1)
             } ?: 800
             val cellSize = utile / puzzle.gridSize
             layoutParams = ViewGroup.LayoutParams(cellSize, cellSize)
@@ -68,36 +71,21 @@ class WordSearchGridAdapter(
         // Afficher la lettre
         textView.text = getCharAt(position).toString()
         
-        // Appliquer les couleurs selon l'état avec bordures
-        when {
-            foundCells.contains(position) -> {
-                // Mot déjà trouvé - vert avec bordure
-                textView.setBackgroundColor(Color.parseColor("#81C784"))
-                textView.setTextColor(Color.WHITE)
-            }
-            selectedCells.contains(position) -> {
-                // Sélection en cours - jaune comme dans le screenshot
-                textView.setBackgroundColor(Color.parseColor("#FFE082"))
-                textView.setTextColor(Color.BLACK)
-            }
-            else -> {
-                // Normal - blanc avec bordure grise
-                textView.setBackgroundColor(Color.WHITE)
-                textView.setTextColor(Color.BLACK)
-            }
+        // La table de jeu (70.2.0) : chaque lettre est une tuile en relief.
+        // Trouvée, elle passe au vert foncé, lettre blanche (5,13:1 ; le vert
+        // clair d'avant ne tenait que 2,01:1) ; en cours de tracé, au jaune,
+        // lettre noire (13,18:1).
+        val (fond, encre) = when {
+            foundCells.contains(position) -> Color.parseColor(Encres.VERT) to Color.WHITE
+            selectedCells.contains(position) -> Color.parseColor("#FFE082") to Color.parseColor(TableDeJeu.ENCRE)
+            else -> Color.WHITE to Color.parseColor(TableDeJeu.ENCRE)
         }
-        
-        // Ajouter une bordure visible à toutes les cellules
-        textView.setPadding(0, 0, 0, 0)
-        val drawable = android.graphics.drawable.GradientDrawable()
-        drawable.setColor(when {
-            foundCells.contains(position) -> Color.parseColor("#81C784")
-            selectedCells.contains(position) -> Color.parseColor("#FFE082")
-            else -> Color.WHITE
-        })
-        drawable.setStroke(1, Color.parseColor("#CCCCCC")) // Bordure grise de 1px
-        drawable.cornerRadius = 4f // Coins légèrement arrondis
-        textView.background = drawable
+        textView.background = if (fond == Color.WHITE)
+            TableDeJeu.tuile(context, fond, Color.parseColor(TableDeJeu.BORD_BLANC), rayon = 6f)
+        else TableDeJeu.tuile(context, fond, rayon = 6f)
+        textView.setTextColor(encre)
+        // La lettre se centre sur la face de la tuile, au-dessus de son bord.
+        textView.setPadding(0, 0, 0, TableDeJeu.dp(context, 3f))
         
         return textView
     }
