@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.7.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertlück finit en fête, et fait relire ses phrases.** Quand au moins une étoile s'allume au bilan, une pluie de confettis aux couleurs du drapeau jaillit des étoiles, et un nouveau record a sa pastille dorée. Sous le score, trois cases disent la manche : la précision (les tuiles posées qui sont entrées), les points du combo et la meilleure série. Puis « Relire les phrases » rouvre les dix phrases de la partie, complétées, le mot trouvé en vert et son sens dessous, pour les relire sans enjeu. Pas de chronomètre ni de série de jours : la manche se joue à son rythme.
+
 ## [70.6.0] - 2026-12-21
 
 ### ✨ Nouveautés
