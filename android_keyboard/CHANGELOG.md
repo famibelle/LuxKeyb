@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.5.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertlück se joue avec des tuiles de bois.** Les quatre boutons de réponse deviennent des tuiles de bois qu'on glisse dans le trou de la phrase, ou qu'on touche pour qu'elles s'y posent. Le trou, creusé dans la phrase, se cerne d'orange quand une tuile le survole, et le mot juste s'y loge en vert, suivi de sa traduction dans une bulle. Une tuile qui n'entre pas s'éteint, sans bruit, et l'on réessaie : le mot trouvé après un essai complète la phrase, mais ne rapporte ni point ni carte. Après une bonne réponse, la phrase suivante arrive seule en glissant ; une touche sur la table l'appelle plus tôt. Une rangée de perles remplace la barre de progression : pleine de la couleur du jeu pour un mot trouvé du premier coup, en bois pour un mot trouvé après un essai.
+
 ## [70.4.0] - 2026-12-21
 
 ### ✨ Nouveautés
