@@ -1091,4 +1091,9 @@
     <string name="etoiles_regle_mots" formatted="false">Sterne: ein Stern ab der Hälfte der gefundenen Wörter, zwei ab 80 %, drei, wenn alle Wörter gefunden sind. Ihr bestes Ergebnis steht unter dem Fortschrittsbalken. Großes Finale: Die laufende Serie am Ende der Partie bringt einen Punkt pro Wort in Folge.</string>
     <string name="etoiles_meilleur">Bestes Ergebnis: %s</string>
     <string name="etoiles_record_simple">⭐ Neuer Rekord: %s</string>
+    <string name="etoiles_regle_essais">Sterne: drei, wenn Sie das Wort in 3 Versuchen oder weniger finden, zwei in 4 oder 5, einer im 6. Serie: die in Folge gefundenen Wörter, von einer Partie zur nächsten; ein verpasstes Wort setzt sie auf null, eine Pause nie.</string>
+    <string name="serie_en_cours">🔥 Serie: %1$d · Rekord: %2$d</string>
+    <string name="serie_record">⭐ Neuer Serienrekord: %d</string>
+    <string name="bonus_chances_brillant">🎁 Wort gefunden: ✨ Glanz 1 von %d</string>
+    <string name="bonus_regle_brillant">Überraschungsbonus: Jedes gefundene Wort hat eine Chance von 1 zu 5, dass seine Karte einen Glanz bekommt. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die des Wortes.</string>
 </resources>

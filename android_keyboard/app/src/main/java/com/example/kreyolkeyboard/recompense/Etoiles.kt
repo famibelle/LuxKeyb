@@ -46,4 +46,38 @@ object Etoiles {
         prefs.edit().putInt(cle, etoiles).apply()
         return true
     }
+
+    /**
+     * Les étoiles d'un mot trouvé en [essais] (Wuertriet) : trois en 3 essais
+     * ou moins, deux en 4 ou 5, une au dernier ; aucune s'il est manqué.
+     */
+    fun pourEssais(essais: Int, trouve: Boolean): Int = when {
+        !trouve || essais <= 0 -> 0
+        essais <= 3 -> 3
+        essais <= 5 -> 2
+        else -> 1
+    }
+
+    /** Une série d'une partie à l'autre : sa longueur, et si elle bat le record. */
+    data class Serie(val longueur: Int, val record: Int, val nouveauRecord: Boolean)
+
+    /** La série en cours pour [cle], sans rien changer. */
+    fun serie(context: Context, cle: String): Serie {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return Serie(prefs.getInt(cle + "_serie", 0), prefs.getInt(cle + "_serie_record", 0), false)
+    }
+
+    /**
+     * Note une partie : un mot trouvé allonge la série, un mot manqué la
+     * remet à zéro. Le temps qui passe n'y touche jamais : rien ne punit
+     * l'absence (GAMIFICATION-CARNET.md §10).
+     */
+    fun noterSerie(context: Context, cle: String, trouve: Boolean): Serie {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val longueur = if (trouve) prefs.getInt(cle + "_serie", 0) + 1 else 0
+        val ancien = prefs.getInt(cle + "_serie_record", 0)
+        val nouveau = longueur > ancien
+        prefs.edit().putInt(cle + "_serie", longueur).putInt(cle + "_serie_record", maxOf(ancien, longueur)).apply()
+        return Serie(longueur, maxOf(ancien, longueur), nouveau)
+    }
 }

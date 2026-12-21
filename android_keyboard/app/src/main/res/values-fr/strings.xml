@@ -1091,4 +1091,9 @@
     <string name="etoiles_regle_mots" formatted="false">Étoiles : une étoile à partir de la moitié des mots trouvés, deux à partir de 80 %, trois quand tous les mots sont trouvés. Votre meilleur résultat s\'affiche sous la barre de progression. Bouquet final : la série en cours à la fin de la partie rapporte un point par mot trouvé d\'affilée.</string>
     <string name="etoiles_meilleur">Meilleur résultat : %s</string>
     <string name="etoiles_record_simple">⭐ Nouveau record : %s</string>
+    <string name="etoiles_regle_essais">Étoiles : trois si vous trouvez le mot en 3 essais ou moins, deux en 4 ou 5, une au 6ᵉ. Série : les mots trouvés d\'affilée, d\'une partie à l\'autre ; un mot manqué la remet à zéro, une pause jamais.</string>
+    <string name="serie_en_cours">🔥 Série : %1$d · record : %2$d</string>
+    <string name="serie_record">⭐ Nouveau record de série : %d</string>
+    <string name="bonus_chances_brillant">🎁 Mot trouvé : ✨ brillant 1 sur %d</string>
+    <string name="bonus_regle_brillant">Bonus surprise : chaque mot trouvé a une chance sur 5 de recevoir un brillant sur sa carte. Le hasard ne change jamais la rareté d\'une carte : elle reste celle du mot.</string>
 </resources>
