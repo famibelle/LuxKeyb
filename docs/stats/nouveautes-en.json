@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.6.0",
+ "derniere_version": "70.7.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.7.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertlück ends with a party, and lets you read its sentences again",
+       "texte": "When at least one star lights up on the summary, a shower of confetti in the flag's colours bursts from the stars, and a new record gets its gold badge. Under the score, three boxes sum up the round: accuracy (the tiles you placed that fit), the combo points and the best streak. Then “Read the sentences again” reopens the round's ten sentences, completed, with the word you found in green and its meaning underneath, to read again with nothing at stake. No timer and no daily streak: you play the round at your own pace."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7070.png",
+     "alt": "Wuertlück's end-of-round summary. On the left, “Bravo!” with confetti bursting above two gold stars out of three, the gold “New record” badge, the score 9 / 10, then three boxes: 91 % accuracy, 29 points, best streak 8, the line “9 correct answers out of 10”, the final bouquet, the “Read the sentences again” button and the round's words with their French translations: Jonker, “jeune”; brauchen, “avoir besoin de”; Jore, “an”. On the right, “This round's sentences”: the numbered sentences, the word found in green, such as “Vill Jonker fanne keen Zougang zu klassescher Musek.”, each followed by the word and its meaning.",
+     "legende": "On the left the summary, on the right the sentences to read again."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7070.png",
+   "image_alt": "Wuertlück's end-of-round summary. On the left, “Bravo!” with confetti bursting above two gold stars out of three, the gold “New record” badge, the score 9 / 10, then three boxes: 91 % accuracy, 29 points, best streak 8, the line “9 correct answers out of 10”, the final bouquet, the “Read the sentences again” button and the round's words with their French translations: Jonker, “jeune”; brauchen, “avoir besoin de”; Jore, “an”. On the right, “This round's sentences”: the numbered sentences, the word found in green, such as “Vill Jonker fanne keen Zougang zu klassescher Musek.”, each followed by the word and its meaning.",
+   "image_legende": "On the left the summary, on the right the sentences to read again."
+  },
   {
    "version": "70.6.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertsich_7020.png",
    "image_alt": "Wuertsich before and after. On the left, the old screen: “Mots luxembourgeois” as the title, a grid of flat squares with found words in light green under white letters, a large purple “Nouvelle grille” button, the word list and the bonus rule at the bottom. On the right, the new one: the Wuertsich header with the “?” and new-grid icons, 3 of 5 words found and 240 points around a purple bar, the grid of letter tiles on a light purple mat with REENEN in dark green and TRAPEE being traced in yellow, and the words to find on a white card: WAND, FLEESCH and REENEN ticked, TRAPEEZ and DRÉCK still to find.",
-   "image_legende": "Before on the left, now on the right."
-  },
-  {
-   "version": "70.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Zuelwuert is played on the game table",
-       "texte": "The sum and its mechanical counter appear on a white card laid on the game's mat, and the four spellings are tiles you tap: white while you can choose, green or red at the verdict, hollowed out once the joker switches them off. As in Wuertlück, the difficulty is chosen in a three-segment pill, the joker is an outlined button, and the rules, with where the spellings come from, move behind the “?” in the header."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_7010.png",
-     "alt": "Zuelwuert before and after, at the first question. On the left, the old screen: grey and teal difficulty buttons, the sum 41 + 17 = 58 on a white card, a grey joker button, four flat teal answers, then a purple “Nouvelle partie” button and the rules card. On the right, the new one: the Zuelwuert header with the “?” and new-game icons, the difficulty as a pill with “Normal” in dark teal, a thin progress bar, the sum 20 + 53 = 73 on a white card on a light teal mat, the outlined joker button and four white tiles: “dreiundsiebzig”, “dräia-siwwenzeg”, “dräiasiwwenzeg” and “dräi a siwwenzeg”.",
-     "legende": "Before on the left, now on the right."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_7010.png",
-   "image_alt": "Zuelwuert before and after, at the first question. On the left, the old screen: grey and teal difficulty buttons, the sum 41 + 17 = 58 on a white card, a grey joker button, four flat teal answers, then a purple “Nouvelle partie” button and the rules card. On the right, the new one: the Zuelwuert header with the “?” and new-game icons, the difficulty as a pill with “Normal” in dark teal, a thin progress bar, the sum 20 + 53 = 73 on a white card on a light teal mat, the outlined joker button and four white tiles: “dreiundsiebzig”, “dräia-siwwenzeg”, “dräiasiwwenzeg” and “dräi a siwwenzeg”.",
    "image_legende": "Before on the left, now on the right."
   }
  ]

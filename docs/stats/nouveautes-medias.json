@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.7.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertluck_7070.png",
+        "alt": "Le bilan de fin de manche de Wuertlück. À gauche, « Bravo ! » avec des confettis qui jaillissent au-dessus de deux étoiles dorées sur trois, la pastille dorée « Nouveau record », le score 9 / 10, puis trois cases : 91 % de précision, 29 points, meilleure série 8, la ligne « 9 bonnes réponses sur 10 », le bouquet final, le bouton « Relire les phrases » et les mots de la partie avec leur traduction : Jonker, jeune ; brauchen, avoir besoin de ; Jore, an. À droite, « Les phrases de la partie » : les phrases numérotées, le mot trouvé en vert, comme « Vill Jonker fanne keen Zougang zu klassescher Musek. », chacune suivie du mot et de son sens.",
+        "legende": "À gauche le bilan, à droite les phrases à relire."
+      }
+    ]
+  },
   "70.6.0": {
     "images": [
       {

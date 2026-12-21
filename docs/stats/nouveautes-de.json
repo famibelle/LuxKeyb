@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.6.0",
+ "derniere_version": "70.7.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.7.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertlück endet mit einem Fest und lässt seine Sätze noch einmal lesen",
+       "texte": "Wenn in der Bilanz mindestens ein Stern aufleuchtet, sprüht ein Konfettiregen in den Farben der Flagge aus den Sternen, und ein neuer Rekord bekommt seine goldene Plakette. Unter dem Ergebnis zeigen drei Felder die Runde: die Genauigkeit (die gelegten Steine, die gepasst haben), die Combo-Punkte und die beste Serie. Dann öffnet „Die Sätze noch einmal lesen“ die zehn Sätze der Runde, vervollständigt, mit dem gefundenen Wort in Grün und seiner Bedeutung darunter, zum Nachlesen ohne Druck. Keine Stoppuhr und keine Tagesserie: Man spielt die Runde im eigenen Tempo."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7070.png",
+     "alt": "Die Bilanz am Ende einer Runde Wuertlück. Links „Bravo!“ mit Konfetti über zwei goldenen von drei Sternen, die goldene Plakette „Neuer Rekord“, das Ergebnis 9 / 10, dann drei Felder: 91 % Genauigkeit, 29 Punkte, beste Serie 8, die Zeile „9 richtige Antworten von 10“, das Schlussfeuerwerk, die Schaltfläche „Die Sätze noch einmal lesen“ und die Wörter der Runde mit französischer Übersetzung: Jonker, „jeune“; brauchen, „avoir besoin de“; Jore, „an“. Rechts „Die Sätze dieser Runde“: die nummerierten Sätze, das gefundene Wort grün, etwa „Vill Jonker fanne keen Zougang zu klassescher Musek.“, jeweils gefolgt vom Wort und seiner Bedeutung.",
+     "legende": "Links die Bilanz, rechts die Sätze zum Nachlesen."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7070.png",
+   "image_alt": "Die Bilanz am Ende einer Runde Wuertlück. Links „Bravo!“ mit Konfetti über zwei goldenen von drei Sternen, die goldene Plakette „Neuer Rekord“, das Ergebnis 9 / 10, dann drei Felder: 91 % Genauigkeit, 29 Punkte, beste Serie 8, die Zeile „9 richtige Antworten von 10“, das Schlussfeuerwerk, die Schaltfläche „Die Sätze noch einmal lesen“ und die Wörter der Runde mit französischer Übersetzung: Jonker, „jeune“; brauchen, „avoir besoin de“; Jore, „an“. Rechts „Die Sätze dieser Runde“: die nummerierten Sätze, das gefundene Wort grün, etwa „Vill Jonker fanne keen Zougang zu klassescher Musek.“, jeweils gefolgt vom Wort und seiner Bedeutung.",
+   "image_legende": "Links die Bilanz, rechts die Sätze zum Nachlesen."
+  },
   {
    "version": "70.6.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertsich_7020.png",
    "image_alt": "Wuertsich vorher und nachher. Links der alte Bildschirm: „Mots luxembourgeois“ als Titel, ein Raster aus flachen Feldern mit gefundenen Wörtern in Hellgrün unter weißen Buchstaben, eine große violette Schaltfläche „Nouvelle grille“, die Wortliste und unten die Bonusregel. Rechts der neue: die Kopfzeile von Wuertsich mit den Symbolen „?“ und neues Raster, 3 von 5 gefundenen Wörtern und 240 Punkte um einen violetten Balken, das Raster aus Buchstabensteinen auf einer hellvioletten Matte, REENEN in Dunkelgrün und TRAPEE gelb beim Ziehen, und die gesuchten Wörter auf einer weißen Karte: WAND, FLEESCH und REENEN abgehakt, TRAPEEZ und DRÉCK noch zu finden.",
-   "image_legende": "Links vorher, rechts jetzt."
-  },
-  {
-   "version": "70.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Zuelwuert wird auf dem Spieltisch gespielt",
-       "texte": "Die Rechnung und ihr mechanisches Zählwerk stehen auf einer weißen Karte, die auf der Spielmatte liegt, und die vier Schreibweisen sind Spielsteine zum Antippen: weiß, solange man wählen kann, grün oder rot beim Urteil, vertieft, sobald der Joker sie ausschaltet. Wie in Wuertlück wählt man den Schwierigkeitsgrad in einer Pille mit drei Segmenten, der Joker ist eine umrandete Schaltfläche, und die Regeln samt Herkunft der Schreibweisen wandern hinter das „?“ in der Kopfzeile."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_7010.png",
-     "alt": "Zuelwuert vorher und nachher, bei der ersten Frage. Links der alte Bildschirm: graue und petrolfarbene Schaltflächen für den Schwierigkeitsgrad, die Rechnung 41 + 17 = 58 auf einer weißen Karte, eine graue Joker-Schaltfläche, vier flache petrolfarbene Antworten, dann eine violette Schaltfläche „Nouvelle partie“ und die Regelkarte. Rechts der neue: die Kopfzeile von Zuelwuert mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in dunklem Petrol, ein dünner Fortschrittsbalken, die Rechnung 20 + 53 = 73 auf einer weißen Karte auf einer hellen petrolfarbenen Matte, die umrandete Joker-Schaltfläche und vier weiße Spielsteine: „dreiundsiebzig“, „dräia-siwwenzeg“, „dräiasiwwenzeg“ und „dräi a siwwenzeg“.",
-     "legende": "Links vorher, rechts jetzt."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_7010.png",
-   "image_alt": "Zuelwuert vorher und nachher, bei der ersten Frage. Links der alte Bildschirm: graue und petrolfarbene Schaltflächen für den Schwierigkeitsgrad, die Rechnung 41 + 17 = 58 auf einer weißen Karte, eine graue Joker-Schaltfläche, vier flache petrolfarbene Antworten, dann eine violette Schaltfläche „Nouvelle partie“ und die Regelkarte. Rechts der neue: die Kopfzeile von Zuelwuert mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in dunklem Petrol, ein dünner Fortschrittsbalken, die Rechnung 20 + 53 = 73 auf einer weißen Karte auf einer hellen petrolfarbenen Matte, die umrandete Joker-Schaltfläche und vier weiße Spielsteine: „dreiundsiebzig“, „dräia-siwwenzeg“, „dräiasiwwenzeg“ und „dräi a siwwenzeg“.",
    "image_legende": "Links vorher, rechts jetzt."
   }
  ]

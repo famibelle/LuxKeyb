@@ -1,4 +1,24 @@
 {
+  "70.7.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertlück ends with a party, and lets you read its sentences again",
+            "texte": "When at least one star lights up on the summary, a shower of confetti in the flag's colours bursts from the stars, and a new record gets its gold badge. Under the score, three boxes sum up the round: accuracy (the tiles you placed that fit), the combo points and the best streak. Then “Read the sentences again” reopens the round's ten sentences, completed, with the word you found in green and its meaning underneath, to read again with nothing at stake. No timer and no daily streak: you play the round at your own pace."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück's end-of-round summary. On the left, “Bravo!” with confetti bursting above two gold stars out of three, the gold “New record” badge, the score 9 / 10, then three boxes: 91 % accuracy, 29 points, best streak 8, the line “9 correct answers out of 10”, the final bouquet, the “Read the sentences again” button and the round's words with their French translations: Jonker, “jeune”; brauchen, “avoir besoin de”; Jore, “an”. On the right, “This round's sentences”: the numbered sentences, the word found in green, such as “Vill Jonker fanne keen Zougang zu klassescher Musek.”, each followed by the word and its meaning.",
+        "legende": "On the left the summary, on the right the sentences to read again."
+      }
+    ]
+  },
   "70.6.0": {
     "intro": "",
     "sections": [

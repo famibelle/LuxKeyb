@@ -1,4 +1,24 @@
 {
+  "70.7.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertlück acaba em festa e deixa reler as suas frases",
+            "texte": "Quando pelo menos uma estrela se acende no balanço, uma chuva de confettis nas cores da bandeira salta das estrelas, e um novo recorde tem a sua pastilha dourada. Por baixo da pontuação, três casas resumem a ronda: a precisão (as peças colocadas que entraram), os pontos do combo e a melhor série. Depois, «Reler as frases» volta a abrir as dez frases da partida, completas, com a palavra encontrada a verde e o seu sentido por baixo, para as reler sem pressão. Sem cronómetro nem série de dias: a ronda joga-se ao seu ritmo."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O balanço do fim de uma ronda do Wuertlück. À esquerda, «Bravo!» com confettis por cima de duas estrelas douradas em três, a pastilha dourada «Novo recorde», a pontuação 9 / 10, depois três casas: 91 % de precisão, 29 pontos, melhor série 8, a linha «9 respostas certas em 10», o bouquet final, o botão «Reler as frases» e as palavras da partida com as traduções francesas: Jonker, «jeune»; brauchen, «avoir besoin de»; Jore, «an». À direita, «As frases da partida»: as frases numeradas, a palavra encontrada a verde, como «Vill Jonker fanne keen Zougang zu klassescher Musek.», cada uma seguida da palavra e do seu sentido.",
+        "legende": "À esquerda o balanço, à direita as frases para reler."
+      }
+    ]
+  },
   "70.6.0": {
     "intro": "",
     "sections": [

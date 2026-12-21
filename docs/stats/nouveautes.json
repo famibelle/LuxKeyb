@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.6.0",
+ "derniere_version": "70.7.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.7.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertlück finit en fête, et fait relire ses phrases",
+       "texte": "Quand au moins une étoile s'allume au bilan, une pluie de confettis aux couleurs du drapeau jaillit des étoiles, et un nouveau record a sa pastille dorée. Sous le score, trois cases disent la manche : la précision (les tuiles posées qui sont entrées), les points du combo et la meilleure série. Puis « Relire les phrases » rouvre les dix phrases de la partie, complétées, le mot trouvé en vert et son sens dessous, pour les relire sans enjeu. Pas de chronomètre ni de série de jours : la manche se joue à son rythme."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7070.png",
+     "alt": "Le bilan de fin de manche de Wuertlück. À gauche, « Bravo ! » avec des confettis qui jaillissent au-dessus de deux étoiles dorées sur trois, la pastille dorée « Nouveau record », le score 9 / 10, puis trois cases : 91 % de précision, 29 points, meilleure série 8, la ligne « 9 bonnes réponses sur 10 », le bouquet final, le bouton « Relire les phrases » et les mots de la partie avec leur traduction : Jonker, jeune ; brauchen, avoir besoin de ; Jore, an. À droite, « Les phrases de la partie » : les phrases numérotées, le mot trouvé en vert, comme « Vill Jonker fanne keen Zougang zu klassescher Musek. », chacune suivie du mot et de son sens.",
+     "legende": "À gauche le bilan, à droite les phrases à relire."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7070.png",
+   "image_alt": "Le bilan de fin de manche de Wuertlück. À gauche, « Bravo ! » avec des confettis qui jaillissent au-dessus de deux étoiles dorées sur trois, la pastille dorée « Nouveau record », le score 9 / 10, puis trois cases : 91 % de précision, 29 points, meilleure série 8, la ligne « 9 bonnes réponses sur 10 », le bouquet final, le bouton « Relire les phrases » et les mots de la partie avec leur traduction : Jonker, jeune ; brauchen, avoir besoin de ; Jore, an. À droite, « Les phrases de la partie » : les phrases numérotées, le mot trouvé en vert, comme « Vill Jonker fanne keen Zougang zu klassescher Musek. », chacune suivie du mot et de son sens.",
+   "image_legende": "À gauche le bilan, à droite les phrases à relire."
+  },
   {
    "version": "70.6.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertsich_7020.png",
    "image_alt": "Wuertsich avant et après. À gauche, l'ancien écran : « Mots luxembourgeois » en titre, une grille de cases plates avec les mots trouvés en vert clair sous des lettres blanches, un grand bouton violet « Nouvelle grille », la liste des mots et la règle du bonus en bas. À droite, le nouveau : l'en-tête de Wuertsich avec les icônes « ? » et nouvelle grille, 3 mots trouvés sur 5 et 240 points autour d'une barre violette, la grille de tuiles de lettres sur un tapis violet clair avec REENEN en vert foncé et TRAPEE en cours de tracé en jaune, et les mots à trouver en carte blanche : WAND, FLEESCH et REENEN cochés, TRAPEEZ et DRÉCK encore à trouver.",
-   "image_legende": "À gauche avant, à droite maintenant."
-  },
-  {
-   "version": "70.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Zuelwuert se joue sur la table de jeu",
-       "texte": "L'opération et son compteur mécanique s'affichent sur une carte blanche posée sur le tapis du jeu, et les quatre orthographes sont des tuiles qu'on touche : blanches tant qu'on peut choisir, vertes ou rouges au verdict, creusées une fois éteintes par le joker. Comme dans Wuertlück, la difficulté se choisit dans une pilule à trois segments, le joker est un bouton cerné, et les règles, avec l'origine des orthographes, passent derrière le « ? » de l'en-tête."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_7010.png",
-     "alt": "Zuelwuert avant et après, à la première question. À gauche, l'ancien écran : des boutons de difficulté gris et sarcelle, l'opération 41 + 17 = 58 sur une carte blanche, un bouton de joker gris, quatre réponses à plat en sarcelle, puis un bouton violet « Nouvelle partie » et la carte des règles. À droite, le nouveau : l'en-tête de Zuelwuert avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en sarcelle foncé, une fine barre de progression, l'opération 20 + 53 = 73 sur une carte blanche posée sur un tapis sarcelle clair, le bouton de joker cerné et quatre tuiles blanches : « dreiundsiebzig », « dräia-siwwenzeg », « dräiasiwwenzeg » et « dräi a siwwenzeg ».",
-     "legende": "À gauche avant, à droite maintenant."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_7010.png",
-   "image_alt": "Zuelwuert avant et après, à la première question. À gauche, l'ancien écran : des boutons de difficulté gris et sarcelle, l'opération 41 + 17 = 58 sur une carte blanche, un bouton de joker gris, quatre réponses à plat en sarcelle, puis un bouton violet « Nouvelle partie » et la carte des règles. À droite, le nouveau : l'en-tête de Zuelwuert avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en sarcelle foncé, une fine barre de progression, l'opération 20 + 53 = 73 sur une carte blanche posée sur un tapis sarcelle clair, le bouton de joker cerné et quatre tuiles blanches : « dreiundsiebzig », « dräia-siwwenzeg », « dräiasiwwenzeg » et « dräi a siwwenzeg ».",
    "image_legende": "À gauche avant, à droite maintenant."
   }
  ]
