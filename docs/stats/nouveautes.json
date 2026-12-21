@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.0.0",
+ "derniere_version": "70.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Zuelwuert se joue sur la table de jeu",
+       "texte": "L'opération et son compteur mécanique s'affichent sur une carte blanche posée sur le tapis du jeu, et les quatre orthographes sont des tuiles qu'on touche : blanches tant qu'on peut choisir, vertes ou rouges au verdict, creusées une fois éteintes par le joker. Comme dans Wuertlück, la difficulté se choisit dans une pilule à trois segments, le joker est un bouton cerné, et les règles, avec l'origine des orthographes, passent derrière le « ? » de l'en-tête."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_7010.png",
+     "alt": "Zuelwuert avant et après, à la première question. À gauche, l'ancien écran : des boutons de difficulté gris et sarcelle, l'opération 41 + 17 = 58 sur une carte blanche, un bouton de joker gris, quatre réponses à plat en sarcelle, puis un bouton violet « Nouvelle partie » et la carte des règles. À droite, le nouveau : l'en-tête de Zuelwuert avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en sarcelle foncé, une fine barre de progression, l'opération 20 + 53 = 73 sur une carte blanche posée sur un tapis sarcelle clair, le bouton de joker cerné et quatre tuiles blanches : « dreiundsiebzig », « dräia-siwwenzeg », « dräiasiwwenzeg » et « dräi a siwwenzeg ».",
+     "legende": "À gauche avant, à droite maintenant."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_7010.png",
+   "image_alt": "Zuelwuert avant et après, à la première question. À gauche, l'ancien écran : des boutons de difficulté gris et sarcelle, l'opération 41 + 17 = 58 sur une carte blanche, un bouton de joker gris, quatre réponses à plat en sarcelle, puis un bouton violet « Nouvelle partie » et la carte des règles. À droite, le nouveau : l'en-tête de Zuelwuert avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en sarcelle foncé, une fine barre de progression, l'opération 20 + 53 = 73 sur une carte blanche posée sur un tapis sarcelle clair, le bouton de joker cerné et quatre tuiles blanches : « dreiundsiebzig », « dräia-siwwenzeg », « dräiasiwwenzeg » et « dräi a siwwenzeg ».",
+   "image_legende": "À gauche avant, à droite maintenant."
+  },
   {
    "version": "70.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_wuertplaz_6600.png",
    "image_alt": "Deux écrans de Wuertplaz. 1. Cinq mots sur dix : ZEECHE vient d'être verrouillé (« Zeeche : signe, signe (convenu) ») et la pastille dorée « Bonus surprise ! Un brillant sur la carte Zeeche » se pose sur la grille. 2. La grille finie : « Grille terminée, 10 mots » et « Nouveau record : ★★☆ bien joué », tous les mots barrés en vert.",
    "image_legende": "Le coup double, le brillant et la grille finie montent d'un cran."
-  },
-  {
-   "version": "65.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Kräizwuert sonne au cran que le mot mérite",
-       "texte": "Un mot rempli juste sonne ; une série qui dure, deux mots d'un coup ou un mot long, que la grille salue d'un cri (« Super ! », « Wonnerbar ! »), font un palier ; le brillant et la grille finie, un grand moment. La grille finie garde ses trois secousses, chaque mot rappelé par la récapitulation fait un tic, et un mot rempli de travers ne fait rien."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_6500.png",
-     "alt": "Deux écrans de Kräizwuert. 1. Deux mots sur dix : DIER vient d'être rempli, et la pastille dorée « Bonus surprise ! Un brillant sur la carte Dier » se pose sur la grille. 2. La grille finie, toute verte : « Grille terminée, 10 mots sur 10 ! ★★☆ » et « Nouveau record en Normal : ★★☆ ».",
-     "legende": "Le brillant et la grille finie sont des grands moments."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_6500.png",
-   "image_alt": "Deux écrans de Kräizwuert. 1. Deux mots sur dix : DIER vient d'être rempli, et la pastille dorée « Bonus surprise ! Un brillant sur la carte Dier » se pose sur la grille. 2. La grille finie, toute verte : « Grille terminée, 10 mots sur 10 ! ★★☆ » et « Nouveau record en Normal : ★★☆ ».",
-   "image_legende": "Le brillant et la grille finie sont des grands moments."
   }
  ]
 }

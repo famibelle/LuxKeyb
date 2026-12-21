@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.0.0",
+ "derniere_version": "70.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Zuelwuert is played on the game table",
+       "texte": "The sum and its mechanical counter appear on a white card laid on the game's mat, and the four spellings are tiles you tap: white while you can choose, green or red at the verdict, hollowed out once the joker switches them off. As in Wuertlück, the difficulty is chosen in a three-segment pill, the joker is an outlined button, and the rules, with where the spellings come from, move behind the “?” in the header."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_7010.png",
+     "alt": "Zuelwuert before and after, at the first question. On the left, the old screen: grey and teal difficulty buttons, the sum 41 + 17 = 58 on a white card, a grey joker button, four flat teal answers, then a purple “Nouvelle partie” button and the rules card. On the right, the new one: the Zuelwuert header with the “?” and new-game icons, the difficulty as a pill with “Normal” in dark teal, a thin progress bar, the sum 20 + 53 = 73 on a white card on a light teal mat, the outlined joker button and four white tiles: “dreiundsiebzig”, “dräia-siwwenzeg”, “dräiasiwwenzeg” and “dräi a siwwenzeg”.",
+     "legende": "Before on the left, now on the right."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_7010.png",
+   "image_alt": "Zuelwuert before and after, at the first question. On the left, the old screen: grey and teal difficulty buttons, the sum 41 + 17 = 58 on a white card, a grey joker button, four flat teal answers, then a purple “Nouvelle partie” button and the rules card. On the right, the new one: the Zuelwuert header with the “?” and new-game icons, the difficulty as a pill with “Normal” in dark teal, a thin progress bar, the sum 20 + 53 = 73 on a white card on a light teal mat, the outlined joker button and four white tiles: “dreiundsiebzig”, “dräia-siwwenzeg”, “dräiasiwwenzeg” and “dräi a siwwenzeg”.",
+   "image_legende": "Before on the left, now on the right."
+  },
   {
    "version": "70.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_wuertplaz_6600.png",
    "image_alt": "Two Wuertplaz screens. 1. Five words out of ten: ZEECHE has just been locked (“Zeeche : signe, signe (convenu)”) and the gold badge “Bonus surprise ! Un brillant sur la carte Zeeche” lands on the grid. 2. The finished grid: “Grille terminée, 10 mots” and “Nouveau record : ★★☆ bien joué”, every word crossed out in green.",
    "image_legende": "The double move, the shine and the finished grid go up a level."
-  },
-  {
-   "version": "65.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Kräizwuert chimes at the level the word deserves",
-       "texte": "A word filled in correctly chimes; a streak that lasts, two words at once or a long word, which the grid greets with a cry (“Super!”, “Wonnerbar!”), make a step; the shine and the finished grid, a big moment. The finished grid keeps its three shakes, each word recalled by the recap makes a tick, and a word filled in wrongly does nothing."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_6500.png",
-     "alt": "Two Kräizwuert screens. 1. Two words out of ten: DIER has just been filled in, and the gold badge “Bonus surprise ! Un brillant sur la carte Dier” lands on the grid. 2. The finished grid, all green: “Grille terminée, 10 mots sur 10 ! ★★☆” and “Nouveau record en Normal : ★★☆”.",
-     "legende": "The shine and the finished grid are big moments."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_6500.png",
-   "image_alt": "Two Kräizwuert screens. 1. Two words out of ten: DIER has just been filled in, and the gold badge “Bonus surprise ! Un brillant sur la carte Dier” lands on the grid. 2. The finished grid, all green: “Grille terminée, 10 mots sur 10 ! ★★☆” and “Nouveau record en Normal : ★★☆”.",
-   "image_legende": "The shine and the finished grid are big moments."
   }
  ]
 }

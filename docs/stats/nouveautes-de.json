@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.0.0",
+ "derniere_version": "70.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Zuelwuert wird auf dem Spieltisch gespielt",
+       "texte": "Die Rechnung und ihr mechanisches Zählwerk stehen auf einer weißen Karte, die auf der Spielmatte liegt, und die vier Schreibweisen sind Spielsteine zum Antippen: weiß, solange man wählen kann, grün oder rot beim Urteil, vertieft, sobald der Joker sie ausschaltet. Wie in Wuertlück wählt man den Schwierigkeitsgrad in einer Pille mit drei Segmenten, der Joker ist eine umrandete Schaltfläche, und die Regeln samt Herkunft der Schreibweisen wandern hinter das „?“ in der Kopfzeile."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_7010.png",
+     "alt": "Zuelwuert vorher und nachher, bei der ersten Frage. Links der alte Bildschirm: graue und petrolfarbene Schaltflächen für den Schwierigkeitsgrad, die Rechnung 41 + 17 = 58 auf einer weißen Karte, eine graue Joker-Schaltfläche, vier flache petrolfarbene Antworten, dann eine violette Schaltfläche „Nouvelle partie“ und die Regelkarte. Rechts der neue: die Kopfzeile von Zuelwuert mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in dunklem Petrol, ein dünner Fortschrittsbalken, die Rechnung 20 + 53 = 73 auf einer weißen Karte auf einer hellen petrolfarbenen Matte, die umrandete Joker-Schaltfläche und vier weiße Spielsteine: „dreiundsiebzig“, „dräia-siwwenzeg“, „dräiasiwwenzeg“ und „dräi a siwwenzeg“.",
+     "legende": "Links vorher, rechts jetzt."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_7010.png",
+   "image_alt": "Zuelwuert vorher und nachher, bei der ersten Frage. Links der alte Bildschirm: graue und petrolfarbene Schaltflächen für den Schwierigkeitsgrad, die Rechnung 41 + 17 = 58 auf einer weißen Karte, eine graue Joker-Schaltfläche, vier flache petrolfarbene Antworten, dann eine violette Schaltfläche „Nouvelle partie“ und die Regelkarte. Rechts der neue: die Kopfzeile von Zuelwuert mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in dunklem Petrol, ein dünner Fortschrittsbalken, die Rechnung 20 + 53 = 73 auf einer weißen Karte auf einer hellen petrolfarbenen Matte, die umrandete Joker-Schaltfläche und vier weiße Spielsteine: „dreiundsiebzig“, „dräia-siwwenzeg“, „dräiasiwwenzeg“ und „dräi a siwwenzeg“.",
+   "image_legende": "Links vorher, rechts jetzt."
+  },
   {
    "version": "70.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_wuertplaz_6600.png",
    "image_alt": "Zwei Bildschirme von Wuertplaz. 1. Fünf von zehn Wörtern: ZEECHE ist gerade eingerastet („Zeeche : signe, signe (convenu)“), und das goldene Schild „Bonus surprise ! Un brillant sur la carte Zeeche“ legt sich auf das Raster. 2. Das fertige Raster: „Grille terminée, 10 mots“ und „Nouveau record : ★★☆ bien joué“, alle Wörter grün durchgestrichen.",
    "image_legende": "Doppelzug, Glanz und fertiges Raster steigen eine Stufe."
-  },
-  {
-   "version": "65.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Kräizwuert klingt auf der Stufe, die das Wort verdient",
-       "texte": "Ein richtig eingetragenes Wort klingt; eine anhaltende Serie, zwei Wörter auf einmal oder ein langes Wort, die das Raster mit einem Ruf begrüßt („Super!“, „Wonnerbar!“), sind eine Stufe; der Glanz und das fertige Raster ein großer Moment. Das fertige Raster behält seine drei Erschütterungen, jedes von der Zusammenfassung aufgerufene Wort macht einen Tick, und ein falsch eingetragenes Wort bewirkt nichts."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_6500.png",
-     "alt": "Zwei Bildschirme von Kräizwuert. 1. Zwei von zehn Wörtern: DIER wurde gerade eingetragen, und das goldene Schild „Bonus surprise ! Un brillant sur la carte Dier“ legt sich auf das Raster. 2. Das fertige Raster, ganz grün: „Grille terminée, 10 mots sur 10 ! ★★☆“ und „Nouveau record en Normal : ★★☆“.",
-     "legende": "Glanz und fertiges Raster sind große Momente."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_6500.png",
-   "image_alt": "Zwei Bildschirme von Kräizwuert. 1. Zwei von zehn Wörtern: DIER wurde gerade eingetragen, und das goldene Schild „Bonus surprise ! Un brillant sur la carte Dier“ legt sich auf das Raster. 2. Das fertige Raster, ganz grün: „Grille terminée, 10 mots sur 10 ! ★★☆“ und „Nouveau record en Normal : ★★☆“.",
-   "image_legende": "Glanz und fertiges Raster sind große Momente."
   }
  ]
 }
