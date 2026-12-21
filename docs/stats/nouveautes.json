@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "62.0.0",
+ "derniere_version": "63.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "63.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertriet fête le mot trouvé au cran qu'il mérite",
+       "texte": "Le brillant gagné est un grand moment ; trois étoiles (le mot trouvé en trois essais ou moins), un palier ; sinon, les deux notes du mot trouvé. Chaque rouleau garde son tic en s'arrêtant, un mot que le jeu ne connaît pas ne fait rien, et un nouveau record de série sonne au bilan."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_6300.png",
+     "alt": "Deux écrans de Wuertriet. 1. Une partie gagnée au deuxième essai : la ligne HICKS est toute verte sous WÉINI. 2. Le bilan d'une autre partie : trois étoiles, 2 sur 6, « Trouvé en 2 essais : AFFER », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ».",
+     "legende": "Le brillant et les trois étoiles se font entendre."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_6300.png",
+   "image_alt": "Deux écrans de Wuertriet. 1. Une partie gagnée au deuxième essai : la ligne HICKS est toute verte sous WÉINI. 2. Le bilan d'une autre partie : trois étoiles, 2 sur 6, « Trouvé en 2 essais : AFFER », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ».",
+   "image_legende": "Le brillant et les trois étoiles se font entendre."
+  },
   {
    "version": "62.0.0",
    "date": "2026-12-21",
@@ -192,51 +221,6 @@
    "image": "Screenshots/lux_chemin_niveaux_5900.png",
    "image_alt": "Le chemin des niveaux, en deux écrans. 1. L'onglet des jeux : sous la bannière violette du carnet, une bannière verte « Mon voyage », « Niveau 12 sur 36 · 25 étoiles », « Des niveaux à travers le pays, une région par monde », et le bouton « Ouvrir ». 2. Le chemin : une route en pointillés qui monte d'un rond à l'autre. Le niveau 10 est vert foncé, le 11, vert clair avec deux étoiles, porte l'étiquette « pour souffler », le 12, blanc cerclé d'orange, est le niveau en cours. Au-dessus, le panneau gris « Éislek · s'ouvre au niveau 13 » et deux ronds gris fermés d'un cadenas. En bas, la fiche « Niveau 12 · Zuelwuert », « Objectif : une partie en Normal, avec au moins une étoile », le bouton orange « Jouer » et la règle du chemin.",
    "image_legende": "Mon voyage : une route de niveaux à travers le pays."
-  },
-  {
-   "version": "58.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertplaz garde votre record",
-       "texte": "Les étoiles de fin de grille (trois sans reprendre un mot, deux avec une ou deux reprises, une au-delà) s'inscrivent sur le bouton de la difficulté, et un nouveau record est annoncé."
-      },
-      {
-       "titre": "Bonus surprise dans Wuertplaz",
-       "texte": "Chaque mot verrouillé a une chance sur 20 de recevoir un brillant sur sa carte. Les chances s'affichent sous les boutons de difficulté."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": null,
-       "texte": "La fin de grille de Wuertplaz répétait « Grille terminée » une fois par étoile. Elle l'écrit une fois, suivi des étoiles."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
-     "alt": "Les récompenses de Wuertplaz, en deux écrans. 1. Le mot UFÄNKE vient d'être verrouillé : la carte verte donne son sens, « commencer, allumer », et une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte ufänke ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie après une reprise : « Grille terminée, 10 mots » puis « Nouveau record : » deux étoiles sur trois, « bien joué », et le bouton Normal porte désormais ses deux étoiles.",
-     "legende": "Un record par difficulté et un brillant à gagner sur chaque mot."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
-   "image_alt": "Les récompenses de Wuertplaz, en deux écrans. 1. Le mot UFÄNKE vient d'être verrouillé : la carte verte donne son sens, « commencer, allumer », et une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte ufänke ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie après une reprise : « Grille terminée, 10 mots » puis « Nouveau record : » deux étoiles sur trois, « bien joué », et le bouton Normal porte désormais ses deux étoiles.",
-   "image_legende": "Un record par difficulté et un brillant à gagner sur chaque mot."
   }
  ]
 }

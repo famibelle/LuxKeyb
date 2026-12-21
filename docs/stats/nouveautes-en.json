@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "62.0.0",
+ "derniere_version": "63.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "63.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertriet celebrates the word found as it deserves",
+       "texte": "A shine won is a big moment; three stars (the word found in three tries or fewer), a step; otherwise, the two notes of a word found. Each reel keeps its tick as it stops, a word the game does not know does nothing, and a new streak record chimes in the summary."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_6300.png",
+     "alt": "Two Wuertriet screens. 1. A game won on the second try: the row HICKS is all green under WÉINI. 2. The summary of another game: three stars, 2 out of 6, “Trouvé en 2 essais : AFFER”, “Nouveau record de série : 4” and “Un brillant sur la carte Affer”.",
+     "legende": "The shine and the three stars can be heard."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_6300.png",
+   "image_alt": "Two Wuertriet screens. 1. A game won on the second try: the row HICKS is all green under WÉINI. 2. The summary of another game: three stars, 2 out of 6, “Trouvé en 2 essais : AFFER”, “Nouveau record de série : 4” and “Un brillant sur la carte Affer”.",
+   "image_legende": "The shine and the three stars can be heard."
+  },
   {
    "version": "62.0.0",
    "date": "2026-12-21",
@@ -192,51 +221,6 @@
    "image": "Screenshots/lux_chemin_niveaux_5900.png",
    "image_alt": "The path of levels, in two screens. 1. The games tab: under the purple notebook banner, a green banner “Mon voyage”, “Niveau 12 sur 36 · 25 stars”, “Des niveaux à travers le pays, une région par monde”, and the “Ouvrir” button. 2. The path: a dotted road climbing from one circle to the next. Level 10 is dark green; 11, light green with two stars, carries the label “pour souffler”; 12, white with an orange ring, is the current level. Above, the grey sign “Éislek · s'ouvre au niveau 13” and two grey circles closed by a padlock. At the bottom, the card “Niveau 12 · Zuelwuert”, “Objectif : une partie en Normal, avec au moins une étoile”, the orange “Jouer” button and the rule of the path.",
    "image_legende": "My journey: a road of levels across the country."
-  },
-  {
-   "version": "58.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertplaz keeps your record",
-       "texte": "The stars at the end of a grid (three without taking back a word, two with one or two take-backs, one beyond that) now show on the difficulty button, and a new record is announced."
-      },
-      {
-       "titre": "Surprise bonus in Wuertplaz",
-       "texte": "Each word locked in has 1 chance in 20 of getting a shine on its card. The odds are shown under the difficulty buttons."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": null,
-       "texte": "The end of a Wuertplaz grid repeated “Grille terminée” once per star. It now says it once, followed by the stars."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
-     "alt": "Wuertplaz's rewards, in two screens. 1. The word UFÄNKE has just been locked in: the green card gives its meaning, “commencer, allumer”, and a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte ufänke”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished after one take-back: “Grille terminée, 10 mots”, then “Nouveau record :” two stars out of three, “bien joué”, and the Normal button now carries its two stars.",
-     "legende": "A record per difficulty and a shine to win on each word."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
-   "image_alt": "Wuertplaz's rewards, in two screens. 1. The word UFÄNKE has just been locked in: the green card gives its meaning, “commencer, allumer”, and a brown badge with a gold border, “Bonus surprise !”, says “Un brillant sur la carte ufänke”. Under the difficulty buttons, the line “Mot trouvé : brillant 1 sur 20”. 2. The grid is finished after one take-back: “Grille terminée, 10 mots”, then “Nouveau record :” two stars out of three, “bien joué”, and the Normal button now carries its two stars.",
-   "image_legende": "A record per difficulty and a shine to win on each word."
   }
  ]
 }

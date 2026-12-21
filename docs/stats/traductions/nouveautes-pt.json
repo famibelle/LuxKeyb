@@ -1,4 +1,24 @@
 {
+  "63.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertriet festeja a palavra encontrada como ela merece",
+            "texte": "Um brilho ganho é um grande momento; três estrelas (a palavra encontrada em três tentativas ou menos), um patamar; caso contrário, as duas notas de uma palavra encontrada. Cada rolo mantém o seu tique ao parar, uma palavra que o jogo não conhece não faz nada, e um novo recorde de série soa no balanço."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs do Wuertriet. 1. Uma partida ganha à segunda tentativa: a linha HICKS está toda verde por baixo de WÉINI. 2. O balanço de outra partida: três estrelas, 2 em 6, «Trouvé en 2 essais : AFFER», «Nouveau record de série : 4» e «Un brillant sur la carte Affer».",
+        "legende": "O brilho e as três estrelas ouvem-se."
+      }
+    ]
+  },
   "62.0.0": {
     "intro": "",
     "sections": [

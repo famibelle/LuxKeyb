@@ -1,4 +1,24 @@
 {
+  "63.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertriet celebrates the word found as it deserves",
+            "texte": "A shine won is a big moment; three stars (the word found in three tries or fewer), a step; otherwise, the two notes of a word found. Each reel keeps its tick as it stops, a word the game does not know does nothing, and a new streak record chimes in the summary."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two Wuertriet screens. 1. A game won on the second try: the row HICKS is all green under WÉINI. 2. The summary of another game: three stars, 2 out of 6, “Trouvé en 2 essais : AFFER”, “Nouveau record de série : 4” and “Un brillant sur la carte Affer”.",
+        "legende": "The shine and the three stars can be heard."
+      }
+    ]
+  },
   "62.0.0": {
     "intro": "",
     "sections": [

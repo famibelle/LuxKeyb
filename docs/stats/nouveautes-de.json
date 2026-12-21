@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "62.0.0",
+ "derniere_version": "63.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "63.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertriet feiert das gefundene Wort, wie es das verdient",
+       "texte": "Ein gewonnener Glanz ist ein großer Moment; drei Sterne (das Wort in drei Versuchen oder weniger gefunden) eine Stufe; sonst die zwei Töne eines gefundenen Wortes. Jede Walze behält ihren Tick beim Anhalten, ein Wort, das das Spiel nicht kennt, bewirkt nichts, und ein neuer Serienrekord klingt in der Bilanz."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_6300.png",
+     "alt": "Zwei Bildschirme von Wuertriet. 1. Eine im zweiten Versuch gewonnene Partie: Die Zeile HICKS ist ganz grün unter WÉINI. 2. Die Bilanz einer anderen Partie: drei Sterne, 2 von 6, „Trouvé en 2 essais : AFFER“, „Nouveau record de série : 4“ und „Un brillant sur la carte Affer“.",
+     "legende": "Glanz und drei Sterne sind zu hören."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_6300.png",
+   "image_alt": "Zwei Bildschirme von Wuertriet. 1. Eine im zweiten Versuch gewonnene Partie: Die Zeile HICKS ist ganz grün unter WÉINI. 2. Die Bilanz einer anderen Partie: drei Sterne, 2 von 6, „Trouvé en 2 essais : AFFER“, „Nouveau record de série : 4“ und „Un brillant sur la carte Affer“.",
+   "image_legende": "Glanz und drei Sterne sind zu hören."
+  },
   {
    "version": "62.0.0",
    "date": "2026-12-21",
@@ -192,51 +221,6 @@
    "image": "Screenshots/lux_chemin_niveaux_5900.png",
    "image_alt": "Der Weg der Level, in zwei Bildschirmen. 1. Der Spiele-Tab: Unter dem violetten Banner des Carnet ein grünes Banner „Mon voyage“, „Niveau 12 sur 36 · 25 Sterne“, „Des niveaux à travers le pays, une région par monde“ und die Taste „Ouvrir“. 2. Der Weg: eine gepunktete Straße, die von Kreis zu Kreis ansteigt. Level 10 ist dunkelgrün, 11, hellgrün mit zwei Sternen, trägt das Schild „pour souffler“, 12, weiß mit orangem Ring, ist das aktuelle Level. Darüber das graue Schild „Éislek · s'ouvre au niveau 13“ und zwei graue, mit einem Schloss verschlossene Kreise. Unten die Karte „Niveau 12 · Zuelwuert“, „Objectif : une partie en Normal, avec au moins une étoile“, die orange Taste „Jouer“ und die Regel des Weges.",
    "image_legende": "Meine Reise: eine Straße aus Leveln quer durchs Land."
-  },
-  {
-   "version": "58.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertplaz merkt sich Ihren Rekord",
-       "texte": "Die Sterne am Ende eines Gitters (drei ohne Zurücknehmen eines Wortes, zwei bei ein oder zwei Rücknahmen, einer darüber hinaus) stehen jetzt auf der Taste des Schwierigkeitsgrads, und ein neuer Rekord wird gemeldet."
-      },
-      {
-       "titre": "Überraschungsbonus in Wuertplaz",
-       "texte": "Jedes eingerastete Wort hat eine Chance von 1 zu 20 auf einen Glanz auf seiner Karte. Die Chancen stehen unter den Tasten der Schwierigkeitsgrade."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": null,
-       "texte": "Das Ende eines Wuertplaz-Gitters wiederholte „Grille terminée“ einmal pro Stern. Es steht jetzt einmal da, gefolgt von den Sternen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
-     "alt": "Die Belohnungen von Wuertplaz, in zwei Bildschirmen. 1. Das Wort UFÄNKE ist gerade eingerastet: Die grüne Karte gibt seine Bedeutung, „commencer, allumer“, und ein braunes Schild mit goldenem Rand, „Bonus surprise !“, meldet „Un brillant sur la carte ufänke“. Unter den Tasten der Schwierigkeitsgrade die Zeile „Mot trouvé : brillant 1 sur 20“. 2. Das Gitter ist nach einer Rücknahme fertig: „Grille terminée, 10 mots“, dann „Nouveau record :“ zwei von drei Sternen, „bien joué“, und die Taste Normal trägt nun ihre zwei Sterne.",
-     "legende": "Ein Rekord je Schwierigkeitsgrad und ein Glanz für jedes Wort zu gewinnen."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
-   "image_alt": "Die Belohnungen von Wuertplaz, in zwei Bildschirmen. 1. Das Wort UFÄNKE ist gerade eingerastet: Die grüne Karte gibt seine Bedeutung, „commencer, allumer“, und ein braunes Schild mit goldenem Rand, „Bonus surprise !“, meldet „Un brillant sur la carte ufänke“. Unter den Tasten der Schwierigkeitsgrade die Zeile „Mot trouvé : brillant 1 sur 20“. 2. Das Gitter ist nach einer Rücknahme fertig: „Grille terminée, 10 mots“, dann „Nouveau record :“ zwei von drei Sternen, „bien joué“, und die Taste Normal trägt nun ihre zwei Sterne.",
-   "image_legende": "Ein Rekord je Schwierigkeitsgrad und ein Glanz für jedes Wort zu gewinnen."
   }
  ]
 }
