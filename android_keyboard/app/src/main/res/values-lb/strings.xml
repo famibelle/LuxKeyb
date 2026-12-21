@@ -571,11 +571,11 @@
     <string name="sa_essai">Versuch %1$s/%2$s</string>
     <string name="sa_domaj">😔 Domaj!</string>
     <string name="sa_le_mot_etait">D\'Wuert war: %1$s</string>
-    <string name="sa_chaque_phrase_est_une_phrase">All Saz ass e richtege lëtzebuergesche Saz, an deem e Wuert feelt. Vun de véier Virschléi ass just een dee vum Auteur: Déi aner dräi si Wierder, déi de Korpus op där selwechter Plaz kennt, si klénge also richteg, soulaang een net de ganze Saz liest.\n\nD\'Schwieregkeet hänkt dovun of, wéi heefeg dat Wuert ass, dat feelt: heefeg bei „Liicht“, seelen bei „Schwéier“.</string>
+    <string name="sa_chaque_phrase_est_une_phrase">All Saz ass e Beispill aus dem Lëtzebuerger Online Dictionnaire, geschriwwe vun de Lexikografe vum Zenter fir d\'Lëtzebuerger Sprooch, an an all Saz feelt e Wuert. Vun de véier Virschléi ass just ee richteg: Déi aner dräi si Wierder vun der selwechter Aart, bei engem Nomen vum selwechte Geschlecht, an nëmme wie de ganze Saz liest, kann se ënnerscheeden.\n\nD\'Schwieregkeet hänkt vum Wuert of, dat feelt, a vum Saz: „Liicht“ freet Wierder aus den A1- an A2-Bicher an einfache Sätz, „Normal“ heefeg Wierder, „Schwéier“ geet bis bei déi seelen.</string>
     <string name="wuertlueck_tuiles_regle">D\'Plättercher: Zitt e Plättchen an d\'Lach am Saz, oder tippt drop, an et setzt sech eran. Wann et net passt, gëtt et gro an Dir probéiert nach eng Kéier; e Wuert, dat Dir no engem Feeler fannt, fëllt de Saz, bréngt awer weder e Punkt nach eng Kaart. No enger richteger Äntwert kënnt de nächste Saz vun eleng: Tippt op den Dësch, fir e méi fréi ze kréien.</string>
-    <string name="sa_phrases_extraites_des_corpus">Sätz aus de Korpora:\n</string>
+    <string name="sa_phrases_extraites_des_corpus">Quell vun de Sätz:\n</string>
     <string name="sa_les_phrases_du_wuertluck_ont">D\'Sätz vum Wuertlück konnten net geluede ginn.</string>
-    <string name="sa_phrase_du_corpus">Saz aus dem Korpus %1$s</string>
+    <string name="sa_phrase_du_corpus">Beispill aus dem %1$s</string>
     <string name="sa_richteg">✅ Richteg!%1$s</string>
     <string name="sa_la_phrase_disait">❌ Am Saz stoung „%1$s“</string>
     <string name="sa_question_2">Fro 1 / %1$s</string>

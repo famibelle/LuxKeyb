@@ -9,12 +9,12 @@
   "armoire",
   "arret_bus",
   "arrosoir",
+  "aspirateur",
   "automne",
   "autoroute",
   "avion",
   "badge",
   "baignoire",
-  "balance",
   "ballons",
   "banane",
   "banc",
@@ -78,7 +78,6 @@
   "elephant",
   "enfants",
   "etiquette_prix",
-  "europe",
   "famille",
   "femme",
   "fenetre",
@@ -189,6 +188,7 @@
   "salut_main",
   "sapin_noel",
   "seringue",
+  "serveur",
   "soleil",
   "soupe",
   "sport",
@@ -228,11 +228,9 @@
     "en"
    ]
   },
-  "aspirateur": {
-   "Staubsauger": [
-    "fr",
-    "de",
-    "en"
+  "balance": {
+   "Justiz": [
+    "de"
    ]
   },
   "calcul": {
@@ -261,14 +259,6 @@
   },
   "dauphin": {
    "Delfin": [
-    "fr",
-    "de",
-    "en",
-    "pt"
-   ]
-  },
-  "eglise": {
-   "Kierch": [
     "fr",
     "de",
     "en",
@@ -309,19 +299,6 @@
   "orage": {
    "Donner": [
     "de"
-   ]
-  },
-  "serveur": {
-   "Serveuse": [
-    "fr"
-   ]
-  },
-  "tour_eiffel": {
-   "Paräis": [
-    "fr",
-    "de",
-    "en",
-    "pt"
    ]
   }
  },

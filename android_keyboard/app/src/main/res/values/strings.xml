@@ -575,11 +575,11 @@
     <string name="sa_essai">Try %1$s/%2$s</string>
     <string name="sa_domaj">😔 Domaj!</string>
     <string name="sa_le_mot_etait">The word was: %1$s</string>
-    <string name="sa_chaque_phrase_est_une_phrase">Every sentence is a real Luxembourgish sentence with one word missing. Of the four options, only one is what the author wrote: the other three are words the corpus attests in the same position, so they sound right as long as you don\'t read the whole sentence.\n\nThe difficulty depends on how common the missing word is: frequent in “Easy”, rare in “Hard”.</string>
+    <string name="sa_chaque_phrase_est_une_phrase">Every sentence is an example from the Lëtzebuerger Online Dictionnaire, written by the lexicographers of the Zenter fir d\'Lëtzebuerger Sprooch, with one word missing. Of the four options, only one is right: the other three are words of the same kind, and of the same gender for a noun, so only reading the whole sentence tells them apart.\n\nThe difficulty depends on the missing word and on the sentence: “Easy” asks for words from the A1 and A2 textbooks in simple sentences, “Normal” for common words, “Hard” goes up to rare ones.</string>
     <string name="wuertlueck_tuiles_regle">Tiles: drag a tile into the gap in the sentence, or tap it, and it drops in. If it does not fit, it greys out and you try again; a word found after a miss completes the sentence but earns neither a point nor a card. After a right answer, the next sentence comes by itself: tap the table to bring it sooner.</string>
-    <string name="sa_phrases_extraites_des_corpus">Sentences taken from the corpora:\n</string>
+    <string name="sa_phrases_extraites_des_corpus">Source of the sentences:\n</string>
     <string name="sa_les_phrases_du_wuertluck_ont">The Wuertlück sentences could not be loaded.</string>
-    <string name="sa_phrase_du_corpus">Sentence from the %1$s corpus</string>
+    <string name="sa_phrase_du_corpus">Example from the %1$s</string>
     <string name="sa_richteg">✅ Richteg!%1$s</string>
     <string name="sa_la_phrase_disait">❌ The sentence said “%1$s”</string>
     <string name="sa_question_2">Question 1 / %1$s</string>

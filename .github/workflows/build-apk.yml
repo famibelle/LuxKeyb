@@ -67,14 +67,6 @@ jobs:
         # produit avant generate_translations.py, qui glose aussi ces formes.
         python generate_lod_forms.py --strict
 
-        # Le jeu de phrases à trous se dérive du dictionnaire et des n-grammes
-        # qui viennent d'être écrits : il choisit le mot masqué parmi les formes
-        # retenues et tire ses leurres du modèle de contexte. Le régénérer ici
-        # n'est pas un confort — la version committée référencerait des mots
-        # qu'un corpus rafraîchi peut avoir fait passer sous le seuil de
-        # fréquence, et ClozeAssetTest le verrait échouer.
-        python generate_cloze.py --strict
-
         # La table des traductions se dérive elle aussi du dictionnaire qui
         # vient d'être écrit : elle ne glose que des formes qui y figurent.
         # La régénérer ici évite qu'un corpus rafraîchi laisse sans traduction
@@ -88,6 +80,12 @@ jobs:
         # du niveau A1 au plus rare. Les grilles qui suivent y prennent leurs
         # mots ; le rang des formes fléchies se lit sur l'index de recherche.
         python generate_vivier_lod.py --strict
+
+        # Wuertlück (73.6.0) : les phrases sont les exemples du LOD, le mot
+        # masqué celui de l'article, les leurres des mots du vivier qui vient
+        # d'être écrit. Après lui, donc, et après les traductions qui servent
+        # à écarter un leurre de même sens que la réponse.
+        python generate_cloze.py --strict
 
         # Les grilles de mots croisés se dérivent des DEUX actifs précédents :
         # les mots viennent du dictionnaire de fréquences, les définitions de la
@@ -221,9 +219,9 @@ jobs:
         fi
 
         # L'attribution voyage dans l'actif lui-même, et le jeu l'affiche :
-        # les phrases livrées sont des extraits de corpus CC BY-NC et CC BY.
-        if ! jq -e '.sources | length >= 2' "$A/luxemburgish_cloze.json" > /dev/null; then
-          echo "::error::luxemburgish_cloze.json ne porte pas l'attribution de ses corpus sources."
+        # les phrases sont des exemples du LOD (CC0), cités comme tels.
+        if ! jq -e '.sources | length >= 1 and (join(" ") | test("LOD"))' "$A/luxemburgish_cloze.json" > /dev/null; then
+          echo "::error::luxemburgish_cloze.json ne porte pas l'attribution du LOD."
           exit 1
         fi
 
