@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.8.0",
+ "derniere_version": "70.9.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.9.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertsich dit le sens du mot trouvé, et donne des indices",
+       "texte": "Le bandeau gris qui annonçait chaque mot laisse place à une étiquette « MOT · traduction » qui surgit au-dessus du mot dans la grille, cernée de sa couleur, et monte en s'effaçant ; les points partent de sous le mot et filent jusqu'au score. Le carillon du mot trouvé monte d'un demi-ton à chaque mot de la grille. Et un bouton « 💡 Indice » s'ajoute à la liste : deux par grille, chacun entoure d'orange la première lettre d'un mot qui reste à trouver, sur une petite gamme qui glisse vers le haut et finit en scintillement. Le mot indiqué rapporte la moitié de ses points, mais rejoint le carnet comme les autres. La règle, derrière le « ? », le dit aussi."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7090.png",
+     "alt": "Wuertsich avant et après, au premier mot trouvé. À gauche, l'ancien écran : le bandeau gris « Mot trouvé : OKTOBER (+70 pts) » sur l'en-tête et le mot en vert sous sa gélule. À droite, le nouveau : le mot FLEESCH, tracé en diagonale, dans sa gélule verte, l'étiquette « FLEESCH · viande, chair » cernée de brun au-dessus de la grille, une pastille verte « +35 » qui part de sous la grille vers le score, et dans la liste le bouton « 💡 Indice · 1 », FLEESCH barré en jaune, puis HÉIEREN, BESTAND, PAIE et SOZIAL à trouver.",
+     "legende": "À gauche avant, à droite maintenant."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7090.png",
+   "image_alt": "Wuertsich avant et après, au premier mot trouvé. À gauche, l'ancien écran : le bandeau gris « Mot trouvé : OKTOBER (+70 pts) » sur l'en-tête et le mot en vert sous sa gélule. À droite, le nouveau : le mot FLEESCH, tracé en diagonale, dans sa gélule verte, l'étiquette « FLEESCH · viande, chair » cernée de brun au-dessus de la grille, une pastille verte « +35 » qui part de sous la grille vers le score, et dans la liste le bouton « 💡 Indice · 1 », FLEESCH barré en jaune, puis HÉIEREN, BESTAND, PAIE et SOZIAL à trouver.",
+   "image_legende": "À gauche avant, à droite maintenant."
+  },
   {
    "version": "70.8.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertplaz_7040.png",
    "image_alt": "Wuertplaz avant et après, à 5 mots sur 10 avec la carte « Bonus surprise ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et vert d'eau, la traduction sur un bandeau vert, une grille de cases plates et les mots à poser en étiquettes blanches, ceux posés barrés en gris. À droite, le nouveau : l'en-tête de Wuertplaz avec le carnet, le « ? » et la nouvelle grille, la difficulté en pilule avec « Normal » en vert d'eau, 5 mots sur 10 autour d'une barre vert d'eau, la carte verte « Mille : moulin » et la grille de cases en relief sur un tapis vert d'eau pâle, puis les mots à poser en tuiles de bois : KAZ, RAND, LOFT, PRESS et WÉIST, avec MILLE et KONTE gagnés en vert.",
-   "image_legende": "À gauche avant, à droite maintenant."
-  },
-  {
-   "version": "70.3.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Kräizwuert se joue sur la table de jeu",
-       "texte": "La définition du mot choisi s'affiche en carte blanche au-dessus de la grille, posée avec elle sur le tapis rose du jeu, et chaque case est en relief ; le mot choisi se surligne désormais dans le rose de Kräizwuert. Les touches du pavé prennent du relief comme celles du clavier, la difficulté se choisit dans une pilule à trois segments, une barre montre les mots justes, et une définition résolue est barrée plutôt que grisée, ce qui la garde lisible. « Solution » devient un bouton cerné ; la nouvelle grille et les règles, avec les crédits des définitions, passent dans les icônes de l'en-tête."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_7030.png",
-     "alt": "Kräizwuert avant et après, avec 4 mots trouvés sur 10 et le cri « Wonnerbar ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et bleu, la définition sur un bandeau blanc, une grille de cases plates avec le mot choisi en bleu, le pavé de lettres, puis les boutons « Nouvelle grille » violet et « Solution » gris et la liste des définitions, celles résolues en gris pâle. À droite, le nouveau : l'en-tête de Kräizwuert en rose avec les icônes « ? » et nouvelle grille, la difficulté en pilule avec « Normal » en rose, 4 mots sur 10 autour d'une barre rose, la définition « voiture · 5 lettres » en carte blanche au-dessus de la grille sur un tapis rose pâle, des cases en relief avec les mots trouvés en vert et le mot choisi en rose, le message « aktuell — s'écrit en minuscules. », le pavé en touches de relief et un bouton cerné « Solution ».",
-     "legende": "À gauche avant, à droite maintenant."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_7030.png",
-   "image_alt": "Kräizwuert avant et après, avec 4 mots trouvés sur 10 et le cri « Wonnerbar ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et bleu, la définition sur un bandeau blanc, une grille de cases plates avec le mot choisi en bleu, le pavé de lettres, puis les boutons « Nouvelle grille » violet et « Solution » gris et la liste des définitions, celles résolues en gris pâle. À droite, le nouveau : l'en-tête de Kräizwuert en rose avec les icônes « ? » et nouvelle grille, la difficulté en pilule avec « Normal » en rose, 4 mots sur 10 autour d'une barre rose, la définition « voiture · 5 lettres » en carte blanche au-dessus de la grille sur un tapis rose pâle, des cases en relief avec les mots trouvés en vert et le mot choisi en rose, le message « aktuell — s'écrit en minuscules. », le pavé en touches de relief et un bouton cerné « Solution ».",
    "image_legende": "À gauche avant, à droite maintenant."
   }
  ]
