@@ -226,4 +226,40 @@ class ReponsesDuTelephoneTest {
         assertEquals("×2", G.PALIER, gestes[1])
         assertEquals("le sans-faute", G.GRAND_MOMENT, gestes.last())
     }
+
+    /** Une partie de Wuertriet : un mot inconnu, puis le bon mot du premier coup. */
+    private fun wuertriet(hasard: Random): Pair<List<Sensations.Geste>, List<Sensations.Geste>> {
+        val fragment = SettingsActivity.WuertrietFragment()
+        fragment.hasard = hasard
+        val activite = ouvrir()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "jeu").commitNow()
+        looper.idleFor(Duration.ofMillis(1_500))
+        val classe = fragment.javaClass
+        val cible = classe.getDeclaredMethod("getTargetWord").apply { isAccessible = true }.invoke(fragment) as String
+        val champ = classe.getDeclaredField("editGuess").apply { isAccessible = true }.get(fragment) as android.widget.EditText
+        val valider = classe.getDeclaredMethod("submitGuess").apply { isAccessible = true }
+        journal.clear()
+        champ.setText("q".repeat(cible.length))
+        valider.invoke(fragment)
+        val inconnu = reponses().toList()
+        journal.clear()
+        champ.setText(cible)
+        valider.invoke(fragment)
+        looper.idleFor(Duration.ofMillis(1_000))
+        return inconnu to reponses().toList()
+    }
+
+    @Test
+    fun wuertriet() {
+        val (inconnu, trouve) = wuertriet(Ecrit())
+        assertEquals("un mot que le jeu ne connaît pas ne fait rien", listOf(G.ESSAI_RATE), inconnu)
+        assertEquals("trouvé du premier coup : trois étoiles, un palier", listOf(G.PALIER), trouve)
+    }
+
+    @Test
+    fun wuertrietBrillant() {
+        val (_, trouve) = wuertriet(Ecrit(0))
+        assertEquals("le brillant : un grand moment", listOf(G.GRAND_MOMENT), trouve)
+    }
 }
