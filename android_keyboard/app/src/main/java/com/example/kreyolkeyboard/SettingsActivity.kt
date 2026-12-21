@@ -11990,6 +11990,9 @@ class SettingsActivity : AppCompatActivity() {
             when {
                 partie.termine() -> {
                     balayerMots(nouveaux)
+                    // La grille finie est un grand moment (66.0.0) : il sonne,
+                    // puis les trois secousses.
+                    rootView?.let { Sensations.jouer(it, Sensations.Geste.GRAND_MOMENT) }
                     finDeGrille()
                     // Une note douce : trois paliers, tous félicitants. Elle
                     // suit les tâtonnements ([retraits]), pas le chrono — le
@@ -12016,7 +12019,7 @@ class SettingsActivity : AppCompatActivity() {
                     )
                 }
                 nouveaux.isNotEmpty() -> {
-                    celebrerGains(nouveaux)
+                    celebrerGains(nouveaux, brillant != null)
                     brillant?.let { montrerBrillant(it) }
                 }
                 grille.words.indices.any { partie.fautif(it) } -> {
@@ -12102,11 +12105,17 @@ class SettingsActivity : AppCompatActivity() {
          * et un retour haptique plus appuyé. Le détail des sens va, comme
          * avant, dans « Ce que vous avez gagné » ; la carte ne fait que fêter.
          */
-        private fun celebrerGains(nouveaux: List<Int>) {
+        private fun celebrerGains(nouveaux: List<Int>, brillant: Boolean = false) {
             val grille = session?.grid ?: return
             val combo = nouveaux.size > 1
             balayerMots(nouveaux)
-            retourHaptique(fort = combo)
+            retourHaptique(
+                when {
+                    brillant -> Sensations.Geste.GRAND_MOMENT
+                    combo -> Sensations.Geste.PALIER
+                    else -> Sensations.Geste.MOT_TROUVE
+                }
+            )
 
             if (combo) {
                 val formes = nouveaux.take(3)
@@ -12173,13 +12182,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         /**
-         * Un retour haptique sur le verrouillage. `fort` (coup double, grille
-         * terminée) rejoue l'impulsion deux fois de plus. Passe par
-         * `performHapticFeedback`, qui ne demande aucune permission et suit le
-         * réglage haptique du système ; rien à faire pour le désactiver.
-         */
-        /**
-         * Un mot verrouillé, ou la grille bouclée ([fort], trois secousses).
+         * Un mot verrouillé, au cran de son [geste].
          *
          * Passait par `performHapticFeedback` en direct jusqu'à la 46.2.0, et
          * ignorait donc le réglage « Vibration » de l'appli ; c'était le seul
@@ -12187,13 +12190,12 @@ class SettingsActivity : AppCompatActivity() {
          * passe par [Sensations] comme le reste : le mot gagné s'entend aussi,
          * la grille bouclée reste muette parce que la pochette suit.
          */
-        private fun retourHaptique(fort: Boolean) {
+        private fun retourHaptique(geste: Sensations.Geste) {
             val v = rootView ?: return
-            // Un mot verrouillé s'entend ; un coup double se sent plus fort
-            // sans sonner deux fois, deux carillons qui se chevauchent ne font
-            // qu'une bouillie.
-            Sensations.jouer(v, Sensations.Geste.MOT_TROUVE)
-            if (fort) Sensations.jouer(v, Sensations.Geste.GRILLE_FINIE, delai = 110L)
+            // Un seul son par coup, au cran le plus haut (66.0.0) : le coup
+            // double est un palier, le brillant un grand moment. Deux
+            // carillons qui se chevauchent ne font qu'une bouillie.
+            Sensations.jouer(v, geste)
         }
 
         /**

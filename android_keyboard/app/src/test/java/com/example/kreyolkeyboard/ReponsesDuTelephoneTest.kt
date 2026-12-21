@@ -344,4 +344,44 @@ class ReponsesDuTelephoneTest {
         assertEquals("la grille finie", G.GRAND_MOMENT, parMot.last().single { it.cran >= 2 })
         assertEquals("trois secousses sans son", 3, parMot.last().count { it == G.GRILLE_FINIE })
     }
+
+    @Test
+    fun wuertplaz() {
+        val fragment = SettingsActivity.ChasseCroiseFragment()
+        val activite = ouvrir()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "jeu").commitNow()
+        looper.idleFor(Duration.ofMillis(1_500))
+        // Le premier mot verrouillé ne gagne rien, le deuxième gagne le brillant.
+        fragment.hasard = Ecrit(19, 0)
+        val classe = fragment.javaClass
+        val session = classe.getDeclaredMethod("getSession").apply { isAccessible = true }
+            .invoke(fragment) as com.example.kreyolkeyboard.chassecroise.ChasseCroiseSession
+        val apresCoup = classe.getDeclaredMethod("apresCoup").apply { isAccessible = true }
+        val grille = session.grid
+        val coups = mutableListOf<Pair<Int, List<Sensations.Geste>>>()
+        grille.words.indices.forEach { mot ->
+            if (session.estPose(mot)) return@forEach
+            val avant = grille.words.indices.count { session.verrouille(it) }
+            session.choisir(mot)
+            session.poser(mot)
+            journal.clear()
+            apresCoup.invoke(fragment)
+            looper.idleFor(Duration.ofMillis(400))
+            val verrouilles = grille.words.indices.count { session.verrouille(it) } - avant
+            coups += verrouilles to journal.toList()
+            looper.idleFor(Duration.ofMillis(2_500))
+        }
+        coups.forEach { (n, gestes) ->
+            val sons = gestes.filter { it.cran >= G.MOT_TROUVE.cran }
+            if (n == 0) assertTrue("un coup qui ne verrouille rien ne fait rien ($gestes)", sons.isEmpty())
+            else assertEquals("un seul son par coup ($gestes)", 1, sons.size)
+        }
+        val gagnants = coups.filter { it.first > 0 }.map { (_, g) -> g.single { it.cran >= 2 } }
+        val premier = coups.first { it.first > 0 }
+        assertEquals("le premier mot, sans bonus", if (premier.first > 1) G.PALIER else G.MOT_TROUVE, gagnants.first())
+        assertTrue("le brillant sonne en grand moment", G.GRAND_MOMENT in gagnants.dropLast(1))
+        assertEquals("la grille finie", G.GRAND_MOMENT, gagnants.last())
+        assertEquals("trois secousses sans son", 3, coups.last().second.count { it == G.GRILLE_FINIE })
+    }
 }
