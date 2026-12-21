@@ -1,4 +1,24 @@
 {
+  "71.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertmix prüft selbst und feiert jedes Wort",
+            "texte": "Kein „Prüfen“-Knopf mehr: Das Wort wird geprüft, sobald sein letzter Buchstabe liegt. Ist es nicht richtig, schüttelt sich die Antwort und ihre Buchstaben kehren zurück, ohne Ton und ohne Meldung, und man versucht es noch einmal. Ist es richtig, werden seine Plättchen grün, Glitzer sprüht, seine Punkte fliegen zur Combo, und die Bedeutungsblase zeigt endlich das luxemburgische Wort neben seiner Übersetzung; das Glockenspiel steigt mit jedem Wort in Folge um einen Halbton. Das nächste Wort kommt von selbst; ein Tippen auf die Matte holt es früher. Perlen begleiten die Runde, voll für ein Wort beim ersten Versuch, golden nach einem Versuch oder einem Tipp. Am Ende zeigt die Bilanz Genauigkeit, Punkte und beste Serie unter einem Konfettiregen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation eines Wuertmix-Wortes, „vote“. Die Buchstaben werden als V E T T O N gelegt: Die Antwort schüttelt sich und leert sich. Dann V O T T E N: Die Plättchen werden grün, Glitzer sprüht, „+1“ fliegt zur Combo und die Blase zeigt „Votten · vote“. Das nächste Wort kommt von selbst.",
+        "legende": "Das Wort prüft sich beim letzten Buchstaben: geschüttelt und geleert, wenn falsch, grün und gefeiert, wenn richtig."
+      }
+    ]
+  },
   "71.3.0": {
     "intro": "",
     "sections": [

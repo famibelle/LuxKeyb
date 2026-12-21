@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "71.4.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertmix_7140.gif",
+        "alt": "Animation d'un mot de Wuertmix, « vote ». Les lettres sont posées V E T T O N : la réponse se secoue et se vide. Puis V O T T E N : les tuiles passent au vert, une gerbe jaillit, « +1 » s'envole vers le combo et la bulle montre « Votten · vote ». Le mot suivant arrive seul.",
+        "legende": "Le mot se vérifie à sa dernière lettre : secoué et vidé s'il est faux, vert et fêté s'il est juste."
+      }
+    ]
+  },
   "71.3.0": {
     "images": [
       {
