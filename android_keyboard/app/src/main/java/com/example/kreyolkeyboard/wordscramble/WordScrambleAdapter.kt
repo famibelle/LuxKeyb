@@ -99,6 +99,10 @@ class AnswerLettersAdapter(
     /** Les cases dont la lettre est donnée d'avance : gravée dans son creux, elle ne se retire pas. */
     private val donnees: Set<Int> = emptySet()
 ) : BaseAdapter() {
+
+    /** Le mot est trouvé (71.4.0) : les tuiles posées passent au vert pâle. */
+    var juste = false
+        set(valeur) { field = valeur; notifyDataSetChanged() }
     
     override fun getCount(): Int = letters.size
     
@@ -117,6 +121,12 @@ class AnswerLettersAdapter(
                 cadre.background = TableDeJeu.creux(context)
                 lettre.text = letter.toString().uppercase()
                 lettre.setTextColor(Color.parseColor(TableDeJeu.GRAVEE))
+            }
+            // Le mot trouvé : vert pâle, encre vert foncé (5,85:1).
+            letter != null && juste -> {
+                cadre.background = TableDeJeu.tuile(context, Color.parseColor("#C8E6C9"))
+                lettre.text = letter.toString().uppercase()
+                lettre.setTextColor(Color.parseColor("#1B5E20"))
             }
             // Posée par le joueur : la tuile de bois, droite cette fois.
             letter != null -> {

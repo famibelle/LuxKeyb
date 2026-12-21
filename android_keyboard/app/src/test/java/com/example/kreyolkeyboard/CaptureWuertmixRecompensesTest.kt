@@ -99,7 +99,8 @@ class CaptureWuertmixRecompensesTest {
             looper.idleFor(Duration.ofMillis(300))
             if (i == 2) capturer(activite, "1_brillant.png")
             if (i == n - 2) capturer(activite, "2_fin.png")
-            looper.idleFor(Duration.ofMillis(2_000))
+            // Le mot suivant vient seul (71.4.0).
+            looper.idleFor(Duration.ofMillis(3_500))
         }
         Fanfare.retirer(classe.getDeclaredField("pastilleBonus").apply { isAccessible = true }.get(fragment) as? View)
         classe.getDeclaredMethod("compterLaFin").apply { isAccessible = true }.invoke(fragment)
@@ -148,7 +149,7 @@ class CaptureWuertmixRecompensesTest {
             memoire.currentAnswer.clear()
             mot.forEach { memoire.currentAnswer.add(it) }
             valider.invoke(fragment)
-            looper.idleFor(Duration.ofMillis(2_500))
+            looper.idleFor(Duration.ofMillis(3_500))
         }
         val poser = classe.getDeclaredMethod("addLetterToAnswer", Int::class.javaPrimitiveType).apply { isAccessible = true }
         poser.invoke(fragment, 0)
