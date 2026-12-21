@@ -1,4 +1,24 @@
 {
+  "71.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Kräizwuert dá cor a cada palavra",
+            "texte": "Cada palavra encontrada recebe a sua própria cor pastel na grelha, e a sua definição, na lista, fica riscada na mesma cor: vê-se num relance o que está feito e o que falta. Uma palavra certa faz saltar uma chuva de brilhos e mostra-se um instante com a sua definição, e o carrilhão sobe meio tom a cada palavra seguida. Uma palavra errada já não se assinala a vermelho: as suas letras ficam simplesmente cinzentas, sem som. Duas pistas por grelha escrevem a próxima letra certa da palavra escolhida; a palavra continua por acabar e entra no seu caderno como as outras. No fim, depois da saqueta, o balanço dá a precisão, as pistas usadas e as palavras encontradas sob uma chuva de confettis, e depois cada palavra da grelha volta a cair com a sua definição."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animação de uma grelha do Kräizwuert. KRITESCH é escrita letra a letra, fica amarela, saltam brilhos e a etiqueta «kritesch · critique» sobe por cima dela, com uma bolha «Gutt!». Depois a palavra vertical de 6 letras: uma pista escreve o seu É, a palavra fica acabada e azul-clara, com a etiqueta «héijer · de haut rang, haut (de), haut».",
+        "legende": "Cada palavra encontrada guarda a sua cor; uma pista escreve a próxima letra certa."
+      }
+    ]
+  },
   "71.1.0": {
     "intro": "",
     "sections": [

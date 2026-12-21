@@ -1,4 +1,24 @@
 {
+  "71.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Kräizwuert färbt jedes Wort",
+            "texte": "Jedes gefundene Wort bekommt im Gitter seine eigene Pastellfarbe, und seine Definition wird in der Liste in derselben Farbe durchgestrichen: Man sieht auf einen Blick, was erledigt ist und was noch fehlt. Ein richtiges Wort lässt Glitzer sprühen und zeigt sich kurz mit seiner Definition, und das Glockenspiel steigt mit jedem Wort in Folge um einen Halbton. Ein falsches Wort wird nicht mehr rot markiert: Seine Buchstaben bleiben einfach grau, ohne Ton. Zwei Tipps pro Gitter schreiben den nächsten richtigen Buchstaben des gewählten Wortes; das Wort bleibt selbst zu vervollständigen und kommt wie die anderen in Ihr Heft. Am Ende, nach dem Päckchen, zeigt die Bilanz Genauigkeit, genommene Tipps und gefundene Wörter unter einem Konfettiregen, dann fällt jedes Wort des Gitters mit seiner Definition zurück."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation eines Kräizwuert-Gitters. KRITESCH wird Buchstabe für Buchstabe getippt, färbt sich gelb, Glitzer sprüht und das Schild „kritesch · critique“ steigt darüber auf, mit einer „Gutt!“-Blase. Dann das senkrechte Wort mit 6 Buchstaben: Ein Tipp schreibt sein É, das Wort wird fertig und färbt sich hellblau, mit dem Schild „héijer · de haut rang, haut (de), haut“.",
+        "legende": "Jedes gefundene Wort behält seine Farbe; ein Tipp schreibt den nächsten richtigen Buchstaben."
+      }
+    ]
+  },
   "71.1.0": {
     "intro": "",
     "sections": [

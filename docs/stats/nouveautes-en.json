@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.1.0",
+ "derniere_version": "71.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Kräizwuert colours each word",
+       "texte": "Every word you find takes its own pastel colour in the grid, and its clue, in the list, is struck through in the same colour: you can see at a glance what is done and what is left. A correct word sets off a burst of glitter and shows for a moment with its clue, and the chime rises a semitone with each word in a row. A wrong word is no longer marked in red: its letters simply stay grey, with no sound. Two hints per grid write the next correct letter of the chosen word; the word is still yours to finish, and it goes into your collection like the others. At the end, after the pack, the summary gives your accuracy, the hints you took and the words found under a shower of confetti, then each word of the grid falls back with its clue."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7120.gif",
+     "alt": "Animation of a Kräizwuert grid. KRITESCH is typed letter by letter, turns yellow, glitter bursts out and the label “kritesch · critique” rises above it, with a “Gutt!” bubble. Then the 6-letter word going down: a hint writes its É, the word is finished and turns light blue, with the label “héijer · de haut rang, haut (de), haut”.",
+     "legende": "Each word found keeps its colour; a hint writes the next right letter."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7120.gif",
+   "image_alt": "Animation of a Kräizwuert grid. KRITESCH is typed letter by letter, turns yellow, glitter bursts out and the label “kritesch · critique” rises above it, with a “Gutt!” bubble. Then the 6-letter word going down: a hint writes its É, the word is finished and turns light blue, with the label “héijer · de haut rang, haut (de), haut”.",
+   "image_legende": "Each word found keeps its colour; a hint writes the next right letter.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
+  },
   {
    "version": "71.1.0",
    "date": "2026-12-21",
@@ -153,36 +183,6 @@
    "image_alt": "Wuertlück's end-of-round summary. On the left, “Bravo!” with confetti bursting above two gold stars out of three, the gold “New record” badge, the score 9 / 10, then three boxes: 91 % accuracy, 29 points, best streak 8, the line “9 correct answers out of 10”, the final bouquet, the “Read the sentences again” button and the round's words with their French translations: Jonker, “jeune”; brauchen, “avoir besoin de”; Jore, “an”. On the right, “This round's sentences”: the numbered sentences, the word found in green, such as “Vill Jonker fanne keen Zougang zu klassescher Musek.”, each followed by the word and its meaning.",
    "image_legende": "On the left the summary, on the right the sentences to read again.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
-  },
-  {
-   "version": "70.6.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertlück celebrates every word you find",
-       "texte": "When the right tile goes in first time, a burst of green and gold sparkles bursts from the gap, and the points you win fly off as a badge to the combo counter, which jumps as it catches them. The translation comes out of the word itself and drops into place under the sentence. The found-word chime rises a semitone with each correct answer in a row, up to a fifth: you hear the streak grow. And when you play the joker, it sparkles, and the two tiles it removes shake, then crumble into wood chips before leaving their place empty. None of this happens when the phone's animations are turned off: the game stays the same, and the gauge already counts the points. A word found after a miss still completes the sentence, with no burst and no points."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7060.png",
-     "alt": "Two moments of Wuertlück. On the left, the third correct answer in a row: the word Streck set in green in the sentence “Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.”, green and gold sparkles bursting around it, a green “+2” badge rising towards the combo counter at 5 points ×2, the bubble “Streck · linge à repasser, trajet, ligne” under the sentence and the “Super!” cheer over the tiles. On the right, the joker just played: the tile Dënschdeg crumbling into wood chips, Mëttwoch shaking, chips falling under the “Joker used” button.",
-     "legende": "On the left a word found, on the right the joker played."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7060.png",
-   "image_alt": "Two moments of Wuertlück. On the left, the third correct answer in a row: the word Streck set in green in the sentence “Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.”, green and gold sparkles bursting around it, a green “+2” badge rising towards the combo counter at 5 points ×2, the bubble “Streck · linge à repasser, trajet, ligne” under the sentence and the “Super!” cheer over the tiles. On the right, the joker just played: the tile Dënschdeg crumbling into wood chips, Mëttwoch shaking, chips falling under the “Joker used” button.",
-   "image_legende": "On the left a word found, on the right the joker played.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.6.0"
   }
  ]
 }

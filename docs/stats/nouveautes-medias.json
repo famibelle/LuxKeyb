@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "71.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_kraizwuert_7120.gif",
+        "alt": "Animation d'une grille de Kräizwuert. KRITESCH s'écrit lettre à lettre, passe au jaune, une gerbe de paillettes jaillit et l'étiquette « kritesch · critique » monte au-dessus, avec une bulle « Gutt ! ». Puis le mot vertical de 6 lettres : un indice écrit son É, le mot s'achève et passe au bleu ciel, avec l'étiquette « héijer · de haut rang, haut (de), haut ».",
+        "legende": "Chaque mot trouvé garde sa couleur ; un indice écrit la prochaine bonne lettre."
+      }
+    ]
+  },
   "71.1.0": {
     "images": [
       {

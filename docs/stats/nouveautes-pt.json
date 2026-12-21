@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.1.0",
+ "derniere_version": "71.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Kräizwuert dá cor a cada palavra",
+       "texte": "Cada palavra encontrada recebe a sua própria cor pastel na grelha, e a sua definição, na lista, fica riscada na mesma cor: vê-se num relance o que está feito e o que falta. Uma palavra certa faz saltar uma chuva de brilhos e mostra-se um instante com a sua definição, e o carrilhão sobe meio tom a cada palavra seguida. Uma palavra errada já não se assinala a vermelho: as suas letras ficam simplesmente cinzentas, sem som. Duas pistas por grelha escrevem a próxima letra certa da palavra escolhida; a palavra continua por acabar e entra no seu caderno como as outras. No fim, depois da saqueta, o balanço dá a precisão, as pistas usadas e as palavras encontradas sob uma chuva de confettis, e depois cada palavra da grelha volta a cair com a sua definição."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7120.gif",
+     "alt": "Animação de uma grelha do Kräizwuert. KRITESCH é escrita letra a letra, fica amarela, saltam brilhos e a etiqueta «kritesch · critique» sobe por cima dela, com uma bolha «Gutt!». Depois a palavra vertical de 6 letras: uma pista escreve o seu É, a palavra fica acabada e azul-clara, com a etiqueta «héijer · de haut rang, haut (de), haut».",
+     "legende": "Cada palavra encontrada guarda a sua cor; uma pista escreve a próxima letra certa."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7120.gif",
+   "image_alt": "Animação de uma grelha do Kräizwuert. KRITESCH é escrita letra a letra, fica amarela, saltam brilhos e a etiqueta «kritesch · critique» sobe por cima dela, com uma bolha «Gutt!». Depois a palavra vertical de 6 letras: uma pista escreve o seu É, a palavra fica acabada e azul-clara, com a etiqueta «héijer · de haut rang, haut (de), haut».",
+   "image_legende": "Cada palavra encontrada guarda a sua cor; uma pista escreve a próxima letra certa.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
+  },
   {
    "version": "71.1.0",
    "date": "2026-12-21",
@@ -153,36 +183,6 @@
    "image_alt": "O balanço do fim de uma ronda do Wuertlück. À esquerda, «Bravo!» com confettis por cima de duas estrelas douradas em três, a pastilha dourada «Novo recorde», a pontuação 9 / 10, depois três casas: 91 % de precisão, 29 pontos, melhor série 8, a linha «9 respostas certas em 10», o bouquet final, o botão «Reler as frases» e as palavras da partida com as traduções francesas: Jonker, «jeune»; brauchen, «avoir besoin de»; Jore, «an». À direita, «As frases da partida»: as frases numeradas, a palavra encontrada a verde, como «Vill Jonker fanne keen Zougang zu klassescher Musek.», cada uma seguida da palavra e do seu sentido.",
    "image_legende": "À esquerda o balanço, à direita as frases para reler.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
-  },
-  {
-   "version": "70.6.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertlück festeja cada palavra encontrada",
-       "texte": "Quando a peça certa entra à primeira, um feixe de brilhos verdes e dourados salta do buraco, e os pontos ganhos voam numa pastilha até ao contador do combo, que dá um salto ao recebê-los. A tradução sai da própria palavra e desce para se pousar por baixo da frase. O carrilhão da palavra encontrada sobe meio tom a cada resposta certa seguida, até à quinta: ouve-se a série a crescer. E quando se joga o joker, ele cintila, e as duas peças que retira tremem e desfazem-se em lascas de madeira antes de deixarem o lugar vazio. Nada disto acontece quando as animações do telemóvel estão desligadas: o jogo fica igual, e o medidor já conta os pontos. Uma palavra encontrada depois de um erro continua a completar a frase, sem brilhos nem pontos."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7060.png",
-     "alt": "Dois momentos do Wuertlück. À esquerda, a terceira resposta certa seguida: a palavra Streck a verde na frase «Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.», brilhos verdes e dourados à volta, uma pastilha verde «+2» a subir para o contador do combo em 5 pontos ×2, a bolha «Streck · linge à repasser, trajet, ligne» por baixo da frase e o grito «Super!» sobre as peças. À direita, o joker acabado de jogar: a peça Dënschdeg a desfazer-se em lascas de madeira, Mëttwoch a tremer, lascas a cair por baixo do botão «Joker usado».",
-     "legende": "À esquerda uma palavra encontrada, à direita o joker jogado."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7060.png",
-   "image_alt": "Dois momentos do Wuertlück. À esquerda, a terceira resposta certa seguida: a palavra Streck a verde na frase «Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.», brilhos verdes e dourados à volta, uma pastilha verde «+2» a subir para o contador do combo em 5 pontos ×2, a bolha «Streck · linge à repasser, trajet, ligne» por baixo da frase e o grito «Super!» sobre as peças. À direita, o joker acabado de jogar: a peça Dënschdeg a desfazer-se em lascas de madeira, Mëttwoch a tremer, lascas a cair por baixo do botão «Joker usado».",
-   "image_legende": "À esquerda uma palavra encontrada, à direita o joker jogado.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.6.0"
   }
  ]
 }
