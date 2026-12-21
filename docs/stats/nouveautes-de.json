@@ -1,9 +1,42 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "67.0.0",
+ "derniere_version": "68.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "68.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertriet wird auf einem echten Spieltisch gespielt",
+       "texte": "Das Spielbrett liegt auf einer grünen Unterlage, leere Felder sind vertieft und gespielte Buchstaben erhaben. Getippt wird weiterhin mit der LuxKeyb-Tastatur und ihren Vorschlägen aus fünf Buchstaben, doch die Buchstaben erscheinen jetzt direkt in der aktuellen Reihe: einfach auf das Raster tippen. Die Kopfzeile ist in allen Spielen gleich: der Name, die Sammlung, „?“ für die Regeln und ↻ für ein neues Spiel."
+      },
+      {
+       "titre": "Falsch platzierte und fehlende Buchstaben sind besser lesbar",
+       "texte": "Gelb trägt jetzt einen dunklen Buchstaben, Grau ist dunkler; ein ✓ oder ein ↔ in der Ecke zeigt die Stelle jedes Buchstabens, ohne sich auf die Farbe zu verlassen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_6800.png",
+     "alt": "Wuertriet vorher und nachher. Links der alte Bildschirm: ein Raster aus flachen grauen Feldern und ein Feld „Votre mot de 5 lettres“. Rechts der neue: zwei gespielte Versuche (KAFFI, FUERE) in grünen, gelben und grauen Steinen mit ✓ und ↔, die aktuelle Reihe grün umrandet, in der A und F getippt werden, die leeren Felder vertieft auf einer grünen Unterlage, „Touchez la grille pour écrire votre mot“, die bereits gespielten Buchstaben als kleine Steine und eine einzige Schaltfläche „Valider“.",
+     "legende": "Links vorher, rechts jetzt."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_6800.png",
+   "image_alt": "Wuertriet vorher und nachher. Links der alte Bildschirm: ein Raster aus flachen grauen Feldern und ein Feld „Votre mot de 5 lettres“. Rechts der neue: zwei gespielte Versuche (KAFFI, FUERE) in grünen, gelben und grauen Steinen mit ✓ und ↔, die aktuelle Reihe grün umrandet, in der A und F getippt werden, die leeren Felder vertieft auf einer grünen Unterlage, „Touchez la grille pour écrire votre mot“, die bereits gespielten Buchstaben als kleine Steine und eine einzige Schaltfläche „Valider“.",
+   "image_legende": "Links vorher, rechts jetzt."
+  },
   {
    "version": "67.0.0",
    "date": "2026-12-21",
@@ -148,47 +181,6 @@
    "image": "Screenshots/lux_wuertriet_6300.png",
    "image_alt": "Zwei Bildschirme von Wuertriet. 1. Eine im zweiten Versuch gewonnene Partie: Die Zeile HICKS ist ganz grün unter WÉINI. 2. Die Bilanz einer anderen Partie: drei Sterne, 2 von 6, „Trouvé en 2 essais : AFFER“, „Nouveau record de série : 4“ und „Un brillant sur la carte Affer“.",
    "image_legende": "Glanz und drei Sterne sind zu hören."
-  },
-  {
-   "version": "62.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertmix antwortet auf jede Geste",
-       "texte": "Einen Buchstaben setzen oder entfernen macht einen Tick; ein geordnetes Wort klingt; die Combo, die auf ×2 oder ×3 steigt, und das erreichte Ziel des Weges sind eine Stufe; der Überraschungsbonus und das letzte Wort einer Partie ohne übersprungenes Wort ein großer Moment unter dem goldenen Schild. Ein falscher Versuch bewirkt nichts, und ein Rekord klingt in der Bilanz."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": null,
-       "texte": "In Wuertmix verdeckt das Schild des Weg-Ziels nicht mehr das goldene Schild eines Bonus, der mit demselben Wort gewonnen wurde."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_6200.png",
-     "alt": "Zwei Bildschirme von Wuertmix. 1. Wort 4 von 10: die Anzeige „Combo · 3 d'affilée“ auf ×2 mit „Un brillant sur la carte Elteren“ und das goldene Schild „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz „Partie terminée !“: zwei von drei Sternen, 9 von 10, „Nouveau record“ und die Wörter der Partie mit ihrer Bedeutung.",
-     "legende": "Jedes gefundene Wort klingt, der Bonus lauter."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_6200.png",
-   "image_alt": "Zwei Bildschirme von Wuertmix. 1. Wort 4 von 10: die Anzeige „Combo · 3 d'affilée“ auf ×2 mit „Un brillant sur la carte Elteren“ und das goldene Schild „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz „Partie terminée !“: zwei von drei Sternen, 9 von 10, „Nouveau record“ und die Wörter der Partie mit ihrer Bedeutung.",
-   "image_legende": "Jedes gefundene Wort klingt, der Bonus lauter."
   }
  ]
 }

@@ -1,4 +1,28 @@
 {
+  "68.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertriet is played on a real game table",
+            "texte": "The board sits on a green mat, empty squares are hollowed out and played letters stand out in relief. You still type with the LuxKeyb keyboard and its five-letter suggestions, but the letters now appear directly in the current row: just tap the grid. The header is the same in every game: the name, the collection, “?” for the rules and ↻ for a new game."
+          },
+          {
+            "titre": "Misplaced and missing letters are easier to read",
+            "texte": "Yellow now carries a dark letter and grey is darker; a ✓ or a ↔ in the corner tells each letter's place without relying on colour."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertriet before and after. On the left, the old screen: a grid of flat grey squares and a field “Votre mot de 5 lettres”. On the right, the new one: two guesses played (KAFFI, FUERE) in green, yellow and grey tiles with ✓ and ↔, the current row circled in green where A and F are being typed, the empty squares hollowed out on a green mat, “Touchez la grille pour écrire votre mot”, the letters already played as small tiles and a single “Valider” button.",
+        "legende": "Before on the left, now on the right."
+      }
+    ]
+  },
   "67.0.0": {
     "intro": "",
     "sections": [

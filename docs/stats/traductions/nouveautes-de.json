@@ -1,4 +1,28 @@
 {
+  "68.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertriet wird auf einem echten Spieltisch gespielt",
+            "texte": "Das Spielbrett liegt auf einer grünen Unterlage, leere Felder sind vertieft und gespielte Buchstaben erhaben. Getippt wird weiterhin mit der LuxKeyb-Tastatur und ihren Vorschlägen aus fünf Buchstaben, doch die Buchstaben erscheinen jetzt direkt in der aktuellen Reihe: einfach auf das Raster tippen. Die Kopfzeile ist in allen Spielen gleich: der Name, die Sammlung, „?“ für die Regeln und ↻ für ein neues Spiel."
+          },
+          {
+            "titre": "Falsch platzierte und fehlende Buchstaben sind besser lesbar",
+            "texte": "Gelb trägt jetzt einen dunklen Buchstaben, Grau ist dunkler; ein ✓ oder ein ↔ in der Ecke zeigt die Stelle jedes Buchstabens, ohne sich auf die Farbe zu verlassen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertriet vorher und nachher. Links der alte Bildschirm: ein Raster aus flachen grauen Feldern und ein Feld „Votre mot de 5 lettres“. Rechts der neue: zwei gespielte Versuche (KAFFI, FUERE) in grünen, gelben und grauen Steinen mit ✓ und ↔, die aktuelle Reihe grün umrandet, in der A und F getippt werden, die leeren Felder vertieft auf einer grünen Unterlage, „Touchez la grille pour écrire votre mot“, die bereits gespielten Buchstaben als kleine Steine und eine einzige Schaltfläche „Valider“.",
+        "legende": "Links vorher, rechts jetzt."
+      }
+    ]
+  },
   "67.0.0": {
     "intro": "",
     "sections": [

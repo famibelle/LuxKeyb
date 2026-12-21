@@ -1,9 +1,42 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "67.0.0",
+ "derniere_version": "68.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "68.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertriet se joue sur une vraie table de jeu",
+       "texte": "Le plateau est posé sur un tapis vert, les cases vides sont creusées et les lettres jouées en relief. On écrit toujours avec le clavier LuxKeyb et ses suggestions de cinq lettres, mais les lettres s'écrivent directement dans la rangée en cours : il suffit de toucher la grille. L'en-tête est le même pour tous les jeux : le nom, le carnet, « ? » pour les règles et ↻ pour une nouvelle partie."
+      },
+      {
+       "titre": "Les lettres mal placées et absentes se lisent mieux",
+       "texte": "Le jaune porte désormais une lettre sombre et le gris est plus foncé ; un ✓ ou un ↔ dans le coin dit la place de chaque lettre sans compter sur la couleur."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_6800.png",
+     "alt": "Wuertriet avant et après. À gauche, l'ancien écran : une grille de cases grises plates et un champ « Votre mot de 5 lettres ». À droite, le nouveau : deux essais joués (KAFFI, FUERE) en tuiles vertes, jaunes et grises avec ✓ et ↔, la rangée en cours cerclée de vert où s'écrivent A et F, les cases vides creusées sur un tapis vert, « Touchez la grille pour écrire votre mot », les lettres déjà jouées en petites tuiles et un seul bouton « Valider ».",
+     "legende": "À gauche avant, à droite maintenant."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_6800.png",
+   "image_alt": "Wuertriet avant et après. À gauche, l'ancien écran : une grille de cases grises plates et un champ « Votre mot de 5 lettres ». À droite, le nouveau : deux essais joués (KAFFI, FUERE) en tuiles vertes, jaunes et grises avec ✓ et ↔, la rangée en cours cerclée de vert où s'écrivent A et F, les cases vides creusées sur un tapis vert, « Touchez la grille pour écrire votre mot », les lettres déjà jouées en petites tuiles et un seul bouton « Valider ».",
+   "image_legende": "À gauche avant, à droite maintenant."
+  },
   {
    "version": "67.0.0",
    "date": "2026-12-21",
@@ -148,47 +181,6 @@
    "image": "Screenshots/lux_wuertriet_6300.png",
    "image_alt": "Deux écrans de Wuertriet. 1. Une partie gagnée au deuxième essai : la ligne HICKS est toute verte sous WÉINI. 2. Le bilan d'une autre partie : trois étoiles, 2 sur 6, « Trouvé en 2 essais : AFFER », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ».",
    "image_legende": "Le brillant et les trois étoiles se font entendre."
-  },
-  {
-   "version": "62.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertmix répond à chaque geste",
-       "texte": "Poser ou retirer une lettre fait un tic ; un mot remis dans l'ordre sonne ; le combo qui passe à ×2 ou ×3 et l'objectif du chemin atteint font un palier ; le bonus surprise et le dernier mot d'une partie sans mot passé, un grand moment sous la pastille dorée. Un essai de travers ne fait rien, et le record sonne au bilan."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": null,
-       "texte": "Dans Wuertmix, la pastille de l'objectif du chemin ne cache plus la pastille dorée d'un bonus gagné sur le même mot."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_6200.png",
-     "alt": "Deux écrans de Wuertmix. 1. Mot 4 sur 10 : la jauge « Combo · 3 d'affilée » à ×2 avec « Un brillant sur la carte Elteren », et la pastille dorée « Bonus surprise ! » sur les lettres. 2. Le bilan « Partie terminée ! » : deux étoiles sur trois, 9 sur 10, « Nouveau record », et les mots de la partie avec leur sens.",
-     "legende": "Chaque mot trouvé sonne, le bonus plus fort."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_6200.png",
-   "image_alt": "Deux écrans de Wuertmix. 1. Mot 4 sur 10 : la jauge « Combo · 3 d'affilée » à ×2 avec « Un brillant sur la carte Elteren », et la pastille dorée « Bonus surprise ! » sur les lettres. 2. Le bilan « Partie terminée ! » : deux étoiles sur trois, 9 sur 10, « Nouveau record », et les mots de la partie avec leur sens.",
-   "image_legende": "Chaque mot trouvé sonne, le bonus plus fort."
   }
  ]
 }

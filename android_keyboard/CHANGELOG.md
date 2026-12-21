@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [69.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertmix se joue sur la table de jeu.** La traduction s'affiche en bulle, les lettres à poser sont des tuiles de bois qu'on touche pour les placer dans les creux de la réponse, et les lettres données d'avance y sont gravées. L'en-tête montre enfin le nom du jeu, avec le mot en cours et le score autour d'une barre de progression. Effacer, Indice et Passer deviennent des boutons cernés, plus lisibles ; Valider reste le seul bouton plein.
+
 ## [68.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
