@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "72.0.1",
+ "derniere_version": "73.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The words to learn now come from the official dictionary, the LOD",
+       "texte": "The word of the day, “Words to discover” and the rarity of cards no longer follow how often a word appears in newspapers, but the LOD's learning order: first the words of the A1 and A2 textbooks, then those with the most examples. The first 3,000 are common, beyond 9,000 very rare. A card's sheet says so: “Among the first 1,000 words to learn”."
+      },
+      {
+       "titre": "The word of the day comes from the textbooks first",
+       "texte": "A beginner gets Waasser, Schoul or Kanner before the scholarly words."
+      },
+      {
+       "titre": "The rarity of some cards you already have changes",
+       "texte": "A word that is frequent in the press but absent from the textbooks becomes rarer; a textbook word becomes common. The cards stay in your collection, with their reviews. The keyboard keeps its own dictionary: its predictions and corrections do not change."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_rang_lod_7300.png",
+     "alt": "The identity table of the Haus card: noun, plural Haiser, level A2, and the line Rank: Among the first 1,000 words to learn.",
+     "legende": "The rank of a card now comes from the LOD."
+    }
+   ],
+   "image": "Screenshots/lux_rang_lod_7300.png",
+   "image_alt": "The identity table of the Haus card: noun, plural Haiser, level A2, and the line Rank: Among the first 1,000 words to learn.",
+   "image_legende": "The rank of a card now comes from the LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.0.0"
+  },
   {
    "version": "72.0.1",
    "date": "2026-12-21",
@@ -169,36 +207,6 @@
    "image_alt": "Animation of a Wuertplaz grid. The word INHALTLECH is dragged onto a short slot, wobbles and goes back, with “This word can't go here.” Then NEEL is dragged into place: the long word inhaltlech locks in yellow with its label “inhaltlech · lié au contenu”. Then ZELT: three words lock at once, “Art · Neel · Zelt”, each in its colour, with glitter and the label “Art · sorte, espèce”.",
    "image_legende": "Drag a word to its place: the slot lights up, a refused word goes back on its own.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
-  },
-  {
-   "version": "71.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Kräizwuert colours each word",
-       "texte": "Every word you find takes its own pastel colour in the grid, and its clue, in the list, is struck through in the same colour: you can see at a glance what is done and what is left. A correct word sets off a burst of glitter and shows for a moment with its clue, and the chime rises a semitone with each word in a row. A wrong word is no longer marked in red: its letters simply stay grey, with no sound. Two hints per grid write the next correct letter of the chosen word; the word is still yours to finish, and it goes into your collection like the others. At the end, after the pack, the summary gives your accuracy, the hints you took and the words found under a shower of confetti, then each word of the grid falls back with its clue."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_7120.gif",
-     "alt": "Animation of a Kräizwuert grid. KRITESCH is typed letter by letter, turns yellow, glitter bursts out and the label “kritesch · critique” rises above it, with a “Gutt!” bubble. Then the 6-letter word going down: a hint writes its É, the word is finished and turns light blue, with the label “héijer · de haut rang, haut (de), haut”.",
-     "legende": "Each word found keeps its colour; a hint writes the next right letter."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_7120.gif",
-   "image_alt": "Animation of a Kräizwuert grid. KRITESCH is typed letter by letter, turns yellow, glitter bursts out and the label “kritesch · critique” rises above it, with a “Gutt!” bubble. Then the 6-letter word going down: a hint writes its É, the word is finished and turns light blue, with the label “héijer · de haut rang, haut (de), haut”.",
-   "image_legende": "Each word found keeps its colour; a hint writes the next right letter.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
   }
  ]
 }

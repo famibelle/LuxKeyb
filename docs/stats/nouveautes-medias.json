@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "73.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_rang_lod_7300.png",
+        "alt": "Le tableau d'identité de la carte Haus : nom neutre, pluriel Haiser, niveau A2 et la ligne Rang : Parmi les 1 000 premiers mots à apprendre.",
+        "legende": "Le rang d'une carte vient maintenant du LOD."
+      }
+    ]
+  },
   "72.0.1": {
     "images": [
       {

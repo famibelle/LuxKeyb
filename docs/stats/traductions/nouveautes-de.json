@@ -1,4 +1,32 @@
 {
+  "73.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Die Lernwörter kommen jetzt aus dem offiziellen Wörterbuch, dem LOD",
+            "texte": "Das Wort des Tages, die „Wörter zum Entdecken“ und die Seltenheit der Karten richten sich nicht mehr danach, wie oft ein Wort in Zeitungen vorkommt, sondern nach der Lernreihenfolge des LOD: zuerst die Wörter der Lehrbücher A1 und A2, dann die mit den meisten Beispielen. Die ersten 3 000 sind häufig, ab 9 000 sehr selten. Das Datenblatt einer Karte sagt es: „Unter den ersten 1 000 Wörtern zum Lernen“."
+          },
+          {
+            "titre": "Das Wort des Tages kommt zuerst aus den Lehrbüchern",
+            "texte": "Wer anfängt, bekommt Waasser, Schoul oder Kanner vor den gelehrten Wörtern."
+          },
+          {
+            "titre": "Die Seltenheit mancher schon gewonnener Karten ändert sich",
+            "texte": "Ein Wort, das in der Presse häufig ist, aber in den Lehrbüchern fehlt, wird seltener; ein Lehrbuchwort wird häufig. Die Karten bleiben in der Sammlung, mit ihren Wiederholungen. Die Tastatur behält ihr eigenes Wörterbuch: Vorschläge und Korrekturen ändern sich nicht."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Identitätstabelle der Karte Haus: Substantiv, Plural Haiser, Niveau A2 und die Zeile Rang: Unter den ersten 1 000 Wörtern zum Lernen.",
+        "legende": "Der Rang einer Karte kommt jetzt aus dem LOD."
+      }
+    ]
+  },
   "72.0.1": {
     "intro": "",
     "sections": [

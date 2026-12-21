@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "72.0.1",
+ "derniere_version": "73.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Die Lernwörter kommen jetzt aus dem offiziellen Wörterbuch, dem LOD",
+       "texte": "Das Wort des Tages, die „Wörter zum Entdecken“ und die Seltenheit der Karten richten sich nicht mehr danach, wie oft ein Wort in Zeitungen vorkommt, sondern nach der Lernreihenfolge des LOD: zuerst die Wörter der Lehrbücher A1 und A2, dann die mit den meisten Beispielen. Die ersten 3 000 sind häufig, ab 9 000 sehr selten. Das Datenblatt einer Karte sagt es: „Unter den ersten 1 000 Wörtern zum Lernen“."
+      },
+      {
+       "titre": "Das Wort des Tages kommt zuerst aus den Lehrbüchern",
+       "texte": "Wer anfängt, bekommt Waasser, Schoul oder Kanner vor den gelehrten Wörtern."
+      },
+      {
+       "titre": "Die Seltenheit mancher schon gewonnener Karten ändert sich",
+       "texte": "Ein Wort, das in der Presse häufig ist, aber in den Lehrbüchern fehlt, wird seltener; ein Lehrbuchwort wird häufig. Die Karten bleiben in der Sammlung, mit ihren Wiederholungen. Die Tastatur behält ihr eigenes Wörterbuch: Vorschläge und Korrekturen ändern sich nicht."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_rang_lod_7300.png",
+     "alt": "Die Identitätstabelle der Karte Haus: Substantiv, Plural Haiser, Niveau A2 und die Zeile Rang: Unter den ersten 1 000 Wörtern zum Lernen.",
+     "legende": "Der Rang einer Karte kommt jetzt aus dem LOD."
+    }
+   ],
+   "image": "Screenshots/lux_rang_lod_7300.png",
+   "image_alt": "Die Identitätstabelle der Karte Haus: Substantiv, Plural Haiser, Niveau A2 und die Zeile Rang: Unter den ersten 1 000 Wörtern zum Lernen.",
+   "image_legende": "Der Rang einer Karte kommt jetzt aus dem LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.0.0"
+  },
   {
    "version": "72.0.1",
    "date": "2026-12-21",
@@ -169,36 +207,6 @@
    "image_alt": "Animation eines Wuertplaz-Gitters. Das Wort INHALTLECH wird auf eine kurze Stelle gezogen, wackelt und kehrt zurück, mit „Dieses Wort passt hier nicht hin.“ Dann wird NEEL an seinen Platz gezogen: Das lange Wort inhaltlech rastet gelb ein, mit seinem Schild „inhaltlech · lié au contenu“. Dann ZELT: Drei Wörter rasten auf einmal ein, „Art · Neel · Zelt“, jedes in seiner Farbe, mit Glitzer und dem Schild „Art · sorte, espèce“.",
    "image_legende": "Ein Wort an seinen Platz ziehen: Die Stelle leuchtet auf, ein abgelehntes Wort kehrt von selbst zurück.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
-  },
-  {
-   "version": "71.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Kräizwuert färbt jedes Wort",
-       "texte": "Jedes gefundene Wort bekommt im Gitter seine eigene Pastellfarbe, und seine Definition wird in der Liste in derselben Farbe durchgestrichen: Man sieht auf einen Blick, was erledigt ist und was noch fehlt. Ein richtiges Wort lässt Glitzer sprühen und zeigt sich kurz mit seiner Definition, und das Glockenspiel steigt mit jedem Wort in Folge um einen Halbton. Ein falsches Wort wird nicht mehr rot markiert: Seine Buchstaben bleiben einfach grau, ohne Ton. Zwei Tipps pro Gitter schreiben den nächsten richtigen Buchstaben des gewählten Wortes; das Wort bleibt selbst zu vervollständigen und kommt wie die anderen in Ihr Heft. Am Ende, nach dem Päckchen, zeigt die Bilanz Genauigkeit, genommene Tipps und gefundene Wörter unter einem Konfettiregen, dann fällt jedes Wort des Gitters mit seiner Definition zurück."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_7120.gif",
-     "alt": "Animation eines Kräizwuert-Gitters. KRITESCH wird Buchstabe für Buchstabe getippt, färbt sich gelb, Glitzer sprüht und das Schild „kritesch · critique“ steigt darüber auf, mit einer „Gutt!“-Blase. Dann das senkrechte Wort mit 6 Buchstaben: Ein Tipp schreibt sein É, das Wort wird fertig und färbt sich hellblau, mit dem Schild „héijer · de haut rang, haut (de), haut“.",
-     "legende": "Jedes gefundene Wort behält seine Farbe; ein Tipp schreibt den nächsten richtigen Buchstaben."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_7120.gif",
-   "image_alt": "Animation eines Kräizwuert-Gitters. KRITESCH wird Buchstabe für Buchstabe getippt, färbt sich gelb, Glitzer sprüht und das Schild „kritesch · critique“ steigt darüber auf, mit einer „Gutt!“-Blase. Dann das senkrechte Wort mit 6 Buchstaben: Ein Tipp schreibt sein É, das Wort wird fertig und färbt sich hellblau, mit dem Schild „héijer · de haut rang, haut (de), haut“.",
-   "image_legende": "Jedes gefundene Wort behält seine Farbe; ein Tipp schreibt den nächsten richtigen Buchstaben.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
   }
  ]
 }
