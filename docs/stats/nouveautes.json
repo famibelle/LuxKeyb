@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "53.1.0",
+ "derniere_version": "54.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "54.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertmix reçoit les récompenses de Wuertlück",
+       "texte": "Le combo fait monter les points quand les mots trouvés s'enchaînent, et passer un mot vide la jauge sans rien faire perdre. Après chaque mot trouvé, un bonus surprise peut tomber : un brillant sur la carte du mot (1 chance sur 20) ou le mot compté double (3 sur 20), chances affichées sous la jauge. En fin de partie, une à trois étoiles, le meilleur résultat sous la barre de progression et le bouquet final de la série en cours. Les règles s'affichent sous les boutons."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
+     "alt": "Les récompenses de Wuertmix, en trois écrans. 1. Mot 4 sur 10 : sous « Meilleur résultat : ★☆☆ », la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte Drauwe » ; une pastille brune bordée d'or annonce « Bonus surprise ! » au-dessus des lettres. 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Score final : 900 », « Mots réussis : 9/10 », « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record : ★★☆ », avec les mots de la partie et leur traduction. 3. Le jeu après la partie : « Meilleur résultat : ★★☆ », et sous les boutons, la carte « Règles du jeu ».",
+     "legende": "Wuertmix a désormais son combo, son bonus surprise et ses étoiles."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
+   "image_alt": "Les récompenses de Wuertmix, en trois écrans. 1. Mot 4 sur 10 : sous « Meilleur résultat : ★☆☆ », la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte Drauwe » ; une pastille brune bordée d'or annonce « Bonus surprise ! » au-dessus des lettres. 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Score final : 900 », « Mots réussis : 9/10 », « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record : ★★☆ », avec les mots de la partie et leur traduction. 3. Le jeu après la partie : « Meilleur résultat : ★★☆ », et sous les boutons, la carte « Règles du jeu ».",
+   "image_legende": "Wuertmix a désormais son combo, son bonus surprise et ses étoiles."
+  },
   {
    "version": "53.1.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
    "image_alt": "Les étoiles de Wuertlück, en deux écrans. 1. Le bilan d'une partie sans faute : trois étoiles dorées au-dessus du compteur « 10 / 10 », puis « Sans faute : 10 sur 10 ! », « Combo : 36 points », « Bouquet final : série de 10, +10 points » et « Nouveau record en Normal : ★★★ », avec dessous les mots de la partie et leur traduction. 2. Le jeu après la partie : les boutons de difficulté disent « Facile ★★☆ » et « Normal ★★★ » ; la jauge du combo est pleine, « COMBO · 10 D'AFFILÉE », 36 points, ×3.",
    "image_legende": "Une à trois étoiles par partie, et le meilleur résultat reste sur le bouton de la difficulté."
-  },
-  {
-   "version": "52.2.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertlück fait tourner un rouleau de foire quand un bonus tombe",
-       "texte": "Le rouleau défile et s'arrête sur le lot gagné. Quand ce sont des points doublés, le brillant s'arrête juste à côté (« Presque ! ») et le bouton devient « Relancer : un nouveau mot » : c'est la bonne réponse suivante qui retente sa chance. Le rouleau ne tourne que pour un gain, et un appui le fait partir. En fin de partie, s'il manque une question, « Encore un coup » : répondez juste à un mot de votre carnet pour rejouer la question manquée et gagner sa carte. Le score ne change pas."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_relance_5220.png",
-     "alt": "Le quasi-gain et « Encore un coup » dans Wuertlück, en cinq écrans. 1. Après une bonne réponse, un rouleau de foire brun à ampoules s'est arrêté sur « Points ×2 », encadré d'orange ; juste dessous, on lit « Brillant ». Sous le rouleau : « Presque ! », « Points doublés : +1 », « Le brillant était juste à côté. » 2. Le rouleau est parti ; le bouton du bas dit « Relancer : un nouveau mot ». 3. En fin de partie : « 9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée. », avec les boutons « Réviser un mot : Hond » et « Voir le résultat ». 4. « Que veut dire « Hond » ? » : la réponse « chien » est verte, et « Richteg ! Hond : chien. Vous rejouez la question manquée. » 5. La phrase manquée revient ; « Press » est vert et « Rattrapé ! La carte « Press » est à vous. »",
-     "legende": "Le rouleau montre ce qui était juste à côté ; en fin de partie, un mot du carnet permet de rattraper une question manquée."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_relance_5220.png",
-   "image_alt": "Le quasi-gain et « Encore un coup » dans Wuertlück, en cinq écrans. 1. Après une bonne réponse, un rouleau de foire brun à ampoules s'est arrêté sur « Points ×2 », encadré d'orange ; juste dessous, on lit « Brillant ». Sous le rouleau : « Presque ! », « Points doublés : +1 », « Le brillant était juste à côté. » 2. Le rouleau est parti ; le bouton du bas dit « Relancer : un nouveau mot ». 3. En fin de partie : « 9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée. », avec les boutons « Réviser un mot : Hond » et « Voir le résultat ». 4. « Que veut dire « Hond » ? » : la réponse « chien » est verte, et « Richteg ! Hond : chien. Vous rejouez la question manquée. » 5. La phrase manquée revient ; « Press » est vert et « Rattrapé ! La carte « Press » est à vous. »",
-   "image_legende": "Le rouleau montre ce qui était juste à côté ; en fin de partie, un mot du carnet permet de rattraper une question manquée."
   }
  ]
 }

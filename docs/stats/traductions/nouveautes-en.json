@@ -1,4 +1,24 @@
 {
+  "54.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertmix gets Wuertlück's rewards",
+            "texte": "The combo raises your points when found words follow each other, and skipping a word empties the gauge without losing anything. After each word found, a surprise bonus can come up: a shine on the word's card (1 chance in 20) or the word counted double (3 in 20), with the odds shown under the gauge. At the end of the game, one to three stars, the best result under the progress bar and the grand finale of the running streak. The rules are shown under the buttons."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertmix's rewards, in three screens. 1. Word 4 of 10: under “Meilleur résultat : ★☆☆”, the gauge says “COMBO · 3 D'AFFILÉE”, 5 points, ×2, and “Un brillant sur la carte Drauwe”; a brown badge with a gold border announces “Bonus surprise !” above the letters. 2. The summary: two gold stars out of three above “9 / 10”, then “Score final : 900”, “Mots réussis : 9/10”, “Combo : 22 points”, “Bouquet final : série de 3, +3 points” and “Nouveau record : ★★☆”, with the words of the game and their translation. 3. The game after the round: “Meilleur résultat : ★★☆”, and under the buttons, the “Règles du jeu” card.",
+        "legende": "Wuertmix now has its combo, surprise bonus and stars."
+      }
+    ]
+  },
   "53.1.0": {
     "intro": "",
     "sections": [
