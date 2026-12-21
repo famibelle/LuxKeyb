@@ -428,6 +428,18 @@ object Carillon {
         return synthetiser(listOf(Note(notes[r], 0, 1f)), dureeMs = 300, volume = 0.10f + 0.01f * r, amorti = 10f)
     }
 
+    /**
+     * Une lettre bien placée de Wuertriet (71.5.0) : une note brève de la
+     * gamme pentatonique de do, do ré mi sol la selon son [rang] (0 à 4).
+     * Pas de demi-ton : cinq justes d'affilée font une phrase, jamais une
+     * dissonance.
+     */
+    fun noteJuste(rang: Int): ShortArray {
+        val notes = floatArrayOf(1046.5f, 1174.66f, 1318.51f, 1567.98f, 1760.0f)
+        val r = rang.coerceIn(0, notes.lastIndex)
+        return synthetiser(listOf(Note(notes[r], 0, 1f)), dureeMs = 220, volume = 0.07f, amorti = 12f)
+    }
+
     /** Joue [pcm] si le téléphone sonne. Ne bloque pas. */
     fun jouerEchantillons(context: Context, pcm: () -> ShortArray) = lire(context, pcm)
 

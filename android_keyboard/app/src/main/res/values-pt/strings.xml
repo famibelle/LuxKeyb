@@ -601,6 +601,8 @@
     <string name="bilan_indices">Pistas usadas</string>
     <string name="bilan_mots">Palavras</string>
     <string name="bilan_reprises">Retiradas</string>
+    <string name="bilan_essais">Tentativas</string>
+    <string name="bilan_serie">Série</string>
     <string name="sa_rejouer">Jogar outra vez</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Horizontais</string>
@@ -1116,6 +1118,8 @@
     <string name="etoiles_regle_wuertplaz">Estrelas: três para uma grelha terminada sem retirar nenhuma palavra, duas com uma ou duas retiradas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão da dificuldade. Bónus surpresa: cada palavra fixada tem 1 hipótese em 20 de receber um brilho na sua carta.</string>
     <string name="wuertplaz_glisser_regle">Também pode arrastar uma palavra com o dedo até ao seu lugar: os sítios onde cabe acendem-se pelo caminho.</string>
     <string name="wuertmix_regle">Ponha as letras por ordem: a palavra verifica-se sozinha assim que a última letra é colocada. Se não estiver certa, as letras voltam, sem penalização, e tenta-se outra vez. A palavra seguinte chega sozinha; toque no tapete para a chamar mais cedo.</string>
+    <string name="wuertriet_indice_donne">💡 A palavra começa por %1$s.</string>
+    <string name="wuertriet_indice_regle">A pista: uma por partida. Dá a primeira letra da palavra, a verde entre as letras jogadas, e escreve-a no início da fila em curso.</string>
     <string name="chemin_titre">A minha viagem</string>
     <string name="chemin_progres">Nível %1$d de %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Níveis através do país, uma região por mundo.</string>

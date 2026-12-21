@@ -601,6 +601,8 @@
     <string name="bilan_indices">Genutzte Tipps</string>
     <string name="bilan_mots">Wörter</string>
     <string name="bilan_reprises">Zurückgenommen</string>
+    <string name="bilan_essais">Versuche</string>
+    <string name="bilan_serie">Serie</string>
     <string name="sa_rejouer">Nochmal spielen</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Waagerecht</string>
@@ -1116,6 +1118,8 @@
     <string name="etoiles_regle_wuertplaz">Sterne: drei für ein Gitter, das ohne Zurücknehmen eines Wortes fertig wird, zwei bei ein oder zwei Rücknahmen, einer darüber hinaus. Ein Gitter, dessen Lösung angezeigt wurde, gibt keine. Ihr bestes Ergebnis steht auf der Taste des Schwierigkeitsgrads. Überraschungsbonus: Jedes eingerastete Wort hat eine Chance von 1 zu 20 auf einen Glanz auf seiner Karte.</string>
     <string name="wuertplaz_glisser_regle">Sie können ein Wort auch mit dem Finger an seinen Platz ziehen: Die Stellen, an die es passt, leuchten unterwegs auf.</string>
     <string name="wuertmix_regle">Bringen Sie die Buchstaben in die richtige Reihenfolge: Das Wort wird von selbst geprüft, sobald sein letzter Buchstabe liegt. Ist es nicht richtig, kehren die Buchstaben zurück, ohne Strafe, und man versucht es noch einmal. Das nächste Wort kommt von selbst; tippen Sie auf die Matte, um es früher zu holen.</string>
+    <string name="wuertriet_indice_donne">💡 Das Wort beginnt mit %1$s.</string>
+    <string name="wuertriet_indice_regle">Der Tipp: einer pro Runde. Er verrät den ersten Buchstaben des Wortes, grün bei den gespielten Buchstaben, und schreibt ihn an den Anfang der aktuellen Reihe.</string>
     <string name="chemin_titre">Meine Reise</string>
     <string name="chemin_progres">Level %1$d von %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Level quer durchs Land, eine Region pro Welt.</string>

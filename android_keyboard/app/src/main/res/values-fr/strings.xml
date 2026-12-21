@@ -601,6 +601,8 @@
     <string name="bilan_indices">Indices pris</string>
     <string name="bilan_mots">Mots</string>
     <string name="bilan_reprises">Reprises</string>
+    <string name="bilan_essais">Essais</string>
+    <string name="bilan_serie">Série</string>
     <string name="sa_rejouer">Rejouer</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Horizontalement</string>
@@ -1116,6 +1118,8 @@
     <string name="etoiles_regle_wuertplaz">Étoiles : trois pour une grille finie sans reprendre un mot, deux avec une ou deux reprises, une au-delà. Une grille dont la solution a été affichée n\'en donne pas. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bonus surprise : chaque mot verrouillé a une chance sur 20 de recevoir un brillant sur sa carte.</string>
     <string name="wuertplaz_glisser_regle">Vous pouvez aussi glisser un mot du doigt jusqu\'à sa place : les emplacements où il peut aller s\'éclairent en chemin.</string>
     <string name="wuertmix_regle">Remettez les lettres dans l\'ordre : le mot se vérifie seul dès que sa dernière lettre est posée. S\'il n\'est pas juste, les lettres reviennent, sans pénalité, et l\'on réessaie. Le mot suivant arrive seul ; touchez le tapis pour l\'appeler plus tôt.</string>
+    <string name="wuertriet_indice_donne">💡 Le mot commence par %1$s.</string>
+    <string name="wuertriet_indice_regle">L\'indice : un par partie. Il donne la première lettre du mot, en vert parmi les lettres jouées, et l\'écrit en tête de la rangée en cours.</string>
     <string name="chemin_titre">Mon voyage</string>
     <string name="chemin_progres">Niveau %1$d sur %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Des niveaux à travers le pays, une région par monde.</string>
