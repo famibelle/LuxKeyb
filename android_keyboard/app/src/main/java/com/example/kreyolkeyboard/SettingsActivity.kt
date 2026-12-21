@@ -7880,6 +7880,10 @@ class SettingsActivity : AppCompatActivity() {
             val essais = mutableListOf<Int>()
             /** Une perle par question : ce que la question a donné. */
             val perles = mutableListOf<com.example.kreyolkeyboard.table.Perles.Etat>()
+            /** La plus longue série de la manche, pour le bilan (70.7.0). */
+            var serieMax = 0
+            /** Les tuiles posées qui ne sont pas entrées, pour la précision du bilan (70.7.0). */
+            var ratees = 0
         }
 
         private val memoire by lazy {
@@ -8214,6 +8218,8 @@ class SettingsActivity : AppCompatActivity() {
             memoire.retirees = emptyList()
             memoire.essais.clear()
             memoire.perles.clear()
+            memoire.serieMax = 0
+            memoire.ratees = 0
             repeat(round.size) { memoire.perles += com.example.kreyolkeyboard.table.Perles.Etat.A_VENIR }
             annulerAvance()
             enVol = false
@@ -8569,6 +8575,7 @@ class SettingsActivity : AppCompatActivity() {
             if (!juste) {
                 val premier = memoire.essais.isEmpty()
                 memoire.essais += position
+                memoire.ratees++
                 if (premier) {
                     memoire.manquees += questionIndex
                     compterCombo(question, false)
@@ -8665,6 +8672,7 @@ class SettingsActivity : AppCompatActivity() {
          */
         private fun compterCombo(question: ClozeQuestion, juste: Boolean): Sensations.Geste {
             combo = combo.apres(juste)
+            memoire.serieMax = maxOf(memoire.serieMax, combo.serie)
             val ctx = context ?: return Sensations.Geste.ESSAI_RATE
             val anime = !Pochette.animationsReduites(ctx)
             val annonces = mutableListOf<String>()
@@ -9201,18 +9209,22 @@ class SettingsActivity : AppCompatActivity() {
                 else -> resources.getQuantityString(R.plurals.score_bonnes_reponses_relance, score, score, total)
             }
             val ctx = requireContext()
-            val points = combo.points
             val lignes = mutableListOf(message)
-            lignes += getString(
-                R.string.combo_bilan,
-                resources.getQuantityString(R.plurals.combo_points, points, points)
-            )
             if (memoire.bouquet > 0) lignes += resources.getQuantityString(
                 R.plurals.bouquet_final, memoire.bouquet, combo.serie, memoire.bouquet
             )
-            if (memoire.record) lignes += getString(
-                R.string.etoiles_record, getString(difficulty.label), Etoiles.texte(memoire.etoiles)
+            // Les chiffres de la manche (70.7.0) : la précision compte les
+            // tuiles posées, pas les mots ; une tuile éteinte ne retire rien
+            // d'autre. Les points du combo et la plus longue série suivent.
+            val posees = total + memoire.ratees
+            val precision = if (posees > 0) total.toDouble() / posees else 0.0
+            val pourcent = java.text.NumberFormat.getPercentInstance(resources.configuration.locales[0]).format(precision)
+            val cases = listOf(
+                BilanPartie.Case(pourcent, getString(R.string.bilan_precision)),
+                BilanPartie.Case(combo.points.toString(), getString(R.string.bilan_points)),
+                BilanPartie.Case(memoire.serieMax.toString(), getString(R.string.bilan_meilleure_serie))
             )
+            val manche = round
             BilanPartie.montrer(
                 context = ctx,
                 titre = if (score * 2 >= total) getString(R.string.sa_bravo) else getString(R.string.sa_encore_un_effort),
@@ -9222,8 +9234,65 @@ class SettingsActivity : AppCompatActivity() {
                 mots = gagnes.map { BilanPartie.Mot(it, TranslationDictionary.traduire(ctx, it)) },
                 rejouer = { startNewRound() },
                 etoiles = memoire.etoiles,
-                record = memoire.record
+                record = memoire.record,
+                cases = cases,
+                badgeRecord = true,
+                confettis = memoire.etoiles >= 1,
+                relire = { relireLesPhrases(manche) }
             )
+        }
+
+        /**
+         * « Relire les phrases » (70.7.0) : les phrases de la manche,
+         * complétées, le mot en vert et son sens dessous. Ce que la partie
+         * a fait lire, à relire sans enjeu : ni point ni chrono.
+         */
+        private fun relireLesPhrases(manche: List<ClozeQuestion>) {
+            val ctx = context ?: return
+            val d = resources.displayMetrics.density
+            val constructeur = android.app.AlertDialog.Builder(ctx)
+            val dc = constructeur.context
+            val encre = dc.obtainStyledAttributes(intArrayOf(android.R.attr.textColorPrimary)).let {
+                try { it.getColor(0, Color.parseColor("#1C1C1C")) } finally { it.recycle() }
+            }
+            val encreAttenuee = dc.obtainStyledAttributes(intArrayOf(android.R.attr.textColorSecondary)).let {
+                try { it.getColor(0, Color.parseColor("#5F5F5F")) } finally { it.recycle() }
+            }
+            // Le vert des réponses justes sur un dialogue clair (5,13:1), un
+            // vert pâle sur un dialogue sombre (4,99:1 sur #424242), mesurés.
+            val vert = if (BilanPartie.sombre(encre)) Color.parseColor("#81C784") else couleurJuste
+            val colonne = LinearLayout(dc).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding((24 * d).toInt(), (8 * d).toInt(), (24 * d).toInt(), (8 * d).toInt())
+            }
+            manche.forEachIndexed { i, q ->
+                val glose = TranslationDictionary.traduire(ctx, q.answer)
+                val phrase = SpannableString(q.completed).apply {
+                    val debut = q.before.length
+                    setSpan(ForegroundColorSpan(vert), debut, debut + q.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    setSpan(StyleSpan(Typeface.BOLD), debut, debut + q.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                colonne.addView(TextView(dc).apply {
+                    text = android.text.SpannableStringBuilder("${i + 1}. ").append(phrase)
+                    textSize = 16f
+                    setTextColor(encre)
+                    setLineSpacing(0f, 1.15f)
+                    setPadding(0, if (i == 0) 0 else (12 * d).toInt(), 0, 0)
+                })
+                if (glose != null) colonne.addView(TextView(dc).apply {
+                    text = SpannableString(q.answer + " · " + glose).apply {
+                        setSpan(StyleSpan(Typeface.BOLD), 0, q.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    }
+                    textSize = 14f
+                    setTextColor(encreAttenuee)
+                    setPadding((18 * d).toInt(), (2 * d).toInt(), 0, 0)
+                })
+            }
+            constructeur
+                .setTitle(getString(R.string.bilan_phrases_titre))
+                .setView(ScrollView(dc).apply { addView(colonne) })
+                .setPositiveButton(getString(R.string.fermer), null)
+                .show()
         }
 
         private fun enleverPochette() {

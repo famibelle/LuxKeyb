@@ -589,6 +589,12 @@
     <string name="sa_bravo">🎉 Well done!</string>
     <string name="sa_encore_un_effort">💪 Keep going</string>
     <string name="bilan_mots_de_la_partie">Words from this game</string>
+    <string name="bilan_precision">Accuracy</string>
+    <string name="bilan_points">Points</string>
+    <string name="bilan_meilleure_serie">Best streak</string>
+    <string name="bilan_nouveau_record">New record</string>
+    <string name="bilan_relire">📖 Read the sentences again</string>
+    <string name="bilan_phrases_titre">This round\'s sentences</string>
     <string name="sa_rejouer">Play again</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Across</string>

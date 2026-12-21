@@ -585,6 +585,12 @@
     <string name="sa_bravo">🎉 Bravo!</string>
     <string name="sa_encore_un_effort">💪 Weiter so</string>
     <string name="bilan_mots_de_la_partie">Die Wörter dieser Partie</string>
+    <string name="bilan_precision">Genauigkeit</string>
+    <string name="bilan_points">Punkte</string>
+    <string name="bilan_meilleure_serie">Beste Serie</string>
+    <string name="bilan_nouveau_record">Neuer Rekord</string>
+    <string name="bilan_relire">📖 Die Sätze noch einmal lesen</string>
+    <string name="bilan_phrases_titre">Die Sätze dieser Runde</string>
     <string name="sa_rejouer">Nochmal spielen</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Waagerecht</string>

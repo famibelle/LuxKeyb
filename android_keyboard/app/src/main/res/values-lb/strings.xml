@@ -585,6 +585,12 @@
     <string name="sa_bravo">🎉 Bravo!</string>
     <string name="sa_encore_un_effort">💪 Nach e bëssen</string>
     <string name="bilan_mots_de_la_partie">D\'Wierder vun der Partie</string>
+    <string name="bilan_precision">Präzisioun</string>
+    <string name="bilan_points">Punkten</string>
+    <string name="bilan_meilleure_serie">Bescht Serie</string>
+    <string name="bilan_nouveau_record">Neie Rekord</string>
+    <string name="bilan_relire">📖 D\'Sätz nach eng Kéier liesen</string>
+    <string name="bilan_phrases_titre">D\'Sätz vun dëser Partie</string>
     <string name="sa_rejouer">Nach eng Kéier spillen</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Horizontal</string>
