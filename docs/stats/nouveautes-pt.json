@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.0.0",
+ "derniere_version": "73.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertsich esconde palavras do dicionário oficial",
+       "texte": "As palavras a encontrar vêm agora do LOD: nomes, verbos, adjetivos e advérbios, cada um com a sua tradução e pelo menos uma frase de exemplo. Acabaram-se os nomes de lugares, as siglas e as formas conjugadas raras que a grelha tirava do dicionário do teclado. As palavras essenciais que faltam na coleção continuam a vir primeiro."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7310.png",
+     "alt": "Uma grelha do Wuertsich: Wunneng, Pai e Foto encontradas, Defekt a ser traçada e Geiereg ainda por encontrar.",
+     "legende": "O Wuertsich tira agora as suas palavras do LOD."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7310.png",
+   "image_alt": "Uma grelha do Wuertsich: Wunneng, Pai e Foto encontradas, Defekt a ser traçada e Geiereg ainda por encontrar.",
+   "image_legende": "O Wuertsich tira agora as suas palavras do LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.1.0"
+  },
   {
    "version": "73.0.0",
    "date": "2026-12-21",
@@ -165,48 +195,6 @@
    "image_alt": "Animação de uma palavra do Wuertmix, «vote». As letras são colocadas como V E T T O N: a resposta abana e esvazia-se. Depois V O T T E N: as peças ficam verdes, saltam brilhos, «+1» voa até ao combo e a bolha mostra «Votten · vote». A palavra seguinte chega sozinha.",
    "image_legende": "A palavra verifica-se na última letra: abanada e esvaziada quando errada, verde e festejada quando certa.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
-  },
-  {
-   "version": "71.3.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Wuertplaz: arrastam-se as palavras até ao seu lugar",
-       "texte": "Pega-se numa palavra da lista com o dedo e pousa-se na grelha; pelo caminho, o sítio onde ela cabe acende-se com mais força. Largada numa casa que não a quer, abana e volta, sem som nem vermelho. Tocar numa palavra e depois numa casa continua a funcionar, e a palavra voa então até ao seu lugar. Cada palavra ganha recebe a sua própria cor, na grelha, na sua peça e na lista de sentidos; uma chuva de brilhos e a etiqueta «palavra · sentido» festejam-na, e o carrilhão sobe meio tom a cada palavra seguida. Uma palavra mal colocada fica cinzenta, sem cruz nem vermelho. No fim, depois da saqueta, o balanço dá as retiradas, a melhor série e as palavras sob uma chuva de confettis, e depois cada palavra volta a cair com o seu sentido."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "Uma grelha de onze colunas já não sai do tapete",
-       "texte": "A margem das casas não era contada, e a última coluna ficava cortada num telemóvel estreito."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7130.gif",
-     "alt": "Animação de uma grelha do Wuertplaz. A palavra INHALTLECH é arrastada para um sítio curto, abana e volta, com «Esta palavra não pode ir para aqui.» Depois NEEL é arrastada para o seu lugar: a palavra longa inhaltlech fica presa a amarelo com a sua etiqueta «inhaltlech · lié au contenu». Depois ZELT: três palavras ficam presas de uma vez, «Art · Neel · Zelt», cada uma na sua cor, com brilhos e a etiqueta «Art · sorte, espèce».",
-     "legende": "Arrastar uma palavra até ao seu lugar: o sítio acende-se, uma palavra recusada volta sozinha."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7130.gif",
-   "image_alt": "Animação de uma grelha do Wuertplaz. A palavra INHALTLECH é arrastada para um sítio curto, abana e volta, com «Esta palavra não pode ir para aqui.» Depois NEEL é arrastada para o seu lugar: a palavra longa inhaltlech fica presa a amarelo com a sua etiqueta «inhaltlech · lié au contenu». Depois ZELT: três palavras ficam presas de uma vez, «Art · Neel · Zelt», cada uma na sua cor, com brilhos e a etiqueta «Art · sorte, espèce».",
-   "image_legende": "Arrastar uma palavra até ao seu lugar: o sítio acende-se, uma palavra recusada volta sozinha.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
   }
  ]
 }

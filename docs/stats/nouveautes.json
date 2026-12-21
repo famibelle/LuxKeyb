@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.0.0",
+ "derniere_version": "73.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertsich cache des mots du dictionnaire officiel",
+       "texte": "Les mots à chercher viennent maintenant du LOD : des noms, des verbes, des adjectifs et des adverbes, chacun avec sa traduction et au moins une phrase d'exemple. Fini les noms de lieux, les sigles et les formes conjuguées rares que la grille tirait du dictionnaire du clavier. Les essentiels qui manquent au carnet passent toujours devant."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7310.png",
+     "alt": "Une grille de Wuertsich : Wunneng, Pai et Foto trouvés, Defekt en cours de tracé, Geiereg encore à trouver.",
+     "legende": "Wuertsich tire maintenant ses mots du LOD."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7310.png",
+   "image_alt": "Une grille de Wuertsich : Wunneng, Pai et Foto trouvés, Defekt en cours de tracé, Geiereg encore à trouver.",
+   "image_legende": "Wuertsich tire maintenant ses mots du LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.1.0"
+  },
   {
    "version": "73.0.0",
    "date": "2026-12-21",
@@ -165,48 +195,6 @@
    "image_alt": "Animation d'un mot de Wuertmix, « vote ». Les lettres sont posées V E T T O N : la réponse se secoue et se vide. Puis V O T T E N : les tuiles passent au vert, une gerbe jaillit, « +1 » s'envole vers le combo et la bulle montre « Votten · vote ». Le mot suivant arrive seul.",
    "image_legende": "Le mot se vérifie à sa dernière lettre : secoué et vidé s'il est faux, vert et fêté s'il est juste.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
-  },
-  {
-   "version": "71.3.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertplaz : on glisse les mots jusqu'à leur place",
-       "texte": "Un mot de la liste se prend du doigt et se pose sur la grille ; en chemin, l'emplacement où il peut aller s'éclaire plus fort. Lâché sur une case qui n'en veut pas, il se dandine et revient, sans son ni rouge. Toucher un mot puis une case marche toujours, et le mot vole alors jusqu'à sa place. Chaque mot gagné prend sa propre couleur, dans la grille, sur sa tuile et dans la liste des sens ; une gerbe de paillettes et l'étiquette « mot · sens » le fêtent, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot mal placé passe au gris, sans croix ni rouge. À la fin, après la pochette, le bilan donne les reprises, la meilleure série et les mots sous une pluie de confettis, puis chaque mot retombe avec son sens."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Wuertplaz : une grille de onze colonnes ne déborde plus du tapis",
-       "texte": "La marge des cases n'était pas comptée, et la dernière colonne était rognée sur un téléphone étroit."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7130.gif",
-     "alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
-     "legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7130.gif",
-   "image_alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
-   "image_legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
   }
  ]
 }

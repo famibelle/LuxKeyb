@@ -1,4 +1,24 @@
 {
+  "73.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertsich esconde palavras do dicionário oficial",
+            "texte": "As palavras a encontrar vêm agora do LOD: nomes, verbos, adjetivos e advérbios, cada um com a sua tradução e pelo menos uma frase de exemplo. Acabaram-se os nomes de lugares, as siglas e as formas conjugadas raras que a grelha tirava do dicionário do teclado. As palavras essenciais que faltam na coleção continuam a vir primeiro."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Uma grelha do Wuertsich: Wunneng, Pai e Foto encontradas, Defekt a ser traçada e Geiereg ainda por encontrar.",
+        "legende": "O Wuertsich tira agora as suas palavras do LOD."
+      }
+    ]
+  },
   "73.0.0": {
     "intro": "",
     "sections": [

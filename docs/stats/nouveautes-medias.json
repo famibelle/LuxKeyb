@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "73.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertsich_7310.png",
+        "alt": "Une grille de Wuertsich : Wunneng, Pai et Foto trouvés, Defekt en cours de tracé, Geiereg encore à trouver.",
+        "legende": "Wuertsich tire maintenant ses mots du LOD."
+      }
+    ]
+  },
   "73.0.0": {
     "images": [
       {
