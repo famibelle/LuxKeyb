@@ -10117,7 +10117,7 @@ class SettingsActivity : AppCompatActivity() {
 
                     // Les chances du brillant, toujours à l'écran
                     // (GAMIFICATION-CARNET.md §10).
-                    addView(TextView(activity).apply {
+                    val chances = TextView(activity).apply {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
@@ -10126,7 +10126,8 @@ class SettingsActivity : AppCompatActivity() {
                         textSize = 11f
                         gravity = Gravity.CENTER
                         setTextColor(Color.parseColor("#6D4C41"))
-                    })
+                    }
+                    addView(chances)
 
                     // La définition du mot sélectionné, en grand et au-dessus de
                     // la grille. C'est le choix qui remplace les cases-flèches :
@@ -10328,7 +10329,7 @@ class SettingsActivity : AppCompatActivity() {
                     if (DeuxColonnes.actives(activity)) {
                         DeuxColonnes.repartir(
                             this,
-                            enHaut = listOf(entete, ligneDifficulte),
+                            enHaut = listOf(entete, ligneDifficulte, chances),
                             aGauche = listOf(carteDefinition, conteneurGrille)
                         )
                     }
