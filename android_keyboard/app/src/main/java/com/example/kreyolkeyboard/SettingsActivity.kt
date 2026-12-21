@@ -75,6 +75,7 @@ import com.example.kreyolkeyboard.crossword.CrosswordSession
 import com.example.kreyolkeyboard.crossword.CrosswordWord
 import com.example.kreyolkeyboard.crossword.Encouragements
 import com.example.kreyolkeyboard.crossword.Fanfare
+import com.example.kreyolkeyboard.chemin.CheminEnJeu
 import com.example.kreyolkeyboard.recompense.BonusSurprise
 import com.example.kreyolkeyboard.recompense.Combo
 import com.example.kreyolkeyboard.recompense.EncoreUnCoup
@@ -6270,6 +6271,9 @@ class SettingsActivity : AppCompatActivity() {
         private var rootView: ScrollView? = null
         
         private lateinit var tvScore: TextView
+
+        /** L'objectif du niveau à thème du chemin, s'il y en a un en cours. */
+        private var tvObjectif: TextView? = null
         private lateinit var tvWordNumber: TextView
         private lateinit var tvTranslation: TextView
         private lateinit var gridScrambled: GridView
@@ -6481,6 +6485,8 @@ class SettingsActivity : AppCompatActivity() {
                         setTextColor(Color.parseColor("#6D4C41"))
                         setPadding(8, 0, 8, 0)
                     })
+
+                    tvObjectif = CheminEnJeu.ligne(activity).also { addView(it) }
                     
                     // Titre
                     val title = TextView(activity).apply {
@@ -6722,7 +6728,12 @@ class SettingsActivity : AppCompatActivity() {
             enleverPochette()
             Pochette.rafraichir(boutonCarnet, requireContext())
             
-            gameWords = com.example.kreyolkeyboard.wordscramble.WordScrambleData.loadWords(requireContext(), difficulty)
+            com.example.kreyolkeyboard.chemin.Chemin.nouvellePartie(requireContext())
+            gameWords = com.example.kreyolkeyboard.wordscramble.WordScrambleData.loadWords(
+                requireContext(), difficulty,
+                com.example.kreyolkeyboard.chemin.Chemin.themeDemande(requireContext(), "wuertmix")
+            )
+            CheminEnJeu.majLigne(tvObjectif, "wuertmix")
             
             if (gameWords.isEmpty()) {
                 Toast.makeText(requireContext(), getString(R.string.sa_erreur_de_chargement), Toast.LENGTH_SHORT).show()
@@ -6860,6 +6871,13 @@ class SettingsActivity : AppCompatActivity() {
                 encarter(currentWord)
                 wordsCorrect++
                 compterCombo(currentWord, juste = true)
+                // L'objectif du chemin atteint prend la place du bonus.
+                CheminEnJeu.apresMot(tvObjectif, "wuertmix", currentWord)?.let { pastille ->
+                    activity?.findViewById<ViewGroup>(android.R.id.content)?.let { hote ->
+                        Fanfare.retirer(pastilleBonus)
+                        pastilleBonus = pastille(hote, gridScrambled, 0.5f)
+                    }
+                }
                 currentWordIndex++
                 loadNextWord()
             } else {
@@ -7831,6 +7849,9 @@ class SettingsActivity : AppCompatActivity() {
         private var rootView: ScrollView? = null
 
         private lateinit var tvScore: TextView
+
+        /** L'objectif du niveau à thème du chemin, s'il y en a un en cours. */
+        private var tvObjectif: TextView? = null
         private lateinit var tvProgress: TextView
         private lateinit var progressBar: ProgressBar
         private lateinit var tvSentence: TextView
@@ -8075,6 +8096,8 @@ class SettingsActivity : AppCompatActivity() {
                         setPadding(8, 0, 8, 0)
                     })
 
+                    tvObjectif = CheminEnJeu.ligne(activity).also { addView(it) }
+
                     // Carte de la phrase
                     val sentenceCard = LinearLayout(activity).apply {
                         layoutParams = LinearLayout.LayoutParams(
@@ -8263,7 +8286,11 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun startNewRound() {
             val activity = requireActivity()
-            round = ClozeData.newRound(activity, difficulty)
+            com.example.kreyolkeyboard.chemin.Chemin.nouvellePartie(activity)
+            round = ClozeData.newRound(
+                activity, difficulty, com.example.kreyolkeyboard.chemin.Chemin.themeDemande(activity, "wuertlueck")
+            )
+            CheminEnJeu.majLigne(tvObjectif, "wuertlueck")
             questionIndex = 0
             score = 0
             answered = false
@@ -8523,6 +8550,12 @@ class SettingsActivity : AppCompatActivity() {
                 memoire.manquees += questionIndex
             }
             compterCombo(question, juste)
+            if (juste) {
+                // L'objectif du chemin atteint prend la place du cri ou du rouleau.
+                CheminEnJeu.apresMot(tvObjectif, "wuertlueck", question.answer)?.let { pastille ->
+                    poser { hote, hauteur -> pastille(hote, optionsContainer, hauteur) }
+                }
+            }
 
             montrerVerdict(position)
             majJoker()

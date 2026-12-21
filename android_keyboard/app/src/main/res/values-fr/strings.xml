@@ -1110,6 +1110,12 @@
     <string name="chemin_rejouer">Rejouer pour plus d\'étoiles</string>
     <string name="chemin_pour_souffler">🍃 pour souffler</string>
     <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
-    <string name="chemin_monde_ferme">%1$s · s\'ouvre au niveau %2$d</string>
+    <string name="chemin_monde_ferme">%1$s · s\'ouvre après le niveau %2$d</string>
     <string name="chemin_regle">Chaque niveau est une partie d\'un jeu, à une difficulté donnée. Une étoile ouvre le niveau suivant ; rejouez un niveau quand vous voulez pour en gagner plus. Hors du chemin, tous les jeux restent ouverts.</string>
+    <string name="chemin_objectif_theme">Objectif : %1$d mots du thème « %2$s », en %3$s.</string>
+    <string name="chemin_objectif_theme_simple">Objectif : %1$d mots du thème « %2$s ».</string>
+    <string name="chemin_en_jeu">🗺️ Niveau %1$d · %2$s : %3$d / %4$d</string>
+    <string name="chemin_objectif_atteint">Objectif atteint !</string>
+    <string name="chemin_objectif_mots">%1$d mots : %2$s</string>
+    <string name="chemin_regle_theme">Un niveau à thème se gagne en trouvant ses mots : l\'objectif atteint vaut au moins une étoile.</string>
 </resources>

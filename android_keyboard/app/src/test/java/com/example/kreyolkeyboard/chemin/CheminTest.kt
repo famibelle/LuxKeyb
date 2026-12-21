@@ -106,4 +106,32 @@ class CheminTest {
         val autre = Chemin.JeuDuChemin.values().first { it != un.jeu && it.aDesDifficultes }
         assertNull(Chemin.difficulteDemandee(ctx, autre.prefixe))
     }
+
+    @Test
+    fun `un niveau a theme se gagne par son objectif, qui vaut au moins une etoile`() {
+        // Ouvrir jusqu'au niveau 5 (Wuertmix, thème Famille).
+        (1..4).forEach { n ->
+            Chemin.lancer(ctx, n)
+            Etoiles.noter(ctx, Chemin.niveau(n)!!.cle, 1)
+        }
+        val cinq = Chemin.niveau(5)!!
+        assertEquals("famille", cinq.theme)
+        Chemin.lancer(ctx, 5)
+        assertTrue(Chemin.themeDemande(ctx, "wuertmix")!!.contains("Papp"))
+        assertNull(Chemin.themeDemande(ctx, "wuertlueck"))
+        // Deux mots du thème, un hors thème, un en double : 2 sur 3.
+        assertEquals(1, Chemin.motTrouve(ctx, "wuertmix", "Papp")?.trouves)
+        assertNull(Chemin.motTrouve(ctx, "wuertmix", "Haus"))
+        assertNull(Chemin.motTrouve(ctx, "wuertmix", "papp"))
+        assertEquals(2, Chemin.motTrouve(ctx, "wuertmix", "Mamm")?.trouves)
+        // La partie finit sans l'objectif : rien, et la suivante repart de zéro.
+        Etoiles.noter(ctx, cinq.cle, 3)
+        assertEquals(0, Chemin.etoiles(ctx, 5))
+        assertEquals(0, Chemin.avancee(ctx, "wuertmix")?.trouves)
+        // Trois mots, mais aucune étoile de partie : l'objectif en donne une.
+        listOf("Papp", "Mamm", "Brudder").forEach { Chemin.motTrouve(ctx, "wuertmix", it) }
+        assertTrue(Chemin.avancee(ctx, "wuertmix")!!.atteint)
+        Etoiles.noter(ctx, cinq.cle, 0)
+        assertEquals(1, Chemin.etoiles(ctx, 5))
+    }
 }

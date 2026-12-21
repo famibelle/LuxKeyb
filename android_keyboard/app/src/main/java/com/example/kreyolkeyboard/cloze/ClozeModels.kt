@@ -142,12 +142,29 @@ object ClozeData {
      * toujours la réponse en premier, et le figer signifierait qu'un joueur
      * revoyant une phrase retrouve la bonne case au même endroit.
      */
-    fun newRound(context: Context, difficulty: ClozeDifficulty): List<ClozeQuestion> {
+    fun newRound(
+        context: Context,
+        difficulty: ClozeDifficulty,
+        /** Les mots d'un thème à faire passer devant (chemin des niveaux), ou `null`. */
+        theme: Collection<String>? = null
+    ): List<ClozeQuestion> {
         val disponibles = loadQuestions(context).filter { it.difficulty == difficulty }
         if (disponibles.isEmpty()) return emptyList()
-        return disponibles.shuffled()
-            .take(QUESTIONS_PER_ROUND)
-            .map { it.copy(options = it.options.shuffled()) }
+        return choisir(disponibles, theme).map { it.copy(options = it.options.shuffled()) }
+    }
+
+    /**
+     * La manche : au hasard, avec au plus
+     * [com.example.kreyolkeyboard.chemin.Chemin.DANS_LA_MANCHE] questions dont
+     * la réponse est du [theme], mêlées aux autres.
+     */
+    fun choisir(disponibles: List<ClozeQuestion>, theme: Collection<String>?): List<ClozeQuestion> {
+        val melange = disponibles.shuffled()
+        if (theme == null) return melange.take(QUESTIONS_PER_ROUND)
+        val mots = theme.mapTo(HashSet()) { it.lowercase() }
+        val (dans, hors) = melange.partition { it.answer.lowercase() in mots }
+        val pris = dans.take(com.example.kreyolkeyboard.chemin.Chemin.DANS_LA_MANCHE)
+        return (pris + hors.take(QUESTIONS_PER_ROUND - pris.size)).shuffled()
     }
 
     /** Combien de questions sont livrées pour chaque difficulté. */
