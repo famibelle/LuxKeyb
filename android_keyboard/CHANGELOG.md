@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [54.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertmix reçoit les récompenses de Wuertlück.** Le combo fait monter les points quand les mots trouvés s'enchaînent, et passer un mot vide la jauge sans rien faire perdre. Après chaque mot trouvé, un bonus surprise peut tomber : un brillant sur la carte du mot (1 chance sur 20) ou le mot compté double (3 sur 20), chances affichées sous la jauge. En fin de partie, une à trois étoiles, le meilleur résultat sous la barre de progression et le bouquet final de la série en cours. Les règles s'affichent sous les boutons.
+
 ## [53.1.0] - 2026-12-21
 
 ### ✨ Nouveautés
