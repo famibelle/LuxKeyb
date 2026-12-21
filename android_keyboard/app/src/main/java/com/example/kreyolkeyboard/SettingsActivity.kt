@@ -5830,6 +5830,10 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var tvTheme: TextView
         private lateinit var tvScore: TextView
         private lateinit var boutonCarnet: TextView
+        private var pastilleBonus: View? = null
+
+        /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
+        internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
 
         /** Les formes gagnées dans la grille en cours, dans l'ordre du tracé. */
         private val gagnes get() = memoire.gagnes
@@ -5904,6 +5908,21 @@ class SettingsActivity : AppCompatActivity() {
                         addView(boutonCarnet)
                     }
                     addView(headerLayout)
+
+                    // Les chances du bonus surprise, toujours à l'écran
+                    // (GAMIFICATION-CARNET.md §10).
+                    val chances = TextView(activity).apply {
+                        text = getString(
+                            R.string.bonus_chances_nombres,
+                            BonusSurprise.Lot.BRILLANT.surN,
+                            BonusSurprise.casesDoubleSansCarte,
+                            BonusSurprise.TIRAGES
+                        )
+                        textSize = 11f
+                        setTextColor(Color.parseColor("#6D4C41"))
+                        setPadding(8, 0, 8, 6)
+                    }
+                    addView(chances)
                     
                     // Grille de mots mêlés
                     gridView = GridView(activity).apply {
@@ -6008,10 +6027,19 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     addView(wordsListContainer)
 
+                    // La règle du bonus surprise.
+                    addView(TextView(activity).apply {
+                        text = getString(R.string.bonus_regle_mots)
+                        textSize = 12f
+                        setLineSpacing(0f, 1.2f)
+                        setTextColor(Color.parseColor("#616161"))
+                        setPadding(8, 12, 8, 8)
+                    })
+
                     if (DeuxColonnes.actives(activity)) {
                         DeuxColonnes.repartir(
                             this,
-                            enHaut = listOf(headerLayout),
+                            enHaut = listOf(headerLayout, chances),
                             aGauche = listOf(gridView)
                         )
                     }
@@ -6141,6 +6169,7 @@ class SettingsActivity : AppCompatActivity() {
             // Calculer les points
             val points = word.length * 10
             updateScore(points)
+            val bonus = bonusSurprise(trouve?.canonical, points)
             
             // Vérifier si tous les mots sont trouvés
             // Toast.setGravity() est ignoré par le système depuis Android 11 : on utilise
@@ -6150,7 +6179,7 @@ class SettingsActivity : AppCompatActivity() {
                 getString(R.string.sa_felicitations_tous_les_mots_trouves)
             } else {
                 getString(R.string.sa_mot_trouve_pts, word, points)
-            }
+            } + (bonus?.let { "\n" + it } ?: "")
             bandeauEnHaut(requireView(), message, longue = wordsFound == currentPuzzle?.words?.size)
 
             if (wordsFound == currentPuzzle?.words?.size) ouvrirPochette()
@@ -6191,8 +6220,39 @@ class SettingsActivity : AppCompatActivity() {
             pochette = null
         }
 
+        /**
+         * Le tirage du bonus surprise d'un mot trouvé : un brillant sur sa
+         * carte, ou ses points doublés. Rend la ligne qui le dit, ou `null`.
+         * Pas de carte en plus : la grille donne déjà tous ses mots.
+         */
+        private fun bonusSurprise(forme: String?, points: Int): String? {
+            val ctx = context ?: return null
+            var lot = BonusSurprise.tirerSansCarte(hasard) ?: return null
+            var ligne: String? = null
+            if (lot == BonusSurprise.Lot.BRILLANT) {
+                if (forme != null && Carnet.faireBriller(ctx, forme)) {
+                    Pochette.rafraichir(boutonCarnet, ctx)
+                    ligne = getString(R.string.bonus_brillant, forme)
+                } else {
+                    lot = BonusSurprise.Lot.DOUBLE
+                }
+            }
+            if (lot == BonusSurprise.Lot.DOUBLE) {
+                updateScore(points)
+                ligne = getString(R.string.bonus_double, points)
+            }
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return ligne
+            Fanfare.retirer(pastilleBonus)
+            pastilleBonus = Fanfare.afficher(
+                hote, gridView, getString(R.string.bonus_titre), ligne,
+                BonusSurprise.STYLE, !Pochette.animationsReduites(ctx), 0.5f
+            )
+            return ligne
+        }
+
         override fun onDestroyView() {
             super.onDestroyView()
+            Fanfare.retirer(pastilleBonus)
             enleverPochette()
         }
         
