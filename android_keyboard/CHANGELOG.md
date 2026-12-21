@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [55.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertriet donne des étoiles et compte votre série.** Trois étoiles si vous trouvez le mot en 3 essais ou moins, deux en 4 ou 5, une au 6ᵉ. La série compte les mots trouvés d'affilée d'une partie à l'autre, avec son record, affichés sous le titre ; un mot manqué la remet à zéro, une pause jamais. Chaque mot trouvé a une chance sur 5 de recevoir un brillant sur sa carte, chances affichées.
+
 ## [54.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
