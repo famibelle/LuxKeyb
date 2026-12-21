@@ -31,7 +31,8 @@
    ],
    "image": "Screenshots/lux_wuertsich_7100.png",
    "image_alt": "Die Bilanz am Ende eines Wuertsich-Rasters. Links „Bravo!“ mit Konfetti über dem Zähler bei 270, dann drei Felder: 83 % Genauigkeit, 1 genutzter Tipp, 5 / 5 Wörter. Rechts dieselbe Bilanz, wenn das Konfetti weg ist: „Glückwunsch! Alle Wörter gefunden!“ und die Wörter des Rasters mit französischer Übersetzung, jonk „jeune“, Wanter „hiver“, Termen „terme“, ganzer „entier“, Éierung „hommage, distinction“, dann die Knöpfe „Nochmal spielen“ und „Schließen“.",
-   "image_legende": "Links das Konfetti, rechts die Bilanz."
+   "image_legende": "Links das Konfetti, rechts die Bilanz.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
   },
   {
    "version": "70.9.0",
@@ -60,7 +61,8 @@
    ],
    "image": "Screenshots/lux_wuertsich_7090.png",
    "image_alt": "Wuertsich vorher und nachher, beim ersten gefundenen Wort. Links der alte Bildschirm: die graue Leiste „Wort gefunden: OKTOBER (+70 Pkt.)“ über der Kopfzeile und das Wort grün unter seiner Kapsel. Rechts der neue: das diagonal gezogene Wort FLEESCH in seiner grünen Kapsel, das braun umrandete Etikett „FLEESCH · viande, chair“ über dem Raster, eine grüne Plakette „+35“, die unter dem Raster zum Punktestand startet, und in der Liste der Knopf „💡 Tipp · 1“, FLEESCH gelb durchgestrichen, dann HÉIEREN, BESTAND, PAIE und SOZIAL zum Finden.",
-   "image_legende": "Links vorher, rechts jetzt."
+   "image_legende": "Links vorher, rechts jetzt.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
   },
   {
    "version": "70.8.0",
@@ -89,7 +91,8 @@
    ],
    "image": "Screenshots/lux_wuertsich_7080.png",
    "image_alt": "Wuertsich vorher und nachher, bei 3 von 5 Wörtern. Links der alte Bildschirm: die Buchstaben der gefundenen Wörter dunkelgrün, ein Wort im Zug auf gelben Feldern und die Liste mit grünen Haken. Rechts der neue: ZÄITCHE himmelblau, OKTOBER gelb und MUSSEN rosa im Raster, eine hellorange Kapsel über P-E-C-H für das Wort im Zug, und in der Liste OKTOBER, MUSSEN und ZÄITCHE in denselben Farben, abgehakt und durchgestrichen, dann PECHT und KRUNN noch in weißen Etiketten.",
-   "image_legende": "Links vorher, rechts jetzt."
+   "image_legende": "Links vorher, rechts jetzt.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
   },
   {
    "version": "70.7.0",
@@ -118,7 +121,8 @@
    ],
    "image": "Screenshots/lux_wuertluck_7070.png",
    "image_alt": "Die Bilanz am Ende einer Runde Wuertlück. Links „Bravo!“ mit Konfetti über zwei goldenen von drei Sternen, die goldene Plakette „Neuer Rekord“, das Ergebnis 9 / 10, dann drei Felder: 91 % Genauigkeit, 29 Punkte, beste Serie 8, die Zeile „9 richtige Antworten von 10“, das Schlussfeuerwerk, die Schaltfläche „Die Sätze noch einmal lesen“ und die Wörter der Runde mit französischer Übersetzung: Jonker, „jeune“; brauchen, „avoir besoin de“; Jore, „an“. Rechts „Die Sätze dieser Runde“: die nummerierten Sätze, das gefundene Wort grün, etwa „Vill Jonker fanne keen Zougang zu klassescher Musek.“, jeweils gefolgt vom Wort und seiner Bedeutung.",
-   "image_legende": "Links die Bilanz, rechts die Sätze zum Nachlesen."
+   "image_legende": "Links die Bilanz, rechts die Sätze zum Nachlesen.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
   },
   {
    "version": "70.6.0",
@@ -147,7 +151,8 @@
    ],
    "image": "Screenshots/lux_wuertluck_7060.png",
    "image_alt": "Zwei Momente von Wuertlück. Links die dritte richtige Antwort in Folge: das Wort Streck grün im Satz „Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.“, ringsum grüne und goldene Funken, eine grüne Plakette „+2“ auf dem Weg zum Combo-Zähler bei 5 Punkten ×2, unter dem Satz die Blase „Streck · linge à repasser, trajet, ligne“ und über den Steinen der Ruf „Super!“. Rechts der gerade gespielte Joker: der Stein Dënschdeg zerfällt in Holzspäne, Mëttwoch zittert, Späne fallen unter die Schaltfläche „Joker eingesetzt“.",
-   "image_legende": "Links ein gefundenes Wort, rechts der gespielte Joker."
+   "image_legende": "Links ein gefundenes Wort, rechts der gespielte Joker.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.6.0"
   },
   {
    "version": "70.5.0",
@@ -176,7 +181,8 @@
    ],
    "image": "Screenshots/lux_wuertluck_7050.png",
    "image_alt": "Wuertlück vorher und nachher, beim ersten Satz. Links der alte Bildschirm: ein dünner Fortschrittsbalken, der Satz „Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.“ mit einer leeren Linie und die vier Antworten als weiße Schaltflächen untereinander. Rechts der neue: eine Perlenreihe, die erste aus Holz, der Satz „Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…“ mit dem Wort hëllefen grün in seiner Lücke, darunter die Blase „hëllefen · aider“, dann die Holzsteine: maachen nach einem Fehlversuch grau, erklären und mellen noch frei.",
-   "image_legende": "Links vorher, rechts jetzt."
+   "image_legende": "Links vorher, rechts jetzt.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.5.0"
   }
  ]
 }

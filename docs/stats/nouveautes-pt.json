@@ -31,7 +31,8 @@
    ],
    "image": "Screenshots/lux_wuertsich_7100.png",
    "image_alt": "O balanço do fim de uma grelha do Wuertsich. À esquerda, «Bravo!» com confettis por cima do contador em 270, depois três casas: 83 % de precisão, 1 pista usada, 5 / 5 palavras. À direita, o mesmo balanço depois dos confettis: «Parabéns! Todas as palavras encontradas!» e as palavras da grelha com a tradução francesa, jonk «jeune», Wanter «hiver», Termen «terme», ganzer «entier», Éierung «hommage, distinction», depois os botões «Jogar outra vez» e «Fechar».",
-   "image_legende": "À esquerda os confettis, à direita o balanço."
+   "image_legende": "À esquerda os confettis, à direita o balanço.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
   },
   {
    "version": "70.9.0",
@@ -60,7 +61,8 @@
    ],
    "image": "Screenshots/lux_wuertsich_7090.png",
    "image_alt": "O Wuertsich antes e depois, na primeira palavra encontrada. À esquerda, o ecrã antigo: a faixa cinzenta «Palavra encontrada: OKTOBER (+70 pts)» sobre o cabeçalho e a palavra a verde sob a sua cápsula. À direita, o novo: a palavra FLEESCH, traçada em diagonal, na sua cápsula verde, a etiqueta «FLEESCH · viande, chair» contornada a castanho por cima da grelha, uma pastilha verde «+35» a partir de baixo da grelha para a pontuação, e na lista o botão «💡 Pista · 1», FLEESCH riscada a amarelo, depois HÉIEREN, BESTAND, PAIE e SOZIAL por encontrar.",
-   "image_legende": "Antes à esquerda, agora à direita."
+   "image_legende": "Antes à esquerda, agora à direita.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
   },
   {
    "version": "70.8.0",
@@ -89,7 +91,8 @@
    ],
    "image": "Screenshots/lux_wuertsich_7080.png",
    "image_alt": "O Wuertsich antes e depois, com 3 de 5 palavras. À esquerda, o ecrã antigo: as letras das palavras encontradas a verde-escuro, uma palavra a ser traçada em casas amarelas e a lista com visto verde. À direita, o novo: ZÄITCHE a azul-céu, OKTOBER a amarelo e MUSSEN a rosa na grelha, uma cápsula laranja-clara sobre P-E-C-H para a palavra a ser traçada, e na lista OKTOBER, MUSSEN e ZÄITCHE nas mesmas cores, assinaladas e riscadas, depois PECHT e KRUNN ainda em etiquetas brancas.",
-   "image_legende": "Antes à esquerda, agora à direita."
+   "image_legende": "Antes à esquerda, agora à direita.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
   },
   {
    "version": "70.7.0",
@@ -118,7 +121,8 @@
    ],
    "image": "Screenshots/lux_wuertluck_7070.png",
    "image_alt": "O balanço do fim de uma ronda do Wuertlück. À esquerda, «Bravo!» com confettis por cima de duas estrelas douradas em três, a pastilha dourada «Novo recorde», a pontuação 9 / 10, depois três casas: 91 % de precisão, 29 pontos, melhor série 8, a linha «9 respostas certas em 10», o bouquet final, o botão «Reler as frases» e as palavras da partida com as traduções francesas: Jonker, «jeune»; brauchen, «avoir besoin de»; Jore, «an». À direita, «As frases da partida»: as frases numeradas, a palavra encontrada a verde, como «Vill Jonker fanne keen Zougang zu klassescher Musek.», cada uma seguida da palavra e do seu sentido.",
-   "image_legende": "À esquerda o balanço, à direita as frases para reler."
+   "image_legende": "À esquerda o balanço, à direita as frases para reler.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
   },
   {
    "version": "70.6.0",
@@ -147,7 +151,8 @@
    ],
    "image": "Screenshots/lux_wuertluck_7060.png",
    "image_alt": "Dois momentos do Wuertlück. À esquerda, a terceira resposta certa seguida: a palavra Streck a verde na frase «Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.», brilhos verdes e dourados à volta, uma pastilha verde «+2» a subir para o contador do combo em 5 pontos ×2, a bolha «Streck · linge à repasser, trajet, ligne» por baixo da frase e o grito «Super!» sobre as peças. À direita, o joker acabado de jogar: a peça Dënschdeg a desfazer-se em lascas de madeira, Mëttwoch a tremer, lascas a cair por baixo do botão «Joker usado».",
-   "image_legende": "À esquerda uma palavra encontrada, à direita o joker jogado."
+   "image_legende": "À esquerda uma palavra encontrada, à direita o joker jogado.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.6.0"
   },
   {
    "version": "70.5.0",
@@ -176,7 +181,8 @@
    ],
    "image": "Screenshots/lux_wuertluck_7050.png",
    "image_alt": "O Wuertlück antes e depois, na primeira frase. À esquerda, o ecrã antigo: uma barra de progresso fina, a frase «Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.» com uma linha em branco e as quatro respostas em botões brancos uns por baixo dos outros. À direita, o novo: uma fila de pérolas, a primeira de madeira, a frase «Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…» com a palavra hëllefen a verde no seu buraco, por baixo a bolha «hëllefen · aider», depois as peças de madeira: maachen apagada depois de um erro, erklären e mellen ainda livres.",
-   "image_legende": "Antes à esquerda, agora à direita."
+   "image_legende": "Antes à esquerda, agora à direita.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.5.0"
   }
  ]
 }

@@ -104,6 +104,7 @@ Elle se fait **après** la release, par un commit `docs(nouveautes): …` pouss�
    - **Toute carte visible sur une image fixe porte le filigrane « LuxKeyb »** (`filigrane()` de `docs/scripts/filigrane_cartes.py`). **Pas de filigrane sur les GIF animés** (Medhi, 2026-12-13).
 2. **Traductions** dans `docs/stats/traductions/nouveautes-{en,de,pt}.json`, une clé par version : `intro`, `sections` (même nombre de sections et de points, dans le même ordre que le français), et le texte des `images` (`alt`, `legende`). Une version absente ou de forme différente s'affiche en français, avec un avertissement : ce n'est pas une erreur, mais ce n'est pas fini.
 3. `python docs/scripts/generate_nouveautes.py` : il écrit `docs/stats/nouveautes*.json` et `historique.json`.
+   **Chaque version porte le lien vers sa release GitHub** (`…/releases/tag/vX.Y.Z`, demande de Medhi du 2026-12-21) : le générateur l'ajoute de lui-même, la page l'affiche sous la version (« 📦 La release vX.Y.Z sur GitHub », traduit dans chaque `nouveautes-xx.html`). Ne publier la page qu'après le build vert de la release, pour que le lien ne mène jamais à une page vide ; une version qui n'aura jamais de release va dans `VERSIONS_SANS_RELEASE` du générateur.
 4. Vérifier le rendu en local avec Chrome sans interface, en français et dans une langue traduite.
 5. Les traductions lb, de et pt sont écrites par Claude : le dire à Medhi.
 
@@ -121,5 +122,5 @@ Elle se fait **après** la release, par un commit `docs(nouveautes): …` pouss�
 - [ ] Tests verts (`--rerun` si un asset a bougé).
 - [ ] CHANGELOG en mots de tous les jours ; `versionName` et `versionCode` à jour.
 - [ ] Run suivi jusqu'au bout, release vérifiée (tag créé par le workflow).
-- [ ] Page Nouveautés : image, `alt`, traductions en/de/pt, cartes filigranées sur les images fixes, GIF sans filigrane.
+- [ ] Page Nouveautés : image, `alt`, traductions en/de/pt, lien vers la release GitHub, cartes filigranées sur les images fixes, GIF sans filigrane.
 - [ ] Rappel de l'AAB.

@@ -53,6 +53,20 @@ TRADUCTIONS = RACINE / "docs" / "stats" / "traductions"
 # utilisateurs est repris dans la 32.1.0.
 VERSIONS_NON_PUBLIEES = {"31.0.0"}
 
+DEPOT = "https://github.com/famibelle/LuxKeyb"
+
+# Chaque version renvoie à sa release GitHub (les notes, l'APK et l'AAB), sauf
+# celles qui n'en ont pas : versions regroupées dans la suivante avant le tag,
+# ou dont le build de release n'a jamais abouti. Relevé le 2026-12-21 sur
+# l'API des releases ; une version nouvelle n'est annoncée ici qu'une fois sa
+# release construite, elle a donc toujours la sienne.
+VERSIONS_SANS_RELEASE = {
+    "66.0.0", "61.0.0", "50.0.0", "49.0.1", "49.0.0", "48.0.0", "47.0.0",
+    "44.0.1", "44.0.0", "43.0.0", "42.2.1", "42.2.0", "41.0.0", "39.2.0",
+    "39.1.0", "39.0.0", "37.7.4", "37.7.3", "37.7.2", "30.2.0", "26.3.0",
+    "22.7.0", "22.6.1", "22.5.3", "22.5.0", "10.9.3",
+}
+
 # Le journal continue sous la 10.9.2 luxembourgeoise avec l'histoire de la base
 # commune, côté créole. Cet en-tête la sépare ; rien en dessous n'est lu.
 FIN_DU_JOURNAL_LUXEMBOURGEOIS = "base amont"
@@ -323,6 +337,9 @@ def main():
                          if s["points"] or s["texte"] or s["tableau"]]
     toutes = [v for v in versions
               if v["sections"] and v["version"] not in VERSIONS_NON_PUBLIEES]
+    for v in toutes:
+        if v["version"] not in VERSIONS_SANS_RELEASE:
+            v["release"] = f"{DEPOT}/releases/tag/v{v['version']}"
     versions = toutes[:VERSIONS_AFFICHEES]
     if not versions:
         sys.exit("Aucune version exploitable dans le CHANGELOG.")
@@ -331,7 +348,7 @@ def main():
         "genere_le": date.today().isoformat(),
         "derniere_version": versions[0]["version"],
         "derniere_date": versions[0]["date"],
-        "depot": "https://github.com/famibelle/LuxKeyb",
+        "depot": DEPOT,
         "versions": versions,
     }
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
