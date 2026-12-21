@@ -7961,32 +7961,10 @@ class SettingsActivity : AppCompatActivity() {
                     // Choix de la difficulté : elle porte sur la fréquence du
                     // mot masqué, pas sur le nombre de propositions. Trois
                     // segments dans une pilule, l'actif en orange.
-                    difficultyRow = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = dp(4f); bottomMargin = dp(10f) }
-                        orientation = LinearLayout.HORIZONTAL
-                        setPadding(dp(3f), dp(3f), dp(3f), dp(3f))
-                        background = GradientDrawable().apply {
-                            cornerRadius = dp(24f).toFloat()
-                            setColor(Color.WHITE)
-                            setStroke(dp(1f), Color.parseColor(TableDeJeu.FILET))
-                        }
-                    }
+                    difficultyRow = TableDeJeu.segments(activity)
                     ClozeDifficulty.values().forEach { niveau ->
-                        val bouton = Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(0, dp(42f), 1f)
+                        val bouton = TableDeJeu.segment(activity).apply {
                             setText(niveau.label)
-                            textSize = 13f
-                            isAllCaps = false
-                            maxLines = 1
-                            stateListAnimator = null
-                            minHeight = 0
-                            minimumHeight = 0
-                            minWidth = 0
-                            minimumWidth = 0
-                            setPadding(dp(4f), 0, dp(4f), 0)
                             tag = niveau
                             setOnClickListener {
                                 difficulty = niveau
@@ -8059,12 +8037,7 @@ class SettingsActivity : AppCompatActivity() {
                             ).apply { bottomMargin = dp(12f) }
                             orientation = LinearLayout.VERTICAL
                             setPadding(dp(16f), dp(16f), dp(16f), dp(12f))
-                            background = GradientDrawable().apply {
-                                cornerRadius = dp(12f).toFloat()
-                                setColor(Color.WHITE)
-                                setStroke(dp(1f), Color.parseColor(TableDeJeu.FILET))
-                            }
-                            elevation = dp(1f).toFloat()
+                            TableDeJeu.carte(this)
 
                             tvSentence = TextView(activity).apply {
                                 layoutParams = LinearLayout.LayoutParams(
@@ -8095,17 +8068,11 @@ class SettingsActivity : AppCompatActivity() {
                         // Le joker : gagné par un mot long ou une série de trois,
                         // il retire deux mauvaises réponses. Le bouton dit toujours
                         // comment le gagner.
-                        btnJoker = Button(activity).apply {
+                        btnJoker = TableDeJeu.boutonJoker(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
                                 LinearLayout.LayoutParams.MATCH_PARENT,
                                 LinearLayout.LayoutParams.WRAP_CONTENT
                             ).apply { bottomMargin = dp(10f) }
-                            textSize = 13f
-                            isAllCaps = false
-                            setTypeface(null, Typeface.BOLD)
-                            stateListAnimator = null
-                            minHeight = dp(48f)
-                            minimumHeight = dp(48f)
                             setOnClickListener { utiliserJoker() }
                         }
                         addView(btnJoker)
@@ -8121,20 +8088,13 @@ class SettingsActivity : AppCompatActivity() {
                             orientation = LinearLayout.VERTICAL
                         }
                         repeat(4) { position ->
-                            val bouton = Button(activity).apply {
+                            val bouton = TableDeJeu.boutonProposition(activity).apply {
                                 layoutParams = LinearLayout.LayoutParams(
                                     LinearLayout.LayoutParams.MATCH_PARENT,
                                     LinearLayout.LayoutParams.WRAP_CONTENT
                                 ).apply { if (position < 3) bottomMargin = dp(8f) }
-                                textSize = 16f
-                                setTypeface(null, Typeface.BOLD)
-                                isAllCaps = false
-                                stateListAnimator = null
-                                minHeight = dp(52f)
-                                minimumHeight = dp(52f)
                                 setOnClickListener { onOptionChosen(position) }
                             }
-                            peindre(bouton, couleurNeutre)
                             optionButtons.add(bouton)
                             optionsContainer.addView(bouton)
                         }
@@ -8264,14 +8224,8 @@ class SettingsActivity : AppCompatActivity() {
             for (i in 0 until difficultyRow.childCount) {
                 val bouton = difficultyRow.getChildAt(i) as Button
                 val actif = bouton.tag == difficulty
-                // Le segment actif : pilule orange, texte blanc (5,11:1) ;
-                // les autres restent sur le blanc de la pilule, en encre atténuée.
-                bouton.background = if (actif) GradientDrawable().apply {
-                    cornerRadius = TableDeJeu.dp(ctx, 21f).toFloat()
-                    setColor(couleurJeu)
-                } else null
-                bouton.setTextColor(if (actif) Color.WHITE else Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
-                bouton.setTypeface(null, if (actif) Typeface.BOLD else Typeface.NORMAL)
+                // Le segment actif en orange, texte blanc (5,11:1).
+                TableDeJeu.marquerSegment(bouton, actif, couleurJeu)
                 // Le meilleur résultat de cette difficulté, en étoiles.
                 val niveau = bouton.tag as ClozeDifficulty
                 val record = Etoiles.record(ctx, cleEtoiles(niveau))
@@ -8356,18 +8310,7 @@ class SettingsActivity : AppCompatActivity() {
                 else -> getString(R.string.joker_a_gagner, Joker.MOT_LONG, Joker.SERIE)
             }
             btnJoker.isEnabled = tenu && !answered
-            // Une pilule en contour : orange quand on le tient, grise sinon.
-            val ctx = btnJoker.context
-            btnJoker.background = GradientDrawable().apply {
-                cornerRadius = TableDeJeu.dp(ctx, 24f).toFloat()
-                setColor(Color.WHITE)
-                setStroke(
-                    TableDeJeu.dp(ctx, if (tenu) 1.5f else 1f),
-                    if (tenu) couleurJeu else Color.parseColor(TableDeJeu.FILET)
-                )
-            }
-            btnJoker.setTextColor(if (tenu) couleurJeu else Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
-            btnJoker.setPadding(TableDeJeu.dp(ctx, 12f), TableDeJeu.dp(ctx, 6f), TableDeJeu.dp(ctx, 12f), TableDeJeu.dp(ctx, 6f))
+            TableDeJeu.peindreJoker(btnJoker, tenu, couleurJeu)
         }
 
         /** Joue le joker : deux mauvaises réponses s'éteignent. */
@@ -8731,26 +8674,10 @@ class SettingsActivity : AppCompatActivity() {
          * qu'on peut la toucher, creux à encre atténuée une fois éteinte,
          * tuile pleine à texte blanc pour juste, faux ou l'offre orange.
          */
-        private fun peindre(bouton: Button, couleur: Int) {
-            val ctx = bouton.context
-            val d = { v: Float -> TableDeJeu.dp(ctx, v) }
-            when (couleur) {
-                couleurNeutre -> {
-                    bouton.background = TableDeJeu.tuile(ctx, Color.WHITE, Color.parseColor("#E0D9CC"))
-                    bouton.setTextColor(Color.parseColor(TableDeJeu.ENCRE))
-                }
-                couleurInerte -> {
-                    bouton.background = TableDeJeu.creux(ctx)
-                    bouton.setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
-                }
-                else -> {
-                    bouton.background = TableDeJeu.tuile(ctx, couleur)
-                    bouton.setTextColor(Color.WHITE)
-                }
-            }
-            // Le fond remet le rembourrage à zéro : on le repose après,
-            // 3 dp de plus en bas pour le bord de la tuile.
-            bouton.setPadding(d(16f), d(10f), d(16f), d(13f))
+        private fun peindre(bouton: Button, couleur: Int) = when (couleur) {
+            couleurNeutre -> TableDeJeu.proposition(bouton)
+            couleurInerte -> TableDeJeu.proposition(bouton, eteinte = true)
+            else -> TableDeJeu.proposition(bouton, couleur)
         }
 
         /** Les règles et les crédits des corpus, derrière le « ? » de l'en-tête. */
@@ -9057,10 +8984,13 @@ class SettingsActivity : AppCompatActivity() {
         private val neuves get() = memoire.neuves
         private var pochette: View? = null
 
-        private val couleurNeutre = Color.parseColor("#00897B")
+        /** La couleur de Zuelwuert sur le décor : tapis, barre (4,32:1, jamais sous du texte). */
+        private val couleurDecor = Color.parseColor("#00897B")
+        /** Sa version qui porte du texte : 6,61:1 sous du blanc. */
+        private val couleurJeu = Color.parseColor("#00695C")
         private val couleurJuste = Color.parseColor(Encres.VERT)
-        private val couleurFausse = Color.parseColor("#E53935")
-        private val couleurInerte = Color.parseColor("#BDBDBD")
+        // Rouge foncé : 5,62:1 sous du blanc, 5,31:1 en texte sur le papier.
+        private val couleurFausse = Color.parseColor("#C62828")
 
         override fun onCreateView(
             inflater: LayoutInflater,
@@ -9071,13 +9001,17 @@ class SettingsActivity : AppCompatActivity() {
             if (savedInstanceState == null) com.example.kreyolkeyboard.chemin.Chemin
                 .difficulteDemandee(requireContext(), "zuelwuert")?.let { difficulty = ZuelenDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
+            val dp = { v: Float -> TableDeJeu.dp(activity, v) }
 
             rootView = ScrollView(activity).apply {
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                // La table de jeu commune (70.1.0) : le papier, le tapis
+                // sarcelle, l'opération en carte blanche, les orthographes en tuiles.
+                setBackgroundColor(Color.parseColor(TableDeJeu.PAPIER))
+                isFillViewport = true
 
                 val mainLayout = LinearLayout(activity).apply {
                     layoutParams = ViewGroup.LayoutParams(
@@ -9085,69 +9019,24 @@ class SettingsActivity : AppCompatActivity() {
                         ViewGroup.LayoutParams.WRAP_CONTENT
                     )
                     orientation = LinearLayout.VERTICAL
-                    setPadding(32, 16, 32, 16)
+                    setPadding(dp(16f), dp(4f), dp(16f), dp(16f))
 
-                    val headerRow = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 12 }
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER_VERTICAL
-
-                        val title = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                            )
-                            text = "🔢 Zuelwuert"
-                            textSize = 18f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(couleurNeutre)
-                        }
-                        addView(title)
-
-                        boutonCarnet = Pochette.bouton(
-                            this@ZuelenFragment,
-                            couleurNeutre,
-                            petit = true
-                        ).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { rightMargin = 12 }
-                        }
-                        addView(boutonCarnet)
-
-                        tvScore = TextView(activity).apply {
-                            text = "0 / ${ZuelenData.QUESTIONS_PER_ROUND}"
-                            textSize = 14f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#333333"))
-                        }
-                        addView(tvScore)
-                    }
-                    addView(headerRow)
+                    // L'en-tête commun : les règles et la nouvelle partie
+                    // passent en icônes, la carte des règles disparaît du bas.
+                    boutonCarnet = Pochette.bouton(this@ZuelenFragment, couleurJeu, petit = true)
+                    addView(TableDeJeu.enTete(
+                        activity, "🔢 Zuelwuert", couleurJeu, boutonCarnet,
+                        regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
+                        nouvelle = { startNewRound() }
+                    ))
 
                     // La difficulté porte sur les tables tirées, sur la finesse
                     // des leurres, et — au niveau le plus dur — sur le fait que
-                    // le produit n'est plus donné.
-                    difficultyRow = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 16 }
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER
-                    }
+                    // le produit n'est plus donné. Trois segments dans une pilule.
+                    difficultyRow = TableDeJeu.segments(activity)
                     ZuelenDifficulty.values().forEach { niveau ->
-                        val bouton = Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                            ).apply { setMargins(4, 0, 4, 0) }
+                        val bouton = TableDeJeu.segment(activity).apply {
                             setText(niveau.label)
-                            textSize = 12f
-                            isAllCaps = false
-                            setTextColor(Color.WHITE)
                             tag = niveau
                             setOnClickListener {
                                 difficulty = niveau
@@ -9158,28 +9047,25 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     addView(difficultyRow)
 
+                    // La question en cours à gauche, le score à droite, la barre entre les deux.
                     tvProgress = TextView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 6 }
                         text = getString(R.string.sa_question_2, ZuelenData.QUESTIONS_PER_ROUND)
                         textSize = 13f
-                        setTextColor(Color.parseColor("#666666"))
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                        maxLines = 1
                     }
-                    addView(tvProgress)
-
-                    progressBar = ProgressBar(
-                        activity, null, android.R.attr.progressBarStyleHorizontal
-                    ).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 16 }
+                    progressBar = TableDeJeu.barre(activity, couleurDecor).apply {
                         max = ZuelenData.QUESTIONS_PER_ROUND
                         progress = 0
                     }
-                    addView(progressBar)
+                    tvScore = TextView(activity).apply {
+                        text = "0 / ${ZuelenData.QUESTIONS_PER_ROUND}"
+                        textSize = 14f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                        maxLines = 1
+                    }
+                    addView(TableDeJeu.ligneProgression(activity, tvProgress, progressBar, tvScore))
 
                     // Le combo, comme dans Wuertlück : les bonnes réponses
                     // d'affilée font monter les points.
@@ -9187,150 +9073,148 @@ class SettingsActivity : AppCompatActivity() {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 16 }
+                        ).apply { bottomMargin = dp(8f) }
                     }
                     addView(jaugeCombo)
 
                     // Les chances du bonus surprise, toujours à l'écran
-                    // (GAMIFICATION-CARNET.md §10).
-                    addView(TextView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = -8; bottomMargin = 14 }
-                        text = getString(
+                    // (GAMIFICATION-CARNET.md §10), en une puce.
+                    addView(TableDeJeu.puceChance(
+                        activity,
+                        getString(
                             R.string.bonus_chances_nombres,
                             BonusSurprise.Lot.BRILLANT.surN,
                             BonusSurprise.casesDoubleSansCarte,
                             BonusSurprise.TIRAGES
                         )
-                        textSize = 11f
-                        setTextColor(Color.parseColor("#6D4C41"))
-                        setPadding(8, 0, 8, 0)
+                    ))
+
+                    // Le tapis : l'opération et son compteur en carte blanche,
+                    // le joker, puis les orthographes en tuiles.
+                    addView(LinearLayout(activity).apply {
+                        orientation = LinearLayout.VERTICAL
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = dp(10f) }
+                        TableDeJeu.poserTapis(this, couleurDecor)
+
+                        val operationCard = LinearLayout(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { bottomMargin = dp(12f) }
+                            orientation = LinearLayout.VERTICAL
+                            gravity = Gravity.CENTER_HORIZONTAL
+                            setPadding(dp(14f), dp(14f), dp(14f), dp(12f))
+                            TableDeJeu.carte(this)
+
+                            // L'opération en texte, puis le nombre sur son compteur.
+                            val ligneOperation = LinearLayout(activity).apply {
+                                layoutParams = LinearLayout.LayoutParams(
+                                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT
+                                )
+                                orientation = LinearLayout.HORIZONTAL
+                                gravity = Gravity.CENTER_VERTICAL
+                            }
+                            tvOperation = TextView(activity).apply {
+                                layoutParams = LinearLayout.LayoutParams(
+                                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT
+                                )
+                                textSize = 34f
+                                gravity = Gravity.CENTER
+                                setTypeface(null, Typeface.BOLD)
+                                setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                            }
+                            ligneOperation.addView(tvOperation)
+                            compteur = CompteurView(activity)
+                            ligneOperation.addView(compteur)
+                            addView(ligneOperation)
+
+                            // La consigne et le mot qui tombe occupent la même
+                            // place, réservée pour le plus haut des deux : sans
+                            // cela, les propositions descendraient d'un cran au
+                            // moment où l'on vient d'en toucher une.
+                            val sousLeNombre = FrameLayout(activity).apply {
+                                layoutParams = LinearLayout.LayoutParams(
+                                    LinearLayout.LayoutParams.MATCH_PARENT,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT
+                                ).apply { topMargin = dp(6f) }
+                            }
+                            tvConsigne = TextView(activity).apply {
+                                layoutParams = FrameLayout.LayoutParams(
+                                    FrameLayout.LayoutParams.MATCH_PARENT,
+                                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                                    Gravity.CENTER
+                                )
+                                textSize = 13f
+                                gravity = Gravity.CENTER
+                                setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                            }
+                            sousLeNombre.addView(tvConsigne)
+                            motTombe = LinearLayout(activity).apply {
+                                layoutParams = FrameLayout.LayoutParams(
+                                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                                    Gravity.CENTER
+                                )
+                                orientation = LinearLayout.HORIZONTAL
+                                gravity = Gravity.CENTER_VERTICAL
+                                visibility = View.INVISIBLE
+                                // Une ligne vide à la taille du mot, pour que la
+                                // place soit réservée dès la question.
+                                addView(lettresDuMot(activity, " "))
+                            }
+                            sousLeNombre.addView(motTombe)
+                            addView(sousLeNombre)
+                        }
+                        addView(operationCard)
+
+                        // Le joker : gagné par trois bonnes réponses d'affilée, il
+                        // retire deux mauvaises orthographes.
+                        btnJoker = TableDeJeu.boutonJoker(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { bottomMargin = dp(10f) }
+                            setOnClickListener { utiliserJoker() }
+                        }
+                        addView(btnJoker)
+
+                        // Une proposition par ligne : « fënnefasiwwenzeg » et son
+                        // leurre allemand ne tiennent pas côte à côte.
+                        optionsContainer = LinearLayout(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            )
+                            orientation = LinearLayout.VERTICAL
+                        }
+                        repeat(ZuelenData.OPTIONS_PER_QUESTION) { position ->
+                            val bouton = TableDeJeu.boutonProposition(activity).apply {
+                                layoutParams = LinearLayout.LayoutParams(
+                                    LinearLayout.LayoutParams.MATCH_PARENT,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT
+                                ).apply {
+                                    if (position < ZuelenData.OPTIONS_PER_QUESTION - 1) bottomMargin = dp(8f)
+                                }
+                                setOnClickListener { onOptionChosen(position) }
+                            }
+                            optionButtons.add(bouton)
+                            optionsContainer.addView(bouton)
+                        }
+                        addView(optionsContainer)
                     })
 
-                    // Carte de l'opération
-                    val operationCard = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 20 }
-                        orientation = LinearLayout.VERTICAL
-                        gravity = Gravity.CENTER_HORIZONTAL
-                        setPadding(28, 28, 28, 24)
-                        background = GradientDrawable().apply {
-                            cornerRadius = 12f
-                            setColor(Color.WHITE)
-                        }
-
-                        // L'opération en texte, puis le nombre sur son compteur.
-                        val ligneOperation = LinearLayout(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            )
-                            orientation = LinearLayout.HORIZONTAL
-                            gravity = Gravity.CENTER_VERTICAL
-                        }
-                        tvOperation = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            )
-                            textSize = 34f
-                            gravity = Gravity.CENTER
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#212121"))
-                        }
-                        ligneOperation.addView(tvOperation)
-                        compteur = CompteurView(activity)
-                        ligneOperation.addView(compteur)
-                        addView(ligneOperation)
-
-                        // La consigne et le mot qui tombe occupent la même
-                        // place, réservée pour le plus haut des deux : sans
-                        // cela, les propositions descendraient d'un cran au
-                        // moment où l'on vient d'en toucher une.
-                        val sousLeNombre = FrameLayout(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { topMargin = 10 }
-                        }
-                        tvConsigne = TextView(activity).apply {
-                            layoutParams = FrameLayout.LayoutParams(
-                                FrameLayout.LayoutParams.MATCH_PARENT,
-                                FrameLayout.LayoutParams.WRAP_CONTENT,
-                                Gravity.CENTER
-                            )
-                            textSize = 13f
-                            gravity = Gravity.CENTER
-                            setTextColor(Color.parseColor("#9E9E9E"))
-                        }
-                        sousLeNombre.addView(tvConsigne)
-                        motTombe = LinearLayout(activity).apply {
-                            layoutParams = FrameLayout.LayoutParams(
-                                FrameLayout.LayoutParams.WRAP_CONTENT,
-                                FrameLayout.LayoutParams.WRAP_CONTENT,
-                                Gravity.CENTER
-                            )
-                            orientation = LinearLayout.HORIZONTAL
-                            gravity = Gravity.CENTER_VERTICAL
-                            visibility = View.INVISIBLE
-                            // Une ligne vide à la taille du mot, pour que la
-                            // place soit réservée dès la question.
-                            addView(lettresDuMot(activity, " "))
-                        }
-                        sousLeNombre.addView(motTombe)
-                        addView(sousLeNombre)
-                    }
-                    addView(operationCard)
-
-                    // Le joker : gagné par trois bonnes réponses d'affilée, il
-                    // retire deux mauvaises orthographes.
-                    btnJoker = Button(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 12 }
-                        textSize = 13f
-                        isAllCaps = false
-                        setTypeface(null, Typeface.BOLD)
-                        setOnClickListener { utiliserJoker() }
-                    }
-                    addView(btnJoker)
-
-                    // Une proposition par ligne : « fënnefasiwwenzeg » et son
-                    // leurre allemand ne tiennent pas côte à côte.
-                    optionsContainer = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        orientation = LinearLayout.VERTICAL
-                    }
-                    repeat(ZuelenData.OPTIONS_PER_QUESTION) { position ->
-                        val bouton = Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { bottomMargin = 12 }
-                            textSize = 16f
-                            setTextColor(Color.WHITE)
-                            setTypeface(null, Typeface.BOLD)
-                            isAllCaps = false
-                            setOnClickListener { onOptionChosen(position) }
-                        }
-                        optionButtons.add(bouton)
-                        optionsContainer.addView(bouton)
-                    }
-                    addView(optionsContainer)
-
+                    // Le verdict, sur le papier : le vert y tient 4,84:1,
+                    // le rouge 5,31:1.
                     tvFeedback = TextView(activity).apply {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = 4; bottomMargin = 8 }
+                        ).apply { bottomMargin = dp(8f) }
                         textSize = 14f
                         setLineSpacing(0f, 1.2f)
                         gravity = Gravity.CENTER
@@ -9338,80 +9222,13 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     addView(tvFeedback)
 
-                    btnNext = Button(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = 4 }
-                        text = getString(R.string.sa_question_suivante)
-                        setBackgroundColor(couleurNeutre)
-                        setTextColor(Color.WHITE)
-                        setTypeface(null, Typeface.BOLD)
-                        isAllCaps = false
+                    btnNext = TableDeJeu.boutonPlein(
+                        activity, getString(R.string.sa_question_suivante), couleurJeu
+                    ).apply {
                         visibility = View.INVISIBLE
                         setOnClickListener { goToNextQuestion() }
                     }
                     addView(btnNext)
-
-                    val btnRestart = Button(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { setMargins(0, 16, 0, 8) }
-                        text = getString(R.string.sa_nouvelle_partie)
-                        textSize = 14f
-                        setBackgroundColor(Color.parseColor("#9C27B0"))
-                        setTextColor(Color.WHITE)
-                        setTypeface(null, Typeface.BOLD)
-                        isAllCaps = false
-                        setOnClickListener { startNewRound() }
-                    }
-                    addView(btnRestart)
-
-                    val rulesCard = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = 16 }
-                        orientation = LinearLayout.VERTICAL
-                        setPadding(24, 20, 24, 20)
-                        background = GradientDrawable().apply {
-                            cornerRadius = 12f
-                            setColor(Color.WHITE)
-                        }
-
-                        addView(TextView(activity).apply {
-                            text = getString(R.string.sa_regles_du_jeu)
-                            textSize = 16f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(couleurNeutre)
-                            setPadding(0, 0, 0, 12)
-                        })
-
-                        addView(TextView(activity).apply {
-                            text = getString(R.string.sa_une_multiplication_et_quatre_facons) +
-                                "\n\n" + getString(R.string.combo_regle_nombres) +
-                                "\n\n" + getString(R.string.bonus_regle_nombres) +
-                                "\n\n" + getString(R.string.etoiles_regle) +
-                                "\n\n" + getString(R.string.joker_regle_nombres, Joker.SERIE)
-                            textSize = 14f
-                            setLineSpacing(0f, 1.2f)
-                            setTextColor(Color.parseColor("#333333"))
-                        })
-
-                        // Les orthographes ne sont pas de nous : elles ont été
-                        // vérifiées une à une contre le dictionnaire officiel.
-                        addView(TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { topMargin = 16 }
-                            text = getString(R.string.sa_orthographes_verifiees_contre_le_letzebuerger)
-                            textSize = 11f
-                            setTextColor(Color.parseColor("#757575"))
-                        })
-                    }
-                    addView(rulesCard)
                 }
 
                 addView(mainLayout)
@@ -9487,7 +9304,8 @@ class SettingsActivity : AppCompatActivity() {
             for (i in 0 until difficultyRow.childCount) {
                 val bouton = difficultyRow.getChildAt(i) as Button
                 val actif = bouton.tag == difficulty
-                bouton.setBackgroundColor(if (actif) couleurNeutre else couleurInerte)
+                // Le segment actif en sarcelle foncé, texte blanc (6,61:1).
+                TableDeJeu.marquerSegment(bouton, actif, couleurJeu)
                 // Le meilleur résultat de cette difficulté, en étoiles.
                 val niveau = bouton.tag as ZuelenDifficulty
                 val record = Etoiles.record(ctx, cleEtoiles(niveau))
@@ -9602,7 +9420,7 @@ class SettingsActivity : AppCompatActivity() {
                     bouton.text = proposition.texte
                     bouton.isEnabled = true
                     bouton.alpha = 1f
-                    bouton.setBackgroundColor(couleurNeutre)
+                    TableDeJeu.proposition(bouton)
                 }
             }
             memoire.retirees = emptyList()
@@ -9623,8 +9441,7 @@ class SettingsActivity : AppCompatActivity() {
                 else -> getString(R.string.joker_a_gagner_serie, Joker.SERIE)
             }
             btnJoker.isEnabled = tenu && !answered
-            btnJoker.setBackgroundColor(if (tenu) Color.parseColor(Encres.ORANGE) else Color.parseColor("#E0E0E0"))
-            btnJoker.setTextColor(if (tenu) Color.WHITE else Color.parseColor("#616161"))
+            TableDeJeu.peindreJoker(btnJoker, tenu, couleurJeu)
         }
 
         /** Joue le joker : deux mauvaises orthographes s'éteignent. */
@@ -9644,8 +9461,8 @@ class SettingsActivity : AppCompatActivity() {
             memoire.retirees.forEach { i ->
                 optionButtons.getOrNull(i)?.apply {
                     isEnabled = false
-                    alpha = 0.35f
-                    setBackgroundColor(couleurInerte)
+                    alpha = 0.5f
+                    TableDeJeu.proposition(this, eteinte = true)
                 }
             }
             majJoker()
@@ -9684,13 +9501,11 @@ class SettingsActivity : AppCompatActivity() {
             optionButtons.forEachIndexed { i, bouton ->
                 val proposition = question.options.getOrNull(i)
                 bouton.isEnabled = false
-                bouton.setBackgroundColor(
-                    when {
-                        proposition?.juste == true -> couleurJuste
-                        i == position -> couleurFausse
-                        else -> couleurInerte
-                    }
-                )
+                when {
+                    proposition?.juste == true -> TableDeJeu.proposition(bouton, couleurJuste)
+                    i == position -> TableDeJeu.proposition(bouton, couleurFausse)
+                    else -> TableDeJeu.proposition(bouton, eteinte = true)
+                }
             }
 
             // Le résultat reste caché pendant la question au niveau difficile ;
@@ -9728,8 +9543,8 @@ class SettingsActivity : AppCompatActivity() {
             progressBar.progress = questionIndex + 1
             btnNext.visibility = View.VISIBLE
             btnNext.text =
-                if (questionIndex + 1 >= round.size) getString(R.string.sa_voir_le_resultat)
-                else getString(R.string.sa_question_suivante)
+                if (questionIndex + 1 >= round.size) TableDeJeu.sansEmoji(getString(R.string.sa_voir_le_resultat))
+                else TableDeJeu.sansEmoji(getString(R.string.sa_question_suivante))
         }
 
         /** Une lettre ou un morceau du mot qui tombe, à la taille du mot. */
@@ -9821,6 +9636,15 @@ class SettingsActivity : AppCompatActivity() {
                         }
                 }
         }
+
+        /** Les règles, et d'où viennent les orthographes, derrière le « ? » de l'en-tête. */
+        private fun texteDesRegles(): String =
+            getString(R.string.sa_une_multiplication_et_quatre_facons) +
+                "\n\n" + getString(R.string.combo_regle_nombres) +
+                "\n\n" + getString(R.string.bonus_regle_nombres) +
+                "\n\n" + getString(R.string.etoiles_regle) +
+                "\n\n" + getString(R.string.joker_regle_nombres, Joker.SERIE) +
+                "\n\n" + getString(R.string.sa_orthographes_verifiees_contre_le_letzebuerger)
 
         private fun goToNextQuestion() {
             if (questionIndex + 1 >= round.size) {
