@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [67.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Le chemin fête ce qu'une partie lui a fait gagner.** Au retour sur le chemin, chaque étoile gagnée sonne, puis un niveau franchi pour la première fois fait un palier et la pastille « Niveau 2 réussi ! » ; le dernier niveau d'une région fait un grand moment et la pastille dorée « Nouvelle région ! » avec son nom. Une partie qui n'améliore pas le niveau ne fait rien, et toucher un niveau sur le chemin est un simple effleurement.
+
 ## [66.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
