@@ -528,6 +528,7 @@
     <string name="sa_chargement">⏳ Chargement...</string>
     <string name="sa_nouvelle_grille_2">🔄 Nouvelle Grille</string>
     <string name="sa_mots_trouver">📝 Mots à trouver :</string>
+    <string name="wuertsich_regle">Retrouvez dans la grille les mots de la liste : faites glisser le doigt de leur première à leur dernière lettre. Ils se lisent de gauche à droite, de haut en bas ou en diagonale vers le bas. Chaque mot trouvé rejoint votre carnet.</string>
     <string name="sa_erreur_lors_de_la_generation">Erreur lors de la génération</string>
     <string name="sa_mots_luxembourgeois">🎯 Mots luxembourgeois</string>
     <string name="sa_felicitations_tous_les_mots_trouves">🎉 Félicitations ! Tous les mots trouvés !</string>

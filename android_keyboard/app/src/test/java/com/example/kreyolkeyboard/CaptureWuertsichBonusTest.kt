@@ -86,5 +86,44 @@ class CaptureWuertsichBonusTest {
         trouver.invoke(fragment, mots[1].word)
         looper.idleFor(Duration.ofMillis(300))
         capturer(activite, "2_double.png")
+
+        // 70.2.0 : la table de jeu. Un mot tracé au doigt passe au vert dans
+        // la grille, un autre est en cours de tracé.
+        looper.idleFor(Duration.ofMillis(6_000))
+        val grille = classe.getDeclaredField("gridView").apply { isAccessible = true }
+            .get(fragment) as android.widget.GridView
+        val adaptateur = grille.adapter as com.example.kreyolkeyboard.wordsearch.WordSearchGridAdapter
+        val n = memoire.puzzle!!.gridSize
+        fun cases(m: com.example.kreyolkeyboard.wordsearch.WordSearchWord): List<Int> {
+            val (dl, dc) = when (m.direction) {
+                com.example.kreyolkeyboard.wordsearch.WordDirection.HORIZONTAL -> 0 to 1
+                com.example.kreyolkeyboard.wordsearch.WordDirection.VERTICAL -> 1 to 0
+                com.example.kreyolkeyboard.wordsearch.WordDirection.DIAGONAL_DOWN_RIGHT -> 1 to 1
+                com.example.kreyolkeyboard.wordsearch.WordDirection.DIAGONAL_DOWN_LEFT -> 1 to -1
+                com.example.kreyolkeyboard.wordsearch.WordDirection.HORIZONTAL_REVERSE -> 0 to -1
+                com.example.kreyolkeyboard.wordsearch.WordDirection.VERTICAL_REVERSE -> -1 to 0
+                com.example.kreyolkeyboard.wordsearch.WordDirection.DIAGONAL_UP_RIGHT -> -1 to 1
+                com.example.kreyolkeyboard.wordsearch.WordDirection.DIAGONAL_UP_LEFT -> -1 to -1
+            }
+            return m.word.indices.map { (m.startRow + dl * it) * n + m.startCol + dc * it }
+        }
+        fun toucher(action: Int, position: Int) {
+            val evenement = android.view.MotionEvent.obtain(0L, 0L, action, 0f, 0f, 0)
+            adaptateur.handleTouchEvent(position, evenement, grille)
+            evenement.recycle()
+        }
+        val trace = cases(mots[2])
+        toucher(android.view.MotionEvent.ACTION_DOWN, trace.first())
+        toucher(android.view.MotionEvent.ACTION_MOVE, trace.last())
+        toucher(android.view.MotionEvent.ACTION_UP, trace.last())
+        looper.idleFor(Duration.ofMillis(6_000))
+        val enCours = cases(mots[3])
+        toucher(android.view.MotionEvent.ACTION_DOWN, enCours.first())
+        toucher(android.view.MotionEvent.ACTION_MOVE, enCours[enCours.size - 2])
+        looper.idleFor(Duration.ofMillis(100))
+        (classe.getDeclaredField("pastilleBonus").apply { isAccessible = true }.get(fragment) as? View)
+            ?.let { com.example.kreyolkeyboard.crossword.Fanfare.retirer(it) }
+        looper.idleFor(Duration.ofMillis(100))
+        capturer(activite, "3_plateau.png")
     }
 }
