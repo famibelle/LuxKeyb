@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [73.5.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertriet fait deviner des mots du dictionnaire officiel.** Le mot à trouver est maintenant un mot de cinq lettres du LOD, jusqu'aux mots rares : plus de forme conjuguée ni de mot introuvable en six essais. Le jeu accepte toujours tous les mots que le clavier connaît.
+
 ## [73.4.0] - 2026-12-21
 
 ### ✨ Nouveautés
