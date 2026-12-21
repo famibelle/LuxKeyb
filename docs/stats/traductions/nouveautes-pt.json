@@ -1,4 +1,24 @@
 {
+  "70.9.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertsich diz o sentido da palavra encontrada e dá pistas",
+            "texte": "A faixa cinzenta que anunciava cada palavra dá lugar a uma etiqueta «PALAVRA · tradução» que surge por cima da palavra na grelha, contornada da sua cor, e sobe enquanto se apaga; os pontos partem de baixo da palavra e voam até à pontuação. O carrilhão da palavra encontrada sobe meio tom a cada palavra da grelha. E junta-se à lista um botão «💡 Pista»: duas por grelha, cada uma rodeia a laranja a primeira letra de uma palavra que falta encontrar, ao som de uma pequena escala que desliza para cima e acaba num brilho. A palavra indicada dá metade dos pontos, mas entra no caderno como as outras. A regra atrás do «?» também o diz."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O Wuertsich antes e depois, na primeira palavra encontrada. À esquerda, o ecrã antigo: a faixa cinzenta «Palavra encontrada: OKTOBER (+70 pts)» sobre o cabeçalho e a palavra a verde sob a sua cápsula. À direita, o novo: a palavra FLEESCH, traçada em diagonal, na sua cápsula verde, a etiqueta «FLEESCH · viande, chair» contornada a castanho por cima da grelha, uma pastilha verde «+35» a partir de baixo da grelha para a pontuação, e na lista o botão «💡 Pista · 1», FLEESCH riscada a amarelo, depois HÉIEREN, BESTAND, PAIE e SOZIAL por encontrar.",
+        "legende": "Antes à esquerda, agora à direita."
+      }
+    ]
+  },
   "70.8.0": {
     "intro": "",
     "sections": [

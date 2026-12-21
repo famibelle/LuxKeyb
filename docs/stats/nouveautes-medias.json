@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.9.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertsich_7090.png",
+        "alt": "Wuertsich avant et après, au premier mot trouvé. À gauche, l'ancien écran : le bandeau gris « Mot trouvé : OKTOBER (+70 pts) » sur l'en-tête et le mot en vert sous sa gélule. À droite, le nouveau : le mot FLEESCH, tracé en diagonale, dans sa gélule verte, l'étiquette « FLEESCH · viande, chair » cernée de brun au-dessus de la grille, une pastille verte « +35 » qui part de sous la grille vers le score, et dans la liste le bouton « 💡 Indice · 1 », FLEESCH barré en jaune, puis HÉIEREN, BESTAND, PAIE et SOZIAL à trouver.",
+        "legende": "À gauche avant, à droite maintenant."
+      }
+    ]
+  },
   "70.8.0": {
     "images": [
       {

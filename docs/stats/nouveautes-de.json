@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.8.0",
+ "derniere_version": "70.9.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.9.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertsich sagt, was das gefundene Wort bedeutet, und gibt Tipps",
+       "texte": "Die graue Leiste, die jedes Wort ankündigte, weicht einem Etikett „WORT · Übersetzung“, das über dem Wort im Raster auftaucht, in seiner Farbe umrandet, und verblassend aufsteigt; die Punkte starten unter dem Wort und fliegen zum Punktestand. Das Glockenspiel des gefundenen Worts steigt mit jedem Wort des Rasters um einen Halbton. Und neben der Liste gibt es einen Knopf „💡 Tipp“: zwei pro Raster, jeder kreist den ersten Buchstaben eines noch zu findenden Worts orange ein, zu einer kleinen Tonleiter, die nach oben gleitet und in einem Funkeln endet. Das so gezeigte Wort bringt die Hälfte seiner Punkte, kommt aber wie die anderen ins Heft. Die Regel hinter dem „?“ sagt es ebenfalls."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7090.png",
+     "alt": "Wuertsich vorher und nachher, beim ersten gefundenen Wort. Links der alte Bildschirm: die graue Leiste „Wort gefunden: OKTOBER (+70 Pkt.)“ über der Kopfzeile und das Wort grün unter seiner Kapsel. Rechts der neue: das diagonal gezogene Wort FLEESCH in seiner grünen Kapsel, das braun umrandete Etikett „FLEESCH · viande, chair“ über dem Raster, eine grüne Plakette „+35“, die unter dem Raster zum Punktestand startet, und in der Liste der Knopf „💡 Tipp · 1“, FLEESCH gelb durchgestrichen, dann HÉIEREN, BESTAND, PAIE und SOZIAL zum Finden.",
+     "legende": "Links vorher, rechts jetzt."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7090.png",
+   "image_alt": "Wuertsich vorher und nachher, beim ersten gefundenen Wort. Links der alte Bildschirm: die graue Leiste „Wort gefunden: OKTOBER (+70 Pkt.)“ über der Kopfzeile und das Wort grün unter seiner Kapsel. Rechts der neue: das diagonal gezogene Wort FLEESCH in seiner grünen Kapsel, das braun umrandete Etikett „FLEESCH · viande, chair“ über dem Raster, eine grüne Plakette „+35“, die unter dem Raster zum Punktestand startet, und in der Liste der Knopf „💡 Tipp · 1“, FLEESCH gelb durchgestrichen, dann HÉIEREN, BESTAND, PAIE und SOZIAL zum Finden.",
+   "image_legende": "Links vorher, rechts jetzt."
+  },
   {
    "version": "70.8.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertplaz_7040.png",
    "image_alt": "Wuertplaz vorher und nachher, bei 5 von 10 Wörtern mit der Karte „Bonus surprise!“ auf dem Bildschirm. Links der alte Bildschirm: graue und meergrüne Schaltflächen für den Schwierigkeitsgrad, die Übersetzung auf einem grünen Streifen, ein Raster aus flachen Feldern und die zu legenden Wörter als weiße Etiketten, die gelegten grau durchgestrichen. Rechts der neue: die Kopfzeile von Wuertplaz mit Heft, „?“ und neuem Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Meergrün, 5 von 10 Wörtern um einen meergrünen Balken, die grüne Karte „Mille : moulin“ und das Raster aus erhabenen Feldern auf einer hellen meergrünen Matte, dann die zu legenden Wörter als Holzsteine: KAZ, RAND, LOFT, PRESS und WÉIST, dazu MILLE und KONTE grün gewonnen.",
-   "image_legende": "Links vorher, rechts jetzt."
-  },
-  {
-   "version": "70.3.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Kräizwuert wird auf dem Spieltisch gespielt",
-       "texte": "Die Definition des gewählten Wortes steht auf einer weißen Karte über dem Raster und liegt mit ihm auf der rosa Spielmatte, jedes Feld ist erhaben; das gewählte Wort wird jetzt im Rosa von Kräizwuert hervorgehoben. Die Tasten des Buchstabenfelds bekommen Relief wie die der Tastatur, der Schwierigkeitsgrad wird in einer Pille mit drei Segmenten gewählt, ein Balken zeigt die richtigen Wörter, und eine gelöste Definition wird durchgestrichen statt ausgegraut, so bleibt sie lesbar. „Lösung“ wird eine umrandete Schaltfläche; das neue Raster und die Regeln samt Quellenangaben der Definitionen wandern in die Symbole der Kopfzeile."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_7030.png",
-     "alt": "Kräizwuert vorher und nachher, mit 4 von 10 gefundenen Wörtern und dem Ruf „Wonnerbar!“ auf dem Bildschirm. Links der alte Bildschirm: graue und blaue Schaltflächen für den Schwierigkeitsgrad, die Definition auf einem weißen Streifen, ein Raster aus flachen Feldern mit dem gewählten Wort in Blau, das Buchstabenfeld, dann die Schaltflächen „Nouvelle grille“ in Violett und „Solution“ in Grau und die Liste der Definitionen, die gelösten in Hellgrau. Rechts der neue: die Kopfzeile von Kräizwuert in Rosa mit den Symbolen „?“ und neues Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Rosa, 4 von 10 Wörtern um einen rosa Balken, die Definition „voiture · 5 lettres“ auf einer weißen Karte über dem Raster auf einer hellrosa Matte, erhabene Felder mit den gefundenen Wörtern in Grün und dem gewählten Wort in Rosa, die Meldung „aktuell — s'écrit en minuscules.“, das Buchstabenfeld mit erhabenen Tasten und eine umrandete Schaltfläche „Solution“.",
-     "legende": "Links vorher, rechts jetzt."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_7030.png",
-   "image_alt": "Kräizwuert vorher und nachher, mit 4 von 10 gefundenen Wörtern und dem Ruf „Wonnerbar!“ auf dem Bildschirm. Links der alte Bildschirm: graue und blaue Schaltflächen für den Schwierigkeitsgrad, die Definition auf einem weißen Streifen, ein Raster aus flachen Feldern mit dem gewählten Wort in Blau, das Buchstabenfeld, dann die Schaltflächen „Nouvelle grille“ in Violett und „Solution“ in Grau und die Liste der Definitionen, die gelösten in Hellgrau. Rechts der neue: die Kopfzeile von Kräizwuert in Rosa mit den Symbolen „?“ und neues Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Rosa, 4 von 10 Wörtern um einen rosa Balken, die Definition „voiture · 5 lettres“ auf einer weißen Karte über dem Raster auf einer hellrosa Matte, erhabene Felder mit den gefundenen Wörtern in Grün und dem gewählten Wort in Rosa, die Meldung „aktuell — s'écrit en minuscules.“, das Buchstabenfeld mit erhabenen Tasten und eine umrandete Schaltfläche „Solution“.",
    "image_legende": "Links vorher, rechts jetzt."
   }
  ]
