@@ -57,10 +57,21 @@ class ReponsesDuTelephoneTest {
         Sensations.journal = journal
     }
 
+    private val activites = mutableListOf<org.robolectric.android.controller.ActivityController<SettingsActivity>>()
+
+    private fun ouvrir(): SettingsActivity =
+        Robolectric.buildActivity(SettingsActivity::class.java).setup().also { activites += it }.get()
+
     @After
     fun ranger() {
+        // Ce qui reste à jouer (le bilan, ses étoiles) se joue ici, pas dans
+        // le test suivant ; puis l'activité s'en va, sans quoi elles
+        // s'empilent jusqu'à manquer de mémoire.
+        looper.idleFor(Duration.ofSeconds(60))
         Sensations.journal = null
         Sensations.oublierRafale()
+        activites.forEach { runCatching { it.pause().stop().destroy() } }
+        activites.clear()
     }
 
     /** Joue toute la manche ; [faux] dit quelles questions rater. Rend un geste par réponse. */
@@ -70,7 +81,7 @@ class ReponsesDuTelephoneTest {
         position: (Q, Boolean) -> Int,
         faux: Set<Int> = emptySet()
     ): List<Sensations.Geste> {
-        val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val activite = ouvrir()
         activite.supportFragmentManager.beginTransaction()
             .add(android.R.id.content, fragment, "jeu").commitNow()
         looper.idleFor(Duration.ofMillis(1_500))
@@ -169,6 +180,50 @@ class ReponsesDuTelephoneTest {
             { q, juste -> q.options.indexOfFirst { (it == q.answer) == juste } }
         )
         assertEquals("la jauge pleine à la cinquième : une carte en plus", G.GRAND_MOMENT, gestes[4])
+        assertEquals("le sans-faute", G.GRAND_MOMENT, gestes.last())
+    }
+
+    /** Les gestes qui disent une réponse, sans les lettres ni la pochette. */
+    private fun reponses() = journal.filter { it.cran >= G.MOT_TROUVE.cran || it == G.ESSAI_RATE }
+
+    @Test
+    fun wuertmix() {
+        val fragment = SettingsActivity.WordScrambleFragment()
+        fragment.hasard = Ecrit()
+        val activite = ouvrir()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "jeu").commitNow()
+        looper.idleFor(Duration.ofMillis(1_500))
+        val classe = fragment.javaClass
+        fun <T> lire(nom: String): T {
+            @Suppress("UNCHECKED_CAST")
+            return classe.getDeclaredMethod(nom).apply { isAccessible = true }.invoke(fragment) as T
+        }
+        val valider = classe.getDeclaredMethod("validateAnswer").apply { isAccessible = true }
+        fun poser(mot: String) {
+            val reponse = lire<MutableList<Char?>>("getCurrentAnswer")
+            reponse.clear(); mot.forEach { reponse += it }
+        }
+        val total = lire<List<String>>("getGameWords").size
+        val gestes = mutableListOf<Sensations.Geste>()
+        repeat(total) { i ->
+            val mot = lire<String>("getCurrentWord")
+            if (i == 0 && mot.reversed() != mot) {
+                // Un essai de travers d'abord : rien ne s'entend ni ne se sent.
+                journal.clear()
+                poser(mot.reversed())
+                valider.invoke(fragment)
+                assertEquals(listOf(G.ESSAI_RATE), reponses())
+            }
+            journal.clear()
+            poser(mot)
+            valider.invoke(fragment)
+            looper.idleFor(Duration.ofMillis(1_000))
+            assertEquals("mot ${i + 1} : un seul geste (${reponses()})", 1, reponses().size)
+            gestes += reponses().single()
+        }
+        assertEquals(G.MOT_TROUVE, gestes[0])
+        assertEquals("×2", G.PALIER, gestes[1])
         assertEquals("le sans-faute", G.GRAND_MOMENT, gestes.last())
     }
 }

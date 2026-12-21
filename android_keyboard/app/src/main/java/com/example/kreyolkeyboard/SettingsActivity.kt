@@ -6849,17 +6849,16 @@ class SettingsActivity : AppCompatActivity() {
             selectedPositions.forEach { scrambledAdapter?.markAsSelected(it) }
             answerAdapter?.updateLetters(reponseAffichee())
             btnValidate.isEnabled = false
+            // Retirer une lettre est un effleurement, comme la poser.
+            view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
         }
         
         private fun validateAnswer() {
             val answer = currentAnswer.filterNotNull().joinToString("")
             val juste = answer.equals(currentWord, ignoreCase = true)
-            view?.let {
-                Sensations.jouer(
-                    it,
-                    if (juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
-                )
-            }
+            // Un essai qui ne passe pas ne fait rien (60.0.0) ; un mot trouvé
+            // ne joue qu'un geste, au cran le plus haut (62.0.0).
+            if (!juste) view?.let { Sensations.jouer(it, Sensations.Geste.ESSAI_RATE) }
 
             if (juste) {
                 score += 100
@@ -6868,14 +6867,19 @@ class SettingsActivity : AppCompatActivity() {
 
                 encarter(currentWord)
                 wordsCorrect++
-                compterCombo(currentWord, juste = true)
-                // L'objectif du chemin atteint prend la place du bonus.
+                var geste = compterCombo(currentWord, juste = true)
+                // L'objectif du chemin atteint a sa pastille, sauf si un bonus
+                // vient d'avoir la sienne : la dorée reste.
                 CheminEnJeu.apresMot(tvObjectif, "wuertmix", currentWord)?.let { pastille ->
-                    activity?.findViewById<ViewGroup>(android.R.id.content)?.let { hote ->
-                        Fanfare.retirer(pastilleBonus)
-                        pastilleBonus = pastille(hote, gridScrambled, 0.5f)
+                    if (geste != Sensations.Geste.GRAND_MOMENT) {
+                        activity?.findViewById<ViewGroup>(android.R.id.content)?.let { hote ->
+                            Fanfare.retirer(pastilleBonus)
+                            pastilleBonus = pastille(hote, gridScrambled, 0.5f)
+                        }
                     }
+                    geste = Sensations.plusFort(geste, Sensations.Geste.PALIER)
                 }
+                view?.let { Sensations.jouer(it, geste) }
                 currentWordIndex++
                 loadNextWord()
             } else {
@@ -6965,6 +6969,7 @@ class SettingsActivity : AppCompatActivity() {
                 sur = gameWords.size,
                 mots = gagnes.map { BilanPartie.Mot(it, TranslationDictionary.traduire(ctx, it)) },
                 etoiles = memoire.etoiles,
+                record = memoire.record,
                 rejouer = { startNewGame() }
             )
         }
@@ -6996,12 +7001,21 @@ class SettingsActivity : AppCompatActivity() {
          * Fait avancer le combo : un mot trouvé le monte et tire le bonus
          * surprise (un brillant sur sa carte, ou le mot compté double) ; un
          * mot passé vide la jauge, sans rien de plus.
+         *
+         * Rend le geste d'un mot trouvé : le cran le plus haut de ce qu'il a
+         * déclenché (voir [Sensations.Geste]).
          */
-        private fun compterCombo(forme: String, juste: Boolean) {
-            val ctx = context ?: return
+        private fun compterCombo(forme: String, juste: Boolean): Sensations.Geste {
+            val ctx = context ?: return Sensations.Geste.ESSAI_RATE
             combo = combo.apres(juste)
             val anime = !Pochette.animationsReduites(ctx)
             val annonces = mutableListOf<String>()
+            var geste = if (juste) Sensations.Geste.MOT_TROUVE else Sensations.Geste.ESSAI_RATE
+            if (juste && Combo.palierAtteint(combo.serie)) geste = Sensations.Geste.PALIER
+            // Le dernier mot d'une partie sans mot passé : un grand moment.
+            if (juste && currentWordIndex + 1 >= gameWords.size && wordsCorrect == gameWords.size) {
+                geste = Sensations.Geste.GRAND_MOMENT
+            }
             var lot = if (juste) BonusSurprise.tirerSansCarte(hasard) else null
             if (lot == BonusSurprise.Lot.BRILLANT) {
                 if (Carnet.faireBriller(ctx, forme)) {
@@ -7019,12 +7033,13 @@ class SettingsActivity : AppCompatActivity() {
             memoire.annonces = annonces
             jaugeCombo.montrer(combo, anime, annonces)
             Fanfare.retirer(pastilleBonus)
-            if (lot == null) return
-            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            if (lot == null) return geste
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return Sensations.Geste.GRAND_MOMENT
             pastilleBonus = Fanfare.afficher(
                 hote, gridScrambled, getString(R.string.bonus_titre), annonces.last(),
                 BonusSurprise.STYLE, anime, 0.5f
             )
+            return Sensations.Geste.GRAND_MOMENT
         }
 
         /**
