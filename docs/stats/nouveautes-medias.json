@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "54.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
+        "alt": "Les récompenses de Wuertmix, en trois écrans. 1. Mot 4 sur 10 : sous « Meilleur résultat : ★☆☆ », la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte Drauwe » ; une pastille brune bordée d'or annonce « Bonus surprise ! » au-dessus des lettres. 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Score final : 900 », « Mots réussis : 9/10 », « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record : ★★☆ », avec les mots de la partie et leur traduction. 3. Le jeu après la partie : « Meilleur résultat : ★★☆ », et sous les boutons, la carte « Règles du jeu ».",
+        "legende": "Wuertmix a désormais son combo, son bonus surprise et ses étoiles."
+      }
+    ]
+  },
   "53.1.0": {
     "images": [
       {

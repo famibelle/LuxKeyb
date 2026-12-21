@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "53.1.0",
+ "derniere_version": "54.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "54.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertmix gets Wuertlück's rewards",
+       "texte": "The combo raises your points when found words follow each other, and skipping a word empties the gauge without losing anything. After each word found, a surprise bonus can come up: a shine on the word's card (1 chance in 20) or the word counted double (3 in 20), with the odds shown under the gauge. At the end of the game, one to three stars, the best result under the progress bar and the grand finale of the running streak. The rules are shown under the buttons."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
+     "alt": "Wuertmix's rewards, in three screens. 1. Word 4 of 10: under “Meilleur résultat : ★☆☆”, the gauge says “COMBO · 3 D'AFFILÉE”, 5 points, ×2, and “Un brillant sur la carte Drauwe”; a brown badge with a gold border announces “Bonus surprise !” above the letters. 2. The summary: two gold stars out of three above “9 / 10”, then “Score final : 900”, “Mots réussis : 9/10”, “Combo : 22 points”, “Bouquet final : série de 3, +3 points” and “Nouveau record : ★★☆”, with the words of the game and their translation. 3. The game after the round: “Meilleur résultat : ★★☆”, and under the buttons, the “Règles du jeu” card.",
+     "legende": "Wuertmix now has its combo, surprise bonus and stars."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
+   "image_alt": "Wuertmix's rewards, in three screens. 1. Word 4 of 10: under “Meilleur résultat : ★☆☆”, the gauge says “COMBO · 3 D'AFFILÉE”, 5 points, ×2, and “Un brillant sur la carte Drauwe”; a brown badge with a gold border announces “Bonus surprise !” above the letters. 2. The summary: two gold stars out of three above “9 / 10”, then “Score final : 900”, “Mots réussis : 9/10”, “Combo : 22 points”, “Bouquet final : série de 3, +3 points” and “Nouveau record : ★★☆”, with the words of the game and their translation. 3. The game after the round: “Meilleur résultat : ★★☆”, and under the buttons, the “Règles du jeu” card.",
+   "image_legende": "Wuertmix now has its combo, surprise bonus and stars."
+  },
   {
    "version": "53.1.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
    "image_alt": "Wuertlück's stars, in two screens. 1. The summary of a perfect game: three gold stars above the counter “10 / 10”, then “Sans faute : 10 sur 10 !”, “Combo : 36 points”, “Bouquet final : série de 10, +10 points” and “Nouveau record en Normal : ★★★”, with the words of the game and their translation below. 2. The game after the round: the difficulty buttons read “Facile ★★☆” and “Normal ★★★”; the combo gauge is full, “COMBO · 10 D'AFFILÉE”, 36 points, ×3.",
    "image_legende": "One to three stars per game, and the best result stays on the difficulty button."
-  },
-  {
-   "version": "52.2.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertlück spins a fairground reel when a bonus comes up",
-       "texte": "The reel rolls and stops on the prize won. When it is double points, the shine stops right next to it (“So close!”) and the button becomes “Spin again: a new word”: the next right answer tries its luck again. The reel only spins for a win, and a tap sends it away. At the end of the game, if a question was missed, “One more go”: answer one word from your collection correctly to replay the missed question and win its card. The score does not change."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_relance_5220.png",
-     "alt": "Wuertlück's near miss and “One more go”, in five screens. 1. After a right answer, a brown fairground reel with light bulbs has stopped on “Points ×2”, framed in orange; just below it reads “Brillant”. Under the reel: “Presque !”, “Points doublés : +1”, “Le brillant était juste à côté.” 2. The reel is gone; the bottom button says “Relancer : un nouveau mot”. 3. At the end of the game: “9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.”, with the buttons “Réviser un mot : Hond” and “Voir le résultat”. 4. “Que veut dire « Hond » ?”: the answer “chien” is green, and “Richteg ! Hond : chien. Vous rejouez la question manquée.” 5. The missed sentence comes back; “Press” is green and “Rattrapé ! La carte « Press » est à vous.”",
-     "legende": "The reel shows what was right next to it; at the end of the game, a word from your collection lets you make up for a missed question."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_relance_5220.png",
-   "image_alt": "Wuertlück's near miss and “One more go”, in five screens. 1. After a right answer, a brown fairground reel with light bulbs has stopped on “Points ×2”, framed in orange; just below it reads “Brillant”. Under the reel: “Presque !”, “Points doublés : +1”, “Le brillant était juste à côté.” 2. The reel is gone; the bottom button says “Relancer : un nouveau mot”. 3. At the end of the game: “9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.”, with the buttons “Réviser un mot : Hond” and “Voir le résultat”. 4. “Que veut dire « Hond » ?”: the answer “chien” is green, and “Richteg ! Hond : chien. Vous rejouez la question manquée.” 5. The missed sentence comes back; “Press” is green and “Rattrapé ! La carte « Press » est à vous.”",
-   "image_legende": "The reel shows what was right next to it; at the end of the game, a word from your collection lets you make up for a missed question."
   }
  ]
 }

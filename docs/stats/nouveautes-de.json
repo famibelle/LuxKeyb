@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "53.1.0",
+ "derniere_version": "54.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "54.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertmix bekommt die Belohnungen von Wuertlück",
+       "texte": "Die Combo lässt die Punkte steigen, wenn gefundene Wörter aufeinander folgen, und ein Wort zu überspringen leert die Leiste, ohne dass etwas verloren geht. Nach jedem gefundenen Wort kann ein Überraschungsbonus fallen: ein Glanz auf der Karte des Wortes (1 von 20) oder das Wort zählt doppelt (3 von 20), die Chancen stehen unter der Leiste. Am Ende der Partie ein bis drei Sterne, das beste Ergebnis unter dem Fortschrittsbalken und das große Finale der laufenden Serie. Die Regeln stehen unter den Tasten."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
+     "alt": "Die Belohnungen von Wuertmix, in drei Bildschirmen. 1. Wort 4 von 10: Unter „Meilleur résultat : ★☆☆“ zeigt die Leiste „COMBO · 3 D'AFFILÉE“, 5 Punkte, ×2, und „Un brillant sur la carte Drauwe“; ein braunes Schild mit goldenem Rand meldet „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz: zwei von drei goldenen Sternen über „9 / 10“, dann „Score final : 900“, „Mots réussis : 9/10“, „Combo : 22 points“, „Bouquet final : série de 3, +3 points“ und „Nouveau record : ★★☆“, mit den Wörtern der Partie und ihrer Übersetzung. 3. Das Spiel nach der Partie: „Meilleur résultat : ★★☆“, und unter den Tasten die Karte „Règles du jeu“.",
+     "legende": "Wuertmix hat jetzt seine Combo, seinen Überraschungsbonus und seine Sterne."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
+   "image_alt": "Die Belohnungen von Wuertmix, in drei Bildschirmen. 1. Wort 4 von 10: Unter „Meilleur résultat : ★☆☆“ zeigt die Leiste „COMBO · 3 D'AFFILÉE“, 5 Punkte, ×2, und „Un brillant sur la carte Drauwe“; ein braunes Schild mit goldenem Rand meldet „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz: zwei von drei goldenen Sternen über „9 / 10“, dann „Score final : 900“, „Mots réussis : 9/10“, „Combo : 22 points“, „Bouquet final : série de 3, +3 points“ und „Nouveau record : ★★☆“, mit den Wörtern der Partie und ihrer Übersetzung. 3. Das Spiel nach der Partie: „Meilleur résultat : ★★☆“, und unter den Tasten die Karte „Règles du jeu“.",
+   "image_legende": "Wuertmix hat jetzt seine Combo, seinen Überraschungsbonus und seine Sterne."
+  },
   {
    "version": "53.1.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
    "image_alt": "Die Sterne von Wuertlück, in zwei Bildschirmen. 1. Die Bilanz einer fehlerfreien Partie: drei goldene Sterne über dem Zähler „10 / 10“, dann „Sans faute : 10 sur 10 !“, „Combo : 36 points“, „Bouquet final : série de 10, +10 points“ und „Nouveau record en Normal : ★★★“, darunter die Wörter der Partie mit Übersetzung. 2. Das Spiel nach der Partie: Die Tasten der Schwierigkeitsgrade zeigen „Facile ★★☆“ und „Normal ★★★“; die Combo-Leiste ist voll, „COMBO · 10 D'AFFILÉE“, 36 Punkte, ×3.",
    "image_legende": "Ein bis drei Sterne pro Partie, und das beste Ergebnis bleibt auf der Taste des Schwierigkeitsgrads."
-  },
-  {
-   "version": "52.2.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertlück dreht eine Jahrmarktswalze, wenn ein Bonus fällt",
-       "texte": "Die Walze läuft und hält beim gewonnenen Preis. Bei doppelten Punkten bleibt der Glanz gleich daneben stehen („Fast!“), und die Taste wird zu „Neu drehen: ein neues Wort“: Die nächste richtige Antwort versucht ihr Glück erneut. Die Walze dreht sich nur bei einem Gewinn, und ein Tippen lässt sie verschwinden. Am Ende der Partie, wenn eine Frage verpasst wurde, „Noch ein Versuch“: Beantworten Sie ein Wort aus Ihrer Sammlung richtig, um die verpasste Frage noch einmal zu spielen und ihre Karte zu gewinnen. Die Punktzahl ändert sich nicht."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_relance_5220.png",
-     "alt": "Der Beinahe-Gewinn und „Noch ein Versuch“ in Wuertlück, in fünf Bildschirmen. 1. Nach einer richtigen Antwort ist eine braune Jahrmarktswalze mit Glühbirnen bei „Points ×2“ stehen geblieben, orange umrahmt; gleich darunter steht „Brillant“. Unter der Walze: „Presque !“, „Points doublés : +1“, „Le brillant était juste à côté.“ 2. Die Walze ist weg; die untere Taste zeigt „Relancer : un nouveau mot“. 3. Am Ende der Partie: „9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.“, mit den Tasten „Réviser un mot : Hond“ und „Voir le résultat“. 4. „Que veut dire « Hond » ?“: Die Antwort „chien“ ist grün, dazu „Richteg ! Hond : chien. Vous rejouez la question manquée.“ 5. Der verpasste Satz kommt zurück; „Press“ ist grün und „Rattrapé ! La carte « Press » est à vous.“",
-     "legende": "Die Walze zeigt, was gleich daneben lag; am Ende der Partie holt ein Wort aus der Sammlung eine verpasste Frage nach."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_relance_5220.png",
-   "image_alt": "Der Beinahe-Gewinn und „Noch ein Versuch“ in Wuertlück, in fünf Bildschirmen. 1. Nach einer richtigen Antwort ist eine braune Jahrmarktswalze mit Glühbirnen bei „Points ×2“ stehen geblieben, orange umrahmt; gleich darunter steht „Brillant“. Unter der Walze: „Presque !“, „Points doublés : +1“, „Le brillant était juste à côté.“ 2. Die Walze ist weg; die untere Taste zeigt „Relancer : un nouveau mot“. 3. Am Ende der Partie: „9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.“, mit den Tasten „Réviser un mot : Hond“ und „Voir le résultat“. 4. „Que veut dire « Hond » ?“: Die Antwort „chien“ ist grün, dazu „Richteg ! Hond : chien. Vous rejouez la question manquée.“ 5. Der verpasste Satz kommt zurück; „Press“ ist grün und „Rattrapé ! La carte « Press » est à vous.“",
-   "image_legende": "Die Walze zeigt, was gleich daneben lag; am Ende der Partie holt ein Wort aus der Sammlung eine verpasste Frage nach."
   }
  ]
 }

@@ -1,4 +1,24 @@
 {
+  "54.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertmix recebe as recompensas do Wuertlück",
+            "texte": "O combo faz subir os pontos quando as palavras encontradas se seguem, e saltar uma palavra esvazia a barra sem perder nada. Depois de cada palavra encontrada, pode cair um bónus surpresa: um brilho na carta da palavra (1 hipótese em 20) ou a palavra a contar a dobrar (3 em 20), com as hipóteses mostradas por baixo da barra. No fim da partida, uma a três estrelas, o melhor resultado por baixo da barra de progresso e o grande final da série em curso. As regras aparecem por baixo dos botões."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "As recompensas do Wuertmix, em três ecrãs. 1. Palavra 4 de 10: por baixo de «Meilleur résultat : ★☆☆», a barra diz «COMBO · 3 D'AFFILÉE», 5 pontos, ×2, e «Un brillant sur la carte Drauwe»; um selo castanho com rebordo dourado anuncia «Bonus surprise !» por cima das letras. 2. O balanço: duas estrelas douradas em três por cima de «9 / 10», depois «Score final : 900», «Mots réussis : 9/10», «Combo : 22 points», «Bouquet final : série de 3, +3 points» e «Nouveau record : ★★☆», com as palavras da partida e a sua tradução. 3. O jogo depois da partida: «Meilleur résultat : ★★☆», e por baixo dos botões, o cartão «Règles du jeu».",
+        "legende": "O Wuertmix tem agora o seu combo, o seu bónus surpresa e as suas estrelas."
+      }
+    ]
+  },
   "53.1.0": {
     "intro": "",
     "sections": [

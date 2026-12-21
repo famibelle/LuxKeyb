@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "53.1.0",
+ "derniere_version": "54.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "54.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertmix recebe as recompensas do Wuertlück",
+       "texte": "O combo faz subir os pontos quando as palavras encontradas se seguem, e saltar uma palavra esvazia a barra sem perder nada. Depois de cada palavra encontrada, pode cair um bónus surpresa: um brilho na carta da palavra (1 hipótese em 20) ou a palavra a contar a dobrar (3 em 20), com as hipóteses mostradas por baixo da barra. No fim da partida, uma a três estrelas, o melhor resultado por baixo da barra de progresso e o grande final da série em curso. As regras aparecem por baixo dos botões."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
+     "alt": "As recompensas do Wuertmix, em três ecrãs. 1. Palavra 4 de 10: por baixo de «Meilleur résultat : ★☆☆», a barra diz «COMBO · 3 D'AFFILÉE», 5 pontos, ×2, e «Un brillant sur la carte Drauwe»; um selo castanho com rebordo dourado anuncia «Bonus surprise !» por cima das letras. 2. O balanço: duas estrelas douradas em três por cima de «9 / 10», depois «Score final : 900», «Mots réussis : 9/10», «Combo : 22 points», «Bouquet final : série de 3, +3 points» e «Nouveau record : ★★☆», com as palavras da partida e a sua tradução. 3. O jogo depois da partida: «Meilleur résultat : ★★☆», e por baixo dos botões, o cartão «Règles du jeu».",
+     "legende": "O Wuertmix tem agora o seu combo, o seu bónus surpresa e as suas estrelas."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
+   "image_alt": "As recompensas do Wuertmix, em três ecrãs. 1. Palavra 4 de 10: por baixo de «Meilleur résultat : ★☆☆», a barra diz «COMBO · 3 D'AFFILÉE», 5 pontos, ×2, e «Un brillant sur la carte Drauwe»; um selo castanho com rebordo dourado anuncia «Bonus surprise !» por cima das letras. 2. O balanço: duas estrelas douradas em três por cima de «9 / 10», depois «Score final : 900», «Mots réussis : 9/10», «Combo : 22 points», «Bouquet final : série de 3, +3 points» e «Nouveau record : ★★☆», com as palavras da partida e a sua tradução. 3. O jogo depois da partida: «Meilleur résultat : ★★☆», e por baixo dos botões, o cartão «Règles du jeu».",
+   "image_legende": "O Wuertmix tem agora o seu combo, o seu bónus surpresa e as suas estrelas."
+  },
   {
    "version": "53.1.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_etoiles_5230.png",
    "image_alt": "As estrelas do Wuertlück, em dois ecrãs. 1. O balanço de uma partida sem erros: três estrelas douradas por cima do contador «10 / 10», depois «Sans faute : 10 sur 10 !», «Combo : 36 points», «Bouquet final : série de 10, +10 points» e «Nouveau record en Normal : ★★★», com as palavras da partida e a sua tradução por baixo. 2. O jogo depois da partida: os botões de dificuldade mostram «Facile ★★☆» e «Normal ★★★»; o medidor do combo está cheio, «COMBO · 10 D'AFFILÉE», 36 pontos, ×3.",
    "image_legende": "Uma a três estrelas por partida, e o melhor resultado fica no botão da dificuldade."
-  },
-  {
-   "version": "52.2.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertlück faz girar um rolo de feira quando cai um bónus",
-       "texte": "O rolo roda e para no prémio ganho. Quando são pontos a dobrar, o brilho fica mesmo ao lado («Quase!») e o botão passa a «Rodar outra vez: uma palavra nova»: é a resposta certa seguinte que volta a tentar a sorte. O rolo só gira quando há um ganho, e um toque fá-lo desaparecer. No fim da partida, se falhou uma pergunta, «Mais uma tentativa»: acerte numa palavra da sua coleção para voltar a jogar a pergunta falhada e ganhar a carta. A pontuação não muda."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_relance_5220.png",
-     "alt": "O quase-ganho e «Mais uma tentativa» no Wuertlück, em cinco ecrãs. 1. Depois de uma resposta certa, um rolo de feira castanho com lâmpadas parou em «Points ×2», com moldura laranja; logo abaixo lê-se «Brillant». Por baixo do rolo: «Presque !», «Points doublés : +1», «Le brillant était juste à côté.» 2. O rolo desapareceu; o botão de baixo diz «Relancer : un nouveau mot». 3. No fim da partida: «9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.», com os botões «Réviser un mot : Hond» e «Voir le résultat». 4. «Que veut dire « Hond » ?»: a resposta «chien» está a verde, e «Richteg ! Hond : chien. Vous rejouez la question manquée.» 5. A frase falhada volta; «Press» está a verde e «Rattrapé ! La carte « Press » est à vous.»",
-     "legende": "O rolo mostra o que estava mesmo ao lado; no fim da partida, uma palavra da coleção permite recuperar uma pergunta falhada."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_relance_5220.png",
-   "image_alt": "O quase-ganho e «Mais uma tentativa» no Wuertlück, em cinco ecrãs. 1. Depois de uma resposta certa, um rolo de feira castanho com lâmpadas parou em «Points ×2», com moldura laranja; logo abaixo lê-se «Brillant». Por baixo do rolo: «Presque !», «Points doublés : +1», «Le brillant était juste à côté.» 2. O rolo desapareceu; o botão de baixo diz «Relancer : un nouveau mot». 3. No fim da partida: «9 sur 10, il manque « Press ». Répondez juste à un mot de votre carnet, et vous rejouez la question manquée.», com os botões «Réviser un mot : Hond» e «Voir le résultat». 4. «Que veut dire « Hond » ?»: a resposta «chien» está a verde, e «Richteg ! Hond : chien. Vous rejouez la question manquée.» 5. A frase falhada volta; «Press» está a verde e «Rattrapé ! La carte « Press » est à vous.»",
-   "image_legende": "O rolo mostra o que estava mesmo ao lado; no fim da partida, uma palavra da coleção permite recuperar uma pergunta falhada."
   }
  ]
 }
