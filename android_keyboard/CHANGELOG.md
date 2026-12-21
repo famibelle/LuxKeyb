@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [63.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertriet fête le mot trouvé au cran qu'il mérite.** Le brillant gagné est un grand moment ; trois étoiles (le mot trouvé en trois essais ou moins), un palier ; sinon, les deux notes du mot trouvé. Chaque rouleau garde son tic en s'arrêtant, un mot que le jeu ne connaît pas ne fait rien, et un nouveau record de série sonne au bilan.
+
 ## [62.0.0] - 2026-12-21
 
 ### ✨ Nouveautés

@@ -1,9 +1,79 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "60.0.0",
+ "derniere_version": "62.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "62.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertmix répond à chaque geste",
+       "texte": "Poser ou retirer une lettre fait un tic ; un mot remis dans l'ordre sonne ; le combo qui passe à ×2 ou ×3 et l'objectif du chemin atteint font un palier ; le bonus surprise et le dernier mot d'une partie sans mot passé, un grand moment sous la pastille dorée. Un essai de travers ne fait rien, et le record sonne au bilan."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": null,
+       "texte": "Dans Wuertmix, la pastille de l'objectif du chemin ne cache plus la pastille dorée d'un bonus gagné sur le même mot."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_6200.png",
+     "alt": "Deux écrans de Wuertmix. 1. Mot 4 sur 10 : la jauge « Combo · 3 d'affilée » à ×2 avec « Un brillant sur la carte Elteren », et la pastille dorée « Bonus surprise ! » sur les lettres. 2. Le bilan « Partie terminée ! » : deux étoiles sur trois, 9 sur 10, « Nouveau record », et les mots de la partie avec leur sens.",
+     "legende": "Chaque mot trouvé sonne, le bonus plus fort."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_6200.png",
+   "image_alt": "Deux écrans de Wuertmix. 1. Mot 4 sur 10 : la jauge « Combo · 3 d'affilée » à ×2 avec « Un brillant sur la carte Elteren », et la pastille dorée « Bonus surprise ! » sur les lettres. 2. Le bilan « Partie terminée ! » : deux étoiles sur trois, 9 sur 10, « Nouveau record », et les mots de la partie avec leur sens.",
+   "image_legende": "Chaque mot trouvé sonne, le bonus plus fort."
+  },
+  {
+   "version": "61.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Zuelwuert répond à chaque geste",
+       "texte": "Une bonne réponse sonne ; le combo qui passe à ×2 ou ×3 et le joker gagné font un palier ; le bonus surprise et le sans-faute, un grand moment sous la pastille dorée. Après une bonne réponse, chaque roue du compteur claque en s'arrêtant, l'unité d'abord, comme le nombre se dit. Une erreur ne fait rien, et le record sonne au bilan."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_6100.png",
+     "alt": "Deux écrans de Zuelwuert. 1. Question 3 sur 10 : 23 + 59 = 82 sur le compteur, « zweeanachtzeg » en vert, la jauge « Combo · 3 d'affilée » à ×2 avec « Joker gagné » et « Un brillant sur la carte zweeanachtzeg », et la pastille dorée « Bonus surprise ! ». 2. Le bilan : deux étoiles sur trois, 9 sur 10, et « Nouveau record en Normal ».",
+     "legende": "Le compteur claque, le bonus et le record sonnent."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_6100.png",
+   "image_alt": "Deux écrans de Zuelwuert. 1. Question 3 sur 10 : 23 + 59 = 82 sur le compteur, « zweeanachtzeg » en vert, la jauge « Combo · 3 d'affilée » à ×2 avec « Joker gagné » et « Un brillant sur la carte zweeanachtzeg », et la pastille dorée « Bonus surprise ! ». 2. Le bilan : deux étoiles sur trois, 9 sur 10, et « Nouveau record en Normal ».",
+   "image_legende": "Le compteur claque, le bonus et le record sonnent."
+  },
   {
    "version": "60.0.0",
    "date": "2026-12-21",
@@ -167,68 +237,6 @@
    "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
    "image_alt": "Les récompenses de Wuertplaz, en deux écrans. 1. Le mot UFÄNKE vient d'être verrouillé : la carte verte donne son sens, « commencer, allumer », et une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte ufänke ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie après une reprise : « Grille terminée, 10 mots » puis « Nouveau record : » deux étoiles sur trois, « bien joué », et le bouton Normal porte désormais ses deux étoiles.",
    "image_legende": "Un record par difficulté et un brillant à gagner sur chaque mot."
-  },
-  {
-   "version": "57.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Kräizwuert donne des étoiles",
-       "texte": "Trois pour une grille sans mot rempli de travers, deux avec un ou deux, une au-delà. Une grille dont la solution a été affichée n'en donne pas. Le meilleur résultat s'affiche sur le bouton de chaque difficulté."
-      },
-      {
-       "titre": "Bonus surprise dans Kräizwuert",
-       "texte": "Chaque mot trouvé a une chance sur 20 de recevoir un brillant sur sa carte. Les chances s'affichent sous les boutons de difficulté."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
-     "alt": "Les récompenses de Kräizwuert, en deux écrans. 1. Le mot ZENTRUM vient d'être trouvé : une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte Zentrum ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie avec un mot rempli de travers : « Grille terminée, 10 mots sur 10 ! » et deux étoiles sur trois, « Nouveau record en Normal », et le bouton Normal porte désormais ses deux étoiles.",
-     "legende": "Des étoiles pour chaque grille et un brillant à gagner sur chaque mot."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
-   "image_alt": "Les récompenses de Kräizwuert, en deux écrans. 1. Le mot ZENTRUM vient d'être trouvé : une pastille brune bordée d'or « Bonus surprise ! » annonce « Un brillant sur la carte Zentrum ». Sous les boutons de difficulté, la ligne « Mot trouvé : brillant 1 sur 20 ». 2. La grille est finie avec un mot rempli de travers : « Grille terminée, 10 mots sur 10 ! » et deux étoiles sur trois, « Nouveau record en Normal », et le bouton Normal porte désormais ses deux étoiles.",
-   "image_legende": "Des étoiles pour chaque grille et un brillant à gagner sur chaque mot."
-  },
-  {
-   "version": "56.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertsich a son bonus surprise",
-       "texte": "Chaque mot trouvé dans la grille peut recevoir un brillant sur sa carte (1 chance sur 20) ou voir ses points doublés (3 sur 20). Les chances s'affichent sous le titre et la règle sous la liste des mots."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_bonus_5600.png",
-     "alt": "Le bonus surprise de Wuertsich, en deux écrans. 1. Le mot KÉIS vient d'être trouvé : le bandeau dit « Mot trouvé : KÉIS (+40 pts) » et « Un brillant sur la carte Kéis », et une pastille brune bordée d'or « Bonus surprise ! » se pose sur la grille. 2. Le mot EENT : « Points doublés : +40 ». Sous la liste des mots à trouver, la règle du bonus surprise.",
-     "legende": "Chaque mot trouvé peut gagner un brillant ou des points doublés."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_bonus_5600.png",
-   "image_alt": "Le bonus surprise de Wuertsich, en deux écrans. 1. Le mot KÉIS vient d'être trouvé : le bandeau dit « Mot trouvé : KÉIS (+40 pts) » et « Un brillant sur la carte Kéis », et une pastille brune bordée d'or « Bonus surprise ! » se pose sur la grille. 2. Le mot EENT : « Points doublés : +40 ». Sous la liste des mots à trouver, la règle du bonus surprise.",
-   "image_legende": "Chaque mot trouvé peut gagner un brillant ou des points doublés."
   }
  ]
 }

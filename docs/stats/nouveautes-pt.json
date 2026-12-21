@@ -1,9 +1,79 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "60.0.0",
+ "derniere_version": "62.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "62.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertmix responde a cada gesto",
+       "texte": "Pôr ou tirar uma letra faz um tique; uma palavra posta em ordem soa; o combo que passa a ×2 ou ×3 e o objetivo do caminho alcançado são um patamar; o bónus surpresa e a última palavra de uma partida sem palavras saltadas, um grande momento sob o selo dourado. Uma tentativa errada não faz nada, e o recorde soa no balanço."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": null,
+       "texte": "No Wuertmix, o selo do objetivo do caminho já não esconde o selo dourado de um bónus ganho na mesma palavra."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_6200.png",
+     "alt": "Dois ecrãs do Wuertmix. 1. Palavra 4 de 10: o medidor «Combo · 3 d'affilée» a ×2 com «Un brillant sur la carte Elteren», e o selo dourado «Bonus surprise !» por cima das letras. 2. O balanço «Partie terminée !»: duas estrelas em três, 9 em 10, «Nouveau record» e as palavras da partida com o seu significado.",
+     "legende": "Cada palavra encontrada soa, o bónus mais alto."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_6200.png",
+   "image_alt": "Dois ecrãs do Wuertmix. 1. Palavra 4 de 10: o medidor «Combo · 3 d'affilée» a ×2 com «Un brillant sur la carte Elteren», e o selo dourado «Bonus surprise !» por cima das letras. 2. O balanço «Partie terminée !»: duas estrelas em três, 9 em 10, «Nouveau record» e as palavras da partida com o seu significado.",
+   "image_legende": "Cada palavra encontrada soa, o bónus mais alto."
+  },
+  {
+   "version": "61.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Zuelwuert responde a cada gesto",
+       "texte": "Uma resposta certa soa; o combo que passa a ×2 ou ×3 e o joker ganho são um patamar; o bónus surpresa e a partida sem erros, um grande momento sob o selo dourado. Depois de uma resposta certa, cada roda do contador estala ao parar, as unidades primeiro, como o número se diz. Um erro não faz nada, e o recorde soa no balanço."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_6100.png",
+     "alt": "Dois ecrãs do Zuelwuert. 1. Pergunta 3 de 10: 23 + 59 = 82 no contador, «zweeanachtzeg» a verde, o medidor «Combo · 3 d'affilée» a ×2 com «Joker gagné» e «Un brillant sur la carte zweeanachtzeg», e o selo dourado «Bonus surprise !». 2. O balanço: duas estrelas em três, 9 em 10 e «Nouveau record en Normal».",
+     "legende": "O contador estala, o bónus e o recorde soam."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_6100.png",
+   "image_alt": "Dois ecrãs do Zuelwuert. 1. Pergunta 3 de 10: 23 + 59 = 82 no contador, «zweeanachtzeg» a verde, o medidor «Combo · 3 d'affilée» a ×2 com «Joker gagné» e «Un brillant sur la carte zweeanachtzeg», e o selo dourado «Bonus surprise !». 2. O balanço: duas estrelas em três, 9 em 10 e «Nouveau record en Normal».",
+   "image_legende": "O contador estala, o bónus e o recorde soam."
+  },
   {
    "version": "60.0.0",
    "date": "2026-12-21",
@@ -167,68 +237,6 @@
    "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
    "image_alt": "As recompensas do Wuertplaz, em dois ecrãs. 1. A palavra UFÄNKE acabou de ser fixada: o cartão verde dá o seu sentido, «commencer, allumer», e um selo castanho com rebordo dourado, «Bonus surprise !», anuncia «Un brillant sur la carte ufänke». Por baixo dos botões de dificuldade, a linha «Mot trouvé : brillant 1 sur 20». 2. A grelha está terminada depois de uma retirada: «Grille terminée, 10 mots», depois «Nouveau record :» duas estrelas em três, «bien joué», e o botão Normal passa a mostrar as suas duas estrelas.",
    "image_legende": "Um recorde por dificuldade e um brilho a ganhar em cada palavra."
-  },
-  {
-   "version": "57.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Kräizwuert dá estrelas",
-       "texte": "Três para uma grelha sem nenhuma palavra preenchida errada, duas com uma ou duas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão de cada dificuldade."
-      },
-      {
-       "titre": "Bónus surpresa no Kräizwuert",
-       "texte": "Cada palavra encontrada tem 1 hipótese em 20 de receber um brilho na sua carta. As hipóteses aparecem por baixo dos botões de dificuldade."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
-     "alt": "As recompensas do Kräizwuert, em dois ecrãs. 1. A palavra ZENTRUM acabou de ser encontrada: um selo castanho com rebordo dourado, «Bonus surprise !», anuncia «Un brillant sur la carte Zentrum». Por baixo dos botões de dificuldade, a linha «Mot trouvé : brillant 1 sur 20». 2. A grelha está terminada com uma palavra preenchida errada: «Grille terminée, 10 mots sur 10 !» com duas estrelas em três, «Nouveau record en Normal», e o botão Normal passa a mostrar as suas duas estrelas.",
-     "legende": "Estrelas para cada grelha e um brilho a ganhar em cada palavra."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_recompenses_5700.png",
-   "image_alt": "As recompensas do Kräizwuert, em dois ecrãs. 1. A palavra ZENTRUM acabou de ser encontrada: um selo castanho com rebordo dourado, «Bonus surprise !», anuncia «Un brillant sur la carte Zentrum». Por baixo dos botões de dificuldade, a linha «Mot trouvé : brillant 1 sur 20». 2. A grelha está terminada com uma palavra preenchida errada: «Grille terminée, 10 mots sur 10 !» com duas estrelas em três, «Nouveau record en Normal», e o botão Normal passa a mostrar as suas duas estrelas.",
-   "image_legende": "Estrelas para cada grelha e um brilho a ganhar em cada palavra."
-  },
-  {
-   "version": "56.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertsich tem o seu bónus surpresa",
-       "texte": "Cada palavra encontrada na grelha pode receber um brilho na sua carta (1 hipótese em 20) ou ver os seus pontos a dobrar (3 em 20). As hipóteses aparecem por baixo do título e a regra por baixo da lista de palavras."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_bonus_5600.png",
-     "alt": "O bónus surpresa do Wuertsich, em dois ecrãs. 1. A palavra KÉIS acabou de ser encontrada: a faixa diz «Mot trouvé : KÉIS (+40 pts)» e «Un brillant sur la carte Kéis», e um selo castanho com rebordo dourado, «Bonus surprise !», pousa sobre a grelha. 2. A palavra EENT: «Points doublés : +40». Por baixo da lista de palavras a encontrar, a regra do bónus surpresa.",
-     "legende": "Cada palavra encontrada pode ganhar um brilho ou pontos a dobrar."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_bonus_5600.png",
-   "image_alt": "O bónus surpresa do Wuertsich, em dois ecrãs. 1. A palavra KÉIS acabou de ser encontrada: a faixa diz «Mot trouvé : KÉIS (+40 pts)» e «Un brillant sur la carte Kéis», e um selo castanho com rebordo dourado, «Bonus surprise !», pousa sobre a grelha. 2. A palavra EENT: «Points doublés : +40». Por baixo da lista de palavras a encontrar, a regra do bónus surpresa.",
-   "image_legende": "Cada palavra encontrada pode ganhar um brilho ou pontos a dobrar."
   }
  ]
 }

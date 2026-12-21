@@ -1,4 +1,53 @@
 {
+  "62.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertmix answers every gesture",
+            "texte": "Placing or removing a letter makes a tick; a word put back in order chimes; the combo reaching ×2 or ×3 and the path goal reached make a step; the surprise bonus and the last word of a game with no word skipped, a big moment under the gold badge. A wrong attempt does nothing, and a record chimes in the summary."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": null,
+            "texte": "In Wuertmix, the path goal badge no longer hides the gold badge of a bonus won on the same word."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two Wuertmix screens. 1. Word 4 of 10: the “Combo · 3 d'affilée” gauge at ×2 with “Un brillant sur la carte Elteren”, and the gold “Bonus surprise !” badge over the letters. 2. The summary “Partie terminée !”: two stars out of three, 9 out of 10, “Nouveau record”, and the words of the game with their meaning.",
+        "legende": "Every word found chimes, the bonus louder."
+      }
+    ]
+  },
+  "61.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Zuelwuert answers every gesture",
+            "texte": "A right answer chimes; the combo reaching ×2 or ×3 and a joker won make a step; the surprise bonus and a perfect game, a big moment under the gold badge. After a right answer, each wheel of the counter clicks as it stops, the units first, as the number is said. A mistake does nothing, and a record chimes in the summary."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two Zuelwuert screens. 1. Question 3 of 10: 23 + 59 = 82 on the counter, “zweeanachtzeg” in green, the “Combo · 3 d'affilée” gauge at ×2 with “Joker gagné” and “Un brillant sur la carte zweeanachtzeg”, and the gold “Bonus surprise !” badge. 2. The summary: two stars out of three, 9 out of 10, and “Nouveau record en Normal”.",
+        "legende": "The counter clicks, the bonus and the record chime."
+      }
+    ]
+  },
   "60.0.0": {
     "intro": "",
     "sections": [
