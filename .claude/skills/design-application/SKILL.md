@@ -132,7 +132,9 @@ du texte (titre de la carte du hub, filtre du carnet, bouton de pochette)
 seulement si `contraste.py` dit ≥ 4,5:1 ; sinon `JeuCarte.encre` et la carte
 du hub prennent une version foncée, le décor des cartes garde la claire.
 C'est le cas de Wuertriet (`#4CAF50` → `#2E7D32`) et de Wuertlück
-(`#FF8C00` → `#AD5600`). Zuelwuert (4,32:1) ne tient qu'en grand.
+(`#FF8C00` → `#AD5600`). Zuelwuert (4,32:1) ne tient qu'en grand : sur sa
+table, ce qui porte du texte prend le sarcelle foncé `#00695C` (6,61:1), le
+`#00897B` reste au tapis et à la barre.
 
 **Le carnet** : violet `Carnet.COULEUR` = `#5E35B1` (blanc dessus 8,02:1,
 lavande `#E8E0FF` pour le texte secondaire). Il n'appartient à aucun jeu ;
@@ -259,7 +261,12 @@ fonction d'aide, pas en copie dans un écran.
   « ? » pour les règles en fenêtre, ↻ pour une nouvelle partie), une
   `ligneProgression` (fine barre de la couleur du jeu), les chances du bonus
   en une `puceChance`, **un seul** `boutonPlein` par écran, le reste en
-  `boutonContour`. Wuertriet et Wuertmix l'ont ; les autres jeux suivent.
+  `boutonContour`. Pour les questionnaires et les grilles : `segments` /
+  `segment` / `marquerSegment` (la difficulté en pilule), `carte` (la
+  phrase, l'opération, la définition en carte blanche sur le tapis),
+  `boutonProposition` / `proposition` (tuile blanche à toucher, creux une
+  fois éteinte, tuile pleine au verdict), `boutonJoker` / `peindreJoker`.
+  Les sept jeux l'ont depuis 70.4.0 ; un nouveau jeu s'y pose aussi.
 - **Clavier** : puces de suggestion à coins ronds (rouge = LB, bleu ciel = FR,
   étiquette de langue en `encreAttenuee`), barre creusée en cuvette, popup
   d'appui long en léger dégradé vertical, le caractère de base en retrait des
@@ -305,11 +312,11 @@ par écran, pas d'un coup.
 
 Classée par gravité. L'orange et le vert sous du texte (2,33:1 et 2,78:1)
 sont corrigés : `Encres.kt`. Restent, du même ordre : le bleu `#2196F3` des
-mots à découvrir (2,88:1 sur son fond), le blanc sur gris clair `#BDBDBD` des
-options écartées et des boutons « Voir le résultat » ou « Solution »
-(1,88:1). Les cases de Wuertriet (jaune sous encre sombre 10,45:1, gris
-`#616161` sous blanc 6,19:1) et les boutons jaune et gris de Wuertmix sont
-corrigés en 68.0.0 et 69.0.0 par la table de jeu. Corrige ce que touche ta tâche ; propose le reste, ne
+mots à découvrir (2,88:1 sur son fond). Dans les jeux, la table de jeu
+(68.0.0 à 70.4.0) a corrigé le blanc sur gris clair `#BDBDBD` des options
+écartées et des boutons « Solution » (1,88:1), les cases de Wuertriet et de
+Wuertsich, les définitions résolues de Kräizwuert et les mots gagnés de
+Wuertplaz. Corrige ce que touche ta tâche ; propose le reste, ne
 l'impose pas. **Changer la couleur du bandeau ou des onglets engage
 l'identité : demande d'abord au propriétaire.**
 
