@@ -58,11 +58,9 @@ class CaptureCheminTest {
         ctx.getSharedPreferences("chemin", Context.MODE_PRIVATE).edit().clear().commit()
         // Onze niveaux déjà joués : on en est au douzième.
         val gagnees = listOf(3, 2, 3, 1, 3, 2, 3, 3, 2, 1, 2)
-        gagnees.forEachIndexed { i, e ->
-            Chemin.lancer(ctx, i + 1)
-            Etoiles.noter(ctx, Chemin.niveau(i + 1)!!.cle, e)
-        }
-        Chemin.quitter(ctx)
+        val prefsChemin = ctx.getSharedPreferences("chemin", Context.MODE_PRIVATE).edit()
+        gagnees.forEachIndexed { i, e -> prefsChemin.putInt("n_${i + 1}", e) }
+        prefsChemin.commit()
         assertEquals(12, Chemin.actuel(ctx))
 
         val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()

@@ -55,7 +55,9 @@ object Chemin {
         val jeu: JeuDuChemin,
         val palier: Palier,
         /** Le niveau facile qui suit le plus difficile de son monde. */
-        val pourSouffler: Boolean
+        val pourSouffler: Boolean,
+        /** Le thème de l'objectif ([ThemesDuChemin]), pour Wuertlück et Wuertmix. */
+        val theme: String? = null
     ) {
         /** La clé d'étoiles que le jeu note à la fin d'une partie de ce niveau. */
         val cle: String get() = if (jeu.aDesDifficultes) jeu.prefixe + "_" + palier.nomCle else jeu.prefixe
@@ -85,6 +87,24 @@ object Chemin {
         )
     }
 
+    /** Les mots à trouver dans le thème d'un niveau. */
+    const val OBJECTIF = 3
+
+    /** Combien de questions ou de mots d'une manche les jeux prennent dans le thème. */
+    const val DANS_LA_MANCHE = 5
+
+    /**
+     * Le thème de chaque niveau de Wuertlück et de Wuertmix, choisi pour
+     * avoir assez de mots à sa difficulté. Le premier niveau n'en a pas :
+     * on commence simplement.
+     */
+    private val THEMES = mapOf(
+        5 to "famille", 6 to "famille", 9 to "meteo", 10 to "metiers",
+        13 to "repas", 14 to "loisirs", 18 to "loisirs", 22 to "sante",
+        23 to "temps", 26 to "transports", 27 to "sante", 31 to "calendrier",
+        35 to "ecole", 36 to "metiers"
+    )
+
     val NIVEAUX: List<Niveau> = Monde.values().flatMapIndexed { m, monde ->
         (0 until PAR_MONDE).map { rang ->
             val i = m * PAR_MONDE + rang
@@ -95,7 +115,8 @@ object Chemin {
                 // commence toujours par le même.
                 jeu = JeuDuChemin.values()[(i + m) % JeuDuChemin.values().size],
                 palier = PALIERS[m][rang],
-                pourSouffler = rang == RANG_SOUFFLE
+                pourSouffler = rang == RANG_SOUFFLE,
+                theme = THEMES[i + 1]
             )
         }
     }
@@ -132,11 +153,55 @@ object Chemin {
 
     /** Lance [numero] : les étoiles du jeu iront à ce niveau jusqu'à [quitter]. */
     fun lancer(ctx: Context, numero: Int) {
-        if (niveau(numero) != null && ouvert(ctx, numero)) prefs(ctx).edit().putInt(EN_COURS, numero).apply()
+        if (niveau(numero) != null && ouvert(ctx, numero)) {
+            prefs(ctx).edit().putInt(EN_COURS, numero).remove(TROUVES).apply()
+        }
     }
 
     fun quitter(ctx: Context) {
-        prefs(ctx).edit().remove(EN_COURS).apply()
+        prefs(ctx).edit().remove(EN_COURS).remove(TROUVES).apply()
+    }
+
+    // ---- L'objectif à thème : les mots du thème trouvés dans la partie en cours.
+
+    private const val TROUVES = "trouves"
+
+    /** Le niveau en cours, s'il a un thème et que [prefixe] est son jeu. */
+    private fun niveauAThemePour(ctx: Context, prefixe: String): Niveau? =
+        enCours(ctx)?.takeIf { it.theme != null && it.jeu.prefixe == prefixe }
+
+    /** Les mots du thème à faire passer devant dans la manche de [prefixe], ou `null`. */
+    fun themeDemande(ctx: Context, prefixe: String): List<String>? =
+        niveauAThemePour(ctx, prefixe)?.let { ThemesDuChemin.formes(ctx, it.theme!!) }
+
+    /** Une partie commence : l'objectif repart de zéro. */
+    fun nouvellePartie(ctx: Context) {
+        prefs(ctx).edit().remove(TROUVES).apply()
+    }
+
+    /** L'avancée de l'objectif : trouvés, à trouver, et le titre du thème. */
+    data class Avancee(val niveau: Int, val trouves: Int, val objectif: Int, val titre: String) {
+        val atteint: Boolean get() = trouves >= objectif
+    }
+
+    fun avancee(ctx: Context, prefixe: String): Avancee? {
+        val niveau = niveauAThemePour(ctx, prefixe) ?: return null
+        val n = prefs(ctx).getStringSet(TROUVES, emptySet())!!.size
+        return Avancee(niveau.numero, n, OBJECTIF, ThemesDuChemin.titre(ctx, niveau.theme!!))
+    }
+
+    /**
+     * Un mot trouvé dans [prefixe]. S'il est du thème du niveau en cours et
+     * pas encore compté, l'objectif avance. Rend l'avancée si elle a changé.
+     */
+    fun motTrouve(ctx: Context, prefixe: String, forme: String): Avancee? {
+        val niveau = niveauAThemePour(ctx, prefixe) ?: return null
+        val cle = forme.lowercase()
+        if (cle !in ThemesDuChemin.mots(ctx, niveau.theme!!)) return null
+        val deja = prefs(ctx).getStringSet(TROUVES, emptySet())!!
+        if (cle in deja) return null
+        prefs(ctx).edit().putStringSet(TROUVES, deja + cle).apply()
+        return avancee(ctx, prefixe)
     }
 
     /**
@@ -153,8 +218,18 @@ object Chemin {
      */
     fun surEtoiles(ctx: Context, cle: String, etoiles: Int): Boolean {
         val niveau = enCours(ctx) ?: return false
-        if (niveau.cle != cle || etoiles <= etoiles(ctx, niveau.numero)) return false
-        prefs(ctx).edit().putInt("n_${niveau.numero}", etoiles.coerceAtMost(3)).apply()
+        if (niveau.cle != cle) return false
+        var gagnees = etoiles
+        if (niveau.theme != null) {
+            // Un niveau à thème se gagne par son objectif, qui vaut au moins
+            // une étoile ; la partie suivante repart de zéro.
+            val atteint = prefs(ctx).getStringSet(TROUVES, emptySet())!!.size >= OBJECTIF
+            nouvellePartie(ctx)
+            if (!atteint) return false
+            gagnees = maxOf(1, etoiles)
+        }
+        if (gagnees <= etoiles(ctx, niveau.numero)) return false
+        prefs(ctx).edit().putInt("n_${niveau.numero}", gagnees.coerceAtMost(3)).apply()
         return true
     }
 }

@@ -47,9 +47,14 @@ object WordScrambleData {
      * jouable autrement qu'en essayant les permutations. Un mot sans glose ne
      * peut donc pas être proposé.
      */
-    fun loadWords(context: Context, difficulty: ScrambleDifficulty): List<String> {
+    fun loadWords(
+        context: Context,
+        difficulty: ScrambleDifficulty,
+        /** Les mots d'un thème à faire passer devant (chemin des niveaux), ou `null`. */
+        theme: List<String>? = null
+    ): List<String> {
         cachedWords?.let { 
-            return pickPlayable(context, it, difficulty)
+            return pickPlayable(context, it, difficulty, theme)
         }
         
         val words = mutableListOf<String>()
@@ -80,7 +85,7 @@ object WordScrambleData {
             return listOf("leit", "sech", "wann", "kéier", "ëmmer", "wäert", "gesot", "haus")
         }
         
-        return pickPlayable(context, words, difficulty)
+        return pickPlayable(context, words, difficulty, theme)
     }
 
     /**
@@ -91,8 +96,20 @@ object WordScrambleData {
     private fun pickPlayable(
         context: Context,
         words: List<String>,
-        difficulty: ScrambleDifficulty
+        difficulty: ScrambleDifficulty,
+        theme: List<String>? = null
     ): List<String> {
+        // Un niveau à thème du chemin : jusqu'à cinq mots du thème d'abord.
+        val duTheme = theme?.let { t ->
+            TranslationDictionary.filtrerMotsTraduits(
+                context, t.filter { !Essentiels.estExpression(it) && isValidForDifficulty(it, difficulty) }
+            ).shuffled().take(com.example.kreyolkeyboard.chemin.Chemin.DANS_LA_MANCHE)
+        }.orEmpty()
+        if (duTheme.isNotEmpty()) {
+            val reste = TranslationDictionary.filtrerMotsTraduits(context, filterByDifficulty(words, difficulty))
+                .filterNot { it in duTheme }.shuffled().take(10 - duTheme.size)
+            return (duTheme + reste).shuffled()
+        }
         val candidates = filterByDifficulty(words, difficulty)
         // Les essentiels qui manquent au carnet passent devant : une
         // expression (c'est le seul jeu qui les donne) et deux mots au plus.

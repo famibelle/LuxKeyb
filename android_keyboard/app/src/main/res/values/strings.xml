@@ -1119,6 +1119,12 @@
     <string name="chemin_rejouer">Play again for more stars</string>
     <string name="chemin_pour_souffler">🍃 a breather</string>
     <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
-    <string name="chemin_monde_ferme">%1$s · opens at level %2$d</string>
+    <string name="chemin_monde_ferme">%1$s · opens after level %2$d</string>
     <string name="chemin_regle">Each level is one game at a set difficulty. One star opens the next level; replay a level whenever you like to win more. Outside the path, every game stays open.</string>
+    <string name="chemin_objectif_theme">Goal: %1$d words from the theme “%2$s”, in %3$s.</string>
+    <string name="chemin_objectif_theme_simple">Goal: %1$d words from the theme “%2$s”.</string>
+    <string name="chemin_en_jeu">🗺️ Level %1$d · %2$s: %3$d / %4$d</string>
+    <string name="chemin_objectif_atteint">Goal reached!</string>
+    <string name="chemin_objectif_mots">%1$d words: %2$s</string>
+    <string name="chemin_regle_theme">A theme level is won by finding its words: reaching the goal is worth at least one star.</string>
 </resources>

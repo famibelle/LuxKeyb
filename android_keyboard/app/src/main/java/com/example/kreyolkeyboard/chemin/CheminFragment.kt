@@ -123,7 +123,7 @@ class CheminFragment : Fragment() {
             }
             addView(bouton)
             addView(TextView(ctx).apply {
-                text = getString(R.string.chemin_regle)
+                text = getString(R.string.chemin_regle) + " " + getString(R.string.chemin_regle_theme)
                 textSize = 11f
                 setTextColor(Color.parseColor("#757575"))
                 setPadding(0, dp(8f), 0, 0)
@@ -172,7 +172,7 @@ class CheminFragment : Fragment() {
                 val nom = monde.nom.uppercase()
                 if (Chemin.mondeOuvert(ctx, monde)) getString(
                     R.string.chemin_monde, nom, Chemin.totalDuMonde(ctx, monde), Chemin.PAR_MONDE * Chemin.etoilesMax
-                ) else getString(R.string.chemin_monde_ferme, nom, monde.ordinal * Chemin.PAR_MONDE + 1)
+                ) else getString(R.string.chemin_monde_ferme, nom, monde.ordinal * Chemin.PAR_MONDE)
             },
             pourSouffler = getString(R.string.chemin_pour_souffler)
         )
@@ -186,8 +186,13 @@ class CheminFragment : Fragment() {
         val etoiles = Chemin.etoiles(ctx, niveau.numero)
         tvTitreNiveau?.text = getString(R.string.chemin_niveau, niveau.numero, niveau.jeu.nom).uppercase() +
             if (niveau.pourSouffler) "  ·  " + getString(R.string.chemin_pour_souffler) else ""
+        val titreTheme = niveau.theme?.let { ThemesDuChemin.titre(ctx, it) }
         tvObjectif?.text = when {
             !ouvert -> getString(R.string.chemin_ferme, niveau.numero - 1)
+            titreTheme != null && niveau.jeu.aDesDifficultes -> getString(
+                R.string.chemin_objectif_theme, Chemin.OBJECTIF, titreTheme, getString(libellePalier(niveau.palier))
+            )
+            titreTheme != null -> getString(R.string.chemin_objectif_theme_simple, Chemin.OBJECTIF, titreTheme)
             niveau.jeu.aDesDifficultes -> getString(R.string.chemin_objectif, getString(libellePalier(niveau.palier)))
             else -> getString(R.string.chemin_objectif_simple)
         }

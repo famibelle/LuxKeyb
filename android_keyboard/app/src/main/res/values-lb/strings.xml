@@ -1110,6 +1110,12 @@
     <string name="chemin_rejouer">Nach eng Kéier spille fir méi Stären</string>
     <string name="chemin_pour_souffler">🍃 fir ze verschnaufen</string>
     <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
-    <string name="chemin_monde_ferme">%1$s · geet op um Niveau %2$d</string>
+    <string name="chemin_monde_ferme">%1$s · geet op nom Niveau %2$d</string>
     <string name="chemin_regle">All Niveau ass eng Partie vun engem Spill, op engem feste Schwieregkeetsgrad. E Stär mécht den nächsten Niveau op; spillt en Niveau nach eng Kéier, wann Dir wëllt, fir der méi ze gewannen. Ausserhalb vum Wee bleiwen all Spiller op.</string>
+    <string name="chemin_objectif_theme">Zil: %1$d Wierder aus dem Thema „%2$s“, op %3$s.</string>
+    <string name="chemin_objectif_theme_simple">Zil: %1$d Wierder aus dem Thema „%2$s“.</string>
+    <string name="chemin_en_jeu">🗺️ Niveau %1$d · %2$s: %3$d / %4$d</string>
+    <string name="chemin_objectif_atteint">Zil erreecht!</string>
+    <string name="chemin_objectif_mots">%1$d Wierder: %2$s</string>
+    <string name="chemin_regle_theme">En Niveau mat Thema gewënnt een, andeems ee seng Wierder fënnt: Dat erreecht Zil ass mindestens e Stär wäert.</string>
 </resources>
