@@ -1,4 +1,24 @@
 {
+  "69.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertmix joga-se na mesa de jogo",
+            "texte": "A tradução aparece num balão, as letras a colocar são peças de madeira em que se toca para as pôr nas casas escavadas da resposta, e as letras dadas à partida estão lá gravadas. O cabeçalho mostra finalmente o nome do jogo, com a palavra em curso e a pontuação à volta de uma barra de progresso. Apagar, Dica e Saltar passam a botões contornados, mais legíveis; Validar continua a ser o único botão cheio."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O Wuertmix antes e depois. À esquerda, o ecrã antigo: «Score: 300» como título, casas azuis e cinzentas e quatro botões em laranja, amarelo, verde e cinzento. À direita, o novo: o cabeçalho do Wuertmix, a palavra 4 de 10 e a pontuação à volta de uma barra azul, o combo a ×2, a tradução «obéir (à), écouter» num balão, a resposta com F e T gravados e o G colocado como peça de madeira, as letras E, O, L, L em peças de madeira ligeiramente tortas, botões contornados «Effacer», «Indice» e «Passer» e um único botão «Valider».",
+        "legende": "Antes à esquerda, agora à direita."
+      }
+    ]
+  },
   "68.0.0": {
     "intro": "",
     "sections": [

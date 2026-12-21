@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "68.0.0",
+ "derniere_version": "69.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "69.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertmix joga-se na mesa de jogo",
+       "texte": "A tradução aparece num balão, as letras a colocar são peças de madeira em que se toca para as pôr nas casas escavadas da resposta, e as letras dadas à partida estão lá gravadas. O cabeçalho mostra finalmente o nome do jogo, com a palavra em curso e a pontuação à volta de uma barra de progresso. Apagar, Dica e Saltar passam a botões contornados, mais legíveis; Validar continua a ser o único botão cheio."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_6900.png",
+     "alt": "O Wuertmix antes e depois. À esquerda, o ecrã antigo: «Score: 300» como título, casas azuis e cinzentas e quatro botões em laranja, amarelo, verde e cinzento. À direita, o novo: o cabeçalho do Wuertmix, a palavra 4 de 10 e a pontuação à volta de uma barra azul, o combo a ×2, a tradução «obéir (à), écouter» num balão, a resposta com F e T gravados e o G colocado como peça de madeira, as letras E, O, L, L em peças de madeira ligeiramente tortas, botões contornados «Effacer», «Indice» e «Passer» e um único botão «Valider».",
+     "legende": "Antes à esquerda, agora à direita."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_6900.png",
+   "image_alt": "O Wuertmix antes e depois. À esquerda, o ecrã antigo: «Score: 300» como título, casas azuis e cinzentas e quatro botões em laranja, amarelo, verde e cinzento. À direita, o novo: o cabeçalho do Wuertmix, a palavra 4 de 10 e a pontuação à volta de uma barra azul, o combo a ×2, a tradução «obéir (à), écouter» num balão, a resposta com F e T gravados e o G colocado como peça de madeira, as letras E, O, L, L em peças de madeira ligeiramente tortas, botões contornados «Effacer», «Indice» e «Passer» e um único botão «Valider».",
+   "image_legende": "Antes à esquerda, agora à direita."
+  },
   {
    "version": "68.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_wuertsich_6400.png",
    "image_alt": "Dois ecrãs do Wuertsich, a mesma grelha. 1. PRÄIS acabou de ser encontrada: a faixa diz «Mot trouvé : PRÄIS (+50 pts)» e o selo dourado «Bonus surprise ! Un brillant sur la carte Präis». 2. Depois SPÉIT: «Bonus surprise ! Points doublés : +50». Por baixo, a lista das palavras a encontrar com o seu significado.",
    "image_legende": "Uma palavra que ganha um bónus soa mais alto."
-  },
-  {
-   "version": "63.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertriet festeja a palavra encontrada como ela merece",
-       "texte": "Um brilho ganho é um grande momento; três estrelas (a palavra encontrada em três tentativas ou menos), um patamar; caso contrário, as duas notas de uma palavra encontrada. Cada rolo mantém o seu tique ao parar, uma palavra que o jogo não conhece não faz nada, e um novo recorde de série soa no balanço."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_6300.png",
-     "alt": "Dois ecrãs do Wuertriet. 1. Uma partida ganha à segunda tentativa: a linha HICKS está toda verde por baixo de WÉINI. 2. O balanço de outra partida: três estrelas, 2 em 6, «Trouvé en 2 essais : AFFER», «Nouveau record de série : 4» e «Un brillant sur la carte Affer».",
-     "legende": "O brilho e as três estrelas ouvem-se."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_6300.png",
-   "image_alt": "Dois ecrãs do Wuertriet. 1. Uma partida ganha à segunda tentativa: a linha HICKS está toda verde por baixo de WÉINI. 2. O balanço de outra partida: três estrelas, 2 em 6, «Trouvé en 2 essais : AFFER», «Nouveau record de série : 4» e «Un brillant sur la carte Affer».",
-   "image_legende": "O brilho e as três estrelas ouvem-se."
   }
  ]
 }

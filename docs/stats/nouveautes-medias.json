@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "69.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertmix_6900.png",
+        "alt": "Wuertmix avant et après. À gauche, l'ancien écran : « Score : 300 » en titre, des cases bleues et grises et quatre boutons orange, jaune, vert et gris. À droite, le nouveau : l'en-tête de Wuertmix, le mot 4 sur 10 et le score autour d'une barre bleue, le combo à ×2, la traduction « obéir (à), écouter » dans une bulle, la réponse avec F et T gravés et le G posé en tuile de bois, les lettres E, O, L, L en tuiles de bois un peu de travers, les boutons cernés « Effacer », « Indice » et « Passer » et un seul bouton « Valider ».",
+        "legende": "À gauche avant, à droite maintenant."
+      }
+    ]
+  },
   "68.0.0": {
     "images": [
       {

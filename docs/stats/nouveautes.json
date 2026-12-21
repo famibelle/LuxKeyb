@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "68.0.0",
+ "derniere_version": "69.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "69.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertmix se joue sur la table de jeu",
+       "texte": "La traduction s'affiche en bulle, les lettres à poser sont des tuiles de bois qu'on touche pour les placer dans les creux de la réponse, et les lettres données d'avance y sont gravées. L'en-tête montre enfin le nom du jeu, avec le mot en cours et le score autour d'une barre de progression. Effacer, Indice et Passer deviennent des boutons cernés, plus lisibles ; Valider reste le seul bouton plein."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_6900.png",
+     "alt": "Wuertmix avant et après. À gauche, l'ancien écran : « Score : 300 » en titre, des cases bleues et grises et quatre boutons orange, jaune, vert et gris. À droite, le nouveau : l'en-tête de Wuertmix, le mot 4 sur 10 et le score autour d'une barre bleue, le combo à ×2, la traduction « obéir (à), écouter » dans une bulle, la réponse avec F et T gravés et le G posé en tuile de bois, les lettres E, O, L, L en tuiles de bois un peu de travers, les boutons cernés « Effacer », « Indice » et « Passer » et un seul bouton « Valider ».",
+     "legende": "À gauche avant, à droite maintenant."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_6900.png",
+   "image_alt": "Wuertmix avant et après. À gauche, l'ancien écran : « Score : 300 » en titre, des cases bleues et grises et quatre boutons orange, jaune, vert et gris. À droite, le nouveau : l'en-tête de Wuertmix, le mot 4 sur 10 et le score autour d'une barre bleue, le combo à ×2, la traduction « obéir (à), écouter » dans une bulle, la réponse avec F et T gravés et le G posé en tuile de bois, les lettres E, O, L, L en tuiles de bois un peu de travers, les boutons cernés « Effacer », « Indice » et « Passer » et un seul bouton « Valider ».",
+   "image_legende": "À gauche avant, à droite maintenant."
+  },
   {
    "version": "68.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_wuertsich_6400.png",
    "image_alt": "Deux écrans de Wuertsich, la même grille. 1. PRÄIS vient d'être trouvé : le bandeau dit « Mot trouvé : PRÄIS (+50 pts) » et la pastille dorée « Bonus surprise ! Un brillant sur la carte Präis ». 2. Puis SPÉIT : « Bonus surprise ! Points doublés : +50 ». Dessous, la liste des mots à trouver avec leur sens.",
    "image_legende": "Un mot qui gagne un bonus sonne plus fort."
-  },
-  {
-   "version": "63.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertriet fête le mot trouvé au cran qu'il mérite",
-       "texte": "Le brillant gagné est un grand moment ; trois étoiles (le mot trouvé en trois essais ou moins), un palier ; sinon, les deux notes du mot trouvé. Chaque rouleau garde son tic en s'arrêtant, un mot que le jeu ne connaît pas ne fait rien, et un nouveau record de série sonne au bilan."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_6300.png",
-     "alt": "Deux écrans de Wuertriet. 1. Une partie gagnée au deuxième essai : la ligne HICKS est toute verte sous WÉINI. 2. Le bilan d'une autre partie : trois étoiles, 2 sur 6, « Trouvé en 2 essais : AFFER », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ».",
-     "legende": "Le brillant et les trois étoiles se font entendre."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_6300.png",
-   "image_alt": "Deux écrans de Wuertriet. 1. Une partie gagnée au deuxième essai : la ligne HICKS est toute verte sous WÉINI. 2. Le bilan d'une autre partie : trois étoiles, 2 sur 6, « Trouvé en 2 essais : AFFER », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ».",
-   "image_legende": "Le brillant et les trois étoiles se font entendre."
   }
  ]
 }

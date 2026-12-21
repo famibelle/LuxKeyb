@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "68.0.0",
+ "derniere_version": "69.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "69.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertmix is played on the game table",
+       "texte": "The translation appears in a speech bubble, the letters to place are wooden tiles you tap to put them in the hollow slots of the answer, and the letters given in advance are engraved there. The header finally shows the name of the game, with the current word and the score around a progress bar. Clear, Hint and Skip become outlined buttons, easier to read; Validate stays the only solid button."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_6900.png",
+     "alt": "Wuertmix before and after. On the left, the old screen: “Score: 300” as the title, blue and grey squares, and four buttons in orange, yellow, green and grey. On the right, the new one: the Wuertmix header, word 4 of 10 and the score around a blue bar, the combo at ×2, the translation “obéir (à), écouter” in a bubble, the answer with F and T engraved and G placed as a wooden tile, the letters E, O, L, L as wooden tiles slightly askew, outlined “Effacer”, “Indice” and “Passer” buttons and a single “Valider” button.",
+     "legende": "Before on the left, now on the right."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_6900.png",
+   "image_alt": "Wuertmix before and after. On the left, the old screen: “Score: 300” as the title, blue and grey squares, and four buttons in orange, yellow, green and grey. On the right, the new one: the Wuertmix header, word 4 of 10 and the score around a blue bar, the combo at ×2, the translation “obéir (à), écouter” in a bubble, the answer with F and T engraved and G placed as a wooden tile, the letters E, O, L, L as wooden tiles slightly askew, outlined “Effacer”, “Indice” and “Passer” buttons and a single “Valider” button.",
+   "image_legende": "Before on the left, now on the right."
+  },
   {
    "version": "68.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_wuertsich_6400.png",
    "image_alt": "Two Wuertsich screens, the same grid. 1. PRÄIS has just been found: the banner says “Mot trouvé : PRÄIS (+50 pts)” and the gold badge “Bonus surprise ! Un brillant sur la carte Präis”. 2. Then SPÉIT: “Bonus surprise ! Points doublés : +50”. Below, the list of words to find with their meaning.",
    "image_legende": "A word that wins a bonus chimes louder."
-  },
-  {
-   "version": "63.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertriet celebrates the word found as it deserves",
-       "texte": "A shine won is a big moment; three stars (the word found in three tries or fewer), a step; otherwise, the two notes of a word found. Each reel keeps its tick as it stops, a word the game does not know does nothing, and a new streak record chimes in the summary."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_6300.png",
-     "alt": "Two Wuertriet screens. 1. A game won on the second try: the row HICKS is all green under WÉINI. 2. The summary of another game: three stars, 2 out of 6, “Trouvé en 2 essais : AFFER”, “Nouveau record de série : 4” and “Un brillant sur la carte Affer”.",
-     "legende": "The shine and the three stars can be heard."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_6300.png",
-   "image_alt": "Two Wuertriet screens. 1. A game won on the second try: the row HICKS is all green under WÉINI. 2. The summary of another game: three stars, 2 out of 6, “Trouvé en 2 essais : AFFER”, “Nouveau record de série : 4” and “Un brillant sur la carte Affer”.",
-   "image_legende": "The shine and the three stars can be heard."
   }
  ]
 }

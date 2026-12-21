@@ -1,4 +1,24 @@
 {
+  "69.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertmix is played on the game table",
+            "texte": "The translation appears in a speech bubble, the letters to place are wooden tiles you tap to put them in the hollow slots of the answer, and the letters given in advance are engraved there. The header finally shows the name of the game, with the current word and the score around a progress bar. Clear, Hint and Skip become outlined buttons, easier to read; Validate stays the only solid button."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertmix before and after. On the left, the old screen: “Score: 300” as the title, blue and grey squares, and four buttons in orange, yellow, green and grey. On the right, the new one: the Wuertmix header, word 4 of 10 and the score around a blue bar, the combo at ×2, the translation “obéir (à), écouter” in a bubble, the answer with F and T engraved and G placed as a wooden tile, the letters E, O, L, L as wooden tiles slightly askew, outlined “Effacer”, “Indice” and “Passer” buttons and a single “Valider” button.",
+        "legende": "Before on the left, now on the right."
+      }
+    ]
+  },
   "68.0.0": {
     "intro": "",
     "sections": [

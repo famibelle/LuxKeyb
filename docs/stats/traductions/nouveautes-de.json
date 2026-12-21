@@ -1,4 +1,24 @@
 {
+  "69.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertmix wird auf dem Spieltisch gespielt",
+            "texte": "Die Übersetzung steht in einer Sprechblase, die zu legenden Buchstaben sind Holzsteine, die man antippt, um sie in die Vertiefungen der Antwort zu setzen, und die vorgegebenen Buchstaben sind dort eingraviert. Die Kopfzeile zeigt endlich den Namen des Spiels, mit dem aktuellen Wort und der Punktzahl um einen Fortschrittsbalken. Löschen, Hinweis und Überspringen werden umrandete, besser lesbare Schaltflächen; Bestätigen bleibt die einzige gefüllte Schaltfläche."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertmix vorher und nachher. Links der alte Bildschirm: „Score: 300“ als Titel, blaue und graue Felder und vier Schaltflächen in Orange, Gelb, Grün und Grau. Rechts der neue: die Kopfzeile von Wuertmix, Wort 4 von 10 und die Punktzahl um einen blauen Balken, die Combo auf ×2, die Übersetzung „obéir (à), écouter“ in einer Sprechblase, die Antwort mit eingraviertem F und T und dem als Holzstein gelegten G, die Buchstaben E, O, L, L als leicht schräge Holzsteine, umrandete Schaltflächen „Effacer“, „Indice“ und „Passer“ und eine einzige Schaltfläche „Valider“.",
+        "legende": "Links vorher, rechts jetzt."
+      }
+    ]
+  },
   "68.0.0": {
     "intro": "",
     "sections": [
