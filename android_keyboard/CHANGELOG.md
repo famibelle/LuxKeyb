@@ -9,6 +9,16 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [62.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertmix répond à chaque geste.** Poser ou retirer une lettre fait un tic ; un mot remis dans l'ordre sonne ; le combo qui passe à ×2 ou ×3 et l'objectif du chemin atteint font un palier ; le bonus surprise et le dernier mot d'une partie sans mot passé, un grand moment sous la pastille dorée. Un essai de travers ne fait rien, et le record sonne au bilan.
+
+### 🐛 Corrections
+
+- Dans Wuertmix, la pastille de l'objectif du chemin ne cache plus la pastille dorée d'un bonus gagné sur le même mot.
+
 ## [61.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
