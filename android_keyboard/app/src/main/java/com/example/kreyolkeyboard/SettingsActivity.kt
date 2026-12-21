@@ -10853,8 +10853,21 @@ class SettingsActivity : AppCompatActivity() {
             encarter(nouveaux)
             val brillant = tirerBrillant(nouveaux)
             if (nouveaux.isNotEmpty()) {
-                view?.let { Sensations.jouer(it, Sensations.Geste.MOT_TROUVE) }
                 memoire.serie += nouveaux.size
+                // Un seul son pour le mot, au cran le plus haut (65.0.0) : la
+                // grille finie et le brillant sont des grands moments ; un cri
+                // au-delà du premier (« Super », « Wonnerbar », « Fantastesch » :
+                // une série qui dure, un coup double, un mot long) un palier.
+                val cri = Encouragements.apresMots(
+                    memoire.serie, nouveaux.size, nouveaux.maxOf { grille.words[it].length }
+                )
+                val geste = when {
+                    partie.termine() && !solutionMontree -> Sensations.Geste.GRAND_MOMENT
+                    brillant != null -> Sensations.Geste.GRAND_MOMENT
+                    cri != null && cri != Encouragements.Cri.GUTT && !solutionMontree -> Sensations.Geste.PALIER
+                    else -> Sensations.Geste.MOT_TROUVE
+                }
+                view?.let { Sensations.jouer(it, geste) }
                 val anime = activity?.let { !Pochette.animationsReduites(it) } ?: false
                 nouveaux.forEach { Fanfare.vague(casesDu(grille.words[it]), anime) }
             }
@@ -11031,6 +11044,8 @@ class SettingsActivity : AppCompatActivity() {
                         precedent?.let { teinter(it, fondJuste) }
                         teinter(mot, fondRecapitulation)
                         Fanfare.vague(casesDu(mot), true)
+                        // Chaque mot rappelé fait un tic, comme une lettre (65.0.0).
+                        view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
                         tvNumero.text = "${grille.numeros[index]} " +
                             if (mot.across) "➡️" else "⬇️"
                         tvDefinition.text = android.text.SpannableStringBuilder().apply {
