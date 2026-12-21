@@ -296,4 +296,52 @@ class ReponsesDuTelephoneTest {
         val gestes = wuertsich(Ecrit(0))
         assertEquals("le brillant : un grand moment, et lui seul", listOf(G.GRAND_MOMENT), gestes.first())
     }
+
+    @Test
+    fun kraizwuert() {
+        val fragment = SettingsActivity.CrosswordFragment()
+        fragment.hasard = Ecrit()
+        val activite = ouvrir()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "jeu").commitNow()
+        looper.idleFor(Duration.ofMillis(1_500))
+        // Le premier mot trouvé ne gagne rien, le deuxième gagne le brillant.
+        fragment.hasard = Ecrit(19, 0)
+        val classe = fragment.javaClass
+        val session = classe.getDeclaredMethod("getSession").apply { isAccessible = true }
+            .invoke(fragment) as com.example.kreyolkeyboard.crossword.CrosswordSession
+        val apresSaisie = classe.getDeclaredMethod("apresSaisie").apply { isAccessible = true }
+        val grille = session.grid
+        val ordre = grille.words.indices.sortedBy { grille.numeros[it] }
+        val parMot = mutableListOf<List<Sensations.Geste>>()
+        ordre.forEachIndexed { rang, index ->
+            if (session.motJuste(index)) return@forEachIndexed
+            val mot = grille.words[index]
+            if (rang == 0) {
+                session.selectionnerMot(index)
+                repeat(mot.length) {
+                    if (!session.motRempli(index)) session.ecrire(if (mot.answer[session.caseSelectionnee] == 'Z') 'Q' else 'Z')
+                }
+                journal.clear()
+                apresSaisie.invoke(fragment)
+                looper.idleFor(Duration.ofMillis(300))
+                assertTrue("un mot rempli de travers ne fait rien ($journal)", reponses().isEmpty())
+                repeat(mot.length + 2) { session.effacer() }
+            }
+            session.selectionnerMot(index)
+            repeat(mot.length) {
+                if (!session.motRempli(index)) session.ecrire(mot.answer[session.caseSelectionnee])
+            }
+            journal.clear()
+            apresSaisie.invoke(fragment)
+            looper.idleFor(Duration.ofMillis(400))
+            parMot += journal.toList()
+            looper.idleFor(Duration.ofMillis(2_500))
+        }
+        parMot.forEach { assertEquals("un seul son par mot ($it)", 1, it.count { g -> g.cran >= G.MOT_TROUVE.cran }) }
+        assertEquals(G.MOT_TROUVE, parMot[0].single { it.cran >= 2 })
+        assertEquals("le brillant", G.GRAND_MOMENT, parMot[1].single { it.cran >= 2 })
+        assertEquals("la grille finie", G.GRAND_MOMENT, parMot.last().single { it.cran >= 2 })
+        assertEquals("trois secousses sans son", 3, parMot.last().count { it == G.GRILLE_FINIE })
+    }
 }
