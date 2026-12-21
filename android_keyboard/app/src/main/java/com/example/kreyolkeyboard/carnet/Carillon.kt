@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import kotlin.math.PI
 import kotlin.math.exp
+import kotlin.math.pow
 import kotlin.math.sin
 
 /**
@@ -356,11 +357,23 @@ object Carillon {
      * de celles de la révision ([reussite]) sans être les mêmes : le carnet et
      * les jeux doivent se distinguer à l'oreille, l'un récompense la mémoire,
      * l'autre la trouvaille.
+     *
+     * [transposition] monte les deux notes d'autant de demi-tons (70.6.0) :
+     * dans une série de bonnes réponses, chaque mot sonne un cran plus haut
+     * que le précédent, et l'oreille entend la série grandir. Bornée à
+     * [TRANSPOSITION_MAX], une octave moins une quinte : au-delà, le mot
+     * trouvé deviendrait plus aigu que le palier.
      */
-    fun motTrouve(): ShortArray = synthetiser(
-        listOf(Note(659.26f, 0, 1f), Note(987.77f, 80, 0.9f)),
-        dureeMs = 340, volume = 0.10f, amorti = 9f
-    )
+    fun motTrouve(transposition: Int = 0): ShortArray {
+        val f = 2.0.pow(transposition.coerceIn(0, TRANSPOSITION_MAX) / 12.0).toFloat()
+        return synthetiser(
+            listOf(Note(659.26f * f, 0, 1f), Note(987.77f * f, 80, 0.9f)),
+            dureeMs = 340, volume = 0.10f, amorti = 9f
+        )
+    }
+
+    /** Le plus haut que monte le mot trouvé d'une série : sept demi-tons, une quinte. */
+    const val TRANSPOSITION_MAX = 7
 
     /**
      * Le palier d'un jeu (60.0.0) : trois notes qui montent en accord parfait

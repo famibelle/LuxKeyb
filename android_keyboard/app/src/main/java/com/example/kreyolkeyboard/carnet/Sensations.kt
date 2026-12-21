@@ -168,7 +168,7 @@ object Sensations {
         Geste.PORTE -> Carillon.porte()
         Geste.SERIE -> Carillon.serie()
         Geste.LETTRE -> Carillon.tic()
-        Geste.MOT_TROUVE -> Carillon.motTrouve()
+        Geste.MOT_TROUVE -> Carillon.motTrouve(parametre.toInt())
         Geste.PALIER -> Carillon.palier()
         Geste.GRAND_MOMENT -> Carillon.grandMoment()
         Geste.ETOILE -> Carillon.etoile(parametre.toInt())
