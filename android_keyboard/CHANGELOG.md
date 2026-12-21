@@ -9,6 +9,16 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [71.3.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertplaz : on glisse les mots jusqu'à leur place.** Un mot de la liste se prend du doigt et se pose sur la grille ; en chemin, l'emplacement où il peut aller s'éclaire plus fort. Lâché sur une case qui n'en veut pas, il se dandine et revient, sans son ni rouge. Toucher un mot puis une case marche toujours, et le mot vole alors jusqu'à sa place. Chaque mot gagné prend sa propre couleur, dans la grille, sur sa tuile et dans la liste des sens ; une gerbe de paillettes et l'étiquette « mot · sens » le fêtent, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot mal placé passe au gris, sans croix ni rouge. À la fin, après la pochette, le bilan donne les reprises, la meilleure série et les mots sous une pluie de confettis, puis chaque mot retombe avec son sens.
+
+### 🐛 Corrections
+
+- **Wuertplaz : une grille de onze colonnes ne déborde plus du tapis.** La marge des cases n'était pas comptée, et la dernière colonne était rognée sur un téléphone étroit.
+
 ## [71.2.0] - 2026-12-21
 
 ### ✨ Nouveautés
