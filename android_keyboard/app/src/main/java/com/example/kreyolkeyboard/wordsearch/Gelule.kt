@@ -56,6 +56,16 @@ class Gelule(context: Context, private val grille: GridView) : View(context) {
         xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR)
     }
 
+    /** Les cases repérées par un indice : la première lettre d'un mot à trouver (70.9.0). */
+    var reperes: Set<Int> = emptySet()
+        set(valeur) { field = valeur; invalidate() }
+
+    private val repere = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        color = Color.parseColor("#FB8C00")
+    }
+    private val pastille = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#FB8C00") }
+
     private var debut = -1
     private var fin = -1
     private var reussie = false
@@ -115,6 +125,17 @@ class Gelule(context: Context, private val grille: GridView) : View(context) {
     }
 
     override fun onDraw(canvas: Canvas) {
+        // L'indice : un anneau orange autour de la première lettre, et une
+        // pastille pleine dans son coin, comme un doigt posé dessus.
+        if (reperes.isNotEmpty()) {
+            val cote = grille.getChildAt(0)?.width ?: 0
+            repere.strokeWidth = 3 * d
+            for (p in reperes) {
+                val c = centre(p) ?: continue
+                canvas.drawCircle(c.first, c.second, cote * 0.42f, repere)
+                canvas.drawCircle(c.first + cote * 0.32f, c.second - cote * 0.32f, 4.5f * d, pastille)
+            }
+        }
         if (debut < 0 || fin < 0) return
         val a = centre(debut) ?: return
         val b = centre(fin) ?: return

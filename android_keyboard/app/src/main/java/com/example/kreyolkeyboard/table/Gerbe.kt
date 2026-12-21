@@ -158,6 +158,53 @@ object Gerbe {
         }
     }
 
+    /**
+     * L'étiquette d'un mot trouvé (Wuertsich, 70.9.0) : une pastille blanche
+     * cernée de [bord] qui surgit au point ([x], [y]) de la fenêtre, se tient
+     * un instant, puis monte en s'effaçant. [texte] dit le mot et son sens :
+     * la récompense est la leçon. Elle ne prend ni le doigt ni le focus.
+     */
+    fun etiquette(hote: ViewGroup, x: Float, y: Float, texte: CharSequence, bord: Int, encre: Int) {
+        val ctx = hote.context
+        val d = ctx.resources.displayMetrics.density
+        val bulle = TextView(ctx).apply {
+            text = texte
+            textSize = 15f
+            setTextColor(encre)
+            gravity = Gravity.CENTER
+            maxLines = 2
+            maxWidth = (hote.width * 0.8f).toInt()
+            setPadding((14 * d).toInt(), (6 * d).toInt(), (14 * d).toInt(), (7 * d).toInt())
+            background = GradientDrawable().apply {
+                cornerRadius = 18 * d
+                setColor(Color.WHITE)
+                setStroke((2.5f * d).toInt(), bord)
+            }
+            elevation = 12 * d
+            isClickable = false
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            alpha = 0f
+        }
+        hote.addView(
+            bulle,
+            FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.START)
+        )
+        bulle.post {
+            if (bulle.parent == null) return@post
+            val h = IntArray(2).also { hote.getLocationInWindow(it) }
+            bulle.x = (x - h[0] - bulle.width / 2f).coerceIn(4 * d, hote.width - bulle.width - 4 * d)
+            bulle.y = y - h[1] - bulle.height / 2f
+            bulle.scaleX = 0.5f
+            bulle.scaleY = 0.5f
+            bulle.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(200)
+                .setInterpolator(OvershootInterpolator(2.2f)).withEndAction {
+                    bulle.animate().setStartDelay(700).alpha(0f).translationYBy(-44 * d).setDuration(520)
+                        .setInterpolator(DecelerateInterpolator())
+                        .withEndAction { (bulle.parent as? ViewGroup)?.removeView(bulle) }.start()
+                }.start()
+        }
+    }
+
     /** Fait sauter [vue] d'un cran, comme une encoche de la jauge qui se remplit. */
     fun sauter(vue: View) {
         vue.animate().cancel()

@@ -530,6 +530,9 @@
     <string name="sa_mots_trouver">📝 Palavras a encontrar:</string>
     <string name="wuertsich_regle">Encontre na grelha as palavras da lista: deslize o dedo da primeira à última letra. Leem-se da esquerda para a direita, de cima para baixo ou na diagonal para baixo. Cada palavra encontrada vai para o seu caderno.</string>
     <string name="wuertsich_trouve">encontrada</string>
+    <string name="wuertsich_indice">💡 Pista · %d</string>
+    <string name="wuertsich_indice_regle">As pistas: %d por grelha. Uma pista rodeia a primeira letra de uma palavra que falta encontrar; essa palavra dá então metade dos pontos, mas entra no seu caderno como as outras.</string>
+    <string name="wuertsich_indice_annonce">Pista: %1$s começa na linha %2$d, coluna %3$d</string>
     <string name="sa_erreur_lors_de_la_generation">Erro ao criar a grelha</string>
     <string name="sa_mots_luxembourgeois">🎯 Palavras luxemburguesas</string>
     <string name="sa_felicitations_tous_les_mots_trouves">🎉 Parabéns! Todas as palavras encontradas!</string>

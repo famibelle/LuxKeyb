@@ -5815,6 +5815,14 @@ class SettingsActivity : AppCompatActivity() {
             var score = 0
             val gagnes = mutableListOf<String>()
             val neuves = mutableSetOf<String>()
+            /** Les indices qui restent pour la grille, et les rangs des mots qu'ils ont montrés (70.9.0). */
+            var indicesRestants = INDICES
+            val indices = mutableSetOf<Int>()
+        }
+
+        companion object {
+            /** Les indices d'une grille : la première lettre de deux mots. */
+            const val INDICES = 2
         }
 
         private val memoire by lazy {
@@ -5839,6 +5847,7 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var tvScore: TextView
         private lateinit var barreMots: ProgressBar
         private lateinit var boutonCarnet: TextView
+        private lateinit var btnIndice: TextView
         private var pastilleBonus: View? = null
 
         /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
@@ -6013,12 +6022,28 @@ class SettingsActivity : AppCompatActivity() {
                         )
                         setPadding(dp(8f), dp(10f), dp(8f), dp(6f))
                         TableDeJeu.carte(this)
-                        addView(TextView(activity).apply {
-                            text = getString(R.string.sa_mots_trouver)
+                        // Le titre de la liste, et l'indice à sa droite (70.9.0).
+                        btnIndice = TextView(activity).apply {
                             textSize = 14f
-                            setTextColor(Color.parseColor(TableDeJeu.ENCRE))
                             setTypeface(null, Typeface.BOLD)
-                            setPadding(dp(8f), 0, dp(8f), dp(2f))
+                            gravity = Gravity.CENTER
+                            minHeight = dp(40f)
+                            setPadding(dp(14f), dp(4f), dp(14f), dp(4f))
+                            isClickable = true
+                            isFocusable = true
+                            setOnClickListener { prendreIndice() }
+                        }
+                        addView(LinearLayout(activity).apply {
+                            orientation = LinearLayout.HORIZONTAL
+                            gravity = Gravity.CENTER_VERTICAL
+                            addView(TextView(activity).apply {
+                                text = getString(R.string.sa_mots_trouver)
+                                textSize = 14f
+                                setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                                setTypeface(null, Typeface.BOLD)
+                                setPadding(dp(8f), 0, dp(8f), dp(2f))
+                            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+                            addView(btnIndice)
                         })
                         addView(wordsListContainer)
                     })
@@ -6061,6 +6086,8 @@ class SettingsActivity : AppCompatActivity() {
 
                 // Générer une nouvelle grille 8x8 avec des mots aléatoires du dictionnaire
                 memoire.ordre.clear()
+                memoire.indices.clear()
+                memoire.indicesRestants = INDICES
                 currentPuzzle = WordSearchGenerator.generatePuzzle(
                     context = activity,
                     theme = "lux", // Thème unique
@@ -6101,6 +6128,7 @@ class SettingsActivity : AppCompatActivity() {
             adapter.setOnWordFoundListener { word ->
                 onWordFound(word)
             }
+            majIndices()
             gridView.adapter = adapter
             gridView.numColumns = puzzle.gridSize
             
@@ -6133,7 +6161,8 @@ class SettingsActivity : AppCompatActivity() {
             val d = { v: Float -> TableDeJeu.dp(activity, v) }
             words.forEachIndexed { rang, word ->
                 val glose = TranslationDictionary.traduire(activity, word.canonical)
-                val ligne = SpannableStringBuilder(if (word.isFound) "✓ " else "").append(word.word.uppercase())
+                val indique = !word.isFound && rang in memoire.indices
+                val ligne = SpannableStringBuilder(if (word.isFound) "✓ " else if (indique) "💡 " else "").append(word.word.uppercase())
                 val finMot = ligne.length
                 if (word.isFound) ligne.setSpan(StrikethroughSpan(), ligne.length - word.word.length, finMot, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 ligne.setSpan(StyleSpan(Typeface.BOLD), 0, finMot, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -6154,6 +6183,10 @@ class SettingsActivity : AppCompatActivity() {
                         cornerRadius = d(16f).toFloat()
                         if (word.isFound) {
                             setColor(com.example.kreyolkeyboard.wordsearch.CouleursDesMots.fond(rang))
+                        } else if (indique) {
+                            // Le mot de l'indice : cerné du même orange que sa première lettre.
+                            setColor(Color.parseColor("#FFF3E0"))
+                            setStroke(d(2f), Color.parseColor("#FB8C00"))
                         } else {
                             setColor(Color.WHITE)
                             setStroke(d(1.5f), Color.parseColor(TableDeJeu.BORD_BLANC))
@@ -6186,8 +6219,10 @@ class SettingsActivity : AppCompatActivity() {
 
             encarter(trouve?.canonical)
             
-            // Calculer les points
-            val points = word.length * 10
+            // Les points : la moitié pour un mot dont l'indice a montré la
+            // première lettre (70.9.0).
+            val rang = currentPuzzle?.words?.indexOf(trouve) ?: -1
+            val points = word.length * 10 / (if (rang in memoire.indices) 2 else 1)
             updateScore(points)
             val bonus = bonusSurprise(trouve?.canonical, points)
             // Un seul son pour le mot, au cran le plus haut (64.0.0) : le
@@ -6195,7 +6230,11 @@ class SettingsActivity : AppCompatActivity() {
             // son : la pochette qui s'ouvre a les siens.
             val finie = wordsFound == currentPuzzle?.words?.size
             view?.let { v ->
-                Sensations.jouer(v, if (bonus != null) Sensations.Geste.GRAND_MOMENT else Sensations.Geste.MOT_TROUVE)
+                // Le carillon monte d'un demi-ton à chaque mot de la grille (70.9.0).
+                Sensations.jouer(
+                    v, if (bonus != null) Sensations.Geste.GRAND_MOMENT else Sensations.Geste.MOT_TROUVE,
+                    (wordsFound - 1).toFloat()
+                )
                 if (finie) Sensations.jouer(v, Sensations.Geste.GRILLE_FINIE, delai = 110L)
             }
             
@@ -6203,14 +6242,108 @@ class SettingsActivity : AppCompatActivity() {
             // Toast.setGravity() est ignoré par le système depuis Android 11 : on utilise
             // un bandeau (vue applicative, pas une fenêtre système) pour l'ancrer en haut
             // et éviter qu'elle ne recouvre le mot qui vient de passer en vert dans la liste.
-            val message = if (wordsFound == currentPuzzle?.words?.size) {
-                getString(R.string.sa_felicitations_tous_les_mots_trouves)
+            majIndices()
+            // Le mot et son sens montent de la grille, les points filent au
+            // score (70.9.0) ; le bandeau ne reste que pour la grille finie,
+            // et quand les animations sont coupées.
+            val anime = context?.let { !Pochette.animationsReduites(it) } ?: false
+            if (finie || !anime || trouve == null || !celebrer(trouve, rang, points)) {
+                val message = if (finie) {
+                    getString(R.string.sa_felicitations_tous_les_mots_trouves)
+                } else {
+                    getString(R.string.sa_mot_trouve_pts, word, points)
+                } + (bonus?.let { "\n" + it } ?: "")
+                bandeauEnHaut(requireView(), message, longue = finie)
             } else {
-                getString(R.string.sa_mot_trouve_pts, word, points)
-            } + (bonus?.let { "\n" + it } ?: "")
-            bandeauEnHaut(requireView(), message, longue = wordsFound == currentPuzzle?.words?.size)
+                gridView.announceForAccessibility(getString(R.string.sa_mot_trouve_pts, word, points))
+            }
 
             if (wordsFound == currentPuzzle?.words?.size) ouvrirPochette()
+        }
+
+        /** La boîte d'un mot dans la fenêtre, de sa première à sa dernière case. */
+        private fun boiteDuMot(mot: WordSearchWord): android.graphics.RectF? {
+            val grille = currentPuzzle ?: return null
+            val boite = android.graphics.RectF()
+            var vide = true
+            for (p in mot.cases(grille.gridSize)) {
+                val case = gridView.getChildAt(p - gridView.firstVisiblePosition) ?: return null
+                val o = IntArray(2).also { case.getLocationInWindow(it) }
+                val r = android.graphics.RectF(o[0].toFloat(), o[1].toFloat(), (o[0] + case.width).toFloat(), (o[1] + case.height).toFloat())
+                if (vide) boite.set(r) else boite.union(r)
+                vide = false
+            }
+            return if (vide) null else boite
+        }
+
+        /**
+         * Le mot trouvé fêté sur la grille (70.9.0) : son étiquette « MOT ·
+         * sens » surgit au-dessus de lui dans sa couleur et monte en
+         * s'effaçant, et les points s'envolent jusqu'au score. Faux si la
+         * grille n'est pas encore posée : le bandeau prend le relais.
+         */
+        private fun celebrer(mot: WordSearchWord, rang: Int, points: Int): Boolean {
+            val ctx = context ?: return false
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return false
+            val boite = boiteDuMot(mot) ?: return false
+            val encre = com.example.kreyolkeyboard.wordsearch.CouleursDesMots.encre(rang)
+            val glose = TranslationDictionary.traduire(ctx, mot.canonical)
+            val texte = SpannableStringBuilder(mot.word.uppercase()).apply {
+                setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                if (glose != null) {
+                    val debut = length
+                    append(" · ").append(glose)
+                    setSpan(ForegroundColorSpan(Color.parseColor(TableDeJeu.ENCRE)), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+            }
+            val d = resources.displayMetrics.density
+            com.example.kreyolkeyboard.table.Gerbe.etiquette(hote, boite.centerX(), boite.top - 18 * d, texte, encre, encre)
+            // Les points partent de sous le mot, l'étiquette au-dessus : les deux se lisent.
+            val sous = android.graphics.RectF(boite.left, boite.bottom + 34 * d, boite.right, boite.bottom + 34 * d)
+            com.example.kreyolkeyboard.table.Gerbe.envoler(hote, "+$points", sous, tvScore)
+            return true
+        }
+
+        /**
+         * Un indice (70.9.0) : la première lettre du premier mot qui reste à
+         * trouver s'entoure d'orange, sa puce aussi. Il en coûte la moitié
+         * des points de ce mot ; sa carte, elle, reste entière.
+         */
+        private fun prendreIndice() {
+            val grille = currentPuzzle ?: return
+            if (memoire.indicesRestants <= 0) return
+            val rang = grille.words.indices.firstOrNull { !grille.words[it].isFound && it !in memoire.indices } ?: return
+            memoire.indices += rang
+            memoire.indicesRestants--
+            view?.let { Sensations.jouer(it, Sensations.Geste.INDICE) }
+            majIndices()
+            displayWordsList(grille.words)
+            val premiere = grille.words[rang].cases(grille.gridSize).first()
+            gridView.announceForAccessibility(getString(
+                R.string.wuertsich_indice_annonce, grille.words[rang].word,
+                premiere / grille.gridSize + 1, premiere % grille.gridSize + 1
+            ))
+        }
+
+        /** Les repères des indices sur la grille, et le bouton qui en dit le nombre. */
+        private fun majIndices() {
+            val grille = currentPuzzle
+            gelule.reperes = if (grille == null) emptySet() else memoire.indices
+                .filter { grille.words.getOrNull(it)?.isFound == false }
+                .map { grille.words[it].cases(grille.gridSize).first() }
+                .toSet()
+            val reste = grille?.words?.indices?.any { !grille.words[it].isFound && it !in memoire.indices } == true
+            val actif = memoire.indicesRestants > 0 && reste
+            btnIndice.text = getString(R.string.wuertsich_indice, memoire.indicesRestants)
+            btnIndice.isEnabled = actif
+            // Orange du jeu (5,11:1 sur blanc) tant qu'il en reste, gris atténué ensuite.
+            val couleur = Color.parseColor(if (actif) Encres.ORANGE else TableDeJeu.ENCRE_ATTENUEE)
+            btnIndice.setTextColor(couleur)
+            btnIndice.background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = TableDeJeu.dp(btnIndice.context, 20f).toFloat()
+                setColor(Color.WHITE)
+                setStroke(TableDeJeu.dp(btnIndice.context, 1.5f), couleur)
+            }
         }
 
         /**
@@ -6286,7 +6419,8 @@ class SettingsActivity : AppCompatActivity() {
         
         /** La règle du jeu et celle du bonus, derrière le « ? » de l'en-tête. */
         private fun texteDesRegles(): String =
-            getString(R.string.wuertsich_regle) + "\n\n" + getString(R.string.bonus_regle_mots)
+            getString(R.string.wuertsich_regle) + "\n\n" + getString(R.string.wuertsich_indice_regle, INDICES) +
+                "\n\n" + getString(R.string.bonus_regle_mots)
 
         private fun updateScore(points: Int) {
             // Le score se cumule d'une grille à l'autre, et survit à une

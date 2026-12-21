@@ -530,6 +530,9 @@
     <string name="sa_mots_trouver">📝 Mots à trouver :</string>
     <string name="wuertsich_regle">Retrouvez dans la grille les mots de la liste : faites glisser le doigt de leur première à leur dernière lettre. Ils se lisent de gauche à droite, de haut en bas ou en diagonale vers le bas. Chaque mot trouvé rejoint votre carnet.</string>
     <string name="wuertsich_trouve">trouvé</string>
+    <string name="wuertsich_indice">💡 Indice · %d</string>
+    <string name="wuertsich_indice_regle">Les indices : %d par grille. Un indice entoure la première lettre d\'un mot qui reste à trouver ; ce mot rapporte alors la moitié de ses points, mais rejoint votre carnet comme les autres.</string>
+    <string name="wuertsich_indice_annonce">Indice : %1$s commence ligne %2$d, colonne %3$d</string>
     <string name="sa_erreur_lors_de_la_generation">Erreur lors de la génération</string>
     <string name="sa_mots_luxembourgeois">🎯 Mots luxembourgeois</string>
     <string name="sa_felicitations_tous_les_mots_trouves">🎉 Félicitations ! Tous les mots trouvés !</string>

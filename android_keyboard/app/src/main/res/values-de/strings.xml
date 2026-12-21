@@ -530,6 +530,9 @@
     <string name="sa_mots_trouver">📝 Zu findende Wörter:</string>
     <string name="wuertsich_regle">Finden Sie die Wörter der Liste im Raster: Ziehen Sie den Finger von ihrem ersten bis zu ihrem letzten Buchstaben. Sie stehen von links nach rechts, von oben nach unten oder schräg nach unten. Jedes gefundene Wort kommt in Ihr Heft.</string>
     <string name="wuertsich_trouve">gefunden</string>
+    <string name="wuertsich_indice">💡 Tipp · %d</string>
+    <string name="wuertsich_indice_regle">Tipps: %d pro Raster. Ein Tipp kreist den ersten Buchstaben eines Wortes ein, das noch zu finden ist; dieses Wort bringt dann die Hälfte seiner Punkte, kommt aber wie die anderen in Ihr Heft.</string>
+    <string name="wuertsich_indice_annonce">Tipp: %1$s beginnt in Zeile %2$d, Spalte %3$d</string>
     <string name="sa_erreur_lors_de_la_generation">Fehler beim Erstellen des Rasters</string>
     <string name="sa_mots_luxembourgeois">🎯 Luxemburgische Wörter</string>
     <string name="sa_felicitations_tous_les_mots_trouves">🎉 Glückwunsch! Alle Wörter gefunden!</string>
