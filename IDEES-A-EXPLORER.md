@@ -506,7 +506,8 @@ fond pailleté des rares, une variante brodée…) : `IDEES-CARTES.md`. Le
 magazine pour enfants qui offrait ce sachet a donné douze idées de jeux, de
 supports et de diffusion (observer puis répondre, la phrase cachée, le
 théâtre de papier à découper, la pochette découverte offerte, les dessins
-d'enfants…) : `IDEES-MAGAZINE.md`.
+d'enfants…) : `IDEES-MAGAZINE.md`. Le cahier des charges pour créer notre
+propre magazine, à donner à une autre session : `MAGAZINE-CAHIER-DES-CHARGES.md`.
 
 ### Le son de l'ouverture
 

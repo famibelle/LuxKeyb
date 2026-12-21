@@ -18,6 +18,9 @@ une.
 Le scan n'est pas dans le dépôt : ce sont les pages d'un éditeur et les
 personnages d'une marque.
 
+**Pour créer le magazine** : `MAGAZINE-CAHIER-DES-CHARGES.md`, le cahier des
+charges complet, écrit pour être donné tel quel à une autre session.
+
 **Règles qui ne bougent pas :**
 - on reprend les **formes** (un jeu d'observation, un quiz en arbre, une page
   de dessin), jamais les personnages, les textes ni la mise en page ;
