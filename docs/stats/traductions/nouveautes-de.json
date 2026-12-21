@@ -1,4 +1,24 @@
 {
+  "63.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertriet feiert das gefundene Wort, wie es das verdient",
+            "texte": "Ein gewonnener Glanz ist ein großer Moment; drei Sterne (das Wort in drei Versuchen oder weniger gefunden) eine Stufe; sonst die zwei Töne eines gefundenen Wortes. Jede Walze behält ihren Tick beim Anhalten, ein Wort, das das Spiel nicht kennt, bewirkt nichts, und ein neuer Serienrekord klingt in der Bilanz."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme von Wuertriet. 1. Eine im zweiten Versuch gewonnene Partie: Die Zeile HICKS ist ganz grün unter WÉINI. 2. Die Bilanz einer anderen Partie: drei Sterne, 2 von 6, „Trouvé en 2 essais : AFFER“, „Nouveau record de série : 4“ und „Un brillant sur la carte Affer“.",
+        "legende": "Glanz und drei Sterne sind zu hören."
+      }
+    ]
+  },
   "62.0.0": {
     "intro": "",
     "sections": [

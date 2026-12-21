@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "62.0.0",
+ "derniere_version": "63.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "63.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertriet festeja a palavra encontrada como ela merece",
+       "texte": "Um brilho ganho é um grande momento; três estrelas (a palavra encontrada em três tentativas ou menos), um patamar; caso contrário, as duas notas de uma palavra encontrada. Cada rolo mantém o seu tique ao parar, uma palavra que o jogo não conhece não faz nada, e um novo recorde de série soa no balanço."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_6300.png",
+     "alt": "Dois ecrãs do Wuertriet. 1. Uma partida ganha à segunda tentativa: a linha HICKS está toda verde por baixo de WÉINI. 2. O balanço de outra partida: três estrelas, 2 em 6, «Trouvé en 2 essais : AFFER», «Nouveau record de série : 4» e «Un brillant sur la carte Affer».",
+     "legende": "O brilho e as três estrelas ouvem-se."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_6300.png",
+   "image_alt": "Dois ecrãs do Wuertriet. 1. Uma partida ganha à segunda tentativa: a linha HICKS está toda verde por baixo de WÉINI. 2. O balanço de outra partida: três estrelas, 2 em 6, «Trouvé en 2 essais : AFFER», «Nouveau record de série : 4» e «Un brillant sur la carte Affer».",
+   "image_legende": "O brilho e as três estrelas ouvem-se."
+  },
   {
    "version": "62.0.0",
    "date": "2026-12-21",
@@ -192,51 +221,6 @@
    "image": "Screenshots/lux_chemin_niveaux_5900.png",
    "image_alt": "O caminho dos níveis, em dois ecrãs. 1. O separador dos jogos: por baixo da faixa roxa do caderno, uma faixa verde «Mon voyage», «Niveau 12 sur 36 · 25 estrelas», «Des niveaux à travers le pays, une région par monde» e o botão «Ouvrir». 2. O caminho: uma estrada pontilhada que sobe de um círculo para o seguinte. O nível 10 é verde-escuro; o 11, verde-claro com duas estrelas, tem a etiqueta «pour souffler»; o 12, branco com um anel laranja, é o nível atual. Por cima, a placa cinzenta «Éislek · s'ouvre au niveau 13» e dois círculos cinzentos fechados com um cadeado. Em baixo, a ficha «Niveau 12 · Zuelwuert», «Objectif : une partie en Normal, avec au moins une étoile», o botão laranja «Jouer» e a regra do caminho.",
    "image_legende": "A minha viagem: uma estrada de níveis através do país."
-  },
-  {
-   "version": "58.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertplaz guarda o seu recorde",
-       "texte": "As estrelas do fim da grelha (três sem retirar nenhuma palavra, duas com uma ou duas retiradas, uma para além disso) aparecem agora no botão da dificuldade, e um novo recorde é anunciado."
-      },
-      {
-       "titre": "Bónus surpresa no Wuertplaz",
-       "texte": "Cada palavra fixada tem 1 hipótese em 20 de receber um brilho na sua carta. As hipóteses aparecem por baixo dos botões de dificuldade."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": null,
-       "texte": "O fim de uma grelha do Wuertplaz repetia «Grille terminée» uma vez por estrela. Agora di-lo uma vez, seguido das estrelas."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
-     "alt": "As recompensas do Wuertplaz, em dois ecrãs. 1. A palavra UFÄNKE acabou de ser fixada: o cartão verde dá o seu sentido, «commencer, allumer», e um selo castanho com rebordo dourado, «Bonus surprise !», anuncia «Un brillant sur la carte ufänke». Por baixo dos botões de dificuldade, a linha «Mot trouvé : brillant 1 sur 20». 2. A grelha está terminada depois de uma retirada: «Grille terminée, 10 mots», depois «Nouveau record :» duas estrelas em três, «bien joué», e o botão Normal passa a mostrar as suas duas estrelas.",
-     "legende": "Um recorde por dificuldade e um brilho a ganhar em cada palavra."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_recompenses_5800.png",
-   "image_alt": "As recompensas do Wuertplaz, em dois ecrãs. 1. A palavra UFÄNKE acabou de ser fixada: o cartão verde dá o seu sentido, «commencer, allumer», e um selo castanho com rebordo dourado, «Bonus surprise !», anuncia «Un brillant sur la carte ufänke». Por baixo dos botões de dificuldade, a linha «Mot trouvé : brillant 1 sur 20». 2. A grelha está terminada depois de uma retirada: «Grille terminée, 10 mots», depois «Nouveau record :» duas estrelas em três, «bien joué», e o botão Normal passa a mostrar as suas duas estrelas.",
-   "image_legende": "Um recorde por dificuldade e um brilho a ganhar em cada palavra."
   }
  ]
 }

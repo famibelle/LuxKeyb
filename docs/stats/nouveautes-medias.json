@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "63.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertriet_6300.png",
+        "alt": "Deux écrans de Wuertriet. 1. Une partie gagnée au deuxième essai : la ligne HICKS est toute verte sous WÉINI. 2. Le bilan d'une autre partie : trois étoiles, 2 sur 6, « Trouvé en 2 essais : AFFER », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ».",
+        "legende": "Le brillant et les trois étoiles se font entendre."
+      }
+    ]
+  },
   "62.0.0": {
     "images": [
       {
