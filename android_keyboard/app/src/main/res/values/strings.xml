@@ -604,6 +604,7 @@
     <string name="bilan_nombres_titre">This round\'s numbers</string>
     <string name="bilan_indices">Hints used</string>
     <string name="bilan_mots">Words</string>
+    <string name="bilan_reprises">Take-backs</string>
     <string name="sa_rejouer">Play again</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Across</string>
@@ -622,7 +623,7 @@
     <string name="sa_nouvelle_grille">🔄 New grid</string>
     <string name="sa_solution">💡 Solution</string>
     <string name="sa_regles_du_jeu">📜 Rules</string>
-    <string name="sa_tous_les_mots_vous_sont">All the words are given: your job is to find where they go. Tap a word in the list, then a square in the grid: the places where it can go light up. Tap a word already placed to take it back.\n\nA word that would contradict a letter already written can\'t be placed: this is the pencil, not a correction.\n\nOnce all the crossings of a word are filled, it locks and gives you its meaning in English. That\'s the reward, which is why it only comes at that moment. A won word turns green and can\'t be taken back; its meaning stays readable under the word list.\n\nNo knowledge of Luxembourgish is needed to play: the deduction is about lengths and crossings. The difficulty follows the size of the grid and how many words share the same length.</string>
+    <string name="sa_tous_les_mots_vous_sont">All the words are given: your job is to find where they go. Tap a word in the list, then a square in the grid: the places where it can go light up. Tap a word already placed to take it back.\n\nA word that would contradict a letter already written can\'t be placed: this is the pencil, not a correction.\n\nOnce all the crossings of a word are filled, it locks and gives you its meaning in English. That\'s the reward, which is why it only comes at that moment. A won word takes its own colour and can\'t be taken back; its meaning stays readable under the word list.\n\nNo knowledge of Luxembourgish is needed to play: the deduction is about lengths and crossings. The difficulty follows the size of the grid and how many words share the same length.</string>
     <string name="sa_traductions_et_vocabulaire">Translations and vocabulary:\n</string>
     <string name="sa_aucune_grille_disponible_actif_luxemburgish">No grid available: the file luxemburgish_chassecroise.json is missing from the app.</string>
     <string name="sa_lettres">%1$s letters</string>
@@ -632,7 +633,7 @@
     <string name="sa_bien_joue">well played</string>
     <string name="sa_grille_bouclee">grid complete</string>
     <string name="sa_grille_terminee_mots">🎉 Grid complete: %1$s words</string>
-    <string name="sa_un_mot_est_la_mauvaise">❌ A word is in the wrong place. Take it out and try again.</string>
+    <string name="sa_un_mot_est_la_mauvaise">A word is in the wrong place. Take it out and try again.</string>
     <string name="sa_mot_gagne">Word won: %1$s, %2$s</string>
     <string name="sa_solution_affichee_cette_grille_ne">💡 Solution shown: this grid doesn\'t count.</string>
     <string name="sa_mots">%1$s / %2$s words</string>
@@ -1122,6 +1123,7 @@
     <string name="bonus_regle_brillant">Surprise bonus: each word found has 1 chance in 5 of getting a shine on its card. Chance never changes a card\'s rarity: it stays that of the word.</string>
     <string name="etoiles_regle_grille">Stars: three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word found has 1 chance in 20 of getting a shine on its card.</string>
     <string name="etoiles_regle_wuertplaz">Stars: three for a grid finished without taking back a word, two with one or two take-backs, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word locked in has 1 chance in 20 of getting a shine on its card.</string>
+    <string name="wuertplaz_glisser_regle">You can also drag a word with your finger to its place: the slots where it fits light up on the way.</string>
     <string name="chemin_titre">My journey</string>
     <string name="chemin_progres">Level %1$d of %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Levels across the country, one region per world.</string>
