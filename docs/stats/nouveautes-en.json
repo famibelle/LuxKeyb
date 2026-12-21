@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.1.0",
+ "derniere_version": "70.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertsich is played on the game table",
+       "texte": "The grid sits on the game's purple mat, each letter a tile: it turns yellow under your finger as you trace, then dark green once the word is found, far easier to read than the old light green. The header finally shows the name of the game, with the number of words found and the score around a progress bar, and the words to find appear on a white card with their translation. A rule of the game, which was missing, joins the bonus rule behind the “?”; a new grid moves to the header icon."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7020.png",
+     "alt": "Wuertsich before and after. On the left, the old screen: “Mots luxembourgeois” as the title, a grid of flat squares with found words in light green under white letters, a large purple “Nouvelle grille” button, the word list and the bonus rule at the bottom. On the right, the new one: the Wuertsich header with the “?” and new-grid icons, 3 of 5 words found and 240 points around a purple bar, the grid of letter tiles on a light purple mat with REENEN in dark green and TRAPEE being traced in yellow, and the words to find on a white card: WAND, FLEESCH and REENEN ticked, TRAPEEZ and DRÉCK still to find.",
+     "legende": "Before on the left, now on the right."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7020.png",
+   "image_alt": "Wuertsich before and after. On the left, the old screen: “Mots luxembourgeois” as the title, a grid of flat squares with found words in light green under white letters, a large purple “Nouvelle grille” button, the word list and the bonus rule at the bottom. On the right, the new one: the Wuertsich header with the “?” and new-grid icons, 3 of 5 words found and 240 points around a purple bar, the grid of letter tiles on a light purple mat with REENEN in dark green and TRAPEE being traced in yellow, and the words to find on a white card: WAND, FLEESCH and REENEN ticked, TRAPEEZ and DRÉCK still to find.",
+   "image_legende": "Before on the left, now on the right."
+  },
   {
    "version": "70.1.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_chemin_6700.png",
    "image_alt": "Two screens of the “Mon voyage” path. 1. Back from a game: the green badge “Niveau 2 réussi ! ★★☆” lands on the path, level 3 opens. 2. Level 6 cleared: the gold badge “Nouvelle région ! Mëllerdall”, level 7 opens.",
    "image_legende": "A level cleared makes a step, a region opened a big moment."
-  },
-  {
-   "version": "66.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertplaz chimes at the level the move deserves",
-       "texte": "A locked word chimes; a double move, which locks several words in one go, makes a step; the shine and the finished grid, a big moment. The finished grid keeps its three shakes, and a word placed that locks nothing does nothing."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_6600.png",
-     "alt": "Two Wuertplaz screens. 1. Five words out of ten: ZEECHE has just been locked (“Zeeche : signe, signe (convenu)”) and the gold badge “Bonus surprise ! Un brillant sur la carte Zeeche” lands on the grid. 2. The finished grid: “Grille terminée, 10 mots” and “Nouveau record : ★★☆ bien joué”, every word crossed out in green.",
-     "legende": "The double move, the shine and the finished grid go up a level."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_6600.png",
-   "image_alt": "Two Wuertplaz screens. 1. Five words out of ten: ZEECHE has just been locked (“Zeeche : signe, signe (convenu)”) and the gold badge “Bonus surprise ! Un brillant sur la carte Zeeche” lands on the grid. 2. The finished grid: “Grille terminée, 10 mots” and “Nouveau record : ★★☆ bien joué”, every word crossed out in green.",
-   "image_legende": "The double move, the shine and the finished grid go up a level."
   }
  ]
 }

@@ -1,4 +1,24 @@
 {
+  "70.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertsich wird auf dem Spieltisch gespielt",
+            "texte": "Das Raster liegt auf der violetten Spielmatte, jeder Buchstabe ist ein Spielstein: Er wird beim Ziehen unter dem Finger gelb und dann dunkelgrün, sobald das Wort gefunden ist, viel besser lesbar als das alte Hellgrün. Die Kopfzeile zeigt endlich den Namen des Spiels, mit der Zahl der gefundenen Wörter und der Punktzahl um einen Fortschrittsbalken, und die gesuchten Wörter stehen mit ihrer Übersetzung auf einer weißen Karte. Eine Spielregel, die fehlte, kommt zur Bonusregel hinter das „?“; das neue Raster wandert in das Symbol der Kopfzeile."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertsich vorher und nachher. Links der alte Bildschirm: „Mots luxembourgeois“ als Titel, ein Raster aus flachen Feldern mit gefundenen Wörtern in Hellgrün unter weißen Buchstaben, eine große violette Schaltfläche „Nouvelle grille“, die Wortliste und unten die Bonusregel. Rechts der neue: die Kopfzeile von Wuertsich mit den Symbolen „?“ und neues Raster, 3 von 5 gefundenen Wörtern und 240 Punkte um einen violetten Balken, das Raster aus Buchstabensteinen auf einer hellvioletten Matte, REENEN in Dunkelgrün und TRAPEE gelb beim Ziehen, und die gesuchten Wörter auf einer weißen Karte: WAND, FLEESCH und REENEN abgehakt, TRAPEEZ und DRÉCK noch zu finden.",
+        "legende": "Links vorher, rechts jetzt."
+      }
+    ]
+  },
   "70.1.0": {
     "intro": "",
     "sections": [

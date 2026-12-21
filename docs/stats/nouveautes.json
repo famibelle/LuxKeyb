@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.1.0",
+ "derniere_version": "70.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertsich se joue sur la table de jeu",
+       "texte": "La grille est posée sur le tapis violet du jeu, chaque lettre en tuile : elle jaunit sous le doigt pendant le tracé, puis passe au vert foncé une fois le mot trouvé, bien plus lisible que l'ancien vert clair. L'en-tête montre enfin le nom du jeu, avec le nombre de mots trouvés et le score autour d'une barre de progression, et les mots à trouver s'affichent en carte blanche avec leur traduction. Une règle du jeu, qui manquait, rejoint celle du bonus derrière le « ? » ; la nouvelle grille passe dans l'icône de l'en-tête."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7020.png",
+     "alt": "Wuertsich avant et après. À gauche, l'ancien écran : « Mots luxembourgeois » en titre, une grille de cases plates avec les mots trouvés en vert clair sous des lettres blanches, un grand bouton violet « Nouvelle grille », la liste des mots et la règle du bonus en bas. À droite, le nouveau : l'en-tête de Wuertsich avec les icônes « ? » et nouvelle grille, 3 mots trouvés sur 5 et 240 points autour d'une barre violette, la grille de tuiles de lettres sur un tapis violet clair avec REENEN en vert foncé et TRAPEE en cours de tracé en jaune, et les mots à trouver en carte blanche : WAND, FLEESCH et REENEN cochés, TRAPEEZ et DRÉCK encore à trouver.",
+     "legende": "À gauche avant, à droite maintenant."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7020.png",
+   "image_alt": "Wuertsich avant et après. À gauche, l'ancien écran : « Mots luxembourgeois » en titre, une grille de cases plates avec les mots trouvés en vert clair sous des lettres blanches, un grand bouton violet « Nouvelle grille », la liste des mots et la règle du bonus en bas. À droite, le nouveau : l'en-tête de Wuertsich avec les icônes « ? » et nouvelle grille, 3 mots trouvés sur 5 et 240 points autour d'une barre violette, la grille de tuiles de lettres sur un tapis violet clair avec REENEN en vert foncé et TRAPEE en cours de tracé en jaune, et les mots à trouver en carte blanche : WAND, FLEESCH et REENEN cochés, TRAPEEZ et DRÉCK encore à trouver.",
+   "image_legende": "À gauche avant, à droite maintenant."
+  },
   {
    "version": "70.1.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_chemin_6700.png",
    "image_alt": "Deux écrans du chemin « Mon voyage ». 1. Retour d'une partie : la pastille verte « Niveau 2 réussi ! ★★☆ » se pose sur le chemin, le niveau 3 s'ouvre. 2. Le niveau 6 franchi : la pastille dorée « Nouvelle région ! Mëllerdall », le niveau 7 s'ouvre.",
    "image_legende": "Un niveau franchi fait un palier, une région ouverte un grand moment."
-  },
-  {
-   "version": "66.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertplaz sonne au cran que le coup mérite",
-       "texte": "Un mot verrouillé sonne ; un coup double, qui verrouille plusieurs mots d'un geste, fait un palier ; le brillant et la grille finie, un grand moment. La grille finie garde ses trois secousses, et un mot posé qui ne verrouille rien ne fait rien."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_6600.png",
-     "alt": "Deux écrans de Wuertplaz. 1. Cinq mots sur dix : ZEECHE vient d'être verrouillé (« Zeeche : signe, signe (convenu) ») et la pastille dorée « Bonus surprise ! Un brillant sur la carte Zeeche » se pose sur la grille. 2. La grille finie : « Grille terminée, 10 mots » et « Nouveau record : ★★☆ bien joué », tous les mots barrés en vert.",
-     "legende": "Le coup double, le brillant et la grille finie montent d'un cran."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_6600.png",
-   "image_alt": "Deux écrans de Wuertplaz. 1. Cinq mots sur dix : ZEECHE vient d'être verrouillé (« Zeeche : signe, signe (convenu) ») et la pastille dorée « Bonus surprise ! Un brillant sur la carte Zeeche » se pose sur la grille. 2. La grille finie : « Grille terminée, 10 mots » et « Nouveau record : ★★☆ bien joué », tous les mots barrés en vert.",
-   "image_legende": "Le coup double, le brillant et la grille finie montent d'un cran."
   }
  ]
 }

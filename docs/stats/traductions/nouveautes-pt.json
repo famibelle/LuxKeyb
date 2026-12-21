@@ -1,4 +1,24 @@
 {
+  "70.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertsich joga-se na mesa de jogo",
+            "texte": "A grelha está pousada no tapete roxo do jogo, cada letra numa peça: fica amarela debaixo do dedo durante o traçado e depois verde-escura quando a palavra é encontrada, muito mais legível do que o antigo verde-claro. O cabeçalho mostra finalmente o nome do jogo, com o número de palavras encontradas e a pontuação à volta de uma barra de progresso, e as palavras a encontrar aparecem num cartão branco com a sua tradução. Uma regra do jogo, que faltava, junta-se à do bónus atrás do «?»; a nova grelha passa para o ícone do cabeçalho."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O Wuertsich antes e depois. À esquerda, o ecrã antigo: «Mots luxembourgeois» como título, uma grelha de casas planas com as palavras encontradas em verde-claro sob letras brancas, um grande botão roxo «Nouvelle grille», a lista de palavras e a regra do bónus em baixo. À direita, o novo: o cabeçalho do Wuertsich com os ícones «?» e nova grelha, 3 de 5 palavras encontradas e 240 pontos à volta de uma barra roxa, a grelha de peças de letras sobre um tapete roxo-claro com REENEN a verde-escuro e TRAPEE a amarelo durante o traçado, e as palavras a encontrar num cartão branco: WAND, FLEESCH e REENEN assinaladas, TRAPEEZ e DRÉCK ainda por encontrar.",
+        "legende": "Antes à esquerda, agora à direita."
+      }
+    ]
+  },
   "70.1.0": {
     "intro": "",
     "sections": [

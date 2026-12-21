@@ -1,4 +1,24 @@
 {
+  "70.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertsich is played on the game table",
+            "texte": "The grid sits on the game's purple mat, each letter a tile: it turns yellow under your finger as you trace, then dark green once the word is found, far easier to read than the old light green. The header finally shows the name of the game, with the number of words found and the score around a progress bar, and the words to find appear on a white card with their translation. A rule of the game, which was missing, joins the bonus rule behind the “?”; a new grid moves to the header icon."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertsich before and after. On the left, the old screen: “Mots luxembourgeois” as the title, a grid of flat squares with found words in light green under white letters, a large purple “Nouvelle grille” button, the word list and the bonus rule at the bottom. On the right, the new one: the Wuertsich header with the “?” and new-grid icons, 3 of 5 words found and 240 points around a purple bar, the grid of letter tiles on a light purple mat with REENEN in dark green and TRAPEE being traced in yellow, and the words to find on a white card: WAND, FLEESCH and REENEN ticked, TRAPEEZ and DRÉCK still to find.",
+        "legende": "Before on the left, now on the right."
+      }
+    ]
+  },
   "70.1.0": {
     "intro": "",
     "sections": [
