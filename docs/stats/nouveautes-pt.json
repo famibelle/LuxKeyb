@@ -1,9 +1,52 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.2.0",
+ "derniere_version": "71.3.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.3.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertplaz : on glisse les mots jusqu'à leur place",
+       "texte": "Un mot de la liste se prend du doigt et se pose sur la grille ; en chemin, l'emplacement où il peut aller s'éclaire plus fort. Lâché sur une case qui n'en veut pas, il se dandine et revient, sans son ni rouge. Toucher un mot puis une case marche toujours, et le mot vole alors jusqu'à sa place. Chaque mot gagné prend sa propre couleur, dans la grille, sur sa tuile et dans la liste des sens ; une gerbe de paillettes et l'étiquette « mot · sens » le fêtent, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot mal placé passe au gris, sans croix ni rouge. À la fin, après la pochette, le bilan donne les reprises, la meilleure série et les mots sous une pluie de confettis, puis chaque mot retombe avec son sens."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Wuertplaz : une grille de onze colonnes ne déborde plus du tapis",
+       "texte": "La marge des cases n'était pas comptée, et la dernière colonne était rognée sur un téléphone étroit."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7130.gif",
+     "alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
+     "legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7130.gif",
+   "image_alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
+   "image_legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0",
+   "langue": "fr"
+  },
   {
    "version": "71.2.0",
    "date": "2026-12-21",
@@ -153,36 +196,6 @@
    "image_alt": "O Wuertsich antes e depois, com 3 de 5 palavras. À esquerda, o ecrã antigo: as letras das palavras encontradas a verde-escuro, uma palavra a ser traçada em casas amarelas e a lista com visto verde. À direita, o novo: ZÄITCHE a azul-céu, OKTOBER a amarelo e MUSSEN a rosa na grelha, uma cápsula laranja-clara sobre P-E-C-H para a palavra a ser traçada, e na lista OKTOBER, MUSSEN e ZÄITCHE nas mesmas cores, assinaladas e riscadas, depois PECHT e KRUNN ainda em etiquetas brancas.",
    "image_legende": "Antes à esquerda, agora à direita.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
-  },
-  {
-   "version": "70.7.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertlück acaba em festa e deixa reler as suas frases",
-       "texte": "Quando pelo menos uma estrela se acende no balanço, uma chuva de confettis nas cores da bandeira salta das estrelas, e um novo recorde tem a sua pastilha dourada. Por baixo da pontuação, três casas resumem a ronda: a precisão (as peças colocadas que entraram), os pontos do combo e a melhor série. Depois, «Reler as frases» volta a abrir as dez frases da partida, completas, com a palavra encontrada a verde e o seu sentido por baixo, para as reler sem pressão. Sem cronómetro nem série de dias: a ronda joga-se ao seu ritmo."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7070.png",
-     "alt": "O balanço do fim de uma ronda do Wuertlück. À esquerda, «Bravo!» com confettis por cima de duas estrelas douradas em três, a pastilha dourada «Novo recorde», a pontuação 9 / 10, depois três casas: 91 % de precisão, 29 pontos, melhor série 8, a linha «9 respostas certas em 10», o bouquet final, o botão «Reler as frases» e as palavras da partida com as traduções francesas: Jonker, «jeune»; brauchen, «avoir besoin de»; Jore, «an». À direita, «As frases da partida»: as frases numeradas, a palavra encontrada a verde, como «Vill Jonker fanne keen Zougang zu klassescher Musek.», cada uma seguida da palavra e do seu sentido.",
-     "legende": "À esquerda o balanço, à direita as frases para reler."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7070.png",
-   "image_alt": "O balanço do fim de uma ronda do Wuertlück. À esquerda, «Bravo!» com confettis por cima de duas estrelas douradas em três, a pastilha dourada «Novo recorde», a pontuação 9 / 10, depois três casas: 91 % de precisão, 29 pontos, melhor série 8, a linha «9 respostas certas em 10», o bouquet final, o botão «Reler as frases» e as palavras da partida com as traduções francesas: Jonker, «jeune»; brauchen, «avoir besoin de»; Jore, «an». À direita, «As frases da partida»: as frases numeradas, a palavra encontrada a verde, como «Vill Jonker fanne keen Zougang zu klassescher Musek.», cada uma seguida da palavra e do seu sentido.",
-   "image_legende": "À esquerda o balanço, à direita as frases para reler.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
   }
  ]
 }

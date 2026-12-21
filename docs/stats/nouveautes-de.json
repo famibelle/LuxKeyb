@@ -1,9 +1,52 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.2.0",
+ "derniere_version": "71.3.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.3.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertplaz : on glisse les mots jusqu'à leur place",
+       "texte": "Un mot de la liste se prend du doigt et se pose sur la grille ; en chemin, l'emplacement où il peut aller s'éclaire plus fort. Lâché sur une case qui n'en veut pas, il se dandine et revient, sans son ni rouge. Toucher un mot puis une case marche toujours, et le mot vole alors jusqu'à sa place. Chaque mot gagné prend sa propre couleur, dans la grille, sur sa tuile et dans la liste des sens ; une gerbe de paillettes et l'étiquette « mot · sens » le fêtent, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot mal placé passe au gris, sans croix ni rouge. À la fin, après la pochette, le bilan donne les reprises, la meilleure série et les mots sous une pluie de confettis, puis chaque mot retombe avec son sens."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Wuertplaz : une grille de onze colonnes ne déborde plus du tapis",
+       "texte": "La marge des cases n'était pas comptée, et la dernière colonne était rognée sur un téléphone étroit."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7130.gif",
+     "alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
+     "legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7130.gif",
+   "image_alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
+   "image_legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0",
+   "langue": "fr"
+  },
   {
    "version": "71.2.0",
    "date": "2026-12-21",
@@ -153,36 +196,6 @@
    "image_alt": "Wuertsich vorher und nachher, bei 3 von 5 Wörtern. Links der alte Bildschirm: die Buchstaben der gefundenen Wörter dunkelgrün, ein Wort im Zug auf gelben Feldern und die Liste mit grünen Haken. Rechts der neue: ZÄITCHE himmelblau, OKTOBER gelb und MUSSEN rosa im Raster, eine hellorange Kapsel über P-E-C-H für das Wort im Zug, und in der Liste OKTOBER, MUSSEN und ZÄITCHE in denselben Farben, abgehakt und durchgestrichen, dann PECHT und KRUNN noch in weißen Etiketten.",
    "image_legende": "Links vorher, rechts jetzt.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
-  },
-  {
-   "version": "70.7.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertlück endet mit einem Fest und lässt seine Sätze noch einmal lesen",
-       "texte": "Wenn in der Bilanz mindestens ein Stern aufleuchtet, sprüht ein Konfettiregen in den Farben der Flagge aus den Sternen, und ein neuer Rekord bekommt seine goldene Plakette. Unter dem Ergebnis zeigen drei Felder die Runde: die Genauigkeit (die gelegten Steine, die gepasst haben), die Combo-Punkte und die beste Serie. Dann öffnet „Die Sätze noch einmal lesen“ die zehn Sätze der Runde, vervollständigt, mit dem gefundenen Wort in Grün und seiner Bedeutung darunter, zum Nachlesen ohne Druck. Keine Stoppuhr und keine Tagesserie: Man spielt die Runde im eigenen Tempo."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7070.png",
-     "alt": "Die Bilanz am Ende einer Runde Wuertlück. Links „Bravo!“ mit Konfetti über zwei goldenen von drei Sternen, die goldene Plakette „Neuer Rekord“, das Ergebnis 9 / 10, dann drei Felder: 91 % Genauigkeit, 29 Punkte, beste Serie 8, die Zeile „9 richtige Antworten von 10“, das Schlussfeuerwerk, die Schaltfläche „Die Sätze noch einmal lesen“ und die Wörter der Runde mit französischer Übersetzung: Jonker, „jeune“; brauchen, „avoir besoin de“; Jore, „an“. Rechts „Die Sätze dieser Runde“: die nummerierten Sätze, das gefundene Wort grün, etwa „Vill Jonker fanne keen Zougang zu klassescher Musek.“, jeweils gefolgt vom Wort und seiner Bedeutung.",
-     "legende": "Links die Bilanz, rechts die Sätze zum Nachlesen."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7070.png",
-   "image_alt": "Die Bilanz am Ende einer Runde Wuertlück. Links „Bravo!“ mit Konfetti über zwei goldenen von drei Sternen, die goldene Plakette „Neuer Rekord“, das Ergebnis 9 / 10, dann drei Felder: 91 % Genauigkeit, 29 Punkte, beste Serie 8, die Zeile „9 richtige Antworten von 10“, das Schlussfeuerwerk, die Schaltfläche „Die Sätze noch einmal lesen“ und die Wörter der Runde mit französischer Übersetzung: Jonker, „jeune“; brauchen, „avoir besoin de“; Jore, „an“. Rechts „Die Sätze dieser Runde“: die nummerierten Sätze, das gefundene Wort grün, etwa „Vill Jonker fanne keen Zougang zu klassescher Musek.“, jeweils gefolgt vom Wort und seiner Bedeutung.",
-   "image_legende": "Links die Bilanz, rechts die Sätze zum Nachlesen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
   }
  ]
 }

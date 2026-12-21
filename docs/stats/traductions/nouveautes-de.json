@@ -1,4 +1,28 @@
 {
+  "71.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertplaz: Die Wörter werden an ihren Platz gezogen",
+            "texte": "Ein Wort aus der Liste nimmt man mit dem Finger und legt es auf das Gitter; unterwegs leuchtet die Stelle, an die es passt, stärker auf. Auf einem Feld losgelassen, das es nicht will, wackelt es und kehrt zurück, ohne Ton und ohne Rot. Ein Wort und dann ein Feld antippen geht weiterhin, und das Wort fliegt dann an seinen Platz. Jedes gewonnene Wort bekommt seine eigene Farbe, im Gitter, auf seinem Plättchen und in der Liste der Bedeutungen; Glitzer und das Schild „Wort · Bedeutung“ feiern es, und das Glockenspiel steigt mit jedem Wort in Folge um einen Halbton. Ein falsch gelegtes Wort wird grau, ohne Kreuz und ohne Rot. Am Ende, nach dem Päckchen, zeigt die Bilanz Rücknahmen, beste Serie und Wörter unter einem Konfettiregen, dann fällt jedes Wort mit seiner Bedeutung zurück."
+          },
+          {
+            "titre": "Ein Gitter mit elf Spalten ragt nicht mehr über die Matte hinaus",
+            "texte": "Der Rand der Felder wurde nicht mitgezählt, und die letzte Spalte war auf einem schmalen Telefon abgeschnitten."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation eines Wuertplaz-Gitters. Das Wort INHALTLECH wird auf eine kurze Stelle gezogen, wackelt und kehrt zurück, mit „Dieses Wort passt hier nicht hin.“ Dann wird NEEL an seinen Platz gezogen: Das lange Wort inhaltlech rastet gelb ein, mit seinem Schild „inhaltlech · lié au contenu“. Dann ZELT: Drei Wörter rasten auf einmal ein, „Art · Neel · Zelt“, jedes in seiner Farbe, mit Glitzer und dem Schild „Art · sorte, espèce“.",
+        "legende": "Ein Wort an seinen Platz ziehen: Die Stelle leuchtet auf, ein abgelehntes Wort kehrt von selbst zurück."
+      }
+    ]
+  },
   "71.2.0": {
     "intro": "",
     "sections": [
