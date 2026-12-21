@@ -9,6 +9,16 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [73.2.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Kräizwuert demande des mots du dictionnaire officiel, rangés par niveau.** Les grilles viennent maintenant du LOD, et la difficulté suit l'ordre d'apprentissage : « Facile » ne demande que des mots des manuels A1 et A2, « Normal » des mots communs, « Difficile » va jusqu'aux mots rares. Plus de formes conjuguées ni de mots que personne n'apprend. Les grilles faciles puisent dans cinq fois plus de mots qu'avant.
+
+### 🐛 Corrections
+
+- **Kräizwuert : la dernière colonne ne déborde plus du tapis.** Une grille qui occupait toute sa largeur se coupait sur le bord droit.
+
 ## [73.1.0] - 2026-12-21
 
 ### ✨ Nouveautés
