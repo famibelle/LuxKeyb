@@ -207,6 +207,25 @@ class CrosswordSession(val grid: CrosswordGrid) {
         }
     }
 
+    /**
+     * L'indice (71.2.0) : écrit la juste lettre dans la première case du mot
+     * choisi qui ne la porte pas encore, puis place le curseur sur la
+     * première case vide. Rend la case écrite (ligne, colonne), ou `null`
+     * quand le mot est déjà juste.
+     */
+    fun indice(): Pair<Int, Int>? {
+        val mot = grid.words.getOrNull(motSelectionne) ?: return null
+        val i = (0 until mot.length).firstOrNull {
+            lettreAt(mot.rowAt(it), mot.colAt(it)) != mot.answer[it]
+        } ?: return null
+        val r = mot.rowAt(i)
+        val c = mot.colAt(i)
+        lettres[cle(r, c)] = mot.answer[i]
+        caseSelectionnee = (0 until mot.length)
+            .firstOrNull { lettreAt(mot.rowAt(it), mot.colAt(it)) == null } ?: i
+        return r to c
+    }
+
     fun motRempli(index: Int): Boolean {
         val mot = grid.words[index]
         return (0 until mot.length).all { lettreAt(mot.rowAt(it), mot.colAt(it)) != null }

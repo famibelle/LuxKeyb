@@ -532,6 +532,7 @@
     <string name="wuertsich_trouve">gefunden</string>
     <string name="wuertsich_indice">💡 Tipp · %d</string>
     <string name="wuertsich_indice_regle">Tipps: %d pro Raster. Ein Tipp kreist den ersten Buchstaben eines Wortes ein, das noch zu finden ist; dieses Wort bringt dann die Hälfte seiner Punkte, kommt aber wie die anderen in Ihr Heft.</string>
+    <string name="kraizwuert_indice_regle">Die Tipps: %d pro Gitter. Ein Tipp schreibt den nächsten richtigen Buchstaben des gewählten Wortes; das Wort bleibt zu vervollständigen und kommt wie die anderen in Ihr Heft.</string>
     <string name="wuertsich_indice_annonce">Tipp: %1$s beginnt in Zeile %2$d, Spalte %3$d</string>
     <string name="sa_erreur_lors_de_la_generation">Fehler beim Erstellen des Rasters</string>
     <string name="sa_mots_luxembourgeois">🎯 Luxemburgische Wörter</string>
@@ -610,7 +611,7 @@
     <string name="sa_grille_terminee_mots_sur">🎉 Raster gelöst: %1$s von %1$s Wörtern!</string>
     <string name="sa_un_substantif_hors_de_la">✅ %1$s: ein Substantiv, außerhalb des Rasters behält es seinen Großbuchstaben.</string>
     <string name="sa_ecrit_en_minuscules">✅ %1$s: wird kleingeschrieben.</string>
-    <string name="sa_ce_est_pas_le_mot">❌ Das ist nicht das gesuchte Wort. Löschen und neu versuchen.</string>
+    <string name="sa_ce_est_pas_le_mot">Das ist nicht das gesuchte Wort. Löschen und neu versuchen.</string>
     <string name="sa_solution_affichee_cette_grille_ne_2">💡 Lösung angezeigt: Dieses Raster zählt nicht.</string>
     <string name="sa_lettres_2">"%1$s  ·  %2$s Buchstaben"</string>
     <string name="sa_ce_que_vous_avez_gagne_2">📖 Was Sie gewonnen haben</string>

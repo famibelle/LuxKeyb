@@ -532,6 +532,7 @@
     <string name="wuertsich_trouve">trouvé</string>
     <string name="wuertsich_indice">💡 Indice · %d</string>
     <string name="wuertsich_indice_regle">Les indices : %d par grille. Un indice entoure la première lettre d\'un mot qui reste à trouver ; ce mot rapporte alors la moitié de ses points, mais rejoint votre carnet comme les autres.</string>
+    <string name="kraizwuert_indice_regle">Les indices : %d par grille. Un indice écrit la prochaine bonne lettre du mot choisi ; le mot reste à finir, et il rejoint votre carnet comme les autres.</string>
     <string name="wuertsich_indice_annonce">Indice : %1$s commence ligne %2$d, colonne %3$d</string>
     <string name="sa_erreur_lors_de_la_generation">Erreur lors de la génération</string>
     <string name="sa_mots_luxembourgeois">🎯 Mots luxembourgeois</string>
@@ -610,7 +611,7 @@
     <string name="sa_grille_terminee_mots_sur">🎉 Grille terminée — %1$s mots sur %1$s !</string>
     <string name="sa_un_substantif_hors_de_la">✅ %1$s — un substantif : hors de la grille, il garde sa majuscule.</string>
     <string name="sa_ecrit_en_minuscules">✅ %1$s — s\'écrit en minuscules.</string>
-    <string name="sa_ce_est_pas_le_mot">❌ Ce n\'est pas le mot attendu — effacez et reprenez.</string>
+    <string name="sa_ce_est_pas_le_mot">Ce n\'est pas le mot attendu — effacez et reprenez.</string>
     <string name="sa_solution_affichee_cette_grille_ne_2">💡 Solution affichée — cette grille ne compte pas.</string>
     <string name="sa_lettres_2">"%1$s  ·  %2$s lettres"</string>
     <string name="sa_ce_que_vous_avez_gagne_2">📖 Ce que vous avez gagné</string>

@@ -340,11 +340,16 @@ object BilanPartie {
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             addView(TextView(context).apply {
                 text = c.valeur
-                textSize = 24f
+                // « 10 / 10 » ne tient pas en 24 sp dans un tiers de dialogue
+                // (71.2.0) : la valeur rétrécit plutôt que d'être rognée.
+                textSize = if (c.valeur.length > 5) 19f else 24f
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(principale)
                 gravity = Gravity.CENTER
                 maxLines = 1
+                androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+                    this, 12, if (c.valeur.length > 5) 19 else 24, 1, android.util.TypedValue.COMPLEX_UNIT_SP
+                )
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             })
             addView(TextView(context).apply {

@@ -146,4 +146,23 @@ class CrosswordSessionTest {
         assertTrue("Haus est un substantif", grille.words[0].enseigneUneMajuscule)
         assertFalse("heem ne l'est pas", grille.words[1].enseigneUneMajuscule)
     }
+
+    @Test
+    fun `l'indice ecrit la prochaine juste lettre du mot choisi`() {
+        val partie = CrosswordSession(grilleDeTest())
+        partie.selectionnerMot(2)
+        // Mot vide : la première lettre.
+        assertEquals(0 to 2, partie.indice())
+        assertEquals('U', partie.lettreAt(0, 2))
+        assertEquals(1, partie.caseSelectionnee)
+        // Une lettre fausse plus loin : c'est elle que l'indice corrige.
+        partie.ecrire('S')
+        partie.ecrire('X')
+        assertEquals(2 to 2, partie.indice())
+        assertEquals('E', partie.lettreAt(2, 2))
+        assertEquals("le curseur va à la première case vide", 3, partie.caseSelectionnee)
+        "RËN".forEach { partie.ecrire(it) }
+        assertTrue(partie.motJuste(2))
+        assertNull("un mot juste n'a plus d'indice", partie.indice())
+    }
 }

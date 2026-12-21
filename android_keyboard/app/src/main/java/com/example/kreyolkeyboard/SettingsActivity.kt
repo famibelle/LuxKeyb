@@ -10772,7 +10772,30 @@ class SettingsActivity : AppCompatActivity() {
             var finComptee = false
             var etoiles = 0
             var record = false
+            /**
+             * Le rang de découverte de chaque mot trouvé : sa couleur dans la
+             * grille et dans la liste (71.2.0, comme Wuertsich).
+             */
+            val rangs = LinkedHashMap<Int, Int>()
+            /** Les indices qui restent pour cette grille, et ceux pris (71.2.0). */
+            var indicesRestants = INDICES
         }
+
+        companion object {
+            /** Deux indices par grille, comme Wuertsich. */
+            const val INDICES = 2
+
+            /**
+             * Les couleurs des mots trouvés : celles de Wuertsich, sans le
+             * rose, qui se confondrait ici avec le mot choisi.
+             */
+            private val RANGS_COULEUR = intArrayOf(0, 2, 3, 4, 5, 6, 7)
+            fun fondDuRang(rang: Int) = com.example.kreyolkeyboard.wordsearch.CouleursDesMots.fond(RANGS_COULEUR[Math.floorMod(rang, RANGS_COULEUR.size)])
+            fun encreDuRang(rang: Int) = com.example.kreyolkeyboard.wordsearch.CouleursDesMots.encre(RANGS_COULEUR[Math.floorMod(rang, RANGS_COULEUR.size)])
+        }
+
+        /** Le bouton de l'indice, sous le pavé (71.2.0). */
+        private lateinit var btnIndice: Button
 
         private val memoire by lazy {
             androidx.lifecycle.ViewModelProvider(this)[Partie::class.java]
@@ -10826,7 +10849,6 @@ class SettingsActivity : AppCompatActivity() {
         private val couleurJeu = Color.parseColor("#C2185B")
         private val couleurJuste = Color.parseColor(Encres.VERT)
         // Rouge foncé : la lettre fausse se lit à 4,94:1 sur son fond rose pâle.
-        private val couleurFausse = Color.parseColor("#C62828")
         private val fondCase = Color.WHITE
         // La sélection prend la couleur du jeu : le mot en rose très pâle, la
         // case du curseur en rose (la lettre noire y fait 10,56:1).
@@ -10834,7 +10856,11 @@ class SettingsActivity : AppCompatActivity() {
         private val fondCaseChoisie = Color.parseColor("#F8BBD0")
         private val fondJuste = Color.parseColor("#C8E6C9")
         private val fondJusteChoisi = Color.parseColor("#A5D6A7")
-        private val fondFaux = Color.parseColor("#FFCDD2")
+        /**
+         * Une lettre fausse, une fois son mot rempli : un gris neutre, ni
+         * croix ni rouge (71.2.0). L'encre atténuée y tient 4,98:1.
+         */
+        private val fondFaux = Color.parseColor("#E3E3E3")
 
         /** Le mot que la récapitulation montre : un or pâle, la lettre reste noire. */
         private val fondRecapitulation = Color.parseColor("#FFE082")
@@ -11004,6 +11030,17 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     addView(conteneurPave)
                     construirePave(activity)
+
+                    // L'indice (71.2.0) : la prochaine juste lettre du mot
+                    // choisi, deux fois par grille.
+                    btnIndice = TableDeJeu.boutonContour(activity, "", couleurJeu).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = dp(8f) }
+                        setOnClickListener { prendreIndice() }
+                    }
+                    addView(btnIndice)
 
                     // La solution, en pilule cernée : on la demande, elle ne
                     // s'impose pas. La nouvelle grille est dans l'en-tête.
@@ -11234,6 +11271,8 @@ class SettingsActivity : AppCompatActivity() {
             memoire.sansFaute = true
             memoire.motsRates.clear()
             memoire.finComptee = false
+            memoire.rangs.clear()
+            memoire.indicesRestants = INDICES
             rangerFanfare()
             enleverPochette()
             Pochette.rafraichir(boutonCarnet, activity)
@@ -11496,6 +11535,7 @@ class SettingsActivity : AppCompatActivity() {
                 it !in resolus && partie.motJuste(it)
             }
             resolus.addAll(nouveaux)
+            if (!solutionMontree) nouveaux.forEach { memoire.rangs.getOrPut(it) { memoire.rangs.size } }
             encarter(nouveaux)
             val brillant = tirerBrillant(nouveaux)
             if (nouveaux.isNotEmpty()) {
@@ -11513,9 +11553,11 @@ class SettingsActivity : AppCompatActivity() {
                     cri != null && cri != Encouragements.Cri.GUTT && !solutionMontree -> Sensations.Geste.PALIER
                     else -> Sensations.Geste.MOT_TROUVE
                 }
-                view?.let { Sensations.jouer(it, geste) }
+                // Le mot trouvé monte d'un demi-ton à chaque mot de la série (71.2.0).
+                view?.let { Sensations.jouer(it, geste, (memoire.serie - 1).toFloat()) }
                 val anime = activity?.let { !Pochette.animationsReduites(it) } ?: false
                 nouveaux.forEach { Fanfare.vague(casesDu(grille.words[it]), anime) }
+                if (anime && !partie.termine()) celebrer(nouveaux.first())
             }
             // Un mot achevé rend la main au suivant : sans cela le pavé continue
             // d'écrire dans un mot déjà juste, et le joueur doit viser une case
@@ -11580,7 +11622,8 @@ class SettingsActivity : AppCompatActivity() {
                         memoire.sansFaute = false
                         memoire.motsRates += choisi
                         tvRetour.text = getString(R.string.sa_ce_est_pas_le_mot)
-                        tvRetour.setTextColor(couleurFausse)
+                        // À l'encre de la table : ni croix, ni rouge (71.2.0).
+                        tvRetour.setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
                         tvRetour.visibility = View.VISIBLE
                     } else {
                         tvRetour.visibility = View.INVISIBLE
@@ -11640,6 +11683,76 @@ class SettingsActivity : AppCompatActivity() {
             pastilleCri = Fanfare.crier(
                 hote, conteneurGrille, cri, glose, !Pochette.animationsReduites(activity), hauteur
             )
+        }
+
+        /** La boîte d'un mot sur la fenêtre, ou `null` s'il n'est pas posé. */
+        private fun boiteDuMot(mot: CrosswordWord): android.graphics.RectF? {
+            val boite = android.graphics.RectF()
+            var vide = true
+            for (case in casesDu(mot)) {
+                if (!case.isAttachedToWindow || case.width == 0) return null
+                val o = IntArray(2).also { case.getLocationInWindow(it) }
+                val r = android.graphics.RectF(o[0].toFloat(), o[1].toFloat(), (o[0] + case.width).toFloat(), (o[1] + case.height).toFloat())
+                if (vide) boite.set(r) else boite.union(r)
+                vide = false
+            }
+            return if (vide) null else boite
+        }
+
+        /**
+         * Le mot trouvé fêté sur la grille (71.2.0, comme Wuertsich) : une
+         * gerbe jaillit du mot, et son étiquette « MOT · définition » surgit
+         * au-dessus de lui dans sa couleur et monte en s'effaçant.
+         */
+        private fun celebrer(index: Int) {
+            val grille = session?.grid ?: return
+            val mot = grille.words.getOrNull(index) ?: return
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            conteneurGrille.post {
+                if (!isAdded) return@post
+                val boite = boiteDuMot(mot) ?: return@post
+                val rang = memoire.rangs[index] ?: 0
+                val encre = encreDuRang(rang)
+                com.example.kreyolkeyboard.table.Gerbe.lancer(
+                    hote, boite.centerX(), boite.centerY(),
+                    com.example.kreyolkeyboard.table.Gerbe.couleursJuste(couleurJeu)
+                )
+                val texte = SpannableStringBuilder(mot.canonical).apply {
+                    setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    val debut = length
+                    append(" · ").append(mot.clue)
+                    setSpan(ForegroundColorSpan(Color.parseColor(TableDeJeu.ENCRE)), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                val d = resources.displayMetrics.density
+                com.example.kreyolkeyboard.table.Gerbe.etiquette(hote, boite.centerX(), boite.top - 18 * d, texte, encre, encre)
+            }
+        }
+
+        /** Le bouton de l'indice : ce qui reste, éteint quand il n'y a plus rien à demander. */
+        private fun majIndice() {
+            if (!::btnIndice.isInitialized) return
+            val partie = session
+            btnIndice.text = getString(R.string.wuertsich_indice, memoire.indicesRestants)
+            val actif = partie != null && memoire.indicesRestants > 0 && !solutionMontree && !partie.termine()
+            btnIndice.isEnabled = actif
+            btnIndice.alpha = if (actif) 1f else 0.5f
+        }
+
+        /**
+         * L'indice (71.2.0) : la prochaine juste lettre du mot choisi s'écrit
+         * dans sa case, qui saute ; un son à part, celui de Wuertsich. Le mot
+         * reste à finir, et il rapporte sa carte comme les autres.
+         */
+        private fun prendreIndice() {
+            val partie = session ?: return
+            if (memoire.indicesRestants <= 0 || solutionMontree || partie.termine()) return
+            val (r, c) = partie.indice() ?: return
+            memoire.indicesRestants--
+            view?.let { Sensations.jouer(it, Sensations.Geste.INDICE) }
+            rafraichir()
+            val case = lettresCase[r * partie.grid.width + c]?.parent as? View
+            if (case != null && !Pochette.animationsReduites(requireContext())) com.example.kreyolkeyboard.table.Gerbe.sauter(case)
+            apresSaisie()
         }
 
         /** Les cases d'un mot, cadre compris, dans l'ordre de lecture. */
@@ -11739,7 +11852,43 @@ class SettingsActivity : AppCompatActivity() {
                 neuves = cartesNeuves.mapTo(HashSet()) { grille.words[it].canonical },
                 encoreValide = { session === partie },
                 surVue = { pochette = it },
-                surRejouer = { nouvelleGrille() }
+                surFin = { if (isAdded && session === partie) montrerLeBilan() }
+            )
+        }
+
+        /**
+         * Le bilan de la grille (71.2.0) : les étoiles sous une pluie de
+         * confettis, puis trois cases, la précision (les mots justes du
+         * premier remplissage), les indices pris et les mots trouvés, et la
+         * liste des mots avec leur définition, à relire une dernière fois.
+         */
+        private fun montrerLeBilan() {
+            val partie = session ?: return
+            if (solutionMontree) return
+            val grille = partie.grid
+            val ctx = requireContext()
+            val total = grille.words.size
+            val precision = if (total > 0) (total - memoire.motsRates.size).toDouble() / total else 0.0
+            val pourcent = java.text.NumberFormat.getPercentInstance(resources.configuration.locales[0]).format(precision)
+            val cases = listOf(
+                BilanPartie.Case(pourcent, getString(R.string.bilan_precision)),
+                BilanPartie.Case((INDICES - memoire.indicesRestants).toString(), getString(R.string.bilan_indices)),
+                BilanPartie.Case("${partie.motsJustes()} / $total", getString(R.string.bilan_mots))
+            )
+            val ordre = grille.words.indices.sortedWith(compareBy({ grille.numeros[it] }, { !grille.words[it].across }))
+            BilanPartie.montrer(
+                context = ctx,
+                titre = getString(R.string.sa_bravo),
+                message = getString(R.string.sa_grille_terminee_mots_sur, total),
+                score = null,
+                sur = null,
+                mots = ordre.map { BilanPartie.Mot(grille.words[it].canonical, grille.words[it].clue) },
+                etoiles = memoire.etoiles,
+                record = memoire.record,
+                cases = cases,
+                badgeRecord = true,
+                confettis = memoire.etoiles >= 1,
+                rejouer = { nouvelleGrille() }
             )
         }
 
@@ -11772,6 +11921,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun texteDesRegles(): String =
             getString(R.string.sa_chaque_definition_est_le_sens) +
                 "\n\n" + getString(R.string.etoiles_regle_grille) +
+                "\n\n" + getString(R.string.kraizwuert_indice_regle, INDICES) +
                 "\n\n" + getString(R.string.sa_definitions_et_vocabulaire) +
                 CrosswordData.attribution(requireContext())
 
@@ -11781,6 +11931,7 @@ class SettingsActivity : AppCompatActivity() {
             partie.reveler()
             resolus.addAll(partie.grid.words.indices)
             rafraichir()
+            majIndice()
             tvRetour.text = getString(R.string.sa_solution_affichee_cette_grille_ne_2)
             tvRetour.setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
             tvRetour.visibility = View.VISIBLE
@@ -11814,6 +11965,9 @@ class SettingsActivity : AppCompatActivity() {
                     val juste = grille.motsSur(r, c).any {
                         partie.motRempli(it) && partie.motJuste(it)
                     }
+                    // Un mot trouvé garde sa couleur (71.2.0) ; une case de
+                    // deux mots trouvés prend celle du premier trouvé.
+                    val rang = grille.motsSur(r, c).mapNotNull { memoire.rangs[it] }.minOrNull()
 
                     // Un mot trouvé reste vert de bout en bout, curseur compris :
                     // laisser la dernière case en bleu donnait un mot vert à
@@ -11821,6 +11975,7 @@ class SettingsActivity : AppCompatActivity() {
                     fond.setColor(
                         when {
                             fausse -> fondFaux
+                            juste && rang != null -> fondDuRang(rang)
                             juste && caseCourante -> fondJusteChoisi
                             juste -> fondJuste
                             caseCourante -> fondCaseChoisie
@@ -11829,7 +11984,11 @@ class SettingsActivity : AppCompatActivity() {
                         }
                     )
                     vue.setTextColor(
-                        if (fausse) couleurFausse else Color.parseColor(TableDeJeu.ENCRE)
+                        when {
+                            fausse -> Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)
+                            juste && rang != null -> encreDuRang(rang)
+                            else -> Color.parseColor(TableDeJeu.ENCRE)
+                        }
                     )
                 }
             }
@@ -11842,20 +12001,35 @@ class SettingsActivity : AppCompatActivity() {
 
             lignesDefinition.forEach { (index, vue) ->
                 val trouve = index in resolus
-                // Une définition résolue est barrée, en encre atténuée (6,39:1 ;
-                // le gris d'avant ne tenait que 2,68:1).
+                val rang = memoire.rangs[index]
+                // Une définition résolue est barrée ; trouvée par le joueur,
+                // elle prend la couleur de son mot dans la grille (71.2.0,
+                // encres ≥ 5,34:1 sur leur fond), sinon l'encre atténuée.
                 vue.setTextColor(
                     when {
+                        trouve && rang != null -> encreDuRang(rang)
                         trouve -> Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)
                         index == choisi -> couleurJeu
                         else -> Color.parseColor(TableDeJeu.ENCRE)
                     }
                 )
+                val d = resources.displayMetrics.density
+                if (trouve && rang != null) {
+                    vue.background = GradientDrawable().apply {
+                        cornerRadius = 8 * d
+                        setColor(fondDuRang(rang))
+                    }
+                    vue.setPadding((8 * d).toInt(), (2 * d).toInt(), (8 * d).toInt(), (2 * d).toInt())
+                } else {
+                    vue.background = null
+                    vue.setPadding(0, 0, 0, 0)
+                }
                 vue.paintFlags = if (trouve) vue.paintFlags or android.graphics.Paint.STRIKE_THRU_TEXT_FLAG
                     else vue.paintFlags and android.graphics.Paint.STRIKE_THRU_TEXT_FLAG.inv()
                 vue.setTypeface(null, if (index == choisi) Typeface.BOLD else Typeface.NORMAL)
             }
 
+            majIndice()
             tvProgres.text = getString(R.string.sa_mots, partie.motsJustes(), grille.words.size)
             barreMots.max = grille.words.size.coerceAtLeast(1)
             barreMots.progress = partie.motsJustes()
