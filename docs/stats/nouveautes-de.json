@@ -11,11 +11,11 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "Neu",
      "points": [
       {
-       "titre": "Wuertplaz : on glisse les mots jusqu'à leur place",
-       "texte": "Un mot de la liste se prend du doigt et se pose sur la grille ; en chemin, l'emplacement où il peut aller s'éclaire plus fort. Lâché sur une case qui n'en veut pas, il se dandine et revient, sans son ni rouge. Toucher un mot puis une case marche toujours, et le mot vole alors jusqu'à sa place. Chaque mot gagné prend sa propre couleur, dans la grille, sur sa tuile et dans la liste des sens ; une gerbe de paillettes et l'étiquette « mot · sens » le fêtent, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot mal placé passe au gris, sans croix ni rouge. À la fin, après la pochette, le bilan donne les reprises, la meilleure série et les mots sous une pluie de confettis, puis chaque mot retombe avec son sens."
+       "titre": "Wuertplaz: Die Wörter werden an ihren Platz gezogen",
+       "texte": "Ein Wort aus der Liste nimmt man mit dem Finger und legt es auf das Gitter; unterwegs leuchtet die Stelle, an die es passt, stärker auf. Auf einem Feld losgelassen, das es nicht will, wackelt es und kehrt zurück, ohne Ton und ohne Rot. Ein Wort und dann ein Feld antippen geht weiterhin, und das Wort fliegt dann an seinen Platz. Jedes gewonnene Wort bekommt seine eigene Farbe, im Gitter, auf seinem Plättchen und in der Liste der Bedeutungen; Glitzer und das Schild „Wort · Bedeutung“ feiern es, und das Glockenspiel steigt mit jedem Wort in Folge um einen Halbton. Ein falsch gelegtes Wort wird grau, ohne Kreuz und ohne Rot. Am Ende, nach dem Päckchen, zeigt die Bilanz Rücknahmen, beste Serie und Wörter unter einem Konfettiregen, dann fällt jedes Wort mit seiner Bedeutung zurück."
       }
      ],
      "texte": "",
@@ -23,11 +23,11 @@
     },
     {
      "emoji": "🐛",
-     "titre": "Corrections",
+     "titre": "Korrekturen",
      "points": [
       {
-       "titre": "Wuertplaz : une grille de onze colonnes ne déborde plus du tapis",
-       "texte": "La marge des cases n'était pas comptée, et la dernière colonne était rognée sur un téléphone étroit."
+       "titre": "Ein Gitter mit elf Spalten ragt nicht mehr über die Matte hinaus",
+       "texte": "Der Rand der Felder wurde nicht mitgezählt, und die letzte Spalte war auf einem schmalen Telefon abgeschnitten."
       }
      ],
      "texte": "",
@@ -37,15 +37,14 @@
    "images": [
     {
      "image": "Screenshots/lux_wuertplaz_7130.gif",
-     "alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
-     "legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul."
+     "alt": "Animation eines Wuertplaz-Gitters. Das Wort INHALTLECH wird auf eine kurze Stelle gezogen, wackelt und kehrt zurück, mit „Dieses Wort passt hier nicht hin.“ Dann wird NEEL an seinen Platz gezogen: Das lange Wort inhaltlech rastet gelb ein, mit seinem Schild „inhaltlech · lié au contenu“. Dann ZELT: Drei Wörter rasten auf einmal ein, „Art · Neel · Zelt“, jedes in seiner Farbe, mit Glitzer und dem Schild „Art · sorte, espèce“.",
+     "legende": "Ein Wort an seinen Platz ziehen: Die Stelle leuchtet auf, ein abgelehntes Wort kehrt von selbst zurück."
     }
    ],
    "image": "Screenshots/lux_wuertplaz_7130.gif",
-   "image_alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
-   "image_legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0",
-   "langue": "fr"
+   "image_alt": "Animation eines Wuertplaz-Gitters. Das Wort INHALTLECH wird auf eine kurze Stelle gezogen, wackelt und kehrt zurück, mit „Dieses Wort passt hier nicht hin.“ Dann wird NEEL an seinen Platz gezogen: Das lange Wort inhaltlech rastet gelb ein, mit seinem Schild „inhaltlech · lié au contenu“. Dann ZELT: Drei Wörter rasten auf einmal ein, „Art · Neel · Zelt“, jedes in seiner Farbe, mit Glitzer und dem Schild „Art · sorte, espèce“.",
+   "image_legende": "Ein Wort an seinen Platz ziehen: Die Stelle leuchtet auf, ein abgelehntes Wort kehrt von selbst zurück.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
   },
   {
    "version": "71.2.0",

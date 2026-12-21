@@ -11,11 +11,11 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "New",
      "points": [
       {
-       "titre": "Wuertplaz : on glisse les mots jusqu'à leur place",
-       "texte": "Un mot de la liste se prend du doigt et se pose sur la grille ; en chemin, l'emplacement où il peut aller s'éclaire plus fort. Lâché sur une case qui n'en veut pas, il se dandine et revient, sans son ni rouge. Toucher un mot puis une case marche toujours, et le mot vole alors jusqu'à sa place. Chaque mot gagné prend sa propre couleur, dans la grille, sur sa tuile et dans la liste des sens ; une gerbe de paillettes et l'étiquette « mot · sens » le fêtent, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot mal placé passe au gris, sans croix ni rouge. À la fin, après la pochette, le bilan donne les reprises, la meilleure série et les mots sous une pluie de confettis, puis chaque mot retombe avec son sens."
+       "titre": "Wuertplaz: drag the words to their place",
+       "texte": "Pick up a word from the list with your finger and drop it on the grid; on the way, the slot where it can go lights up more strongly. Dropped on a cell that doesn't want it, it wobbles and goes back, with no sound and no red. Tapping a word and then a cell still works, and the word then flies to its place. Each word you win takes its own colour, in the grid, on its tile and in the list of meanings; a burst of glitter and the label “word · meaning” celebrate it, and the chime rises a semitone with each word in a row. A misplaced word turns grey, with no cross and no red. At the end, after the pack, the summary gives your take-backs, best streak and words under a shower of confetti, then each word falls back with its meaning."
       }
      ],
      "texte": "",
@@ -23,11 +23,11 @@
     },
     {
      "emoji": "🐛",
-     "titre": "Corrections",
+     "titre": "Fixes",
      "points": [
       {
-       "titre": "Wuertplaz : une grille de onze colonnes ne déborde plus du tapis",
-       "texte": "La marge des cases n'était pas comptée, et la dernière colonne était rognée sur un téléphone étroit."
+       "titre": "An eleven-column grid no longer spills off the mat",
+       "texte": "The margin of the cells wasn't counted, and the last column was cut off on a narrow phone."
       }
      ],
      "texte": "",
@@ -37,15 +37,14 @@
    "images": [
     {
      "image": "Screenshots/lux_wuertplaz_7130.gif",
-     "alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
-     "legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul."
+     "alt": "Animation of a Wuertplaz grid. The word INHALTLECH is dragged onto a short slot, wobbles and goes back, with “This word can't go here.” Then NEEL is dragged into place: the long word inhaltlech locks in yellow with its label “inhaltlech · lié au contenu”. Then ZELT: three words lock at once, “Art · Neel · Zelt”, each in its colour, with glitter and the label “Art · sorte, espèce”.",
+     "legende": "Drag a word to its place: the slot lights up, a refused word goes back on its own."
     }
    ],
    "image": "Screenshots/lux_wuertplaz_7130.gif",
-   "image_alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
-   "image_legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0",
-   "langue": "fr"
+   "image_alt": "Animation of a Wuertplaz grid. The word INHALTLECH is dragged onto a short slot, wobbles and goes back, with “This word can't go here.” Then NEEL is dragged into place: the long word inhaltlech locks in yellow with its label “inhaltlech · lié au contenu”. Then ZELT: three words lock at once, “Art · Neel · Zelt”, each in its colour, with glitter and the label “Art · sorte, espèce”.",
+   "image_legende": "Drag a word to its place: the slot lights up, a refused word goes back on its own.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
   },
   {
    "version": "71.2.0",

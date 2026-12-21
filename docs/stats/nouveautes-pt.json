@@ -11,11 +11,11 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "Novidades",
      "points": [
       {
-       "titre": "Wuertplaz : on glisse les mots jusqu'à leur place",
-       "texte": "Un mot de la liste se prend du doigt et se pose sur la grille ; en chemin, l'emplacement où il peut aller s'éclaire plus fort. Lâché sur une case qui n'en veut pas, il se dandine et revient, sans son ni rouge. Toucher un mot puis une case marche toujours, et le mot vole alors jusqu'à sa place. Chaque mot gagné prend sa propre couleur, dans la grille, sur sa tuile et dans la liste des sens ; une gerbe de paillettes et l'étiquette « mot · sens » le fêtent, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot mal placé passe au gris, sans croix ni rouge. À la fin, après la pochette, le bilan donne les reprises, la meilleure série et les mots sous une pluie de confettis, puis chaque mot retombe avec son sens."
+       "titre": "Wuertplaz: arrastam-se as palavras até ao seu lugar",
+       "texte": "Pega-se numa palavra da lista com o dedo e pousa-se na grelha; pelo caminho, o sítio onde ela cabe acende-se com mais força. Largada numa casa que não a quer, abana e volta, sem som nem vermelho. Tocar numa palavra e depois numa casa continua a funcionar, e a palavra voa então até ao seu lugar. Cada palavra ganha recebe a sua própria cor, na grelha, na sua peça e na lista de sentidos; uma chuva de brilhos e a etiqueta «palavra · sentido» festejam-na, e o carrilhão sobe meio tom a cada palavra seguida. Uma palavra mal colocada fica cinzenta, sem cruz nem vermelho. No fim, depois da saqueta, o balanço dá as retiradas, a melhor série e as palavras sob uma chuva de confettis, e depois cada palavra volta a cair com o seu sentido."
       }
      ],
      "texte": "",
@@ -23,11 +23,11 @@
     },
     {
      "emoji": "🐛",
-     "titre": "Corrections",
+     "titre": "Correções",
      "points": [
       {
-       "titre": "Wuertplaz : une grille de onze colonnes ne déborde plus du tapis",
-       "texte": "La marge des cases n'était pas comptée, et la dernière colonne était rognée sur un téléphone étroit."
+       "titre": "Uma grelha de onze colunas já não sai do tapete",
+       "texte": "A margem das casas não era contada, e a última coluna ficava cortada num telemóvel estreito."
       }
      ],
      "texte": "",
@@ -37,15 +37,14 @@
    "images": [
     {
      "image": "Screenshots/lux_wuertplaz_7130.gif",
-     "alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
-     "legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul."
+     "alt": "Animação de uma grelha do Wuertplaz. A palavra INHALTLECH é arrastada para um sítio curto, abana e volta, com «Esta palavra não pode ir para aqui.» Depois NEEL é arrastada para o seu lugar: a palavra longa inhaltlech fica presa a amarelo com a sua etiqueta «inhaltlech · lié au contenu». Depois ZELT: três palavras ficam presas de uma vez, «Art · Neel · Zelt», cada uma na sua cor, com brilhos e a etiqueta «Art · sorte, espèce».",
+     "legende": "Arrastar uma palavra até ao seu lugar: o sítio acende-se, uma palavra recusada volta sozinha."
     }
    ],
    "image": "Screenshots/lux_wuertplaz_7130.gif",
-   "image_alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
-   "image_legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0",
-   "langue": "fr"
+   "image_alt": "Animação de uma grelha do Wuertplaz. A palavra INHALTLECH é arrastada para um sítio curto, abana e volta, com «Esta palavra não pode ir para aqui.» Depois NEEL é arrastada para o seu lugar: a palavra longa inhaltlech fica presa a amarelo com a sua etiqueta «inhaltlech · lié au contenu». Depois ZELT: três palavras ficam presas de uma vez, «Art · Neel · Zelt», cada uma na sua cor, com brilhos e a etiqueta «Art · sorte, espèce».",
+   "image_legende": "Arrastar uma palavra até ao seu lugar: o sítio acende-se, uma palavra recusada volta sozinha.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
   },
   {
    "version": "71.2.0",

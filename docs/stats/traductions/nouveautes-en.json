@@ -8,7 +8,12 @@
           {
             "titre": "Wuertplaz: drag the words to their place",
             "texte": "Pick up a word from the list with your finger and drop it on the grid; on the way, the slot where it can go lights up more strongly. Dropped on a cell that doesn't want it, it wobbles and goes back, with no sound and no red. Tapping a word and then a cell still works, and the word then flies to its place. Each word you win takes its own colour, in the grid, on its tile and in the list of meanings; a burst of glitter and the label “word · meaning” celebrate it, and the chime rises a semitone with each word in a row. A misplaced word turns grey, with no cross and no red. At the end, after the pack, the summary gives your take-backs, best streak and words under a shower of confetti, then each word falls back with its meaning."
-          },
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
           {
             "titre": "An eleven-column grid no longer spills off the mat",
             "texte": "The margin of the cells wasn't counted, and the last column was cut off on a narrow phone."
