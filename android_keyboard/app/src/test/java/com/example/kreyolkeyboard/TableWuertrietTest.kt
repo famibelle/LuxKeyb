@@ -83,15 +83,23 @@ class TableWuertrietTest {
         File(dossier, "wuertriet/$nom").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    private fun filmer(v: View, prefixe: String, duree: Long, pas: Long = 50L) {
-        if (!garder() || !gif) { avancer(duree); return }
+    /**
+     * Avance de [duree] par pas de [pas] (en filmant si demandé) et rend vrai
+     * si [guetter] a été vrai à l'un des pas : une gerbe ne vit que 760 ms,
+     * on la cherche pendant qu'elle est là plutôt qu'à une heure fixe.
+     */
+    private fun filmer(v: View, prefixe: String, duree: Long, pas: Long = 50L, guetter: () -> Boolean = { false }): Boolean {
+        val filme = garder() && gif
+        var vu = false
         var t = 0L
         var i = 0
         while (t < duree) {
-            capturer(v, "gif/${prefixe}_%03d.png".format(i++))
+            if (filme) capturer(v, "gif/${prefixe}_%03d.png".format(i++))
             avancer(pas)
             t += pas
+            vu = vu || guetter()
         }
+        return vu
     }
 
     private fun capturerDialogue(dialogue: AlertDialog, nom: String) {
@@ -187,10 +195,10 @@ class TableWuertrietTest {
         champ.setText(cible)
         filmer(decor, "d", 300L, 150L)
         soumettre.invoke(fragment)
-        filmer(decor, "e", 2_000L)
+        val gerbe = filmer(decor, "e", 2_000L) { hote.childCount > enfants }
         assertEquals(5, Sensations.journal!!.count { it == Sensations.Geste.LETTRE_JUSTE })
-        filmer(decor, "f", 900L)
-        assertTrue("la gerbe est lancée", hote.childCount > enfants)
+        val gerbeEnsuite = filmer(decor, "f", 900L) { hote.childCount > enfants }
+        assertTrue("la gerbe est lancée", gerbe || gerbeEnsuite)
         capturer(decor, "4_trouve.png")
 
         avancer(30_000)
