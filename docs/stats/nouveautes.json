@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "72.0.1",
+ "derniere_version": "73.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Les mots à apprendre viennent maintenant du dictionnaire officiel, le LOD",
+       "texte": "Le mot du jour, les « Mots à découvrir » et la rareté des cartes ne lisent plus la fréquence des journaux mais l'ordre d'apprentissage du LOD : d'abord les mots des manuels A1 et A2, puis ceux qui ont le plus d'exemples. Les 3 000 premiers sont communs, au-delà de 9 000 très rares. La fiche d'une carte le dit : « Parmi les 1 000 premiers mots à apprendre »."
+      },
+      {
+       "titre": "Le mot du jour sort d'abord des manuels",
+       "texte": "Celui qui commence reçoit Waasser, Schoul ou Kanner avant les mots savants."
+      },
+      {
+       "titre": "La rareté de certaines cartes déjà gagnées change",
+       "texte": "Un mot fréquent dans la presse mais absent des manuels devient plus rare ; un mot des manuels devient commun. Les cartes restent dans le carnet, avec leurs révisions. Le clavier, lui, garde son dictionnaire : ses prédictions et ses corrections ne changent pas."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_rang_lod_7300.png",
+     "alt": "Le tableau d'identité de la carte Haus : nom neutre, pluriel Haiser, niveau A2 et la ligne Rang : Parmi les 1 000 premiers mots à apprendre.",
+     "legende": "Le rang d'une carte vient maintenant du LOD."
+    }
+   ],
+   "image": "Screenshots/lux_rang_lod_7300.png",
+   "image_alt": "Le tableau d'identité de la carte Haus : nom neutre, pluriel Haiser, niveau A2 et la ligne Rang : Parmi les 1 000 premiers mots à apprendre.",
+   "image_legende": "Le rang d'une carte vient maintenant du LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.0.0"
+  },
   {
    "version": "72.0.1",
    "date": "2026-12-21",
@@ -169,36 +207,6 @@
    "image_alt": "Animation d'une grille de Wuertplaz. Le mot INHALTLECH est glissé sur un emplacement court, se dandine et revient, avec « Ce mot ne peut pas se poser ici. » Puis NEEL est glissé à sa place : le long mot inhaltlech se verrouille en jaune avec son étiquette « inhaltlech · lié au contenu ». Puis ZELT : trois mots se verrouillent d'un coup, « Art · Neel · Zelt », chacun dans sa couleur, avec une gerbe et l'étiquette « Art · sorte, espèce ».",
    "image_legende": "Glisser un mot jusqu'à sa place : l'emplacement s'éclaire, un mot refusé revient seul.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
-  },
-  {
-   "version": "71.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Kräizwuert se colore mot à mot",
-       "texte": "Chaque mot trouvé prend sa propre couleur pastel dans la grille, et sa définition, dans la liste, se barre de la même couleur : on voit d'un coup d'œil ce qui est fait et ce qui reste. Un mot juste fait jaillir une gerbe de paillettes et s'affiche un instant avec sa définition, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot faux ne se signale plus en rouge : ses lettres restent en gris, sans son. Deux indices par grille écrivent la prochaine bonne lettre du mot choisi ; le mot reste à finir, et il rejoint le carnet comme les autres. À la fin, après la pochette, le bilan donne la précision, les indices pris et les mots trouvés sous une pluie de confettis, puis chaque mot de la grille retombe avec sa définition."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_7120.gif",
-     "alt": "Animation d'une grille de Kräizwuert. KRITESCH s'écrit lettre à lettre, passe au jaune, une gerbe de paillettes jaillit et l'étiquette « kritesch · critique » monte au-dessus, avec une bulle « Gutt ! ». Puis le mot vertical de 6 lettres : un indice écrit son É, le mot s'achève et passe au bleu ciel, avec l'étiquette « héijer · de haut rang, haut (de), haut ».",
-     "legende": "Chaque mot trouvé garde sa couleur ; un indice écrit la prochaine bonne lettre."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_7120.gif",
-   "image_alt": "Animation d'une grille de Kräizwuert. KRITESCH s'écrit lettre à lettre, passe au jaune, une gerbe de paillettes jaillit et l'étiquette « kritesch · critique » monte au-dessus, avec une bulle « Gutt ! ». Puis le mot vertical de 6 lettres : un indice écrit son É, le mot s'achève et passe au bleu ciel, avec l'étiquette « héijer · de haut rang, haut (de), haut ».",
-   "image_legende": "Chaque mot trouvé garde sa couleur ; un indice écrit la prochaine bonne lettre.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
   }
  ]
 }

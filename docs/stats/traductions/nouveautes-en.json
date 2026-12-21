@@ -1,4 +1,32 @@
 {
+  "73.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The words to learn now come from the official dictionary, the LOD",
+            "texte": "The word of the day, “Words to discover” and the rarity of cards no longer follow how often a word appears in newspapers, but the LOD's learning order: first the words of the A1 and A2 textbooks, then those with the most examples. The first 3,000 are common, beyond 9,000 very rare. A card's sheet says so: “Among the first 1,000 words to learn”."
+          },
+          {
+            "titre": "The word of the day comes from the textbooks first",
+            "texte": "A beginner gets Waasser, Schoul or Kanner before the scholarly words."
+          },
+          {
+            "titre": "The rarity of some cards you already have changes",
+            "texte": "A word that is frequent in the press but absent from the textbooks becomes rarer; a textbook word becomes common. The cards stay in your collection, with their reviews. The keyboard keeps its own dictionary: its predictions and corrections do not change."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The identity table of the Haus card: noun, plural Haiser, level A2, and the line Rank: Among the first 1,000 words to learn.",
+        "legende": "The rank of a card now comes from the LOD."
+      }
+    ]
+  },
   "72.0.1": {
     "intro": "",
     "sections": [

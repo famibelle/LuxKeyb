@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "72.0.1",
+ "derniere_version": "73.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "As palavras a aprender vêm agora do dicionário oficial, o LOD",
+       "texte": "A palavra do dia, as «Palavras para descobrir» e a raridade das cartas já não seguem a frequência de uma palavra nos jornais, mas a ordem de aprendizagem do LOD: primeiro as palavras dos manuais A1 e A2, depois as que têm mais exemplos. As primeiras 3 000 são comuns, a partir de 9 000 muito raras. A ficha de uma carta di-lo: «Entre as primeiras 1 000 palavras a aprender»."
+      },
+      {
+       "titre": "A palavra do dia sai primeiro dos manuais",
+       "texte": "Quem começa recebe Waasser, Schoul ou Kanner antes das palavras eruditas."
+      },
+      {
+       "titre": "A raridade de algumas cartas já ganhas muda",
+       "texte": "Uma palavra frequente na imprensa mas ausente dos manuais torna-se mais rara; uma palavra dos manuais torna-se comum. As cartas ficam na coleção, com as suas revisões. O teclado mantém o seu próprio dicionário: as previsões e as correções não mudam."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_rang_lod_7300.png",
+     "alt": "A tabela de identidade da carta Haus: nome, plural Haiser, nível A2 e a linha Posição: Entre as primeiras 1 000 palavras a aprender.",
+     "legende": "A posição de uma carta vem agora do LOD."
+    }
+   ],
+   "image": "Screenshots/lux_rang_lod_7300.png",
+   "image_alt": "A tabela de identidade da carta Haus: nome, plural Haiser, nível A2 e a linha Posição: Entre as primeiras 1 000 palavras a aprender.",
+   "image_legende": "A posição de uma carta vem agora do LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.0.0"
+  },
   {
    "version": "72.0.1",
    "date": "2026-12-21",
@@ -169,36 +207,6 @@
    "image_alt": "Animação de uma grelha do Wuertplaz. A palavra INHALTLECH é arrastada para um sítio curto, abana e volta, com «Esta palavra não pode ir para aqui.» Depois NEEL é arrastada para o seu lugar: a palavra longa inhaltlech fica presa a amarelo com a sua etiqueta «inhaltlech · lié au contenu». Depois ZELT: três palavras ficam presas de uma vez, «Art · Neel · Zelt», cada uma na sua cor, com brilhos e a etiqueta «Art · sorte, espèce».",
    "image_legende": "Arrastar uma palavra até ao seu lugar: o sítio acende-se, uma palavra recusada volta sozinha.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
-  },
-  {
-   "version": "71.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Kräizwuert dá cor a cada palavra",
-       "texte": "Cada palavra encontrada recebe a sua própria cor pastel na grelha, e a sua definição, na lista, fica riscada na mesma cor: vê-se num relance o que está feito e o que falta. Uma palavra certa faz saltar uma chuva de brilhos e mostra-se um instante com a sua definição, e o carrilhão sobe meio tom a cada palavra seguida. Uma palavra errada já não se assinala a vermelho: as suas letras ficam simplesmente cinzentas, sem som. Duas pistas por grelha escrevem a próxima letra certa da palavra escolhida; a palavra continua por acabar e entra no seu caderno como as outras. No fim, depois da saqueta, o balanço dá a precisão, as pistas usadas e as palavras encontradas sob uma chuva de confettis, e depois cada palavra da grelha volta a cair com a sua definição."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_7120.gif",
-     "alt": "Animação de uma grelha do Kräizwuert. KRITESCH é escrita letra a letra, fica amarela, saltam brilhos e a etiqueta «kritesch · critique» sobe por cima dela, com uma bolha «Gutt!». Depois a palavra vertical de 6 letras: uma pista escreve o seu É, a palavra fica acabada e azul-clara, com a etiqueta «héijer · de haut rang, haut (de), haut».",
-     "legende": "Cada palavra encontrada guarda a sua cor; uma pista escreve a próxima letra certa."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_7120.gif",
-   "image_alt": "Animação de uma grelha do Kräizwuert. KRITESCH é escrita letra a letra, fica amarela, saltam brilhos e a etiqueta «kritesch · critique» sobe por cima dela, com uma bolha «Gutt!». Depois a palavra vertical de 6 letras: uma pista escreve o seu É, a palavra fica acabada e azul-clara, com a etiqueta «héijer · de haut rang, haut (de), haut».",
-   "image_legende": "Cada palavra encontrada guarda a sua cor; uma pista escreve a próxima letra certa.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
   }
  ]
 }
