@@ -26,11 +26,13 @@ python generate_translations.py --strict       # gloses fr/de/en/pt, familles, e
 python generate_vivier_lod.py --strict         # vivier des jeux et rang des cartes (73.0.0) : le seul LOD, A1 → A2 → le reste
 python generate_identite.py --strict           # fiche du carnet : prononciation, pluriel, niveau, conjugaison, déclinaison, synonymes
 for L in fr de en pt; do python generate_crossword.py --strict --langue $L & done; wait      # Kräizwuert : lit le vivier (73.2.0), niveaux A1-A2 / rang 3 000 / rang 9 000
-for L in fr de en pt; do python generate_chassecroise.py --strict --langue $L & done; wait   # Wuertplaz, après Kräizwuert
-python generate_blasons.py                     # champs et meubles des cartes : lit familles, grilles, Wuertlück, traductions
+python generate_chassecroise.py --strict --langue fr                                        # Wuertplaz, après Kräizwuert : le français d'abord
+python generate_blasons.py                     # champs et meubles des cartes : lit familles, grilles (fr), Wuertlück, traductions
+for L in de en pt; do python generate_chassecroise.py --strict --langue $L & done; wait     # puis les trois autres, sur les blasons à jour
 python generate_series.py                      # séries du carnet : lit tout ce qui précède
 ```
 
+- **Wuertplaz garantit les cases de l'album des paysages** (73.3.0) : le lieu d'une carte dépend de son blason, que `generate_blasons.py` ne calcule que pour les mots des grilles françaises. `generate_chassecroise.py --langue fr` le prévoit pour ses mots neufs ; les autres langues lisent les blasons livrés. D'où l'ordre ci-dessus. Pour vérifier que la CI (qui lance les quatre langues ensemble sur les blasons committés) retombe sur les mêmes grilles, relancer les quatre en parallèle : aucun fichier ne doit changer.
 - `generate_lod_forms.py` **soustrait le dictionnaire** du LOD et reconstruit le filtre de Bloom sur l'union : il doit tourner après chaque changement du dictionnaire, même d'un seul mot (la CI refuse les doublons entre les deux fichiers).
 - **Depuis la 73.0.0, les jeux et la rareté des cartes ne lisent plus le dictionnaire du clavier** mais `luxemburgish_vivier.json`, tiré du seul LOD. Le dictionnaire du clavier ne sert plus qu'au clavier (prédiction, correction) et, dans le vivier, à ranger les formes fléchies des cartes gagnées avant la 73.
 - **La CI régénère tout jusqu'au chassé-croisé à chaque build, mais pas l'identité des mots, les blasons ni les séries.** Or tout changement du dictionnaire rebat les grilles. Donc en local : tout relancer jusqu'au bout et **committer tous les assets ensemble**, sinon les tests d'assets (`BlasonsAssetTest`, `SeriesPaysagesAssetTest`…) échouent en CI sur un tag.

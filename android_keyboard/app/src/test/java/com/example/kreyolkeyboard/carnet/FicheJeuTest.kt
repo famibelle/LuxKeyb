@@ -34,11 +34,10 @@ class FicheJeuTest {
     @Test
     fun `Wuertplaz a la courbe d'un jeu de cartes, et promet une peu commune`() {
         val s = FicheJeu.calculer(ctx, JeuCarte.WUERTPLAZ)
-        // 73.0.0 : la rareté se lit sur le rang LOD, alors que les grilles
-        // tirent encore leurs mots du dictionnaire du clavier ; certaines
-        // n'ont plus de peu commune, et la fiche ne promet plus rien. La
-        // 73.3.0 les tire du LOD : relire la fiche à ce moment-là.
-        assertEquals(null, s.garantie)
+        // Relu à la 73.3.0, quand les grilles ont pris leurs mots dans le
+        // vivier du LOD, celui qui fait aussi la rareté : chaque grille
+        // retrouve au moins une peu commune.
+        assertEquals(Rarete.PEU_COMMUN, s.garantie)
         assertTrue(s.mots.size > 1000)
         assertTrue(s.parGrille!! > 5f)
         assertEquals(1f, s.parts.values.sum(), 0.001f)

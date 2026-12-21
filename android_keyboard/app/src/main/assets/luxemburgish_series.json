@@ -60,7 +60,6 @@
   "cigarette",
   "cle",
   "coeur",
-  "coffre",
   "colle",
   "coucher_soleil",
   "couple",
@@ -102,7 +101,6 @@
   "globe",
   "grand_mere",
   "grand_pere",
-  "grue",
   "guepe",
   "helicoptere",
   "homme",
@@ -129,7 +127,6 @@
   "maison",
   "mallette",
   "marteau",
-  "mathematiques",
   "medicament",
   "mere",
   "merle",
@@ -147,6 +144,7 @@
   "oeuf",
   "oeuf_paques",
   "oignon",
+  "or",
   "ordinateur",
   "oreille",
   "pain",
@@ -217,6 +215,7 @@
   "village",
   "ville",
   "vin",
+  "virus",
   "visage",
   "voisins",
   "voiture"
@@ -241,13 +240,18 @@
    "Staubsauger": [
     "fr",
     "de",
-    "en",
-    "pt"
+    "en"
    ]
   },
   "calcul": {
    "Calcul": [
     "fr"
+   ]
+  },
+  "coffre": {
+   "Safe": [
+    "de",
+    "en"
    ]
   },
   "coquelicot": {
@@ -284,6 +288,11 @@
     "de"
    ]
   },
+  "grue": {
+   "Kran": [
+    "de"
+   ]
+  },
   "hetre": {
    "Bich": [
     "fr",
@@ -300,9 +309,9 @@
     "pt"
    ]
   },
-  "or": {
-   "Gold": [
-    "en"
+  "mathematiques": {
+   "Mathematik": [
+    "de"
    ]
   },
   "orage": {
@@ -320,12 +329,6 @@
     "fr",
     "de",
     "en",
-    "pt"
-   ]
-  },
-  "virus": {
-   "Coronavirus": [
-    "fr",
     "pt"
    ]
   }

@@ -13,9 +13,9 @@ aucune définition. Le joueur déduit des longueurs et des croisements.
 
 Comme `generate_crossword.py`, dont il réutilise le moteur de placement, ce
 script ne reconstruit rien : il **consomme** les actifs déjà livrés — le
-dictionnaire de fréquences pour les mots, la table des traductions pour les
-gloses. Il tourne hors ligne, après `LuxembourgishComplet.py` et
-`generate_translations.py`.
+vivier du LOD pour les mots (73.3.0), la table des traductions pour les
+gloses. Il tourne hors ligne, après `generate_translations.py`,
+`generate_vivier_lod.py` et `generate_crossword.py`.
 
 Ce que ce jeu fait et qu'aucun des six autres ne fait
 -----------------------------------------------------
@@ -39,12 +39,12 @@ Quatre choix qui décident de la qualité des grilles :
    ne se voit pas à l'œil sur un JSON valide.
 
 2. **La difficulté porte sur la géométrie, pas sur la rareté du vocabulaire.**
-   Les mots étant affichés, leur fréquence n'a plus rien à voir avec la
+   Les mots étant affichés, leur rareté n'a plus rien à voir avec la
    difficulté du jeu : ce qui la fait, c'est le nombre de mots de même longueur
    (une longueur unique désigne son emplacement toute seule) et la taille de la
-   grille. Un seul plancher de fréquence, donc, à `FREQ_MIN` pour les trois
-   niveaux — ce qui donne 6 001 mots partout, là où Kräizwuert plafonnait à 237
-   en Facile et y saturait son vivier.
+   grille. Une seule borne de rang, donc, à `RANG_MAX` pour les trois niveaux,
+   sur le vivier du LOD (73.3.0 ; jusque-là, un plancher de fréquence du
+   corpus).
 
 3. **La glose est la récompense, pas l'indice.** Elle n'est pas affichée avant
    le placement, seulement quand le mot est verrouillé — donc deux filtres de
@@ -59,9 +59,9 @@ Quatre choix qui décident de la qualité des grilles :
    les lit dans la liste et les reconnaît dans la grille : « GRÉNG » sans son
    accent enseignerait la faute que ces jeux existent pour corriger.
 
-Attribution : les gloses viennent du Lëtzebuerger Online Dictionnaire (ZLS,
-CC0), les mots et leurs fréquences des corpus LuxAlign (CC BY-NC 4.0) et LETZ
-(CC BY 4.0). Voir CORPUS.md. Le jeu affiche ces crédits ; ne pas les retirer.
+Attribution : les mots, leur rang et les gloses viennent tous du Lëtzebuerger
+Online Dictionnaire (ZLS, CC0) depuis la 73.3.0. Voir CORPUS.md. Le jeu
+affiche ces crédits ; ne pas les retirer.
 
 Fait avec ❤️ pour préserver le Luxembourgeois
 """
@@ -93,6 +93,7 @@ from generate_crossword import (
     _dun_seul_tenant,
     _suites,
     charger_actifs,
+    charger_vivier_lod,
     sans_noms_propres,
     est_nom_propre_lod,
 )
@@ -111,11 +112,14 @@ DOSSIER_BACKUPS = Path(__file__).resolve().parent / "backups"
 # exécutions sur les mêmes actifs doivent produire le même fichier.
 GRAINE = 20260907
 
-# Plancher de fréquence unique. Voir le point 2 de l'en-tête : la difficulté ne
-# passe plus par la rareté, donc rien ne justifie trois planchers. Celui-ci est
-# celui du niveau Difficile de Kräizwuert, le plus bas des trois, et il laisse
-# 6 001 mots glosés dans le vivier.
-FREQ_MIN = 20
+# Borne de rang unique sur le vivier du LOD. Voir le point 2 de l'en-tête : la
+# difficulté ne passe pas par la rareté, donc rien ne justifie trois bornes.
+# Elle dépasse celle de Kräizwuert (9 000) d'une tranche de très rares : la
+# nuit de l'album des paysages ne s'atteint que par eux, et Wuertplaz est le
+# jeu qui la remplit (`garantir_cases`). Mesuré à la 73.3.0, la tranche
+# 9 000–10 500 en donne environ un mot sur six, comme le corpus le faisait
+# (19 %).
+RANG_MAX = 10500
 
 # Les trois niveaux, gradués sur la seule géométrie.
 #
@@ -192,10 +196,10 @@ def recompense_de(mot, glose):
 def construire_vivier(dico, table):
     """Les mots casables, en un seul vivier.
 
-    Mêmes exigences que Kräizwuert — une forme du dictionnaire de fréquences,
-    écrite dans l'alphabet du pavé, ni acronyme ni mot grammatical, et pas un
-    nom propre — moins l'exigence que la glose ne contienne pas le mot, plus un
-    plancher de fréquence unique.
+    Mêmes exigences que Kräizwuert — un mot du vivier du LOD ([dico] : forme →
+    (rang, niveau)), écrit dans l'alphabet du pavé, ni acronyme ni mot
+    grammatical, et pas un nom propre — moins l'exigence que la glose ne
+    contienne pas le mot, plus une borne de rang unique.
 
     Le refus des noms propres passe par [est_nom_propre_lod], partagé avec
     Kräizwuert : c'est le même défaut des deux côtés, et la livraison du
@@ -209,8 +213,8 @@ def construire_vivier(dico, table):
     rejets = Counter()
     vivier = []
 
-    for mot, freq in dico.items():
-        if freq < FREQ_MIN:
+    for mot, (rang, _niv) in dico.items():
+        if rang > RANG_MAX:
             rejets["trop rare"] += 1
             continue
         if not (LONGUEUR_MIN <= len(mot) <= LONGUEUR_MAX):
@@ -253,12 +257,12 @@ def construire_vivier(dico, table):
             "m": majuscule,
             "f": mot,
             "g": recompense,
-            "freq": freq,
+            "rang": rang,
         })
 
     for motif, nombre in rejets.most_common():
         print(f"   ↩️  {nombre:>6} formes écartées — {motif}")
-    print(f"   ✅ {len(vivier)} mots casables (fréquence ≥ {FREQ_MIN})")
+    print(f"   ✅ {len(vivier)} mots casables (rang ≤ {RANG_MAX})")
 
     longueurs = Counter(len(e["m"]) for e in vivier)
     detail = " · ".join(f"{n}:{longueurs[n]}" for n in sorted(longueurs))
@@ -410,6 +414,74 @@ def construire_grilles(vivier, rng):
     return grilles
 
 
+def champs_prevus(vivier):
+    """Le champ que `generate_blasons.py` donnera à un mot, ou None pour lire
+    les blasons livrés.
+
+    Le blason d'un mot (son champ, donc le lieu de sa carte) n'est calculé que
+    pour les mots de Kräizwuert, de Wuertplaz et de Wuertlück **en français**,
+    sur la glose que la grille affiche. Une grille française neuve apporte des
+    mots que l'actif ne classe pas encore : on les classe ici comme le fera
+    `generate_blasons.py`, la main d'abord, puis le lexique — sur la glose de
+    Kräizwuert ou de Wuertlück si le mot y est déjà, sinon sur sa récompense
+    de Wuertplaz. Les autres langues lisent les blasons livrés : il faut donc
+    générer le français, puis les blasons, puis les trois autres.
+    """
+    if generate_crossword.LANGUE != "fr":
+        return None
+    import generate_blasons as gb
+    idx = gb.index_lexique()
+    actifs = generate_crossword.RACINE_ASSETS
+    familles = json.loads((actifs / "luxemburgish_familles.json").read_text(encoding="utf-8"))["familles"]
+    rep = {}
+    for tete, formes in familles.items():
+        rep[tete] = tete
+        for f in str(formes).split():
+            rep.setdefault(f, tete)
+
+    def tete_de(mot):
+        return rep.get(mot) or rep.get(mot.lower()) or mot
+
+    # Les emplacements déjà là, dans l'ordre de `charger_corpus` : Kräizwuert,
+    # puis Wuertlück pour ce qui reste.
+    gloses = {}
+    for g in json.loads((actifs / "luxemburgish_crossword.json").read_text(encoding="utf-8"))["grilles"]:
+        for m in g["mots"]:
+            t = tete_de(m["f"])
+            if t not in gloses or (m.get("g") and not gloses[t]):
+                gloses[t] = m.get("g", "")
+    traductions = json.loads((actifs / "luxemburgish_translations.json").read_text(encoding="utf-8"))["translations"]
+    recompenses = {e["f"]: e["g"] for e in vivier}
+    deja_wuertluck = {}
+    for item in json.loads((actifs / "luxemburgish_cloze.json").read_text(encoding="utf-8"))["items"]:
+        for mot in [item["a"]] + item.get("d", []):
+            t = tete_de(mot)
+            deja_wuertluck.setdefault(t, traductions.get(mot) or traductions.get(t) or "")
+    livres = json.loads((actifs / "luxemburgish_blasons.json").read_text(encoding="utf-8"))["blasons"]
+    memo = {}
+
+    def champ(tete, forme):
+        # L'appli cherche le blason sous la forme même quand la famille ne la
+        # connaît pas (« Déif »), `generate_blasons.py` le range sous la forme
+        # en minuscule (« déif ») : ces cartes-là n'ont pas de champ.
+        if tete_de(forme) != tete:
+            return (livres.get(tete) or {}).get("c")
+        if tete not in memo:
+            if tete in gb.MAIN:
+                memo[tete] = gb.MAIN[tete]
+            else:
+                if tete in gloses:
+                    glose = gloses[tete]
+                elif forme in recompenses:
+                    glose = recompenses[forme]
+                else:
+                    glose = deja_wuertluck.get(tete, "")
+                memo[tete] = gb.champ_de(glose, idx) if glose else None
+        return memo[tete]
+
+    return champ
+
+
 def garantir_cases(grilles, vivier, rng):
     """Remplace des grilles jusqu'à ce que chaque case de l'album tienne son plancher.
 
@@ -425,7 +497,7 @@ def garantir_cases(grilles, vivier, rng):
     """
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
     import sel_des_lieux
-    cases, case_de = sel_des_lieux.tirage_des_cases()
+    cases, case_de = sel_des_lieux.tirage_des_cases(champ_de_tete=champs_prevus(vivier))
 
     def compter(liste):
         vus, n = set(), Counter()
@@ -595,12 +667,8 @@ def sauvegarder(grilles, attribution_lod):
         "version": 1,
         "generated": datetime.now().strftime("%Y-%m-%d"),
         # Les crédits voyagent dans l'actif, comme pour les autres jeux : les
-        # gloses sont celles du LOD, les mots et leurs fréquences viennent des
-        # deux corpus sous Creative Commons.
-        "attribution": list(attribution_lod) + [
-            "fredxlpy/LuxAlign — CC BY-NC 4.0 — Philippy, Guo, Klein, Bissyandé (COLING 2025)",
-            "fredxlpy/LETZ — CC BY 4.0 — Philippy, Haddadan, Guo (SIGUL 2024)",
-        ],
+        # mots, leur rang et les gloses sont ceux du LOD (73.3.0).
+        "attribution": list(attribution_lod),
         "grilles": grilles,
     }
     with open(CHEMIN_GRILLES, "w", encoding="utf-8") as f:
@@ -631,11 +699,12 @@ def main():
     rng = random.Random(GRAINE)
 
     try:
-        dico, table, attribution = charger_actifs()
+        _, table, attribution = charger_actifs()
+        dico = charger_vivier_lod()
     except Exception as e:
         print(f"\n❌ Actifs illisibles : {e}")
-        print("   Lancez d'abord `python LuxembourgishComplet.py --strict` "
-              "puis `python generate_translations.py --strict`.")
+        print("   Lancez d'abord `python generate_translations.py --strict` "
+              "puis `python generate_vivier_lod.py --strict`.")
         return 1
 
     vivier = construire_vivier(dico, table)

@@ -62,8 +62,7 @@ class BlasonsAssetTest {
         }
         val lemmes = HashSet<String>()
         // Les grilles des quatre langues : un joueur à l'interface allemande
-        // joue `_de` (ChasseCroiseData.loadGrids). Depuis le LOD du
-        // 2026-12-18, « Coronavirus » ne sort plus que des grilles de et en.
+        // joue `_de` (ChasseCroiseData.loadGrids).
         val grillesDesLangues = listOf("crossword", "chassecroise").flatMap { jeu ->
             (if (toutesLangues) listOf("", "_de", "_en", "_pt") else listOf("")).map { "luxemburgish_$jeu$it.json" }
         }
@@ -186,12 +185,14 @@ class BlasonsAssetTest {
         val blasons = blasons()
         val jouables = lemmesJouables()
         val classes = jouables.count { blasons.optJSONObject(it)?.optString("c")?.isNotEmpty() == true }
-        // Mesuré à 71 % des 2 798 emplacements du carnet au moment de l'écriture ;
-        // le seuil est bas exprès, il garde contre l'effondrement, pas contre
+        // Mesuré à 71 % des 2 798 emplacements du carnet au moment de l'écriture,
+        // à 53 % des 4 226 à la 73.3.0 : les grilles tirées du LOD apportent un
+        // vocabulaire plus abstrait, que le lexique range moins souvent. Le
+        // seuil est bas exprès, il garde contre l'effondrement, pas contre
         // l'ajustement du lexique.
         assertTrue(
             "couverture tombée à ${100 * classes / jouables.size} % des lemmes jouables",
-            classes * 100 / jouables.size >= 55
+            classes * 100 / jouables.size >= 50
         )
     }
 
