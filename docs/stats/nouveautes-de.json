@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.1.0",
+ "derniere_version": "71.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Kräizwuert färbt jedes Wort",
+       "texte": "Jedes gefundene Wort bekommt im Gitter seine eigene Pastellfarbe, und seine Definition wird in der Liste in derselben Farbe durchgestrichen: Man sieht auf einen Blick, was erledigt ist und was noch fehlt. Ein richtiges Wort lässt Glitzer sprühen und zeigt sich kurz mit seiner Definition, und das Glockenspiel steigt mit jedem Wort in Folge um einen Halbton. Ein falsches Wort wird nicht mehr rot markiert: Seine Buchstaben bleiben einfach grau, ohne Ton. Zwei Tipps pro Gitter schreiben den nächsten richtigen Buchstaben des gewählten Wortes; das Wort bleibt selbst zu vervollständigen und kommt wie die anderen in Ihr Heft. Am Ende, nach dem Päckchen, zeigt die Bilanz Genauigkeit, genommene Tipps und gefundene Wörter unter einem Konfettiregen, dann fällt jedes Wort des Gitters mit seiner Definition zurück."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7120.gif",
+     "alt": "Animation eines Kräizwuert-Gitters. KRITESCH wird Buchstabe für Buchstabe getippt, färbt sich gelb, Glitzer sprüht und das Schild „kritesch · critique“ steigt darüber auf, mit einer „Gutt!“-Blase. Dann das senkrechte Wort mit 6 Buchstaben: Ein Tipp schreibt sein É, das Wort wird fertig und färbt sich hellblau, mit dem Schild „héijer · de haut rang, haut (de), haut“.",
+     "legende": "Jedes gefundene Wort behält seine Farbe; ein Tipp schreibt den nächsten richtigen Buchstaben."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7120.gif",
+   "image_alt": "Animation eines Kräizwuert-Gitters. KRITESCH wird Buchstabe für Buchstabe getippt, färbt sich gelb, Glitzer sprüht und das Schild „kritesch · critique“ steigt darüber auf, mit einer „Gutt!“-Blase. Dann das senkrechte Wort mit 6 Buchstaben: Ein Tipp schreibt sein É, das Wort wird fertig und färbt sich hellblau, mit dem Schild „héijer · de haut rang, haut (de), haut“.",
+   "image_legende": "Jedes gefundene Wort behält seine Farbe; ein Tipp schreibt den nächsten richtigen Buchstaben.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
+  },
   {
    "version": "71.1.0",
    "date": "2026-12-21",
@@ -153,36 +183,6 @@
    "image_alt": "Die Bilanz am Ende einer Runde Wuertlück. Links „Bravo!“ mit Konfetti über zwei goldenen von drei Sternen, die goldene Plakette „Neuer Rekord“, das Ergebnis 9 / 10, dann drei Felder: 91 % Genauigkeit, 29 Punkte, beste Serie 8, die Zeile „9 richtige Antworten von 10“, das Schlussfeuerwerk, die Schaltfläche „Die Sätze noch einmal lesen“ und die Wörter der Runde mit französischer Übersetzung: Jonker, „jeune“; brauchen, „avoir besoin de“; Jore, „an“. Rechts „Die Sätze dieser Runde“: die nummerierten Sätze, das gefundene Wort grün, etwa „Vill Jonker fanne keen Zougang zu klassescher Musek.“, jeweils gefolgt vom Wort und seiner Bedeutung.",
    "image_legende": "Links die Bilanz, rechts die Sätze zum Nachlesen.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
-  },
-  {
-   "version": "70.6.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertlück feiert jedes gefundene Wort",
-       "texte": "Wenn der richtige Stein beim ersten Versuch passt, sprüht ein Funkenregen in Grün und Gold aus der Lücke, und die gewonnenen Punkte fliegen als Plakette zum Combo-Zähler, der beim Auffangen hüpft. Die Übersetzung kommt aus dem Wort selbst und setzt sich unter den Satz. Das Glockenspiel des gefundenen Worts steigt mit jeder richtigen Antwort in Folge um einen Halbton, bis zur Quinte: Man hört die Serie wachsen. Und wenn man den Joker spielt, funkelt er, und die zwei Steine, die er entfernt, zittern und zerfallen in Holzspäne, bevor sie ihren Platz leer lassen. Nichts davon, wenn die Animationen des Telefons ausgeschaltet sind: Das Spiel bleibt gleich, die Anzeige zählt die Punkte ohnehin. Ein Wort, das nach einem Fehlversuch gefunden wird, vervollständigt weiterhin den Satz, ohne Funken und ohne Punkte."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7060.png",
-     "alt": "Zwei Momente von Wuertlück. Links die dritte richtige Antwort in Folge: das Wort Streck grün im Satz „Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.“, ringsum grüne und goldene Funken, eine grüne Plakette „+2“ auf dem Weg zum Combo-Zähler bei 5 Punkten ×2, unter dem Satz die Blase „Streck · linge à repasser, trajet, ligne“ und über den Steinen der Ruf „Super!“. Rechts der gerade gespielte Joker: der Stein Dënschdeg zerfällt in Holzspäne, Mëttwoch zittert, Späne fallen unter die Schaltfläche „Joker eingesetzt“.",
-     "legende": "Links ein gefundenes Wort, rechts der gespielte Joker."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7060.png",
-   "image_alt": "Zwei Momente von Wuertlück. Links die dritte richtige Antwort in Folge: das Wort Streck grün im Satz „Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.“, ringsum grüne und goldene Funken, eine grüne Plakette „+2“ auf dem Weg zum Combo-Zähler bei 5 Punkten ×2, unter dem Satz die Blase „Streck · linge à repasser, trajet, ligne“ und über den Steinen der Ruf „Super!“. Rechts der gerade gespielte Joker: der Stein Dënschdeg zerfällt in Holzspäne, Mëttwoch zittert, Späne fallen unter die Schaltfläche „Joker eingesetzt“.",
-   "image_legende": "Links ein gefundenes Wort, rechts der gespielte Joker.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.6.0"
   }
  ]
 }

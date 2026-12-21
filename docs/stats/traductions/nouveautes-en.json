@@ -1,4 +1,24 @@
 {
+  "71.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Kräizwuert colours each word",
+            "texte": "Every word you find takes its own pastel colour in the grid, and its clue, in the list, is struck through in the same colour: you can see at a glance what is done and what is left. A correct word sets off a burst of glitter and shows for a moment with its clue, and the chime rises a semitone with each word in a row. A wrong word is no longer marked in red: its letters simply stay grey, with no sound. Two hints per grid write the next correct letter of the chosen word; the word is still yours to finish, and it goes into your collection like the others. At the end, after the pack, the summary gives your accuracy, the hints you took and the words found under a shower of confetti, then each word of the grid falls back with its clue."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation of a Kräizwuert grid. KRITESCH is typed letter by letter, turns yellow, glitter bursts out and the label “kritesch · critique” rises above it, with a “Gutt!” bubble. Then the 6-letter word going down: a hint writes its É, the word is finished and turns light blue, with the label “héijer · de haut rang, haut (de), haut”.",
+        "legende": "Each word found keeps its colour; a hint writes the next right letter."
+      }
+    ]
+  },
   "71.1.0": {
     "intro": "",
     "sections": [

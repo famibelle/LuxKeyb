@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.1.0",
+ "derniere_version": "71.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Kräizwuert se colore mot à mot",
+       "texte": "Chaque mot trouvé prend sa propre couleur pastel dans la grille, et sa définition, dans la liste, se barre de la même couleur : on voit d'un coup d'œil ce qui est fait et ce qui reste. Un mot juste fait jaillir une gerbe de paillettes et s'affiche un instant avec sa définition, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot faux ne se signale plus en rouge : ses lettres restent en gris, sans son. Deux indices par grille écrivent la prochaine bonne lettre du mot choisi ; le mot reste à finir, et il rejoint le carnet comme les autres. À la fin, après la pochette, le bilan donne la précision, les indices pris et les mots trouvés sous une pluie de confettis, puis chaque mot de la grille retombe avec sa définition."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7120.gif",
+     "alt": "Animation d'une grille de Kräizwuert. KRITESCH s'écrit lettre à lettre, passe au jaune, une gerbe de paillettes jaillit et l'étiquette « kritesch · critique » monte au-dessus, avec une bulle « Gutt ! ». Puis le mot vertical de 6 lettres : un indice écrit son É, le mot s'achève et passe au bleu ciel, avec l'étiquette « héijer · de haut rang, haut (de), haut ».",
+     "legende": "Chaque mot trouvé garde sa couleur ; un indice écrit la prochaine bonne lettre."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7120.gif",
+   "image_alt": "Animation d'une grille de Kräizwuert. KRITESCH s'écrit lettre à lettre, passe au jaune, une gerbe de paillettes jaillit et l'étiquette « kritesch · critique » monte au-dessus, avec une bulle « Gutt ! ». Puis le mot vertical de 6 lettres : un indice écrit son É, le mot s'achève et passe au bleu ciel, avec l'étiquette « héijer · de haut rang, haut (de), haut ».",
+   "image_legende": "Chaque mot trouvé garde sa couleur ; un indice écrit la prochaine bonne lettre.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
+  },
   {
    "version": "71.1.0",
    "date": "2026-12-21",
@@ -153,36 +183,6 @@
    "image_alt": "Le bilan de fin de manche de Wuertlück. À gauche, « Bravo ! » avec des confettis qui jaillissent au-dessus de deux étoiles dorées sur trois, la pastille dorée « Nouveau record », le score 9 / 10, puis trois cases : 91 % de précision, 29 points, meilleure série 8, la ligne « 9 bonnes réponses sur 10 », le bouquet final, le bouton « Relire les phrases » et les mots de la partie avec leur traduction : Jonker, jeune ; brauchen, avoir besoin de ; Jore, an. À droite, « Les phrases de la partie » : les phrases numérotées, le mot trouvé en vert, comme « Vill Jonker fanne keen Zougang zu klassescher Musek. », chacune suivie du mot et de son sens.",
    "image_legende": "À gauche le bilan, à droite les phrases à relire.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
-  },
-  {
-   "version": "70.6.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertlück fête chaque mot trouvé",
-       "texte": "Quand la bonne tuile entre du premier coup, une gerbe de paillettes vertes et dorées jaillit du trou, et les points gagnés s'envolent en pastille jusqu'au compteur du combo, qui saute en les recevant. La traduction sort du mot lui-même et descend se poser sous la phrase. Le carillon du mot trouvé monte d'un demi-ton à chaque bonne réponse d'affilée, jusqu'à la quinte : on entend la série grandir. Et quand on joue le joker, il scintille, et les deux tuiles qu'il retire tremblent puis tombent en miettes de bois avant de laisser leur place creuse. Rien de tout cela quand les animations du téléphone sont coupées : le jeu reste le même, la jauge compte déjà les points. Un mot trouvé après un essai complète toujours la phrase, sans gerbe ni points."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7060.png",
-     "alt": "Deux moments de Wuertlück. À gauche, la troisième bonne réponse d'affilée : le mot Streck posé en vert dans la phrase « Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin. », des paillettes vertes et dorées qui jaillissent autour, une pastille verte « +2 » qui monte vers le compteur du combo à 5 points ×2, la bulle « Streck · linge à repasser, trajet, ligne » sous la phrase et le cri « Super ! » sur les tuiles. À droite, le joker qu'on vient de jouer : la tuile Dënschdeg qui tombe en miettes de bois, Mëttwoch qui tremble, des copeaux qui tombent sous le bouton « Joker utilisé ».",
-     "legende": "À gauche un mot trouvé, à droite le joker joué."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7060.png",
-   "image_alt": "Deux moments de Wuertlück. À gauche, la troisième bonne réponse d'affilée : le mot Streck posé en vert dans la phrase « Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin. », des paillettes vertes et dorées qui jaillissent autour, une pastille verte « +2 » qui monte vers le compteur du combo à 5 points ×2, la bulle « Streck · linge à repasser, trajet, ligne » sous la phrase et le cri « Super ! » sur les tuiles. À droite, le joker qu'on vient de jouer : la tuile Dënschdeg qui tombe en miettes de bois, Mëttwoch qui tremble, des copeaux qui tombent sous le bouton « Joker utilisé ».",
-   "image_legende": "À gauche un mot trouvé, à droite le joker joué.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.6.0"
   }
  ]
 }
