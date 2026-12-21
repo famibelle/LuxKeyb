@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "56.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertsich_bonus_5600.png",
+        "alt": "Le bonus surprise de Wuertsich, en deux écrans. 1. Le mot KÉIS vient d'être trouvé : le bandeau dit « Mot trouvé : KÉIS (+40 pts) » et « Un brillant sur la carte Kéis », et une pastille brune bordée d'or « Bonus surprise ! » se pose sur la grille. 2. Le mot EENT : « Points doublés : +40 ». Sous la liste des mots à trouver, la règle du bonus surprise.",
+        "legende": "Chaque mot trouvé peut gagner un brillant ou des points doublés."
+      }
+    ]
+  },
   "55.0.0": {
     "images": [
       {

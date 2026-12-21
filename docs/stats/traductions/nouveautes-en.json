@@ -1,4 +1,24 @@
 {
+  "56.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertsich has its surprise bonus",
+            "texte": "Each word found in the grid can get a shine on its card (1 chance in 20) or have its points doubled (3 in 20). The odds are shown under the title and the rule under the word list."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertsich's surprise bonus, in two screens. 1. The word KÉIS has just been found: the banner says “Mot trouvé : KÉIS (+40 pts)” and “Un brillant sur la carte Kéis”, and a brown badge with a gold border, “Bonus surprise !”, lands on the grid. 2. The word EENT: “Points doublés : +40”. Under the list of words to find, the rule of the surprise bonus.",
+        "legende": "Each word found can win a shine or double points."
+      }
+    ]
+  },
   "55.0.0": {
     "intro": "",
     "sections": [

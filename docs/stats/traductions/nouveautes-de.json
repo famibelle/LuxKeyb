@@ -1,4 +1,24 @@
 {
+  "56.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertsich hat seinen Überraschungsbonus",
+            "texte": "Jedes im Gitter gefundene Wort kann einen Glanz auf seiner Karte bekommen (1 von 20) oder doppelte Punkte (3 von 20). Die Chancen stehen unter dem Titel, die Regel unter der Wortliste."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Überraschungsbonus von Wuertsich, in zwei Bildschirmen. 1. Das Wort KÉIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : KÉIS (+40 pts)“ und „Un brillant sur la carte Kéis“, und ein braunes Schild mit goldenem Rand, „Bonus surprise !“, legt sich auf das Gitter. 2. Das Wort EENT: „Points doublés : +40“. Unter der Liste der gesuchten Wörter die Regel des Überraschungsbonus.",
+        "legende": "Jedes gefundene Wort kann einen Glanz oder doppelte Punkte gewinnen."
+      }
+    ]
+  },
   "55.0.0": {
     "intro": "",
     "sections": [

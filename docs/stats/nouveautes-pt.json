@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "55.0.0",
+ "derniere_version": "56.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "56.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertsich tem o seu bónus surpresa",
+       "texte": "Cada palavra encontrada na grelha pode receber um brilho na sua carta (1 hipótese em 20) ou ver os seus pontos a dobrar (3 em 20). As hipóteses aparecem por baixo do título e a regra por baixo da lista de palavras."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_bonus_5600.png",
+     "alt": "O bónus surpresa do Wuertsich, em dois ecrãs. 1. A palavra KÉIS acabou de ser encontrada: a faixa diz «Mot trouvé : KÉIS (+40 pts)» e «Un brillant sur la carte Kéis», e um selo castanho com rebordo dourado, «Bonus surprise !», pousa sobre a grelha. 2. A palavra EENT: «Points doublés : +40». Por baixo da lista de palavras a encontrar, a regra do bónus surpresa.",
+     "legende": "Cada palavra encontrada pode ganhar um brilho ou pontos a dobrar."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_bonus_5600.png",
+   "image_alt": "O bónus surpresa do Wuertsich, em dois ecrãs. 1. A palavra KÉIS acabou de ser encontrada: a faixa diz «Mot trouvé : KÉIS (+40 pts)» e «Un brillant sur la carte Kéis», e um selo castanho com rebordo dourado, «Bonus surprise !», pousa sobre a grelha. 2. A palavra EENT: «Points doublés : +40». Por baixo da lista de palavras a encontrar, a regra do bónus surpresa.",
+   "image_legende": "Cada palavra encontrada pode ganhar um brilho ou pontos a dobrar."
+  },
   {
    "version": "55.0.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_revisions_jackpot_5250.png",
    "image_alt": "O jackpot de domínio nas revisões, em dois ecrãs. 1. Widderhuelen, carta 2 de 2: por cima da carta seguinte, um selo castanho com rebordo dourado diz «Acquis !» e «La carte « Hond » brille désormais». 2. O balanço da sessão: «Session terminée», «2 sur 2 retrouvés.» e, a cor de laranja, «Acquis aujourd'hui : Hond. Ces cartes brillent désormais.»",
    "image_legende": "Uma palavra que passa a «aprendido» numa revisão ganha um brilho para sempre."
-  },
-  {
-   "version": "52.4.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertlück tem um joker que retira duas respostas erradas",
-       "texte": "Ganha-se encontrando uma palavra de 9 letras ou mais, ou acertando 3 respostas seguidas. Só pode ter um de cada vez, e acaba com a partida. O botão do joker, por cima das opções, diz sempre como o ganhar."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_joker_5240.png",
-     "alt": "O joker do Wuertlück, em quatro ecrãs. 1. Depois de uma terceira resposta certa seguida, o medidor mostra «Joker gagné : 3 bonnes réponses d'affilée» e aparece um botão cor de laranja por cima das opções: «Joker : retirer deux mauvaises réponses». 2. Na pergunta seguinte, o botão cor de laranja espera por cima das quatro opções azuis. 3. O joker foi jogado: «Press» e «Grenz» apagam-se, ficam «Police» e «Bank», e o botão diz «Joker utilisé». 4. «Bank» está a verde: «Richteg ! (Bank : banque)».",
-     "legende": "Três respostas certas seguidas ou uma palavra de 9 letras dão um joker, que retira duas respostas erradas."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_joker_5240.png",
-   "image_alt": "O joker do Wuertlück, em quatro ecrãs. 1. Depois de uma terceira resposta certa seguida, o medidor mostra «Joker gagné : 3 bonnes réponses d'affilée» e aparece um botão cor de laranja por cima das opções: «Joker : retirer deux mauvaises réponses». 2. Na pergunta seguinte, o botão cor de laranja espera por cima das quatro opções azuis. 3. O joker foi jogado: «Press» e «Grenz» apagam-se, ficam «Police» e «Bank», e o botão diz «Joker utilisé». 4. «Bank» está a verde: «Richteg ! (Bank : banque)».",
-   "image_legende": "Três respostas certas seguidas ou uma palavra de 9 letras dão um joker, que retira duas respostas erradas."
   }
  ]
 }
