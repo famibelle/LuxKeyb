@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.2.0",
+ "derniere_version": "71.3.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.3.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertplaz: drag the words to their place",
+       "texte": "Pick up a word from the list with your finger and drop it on the grid; on the way, the slot where it can go lights up more strongly. Dropped on a cell that doesn't want it, it wobbles and goes back, with no sound and no red. Tapping a word and then a cell still works, and the word then flies to its place. Each word you win takes its own colour, in the grid, on its tile and in the list of meanings; a burst of glitter and the label “word · meaning” celebrate it, and the chime rises a semitone with each word in a row. A misplaced word turns grey, with no cross and no red. At the end, after the pack, the summary gives your take-backs, best streak and words under a shower of confetti, then each word falls back with its meaning."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "An eleven-column grid no longer spills off the mat",
+       "texte": "The margin of the cells wasn't counted, and the last column was cut off on a narrow phone."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7130.gif",
+     "alt": "Animation of a Wuertplaz grid. The word INHALTLECH is dragged onto a short slot, wobbles and goes back, with “This word can't go here.” Then NEEL is dragged into place: the long word inhaltlech locks in yellow with its label “inhaltlech · lié au contenu”. Then ZELT: three words lock at once, “Art · Neel · Zelt”, each in its colour, with glitter and the label “Art · sorte, espèce”.",
+     "legende": "Drag a word to its place: the slot lights up, a refused word goes back on its own."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7130.gif",
+   "image_alt": "Animation of a Wuertplaz grid. The word INHALTLECH is dragged onto a short slot, wobbles and goes back, with “This word can't go here.” Then NEEL is dragged into place: the long word inhaltlech locks in yellow with its label “inhaltlech · lié au contenu”. Then ZELT: three words lock at once, “Art · Neel · Zelt”, each in its colour, with glitter and the label “Art · sorte, espèce”.",
+   "image_legende": "Drag a word to its place: the slot lights up, a refused word goes back on its own.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
+  },
   {
    "version": "71.2.0",
    "date": "2026-12-21",
@@ -153,36 +195,6 @@
    "image_alt": "Wuertsich before and after, at 3 of 5 words. On the left, the old screen: the letters of the words found in dark green, a word being traced in yellow squares, and the list with green ticks. On the right, the new one: ZÄITCHE in sky blue, OKTOBER in yellow and MUSSEN in pink in the grid, a pale orange capsule stretched over P-E-C-H for the word being traced, and in the list OKTOBER, MUSSEN and ZÄITCHE in the same colours, ticked and struck through, then PECHT and KRUNN still in white chips.",
    "image_legende": "Before on the left, now on the right.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
-  },
-  {
-   "version": "70.7.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertlück ends with a party, and lets you read its sentences again",
-       "texte": "When at least one star lights up on the summary, a shower of confetti in the flag's colours bursts from the stars, and a new record gets its gold badge. Under the score, three boxes sum up the round: accuracy (the tiles you placed that fit), the combo points and the best streak. Then “Read the sentences again” reopens the round's ten sentences, completed, with the word you found in green and its meaning underneath, to read again with nothing at stake. No timer and no daily streak: you play the round at your own pace."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7070.png",
-     "alt": "Wuertlück's end-of-round summary. On the left, “Bravo!” with confetti bursting above two gold stars out of three, the gold “New record” badge, the score 9 / 10, then three boxes: 91 % accuracy, 29 points, best streak 8, the line “9 correct answers out of 10”, the final bouquet, the “Read the sentences again” button and the round's words with their French translations: Jonker, “jeune”; brauchen, “avoir besoin de”; Jore, “an”. On the right, “This round's sentences”: the numbered sentences, the word found in green, such as “Vill Jonker fanne keen Zougang zu klassescher Musek.”, each followed by the word and its meaning.",
-     "legende": "On the left the summary, on the right the sentences to read again."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7070.png",
-   "image_alt": "Wuertlück's end-of-round summary. On the left, “Bravo!” with confetti bursting above two gold stars out of three, the gold “New record” badge, the score 9 / 10, then three boxes: 91 % accuracy, 29 points, best streak 8, the line “9 correct answers out of 10”, the final bouquet, the “Read the sentences again” button and the round's words with their French translations: Jonker, “jeune”; brauchen, “avoir besoin de”; Jore, “an”. On the right, “This round's sentences”: the numbered sentences, the word found in green, such as “Vill Jonker fanne keen Zougang zu klassescher Musek.”, each followed by the word and its meaning.",
-   "image_legende": "On the left the summary, on the right the sentences to read again.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
   }
  ]
 }

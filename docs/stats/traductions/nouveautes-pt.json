@@ -1,4 +1,33 @@
 {
+  "71.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Wuertplaz: arrastam-se as palavras até ao seu lugar",
+            "texte": "Pega-se numa palavra da lista com o dedo e pousa-se na grelha; pelo caminho, o sítio onde ela cabe acende-se com mais força. Largada numa casa que não a quer, abana e volta, sem som nem vermelho. Tocar numa palavra e depois numa casa continua a funcionar, e a palavra voa então até ao seu lugar. Cada palavra ganha recebe a sua própria cor, na grelha, na sua peça e na lista de sentidos; uma chuva de brilhos e a etiqueta «palavra · sentido» festejam-na, e o carrilhão sobe meio tom a cada palavra seguida. Uma palavra mal colocada fica cinzenta, sem cruz nem vermelho. No fim, depois da saqueta, o balanço dá as retiradas, a melhor série e as palavras sob uma chuva de confettis, e depois cada palavra volta a cair com o seu sentido."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "Uma grelha de onze colunas já não sai do tapete",
+            "texte": "A margem das casas não era contada, e a última coluna ficava cortada num telemóvel estreito."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animação de uma grelha do Wuertplaz. A palavra INHALTLECH é arrastada para um sítio curto, abana e volta, com «Esta palavra não pode ir para aqui.» Depois NEEL é arrastada para o seu lugar: a palavra longa inhaltlech fica presa a amarelo com a sua etiqueta «inhaltlech · lié au contenu». Depois ZELT: três palavras ficam presas de uma vez, «Art · Neel · Zelt», cada uma na sua cor, com brilhos e a etiqueta «Art · sorte, espèce».",
+        "legende": "Arrastar uma palavra até ao seu lugar: o sítio acende-se, uma palavra recusada volta sozinha."
+      }
+    ]
+  },
   "71.2.0": {
     "intro": "",
     "sections": [

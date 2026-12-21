@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.2.0",
+ "derniere_version": "71.3.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.3.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Wuertplaz: arrastam-se as palavras até ao seu lugar",
+       "texte": "Pega-se numa palavra da lista com o dedo e pousa-se na grelha; pelo caminho, o sítio onde ela cabe acende-se com mais força. Largada numa casa que não a quer, abana e volta, sem som nem vermelho. Tocar numa palavra e depois numa casa continua a funcionar, e a palavra voa então até ao seu lugar. Cada palavra ganha recebe a sua própria cor, na grelha, na sua peça e na lista de sentidos; uma chuva de brilhos e a etiqueta «palavra · sentido» festejam-na, e o carrilhão sobe meio tom a cada palavra seguida. Uma palavra mal colocada fica cinzenta, sem cruz nem vermelho. No fim, depois da saqueta, o balanço dá as retiradas, a melhor série e as palavras sob uma chuva de confettis, e depois cada palavra volta a cair com o seu sentido."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "Uma grelha de onze colunas já não sai do tapete",
+       "texte": "A margem das casas não era contada, e a última coluna ficava cortada num telemóvel estreito."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7130.gif",
+     "alt": "Animação de uma grelha do Wuertplaz. A palavra INHALTLECH é arrastada para um sítio curto, abana e volta, com «Esta palavra não pode ir para aqui.» Depois NEEL é arrastada para o seu lugar: a palavra longa inhaltlech fica presa a amarelo com a sua etiqueta «inhaltlech · lié au contenu». Depois ZELT: três palavras ficam presas de uma vez, «Art · Neel · Zelt», cada uma na sua cor, com brilhos e a etiqueta «Art · sorte, espèce».",
+     "legende": "Arrastar uma palavra até ao seu lugar: o sítio acende-se, uma palavra recusada volta sozinha."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7130.gif",
+   "image_alt": "Animação de uma grelha do Wuertplaz. A palavra INHALTLECH é arrastada para um sítio curto, abana e volta, com «Esta palavra não pode ir para aqui.» Depois NEEL é arrastada para o seu lugar: a palavra longa inhaltlech fica presa a amarelo com a sua etiqueta «inhaltlech · lié au contenu». Depois ZELT: três palavras ficam presas de uma vez, «Art · Neel · Zelt», cada uma na sua cor, com brilhos e a etiqueta «Art · sorte, espèce».",
+   "image_legende": "Arrastar uma palavra até ao seu lugar: o sítio acende-se, uma palavra recusada volta sozinha.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
+  },
   {
    "version": "71.2.0",
    "date": "2026-12-21",
@@ -153,36 +195,6 @@
    "image_alt": "O Wuertsich antes e depois, com 3 de 5 palavras. À esquerda, o ecrã antigo: as letras das palavras encontradas a verde-escuro, uma palavra a ser traçada em casas amarelas e a lista com visto verde. À direita, o novo: ZÄITCHE a azul-céu, OKTOBER a amarelo e MUSSEN a rosa na grelha, uma cápsula laranja-clara sobre P-E-C-H para a palavra a ser traçada, e na lista OKTOBER, MUSSEN e ZÄITCHE nas mesmas cores, assinaladas e riscadas, depois PECHT e KRUNN ainda em etiquetas brancas.",
    "image_legende": "Antes à esquerda, agora à direita.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
-  },
-  {
-   "version": "70.7.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertlück acaba em festa e deixa reler as suas frases",
-       "texte": "Quando pelo menos uma estrela se acende no balanço, uma chuva de confettis nas cores da bandeira salta das estrelas, e um novo recorde tem a sua pastilha dourada. Por baixo da pontuação, três casas resumem a ronda: a precisão (as peças colocadas que entraram), os pontos do combo e a melhor série. Depois, «Reler as frases» volta a abrir as dez frases da partida, completas, com a palavra encontrada a verde e o seu sentido por baixo, para as reler sem pressão. Sem cronómetro nem série de dias: a ronda joga-se ao seu ritmo."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7070.png",
-     "alt": "O balanço do fim de uma ronda do Wuertlück. À esquerda, «Bravo!» com confettis por cima de duas estrelas douradas em três, a pastilha dourada «Novo recorde», a pontuação 9 / 10, depois três casas: 91 % de precisão, 29 pontos, melhor série 8, a linha «9 respostas certas em 10», o bouquet final, o botão «Reler as frases» e as palavras da partida com as traduções francesas: Jonker, «jeune»; brauchen, «avoir besoin de»; Jore, «an». À direita, «As frases da partida»: as frases numeradas, a palavra encontrada a verde, como «Vill Jonker fanne keen Zougang zu klassescher Musek.», cada uma seguida da palavra e do seu sentido.",
-     "legende": "À esquerda o balanço, à direita as frases para reler."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7070.png",
-   "image_alt": "O balanço do fim de uma ronda do Wuertlück. À esquerda, «Bravo!» com confettis por cima de duas estrelas douradas em três, a pastilha dourada «Novo recorde», a pontuação 9 / 10, depois três casas: 91 % de precisão, 29 pontos, melhor série 8, a linha «9 respostas certas em 10», o bouquet final, o botão «Reler as frases» e as palavras da partida com as traduções francesas: Jonker, «jeune»; brauchen, «avoir besoin de»; Jore, «an». À direita, «As frases da partida»: as frases numeradas, a palavra encontrada a verde, como «Vill Jonker fanne keen Zougang zu klassescher Musek.», cada uma seguida da palavra e do seu sentido.",
-   "image_legende": "À esquerda o balanço, à direita as frases para reler.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
   }
  ]
 }

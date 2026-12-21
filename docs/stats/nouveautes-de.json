@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.2.0",
+ "derniere_version": "71.3.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.3.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertplaz: Die Wörter werden an ihren Platz gezogen",
+       "texte": "Ein Wort aus der Liste nimmt man mit dem Finger und legt es auf das Gitter; unterwegs leuchtet die Stelle, an die es passt, stärker auf. Auf einem Feld losgelassen, das es nicht will, wackelt es und kehrt zurück, ohne Ton und ohne Rot. Ein Wort und dann ein Feld antippen geht weiterhin, und das Wort fliegt dann an seinen Platz. Jedes gewonnene Wort bekommt seine eigene Farbe, im Gitter, auf seinem Plättchen und in der Liste der Bedeutungen; Glitzer und das Schild „Wort · Bedeutung“ feiern es, und das Glockenspiel steigt mit jedem Wort in Folge um einen Halbton. Ein falsch gelegtes Wort wird grau, ohne Kreuz und ohne Rot. Am Ende, nach dem Päckchen, zeigt die Bilanz Rücknahmen, beste Serie und Wörter unter einem Konfettiregen, dann fällt jedes Wort mit seiner Bedeutung zurück."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Ein Gitter mit elf Spalten ragt nicht mehr über die Matte hinaus",
+       "texte": "Der Rand der Felder wurde nicht mitgezählt, und die letzte Spalte war auf einem schmalen Telefon abgeschnitten."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7130.gif",
+     "alt": "Animation eines Wuertplaz-Gitters. Das Wort INHALTLECH wird auf eine kurze Stelle gezogen, wackelt und kehrt zurück, mit „Dieses Wort passt hier nicht hin.“ Dann wird NEEL an seinen Platz gezogen: Das lange Wort inhaltlech rastet gelb ein, mit seinem Schild „inhaltlech · lié au contenu“. Dann ZELT: Drei Wörter rasten auf einmal ein, „Art · Neel · Zelt“, jedes in seiner Farbe, mit Glitzer und dem Schild „Art · sorte, espèce“.",
+     "legende": "Ein Wort an seinen Platz ziehen: Die Stelle leuchtet auf, ein abgelehntes Wort kehrt von selbst zurück."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7130.gif",
+   "image_alt": "Animation eines Wuertplaz-Gitters. Das Wort INHALTLECH wird auf eine kurze Stelle gezogen, wackelt und kehrt zurück, mit „Dieses Wort passt hier nicht hin.“ Dann wird NEEL an seinen Platz gezogen: Das lange Wort inhaltlech rastet gelb ein, mit seinem Schild „inhaltlech · lié au contenu“. Dann ZELT: Drei Wörter rasten auf einmal ein, „Art · Neel · Zelt“, jedes in seiner Farbe, mit Glitzer und dem Schild „Art · sorte, espèce“.",
+   "image_legende": "Ein Wort an seinen Platz ziehen: Die Stelle leuchtet auf, ein abgelehntes Wort kehrt von selbst zurück.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.3.0"
+  },
   {
    "version": "71.2.0",
    "date": "2026-12-21",
@@ -153,36 +195,6 @@
    "image_alt": "Wuertsich vorher und nachher, bei 3 von 5 Wörtern. Links der alte Bildschirm: die Buchstaben der gefundenen Wörter dunkelgrün, ein Wort im Zug auf gelben Feldern und die Liste mit grünen Haken. Rechts der neue: ZÄITCHE himmelblau, OKTOBER gelb und MUSSEN rosa im Raster, eine hellorange Kapsel über P-E-C-H für das Wort im Zug, und in der Liste OKTOBER, MUSSEN und ZÄITCHE in denselben Farben, abgehakt und durchgestrichen, dann PECHT und KRUNN noch in weißen Etiketten.",
    "image_legende": "Links vorher, rechts jetzt.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.8.0"
-  },
-  {
-   "version": "70.7.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertlück endet mit einem Fest und lässt seine Sätze noch einmal lesen",
-       "texte": "Wenn in der Bilanz mindestens ein Stern aufleuchtet, sprüht ein Konfettiregen in den Farben der Flagge aus den Sternen, und ein neuer Rekord bekommt seine goldene Plakette. Unter dem Ergebnis zeigen drei Felder die Runde: die Genauigkeit (die gelegten Steine, die gepasst haben), die Combo-Punkte und die beste Serie. Dann öffnet „Die Sätze noch einmal lesen“ die zehn Sätze der Runde, vervollständigt, mit dem gefundenen Wort in Grün und seiner Bedeutung darunter, zum Nachlesen ohne Druck. Keine Stoppuhr und keine Tagesserie: Man spielt die Runde im eigenen Tempo."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7070.png",
-     "alt": "Die Bilanz am Ende einer Runde Wuertlück. Links „Bravo!“ mit Konfetti über zwei goldenen von drei Sternen, die goldene Plakette „Neuer Rekord“, das Ergebnis 9 / 10, dann drei Felder: 91 % Genauigkeit, 29 Punkte, beste Serie 8, die Zeile „9 richtige Antworten von 10“, das Schlussfeuerwerk, die Schaltfläche „Die Sätze noch einmal lesen“ und die Wörter der Runde mit französischer Übersetzung: Jonker, „jeune“; brauchen, „avoir besoin de“; Jore, „an“. Rechts „Die Sätze dieser Runde“: die nummerierten Sätze, das gefundene Wort grün, etwa „Vill Jonker fanne keen Zougang zu klassescher Musek.“, jeweils gefolgt vom Wort und seiner Bedeutung.",
-     "legende": "Links die Bilanz, rechts die Sätze zum Nachlesen."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7070.png",
-   "image_alt": "Die Bilanz am Ende einer Runde Wuertlück. Links „Bravo!“ mit Konfetti über zwei goldenen von drei Sternen, die goldene Plakette „Neuer Rekord“, das Ergebnis 9 / 10, dann drei Felder: 91 % Genauigkeit, 29 Punkte, beste Serie 8, die Zeile „9 richtige Antworten von 10“, das Schlussfeuerwerk, die Schaltfläche „Die Sätze noch einmal lesen“ und die Wörter der Runde mit französischer Übersetzung: Jonker, „jeune“; brauchen, „avoir besoin de“; Jore, „an“. Rechts „Die Sätze dieser Runde“: die nummerierten Sätze, das gefundene Wort grün, etwa „Vill Jonker fanne keen Zougang zu klassescher Musek.“, jeweils gefolgt vom Wort und seiner Bedeutung.",
-   "image_legende": "Links die Bilanz, rechts die Sätze zum Nachlesen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.7.0"
   }
  ]
 }

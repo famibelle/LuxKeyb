@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [71.4.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertmix se vérifie tout seul et fête chaque mot.** Plus de bouton « Valider » : le mot se vérifie dès que sa dernière lettre est posée. S'il n'est pas juste, la réponse se secoue et ses lettres reviennent, sans son ni message, et l'on réessaie. S'il est juste, ses tuiles passent au vert, une gerbe de paillettes jaillit, ses points s'envolent jusqu'au combo, et la bulle du sens montre enfin le mot luxembourgeois à côté de sa traduction ; le carillon monte d'un demi-ton à chaque mot d'affilée. Le mot suivant arrive seul ; toucher le tapis l'appelle plus tôt. Des perles suivent la manche, pleines pour un mot trouvé du premier coup, dorées après un essai ou un indice. À la fin, le bilan donne la précision, les points et la meilleure série sous une pluie de confettis.
+
 ## [71.3.0] - 2026-12-21
 
 ### ✨ Nouveautés
