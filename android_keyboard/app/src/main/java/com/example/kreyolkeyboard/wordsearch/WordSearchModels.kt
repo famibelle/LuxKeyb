@@ -2,9 +2,7 @@ package com.example.kreyolkeyboard.wordsearch
 
 import android.content.Context
 import com.example.kreyolkeyboard.TranslationDictionary
-import org.json.JSONArray
-import java.io.BufferedReader
-import java.io.InputStreamReader
+import com.example.kreyolkeyboard.carnet.Vivier
 
 /**
  * Classes de données pour le système de mots mêlés
@@ -94,60 +92,31 @@ enum class WordSearchDifficulty {
 }
 
 /**
- * Chargement des mots créoles depuis le dictionnaire
+ * Les mots de Wuertsich, tirés du vivier du LOD (73.1.0).
  */
 object WordSearchThemes {
-    
-    // Cache pour les mots chargés depuis le dictionnaire
-    private var cachedWords: List<String>? = null
-    
+
     /**
-     * Charge tous les mots du dictionnaire luxembourgeois (3 à 8 lettres) dont
-     * on connaît la traduction française.
+     * Les mots du vivier ([com.example.kreyolkeyboard.carnet.Vivier]) de 3 à
+     * 8 lettres dont on connaît la traduction dans la langue de l'écran.
+     *
+     * Jusqu'à la 73.0.0, Wuertsich tirait dans tout le dictionnaire du
+     * clavier : 79 % de ses formes sont au-delà du rang 9 000, et la grille
+     * cachait surtout des noms de lieux, des formes conjuguées rares et des
+     * mots que personne n'apprend. Le vivier ne garde que des noms, verbes,
+     * adjectifs et adverbes du LOD, glosés et illustrés d'un exemple ; le
+     * tirage y reste uniforme, sans palier à annoncer.
      *
      * Le filtre par la traduction n'est pas cosmétique : la grille affiche la
      * glose à côté de chaque mot à trouver, et un mot sans glose y laisserait
-     * un trou. Ce que le filtre écarte est presque uniquement du nom propre
-     * (« Esch », « Bettel », « RTL »), qui n'avait rien à faire dans un jeu de
-     * vocabulaire de toute façon.
+     * un trou.
      */
     fun getThemeWords(theme: String, context: Context): List<String> {
-        // Utiliser le cache si disponible
-        cachedWords?.let {
-            return TranslationDictionary.filtrerMotsTraduits(context, it).shuffled()
+        val mots = Vivier.formes(context).filter { it.length in 3..8 }
+        if (mots.isEmpty()) {
+            // Actif illisible : quelques mots plutôt qu'une grille vide.
+            return listOf("Haus", "Kaffi", "Schoul", "Waasser", "kleng", "grouss", "spillen", "lafen")
         }
-        
-        val words = mutableListOf<String>()
-        
-        try {
-            val inputStream = context.assets.open("luxemburgish_dict.json")
-            val reader = BufferedReader(InputStreamReader(inputStream))
-            val jsonContent = reader.readText()
-            reader.close()
-            
-            val jsonArray = JSONArray(jsonContent)
-            
-            for (i in 0 until jsonArray.length()) {
-                val wordArray = jsonArray.getJSONArray(i)
-                val word = wordArray.getString(0)
-                
-                // Ne garder que les mots de 3 à 8 lettres (pour tenir dans la grille 8x8)
-                if (word.length in 3..8) {
-                    words.add(word)
-                }
-            }
-            
-            // Mettre en cache la liste brute : c'est le filtrage par la
-            // traduction, et non la lecture du dictionnaire, qui doit pouvoir
-            // se relâcher si la table des gloses vient à manquer.
-            cachedWords = words
-            
-        } catch (e: Exception) {
-            e.printStackTrace()
-            // En cas d'erreur, retourner quelques mots par défaut
-            return listOf("mir", "eng", "haus", "leit", "kéier", "ëmmer", "wäert", "sech")
-        }
-        
-        return TranslationDictionary.filtrerMotsTraduits(context, words).shuffled()
+        return TranslationDictionary.filtrerMotsTraduits(context, mots).shuffled()
     }
 }
