@@ -1,4 +1,24 @@
 {
+  "56.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertsich tem o seu bónus surpresa",
+            "texte": "Cada palavra encontrada na grelha pode receber um brilho na sua carta (1 hipótese em 20) ou ver os seus pontos a dobrar (3 em 20). As hipóteses aparecem por baixo do título e a regra por baixo da lista de palavras."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O bónus surpresa do Wuertsich, em dois ecrãs. 1. A palavra KÉIS acabou de ser encontrada: a faixa diz «Mot trouvé : KÉIS (+40 pts)» e «Un brillant sur la carte Kéis», e um selo castanho com rebordo dourado, «Bonus surprise !», pousa sobre a grelha. 2. A palavra EENT: «Points doublés : +40». Por baixo da lista de palavras a encontrar, a regra do bónus surpresa.",
+        "legende": "Cada palavra encontrada pode ganhar um brilho ou pontos a dobrar."
+      }
+    ]
+  },
   "55.0.0": {
     "intro": "",
     "sections": [

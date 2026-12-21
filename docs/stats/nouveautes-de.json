@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "55.0.0",
+ "derniere_version": "56.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "56.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertsich hat seinen Überraschungsbonus",
+       "texte": "Jedes im Gitter gefundene Wort kann einen Glanz auf seiner Karte bekommen (1 von 20) oder doppelte Punkte (3 von 20). Die Chancen stehen unter dem Titel, die Regel unter der Wortliste."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_bonus_5600.png",
+     "alt": "Der Überraschungsbonus von Wuertsich, in zwei Bildschirmen. 1. Das Wort KÉIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : KÉIS (+40 pts)“ und „Un brillant sur la carte Kéis“, und ein braunes Schild mit goldenem Rand, „Bonus surprise !“, legt sich auf das Gitter. 2. Das Wort EENT: „Points doublés : +40“. Unter der Liste der gesuchten Wörter die Regel des Überraschungsbonus.",
+     "legende": "Jedes gefundene Wort kann einen Glanz oder doppelte Punkte gewinnen."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_bonus_5600.png",
+   "image_alt": "Der Überraschungsbonus von Wuertsich, in zwei Bildschirmen. 1. Das Wort KÉIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : KÉIS (+40 pts)“ und „Un brillant sur la carte Kéis“, und ein braunes Schild mit goldenem Rand, „Bonus surprise !“, legt sich auf das Gitter. 2. Das Wort EENT: „Points doublés : +40“. Unter der Liste der gesuchten Wörter die Regel des Überraschungsbonus.",
+   "image_legende": "Jedes gefundene Wort kann einen Glanz oder doppelte Punkte gewinnen."
+  },
   {
    "version": "55.0.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_revisions_jackpot_5250.png",
    "image_alt": "Der Meisterschafts-Jackpot in den Wiederholungen, in zwei Bildschirmen. 1. Widderhuelen, Karte 2 von 2: Über der nächsten Karte zeigt ein braunes Schild mit goldenem Rand „Acquis !“ und „La carte « Hond » brille désormais“. 2. Die Bilanz der Sitzung: „Session terminée“, „2 sur 2 retrouvés.“ und in Orange „Acquis aujourd'hui : Hond. Ces cartes brillent désormais.“",
    "image_legende": "Ein Wort, das in der Wiederholung „gelernt“ wird, bekommt dauerhaft Glanz."
-  },
-  {
-   "version": "52.4.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertlück hat einen Joker, der zwei falsche Antworten entfernt",
-       "texte": "Sie gewinnen ihn mit einem Wort aus 9 oder mehr Buchstaben oder mit 3 richtigen Antworten in Folge. Sie haben immer nur einen, und er endet mit der Partie. Die Joker-Taste über den Antworten sagt immer, wie man ihn gewinnt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_joker_5240.png",
-     "alt": "Der Joker von Wuertlück, in vier Bildschirmen. 1. Nach der dritten richtigen Antwort in Folge zeigt die Leiste „Joker gagné : 3 bonnes réponses d'affilée“, und über den Antworten erscheint eine orange Taste: „Joker : retirer deux mauvaises réponses“. 2. Bei der nächsten Frage wartet die orange Taste über den vier blauen Antworten. 3. Der Joker ist gespielt: „Press“ und „Grenz“ werden blass, „Police“ und „Bank“ bleiben, und die Taste zeigt „Joker utilisé“. 4. „Bank“ ist grün: „Richteg ! (Bank : banque)“.",
-     "legende": "Drei richtige Antworten in Folge oder ein Wort mit 9 Buchstaben bringen einen Joker, der zwei falsche Antworten entfernt."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_joker_5240.png",
-   "image_alt": "Der Joker von Wuertlück, in vier Bildschirmen. 1. Nach der dritten richtigen Antwort in Folge zeigt die Leiste „Joker gagné : 3 bonnes réponses d'affilée“, und über den Antworten erscheint eine orange Taste: „Joker : retirer deux mauvaises réponses“. 2. Bei der nächsten Frage wartet die orange Taste über den vier blauen Antworten. 3. Der Joker ist gespielt: „Press“ und „Grenz“ werden blass, „Police“ und „Bank“ bleiben, und die Taste zeigt „Joker utilisé“. 4. „Bank“ ist grün: „Richteg ! (Bank : banque)“.",
-   "image_legende": "Drei richtige Antworten in Folge oder ein Wort mit 9 Buchstaben bringen einen Joker, der zwei falsche Antworten entfernt."
   }
  ]
 }

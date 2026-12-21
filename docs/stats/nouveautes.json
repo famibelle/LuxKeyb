@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "55.0.0",
+ "derniere_version": "56.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "56.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertsich a son bonus surprise",
+       "texte": "Chaque mot trouvé dans la grille peut recevoir un brillant sur sa carte (1 chance sur 20) ou voir ses points doublés (3 sur 20). Les chances s'affichent sous le titre et la règle sous la liste des mots."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_bonus_5600.png",
+     "alt": "Le bonus surprise de Wuertsich, en deux écrans. 1. Le mot KÉIS vient d'être trouvé : le bandeau dit « Mot trouvé : KÉIS (+40 pts) » et « Un brillant sur la carte Kéis », et une pastille brune bordée d'or « Bonus surprise ! » se pose sur la grille. 2. Le mot EENT : « Points doublés : +40 ». Sous la liste des mots à trouver, la règle du bonus surprise.",
+     "legende": "Chaque mot trouvé peut gagner un brillant ou des points doublés."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_bonus_5600.png",
+   "image_alt": "Le bonus surprise de Wuertsich, en deux écrans. 1. Le mot KÉIS vient d'être trouvé : le bandeau dit « Mot trouvé : KÉIS (+40 pts) » et « Un brillant sur la carte Kéis », et une pastille brune bordée d'or « Bonus surprise ! » se pose sur la grille. 2. Le mot EENT : « Points doublés : +40 ». Sous la liste des mots à trouver, la règle du bonus surprise.",
+   "image_legende": "Chaque mot trouvé peut gagner un brillant ou des points doublés."
+  },
   {
    "version": "55.0.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_revisions_jackpot_5250.png",
    "image_alt": "Le jackpot de maîtrise dans les révisions, en deux écrans. 1. Widderhuelen, carte 2 sur 2 : au-dessus de la carte suivante, une pastille brune bordée d'or dit « Acquis ! » et « La carte « Hond » brille désormais ». 2. Le bilan de la session : « Session terminée », « 2 sur 2 retrouvés. » et, en orange, « Acquis aujourd'hui : Hond. Ces cartes brillent désormais. »",
    "image_legende": "Un mot qui passe « acquis » en révision gagne un brillant pour de bon."
-  },
-  {
-   "version": "52.4.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertlück a un joker qui retire deux mauvaises réponses",
-       "texte": "Il se gagne en trouvant un mot de 9 lettres ou plus, ou en enchaînant 3 bonnes réponses. Vous n'en tenez qu'un à la fois, et il s'arrête à la fin de la partie. Le bouton du joker, au-dessus des propositions, dit toujours comment le gagner."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_joker_5240.png",
-     "alt": "Le joker de Wuertlück, en quatre écrans. 1. Après une troisième bonne réponse d'affilée, la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, le bouton orange attend, au-dessus des quatre propositions bleues. 3. Le joker est joué : « Press » et « Grenz » s'éteignent, il reste « Police » et « Bank », et le bouton dit « Joker utilisé ». 4. « Bank » est vert : « Richteg ! (Bank : banque) ».",
-     "legende": "Trois bonnes réponses d'affilée ou un mot de 9 lettres donnent un joker, qui retire deux mauvaises réponses."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_joker_5240.png",
-   "image_alt": "Le joker de Wuertlück, en quatre écrans. 1. Après une troisième bonne réponse d'affilée, la jauge dit « Joker gagné : 3 bonnes réponses d'affilée » et un bouton orange apparaît au-dessus des propositions : « Joker : retirer deux mauvaises réponses ». 2. À la question suivante, le bouton orange attend, au-dessus des quatre propositions bleues. 3. Le joker est joué : « Press » et « Grenz » s'éteignent, il reste « Police » et « Bank », et le bouton dit « Joker utilisé ». 4. « Bank » est vert : « Richteg ! (Bank : banque) ».",
-   "image_legende": "Trois bonnes réponses d'affilée ou un mot de 9 lettres donnent un joker, qui retire deux mauvaises réponses."
   }
  ]
 }

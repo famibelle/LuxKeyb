@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "55.0.0",
+ "derniere_version": "56.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "56.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertsich has its surprise bonus",
+       "texte": "Each word found in the grid can get a shine on its card (1 chance in 20) or have its points doubled (3 in 20). The odds are shown under the title and the rule under the word list."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_bonus_5600.png",
+     "alt": "Wuertsich's surprise bonus, in two screens. 1. The word KÉIS has just been found: the banner says “Mot trouvé : KÉIS (+40 pts)” and “Un brillant sur la carte Kéis”, and a brown badge with a gold border, “Bonus surprise !”, lands on the grid. 2. The word EENT: “Points doublés : +40”. Under the list of words to find, the rule of the surprise bonus.",
+     "legende": "Each word found can win a shine or double points."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_bonus_5600.png",
+   "image_alt": "Wuertsich's surprise bonus, in two screens. 1. The word KÉIS has just been found: the banner says “Mot trouvé : KÉIS (+40 pts)” and “Un brillant sur la carte Kéis”, and a brown badge with a gold border, “Bonus surprise !”, lands on the grid. 2. The word EENT: “Points doublés : +40”. Under the list of words to find, the rule of the surprise bonus.",
+   "image_legende": "Each word found can win a shine or double points."
+  },
   {
    "version": "55.0.0",
    "date": "2026-12-21",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_revisions_jackpot_5250.png",
    "image_alt": "The mastery jackpot in reviews, in two screens. 1. Widderhuelen, card 2 of 2: above the next card, a brown badge with a gold border says “Acquis !” and “La carte « Hond » brille désormais”. 2. The session summary: “Session terminée”, “2 sur 2 retrouvés.” and, in orange, “Acquis aujourd'hui : Hond. Ces cartes brillent désormais.”",
    "image_legende": "A word that becomes “learnt” in a review gets a shine for good."
-  },
-  {
-   "version": "52.4.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertlück has a joker that removes two wrong answers",
-       "texte": "You win it by finding a word of 9 letters or more, or by getting 3 right answers in a row. You hold only one at a time, and it ends with the game. The joker button, above the options, always says how to win it."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_joker_5240.png",
-     "alt": "Wuertlück's joker, in four screens. 1. After a third right answer in a row, the gauge says “Joker gagné : 3 bonnes réponses d'affilée” and an orange button appears above the options: “Joker : retirer deux mauvaises réponses”. 2. On the next question, the orange button waits above the four blue options. 3. The joker is played: “Press” and “Grenz” fade out, “Police” and “Bank” remain, and the button says “Joker utilisé”. 4. “Bank” is green: “Richteg ! (Bank : banque)”.",
-     "legende": "Three right answers in a row or a 9-letter word give a joker, which removes two wrong answers."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_joker_5240.png",
-   "image_alt": "Wuertlück's joker, in four screens. 1. After a third right answer in a row, the gauge says “Joker gagné : 3 bonnes réponses d'affilée” and an orange button appears above the options: “Joker : retirer deux mauvaises réponses”. 2. On the next question, the orange button waits above the four blue options. 3. The joker is played: “Press” and “Grenz” fade out, “Police” and “Bank” remain, and the button says “Joker utilisé”. 4. “Bank” is green: “Richteg ! (Bank : banque)”.",
-   "image_legende": "Three right answers in a row or a 9-letter word give a joker, which removes two wrong answers."
   }
  ]
 }
