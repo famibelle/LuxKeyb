@@ -1,4 +1,24 @@
 {
+  "72.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Wuertmix: Ein Wort passt in eine einzige Reihe",
+            "texte": "Eine Antwort mit sechs oder mehr Buchstaben wurde nach dem fünften Feld getrennt, und ihr letzter Buchstabe rutschte allein in die nächste Zeile. Das Wort behält jetzt seine ganze Reihe, egal wie lang es ist; seine Felder werden schmaler, wenn es lang ist. In einem Ausdruck behält auch jedes Wort seine ganze Reihe."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Vier Antwortgitter von Wuertmix untereinander: valve mit sechs Feldern, lundi mit sieben, liberté mit zehn und bassin mit dreizehn, jedes Wort in einer einzigen Reihe, die Felder schmaler, je länger das Wort ist.",
+        "legende": "Sechs, sieben, zehn oder dreizehn Buchstaben: Das Wort bleibt in einer Reihe."
+      }
+    ]
+  },
   "71.5.0": {
     "intro": "",
     "sections": [

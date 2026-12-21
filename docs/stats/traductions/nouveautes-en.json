@@ -1,4 +1,24 @@
 {
+  "72.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "Wuertmix: a word fits on a single row",
+            "texte": "An answer of six letters or more was cut after the fifth box, and its last letter went on to the next line on its own. The word now keeps its whole row, however long it is; its boxes get narrower when it is long. In a phrase, each word also keeps its whole row."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Four Wuertmix answer grids, one under the other: valve with six boxes, lundi with seven, liberté with ten and bassin with thirteen, each word on a single row, the boxes narrower as the word gets longer.",
+        "legende": "Six, seven, ten or thirteen letters: the word stays on one row."
+      }
+    ]
+  },
   "71.5.0": {
     "intro": "",
     "sections": [

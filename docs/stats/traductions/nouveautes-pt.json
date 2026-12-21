@@ -1,4 +1,24 @@
 {
+  "72.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "Wuertmix: uma palavra cabe numa só fila",
+            "texte": "Uma resposta de seis letras ou mais era cortada depois da quinta casa, e a última letra passava sozinha para a linha seguinte. A palavra mantém agora a fila inteira, seja qual for o seu comprimento; as casas estreitam quando ela é longa. Numa expressão, cada palavra também mantém a sua fila inteira."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Quatro grelhas de resposta do Wuertmix, umas por baixo das outras: valve com seis casas, lundi com sete, liberté com dez e bassin com treze, cada palavra numa só fila, as casas mais estreitas à medida que a palavra cresce.",
+        "legende": "Seis, sete, dez ou treze letras: a palavra fica numa só fila."
+      }
+    ]
+  },
   "71.5.0": {
     "intro": "",
     "sections": [

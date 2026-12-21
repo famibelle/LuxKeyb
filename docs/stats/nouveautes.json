@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.5.0",
+ "derniere_version": "72.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "72.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Wuertmix : un mot tient sur une seule rangée",
+       "texte": "Une réponse de six lettres et plus se coupait après la cinquième case, et sa dernière lettre passait seule à la ligne. Le mot garde maintenant toute sa rangée, quelle que soit sa longueur ; ses cases se resserrent quand il est long. Dans une expression, chaque mot garde aussi sa rangée entière."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7200.png",
+     "alt": "Quatre grilles de réponse de Wuertmix l'une sous l'autre : valve en six cases, lundi en sept, liberté en dix et bassin en treize, chaque mot sur une seule rangée, les cases plus étroites à mesure que le mot s'allonge.",
+     "legende": "Six, sept, dix ou treize lettres : le mot reste sur une rangée."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7200.png",
+   "image_alt": "Quatre grilles de réponse de Wuertmix l'une sous l'autre : valve en six cases, lundi en sept, liberté en dix et bassin en treize, chaque mot sur une seule rangée, les cases plus étroites à mesure que le mot s'allonge.",
+   "image_legende": "Six, sept, dix ou treize lettres : le mot reste sur une rangée.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.0"
+  },
   {
    "version": "71.5.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "Animation d'une question de Zuelwuert. 7 × 7 = 49 sur le compteur ; la tuile « néngavéierzeg » vole jusqu'à la fente, des paillettes jaillissent et « +1 » s'envole vers le combo ; le mot tombe morceau par morceau, son n posé sur une petite plaquette (règle d'Eifel). Puis 62 + 22 = 84 : la tuile « aachtavéierzeg » entre dans la fente, se dandine et revient éteinte, et la bonne tuile « véieranachtzeg » remplit la fente, avec l'explication de l'erreur dessous.",
    "image_legende": "Glisser ou toucher : la bonne tuile se pose dans la fente, la mauvaise revient éteinte.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
-  },
-  {
-   "version": "70.10.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertsich a son bilan de fin de grille",
-       "texte": "Une fois la pochette ouverte, la grille finie se fête sous une pluie de confettis aux couleurs du drapeau : les points de la grille roulent au compteur, et trois cases disent comment elle s'est jouée, la précision des tracés (ceux qui ont donné un mot), les indices pris et les mots trouvés. Dessous, les mots de la grille reviennent avec leur traduction, à relire une dernière fois, et « Rejouer » ouvre une nouvelle grille. Ni chronomètre ni série de jours."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7100.png",
-     "alt": "Le bilan de fin de grille de Wuertsich. À gauche, « Bravo ! » avec des confettis qui jaillissent sur le compteur à 270, puis trois cases : 83 % de précision, 1 indice pris, 5 / 5 mots. À droite, le même bilan une fois les confettis partis : « Félicitations ! Tous les mots trouvés ! » et les mots de la grille avec leur traduction, jonk « jeune », Wanter « hiver », Termen « terme », ganzer « entier », Éierung « hommage, distinction », puis les boutons « Rejouer » et « Fermer ».",
-     "legende": "À gauche les confettis, à droite le bilan."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7100.png",
-   "image_alt": "Le bilan de fin de grille de Wuertsich. À gauche, « Bravo ! » avec des confettis qui jaillissent sur le compteur à 270, puis trois cases : 83 % de précision, 1 indice pris, 5 / 5 mots. À droite, le même bilan une fois les confettis partis : « Félicitations ! Tous les mots trouvés ! » et les mots de la grille avec leur traduction, jonk « jeune », Wanter « hiver », Termen « terme », ganzer « entier », Éierung « hommage, distinction », puis les boutons « Rejouer » et « Fermer ».",
-   "image_legende": "À gauche les confettis, à droite le bilan.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
   }
  ]
 }

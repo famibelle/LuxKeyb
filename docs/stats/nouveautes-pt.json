@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.5.0",
+ "derniere_version": "72.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "72.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "Wuertmix: uma palavra cabe numa só fila",
+       "texte": "Uma resposta de seis letras ou mais era cortada depois da quinta casa, e a última letra passava sozinha para a linha seguinte. A palavra mantém agora a fila inteira, seja qual for o seu comprimento; as casas estreitam quando ela é longa. Numa expressão, cada palavra também mantém a sua fila inteira."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7200.png",
+     "alt": "Quatro grelhas de resposta do Wuertmix, umas por baixo das outras: valve com seis casas, lundi com sete, liberté com dez e bassin com treze, cada palavra numa só fila, as casas mais estreitas à medida que a palavra cresce.",
+     "legende": "Seis, sete, dez ou treze letras: a palavra fica numa só fila."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7200.png",
+   "image_alt": "Quatro grelhas de resposta do Wuertmix, umas por baixo das outras: valve com seis casas, lundi com sete, liberté com dez e bassin com treze, cada palavra numa só fila, as casas mais estreitas à medida que a palavra cresce.",
+   "image_legende": "Seis, sete, dez ou treze letras: a palavra fica numa só fila.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.0"
+  },
   {
    "version": "71.5.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "Animação de uma pergunta do Zuelwuert. 7 × 7 = 49 no contador; a peça «néngavéierzeg» voa para a ranhura, saltam brilhos e «+1» voa até ao combo; a palavra cai bocado a bocado, e o seu n pousa numa pequena placa (regra de Eifel). Depois 62 + 22 = 84: a peça «aachtavéierzeg» entra na ranhura, abana e volta apagada, e a peça certa «véieranachtzeg» preenche a ranhura, com a explicação do erro por baixo.",
    "image_legende": "Deslizar ou tocar: a peça certa pousa na ranhura, a errada volta apagada.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
-  },
-  {
-   "version": "70.10.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertsich tem o seu balanço de fim de grelha",
-       "texte": "Depois de aberta a saqueta, a grelha terminada é festejada sob uma chuva de confettis nas cores da bandeira: os pontos da grelha rolam no contador, e três casas dizem como foi jogada, a precisão dos traços (os que deram uma palavra), as pistas usadas e as palavras encontradas. Por baixo, as palavras da grelha voltam com a tradução, para reler uma última vez, e «Jogar outra vez» abre uma nova grelha. Sem cronómetro nem série de dias."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7100.png",
-     "alt": "O balanço do fim de uma grelha do Wuertsich. À esquerda, «Bravo!» com confettis por cima do contador em 270, depois três casas: 83 % de precisão, 1 pista usada, 5 / 5 palavras. À direita, o mesmo balanço depois dos confettis: «Parabéns! Todas as palavras encontradas!» e as palavras da grelha com a tradução francesa, jonk «jeune», Wanter «hiver», Termen «terme», ganzer «entier», Éierung «hommage, distinction», depois os botões «Jogar outra vez» e «Fechar».",
-     "legende": "À esquerda os confettis, à direita o balanço."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7100.png",
-   "image_alt": "O balanço do fim de uma grelha do Wuertsich. À esquerda, «Bravo!» com confettis por cima do contador em 270, depois três casas: 83 % de precisão, 1 pista usada, 5 / 5 palavras. À direita, o mesmo balanço depois dos confettis: «Parabéns! Todas as palavras encontradas!» e as palavras da grelha com a tradução francesa, jonk «jeune», Wanter «hiver», Termen «terme», ganzer «entier», Éierung «hommage, distinction», depois os botões «Jogar outra vez» e «Fechar».",
-   "image_legende": "À esquerda os confettis, à direita o balanço.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
   }
  ]
 }

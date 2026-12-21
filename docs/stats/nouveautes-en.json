@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.5.0",
+ "derniere_version": "72.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "72.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "Wuertmix: a word fits on a single row",
+       "texte": "An answer of six letters or more was cut after the fifth box, and its last letter went on to the next line on its own. The word now keeps its whole row, however long it is; its boxes get narrower when it is long. In a phrase, each word also keeps its whole row."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7200.png",
+     "alt": "Four Wuertmix answer grids, one under the other: valve with six boxes, lundi with seven, liberté with ten and bassin with thirteen, each word on a single row, the boxes narrower as the word gets longer.",
+     "legende": "Six, seven, ten or thirteen letters: the word stays on one row."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7200.png",
+   "image_alt": "Four Wuertmix answer grids, one under the other: valve with six boxes, lundi with seven, liberté with ten and bassin with thirteen, each word on a single row, the boxes narrower as the word gets longer.",
+   "image_legende": "Six, seven, ten or thirteen letters: the word stays on one row.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.0"
+  },
   {
    "version": "71.5.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "Animation of a Zuelwuert question. 7 × 7 = 49 on the counter; the tile “néngavéierzeg” flies into the slot, glitter bursts out and “+1” flies to the combo; the word falls letter group by letter group, its n landing on a small plate (Eifel rule). Then 62 + 22 = 84: the tile “aachtavéierzeg” goes into the slot, wobbles and comes back faded, and the right tile “véieranachtzeg” fills the slot, with the explanation of the mistake underneath.",
    "image_legende": "Slide or tap: the right tile settles in the slot, the wrong one goes back and fades.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
-  },
-  {
-   "version": "70.10.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertsich has its end-of-grid summary",
-       "texte": "Once the pack has been opened, the finished grid is celebrated under a shower of confetti in the flag's colours: the grid's points roll on the counter, and three boxes tell how it was played, the accuracy of your traces (those that found a word), the hints used and the words found. Below, the grid's words come back with their translations, to read one last time, and “Play again” opens a new grid. No timer and no daily streak."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7100.png",
-     "alt": "Wuertsich's end-of-grid summary. On the left, “Bravo!” with confetti bursting over the counter at 270, then three boxes: 83 % accuracy, 1 hint used, 5 / 5 words. On the right, the same summary once the confetti has gone: “Well done! All words found!” and the grid's words with their French translations, jonk “jeune”, Wanter “hiver”, Termen “terme”, ganzer “entier”, Éierung “hommage, distinction”, then the “Play again” and “Close” buttons.",
-     "legende": "On the left the confetti, on the right the summary."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7100.png",
-   "image_alt": "Wuertsich's end-of-grid summary. On the left, “Bravo!” with confetti bursting over the counter at 270, then three boxes: 83 % accuracy, 1 hint used, 5 / 5 words. On the right, the same summary once the confetti has gone: “Well done! All words found!” and the grid's words with their French translations, jonk “jeune”, Wanter “hiver”, Termen “terme”, ganzer “entier”, Éierung “hommage, distinction”, then the “Play again” and “Close” buttons.",
-   "image_legende": "On the left the confetti, on the right the summary.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
   }
  ]
 }

@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "72.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertmix_7200.png",
+        "alt": "Quatre grilles de réponse de Wuertmix l'une sous l'autre : valve en six cases, lundi en sept, liberté en dix et bassin en treize, chaque mot sur une seule rangée, les cases plus étroites à mesure que le mot s'allonge.",
+        "legende": "Six, sept, dix ou treize lettres : le mot reste sur une rangée."
+      }
+    ]
+  },
   "71.5.0": {
     "images": [
       {

@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.5.0",
+ "derniere_version": "72.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "72.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Wuertmix: Ein Wort passt in eine einzige Reihe",
+       "texte": "Eine Antwort mit sechs oder mehr Buchstaben wurde nach dem fünften Feld getrennt, und ihr letzter Buchstabe rutschte allein in die nächste Zeile. Das Wort behält jetzt seine ganze Reihe, egal wie lang es ist; seine Felder werden schmaler, wenn es lang ist. In einem Ausdruck behält auch jedes Wort seine ganze Reihe."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7200.png",
+     "alt": "Vier Antwortgitter von Wuertmix untereinander: valve mit sechs Feldern, lundi mit sieben, liberté mit zehn und bassin mit dreizehn, jedes Wort in einer einzigen Reihe, die Felder schmaler, je länger das Wort ist.",
+     "legende": "Sechs, sieben, zehn oder dreizehn Buchstaben: Das Wort bleibt in einer Reihe."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7200.png",
+   "image_alt": "Vier Antwortgitter von Wuertmix untereinander: valve mit sechs Feldern, lundi mit sieben, liberté mit zehn und bassin mit dreizehn, jedes Wort in einer einzigen Reihe, die Felder schmaler, je länger das Wort ist.",
+   "image_legende": "Sechs, sieben, zehn oder dreizehn Buchstaben: Das Wort bleibt in einer Reihe.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.0"
+  },
   {
    "version": "71.5.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "Animation einer Zuelwuert-Frage. 7 × 7 = 49 auf dem Zähler; das Plättchen „néngavéierzeg“ fliegt in den Schlitz, Glitzer sprüht und „+1“ fliegt zur Combo; das Wort fällt Stück für Stück, sein n landet auf einem kleinen Schild (Eifeler Regel). Dann 62 + 22 = 84: das Plättchen „aachtavéierzeg“ geht in den Schlitz, wackelt und kommt verblasst zurück, und das richtige Plättchen „véieranachtzeg“ füllt den Schlitz, darunter die Erklärung des Fehlers.",
    "image_legende": "Schieben oder tippen: Das richtige Plättchen legt sich in den Schlitz, das falsche kehrt verblasst zurück.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
-  },
-  {
-   "version": "70.10.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertsich hat seine Bilanz am Ende des Rasters",
-       "texte": "Sobald das Päckchen geöffnet ist, wird das fertige Raster unter einem Konfettiregen in den Farben der Flagge gefeiert: Die Punkte des Rasters rollen auf dem Zähler, und drei Felder zeigen, wie es gespielt wurde, die Genauigkeit der Züge (die, die ein Wort ergaben), die genutzten Tipps und die gefundenen Wörter. Darunter kommen die Wörter des Rasters mit ihrer Übersetzung zurück, zum letzten Nachlesen, und „Nochmal spielen“ öffnet ein neues Raster. Keine Stoppuhr und keine Tagesserie."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7100.png",
-     "alt": "Die Bilanz am Ende eines Wuertsich-Rasters. Links „Bravo!“ mit Konfetti über dem Zähler bei 270, dann drei Felder: 83 % Genauigkeit, 1 genutzter Tipp, 5 / 5 Wörter. Rechts dieselbe Bilanz, wenn das Konfetti weg ist: „Glückwunsch! Alle Wörter gefunden!“ und die Wörter des Rasters mit französischer Übersetzung, jonk „jeune“, Wanter „hiver“, Termen „terme“, ganzer „entier“, Éierung „hommage, distinction“, dann die Knöpfe „Nochmal spielen“ und „Schließen“.",
-     "legende": "Links das Konfetti, rechts die Bilanz."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7100.png",
-   "image_alt": "Die Bilanz am Ende eines Wuertsich-Rasters. Links „Bravo!“ mit Konfetti über dem Zähler bei 270, dann drei Felder: 83 % Genauigkeit, 1 genutzter Tipp, 5 / 5 Wörter. Rechts dieselbe Bilanz, wenn das Konfetti weg ist: „Glückwunsch! Alle Wörter gefunden!“ und die Wörter des Rasters mit französischer Übersetzung, jonk „jeune“, Wanter „hiver“, Termen „terme“, ganzer „entier“, Éierung „hommage, distinction“, dann die Knöpfe „Nochmal spielen“ und „Schließen“.",
-   "image_legende": "Links das Konfetti, rechts die Bilanz.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
   }
  ]
 }
