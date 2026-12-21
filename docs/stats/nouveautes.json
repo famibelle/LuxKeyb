@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.2.0",
+ "derniere_version": "73.3.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.3.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertplaz case des mots du dictionnaire officiel",
+       "texte": "Les grilles prennent maintenant leurs mots dans le LOD, jusqu'aux mots rares et une poignée de très rares. La difficulté reste celle de la grille (combien de mots partagent la même longueur), pas celle du vocabulaire. Chaque grille promet de nouveau au moins une carte peu commune, et chaque paysage de l'album reste atteignable, nuit comprise."
+      },
+      {
+       "titre": "Le dessin du virus passe sur la carte « Virus »",
+       "texte": "Il ornait « Coronavirus », que plus aucune grille ne donne."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7330.png",
+     "alt": "Une grille Normal de Wuertplaz terminée : Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee et Café.",
+     "legende": "Wuertplaz tire maintenant ses mots du LOD."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7330.png",
+   "image_alt": "Une grille Normal de Wuertplaz terminée : Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee et Café.",
+   "image_legende": "Wuertplaz tire maintenant ses mots du LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.3.0"
+  },
   {
    "version": "73.2.0",
    "date": "2026-12-21",
@@ -177,36 +211,6 @@
    "image_alt": "Quatre grilles de réponse de Wuertmix l'une sous l'autre : valve en six cases, lundi en sept, liberté en dix et bassin en treize, chaque mot sur une seule rangée, les cases plus étroites à mesure que le mot s'allonge.",
    "image_legende": "Six, sept, dix ou treize lettres : le mot reste sur une rangée.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.0"
-  },
-  {
-   "version": "71.5.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertriet monte la gamme et fête le mot trouvé",
-       "texte": "À l'arrêt des rouleaux, chaque lettre bien placée joue une note de clochette, de plus en plus haute : un mot presque trouvé s'entend monter. Le mot trouvé fait jaillir une gerbe de paillettes, et son étiquette « mot · sens » surgit au-dessus de la grille. Un indice par partie donne la première lettre du mot : elle passe au vert parmi les lettres jouées et s'écrit en tête de la rangée. Un mot refusé, trop court ou inconnu, s'écrit désormais en gris, sans rouge. À la fin, après la pochette, le bilan donne les essais, la série et l'indice pris sous une pluie de confettis, puis le mot retombe avec son sens."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_7150.gif",
-     "alt": "Animation d'une partie de Wuertriet. L'indice donne la première lettre, E, qui passe au vert. ENGEM est joué : à l'arrêt des rouleaux, E, E et M sont verts et montent trois notes. Puis EISEM : cinq lettres vertes, une gerbe et l'étiquette « eisem · notre » au-dessus de la grille.",
-     "legende": "Chaque lettre juste monte d'une note ; le mot trouvé a sa gerbe et son sens."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_7150.gif",
-   "image_alt": "Animation d'une partie de Wuertriet. L'indice donne la première lettre, E, qui passe au vert. ENGEM est joué : à l'arrêt des rouleaux, E, E et M sont verts et montent trois notes. Puis EISEM : cinq lettres vertes, une gerbe et l'étiquette « eisem · notre » au-dessus de la grille.",
-   "image_legende": "Chaque lettre juste monte d'une note ; le mot trouvé a sa gerbe et son sens.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.5.0"
   }
  ]
 }

@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.2.0",
+ "derniere_version": "73.3.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.3.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertplaz coloca palavras do dicionário oficial",
+       "texte": "As grelhas vão agora buscar as palavras ao LOD, até às raras e a um punhado de muito raras. A dificuldade continua a ser a da grelha (quantas palavras têm o mesmo comprimento), não a do vocabulário. Cada grelha volta a prometer pelo menos uma carta pouco comum, e todas as paisagens do álbum continuam ao alcance, noite incluída."
+      },
+      {
+       "titre": "O desenho do vírus passa para a carta «Virus»",
+       "texte": "Decorava «Coronavirus», que nenhuma grelha volta a dar."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_7330.png",
+     "alt": "Uma grelha Normal do Wuertplaz terminada: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee e Café.",
+     "legende": "O Wuertplaz tira agora as suas palavras do LOD."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_7330.png",
+   "image_alt": "Uma grelha Normal do Wuertplaz terminada: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee e Café.",
+   "image_legende": "O Wuertplaz tira agora as suas palavras do LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.3.0"
+  },
   {
    "version": "73.2.0",
    "date": "2026-12-21",
@@ -177,36 +211,6 @@
    "image_alt": "Quatro grelhas de resposta do Wuertmix, umas por baixo das outras: valve com seis casas, lundi com sete, liberté com dez e bassin com treze, cada palavra numa só fila, as casas mais estreitas à medida que a palavra cresce.",
    "image_legende": "Seis, sete, dez ou treze letras: a palavra fica numa só fila.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.0"
-  },
-  {
-   "version": "71.5.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertriet sobe a escala e festeja a palavra encontrada",
-       "texte": "Quando os rolos param, cada letra bem colocada toca uma nota de sino, cada vez mais alta: uma palavra quase encontrada ouve-se a subir. A palavra encontrada faz saltar uma chuva de brilhos, e a sua etiqueta «palavra · sentido» surge por cima da grelha. Uma pista por partida dá a primeira letra da palavra: fica verde entre as letras jogadas e escreve-se no início da fila. Uma palavra recusada, curta demais ou desconhecida, escreve-se agora a cinzento, sem vermelho. No fim, depois da saqueta, o balanço dá as tentativas, a série e a pista usada sob uma chuva de confettis, e depois a palavra volta a cair com o seu sentido."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_7150.gif",
-     "alt": "Animação de uma partida do Wuertriet. A pista dá a primeira letra, E, que fica verde. Joga-se ENGEM: quando os rolos param, E, E e M ficam verdes e sobem três notas. Depois EISEM: cinco letras verdes, uma chuva de brilhos e a etiqueta «eisem · notre» por cima da grelha.",
-     "legende": "Cada letra certa sobe uma nota; a palavra encontrada tem os seus brilhos e o seu sentido."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_7150.gif",
-   "image_alt": "Animação de uma partida do Wuertriet. A pista dá a primeira letra, E, que fica verde. Joga-se ENGEM: quando os rolos param, E, E e M ficam verdes e sobem três notas. Depois EISEM: cinco letras verdes, uma chuva de brilhos e a etiqueta «eisem · notre» por cima da grelha.",
-   "image_legende": "Cada letra certa sobe uma nota; a palavra encontrada tem os seus brilhos e o seu sentido.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.5.0"
   }
  ]
 }
