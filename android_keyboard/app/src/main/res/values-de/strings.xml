@@ -529,6 +529,7 @@
     <string name="sa_nouvelle_grille_2">🔄 Neues Raster</string>
     <string name="sa_mots_trouver">📝 Zu findende Wörter:</string>
     <string name="wuertsich_regle">Finden Sie die Wörter der Liste im Raster: Ziehen Sie den Finger von ihrem ersten bis zu ihrem letzten Buchstaben. Sie stehen von links nach rechts, von oben nach unten oder schräg nach unten. Jedes gefundene Wort kommt in Ihr Heft.</string>
+    <string name="wuertsich_trouve">gefunden</string>
     <string name="sa_erreur_lors_de_la_generation">Fehler beim Erstellen des Rasters</string>
     <string name="sa_mots_luxembourgeois">🎯 Luxemburgische Wörter</string>
     <string name="sa_felicitations_tous_les_mots_trouves">🎉 Glückwunsch! Alle Wörter gefunden!</string>
