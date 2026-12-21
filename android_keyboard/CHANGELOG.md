@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [72.0.0] - 2026-12-21
+
+### 🐛 Corrections
+
+- **Wuertmix : un mot tient sur une seule rangée.** Une réponse de six lettres et plus se coupait après la cinquième case, et sa dernière lettre passait seule à la ligne. Le mot garde maintenant toute sa rangée, quelle que soit sa longueur ; ses cases se resserrent quand il est long. Dans une expression, chaque mot garde aussi sa rangée entière.
+
 ## [71.5.0] - 2026-12-21
 
 ### ✨ Nouveautés
