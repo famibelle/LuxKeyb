@@ -72,8 +72,8 @@ android {
         // l'exige, et les Android 5 et 6 ne pèsent plus qu'environ 1 % du parc.
         minSdk = 24
         targetSdk = 36
-        versionCode = 700500
-        versionName "70.5.0"
+        versionCode = 700600
+        versionName "70.6.0"
         
         // Améliorer la compatibilité Samsung ULTRA
         multiDexEnabled true

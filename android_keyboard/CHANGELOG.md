@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.6.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertlück fête chaque mot trouvé.** Quand la bonne tuile entre du premier coup, une gerbe de paillettes vertes et dorées jaillit du trou, et les points gagnés s'envolent en pastille jusqu'au compteur du combo, qui saute en les recevant. La traduction sort du mot lui-même et descend se poser sous la phrase. Le carillon du mot trouvé monte d'un demi-ton à chaque bonne réponse d'affilée, jusqu'à la quinte : on entend la série grandir. Et quand on joue le joker, il scintille, et les deux tuiles qu'il retire tremblent puis tombent en miettes de bois avant de laisser leur place creuse. Rien de tout cela quand les animations du téléphone sont coupées : le jeu reste le même, la jauge compte déjà les points. Un mot trouvé après un essai complète toujours la phrase, sans gerbe ni points.
+
 ## [70.5.0] - 2026-12-21
 
 ### ✨ Nouveautés
