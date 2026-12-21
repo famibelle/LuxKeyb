@@ -1,4 +1,24 @@
 {
+  "65.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Kräizwuert klingt auf der Stufe, die das Wort verdient",
+            "texte": "Ein richtig eingetragenes Wort klingt; eine anhaltende Serie, zwei Wörter auf einmal oder ein langes Wort, die das Raster mit einem Ruf begrüßt („Super!“, „Wonnerbar!“), sind eine Stufe; der Glanz und das fertige Raster ein großer Moment. Das fertige Raster behält seine drei Erschütterungen, jedes von der Zusammenfassung aufgerufene Wort macht einen Tick, und ein falsch eingetragenes Wort bewirkt nichts."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme von Kräizwuert. 1. Zwei von zehn Wörtern: DIER wurde gerade eingetragen, und das goldene Schild „Bonus surprise ! Un brillant sur la carte Dier“ legt sich auf das Raster. 2. Das fertige Raster, ganz grün: „Grille terminée, 10 mots sur 10 ! ★★☆“ und „Nouveau record en Normal : ★★☆“.",
+        "legende": "Glanz und fertiges Raster sind große Momente."
+      }
+    ]
+  },
   "64.0.0": {
     "intro": "",
     "sections": [

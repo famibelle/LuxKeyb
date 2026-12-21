@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "64.0.0",
+ "derniere_version": "65.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "65.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Kräizwuert chimes at the level the word deserves",
+       "texte": "A word filled in correctly chimes; a streak that lasts, two words at once or a long word, which the grid greets with a cry (“Super!”, “Wonnerbar!”), make a step; the shine and the finished grid, a big moment. The finished grid keeps its three shakes, each word recalled by the recap makes a tick, and a word filled in wrongly does nothing."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_6500.png",
+     "alt": "Two Kräizwuert screens. 1. Two words out of ten: DIER has just been filled in, and the gold badge “Bonus surprise ! Un brillant sur la carte Dier” lands on the grid. 2. The finished grid, all green: “Grille terminée, 10 mots sur 10 ! ★★☆” and “Nouveau record en Normal : ★★☆”.",
+     "legende": "The shine and the finished grid are big moments."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_6500.png",
+   "image_alt": "Two Kräizwuert screens. 1. Two words out of ten: DIER has just been filled in, and the gold badge “Bonus surprise ! Un brillant sur la carte Dier” lands on the grid. 2. The finished grid, all green: “Grille terminée, 10 mots sur 10 ! ★★☆” and “Nouveau record en Normal : ★★☆”.",
+   "image_legende": "The shine and the finished grid are big moments."
+  },
   {
    "version": "64.0.0",
    "date": "2026-12-21",
@@ -180,47 +209,6 @@
    "image": "Screenshots/lux_sensations_6000.png",
    "image_alt": "Two screens. 1. Wuertlück, question 1 of 10: the right answer “Saison” is green, and a brown badge with a gold border says “Bonus surprise ! Points doublés : +1”, where a bulb reel used to spin. 2. A card pack about to open: the back of a Wuertplaz card with its rarity gauge underneath, and no more chaser lights around it.",
    "image_legende": "The gold badge replaces the bulb reel."
-  },
-  {
-   "version": "59.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Theme goals on the path",
-       "texte": "The Wuertlück and Wuertmix levels now ask you to find 3 words from a theme: Family, Leisure, Weather, Eating and drinking, Body and health, Jobs… The game puts five words from the theme first, a line under the bonus odds follows the goal, and a badge celebrates when it is reached. A theme level is won by its goal, which is worth at least one star."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": null,
-       "texte": "The sign of a closed region says after which level it opens (“s'ouvre après le niveau 12”), instead of the number of its first level."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_themes_5910.png",
-     "alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “De Bouf huet dem Papp de Meter gebrach” has just been completed with Papp, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
-     "legende": "Find 3 words from a theme to win the level."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_themes_5910.png",
-   "image_alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “De Bouf huet dem Papp de Meter gebrach” has just been completed with Papp, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
-   "image_legende": "Find 3 words from a theme to win the level."
   }
  ]
 }

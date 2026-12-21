@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "65.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_kraizwuert_6500.png",
+        "alt": "Deux écrans de Kräizwuert. 1. Deux mots sur dix : DIER vient d'être rempli, et la pastille dorée « Bonus surprise ! Un brillant sur la carte Dier » se pose sur la grille. 2. La grille finie, toute verte : « Grille terminée, 10 mots sur 10 ! ★★☆ » et « Nouveau record en Normal : ★★☆ ».",
+        "legende": "Le brillant et la grille finie sont des grands moments."
+      }
+    ]
+  },
   "64.0.0": {
     "images": [
       {
