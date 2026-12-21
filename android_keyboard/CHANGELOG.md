@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [68.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertriet se joue sur une vraie table de jeu.** Le plateau est posé sur un tapis vert, les cases vides sont creusées et les lettres jouées en relief. On écrit toujours avec le clavier LuxKeyb et ses suggestions de cinq lettres, mais les lettres s'écrivent directement dans la rangée en cours : il suffit de toucher la grille. L'en-tête est le même pour tous les jeux : le nom, le carnet, « ? » pour les règles et ↻ pour une nouvelle partie.
+- **Les lettres mal placées et absentes se lisent mieux.** Le jaune porte désormais une lettre sombre et le gris est plus foncé ; un ✓ ou un ↔ dans le coin dit la place de chaque lettre sans compter sur la couleur.
+
 ## [67.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
