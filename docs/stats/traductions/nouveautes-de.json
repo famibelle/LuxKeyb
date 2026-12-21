@@ -1,4 +1,24 @@
 {
+  "53.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Zuelwuert bekommt die Belohnungen von Wuertlück",
+            "texte": "Die Combo lässt die Punkte steigen, wenn richtige Antworten aufeinander folgen, und ein Fehler leert die Leiste, ohne dass etwas verloren geht. Nach jeder richtigen Antwort kann ein Überraschungsbonus fallen: ein Glanz auf der Karte der Zahl (1 von 20) oder doppelte Punkte (3 von 20), die Chancen stehen unter der Leiste. Am Ende der Partie ein bis drei Sterne, der Rekord auf der Taste des Schwierigkeitsgrads und das große Finale der laufenden Serie."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Belohnungen von Zuelwuert, in drei Bildschirmen. 1. Frage 3 von 10, 59 + 23 = 82: Die Leiste zeigt „COMBO · 3 D'AFFILÉE“, 5 Punkte, ×2, und „Un brillant sur la carte zweeanachtzeg“; ein braunes Schild mit goldenem Rand meldet „Bonus surprise !“. Unter der Leiste: „Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20“. 2. Die Bilanz: zwei von drei goldenen Sternen über „9 / 10“, dann „Combo : 22 points“, „Bouquet final : série de 3, +3 points“ und „Nouveau record en Normal : ★★☆“, mit den geschriebenen Zahlen der Partie. 3. Die Tasten der Schwierigkeitsgrade zeigen „Facile ★★★“ und „Normal ★★☆“.",
+        "legende": "Zuelwuert hat jetzt seine Combo, seinen Überraschungsbonus und seine Sterne."
+      }
+    ]
+  },
   "52.5.0": {
     "intro": "",
     "sections": [

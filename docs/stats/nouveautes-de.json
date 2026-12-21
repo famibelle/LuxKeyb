@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "52.5.0",
- "derniere_date": "2026-12-20",
+ "derniere_version": "53.0.0",
+ "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "53.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Zuelwuert bekommt die Belohnungen von Wuertlück",
+       "texte": "Die Combo lässt die Punkte steigen, wenn richtige Antworten aufeinander folgen, und ein Fehler leert die Leiste, ohne dass etwas verloren geht. Nach jeder richtigen Antwort kann ein Überraschungsbonus fallen: ein Glanz auf der Karte der Zahl (1 von 20) oder doppelte Punkte (3 von 20), die Chancen stehen unter der Leiste. Am Ende der Partie ein bis drei Sterne, der Rekord auf der Taste des Schwierigkeitsgrads und das große Finale der laufenden Serie."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
+     "alt": "Die Belohnungen von Zuelwuert, in drei Bildschirmen. 1. Frage 3 von 10, 59 + 23 = 82: Die Leiste zeigt „COMBO · 3 D'AFFILÉE“, 5 Punkte, ×2, und „Un brillant sur la carte zweeanachtzeg“; ein braunes Schild mit goldenem Rand meldet „Bonus surprise !“. Unter der Leiste: „Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20“. 2. Die Bilanz: zwei von drei goldenen Sternen über „9 / 10“, dann „Combo : 22 points“, „Bouquet final : série de 3, +3 points“ und „Nouveau record en Normal : ★★☆“, mit den geschriebenen Zahlen der Partie. 3. Die Tasten der Schwierigkeitsgrade zeigen „Facile ★★★“ und „Normal ★★☆“.",
+     "legende": "Zuelwuert hat jetzt seine Combo, seinen Überraschungsbonus und seine Sterne."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
+   "image_alt": "Die Belohnungen von Zuelwuert, in drei Bildschirmen. 1. Frage 3 von 10, 59 + 23 = 82: Die Leiste zeigt „COMBO · 3 D'AFFILÉE“, 5 Punkte, ×2, und „Un brillant sur la carte zweeanachtzeg“; ein braunes Schild mit goldenem Rand meldet „Bonus surprise !“. Unter der Leiste: „Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20“. 2. Die Bilanz: zwei von drei goldenen Sternen über „9 / 10“, dann „Combo : 22 points“, „Bouquet final : série de 3, +3 points“ und „Nouveau record en Normal : ★★☆“, mit den geschriebenen Zahlen der Partie. 3. Die Tasten der Schwierigkeitsgrade zeigen „Facile ★★★“ und „Normal ★★☆“.",
+   "image_legende": "Zuelwuert hat jetzt seine Combo, seinen Überraschungsbonus und seine Sterne."
+  },
   {
    "version": "52.5.0",
    "date": "2026-12-20",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
    "image_alt": "Der Überraschungsbonus von Wuertlück in vier Bildern. Unter der Combo-Leiste stehen die Chancen: „Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10“. 1. Ein braunes Schild mit goldenen Buchstaben, „Bonus surprise !“, kündigt „Un brillant sur la carte Liewe“ an. 2. „Carte en plus : Taux (taux d'intérêt, taux)“. 3. „Points doublés : +3“, und die Leiste steigt auf 11 Punkte. 4. Die Karte „Liewe“ zweimal: links unverändert, rechts glänzend, mit rosa, goldenen und blauen schillernden Reflexen und einem weißen Funken in jeder Ecke.",
    "image_legende": "Nach einer richtigen Antwort eine Chance von 1 zu 5 auf Glanz, eine Karte oder doppelte Punkte; die Chancen stehen auf dem Bildschirm."
-  },
-  {
-   "version": "52.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertlück belohnt richtige Antworten in Folge",
-       "texte": "Eine Leiste mit fünf Kerben füllt sich mit jeder richtigen Antwort: ab 2 in Folge zählt eine Antwort 2 Punkte, ab 4 zählt sie 3, und die fünfte bringt eine Extrakarte, eines der anderen vorgeschlagenen Wörter. Ein Fehler leert die Leiste, verloren geht nichts. Luxemburgische Rufe begleiten die Serie (Gutt!, Wonnerbar!, Fantastesch!), und die Bilanz zeigt die Punkte der Partie."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_combo_52.png",
-     "alt": "Eine Partie Wuertlück in fünf Bildschirmen. Über dem Satz eine weiße Leiste mit fünf Kerben, die Punktzahl und ein oranger Kreis mit dem Multiplikator. 1. Zwei richtige Antworten in Folge: zwei orange Kerben, „3 points“, „×2“ und die Blase „Gutt!“, übersetzt „bien“. 2. Vier in Folge: „8 points“, „×3“ und „Wonnerbar!“, übersetzt „merveilleux“. 3. Fünf in Folge: Die Leiste ist voll, darunter steht „Carte en plus : wunnen (habiter)“, dazu „Fantastesch!“, übersetzt „fantastique“. 4. Ein Fehler: die richtige Antwort „Chef“ grün, „Betrib“ rot; die Leiste ist leer, der graue Kreis zeigt „×1“, aber die 14 Punkte bleiben. 5. Die Bilanz: 9 von 10, „Combo : 19 points“ und die zehn Wörter der Partie mit ihrer Übersetzung, darunter „wunnen“.",
-     "legende": "Richtige Antworten in Folge treiben die Punkte hoch; die fünfte bringt eine Extrakarte."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_combo_52.png",
-   "image_alt": "Eine Partie Wuertlück in fünf Bildschirmen. Über dem Satz eine weiße Leiste mit fünf Kerben, die Punktzahl und ein oranger Kreis mit dem Multiplikator. 1. Zwei richtige Antworten in Folge: zwei orange Kerben, „3 points“, „×2“ und die Blase „Gutt!“, übersetzt „bien“. 2. Vier in Folge: „8 points“, „×3“ und „Wonnerbar!“, übersetzt „merveilleux“. 3. Fünf in Folge: Die Leiste ist voll, darunter steht „Carte en plus : wunnen (habiter)“, dazu „Fantastesch!“, übersetzt „fantastique“. 4. Ein Fehler: die richtige Antwort „Chef“ grün, „Betrib“ rot; die Leiste ist leer, der graue Kreis zeigt „×1“, aber die 14 Punkte bleiben. 5. Die Bilanz: 9 von 10, „Combo : 19 points“ und die zehn Wörter der Partie mit ihrer Übersetzung, darunter „wunnen“.",
-   "image_legende": "Richtige Antworten in Folge treiben die Punkte hoch; die fünfte bringt eine Extrakarte."
   }
  ]
 }

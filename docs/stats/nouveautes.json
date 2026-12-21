@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "52.5.0",
- "derniere_date": "2026-12-20",
+ "derniere_version": "53.0.0",
+ "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "53.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Zuelwuert reçoit les récompenses de Wuertlück",
+       "texte": "Le combo fait monter les points quand les bonnes réponses s'enchaînent, et une erreur vide la jauge sans rien faire perdre. Après chaque bonne réponse, un bonus surprise peut tomber : un brillant sur la carte du nombre (1 chance sur 20) ou les points doublés (3 sur 20), chances affichées sous la jauge. En fin de partie, une à trois étoiles, le record sur le bouton de la difficulté et le bouquet final de la série en cours."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
+     "alt": "Les récompenses de Zuelwuert, en trois écrans. 1. Question 3 sur 10, 59 + 23 = 82 : la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte zweeanachtzeg » ; une pastille brune bordée d'or annonce « Bonus surprise ! ». Sous la jauge : « Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20 ». 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record en Normal : ★★☆ », avec les nombres écrits de la partie. 3. Les boutons de difficulté disent « Facile ★★★ » et « Normal ★★☆ ».",
+     "legende": "Zuelwuert a désormais son combo, son bonus surprise et ses étoiles."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
+   "image_alt": "Les récompenses de Zuelwuert, en trois écrans. 1. Question 3 sur 10, 59 + 23 = 82 : la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte zweeanachtzeg » ; une pastille brune bordée d'or annonce « Bonus surprise ! ». Sous la jauge : « Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20 ». 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record en Normal : ★★☆ », avec les nombres écrits de la partie. 3. Les boutons de difficulté disent « Facile ★★★ » et « Normal ★★☆ ».",
+   "image_legende": "Zuelwuert a désormais son combo, son bonus surprise et ses étoiles."
+  },
   {
    "version": "52.5.0",
    "date": "2026-12-20",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_bonus_5210.png",
    "image_alt": "Le bonus surprise de Wuertlück, en quatre images. Sous la jauge du combo, une ligne donne les chances : « Après chaque bonne réponse : brillant 1 sur 20 · carte en plus 1 sur 20 · points doublés 1 sur 10 ». 1. Une pastille brune aux lettres dorées, « Bonus surprise ! », annonce « Un brillant sur la carte Liewe ». 2. « Carte en plus : Taux (taux d'intérêt, taux) ». 3. « Points doublés : +3 », et la jauge passe à 11 points. 4. La carte « Liewe » deux fois : à gauche telle quelle, à droite brillante, couverte de reflets irisés roses, dorés et bleus, avec une étincelle blanche dans chaque coin.",
    "image_legende": "Après une bonne réponse, une chance sur 5 de gagner un brillant, une carte ou des points doublés ; les chances sont écrites à l'écran."
-  },
-  {
-   "version": "52.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertlück récompense les bonnes réponses d'affilée",
-       "texte": "Une jauge à cinq encoches se remplit à chaque bonne réponse : à 2 d'affilée, une réponse vaut 2 points, à 4 elle en vaut 3, et la cinquième donne une carte en plus, prise parmi les autres mots proposés. Une erreur vide la jauge sans rien faire perdre. Des cris en luxembourgeois accompagnent la série (Gutt!, Wonnerbar!, Fantastesch!), et le bilan affiche les points de la partie."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_combo_52.png",
-     "alt": "Une partie de Wuertlück, en cinq écrans. Au-dessus de la phrase, une jauge blanche à cinq encoches, le nombre de points et un rond orange avec le multiplicateur. 1. Deux bonnes réponses d'affilée : deux encoches orange, « 3 points », « ×2 », et la bulle « Gutt! », traduite « bien ». 2. Quatre d'affilée : « 8 points », « ×3 », et « Wonnerbar! », traduit « merveilleux ». 3. Cinq d'affilée : la jauge est pleine, « Carte en plus : wunnen (habiter) » s'affiche dessous, et « Fantastesch! », traduit « fantastique ». 4. Une erreur : la bonne réponse « Chef » en vert, « Betrib » en rouge ; la jauge est vide, le rond gris dit « ×1 », mais les 14 points restent. 5. Le bilan : 9 sur 10, « Combo : 19 points », et les dix mots de la partie avec leur traduction, dont « wunnen ».",
-     "legende": "Les bonnes réponses d'affilée font monter les points ; la cinquième donne une carte en plus."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_combo_52.png",
-   "image_alt": "Une partie de Wuertlück, en cinq écrans. Au-dessus de la phrase, une jauge blanche à cinq encoches, le nombre de points et un rond orange avec le multiplicateur. 1. Deux bonnes réponses d'affilée : deux encoches orange, « 3 points », « ×2 », et la bulle « Gutt! », traduite « bien ». 2. Quatre d'affilée : « 8 points », « ×3 », et « Wonnerbar! », traduit « merveilleux ». 3. Cinq d'affilée : la jauge est pleine, « Carte en plus : wunnen (habiter) » s'affiche dessous, et « Fantastesch! », traduit « fantastique ». 4. Une erreur : la bonne réponse « Chef » en vert, « Betrib » en rouge ; la jauge est vide, le rond gris dit « ×1 », mais les 14 points restent. 5. Le bilan : 9 sur 10, « Combo : 19 points », et les dix mots de la partie avec leur traduction, dont « wunnen ».",
-   "image_legende": "Les bonnes réponses d'affilée font monter les points ; la cinquième donne une carte en plus."
   }
  ]
 }

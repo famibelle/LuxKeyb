@@ -1,4 +1,24 @@
 {
+  "53.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Zuelwuert gets Wuertlück's rewards",
+            "texte": "The combo raises your points when right answers follow each other, and a mistake empties the gauge without losing anything. After each right answer, a surprise bonus can come up: a shine on the number's card (1 chance in 20) or double points (3 in 20), with the odds shown under the gauge. At the end of the game, one to three stars, the record on the difficulty button and the grand finale of the running streak."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zuelwuert's rewards, in three screens. 1. Question 3 of 10, 59 + 23 = 82: the gauge says “COMBO · 3 D'AFFILÉE”, 5 points, ×2, and “Un brillant sur la carte zweeanachtzeg”; a brown badge with a gold border announces “Bonus surprise !”. Under the gauge: “Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20”. 2. The summary: two gold stars out of three above “9 / 10”, then “Combo : 22 points”, “Bouquet final : série de 3, +3 points” and “Nouveau record en Normal : ★★☆”, with the numbers written during the game. 3. The difficulty buttons read “Facile ★★★” and “Normal ★★☆”.",
+        "legende": "Zuelwuert now has its combo, surprise bonus and stars."
+      }
+    ]
+  },
   "52.5.0": {
     "intro": "",
     "sections": [

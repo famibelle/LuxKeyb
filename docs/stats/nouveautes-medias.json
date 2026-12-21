@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "53.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_zuelwuert_recompenses_5300.png",
+        "alt": "Les récompenses de Zuelwuert, en trois écrans. 1. Question 3 sur 10, 59 + 23 = 82 : la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte zweeanachtzeg » ; une pastille brune bordée d'or annonce « Bonus surprise ! ». Sous la jauge : « Après chaque bonne réponse : brillant 1 sur 20 · points doublés 3 sur 20 ». 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record en Normal : ★★☆ », avec les nombres écrits de la partie. 3. Les boutons de difficulté disent « Facile ★★★ » et « Normal ★★☆ ».",
+        "legende": "Zuelwuert a désormais son combo, son bonus surprise et ses étoiles."
+      }
+    ]
+  },
   "52.5.0": {
     "images": [
       {
