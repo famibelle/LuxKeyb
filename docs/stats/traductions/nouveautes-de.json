@@ -1,4 +1,28 @@
 {
+  "73.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertplaz setzt Wörter aus dem offiziellen Wörterbuch ein",
+            "texte": "Die Gitter nehmen ihre Wörter jetzt aus dem LOD, bis zu den seltenen und einer Handvoll sehr seltener. Die Schwierigkeit bleibt die des Gitters (wie viele Wörter gleich lang sind), nicht die des Wortschatzes. Jedes Gitter verspricht wieder mindestens eine ungewöhnliche Karte, und jede Landschaft im Album bleibt erreichbar, die Nacht eingeschlossen."
+          },
+          {
+            "titre": "Die Virus-Zeichnung wandert auf die Karte „Virus“",
+            "texte": "Sie schmückte „Coronavirus“, das kein Gitter mehr liefert."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Ein fertiges Wuertplaz-Gitter auf Normal: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee und Café.",
+        "legende": "Wuertplaz nimmt seine Wörter jetzt aus dem LOD."
+      }
+    ]
+  },
   "73.2.0": {
     "intro": "",
     "sections": [

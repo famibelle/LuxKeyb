@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [73.4.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertmix mélange des mots du dictionnaire officiel, rangés par niveau.** La longueur fait toujours la difficulté, et le niveau suit maintenant l'ordre d'apprentissage du LOD, comme Kräizwuert : « Facile » ne propose que des mots des manuels A1 et A2, « Normal » des mots communs, « Difficile » va jusqu'aux mots rares.
+
 ## [73.3.0] - 2026-12-21
 
 ### ✨ Nouveautés

@@ -1,4 +1,28 @@
 {
+  "73.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertplaz places words from the official dictionary",
+            "texte": "The grids now take their words from the LOD, up to rare words and a handful of very rare ones. The difficulty is still that of the grid (how many words share the same length), not that of the vocabulary. Every grid again promises at least one uncommon card, and every landscape in the album can still be reached, night included."
+          },
+          {
+            "titre": "The virus drawing moves to the “Virus” card",
+            "texte": "It decorated “Coronavirus”, which no grid gives any more."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A finished Normal Wuertplaz grid: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee and Café.",
+        "legende": "Wuertplaz now draws its words from the LOD."
+      }
+    ]
+  },
   "73.2.0": {
     "intro": "",
     "sections": [

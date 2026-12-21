@@ -1,4 +1,28 @@
 {
+  "73.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertplaz coloca palavras do dicionário oficial",
+            "texte": "As grelhas vão agora buscar as palavras ao LOD, até às raras e a um punhado de muito raras. A dificuldade continua a ser a da grelha (quantas palavras têm o mesmo comprimento), não a do vocabulário. Cada grelha volta a prometer pelo menos uma carta pouco comum, e todas as paisagens do álbum continuam ao alcance, noite incluída."
+          },
+          {
+            "titre": "O desenho do vírus passa para a carta «Virus»",
+            "texte": "Decorava «Coronavirus», que nenhuma grelha volta a dar."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Uma grelha Normal do Wuertplaz terminada: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee e Café.",
+        "legende": "O Wuertplaz tira agora as suas palavras do LOD."
+      }
+    ]
+  },
   "73.2.0": {
     "intro": "",
     "sections": [
