@@ -1,9 +1,38 @@
 {
- "genere_le": "2026-12-20",
- "derniere_version": "52.4.0",
+ "genere_le": "2026-12-21",
+ "derniere_version": "52.5.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.5.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Meisterschafts-Jackpot in den Wiederholungen",
+       "texte": "Wenn eine Wiederholung ein Wort auf „gelernt“ bringt, bekommt seine Karte dauerhaft Glanz, ein goldenes „Gelernt!“ sagt es an, und die Bilanz der Sitzung listet die gelernten Wörter. Keine Ziehung: Ihr Gedächtnis gewinnt ihn. Ein Wort, das Sie selbst über die Tastatur geschrieben haben und das „gelernt“ erreicht, bekommt ebenfalls seinen Glanz."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_revisions_jackpot_5250.png",
+     "alt": "Der Meisterschafts-Jackpot in den Wiederholungen, in zwei Bildschirmen. 1. Widderhuelen, Karte 2 von 2: Über der nächsten Karte zeigt ein braunes Schild mit goldenem Rand „Acquis !“ und „La carte « Hond » brille désormais“. 2. Die Bilanz der Sitzung: „Session terminée“, „2 sur 2 retrouvés.“ und in Orange „Acquis aujourd'hui : Hond. Ces cartes brillent désormais.“",
+     "legende": "Ein Wort, das in der Wiederholung „gelernt“ wird, bekommt dauerhaft Glanz."
+    }
+   ],
+   "image": "Screenshots/lux_revisions_jackpot_5250.png",
+   "image_alt": "Der Meisterschafts-Jackpot in den Wiederholungen, in zwei Bildschirmen. 1. Widderhuelen, Karte 2 von 2: Über der nächsten Karte zeigt ein braunes Schild mit goldenem Rand „Acquis !“ und „La carte « Hond » brille désormais“. 2. Die Bilanz der Sitzung: „Session terminée“, „2 sur 2 retrouvés.“ und in Orange „Acquis aujourd'hui : Hond. Ces cartes brillent désormais.“",
+   "image_legende": "Ein Wort, das in der Wiederholung „gelernt“ wird, bekommt dauerhaft Glanz."
+  },
   {
    "version": "52.4.0",
    "date": "2026-12-20",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_combo_52.png",
    "image_alt": "Eine Partie Wuertlück in fünf Bildschirmen. Über dem Satz eine weiße Leiste mit fünf Kerben, die Punktzahl und ein oranger Kreis mit dem Multiplikator. 1. Zwei richtige Antworten in Folge: zwei orange Kerben, „3 points“, „×2“ und die Blase „Gutt!“, übersetzt „bien“. 2. Vier in Folge: „8 points“, „×3“ und „Wonnerbar!“, übersetzt „merveilleux“. 3. Fünf in Folge: Die Leiste ist voll, darunter steht „Carte en plus : wunnen (habiter)“, dazu „Fantastesch!“, übersetzt „fantastique“. 4. Ein Fehler: die richtige Antwort „Chef“ grün, „Betrib“ rot; die Leiste ist leer, der graue Kreis zeigt „×1“, aber die 14 Punkte bleiben. 5. Die Bilanz: 9 von 10, „Combo : 19 points“ und die zehn Wörter der Partie mit ihrer Übersetzung, darunter „wunnen“.",
    "image_legende": "Richtige Antworten in Folge treiben die Punkte hoch; die fünfte bringt eine Extrakarte."
-  },
-  {
-   "version": "51.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Das Kartenpäckchen leuchtet wie ein Stand auf der Kirmes",
-       "texte": "Während die Karte darauf wartet, umgedreht zu werden, blinkt eine Lichterkette um sie herum, und ein Puck steigt in einer Anzeige bis zum Symbol ihrer Seltenheit. Bei einer sehr seltenen Karte schwingt die Glocke. Sind die Animationen auf dem Telefon reduziert, erscheint die Karte sofort."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pochette_foire_51.png",
-     "alt": "Die Rückseite einer Karte im Päckchen, bevor sie sich umdreht, umrahmt von einer Kette gelber Glühbirnen, von denen jede zweite leuchtet; darunter trägt eine weiße Anzeige die vier Symbole ● ◆ ★ ✦ und am Ende eine kleine Glocke. 1. Eine seltene Karte: Der blaue Puck steigt in der Anzeige. 2. Er ist bei ★ angekommen, das er weiß zeigt, und nun leuchten andere Birnen. 3. Eine sehr seltene Karte unter dem violetten Sternenhimmel: Der violette Puck steht auf ✦. 4. Eine ungewöhnliche Karte: Der grüne Puck steht auf ◆. 5. Eine häufige Karte: Der graue Puck bleibt auf ●.",
-     "legende": "Während die Karte wartet, blinken die Birnen, und der Puck steigt bis zu ihrer Seltenheit."
-    }
-   ],
-   "image": "Screenshots/lux_pochette_foire_51.png",
-   "image_alt": "Die Rückseite einer Karte im Päckchen, bevor sie sich umdreht, umrahmt von einer Kette gelber Glühbirnen, von denen jede zweite leuchtet; darunter trägt eine weiße Anzeige die vier Symbole ● ◆ ★ ✦ und am Ende eine kleine Glocke. 1. Eine seltene Karte: Der blaue Puck steigt in der Anzeige. 2. Er ist bei ★ angekommen, das er weiß zeigt, und nun leuchten andere Birnen. 3. Eine sehr seltene Karte unter dem violetten Sternenhimmel: Der violette Puck steht auf ✦. 4. Eine ungewöhnliche Karte: Der grüne Puck steht auf ◆. 5. Eine häufige Karte: Der graue Puck bleibt auf ●.",
-   "image_legende": "Während die Karte wartet, blinken die Birnen, und der Puck steigt bis zu ihrer Seltenheit."
   }
  ]
 }

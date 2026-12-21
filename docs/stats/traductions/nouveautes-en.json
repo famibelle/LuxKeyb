@@ -1,4 +1,24 @@
 {
+  "52.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Mastery jackpot in reviews",
+            "texte": "When a review takes a word to “learnt”, its card gets a shine for good, a gold “Learnt!” badge says so and the session summary lists the words learnt. No draw involved: your memory wins it. A word you typed yourself on the keyboard that reaches “learnt” gets its shine too."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The mastery jackpot in reviews, in two screens. 1. Widderhuelen, card 2 of 2: above the next card, a brown badge with a gold border says “Acquis !” and “La carte « Hond » brille désormais”. 2. The session summary: “Session terminée”, “2 sur 2 retrouvés.” and, in orange, “Acquis aujourd'hui : Hond. Ces cartes brillent désormais.”",
+        "legende": "A word that becomes “learnt” in a review gets a shine for good."
+      }
+    ]
+  },
   "52.4.0": {
     "intro": "",
     "sections": [

@@ -1,4 +1,24 @@
 {
+  "52.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Jackpot de domínio nas revisões",
+            "texte": "Quando uma revisão leva uma palavra a «aprendido», a carta recebe um brilho para sempre, um selo dourado «Aprendido!» anuncia-o e o balanço da sessão lista as palavras aprendidas. Não há sorteio: é a sua memória que o ganha. Uma palavra que escreveu no teclado e que chega a «aprendido» também ganha o seu brilho."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O jackpot de domínio nas revisões, em dois ecrãs. 1. Widderhuelen, carta 2 de 2: por cima da carta seguinte, um selo castanho com rebordo dourado diz «Acquis !» e «La carte « Hond » brille désormais». 2. O balanço da sessão: «Session terminée», «2 sur 2 retrouvés.» e, a cor de laranja, «Acquis aujourd'hui : Hond. Ces cartes brillent désormais.»",
+        "legende": "Uma palavra que passa a «aprendido» numa revisão ganha um brilho para sempre."
+      }
+    ]
+  },
   "52.4.0": {
     "intro": "",
     "sections": [

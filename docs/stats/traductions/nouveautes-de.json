@@ -1,4 +1,24 @@
 {
+  "52.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Meisterschafts-Jackpot in den Wiederholungen",
+            "texte": "Wenn eine Wiederholung ein Wort auf „gelernt“ bringt, bekommt seine Karte dauerhaft Glanz, ein goldenes „Gelernt!“ sagt es an, und die Bilanz der Sitzung listet die gelernten Wörter. Keine Ziehung: Ihr Gedächtnis gewinnt ihn. Ein Wort, das Sie selbst über die Tastatur geschrieben haben und das „gelernt“ erreicht, bekommt ebenfalls seinen Glanz."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Meisterschafts-Jackpot in den Wiederholungen, in zwei Bildschirmen. 1. Widderhuelen, Karte 2 von 2: Über der nächsten Karte zeigt ein braunes Schild mit goldenem Rand „Acquis !“ und „La carte « Hond » brille désormais“. 2. Die Bilanz der Sitzung: „Session terminée“, „2 sur 2 retrouvés.“ und in Orange „Acquis aujourd'hui : Hond. Ces cartes brillent désormais.“",
+        "legende": "Ein Wort, das in der Wiederholung „gelernt“ wird, bekommt dauerhaft Glanz."
+      }
+    ]
+  },
   "52.4.0": {
     "intro": "",
     "sections": [

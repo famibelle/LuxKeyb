@@ -1,9 +1,38 @@
 {
- "genere_le": "2026-12-20",
- "derniere_version": "52.4.0",
+ "genere_le": "2026-12-21",
+ "derniere_version": "52.5.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.5.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Mastery jackpot in reviews",
+       "texte": "When a review takes a word to “learnt”, its card gets a shine for good, a gold “Learnt!” badge says so and the session summary lists the words learnt. No draw involved: your memory wins it. A word you typed yourself on the keyboard that reaches “learnt” gets its shine too."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_revisions_jackpot_5250.png",
+     "alt": "The mastery jackpot in reviews, in two screens. 1. Widderhuelen, card 2 of 2: above the next card, a brown badge with a gold border says “Acquis !” and “La carte « Hond » brille désormais”. 2. The session summary: “Session terminée”, “2 sur 2 retrouvés.” and, in orange, “Acquis aujourd'hui : Hond. Ces cartes brillent désormais.”",
+     "legende": "A word that becomes “learnt” in a review gets a shine for good."
+    }
+   ],
+   "image": "Screenshots/lux_revisions_jackpot_5250.png",
+   "image_alt": "The mastery jackpot in reviews, in two screens. 1. Widderhuelen, card 2 of 2: above the next card, a brown badge with a gold border says “Acquis !” and “La carte « Hond » brille désormais”. 2. The session summary: “Session terminée”, “2 sur 2 retrouvés.” and, in orange, “Acquis aujourd'hui : Hond. Ces cartes brillent désormais.”",
+   "image_legende": "A word that becomes “learnt” in a review gets a shine for good."
+  },
   {
    "version": "52.4.0",
    "date": "2026-12-20",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_combo_52.png",
    "image_alt": "A game of Wuertlück, in five screens. Above the sentence, a white gauge with five notches, the number of points and an orange circle with the multiplier. 1. Two right answers in a row: two orange notches, “3 points”, “×2”, and the bubble “Gutt!”, translated “bien”. 2. Four in a row: “8 points”, “×3”, and “Wonnerbar!”, translated “merveilleux”. 3. Five in a row: the gauge is full, “Carte en plus : wunnen (habiter)” appears below it, and “Fantastesch!”, translated “fantastique”. 4. A mistake: the right answer “Chef” in green, “Betrib” in red; the gauge is empty, the grey circle says “×1”, but the 14 points stay. 5. The summary: 9 out of 10, “Combo : 19 points”, and the ten words of the game with their translation, including “wunnen”.",
    "image_legende": "Right answers in a row raise the points; the fifth gives a bonus card."
-  },
-  {
-   "version": "51.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The card pack lights up like a fairground stall",
-       "texte": "While the card waits to be turned over, a string of bulbs blinks around it and a puck climbs a gauge up to the symbol of its rarity. For a very rare card, the bell swings. If animations are reduced on the phone, the card shows straight away."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pochette_foire_51.png",
-     "alt": "The back of a card in a pack before it turns over, framed by a string of yellow bulbs lit every other one; below it, a white gauge carries the four symbols ● ◆ ★ ✦ and a small bell at the end. 1. A rare card: the blue puck climbs the gauge. 2. It has reached ★, which it shows in white, and different bulbs are now lit. 3. A very rare card, under the purple starry night: the purple puck sits on ✦. 4. An uncommon card: the green puck sits on ◆. 5. A common card: the grey puck stays on ●.",
-     "legende": "While the card waits, the bulbs blink and the puck climbs to its rarity."
-    }
-   ],
-   "image": "Screenshots/lux_pochette_foire_51.png",
-   "image_alt": "The back of a card in a pack before it turns over, framed by a string of yellow bulbs lit every other one; below it, a white gauge carries the four symbols ● ◆ ★ ✦ and a small bell at the end. 1. A rare card: the blue puck climbs the gauge. 2. It has reached ★, which it shows in white, and different bulbs are now lit. 3. A very rare card, under the purple starry night: the purple puck sits on ✦. 4. An uncommon card: the green puck sits on ◆. 5. A common card: the grey puck stays on ●.",
-   "image_legende": "While the card waits, the bulbs blink and the puck climbs to its rarity."
   }
  ]
 }

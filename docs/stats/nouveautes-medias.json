@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "52.5.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_revisions_jackpot_5250.png",
+        "alt": "Le jackpot de maîtrise dans les révisions, en deux écrans. 1. Widderhuelen, carte 2 sur 2 : au-dessus de la carte suivante, une pastille brune bordée d'or dit « Acquis ! » et « La carte « Hond » brille désormais ». 2. Le bilan de la session : « Session terminée », « 2 sur 2 retrouvés. » et, en orange, « Acquis aujourd'hui : Hond. Ces cartes brillent désormais. »",
+        "legende": "Un mot qui passe « acquis » en révision gagne un brillant pour de bon."
+      }
+    ]
+  },
   "52.4.0": {
     "images": [
       {

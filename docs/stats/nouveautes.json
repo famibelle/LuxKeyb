@@ -1,9 +1,38 @@
 {
- "genere_le": "2026-12-20",
- "derniere_version": "52.4.0",
+ "genere_le": "2026-12-21",
+ "derniere_version": "52.5.0",
  "derniere_date": "2026-12-20",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "52.5.0",
+   "date": "2026-12-20",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Jackpot de maîtrise dans les révisions",
+       "texte": "Quand une révision fait passer un mot à « acquis », sa carte reçoit un brillant pour de bon, une pastille dorée « Acquis ! » le dit et le bilan de la session liste les mots acquis. Aucun tirage : c'est votre mémoire qui le gagne. Un mot que vous avez écrit vous-même au clavier et qui passe « acquis » gagne aussi son brillant."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_revisions_jackpot_5250.png",
+     "alt": "Le jackpot de maîtrise dans les révisions, en deux écrans. 1. Widderhuelen, carte 2 sur 2 : au-dessus de la carte suivante, une pastille brune bordée d'or dit « Acquis ! » et « La carte « Hond » brille désormais ». 2. Le bilan de la session : « Session terminée », « 2 sur 2 retrouvés. » et, en orange, « Acquis aujourd'hui : Hond. Ces cartes brillent désormais. »",
+     "legende": "Un mot qui passe « acquis » en révision gagne un brillant pour de bon."
+    }
+   ],
+   "image": "Screenshots/lux_revisions_jackpot_5250.png",
+   "image_alt": "Le jackpot de maîtrise dans les révisions, en deux écrans. 1. Widderhuelen, carte 2 sur 2 : au-dessus de la carte suivante, une pastille brune bordée d'or dit « Acquis ! » et « La carte « Hond » brille désormais ». 2. Le bilan de la session : « Session terminée », « 2 sur 2 retrouvés. » et, en orange, « Acquis aujourd'hui : Hond. Ces cartes brillent désormais. »",
+   "image_legende": "Un mot qui passe « acquis » en révision gagne un brillant pour de bon."
+  },
   {
    "version": "52.4.0",
    "date": "2026-12-20",
@@ -148,35 +177,6 @@
    "image": "Screenshots/lux_wuertlueck_combo_52.png",
    "image_alt": "Une partie de Wuertlück, en cinq écrans. Au-dessus de la phrase, une jauge blanche à cinq encoches, le nombre de points et un rond orange avec le multiplicateur. 1. Deux bonnes réponses d'affilée : deux encoches orange, « 3 points », « ×2 », et la bulle « Gutt! », traduite « bien ». 2. Quatre d'affilée : « 8 points », « ×3 », et « Wonnerbar! », traduit « merveilleux ». 3. Cinq d'affilée : la jauge est pleine, « Carte en plus : wunnen (habiter) » s'affiche dessous, et « Fantastesch! », traduit « fantastique ». 4. Une erreur : la bonne réponse « Chef » en vert, « Betrib » en rouge ; la jauge est vide, le rond gris dit « ×1 », mais les 14 points restent. 5. Le bilan : 9 sur 10, « Combo : 19 points », et les dix mots de la partie avec leur traduction, dont « wunnen ».",
    "image_legende": "Les bonnes réponses d'affilée font monter les points ; la cinquième donne une carte en plus."
-  },
-  {
-   "version": "51.0.0",
-   "date": "2026-12-20",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "La pochette s'allume comme un stand de foire",
-       "texte": "Pendant que la carte attend d'être retournée, une guirlande d'ampoules clignote autour d'elle et un palet monte dans une jauge jusqu'au symbole de sa rareté. Pour une très rare, la cloche se balance. Si les animations sont réduites sur le téléphone, la carte se montre directement."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pochette_foire_51.png",
-     "alt": "Le dos d'une carte de pochette avant son retournement, entouré d'une guirlande d'ampoules jaunes allumées une sur deux ; sous lui, une jauge blanche porte les quatre symboles ● ◆ ★ ✦ et une petite cloche au bout. 1. Une rare : le palet bleu monte dans la jauge. 2. Il est arrivé sur ★, qu'il affiche en blanc, et ce ne sont plus les mêmes ampoules qui brillent. 3. Une très rare, sous la nuit étoilée violette : le palet violet est sur ✦. 4. Une peu commune : le palet vert est sur ◆. 5. Une commune : le palet gris reste sur ●.",
-     "legende": "Pendant que la carte attend, les ampoules clignotent et le palet monte jusqu'à sa rareté."
-    }
-   ],
-   "image": "Screenshots/lux_pochette_foire_51.png",
-   "image_alt": "Le dos d'une carte de pochette avant son retournement, entouré d'une guirlande d'ampoules jaunes allumées une sur deux ; sous lui, une jauge blanche porte les quatre symboles ● ◆ ★ ✦ et une petite cloche au bout. 1. Une rare : le palet bleu monte dans la jauge. 2. Il est arrivé sur ★, qu'il affiche en blanc, et ce ne sont plus les mêmes ampoules qui brillent. 3. Une très rare, sous la nuit étoilée violette : le palet violet est sur ✦. 4. Une peu commune : le palet vert est sur ◆. 5. Une commune : le palet gris reste sur ●.",
-   "image_legende": "Pendant que la carte attend, les ampoules clignotent et le palet monte jusqu'à sa rareté."
   }
  ]
 }
