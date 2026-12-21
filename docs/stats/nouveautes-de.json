@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "69.0.0",
+ "derniere_version": "70.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertlück wird auf dem Spieltisch gespielt",
+       "texte": "Der Lückensatz steht auf einer weißen Karte, die auf der orangefarbenen Spielmatte liegt, und die vier Antworten sind Spielsteine: weiß, solange man sie antippen kann, grün oder rot beim Urteil, vertieft, sobald sie ausgeschaltet sind. Die Wahl des Schwierigkeitsgrads wird zu einer Pille mit drei Segmenten, der Joker zu einer umrandeten Schaltfläche, die immer sagt, wie man ihn gewinnt. Die Regeln und die Quellenangaben der Korpora wandern hinter das „?“ in der Kopfzeile, das neue Spiel hinter sein Symbol: „Nächste Frage“ ist jetzt die einzige gefüllte Schaltfläche auf dem Bildschirm."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7000.png",
+     "alt": "Wuertlück vorher und nachher, bei Frage 3 von 10 nach einer falschen Antwort. Links der alte Bildschirm: der Titel in Blau, graue und blaue Schaltflächen für den Schwierigkeitsgrad, eine orange Joker-Schaltfläche, flache graue, grüne und rote Antworten, dann eine blaue Schaltfläche „Question suivante“ und eine violette „Nouvelle partie“. Rechts der neue: die Kopfzeile von Wuertlück in Orange mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in Orange, ein dünner orangefarbener Fortschrittsbalken, der Satz auf einer weißen Karte auf einer orangefarbenen Matte, die umrandete Joker-Schaltfläche und die Antworten als Spielsteine: „Hond“ in Grün, „Dealer“ in Rot, „Owend“ und „Auto“ grau vertieft.",
+     "legende": "Links vorher, rechts jetzt."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7000.png",
+   "image_alt": "Wuertlück vorher und nachher, bei Frage 3 von 10 nach einer falschen Antwort. Links der alte Bildschirm: der Titel in Blau, graue und blaue Schaltflächen für den Schwierigkeitsgrad, eine orange Joker-Schaltfläche, flache graue, grüne und rote Antworten, dann eine blaue Schaltfläche „Question suivante“ und eine violette „Nouvelle partie“. Rechts der neue: die Kopfzeile von Wuertlück in Orange mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in Orange, ein dünner orangefarbener Fortschrittsbalken, der Satz auf einer weißen Karte auf einer orangefarbenen Matte, die umrandete Joker-Schaltfläche und die Antworten als Spielsteine: „Hond“ in Grün, „Dealer“ in Rot, „Owend“ und „Auto“ grau vertieft.",
+   "image_legende": "Links vorher, rechts jetzt."
+  },
   {
    "version": "69.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_kraizwuert_6500.png",
    "image_alt": "Zwei Bildschirme von Kräizwuert. 1. Zwei von zehn Wörtern: DIER wurde gerade eingetragen, und das goldene Schild „Bonus surprise ! Un brillant sur la carte Dier“ legt sich auf das Raster. 2. Das fertige Raster, ganz grün: „Grille terminée, 10 mots sur 10 ! ★★☆“ und „Nouveau record en Normal : ★★☆“.",
    "image_legende": "Glanz und fertiges Raster sind große Momente."
-  },
-  {
-   "version": "64.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertsich antwortet auf jedes Wort",
-       "texte": "Jeder überquerte Buchstabe macht einen Tick; ein gefundenes Wort klingt; ein Wort, das einen Bonus gewinnt, klingt als großer Moment unter dem goldenen Schild, und nur so. Das fertige Raster vibriert, bevor sich das Kartenpäckchen öffnet. Eine Spur, die kein Wort ergibt, bewirkt nichts, und sehr schnell gefundene Wörter machen keine Sirene: Zwei große Momente mit weniger als einer halben Sekunde Abstand klingen nur einmal."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_6400.png",
-     "alt": "Zwei Bildschirme von Wuertsich, dasselbe Raster. 1. PRÄIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : PRÄIS (+50 pts)“ und das goldene Schild „Bonus surprise ! Un brillant sur la carte Präis“. 2. Dann SPÉIT: „Bonus surprise ! Points doublés : +50“. Darunter die Liste der zu findenden Wörter mit ihrer Bedeutung.",
-     "legende": "Ein Wort, das einen Bonus gewinnt, klingt lauter."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_6400.png",
-   "image_alt": "Zwei Bildschirme von Wuertsich, dasselbe Raster. 1. PRÄIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : PRÄIS (+50 pts)“ und das goldene Schild „Bonus surprise ! Un brillant sur la carte Präis“. 2. Dann SPÉIT: „Bonus surprise ! Points doublés : +50“. Darunter die Liste der zu findenden Wörter mit ihrer Bedeutung.",
-   "image_legende": "Ein Wort, das einen Bonus gewinnt, klingt lauter."
   }
  ]
 }

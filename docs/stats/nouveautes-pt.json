@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "69.0.0",
+ "derniere_version": "70.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertlück joga-se na mesa de jogo",
+       "texte": "A frase com lacuna aparece num cartão branco pousado no tapete laranja do jogo, e as quatro propostas são peças: brancas enquanto se pode tocar nelas, verdes ou vermelhas no veredicto, escavadas depois de apagadas. A escolha da dificuldade passa a uma pílula com três segmentos, e o joker a um botão contornado que diz sempre como ganhá-lo. As regras e os créditos dos corpus passam para trás do «?» do cabeçalho, e o novo jogo para trás do seu ícone: «Pergunta seguinte» é agora o único botão cheio do ecrã."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7000.png",
+     "alt": "O Wuertlück antes e depois, na pergunta 3 de 10 após uma resposta errada. À esquerda, o ecrã antigo: o título a azul, botões de dificuldade cinzentos e azuis, um botão de joker laranja, respostas planas cinzentas, verde e vermelha, depois um botão azul «Question suivante» e um roxo «Nouvelle partie». À direita, o novo: o cabeçalho do Wuertlück a laranja com os ícones «?» e novo jogo, a dificuldade numa pílula com «Normal» a laranja, uma barra de progresso laranja fina, a frase num cartão branco sobre um tapete laranja, o botão de joker contornado e as respostas em peças: «Hond» a verde, «Dealer» a vermelho, «Owend» e «Auto» escavadas a cinzento.",
+     "legende": "Antes à esquerda, agora à direita."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7000.png",
+   "image_alt": "O Wuertlück antes e depois, na pergunta 3 de 10 após uma resposta errada. À esquerda, o ecrã antigo: o título a azul, botões de dificuldade cinzentos e azuis, um botão de joker laranja, respostas planas cinzentas, verde e vermelha, depois um botão azul «Question suivante» e um roxo «Nouvelle partie». À direita, o novo: o cabeçalho do Wuertlück a laranja com os ícones «?» e novo jogo, a dificuldade numa pílula com «Normal» a laranja, uma barra de progresso laranja fina, a frase num cartão branco sobre um tapete laranja, o botão de joker contornado e as respostas em peças: «Hond» a verde, «Dealer» a vermelho, «Owend» e «Auto» escavadas a cinzento.",
+   "image_legende": "Antes à esquerda, agora à direita."
+  },
   {
    "version": "69.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_kraizwuert_6500.png",
    "image_alt": "Dois ecrãs do Kräizwuert. 1. Duas palavras em dez: DIER acabou de ser preenchida, e o selo dourado «Bonus surprise ! Un brillant sur la carte Dier» pousa na grelha. 2. A grelha terminada, toda verde: «Grille terminée, 10 mots sur 10 ! ★★☆» e «Nouveau record en Normal : ★★☆».",
    "image_legende": "O brilho e a grelha terminada são grandes momentos."
-  },
-  {
-   "version": "64.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertsich responde a cada palavra",
-       "texte": "Cada letra atravessada faz um tique; uma palavra encontrada soa; uma palavra que ganha um bónus soa como grande momento, sob o selo dourado, e só assim. A grelha terminada vibra antes de o pacote de cartas abrir. Um traço que não forma palavra não faz nada, e palavras encontradas muito depressa não fazem sirene: dois grandes momentos a menos de meio segundo soam uma só vez."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_6400.png",
-     "alt": "Dois ecrãs do Wuertsich, a mesma grelha. 1. PRÄIS acabou de ser encontrada: a faixa diz «Mot trouvé : PRÄIS (+50 pts)» e o selo dourado «Bonus surprise ! Un brillant sur la carte Präis». 2. Depois SPÉIT: «Bonus surprise ! Points doublés : +50». Por baixo, a lista das palavras a encontrar com o seu significado.",
-     "legende": "Uma palavra que ganha um bónus soa mais alto."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_6400.png",
-   "image_alt": "Dois ecrãs do Wuertsich, a mesma grelha. 1. PRÄIS acabou de ser encontrada: a faixa diz «Mot trouvé : PRÄIS (+50 pts)» e o selo dourado «Bonus surprise ! Un brillant sur la carte Präis». 2. Depois SPÉIT: «Bonus surprise ! Points doublés : +50». Por baixo, a lista das palavras a encontrar com o seu significado.",
-   "image_legende": "Uma palavra que ganha um bónus soa mais alto."
   }
  ]
 }

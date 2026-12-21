@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "69.0.0",
+ "derniere_version": "70.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertlück is played on the game table",
+       "texte": "The gapped sentence appears on a white card laid on the game's orange mat, and the four choices are tiles: white while you can tap them, green or red at the verdict, hollowed out once switched off. The difficulty choice becomes a three-segment pill, and the joker an outlined button that always says how to earn it. The rules and the corpus credits move behind the “?” in the header, and a new game behind its icon: “Next question” is now the only solid button on the screen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7000.png",
+     "alt": "Wuertlück before and after, at question 3 of 10 after a wrong answer. On the left, the old screen: the title in blue, grey and blue difficulty buttons, an orange joker button, flat grey, green and red answers, then a blue “Question suivante” button and a purple “Nouvelle partie” button. On the right, the new one: the Wuertlück header in orange with the “?” and new-game icons, the difficulty as a pill with “Normal” in orange, a thin orange progress bar, the sentence on a white card on an orange mat, the outlined joker button, and the answers as tiles: “Hond” in green, “Dealer” in red, “Owend” and “Auto” hollowed out in grey.",
+     "legende": "Before on the left, now on the right."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7000.png",
+   "image_alt": "Wuertlück before and after, at question 3 of 10 after a wrong answer. On the left, the old screen: the title in blue, grey and blue difficulty buttons, an orange joker button, flat grey, green and red answers, then a blue “Question suivante” button and a purple “Nouvelle partie” button. On the right, the new one: the Wuertlück header in orange with the “?” and new-game icons, the difficulty as a pill with “Normal” in orange, a thin orange progress bar, the sentence on a white card on an orange mat, the outlined joker button, and the answers as tiles: “Hond” in green, “Dealer” in red, “Owend” and “Auto” hollowed out in grey.",
+   "image_legende": "Before on the left, now on the right."
+  },
   {
    "version": "69.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_kraizwuert_6500.png",
    "image_alt": "Two Kräizwuert screens. 1. Two words out of ten: DIER has just been filled in, and the gold badge “Bonus surprise ! Un brillant sur la carte Dier” lands on the grid. 2. The finished grid, all green: “Grille terminée, 10 mots sur 10 ! ★★☆” and “Nouveau record en Normal : ★★☆”.",
    "image_legende": "The shine and the finished grid are big moments."
-  },
-  {
-   "version": "64.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertsich answers every word",
-       "texte": "Each letter crossed makes a tick; a word found chimes; a word that wins a bonus chimes as a big moment, under the gold badge, and only that. The finished grid vibrates before the card pack opens. A trace that makes no word does nothing, and words found very fast do not make a siren: two big moments less than half a second apart chime only once."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_6400.png",
-     "alt": "Two Wuertsich screens, the same grid. 1. PRÄIS has just been found: the banner says “Mot trouvé : PRÄIS (+50 pts)” and the gold badge “Bonus surprise ! Un brillant sur la carte Präis”. 2. Then SPÉIT: “Bonus surprise ! Points doublés : +50”. Below, the list of words to find with their meaning.",
-     "legende": "A word that wins a bonus chimes louder."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_6400.png",
-   "image_alt": "Two Wuertsich screens, the same grid. 1. PRÄIS has just been found: the banner says “Mot trouvé : PRÄIS (+50 pts)” and the gold badge “Bonus surprise ! Un brillant sur la carte Präis”. 2. Then SPÉIT: “Bonus surprise ! Points doublés : +50”. Below, the list of words to find with their meaning.",
-   "image_legende": "A word that wins a bonus chimes louder."
   }
  ]
 }
