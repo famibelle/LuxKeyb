@@ -262,4 +262,38 @@ class ReponsesDuTelephoneTest {
         val (_, trouve) = wuertriet(Ecrit(0))
         assertEquals("le brillant : un grand moment", listOf(G.GRAND_MOMENT), trouve)
     }
+
+    /** Une grille de Wuertsich trouvée mot à mot ; rend les gestes de chaque mot. */
+    private fun wuertsich(hasard: Random): List<List<Sensations.Geste>> {
+        val fragment = SettingsActivity.WordSearchFragment()
+        fragment.hasard = hasard
+        val activite = ouvrir()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "jeu").commitNow()
+        looper.idleFor(Duration.ofMillis(1_500))
+        val classe = fragment.javaClass
+        val grille = classe.getDeclaredMethod("getCurrentPuzzle").apply { isAccessible = true }.invoke(fragment)
+            as com.example.kreyolkeyboard.wordsearch.WordSearchPuzzle
+        val trouver = classe.getDeclaredMethod("onWordFound", String::class.java).apply { isAccessible = true }
+        return grille.words.map { mot ->
+            journal.clear()
+            trouver.invoke(fragment, mot.word)
+            looper.idleFor(Duration.ofMillis(1_000))
+            journal.toList()
+        }
+    }
+
+    @Test
+    fun wuertsich() {
+        val gestes = wuertsich(Ecrit())
+        gestes.dropLast(1).forEach { assertEquals(listOf(G.MOT_TROUVE), it) }
+        assertEquals("le dernier mot, puis la grille finie qui vibre", listOf(G.MOT_TROUVE, G.GRILLE_FINIE),
+            gestes.last().filter { it == G.MOT_TROUVE || it == G.GRILLE_FINIE })
+    }
+
+    @Test
+    fun wuertsichBonus() {
+        val gestes = wuertsich(Ecrit(0))
+        assertEquals("le brillant : un grand moment, et lui seul", listOf(G.GRAND_MOMENT), gestes.first())
+    }
 }

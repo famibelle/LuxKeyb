@@ -168,10 +168,11 @@ class WordSearchGridAdapter(
         if (isValidWord(selectedWord)) {
             // Mot trouvé ! Ajouter seulement les nouvelles cellules
             foundCells.addAll(selectedCells)
-            vue?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE) }
+            // Le son du mot trouvé part de l'écran du jeu, qui sait s'il
+            // gagne aussi un bonus ou finit la grille (64.0.0).
             onWordFoundListener?.invoke(selectedWord)
         } else if (vue != null && selectedCells.size > 1) {
-            // Un tracé rendu pour rien : la double secousse, et pas un bruit.
+            // Un tracé rendu pour rien : ni son, ni secousse (60.0.0).
             com.example.kreyolkeyboard.carnet.Sensations.jouer(vue, com.example.kreyolkeyboard.carnet.Sensations.Geste.ESSAI_RATE)
         }
         

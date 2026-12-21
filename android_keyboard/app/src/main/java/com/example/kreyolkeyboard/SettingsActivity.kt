@@ -6170,6 +6170,14 @@ class SettingsActivity : AppCompatActivity() {
             val points = word.length * 10
             updateScore(points)
             val bonus = bonusSurprise(trouve?.canonical, points)
+            // Un seul son pour le mot, au cran le plus haut (64.0.0) : le
+            // bonus est un grand moment. La grille finie vibre en plus, sans
+            // son : la pochette qui s'ouvre a les siens.
+            val finie = wordsFound == currentPuzzle?.words?.size
+            view?.let { v ->
+                Sensations.jouer(v, if (bonus != null) Sensations.Geste.GRAND_MOMENT else Sensations.Geste.MOT_TROUVE)
+                if (finie) Sensations.jouer(v, Sensations.Geste.GRILLE_FINIE, delai = 110L)
+            }
             
             // Vérifier si tous les mots sont trouvés
             // Toast.setGravity() est ignoré par le système depuis Android 11 : on utilise
