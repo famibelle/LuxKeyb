@@ -567,6 +567,7 @@
     <string name="sa_domaj">😔 Domaj !</string>
     <string name="sa_le_mot_etait">Le mot était : %1$s</string>
     <string name="sa_chaque_phrase_est_une_phrase">Chaque phrase est une phrase luxembourgeoise réelle, à laquelle il manque un mot. Parmi les quatre propositions, une seule est celle qu\'a écrite l\'auteur : les trois autres sont des mots que le corpus atteste au même endroit, elles sonnent donc juste tant qu\'on ne lit pas toute la phrase.\n\nLa difficulté porte sur la fréquence du mot manquant : courant en « Facile », rare en « Difficile ».</string>
+    <string name="wuertlueck_tuiles_regle">Les tuiles : glissez une tuile dans le trou de la phrase, ou touchez-la, et elle s\'y pose. Si elle n\'entre pas, elle s\'éteint et vous réessayez ; un mot trouvé après un essai complète la phrase, mais ne rapporte ni point ni carte. Après une bonne réponse, la phrase suivante arrive seule : touchez la table pour l\'appeler plus tôt.</string>
     <string name="sa_phrases_extraites_des_corpus">Phrases extraites des corpus :\n</string>
     <string name="sa_les_phrases_du_wuertluck_ont">Les phrases du Wuertlück n\'ont pas pu être chargées.</string>
     <string name="sa_phrase_du_corpus">Phrase du corpus %1$s</string>

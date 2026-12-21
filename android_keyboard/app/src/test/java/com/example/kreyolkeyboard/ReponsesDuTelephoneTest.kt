@@ -79,7 +79,9 @@ class ReponsesDuTelephoneTest {
         fragment: androidx.fragment.app.Fragment,
         manche: (androidx.fragment.app.Fragment) -> List<Q>,
         position: (Q, Boolean) -> Int,
-        faux: Set<Int> = emptySet()
+        faux: Set<Int> = emptySet(),
+        /** Wuertlück (70.5.0) : après un essai faux, on réessaie avec la bonne tuile. */
+        reessayer: Boolean = false
     ): List<Sensations.Geste> {
         val activite = ouvrir()
         activite.supportFragmentManager.beginTransaction()
@@ -96,7 +98,17 @@ class ReponsesDuTelephoneTest {
             looper.idleFor(Duration.ofMillis(2_000))
             assertEquals("question ${i + 1} : un seul geste ($journal)", 1, journal.size)
             gestes += journal.single()
+            if (reessayer && i in faux) {
+                journal.clear()
+                choisir.invoke(fragment, position(q, true))
+                assertEquals("question ${i + 1} retrouvée après un essai : une tuile posée, sans plus",
+                    listOf(G.LETTRE), journal.toList())
+            }
+            // Wuertlück avance seul après une bonne réponse (70.5.0) : on attend
+            // la fin de l'enchaînement ; l'appel à la suite est alors sans effet.
+            looper.idleFor(Duration.ofMillis(4_000))
             if (i < questions.size - 1) suivante.invoke(fragment)
+            looper.idleFor(Duration.ofMillis(1_000))
         }
         return gestes
     }
@@ -158,7 +170,8 @@ class ReponsesDuTelephoneTest {
                 it.javaClass.getDeclaredMethod("getRound").apply { isAccessible = true }.invoke(it) as List<ClozeQuestion>
             },
             { q, juste -> q.options.indexOfFirst { (it == q.answer) == juste } },
-            faux = setOf(5)
+            faux = setOf(5),
+            reessayer = true
         )
         assertEquals(G.PALIER, gestes[1])
         assertEquals("l'erreur ne fait rien", G.ESSAI_RATE, gestes[5])
