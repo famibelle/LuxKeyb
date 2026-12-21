@@ -610,7 +610,7 @@
     <string name="sa_sans_une_seule_reprise">without a single correction</string>
     <string name="sa_bien_joue">well played</string>
     <string name="sa_grille_bouclee">grid complete</string>
-    <string name="sa_grille_terminee_mots">🎉 Grid complete: %1$s words\n⭐</string>
+    <string name="sa_grille_terminee_mots">🎉 Grid complete: %1$s words</string>
     <string name="sa_un_mot_est_la_mauvaise">❌ A word is in the wrong place. Take it out and try again.</string>
     <string name="sa_mot_gagne">Word won: %1$s, %2$s</string>
     <string name="sa_solution_affichee_cette_grille_ne">💡 Solution shown: this grid doesn\'t count.</string>
@@ -1106,4 +1106,5 @@
     <string name="bonus_chances_brillant">🎁 Word found: ✨ shine 1 in %d</string>
     <string name="bonus_regle_brillant">Surprise bonus: each word found has 1 chance in 5 of getting a shine on its card. Chance never changes a card\'s rarity: it stays that of the word.</string>
     <string name="etoiles_regle_grille">Stars: three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word found has 1 chance in 20 of getting a shine on its card.</string>
+    <string name="etoiles_regle_wuertplaz">Stars: three for a grid finished without taking back a word, two with one or two take-backs, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word locked in has 1 chance in 20 of getting a shine on its card.</string>
 </resources>
