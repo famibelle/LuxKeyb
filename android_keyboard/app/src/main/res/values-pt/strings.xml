@@ -532,6 +532,7 @@
     <string name="wuertsich_trouve">encontrada</string>
     <string name="wuertsich_indice">💡 Pista · %d</string>
     <string name="wuertsich_indice_regle">As pistas: %d por grelha. Uma pista rodeia a primeira letra de uma palavra que falta encontrar; essa palavra dá então metade dos pontos, mas entra no seu caderno como as outras.</string>
+    <string name="kraizwuert_indice_regle">As pistas: %d por grelha. Uma pista escreve a próxima letra certa da palavra escolhida; a palavra continua por acabar e entra no seu caderno como as outras.</string>
     <string name="wuertsich_indice_annonce">Pista: %1$s começa na linha %2$d, coluna %3$d</string>
     <string name="sa_erreur_lors_de_la_generation">Erro ao criar a grelha</string>
     <string name="sa_mots_luxembourgeois">🎯 Palavras luxemburguesas</string>
@@ -610,7 +611,7 @@
     <string name="sa_grille_terminee_mots_sur">🎉 Grelha concluída: %1$s palavras em %1$s!</string>
     <string name="sa_un_substantif_hors_de_la">✅ %1$s: um substantivo, fora da grelha mantém a maiúscula.</string>
     <string name="sa_ecrit_en_minuscules">✅ %1$s: escreve-se em minúsculas.</string>
-    <string name="sa_ce_est_pas_le_mot">❌ Não é a palavra esperada. Apague e tente outra vez.</string>
+    <string name="sa_ce_est_pas_le_mot">Não é a palavra esperada. Apague e tente outra vez.</string>
     <string name="sa_solution_affichee_cette_grille_ne_2">💡 Solução mostrada: esta grelha não conta.</string>
     <string name="sa_lettres_2">"%1$s  ·  %2$s letras"</string>
     <string name="sa_ce_que_vous_avez_gagne_2">📖 O que ganhou</string>

@@ -532,6 +532,7 @@
     <string name="wuertsich_trouve">fonnt</string>
     <string name="wuertsich_indice">💡 Hiweis · %d</string>
     <string name="wuertsich_indice_regle">D\'Hiweiser: %d pro Gitter. En Hiweis kreest den éischte Buschtaf vun engem Wuert an, dat nach ze fannen ass; dëst Wuert bréngt dann d\'Hallschent vu senge Punkten, kënnt awer wéi déi aner an Äre Carnet.</string>
+    <string name="kraizwuert_indice_regle">D\'Hiweiser: %d pro Gitter. En Hiweis schreift den nächste richtege Buschtaf vum gewielte Wuert; d\'Wuert bleift ze fäerdegen, an et kënnt an Äre Carnet wéi déi aner.</string>
     <string name="wuertsich_indice_annonce">Hiweis: %1$s fänkt an der Zeil %2$d, Kolonn %3$d un</string>
     <string name="sa_erreur_lors_de_la_generation">Feeler beim Maache vum Gitter</string>
     <string name="sa_mots_luxembourgeois">🎯 Lëtzebuergesch Wierder</string>
@@ -610,7 +611,7 @@
     <string name="sa_grille_terminee_mots_sur">🎉 Gitter fäerdeg: %1$s vun %1$s Wierder!</string>
     <string name="sa_un_substantif_hors_de_la">✅ %1$s: e Substantiv, baussent dem Gitter behält et säi grousse Buschtaf.</string>
     <string name="sa_ecrit_en_minuscules">✅ %1$s: gëtt kleng geschriwwen.</string>
-    <string name="sa_ce_est_pas_le_mot">❌ Dat ass net dat gesichte Wuert. Läscht et a probéiert nach eng Kéier.</string>
+    <string name="sa_ce_est_pas_le_mot">Dat ass net dat gesichte Wuert. Läscht et a probéiert nach eng Kéier.</string>
     <string name="sa_solution_affichee_cette_grille_ne_2">💡 Léisung gewisen: Dëst Gitter zielt net.</string>
     <string name="sa_lettres_2">"%1$s  ·  %2$s Buschtawen"</string>
     <string name="sa_ce_que_vous_avez_gagne_2">📖 Wat Dir gewonnen hutt</string>

@@ -536,6 +536,7 @@
     <string name="wuertsich_trouve">found</string>
     <string name="wuertsich_indice">💡 Hint · %d</string>
     <string name="wuertsich_indice_regle">Hints: %d per grid. A hint circles the first letter of a word still to find; that word then earns half its points, but goes into your notebook like the others.</string>
+    <string name="kraizwuert_indice_regle">Hints: %d per grid. A hint writes the next correct letter of the chosen word; the word still has to be finished, and it joins your notebook like the others.</string>
     <string name="wuertsich_indice_annonce">Hint: %1$s starts at row %2$d, column %3$d</string>
     <string name="sa_erreur_lors_de_la_generation">Error while creating the grid</string>
     <string name="sa_mots_luxembourgeois">🎯 Luxembourgish words</string>
@@ -614,7 +615,7 @@
     <string name="sa_grille_terminee_mots_sur">🎉 Grid complete: %1$s words out of %1$s!</string>
     <string name="sa_un_substantif_hors_de_la">✅ %1$s: a noun, so outside the grid it keeps its capital.</string>
     <string name="sa_ecrit_en_minuscules">✅ %1$s: written in lower case.</string>
-    <string name="sa_ce_est_pas_le_mot">❌ That\'s not the expected word. Clear it and try again.</string>
+    <string name="sa_ce_est_pas_le_mot">That\'s not the expected word. Clear it and try again.</string>
     <string name="sa_solution_affichee_cette_grille_ne_2">💡 Solution shown: this grid doesn\'t count.</string>
     <string name="sa_lettres_2">"%1$s  ·  %2$s letters"</string>
     <string name="sa_ce_que_vous_avez_gagne_2">📖 What you\'ve won</string>
