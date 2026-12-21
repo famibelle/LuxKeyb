@@ -1,4 +1,28 @@
 {
+  "72.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "A palavra do dia fica na sua saqueta até a abrir",
+            "texte": "O separador «Mäi Lëtzebuergesch» mostrava-a às claras, e o ecrã inicial podia mostrá-la, no dia seguinte a uma abertura, com a saqueta da véspera já rasgada. Em todo o lado, a palavra espera agora atrás de «Uma palavra espera por si»; o botão «Abrir» do separador rasga a mesma saqueta que o ecrã inicial, e a palavra revela-se nos dois."
+          },
+          {
+            "titre": "Wuertmix: a última casa de uma palavra longa já não sai do tapete",
+            "texte": "Depois de uma palavra curta, uma palavra de sete letras ou mais passava alguns píxeis para a direita."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O bloco da palavra do dia no separador Mäi Lëtzebuergesch: PALAVRA DO DIA, «Uma palavra espera por si», «Rasgue o pacote para a descobrir» e um botão castanho «Abrir».",
+        "legende": "A palavra do dia fica escondida até a sua saqueta ser rasgada."
+      }
+    ]
+  },
   "72.0.0": {
     "intro": "",
     "sections": [

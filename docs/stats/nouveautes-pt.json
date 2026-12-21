@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "72.0.0",
+ "derniere_version": "72.0.1",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "72.0.1",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "A palavra do dia fica na sua saqueta até a abrir",
+       "texte": "O separador «Mäi Lëtzebuergesch» mostrava-a às claras, e o ecrã inicial podia mostrá-la, no dia seguinte a uma abertura, com a saqueta da véspera já rasgada. Em todo o lado, a palavra espera agora atrás de «Uma palavra espera por si»; o botão «Abrir» do separador rasga a mesma saqueta que o ecrã inicial, e a palavra revela-se nos dois."
+      },
+      {
+       "titre": "Wuertmix: a última casa de uma palavra longa já não sai do tapete",
+       "texte": "Depois de uma palavra curta, uma palavra de sete letras ou mais passava alguns píxeis para a direita."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_motdujour_7201.png",
+     "alt": "O bloco da palavra do dia no separador Mäi Lëtzebuergesch: PALAVRA DO DIA, «Uma palavra espera por si», «Rasgue o pacote para a descobrir» e um botão castanho «Abrir».",
+     "legende": "A palavra do dia fica escondida até a sua saqueta ser rasgada."
+    }
+   ],
+   "image": "Screenshots/lux_motdujour_7201.png",
+   "image_alt": "O bloco da palavra do dia no separador Mäi Lëtzebuergesch: PALAVRA DO DIA, «Uma palavra espera por si», «Rasgue o pacote para a descobrir» e um botão castanho «Abrir».",
+   "image_legende": "A palavra do dia fica escondida até a sua saqueta ser rasgada.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
+  },
   {
    "version": "72.0.0",
    "date": "2026-12-21",
@@ -165,36 +199,6 @@
    "image_alt": "Animação de uma grelha do Kräizwuert. KRITESCH é escrita letra a letra, fica amarela, saltam brilhos e a etiqueta «kritesch · critique» sobe por cima dela, com uma bolha «Gutt!». Depois a palavra vertical de 6 letras: uma pista escreve o seu É, a palavra fica acabada e azul-clara, com a etiqueta «héijer · de haut rang, haut (de), haut».",
    "image_legende": "Cada palavra encontrada guarda a sua cor; uma pista escreve a próxima letra certa.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
-  },
-  {
-   "version": "71.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Zuelwuert joga-se com peças de madeira, como o Wuertlück",
-       "texte": "As quatro grafias tornam-se peças que se deslizam para a ranhura escavada por baixo do contador, ou que se tocam para lá pousarem. Uma peça que não entra abana, volta e apaga-se, sem som nem vermelho, e tenta-se outra vez; encontrado o número, o jogo diz o que estava errado na grafia tentada e como o número se decompõe. A peça certa faz saltar uma chuva de brilhos, os pontos voam até ao combo, e o carrilhão sobe meio tom a cada resposta certa seguida. Pérolas acompanham a partida, e a pergunta seguinte chega sozinha; um toque na mesa chama-a mais cedo. No fim, o balanço dá a precisão, os pontos e a melhor série sob uma chuva de confettis, e «Reler os números» repassa cada conta com a sua escrita e a sua decomposição."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_7110.gif",
-     "alt": "Animação de uma pergunta do Zuelwuert. 7 × 7 = 49 no contador; a peça «néngavéierzeg» voa para a ranhura, saltam brilhos e «+1» voa até ao combo; a palavra cai bocado a bocado, e o seu n pousa numa pequena placa (regra de Eifel). Depois 62 + 22 = 84: a peça «aachtavéierzeg» entra na ranhura, abana e volta apagada, e a peça certa «véieranachtzeg» preenche a ranhura, com a explicação do erro por baixo.",
-     "legende": "Deslizar ou tocar: a peça certa pousa na ranhura, a errada volta apagada."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_7110.gif",
-   "image_alt": "Animação de uma pergunta do Zuelwuert. 7 × 7 = 49 no contador; a peça «néngavéierzeg» voa para a ranhura, saltam brilhos e «+1» voa até ao combo; a palavra cai bocado a bocado, e o seu n pousa numa pequena placa (regra de Eifel). Depois 62 + 22 = 84: a peça «aachtavéierzeg» entra na ranhura, abana e volta apagada, e a peça certa «véieranachtzeg» preenche a ranhura, com a explicação do erro por baixo.",
-   "image_legende": "Deslizar ou tocar: a peça certa pousa na ranhura, a errada volta apagada.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
   }
  ]
 }

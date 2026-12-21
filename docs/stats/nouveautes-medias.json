@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "72.0.1": {
+    "images": [
+      {
+        "image": "Screenshots/lux_motdujour_7201.png",
+        "alt": "Le bloc du mot du jour dans l'onglet Mäi Lëtzebuergesch : MOT DU JOUR, « Un mot vous attend », « Déchirez la pochette pour le découvrir » et un bouton brun « Ouvrir ».",
+        "legende": "Le mot du jour reste caché tant que sa pochette n'est pas déchirée."
+      }
+    ]
+  },
   "72.0.0": {
     "images": [
       {

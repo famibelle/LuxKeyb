@@ -1,4 +1,28 @@
 {
+  "72.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The word of the day stays in its pack until you open it",
+            "texte": "The “Mäi Lëtzebuergesch” tab showed it in plain sight, and the home screen could show it, the day after an opening, with the previous day's pack already torn. Everywhere, the word now waits behind “A word is waiting for you”; the tab's “Open” button tears the same pack as the home screen, and the word is revealed on both."
+          },
+          {
+            "titre": "Wuertmix: the last box of a long word no longer sticks out of the mat",
+            "texte": "After a short word, a word of seven letters or more overflowed by a few pixels on the right."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The word of the day block in the Mäi Lëtzebuergesch tab: WORD OF THE DAY, “A word is waiting for you”, “Tear the pack open to discover it” and a brown “Open” button.",
+        "legende": "The word of the day stays hidden until its pack is torn."
+      }
+    ]
+  },
   "72.0.0": {
     "intro": "",
     "sections": [

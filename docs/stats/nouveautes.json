@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "72.0.0",
+ "derniere_version": "72.0.1",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "72.0.1",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Le mot du jour reste dans sa pochette tant qu'on ne l'a pas ouverte",
+       "texte": "L'onglet « Mäi Lëtzebuergesch » le montrait en clair, et l'accueil pouvait le montrer, le lendemain d'une ouverture, avec la pochette de la veille déjà déchirée. Partout, le mot attend maintenant derrière « Un mot vous attend » ; le bouton « Ouvrir » de l'onglet déchire la même pochette que l'accueil, et le mot se découvre des deux côtés."
+      },
+      {
+       "titre": "Wuertmix : la dernière case d'un mot long ne dépasse plus du tapis",
+       "texte": "Après un mot court, un mot de sept lettres ou plus débordait de quelques pixels à droite."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_motdujour_7201.png",
+     "alt": "Le bloc du mot du jour dans l'onglet Mäi Lëtzebuergesch : MOT DU JOUR, « Un mot vous attend », « Déchirez la pochette pour le découvrir » et un bouton brun « Ouvrir ».",
+     "legende": "Le mot du jour reste caché tant que sa pochette n'est pas déchirée."
+    }
+   ],
+   "image": "Screenshots/lux_motdujour_7201.png",
+   "image_alt": "Le bloc du mot du jour dans l'onglet Mäi Lëtzebuergesch : MOT DU JOUR, « Un mot vous attend », « Déchirez la pochette pour le découvrir » et un bouton brun « Ouvrir ».",
+   "image_legende": "Le mot du jour reste caché tant que sa pochette n'est pas déchirée.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
+  },
   {
    "version": "72.0.0",
    "date": "2026-12-21",
@@ -165,36 +199,6 @@
    "image_alt": "Animation d'une grille de Kräizwuert. KRITESCH s'écrit lettre à lettre, passe au jaune, une gerbe de paillettes jaillit et l'étiquette « kritesch · critique » monte au-dessus, avec une bulle « Gutt ! ». Puis le mot vertical de 6 lettres : un indice écrit son É, le mot s'achève et passe au bleu ciel, avec l'étiquette « héijer · de haut rang, haut (de), haut ».",
    "image_legende": "Chaque mot trouvé garde sa couleur ; un indice écrit la prochaine bonne lettre.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
-  },
-  {
-   "version": "71.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Zuelwuert se joue avec des tuiles de bois, comme Wuertlück",
-       "texte": "Les quatre orthographes deviennent des tuiles qu'on glisse dans la fente creusée sous le compteur, ou qu'on touche pour qu'elles s'y posent. Une tuile qui n'entre pas se dandine, revient et s'éteint, sans son ni rouge, et l'on réessaie ; une fois le nombre trouvé, le jeu dit ce qui clochait dans l'orthographe essayée, puis comment le nombre se décompose. La bonne tuile fait jaillir une gerbe de paillettes, ses points s'envolent jusqu'au combo, et le carillon monte d'un demi-ton à chaque bonne réponse d'affilée. Des perles suivent la manche, et la question suivante vient seule ; un toucher sur la table l'appelle plus tôt. À la fin, le bilan donne la précision, les points et la meilleure série sous une pluie de confettis, et « Relire les nombres » fait repasser chaque opération avec son écriture et sa décomposition."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_7110.gif",
-     "alt": "Animation d'une question de Zuelwuert. 7 × 7 = 49 sur le compteur ; la tuile « néngavéierzeg » vole jusqu'à la fente, des paillettes jaillissent et « +1 » s'envole vers le combo ; le mot tombe morceau par morceau, son n posé sur une petite plaquette (règle d'Eifel). Puis 62 + 22 = 84 : la tuile « aachtavéierzeg » entre dans la fente, se dandine et revient éteinte, et la bonne tuile « véieranachtzeg » remplit la fente, avec l'explication de l'erreur dessous.",
-     "legende": "Glisser ou toucher : la bonne tuile se pose dans la fente, la mauvaise revient éteinte."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_7110.gif",
-   "image_alt": "Animation d'une question de Zuelwuert. 7 × 7 = 49 sur le compteur ; la tuile « néngavéierzeg » vole jusqu'à la fente, des paillettes jaillissent et « +1 » s'envole vers le combo ; le mot tombe morceau par morceau, son n posé sur une petite plaquette (règle d'Eifel). Puis 62 + 22 = 84 : la tuile « aachtavéierzeg » entre dans la fente, se dandine et revient éteinte, et la bonne tuile « véieranachtzeg » remplit la fente, avec l'explication de l'erreur dessous.",
-   "image_legende": "Glisser ou toucher : la bonne tuile se pose dans la fente, la mauvaise revient éteinte.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
   }
  ]
 }

@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "72.0.0",
+ "derniere_version": "72.0.1",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "72.0.1",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Das Wort des Tages bleibt in seinem Päckchen, bis man es öffnet",
+       "texte": "Der Reiter „Mäi Lëtzebuergesch“ zeigte es offen, und der Startbildschirm konnte es am Tag nach einer Öffnung zeigen, mit dem schon aufgerissenen Päckchen vom Vortag. Überall wartet das Wort jetzt hinter „Ein Wort wartet auf Sie“; die Schaltfläche „Öffnen“ des Reiters reißt dasselbe Päckchen auf wie der Startbildschirm, und das Wort zeigt sich an beiden Stellen."
+      },
+      {
+       "titre": "Wuertmix: Das letzte Feld eines langen Wortes ragt nicht mehr über die Matte hinaus",
+       "texte": "Nach einem kurzen Wort stand ein Wort mit sieben oder mehr Buchstaben rechts um ein paar Pixel über."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_motdujour_7201.png",
+     "alt": "Der Block mit dem Wort des Tages im Reiter Mäi Lëtzebuergesch: WORT DES TAGES, „Ein Wort wartet auf Sie“, „Reißen Sie das Kartenpäckchen auf, um es zu entdecken“ und eine braune Schaltfläche „Öffnen“.",
+     "legende": "Das Wort des Tages bleibt verborgen, bis sein Päckchen aufgerissen ist."
+    }
+   ],
+   "image": "Screenshots/lux_motdujour_7201.png",
+   "image_alt": "Der Block mit dem Wort des Tages im Reiter Mäi Lëtzebuergesch: WORT DES TAGES, „Ein Wort wartet auf Sie“, „Reißen Sie das Kartenpäckchen auf, um es zu entdecken“ und eine braune Schaltfläche „Öffnen“.",
+   "image_legende": "Das Wort des Tages bleibt verborgen, bis sein Päckchen aufgerissen ist.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
+  },
   {
    "version": "72.0.0",
    "date": "2026-12-21",
@@ -165,36 +199,6 @@
    "image_alt": "Animation eines Kräizwuert-Gitters. KRITESCH wird Buchstabe für Buchstabe getippt, färbt sich gelb, Glitzer sprüht und das Schild „kritesch · critique“ steigt darüber auf, mit einer „Gutt!“-Blase. Dann das senkrechte Wort mit 6 Buchstaben: Ein Tipp schreibt sein É, das Wort wird fertig und färbt sich hellblau, mit dem Schild „héijer · de haut rang, haut (de), haut“.",
    "image_legende": "Jedes gefundene Wort behält seine Farbe; ein Tipp schreibt den nächsten richtigen Buchstaben.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
-  },
-  {
-   "version": "71.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Zuelwuert wird mit Holzplättchen gespielt, wie Wuertlück",
-       "texte": "Die vier Schreibweisen werden zu Plättchen, die man in den Schlitz unter dem Zähler schiebt oder antippt, damit sie sich dort hinlegen. Ein Plättchen, das nicht passt, wackelt, kehrt zurück und verblasst, ohne Ton und ohne Rot, und man versucht es noch einmal; ist die Zahl gefunden, sagt das Spiel, was an der versuchten Schreibweise nicht stimmte, und wie sich die Zahl zusammensetzt. Das richtige Plättchen lässt Glitzer sprühen, seine Punkte fliegen zur Combo, und das Glockenspiel steigt mit jeder richtigen Antwort in Folge um einen Halbton. Perlen begleiten die Runde, und die nächste Frage kommt von selbst; ein Tippen auf den Tisch holt sie früher. Am Ende zeigt die Bilanz Genauigkeit, Punkte und beste Serie unter einem Konfettiregen, und „Die Zahlen noch einmal lesen“ geht jede Rechnung mit ihrer Schreibweise und Zerlegung durch."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_7110.gif",
-     "alt": "Animation einer Zuelwuert-Frage. 7 × 7 = 49 auf dem Zähler; das Plättchen „néngavéierzeg“ fliegt in den Schlitz, Glitzer sprüht und „+1“ fliegt zur Combo; das Wort fällt Stück für Stück, sein n landet auf einem kleinen Schild (Eifeler Regel). Dann 62 + 22 = 84: das Plättchen „aachtavéierzeg“ geht in den Schlitz, wackelt und kommt verblasst zurück, und das richtige Plättchen „véieranachtzeg“ füllt den Schlitz, darunter die Erklärung des Fehlers.",
-     "legende": "Schieben oder tippen: Das richtige Plättchen legt sich in den Schlitz, das falsche kehrt verblasst zurück."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_7110.gif",
-   "image_alt": "Animation einer Zuelwuert-Frage. 7 × 7 = 49 auf dem Zähler; das Plättchen „néngavéierzeg“ fliegt in den Schlitz, Glitzer sprüht und „+1“ fliegt zur Combo; das Wort fällt Stück für Stück, sein n landet auf einem kleinen Schild (Eifeler Regel). Dann 62 + 22 = 84: das Plättchen „aachtavéierzeg“ geht in den Schlitz, wackelt und kommt verblasst zurück, und das richtige Plättchen „véieranachtzeg“ füllt den Schlitz, darunter die Erklärung des Fehlers.",
-   "image_legende": "Schieben oder tippen: Das richtige Plättchen legt sich in den Schlitz, das falsche kehrt verblasst zurück.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
   }
  ]
 }

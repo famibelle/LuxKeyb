@@ -1,4 +1,28 @@
 {
+  "72.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Das Wort des Tages bleibt in seinem Päckchen, bis man es öffnet",
+            "texte": "Der Reiter „Mäi Lëtzebuergesch“ zeigte es offen, und der Startbildschirm konnte es am Tag nach einer Öffnung zeigen, mit dem schon aufgerissenen Päckchen vom Vortag. Überall wartet das Wort jetzt hinter „Ein Wort wartet auf Sie“; die Schaltfläche „Öffnen“ des Reiters reißt dasselbe Päckchen auf wie der Startbildschirm, und das Wort zeigt sich an beiden Stellen."
+          },
+          {
+            "titre": "Wuertmix: Das letzte Feld eines langen Wortes ragt nicht mehr über die Matte hinaus",
+            "texte": "Nach einem kurzen Wort stand ein Wort mit sieben oder mehr Buchstaben rechts um ein paar Pixel über."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Block mit dem Wort des Tages im Reiter Mäi Lëtzebuergesch: WORT DES TAGES, „Ein Wort wartet auf Sie“, „Reißen Sie das Kartenpäckchen auf, um es zu entdecken“ und eine braune Schaltfläche „Öffnen“.",
+        "legende": "Das Wort des Tages bleibt verborgen, bis sein Päckchen aufgerissen ist."
+      }
+    ]
+  },
   "72.0.0": {
     "intro": "",
     "sections": [

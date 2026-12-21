@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "72.0.0",
+ "derniere_version": "72.0.1",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "72.0.1",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "The word of the day stays in its pack until you open it",
+       "texte": "The “Mäi Lëtzebuergesch” tab showed it in plain sight, and the home screen could show it, the day after an opening, with the previous day's pack already torn. Everywhere, the word now waits behind “A word is waiting for you”; the tab's “Open” button tears the same pack as the home screen, and the word is revealed on both."
+      },
+      {
+       "titre": "Wuertmix: the last box of a long word no longer sticks out of the mat",
+       "texte": "After a short word, a word of seven letters or more overflowed by a few pixels on the right."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_motdujour_7201.png",
+     "alt": "The word of the day block in the Mäi Lëtzebuergesch tab: WORD OF THE DAY, “A word is waiting for you”, “Tear the pack open to discover it” and a brown “Open” button.",
+     "legende": "The word of the day stays hidden until its pack is torn."
+    }
+   ],
+   "image": "Screenshots/lux_motdujour_7201.png",
+   "image_alt": "The word of the day block in the Mäi Lëtzebuergesch tab: WORD OF THE DAY, “A word is waiting for you”, “Tear the pack open to discover it” and a brown “Open” button.",
+   "image_legende": "The word of the day stays hidden until its pack is torn.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
+  },
   {
    "version": "72.0.0",
    "date": "2026-12-21",
@@ -165,36 +199,6 @@
    "image_alt": "Animation of a Kräizwuert grid. KRITESCH is typed letter by letter, turns yellow, glitter bursts out and the label “kritesch · critique” rises above it, with a “Gutt!” bubble. Then the 6-letter word going down: a hint writes its É, the word is finished and turns light blue, with the label “héijer · de haut rang, haut (de), haut”.",
    "image_legende": "Each word found keeps its colour; a hint writes the next right letter.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.2.0"
-  },
-  {
-   "version": "71.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Zuelwuert is played with wooden tiles, like Wuertlück",
-       "texte": "The four spellings become tiles that you slide into the slot carved under the counter, or tap so they settle there. A tile that doesn't fit wobbles, goes back and fades, with no sound and no red, and you try again; once the number is found, the game tells what was wrong with the spelling you tried, then how the number breaks down. The right tile sets off a burst of glitter, its points fly up to the combo, and the chime rises a semitone with each correct answer in a row. Beads follow the round, and the next question comes on its own; a tap on the table brings it sooner. At the end, the summary gives your accuracy, points and best streak under a shower of confetti, and “Read the numbers again” goes back over each sum with its spelling and its breakdown."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_7110.gif",
-     "alt": "Animation of a Zuelwuert question. 7 × 7 = 49 on the counter; the tile “néngavéierzeg” flies into the slot, glitter bursts out and “+1” flies to the combo; the word falls letter group by letter group, its n landing on a small plate (Eifel rule). Then 62 + 22 = 84: the tile “aachtavéierzeg” goes into the slot, wobbles and comes back faded, and the right tile “véieranachtzeg” fills the slot, with the explanation of the mistake underneath.",
-     "legende": "Slide or tap: the right tile settles in the slot, the wrong one goes back and fades."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_7110.gif",
-   "image_alt": "Animation of a Zuelwuert question. 7 × 7 = 49 on the counter; the tile “néngavéierzeg” flies into the slot, glitter bursts out and “+1” flies to the combo; the word falls letter group by letter group, its n landing on a small plate (Eifel rule). Then 62 + 22 = 84: the tile “aachtavéierzeg” goes into the slot, wobbles and comes back faded, and the right tile “véieranachtzeg” fills the slot, with the explanation of the mistake underneath.",
-   "image_legende": "Slide or tap: the right tile settles in the slot, the wrong one goes back and fades.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
   }
  ]
 }
