@@ -497,7 +497,10 @@ quelques lignes.
 incliné sous une lampe) a donné dix-huit idées de plus pour le sachet : le
 reflet qui suit l'inclinaison, le voile qui délave l'image, le sachet bombé,
 l'ombre portée, les plis du film, la face en couches… Elles sont détaillées
-dans `IDEES-POCHETTE.md`.
+dans `IDEES-POCHETTE.md`. Le 2026-12-21, un enregistrement du sachet qu'on
+manipule y a ajouté cinq idées de son (section E) : le froissement sous le
+doigt, le coup sourd quand on appuie, et la comparaison avec le grain de
+déchirure.
 
 ### Le son de l'ouverture
 

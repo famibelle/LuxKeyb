@@ -2,7 +2,9 @@
 
 *Noté le 2026-12-20, d'après une vidéo du propriétaire (2,9 s, 4K, muette) :
 un sachet de cartes du commerce tenu au pouce sous une lampe, et incliné
-doucement dans la main.*
+doucement dans la main. Complété le 2026-12-21 par un enregistrement du
+propriétaire (3 s) : le bruit du même geste, le sachet qu'on manipule
+(section E).*
 
 Ce fichier détaille ce que la vidéo montre et que notre pochette
 (`carnet/Dechirure.kt`) ne fait pas encore. Rien n'est codé : ce sont des
@@ -30,6 +32,7 @@ gravés de l'appli.
 - [B. Le volume du sachet](#b-le-volume-du-sachet) : idées 6 à 10
 - [C. La face du sachet](#c-la-face-du-sachet) : idées 11 à 16
 - [D. Garde-fous](#d-garde-fous) : idées 17 et 18
+- [E. Le son du sachet en main](#e-le-son-du-sachet-en-main) : idées 19 à 23
 - [Ordre de travail proposé](#ordre-de-travail-proposé)
 - [Comment vérifier](#comment-vérifier)
 - [Ce qu'on ne reprend pas](#ce-quon-ne-reprend-pas)
@@ -406,9 +409,9 @@ flotter, et c'est tout.
 
 **Coût.** Un dégradé radial de plus, seulement pendant le contact.
 
-**Retour haptique.** Le sachet ne fait aucun bruit sur la vidéo. Un tic
-haptique très léger au premier contact (comme `KeyFeedback`) suffirait ; pas
-de son de froissement à ajouter sans l'avoir écouté sur le téléphone.
+**Retour haptique et son.** Un tic haptique très léger au premier contact,
+et le coup sourd du film qui cède : voir l'idée 20, d'après l'enregistrement
+du 2026-12-21.
 
 ---
 
@@ -623,6 +626,249 @@ le comportement actuel de `respirer`, étendu aux nouveautés.
 
 ---
 
+## E. Le son du sachet en main
+
+*Noté le 2026-12-21, d'après un enregistrement du propriétaire : 2,97 s,
+AAC stéréo à 48 kHz, enregistré au téléphone. On entend le sachet qu'on
+tient et qu'on fait bouger dans la main, comme sur la vidéo ; on ne
+l'ouvre pas.*
+
+L'enregistrement a été **analysé, pas écouté** (comme les pistes son de
+Kyara dans `IDEES-A-EXPLORER.md`, « Le son de l'ouverture ») : force image
+par image, spectre, clics comptés un par un et spectrogramme jusqu'à 16 kHz.
+
+**Le fichier n'est pas dans le dépôt**, qui est public : son nom est celui
+du lieu où il a été enregistré, donné automatiquement par l'application
+d'enregistrement du téléphone, et il garde sa date. Il reste chez le
+propriétaire, avec les autres pièces hors dépôt. Ce qui compte pour l'appli,
+ce sont les mesures ci-dessous.
+
+### Ce qu'on entend, mesuré
+
+**Trois choses, et pas une de plus :**
+
+1. **Un chapelet de clics**, du début à 2,45 s, puis plus rien. C'est le
+   froissement du film : il dure exactement le temps que la main bouge.
+2. **Des passages plus aigus et plus serrés**, là où le film frotte au lieu
+   de se plier.
+3. **Quelques coups sourds**, graves, là où les doigts appuient sur le
+   sachet.
+
+| Mesure | Valeur |
+|---|---|
+| Durée active | 0 à 2,45 s ; ensuite seulement le fond de la pièce |
+| Clics | 114 nettement au-dessus du fond (+12 dB), soit **environ 46 par seconde** |
+| Régularité | 8 à 13 clics par quart de seconde, sans pause : un flot continu, pas des rafales |
+| Écart entre deux clics | 15 ms en médiane, 6 ms au plus serré |
+| Durée d'un clic | **2 ms** en médiane, 11 ms pour les plus longs |
+| Hauteur des clics | du grave jusqu'à **15 kHz** (traits verticaux sur le spectrogramme) |
+| Passages frottés | 0,10–0,20 s, 0,95–1,10 s et 2,10–2,40 s : plus de la moitié de l'énergie au-dessus de 4 kHz, centre vers 4 à 5 kHz |
+| Coups sourds | à 0,43 s, **0,61 s** (le plus fort, +32 dB sur le fond grave), 1,32 s et 1,46–1,51 s |
+| Forme d'un coup sourd | **doublé** : deux impulsions graves à 6 à 9 ms d'écart (trois à 1,49–1,51 s) |
+| Crête du fichier | −2,8 dBFS, à 1,01 s, sur un clic d'un passage frotté |
+| Force moyenne | −25 à −35 dB pendant le froissement ; −40 dB pour le fond de la pièce |
+
+**Où est l'énergie** (de 0,9 à 2,4 s, sachet en mouvement) :
+
+| Bande | Part | Au-dessus du fond de la pièce |
+|---|---|---|
+| 0–250 Hz | 14 % | +12 dB (les coups sourds) |
+| 250 Hz–1 kHz | 22 % | — |
+| 1–2 kHz | 31 % | **+30 dB** |
+| 2–4 kHz | 15 % | +26 dB (2 à 8 kHz ensemble) |
+| 4–8 kHz | 13 % | |
+| 8–12 kHz | 4 % | +30 dB (8 à 16 kHz ensemble) |
+| au-dessus de 12 kHz | 1 % | |
+
+Le fond de la pièce est surtout grave (vers 300 Hz) : tout ce qui est
+au-dessus de 1 kHz est bien le sachet. Le corps du froissement est donc
+**entre 1 et 2 kHz**, avec une queue claire jusqu'à 15 kHz qui fait le
+« plastique ».
+
+**Ce que ça dit du son à fabriquer :**
+
+- Un froissement, ce sont **des clics très brefs** (2 ms), pas un souffle :
+  c'est leur nombre et leur irrégularité qui font le bruit.
+- Il **suit le geste** : il commence et s'arrête avec la main, sans traîne.
+- Le **frottement** est la même matière, plus serrée et plus aiguë.
+- **Appuyer** sur le sachet fait un coup grave doublé, le seul moment où le
+  sachet a du poids.
+
+### Ce qui existe déjà
+
+`Sensations` (46.1.0) associe à chaque geste un son et une vibration. Les
+sons du sachet y sont de la matière **film** : du bruit filtré fabriqué par
+l'appli (`Carillon.bruit`), jamais un enregistrement. Il y en a trois :
+
+- `DECHIRURE` : un grain de 12 ms, centré de 2,6 à 3,8 kHz selon
+  l'avancement, volume 0,05 à 0,07, à chaque cinquième de la déchirure ;
+- `RABAT` : un souffle de 170 ms qui balaie de 1,5 à 4,2 kHz, volume 0,09 ;
+- `ECLATS` : quatre grains de 18 ms tirés au hasard sur 280 ms.
+
+Règles de `Sensations` à garder : rien ne dépasse 400 ms ; tout reste sous
+les sons du système ; le son suit le réglage « Sons des cartes » et se tait
+en silencieux et en vibreur (`Carillon.permis`) ; la vibration suit le
+réglage « Vibration » du clavier.
+
+**Ce qui manque** : le sachet est muet tant qu'on ne le déchire pas. On peut
+le toucher, appuyer dessus ou le pencher sans qu'il réponde à l'oreille.
+
+---
+
+### 19. Le froissement sous le doigt
+
+**Ce qu'on entend.** Un flot de clics brefs tant que la main bouge, qui
+s'arrête net avec elle.
+
+**Aujourd'hui.** Aucun son quand le doigt se pose ou glisse sur le sachet
+ailleurs que sur les pointillés.
+
+**Ce qu'on ferait.** Un nouveau geste `Sensations.Geste.FROISSEMENT`, et
+dans `Carillon` un son fabriqué d'après les mesures :
+
+- **Le clic** : une impulsion de bruit de 1 à 4 ms (quelques-unes jusqu'à
+  10 ms), passée dans un filtre passe-bande **large** (q ≈ 0,5) dont le
+  centre est tiré entre 1,2 et 5 kHz, la plupart vers 1,5 kHz. Attaque
+  immédiate, chute exponentielle. Force tirée entre 0,4 et 1.
+- **La bouffée** : un tampon de 120 à 200 ms qui contient un chapelet de
+  clics, à des écarts tirés au hasard (loi exponentielle, plancher 6 ms).
+  Le nombre de clics suit la **vitesse du doigt** : environ 8 par seconde
+  pour un doigt lent, jusqu'à 46 par seconde (écart médian 15 ms) pour un
+  doigt rapide, comme sur l'enregistrement.
+- **Le frottement** : quand le doigt va vite, un clic sur trois est plus
+  aigu (centre 4 à 5 kHz) et les écarts se resserrent : c'est la texture
+  des passages frottés.
+- **Une bouffée à la fois** : on n'en relance une que quand la précédente
+  finit et que le doigt bouge encore. Le doigt s'arrête, le son s'arrête
+  dans les 200 ms, sans traîne.
+- **Volume** : 0,03 à 0,05, au niveau du grain de déchirure. Le froissement
+  accompagne, il ne doit jamais couvrir le rabat (0,09) ni le carillon.
+- **Vibration** : aucune pour les clics (des dizaines de secousses par
+  seconde feraient du bruit, pas du relief) ; seulement le coup sourd de
+  l'idée 20.
+- Comme `eclats`, le hasard change à chaque bouffée : un froissement qui se
+  répète à l'identique s'entend tout de suite.
+
+**Quand.** Avant la déchirure, quand le doigt glisse sur le corps du sachet.
+Sur les pointillés, c'est le grain de déchirure qui parle : les deux ne se
+superposent pas.
+
+**Coût.** Un tampon de quelques milliers d'échantillons fabriqué à chaque
+bouffée (le filtre de `bruit` est déjà écrit), joué comme les autres sons de
+`Sensations`.
+
+**Animations réduites.** Le son ne dépend pas des animations : il suit
+« Sons des cartes ».
+
+---
+
+### 20. Le coup sourd du doigt qui appuie
+
+**Ce qu'on entend.** À 0,43, 0,61, 1,32 et 1,46–1,51 s, un coup grave, sous
+250 Hz, **doublé** (deux impulsions à 6 à 9 ms d'écart), parfois suivi de
+quelques clics. C'est le plus fort de l'enregistrement dans le grave.
+
+**Aujourd'hui.** Le doigt qui se pose arrête seulement le flottement.
+
+**Ce qu'on ferait.** Un geste `Sensations.Geste.PRESSION`, joué quand le
+doigt se pose sur le sachet (pas sur les pointillés) :
+
+- deux impulsions graves (une sinusoïde de 90 à 140 Hz qui s'éteint en 30 à
+  40 ms, ou du bruit passe-bas sous 250 Hz), la seconde 6 à 9 ms après la
+  première et un peu plus faible ;
+- deux ou trois clics du froissement juste après (le film qui cède) ;
+- une vibration très légère (environ 0,10, entre `RETOURNEMENT` et
+  `DECHIRURE`) ;
+- volume 0,05 à 0,07.
+
+Il va avec le creux sous le doigt de l'idée 10 : on voit le film céder, on
+l'entend, on le sent.
+
+**Attention.** Les petits haut-parleurs de téléphone rendent mal le grave :
+sur le A21s, le coup sourd risque de n'être qu'un petit « toc ». Les clics
+qui le suivent portent alors l'information. À écouter sur l'appareil.
+
+---
+
+### 21. Un froissement quand on penche le téléphone
+
+**Ce qu'on entend.** Sur l'enregistrement, le sachet froisse pendant toute
+la manipulation, c'est-à-dire pendant qu'on l'incline.
+
+**Ce qu'on ferait.** Quand la pochette suit l'inclinaison (idée 1), une
+courte bouffée de froissement (2 à 5 clics) quand le téléphone pivote
+**vite** : au-dessus d'un seuil de vitesse angulaire, jamais pour un
+mouvement lent.
+
+**Risques, et pourquoi c'est à décider.**
+- Dans un bus ou en marchant, le téléphone bouge tout le temps : le sachet
+  grésillerait sans arrêt. Il faut un seuil haut et un plafond (pas plus
+  d'une bouffée par seconde).
+- Un sachet qu'on ne touche pas ne fait pas de bruit dans la vraie vie : sur
+  l'écran, le sachet ne bouge pas vraiment, c'est la lumière qui bouge.
+  L'oreille risque de trouver ça faux.
+
+Proposition : ne pas le faire tant que les idées 19 et 20 n'ont pas été
+entendues sur le téléphone. S'il est fait, le couper par défaut au-dessus
+d'une bouffée par seconde.
+
+---
+
+### 22. Le grain de déchirure, à comparer
+
+**Ce qu'on entend.** L'enregistrement ne contient **pas** de déchirure : on
+ne peut donc pas en déduire le bon son de déchirure. Mais il dit ce qu'est
+la matière du film : des clics de **2 ms**, larges, jusqu'à 15 kHz.
+
+**Aujourd'hui.** Le grain de déchirure dure **12 ms**, dans une bande assez
+étroite (2,6 à 3,8 kHz) : un son plus doux et plus « tonal » que le film
+enregistré.
+
+**Ce qu'on ferait.**
+- Fabriquer une planche de trois fichiers à écouter côte à côte (avec
+  `CarillonTest` et `-Pplanche`, comme pour les sons de l'idée 24 de
+  `IDEES-A-EXPLORER.md`) : le grain actuel, un froissement de l'idée 19, et
+  un grain de déchirure refait à 3 ms avec une bande plus large.
+- **Ne rien changer sans les avoir fait écouter au propriétaire** : un grain
+  de 12 ms est peut-être plus agréable qu'un vrai clic, à force d'être
+  répété tous les cinquièmes.
+- Demander au propriétaire un **deuxième enregistrement : la déchirure
+  elle-même**, sachet près du téléphone, dans une pièce calme. C'est la
+  seule mesure qui permettrait de régler ce grain.
+
+---
+
+### 23. Fabriquer le son, plutôt que lire l'enregistrement
+
+**La question.** L'enregistrement appartient au propriétaire : on aurait le
+droit de le mettre dans l'appli. Faut-il le faire ?
+
+**Proposition : non, on le fabrique.**
+- La règle de `Sensations` est que les sons sont fabriqués par l'appli, et
+  les trois sons du sachet le sont déjà : un son lu à côté de sons fabriqués
+  s'entendrait.
+- L'enregistrement est **une seule prise de 3 s** : rejoué, ou coupé en
+  morceaux, il se répète et l'oreille le reconnaît vite. Un froissement
+  fabriqué change à chaque fois (idée 19).
+- Il contient le fond de la pièce (−40 dB, grave) qu'il faudrait nettoyer.
+- Il faudrait le livrer dans l'APK (quelques dizaines de Ko) et en garder
+  la source ; un son fabriqué ne pèse rien.
+
+L'enregistrement sert de **référence** : une fois le son de l'idée 19
+fabriqué, on mesure de la même façon (clics par seconde, durée des clics,
+répartition entre les bandes) et on compare aux tableaux ci-dessus.
+
+**Comment vérifier.**
+- Les fichiers de la planche (idée 22) écoutés par le propriétaire avant
+  toute intégration.
+- Sur le A21s, haut-parleur et écouteurs : le froissement doit se lire
+  « plastique » et pas « grésillement de radio » ; le coup sourd doit
+  rester audible ou être porté par ses clics.
+- Téléphone en silencieux, en vibreur, et « Sons des cartes » coupé : rien
+  ne doit sonner.
+
+---
+
 ## Ordre de travail proposé
 
 | Étape | Idées | Pourquoi d'abord | Taille |
@@ -635,6 +881,8 @@ le comportement actuel de `respirer`, étendu aux nouveautés.
 | 6 | **11** bords irisés, **12** rayons, **5** heure | Habillage | Petite à moyenne |
 | 7 | **7** perspective | Demande peut-être de séparer le sachet dans une vue fille | Moyenne |
 | 8 | **13** théâtre de papier | Le plus beau, le plus long ; demande des décisions | Grande |
+| Son | **20** coup sourd, puis **19** froissement sous le doigt | Se branchent sur `Sensations` ; à écouter avant d'intégrer. **20** va avec **10**, **19** avec **1** | Petite à moyenne |
+| Son, plus tard | **21** froissement à l'inclinaison, **22** grain de déchirure | Demandent d'avoir entendu **19** sur le téléphone | Petite |
 
 Les idées **17** et **18** s'appliquent à chaque étape.
 
@@ -666,8 +914,7 @@ Les idées **17** et **18** s'appliquent à chaque étape.
   grand, pastille ronde, coins triangulaires), jamais l'habillage.
 - **L'âge** « 6+ » dans l'appli : il n'a de sens que sur l'emballage
   imprimé, où il relève de la skill `conformite-jouet`.
-- **Un son de froissement** : la vidéo est muette, il n'y a rien à écouter.
-  Si on en veut un, il faudra l'enregistrer et le juger à part (voir
-  « Le son de l'ouverture » dans `IDEES-A-EXPLORER.md`).
+- **L'enregistrement lui-même** dans l'appli : on fabrique le son à partir
+  de ses mesures (section E, idée 23).
 - **Le pouce dessiné** : on ne dessine pas de main ; c'est le doigt réel de
   l'utilisateur qui tient le sachet (idée 10).
