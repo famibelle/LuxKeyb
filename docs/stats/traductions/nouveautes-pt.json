@@ -1,4 +1,37 @@
 {
+  "58.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertplaz guarda o seu recorde",
+            "texte": "As estrelas do fim da grelha (três sem retirar nenhuma palavra, duas com uma ou duas retiradas, uma para além disso) aparecem agora no botão da dificuldade, e um novo recorde é anunciado."
+          },
+          {
+            "titre": "Bónus surpresa no Wuertplaz",
+            "texte": "Cada palavra fixada tem 1 hipótese em 20 de receber um brilho na sua carta. As hipóteses aparecem por baixo dos botões de dificuldade."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": null,
+            "texte": "O fim de uma grelha do Wuertplaz repetia «Grille terminée» uma vez por estrela. Agora di-lo uma vez, seguido das estrelas."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "As recompensas do Wuertplaz, em dois ecrãs. 1. A palavra UFÄNKE acabou de ser fixada: o cartão verde dá o seu sentido, «commencer, allumer», e um selo castanho com rebordo dourado, «Bonus surprise !», anuncia «Un brillant sur la carte ufänke». Por baixo dos botões de dificuldade, a linha «Mot trouvé : brillant 1 sur 20». 2. A grelha está terminada depois de uma retirada: «Grille terminée, 10 mots», depois «Nouveau record :» duas estrelas em três, «bien joué», e o botão Normal passa a mostrar as suas duas estrelas.",
+        "legende": "Um recorde por dificuldade e um brilho a ganhar em cada palavra."
+      }
+    ]
+  },
   "57.0.0": {
     "intro": "",
     "sections": [
@@ -7,7 +40,11 @@
         "points": [
           {
             "titre": "O Kräizwuert dá estrelas",
-            "texte": "Três para uma grelha sem nenhuma palavra preenchida errada, duas com uma ou duas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão de cada dificuldade. E cada palavra encontrada tem 1 hipótese em 20 de receber um brilho na sua carta; as hipóteses aparecem por baixo dos botões de dificuldade."
+            "texte": "Três para uma grelha sem nenhuma palavra preenchida errada, duas com uma ou duas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão de cada dificuldade."
+          },
+          {
+            "titre": "Bónus surpresa no Kräizwuert",
+            "texte": "Cada palavra encontrada tem 1 hipótese em 20 de receber um brilho na sua carta. As hipóteses aparecem por baixo dos botões de dificuldade."
           }
         ]
       }
