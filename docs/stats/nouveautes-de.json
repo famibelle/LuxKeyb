@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.10.0",
+ "derniere_version": "71.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Zuelwuert wird mit Holzplättchen gespielt, wie Wuertlück",
+       "texte": "Die vier Schreibweisen werden zu Plättchen, die man in den Schlitz unter dem Zähler schiebt oder antippt, damit sie sich dort hinlegen. Ein Plättchen, das nicht passt, wackelt, kehrt zurück und verblasst, ohne Ton und ohne Rot, und man versucht es noch einmal; ist die Zahl gefunden, sagt das Spiel, was an der versuchten Schreibweise nicht stimmte, und wie sich die Zahl zusammensetzt. Das richtige Plättchen lässt Glitzer sprühen, seine Punkte fliegen zur Combo, und das Glockenspiel steigt mit jeder richtigen Antwort in Folge um einen Halbton. Perlen begleiten die Runde, und die nächste Frage kommt von selbst; ein Tippen auf den Tisch holt sie früher. Am Ende zeigt die Bilanz Genauigkeit, Punkte und beste Serie unter einem Konfettiregen, und „Die Zahlen noch einmal lesen“ geht jede Rechnung mit ihrer Schreibweise und Zerlegung durch."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_7110.gif",
+     "alt": "Animation einer Zuelwuert-Frage. 7 × 7 = 49 auf dem Zähler; das Plättchen „néngavéierzeg“ fliegt in den Schlitz, Glitzer sprüht und „+1“ fliegt zur Combo; das Wort fällt Stück für Stück, sein n landet auf einem kleinen Schild (Eifeler Regel). Dann 62 + 22 = 84: das Plättchen „aachtavéierzeg“ geht in den Schlitz, wackelt und kommt verblasst zurück, und das richtige Plättchen „véieranachtzeg“ füllt den Schlitz, darunter die Erklärung des Fehlers.",
+     "legende": "Schieben oder tippen: Das richtige Plättchen legt sich in den Schlitz, das falsche kehrt verblasst zurück."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_7110.gif",
+   "image_alt": "Animation einer Zuelwuert-Frage. 7 × 7 = 49 auf dem Zähler; das Plättchen „néngavéierzeg“ fliegt in den Schlitz, Glitzer sprüht und „+1“ fliegt zur Combo; das Wort fällt Stück für Stück, sein n landet auf einem kleinen Schild (Eifeler Regel). Dann 62 + 22 = 84: das Plättchen „aachtavéierzeg“ geht in den Schlitz, wackelt und kommt verblasst zurück, und das richtige Plättchen „véieranachtzeg“ füllt den Schlitz, darunter die Erklärung des Fehlers.",
+   "image_legende": "Schieben oder tippen: Das richtige Plättchen legt sich in den Schlitz, das falsche kehrt verblasst zurück.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
+  },
   {
    "version": "70.10.0",
    "date": "2026-12-21",
@@ -153,36 +183,6 @@
    "image_alt": "Zwei Momente von Wuertlück. Links die dritte richtige Antwort in Folge: das Wort Streck grün im Satz „Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.“, ringsum grüne und goldene Funken, eine grüne Plakette „+2“ auf dem Weg zum Combo-Zähler bei 5 Punkten ×2, unter dem Satz die Blase „Streck · linge à repasser, trajet, ligne“ und über den Steinen der Ruf „Super!“. Rechts der gerade gespielte Joker: der Stein Dënschdeg zerfällt in Holzspäne, Mëttwoch zittert, Späne fallen unter die Schaltfläche „Joker eingesetzt“.",
    "image_legende": "Links ein gefundenes Wort, rechts der gespielte Joker.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.6.0"
-  },
-  {
-   "version": "70.5.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertlück wird mit Holzsteinen gespielt",
-       "texte": "Die vier Antwortknöpfe werden Holzsteine, die man in die Lücke im Satz zieht oder antippt, damit sie sich hineinsetzen. Die Lücke ist in den Satz eingetieft, wird orange umrandet, wenn ein Stein darüber schwebt, und das richtige Wort setzt sich grün hinein, gefolgt von seiner Übersetzung in einer Blase. Ein Stein, der nicht passt, wird grau, ohne Ton, und man versucht es noch einmal: Ein Wort, das nach einem Fehlversuch gefunden wird, vervollständigt den Satz, bringt aber weder Punkt noch Karte. Nach einer richtigen Antwort gleitet der nächste Satz von selbst herein; ein Tippen auf den Tisch holt ihn früher. Eine Perlenreihe ersetzt den Fortschrittsbalken: in der Farbe des Spiels für ein Wort, das auf Anhieb gefunden wurde, aus Holz für ein Wort nach einem Fehlversuch."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7050.png",
-     "alt": "Wuertlück vorher und nachher, beim ersten Satz. Links der alte Bildschirm: ein dünner Fortschrittsbalken, der Satz „Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.“ mit einer leeren Linie und die vier Antworten als weiße Schaltflächen untereinander. Rechts der neue: eine Perlenreihe, die erste aus Holz, der Satz „Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…“ mit dem Wort hëllefen grün in seiner Lücke, darunter die Blase „hëllefen · aider“, dann die Holzsteine: maachen nach einem Fehlversuch grau, erklären und mellen noch frei.",
-     "legende": "Links vorher, rechts jetzt."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7050.png",
-   "image_alt": "Wuertlück vorher und nachher, beim ersten Satz. Links der alte Bildschirm: ein dünner Fortschrittsbalken, der Satz „Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.“ mit einer leeren Linie und die vier Antworten als weiße Schaltflächen untereinander. Rechts der neue: eine Perlenreihe, die erste aus Holz, der Satz „Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…“ mit dem Wort hëllefen grün in seiner Lücke, darunter die Blase „hëllefen · aider“, dann die Holzsteine: maachen nach einem Fehlversuch grau, erklären und mellen noch frei.",
-   "image_legende": "Links vorher, rechts jetzt.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.5.0"
   }
  ]
 }

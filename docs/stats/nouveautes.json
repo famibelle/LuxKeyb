@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.10.0",
+ "derniere_version": "71.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Zuelwuert se joue avec des tuiles de bois, comme Wuertlück",
+       "texte": "Les quatre orthographes deviennent des tuiles qu'on glisse dans la fente creusée sous le compteur, ou qu'on touche pour qu'elles s'y posent. Une tuile qui n'entre pas se dandine, revient et s'éteint, sans son ni rouge, et l'on réessaie ; une fois le nombre trouvé, le jeu dit ce qui clochait dans l'orthographe essayée, puis comment le nombre se décompose. La bonne tuile fait jaillir une gerbe de paillettes, ses points s'envolent jusqu'au combo, et le carillon monte d'un demi-ton à chaque bonne réponse d'affilée. Des perles suivent la manche, et la question suivante vient seule ; un toucher sur la table l'appelle plus tôt. À la fin, le bilan donne la précision, les points et la meilleure série sous une pluie de confettis, et « Relire les nombres » fait repasser chaque opération avec son écriture et sa décomposition."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_7110.gif",
+     "alt": "Animation d'une question de Zuelwuert. 7 × 7 = 49 sur le compteur ; la tuile « néngavéierzeg » vole jusqu'à la fente, des paillettes jaillissent et « +1 » s'envole vers le combo ; le mot tombe morceau par morceau, son n posé sur une petite plaquette (règle d'Eifel). Puis 62 + 22 = 84 : la tuile « aachtavéierzeg » entre dans la fente, se dandine et revient éteinte, et la bonne tuile « véieranachtzeg » remplit la fente, avec l'explication de l'erreur dessous.",
+     "legende": "Glisser ou toucher : la bonne tuile se pose dans la fente, la mauvaise revient éteinte."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_7110.gif",
+   "image_alt": "Animation d'une question de Zuelwuert. 7 × 7 = 49 sur le compteur ; la tuile « néngavéierzeg » vole jusqu'à la fente, des paillettes jaillissent et « +1 » s'envole vers le combo ; le mot tombe morceau par morceau, son n posé sur une petite plaquette (règle d'Eifel). Puis 62 + 22 = 84 : la tuile « aachtavéierzeg » entre dans la fente, se dandine et revient éteinte, et la bonne tuile « véieranachtzeg » remplit la fente, avec l'explication de l'erreur dessous.",
+   "image_legende": "Glisser ou toucher : la bonne tuile se pose dans la fente, la mauvaise revient éteinte.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
+  },
   {
    "version": "70.10.0",
    "date": "2026-12-21",
@@ -153,36 +183,6 @@
    "image_alt": "Deux moments de Wuertlück. À gauche, la troisième bonne réponse d'affilée : le mot Streck posé en vert dans la phrase « Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin. », des paillettes vertes et dorées qui jaillissent autour, une pastille verte « +2 » qui monte vers le compteur du combo à 5 points ×2, la bulle « Streck · linge à repasser, trajet, ligne » sous la phrase et le cri « Super ! » sur les tuiles. À droite, le joker qu'on vient de jouer : la tuile Dënschdeg qui tombe en miettes de bois, Mëttwoch qui tremble, des copeaux qui tombent sous le bouton « Joker utilisé ».",
    "image_legende": "À gauche un mot trouvé, à droite le joker joué.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.6.0"
-  },
-  {
-   "version": "70.5.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertlück se joue avec des tuiles de bois",
-       "texte": "Les quatre boutons de réponse deviennent des tuiles de bois qu'on glisse dans le trou de la phrase, ou qu'on touche pour qu'elles s'y posent. Le trou, creusé dans la phrase, se cerne d'orange quand une tuile le survole, et le mot juste s'y loge en vert, suivi de sa traduction dans une bulle. Une tuile qui n'entre pas s'éteint, sans bruit, et l'on réessaie : le mot trouvé après un essai complète la phrase, mais ne rapporte ni point ni carte. Après une bonne réponse, la phrase suivante arrive seule en glissant ; une touche sur la table l'appelle plus tôt. Une rangée de perles remplace la barre de progression : pleine de la couleur du jeu pour un mot trouvé du premier coup, en bois pour un mot trouvé après un essai."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7050.png",
-     "alt": "Wuertlück avant et après, sur la première phrase. À gauche, l'ancien écran : une fine barre de progression, la phrase « Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol. » avec un trait vide, et les quatre réponses en boutons blancs empilés. À droite, le nouveau : une rangée de perles, la première en bois, la phrase « Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht… » avec le mot hëllefen posé en vert dans son trou, la bulle « hëllefen · aider » dessous, puis les tuiles de bois : maachen éteinte après un essai, erklären et mellen encore libres.",
-     "legende": "À gauche avant, à droite maintenant."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7050.png",
-   "image_alt": "Wuertlück avant et après, sur la première phrase. À gauche, l'ancien écran : une fine barre de progression, la phrase « Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol. » avec un trait vide, et les quatre réponses en boutons blancs empilés. À droite, le nouveau : une rangée de perles, la première en bois, la phrase « Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht… » avec le mot hëllefen posé en vert dans son trou, la bulle « hëllefen · aider » dessous, puis les tuiles de bois : maachen éteinte après un essai, erklären et mellen encore libres.",
-   "image_legende": "À gauche avant, à droite maintenant.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.5.0"
   }
  ]
 }
