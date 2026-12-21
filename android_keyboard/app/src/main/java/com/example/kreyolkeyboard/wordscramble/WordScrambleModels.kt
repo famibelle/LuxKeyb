@@ -3,9 +3,7 @@ package com.example.kreyolkeyboard.wordscramble
 import android.content.Context
 import com.example.kreyolkeyboard.TranslationDictionary
 import com.example.kreyolkeyboard.carnet.Essentiels
-import org.json.JSONArray
-import java.io.BufferedReader
-import java.io.InputStreamReader
+import com.example.kreyolkeyboard.carnet.Vivier
 
 /**
  * Modèles de données pour le jeu de mots mélangés
@@ -40,12 +38,18 @@ object WordScrambleData {
     private var cachedWords: List<String>? = null
     
     /**
-     * Charge les mots du dictionnaire selon la difficulté, en ne gardant que
-     * ceux dont on connaît la traduction française.
+     * Les mots du vivier du LOD (73.4.0) jouables à [difficulty], traduits
+     * dans la langue de l'écran.
      *
      * Le mot est caché : sa traduction est l'indice qui rend la partie
      * jouable autrement qu'en essayant les permutations. Un mot sans glose ne
      * peut donc pas être proposé.
+     *
+     * Deux critères font la difficulté. La longueur, comme avant : plus de
+     * lettres, plus de permutations. Le rang du LOD, comme Kräizwuert : en
+     * Facile les mots des manuels A1 et A2, en Normal les mots communs (les
+     * 3 000 premiers), en Difficile jusqu'aux rares (9 000). Un mot très rare
+     * ne se reconnaît pas dans le désordre de ses lettres.
      */
     fun loadWords(
         context: Context,
@@ -53,40 +57,36 @@ object WordScrambleData {
         /** Les mots d'un thème à faire passer devant (chemin des niveaux), ou `null`. */
         theme: List<String>? = null
     ): List<String> {
-        cachedWords?.let { 
-            return pickPlayable(context, it, difficulty, theme)
+        val mots = cachedWords ?: Vivier.mots(context).filter { admis(it) }.map { it.forme }.also {
+            if (it.isNotEmpty()) cachedWords = it
         }
-        
-        val words = mutableListOf<String>()
-        
-        try {
-            val inputStream = context.assets.open("luxemburgish_dict.json")
-            val reader = BufferedReader(InputStreamReader(inputStream))
-            val jsonContent = reader.readText()
-            reader.close()
-            
-            val jsonArray = JSONArray(jsonContent)
-            
-            for (i in 0 until jsonArray.length()) {
-                val wordArray = jsonArray.getJSONArray(i)
-                val word = wordArray.getString(0)
-                
-                // Filtrer par longueur selon difficulté
-                if (isValidForDifficulty(word, difficulty)) {
-                    words.add(word)
-                }
-            }
-            
-            cachedWords = words
-            
-        } catch (e: Exception) {
-            e.printStackTrace()
-            // Mots par défaut en cas d'erreur
-            return listOf("leit", "sech", "wann", "kéier", "ëmmer", "wäert", "gesot", "haus")
+        if (mots.isEmpty()) {
+            // Actif illisible : quelques mots plutôt qu'une partie vide.
+            return listOf("Haus", "Kaffi", "Schoul", "Waasser", "kleng", "grouss", "spillen", "lafen")
         }
-        
-        return pickPlayable(context, words, difficulty, theme)
+        val duNiveau = niveaux(context)
+        return pickPlayable(context, mots.filter { duNiveau[it]?.let { n -> n <= difficulty.ordinal } == true }, difficulty, theme)
     }
+
+    /** Un mot du vivier entre-t-il dans un des trois niveaux de Wuertmix ? */
+    private fun admis(m: Vivier.Mot) = m.niveau <= 1 || m.rang < SEUIL_DIFFICILE
+
+    /**
+     * Le plus facile des niveaux où un mot du vivier peut sortir, par son rang
+     * (0 Facile, 1 Normal, 2 Difficile). La longueur se vérifie à part.
+     */
+    private fun niveaux(context: Context): Map<String, Int> =
+        niveauxEnCache ?: Vivier.mots(context).filter { admis(it) }.associate { m ->
+            m.forme to when {
+                m.niveau <= 1 -> 0
+                m.rang < SEUIL_NORMAL -> 1
+                else -> 2
+            }
+        }.also { niveauxEnCache = it }
+
+    private var niveauxEnCache: Map<String, Int>? = null
+    private const val SEUIL_NORMAL = 3000
+    private const val SEUIL_DIFFICILE = 9000
 
     /**
      * Dix mots de la bonne longueur et traduits. Le repli de
