@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.2.0",
+ "derniere_version": "70.3.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.3.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Kräizwuert wird auf dem Spieltisch gespielt",
+       "texte": "Die Definition des gewählten Wortes steht auf einer weißen Karte über dem Raster und liegt mit ihm auf der rosa Spielmatte, jedes Feld ist erhaben; das gewählte Wort wird jetzt im Rosa von Kräizwuert hervorgehoben. Die Tasten des Buchstabenfelds bekommen Relief wie die der Tastatur, der Schwierigkeitsgrad wird in einer Pille mit drei Segmenten gewählt, ein Balken zeigt die richtigen Wörter, und eine gelöste Definition wird durchgestrichen statt ausgegraut, so bleibt sie lesbar. „Lösung“ wird eine umrandete Schaltfläche; das neue Raster und die Regeln samt Quellenangaben der Definitionen wandern in die Symbole der Kopfzeile."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7030.png",
+     "alt": "Kräizwuert vorher und nachher, mit 4 von 10 gefundenen Wörtern und dem Ruf „Wonnerbar!“ auf dem Bildschirm. Links der alte Bildschirm: graue und blaue Schaltflächen für den Schwierigkeitsgrad, die Definition auf einem weißen Streifen, ein Raster aus flachen Feldern mit dem gewählten Wort in Blau, das Buchstabenfeld, dann die Schaltflächen „Nouvelle grille“ in Violett und „Solution“ in Grau und die Liste der Definitionen, die gelösten in Hellgrau. Rechts der neue: die Kopfzeile von Kräizwuert in Rosa mit den Symbolen „?“ und neues Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Rosa, 4 von 10 Wörtern um einen rosa Balken, die Definition „voiture · 5 lettres“ auf einer weißen Karte über dem Raster auf einer hellrosa Matte, erhabene Felder mit den gefundenen Wörtern in Grün und dem gewählten Wort in Rosa, die Meldung „aktuell — s'écrit en minuscules.“, das Buchstabenfeld mit erhabenen Tasten und eine umrandete Schaltfläche „Solution“.",
+     "legende": "Links vorher, rechts jetzt."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7030.png",
+   "image_alt": "Kräizwuert vorher und nachher, mit 4 von 10 gefundenen Wörtern und dem Ruf „Wonnerbar!“ auf dem Bildschirm. Links der alte Bildschirm: graue und blaue Schaltflächen für den Schwierigkeitsgrad, die Definition auf einem weißen Streifen, ein Raster aus flachen Feldern mit dem gewählten Wort in Blau, das Buchstabenfeld, dann die Schaltflächen „Nouvelle grille“ in Violett und „Solution“ in Grau und die Liste der Definitionen, die gelösten in Hellgrau. Rechts der neue: die Kopfzeile von Kräizwuert in Rosa mit den Symbolen „?“ und neues Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Rosa, 4 von 10 Wörtern um einen rosa Balken, die Definition „voiture · 5 lettres“ auf einer weißen Karte über dem Raster auf einer hellrosa Matte, erhabene Felder mit den gefundenen Wörtern in Grün und dem gewählten Wort in Rosa, die Meldung „aktuell — s'écrit en minuscules.“, das Buchstabenfeld mit erhabenen Tasten und eine umrandete Schaltfläche „Solution“.",
+   "image_legende": "Links vorher, rechts jetzt."
+  },
   {
    "version": "70.2.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_wuertriet_6800.png",
    "image_alt": "Wuertriet vorher und nachher. Links der alte Bildschirm: ein Raster aus flachen grauen Feldern und ein Feld „Votre mot de 5 lettres“. Rechts der neue: zwei gespielte Versuche (KAFFI, FUERE) in grünen, gelben und grauen Steinen mit ✓ und ↔, die aktuelle Reihe grün umrandet, in der A und F getippt werden, die leeren Felder vertieft auf einer grünen Unterlage, „Touchez la grille pour écrire votre mot“, die bereits gespielten Buchstaben als kleine Steine und eine einzige Schaltfläche „Valider“.",
    "image_legende": "Links vorher, rechts jetzt."
-  },
-  {
-   "version": "67.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Der Weg feiert, was ein Spiel ihm eingebracht hat",
-       "texte": "Zurück auf dem Weg klingt jeder gewonnene Stern, dann ist ein zum ersten Mal geschafftes Level eine Stufe mit dem Schild „Niveau 2 réussi !“; das letzte Level einer Region ist ein großer Moment mit dem goldenen Schild „Nouvelle région !“ und ihrem Namen. Ein Spiel, das das Level nicht verbessert, bewirkt nichts, und das Antippen eines Levels auf dem Weg ist ein leichtes Tippen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_6700.png",
-     "alt": "Zwei Bildschirme des Wegs „Mon voyage“. 1. Zurück aus einem Spiel: das grüne Schild „Niveau 2 réussi ! ★★☆“ legt sich auf den Weg, Level 3 öffnet sich. 2. Level 6 geschafft: das goldene Schild „Nouvelle région ! Mëllerdall“, Level 7 öffnet sich.",
-     "legende": "Ein geschafftes Level ist eine Stufe, eine geöffnete Region ein großer Moment."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_6700.png",
-   "image_alt": "Zwei Bildschirme des Wegs „Mon voyage“. 1. Zurück aus einem Spiel: das grüne Schild „Niveau 2 réussi ! ★★☆“ legt sich auf den Weg, Level 3 öffnet sich. 2. Level 6 geschafft: das goldene Schild „Nouvelle région ! Mëllerdall“, Level 7 öffnet sich.",
-   "image_legende": "Ein geschafftes Level ist eine Stufe, eine geöffnete Region ein großer Moment."
   }
  ]
 }

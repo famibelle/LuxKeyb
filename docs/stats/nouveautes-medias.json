@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.3.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_kraizwuert_7030.png",
+        "alt": "Kräizwuert avant et après, avec 4 mots trouvés sur 10 et le cri « Wonnerbar ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et bleu, la définition sur un bandeau blanc, une grille de cases plates avec le mot choisi en bleu, le pavé de lettres, puis les boutons « Nouvelle grille » violet et « Solution » gris et la liste des définitions, celles résolues en gris pâle. À droite, le nouveau : l'en-tête de Kräizwuert en rose avec les icônes « ? » et nouvelle grille, la difficulté en pilule avec « Normal » en rose, 4 mots sur 10 autour d'une barre rose, la définition « voiture · 5 lettres » en carte blanche au-dessus de la grille sur un tapis rose pâle, des cases en relief avec les mots trouvés en vert et le mot choisi en rose, le message « aktuell — s'écrit en minuscules. », le pavé en touches de relief et un bouton cerné « Solution ».",
+        "legende": "À gauche avant, à droite maintenant."
+      }
+    ]
+  },
   "70.2.0": {
     "images": [
       {

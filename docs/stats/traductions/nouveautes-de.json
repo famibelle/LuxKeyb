@@ -1,4 +1,24 @@
 {
+  "70.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Kräizwuert wird auf dem Spieltisch gespielt",
+            "texte": "Die Definition des gewählten Wortes steht auf einer weißen Karte über dem Raster und liegt mit ihm auf der rosa Spielmatte, jedes Feld ist erhaben; das gewählte Wort wird jetzt im Rosa von Kräizwuert hervorgehoben. Die Tasten des Buchstabenfelds bekommen Relief wie die der Tastatur, der Schwierigkeitsgrad wird in einer Pille mit drei Segmenten gewählt, ein Balken zeigt die richtigen Wörter, und eine gelöste Definition wird durchgestrichen statt ausgegraut, so bleibt sie lesbar. „Lösung“ wird eine umrandete Schaltfläche; das neue Raster und die Regeln samt Quellenangaben der Definitionen wandern in die Symbole der Kopfzeile."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Kräizwuert vorher und nachher, mit 4 von 10 gefundenen Wörtern und dem Ruf „Wonnerbar!“ auf dem Bildschirm. Links der alte Bildschirm: graue und blaue Schaltflächen für den Schwierigkeitsgrad, die Definition auf einem weißen Streifen, ein Raster aus flachen Feldern mit dem gewählten Wort in Blau, das Buchstabenfeld, dann die Schaltflächen „Nouvelle grille“ in Violett und „Solution“ in Grau und die Liste der Definitionen, die gelösten in Hellgrau. Rechts der neue: die Kopfzeile von Kräizwuert in Rosa mit den Symbolen „?“ und neues Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Rosa, 4 von 10 Wörtern um einen rosa Balken, die Definition „voiture · 5 lettres“ auf einer weißen Karte über dem Raster auf einer hellrosa Matte, erhabene Felder mit den gefundenen Wörtern in Grün und dem gewählten Wort in Rosa, die Meldung „aktuell — s'écrit en minuscules.“, das Buchstabenfeld mit erhabenen Tasten und eine umrandete Schaltfläche „Solution“.",
+        "legende": "Links vorher, rechts jetzt."
+      }
+    ]
+  },
   "70.2.0": {
     "intro": "",
     "sections": [
