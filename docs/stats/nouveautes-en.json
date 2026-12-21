@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.5.0",
+ "derniere_version": "70.6.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.6.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertlück celebrates every word you find",
+       "texte": "When the right tile goes in first time, a burst of green and gold sparkles bursts from the gap, and the points you win fly off as a badge to the combo counter, which jumps as it catches them. The translation comes out of the word itself and drops into place under the sentence. The found-word chime rises a semitone with each correct answer in a row, up to a fifth: you hear the streak grow. And when you play the joker, it sparkles, and the two tiles it removes shake, then crumble into wood chips before leaving their place empty. None of this happens when the phone's animations are turned off: the game stays the same, and the gauge already counts the points. A word found after a miss still completes the sentence, with no burst and no points."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7060.png",
+     "alt": "Two moments of Wuertlück. On the left, the third correct answer in a row: the word Streck set in green in the sentence “Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.”, green and gold sparkles bursting around it, a green “+2” badge rising towards the combo counter at 5 points ×2, the bubble “Streck · linge à repasser, trajet, ligne” under the sentence and the “Super!” cheer over the tiles. On the right, the joker just played: the tile Dënschdeg crumbling into wood chips, Mëttwoch shaking, chips falling under the “Joker used” button.",
+     "legende": "On the left a word found, on the right the joker played."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7060.png",
+   "image_alt": "Two moments of Wuertlück. On the left, the third correct answer in a row: the word Streck set in green in the sentence “Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.”, green and gold sparkles bursting around it, a green “+2” badge rising towards the combo counter at 5 points ×2, the bubble “Streck · linge à repasser, trajet, ligne” under the sentence and the “Super!” cheer over the tiles. On the right, the joker just played: the tile Dënschdeg crumbling into wood chips, Mëttwoch shaking, chips falling under the “Joker used” button.",
+   "image_legende": "On the left a word found, on the right the joker played."
+  },
   {
    "version": "70.5.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_zuelwuert_7010.png",
    "image_alt": "Zuelwuert before and after, at the first question. On the left, the old screen: grey and teal difficulty buttons, the sum 41 + 17 = 58 on a white card, a grey joker button, four flat teal answers, then a purple “Nouvelle partie” button and the rules card. On the right, the new one: the Zuelwuert header with the “?” and new-game icons, the difficulty as a pill with “Normal” in dark teal, a thin progress bar, the sum 20 + 53 = 73 on a white card on a light teal mat, the outlined joker button and four white tiles: “dreiundsiebzig”, “dräia-siwwenzeg”, “dräiasiwwenzeg” and “dräi a siwwenzeg”.",
-   "image_legende": "Before on the left, now on the right."
-  },
-  {
-   "version": "70.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertlück is played on the game table",
-       "texte": "The gapped sentence appears on a white card laid on the game's orange mat, and the four choices are tiles: white while you can tap them, green or red at the verdict, hollowed out once switched off. The difficulty choice becomes a three-segment pill, and the joker an outlined button that always says how to earn it. The rules and the corpus credits move behind the “?” in the header, and a new game behind its icon: “Next question” is now the only solid button on the screen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7000.png",
-     "alt": "Wuertlück before and after, at question 3 of 10 after a wrong answer. On the left, the old screen: the title in blue, grey and blue difficulty buttons, an orange joker button, flat grey, green and red answers, then a blue “Question suivante” button and a purple “Nouvelle partie” button. On the right, the new one: the Wuertlück header in orange with the “?” and new-game icons, the difficulty as a pill with “Normal” in orange, a thin orange progress bar, the sentence on a white card on an orange mat, the outlined joker button, and the answers as tiles: “Hond” in green, “Dealer” in red, “Owend” and “Auto” hollowed out in grey.",
-     "legende": "Before on the left, now on the right."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7000.png",
-   "image_alt": "Wuertlück before and after, at question 3 of 10 after a wrong answer. On the left, the old screen: the title in blue, grey and blue difficulty buttons, an orange joker button, flat grey, green and red answers, then a blue “Question suivante” button and a purple “Nouvelle partie” button. On the right, the new one: the Wuertlück header in orange with the “?” and new-game icons, the difficulty as a pill with “Normal” in orange, a thin orange progress bar, the sentence on a white card on an orange mat, the outlined joker button, and the answers as tiles: “Hond” in green, “Dealer” in red, “Owend” and “Auto” hollowed out in grey.",
    "image_legende": "Before on the left, now on the right."
   }
  ]

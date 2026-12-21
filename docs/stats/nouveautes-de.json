@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.5.0",
+ "derniere_version": "70.6.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.6.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertlück feiert jedes gefundene Wort",
+       "texte": "Wenn der richtige Stein beim ersten Versuch passt, sprüht ein Funkenregen in Grün und Gold aus der Lücke, und die gewonnenen Punkte fliegen als Plakette zum Combo-Zähler, der beim Auffangen hüpft. Die Übersetzung kommt aus dem Wort selbst und setzt sich unter den Satz. Das Glockenspiel des gefundenen Worts steigt mit jeder richtigen Antwort in Folge um einen Halbton, bis zur Quinte: Man hört die Serie wachsen. Und wenn man den Joker spielt, funkelt er, und die zwei Steine, die er entfernt, zittern und zerfallen in Holzspäne, bevor sie ihren Platz leer lassen. Nichts davon, wenn die Animationen des Telefons ausgeschaltet sind: Das Spiel bleibt gleich, die Anzeige zählt die Punkte ohnehin. Ein Wort, das nach einem Fehlversuch gefunden wird, vervollständigt weiterhin den Satz, ohne Funken und ohne Punkte."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7060.png",
+     "alt": "Zwei Momente von Wuertlück. Links die dritte richtige Antwort in Folge: das Wort Streck grün im Satz „Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.“, ringsum grüne und goldene Funken, eine grüne Plakette „+2“ auf dem Weg zum Combo-Zähler bei 5 Punkten ×2, unter dem Satz die Blase „Streck · linge à repasser, trajet, ligne“ und über den Steinen der Ruf „Super!“. Rechts der gerade gespielte Joker: der Stein Dënschdeg zerfällt in Holzspäne, Mëttwoch zittert, Späne fallen unter die Schaltfläche „Joker eingesetzt“.",
+     "legende": "Links ein gefundenes Wort, rechts der gespielte Joker."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7060.png",
+   "image_alt": "Zwei Momente von Wuertlück. Links die dritte richtige Antwort in Folge: das Wort Streck grün im Satz „Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.“, ringsum grüne und goldene Funken, eine grüne Plakette „+2“ auf dem Weg zum Combo-Zähler bei 5 Punkten ×2, unter dem Satz die Blase „Streck · linge à repasser, trajet, ligne“ und über den Steinen der Ruf „Super!“. Rechts der gerade gespielte Joker: der Stein Dënschdeg zerfällt in Holzspäne, Mëttwoch zittert, Späne fallen unter die Schaltfläche „Joker eingesetzt“.",
+   "image_legende": "Links ein gefundenes Wort, rechts der gespielte Joker."
+  },
   {
    "version": "70.5.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_zuelwuert_7010.png",
    "image_alt": "Zuelwuert vorher und nachher, bei der ersten Frage. Links der alte Bildschirm: graue und petrolfarbene Schaltflächen für den Schwierigkeitsgrad, die Rechnung 41 + 17 = 58 auf einer weißen Karte, eine graue Joker-Schaltfläche, vier flache petrolfarbene Antworten, dann eine violette Schaltfläche „Nouvelle partie“ und die Regelkarte. Rechts der neue: die Kopfzeile von Zuelwuert mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in dunklem Petrol, ein dünner Fortschrittsbalken, die Rechnung 20 + 53 = 73 auf einer weißen Karte auf einer hellen petrolfarbenen Matte, die umrandete Joker-Schaltfläche und vier weiße Spielsteine: „dreiundsiebzig“, „dräia-siwwenzeg“, „dräiasiwwenzeg“ und „dräi a siwwenzeg“.",
-   "image_legende": "Links vorher, rechts jetzt."
-  },
-  {
-   "version": "70.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertlück wird auf dem Spieltisch gespielt",
-       "texte": "Der Lückensatz steht auf einer weißen Karte, die auf der orangefarbenen Spielmatte liegt, und die vier Antworten sind Spielsteine: weiß, solange man sie antippen kann, grün oder rot beim Urteil, vertieft, sobald sie ausgeschaltet sind. Die Wahl des Schwierigkeitsgrads wird zu einer Pille mit drei Segmenten, der Joker zu einer umrandeten Schaltfläche, die immer sagt, wie man ihn gewinnt. Die Regeln und die Quellenangaben der Korpora wandern hinter das „?“ in der Kopfzeile, das neue Spiel hinter sein Symbol: „Nächste Frage“ ist jetzt die einzige gefüllte Schaltfläche auf dem Bildschirm."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7000.png",
-     "alt": "Wuertlück vorher und nachher, bei Frage 3 von 10 nach einer falschen Antwort. Links der alte Bildschirm: der Titel in Blau, graue und blaue Schaltflächen für den Schwierigkeitsgrad, eine orange Joker-Schaltfläche, flache graue, grüne und rote Antworten, dann eine blaue Schaltfläche „Question suivante“ und eine violette „Nouvelle partie“. Rechts der neue: die Kopfzeile von Wuertlück in Orange mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in Orange, ein dünner orangefarbener Fortschrittsbalken, der Satz auf einer weißen Karte auf einer orangefarbenen Matte, die umrandete Joker-Schaltfläche und die Antworten als Spielsteine: „Hond“ in Grün, „Dealer“ in Rot, „Owend“ und „Auto“ grau vertieft.",
-     "legende": "Links vorher, rechts jetzt."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7000.png",
-   "image_alt": "Wuertlück vorher und nachher, bei Frage 3 von 10 nach einer falschen Antwort. Links der alte Bildschirm: der Titel in Blau, graue und blaue Schaltflächen für den Schwierigkeitsgrad, eine orange Joker-Schaltfläche, flache graue, grüne und rote Antworten, dann eine blaue Schaltfläche „Question suivante“ und eine violette „Nouvelle partie“. Rechts der neue: die Kopfzeile von Wuertlück in Orange mit den Symbolen „?“ und neues Spiel, der Schwierigkeitsgrad als Pille mit „Normal“ in Orange, ein dünner orangefarbener Fortschrittsbalken, der Satz auf einer weißen Karte auf einer orangefarbenen Matte, die umrandete Joker-Schaltfläche und die Antworten als Spielsteine: „Hond“ in Grün, „Dealer“ in Rot, „Owend“ und „Auto“ grau vertieft.",
    "image_legende": "Links vorher, rechts jetzt."
   }
  ]

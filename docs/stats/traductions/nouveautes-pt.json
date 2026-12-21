@@ -1,4 +1,24 @@
 {
+  "70.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertlück festeja cada palavra encontrada",
+            "texte": "Quando a peça certa entra à primeira, um feixe de brilhos verdes e dourados salta do buraco, e os pontos ganhos voam numa pastilha até ao contador do combo, que dá um salto ao recebê-los. A tradução sai da própria palavra e desce para se pousar por baixo da frase. O carrilhão da palavra encontrada sobe meio tom a cada resposta certa seguida, até à quinta: ouve-se a série a crescer. E quando se joga o joker, ele cintila, e as duas peças que retira tremem e desfazem-se em lascas de madeira antes de deixarem o lugar vazio. Nada disto acontece quando as animações do telemóvel estão desligadas: o jogo fica igual, e o medidor já conta os pontos. Uma palavra encontrada depois de um erro continua a completar a frase, sem brilhos nem pontos."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois momentos do Wuertlück. À esquerda, a terceira resposta certa seguida: a palavra Streck a verde na frase «Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.», brilhos verdes e dourados à volta, uma pastilha verde «+2» a subir para o contador do combo em 5 pontos ×2, a bolha «Streck · linge à repasser, trajet, ligne» por baixo da frase e o grito «Super!» sobre as peças. À direita, o joker acabado de jogar: a peça Dënschdeg a desfazer-se em lascas de madeira, Mëttwoch a tremer, lascas a cair por baixo do botão «Joker usado».",
+        "legende": "À esquerda uma palavra encontrada, à direita o joker jogado."
+      }
+    ]
+  },
   "70.5.0": {
     "intro": "",
     "sections": [

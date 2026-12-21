@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.5.0",
+ "derniere_version": "70.6.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.6.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertlück festeja cada palavra encontrada",
+       "texte": "Quando a peça certa entra à primeira, um feixe de brilhos verdes e dourados salta do buraco, e os pontos ganhos voam numa pastilha até ao contador do combo, que dá um salto ao recebê-los. A tradução sai da própria palavra e desce para se pousar por baixo da frase. O carrilhão da palavra encontrada sobe meio tom a cada resposta certa seguida, até à quinta: ouve-se a série a crescer. E quando se joga o joker, ele cintila, e as duas peças que retira tremem e desfazem-se em lascas de madeira antes de deixarem o lugar vazio. Nada disto acontece quando as animações do telemóvel estão desligadas: o jogo fica igual, e o medidor já conta os pontos. Uma palavra encontrada depois de um erro continua a completar a frase, sem brilhos nem pontos."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7060.png",
+     "alt": "Dois momentos do Wuertlück. À esquerda, a terceira resposta certa seguida: a palavra Streck a verde na frase «Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.», brilhos verdes e dourados à volta, uma pastilha verde «+2» a subir para o contador do combo em 5 pontos ×2, a bolha «Streck · linge à repasser, trajet, ligne» por baixo da frase e o grito «Super!» sobre as peças. À direita, o joker acabado de jogar: a peça Dënschdeg a desfazer-se em lascas de madeira, Mëttwoch a tremer, lascas a cair por baixo do botão «Joker usado».",
+     "legende": "À esquerda uma palavra encontrada, à direita o joker jogado."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7060.png",
+   "image_alt": "Dois momentos do Wuertlück. À esquerda, a terceira resposta certa seguida: a palavra Streck a verde na frase «Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.», brilhos verdes e dourados à volta, uma pastilha verde «+2» a subir para o contador do combo em 5 pontos ×2, a bolha «Streck · linge à repasser, trajet, ligne» por baixo da frase e o grito «Super!» sobre as peças. À direita, o joker acabado de jogar: a peça Dënschdeg a desfazer-se em lascas de madeira, Mëttwoch a tremer, lascas a cair por baixo do botão «Joker usado».",
+   "image_legende": "À esquerda uma palavra encontrada, à direita o joker jogado."
+  },
   {
    "version": "70.5.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_zuelwuert_7010.png",
    "image_alt": "O Zuelwuert antes e depois, na primeira pergunta. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e verde-azulados, a conta 41 + 17 = 58 num cartão branco, um botão de joker cinzento, quatro respostas planas verde-azuladas, depois um botão roxo «Nouvelle partie» e o cartão das regras. À direita, o novo: o cabeçalho do Zuelwuert com os ícones «?» e novo jogo, a dificuldade numa pílula com «Normal» em verde-azulado escuro, uma barra de progresso fina, a conta 20 + 53 = 73 num cartão branco sobre um tapete verde-azulado claro, o botão de joker contornado e quatro peças brancas: «dreiundsiebzig», «dräia-siwwenzeg», «dräiasiwwenzeg» e «dräi a siwwenzeg».",
-   "image_legende": "Antes à esquerda, agora à direita."
-  },
-  {
-   "version": "70.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertlück joga-se na mesa de jogo",
-       "texte": "A frase com lacuna aparece num cartão branco pousado no tapete laranja do jogo, e as quatro propostas são peças: brancas enquanto se pode tocar nelas, verdes ou vermelhas no veredicto, escavadas depois de apagadas. A escolha da dificuldade passa a uma pílula com três segmentos, e o joker a um botão contornado que diz sempre como ganhá-lo. As regras e os créditos dos corpus passam para trás do «?» do cabeçalho, e o novo jogo para trás do seu ícone: «Pergunta seguinte» é agora o único botão cheio do ecrã."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7000.png",
-     "alt": "O Wuertlück antes e depois, na pergunta 3 de 10 após uma resposta errada. À esquerda, o ecrã antigo: o título a azul, botões de dificuldade cinzentos e azuis, um botão de joker laranja, respostas planas cinzentas, verde e vermelha, depois um botão azul «Question suivante» e um roxo «Nouvelle partie». À direita, o novo: o cabeçalho do Wuertlück a laranja com os ícones «?» e novo jogo, a dificuldade numa pílula com «Normal» a laranja, uma barra de progresso laranja fina, a frase num cartão branco sobre um tapete laranja, o botão de joker contornado e as respostas em peças: «Hond» a verde, «Dealer» a vermelho, «Owend» e «Auto» escavadas a cinzento.",
-     "legende": "Antes à esquerda, agora à direita."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7000.png",
-   "image_alt": "O Wuertlück antes e depois, na pergunta 3 de 10 após uma resposta errada. À esquerda, o ecrã antigo: o título a azul, botões de dificuldade cinzentos e azuis, um botão de joker laranja, respostas planas cinzentas, verde e vermelha, depois um botão azul «Question suivante» e um roxo «Nouvelle partie». À direita, o novo: o cabeçalho do Wuertlück a laranja com os ícones «?» e novo jogo, a dificuldade numa pílula com «Normal» a laranja, uma barra de progresso laranja fina, a frase num cartão branco sobre um tapete laranja, o botão de joker contornado e as respostas em peças: «Hond» a verde, «Dealer» a vermelho, «Owend» e «Auto» escavadas a cinzento.",
    "image_legende": "Antes à esquerda, agora à direita."
   }
  ]

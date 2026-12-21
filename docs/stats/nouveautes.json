@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.5.0",
+ "derniere_version": "70.6.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.6.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertlück fête chaque mot trouvé",
+       "texte": "Quand la bonne tuile entre du premier coup, une gerbe de paillettes vertes et dorées jaillit du trou, et les points gagnés s'envolent en pastille jusqu'au compteur du combo, qui saute en les recevant. La traduction sort du mot lui-même et descend se poser sous la phrase. Le carillon du mot trouvé monte d'un demi-ton à chaque bonne réponse d'affilée, jusqu'à la quinte : on entend la série grandir. Et quand on joue le joker, il scintille, et les deux tuiles qu'il retire tremblent puis tombent en miettes de bois avant de laisser leur place creuse. Rien de tout cela quand les animations du téléphone sont coupées : le jeu reste le même, la jauge compte déjà les points. Un mot trouvé après un essai complète toujours la phrase, sans gerbe ni points."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7060.png",
+     "alt": "Deux moments de Wuertlück. À gauche, la troisième bonne réponse d'affilée : le mot Streck posé en vert dans la phrase « Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin. », des paillettes vertes et dorées qui jaillissent autour, une pastille verte « +2 » qui monte vers le compteur du combo à 5 points ×2, la bulle « Streck · linge à repasser, trajet, ligne » sous la phrase et le cri « Super ! » sur les tuiles. À droite, le joker qu'on vient de jouer : la tuile Dënschdeg qui tombe en miettes de bois, Mëttwoch qui tremble, des copeaux qui tombent sous le bouton « Joker utilisé ».",
+     "legende": "À gauche un mot trouvé, à droite le joker joué."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7060.png",
+   "image_alt": "Deux moments de Wuertlück. À gauche, la troisième bonne réponse d'affilée : le mot Streck posé en vert dans la phrase « Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin. », des paillettes vertes et dorées qui jaillissent autour, une pastille verte « +2 » qui monte vers le compteur du combo à 5 points ×2, la bulle « Streck · linge à repasser, trajet, ligne » sous la phrase et le cri « Super ! » sur les tuiles. À droite, le joker qu'on vient de jouer : la tuile Dënschdeg qui tombe en miettes de bois, Mëttwoch qui tremble, des copeaux qui tombent sous le bouton « Joker utilisé ».",
+   "image_legende": "À gauche un mot trouvé, à droite le joker joué."
+  },
   {
    "version": "70.5.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_zuelwuert_7010.png",
    "image_alt": "Zuelwuert avant et après, à la première question. À gauche, l'ancien écran : des boutons de difficulté gris et sarcelle, l'opération 41 + 17 = 58 sur une carte blanche, un bouton de joker gris, quatre réponses à plat en sarcelle, puis un bouton violet « Nouvelle partie » et la carte des règles. À droite, le nouveau : l'en-tête de Zuelwuert avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en sarcelle foncé, une fine barre de progression, l'opération 20 + 53 = 73 sur une carte blanche posée sur un tapis sarcelle clair, le bouton de joker cerné et quatre tuiles blanches : « dreiundsiebzig », « dräia-siwwenzeg », « dräiasiwwenzeg » et « dräi a siwwenzeg ».",
-   "image_legende": "À gauche avant, à droite maintenant."
-  },
-  {
-   "version": "70.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertlück se joue sur la table de jeu",
-       "texte": "La phrase à trous s'affiche sur une carte blanche posée sur le tapis orange du jeu, et les quatre propositions sont des tuiles : blanches tant qu'on peut les toucher, vertes ou rouges au verdict, creusées une fois éteintes. Le choix de la difficulté devient une pilule à trois segments, le joker un bouton cerné qui dit toujours comment le gagner. Les règles et les crédits des corpus passent derrière le « ? » de l'en-tête, la nouvelle partie derrière son icône : « Question suivante » est désormais le seul bouton plein de l'écran."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7000.png",
-     "alt": "Wuertlück avant et après, à la question 3 sur 10 après une mauvaise réponse. À gauche, l'ancien écran : le titre en bleu, des boutons de difficulté gris et bleu, un bouton de joker orange, des réponses à plat grises, verte et rouge, puis un bouton bleu « Question suivante » et un bouton violet « Nouvelle partie ». À droite, le nouveau : l'en-tête de Wuertlück en orange avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en orange, une fine barre de progression orange, la phrase sur une carte blanche posée sur un tapis orange, le bouton de joker cerné, et les réponses en tuiles : « Hond » en vert, « Dealer » en rouge, « Owend » et « Auto » creusées en gris.",
-     "legende": "À gauche avant, à droite maintenant."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7000.png",
-   "image_alt": "Wuertlück avant et après, à la question 3 sur 10 après une mauvaise réponse. À gauche, l'ancien écran : le titre en bleu, des boutons de difficulté gris et bleu, un bouton de joker orange, des réponses à plat grises, verte et rouge, puis un bouton bleu « Question suivante » et un bouton violet « Nouvelle partie ». À droite, le nouveau : l'en-tête de Wuertlück en orange avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en orange, une fine barre de progression orange, la phrase sur une carte blanche posée sur un tapis orange, le bouton de joker cerné, et les réponses en tuiles : « Hond » en vert, « Dealer » en rouge, « Owend » et « Auto » creusées en gris.",
    "image_legende": "À gauche avant, à droite maintenant."
   }
  ]

@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.6.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertluck_7060.png",
+        "alt": "Deux moments de Wuertlück. À gauche, la troisième bonne réponse d'affilée : le mot Streck posé en vert dans la phrase « Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin. », des paillettes vertes et dorées qui jaillissent autour, une pastille verte « +2 » qui monte vers le compteur du combo à 5 points ×2, la bulle « Streck · linge à repasser, trajet, ligne » sous la phrase et le cri « Super ! » sur les tuiles. À droite, le joker qu'on vient de jouer : la tuile Dënschdeg qui tombe en miettes de bois, Mëttwoch qui tremble, des copeaux qui tombent sous le bouton « Joker utilisé ».",
+        "legende": "À gauche un mot trouvé, à droite le joker joué."
+      }
+    ]
+  },
   "70.5.0": {
     "images": [
       {

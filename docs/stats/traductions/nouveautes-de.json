@@ -1,4 +1,24 @@
 {
+  "70.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertlück feiert jedes gefundene Wort",
+            "texte": "Wenn der richtige Stein beim ersten Versuch passt, sprüht ein Funkenregen in Grün und Gold aus der Lücke, und die gewonnenen Punkte fliegen als Plakette zum Combo-Zähler, der beim Auffangen hüpft. Die Übersetzung kommt aus dem Wort selbst und setzt sich unter den Satz. Das Glockenspiel des gefundenen Worts steigt mit jeder richtigen Antwort in Folge um einen Halbton, bis zur Quinte: Man hört die Serie wachsen. Und wenn man den Joker spielt, funkelt er, und die zwei Steine, die er entfernt, zittern und zerfallen in Holzspäne, bevor sie ihren Platz leer lassen. Nichts davon, wenn die Animationen des Telefons ausgeschaltet sind: Das Spiel bleibt gleich, die Anzeige zählt die Punkte ohnehin. Ein Wort, das nach einem Fehlversuch gefunden wird, vervollständigt weiterhin den Satz, ohne Funken und ohne Punkte."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Momente von Wuertlück. Links die dritte richtige Antwort in Folge: das Wort Streck grün im Satz „Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.“, ringsum grüne und goldene Funken, eine grüne Plakette „+2“ auf dem Weg zum Combo-Zähler bei 5 Punkten ×2, unter dem Satz die Blase „Streck · linge à repasser, trajet, ligne“ und über den Steinen der Ruf „Super!“. Rechts der gerade gespielte Joker: der Stein Dënschdeg zerfällt in Holzspäne, Mëttwoch zittert, Späne fallen unter die Schaltfläche „Joker eingesetzt“.",
+        "legende": "Links ein gefundenes Wort, rechts der gespielte Joker."
+      }
+    ]
+  },
   "70.5.0": {
     "intro": "",
     "sections": [

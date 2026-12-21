@@ -1,4 +1,24 @@
 {
+  "70.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertlück celebrates every word you find",
+            "texte": "When the right tile goes in first time, a burst of green and gold sparkles bursts from the gap, and the points you win fly off as a badge to the combo counter, which jumps as it catches them. The translation comes out of the word itself and drops into place under the sentence. The found-word chime rises a semitone with each correct answer in a row, up to a fifth: you hear the streak grow. And when you play the joker, it sparkles, and the two tiles it removes shake, then crumble into wood chips before leaving their place empty. None of this happens when the phone's animations are turned off: the game stays the same, and the gauge already counts the points. A word found after a miss still completes the sentence, with no burst and no points."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two moments of Wuertlück. On the left, the third correct answer in a row: the word Streck set in green in the sentence “Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.”, green and gold sparkles bursting around it, a green “+2” badge rising towards the combo counter at 5 points ×2, the bubble “Streck · linge à repasser, trajet, ligne” under the sentence and the “Super!” cheer over the tiles. On the right, the joker just played: the tile Dënschdeg crumbling into wood chips, Mëttwoch shaking, chips falling under the “Joker used” button.",
+        "legende": "On the left a word found, on the right the joker played."
+      }
+    ]
+  },
   "70.5.0": {
     "intro": "",
     "sections": [
