@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "64.0.0",
+ "derniere_version": "65.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "65.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Kräizwuert sonne au cran que le mot mérite",
+       "texte": "Un mot rempli juste sonne ; une série qui dure, deux mots d'un coup ou un mot long, que la grille salue d'un cri (« Super ! », « Wonnerbar ! »), font un palier ; le brillant et la grille finie, un grand moment. La grille finie garde ses trois secousses, chaque mot rappelé par la récapitulation fait un tic, et un mot rempli de travers ne fait rien."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_6500.png",
+     "alt": "Deux écrans de Kräizwuert. 1. Deux mots sur dix : DIER vient d'être rempli, et la pastille dorée « Bonus surprise ! Un brillant sur la carte Dier » se pose sur la grille. 2. La grille finie, toute verte : « Grille terminée, 10 mots sur 10 ! ★★☆ » et « Nouveau record en Normal : ★★☆ ».",
+     "legende": "Le brillant et la grille finie sont des grands moments."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_6500.png",
+   "image_alt": "Deux écrans de Kräizwuert. 1. Deux mots sur dix : DIER vient d'être rempli, et la pastille dorée « Bonus surprise ! Un brillant sur la carte Dier » se pose sur la grille. 2. La grille finie, toute verte : « Grille terminée, 10 mots sur 10 ! ★★☆ » et « Nouveau record en Normal : ★★☆ ».",
+   "image_legende": "Le brillant et la grille finie sont des grands moments."
+  },
   {
    "version": "64.0.0",
    "date": "2026-12-21",
@@ -180,47 +209,6 @@
    "image": "Screenshots/lux_sensations_6000.png",
    "image_alt": "Deux écrans. 1. Wuertlück, question 1 sur 10 : la bonne réponse « Saison » est en vert, et une pastille brune bordée d'or annonce « Bonus surprise ! Points doublés : +1 », là où tournait un rouleau à ampoules. 2. Une pochette sur le point de s'ouvrir : le dos d'une carte Wuertplaz avec sa jauge de rareté dessous, sans plus de chenillard autour.",
    "image_legende": "La pastille dorée remplace le rouleau à ampoules."
-  },
-  {
-   "version": "59.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Des objectifs à thème sur le chemin",
-       "texte": "Les niveaux de Wuertlück et de Wuertmix demandent maintenant de trouver 3 mots d'un thème : Famille, Loisirs, Météo, Manger et boire, Corps et santé, Métiers… La partie fait passer cinq mots du thème devant, une ligne suit l'objectif sous les chances du bonus, et une pastille fête l'objectif atteint. Un niveau à thème se gagne par son objectif, qui vaut au moins une étoile."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": null,
-       "texte": "Le panneau d'une région fermée dit après quel niveau elle s'ouvre (« s'ouvre après le niveau 12 »), et non plus le numéro de son premier niveau."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_themes_5910.png",
-     "alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « De Bouf huet dem Papp de Meter gebrach » vient d'être complétée par Papp, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
-     "legende": "Trouver 3 mots d'un thème pour gagner le niveau."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_themes_5910.png",
-   "image_alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « De Bouf huet dem Papp de Meter gebrach » vient d'être complétée par Papp, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
-   "image_legende": "Trouver 3 mots d'un thème pour gagner le niveau."
   }
  ]
 }

@@ -1,4 +1,24 @@
 {
+  "65.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Kräizwuert chimes at the level the word deserves",
+            "texte": "A word filled in correctly chimes; a streak that lasts, two words at once or a long word, which the grid greets with a cry (“Super!”, “Wonnerbar!”), make a step; the shine and the finished grid, a big moment. The finished grid keeps its three shakes, each word recalled by the recap makes a tick, and a word filled in wrongly does nothing."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two Kräizwuert screens. 1. Two words out of ten: DIER has just been filled in, and the gold badge “Bonus surprise ! Un brillant sur la carte Dier” lands on the grid. 2. The finished grid, all green: “Grille terminée, 10 mots sur 10 ! ★★☆” and “Nouveau record en Normal : ★★☆”.",
+        "legende": "The shine and the finished grid are big moments."
+      }
+    ]
+  },
   "64.0.0": {
     "intro": "",
     "sections": [

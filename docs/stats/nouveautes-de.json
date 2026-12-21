@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "64.0.0",
+ "derniere_version": "65.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "65.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Kräizwuert klingt auf der Stufe, die das Wort verdient",
+       "texte": "Ein richtig eingetragenes Wort klingt; eine anhaltende Serie, zwei Wörter auf einmal oder ein langes Wort, die das Raster mit einem Ruf begrüßt („Super!“, „Wonnerbar!“), sind eine Stufe; der Glanz und das fertige Raster ein großer Moment. Das fertige Raster behält seine drei Erschütterungen, jedes von der Zusammenfassung aufgerufene Wort macht einen Tick, und ein falsch eingetragenes Wort bewirkt nichts."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_6500.png",
+     "alt": "Zwei Bildschirme von Kräizwuert. 1. Zwei von zehn Wörtern: DIER wurde gerade eingetragen, und das goldene Schild „Bonus surprise ! Un brillant sur la carte Dier“ legt sich auf das Raster. 2. Das fertige Raster, ganz grün: „Grille terminée, 10 mots sur 10 ! ★★☆“ und „Nouveau record en Normal : ★★☆“.",
+     "legende": "Glanz und fertiges Raster sind große Momente."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_6500.png",
+   "image_alt": "Zwei Bildschirme von Kräizwuert. 1. Zwei von zehn Wörtern: DIER wurde gerade eingetragen, und das goldene Schild „Bonus surprise ! Un brillant sur la carte Dier“ legt sich auf das Raster. 2. Das fertige Raster, ganz grün: „Grille terminée, 10 mots sur 10 ! ★★☆“ und „Nouveau record en Normal : ★★☆“.",
+   "image_legende": "Glanz und fertiges Raster sind große Momente."
+  },
   {
    "version": "64.0.0",
    "date": "2026-12-21",
@@ -180,47 +209,6 @@
    "image": "Screenshots/lux_sensations_6000.png",
    "image_alt": "Zwei Bildschirme. 1. Wuertlück, Frage 1 von 10: Die richtige Antwort „Saison“ ist grün, und ein braunes Schild mit Goldrand meldet „Bonus surprise ! Points doublés : +1“, wo sich früher eine Glühbirnen-Walze drehte. 2. Ein Kartenpäckchen kurz vor dem Öffnen: die Rückseite einer Wuertplaz-Karte mit der Seltenheitsanzeige darunter, ohne Lauflicht drumherum.",
    "image_legende": "Das goldene Schild ersetzt die Glühbirnen-Walze."
-  },
-  {
-   "version": "59.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Themenziele auf dem Weg",
-       "texte": "Die Level von Wuertlück und Wuertmix verlangen jetzt, 3 Wörter aus einem Thema zu finden: Familie, Freizeit, Wetter, Essen und Trinken, Körper und Gesundheit, Berufe… Das Spiel stellt fünf Wörter des Themas nach vorn, eine Zeile unter den Bonus-Chancen verfolgt das Ziel, und ein Schild feiert das erreichte Ziel. Ein Themen-Level gewinnt man über sein Ziel, das mindestens einen Stern wert ist."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": null,
-       "texte": "Das Schild einer geschlossenen Region sagt, nach welchem Level sie sich öffnet („s'ouvre après le niveau 12“), statt der Nummer ihres ersten Levels."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_themes_5910.png",
-     "alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „De Bouf huet dem Papp de Meter gebrach“ wurde gerade mit Papp ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
-     "legende": "3 Wörter aus einem Thema finden, um das Level zu gewinnen."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_themes_5910.png",
-   "image_alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „De Bouf huet dem Papp de Meter gebrach“ wurde gerade mit Papp ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
-   "image_legende": "3 Wörter aus einem Thema finden, um das Level zu gewinnen."
   }
  ]
 }

@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "64.0.0",
+ "derniere_version": "65.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "65.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Kräizwuert soa no nível que a palavra merece",
+       "texte": "Uma palavra bem preenchida soa; uma série que dura, duas palavras de uma vez ou uma palavra longa, que a grelha saúda com um grito («Super!», «Wonnerbar!»), são um patamar; o brilho e a grelha terminada, um grande momento. A grelha terminada mantém os seus três abanões, cada palavra relembrada pela recapitulação faz um tique, e uma palavra mal preenchida não faz nada."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_6500.png",
+     "alt": "Dois ecrãs do Kräizwuert. 1. Duas palavras em dez: DIER acabou de ser preenchida, e o selo dourado «Bonus surprise ! Un brillant sur la carte Dier» pousa na grelha. 2. A grelha terminada, toda verde: «Grille terminée, 10 mots sur 10 ! ★★☆» e «Nouveau record en Normal : ★★☆».",
+     "legende": "O brilho e a grelha terminada são grandes momentos."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_6500.png",
+   "image_alt": "Dois ecrãs do Kräizwuert. 1. Duas palavras em dez: DIER acabou de ser preenchida, e o selo dourado «Bonus surprise ! Un brillant sur la carte Dier» pousa na grelha. 2. A grelha terminada, toda verde: «Grille terminée, 10 mots sur 10 ! ★★☆» e «Nouveau record en Normal : ★★☆».",
+   "image_legende": "O brilho e a grelha terminada são grandes momentos."
+  },
   {
    "version": "64.0.0",
    "date": "2026-12-21",
@@ -180,47 +209,6 @@
    "image": "Screenshots/lux_sensations_6000.png",
    "image_alt": "Dois ecrãs. 1. Wuertlück, pergunta 1 de 10: a resposta certa «Saison» está a verde, e um selo castanho com rebordo dourado anuncia «Bonus surprise ! Points doublés : +1», onde antes rodava um rolo de lâmpadas. 2. Um pacote de cartas prestes a abrir: o verso de uma carta Wuertplaz com o medidor de raridade por baixo, já sem luzes à volta.",
    "image_legende": "O selo dourado substitui o rolo de lâmpadas."
-  },
-  {
-   "version": "59.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Objetivos temáticos no caminho",
-       "texte": "Os níveis do Wuertlück e do Wuertmix pedem agora para encontrar 3 palavras de um tema: Família, Lazer, Tempo, Comer e beber, Corpo e saúde, Profissões… O jogo põe cinco palavras do tema à frente, uma linha por baixo das hipóteses do bónus acompanha o objetivo, e um selo festeja o objetivo alcançado. Um nível com tema ganha-se pelo seu objetivo, que vale pelo menos uma estrela."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": null,
-       "texte": "A placa de uma região fechada diz depois de que nível ela abre («s'ouvre après le niveau 12»), em vez do número do seu primeiro nível."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_themes_5910.png",
-     "alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «De Bouf huet dem Papp de Meter gebrach» acabou de ser completada com Papp, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
-     "legende": "Encontrar 3 palavras de um tema para ganhar o nível."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_themes_5910.png",
-   "image_alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «De Bouf huet dem Papp de Meter gebrach» acabou de ser completada com Papp, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
-   "image_legende": "Encontrar 3 palavras de um tema para ganhar o nível."
   }
  ]
 }

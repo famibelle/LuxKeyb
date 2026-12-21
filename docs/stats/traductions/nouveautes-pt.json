@@ -1,4 +1,24 @@
 {
+  "65.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Kräizwuert soa no nível que a palavra merece",
+            "texte": "Uma palavra bem preenchida soa; uma série que dura, duas palavras de uma vez ou uma palavra longa, que a grelha saúda com um grito («Super!», «Wonnerbar!»), são um patamar; o brilho e a grelha terminada, um grande momento. A grelha terminada mantém os seus três abanões, cada palavra relembrada pela recapitulação faz um tique, e uma palavra mal preenchida não faz nada."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs do Kräizwuert. 1. Duas palavras em dez: DIER acabou de ser preenchida, e o selo dourado «Bonus surprise ! Un brillant sur la carte Dier» pousa na grelha. 2. A grelha terminada, toda verde: «Grille terminée, 10 mots sur 10 ! ★★☆» e «Nouveau record en Normal : ★★☆».",
+        "legende": "O brilho e a grelha terminada são grandes momentos."
+      }
+    ]
+  },
   "64.0.0": {
     "intro": "",
     "sections": [
