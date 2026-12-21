@@ -134,6 +134,13 @@ object Sensations {
          * qui se chevauchent n'en font pas une plus belle.
          */
         GRILLE_FINIE(0.70f, muet = true),
+
+        /**
+         * Un indice pris (70.9.0) : une gamme qui glisse vers le haut et finit
+         * en scintillement. Il ne récompense rien, il ouvre une piste : plus
+         * léger qu'un mot trouvé.
+         */
+        INDICE(0.12f, cran = 1),
     }
 
     /**
@@ -172,6 +179,7 @@ object Sensations {
         Geste.PALIER -> Carillon.palier()
         Geste.GRAND_MOMENT -> Carillon.grandMoment()
         Geste.ETOILE -> Carillon.etoile(parametre.toInt())
+        Geste.INDICE -> Carillon.indice()
         // Les deux gestes muets : voir leur déclaration.
         Geste.ESSAI_RATE, Geste.REVISION_MANQUE, Geste.GRILLE_FINIE -> null
     }

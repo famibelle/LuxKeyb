@@ -372,6 +372,22 @@ object Carillon {
         )
     }
 
+    /**
+     * Un indice (70.9.0) : do, ré, mi, fa, sol glissés en un cinquième de
+     * seconde, puis un scintillement aigu (si et ré deux octaves plus haut),
+     * le tout dans les 400 ms des sons de jeu,
+     * sur le modèle du jeu de référence de `SENSATIONS-DE-JEU.md`. Plus doux
+     * que le mot trouvé : il ne fête rien.
+     */
+    fun indice(): ShortArray = synthetiser(
+        listOf(
+            Note(523.25f, 0, 0.7f), Note(587.33f, 40, 0.7f), Note(659.25f, 80, 0.75f),
+            Note(698.46f, 120, 0.75f), Note(783.99f, 160, 0.8f),
+            Note(1975.53f, 200, 0.5f, amorti = 18f), Note(2349.32f, 230, 0.45f, amorti = 18f)
+        ),
+        dureeMs = 400, volume = 0.08f, amorti = 16f
+    )
+
     /** Le plus haut que monte le mot trouvé d'une série : sept demi-tons, une quinte. */
     const val TRANSPOSITION_MAX = 7
 

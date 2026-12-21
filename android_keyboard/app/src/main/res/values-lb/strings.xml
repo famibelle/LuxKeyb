@@ -530,6 +530,9 @@
     <string name="sa_mots_trouver">📝 Wierder fir ze fannen:</string>
     <string name="wuertsich_regle">Fannt d\'Wierder vun der Lëscht am Gitter: Zitt de Fanger vun hirem éischten bis bei hire leschte Buschtaf. Si stinn vu lénks no riets, vun uewen no ënnen oder schréi no ënnen. All Wuert, dat Dir fannt, kënnt an Äre Carnet.</string>
     <string name="wuertsich_trouve">fonnt</string>
+    <string name="wuertsich_indice">💡 Hiweis · %d</string>
+    <string name="wuertsich_indice_regle">D\'Hiweiser: %d pro Gitter. En Hiweis kreest den éischte Buschtaf vun engem Wuert an, dat nach ze fannen ass; dëst Wuert bréngt dann d\'Hallschent vu senge Punkten, kënnt awer wéi déi aner an Äre Carnet.</string>
+    <string name="wuertsich_indice_annonce">Hiweis: %1$s fänkt an der Zeil %2$d, Kolonn %3$d un</string>
     <string name="sa_erreur_lors_de_la_generation">Feeler beim Maache vum Gitter</string>
     <string name="sa_mots_luxembourgeois">🎯 Lëtzebuergesch Wierder</string>
     <string name="sa_felicitations_tous_les_mots_trouves">🎉 Gratulatioun! All d\'Wierder fonnt!</string>
