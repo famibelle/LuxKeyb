@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [66.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertplaz sonne au cran que le coup mérite.** Un mot verrouillé sonne ; un coup double, qui verrouille plusieurs mots d'un geste, fait un palier ; le brillant et la grille finie, un grand moment. La grille finie garde ses trois secousses, et un mot posé qui ne verrouille rien ne fait rien.
+
 ## [65.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
