@@ -352,8 +352,10 @@ class ReponsesDuTelephoneTest {
         activite.supportFragmentManager.beginTransaction()
             .add(android.R.id.content, fragment, "jeu").commitNow()
         looper.idleFor(Duration.ofMillis(1_500))
-        // Le premier mot verrouillé ne gagne rien, le deuxième gagne le brillant.
-        fragment.hasard = Ecrit(19, 0)
+        // Le premier coup gagnant ne tire aucun brillant, même s'il verrouille
+        // plusieurs mots (chaque mot tire au sort : la grille régénérée en CI
+        // n'est pas celle du dépôt) ; le coup gagnant suivant tire le brillant.
+        fragment.hasard = Ecrit()
         val classe = fragment.javaClass
         val session = classe.getDeclaredMethod("getSession").apply { isAccessible = true }
             .invoke(fragment) as com.example.kreyolkeyboard.chassecroise.ChasseCroiseSession
@@ -370,6 +372,7 @@ class ReponsesDuTelephoneTest {
             looper.idleFor(Duration.ofMillis(400))
             val verrouilles = grille.words.indices.count { session.verrouille(it) } - avant
             coups += verrouilles to journal.toList()
+            if (verrouilles > 0 && coups.count { it.first > 0 } == 1) fragment.hasard = Ecrit(0)
             looper.idleFor(Duration.ofMillis(2_500))
         }
         coups.forEach { (n, gestes) ->
