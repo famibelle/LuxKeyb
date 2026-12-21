@@ -13,10 +13,11 @@ import java.io.File
 /**
  * La rareté des cartes du carnet.
  *
- * Elle est lue sur le **rang de fréquence** d'une forme dans
- * `luxemburgish_dict.json`, qui est trié par fréquence décroissante : le rang
- * est donc gratuit et vérifiable, là où des « points de vie » inventés
- * apprendraient au joueur quelque chose de faux sur sa langue.
+ * Elle est lue sur le **rang LOD** d'une forme (73.0.0), la table `rangs` de
+ * `luxemburgish_vivier.json` : les mots des manuels A1 et A2 d'abord, puis
+ * les plus illustrés d'exemples. Le rang est vérifiable dans le dictionnaire
+ * de référence, là où des « points de vie » inventés apprendraient au joueur
+ * quelque chose de faux sur sa langue.
  *
  * Les seuils ont été **mesurés sur le vivier réel** avant d'être écrits. Ce
  * test rejoue la mesure sur les actifs livrés : une régénération du
@@ -26,12 +27,13 @@ import java.io.File
 class CarnetRareteTest {
 
     private fun rangs(): Map<String, Int> {
-        val fichier = File("src/main/assets/luxemburgish_dict.json")
-        assertTrue("luxemburgish_dict.json manquant", fichier.exists())
-        val tableau = JSONArray(fichier.readText())
+        val fichier = File("src/main/assets/luxemburgish_vivier.json")
+        assertTrue("luxemburgish_vivier.json manquant", fichier.exists())
+        val tableau = JSONObject(fichier.readText()).getJSONArray("rangs")
         val rangs = HashMap<String, Int>(tableau.length())
         for (i in 0 until tableau.length()) {
-            rangs[tableau.getJSONArray(i).getString(0)] = i
+            val p = tableau.getJSONArray(i)
+            rangs.putIfAbsent(p.getString(0), p.getInt(1))
         }
         return rangs
     }
@@ -167,21 +169,22 @@ class CarnetRareteTest {
     /**
      * La lecture de la rareté d'un numéral, mesurée sur l'actif livré.
      *
-     * Ce test justifie l'existence de [Rarete.pourNombre] : si un jour le
-     * corpus contenait les composés, la lecture par rang redeviendrait la
-     * bonne, et cette règle-ci n'aurait plus lieu d'être. Tant que la mesure
-     * tient, elle l'a.
+     * Ce test justifie l'existence de [Rarete.pourNombre]. Jusqu'à la 72, le
+     * corpus ne connaissait presque aucun composé. Le LOD (73.0.0) les connaît
+     * tous, mais son rang suit les manuels et le nombre d'exemples, pas ce
+     * que l'orthographe demande : « zwee » y est peu commun, « honnert » très
+     * rare. Lus par rang, les nombres les plus simples ne seraient presque
+     * jamais communs, à rebours de ce que Zuelwuert enseigne.
      */
     @Test
-    fun `le corpus ne contient presque aucun numeral compose`() {
+    fun `le rang LOD ne dit pas la difficulte d'un numeral`() {
         val rangs = rangs()
-        val absents = (0..ZuelenSpeller.MAXIMUM).count {
-            rangs[ZuelenSpeller.enLettres(it)] == null
-        }
+        val simples = (0..19).map { ZuelenSpeller.enLettres(it) } + ZuelenSpeller.enLettres(ZuelenSpeller.MAXIMUM)
+        val communsParRang = simples.count { Rarete.pourRang(rangs[it]) == Rarete.COMMUN }
         assertTrue(
-            "le corpus connaîtrait maintenant les numéraux ($absents absents " +
-                "sur 101) : la lecture par rang redeviendrait la bonne",
-            absents >= 70
+            "le rang LOD rendrait communs $communsParRang des ${simples.size} nombres simples : " +
+                "relire Rarete.pourNombre, la lecture par rang serait peut-être devenue la bonne",
+            communsParRang <= simples.size / 2
         )
     }
 

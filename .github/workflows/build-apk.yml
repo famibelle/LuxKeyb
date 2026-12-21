@@ -83,6 +83,12 @@ jobs:
         # silence. La source (LOD, data.public.lu) est publique et sans jeton.
         python generate_translations.py --strict
 
+        # Le vivier des jeux et le rang des cartes (73.0.0) : les mots que les
+        # jeux font chercher et la rareté du carnet viennent du seul LOD, rangé
+        # du niveau A1 au plus rare. Les grilles qui suivent y prennent leurs
+        # mots ; le rang des formes fléchies se lit sur l'index de recherche.
+        python generate_vivier_lod.py --strict
+
         # Les grilles de mots croisés se dérivent des DEUX actifs précédents :
         # les mots viennent du dictionnaire de fréquences, les définitions de la
         # table des traductions. Elles passent donc en dernier. Ne pas les
@@ -120,7 +126,7 @@ jobs:
       run: |
         A=android_keyboard/app/src/main/assets
 
-        for f in luxemburgish_dict.json luxemburgish_ngrams.json luxemburgish_cloze.json luxemburgish_crossword.json luxemburgish_chassecroise.json luxemburgish_translations.json luxemburgish_lod_forms.json luxemburgish_familles.json luxemburgish_exemples.json luxemburgish_lod_ids.json luxemburgish_categories.json luxemburgish_translations_de.json luxemburgish_translations_en.json luxemburgish_translations_pt.json luxemburgish_crossword_de.json luxemburgish_crossword_en.json luxemburgish_crossword_pt.json luxemburgish_chassecroise_de.json luxemburgish_chassecroise_en.json luxemburgish_chassecroise_pt.json; do
+        for f in luxemburgish_dict.json luxemburgish_vivier.json luxemburgish_ngrams.json luxemburgish_cloze.json luxemburgish_crossword.json luxemburgish_chassecroise.json luxemburgish_translations.json luxemburgish_lod_forms.json luxemburgish_familles.json luxemburgish_exemples.json luxemburgish_lod_ids.json luxemburgish_categories.json luxemburgish_translations_de.json luxemburgish_translations_en.json luxemburgish_translations_pt.json luxemburgish_crossword_de.json luxemburgish_crossword_en.json luxemburgish_crossword_pt.json luxemburgish_chassecroise_de.json luxemburgish_chassecroise_en.json luxemburgish_chassecroise_pt.json; do
           if [ ! -f "$A/$f" ]; then
             echo "::error::$f n'a pas été produit par le pipeline."
             ls -la "$A/" || echo "Dossier inexistant"

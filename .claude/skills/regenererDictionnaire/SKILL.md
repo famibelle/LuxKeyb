@@ -23,6 +23,7 @@ python LuxembourgishComplet.py --strict        # dictionnaire + n-grammes (rempl
 python generate_lod_forms.py --strict          # formes du LOD absentes du dico + filtre de Bloom
 python generate_cloze.py --strict              # Wuertlück : lit le dico et les n-grammes
 python generate_translations.py --strict       # gloses fr/de/en/pt, familles, exemples, ids LOD, catégories, noms propres
+python generate_vivier_lod.py --strict         # vivier des jeux et rang des cartes (73.0.0) : le seul LOD, A1 → A2 → le reste
 python generate_identite.py --strict           # fiche du carnet : prononciation, pluriel, niveau, conjugaison, déclinaison, synonymes
 for L in fr de en pt; do python generate_crossword.py --strict --langue $L & done; wait      # Kräizwuert
 for L in fr de en pt; do python generate_chassecroise.py --strict --langue $L & done; wait   # Wuertplaz, après Kräizwuert
@@ -31,6 +32,7 @@ python generate_series.py                      # séries du carnet : lit tout ce
 ```
 
 - `generate_lod_forms.py` **soustrait le dictionnaire** du LOD et reconstruit le filtre de Bloom sur l'union : il doit tourner après chaque changement du dictionnaire, même d'un seul mot (la CI refuse les doublons entre les deux fichiers).
+- **Depuis la 73.0.0, les jeux et la rareté des cartes ne lisent plus le dictionnaire du clavier** mais `luxemburgish_vivier.json`, tiré du seul LOD. Le dictionnaire du clavier ne sert plus qu'au clavier (prédiction, correction) et, dans le vivier, à ranger les formes fléchies des cartes gagnées avant la 73.
 - **La CI régénère tout jusqu'au chassé-croisé à chaque build, mais pas l'identité des mots, les blasons ni les séries.** Or tout changement du dictionnaire rebat les grilles. Donc en local : tout relancer jusqu'au bout et **committer tous les assets ensemble**, sinon les tests d'assets (`BlasonsAssetTest`, `SeriesPaysagesAssetTest`…) échouent en CI sur un tag.
 - **Wuertplaz et les blasons se lisent l'un l'autre.** Le chassé-croisé répare ses grilles pour que chaque case de l'album des paysages garde son plancher, avec les champs des blasons **d'avant** ; `generate_blasons.py` relit ensuite les grilles et peut déplacer des cases. Après les blasons, relancer les quatre chassé-croisés, puis blasons et séries, et vérifier par `md5sum` qu'un tour de plus ne change plus rien : la CI régénère Wuertplaz avec les blasons commités, elle doit retomber sur les mêmes grilles (vécu avec le LOD du 18 décembre 2026 : FOUER, DUMONGSHAFF et PAFENDALL à 2 mots en de/en).
 - `generate_french_dict.py` est à part : Lexique 3.83 est figé, l'asset français est suivi dans git et ne se relance que si la source change.

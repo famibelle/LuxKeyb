@@ -113,18 +113,21 @@ enum class JeuCarte(
  *   au chargement des grilles — rien de personnel n'y entre, contrairement au
  *   fichier d'usage de la gamification, qui vit dans `filesDir` et reste
  *   délibérément hors sauvegarde.
- * - **La rareté est la fréquence, pas une invention.** `luxemburgish_dict.json`
- *   est trié par fréquence décroissante : le rang d'une forme *est* sa rareté,
- *   sans qu'il faille fabriquer la moindre statistique. Poser des « points de
- *   vie » sur une vraie langue apprendrait quelque chose de faux ; un rang de
- *   fréquence est vérifiable et se trouve être exactement la mécanique qu'on
- *   cherchait. Les numéraux de Zuelwuert, eux, ne sont pas dans le corpus et
- *   se lisent autrement — voir [Rarete.pourNombre].
+ * - **La rareté est le rang du mot dans le LOD, pas une invention.** Depuis la
+ *   73.0.0, les jeux tirent leurs mots du seul LOD, et `luxemburgish_vivier.json`
+ *   range ses articles du plus élémentaire au plus rare : les mots du manuel
+ *   A1, puis de l'A2, puis les autres, les plus illustrés d'exemples d'abord
+ *   (voir `Dictionnaires/generate_vivier_lod.py`). Le rang d'une forme est
+ *   celui de son article. Poser des « points de vie » sur une vraie langue
+ *   apprendrait quelque chose de faux ; un rang vérifiable dans le
+ *   dictionnaire de référence est exactement la mécanique qu'on cherchait.
+ *   Jusqu'à la 72, ce rang était la fréquence du dictionnaire du clavier. Les
+ *   numéraux de Zuelwuert se lisent autrement — voir [Rarete.pourNombre].
  * - **Les rangs sont lus à l'ouverture du carnet, jamais pendant la partie.**
- *   Et par un balayage du texte brut plutôt qu'un `JSONArray` : l'actif fait
- *   1,27 Mo pour 38 442 formes, dont l'arbre complet ferait 77 000 objets pour
- *   les quelques dizaines de rangs dont le carnet a besoin. C'est le même
- *   piège que celui documenté pour le dictionnaire français.
+ *   Et par un balayage du texte brut plutôt qu'un `JSONArray` : la table fait
+ *   45 000 formes, dont l'arbre complet ferait 90 000 objets pour les
+ *   quelques dizaines de rangs dont le carnet a besoin. C'est le même piège
+ *   que celui documenté pour le dictionnaire français.
  * - **Un mot gagné dans deux jeux reste une carte.** Ce sont les mêmes mots :
  *   en faire deux cartes doublerait la collection sans rien lui apprendre. Le
  *   deuxième jeu s'ajoute à la carte, et le compteur de rencontres monte.
@@ -143,7 +146,8 @@ object Carnet {
     private const val PREFS = "carnet_cartes"
     private const val PREFS_HERITE = "wuertplaz_carnet"
     private const val CLE_CARTES = "cartes"
-    private const val ASSET_DICO = "luxemburgish_dict.json"
+    /** Le vivier du LOD (73.0.0) : ses `rangs` font la rareté. */
+    private const val ASSET_RANGS = "luxemburgish_vivier.json"
     private const val TAG = "Carnet"
 
     /** Ordre de capture. La liste ne perd jamais d'entrée. */
@@ -650,16 +654,15 @@ object Carnet {
     private class LectureDico(val rangs: Map<String, Int>, val canoniques: Map<String, String>)
 
     /**
-     * Le rang de chaque forme demandée dans `luxemburgish_dict.json`.
+     * Le rang de chaque forme demandée, dans la table `rangs` du vivier LOD.
      *
-     * L'actif est un tableau de paires `[["d", 111367], ["an", 100105], …]`
-     * trié par fréquence décroissante : le rang est la position, et il suffit
-     * de compter les ouvertures de paire en relevant la chaîne de tête. On
-     * balaye donc le texte une fois, sans construire le moindre objet JSON —
-     * voir la note de classe. Les formes du dictionnaire ne contiennent ni
-     * guillemet ni contre-oblique, la lecture est donc sûre telle quelle.
+     * La table est une suite de paires `["Haus",906]`, une par ligne, triée
+     * par rang croissant : on la balaye une fois en relevant la chaîne et le
+     * nombre de chaque paire, sans construire le moindre objet JSON — voir la
+     * note de classe. Les formes du LOD ne contiennent ni guillemet ni
+     * contre-oblique, la lecture est donc sûre telle quelle.
      *
-     * Le même balayage relève la forme du dictionnaire des [suspectes] de
+     * Le même balayage relève la forme du vivier des [suspectes] de
      * [suspectesDeCasse] qu'il ne connaît pas telles quelles, avec son rang :
      * la réparation ne coûte donc aucune lecture de plus.
      */
@@ -671,34 +674,37 @@ object Carnet {
         if (formes.isEmpty()) return LectureDico(emptyMap(), emptyMap())
         return try {
             val texte = BufferedReader(
-                InputStreamReader(context.assets.open(ASSET_DICO))
+                InputStreamReader(context.assets.open(ASSET_RANGS))
             ).use { it.readText() }
 
             val trouves = HashMap<String, Int>(formes.size)
             val enMajuscule = HashMap<String, String>()
-            var i = 0
-            var rang = 0
+            val debut = texte.indexOf("\"rangs\"")
+            var i = if (debut < 0) texte.length else debut + 8
             val n = texte.length
             while (i < n && (suspectes.isNotEmpty() || trouves.size < formes.size)) {
-                // Début d'une paire : le premier guillemet qui suit un '['.
+                // Une paire : '[', la forme entre guillemets, ',', le rang, ']'.
                 val crochet = texte.indexOf('[', i)
                 if (crochet < 0) break
                 val ouvre = texte.indexOf('"', crochet)
                 if (ouvre < 0) break
                 val ferme = texte.indexOf('"', ouvre + 1)
                 if (ferme < 0) break
+                val fin = texte.indexOf(']', ferme)
+                if (fin < 0) break
                 val forme = texte.substring(ouvre + 1, ferme)
-                if (forme in formes) trouves[forme] = rang
+                val rang = texte.substring(ferme + 2, fin).trim().toIntOrNull()
+                i = fin + 1
+                if (rang == null) continue
+                if (forme in formes) trouves.putIfAbsent(forme, rang)
                 if (suspectes.isNotEmpty()) {
                     val minuscule = forme.lowercase()
-                    // La plus fréquente l'emporte : le tableau est trié.
+                    // La mieux rangée l'emporte : la table est triée.
                     if (minuscule != forme && minuscule in suspectes && minuscule !in enMajuscule) {
                         enMajuscule[minuscule] = forme
                         trouves.putIfAbsent(forme, rang)
                     }
                 }
-                rang++
-                i = ferme + 1
             }
             // Une suspecte que le dictionnaire connaît telle quelle est un vrai mot.
             val canoniques = enMajuscule.filterKeys { it !in trouves }
