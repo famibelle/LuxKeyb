@@ -296,6 +296,125 @@ object TableDeJeu {
             addView(droite)
         }
 
+    /** Le bord d'une tuile blanche : un beige qui la détache du tapis. */
+    const val BORD_BLANC = "#E0D9CC"
+
+    /**
+     * Une proposition de questionnaire (Wuertlück, Zuelwuert), 52 dp de haut
+     * au moins, texte gras 16 sp. Sa couleur se pose avec [proposition].
+     */
+    fun boutonProposition(ctx: Context): Button = Button(ctx).apply {
+        textSize = 16f
+        setTypeface(null, Typeface.BOLD)
+        isAllCaps = false
+        stateListAnimator = null
+        minHeight = dp(ctx, 52f)
+        minimumHeight = dp(ctx, 52f)
+        proposition(this)
+    }
+
+    /**
+     * Pose une proposition sur la table : sans [plein], une tuile blanche à
+     * encre noire qu'on peut toucher ; [eteinte], un creux à encre atténuée
+     * (6,57:1) ; sinon une tuile pleine de [plein] à texte blanc (juste,
+     * faux, l'offre du jeu).
+     */
+    fun proposition(bouton: Button, plein: Int? = null, eteinte: Boolean = false) {
+        val ctx = bouton.context
+        when {
+            eteinte -> {
+                bouton.background = creux(ctx)
+                bouton.setTextColor(Color.parseColor(ENCRE_ATTENUEE))
+            }
+            plein == null -> {
+                bouton.background = tuile(ctx, Color.WHITE, Color.parseColor(BORD_BLANC))
+                bouton.setTextColor(Color.parseColor(ENCRE))
+            }
+            else -> {
+                bouton.background = tuile(ctx, plein)
+                bouton.setTextColor(Color.WHITE)
+            }
+        }
+        // Le fond remet le rembourrage à zéro : on le repose après,
+        // 3 dp de plus en bas pour le bord de la tuile.
+        bouton.setPadding(dp(ctx, 16f), dp(ctx, 10f), dp(ctx, 16f), dp(ctx, 13f))
+    }
+
+    /**
+     * Le joker : une pilule en contour, de [couleur] quand on le tient,
+     * grise sinon ; elle dit toujours comment le gagner.
+     */
+    fun boutonJoker(ctx: Context): Button = Button(ctx).apply {
+        textSize = 13f
+        isAllCaps = false
+        setTypeface(null, Typeface.BOLD)
+        stateListAnimator = null
+        minHeight = dp(ctx, 48f)
+        minimumHeight = dp(ctx, 48f)
+    }
+
+    fun peindreJoker(bouton: Button, tenu: Boolean, couleur: Int) {
+        val ctx = bouton.context
+        bouton.background = GradientDrawable().apply {
+            cornerRadius = dp(ctx, 24f).toFloat()
+            setColor(Color.WHITE)
+            setStroke(dp(ctx, if (tenu) 1.5f else 1f), if (tenu) couleur else Color.parseColor(FILET))
+        }
+        bouton.setTextColor(if (tenu) couleur else Color.parseColor(ENCRE_ATTENUEE))
+        bouton.setPadding(dp(ctx, 12f), dp(ctx, 6f), dp(ctx, 12f), dp(ctx, 6f))
+    }
+
+    /**
+     * Le choix de la difficulté : une pilule blanche à segments. Les
+     * segments ([segment]) font 42 dp, la pilule 48 dp avec son liseré.
+     */
+    fun segments(ctx: Context): LinearLayout = LinearLayout(ctx).apply {
+        layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply { topMargin = dp(ctx, 4f); bottomMargin = dp(ctx, 10f) }
+        orientation = LinearLayout.HORIZONTAL
+        setPadding(dp(ctx, 3f), dp(ctx, 3f), dp(ctx, 3f), dp(ctx, 3f))
+        background = GradientDrawable().apply {
+            cornerRadius = dp(ctx, 24f).toFloat()
+            setColor(Color.WHITE)
+            setStroke(dp(ctx, 1f), Color.parseColor(FILET))
+        }
+    }
+
+    fun segment(ctx: Context): Button = Button(ctx).apply {
+        layoutParams = LinearLayout.LayoutParams(0, dp(ctx, 42f), 1f)
+        textSize = 13f
+        isAllCaps = false
+        maxLines = 1
+        stateListAnimator = null
+        minHeight = 0
+        minimumHeight = 0
+        minWidth = 0
+        minimumWidth = 0
+        setPadding(dp(ctx, 4f), 0, dp(ctx, 4f), 0)
+    }
+
+    /** Le segment actif : pilule de [couleur], texte blanc ; les autres, encre atténuée sur blanc. */
+    fun marquerSegment(bouton: Button, actif: Boolean, couleur: Int) {
+        bouton.background = if (actif) GradientDrawable().apply {
+            cornerRadius = dp(bouton.context, 21f).toFloat()
+            setColor(couleur)
+        } else null
+        bouton.setTextColor(if (actif) Color.WHITE else Color.parseColor(ENCRE_ATTENUEE))
+        bouton.setTypeface(null, if (actif) Typeface.BOLD else Typeface.NORMAL)
+    }
+
+    /** La carte blanche posée sur le tapis : la phrase de Wuertlück, l'opération de Zuelwuert. */
+    fun carte(vue: View) {
+        val ctx = vue.context
+        vue.background = GradientDrawable().apply {
+            cornerRadius = dp(ctx, 12f).toFloat()
+            setColor(Color.WHITE)
+            setStroke(dp(ctx, 1f), Color.parseColor(FILET))
+        }
+        vue.elevation = dp(ctx, 1f).toFloat()
+    }
+
     /** Les règles, derrière le « ? » : une fenêtre qu'on lit et qu'on ferme. */
     fun montrerRegles(ctx: Context, texte: CharSequence) {
         android.app.AlertDialog.Builder(ctx)
