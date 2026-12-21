@@ -1,4 +1,24 @@
 {
+  "71.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertriet climbs the scale and celebrates the word you find",
+            "texte": "When the reels stop, each letter in the right place plays a bell note, higher each time: a word that is almost found can be heard climbing. The word you find sets off a burst of glitter, and its label “word · meaning” pops up above the grid. One hint per game gives the first letter of the word: it turns green among the letters played and is written at the start of the row. A refused word, too short or unknown, is now written in grey, with no red. At the end, after the pack, the summary gives your tries, streak and hint taken under a shower of confetti, then the word falls back with its meaning."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation of a Wuertriet game. The hint gives the first letter, E, which turns green. ENGEM is played: when the reels stop, E, E and M are green and climb three notes. Then EISEM: five green letters, a burst of glitter and the label “eisem · notre” above the grid.",
+        "legende": "Each right letter climbs a note; the word found has its glitter and its meaning."
+      }
+    ]
+  },
   "71.4.0": {
     "intro": "",
     "sections": [

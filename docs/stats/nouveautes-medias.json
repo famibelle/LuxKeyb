@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "71.5.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertriet_7150.gif",
+        "alt": "Animation d'une partie de Wuertriet. L'indice donne la première lettre, E, qui passe au vert. ENGEM est joué : à l'arrêt des rouleaux, E, E et M sont verts et montent trois notes. Puis EISEM : cinq lettres vertes, une gerbe et l'étiquette « eisem · notre » au-dessus de la grille.",
+        "legende": "Chaque lettre juste monte d'une note ; le mot trouvé a sa gerbe et son sens."
+      }
+    ]
+  },
   "71.4.0": {
     "images": [
       {

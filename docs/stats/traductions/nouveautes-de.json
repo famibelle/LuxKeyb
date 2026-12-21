@@ -1,4 +1,24 @@
 {
+  "71.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertriet steigt die Tonleiter hinauf und feiert das gefundene Wort",
+            "texte": "Wenn die Walzen anhalten, spielt jeder richtig platzierte Buchstabe einen Glockenton, jedes Mal höher: Ein fast gefundenes Wort hört man steigen. Das gefundene Wort lässt Glitzer sprühen, und sein Schild „Wort · Bedeutung“ taucht über dem Gitter auf. Ein Tipp pro Runde verrät den ersten Buchstaben des Wortes: Er wird bei den gespielten Buchstaben grün und steht am Anfang der Reihe. Ein abgelehntes Wort, zu kurz oder unbekannt, wird jetzt grau geschrieben, ohne Rot. Am Ende, nach dem Päckchen, zeigt die Bilanz Versuche, Serie und genommenen Tipp unter einem Konfettiregen, dann fällt das Wort mit seiner Bedeutung zurück."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation einer Wuertriet-Runde. Der Tipp verrät den ersten Buchstaben, E, der grün wird. ENGEM wird gespielt: Wenn die Walzen anhalten, sind E, E und M grün und steigen drei Töne hinauf. Dann EISEM: fünf grüne Buchstaben, Glitzer und das Schild „eisem · notre“ über dem Gitter.",
+        "legende": "Jeder richtige Buchstabe steigt einen Ton; das gefundene Wort bekommt Glitzer und seine Bedeutung."
+      }
+    ]
+  },
   "71.4.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.4.0",
+ "derniere_version": "71.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertriet sobe a escala e festeja a palavra encontrada",
+       "texte": "Quando os rolos param, cada letra bem colocada toca uma nota de sino, cada vez mais alta: uma palavra quase encontrada ouve-se a subir. A palavra encontrada faz saltar uma chuva de brilhos, e a sua etiqueta «palavra · sentido» surge por cima da grelha. Uma pista por partida dá a primeira letra da palavra: fica verde entre as letras jogadas e escreve-se no início da fila. Uma palavra recusada, curta demais ou desconhecida, escreve-se agora a cinzento, sem vermelho. No fim, depois da saqueta, o balanço dá as tentativas, a série e a pista usada sob uma chuva de confettis, e depois a palavra volta a cair com o seu sentido."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_7150.gif",
+     "alt": "Animação de uma partida do Wuertriet. A pista dá a primeira letra, E, que fica verde. Joga-se ENGEM: quando os rolos param, E, E e M ficam verdes e sobem três notas. Depois EISEM: cinco letras verdes, uma chuva de brilhos e a etiqueta «eisem · notre» por cima da grelha.",
+     "legende": "Cada letra certa sobe uma nota; a palavra encontrada tem os seus brilhos e o seu sentido."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_7150.gif",
+   "image_alt": "Animação de uma partida do Wuertriet. A pista dá a primeira letra, E, que fica verde. Joga-se ENGEM: quando os rolos param, E, E e M ficam verdes e sobem três notas. Depois EISEM: cinco letras verdes, uma chuva de brilhos e a etiqueta «eisem · notre» por cima da grelha.",
+   "image_legende": "Cada letra certa sobe uma nota; a palavra encontrada tem os seus brilhos e o seu sentido.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.5.0"
+  },
   {
    "version": "71.4.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "O balanço do fim de uma grelha do Wuertsich. À esquerda, «Bravo!» com confettis por cima do contador em 270, depois três casas: 83 % de precisão, 1 pista usada, 5 / 5 palavras. À direita, o mesmo balanço depois dos confettis: «Parabéns! Todas as palavras encontradas!» e as palavras da grelha com a tradução francesa, jonk «jeune», Wanter «hiver», Termen «terme», ganzer «entier», Éierung «hommage, distinction», depois os botões «Jogar outra vez» e «Fechar».",
    "image_legende": "À esquerda os confettis, à direita o balanço.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
-  },
-  {
-   "version": "70.9.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertsich diz o sentido da palavra encontrada e dá pistas",
-       "texte": "A faixa cinzenta que anunciava cada palavra dá lugar a uma etiqueta «PALAVRA · tradução» que surge por cima da palavra na grelha, contornada da sua cor, e sobe enquanto se apaga; os pontos partem de baixo da palavra e voam até à pontuação. O carrilhão da palavra encontrada sobe meio tom a cada palavra da grelha. E junta-se à lista um botão «💡 Pista»: duas por grelha, cada uma rodeia a laranja a primeira letra de uma palavra que falta encontrar, ao som de uma pequena escala que desliza para cima e acaba num brilho. A palavra indicada dá metade dos pontos, mas entra no caderno como as outras. A regra atrás do «?» também o diz."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7090.png",
-     "alt": "O Wuertsich antes e depois, na primeira palavra encontrada. À esquerda, o ecrã antigo: a faixa cinzenta «Palavra encontrada: OKTOBER (+70 pts)» sobre o cabeçalho e a palavra a verde sob a sua cápsula. À direita, o novo: a palavra FLEESCH, traçada em diagonal, na sua cápsula verde, a etiqueta «FLEESCH · viande, chair» contornada a castanho por cima da grelha, uma pastilha verde «+35» a partir de baixo da grelha para a pontuação, e na lista o botão «💡 Pista · 1», FLEESCH riscada a amarelo, depois HÉIEREN, BESTAND, PAIE e SOZIAL por encontrar.",
-     "legende": "Antes à esquerda, agora à direita."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7090.png",
-   "image_alt": "O Wuertsich antes e depois, na primeira palavra encontrada. À esquerda, o ecrã antigo: a faixa cinzenta «Palavra encontrada: OKTOBER (+70 pts)» sobre o cabeçalho e a palavra a verde sob a sua cápsula. À direita, o novo: a palavra FLEESCH, traçada em diagonal, na sua cápsula verde, a etiqueta «FLEESCH · viande, chair» contornada a castanho por cima da grelha, uma pastilha verde «+35» a partir de baixo da grelha para a pontuação, e na lista o botão «💡 Pista · 1», FLEESCH riscada a amarelo, depois HÉIEREN, BESTAND, PAIE e SOZIAL por encontrar.",
-   "image_legende": "Antes à esquerda, agora à direita.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
   }
  ]
 }

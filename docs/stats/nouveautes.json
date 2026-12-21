@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.4.0",
+ "derniere_version": "71.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertriet monte la gamme et fête le mot trouvé",
+       "texte": "À l'arrêt des rouleaux, chaque lettre bien placée joue une note de clochette, de plus en plus haute : un mot presque trouvé s'entend monter. Le mot trouvé fait jaillir une gerbe de paillettes, et son étiquette « mot · sens » surgit au-dessus de la grille. Un indice par partie donne la première lettre du mot : elle passe au vert parmi les lettres jouées et s'écrit en tête de la rangée. Un mot refusé, trop court ou inconnu, s'écrit désormais en gris, sans rouge. À la fin, après la pochette, le bilan donne les essais, la série et l'indice pris sous une pluie de confettis, puis le mot retombe avec son sens."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_7150.gif",
+     "alt": "Animation d'une partie de Wuertriet. L'indice donne la première lettre, E, qui passe au vert. ENGEM est joué : à l'arrêt des rouleaux, E, E et M sont verts et montent trois notes. Puis EISEM : cinq lettres vertes, une gerbe et l'étiquette « eisem · notre » au-dessus de la grille.",
+     "legende": "Chaque lettre juste monte d'une note ; le mot trouvé a sa gerbe et son sens."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_7150.gif",
+   "image_alt": "Animation d'une partie de Wuertriet. L'indice donne la première lettre, E, qui passe au vert. ENGEM est joué : à l'arrêt des rouleaux, E, E et M sont verts et montent trois notes. Puis EISEM : cinq lettres vertes, une gerbe et l'étiquette « eisem · notre » au-dessus de la grille.",
+   "image_legende": "Chaque lettre juste monte d'une note ; le mot trouvé a sa gerbe et son sens.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.5.0"
+  },
   {
    "version": "71.4.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "Le bilan de fin de grille de Wuertsich. À gauche, « Bravo ! » avec des confettis qui jaillissent sur le compteur à 270, puis trois cases : 83 % de précision, 1 indice pris, 5 / 5 mots. À droite, le même bilan une fois les confettis partis : « Félicitations ! Tous les mots trouvés ! » et les mots de la grille avec leur traduction, jonk « jeune », Wanter « hiver », Termen « terme », ganzer « entier », Éierung « hommage, distinction », puis les boutons « Rejouer » et « Fermer ».",
    "image_legende": "À gauche les confettis, à droite le bilan.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
-  },
-  {
-   "version": "70.9.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertsich dit le sens du mot trouvé, et donne des indices",
-       "texte": "Le bandeau gris qui annonçait chaque mot laisse place à une étiquette « MOT · traduction » qui surgit au-dessus du mot dans la grille, cernée de sa couleur, et monte en s'effaçant ; les points partent de sous le mot et filent jusqu'au score. Le carillon du mot trouvé monte d'un demi-ton à chaque mot de la grille. Et un bouton « 💡 Indice » s'ajoute à la liste : deux par grille, chacun entoure d'orange la première lettre d'un mot qui reste à trouver, sur une petite gamme qui glisse vers le haut et finit en scintillement. Le mot indiqué rapporte la moitié de ses points, mais rejoint le carnet comme les autres. La règle, derrière le « ? », le dit aussi."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7090.png",
-     "alt": "Wuertsich avant et après, au premier mot trouvé. À gauche, l'ancien écran : le bandeau gris « Mot trouvé : OKTOBER (+70 pts) » sur l'en-tête et le mot en vert sous sa gélule. À droite, le nouveau : le mot FLEESCH, tracé en diagonale, dans sa gélule verte, l'étiquette « FLEESCH · viande, chair » cernée de brun au-dessus de la grille, une pastille verte « +35 » qui part de sous la grille vers le score, et dans la liste le bouton « 💡 Indice · 1 », FLEESCH barré en jaune, puis HÉIEREN, BESTAND, PAIE et SOZIAL à trouver.",
-     "legende": "À gauche avant, à droite maintenant."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7090.png",
-   "image_alt": "Wuertsich avant et après, au premier mot trouvé. À gauche, l'ancien écran : le bandeau gris « Mot trouvé : OKTOBER (+70 pts) » sur l'en-tête et le mot en vert sous sa gélule. À droite, le nouveau : le mot FLEESCH, tracé en diagonale, dans sa gélule verte, l'étiquette « FLEESCH · viande, chair » cernée de brun au-dessus de la grille, une pastille verte « +35 » qui part de sous la grille vers le score, et dans la liste le bouton « 💡 Indice · 1 », FLEESCH barré en jaune, puis HÉIEREN, BESTAND, PAIE et SOZIAL à trouver.",
-   "image_legende": "À gauche avant, à droite maintenant.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
   }
  ]
 }

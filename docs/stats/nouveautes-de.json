@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.4.0",
+ "derniere_version": "71.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertriet steigt die Tonleiter hinauf und feiert das gefundene Wort",
+       "texte": "Wenn die Walzen anhalten, spielt jeder richtig platzierte Buchstabe einen Glockenton, jedes Mal höher: Ein fast gefundenes Wort hört man steigen. Das gefundene Wort lässt Glitzer sprühen, und sein Schild „Wort · Bedeutung“ taucht über dem Gitter auf. Ein Tipp pro Runde verrät den ersten Buchstaben des Wortes: Er wird bei den gespielten Buchstaben grün und steht am Anfang der Reihe. Ein abgelehntes Wort, zu kurz oder unbekannt, wird jetzt grau geschrieben, ohne Rot. Am Ende, nach dem Päckchen, zeigt die Bilanz Versuche, Serie und genommenen Tipp unter einem Konfettiregen, dann fällt das Wort mit seiner Bedeutung zurück."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_7150.gif",
+     "alt": "Animation einer Wuertriet-Runde. Der Tipp verrät den ersten Buchstaben, E, der grün wird. ENGEM wird gespielt: Wenn die Walzen anhalten, sind E, E und M grün und steigen drei Töne hinauf. Dann EISEM: fünf grüne Buchstaben, Glitzer und das Schild „eisem · notre“ über dem Gitter.",
+     "legende": "Jeder richtige Buchstabe steigt einen Ton; das gefundene Wort bekommt Glitzer und seine Bedeutung."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_7150.gif",
+   "image_alt": "Animation einer Wuertriet-Runde. Der Tipp verrät den ersten Buchstaben, E, der grün wird. ENGEM wird gespielt: Wenn die Walzen anhalten, sind E, E und M grün und steigen drei Töne hinauf. Dann EISEM: fünf grüne Buchstaben, Glitzer und das Schild „eisem · notre“ über dem Gitter.",
+   "image_legende": "Jeder richtige Buchstabe steigt einen Ton; das gefundene Wort bekommt Glitzer und seine Bedeutung.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.5.0"
+  },
   {
    "version": "71.4.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "Die Bilanz am Ende eines Wuertsich-Rasters. Links „Bravo!“ mit Konfetti über dem Zähler bei 270, dann drei Felder: 83 % Genauigkeit, 1 genutzter Tipp, 5 / 5 Wörter. Rechts dieselbe Bilanz, wenn das Konfetti weg ist: „Glückwunsch! Alle Wörter gefunden!“ und die Wörter des Rasters mit französischer Übersetzung, jonk „jeune“, Wanter „hiver“, Termen „terme“, ganzer „entier“, Éierung „hommage, distinction“, dann die Knöpfe „Nochmal spielen“ und „Schließen“.",
    "image_legende": "Links das Konfetti, rechts die Bilanz.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
-  },
-  {
-   "version": "70.9.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertsich sagt, was das gefundene Wort bedeutet, und gibt Tipps",
-       "texte": "Die graue Leiste, die jedes Wort ankündigte, weicht einem Etikett „WORT · Übersetzung“, das über dem Wort im Raster auftaucht, in seiner Farbe umrandet, und verblassend aufsteigt; die Punkte starten unter dem Wort und fliegen zum Punktestand. Das Glockenspiel des gefundenen Worts steigt mit jedem Wort des Rasters um einen Halbton. Und neben der Liste gibt es einen Knopf „💡 Tipp“: zwei pro Raster, jeder kreist den ersten Buchstaben eines noch zu findenden Worts orange ein, zu einer kleinen Tonleiter, die nach oben gleitet und in einem Funkeln endet. Das so gezeigte Wort bringt die Hälfte seiner Punkte, kommt aber wie die anderen ins Heft. Die Regel hinter dem „?“ sagt es ebenfalls."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7090.png",
-     "alt": "Wuertsich vorher und nachher, beim ersten gefundenen Wort. Links der alte Bildschirm: die graue Leiste „Wort gefunden: OKTOBER (+70 Pkt.)“ über der Kopfzeile und das Wort grün unter seiner Kapsel. Rechts der neue: das diagonal gezogene Wort FLEESCH in seiner grünen Kapsel, das braun umrandete Etikett „FLEESCH · viande, chair“ über dem Raster, eine grüne Plakette „+35“, die unter dem Raster zum Punktestand startet, und in der Liste der Knopf „💡 Tipp · 1“, FLEESCH gelb durchgestrichen, dann HÉIEREN, BESTAND, PAIE und SOZIAL zum Finden.",
-     "legende": "Links vorher, rechts jetzt."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7090.png",
-   "image_alt": "Wuertsich vorher und nachher, beim ersten gefundenen Wort. Links der alte Bildschirm: die graue Leiste „Wort gefunden: OKTOBER (+70 Pkt.)“ über der Kopfzeile und das Wort grün unter seiner Kapsel. Rechts der neue: das diagonal gezogene Wort FLEESCH in seiner grünen Kapsel, das braun umrandete Etikett „FLEESCH · viande, chair“ über dem Raster, eine grüne Plakette „+35“, die unter dem Raster zum Punktestand startet, und in der Liste der Knopf „💡 Tipp · 1“, FLEESCH gelb durchgestrichen, dann HÉIEREN, BESTAND, PAIE und SOZIAL zum Finden.",
-   "image_legende": "Links vorher, rechts jetzt.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
   }
  ]
 }

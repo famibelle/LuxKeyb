@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "71.4.0",
+ "derniere_version": "71.5.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.5.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertriet climbs the scale and celebrates the word you find",
+       "texte": "When the reels stop, each letter in the right place plays a bell note, higher each time: a word that is almost found can be heard climbing. The word you find sets off a burst of glitter, and its label “word · meaning” pops up above the grid. One hint per game gives the first letter of the word: it turns green among the letters played and is written at the start of the row. A refused word, too short or unknown, is now written in grey, with no red. At the end, after the pack, the summary gives your tries, streak and hint taken under a shower of confetti, then the word falls back with its meaning."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_7150.gif",
+     "alt": "Animation of a Wuertriet game. The hint gives the first letter, E, which turns green. ENGEM is played: when the reels stop, E, E and M are green and climb three notes. Then EISEM: five green letters, a burst of glitter and the label “eisem · notre” above the grid.",
+     "legende": "Each right letter climbs a note; the word found has its glitter and its meaning."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_7150.gif",
+   "image_alt": "Animation of a Wuertriet game. The hint gives the first letter, E, which turns green. ENGEM is played: when the reels stop, E, E and M are green and climb three notes. Then EISEM: five green letters, a burst of glitter and the label “eisem · notre” above the grid.",
+   "image_legende": "Each right letter climbs a note; the word found has its glitter and its meaning.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.5.0"
+  },
   {
    "version": "71.4.0",
    "date": "2026-12-21",
@@ -165,36 +195,6 @@
    "image_alt": "Wuertsich's end-of-grid summary. On the left, “Bravo!” with confetti bursting over the counter at 270, then three boxes: 83 % accuracy, 1 hint used, 5 / 5 words. On the right, the same summary once the confetti has gone: “Well done! All words found!” and the grid's words with their French translations, jonk “jeune”, Wanter “hiver”, Termen “terme”, ganzer “entier”, Éierung “hommage, distinction”, then the “Play again” and “Close” buttons.",
    "image_legende": "On the left the confetti, on the right the summary.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.10.0"
-  },
-  {
-   "version": "70.9.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertsich tells you what the word you found means, and gives hints",
-       "texte": "The grey banner that announced each word gives way to a “WORD · translation” label that pops up above the word in the grid, outlined in its colour, and rises as it fades; the points leave from under the word and fly to the score. The found-word chime rises a semitone with each word in the grid. And a “💡 Hint” button joins the list: two per grid, each one circles in orange the first letter of a word still to find, to a short scale that slides upwards and ends in a sparkle. The hinted word earns half its points, but goes into the notebook like the others. The rule behind the “?” says so too."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7090.png",
-     "alt": "Wuertsich before and after, at the first word found. On the left, the old screen: the grey banner “Word found: OKTOBER (+70 pts)” over the header and the word in green under its capsule. On the right, the new one: the word FLEESCH, traced diagonally, in its green capsule, the label “FLEESCH · viande, chair” outlined in brown above the grid, a green “+35” badge leaving from under the grid towards the score, and in the list the “💡 Hint · 1” button, FLEESCH struck through in yellow, then HÉIEREN, BESTAND, PAIE and SOZIAL to find.",
-     "legende": "Before on the left, now on the right."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7090.png",
-   "image_alt": "Wuertsich before and after, at the first word found. On the left, the old screen: the grey banner “Word found: OKTOBER (+70 pts)” over the header and the word in green under its capsule. On the right, the new one: the word FLEESCH, traced diagonally, in its green capsule, the label “FLEESCH · viande, chair” outlined in brown above the grid, a green “+35” badge leaving from under the grid towards the score, and in the list the “💡 Hint · 1” button, FLEESCH struck through in yellow, then HÉIEREN, BESTAND, PAIE and SOZIAL to find.",
-   "image_legende": "Before on the left, now on the right.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.9.0"
   }
  ]
 }

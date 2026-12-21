@@ -1,4 +1,24 @@
 {
+  "71.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertriet sobe a escala e festeja a palavra encontrada",
+            "texte": "Quando os rolos param, cada letra bem colocada toca uma nota de sino, cada vez mais alta: uma palavra quase encontrada ouve-se a subir. A palavra encontrada faz saltar uma chuva de brilhos, e a sua etiqueta «palavra · sentido» surge por cima da grelha. Uma pista por partida dá a primeira letra da palavra: fica verde entre as letras jogadas e escreve-se no início da fila. Uma palavra recusada, curta demais ou desconhecida, escreve-se agora a cinzento, sem vermelho. No fim, depois da saqueta, o balanço dá as tentativas, a série e a pista usada sob uma chuva de confettis, e depois a palavra volta a cair com o seu sentido."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animação de uma partida do Wuertriet. A pista dá a primeira letra, E, que fica verde. Joga-se ENGEM: quando os rolos param, E, E e M ficam verdes e sobem três notas. Depois EISEM: cinco letras verdes, uma chuva de brilhos e a etiqueta «eisem · notre» por cima da grelha.",
+        "legende": "Cada letra certa sobe uma nota; a palavra encontrada tem os seus brilhos e o seu sentido."
+      }
+    ]
+  },
   "71.4.0": {
     "intro": "",
     "sections": [
