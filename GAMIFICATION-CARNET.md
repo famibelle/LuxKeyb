@@ -384,8 +384,14 @@ niveau facile « pour souffler ».
   pour qu'on échoue de peu.
 - Wuertriet (ses étoiles se comptent au mot) et Wuertsich (sans étoiles)
   n'y sont pas.
-- Reste à faire : les objectifs à thème de la maquette (« trouve 3 mots de
-  la cuisine »), qui demandent à chaque jeu de tirer ses mots dans un thème.
+- **Les objectifs à thème (59.1.0)** : les niveaux de Wuertlück et de
+  Wuertmix demandent 3 mots d'un thème des essentiels ou des manuels A1/A2
+  (Famille, Loisirs, Météo, Manger et boire…). Le jeu fait passer cinq mots
+  du thème devant ; l'objectif atteint vaut au moins une étoile, et c'est lui
+  qui gagne le niveau. Le premier niveau n'a pas de thème.
+  Kräizwuert et Wuertplaz n'en ont pas, mesuré : sur 300 grilles par jeu,
+  presque aucune n'a trois mots d'un même thème. `CheminThemesAssetTest`
+  vérifie que chaque niveau à thème a assez de mots à sa difficulté.
 
 ### Comment juger une mécanique
 
