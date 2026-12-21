@@ -82,6 +82,12 @@ object BonusSurprise {
      */
     fun tirerBrillantSeul(hasard: Random = Random.Default): Boolean = tirer(hasard) != null
 
+    /**
+     * Le tirage d'un jeu où seul le brillant a un sens à chaque mot
+     * (Kräizwuert : ni points ni carte en plus) : 1 chance sur 20.
+     */
+    fun tirerBrillant(hasard: Random = Random.Default): Boolean = tirer(hasard) == Lot.BRILLANT
+
     /** Les cases des points doublés quand il n'y a pas de carte en plus : 3 sur [TIRAGES]. */
     val casesDoubleSansCarte: Int get() = Lot.DOUBLE.cases + Lot.CARTE.cases
 }

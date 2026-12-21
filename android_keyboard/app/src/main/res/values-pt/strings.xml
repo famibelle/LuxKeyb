@@ -1096,4 +1096,5 @@
     <string name="serie_record">⭐ Novo recorde de série: %d</string>
     <string name="bonus_chances_brillant">🎁 Palavra encontrada: ✨ brilho 1 em %d</string>
     <string name="bonus_regle_brillant">Bónus surpresa: cada palavra encontrada tem 1 hipótese em 5 de receber um brilho na sua carta. O acaso nunca muda a raridade de uma carta: continua a ser a da palavra.</string>
+    <string name="etoiles_regle_grille">Estrelas: três para uma grelha sem nenhuma palavra preenchida errada, duas com uma ou duas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão da dificuldade. Bónus surpresa: cada palavra encontrada tem 1 hipótese em 20 de receber um brilho na sua carta.</string>
 </resources>

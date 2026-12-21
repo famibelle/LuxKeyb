@@ -52,6 +52,11 @@ class EtoilesTest {
     }
 
     @Test
+    fun `une grille sans faute vaut trois etoiles, une ou deux fautes deux, au-dela une`() {
+        assertEquals(listOf(3, 2, 2, 1, 1), (0..4).map { Etoiles.pourFautes(it) })
+    }
+
+    @Test
     fun `la serie monte avec les mots trouves et un mot manque la remet a zero`() {
         val ctx = RuntimeEnvironment.getApplication()
         val cle = "test_serie"

@@ -1105,4 +1105,5 @@
     <string name="serie_record">⭐ New streak record: %d</string>
     <string name="bonus_chances_brillant">🎁 Word found: ✨ shine 1 in %d</string>
     <string name="bonus_regle_brillant">Surprise bonus: each word found has 1 chance in 5 of getting a shine on its card. Chance never changes a card\'s rarity: it stays that of the word.</string>
+    <string name="etoiles_regle_grille">Stars: three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word found has 1 chance in 20 of getting a shine on its card.</string>
 </resources>

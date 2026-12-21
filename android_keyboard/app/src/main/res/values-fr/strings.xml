@@ -1096,4 +1096,5 @@
     <string name="serie_record">⭐ Nouveau record de série : %d</string>
     <string name="bonus_chances_brillant">🎁 Mot trouvé : ✨ brillant 1 sur %d</string>
     <string name="bonus_regle_brillant">Bonus surprise : chaque mot trouvé a une chance sur 5 de recevoir un brillant sur sa carte. Le hasard ne change jamais la rareté d\'une carte : elle reste celle du mot.</string>
+    <string name="etoiles_regle_grille">Étoiles : trois pour une grille sans mot rempli de travers, deux avec un ou deux, une au-delà. Une grille dont la solution a été affichée n\'en donne pas. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bonus surprise : chaque mot trouvé a une chance sur 20 de recevoir un brillant sur sa carte.</string>
 </resources>

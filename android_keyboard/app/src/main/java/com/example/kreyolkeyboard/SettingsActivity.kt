@@ -9950,6 +9950,13 @@ class SettingsActivity : AppCompatActivity() {
 
             /** Aucun mot rempli de travers de toute la grille : la condition de « Perfekt! ». */
             var sansFaute = true
+
+            /** Les mots remplis de travers au moins une fois : ce qui fait les étoiles. */
+            val motsRates = mutableSetOf<Int>()
+            /** La fin de grille est comptée : étoiles et record, une seule fois. */
+            var finComptee = false
+            var etoiles = 0
+            var record = false
         }
 
         private val memoire by lazy {
@@ -9958,6 +9965,9 @@ class SettingsActivity : AppCompatActivity() {
 
         /** Le cri en cours d'affichage au-dessus de la grille, s'il y en a un. */
         private var pastilleCri: View? = null
+
+        /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
+        internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
 
         /** La récapitulation de fin de grille, pendant qu'elle se déroule. */
         private var recapitulation: Fanfare.Recapitulation? = null
@@ -10104,6 +10114,20 @@ class SettingsActivity : AppCompatActivity() {
                         })
                     }
                     addView(ligneDifficulte)
+
+                    // Les chances du brillant, toujours à l'écran
+                    // (GAMIFICATION-CARNET.md §10).
+                    val chances = TextView(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = 8 }
+                        text = getString(R.string.bonus_chances_brillant, BonusSurprise.Lot.BRILLANT.surN)
+                        textSize = 11f
+                        gravity = Gravity.CENTER
+                        setTextColor(Color.parseColor("#6D4C41"))
+                    }
+                    addView(chances)
 
                     // La définition du mot sélectionné, en grand et au-dessus de
                     // la grille. C'est le choix qui remplace les cases-flèches :
@@ -10283,7 +10307,8 @@ class SettingsActivity : AppCompatActivity() {
                             setPadding(0, 0, 0, 12)
                         })
                         addView(TextView(activity).apply {
-                            text = getString(R.string.sa_chaque_definition_est_le_sens)
+                            text = getString(R.string.sa_chaque_definition_est_le_sens) +
+                                "\n\n" + getString(R.string.etoiles_regle_grille)
                             textSize = 14f
                             setLineSpacing(0f, 1.2f)
                             setTextColor(Color.parseColor("#333333"))
@@ -10304,7 +10329,7 @@ class SettingsActivity : AppCompatActivity() {
                     if (DeuxColonnes.actives(activity)) {
                         DeuxColonnes.repartir(
                             this,
-                            enHaut = listOf(entete, ligneDifficulte),
+                            enHaut = listOf(entete, ligneDifficulte, chances),
                             aGauche = listOf(carteDefinition, conteneurGrille)
                         )
                     }
@@ -10481,6 +10506,8 @@ class SettingsActivity : AppCompatActivity() {
             solutionMontree = false
             memoire.serie = 0
             memoire.sansFaute = true
+            memoire.motsRates.clear()
+            memoire.finComptee = false
             rangerFanfare()
             enleverPochette()
             Pochette.rafraichir(boutonCarnet, activity)
@@ -10530,19 +10557,65 @@ class SettingsActivity : AppCompatActivity() {
                     tvRetour.visibility = View.VISIBLE
                 }
                 partie.termine() -> {
-                    tvRetour.text = getString(R.string.sa_grille_terminee_mots_sur, partie.grid.words.size)
+                    tvRetour.text = texteDeFin(partie.grid)
                     tvRetour.setTextColor(couleurJuste)
                     tvRetour.visibility = View.VISIBLE
                 }
             }
         }
 
+        private fun cleEtoiles(niveau: CrosswordDifficulty) = "kraizwuert_" + niveau.name
+
+        /** Compte la grille finie une seule fois : étoiles et record. Une solution affichée ne compte pas. */
+        private fun compterLaFin() {
+            if (memoire.finComptee || solutionMontree) return
+            val ctx = context ?: return
+            memoire.finComptee = true
+            memoire.etoiles = Etoiles.pourFautes(memoire.motsRates.size)
+            memoire.record = Etoiles.noter(ctx, cleEtoiles(difficulte), memoire.etoiles)
+            surlignerDifficulte()
+        }
+
+        /** « Grille terminée », ses étoiles et, s'il y a lieu, le nouveau record. */
+        private fun texteDeFin(grille: CrosswordGrid): String {
+            var texte = getString(R.string.sa_grille_terminee_mots_sur, grille.words.size)
+            if (memoire.finComptee) {
+                texte += "  " + Etoiles.texte(memoire.etoiles)
+                if (memoire.record) texte += "\n" + getString(
+                    R.string.etoiles_record, getString(difficulte.label), Etoiles.texte(memoire.etoiles)
+                )
+            }
+            return texte
+        }
+
+        /**
+         * Le brillant d'un mot trouvé : 1 chance sur 20 par mot. Rend la
+         * forme qui brille désormais, ou `null`.
+         */
+        private fun tirerBrillant(nouveaux: List<Int>): String? {
+            if (solutionMontree) return null
+            val ctx = context ?: return null
+            val grille = session?.grid ?: return null
+            var gagne: String? = null
+            nouveaux.forEach { i ->
+                val forme = grille.words[i].canonical
+                if (BonusSurprise.tirerBrillant(hasard) && Carnet.faireBriller(ctx, forme)) gagne = forme
+            }
+            if (gagne != null) Pochette.rafraichir(boutonCarnet, ctx)
+            return gagne
+        }
+
         private fun surlignerDifficulte() {
+            val ctx = context ?: return
             for (i in 0 until ligneDifficulte.childCount) {
                 val bouton = ligneDifficulte.getChildAt(i) as Button
                 bouton.setBackgroundColor(
                     if (bouton.tag == difficulte) couleurNeutre else couleurInerte
                 )
+                // Le meilleur résultat de cette difficulté, en étoiles.
+                val niveau = bouton.tag as CrosswordDifficulty
+                val record = Etoiles.record(ctx, cleEtoiles(niveau))
+                bouton.text = getString(niveau.label) + if (record > 0) " " + Etoiles.texte(record) else ""
             }
         }
 
@@ -10689,6 +10762,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             resolus.addAll(nouveaux)
             encarter(nouveaux)
+            val brillant = tirerBrillant(nouveaux)
             if (nouveaux.isNotEmpty()) {
                 view?.let { Sensations.jouer(it, Sensations.Geste.MOT_TROUVE) }
                 memoire.serie += nouveaux.size
@@ -10705,7 +10779,8 @@ class SettingsActivity : AppCompatActivity() {
 
             when {
                 partie.termine() -> {
-                    tvRetour.text = getString(R.string.sa_grille_terminee_mots_sur, grille.words.size)
+                    compterLaFin()
+                    tvRetour.text = texteDeFin(grille)
                     tvRetour.setTextColor(couleurJuste)
                     tvRetour.visibility = View.VISIBLE
                     // Trois secousses et aucun son : la pochette qui suit a les
@@ -10726,7 +10801,18 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     tvRetour.setTextColor(couleurJuste)
                     tvRetour.visibility = View.VISIBLE
-                    if (!solutionMontree) {
+                    if (brillant != null) {
+                        // Le brillant prend la place du cri : un seul message à la fois.
+                        val hote = activity?.findViewById<ViewGroup>(android.R.id.content)
+                        if (hote != null) {
+                            Fanfare.retirer(pastilleCri)
+                            pastilleCri = Fanfare.afficher(
+                                hote, conteneurGrille, getString(R.string.bonus_titre),
+                                getString(R.string.bonus_brillant, brillant), BonusSurprise.STYLE,
+                                !Pochette.animationsReduites(hote.context)
+                            )
+                        }
+                    } else if (!solutionMontree) {
                         acclamer(
                             Encouragements.apresMots(
                                 memoire.serie,
@@ -10744,6 +10830,7 @@ class SettingsActivity : AppCompatActivity() {
                         // ne relève une faute (règle de [Sensations]).
                         memoire.serie = 0
                         memoire.sansFaute = false
+                        memoire.motsRates += choisi
                         tvRetour.text = getString(R.string.sa_ce_est_pas_le_mot)
                         tvRetour.setTextColor(couleurFausse)
                         tvRetour.visibility = View.VISIBLE
