@@ -1,4 +1,24 @@
 {
+  "73.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertmix baralha palavras do dicionário oficial, ordenadas por nível",
+            "texte": "O comprimento continua a fazer a dificuldade, e o nível segue agora a ordem de aprendizagem do LOD, como no Kräizwuert: «Fácil» só propõe palavras dos manuais A1 e A2, «Normal» palavras comuns, «Difícil» vai até às raras."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O fim de uma partida de Wuertmix: 10 em 10, e as palavras da partida com a sua tradução, Kaddo, Zwerg, méindes, Summer, stramm.",
+        "legende": "O Wuertmix tira agora as suas palavras do LOD, por nível."
+      }
+    ]
+  },
   "73.3.0": {
     "intro": "",
     "sections": [

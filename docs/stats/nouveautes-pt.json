@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.3.0",
+ "derniere_version": "73.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertmix baralha palavras do dicionário oficial, ordenadas por nível",
+       "texte": "O comprimento continua a fazer a dificuldade, e o nível segue agora a ordem de aprendizagem do LOD, como no Kräizwuert: «Fácil» só propõe palavras dos manuais A1 e A2, «Normal» palavras comuns, «Difícil» vai até às raras."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7340.png",
+     "alt": "O fim de uma partida de Wuertmix: 10 em 10, e as palavras da partida com a sua tradução, Kaddo, Zwerg, méindes, Summer, stramm.",
+     "legende": "O Wuertmix tira agora as suas palavras do LOD, por nível."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7340.png",
+   "image_alt": "O fim de uma partida de Wuertmix: 10 em 10, e as palavras da partida com a sua tradução, Kaddo, Zwerg, méindes, Summer, stramm.",
+   "image_legende": "O Wuertmix tira agora as suas palavras do LOD, por nível.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.4.0"
+  },
   {
    "version": "73.3.0",
    "date": "2026-12-21",
@@ -181,36 +211,6 @@
    "image_alt": "O bloco da palavra do dia no separador Mäi Lëtzebuergesch: PALAVRA DO DIA, «Uma palavra espera por si», «Rasgue o pacote para a descobrir» e um botão castanho «Abrir».",
    "image_legende": "A palavra do dia fica escondida até a sua saqueta ser rasgada.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
-  },
-  {
-   "version": "72.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "Wuertmix: uma palavra cabe numa só fila",
-       "texte": "Uma resposta de seis letras ou mais era cortada depois da quinta casa, e a última letra passava sozinha para a linha seguinte. A palavra mantém agora a fila inteira, seja qual for o seu comprimento; as casas estreitam quando ela é longa. Numa expressão, cada palavra também mantém a sua fila inteira."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_7200.png",
-     "alt": "Quatro grelhas de resposta do Wuertmix, umas por baixo das outras: valve com seis casas, lundi com sete, liberté com dez e bassin com treze, cada palavra numa só fila, as casas mais estreitas à medida que a palavra cresce.",
-     "legende": "Seis, sete, dez ou treze letras: a palavra fica numa só fila."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_7200.png",
-   "image_alt": "Quatro grelhas de resposta do Wuertmix, umas por baixo das outras: valve com seis casas, lundi com sete, liberté com dez e bassin com treze, cada palavra numa só fila, as casas mais estreitas à medida que a palavra cresce.",
-   "image_legende": "Seis, sete, dez ou treze letras: a palavra fica numa só fila.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.0"
   }
  ]
 }

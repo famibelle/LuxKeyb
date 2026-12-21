@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.3.0",
+ "derniere_version": "73.4.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.4.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertmix scrambles words from the official dictionary, sorted by level",
+       "texte": "Length still makes the difficulty, and the level now follows the LOD's learning order, like Kräizwuert: “Easy” only offers words from the A1 and A2 textbooks, “Normal” common words, “Hard” goes up to rare ones."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_7340.png",
+     "alt": "The end of a Wuertmix round: 10 out of 10, and the words of the round with their translation, Kaddo, Zwerg, méindes, Summer, stramm.",
+     "legende": "Wuertmix now draws its words from the LOD, by level."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_7340.png",
+   "image_alt": "The end of a Wuertmix round: 10 out of 10, and the words of the round with their translation, Kaddo, Zwerg, méindes, Summer, stramm.",
+   "image_legende": "Wuertmix now draws its words from the LOD, by level.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.4.0"
+  },
   {
    "version": "73.3.0",
    "date": "2026-12-21",
@@ -181,36 +211,6 @@
    "image_alt": "The word of the day block in the Mäi Lëtzebuergesch tab: WORD OF THE DAY, “A word is waiting for you”, “Tear the pack open to discover it” and a brown “Open” button.",
    "image_legende": "The word of the day stays hidden until its pack is torn.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.1"
-  },
-  {
-   "version": "72.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "Wuertmix: a word fits on a single row",
-       "texte": "An answer of six letters or more was cut after the fifth box, and its last letter went on to the next line on its own. The word now keeps its whole row, however long it is; its boxes get narrower when it is long. In a phrase, each word also keeps its whole row."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_7200.png",
-     "alt": "Four Wuertmix answer grids, one under the other: valve with six boxes, lundi with seven, liberté with ten and bassin with thirteen, each word on a single row, the boxes narrower as the word gets longer.",
-     "legende": "Six, seven, ten or thirteen letters: the word stays on one row."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_7200.png",
-   "image_alt": "Four Wuertmix answer grids, one under the other: valve with six boxes, lundi with seven, liberté with ten and bassin with thirteen, each word on a single row, the boxes narrower as the word gets longer.",
-   "image_legende": "Six, seven, ten or thirteen letters: the word stays on one row.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v72.0.0"
   }
  ]
 }
