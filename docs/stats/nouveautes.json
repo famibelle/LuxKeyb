@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.1.0",
+ "derniere_version": "73.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Kräizwuert demande des mots du dictionnaire officiel, rangés par niveau",
+       "texte": "Les grilles viennent maintenant du LOD, et la difficulté suit l'ordre d'apprentissage : « Facile » ne demande que des mots des manuels A1 et A2, « Normal » des mots communs, « Difficile » va jusqu'aux mots rares. Plus de formes conjuguées ni de mots que personne n'apprend. Les grilles faciles puisent dans cinq fois plus de mots qu'avant."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Kräizwuert : la dernière colonne ne déborde plus du tapis",
+       "texte": "Une grille qui occupait toute sa largeur se coupait sur le bord droit."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7320.png",
+     "alt": "Une grille Normal de Kräizwuert terminée : Verloscht, Hautdokter, Generéis, Zeitung, Opginn et d'autres, les dix colonnes sur le tapis.",
+     "legende": "Kräizwuert tire maintenant ses mots du LOD, par niveau."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7320.png",
+   "image_alt": "Une grille Normal de Kräizwuert terminée : Verloscht, Hautdokter, Generéis, Zeitung, Opginn et d'autres, les dix colonnes sur le tapis.",
+   "image_legende": "Kräizwuert tire maintenant ses mots du LOD, par niveau.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
+  },
   {
    "version": "73.1.0",
    "date": "2026-12-21",
@@ -165,36 +207,6 @@
    "image_alt": "Animation d'une partie de Wuertriet. L'indice donne la première lettre, E, qui passe au vert. ENGEM est joué : à l'arrêt des rouleaux, E, E et M sont verts et montent trois notes. Puis EISEM : cinq lettres vertes, une gerbe et l'étiquette « eisem · notre » au-dessus de la grille.",
    "image_legende": "Chaque lettre juste monte d'une note ; le mot trouvé a sa gerbe et son sens.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.5.0"
-  },
-  {
-   "version": "71.4.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertmix se vérifie tout seul et fête chaque mot",
-       "texte": "Plus de bouton « Valider » : le mot se vérifie dès que sa dernière lettre est posée. S'il n'est pas juste, la réponse se secoue et ses lettres reviennent, sans son ni message, et l'on réessaie. S'il est juste, ses tuiles passent au vert, une gerbe de paillettes jaillit, ses points s'envolent jusqu'au combo, et la bulle du sens montre enfin le mot luxembourgeois à côté de sa traduction ; le carillon monte d'un demi-ton à chaque mot d'affilée. Le mot suivant arrive seul ; toucher le tapis l'appelle plus tôt. Des perles suivent la manche, pleines pour un mot trouvé du premier coup, dorées après un essai ou un indice. À la fin, le bilan donne la précision, les points et la meilleure série sous une pluie de confettis."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_7140.gif",
-     "alt": "Animation d'un mot de Wuertmix, « vote ». Les lettres sont posées V E T T O N : la réponse se secoue et se vide. Puis V O T T E N : les tuiles passent au vert, une gerbe jaillit, « +1 » s'envole vers le combo et la bulle montre « Votten · vote ». Le mot suivant arrive seul.",
-     "legende": "Le mot se vérifie à sa dernière lettre : secoué et vidé s'il est faux, vert et fêté s'il est juste."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_7140.gif",
-   "image_alt": "Animation d'un mot de Wuertmix, « vote ». Les lettres sont posées V E T T O N : la réponse se secoue et se vide. Puis V O T T E N : les tuiles passent au vert, une gerbe jaillit, « +1 » s'envole vers le combo et la bulle montre « Votten · vote ». Le mot suivant arrive seul.",
-   "image_legende": "Le mot se vérifie à sa dernière lettre : secoué et vidé s'il est faux, vert et fêté s'il est juste.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
   }
  ]
 }

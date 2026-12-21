@@ -1,4 +1,33 @@
 {
+  "73.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Kräizwuert fragt Wörter aus dem offiziellen Wörterbuch ab, nach Niveau geordnet",
+            "texte": "Die Gitter kommen jetzt aus dem LOD, und die Schwierigkeit folgt der Lernreihenfolge: „Leicht“ fragt nur Wörter aus den Lehrbüchern A1 und A2 ab, „Normal“ häufige Wörter, „Schwer“ geht bis zu den seltenen. Keine konjugierten Formen mehr und keine Wörter, die niemand lernt. Die leichten Gitter schöpfen aus dreimal mehr Wörtern als vorher."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Kräizwuert: Die letzte Spalte ragt nicht mehr über die Matte hinaus",
+            "texte": "Ein Gitter, das seine ganze Breite nutzte, wurde am rechten Rand abgeschnitten."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Ein fertiges Kräizwuert-Gitter auf Normal: Verloscht, Hautdokter, Generéis, Zeitung, Opginn und weitere, alle zehn Spalten auf der Matte.",
+        "legende": "Kräizwuert nimmt seine Wörter jetzt aus dem LOD, nach Niveau."
+      }
+    ]
+  },
   "73.1.0": {
     "intro": "",
     "sections": [

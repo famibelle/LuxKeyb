@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "73.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_kraizwuert_7320.png",
+        "alt": "Une grille Normal de Kräizwuert terminée : Verloscht, Hautdokter, Generéis, Zeitung, Opginn et d'autres, les dix colonnes sur le tapis.",
+        "legende": "Kräizwuert tire maintenant ses mots du LOD, par niveau."
+      }
+    ]
+  },
   "73.1.0": {
     "images": [
       {

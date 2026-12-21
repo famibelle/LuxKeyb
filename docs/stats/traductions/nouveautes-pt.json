@@ -1,4 +1,33 @@
 {
+  "73.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Kräizwuert pede palavras do dicionário oficial, ordenadas por nível",
+            "texte": "As grelhas vêm agora do LOD, e a dificuldade segue a ordem de aprendizagem: «Fácil» só pede palavras dos manuais A1 e A2, «Normal» palavras comuns, «Difícil» vai até às raras. Acabaram-se as formas conjugadas e as palavras que ninguém aprende. As grelhas fáceis vão buscar palavras a um conjunto cinco vezes maior do que antes."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "Kräizwuert: a última coluna já não sai do tapete",
+            "texte": "Uma grelha que ocupava toda a largura era cortada na margem direita."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Uma grelha Normal do Kräizwuert terminada: Verloscht, Hautdokter, Generéis, Zeitung, Opginn e outras, as dez colunas no tapete.",
+        "legende": "O Kräizwuert tira agora as suas palavras do LOD, por nível."
+      }
+    ]
+  },
   "73.1.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "73.1.0",
+ "derniere_version": "73.2.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.2.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Kräizwuert asks for words from the official dictionary, sorted by level",
+       "texte": "The grids now come from the LOD, and the difficulty follows the learning order: “Easy” only asks for words from the A1 and A2 textbooks, “Normal” for common words, “Hard” goes up to rare ones. No more conjugated forms or words nobody learns. Easy grids draw from five times more words than before."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "Kräizwuert: the last column no longer sticks out of the mat",
+       "texte": "A grid that used its full width was cut off on the right edge."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_kraizwuert_7320.png",
+     "alt": "A finished Normal Kräizwuert grid: Verloscht, Hautdokter, Generéis, Zeitung, Opginn and others, all ten columns on the mat.",
+     "legende": "Kräizwuert now draws its words from the LOD, by level."
+    }
+   ],
+   "image": "Screenshots/lux_kraizwuert_7320.png",
+   "image_alt": "A finished Normal Kräizwuert grid: Verloscht, Hautdokter, Generéis, Zeitung, Opginn and others, all ten columns on the mat.",
+   "image_legende": "Kräizwuert now draws its words from the LOD, by level.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
+  },
   {
    "version": "73.1.0",
    "date": "2026-12-21",
@@ -165,36 +207,6 @@
    "image_alt": "Animation of a Wuertriet game. The hint gives the first letter, E, which turns green. ENGEM is played: when the reels stop, E, E and M are green and climb three notes. Then EISEM: five green letters, a burst of glitter and the label “eisem · notre” above the grid.",
    "image_legende": "Each right letter climbs a note; the word found has its glitter and its meaning.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.5.0"
-  },
-  {
-   "version": "71.4.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertmix checks itself and celebrates every word",
-       "texte": "No more “Check” button: the word is checked as soon as its last letter is placed. If it isn't right, the answer shakes and its letters go back, with no sound and no message, and you try again. If it is, its tiles turn green, a burst of glitter goes off, its points fly up to the combo, and the meaning bubble finally shows the Luxembourgish word next to its translation; the chime rises a semitone with each word in a row. The next word comes on its own; a tap on the mat brings it sooner. Beads follow the round, full for a word found first time, golden after a try or a hint. At the end, the summary gives your accuracy, points and best streak under a shower of confetti."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_7140.gif",
-     "alt": "Animation of a Wuertmix word, “vote”. The letters are placed as V E T T O N: the answer shakes and empties. Then V O T T E N: the tiles turn green, glitter bursts out, “+1” flies to the combo and the bubble shows “Votten · vote”. The next word comes on its own.",
-     "legende": "The word checks itself at its last letter: shaken and emptied when wrong, green and celebrated when right."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_7140.gif",
-   "image_alt": "Animation of a Wuertmix word, “vote”. The letters are placed as V E T T O N: the answer shakes and empties. Then V O T T E N: the tiles turn green, glitter bursts out, “+1” flies to the combo and the bubble shows “Votten · vote”. The next word comes on its own.",
-   "image_legende": "The word checks itself at its last letter: shaken and emptied when wrong, green and celebrated when right.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.4.0"
   }
  ]
 }
