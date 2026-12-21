@@ -191,6 +191,7 @@ object Sensations {
             return
         }
         if (geste.cran >= Geste.PALIER.cran && rafale(SystemClock.uptimeMillis())) return
+        journal?.add(geste)
         if (geste.vibration > 0f && vue.isAttachedToWindow) {
             KeyFeedback.onRevelation(vue, geste.vibration)
         }
@@ -219,6 +220,14 @@ object Sensations {
         dernierFort = maintenant
         return false
     }
+
+    /**
+     * Pour les tests : quand il n'est pas nul, chaque geste joué s'y inscrit,
+     * qu'il ait un son et une vibration ou non. Les tests vérifient ainsi
+     * qu'une réponse ne joue que son cran le plus haut, et qu'une erreur ne
+     * joue rien qui s'entende ou se sente.
+     */
+    internal var journal: MutableList<Geste>? = null
 
     /** Pour les tests : oublie le dernier palier joué. */
     internal fun oublierRafale() { dernierFort = Long.MIN_VALUE / 2 }
