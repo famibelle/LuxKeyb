@@ -33,6 +33,9 @@ class JaugeCombo(context: Context, private val couleur: Int = Color.parseColor(E
     private val ligneCarte: TextView
     private var affiche: Combo.Etat? = null
 
+    /** Le compte des points : là où s'envolent ceux d'un mot trouvé (70.6.0). */
+    val vuePoints: View get() = points
+
     init {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL

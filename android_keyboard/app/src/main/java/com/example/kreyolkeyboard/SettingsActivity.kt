@@ -8476,19 +8476,42 @@ class SettingsActivity : AppCompatActivity() {
             memoire.retirees = Joker.retirer(restantes, question.answer, hasard)
                 .map { question.options.indexOf(restantes[it]) }
             memoire.joker = false
-            appliquerJoker()
+            appliquerJoker(anime = !Pochette.animationsReduites(requireContext()))
         }
 
-        /** Éteint les propositions retirées par le joker. */
-        private fun appliquerJoker() {
-            memoire.retirees.forEach { i ->
+        /**
+         * Éteint les propositions retirées par le joker. [anime] quand on
+         * vient de le jouer (70.6.0) : le joker scintille et les deux tuiles
+         * tombent en miettes avant de laisser leur place creuse ; à la
+         * reprise d'une partie, elles sont creuses tout de suite.
+         */
+        private fun appliquerJoker(anime: Boolean = false) {
+            val hote = if (anime) activity?.findViewById<ViewGroup>(android.R.id.content) else null
+            if (hote != null && btnJoker.isAttachedToWindow) {
+                val ou = IntArray(2).also { btnJoker.getLocationInWindow(it) }
+                com.example.kreyolkeyboard.table.Gerbe.lancer(
+                    hote, ou[0] + btnJoker.width / 2f, ou[1] + btnJoker.height / 2f,
+                    intArrayOf(Color.parseColor("#FFD54F"), Color.parseColor("#FFB300"), couleurJeu),
+                    nombre = 14, vitesse = 0.6f, montee = 0.9f, pesanteur = 0.6f, duree = 600L, graine = 3
+                )
+            }
+            memoire.retirees.forEachIndexed { k, i ->
                 optionButtons.getOrNull(i)?.apply {
                     isEnabled = false
                     alpha = 0.5f
                     peindre(this, couleurInerte)
                 }
                 // Sur la table, la tuile retirée laisse sa place creuse.
-                tuiles.getOrNull(i)?.let { TableDeJeu.peindreTuile(it, TableDeJeu.EtatTuile.VIDE) }
+                tuiles.getOrNull(i)?.let { t ->
+                    t.isEnabled = false
+                    if (hote != null && t.isAttachedToWindow && t.visibility == View.VISIBLE) {
+                        com.example.kreyolkeyboard.table.Gerbe.emietter(hote, t, 120L + k * 140L) {
+                            if (isAdded) TableDeJeu.peindreTuile(t, TableDeJeu.EtatTuile.VIDE)
+                        }
+                    } else {
+                        TableDeJeu.peindreTuile(t, TableDeJeu.EtatTuile.VIDE)
+                    }
+                }
             }
             majJoker()
         }
@@ -8572,6 +8595,7 @@ class SettingsActivity : AppCompatActivity() {
             score++
             tvScore.text = "$score / ${round.size}"
             encarter(question.answer)
+            val pointsAvant = combo.points
             // Un seul son pour la réponse : le cran le plus haut de ce qu'elle
             // a déclenché (60.0.0). Une erreur n'en a aucun.
             var geste = compterCombo(question, juste)
@@ -8585,11 +8609,31 @@ class SettingsActivity : AppCompatActivity() {
                     geste = Sensations.plusFort(geste, Sensations.Geste.PALIER)
                 }
             }
-            view?.let { Sensations.jouer(it, geste) }
+            // Le mot trouvé monte d'un demi-ton à chaque bonne réponse de la
+            // série (70.6.0) : le premier sonne comme avant.
+            view?.let { Sensations.jouer(it, geste, (combo.serie - 1).toFloat()) }
 
             montrerVerdict(position)
+            recompenser(combo.points - pointsAvant)
             majJoker()
             programmerAvance()
+        }
+
+        /**
+         * La récompense en images d'un mot trouvé du premier coup (70.6.0) :
+         * une gerbe jaillit du trou et les points gagnés s'envolent vers la
+         * jauge. Rien en animations réduites : la jauge les compte déjà.
+         */
+        private fun recompenser(points: Int) {
+            val ctx = context ?: return
+            if (Pochette.animationsReduites(ctx)) return
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            tvSentence.post {
+                if (!isAdded) return@post
+                val boite = boiteDuTrou() ?: return@post
+                com.example.kreyolkeyboard.table.Gerbe.lancer(hote, boite.centerX(), boite.centerY(), com.example.kreyolkeyboard.table.Gerbe.couleursJuste(couleurJeu))
+                if (points > 0) com.example.kreyolkeyboard.table.Gerbe.envoler(hote, "+$points", boite, jaugeCombo.vuePoints)
+            }
         }
 
         /** La tuile [position], qui n'est pas entrée : elle revient à sa place et s'éteint. */
@@ -8819,8 +8863,33 @@ class SettingsActivity : AppCompatActivity() {
                 setSpan(ForegroundColorSpan(couleurJuste), 0, question.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
             tvGlose.visibility = View.VISIBLE
+            if (!Pochette.animationsReduites(ctx)) faireSortirLaBulle()
             tvSentence.announceForAccessibility(getString(R.string.sa_richteg, glose?.let { " (${question.answer} : $it)" } ?: ""))
             majPerles()
+        }
+
+        /**
+         * La bulle « mot · traduction » sort du trou (70.6.0) : elle part du
+         * mot qu'on vient de poser, petite, et descend se poser sous la phrase.
+         */
+        private fun faireSortirLaBulle() {
+            tvGlose.alpha = 0f
+            tvGlose.post {
+                if (!isAdded) return@post
+                val boite = boiteDuTrou()
+                val ou = IntArray(2).also { tvGlose.getLocationInWindow(it) }
+                val dx = boite?.let { it.centerX() - (ou[0] + tvGlose.width / 2f) } ?: 0f
+                val dy = boite?.let { it.centerY() - (ou[1] + tvGlose.height / 2f) } ?: 0f
+                tvGlose.translationX = dx
+                tvGlose.translationY = dy
+                tvGlose.scaleX = 0.3f
+                tvGlose.scaleY = 0.3f
+                tvGlose.animate().translationX(0f).translationY(0f).scaleX(1f).scaleY(1f).alpha(1f)
+                    .setStartDelay(140).setDuration(420)
+                    .setInterpolator(android.view.animation.OvershootInterpolator(1.4f))
+                    .withEndAction { tvGlose.animate().setStartDelay(0) }
+                    .start()
+            }
         }
 
         private fun goToNextQuestion() {
