@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "66.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertplaz_6600.png",
+        "alt": "Deux écrans de Wuertplaz. 1. Cinq mots sur dix : ZEECHE vient d'être verrouillé (« Zeeche : signe, signe (convenu) ») et la pastille dorée « Bonus surprise ! Un brillant sur la carte Zeeche » se pose sur la grille. 2. La grille finie : « Grille terminée, 10 mots » et « Nouveau record : ★★☆ bien joué », tous les mots barrés en vert.",
+        "legende": "Le coup double, le brillant et la grille finie montent d'un cran."
+      }
+    ]
+  },
   "65.0.0": {
     "images": [
       {

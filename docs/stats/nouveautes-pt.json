@@ -1,9 +1,58 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "65.0.0",
+ "derniere_version": "67.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "67.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le chemin fête ce qu'une partie lui a fait gagner",
+       "texte": "Au retour sur le chemin, chaque étoile gagnée sonne, puis un niveau franchi pour la première fois fait un palier et la pastille « Niveau 2 réussi ! » ; le dernier niveau d'une région fait un grand moment et la pastille dorée « Nouvelle région ! » avec son nom. Une partie qui n'améliore pas le niveau ne fait rien, et toucher un niveau sur le chemin est un simple effleurement."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "version": "66.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertplaz soa no nível que a jogada merece",
+       "texte": "Uma palavra fixada soa; uma jogada dupla, que fixa várias palavras de uma vez, é um patamar; o brilho e a grelha terminada, um grande momento. A grelha terminada mantém os seus três abanões, e uma palavra colocada que não fixa nada não faz nada."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_6600.png",
+     "alt": "Dois ecrãs do Wuertplaz. 1. Cinco palavras em dez: ZEECHE acabou de ser fixada («Zeeche : signe, signe (convenu)») e o selo dourado «Bonus surprise ! Un brillant sur la carte Zeeche» pousa na grelha. 2. A grelha terminada: «Grille terminée, 10 mots» e «Nouveau record : ★★☆ bien joué», todas as palavras riscadas a verde.",
+     "legende": "A jogada dupla, o brilho e a grelha terminada sobem um nível."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_6600.png",
+   "image_alt": "Dois ecrãs do Wuertplaz. 1. Cinco palavras em dez: ZEECHE acabou de ser fixada («Zeeche : signe, signe (convenu)») e o selo dourado «Bonus surprise ! Un brillant sur la carte Zeeche» pousa na grelha. 2. A grelha terminada: «Grille terminée, 10 mots» e «Nouveau record : ★★☆ bien joué», todas as palavras riscadas a verde.",
+   "image_legende": "A jogada dupla, o brilho e a grelha terminada sobem um nível."
+  },
   {
    "version": "65.0.0",
    "date": "2026-12-21",
@@ -131,84 +180,6 @@
    "image": "Screenshots/lux_wuertmix_6200.png",
    "image_alt": "Dois ecrãs do Wuertmix. 1. Palavra 4 de 10: o medidor «Combo · 3 d'affilée» a ×2 com «Un brillant sur la carte Elteren», e o selo dourado «Bonus surprise !» por cima das letras. 2. O balanço «Partie terminée !»: duas estrelas em três, 9 em 10, «Nouveau record» e as palavras da partida com o seu significado.",
    "image_legende": "Cada palavra encontrada soa, o bónus mais alto."
-  },
-  {
-   "version": "61.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Zuelwuert responde a cada gesto",
-       "texte": "Uma resposta certa soa; o combo que passa a ×2 ou ×3 e o joker ganho são um patamar; o bónus surpresa e a partida sem erros, um grande momento sob o selo dourado. Depois de uma resposta certa, cada roda do contador estala ao parar, as unidades primeiro, como o número se diz. Um erro não faz nada, e o recorde soa no balanço."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_6100.png",
-     "alt": "Dois ecrãs do Zuelwuert. 1. Pergunta 3 de 10: 23 + 59 = 82 no contador, «zweeanachtzeg» a verde, o medidor «Combo · 3 d'affilée» a ×2 com «Joker gagné» e «Un brillant sur la carte zweeanachtzeg», e o selo dourado «Bonus surprise !». 2. O balanço: duas estrelas em três, 9 em 10 e «Nouveau record en Normal».",
-     "legende": "O contador estala, o bónus e o recorde soam."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_6100.png",
-   "image_alt": "Dois ecrãs do Zuelwuert. 1. Pergunta 3 de 10: 23 + 59 = 82 no contador, «zweeanachtzeg» a verde, o medidor «Combo · 3 d'affilée» a ×2 com «Joker gagné» e «Un brillant sur la carte zweeanachtzeg», e o selo dourado «Bonus surprise !». 2. O balanço: duas estrelas em três, 9 em 10 e «Nouveau record en Normal».",
-   "image_legende": "O contador estala, o bónus e o recorde soam."
-  },
-  {
-   "version": "60.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O telemóvel responde a cada gesto, e mais forte nos grandes momentos",
-       "texte": "Quatro níveis: um tique para uma letra, duas notas para uma palavra encontrada, três notas e uma vibração nítida para um patamar (combo ×2 ou ×3, joker ganho, objetivo do caminho alcançado, pergunta recuperada), uma faísca e um acorde sob o selo dourado para um grande momento (bónus surpresa, carta extra, partida sem erros, recorde). Um gesto só soa uma vez, no seu nível mais alto. O Wuertlück recebe os quatro níveis; os outros jogos seguem, um por versão."
-      },
-      {
-       "titre": "As estrelas do balanço soam ao acender",
-       "texte": "Dó, mi, sol, e depois o acorde do grande momento para um recorde."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🔧",
-     "titre": "Alterações",
-     "points": [
-      {
-       "titre": "Um erro já não faz nada",
-       "texte": "Nem som, nem vibração, nos jogos como na revisão. A resposta certa no ecrã basta."
-      },
-      {
-       "titre": "A decoração de feira desaparece",
-       "texte": "O bónus surpresa do Wuertlück é anunciado pelo selo dourado, como nos outros jogos, em vez do rolo de lâmpadas e do seu botão «Rodar outra vez». As luzes à volta do pacote de cartas desaparecem; o medidor de raridade fica."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sensations_6000.png",
-     "alt": "Dois ecrãs. 1. Wuertlück, pergunta 1 de 10: a resposta certa «Saison» está a verde, e um selo castanho com rebordo dourado anuncia «Bonus surprise ! Points doublés : +1», onde antes rodava um rolo de lâmpadas. 2. Um pacote de cartas prestes a abrir: o verso de uma carta Wuertplaz com o medidor de raridade por baixo, já sem luzes à volta.",
-     "legende": "O selo dourado substitui o rolo de lâmpadas."
-    }
-   ],
-   "image": "Screenshots/lux_sensations_6000.png",
-   "image_alt": "Dois ecrãs. 1. Wuertlück, pergunta 1 de 10: a resposta certa «Saison» está a verde, e um selo castanho com rebordo dourado anuncia «Bonus surprise ! Points doublés : +1», onde antes rodava um rolo de lâmpadas. 2. Um pacote de cartas prestes a abrir: o verso de uma carta Wuertplaz com o medidor de raridade por baixo, já sem luzes à volta.",
-   "image_legende": "O selo dourado substitui o rolo de lâmpadas."
   }
  ]
 }

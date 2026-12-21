@@ -1,9 +1,57 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "65.0.0",
+ "derniere_version": "67.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "67.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le chemin fête ce qu'une partie lui a fait gagner",
+       "texte": "Au retour sur le chemin, chaque étoile gagnée sonne, puis un niveau franchi pour la première fois fait un palier et la pastille « Niveau 2 réussi ! » ; le dernier niveau d'une région fait un grand moment et la pastille dorée « Nouvelle région ! » avec son nom. Une partie qui n'améliore pas le niveau ne fait rien, et toucher un niveau sur le chemin est un simple effleurement."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
+  {
+   "version": "66.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertplaz sonne au cran que le coup mérite",
+       "texte": "Un mot verrouillé sonne ; un coup double, qui verrouille plusieurs mots d'un geste, fait un palier ; le brillant et la grille finie, un grand moment. La grille finie garde ses trois secousses, et un mot posé qui ne verrouille rien ne fait rien."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_6600.png",
+     "alt": "Deux écrans de Wuertplaz. 1. Cinq mots sur dix : ZEECHE vient d'être verrouillé (« Zeeche : signe, signe (convenu) ») et la pastille dorée « Bonus surprise ! Un brillant sur la carte Zeeche » se pose sur la grille. 2. La grille finie : « Grille terminée, 10 mots » et « Nouveau record : ★★☆ bien joué », tous les mots barrés en vert.",
+     "legende": "Le coup double, le brillant et la grille finie montent d'un cran."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_6600.png",
+   "image_alt": "Deux écrans de Wuertplaz. 1. Cinq mots sur dix : ZEECHE vient d'être verrouillé (« Zeeche : signe, signe (convenu) ») et la pastille dorée « Bonus surprise ! Un brillant sur la carte Zeeche » se pose sur la grille. 2. La grille finie : « Grille terminée, 10 mots » et « Nouveau record : ★★☆ bien joué », tous les mots barrés en vert.",
+   "image_legende": "Le coup double, le brillant et la grille finie montent d'un cran."
+  },
   {
    "version": "65.0.0",
    "date": "2026-12-21",
@@ -131,84 +179,6 @@
    "image": "Screenshots/lux_wuertmix_6200.png",
    "image_alt": "Deux écrans de Wuertmix. 1. Mot 4 sur 10 : la jauge « Combo · 3 d'affilée » à ×2 avec « Un brillant sur la carte Elteren », et la pastille dorée « Bonus surprise ! » sur les lettres. 2. Le bilan « Partie terminée ! » : deux étoiles sur trois, 9 sur 10, « Nouveau record », et les mots de la partie avec leur sens.",
    "image_legende": "Chaque mot trouvé sonne, le bonus plus fort."
-  },
-  {
-   "version": "61.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Zuelwuert répond à chaque geste",
-       "texte": "Une bonne réponse sonne ; le combo qui passe à ×2 ou ×3 et le joker gagné font un palier ; le bonus surprise et le sans-faute, un grand moment sous la pastille dorée. Après une bonne réponse, chaque roue du compteur claque en s'arrêtant, l'unité d'abord, comme le nombre se dit. Une erreur ne fait rien, et le record sonne au bilan."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_6100.png",
-     "alt": "Deux écrans de Zuelwuert. 1. Question 3 sur 10 : 23 + 59 = 82 sur le compteur, « zweeanachtzeg » en vert, la jauge « Combo · 3 d'affilée » à ×2 avec « Joker gagné » et « Un brillant sur la carte zweeanachtzeg », et la pastille dorée « Bonus surprise ! ». 2. Le bilan : deux étoiles sur trois, 9 sur 10, et « Nouveau record en Normal ».",
-     "legende": "Le compteur claque, le bonus et le record sonnent."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_6100.png",
-   "image_alt": "Deux écrans de Zuelwuert. 1. Question 3 sur 10 : 23 + 59 = 82 sur le compteur, « zweeanachtzeg » en vert, la jauge « Combo · 3 d'affilée » à ×2 avec « Joker gagné » et « Un brillant sur la carte zweeanachtzeg », et la pastille dorée « Bonus surprise ! ». 2. Le bilan : deux étoiles sur trois, 9 sur 10, et « Nouveau record en Normal ».",
-   "image_legende": "Le compteur claque, le bonus et le record sonnent."
-  },
-  {
-   "version": "60.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le téléphone répond à chaque geste, et plus fort aux grands moments",
-       "texte": "Quatre crans : un tic pour une lettre, deux notes pour un mot trouvé, trois notes et une vibration nette pour un palier (combo ×2 ou ×3, joker gagné, objectif du chemin atteint, question rattrapée), une étincelle et un accord sous la pastille dorée pour un grand moment (bonus surprise, carte en plus, sans-faute, record). Un geste ne sonne qu'une fois, au cran le plus haut. Wuertlück reçoit les quatre crans ; les autres jeux suivent, un par version."
-      },
-      {
-       "titre": "Les étoiles du bilan sonnent en s'allumant",
-       "texte": "Do, mi, sol, puis l'accord du grand moment pour un record."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🔧",
-     "titre": "Changements",
-     "points": [
-      {
-       "titre": "Une erreur ne fait plus rien",
-       "texte": "Ni son, ni vibration, dans les jeux comme en révision. La bonne réponse affichée suffit."
-      },
-      {
-       "titre": "Le décor de foire s'en va",
-       "texte": "Le bonus surprise de Wuertlück s'annonce par la pastille dorée, comme dans les autres jeux, à la place du rouleau à ampoules et de son bouton « Relancer ». Le chenillard d'ampoules autour de la pochette disparaît ; la jauge de rareté reste."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sensations_6000.png",
-     "alt": "Deux écrans. 1. Wuertlück, question 1 sur 10 : la bonne réponse « Saison » est en vert, et une pastille brune bordée d'or annonce « Bonus surprise ! Points doublés : +1 », là où tournait un rouleau à ampoules. 2. Une pochette sur le point de s'ouvrir : le dos d'une carte Wuertplaz avec sa jauge de rareté dessous, sans plus de chenillard autour.",
-     "legende": "La pastille dorée remplace le rouleau à ampoules."
-    }
-   ],
-   "image": "Screenshots/lux_sensations_6000.png",
-   "image_alt": "Deux écrans. 1. Wuertlück, question 1 sur 10 : la bonne réponse « Saison » est en vert, et une pastille brune bordée d'or annonce « Bonus surprise ! Points doublés : +1 », là où tournait un rouleau à ampoules. 2. Une pochette sur le point de s'ouvrir : le dos d'une carte Wuertplaz avec sa jauge de rareté dessous, sans plus de chenillard autour.",
-   "image_legende": "La pastille dorée remplace le rouleau à ampoules."
   }
  ]
 }

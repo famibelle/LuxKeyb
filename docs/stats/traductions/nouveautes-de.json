@@ -1,4 +1,24 @@
 {
+  "66.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertplaz klingt auf der Stufe, die der Zug verdient",
+            "texte": "Ein eingerastetes Wort klingt; ein Doppelzug, der mehrere Wörter auf einmal einrasten lässt, ist eine Stufe; der Glanz und das fertige Raster ein großer Moment. Das fertige Raster behält seine drei Erschütterungen, und ein gelegtes Wort, das nichts einrasten lässt, bewirkt nichts."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme von Wuertplaz. 1. Fünf von zehn Wörtern: ZEECHE ist gerade eingerastet („Zeeche : signe, signe (convenu)“), und das goldene Schild „Bonus surprise ! Un brillant sur la carte Zeeche“ legt sich auf das Raster. 2. Das fertige Raster: „Grille terminée, 10 mots“ und „Nouveau record : ★★☆ bien joué“, alle Wörter grün durchgestrichen.",
+        "legende": "Doppelzug, Glanz und fertiges Raster steigen eine Stufe."
+      }
+    ]
+  },
   "65.0.0": {
     "intro": "",
     "sections": [

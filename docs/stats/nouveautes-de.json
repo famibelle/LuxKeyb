@@ -1,9 +1,58 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "65.0.0",
+ "derniere_version": "67.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "67.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le chemin fête ce qu'une partie lui a fait gagner",
+       "texte": "Au retour sur le chemin, chaque étoile gagnée sonne, puis un niveau franchi pour la première fois fait un palier et la pastille « Niveau 2 réussi ! » ; le dernier niveau d'une région fait un grand moment et la pastille dorée « Nouvelle région ! » avec son nom. Une partie qui n'améliore pas le niveau ne fait rien, et toucher un niveau sur le chemin est un simple effleurement."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "langue": "fr"
+  },
+  {
+   "version": "66.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertplaz klingt auf der Stufe, die der Zug verdient",
+       "texte": "Ein eingerastetes Wort klingt; ein Doppelzug, der mehrere Wörter auf einmal einrasten lässt, ist eine Stufe; der Glanz und das fertige Raster ein großer Moment. Das fertige Raster behält seine drei Erschütterungen, und ein gelegtes Wort, das nichts einrasten lässt, bewirkt nichts."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_6600.png",
+     "alt": "Zwei Bildschirme von Wuertplaz. 1. Fünf von zehn Wörtern: ZEECHE ist gerade eingerastet („Zeeche : signe, signe (convenu)“), und das goldene Schild „Bonus surprise ! Un brillant sur la carte Zeeche“ legt sich auf das Raster. 2. Das fertige Raster: „Grille terminée, 10 mots“ und „Nouveau record : ★★☆ bien joué“, alle Wörter grün durchgestrichen.",
+     "legende": "Doppelzug, Glanz und fertiges Raster steigen eine Stufe."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_6600.png",
+   "image_alt": "Zwei Bildschirme von Wuertplaz. 1. Fünf von zehn Wörtern: ZEECHE ist gerade eingerastet („Zeeche : signe, signe (convenu)“), und das goldene Schild „Bonus surprise ! Un brillant sur la carte Zeeche“ legt sich auf das Raster. 2. Das fertige Raster: „Grille terminée, 10 mots“ und „Nouveau record : ★★☆ bien joué“, alle Wörter grün durchgestrichen.",
+   "image_legende": "Doppelzug, Glanz und fertiges Raster steigen eine Stufe."
+  },
   {
    "version": "65.0.0",
    "date": "2026-12-21",
@@ -131,84 +180,6 @@
    "image": "Screenshots/lux_wuertmix_6200.png",
    "image_alt": "Zwei Bildschirme von Wuertmix. 1. Wort 4 von 10: die Anzeige „Combo · 3 d'affilée“ auf ×2 mit „Un brillant sur la carte Elteren“ und das goldene Schild „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz „Partie terminée !“: zwei von drei Sternen, 9 von 10, „Nouveau record“ und die Wörter der Partie mit ihrer Bedeutung.",
    "image_legende": "Jedes gefundene Wort klingt, der Bonus lauter."
-  },
-  {
-   "version": "61.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Zuelwuert antwortet auf jede Geste",
-       "texte": "Eine richtige Antwort klingt; die Combo, die auf ×2 oder ×3 steigt, und ein gewonnener Joker sind eine Stufe; der Überraschungsbonus und eine fehlerfreie Partie ein großer Moment unter dem goldenen Schild. Nach einer richtigen Antwort klickt jedes Rad des Zählers beim Anhalten, die Einer zuerst, so wie die Zahl gesprochen wird. Ein Fehler bewirkt nichts, und ein Rekord klingt in der Bilanz."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_6100.png",
-     "alt": "Zwei Bildschirme von Zuelwuert. 1. Frage 3 von 10: 23 + 59 = 82 auf dem Zähler, „zweeanachtzeg“ in Grün, die Anzeige „Combo · 3 d'affilée“ auf ×2 mit „Joker gagné“ und „Un brillant sur la carte zweeanachtzeg“, und das goldene Schild „Bonus surprise !“. 2. Die Bilanz: zwei von drei Sternen, 9 von 10 und „Nouveau record en Normal“.",
-     "legende": "Der Zähler klickt, Bonus und Rekord klingen."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_6100.png",
-   "image_alt": "Zwei Bildschirme von Zuelwuert. 1. Frage 3 von 10: 23 + 59 = 82 auf dem Zähler, „zweeanachtzeg“ in Grün, die Anzeige „Combo · 3 d'affilée“ auf ×2 mit „Joker gagné“ und „Un brillant sur la carte zweeanachtzeg“, und das goldene Schild „Bonus surprise !“. 2. Die Bilanz: zwei von drei Sternen, 9 von 10 und „Nouveau record en Normal“.",
-   "image_legende": "Der Zähler klickt, Bonus und Rekord klingen."
-  },
-  {
-   "version": "60.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Das Telefon antwortet auf jede Geste, und stärker bei den großen Momenten",
-       "texte": "Vier Stufen: ein Tick für einen Buchstaben, zwei Töne für ein gefundenes Wort, drei Töne und eine deutliche Vibration für eine Stufe (Combo ×2 oder ×3, Joker gewonnen, Ziel des Weges erreicht, Frage nachgeholt), ein Funkeln und ein Akkord unter dem goldenen Schild für einen großen Moment (Überraschungsbonus, Extrakarte, fehlerfreie Partie, Rekord). Eine Geste klingt nur einmal, auf ihrer höchsten Stufe. Wuertlück erhält alle vier Stufen; die anderen Spiele folgen, eines pro Version."
-      },
-      {
-       "titre": "Die Sterne der Bilanz klingen beim Aufleuchten",
-       "texte": "C, E, G, dann der Akkord des großen Moments bei einem Rekord."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🔧",
-     "titre": "Änderungen",
-     "points": [
-      {
-       "titre": "Ein Fehler bewirkt nichts mehr",
-       "texte": "Kein Ton, keine Vibration, in den Spielen wie bei der Wiederholung. Die angezeigte richtige Antwort genügt."
-      },
-      {
-       "titre": "Die Jahrmarktsdekoration verschwindet",
-       "texte": "Der Überraschungsbonus von Wuertlück wird wie in den anderen Spielen durch das goldene Schild angekündigt, statt durch die Glühbirnen-Walze und ihre Taste „Neu drehen“. Das Lauflicht um das Kartenpäckchen verschwindet; die Seltenheitsanzeige bleibt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sensations_6000.png",
-     "alt": "Zwei Bildschirme. 1. Wuertlück, Frage 1 von 10: Die richtige Antwort „Saison“ ist grün, und ein braunes Schild mit Goldrand meldet „Bonus surprise ! Points doublés : +1“, wo sich früher eine Glühbirnen-Walze drehte. 2. Ein Kartenpäckchen kurz vor dem Öffnen: die Rückseite einer Wuertplaz-Karte mit der Seltenheitsanzeige darunter, ohne Lauflicht drumherum.",
-     "legende": "Das goldene Schild ersetzt die Glühbirnen-Walze."
-    }
-   ],
-   "image": "Screenshots/lux_sensations_6000.png",
-   "image_alt": "Zwei Bildschirme. 1. Wuertlück, Frage 1 von 10: Die richtige Antwort „Saison“ ist grün, und ein braunes Schild mit Goldrand meldet „Bonus surprise ! Points doublés : +1“, wo sich früher eine Glühbirnen-Walze drehte. 2. Ein Kartenpäckchen kurz vor dem Öffnen: die Rückseite einer Wuertplaz-Karte mit der Seltenheitsanzeige darunter, ohne Lauflicht drumherum.",
-   "image_legende": "Das goldene Schild ersetzt die Glühbirnen-Walze."
   }
  ]
 }

@@ -1,4 +1,24 @@
 {
+  "66.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertplaz soa no nível que a jogada merece",
+            "texte": "Uma palavra fixada soa; uma jogada dupla, que fixa várias palavras de uma vez, é um patamar; o brilho e a grelha terminada, um grande momento. A grelha terminada mantém os seus três abanões, e uma palavra colocada que não fixa nada não faz nada."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs do Wuertplaz. 1. Cinco palavras em dez: ZEECHE acabou de ser fixada («Zeeche : signe, signe (convenu)») e o selo dourado «Bonus surprise ! Un brillant sur la carte Zeeche» pousa na grelha. 2. A grelha terminada: «Grille terminée, 10 mots» e «Nouveau record : ★★☆ bien joué», todas as palavras riscadas a verde.",
+        "legende": "A jogada dupla, o brilho e a grelha terminada sobem um nível."
+      }
+    ]
+  },
   "65.0.0": {
     "intro": "",
     "sections": [

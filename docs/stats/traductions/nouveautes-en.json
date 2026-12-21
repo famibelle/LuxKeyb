@@ -1,4 +1,24 @@
 {
+  "66.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertplaz chimes at the level the move deserves",
+            "texte": "A locked word chimes; a double move, which locks several words in one go, makes a step; the shine and the finished grid, a big moment. The finished grid keeps its three shakes, and a word placed that locks nothing does nothing."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two Wuertplaz screens. 1. Five words out of ten: ZEECHE has just been locked (“Zeeche : signe, signe (convenu)”) and the gold badge “Bonus surprise ! Un brillant sur la carte Zeeche” lands on the grid. 2. The finished grid: “Grille terminée, 10 mots” and “Nouveau record : ★★☆ bien joué”, every word crossed out in green.",
+        "legende": "The double move, the shine and the finished grid go up a level."
+      }
+    ]
+  },
   "65.0.0": {
     "intro": "",
     "sections": [
