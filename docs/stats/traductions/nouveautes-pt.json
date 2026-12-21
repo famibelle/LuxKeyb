@@ -1,4 +1,24 @@
 {
+  "55.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertriet dá estrelas e conta a sua série",
+            "texte": "Três estrelas se encontrar a palavra em 3 tentativas ou menos, duas em 4 ou 5, uma à 6.ª. A série conta as palavras encontradas seguidas de uma partida para a outra, com o seu recorde, mostrados por baixo do título; uma palavra falhada põe-na a zero, uma pausa nunca. Cada palavra encontrada tem 1 hipótese em 5 de receber um brilho na sua carta, com as hipóteses mostradas."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "As recompensas do Wuertriet, em três ecrãs. 1. Uma partida nova: por baixo do título, «Série : 3 · record : 3» e «Mot trouvé : brillant 1 sur 5». 2. O balanço: três estrelas douradas por cima de «2 / 6», depois «Trouvé en 2 essais : AFFER», «victime, offrande», «Série : 4 · record : 4», «Nouveau record de série : 4» e «Un brillant sur la carte Affer». 3. A grelha depois da partida, AFFER a verde, e por baixo do título «Série : 4 · record : 4».",
+        "legende": "Estrelas segundo as tentativas, uma série de uma partida para a outra e um brilho a ganhar."
+      }
+    ]
+  },
   "54.0.0": {
     "intro": "",
     "sections": [

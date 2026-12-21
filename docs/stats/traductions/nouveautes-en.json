@@ -1,4 +1,24 @@
 {
+  "55.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertriet gives stars and counts your streak",
+            "texte": "Three stars if you find the word in 3 tries or fewer, two in 4 or 5, one on the 6th. The streak counts the words found in a row from one game to the next, with its record, shown under the title; a missed word resets it, a break never does. Each word found has 1 chance in 5 of getting a shine on its card, with the odds shown."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertriet's rewards, in three screens. 1. A new game: under the title, “Série : 3 · record : 3” and “Mot trouvé : brillant 1 sur 5”. 2. The summary: three gold stars above “2 / 6”, then “Trouvé en 2 essais : AFFER”, “victime, offrande”, “Série : 4 · record : 4”, “Nouveau record de série : 4” and “Un brillant sur la carte Affer”. 3. The grid after the game, AFFER in green, and under the title “Série : 4 · record : 4”.",
+        "legende": "Stars by number of tries, a streak from one game to the next and a shine to win."
+      }
+    ]
+  },
   "54.0.0": {
     "intro": "",
     "sections": [

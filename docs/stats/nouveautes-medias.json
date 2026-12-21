@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "55.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
+        "alt": "Les récompenses de Wuertriet, en trois écrans. 1. Une partie neuve : sous le titre, « Série : 3 · record : 3 » et « Mot trouvé : brillant 1 sur 5 ». 2. Le bilan : trois étoiles dorées au-dessus de « 2 / 6 », puis « Trouvé en 2 essais : AFFER », « victime, offrande », « Série : 4 · record : 4 », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ». 3. La grille après la partie, AFFER en vert, et sous le titre « Série : 4 · record : 4 ».",
+        "legende": "Des étoiles selon les essais, une série d'une partie à l'autre et un brillant à gagner."
+      }
+    ]
+  },
   "54.0.0": {
     "images": [
       {
