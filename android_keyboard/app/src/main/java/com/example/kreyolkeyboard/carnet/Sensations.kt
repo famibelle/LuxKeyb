@@ -141,6 +141,14 @@ object Sensations {
          * léger qu'un mot trouvé.
          */
         INDICE(0.12f, cran = 1),
+
+        /**
+         * Une lettre bien placée qui s'arrête à la révélation de Wuertriet
+         * (71.5.0) : une note de clochette, plus haute pour chaque lettre
+         * juste de la rangée, de sorte qu'un mot presque trouvé s'entend
+         * monter. Le paramètre est son rang parmi les justes, de 0 à 4.
+         */
+        LETTRE_JUSTE(0.05f, cran = 1),
     }
 
     /**
@@ -180,6 +188,7 @@ object Sensations {
         Geste.GRAND_MOMENT -> Carillon.grandMoment()
         Geste.ETOILE -> Carillon.etoile(parametre.toInt())
         Geste.INDICE -> Carillon.indice()
+        Geste.LETTRE_JUSTE -> Carillon.noteJuste(parametre.toInt())
         // Les deux gestes muets : voir leur déclaration.
         Geste.ESSAI_RATE, Geste.REVISION_MANQUE, Geste.GRILLE_FINIE -> null
     }

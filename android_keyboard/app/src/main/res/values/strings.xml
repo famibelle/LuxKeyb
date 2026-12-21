@@ -605,6 +605,8 @@
     <string name="bilan_indices">Hints used</string>
     <string name="bilan_mots">Words</string>
     <string name="bilan_reprises">Take-backs</string>
+    <string name="bilan_essais">Tries</string>
+    <string name="bilan_serie">Streak</string>
     <string name="sa_rejouer">Play again</string>
     <string name="sa_ok">OK</string>
     <string name="sa_horizontalement">➡️ Across</string>
@@ -1125,6 +1127,8 @@
     <string name="etoiles_regle_wuertplaz">Stars: three for a grid finished without taking back a word, two with one or two take-backs, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word locked in has 1 chance in 20 of getting a shine on its card.</string>
     <string name="wuertplaz_glisser_regle">You can also drag a word with your finger to its place: the slots where it fits light up on the way.</string>
     <string name="wuertmix_regle">Put the letters in order: the word checks itself as soon as its last letter is placed. If it isn\'t right, the letters go back, with no penalty, and you try again. The next word comes on its own; tap the mat to call it sooner.</string>
+    <string name="wuertriet_indice_donne">💡 The word starts with %1$s.</string>
+    <string name="wuertriet_indice_regle">The hint: one per game. It gives the first letter of the word, in green among the letters played, and writes it at the start of the current row.</string>
     <string name="chemin_titre">My journey</string>
     <string name="chemin_progres">Level %1$d of %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Levels across the country, one region per world.</string>

@@ -161,6 +161,47 @@ Wuertsich est un jeu de mots cachés, comme la vidéo : il en reprend le plus.
   de la grille, des confettis et trois cases (précision des tracés, indices
   pris, mots trouvés). Pas de chronomètre ni de série de jours.
 
-Ce qui reste du plan pour les cinq autres jeux : les points 1 à 5 de § 3, avec
-les mêmes pièces (`table/`, `wordsearch/Gelule.kt`), et le plateau en plein
-écran.
+## 7. Les cinq autres jeux (71.1.0 à 71.5.0)
+
+Une version par jeu, avec les pièces de Wuertlück et de Wuertsich. Partout :
+l'erreur est neutre (ni rouge, ni croix, ni son : `Geste.ESSAI_RATE` est
+muet), le carillon du mot trouvé monte d'un demi-ton par réussite d'affilée,
+et le bilan commun reçoit ses cases de chiffres, la pastille « Nouveau
+record » et des confettis dès qu'une étoile s'allume.
+
+- **71.1.0, Zuelwuert** : les quatre orthographes sont des tuiles de bois
+  qu'on glisse ou qu'on touche jusqu'à la fente creusée sous le compteur.
+  Une tuile qui n'entre pas se dandine et s'éteint ; le nombre trouvé, le jeu
+  dit ce qui clochait dans l'essai, puis la décomposition. Gerbe, points qui
+  s'envolent au combo, perles, question suivante qui vient seule (plus
+  longtemps quand le compteur roule ou que la règle d'Eifel se joue ; un
+  bouton avec TalkBack). Bilan : précision, points, meilleure série, et
+  « Relire les nombres ».
+- **71.2.0, Kräizwuert** : chaque mot trouvé garde sa couleur pastel dans la
+  grille (`CouleursDesMots` sans le rose, qui est celui du mot choisi), et sa
+  définition se barre dans la même couleur. Gerbe et étiquette « mot ·
+  définition ». Une lettre fausse est grise. Deux indices par grille écrivent
+  la prochaine bonne lettre du mot choisi (`CrosswordSession.indice`). Bilan :
+  précision des mots, indices pris, mots trouvés.
+- **71.3.0, Wuertplaz** : un mot se glisse du doigt jusqu'à sa place
+  (`Glisser.brancherLibre`, le glisser à cibles multiples : c'est l'appelant
+  qui vise), l'emplacement visé s'appuie, un mot lâché sur une case qui n'en
+  veut pas se dandine et revient. Toucher puis viser fait voler la tuile.
+  Couleur par mot gagné (sans la menthe, qui est celle des emplacements
+  possibles), gerbe, étiquette « mot · sens ». Bilan : reprises, meilleure
+  série, mots.
+- **71.4.0, Wuertmix** : plus de bouton « Valider », le mot se vérifie à sa
+  dernière lettre. Faux, il se secoue et se vide ; juste, ses tuiles passent
+  au vert, la gerbe jaillit, les points volent au combo, la bulle du sens
+  montre le mot. Le suivant vient seul ; des perles, dorées après un essai ou
+  un indice. Bilan : précision, points, meilleure série.
+- **71.5.0, Wuertriet** : à l'arrêt des rouleaux, chaque lettre bien placée
+  joue une note de la gamme pentatonique de do (`Geste.LETTRE_JUSTE`,
+  `Carillon.noteJuste`) : un mot presque trouvé s'entend monter, sans jamais
+  une dissonance. Gerbe et étiquette sur le mot trouvé. Un indice par partie
+  donne la première lettre. Les refus (longueur, mot inconnu) passent au gris.
+  Bilan : essais, série, indice pris, et le mot avec son sens.
+
+Les sept jeux partagent désormais la table, la récompense et la fin. Ce qui
+reste du plan de § 3 : le point 5, le plateau en plein écran, et les deux
+questions d'identité à trancher avec le propriétaire.

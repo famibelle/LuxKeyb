@@ -7366,6 +7366,8 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var tvSerie: TextView
         private lateinit var barreEssais: ProgressBar
         private lateinit var tvToucher: TextView
+        /** L'indice « première lettre », un par partie (71.5.0). */
+        private lateinit var btnIndice: Button
 
         /** Les cases de la rangée en cours : son cadre et sa lettre, que la frappe remplit. */
         private val ligneEnCours = mutableListOf<Pair<View, TextView>>()
@@ -7405,6 +7407,13 @@ class SettingsActivity : AppCompatActivity() {
             var etoiles = 0
             var serie: Etoiles.Serie? = null
             var brillant = false
+            /** L'indice de la partie est pris : la première lettre est donnée. */
+            var indicePris = false
+        }
+
+        companion object {
+            /** Un indice par partie : la première lettre du mot. */
+            const val INDICES = 1
         }
 
         private val memoire by lazy {
@@ -7574,9 +7583,9 @@ class SettingsActivity : AppCompatActivity() {
                             LinearLayout.LayoutParams.WRAP_CONTENT
                         ).apply { bottomMargin = dp(8f) }
                         textSize = 14f
-                        // 5,16:1 sur le fond du jeu, là où le rouge habituel
-                        // de l'appli (#E53935) n'atteint que 3,88:1.
-                        setTextColor(Color.parseColor("#C62828"))
+                        // À l'encre de la table, sans rouge (71.5.0) : un mot
+                        // refusé renseigne, il ne sanctionne pas.
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
                         setLineSpacing(0f, 1.2f)
                         visibility = View.GONE
                     }
@@ -7645,6 +7654,15 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     addView(editGuess)
                     addView(tvMessage)
+
+                    // L'indice, en pilule cernée au-dessus du bouton plein.
+                    btnIndice = TableDeJeu.boutonContour(activity, getString(R.string.wuertsich_indice, INDICES), vert).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT, dp(48f)
+                        ).apply { bottomMargin = dp(8f) }
+                        setOnClickListener { prendreIndice() }
+                    }
+                    addView(btnIndice)
 
                     // Le seul bouton plein de l'écran.
                     btnSubmit = TableDeJeu.boutonPlein(activity, getString(R.string.sa_valider), vert).apply {
@@ -7821,6 +7839,7 @@ class SettingsActivity : AppCompatActivity() {
         /** Les règles, derrière le « ? » de l'en-tête. */
         private fun texteDesRegles(): String =
             getString(R.string.sa_devine_le_mot_luxembourgeois_de, WuertrietData.WORD_LENGTH, WuertrietData.MAX_ATTEMPTS) +
+                "\n\n" + getString(R.string.wuertriet_indice_regle) +
                 "\n\n" + getString(R.string.etoiles_regle_essais) +
                 "\n\n" + getString(R.string.bonus_regle_brillant)
 
@@ -7837,9 +7856,17 @@ class SettingsActivity : AppCompatActivity() {
                 return
             }
             var arretes = 0
+            // Les lettres bien placées montent la gamme, une note chacune
+            // (71.5.0) ; les autres gardent le tic d'une lettre posée.
+            val etats = rows.getOrNull(currentAttempt - 1)?.states.orEmpty()
+            var justes = 0
             tournants.forEachIndexed { rang, rouleau ->
                 rouleau.lancer(Rouleaux.duree(rang)) {
-                    Sensations.jouer(rouleau, Sensations.Geste.LETTRE)
+                    if (etats.getOrNull(rang) == LetterState.CORRECT) {
+                        Sensations.jouer(rouleau, Sensations.Geste.LETTRE_JUSTE, (justes++).toFloat())
+                    } else {
+                        Sensations.jouer(rouleau, Sensations.Geste.LETTRE)
+                    }
                     arretes++
                     if (arretes == tournants.size) {
                         // Le son de la victoire part avec la fin de partie,
@@ -7878,6 +7905,7 @@ class SettingsActivity : AppCompatActivity() {
             btnSubmit.isEnabled = !gameOver
             tvToucher.visibility = if (gameOver) View.GONE else View.VISIBLE
             majEssais()
+            majIndice()
             afficherLegende()
             // Les rouleaux tournaient quand l'écran a tourné : la fin de
             // partie qu'ils attendaient se joue maintenant.
@@ -7895,6 +7923,7 @@ class SettingsActivity : AppCompatActivity() {
             memoire.finEnAttente = null
             memoire.finComptee = false
             memoire.brillant = false
+            memoire.indicePris = false
             majSerie()
             letterBestState.clear()
             enleverPochette()
@@ -7913,6 +7942,7 @@ class SettingsActivity : AppCompatActivity() {
             editGuess.isEnabled = true
             btnSubmit.isEnabled = true
             majEssais()
+            majIndice()
             tvToucher.visibility = View.VISIBLE
             legendContainer.removeAllViews()
             montrerLegende()
@@ -7976,6 +8006,7 @@ class SettingsActivity : AppCompatActivity() {
                 memoire.finEnAttente = fin
                 editGuess.isEnabled = false
                 btnSubmit.isEnabled = false
+                majIndice()
             } else {
                 editGuess.setText("")
                 majEssais()
@@ -7993,6 +8024,71 @@ class SettingsActivity : AppCompatActivity() {
                 renderBoard(enRouleaux = rang)
                 val mot = targetWord
                 faireTourner(won) { if (isAdded && targetWord == mot) apresRouleaux() }
+            }
+        }
+
+        /** Le bouton de l'indice : éteint une fois pris, ou la partie finie. */
+        private fun majIndice() {
+            if (!::btnIndice.isInitialized) return
+            val reste = if (memoire.indicePris) 0 else INDICES
+            btnIndice.text = getString(R.string.wuertsich_indice, reste)
+            val actif = reste > 0 && !gameOver
+            btnIndice.isEnabled = actif
+            btnIndice.alpha = if (actif) 1f else 0.5f
+        }
+
+        /**
+         * L'indice (71.5.0) : la première lettre du mot passe au vert dans
+         * les lettres jouées, s'écrit en tête de la rangée en cours, et une
+         * ligne la nomme. Un son à part, celui des autres indices.
+         */
+        private fun prendreIndice() {
+            if (memoire.indicePris || gameOver || targetWord.isEmpty()) return
+            memoire.indicePris = true
+            val premiere = targetWord.first()
+            letterBestState[premiere] = LetterState.CORRECT
+            view?.let { Sensations.jouer(it, Sensations.Geste.INDICE) }
+            if (editGuess.text.isNullOrEmpty()) {
+                editGuess.setText(premiere.toString())
+                editGuess.setSelection(editGuess.text.length)
+            }
+            afficherLegende()
+            majIndice()
+            afficherMessage(getString(R.string.wuertriet_indice_donne, premiere.uppercaseChar().toString()))
+            ligneEnCours.firstOrNull()?.first?.let {
+                if (!Pochette.animationsReduites(requireContext())) com.example.kreyolkeyboard.table.Gerbe.sauter(it)
+            }
+            ouvrirLeClavier()
+        }
+
+        /**
+         * Le mot trouvé fêté sur la grille (71.5.0, comme Wuertsich) : une
+         * gerbe jaillit de la rangée gagnante, et l'étiquette « mot · sens »
+         * surgit au-dessus d'elle et monte en s'effaçant.
+         */
+        private fun celebrer(rang: Int, forme: String) {
+            val ctx = context ?: return
+            if (Pochette.animationsReduites(ctx)) return
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            val rangee = gridBoard.getChildAt(rang) ?: return
+            gridBoard.post {
+                if (!isAdded) return@post
+                val o = IntArray(2).also { rangee.getLocationInWindow(it) }
+                val cx = o[0] + rangee.width / 2f
+                val cy = o[1] + rangee.height / 2f
+                val vert = Color.parseColor(Encres.VERT)
+                com.example.kreyolkeyboard.table.Gerbe.lancer(
+                    hote, cx, cy, com.example.kreyolkeyboard.table.Gerbe.couleursJuste(vert)
+                )
+                val glose = TranslationDictionary.traduire(ctx, targetWord) ?: return@post
+                val texte = SpannableStringBuilder(forme).apply {
+                    setSpan(StyleSpan(Typeface.BOLD), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    val debut = length
+                    append(" · ").append(glose)
+                    setSpan(ForegroundColorSpan(Color.parseColor(TableDeJeu.ENCRE)), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                val d = resources.displayMetrics.density
+                com.example.kreyolkeyboard.table.Gerbe.etiquette(hote, cx, o[1] - 14 * d, texte, vert, vert)
             }
         }
 
@@ -8080,8 +8176,12 @@ class SettingsActivity : AppCompatActivity() {
             // Un seul geste pour le mot trouvé, au cran le plus haut (63.0.0) :
             // le brillant est un grand moment, trois étoiles un palier. Un
             // mot manqué ne fait rien.
-            if (compterLaFin(won, forme) && won) view?.let { Sensations.jouer(it, gesteDeVictoire()) }
+            if (compterLaFin(won, forme) && won) {
+                view?.let { Sensations.jouer(it, gesteDeVictoire()) }
+                celebrer(currentAttempt - 1, forme)
+            }
             if (won) Pochette.rafraichir(boutonCarnet, requireContext())
+            majIndice()
 
             enleverPochette()
             Pochette.ouvrir(
@@ -8096,34 +8196,42 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun montrerLeBilan(won: Boolean) {
+            val ctx = requireContext()
             // Le mot n'a été montré à personne pendant la partie : la fin est
             // le seul moment où sa traduction peut être donnée sans livrer la
-            // réponse. C'est là que le jeu apprend quelque chose.
-            val glose = TranslationDictionary.traduire(requireContext(), targetWord)
-            val motEtGlose = targetWord.uppercase() + (glose?.let { "\n« $it »" } ?: "")
-
-            // Le mot et sa traduction sont déjà dans le message : pas de liste
-            // de mots dessous, seulement les essais au compteur.
+            // réponse. C'est là que le jeu apprend quelque chose. Il retombe
+            // avec son sens sous les cases (71.5.0).
+            val forme = WuertrietData.formeCanonique(ctx, targetWord)
+            val glose = TranslationDictionary.traduire(ctx, targetWord)
             val lignes = mutableListOf(
-                if (won) resources.getQuantityString(R.plurals.trouve_en_essais, currentAttempt, currentAttempt, motEtGlose)
-                else getString(R.string.sa_le_mot_etait, motEtGlose)
+                if (won) resources.getQuantityString(R.plurals.trouve_en_essais, currentAttempt, currentAttempt, forme)
+                else getString(R.string.sa_le_mot_etait, forme)
             )
-            memoire.serie?.let { s ->
-                lignes += getString(R.string.serie_en_cours, s.longueur, s.record)
-                if (s.nouveauRecord && s.longueur > 1) lignes += getString(R.string.serie_record, s.longueur)
-            }
-            if (memoire.brillant) lignes += getString(
-                R.string.bonus_brillant, WuertrietData.formeCanonique(requireContext(), targetWord)
+            if (memoire.brillant) lignes += getString(R.string.bonus_brillant, forme)
+            // Les chiffres de la partie (71.5.0, comme Wuertlück) : les
+            // essais, la série en cours, l'indice pris. Le record de série a
+            // sa pastille.
+            val serie = memoire.serie
+            val cases = listOf(
+                BilanPartie.Case(
+                    if (won) "$currentAttempt / ${WuertrietData.MAX_ATTEMPTS}" else "–",
+                    getString(R.string.bilan_essais)
+                ),
+                BilanPartie.Case((serie?.longueur ?: 0).toString(), getString(R.string.bilan_serie)),
+                BilanPartie.Case((if (memoire.indicePris) 1 else 0).toString(), getString(R.string.bilan_indices))
             )
             BilanPartie.montrer(
-                context = requireContext(),
+                context = ctx,
                 titre = if (won) getString(R.string.sa_bravo) else getString(R.string.sa_domaj),
                 message = lignes.joinToString("\n"),
-                score = if (won) currentAttempt else null,
-                sur = WuertrietData.MAX_ATTEMPTS,
-                mots = emptyList(),
+                score = null,
+                sur = null,
+                mots = listOf(BilanPartie.Mot(forme, glose)),
                 etoiles = if (won) memoire.etoiles else null,
-                record = memoire.serie?.let { it.nouveauRecord && it.longueur > 1 } ?: false,
+                record = serie?.let { it.nouveauRecord && it.longueur > 1 } ?: false,
+                cases = cases,
+                badgeRecord = true,
+                confettis = won && memoire.etoiles >= 1,
                 rejouer = { startNewGame() }
             )
         }
