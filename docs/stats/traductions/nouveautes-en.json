@@ -1,4 +1,41 @@
 {
+  "60.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The phone answers every gesture, and louder for the big moments",
+            "texte": "Four levels: a tick for a letter, two notes for a word found, three notes and a clear vibration for a step (combo ×2 or ×3, joker won, path goal reached, question caught up), a sparkle and a chord under the gold badge for a big moment (surprise bonus, bonus card, perfect game, record). A gesture sounds only once, at its highest level. Wuertlück gets all four levels; the other games follow, one per version."
+          },
+          {
+            "titre": "The stars of the summary chime as they light up",
+            "texte": "C, E, G, then the big-moment chord for a record."
+          }
+        ]
+      },
+      {
+        "titre": "Changes",
+        "points": [
+          {
+            "titre": "A mistake no longer does anything",
+            "texte": "No sound, no vibration, in the games as in review. The right answer on screen is enough."
+          },
+          {
+            "titre": "The fairground decoration goes",
+            "texte": "Wuertlück's surprise bonus is announced by the gold badge, as in the other games, instead of the bulb reel and its “Spin again” button. The chaser lights around the card pack disappear; the rarity gauge stays."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two screens. 1. Wuertlück, question 1 of 10: the right answer “Saison” is green, and a brown badge with a gold border says “Bonus surprise ! Points doublés : +1”, where a bulb reel used to spin. 2. A card pack about to open: the back of a Wuertplaz card with its rarity gauge underneath, and no more chaser lights around it.",
+        "legende": "The gold badge replaces the bulb reel."
+      }
+    ]
+  },
   "59.1.0": {
     "intro": "",
     "sections": [
@@ -23,7 +60,7 @@
     ],
     "images": [
       {
-        "alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten” has just been completed with Mamm, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
+        "alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “De Bouf huet dem Papp de Meter gebrach” has just been completed with Papp, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
         "legende": "Find 3 words from a theme to win the level."
       }
     ]

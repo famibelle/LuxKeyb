@@ -1,9 +1,58 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "59.1.0",
+ "derniere_version": "60.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "60.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The phone answers every gesture, and louder for the big moments",
+       "texte": "Four levels: a tick for a letter, two notes for a word found, three notes and a clear vibration for a step (combo ×2 or ×3, joker won, path goal reached, question caught up), a sparkle and a chord under the gold badge for a big moment (surprise bonus, bonus card, perfect game, record). A gesture sounds only once, at its highest level. Wuertlück gets all four levels; the other games follow, one per version."
+      },
+      {
+       "titre": "The stars of the summary chime as they light up",
+       "texte": "C, E, G, then the big-moment chord for a record."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔧",
+     "titre": "Changes",
+     "points": [
+      {
+       "titre": "A mistake no longer does anything",
+       "texte": "No sound, no vibration, in the games as in review. The right answer on screen is enough."
+      },
+      {
+       "titre": "The fairground decoration goes",
+       "texte": "Wuertlück's surprise bonus is announced by the gold badge, as in the other games, instead of the bulb reel and its “Spin again” button. The chaser lights around the card pack disappear; the rarity gauge stays."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sensations_6000.png",
+     "alt": "Two screens. 1. Wuertlück, question 1 of 10: the right answer “Saison” is green, and a brown badge with a gold border says “Bonus surprise ! Points doublés : +1”, where a bulb reel used to spin. 2. A card pack about to open: the back of a Wuertplaz card with its rarity gauge underneath, and no more chaser lights around it.",
+     "legende": "The gold badge replaces the bulb reel."
+    }
+   ],
+   "image": "Screenshots/lux_sensations_6000.png",
+   "image_alt": "Two screens. 1. Wuertlück, question 1 of 10: the right answer “Saison” is green, and a brown badge with a gold border says “Bonus surprise ! Points doublés : +1”, where a bulb reel used to spin. 2. A card pack about to open: the back of a Wuertplaz card with its rarity gauge underneath, and no more chaser lights around it.",
+   "image_legende": "The gold badge replaces the bulb reel."
+  },
   {
    "version": "59.1.0",
    "date": "2026-12-21",
@@ -37,12 +86,12 @@
    "images": [
     {
      "image": "Screenshots/lux_chemin_themes_5910.png",
-     "alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten” has just been completed with Mamm, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
+     "alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “De Bouf huet dem Papp de Meter gebrach” has just been completed with Papp, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
      "legende": "Find 3 words from a theme to win the level."
     }
    ],
    "image": "Screenshots/lux_chemin_themes_5910.png",
-   "image_alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten” has just been completed with Mamm, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
+   "image_alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “De Bouf huet dem Papp de Meter gebrach” has just been completed with Papp, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
    "image_legende": "Find 3 words from a theme to win the level."
   },
   {
@@ -180,35 +229,6 @@
    "image": "Screenshots/lux_wuertsich_bonus_5600.png",
    "image_alt": "Wuertsich's surprise bonus, in two screens. 1. The word KÉIS has just been found: the banner says “Mot trouvé : KÉIS (+40 pts)” and “Un brillant sur la carte Kéis”, and a brown badge with a gold border, “Bonus surprise !”, lands on the grid. 2. The word EENT: “Points doublés : +40”. Under the list of words to find, the rule of the surprise bonus.",
    "image_legende": "Each word found can win a shine or double points."
-  },
-  {
-   "version": "55.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertriet gives stars and counts your streak",
-       "texte": "Three stars if you find the word in 3 tries or fewer, two in 4 or 5, one on the 6th. The streak counts the words found in a row from one game to the next, with its record, shown under the title; a missed word resets it, a break never does. Each word found has 1 chance in 5 of getting a shine on its card, with the odds shown."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
-     "alt": "Wuertriet's rewards, in three screens. 1. A new game: under the title, “Série : 3 · record : 3” and “Mot trouvé : brillant 1 sur 5”. 2. The summary: three gold stars above “2 / 6”, then “Trouvé en 2 essais : AFFER”, “victime, offrande”, “Série : 4 · record : 4”, “Nouveau record de série : 4” and “Un brillant sur la carte Affer”. 3. The grid after the game, AFFER in green, and under the title “Série : 4 · record : 4”.",
-     "legende": "Stars by number of tries, a streak from one game to the next and a shine to win."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
-   "image_alt": "Wuertriet's rewards, in three screens. 1. A new game: under the title, “Série : 3 · record : 3” and “Mot trouvé : brillant 1 sur 5”. 2. The summary: three gold stars above “2 / 6”, then “Trouvé en 2 essais : AFFER”, “victime, offrande”, “Série : 4 · record : 4”, “Nouveau record de série : 4” and “Un brillant sur la carte Affer”. 3. The grid after the game, AFFER in green, and under the title “Série : 4 · record : 4”.",
-   "image_legende": "Stars by number of tries, a streak from one game to the next and a shine to win."
   }
  ]
 }

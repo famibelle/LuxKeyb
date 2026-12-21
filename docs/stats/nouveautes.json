@@ -1,9 +1,58 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "59.1.0",
+ "derniere_version": "60.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "60.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le téléphone répond à chaque geste, et plus fort aux grands moments",
+       "texte": "Quatre crans : un tic pour une lettre, deux notes pour un mot trouvé, trois notes et une vibration nette pour un palier (combo ×2 ou ×3, joker gagné, objectif du chemin atteint, question rattrapée), une étincelle et un accord sous la pastille dorée pour un grand moment (bonus surprise, carte en plus, sans-faute, record). Un geste ne sonne qu'une fois, au cran le plus haut. Wuertlück reçoit les quatre crans ; les autres jeux suivent, un par version."
+      },
+      {
+       "titre": "Les étoiles du bilan sonnent en s'allumant",
+       "texte": "Do, mi, sol, puis l'accord du grand moment pour un record."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔧",
+     "titre": "Changements",
+     "points": [
+      {
+       "titre": "Une erreur ne fait plus rien",
+       "texte": "Ni son, ni vibration, dans les jeux comme en révision. La bonne réponse affichée suffit."
+      },
+      {
+       "titre": "Le décor de foire s'en va",
+       "texte": "Le bonus surprise de Wuertlück s'annonce par la pastille dorée, comme dans les autres jeux, à la place du rouleau à ampoules et de son bouton « Relancer ». Le chenillard d'ampoules autour de la pochette disparaît ; la jauge de rareté reste."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sensations_6000.png",
+     "alt": "Deux écrans. 1. Wuertlück, question 1 sur 10 : la bonne réponse « Saison » est en vert, et une pastille brune bordée d'or annonce « Bonus surprise ! Points doublés : +1 », là où tournait un rouleau à ampoules. 2. Une pochette sur le point de s'ouvrir : le dos d'une carte Wuertplaz avec sa jauge de rareté dessous, sans plus de chenillard autour.",
+     "legende": "La pastille dorée remplace le rouleau à ampoules."
+    }
+   ],
+   "image": "Screenshots/lux_sensations_6000.png",
+   "image_alt": "Deux écrans. 1. Wuertlück, question 1 sur 10 : la bonne réponse « Saison » est en vert, et une pastille brune bordée d'or annonce « Bonus surprise ! Points doublés : +1 », là où tournait un rouleau à ampoules. 2. Une pochette sur le point de s'ouvrir : le dos d'une carte Wuertplaz avec sa jauge de rareté dessous, sans plus de chenillard autour.",
+   "image_legende": "La pastille dorée remplace le rouleau à ampoules."
+  },
   {
    "version": "59.1.0",
    "date": "2026-12-21",
@@ -37,12 +86,12 @@
    "images": [
     {
      "image": "Screenshots/lux_chemin_themes_5910.png",
-     "alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten » vient d'être complétée par Mamm, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
+     "alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « De Bouf huet dem Papp de Meter gebrach » vient d'être complétée par Papp, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
      "legende": "Trouver 3 mots d'un thème pour gagner le niveau."
     }
    ],
    "image": "Screenshots/lux_chemin_themes_5910.png",
-   "image_alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten » vient d'être complétée par Mamm, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
+   "image_alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « De Bouf huet dem Papp de Meter gebrach » vient d'être complétée par Papp, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
    "image_legende": "Trouver 3 mots d'un thème pour gagner le niveau."
   },
   {
@@ -180,35 +229,6 @@
    "image": "Screenshots/lux_wuertsich_bonus_5600.png",
    "image_alt": "Le bonus surprise de Wuertsich, en deux écrans. 1. Le mot KÉIS vient d'être trouvé : le bandeau dit « Mot trouvé : KÉIS (+40 pts) » et « Un brillant sur la carte Kéis », et une pastille brune bordée d'or « Bonus surprise ! » se pose sur la grille. 2. Le mot EENT : « Points doublés : +40 ». Sous la liste des mots à trouver, la règle du bonus surprise.",
    "image_legende": "Chaque mot trouvé peut gagner un brillant ou des points doublés."
-  },
-  {
-   "version": "55.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertriet donne des étoiles et compte votre série",
-       "texte": "Trois étoiles si vous trouvez le mot en 3 essais ou moins, deux en 4 ou 5, une au 6ᵉ. La série compte les mots trouvés d'affilée d'une partie à l'autre, avec son record, affichés sous le titre ; un mot manqué la remet à zéro, une pause jamais. Chaque mot trouvé a une chance sur 5 de recevoir un brillant sur sa carte, chances affichées."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
-     "alt": "Les récompenses de Wuertriet, en trois écrans. 1. Une partie neuve : sous le titre, « Série : 3 · record : 3 » et « Mot trouvé : brillant 1 sur 5 ». 2. Le bilan : trois étoiles dorées au-dessus de « 2 / 6 », puis « Trouvé en 2 essais : AFFER », « victime, offrande », « Série : 4 · record : 4 », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ». 3. La grille après la partie, AFFER en vert, et sous le titre « Série : 4 · record : 4 ».",
-     "legende": "Des étoiles selon les essais, une série d'une partie à l'autre et un brillant à gagner."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
-   "image_alt": "Les récompenses de Wuertriet, en trois écrans. 1. Une partie neuve : sous le titre, « Série : 3 · record : 3 » et « Mot trouvé : brillant 1 sur 5 ». 2. Le bilan : trois étoiles dorées au-dessus de « 2 / 6 », puis « Trouvé en 2 essais : AFFER », « victime, offrande », « Série : 4 · record : 4 », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ». 3. La grille après la partie, AFFER en vert, et sous le titre « Série : 4 · record : 4 ».",
-   "image_legende": "Des étoiles selon les essais, une série d'une partie à l'autre et un brillant à gagner."
   }
  ]
 }

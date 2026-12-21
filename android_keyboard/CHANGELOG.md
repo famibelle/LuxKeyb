@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [61.0.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Zuelwuert répond à chaque geste.** Une bonne réponse sonne ; le combo qui passe à ×2 ou ×3 et le joker gagné font un palier ; le bonus surprise et le sans-faute, un grand moment sous la pastille dorée. Après une bonne réponse, chaque roue du compteur claque en s'arrêtant, l'unité d'abord, comme le nombre se dit. Une erreur ne fait rien, et le record sonne au bilan.
+
 ## [60.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
