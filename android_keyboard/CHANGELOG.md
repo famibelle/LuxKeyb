@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [70.1.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Zuelwuert se joue sur la table de jeu.** L'opération et son compteur mécanique s'affichent sur une carte blanche posée sur le tapis du jeu, et les quatre orthographes sont des tuiles qu'on touche : blanches tant qu'on peut choisir, vertes ou rouges au verdict, creusées une fois éteintes par le joker. Comme dans Wuertlück, la difficulté se choisit dans une pilule à trois segments, le joker est un bouton cerné, et les règles, avec l'origine des orthographes, passent derrière le « ? » de l'en-tête.
+
 ## [70.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
