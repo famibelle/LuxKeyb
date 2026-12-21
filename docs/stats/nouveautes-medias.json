@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "71.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_zuelwuert_7110.gif",
+        "alt": "Animation d'une question de Zuelwuert. 7 × 7 = 49 sur le compteur ; la tuile « néngavéierzeg » vole jusqu'à la fente, des paillettes jaillissent et « +1 » s'envole vers le combo ; le mot tombe morceau par morceau, son n posé sur une petite plaquette (règle d'Eifel). Puis 62 + 22 = 84 : la tuile « aachtavéierzeg » entre dans la fente, se dandine et revient éteinte, et la bonne tuile « véieranachtzeg » remplit la fente, avec l'explication de l'erreur dessous.",
+        "legende": "Glisser ou toucher : la bonne tuile se pose dans la fente, la mauvaise revient éteinte."
+      }
+    ]
+  },
   "70.10.0": {
     "images": [
       {

@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.10.0",
+ "derniere_version": "71.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "71.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Zuelwuert is played with wooden tiles, like Wuertlück",
+       "texte": "The four spellings become tiles that you slide into the slot carved under the counter, or tap so they settle there. A tile that doesn't fit wobbles, goes back and fades, with no sound and no red, and you try again; once the number is found, the game tells what was wrong with the spelling you tried, then how the number breaks down. The right tile sets off a burst of glitter, its points fly up to the combo, and the chime rises a semitone with each correct answer in a row. Beads follow the round, and the next question comes on its own; a tap on the table brings it sooner. At the end, the summary gives your accuracy, points and best streak under a shower of confetti, and “Read the numbers again” goes back over each sum with its spelling and its breakdown."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_7110.gif",
+     "alt": "Animation of a Zuelwuert question. 7 × 7 = 49 on the counter; the tile “néngavéierzeg” flies into the slot, glitter bursts out and “+1” flies to the combo; the word falls letter group by letter group, its n landing on a small plate (Eifel rule). Then 62 + 22 = 84: the tile “aachtavéierzeg” goes into the slot, wobbles and comes back faded, and the right tile “véieranachtzeg” fills the slot, with the explanation of the mistake underneath.",
+     "legende": "Slide or tap: the right tile settles in the slot, the wrong one goes back and fades."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_7110.gif",
+   "image_alt": "Animation of a Zuelwuert question. 7 × 7 = 49 on the counter; the tile “néngavéierzeg” flies into the slot, glitter bursts out and “+1” flies to the combo; the word falls letter group by letter group, its n landing on a small plate (Eifel rule). Then 62 + 22 = 84: the tile “aachtavéierzeg” goes into the slot, wobbles and comes back faded, and the right tile “véieranachtzeg” fills the slot, with the explanation of the mistake underneath.",
+   "image_legende": "Slide or tap: the right tile settles in the slot, the wrong one goes back and fades.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v71.1.0"
+  },
   {
    "version": "70.10.0",
    "date": "2026-12-21",
@@ -153,36 +183,6 @@
    "image_alt": "Two moments of Wuertlück. On the left, the third correct answer in a row: the word Streck set in green in the sentence “Verhandlungen iwwer Streck tëscht Saarbrécken a Berlin.”, green and gold sparkles bursting around it, a green “+2” badge rising towards the combo counter at 5 points ×2, the bubble “Streck · linge à repasser, trajet, ligne” under the sentence and the “Super!” cheer over the tiles. On the right, the joker just played: the tile Dënschdeg crumbling into wood chips, Mëttwoch shaking, chips falling under the “Joker used” button.",
    "image_legende": "On the left a word found, on the right the joker played.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.6.0"
-  },
-  {
-   "version": "70.5.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertlück is played with wooden tiles",
-       "texte": "The four answer buttons become wooden tiles that you drag into the gap in the sentence, or tap so they settle into it. The gap, hollowed into the sentence, is outlined in orange when a tile hovers over it, and the right word slots in in green, followed by its translation in a bubble. A tile that does not fit goes dim, silently, and you try again: a word found after a miss completes the sentence but earns neither a point nor a card. After a correct answer, the next sentence slides in on its own; a tap on the table brings it sooner. A row of beads replaces the progress bar: filled with the game's colour for a word found first time, wooden for a word found after a miss."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertluck_7050.png",
-     "alt": "Wuertlück before and after, on the first sentence. On the left, the old screen: a thin progress bar, the sentence “Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.” with a blank line, and the four answers as white buttons stacked one under another. On the right, the new one: a row of beads, the first one wooden, the sentence “Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…” with the word hëllefen set in green in its gap, the bubble “hëllefen · aider” below, then the wooden tiles: maachen dimmed after a miss, erklären and mellen still free.",
-     "legende": "Before on the left, now on the right."
-    }
-   ],
-   "image": "Screenshots/lux_wuertluck_7050.png",
-   "image_alt": "Wuertlück before and after, on the first sentence. On the left, the old screen: a thin progress bar, the sentence “Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.” with a blank line, and the four answers as white buttons stacked one under another. On the right, the new one: a row of beads, the first one wooden, the sentence “Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…” with the word hëllefen set in green in its gap, the bubble “hëllefen · aider” below, then the wooden tiles: maachen dimmed after a miss, erklären and mellen still free.",
-   "image_legende": "Before on the left, now on the right.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v70.5.0"
   }
  ]
 }

@@ -1,4 +1,24 @@
 {
+  "71.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Zuelwuert joga-se com peças de madeira, como o Wuertlück",
+            "texte": "As quatro grafias tornam-se peças que se deslizam para a ranhura escavada por baixo do contador, ou que se tocam para lá pousarem. Uma peça que não entra abana, volta e apaga-se, sem som nem vermelho, e tenta-se outra vez; encontrado o número, o jogo diz o que estava errado na grafia tentada e como o número se decompõe. A peça certa faz saltar uma chuva de brilhos, os pontos voam até ao combo, e o carrilhão sobe meio tom a cada resposta certa seguida. Pérolas acompanham a partida, e a pergunta seguinte chega sozinha; um toque na mesa chama-a mais cedo. No fim, o balanço dá a precisão, os pontos e a melhor série sob uma chuva de confettis, e «Reler os números» repassa cada conta com a sua escrita e a sua decomposição."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animação de uma pergunta do Zuelwuert. 7 × 7 = 49 no contador; a peça «néngavéierzeg» voa para a ranhura, saltam brilhos e «+1» voa até ao combo; a palavra cai bocado a bocado, e o seu n pousa numa pequena placa (regra de Eifel). Depois 62 + 22 = 84: a peça «aachtavéierzeg» entra na ranhura, abana e volta apagada, e a peça certa «véieranachtzeg» preenche a ranhura, com a explicação do erro por baixo.",
+        "legende": "Deslizar ou tocar: a peça certa pousa na ranhura, a errada volta apagada."
+      }
+    ]
+  },
   "70.10.0": {
     "intro": "",
     "sections": [

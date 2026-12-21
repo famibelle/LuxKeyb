@@ -1,4 +1,24 @@
 {
+  "71.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Zuelwuert is played with wooden tiles, like Wuertlück",
+            "texte": "The four spellings become tiles that you slide into the slot carved under the counter, or tap so they settle there. A tile that doesn't fit wobbles, goes back and fades, with no sound and no red, and you try again; once the number is found, the game tells what was wrong with the spelling you tried, then how the number breaks down. The right tile sets off a burst of glitter, its points fly up to the combo, and the chime rises a semitone with each correct answer in a row. Beads follow the round, and the next question comes on its own; a tap on the table brings it sooner. At the end, the summary gives your accuracy, points and best streak under a shower of confetti, and “Read the numbers again” goes back over each sum with its spelling and its breakdown."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation of a Zuelwuert question. 7 × 7 = 49 on the counter; the tile “néngavéierzeg” flies into the slot, glitter bursts out and “+1” flies to the combo; the word falls letter group by letter group, its n landing on a small plate (Eifel rule). Then 62 + 22 = 84: the tile “aachtavéierzeg” goes into the slot, wobbles and comes back faded, and the right tile “véieranachtzeg” fills the slot, with the explanation of the mistake underneath.",
+        "legende": "Slide or tap: the right tile settles in the slot, the wrong one goes back and fades."
+      }
+    ]
+  },
   "70.10.0": {
     "intro": "",
     "sections": [
