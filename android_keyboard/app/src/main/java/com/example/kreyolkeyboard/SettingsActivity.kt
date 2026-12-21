@@ -7546,8 +7546,9 @@ class SettingsActivity : AppCompatActivity() {
                     Sensations.jouer(rouleau, Sensations.Geste.LETTRE)
                     arretes++
                     if (arretes == tournants.size) {
+                        // Le son de la victoire part avec la fin de partie,
+                        // une fois le brillant tiré (63.0.0) : voir [endGame].
                         if (gagne) {
-                            Sensations.jouer(rouleau, Sensations.Geste.MOT_TROUVE)
                             for (tour in 0..1) {
                                 rouleau.postDelayed({
                                     if (rouleau.isAttachedToWindow) {
@@ -7688,14 +7689,9 @@ class SettingsActivity : AppCompatActivity() {
             if (Pochette.animationsReduites(activity)) {
                 renderBoard()
                 // Un essai qui ne gagne pas n'est pas une faute : il renseigne.
-                // Il a donc le tic d'une lettre posée, pas la secousse d'un
-                // refus ; seule une saisie que le jeu rejette en reçoit une.
-                view?.let {
-                    Sensations.jouer(
-                        it,
-                        if (won) Sensations.Geste.MOT_TROUVE else Sensations.Geste.LETTRE
-                    )
-                }
+                // Il a donc le tic d'une lettre posée. Le mot trouvé sonne
+                // avec la fin de partie, une fois le brillant tiré.
+                if (!won) view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
                 apresRouleaux()
             } else {
                 renderBoard(enRouleaux = rang)
@@ -7773,7 +7769,10 @@ class SettingsActivity : AppCompatActivity() {
             // dictionnaire : « Affer », pas une seconde carte « affer ».
             val forme = WuertrietData.formeCanonique(requireContext(), mot)
             val neuve = won && Carnet.ajouter(requireContext(), forme, JeuCarte.WUERTRIET)
-            compterLaFin(won, forme)
+            // Un seul geste pour le mot trouvé, au cran le plus haut (63.0.0) :
+            // le brillant est un grand moment, trois étoiles un palier. Un
+            // mot manqué ne fait rien.
+            if (compterLaFin(won, forme) && won) view?.let { Sensations.jouer(it, gesteDeVictoire()) }
             if (won) Pochette.rafraichir(boutonCarnet, requireContext())
 
             enleverPochette()
@@ -7816,6 +7815,7 @@ class SettingsActivity : AppCompatActivity() {
                 sur = WuertrietData.MAX_ATTEMPTS,
                 mots = emptyList(),
                 etoiles = if (won) memoire.etoiles else null,
+                record = memoire.serie?.let { it.nouveauRecord && it.longueur > 1 } ?: false,
                 rejouer = { startNewGame() }
             )
         }
@@ -7833,14 +7833,22 @@ class SettingsActivity : AppCompatActivity() {
          * Compte la fin une seule fois : les étoiles selon les essais, la
          * série, et le tirage du brillant pour un mot trouvé.
          */
-        private fun compterLaFin(won: Boolean, forme: String) {
-            if (memoire.finComptee) return
-            val ctx = context ?: return
+        private fun compterLaFin(won: Boolean, forme: String): Boolean {
+            if (memoire.finComptee) return false
+            val ctx = context ?: return false
             memoire.finComptee = true
             memoire.etoiles = Etoiles.pourEssais(currentAttempt, won)
             memoire.serie = Etoiles.noterSerie(ctx, cleSerie, won)
             memoire.brillant = won && BonusSurprise.tirerBrillantSeul(hasard) && Carnet.faireBriller(ctx, forme)
             majSerie()
+            return true
+        }
+
+        /** Le geste d'un mot trouvé : le brillant, trois étoiles, ou le mot seul. */
+        private fun gesteDeVictoire(): Sensations.Geste = when {
+            memoire.brillant -> Sensations.Geste.GRAND_MOMENT
+            memoire.etoiles >= Etoiles.MAX -> Sensations.Geste.PALIER
+            else -> Sensations.Geste.MOT_TROUVE
         }
 
         private fun enleverPochette() {
