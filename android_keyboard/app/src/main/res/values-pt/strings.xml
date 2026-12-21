@@ -550,6 +550,10 @@
     <string name="sa_partie_terminee">🎉 Fim do jogo!</string>
     <string name="sa_score_final_mots_reussis">Pontuação final: %1$s\nPalavras certas: %2$s/%3$s</string>
     <string name="sa_essai_2">Tentativa 1/%1$s</string>
+    <string name="wuertriet_toucher_pour_ecrire">Toque na grelha para escrever a sua palavra</string>
+    <string name="wuertriet_lettre_juste">no sítio certo</string>
+    <string name="wuertriet_lettre_presente">no sítio errado</string>
+    <string name="wuertriet_lettre_absente">fora da palavra</string>
     <string name="sa_lettres_deja_jouees">Letras já jogadas:</string>
     <string name="sa_votre_mot_de_lettres">A sua palavra de %1$s letras</string>
     <!-- Wuertriet : pourquoi une proposition est refusée. Une pastille du clavier écrit un mot entier, qui ne fait pas toujours cinq lettres. -->

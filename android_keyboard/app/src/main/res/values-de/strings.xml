@@ -550,6 +550,10 @@
     <string name="sa_partie_terminee">🎉 Spiel beendet!</string>
     <string name="sa_score_final_mots_reussis">Endstand: %1$s\nGelöste Wörter: %2$s/%3$s</string>
     <string name="sa_essai_2">Versuch 1/%1$s</string>
+    <string name="wuertriet_toucher_pour_ecrire">Tippen Sie auf das Raster, um Ihr Wort zu schreiben</string>
+    <string name="wuertriet_lettre_juste">an der richtigen Stelle</string>
+    <string name="wuertriet_lettre_presente">an der falschen Stelle</string>
+    <string name="wuertriet_lettre_absente">nicht im Wort</string>
     <string name="sa_lettres_deja_jouees">Bereits gespielte Buchstaben:</string>
     <string name="sa_votre_mot_de_lettres">Ihr Wort mit %1$s Buchstaben</string>
     <!-- Wuertriet : pourquoi une proposition est refusée. Une pastille du clavier écrit un mot entier, qui ne fait pas toujours cinq lettres. -->

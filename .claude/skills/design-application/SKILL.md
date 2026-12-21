@@ -250,6 +250,16 @@ fonction d'aide, pas en copie dans un écran.
   pâle de la couleur du sens, encre foncée de la même famille.
 - **Anneau de progression** (`ProgressRingView`) : piste `#E8EAED`, arc 4 dp à
   bouts ronds, chiffre « n/3 » au centre ; vert une fois complet.
+- **Table de jeu** (`table/TableDeJeu.kt`, 68.0.0) : le plateau d'un jeu.
+  Papier `#FBF8F3` autour, **tapis** (`poserTapis`) teinté à 8 % de la
+  couleur du jeu sous le plateau, cases vides **creusées** (`creux`, la même
+  ombre intérieure que la cuvette du clavier), lettres posées **en relief**
+  (`tuile`, bord inférieur plus foncé ; `bois` pour celles qu'on déplace).
+  En-tête commun (`enTete` : nom du jeu dans sa couleur, puce du carnet,
+  « ? » pour les règles en fenêtre, ↻ pour une nouvelle partie), une
+  `ligneProgression` (fine barre de la couleur du jeu), les chances du bonus
+  en une `puceChance`, **un seul** `boutonPlein` par écran, le reste en
+  `boutonContour`. Wuertriet et Wuertmix l'ont ; les autres jeux suivent.
 - **Clavier** : puces de suggestion à coins ronds (rouge = LB, bleu ciel = FR,
   étiquette de langue en `encreAttenuee`), barre creusée en cuvette, popup
   d'appui long en léger dégradé vertical, le caractère de base en retrait des
@@ -295,8 +305,11 @@ par écran, pas d'un coup.
 
 Classée par gravité. L'orange et le vert sous du texte (2,33:1 et 2,78:1)
 sont corrigés : `Encres.kt`. Restent, du même ordre : le bleu `#2196F3` des
-mots à découvrir (2,88:1 sur son fond), les cases jaunes `#FFC107` et grises
-`#9E9E9E` de Wuertriet sous lettre blanche (1,6:1 et 2,68:1). Corrige ce que touche ta tâche ; propose le reste, ne
+mots à découvrir (2,88:1 sur son fond), le blanc sur gris clair `#BDBDBD` des
+options écartées et des boutons « Voir le résultat » ou « Solution »
+(1,88:1). Les cases de Wuertriet (jaune sous encre sombre 10,45:1, gris
+`#616161` sous blanc 6,19:1) et les boutons jaune et gris de Wuertmix sont
+corrigés en 68.0.0 et 69.0.0 par la table de jeu. Corrige ce que touche ta tâche ; propose le reste, ne
 l'impose pas. **Changer la couleur du bandeau ou des onglets engage
 l'identité : demande d'abord au propriétaire.**
 

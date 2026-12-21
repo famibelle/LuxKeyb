@@ -550,6 +550,10 @@
     <string name="sa_partie_terminee">🎉 Spill fäerdeg!</string>
     <string name="sa_score_final_mots_reussis">Schlussstand: %1$s\nGeléist Wierder: %2$s/%3$s</string>
     <string name="sa_essai_2">Versuch 1/%1$s</string>
+    <string name="wuertriet_toucher_pour_ecrire">Tippt op d\'Gitter, fir Äert Wuert ze schreiwen</string>
+    <string name="wuertriet_lettre_juste">op der richteger Plaz</string>
+    <string name="wuertriet_lettre_presente">op der falscher Plaz</string>
+    <string name="wuertriet_lettre_absente">net am Wuert</string>
     <string name="sa_lettres_deja_jouees">Scho gespillt Buschtawen:</string>
     <string name="sa_votre_mot_de_lettres">Äert Wuert mat %1$s Buschtawen</string>
     <!-- Wuertriet : pourquoi une proposition est refusée. Une pastille du clavier écrit un mot entier, qui ne fait pas toujours cinq lettres. -->

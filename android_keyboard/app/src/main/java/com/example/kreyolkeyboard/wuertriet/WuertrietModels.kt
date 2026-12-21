@@ -18,11 +18,36 @@ enum class LetterState {
     EMPTY, ABSENT, PRESENT, CORRECT
 }
 
+/**
+ * Le fond d'une tuile. Depuis 68.0.0 la lettre absente est d'un gris plus
+ * foncé (`#616161`, le blanc y fait 6,19:1 au lieu de 2,68:1) et la case
+ * vide prend le creux de la table de jeu.
+ */
 fun LetterState.color(): Int = when (this) {
     LetterState.CORRECT -> Color.parseColor(Encres.VERT)
     LetterState.PRESENT -> Color.parseColor("#FFC107")
-    LetterState.ABSENT -> Color.parseColor("#9E9E9E")
-    LetterState.EMPTY -> Color.parseColor("#E0E0E0")
+    LetterState.ABSENT -> Color.parseColor("#616161")
+    LetterState.EMPTY -> Color.parseColor(com.example.kreyolkeyboard.table.TableDeJeu.CREUX)
+}
+
+/**
+ * L'encre de la lettre sur sa tuile : blanche sur le vert (5,13:1) et le
+ * gris (6,19:1), sombre sur le jaune (10,45:1, là où le blanc ne faisait
+ * que 1,63:1).
+ */
+fun LetterState.encre(): Int = when (this) {
+    LetterState.CORRECT, LetterState.ABSENT -> Color.WHITE
+    LetterState.PRESENT, LetterState.EMPTY -> Color.parseColor(com.example.kreyolkeyboard.table.TableDeJeu.ENCRE)
+}
+
+/**
+ * Le signe dans le coin de la tuile : la bonne place ou la mauvaise ne se
+ * lit pas qu'à la couleur (deutéranopie, noir et blanc).
+ */
+fun LetterState.marque(): String? = when (this) {
+    LetterState.CORRECT -> "✓"
+    LetterState.PRESENT -> "↔"
+    else -> null
 }
 
 data class WuertrietRow(

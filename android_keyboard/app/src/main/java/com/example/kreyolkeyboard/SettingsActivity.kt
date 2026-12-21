@@ -65,6 +65,9 @@ import com.example.kreyolkeyboard.wuertriet.WuertrietData
 import com.example.kreyolkeyboard.wuertriet.WuertrietRow
 import com.example.kreyolkeyboard.wuertriet.LetterState
 import com.example.kreyolkeyboard.wuertriet.color
+import com.example.kreyolkeyboard.wuertriet.encre
+import com.example.kreyolkeyboard.wuertriet.marque
+import com.example.kreyolkeyboard.table.TableDeJeu
 import com.example.kreyolkeyboard.cloze.ClozeData
 import com.example.kreyolkeyboard.cloze.ClozeDifficulty
 import com.example.kreyolkeyboard.cloze.ClozeQuestion
@@ -7087,6 +7090,11 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var legendContainer: LinearLayout
         private lateinit var tvMessage: TextView
         private lateinit var tvSerie: TextView
+        private lateinit var barreEssais: ProgressBar
+        private lateinit var tvToucher: TextView
+
+        /** Les cases de la rangée en cours : son cadre et sa lettre, que la frappe remplit. */
+        private val ligneEnCours = mutableListOf<Pair<View, TextView>>()
 
         /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
         internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
@@ -7154,12 +7162,17 @@ class SettingsActivity : AppCompatActivity() {
         ): View {
             val activity = requireActivity() as SettingsActivity
 
+            val dp = { v: Float -> TableDeJeu.dp(activity, v) }
+            val vert = Color.parseColor(Encres.VERT)
+
             rootView = ScrollView(activity).apply {
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                // La table de jeu commune (68.0.0) : le papier, le tapis vert
+                // de Wuertriet, des cases creusées et des tuiles en relief.
+                setBackgroundColor(Color.parseColor(TableDeJeu.PAPIER))
 
                 val mainLayout = LinearLayout(activity).apply {
                     layoutParams = ViewGroup.LayoutParams(
@@ -7167,110 +7180,92 @@ class SettingsActivity : AppCompatActivity() {
                         ViewGroup.LayoutParams.WRAP_CONTENT
                     )
                     orientation = LinearLayout.VERTICAL
-                    setPadding(32, 16, 32, 16)
+                    setPadding(dp(16f), dp(4f), dp(16f), dp(16f))
 
-                    // Titre + compteur d'essais sur la même ligne (gain de place vertical)
-                    val headerRow = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER_VERTICAL
-                        (layoutParams as LinearLayout.LayoutParams).bottomMargin = 12
+                    // L'en-tête commun : le nom, le carnet, « ? » pour les
+                    // règles et ↻ pour une nouvelle partie.
+                    boutonCarnet = Pochette.bouton(this@WuertrietFragment, vert, petit = true)
+                    addView(TableDeJeu.enTete(
+                        activity, "🟩 Wuertriet", vert, boutonCarnet,
+                        regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
+                        nouvelle = { startNewGame() }
+                    ))
 
-                        val title = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0,
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                1f
-                            )
-                            text = "🟩 Wuertriet"
-                            textSize = 18f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#1976D2"))
-                        }
-                        addView(title)
-
-                        boutonCarnet = Pochette.bouton(
-                            this@WuertrietFragment,
-                            Color.parseColor(Encres.VERT),
-                            petit = true
-                        ).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { rightMargin = 12 }
-                        }
-                        addView(boutonCarnet)
-
-                        tvAttempts = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            )
-                            text = getString(R.string.sa_essai_2, WuertrietData.MAX_ATTEMPTS)
-                            textSize = 14f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#333333"))
-                        }
-                        addView(tvAttempts)
-                    }
-                    addView(headerRow)
-
-                    // La série de mots trouvés d'une partie à l'autre, et les
-                    // chances du brillant (GAMIFICATION-CARNET.md §10).
+                    // La série à gauche, les essais à droite, la barre entre
+                    // les deux (GAMIFICATION-CARNET.md §10 pour la série).
                     tvSerie = TextView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 4 }
                         textSize = 13f
                         setTypeface(null, Typeface.BOLD)
-                        setTextColor(Color.parseColor("#BF360C"))
+                        // 4,83:1 sur le papier.
+                        setTextColor(Color.parseColor(Encres.ORANGE))
+                        maxLines = 1
                     }
-                    addView(tvSerie)
-                    addView(TextView(activity).apply {
+                    barreEssais = TableDeJeu.barre(activity, vert).apply {
+                        max = WuertrietData.MAX_ATTEMPTS
+                    }
+                    tvAttempts = TextView(activity).apply {
+                        text = getString(R.string.sa_essai_2, WuertrietData.MAX_ATTEMPTS)
+                        textSize = 13f
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                        maxLines = 1
+                    }
+                    addView(TableDeJeu.ligneProgression(activity, tvSerie, barreEssais, tvAttempts))
+
+                    // Les chances du brillant, toujours à l'écran, en une puce.
+                    addView(TableDeJeu.puceChance(
+                        activity,
+                        getString(R.string.bonus_chances_brillant, BonusSurprise.TIRAGES / BonusSurprise.gagnantes)
+                    ))
+
+                    // Le tapis : la grille des essais, et de quoi dire qu'on
+                    // écrit en la touchant. Un simple LinearLayout, pas une
+                    // GridView : une GridView (AbsListView) vole le geste de
+                    // défilement vertical à la ScrollView parente.
+                    addView(LinearLayout(activity).apply {
+                        orientation = LinearLayout.VERTICAL
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 12 }
-                        text = getString(R.string.bonus_chances_brillant, BonusSurprise.TIRAGES / BonusSurprise.gagnantes)
-                        textSize = 11f
-                        setTextColor(Color.parseColor("#6D4C41"))
+                        ).apply { bottomMargin = dp(12f) }
+                        TableDeJeu.poserTapis(this, vert)
+                        gridBoard = LinearLayout(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            )
+                            orientation = LinearLayout.VERTICAL
+                        }
+                        addView(gridBoard)
+                        tvToucher = TextView(activity).apply {
+                            text = getString(R.string.wuertriet_toucher_pour_ecrire)
+                            textSize = 13f
+                            gravity = Gravity.CENTER
+                            // 5,79:1 sur le tapis vert.
+                            setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                            setPadding(0, dp(4f), 0, 0)
+                        }
+                        addView(tvToucher)
+                        // On écrit avec le clavier du téléphone, LuxKeyb, qui
+                        // ne propose ici que des mots de cinq lettres : toucher
+                        // le tapis l'ouvre.
+                        setOnClickListener { ouvrirLeClavier() }
                     })
 
-                    // Grille de la partie (6 essais x 5 lettres) : un simple LinearLayout,
-                    // pas une GridView — une GridView (AbsListView) vole le geste de scroll
-                    // vertical à la ScrollView parente même quand elle est en lecture seule.
-                    gridBoard = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 16 }
-                        orientation = LinearLayout.VERTICAL
-                    }
-                    addView(gridBoard)
-
-                    // Légende des lettres essayées : sur une seule ligne avec son label,
-                    // juste sous la grille, pour rester visible au-dessus du clavier virtuel.
+                    // Les lettres déjà jouées, en petites tuiles.
                     val legendRow = LinearLayout(activity).apply {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
+                        ).apply { bottomMargin = dp(8f) }
                         orientation = LinearLayout.HORIZONTAL
                         gravity = Gravity.CENTER_VERTICAL
-                        (layoutParams as LinearLayout.LayoutParams).bottomMargin = 16
 
-                        val legendTitle = TextView(activity).apply {
+                        addView(TextView(activity).apply {
                             text = getString(R.string.sa_lettres_deja_jouees)
-                            textSize = 14f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#333333"))
-                            setPadding(0, 0, 12, 0)
-                        }
-                        addView(legendTitle)
+                            textSize = 13f
+                            setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                            setPadding(0, 0, dp(8f), 0)
+                        })
 
                         legendContainer = LinearLayout(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
@@ -7279,7 +7274,7 @@ class SettingsActivity : AppCompatActivity() {
                             )
                             orientation = LinearLayout.HORIZONTAL
                         }
-                        val legendScroll = HorizontalScrollView(activity).apply {
+                        addView(HorizontalScrollView(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
                                 0,
                                 LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -7290,12 +7285,11 @@ class SettingsActivity : AppCompatActivity() {
                             // contenu, et cette rangée n'est haute que d'une puce.
                             isHorizontalScrollBarEnabled = false
                             addView(legendContainer)
-                        }
-                        addView(legendScroll)
+                        })
                     }
                     addView(legendRow)
 
-                    // Le refus s'écrit juste sous le champ et y reste jusqu'à
+                    // Le refus s'écrit juste sous la grille et y reste jusqu'à
                     // la frappe suivante. Le bandeau en haut de la fenêtre,
                     // lui, s'affichait une seconde et demie à l'autre bout de
                     // l'écran, alors que les yeux sont sur la grille et le
@@ -7304,7 +7298,7 @@ class SettingsActivity : AppCompatActivity() {
                         layoutParams = LinearLayout.LayoutParams(
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 16 }
+                        ).apply { bottomMargin = dp(8f) }
                         textSize = 14f
                         // 5,16:1 sur le fond du jeu, là où le rouge habituel
                         // de l'appli (#E53935) n'atteint que 3,88:1.
@@ -7313,150 +7307,76 @@ class SettingsActivity : AppCompatActivity() {
                         visibility = View.GONE
                     }
 
-                    // Saisie de la proposition (le champ porte directement son propre libellé en hint)
-                    val inputRow = LinearLayout(activity).apply {
+                    // Le champ reste, mais ne se voit plus (68.0.0) : c'est lui
+                    // qui reçoit le clavier, et ses lettres s'écrivent dans la
+                    // rangée en cours de la grille ([majLigneEnCours]).
+                    editGuess = EditText(activity).apply {
+                        id = R.id.essai_wuertriet
                         layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
+                            LinearLayout.LayoutParams.MATCH_PARENT, 1
                         )
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER_VERTICAL
-                        (layoutParams as LinearLayout.LayoutParams).bottomMargin = 16
-
-                        editGuess = EditText(activity).apply {
-                            id = R.id.essai_wuertriet
-                            layoutParams = LinearLayout.LayoutParams(
-                                0,
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                1f
-                            ).apply { setMargins(0, 0, 16, 0) }
-                            hint = getString(R.string.sa_votre_mot_de_lettres, WuertrietData.WORD_LENGTH)
-                            setHintTextColor(Color.parseColor("#9E9E9E"))
-                            textSize = 18f
-                            setTextColor(Color.parseColor("#212121"))
-                            setTypeface(null, Typeface.BOLD)
-                            gravity = Gravity.CENTER
-                            letterSpacing = 0.08f
-                            setPadding(16, 24, 16, 24)
-                            background = android.graphics.drawable.GradientDrawable().apply {
-                                cornerRadius = 12f
-                                setColor(Color.WHITE)
-                                setStroke(4, Color.parseColor("#2196F3"))
-                            }
-                            // Pas de filtre de longueur. Une pastille du
-                            // clavier écrit le mot entier suivi d'une espace,
-                            // et un filtre à cinq caractères le coupait sans
-                            // rien dire : « Gromperen » devenait « Gromp »,
-                            // refusé ensuite comme inconnu du dictionnaire,
-                            // sur un mot que la joueuse n'avait pas écrit. Le
-                            // mot arrive maintenant en entier, et le message
-                            // peut le nommer.
-                            setSingleLine(true)
-                            // Le clavier ne proposera que des mots de cinq
-                            // lettres ici : chaque pastille devient un coup
-                            // jouable, et son vocabulaire est exactement celui
-                            // que le jeu accepte. Voir
-                            // InputProcessor.longueurExigeeParLeChamp.
-                            privateImeOptions =
-                                "${activity.packageName}.motDe=${WuertrietData.WORD_LENGTH}"
-                            isAllCaps = true // après setSingleLine() : sinon la transformation majuscules est écrasée
-                            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
-                            // Entrée sur un clavier physique n'arrive pas comme
-                            // l'action « Terminé » du clavier à l'écran, mais
-                            // comme une touche, sans action : on l'accepte aussi.
-                            setOnEditorActionListener { _, actionId, event ->
-                                val entreePhysique = event?.keyCode == android.view.KeyEvent.KEYCODE_ENTER &&
-                                    event.action == android.view.KeyEvent.ACTION_DOWN
-                                if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE || entreePhysique) {
-                                    submitGuess()
-                                    true
-                                } else false
-                            }
-                            // Une frappe change le texte d'un caractère, une
-                            // pastille le remplace d'un bloc : de quoi dire à
-                            // qui vient d'en toucher une pourquoi son mot est
-                            // refusé, sans rien demander au clavier.
-                            addTextChangedListener(object : android.text.TextWatcher {
-                                override fun beforeTextChanged(s: CharSequence?, debut: Int, avant: Int, apres: Int) {}
-                                override fun onTextChanged(s: CharSequence?, debut: Int, avant: Int, nombre: Int) {
-                                    // Plusieurs caractères d'un coup : une
-                                    // pastille. Un seul : une frappe, et le
-                                    // champ n'est plus celui d'une pastille.
-                                    if (nombre > 1) venuDUneSuggestion = true
-                                    else if (nombre == 1) venuDUneSuggestion = false
-                                }
-                                override fun afterTextChanged(s: android.text.Editable?) {
-                                    if (s.isNullOrEmpty()) venuDUneSuggestion = false
-                                    effacerMessage()
-                                }
-                            })
+                        alpha = 0f
+                        background = null
+                        isCursorVisible = false
+                        hint = getString(R.string.sa_votre_mot_de_lettres, WuertrietData.WORD_LENGTH)
+                        textSize = 18f
+                        // Pas de filtre de longueur. Une pastille du
+                        // clavier écrit le mot entier suivi d'une espace,
+                        // et un filtre à cinq caractères le coupait sans
+                        // rien dire : « Gromperen » devenait « Gromp »,
+                        // refusé ensuite comme inconnu du dictionnaire,
+                        // sur un mot que la joueuse n'avait pas écrit. Le
+                        // mot arrive maintenant en entier, et le message
+                        // peut le nommer.
+                        setSingleLine(true)
+                        // Le clavier ne proposera que des mots de cinq
+                        // lettres ici : chaque pastille devient un coup
+                        // jouable, et son vocabulaire est exactement celui
+                        // que le jeu accepte. Voir
+                        // InputProcessor.longueurExigeeParLeChamp.
+                        privateImeOptions =
+                            "${activity.packageName}.motDe=${WuertrietData.WORD_LENGTH}"
+                        isAllCaps = true // après setSingleLine() : sinon la transformation majuscules est écrasée
+                        imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+                        // Entrée sur un clavier physique n'arrive pas comme
+                        // l'action « Terminé » du clavier à l'écran, mais
+                        // comme une touche, sans action : on l'accepte aussi.
+                        setOnEditorActionListener { _, actionId, event ->
+                            val entreePhysique = event?.keyCode == android.view.KeyEvent.KEYCODE_ENTER &&
+                                event.action == android.view.KeyEvent.ACTION_DOWN
+                            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE || entreePhysique) {
+                                submitGuess()
+                                true
+                            } else false
                         }
-                        addView(editGuess)
-
-                        btnSubmit = Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                LinearLayout.LayoutParams.MATCH_PARENT
-                            )
-                            text = getString(R.string.sa_valider)
-                            setBackgroundColor(Color.parseColor(Encres.VERT))
-                            setTextColor(Color.WHITE)
-                            setTypeface(null, Typeface.BOLD)
-                            setOnClickListener { submitGuess() }
-                        }
-                        addView(btnSubmit)
+                        // Une frappe change le texte d'un caractère, une
+                        // pastille le remplace d'un bloc : de quoi dire à
+                        // qui vient d'en toucher une pourquoi son mot est
+                        // refusé, sans rien demander au clavier.
+                        addTextChangedListener(object : android.text.TextWatcher {
+                            override fun beforeTextChanged(s: CharSequence?, debut: Int, avant: Int, apres: Int) {}
+                            override fun onTextChanged(s: CharSequence?, debut: Int, avant: Int, nombre: Int) {
+                                // Plusieurs caractères d'un coup : une
+                                // pastille. Un seul : une frappe, et le
+                                // champ n'est plus celui d'une pastille.
+                                if (nombre > 1) venuDUneSuggestion = true
+                                else if (nombre == 1) venuDUneSuggestion = false
+                            }
+                            override fun afterTextChanged(s: android.text.Editable?) {
+                                if (s.isNullOrEmpty()) venuDUneSuggestion = false
+                                effacerMessage()
+                                majLigneEnCours()
+                            }
+                        })
                     }
-                    addView(inputRow)
+                    addView(editGuess)
                     addView(tvMessage)
 
-                    // Bouton nouvelle partie
-                    val btnNewGame = Button(activity).apply {
-                        text = getString(R.string.sa_nouvelle_partie)
-                        textSize = 14f
-                        setTextColor(Color.WHITE)
-                        setBackgroundColor(Color.parseColor("#9C27B0"))
-                        setPadding(24, 10, 24, 10)
-                        setTypeface(null, Typeface.BOLD)
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { setMargins(0, 16, 0, 8) }
-                        setOnClickListener { startNewGame() }
+                    // Le seul bouton plein de l'écran.
+                    btnSubmit = TableDeJeu.boutonPlein(activity, getString(R.string.sa_valider), vert).apply {
+                        setOnClickListener { submitGuess() }
                     }
-                    addView(btnNewGame)
-
-                    // Règles du jeu, sous la zone de jeu
-                    val rulesCard = LinearLayout(activity).apply {
-                        orientation = LinearLayout.VERTICAL
-                        setPadding(24, 20, 24, 20)
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = 16 }
-                        background = android.graphics.drawable.GradientDrawable().apply {
-                            cornerRadius = 12f
-                            setColor(Color.WHITE)
-                        }
-
-                        val rulesTitle = TextView(activity).apply {
-                            text = getString(R.string.sa_regles_du_jeu)
-                            textSize = 16f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#1976D2"))
-                            setPadding(0, 0, 0, 12)
-                        }
-                        addView(rulesTitle)
-
-                        val rulesText = TextView(activity).apply {
-                            text = getString(R.string.sa_devine_le_mot_luxembourgeois_de, WuertrietData.WORD_LENGTH, WuertrietData.MAX_ATTEMPTS) +
-                                "\n\n" + getString(R.string.etoiles_regle_essais) +
-                                "\n\n" + getString(R.string.bonus_regle_brillant)
-                            textSize = 14f
-                            setTextColor(Color.parseColor("#333333"))
-                        }
-                        addView(rulesText)
-                    }
-                    addView(rulesCard)
+                    addView(btnSubmit)
                 }
 
                 addView(mainLayout)
@@ -7486,16 +7406,27 @@ class SettingsActivity : AppCompatActivity() {
          */
         private fun renderBoard(enRouleaux: Int = -1) {
             val activity = requireActivity()
+            val dp = { v: Float -> TableDeJeu.dp(activity, v) }
+            val vert = Color.parseColor(Encres.VERT)
             gridBoard.removeAllViews()
             rouleaux.clear()
+            ligneEnCours.clear()
             rows.forEachIndexed { rang, row ->
+                val enCours = !gameOver && rang == currentAttempt
                 val rowLayout = LinearLayout(activity).apply {
                     orientation = LinearLayout.HORIZONTAL
                     layoutParams = LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply { bottomMargin = 6 }
+                    ).apply { bottomMargin = dp(3f) }
+                    setPadding(dp(4f), dp(3f), dp(4f), dp(3f))
+                    // La rangée en cours est cerclée du vert du jeu.
+                    if (enCours) background = GradientDrawable().apply {
+                        cornerRadius = dp(11f).toFloat()
+                        setStroke(dp(2f), vert)
+                    }
                 }
+                val hauteur = dp(56f)
                 if (rang == enRouleaux) {
                     row.letters.forEachIndexed { index, letter ->
                         val state = row.states[index]
@@ -7503,11 +7434,13 @@ class SettingsActivity : AppCompatActivity() {
                             activity,
                             Rouleaux.bande(letter ?: ' ', targetWord.getOrElse(index) { ' ' }, index),
                             state.color(),
-                            lettreBlanche = state != LetterState.EMPTY
+                            state.encre(),
+                            state.marque()
                         ).apply {
-                            layoutParams = LinearLayout.LayoutParams(0, 88, 1f).apply {
-                                if (index > 0) marginStart = 6
+                            layoutParams = LinearLayout.LayoutParams(0, hauteur, 1f).apply {
+                                if (index > 0) marginStart = dp(7f)
                             }
+                            contentDescription = descriptionCase(letter, state)
                         }
                         rouleaux += rouleau
                         rowLayout.addView(rouleau)
@@ -7519,22 +7452,103 @@ class SettingsActivity : AppCompatActivity() {
                 }
                 row.letters.forEachIndexed { index, letter ->
                     val state = row.states[index]
-                    val cell = TextView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(0, 88, 1f).apply {
-                            if (index > 0) marginStart = 6
+                    val cadre = FrameLayout(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(0, hauteur, 1f).apply {
+                            if (index > 0) marginStart = dp(7f)
                         }
-                        gravity = Gravity.CENTER
-                        text = letter?.toString()?.uppercase() ?: ""
-                        textSize = 18f
-                        setTypeface(null, Typeface.BOLD)
-                        setTextColor(if (state == LetterState.EMPTY) Color.parseColor("#333333") else Color.WHITE)
-                        setBackgroundColor(state.color())
+                        background = if (state == LetterState.EMPTY) TableDeJeu.creux(activity)
+                                     else TableDeJeu.tuile(activity, state.color())
+                        if (state != LetterState.EMPTY) contentDescription = descriptionCase(letter, state)
                     }
-                    rowLayout.addView(cell)
+                    val lettre = TextView(activity).apply {
+                        layoutParams = FrameLayout.LayoutParams(
+                            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+                        )
+                        gravity = Gravity.CENTER
+                        // La face de la tuile s'arrête 3 dp au-dessus de son bord.
+                        setPadding(0, 0, 0, dp(3f))
+                        text = letter?.toString()?.uppercase() ?: ""
+                        textSize = 24f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(state.encre())
+                        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    }
+                    cadre.addView(lettre)
+                    state.marque()?.let { signe ->
+                        cadre.addView(TextView(activity).apply {
+                            text = signe
+                            textSize = 10f
+                            setTextColor(state.encre())
+                            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                            layoutParams = FrameLayout.LayoutParams(
+                                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                                Gravity.TOP or Gravity.END
+                            ).apply { topMargin = dp(1f); marginEnd = dp(5f) }
+                        })
+                    }
+                    if (enCours) ligneEnCours += cadre to lettre
+                    rowLayout.addView(cadre)
                 }
                 gridBoard.addView(rowLayout)
             }
+            majLigneEnCours()
         }
+
+        /** Ce que TalkBack dit d'une tuile jouée : la lettre et sa place. */
+        private fun descriptionCase(lettre: Char?, etat: LetterState): String? {
+            val l = lettre?.uppercaseChar() ?: return null
+            val place = when (etat) {
+                LetterState.CORRECT -> getString(R.string.wuertriet_lettre_juste)
+                LetterState.PRESENT -> getString(R.string.wuertriet_lettre_presente)
+                LetterState.ABSENT -> getString(R.string.wuertriet_lettre_absente)
+                LetterState.EMPTY -> return l.toString()
+            }
+            return "$l, $place"
+        }
+
+        /**
+         * Écrit dans la rangée en cours ce que le champ invisible contient :
+         * une tuile blanche cernée de vert par lettre, le creux ensuite.
+         * Ne touche qu'à ces cinq cases, jamais à la grille : des rouleaux
+         * qui tournent ailleurs ne sont pas interrompus.
+         */
+        private fun majLigneEnCours() {
+            if (ligneEnCours.isEmpty() || !::editGuess.isInitialized) return
+            val ctx = context ?: return
+            val saisie = editGuess.text.toString().trim().uppercase()
+            ligneEnCours.forEachIndexed { i, (cadre, lettre) ->
+                val c = saisie.getOrNull(i)
+                lettre.text = c?.toString() ?: ""
+                lettre.setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                cadre.background = if (c != null) TableDeJeu.tuile(
+                    ctx, Color.WHITE, Color.parseColor("#E0D9CC"), contour = Color.parseColor(Encres.VERT)
+                ) else TableDeJeu.creux(ctx)
+            }
+        }
+
+        /** Toucher le tapis ouvre le clavier du téléphone sur le champ invisible. */
+        private fun ouvrirLeClavier() {
+            if (gameOver || !::editGuess.isInitialized) return
+            editGuess.requestFocus()
+            (context?.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
+                ?.showSoftInput(editGuess, InputMethodManager.SHOW_IMPLICIT)
+        }
+
+        /** Le compteur d'essais et sa barre. */
+        private fun majEssais() {
+            tvAttempts.text = getString(
+                R.string.sa_essai,
+                minOf(currentAttempt + 1, WuertrietData.MAX_ATTEMPTS),
+                WuertrietData.MAX_ATTEMPTS
+            )
+            barreEssais.progress = currentAttempt
+        }
+
+        /** Les règles, derrière le « ? » de l'en-tête. */
+        private fun texteDesRegles(): String =
+            getString(R.string.sa_devine_le_mot_luxembourgeois_de, WuertrietData.WORD_LENGTH, WuertrietData.MAX_ATTEMPTS) +
+                "\n\n" + getString(R.string.etoiles_regle_essais) +
+                "\n\n" + getString(R.string.bonus_regle_brillant)
 
         /**
          * Lance les rouleaux de la rangée qui vient d'être dessinée : ils
@@ -7588,11 +7602,8 @@ class SettingsActivity : AppCompatActivity() {
             renderBoard()
             editGuess.isEnabled = !gameOver
             btnSubmit.isEnabled = !gameOver
-            tvAttempts.text = getString(
-                R.string.sa_essai,
-                minOf(currentAttempt + 1, WuertrietData.MAX_ATTEMPTS),
-                WuertrietData.MAX_ATTEMPTS
-            )
+            tvToucher.visibility = if (gameOver) View.GONE else View.VISIBLE
+            majEssais()
             afficherLegende()
             // Les rouleaux tournaient quand l'écran a tourné : la fin de
             // partie qu'ils attendaient se joue maintenant.
@@ -7627,8 +7638,10 @@ class SettingsActivity : AppCompatActivity() {
             editGuess.setText("")
             editGuess.isEnabled = true
             btnSubmit.isEnabled = true
-            tvAttempts.text = getString(R.string.sa_essai, currentAttempt + 1, WuertrietData.MAX_ATTEMPTS)
+            majEssais()
+            tvToucher.visibility = View.VISIBLE
             legendContainer.removeAllViews()
+            montrerLegende()
             effacerMessage()
             venuDUneSuggestion = false
         }
@@ -7691,8 +7704,9 @@ class SettingsActivity : AppCompatActivity() {
                 btnSubmit.isEnabled = false
             } else {
                 editGuess.setText("")
-                tvAttempts.text = getString(R.string.sa_essai, currentAttempt + 1, WuertrietData.MAX_ATTEMPTS)
+                majEssais()
             }
+            if (fin != null) tvToucher.visibility = View.GONE
 
             if (Pochette.animationsReduites(activity)) {
                 renderBoard()
@@ -7736,21 +7750,33 @@ class SettingsActivity : AppCompatActivity() {
         private fun afficherLegende() {
             val activity = requireActivity()
             legendContainer.removeAllViews()
+            val dp = { v: Float -> TableDeJeu.dp(activity, v) }
+            montrerLegende()
             letterBestState.entries.sortedBy { it.key }.forEach { (letter, state) ->
+                // De petites tuiles, aux couleurs et à l'encre de la grille.
                 val chip = TextView(activity).apply {
                     text = letter.toString().uppercase()
-                    textSize = 16f
+                    textSize = 14f
                     setTypeface(null, Typeface.BOLD)
-                    setTextColor(Color.WHITE)
-                    setBackgroundColor(state.color())
-                    setPadding(24, 16, 24, 16)
+                    setTextColor(state.encre())
+                    background = TableDeJeu.tuile(activity, state.color(), rayon = 6f)
+                    gravity = Gravity.CENTER
+                    minWidth = dp(30f)
+                    setPadding(dp(8f), dp(5f), dp(8f), dp(8f))
+                    contentDescription = descriptionCase(letter, state)
                     layoutParams = LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.WRAP_CONTENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply { setMargins(0, 0, 8, 0) }
+                    ).apply { marginEnd = dp(5f) }
                 }
                 legendContainer.addView(chip)
             }
+        }
+
+        /** La rangée des lettres jouées n'a pas de titre seul : elle attend le premier essai. */
+        private fun montrerLegende() {
+            (legendContainer.parent?.parent as? View)?.visibility =
+                if (letterBestState.isEmpty()) View.GONE else View.VISIBLE
         }
 
         private fun statePriority(state: LetterState): Int = when (state) {

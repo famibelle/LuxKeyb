@@ -108,4 +108,35 @@ class CaptureWuertrietRecompensesTest {
         looper.idleFor(Duration.ofMillis(500))
         capturer(activite, "3_apres.png")
     }
+
+    /** Le plateau en pleine partie (68.0.0) : deux essais joués, un troisième en cours d'écriture. */
+    @Test
+    fun plateau() {
+        assumeTrue(actif())
+        val ctx = RuntimeEnvironment.getApplication()
+        ctx.getSharedPreferences(VisiteGuidee.PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean(VisiteGuidee.VISITE_CARNET, true).commit()
+        ctx.getSharedPreferences("etoiles", Context.MODE_PRIVATE).edit().clear()
+            .putInt("wuertriet_serie", 3).putInt("wuertriet_serie_record", 3).commit()
+        android.provider.Settings.Global.putFloat(ctx.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+        val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val fragment = SettingsActivity.WuertrietFragment()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "wuertriet").commitNow()
+        val looper = shadowOf(Looper.getMainLooper())
+        looper.idleFor(Duration.ofMillis(1_500))
+        val memoire = classe.getDeclaredMethod("getMemoire").apply { isAccessible = true }
+            .invoke(fragment) as SettingsActivity.WuertrietFragment.Partie
+        val champ = classe.getDeclaredField("editGuess").apply { isAccessible = true }.get(fragment) as android.widget.EditText
+        val soumettre = classe.getDeclaredMethod("submitGuess").apply { isAccessible = true }
+        memoire.targetWord = "affer"
+        for (essai in listOf("kaffi", "fuere")) {
+            champ.setText(essai)
+            soumettre.invoke(fragment)
+            looper.idleFor(Duration.ofMillis(3_000))
+        }
+        champ.setText("af")
+        looper.idleFor(Duration.ofMillis(300))
+        capturer(activite, "0_plateau.png")
+    }
 }
