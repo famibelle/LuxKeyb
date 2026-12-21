@@ -1,4 +1,24 @@
 {
+  "64.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertsich antwortet auf jedes Wort",
+            "texte": "Jeder überquerte Buchstabe macht einen Tick; ein gefundenes Wort klingt; ein Wort, das einen Bonus gewinnt, klingt als großer Moment unter dem goldenen Schild, und nur so. Das fertige Raster vibriert, bevor sich das Kartenpäckchen öffnet. Eine Spur, die kein Wort ergibt, bewirkt nichts, und sehr schnell gefundene Wörter machen keine Sirene: Zwei große Momente mit weniger als einer halben Sekunde Abstand klingen nur einmal."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme von Wuertsich, dasselbe Raster. 1. PRÄIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : PRÄIS (+50 pts)“ und das goldene Schild „Bonus surprise ! Un brillant sur la carte Präis“. 2. Dann SPÉIT: „Bonus surprise ! Points doublés : +50“. Darunter die Liste der zu findenden Wörter mit ihrer Bedeutung.",
+        "legende": "Ein Wort, das einen Bonus gewinnt, klingt lauter."
+      }
+    ]
+  },
   "63.0.0": {
     "intro": "",
     "sections": [

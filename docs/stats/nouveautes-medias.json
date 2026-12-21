@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "64.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertsich_6400.png",
+        "alt": "Deux écrans de Wuertsich, la même grille. 1. PRÄIS vient d'être trouvé : le bandeau dit « Mot trouvé : PRÄIS (+50 pts) » et la pastille dorée « Bonus surprise ! Un brillant sur la carte Präis ». 2. Puis SPÉIT : « Bonus surprise ! Points doublés : +50 ». Dessous, la liste des mots à trouver avec leur sens.",
+        "legende": "Un mot qui gagne un bonus sonne plus fort."
+      }
+    ]
+  },
   "63.0.0": {
     "images": [
       {

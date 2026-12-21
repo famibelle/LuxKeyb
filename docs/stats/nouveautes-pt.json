@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "63.0.0",
+ "derniere_version": "64.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "64.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertsich responde a cada palavra",
+       "texte": "Cada letra atravessada faz um tique; uma palavra encontrada soa; uma palavra que ganha um bónus soa como grande momento, sob o selo dourado, e só assim. A grelha terminada vibra antes de o pacote de cartas abrir. Um traço que não forma palavra não faz nada, e palavras encontradas muito depressa não fazem sirene: dois grandes momentos a menos de meio segundo soam uma só vez."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_6400.png",
+     "alt": "Dois ecrãs do Wuertsich, a mesma grelha. 1. PRÄIS acabou de ser encontrada: a faixa diz «Mot trouvé : PRÄIS (+50 pts)» e o selo dourado «Bonus surprise ! Un brillant sur la carte Präis». 2. Depois SPÉIT: «Bonus surprise ! Points doublés : +50». Por baixo, a lista das palavras a encontrar com o seu significado.",
+     "legende": "Uma palavra que ganha um bónus soa mais alto."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_6400.png",
+   "image_alt": "Dois ecrãs do Wuertsich, a mesma grelha. 1. PRÄIS acabou de ser encontrada: a faixa diz «Mot trouvé : PRÄIS (+50 pts)» e o selo dourado «Bonus surprise ! Un brillant sur la carte Präis». 2. Depois SPÉIT: «Bonus surprise ! Points doublés : +50». Por baixo, a lista das palavras a encontrar com o seu significado.",
+   "image_legende": "Uma palavra que ganha um bónus soa mais alto."
+  },
   {
    "version": "63.0.0",
    "date": "2026-12-21",
@@ -192,35 +221,6 @@
    "image": "Screenshots/lux_chemin_themes_5910.png",
    "image_alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «De Bouf huet dem Papp de Meter gebrach» acabou de ser completada com Papp, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
    "image_legende": "Encontrar 3 palavras de um tema para ganhar o nível."
-  },
-  {
-   "version": "59.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A minha viagem, o caminho dos níveis",
-       "texte": "Uma estrada através do país, do Guttland à Stad: seis regiões de seis níveis. Cada nível é uma partida de Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz ou Wuertmix numa dificuldade fixa, e o jogo abre nessa dificuldade. Uma estrela abre o nível seguinte; um nível pode ser jogado de novo para ganhar mais. Depois do nível mais difícil de cada região vem um fácil, para respirar. Fora do caminho, todos os jogos continuam abertos. O caminho abre-se pela sua faixa, no separador dos jogos."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_niveaux_5900.png",
-     "alt": "O caminho dos níveis, em dois ecrãs. 1. O separador dos jogos: por baixo da faixa roxa do caderno, uma faixa verde «Mon voyage», «Niveau 12 sur 36 · 25 estrelas», «Des niveaux à travers le pays, une région par monde» e o botão «Ouvrir». 2. O caminho: uma estrada pontilhada que sobe de um círculo para o seguinte. O nível 10 é verde-escuro; o 11, verde-claro com duas estrelas, tem a etiqueta «pour souffler»; o 12, branco com um anel laranja, é o nível atual. Por cima, a placa cinzenta «Éislek · s'ouvre au niveau 13» e dois círculos cinzentos fechados com um cadeado. Em baixo, a ficha «Niveau 12 · Zuelwuert», «Objectif : une partie en Normal, avec au moins une étoile», o botão laranja «Jouer» e a regra do caminho.",
-     "legende": "A minha viagem: uma estrada de níveis através do país."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_niveaux_5900.png",
-   "image_alt": "O caminho dos níveis, em dois ecrãs. 1. O separador dos jogos: por baixo da faixa roxa do caderno, uma faixa verde «Mon voyage», «Niveau 12 sur 36 · 25 estrelas», «Des niveaux à travers le pays, une région par monde» e o botão «Ouvrir». 2. O caminho: uma estrada pontilhada que sobe de um círculo para o seguinte. O nível 10 é verde-escuro; o 11, verde-claro com duas estrelas, tem a etiqueta «pour souffler»; o 12, branco com um anel laranja, é o nível atual. Por cima, a placa cinzenta «Éislek · s'ouvre au niveau 13» e dois círculos cinzentos fechados com um cadeado. Em baixo, a ficha «Niveau 12 · Zuelwuert», «Objectif : une partie en Normal, avec au moins une étoile», o botão laranja «Jouer» e a regra do caminho.",
-   "image_legende": "A minha viagem: uma estrada de níveis através do país."
   }
  ]
 }

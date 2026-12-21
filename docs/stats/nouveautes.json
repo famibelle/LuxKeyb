@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "63.0.0",
+ "derniere_version": "64.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "64.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertsich répond à chaque mot",
+       "texte": "Chaque lettre traversée fait un tic ; un mot trouvé sonne ; un mot qui gagne un bonus sonne en grand moment, sous la pastille dorée, et lui seul. La grille finie vibre avant que la pochette s'ouvre. Un tracé qui ne forme pas un mot ne fait rien, et des mots trouvés très vite ne font pas une sirène : deux grands moments à moins d'une demi-seconde ne sonnent qu'une fois."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_6400.png",
+     "alt": "Deux écrans de Wuertsich, la même grille. 1. PRÄIS vient d'être trouvé : le bandeau dit « Mot trouvé : PRÄIS (+50 pts) » et la pastille dorée « Bonus surprise ! Un brillant sur la carte Präis ». 2. Puis SPÉIT : « Bonus surprise ! Points doublés : +50 ». Dessous, la liste des mots à trouver avec leur sens.",
+     "legende": "Un mot qui gagne un bonus sonne plus fort."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_6400.png",
+   "image_alt": "Deux écrans de Wuertsich, la même grille. 1. PRÄIS vient d'être trouvé : le bandeau dit « Mot trouvé : PRÄIS (+50 pts) » et la pastille dorée « Bonus surprise ! Un brillant sur la carte Präis ». 2. Puis SPÉIT : « Bonus surprise ! Points doublés : +50 ». Dessous, la liste des mots à trouver avec leur sens.",
+   "image_legende": "Un mot qui gagne un bonus sonne plus fort."
+  },
   {
    "version": "63.0.0",
    "date": "2026-12-21",
@@ -192,35 +221,6 @@
    "image": "Screenshots/lux_chemin_themes_5910.png",
    "image_alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « De Bouf huet dem Papp de Meter gebrach » vient d'être complétée par Papp, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
    "image_legende": "Trouver 3 mots d'un thème pour gagner le niveau."
-  },
-  {
-   "version": "59.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Mon voyage, le chemin des niveaux",
-       "texte": "Une route à travers le pays, du Guttland à la Stad : six régions de six niveaux. Chaque niveau est une partie de Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz ou Wuertmix, à une difficulté donnée, et le jeu s'ouvre à cette difficulté. Une étoile ouvre le niveau suivant ; un niveau se rejoue pour en gagner plus. Après le niveau le plus difficile de chaque région vient un niveau facile, pour souffler. Hors du chemin, tous les jeux restent ouverts. Le chemin s'ouvre par sa bannière, dans l'onglet des jeux."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_niveaux_5900.png",
-     "alt": "Le chemin des niveaux, en deux écrans. 1. L'onglet des jeux : sous la bannière violette du carnet, une bannière verte « Mon voyage », « Niveau 12 sur 36 · 25 étoiles », « Des niveaux à travers le pays, une région par monde », et le bouton « Ouvrir ». 2. Le chemin : une route en pointillés qui monte d'un rond à l'autre. Le niveau 10 est vert foncé, le 11, vert clair avec deux étoiles, porte l'étiquette « pour souffler », le 12, blanc cerclé d'orange, est le niveau en cours. Au-dessus, le panneau gris « Éislek · s'ouvre au niveau 13 » et deux ronds gris fermés d'un cadenas. En bas, la fiche « Niveau 12 · Zuelwuert », « Objectif : une partie en Normal, avec au moins une étoile », le bouton orange « Jouer » et la règle du chemin.",
-     "legende": "Mon voyage : une route de niveaux à travers le pays."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_niveaux_5900.png",
-   "image_alt": "Le chemin des niveaux, en deux écrans. 1. L'onglet des jeux : sous la bannière violette du carnet, une bannière verte « Mon voyage », « Niveau 12 sur 36 · 25 étoiles », « Des niveaux à travers le pays, une région par monde », et le bouton « Ouvrir ». 2. Le chemin : une route en pointillés qui monte d'un rond à l'autre. Le niveau 10 est vert foncé, le 11, vert clair avec deux étoiles, porte l'étiquette « pour souffler », le 12, blanc cerclé d'orange, est le niveau en cours. Au-dessus, le panneau gris « Éislek · s'ouvre au niveau 13 » et deux ronds gris fermés d'un cadenas. En bas, la fiche « Niveau 12 · Zuelwuert », « Objectif : une partie en Normal, avec au moins une étoile », le bouton orange « Jouer » et la règle du chemin.",
-   "image_legende": "Mon voyage : une route de niveaux à travers le pays."
   }
  ]
 }

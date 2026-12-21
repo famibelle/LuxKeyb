@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "63.0.0",
+ "derniere_version": "64.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "64.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertsich answers every word",
+       "texte": "Each letter crossed makes a tick; a word found chimes; a word that wins a bonus chimes as a big moment, under the gold badge, and only that. The finished grid vibrates before the card pack opens. A trace that makes no word does nothing, and words found very fast do not make a siren: two big moments less than half a second apart chime only once."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_6400.png",
+     "alt": "Two Wuertsich screens, the same grid. 1. PRÄIS has just been found: the banner says “Mot trouvé : PRÄIS (+50 pts)” and the gold badge “Bonus surprise ! Un brillant sur la carte Präis”. 2. Then SPÉIT: “Bonus surprise ! Points doublés : +50”. Below, the list of words to find with their meaning.",
+     "legende": "A word that wins a bonus chimes louder."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_6400.png",
+   "image_alt": "Two Wuertsich screens, the same grid. 1. PRÄIS has just been found: the banner says “Mot trouvé : PRÄIS (+50 pts)” and the gold badge “Bonus surprise ! Un brillant sur la carte Präis”. 2. Then SPÉIT: “Bonus surprise ! Points doublés : +50”. Below, the list of words to find with their meaning.",
+   "image_legende": "A word that wins a bonus chimes louder."
+  },
   {
    "version": "63.0.0",
    "date": "2026-12-21",
@@ -192,35 +221,6 @@
    "image": "Screenshots/lux_chemin_themes_5910.png",
    "image_alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “De Bouf huet dem Papp de Meter gebrach” has just been completed with Papp, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
    "image_legende": "Find 3 words from a theme to win the level."
-  },
-  {
-   "version": "59.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "My journey, the path of levels",
-       "texte": "A road across the country, from the Guttland to the Stad: six regions of six levels. Each level is one game of Wuertlück, Kräizwuert, Zuelwuert, Wuertplaz or Wuertmix at a set difficulty, and the game opens at that difficulty. One star opens the next level; replay a level to win more. After the hardest level of each region comes an easy one, a breather. Outside the path, every game stays open. The path opens from its banner in the games tab."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_niveaux_5900.png",
-     "alt": "The path of levels, in two screens. 1. The games tab: under the purple notebook banner, a green banner “Mon voyage”, “Niveau 12 sur 36 · 25 stars”, “Des niveaux à travers le pays, une région par monde”, and the “Ouvrir” button. 2. The path: a dotted road climbing from one circle to the next. Level 10 is dark green; 11, light green with two stars, carries the label “pour souffler”; 12, white with an orange ring, is the current level. Above, the grey sign “Éislek · s'ouvre au niveau 13” and two grey circles closed by a padlock. At the bottom, the card “Niveau 12 · Zuelwuert”, “Objectif : une partie en Normal, avec au moins une étoile”, the orange “Jouer” button and the rule of the path.",
-     "legende": "My journey: a road of levels across the country."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_niveaux_5900.png",
-   "image_alt": "The path of levels, in two screens. 1. The games tab: under the purple notebook banner, a green banner “Mon voyage”, “Niveau 12 sur 36 · 25 stars”, “Des niveaux à travers le pays, une région par monde”, and the “Ouvrir” button. 2. The path: a dotted road climbing from one circle to the next. Level 10 is dark green; 11, light green with two stars, carries the label “pour souffler”; 12, white with an orange ring, is the current level. Above, the grey sign “Éislek · s'ouvre au niveau 13” and two grey circles closed by a padlock. At the bottom, the card “Niveau 12 · Zuelwuert”, “Objectif : une partie en Normal, avec au moins une étoile”, the orange “Jouer” button and the rule of the path.",
-   "image_legende": "My journey: a road of levels across the country."
   }
  ]
 }
