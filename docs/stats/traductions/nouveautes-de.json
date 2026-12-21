@@ -1,4 +1,33 @@
 {
+  "59.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Themenziele auf dem Weg",
+            "texte": "Die Level von Wuertlück und Wuertmix verlangen jetzt, 3 Wörter aus einem Thema zu finden: Familie, Freizeit, Wetter, Essen und Trinken, Körper und Gesundheit, Berufe… Das Spiel stellt fünf Wörter des Themas nach vorn, eine Zeile unter den Bonus-Chancen verfolgt das Ziel, und ein Schild feiert das erreichte Ziel. Ein Themen-Level gewinnt man über sein Ziel, das mindestens einen Stern wert ist."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": null,
+            "texte": "Das Schild einer geschlossenen Region sagt, nach welchem Level sie sich öffnet („s'ouvre après le niveau 12“), statt der Nummer ihres ersten Levels."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten“ wurde gerade mit Mamm ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
+        "legende": "3 Wörter aus einem Thema finden, um das Level zu gewinnen."
+      }
+    ]
+  },
   "59.0.0": {
     "intro": "",
     "sections": [

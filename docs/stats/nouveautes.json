@@ -1,9 +1,50 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "59.0.0",
+ "derniere_version": "59.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "59.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Des objectifs à thème sur le chemin",
+       "texte": "Les niveaux de Wuertlück et de Wuertmix demandent maintenant de trouver 3 mots d'un thème : Famille, Loisirs, Météo, Manger et boire, Corps et santé, Métiers… La partie fait passer cinq mots du thème devant, une ligne suit l'objectif sous les chances du bonus, et une pastille fête l'objectif atteint. Un niveau à thème se gagne par son objectif, qui vaut au moins une étoile."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": null,
+       "texte": "Le panneau d'une région fermée dit après quel niveau elle s'ouvre (« s'ouvre après le niveau 12 »), et non plus le numéro de son premier niveau."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_themes_5910.png",
+     "alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten » vient d'être complétée par Mamm, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
+     "legende": "Trouver 3 mots d'un thème pour gagner le niveau."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_themes_5910.png",
+   "image_alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten » vient d'être complétée par Mamm, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
+   "image_legende": "Trouver 3 mots d'un thème pour gagner le niveau."
+  },
   {
    "version": "59.0.0",
    "date": "2026-12-21",
@@ -168,35 +209,6 @@
    "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
    "image_alt": "Les récompenses de Wuertriet, en trois écrans. 1. Une partie neuve : sous le titre, « Série : 3 · record : 3 » et « Mot trouvé : brillant 1 sur 5 ». 2. Le bilan : trois étoiles dorées au-dessus de « 2 / 6 », puis « Trouvé en 2 essais : AFFER », « victime, offrande », « Série : 4 · record : 4 », « Nouveau record de série : 4 » et « Un brillant sur la carte Affer ». 3. La grille après la partie, AFFER en vert, et sous le titre « Série : 4 · record : 4 ».",
    "image_legende": "Des étoiles selon les essais, une série d'une partie à l'autre et un brillant à gagner."
-  },
-  {
-   "version": "54.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertmix reçoit les récompenses de Wuertlück",
-       "texte": "Le combo fait monter les points quand les mots trouvés s'enchaînent, et passer un mot vide la jauge sans rien faire perdre. Après chaque mot trouvé, un bonus surprise peut tomber : un brillant sur la carte du mot (1 chance sur 20) ou le mot compté double (3 sur 20), chances affichées sous la jauge. En fin de partie, une à trois étoiles, le meilleur résultat sous la barre de progression et le bouquet final de la série en cours. Les règles s'affichent sous les boutons."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
-     "alt": "Les récompenses de Wuertmix, en trois écrans. 1. Mot 4 sur 10 : sous « Meilleur résultat : ★☆☆ », la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte Drauwe » ; une pastille brune bordée d'or annonce « Bonus surprise ! » au-dessus des lettres. 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Score final : 900 », « Mots réussis : 9/10 », « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record : ★★☆ », avec les mots de la partie et leur traduction. 3. Le jeu après la partie : « Meilleur résultat : ★★☆ », et sous les boutons, la carte « Règles du jeu ».",
-     "legende": "Wuertmix a désormais son combo, son bonus surprise et ses étoiles."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
-   "image_alt": "Les récompenses de Wuertmix, en trois écrans. 1. Mot 4 sur 10 : sous « Meilleur résultat : ★☆☆ », la jauge dit « COMBO · 3 D'AFFILÉE », 5 points, ×2, et « Un brillant sur la carte Drauwe » ; une pastille brune bordée d'or annonce « Bonus surprise ! » au-dessus des lettres. 2. Le bilan : deux étoiles dorées sur trois au-dessus de « 9 / 10 », puis « Score final : 900 », « Mots réussis : 9/10 », « Combo : 22 points », « Bouquet final : série de 3, +3 points » et « Nouveau record : ★★☆ », avec les mots de la partie et leur traduction. 3. Le jeu après la partie : « Meilleur résultat : ★★☆ », et sous les boutons, la carte « Règles du jeu ».",
-   "image_legende": "Wuertmix a désormais son combo, son bonus surprise et ses étoiles."
   }
  ]
 }

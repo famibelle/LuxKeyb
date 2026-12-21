@@ -1,4 +1,33 @@
 {
+  "59.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Objetivos temáticos no caminho",
+            "texte": "Os níveis do Wuertlück e do Wuertmix pedem agora para encontrar 3 palavras de um tema: Família, Lazer, Tempo, Comer e beber, Corpo e saúde, Profissões… O jogo põe cinco palavras do tema à frente, uma linha por baixo das hipóteses do bónus acompanha o objetivo, e um selo festeja o objetivo alcançado. Um nível com tema ganha-se pelo seu objetivo, que vale pelo menos uma estrela."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": null,
+            "texte": "A placa de uma região fechada diz depois de que nível ela abre («s'ouvre après le niveau 12»), em vez do número do seu primeiro nível."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten» acabou de ser completada com Mamm, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
+        "legende": "Encontrar 3 palavras de um tema para ganhar o nível."
+      }
+    ]
+  },
   "59.0.0": {
     "intro": "",
     "sections": [

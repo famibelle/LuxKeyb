@@ -1,9 +1,50 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "59.0.0",
+ "derniere_version": "59.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "59.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Themenziele auf dem Weg",
+       "texte": "Die Level von Wuertlück und Wuertmix verlangen jetzt, 3 Wörter aus einem Thema zu finden: Familie, Freizeit, Wetter, Essen und Trinken, Körper und Gesundheit, Berufe… Das Spiel stellt fünf Wörter des Themas nach vorn, eine Zeile unter den Bonus-Chancen verfolgt das Ziel, und ein Schild feiert das erreichte Ziel. Ein Themen-Level gewinnt man über sein Ziel, das mindestens einen Stern wert ist."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": null,
+       "texte": "Das Schild einer geschlossenen Region sagt, nach welchem Level sie sich öffnet („s'ouvre après le niveau 12“), statt der Nummer ihres ersten Levels."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_themes_5910.png",
+     "alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten“ wurde gerade mit Mamm ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
+     "legende": "3 Wörter aus einem Thema finden, um das Level zu gewinnen."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_themes_5910.png",
+   "image_alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten“ wurde gerade mit Mamm ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
+   "image_legende": "3 Wörter aus einem Thema finden, um das Level zu gewinnen."
+  },
   {
    "version": "59.0.0",
    "date": "2026-12-21",
@@ -168,35 +209,6 @@
    "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
    "image_alt": "Die Belohnungen von Wuertriet, in drei Bildschirmen. 1. Eine neue Partie: unter dem Titel „Série : 3 · record : 3“ und „Mot trouvé : brillant 1 sur 5“. 2. Die Bilanz: drei goldene Sterne über „2 / 6“, dann „Trouvé en 2 essais : AFFER“, „victime, offrande“, „Série : 4 · record : 4“, „Nouveau record de série : 4“ und „Un brillant sur la carte Affer“. 3. Das Gitter nach der Partie, AFFER in Grün, und unter dem Titel „Série : 4 · record : 4“.",
    "image_legende": "Sterne nach Versuchen, eine Serie von Partie zu Partie und ein Glanz zu gewinnen."
-  },
-  {
-   "version": "54.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertmix bekommt die Belohnungen von Wuertlück",
-       "texte": "Die Combo lässt die Punkte steigen, wenn gefundene Wörter aufeinander folgen, und ein Wort zu überspringen leert die Leiste, ohne dass etwas verloren geht. Nach jedem gefundenen Wort kann ein Überraschungsbonus fallen: ein Glanz auf der Karte des Wortes (1 von 20) oder das Wort zählt doppelt (3 von 20), die Chancen stehen unter der Leiste. Am Ende der Partie ein bis drei Sterne, das beste Ergebnis unter dem Fortschrittsbalken und das große Finale der laufenden Serie. Die Regeln stehen unter den Tasten."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
-     "alt": "Die Belohnungen von Wuertmix, in drei Bildschirmen. 1. Wort 4 von 10: Unter „Meilleur résultat : ★☆☆“ zeigt die Leiste „COMBO · 3 D'AFFILÉE“, 5 Punkte, ×2, und „Un brillant sur la carte Drauwe“; ein braunes Schild mit goldenem Rand meldet „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz: zwei von drei goldenen Sternen über „9 / 10“, dann „Score final : 900“, „Mots réussis : 9/10“, „Combo : 22 points“, „Bouquet final : série de 3, +3 points“ und „Nouveau record : ★★☆“, mit den Wörtern der Partie und ihrer Übersetzung. 3. Das Spiel nach der Partie: „Meilleur résultat : ★★☆“, und unter den Tasten die Karte „Règles du jeu“.",
-     "legende": "Wuertmix hat jetzt seine Combo, seinen Überraschungsbonus und seine Sterne."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
-   "image_alt": "Die Belohnungen von Wuertmix, in drei Bildschirmen. 1. Wort 4 von 10: Unter „Meilleur résultat : ★☆☆“ zeigt die Leiste „COMBO · 3 D'AFFILÉE“, 5 Punkte, ×2, und „Un brillant sur la carte Drauwe“; ein braunes Schild mit goldenem Rand meldet „Bonus surprise !“ über den Buchstaben. 2. Die Bilanz: zwei von drei goldenen Sternen über „9 / 10“, dann „Score final : 900“, „Mots réussis : 9/10“, „Combo : 22 points“, „Bouquet final : série de 3, +3 points“ und „Nouveau record : ★★☆“, mit den Wörtern der Partie und ihrer Übersetzung. 3. Das Spiel nach der Partie: „Meilleur résultat : ★★☆“, und unter den Tasten die Karte „Règles du jeu“.",
-   "image_legende": "Wuertmix hat jetzt seine Combo, seinen Überraschungsbonus und seine Sterne."
   }
  ]
 }

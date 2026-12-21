@@ -1,9 +1,50 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "59.0.0",
+ "derniere_version": "59.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "59.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Theme goals on the path",
+       "texte": "The Wuertlück and Wuertmix levels now ask you to find 3 words from a theme: Family, Leisure, Weather, Eating and drinking, Body and health, Jobs… The game puts five words from the theme first, a line under the bonus odds follows the goal, and a badge celebrates when it is reached. A theme level is won by its goal, which is worth at least one star."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": null,
+       "texte": "The sign of a closed region says after which level it opens (“s'ouvre après le niveau 12”), instead of the number of its first level."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_themes_5910.png",
+     "alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten” has just been completed with Mamm, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
+     "legende": "Find 3 words from a theme to win the level."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_themes_5910.png",
+   "image_alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten” has just been completed with Mamm, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
+   "image_legende": "Find 3 words from a theme to win the level."
+  },
   {
    "version": "59.0.0",
    "date": "2026-12-21",
@@ -168,35 +209,6 @@
    "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
    "image_alt": "Wuertriet's rewards, in three screens. 1. A new game: under the title, “Série : 3 · record : 3” and “Mot trouvé : brillant 1 sur 5”. 2. The summary: three gold stars above “2 / 6”, then “Trouvé en 2 essais : AFFER”, “victime, offrande”, “Série : 4 · record : 4”, “Nouveau record de série : 4” and “Un brillant sur la carte Affer”. 3. The grid after the game, AFFER in green, and under the title “Série : 4 · record : 4”.",
    "image_legende": "Stars by number of tries, a streak from one game to the next and a shine to win."
-  },
-  {
-   "version": "54.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertmix gets Wuertlück's rewards",
-       "texte": "The combo raises your points when found words follow each other, and skipping a word empties the gauge without losing anything. After each word found, a surprise bonus can come up: a shine on the word's card (1 chance in 20) or the word counted double (3 in 20), with the odds shown under the gauge. At the end of the game, one to three stars, the best result under the progress bar and the grand finale of the running streak. The rules are shown under the buttons."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
-     "alt": "Wuertmix's rewards, in three screens. 1. Word 4 of 10: under “Meilleur résultat : ★☆☆”, the gauge says “COMBO · 3 D'AFFILÉE”, 5 points, ×2, and “Un brillant sur la carte Drauwe”; a brown badge with a gold border announces “Bonus surprise !” above the letters. 2. The summary: two gold stars out of three above “9 / 10”, then “Score final : 900”, “Mots réussis : 9/10”, “Combo : 22 points”, “Bouquet final : série de 3, +3 points” and “Nouveau record : ★★☆”, with the words of the game and their translation. 3. The game after the round: “Meilleur résultat : ★★☆”, and under the buttons, the “Règles du jeu” card.",
-     "legende": "Wuertmix now has its combo, surprise bonus and stars."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
-   "image_alt": "Wuertmix's rewards, in three screens. 1. Word 4 of 10: under “Meilleur résultat : ★☆☆”, the gauge says “COMBO · 3 D'AFFILÉE”, 5 points, ×2, and “Un brillant sur la carte Drauwe”; a brown badge with a gold border announces “Bonus surprise !” above the letters. 2. The summary: two gold stars out of three above “9 / 10”, then “Score final : 900”, “Mots réussis : 9/10”, “Combo : 22 points”, “Bouquet final : série de 3, +3 points” and “Nouveau record : ★★☆”, with the words of the game and their translation. 3. The game after the round: “Meilleur résultat : ★★☆”, and under the buttons, the “Règles du jeu” card.",
-   "image_legende": "Wuertmix now has its combo, surprise bonus and stars."
   }
  ]
 }

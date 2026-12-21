@@ -1,4 +1,33 @@
 {
+  "59.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Theme goals on the path",
+            "texte": "The Wuertlück and Wuertmix levels now ask you to find 3 words from a theme: Family, Leisure, Weather, Eating and drinking, Body and health, Jobs… The game puts five words from the theme first, a line under the bonus odds follows the goal, and a badge celebrates when it is reached. A theme level is won by its goal, which is worth at least one star."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": null,
+            "texte": "The sign of a closed region says after which level it opens (“s'ouvre après le niveau 12”), instead of the number of its first level."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A theme level of the path, in two screens. 1. The path, level 6 in progress: the card says “Niveau 6 · Wuertlück” and “Objectif : 3 mots du thème « Famille », en Normal”, with the “Jouer” button. 2. Wuertlück, launched from the path: the back bar says “Mon voyage”, the line “Niveau 6 · Famille : 3 / 3” is ticked under the bonus odds, the sentence “D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten” has just been completed with Mamm, and a green badge says “Objectif atteint ! 3 mots : Famille”.",
+        "legende": "Find 3 words from a theme to win the level."
+      }
+    ]
+  },
   "59.0.0": {
     "intro": "",
     "sections": [

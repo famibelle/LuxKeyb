@@ -1,9 +1,50 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "59.0.0",
+ "derniere_version": "59.1.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "59.1.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Objetivos temáticos no caminho",
+       "texte": "Os níveis do Wuertlück e do Wuertmix pedem agora para encontrar 3 palavras de um tema: Família, Lazer, Tempo, Comer e beber, Corpo e saúde, Profissões… O jogo põe cinco palavras do tema à frente, uma linha por baixo das hipóteses do bónus acompanha o objetivo, e um selo festeja o objetivo alcançado. Um nível com tema ganha-se pelo seu objetivo, que vale pelo menos uma estrela."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": null,
+       "texte": "A placa de uma região fechada diz depois de que nível ela abre («s'ouvre après le niveau 12»), em vez do número do seu primeiro nível."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_themes_5910.png",
+     "alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten» acabou de ser completada com Mamm, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
+     "legende": "Encontrar 3 palavras de um tema para ganhar o nível."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_themes_5910.png",
+   "image_alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten» acabou de ser completada com Mamm, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
+   "image_legende": "Encontrar 3 palavras de um tema para ganhar o nível."
+  },
   {
    "version": "59.0.0",
    "date": "2026-12-21",
@@ -168,35 +209,6 @@
    "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
    "image_alt": "As recompensas do Wuertriet, em três ecrãs. 1. Uma partida nova: por baixo do título, «Série : 3 · record : 3» e «Mot trouvé : brillant 1 sur 5». 2. O balanço: três estrelas douradas por cima de «2 / 6», depois «Trouvé en 2 essais : AFFER», «victime, offrande», «Série : 4 · record : 4», «Nouveau record de série : 4» e «Un brillant sur la carte Affer». 3. A grelha depois da partida, AFFER a verde, e por baixo do título «Série : 4 · record : 4».",
    "image_legende": "Estrelas segundo as tentativas, uma série de uma partida para a outra e um brilho a ganhar."
-  },
-  {
-   "version": "54.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertmix recebe as recompensas do Wuertlück",
-       "texte": "O combo faz subir os pontos quando as palavras encontradas se seguem, e saltar uma palavra esvazia a barra sem perder nada. Depois de cada palavra encontrada, pode cair um bónus surpresa: um brilho na carta da palavra (1 hipótese em 20) ou a palavra a contar a dobrar (3 em 20), com as hipóteses mostradas por baixo da barra. No fim da partida, uma a três estrelas, o melhor resultado por baixo da barra de progresso e o grande final da série em curso. As regras aparecem por baixo dos botões."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
-     "alt": "As recompensas do Wuertmix, em três ecrãs. 1. Palavra 4 de 10: por baixo de «Meilleur résultat : ★☆☆», a barra diz «COMBO · 3 D'AFFILÉE», 5 pontos, ×2, e «Un brillant sur la carte Drauwe»; um selo castanho com rebordo dourado anuncia «Bonus surprise !» por cima das letras. 2. O balanço: duas estrelas douradas em três por cima de «9 / 10», depois «Score final : 900», «Mots réussis : 9/10», «Combo : 22 points», «Bouquet final : série de 3, +3 points» e «Nouveau record : ★★☆», com as palavras da partida e a sua tradução. 3. O jogo depois da partida: «Meilleur résultat : ★★☆», e por baixo dos botões, o cartão «Règles du jeu».",
-     "legende": "O Wuertmix tem agora o seu combo, o seu bónus surpresa e as suas estrelas."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_recompenses_5400.png",
-   "image_alt": "As recompensas do Wuertmix, em três ecrãs. 1. Palavra 4 de 10: por baixo de «Meilleur résultat : ★☆☆», a barra diz «COMBO · 3 D'AFFILÉE», 5 pontos, ×2, e «Un brillant sur la carte Drauwe»; um selo castanho com rebordo dourado anuncia «Bonus surprise !» por cima das letras. 2. O balanço: duas estrelas douradas em três por cima de «9 / 10», depois «Score final : 900», «Mots réussis : 9/10», «Combo : 22 points», «Bouquet final : série de 3, +3 points» e «Nouveau record : ★★☆», com as palavras da partida e a sua tradução. 3. O jogo depois da partida: «Meilleur résultat : ★★☆», e por baixo dos botões, o cartão «Règles du jeu».",
-   "image_legende": "O Wuertmix tem agora o seu combo, o seu bónus surpresa e as suas estrelas."
   }
  ]
 }
