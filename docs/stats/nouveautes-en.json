@@ -1,9 +1,42 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "67.0.0",
+ "derniere_version": "68.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "68.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertriet is played on a real game table",
+       "texte": "The board sits on a green mat, empty squares are hollowed out and played letters stand out in relief. You still type with the LuxKeyb keyboard and its five-letter suggestions, but the letters now appear directly in the current row: just tap the grid. The header is the same in every game: the name, the collection, “?” for the rules and ↻ for a new game."
+      },
+      {
+       "titre": "Misplaced and missing letters are easier to read",
+       "texte": "Yellow now carries a dark letter and grey is darker; a ✓ or a ↔ in the corner tells each letter's place without relying on colour."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_6800.png",
+     "alt": "Wuertriet before and after. On the left, the old screen: a grid of flat grey squares and a field “Votre mot de 5 lettres”. On the right, the new one: two guesses played (KAFFI, FUERE) in green, yellow and grey tiles with ✓ and ↔, the current row circled in green where A and F are being typed, the empty squares hollowed out on a green mat, “Touchez la grille pour écrire votre mot”, the letters already played as small tiles and a single “Valider” button.",
+     "legende": "Before on the left, now on the right."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_6800.png",
+   "image_alt": "Wuertriet before and after. On the left, the old screen: a grid of flat grey squares and a field “Votre mot de 5 lettres”. On the right, the new one: two guesses played (KAFFI, FUERE) in green, yellow and grey tiles with ✓ and ↔, the current row circled in green where A and F are being typed, the empty squares hollowed out on a green mat, “Touchez la grille pour écrire votre mot”, the letters already played as small tiles and a single “Valider” button.",
+   "image_legende": "Before on the left, now on the right."
+  },
   {
    "version": "67.0.0",
    "date": "2026-12-21",
@@ -148,47 +181,6 @@
    "image": "Screenshots/lux_wuertriet_6300.png",
    "image_alt": "Two Wuertriet screens. 1. A game won on the second try: the row HICKS is all green under WÉINI. 2. The summary of another game: three stars, 2 out of 6, “Trouvé en 2 essais : AFFER”, “Nouveau record de série : 4” and “Un brillant sur la carte Affer”.",
    "image_legende": "The shine and the three stars can be heard."
-  },
-  {
-   "version": "62.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertmix answers every gesture",
-       "texte": "Placing or removing a letter makes a tick; a word put back in order chimes; the combo reaching ×2 or ×3 and the path goal reached make a step; the surprise bonus and the last word of a game with no word skipped, a big moment under the gold badge. A wrong attempt does nothing, and a record chimes in the summary."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": null,
-       "texte": "In Wuertmix, the path goal badge no longer hides the gold badge of a bonus won on the same word."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_6200.png",
-     "alt": "Two Wuertmix screens. 1. Word 4 of 10: the “Combo · 3 d'affilée” gauge at ×2 with “Un brillant sur la carte Elteren”, and the gold “Bonus surprise !” badge over the letters. 2. The summary “Partie terminée !”: two stars out of three, 9 out of 10, “Nouveau record”, and the words of the game with their meaning.",
-     "legende": "Every word found chimes, the bonus louder."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_6200.png",
-   "image_alt": "Two Wuertmix screens. 1. Word 4 of 10: the “Combo · 3 d'affilée” gauge at ×2 with “Un brillant sur la carte Elteren”, and the gold “Bonus surprise !” badge over the letters. 2. The summary “Partie terminée !”: two stars out of three, 9 out of 10, “Nouveau record”, and the words of the game with their meaning.",
-   "image_legende": "Every word found chimes, the bonus louder."
   }
  ]
 }

@@ -1,9 +1,42 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "67.0.0",
+ "derniere_version": "68.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "68.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertriet joga-se numa verdadeira mesa de jogo",
+       "texte": "O tabuleiro assenta num tapete verde, as casas vazias são escavadas e as letras jogadas ficam em relevo. Continua a escrever com o teclado LuxKeyb e as suas sugestões de cinco letras, mas as letras aparecem agora diretamente na fila em curso: basta tocar na grelha. O cabeçalho é igual em todos os jogos: o nome, a coleção, «?» para as regras e ↻ para um novo jogo."
+      },
+      {
+       "titre": "As letras mal colocadas e ausentes leem-se melhor",
+       "texte": "O amarelo leva agora uma letra escura e o cinzento é mais escuro; um ✓ ou um ↔ no canto indica o lugar de cada letra sem depender da cor."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertriet_6800.png",
+     "alt": "O Wuertriet antes e depois. À esquerda, o ecrã antigo: uma grelha de casas cinzentas planas e um campo «Votre mot de 5 lettres». À direita, o novo: duas tentativas jogadas (KAFFI, FUERE) em peças verdes, amarelas e cinzentas com ✓ e ↔, a fila em curso rodeada a verde onde se escrevem A e F, as casas vazias escavadas num tapete verde, «Touchez la grille pour écrire votre mot», as letras já jogadas em pequenas peças e um único botão «Valider».",
+     "legende": "Antes à esquerda, agora à direita."
+    }
+   ],
+   "image": "Screenshots/lux_wuertriet_6800.png",
+   "image_alt": "O Wuertriet antes e depois. À esquerda, o ecrã antigo: uma grelha de casas cinzentas planas e um campo «Votre mot de 5 lettres». À direita, o novo: duas tentativas jogadas (KAFFI, FUERE) em peças verdes, amarelas e cinzentas com ✓ e ↔, a fila em curso rodeada a verde onde se escrevem A e F, as casas vazias escavadas num tapete verde, «Touchez la grille pour écrire votre mot», as letras já jogadas em pequenas peças e um único botão «Valider».",
+   "image_legende": "Antes à esquerda, agora à direita."
+  },
   {
    "version": "67.0.0",
    "date": "2026-12-21",
@@ -148,47 +181,6 @@
    "image": "Screenshots/lux_wuertriet_6300.png",
    "image_alt": "Dois ecrãs do Wuertriet. 1. Uma partida ganha à segunda tentativa: a linha HICKS está toda verde por baixo de WÉINI. 2. O balanço de outra partida: três estrelas, 2 em 6, «Trouvé en 2 essais : AFFER», «Nouveau record de série : 4» e «Un brillant sur la carte Affer».",
    "image_legende": "O brilho e as três estrelas ouvem-se."
-  },
-  {
-   "version": "62.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertmix responde a cada gesto",
-       "texte": "Pôr ou tirar uma letra faz um tique; uma palavra posta em ordem soa; o combo que passa a ×2 ou ×3 e o objetivo do caminho alcançado são um patamar; o bónus surpresa e a última palavra de uma partida sem palavras saltadas, um grande momento sob o selo dourado. Uma tentativa errada não faz nada, e o recorde soa no balanço."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": null,
-       "texte": "No Wuertmix, o selo do objetivo do caminho já não esconde o selo dourado de um bónus ganho na mesma palavra."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_6200.png",
-     "alt": "Dois ecrãs do Wuertmix. 1. Palavra 4 de 10: o medidor «Combo · 3 d'affilée» a ×2 com «Un brillant sur la carte Elteren», e o selo dourado «Bonus surprise !» por cima das letras. 2. O balanço «Partie terminée !»: duas estrelas em três, 9 em 10, «Nouveau record» e as palavras da partida com o seu significado.",
-     "legende": "Cada palavra encontrada soa, o bónus mais alto."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_6200.png",
-   "image_alt": "Dois ecrãs do Wuertmix. 1. Palavra 4 de 10: o medidor «Combo · 3 d'affilée» a ×2 com «Un brillant sur la carte Elteren», e o selo dourado «Bonus surprise !» por cima das letras. 2. O balanço «Partie terminée !»: duas estrelas em três, 9 em 10, «Nouveau record» e as palavras da partida com o seu significado.",
-   "image_legende": "Cada palavra encontrada soa, o bónus mais alto."
   }
  ]
 }

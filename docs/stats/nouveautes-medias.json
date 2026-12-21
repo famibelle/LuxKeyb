@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "68.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertriet_6800.png",
+        "alt": "Wuertriet avant et après. À gauche, l'ancien écran : une grille de cases grises plates et un champ « Votre mot de 5 lettres ». À droite, le nouveau : deux essais joués (KAFFI, FUERE) en tuiles vertes, jaunes et grises avec ✓ et ↔, la rangée en cours cerclée de vert où s'écrivent A et F, les cases vides creusées sur un tapis vert, « Touchez la grille pour écrire votre mot », les lettres déjà jouées en petites tuiles et un seul bouton « Valider ».",
+        "legende": "À gauche avant, à droite maintenant."
+      }
+    ]
+  },
   "67.0.0": {
     "images": [
       {

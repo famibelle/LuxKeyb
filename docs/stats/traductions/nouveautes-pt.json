@@ -1,4 +1,28 @@
 {
+  "68.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertriet joga-se numa verdadeira mesa de jogo",
+            "texte": "O tabuleiro assenta num tapete verde, as casas vazias são escavadas e as letras jogadas ficam em relevo. Continua a escrever com o teclado LuxKeyb e as suas sugestões de cinco letras, mas as letras aparecem agora diretamente na fila em curso: basta tocar na grelha. O cabeçalho é igual em todos os jogos: o nome, a coleção, «?» para as regras e ↻ para um novo jogo."
+          },
+          {
+            "titre": "As letras mal colocadas e ausentes leem-se melhor",
+            "texte": "O amarelo leva agora uma letra escura e o cinzento é mais escuro; um ✓ ou um ↔ no canto indica o lugar de cada letra sem depender da cor."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O Wuertriet antes e depois. À esquerda, o ecrã antigo: uma grelha de casas cinzentas planas e um campo «Votre mot de 5 lettres». À direita, o novo: duas tentativas jogadas (KAFFI, FUERE) em peças verdes, amarelas e cinzentas com ✓ e ↔, a fila em curso rodeada a verde onde se escrevem A e F, as casas vazias escavadas num tapete verde, «Touchez la grille pour écrire votre mot», as letras já jogadas em pequenas peças e um único botão «Valider».",
+        "legende": "Antes à esquerda, agora à direita."
+      }
+    ]
+  },
   "67.0.0": {
     "intro": "",
     "sections": [
