@@ -1,4 +1,41 @@
 {
+  "60.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Telefon antwortet auf jede Geste, und stärker bei den großen Momenten",
+            "texte": "Vier Stufen: ein Tick für einen Buchstaben, zwei Töne für ein gefundenes Wort, drei Töne und eine deutliche Vibration für eine Stufe (Combo ×2 oder ×3, Joker gewonnen, Ziel des Weges erreicht, Frage nachgeholt), ein Funkeln und ein Akkord unter dem goldenen Schild für einen großen Moment (Überraschungsbonus, Extrakarte, fehlerfreie Partie, Rekord). Eine Geste klingt nur einmal, auf ihrer höchsten Stufe. Wuertlück erhält alle vier Stufen; die anderen Spiele folgen, eines pro Version."
+          },
+          {
+            "titre": "Die Sterne der Bilanz klingen beim Aufleuchten",
+            "texte": "C, E, G, dann der Akkord des großen Moments bei einem Rekord."
+          }
+        ]
+      },
+      {
+        "titre": "Änderungen",
+        "points": [
+          {
+            "titre": "Ein Fehler bewirkt nichts mehr",
+            "texte": "Kein Ton, keine Vibration, in den Spielen wie bei der Wiederholung. Die angezeigte richtige Antwort genügt."
+          },
+          {
+            "titre": "Die Jahrmarktsdekoration verschwindet",
+            "texte": "Der Überraschungsbonus von Wuertlück wird wie in den anderen Spielen durch das goldene Schild angekündigt, statt durch die Glühbirnen-Walze und ihre Taste „Neu drehen“. Das Lauflicht um das Kartenpäckchen verschwindet; die Seltenheitsanzeige bleibt."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme. 1. Wuertlück, Frage 1 von 10: Die richtige Antwort „Saison“ ist grün, und ein braunes Schild mit Goldrand meldet „Bonus surprise ! Points doublés : +1“, wo sich früher eine Glühbirnen-Walze drehte. 2. Ein Kartenpäckchen kurz vor dem Öffnen: die Rückseite einer Wuertplaz-Karte mit der Seltenheitsanzeige darunter, ohne Lauflicht drumherum.",
+        "legende": "Das goldene Schild ersetzt die Glühbirnen-Walze."
+      }
+    ]
+  },
   "59.1.0": {
     "intro": "",
     "sections": [
@@ -23,7 +60,7 @@
     ],
     "images": [
       {
-        "alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten“ wurde gerade mit Mamm ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
+        "alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „De Bouf huet dem Papp de Meter gebrach“ wurde gerade mit Papp ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
         "legende": "3 Wörter aus einem Thema finden, um das Level zu gewinnen."
       }
     ]

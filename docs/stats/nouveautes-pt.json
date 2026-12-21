@@ -1,9 +1,58 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "59.1.0",
+ "derniere_version": "60.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "60.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O telemóvel responde a cada gesto, e mais forte nos grandes momentos",
+       "texte": "Quatro níveis: um tique para uma letra, duas notas para uma palavra encontrada, três notas e uma vibração nítida para um patamar (combo ×2 ou ×3, joker ganho, objetivo do caminho alcançado, pergunta recuperada), uma faísca e um acorde sob o selo dourado para um grande momento (bónus surpresa, carta extra, partida sem erros, recorde). Um gesto só soa uma vez, no seu nível mais alto. O Wuertlück recebe os quatro níveis; os outros jogos seguem, um por versão."
+      },
+      {
+       "titre": "As estrelas do balanço soam ao acender",
+       "texte": "Dó, mi, sol, e depois o acorde do grande momento para um recorde."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔧",
+     "titre": "Alterações",
+     "points": [
+      {
+       "titre": "Um erro já não faz nada",
+       "texte": "Nem som, nem vibração, nos jogos como na revisão. A resposta certa no ecrã basta."
+      },
+      {
+       "titre": "A decoração de feira desaparece",
+       "texte": "O bónus surpresa do Wuertlück é anunciado pelo selo dourado, como nos outros jogos, em vez do rolo de lâmpadas e do seu botão «Rodar outra vez». As luzes à volta do pacote de cartas desaparecem; o medidor de raridade fica."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sensations_6000.png",
+     "alt": "Dois ecrãs. 1. Wuertlück, pergunta 1 de 10: a resposta certa «Saison» está a verde, e um selo castanho com rebordo dourado anuncia «Bonus surprise ! Points doublés : +1», onde antes rodava um rolo de lâmpadas. 2. Um pacote de cartas prestes a abrir: o verso de uma carta Wuertplaz com o medidor de raridade por baixo, já sem luzes à volta.",
+     "legende": "O selo dourado substitui o rolo de lâmpadas."
+    }
+   ],
+   "image": "Screenshots/lux_sensations_6000.png",
+   "image_alt": "Dois ecrãs. 1. Wuertlück, pergunta 1 de 10: a resposta certa «Saison» está a verde, e um selo castanho com rebordo dourado anuncia «Bonus surprise ! Points doublés : +1», onde antes rodava um rolo de lâmpadas. 2. Um pacote de cartas prestes a abrir: o verso de uma carta Wuertplaz com o medidor de raridade por baixo, já sem luzes à volta.",
+   "image_legende": "O selo dourado substitui o rolo de lâmpadas."
+  },
   {
    "version": "59.1.0",
    "date": "2026-12-21",
@@ -37,12 +86,12 @@
    "images": [
     {
      "image": "Screenshots/lux_chemin_themes_5910.png",
-     "alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten» acabou de ser completada com Mamm, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
+     "alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «De Bouf huet dem Papp de Meter gebrach» acabou de ser completada com Papp, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
      "legende": "Encontrar 3 palavras de um tema para ganhar o nível."
     }
    ],
    "image": "Screenshots/lux_chemin_themes_5910.png",
-   "image_alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten» acabou de ser completada com Mamm, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
+   "image_alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «De Bouf huet dem Papp de Meter gebrach» acabou de ser completada com Papp, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
    "image_legende": "Encontrar 3 palavras de um tema para ganhar o nível."
   },
   {
@@ -180,35 +229,6 @@
    "image": "Screenshots/lux_wuertsich_bonus_5600.png",
    "image_alt": "O bónus surpresa do Wuertsich, em dois ecrãs. 1. A palavra KÉIS acabou de ser encontrada: a faixa diz «Mot trouvé : KÉIS (+40 pts)» e «Un brillant sur la carte Kéis», e um selo castanho com rebordo dourado, «Bonus surprise !», pousa sobre a grelha. 2. A palavra EENT: «Points doublés : +40». Por baixo da lista de palavras a encontrar, a regra do bónus surpresa.",
    "image_legende": "Cada palavra encontrada pode ganhar um brilho ou pontos a dobrar."
-  },
-  {
-   "version": "55.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertriet dá estrelas e conta a sua série",
-       "texte": "Três estrelas se encontrar a palavra em 3 tentativas ou menos, duas em 4 ou 5, uma à 6.ª. A série conta as palavras encontradas seguidas de uma partida para a outra, com o seu recorde, mostrados por baixo do título; uma palavra falhada põe-na a zero, uma pausa nunca. Cada palavra encontrada tem 1 hipótese em 5 de receber um brilho na sua carta, com as hipóteses mostradas."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
-     "alt": "As recompensas do Wuertriet, em três ecrãs. 1. Uma partida nova: por baixo do título, «Série : 3 · record : 3» e «Mot trouvé : brillant 1 sur 5». 2. O balanço: três estrelas douradas por cima de «2 / 6», depois «Trouvé en 2 essais : AFFER», «victime, offrande», «Série : 4 · record : 4», «Nouveau record de série : 4» e «Un brillant sur la carte Affer». 3. A grelha depois da partida, AFFER a verde, e por baixo do título «Série : 4 · record : 4».",
-     "legende": "Estrelas segundo as tentativas, uma série de uma partida para a outra e um brilho a ganhar."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
-   "image_alt": "As recompensas do Wuertriet, em três ecrãs. 1. Uma partida nova: por baixo do título, «Série : 3 · record : 3» e «Mot trouvé : brillant 1 sur 5». 2. O balanço: três estrelas douradas por cima de «2 / 6», depois «Trouvé en 2 essais : AFFER», «victime, offrande», «Série : 4 · record : 4», «Nouveau record de série : 4» e «Un brillant sur la carte Affer». 3. A grelha depois da partida, AFFER a verde, e por baixo do título «Série : 4 · record : 4».",
-   "image_legende": "Estrelas segundo as tentativas, uma série de uma partida para a outra e um brilho a ganhar."
   }
  ]
 }

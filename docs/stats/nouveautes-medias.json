@@ -1,10 +1,19 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "60.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_sensations_6000.png",
+        "alt": "Deux écrans. 1. Wuertlück, question 1 sur 10 : la bonne réponse « Saison » est en vert, et une pastille brune bordée d'or annonce « Bonus surprise ! Points doublés : +1 », là où tournait un rouleau à ampoules. 2. Une pochette sur le point de s'ouvrir : le dos d'une carte Wuertplaz avec sa jauge de rareté dessous, sans plus de chenillard autour.",
+        "legende": "La pastille dorée remplace le rouleau à ampoules."
+      }
+    ]
+  },
   "59.1.0": {
     "images": [
       {
         "image": "Screenshots/lux_chemin_themes_5910.png",
-        "alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten » vient d'être complétée par Mamm, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
+        "alt": "Un niveau à thème du chemin, en deux écrans. 1. Le chemin, niveau 6 en cours : la fiche dit « Niveau 6 · Wuertlück » et « Objectif : 3 mots du thème « Famille », en Normal », avec le bouton « Jouer ». 2. Wuertlück, lancé depuis le chemin : la barre de retour dit « Mon voyage », la ligne « Niveau 6 · Famille : 3 / 3 » est cochée sous les chances du bonus, la phrase « De Bouf huet dem Papp de Meter gebrach » vient d'être complétée par Papp, et une pastille verte annonce « Objectif atteint ! 3 mots : Famille ».",
         "legende": "Trouver 3 mots d'un thème pour gagner le niveau."
       }
     ]

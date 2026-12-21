@@ -1,4 +1,41 @@
 {
+  "60.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O telemóvel responde a cada gesto, e mais forte nos grandes momentos",
+            "texte": "Quatro níveis: um tique para uma letra, duas notas para uma palavra encontrada, três notas e uma vibração nítida para um patamar (combo ×2 ou ×3, joker ganho, objetivo do caminho alcançado, pergunta recuperada), uma faísca e um acorde sob o selo dourado para um grande momento (bónus surpresa, carta extra, partida sem erros, recorde). Um gesto só soa uma vez, no seu nível mais alto. O Wuertlück recebe os quatro níveis; os outros jogos seguem, um por versão."
+          },
+          {
+            "titre": "As estrelas do balanço soam ao acender",
+            "texte": "Dó, mi, sol, e depois o acorde do grande momento para um recorde."
+          }
+        ]
+      },
+      {
+        "titre": "Alterações",
+        "points": [
+          {
+            "titre": "Um erro já não faz nada",
+            "texte": "Nem som, nem vibração, nos jogos como na revisão. A resposta certa no ecrã basta."
+          },
+          {
+            "titre": "A decoração de feira desaparece",
+            "texte": "O bónus surpresa do Wuertlück é anunciado pelo selo dourado, como nos outros jogos, em vez do rolo de lâmpadas e do seu botão «Rodar outra vez». As luzes à volta do pacote de cartas desaparecem; o medidor de raridade fica."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs. 1. Wuertlück, pergunta 1 de 10: a resposta certa «Saison» está a verde, e um selo castanho com rebordo dourado anuncia «Bonus surprise ! Points doublés : +1», onde antes rodava um rolo de lâmpadas. 2. Um pacote de cartas prestes a abrir: o verso de uma carta Wuertplaz com o medidor de raridade por baixo, já sem luzes à volta.",
+        "legende": "O selo dourado substitui o rolo de lâmpadas."
+      }
+    ]
+  },
   "59.1.0": {
     "intro": "",
     "sections": [
@@ -23,7 +60,7 @@
     ],
     "images": [
       {
-        "alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten» acabou de ser completada com Mamm, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
+        "alt": "Um nível com tema do caminho, em dois ecrãs. 1. O caminho, nível 6 em curso: a ficha diz «Niveau 6 · Wuertlück» e «Objectif : 3 mots du thème « Famille », en Normal», com o botão «Jouer». 2. O Wuertlück, lançado a partir do caminho: a barra de voltar diz «Mon voyage», a linha «Niveau 6 · Famille : 3 / 3» está assinalada por baixo das hipóteses do bónus, a frase «De Bouf huet dem Papp de Meter gebrach» acabou de ser completada com Papp, e um selo verde anuncia «Objectif atteint ! 3 mots : Famille».",
         "legende": "Encontrar 3 palavras de um tema para ganhar o nível."
       }
     ]

@@ -1,9 +1,58 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "59.1.0",
+ "derniere_version": "60.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "60.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Telefon antwortet auf jede Geste, und stärker bei den großen Momenten",
+       "texte": "Vier Stufen: ein Tick für einen Buchstaben, zwei Töne für ein gefundenes Wort, drei Töne und eine deutliche Vibration für eine Stufe (Combo ×2 oder ×3, Joker gewonnen, Ziel des Weges erreicht, Frage nachgeholt), ein Funkeln und ein Akkord unter dem goldenen Schild für einen großen Moment (Überraschungsbonus, Extrakarte, fehlerfreie Partie, Rekord). Eine Geste klingt nur einmal, auf ihrer höchsten Stufe. Wuertlück erhält alle vier Stufen; die anderen Spiele folgen, eines pro Version."
+      },
+      {
+       "titre": "Die Sterne der Bilanz klingen beim Aufleuchten",
+       "texte": "C, E, G, dann der Akkord des großen Moments bei einem Rekord."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔧",
+     "titre": "Änderungen",
+     "points": [
+      {
+       "titre": "Ein Fehler bewirkt nichts mehr",
+       "texte": "Kein Ton, keine Vibration, in den Spielen wie bei der Wiederholung. Die angezeigte richtige Antwort genügt."
+      },
+      {
+       "titre": "Die Jahrmarktsdekoration verschwindet",
+       "texte": "Der Überraschungsbonus von Wuertlück wird wie in den anderen Spielen durch das goldene Schild angekündigt, statt durch die Glühbirnen-Walze und ihre Taste „Neu drehen“. Das Lauflicht um das Kartenpäckchen verschwindet; die Seltenheitsanzeige bleibt."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sensations_6000.png",
+     "alt": "Zwei Bildschirme. 1. Wuertlück, Frage 1 von 10: Die richtige Antwort „Saison“ ist grün, und ein braunes Schild mit Goldrand meldet „Bonus surprise ! Points doublés : +1“, wo sich früher eine Glühbirnen-Walze drehte. 2. Ein Kartenpäckchen kurz vor dem Öffnen: die Rückseite einer Wuertplaz-Karte mit der Seltenheitsanzeige darunter, ohne Lauflicht drumherum.",
+     "legende": "Das goldene Schild ersetzt die Glühbirnen-Walze."
+    }
+   ],
+   "image": "Screenshots/lux_sensations_6000.png",
+   "image_alt": "Zwei Bildschirme. 1. Wuertlück, Frage 1 von 10: Die richtige Antwort „Saison“ ist grün, und ein braunes Schild mit Goldrand meldet „Bonus surprise ! Points doublés : +1“, wo sich früher eine Glühbirnen-Walze drehte. 2. Ein Kartenpäckchen kurz vor dem Öffnen: die Rückseite einer Wuertplaz-Karte mit der Seltenheitsanzeige darunter, ohne Lauflicht drumherum.",
+   "image_legende": "Das goldene Schild ersetzt die Glühbirnen-Walze."
+  },
   {
    "version": "59.1.0",
    "date": "2026-12-21",
@@ -37,12 +86,12 @@
    "images": [
     {
      "image": "Screenshots/lux_chemin_themes_5910.png",
-     "alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten“ wurde gerade mit Mamm ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
+     "alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „De Bouf huet dem Papp de Meter gebrach“ wurde gerade mit Papp ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
      "legende": "3 Wörter aus einem Thema finden, um das Level zu gewinnen."
     }
    ],
    "image": "Screenshots/lux_chemin_themes_5910.png",
-   "image_alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „D'Kanner waren der Mamm hiren Halt a schwéieren Zäiten“ wurde gerade mit Mamm ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
+   "image_alt": "Ein Themen-Level des Weges, in zwei Bildschirmen. 1. Der Weg, Level 6 läuft: Die Karte zeigt „Niveau 6 · Wuertlück“ und „Objectif : 3 mots du thème « Famille », en Normal“, mit der Taste „Jouer“. 2. Wuertlück, vom Weg aus gestartet: Die Zurück-Leiste zeigt „Mon voyage“, die Zeile „Niveau 6 · Famille : 3 / 3“ ist unter den Bonus-Chancen abgehakt, der Satz „De Bouf huet dem Papp de Meter gebrach“ wurde gerade mit Papp ergänzt, und ein grünes Schild meldet „Objectif atteint ! 3 mots : Famille“.",
    "image_legende": "3 Wörter aus einem Thema finden, um das Level zu gewinnen."
   },
   {
@@ -180,35 +229,6 @@
    "image": "Screenshots/lux_wuertsich_bonus_5600.png",
    "image_alt": "Der Überraschungsbonus von Wuertsich, in zwei Bildschirmen. 1. Das Wort KÉIS wurde gerade gefunden: Das Banner zeigt „Mot trouvé : KÉIS (+40 pts)“ und „Un brillant sur la carte Kéis“, und ein braunes Schild mit goldenem Rand, „Bonus surprise !“, legt sich auf das Gitter. 2. Das Wort EENT: „Points doublés : +40“. Unter der Liste der gesuchten Wörter die Regel des Überraschungsbonus.",
    "image_legende": "Jedes gefundene Wort kann einen Glanz oder doppelte Punkte gewinnen."
-  },
-  {
-   "version": "55.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertriet vergibt Sterne und zählt Ihre Serie",
-       "texte": "Drei Sterne, wenn Sie das Wort in 3 Versuchen oder weniger finden, zwei in 4 oder 5, einer im 6. Die Serie zählt die in Folge gefundenen Wörter von einer Partie zur nächsten, mit ihrem Rekord, unter dem Titel angezeigt; ein verpasstes Wort setzt sie auf null, eine Pause nie. Jedes gefundene Wort hat eine Chance von 1 zu 5 auf einen Glanz auf seiner Karte, die Chancen werden angezeigt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
-     "alt": "Die Belohnungen von Wuertriet, in drei Bildschirmen. 1. Eine neue Partie: unter dem Titel „Série : 3 · record : 3“ und „Mot trouvé : brillant 1 sur 5“. 2. Die Bilanz: drei goldene Sterne über „2 / 6“, dann „Trouvé en 2 essais : AFFER“, „victime, offrande“, „Série : 4 · record : 4“, „Nouveau record de série : 4“ und „Un brillant sur la carte Affer“. 3. Das Gitter nach der Partie, AFFER in Grün, und unter dem Titel „Série : 4 · record : 4“.",
-     "legende": "Sterne nach Versuchen, eine Serie von Partie zu Partie und ein Glanz zu gewinnen."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_recompenses_5500.png",
-   "image_alt": "Die Belohnungen von Wuertriet, in drei Bildschirmen. 1. Eine neue Partie: unter dem Titel „Série : 3 · record : 3“ und „Mot trouvé : brillant 1 sur 5“. 2. Die Bilanz: drei goldene Sterne über „2 / 6“, dann „Trouvé en 2 essais : AFFER“, „victime, offrande“, „Série : 4 · record : 4“, „Nouveau record de série : 4“ und „Un brillant sur la carte Affer“. 3. Das Gitter nach der Partie, AFFER in Grün, und unter dem Titel „Série : 4 · record : 4“.",
-   "image_legende": "Sterne nach Versuchen, eine Serie von Partie zu Partie und ein Glanz zu gewinnen."
   }
  ]
 }
