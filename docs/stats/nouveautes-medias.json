@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "70.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertluck_7000.png",
+        "alt": "Wuertlück avant et après, à la question 3 sur 10 après une mauvaise réponse. À gauche, l'ancien écran : le titre en bleu, des boutons de difficulté gris et bleu, un bouton de joker orange, des réponses à plat grises, verte et rouge, puis un bouton bleu « Question suivante » et un bouton violet « Nouvelle partie ». À droite, le nouveau : l'en-tête de Wuertlück en orange avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en orange, une fine barre de progression orange, la phrase sur une carte blanche posée sur un tapis orange, le bouton de joker cerné, et les réponses en tuiles : « Hond » en vert, « Dealer » en rouge, « Owend » et « Auto » creusées en gris.",
+        "legende": "À gauche avant, à droite maintenant."
+      }
+    ]
+  },
   "69.0.0": {
     "images": [
       {

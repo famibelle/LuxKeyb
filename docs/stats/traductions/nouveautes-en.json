@@ -1,4 +1,24 @@
 {
+  "70.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertlück is played on the game table",
+            "texte": "The gapped sentence appears on a white card laid on the game's orange mat, and the four choices are tiles: white while you can tap them, green or red at the verdict, hollowed out once switched off. The difficulty choice becomes a three-segment pill, and the joker an outlined button that always says how to earn it. The rules and the corpus credits move behind the “?” in the header, and a new game behind its icon: “Next question” is now the only solid button on the screen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück before and after, at question 3 of 10 after a wrong answer. On the left, the old screen: the title in blue, grey and blue difficulty buttons, an orange joker button, flat grey, green and red answers, then a blue “Question suivante” button and a purple “Nouvelle partie” button. On the right, the new one: the Wuertlück header in orange with the “?” and new-game icons, the difficulty as a pill with “Normal” in orange, a thin orange progress bar, the sentence on a white card on an orange mat, the outlined joker button, and the answers as tiles: “Hond” in green, “Dealer” in red, “Owend” and “Auto” hollowed out in grey.",
+        "legende": "Before on the left, now on the right."
+      }
+    ]
+  },
   "69.0.0": {
     "intro": "",
     "sections": [

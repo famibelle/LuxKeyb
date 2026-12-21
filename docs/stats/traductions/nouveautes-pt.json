@@ -1,4 +1,24 @@
 {
+  "70.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertlück joga-se na mesa de jogo",
+            "texte": "A frase com lacuna aparece num cartão branco pousado no tapete laranja do jogo, e as quatro propostas são peças: brancas enquanto se pode tocar nelas, verdes ou vermelhas no veredicto, escavadas depois de apagadas. A escolha da dificuldade passa a uma pílula com três segmentos, e o joker a um botão contornado que diz sempre como ganhá-lo. As regras e os créditos dos corpus passam para trás do «?» do cabeçalho, e o novo jogo para trás do seu ícone: «Pergunta seguinte» é agora o único botão cheio do ecrã."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O Wuertlück antes e depois, na pergunta 3 de 10 após uma resposta errada. À esquerda, o ecrã antigo: o título a azul, botões de dificuldade cinzentos e azuis, um botão de joker laranja, respostas planas cinzentas, verde e vermelha, depois um botão azul «Question suivante» e um roxo «Nouvelle partie». À direita, o novo: o cabeçalho do Wuertlück a laranja com os ícones «?» e novo jogo, a dificuldade numa pílula com «Normal» a laranja, uma barra de progresso laranja fina, a frase num cartão branco sobre um tapete laranja, o botão de joker contornado e as respostas em peças: «Hond» a verde, «Dealer» a vermelho, «Owend» e «Auto» escavadas a cinzento.",
+        "legende": "Antes à esquerda, agora à direita."
+      }
+    ]
+  },
   "69.0.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "69.0.0",
+ "derniere_version": "70.0.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.0.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertlück se joue sur la table de jeu",
+       "texte": "La phrase à trous s'affiche sur une carte blanche posée sur le tapis orange du jeu, et les quatre propositions sont des tuiles : blanches tant qu'on peut les toucher, vertes ou rouges au verdict, creusées une fois éteintes. Le choix de la difficulté devient une pilule à trois segments, le joker un bouton cerné qui dit toujours comment le gagner. Les règles et les crédits des corpus passent derrière le « ? » de l'en-tête, la nouvelle partie derrière son icône : « Question suivante » est désormais le seul bouton plein de l'écran."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertluck_7000.png",
+     "alt": "Wuertlück avant et après, à la question 3 sur 10 après une mauvaise réponse. À gauche, l'ancien écran : le titre en bleu, des boutons de difficulté gris et bleu, un bouton de joker orange, des réponses à plat grises, verte et rouge, puis un bouton bleu « Question suivante » et un bouton violet « Nouvelle partie ». À droite, le nouveau : l'en-tête de Wuertlück en orange avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en orange, une fine barre de progression orange, la phrase sur une carte blanche posée sur un tapis orange, le bouton de joker cerné, et les réponses en tuiles : « Hond » en vert, « Dealer » en rouge, « Owend » et « Auto » creusées en gris.",
+     "legende": "À gauche avant, à droite maintenant."
+    }
+   ],
+   "image": "Screenshots/lux_wuertluck_7000.png",
+   "image_alt": "Wuertlück avant et après, à la question 3 sur 10 après une mauvaise réponse. À gauche, l'ancien écran : le titre en bleu, des boutons de difficulté gris et bleu, un bouton de joker orange, des réponses à plat grises, verte et rouge, puis un bouton bleu « Question suivante » et un bouton violet « Nouvelle partie ». À droite, le nouveau : l'en-tête de Wuertlück en orange avec les icônes « ? » et nouvelle partie, la difficulté en pilule avec « Normal » en orange, une fine barre de progression orange, la phrase sur une carte blanche posée sur un tapis orange, le bouton de joker cerné, et les réponses en tuiles : « Hond » en vert, « Dealer » en rouge, « Owend » et « Auto » creusées en gris.",
+   "image_legende": "À gauche avant, à droite maintenant."
+  },
   {
    "version": "69.0.0",
    "date": "2026-12-21",
@@ -152,35 +181,6 @@
    "image": "Screenshots/lux_kraizwuert_6500.png",
    "image_alt": "Deux écrans de Kräizwuert. 1. Deux mots sur dix : DIER vient d'être rempli, et la pastille dorée « Bonus surprise ! Un brillant sur la carte Dier » se pose sur la grille. 2. La grille finie, toute verte : « Grille terminée, 10 mots sur 10 ! ★★☆ » et « Nouveau record en Normal : ★★☆ ».",
    "image_legende": "Le brillant et la grille finie sont des grands moments."
-  },
-  {
-   "version": "64.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertsich répond à chaque mot",
-       "texte": "Chaque lettre traversée fait un tic ; un mot trouvé sonne ; un mot qui gagne un bonus sonne en grand moment, sous la pastille dorée, et lui seul. La grille finie vibre avant que la pochette s'ouvre. Un tracé qui ne forme pas un mot ne fait rien, et des mots trouvés très vite ne font pas une sirène : deux grands moments à moins d'une demi-seconde ne sonnent qu'une fois."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_6400.png",
-     "alt": "Deux écrans de Wuertsich, la même grille. 1. PRÄIS vient d'être trouvé : le bandeau dit « Mot trouvé : PRÄIS (+50 pts) » et la pastille dorée « Bonus surprise ! Un brillant sur la carte Präis ». 2. Puis SPÉIT : « Bonus surprise ! Points doublés : +50 ». Dessous, la liste des mots à trouver avec leur sens.",
-     "legende": "Un mot qui gagne un bonus sonne plus fort."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_6400.png",
-   "image_alt": "Deux écrans de Wuertsich, la même grille. 1. PRÄIS vient d'être trouvé : le bandeau dit « Mot trouvé : PRÄIS (+50 pts) » et la pastille dorée « Bonus surprise ! Un brillant sur la carte Präis ». 2. Puis SPÉIT : « Bonus surprise ! Points doublés : +50 ». Dessous, la liste des mots à trouver avec leur sens.",
-   "image_legende": "Un mot qui gagne un bonus sonne plus fort."
   }
  ]
 }
