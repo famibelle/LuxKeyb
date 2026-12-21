@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [71.1.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Zuelwuert se joue avec des tuiles de bois, comme Wuertlück.** Les quatre orthographes deviennent des tuiles qu'on glisse dans la fente creusée sous le compteur, ou qu'on touche pour qu'elles s'y posent. Une tuile qui n'entre pas se dandine, revient et s'éteint, sans son ni rouge, et l'on réessaie ; une fois le nombre trouvé, le jeu dit ce qui clochait dans l'orthographe essayée, puis comment le nombre se décompose. La bonne tuile fait jaillir une gerbe de paillettes, ses points s'envolent jusqu'au combo, et le carillon monte d'un demi-ton à chaque bonne réponse d'affilée. Des perles suivent la manche, et la question suivante vient seule ; un toucher sur la table l'appelle plus tôt. À la fin, le bilan donne la précision, les points et la meilleure série sous une pluie de confettis, et « Relire les nombres » fait repasser chaque opération avec son écriture et sa décomposition.
+
 ## [70.10.0] - 2026-12-21
 
 ### ✨ Nouveautés
