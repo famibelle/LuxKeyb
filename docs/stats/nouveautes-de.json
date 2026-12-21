@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.9.0",
+ "derniere_version": "70.10.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.10.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertsich hat seine Bilanz am Ende des Rasters",
+       "texte": "Sobald das Päckchen geöffnet ist, wird das fertige Raster unter einem Konfettiregen in den Farben der Flagge gefeiert: Die Punkte des Rasters rollen auf dem Zähler, und drei Felder zeigen, wie es gespielt wurde, die Genauigkeit der Züge (die, die ein Wort ergaben), die genutzten Tipps und die gefundenen Wörter. Darunter kommen die Wörter des Rasters mit ihrer Übersetzung zurück, zum letzten Nachlesen, und „Nochmal spielen“ öffnet ein neues Raster. Keine Stoppuhr und keine Tagesserie."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7100.png",
+     "alt": "Die Bilanz am Ende eines Wuertsich-Rasters. Links „Bravo!“ mit Konfetti über dem Zähler bei 270, dann drei Felder: 83 % Genauigkeit, 1 genutzter Tipp, 5 / 5 Wörter. Rechts dieselbe Bilanz, wenn das Konfetti weg ist: „Glückwunsch! Alle Wörter gefunden!“ und die Wörter des Rasters mit französischer Übersetzung, jonk „jeune“, Wanter „hiver“, Termen „terme“, ganzer „entier“, Éierung „hommage, distinction“, dann die Knöpfe „Nochmal spielen“ und „Schließen“.",
+     "legende": "Links das Konfetti, rechts die Bilanz."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7100.png",
+   "image_alt": "Die Bilanz am Ende eines Wuertsich-Rasters. Links „Bravo!“ mit Konfetti über dem Zähler bei 270, dann drei Felder: 83 % Genauigkeit, 1 genutzter Tipp, 5 / 5 Wörter. Rechts dieselbe Bilanz, wenn das Konfetti weg ist: „Glückwunsch! Alle Wörter gefunden!“ und die Wörter des Rasters mit französischer Übersetzung, jonk „jeune“, Wanter „hiver“, Termen „terme“, ganzer „entier“, Éierung „hommage, distinction“, dann die Knöpfe „Nochmal spielen“ und „Schließen“.",
+   "image_legende": "Links das Konfetti, rechts die Bilanz."
+  },
   {
    "version": "70.9.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertluck_7050.png",
    "image_alt": "Wuertlück vorher und nachher, beim ersten Satz. Links der alte Bildschirm: ein dünner Fortschrittsbalken, der Satz „Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.“ mit einer leeren Linie und die vier Antworten als weiße Schaltflächen untereinander. Rechts der neue: eine Perlenreihe, die erste aus Holz, der Satz „Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…“ mit dem Wort hëllefen grün in seiner Lücke, darunter die Blase „hëllefen · aider“, dann die Holzsteine: maachen nach einem Fehlversuch grau, erklären und mellen noch frei.",
-   "image_legende": "Links vorher, rechts jetzt."
-  },
-  {
-   "version": "70.4.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertplaz wird auf dem Spieltisch gespielt",
-       "texte": "Die gewonnene Übersetzung und das Raster liegen zusammen auf der meergrünen Spielmatte, jedes Feld ist erhaben, und die zu legenden Wörter werden Holzsteine, die man aufnimmt: umrandet, sobald sie gewählt sind, vertieft, sobald sie gelegt sind, grün, sobald sie gewonnen sind, mit einer dunkleren, besser lesbaren Schrift. Der Zugang zum Heft wandert in die Kopfzeile, wie in den sechs anderen Spielen, mit den Regeln und Quellenangaben hinter dem „?“ und dem neuen Raster hinter seinem Symbol; der Schwierigkeitsgrad wird in einer Pille gewählt, ein Balken zeigt die richtigen Wörter, und „Lösung“ wird eine umrandete Schaltfläche. Mit Wuertplaz stehen jetzt alle sieben Spiele auf demselben Tisch."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7040.png",
-     "alt": "Wuertplaz vorher und nachher, bei 5 von 10 Wörtern mit der Karte „Bonus surprise!“ auf dem Bildschirm. Links der alte Bildschirm: graue und meergrüne Schaltflächen für den Schwierigkeitsgrad, die Übersetzung auf einem grünen Streifen, ein Raster aus flachen Feldern und die zu legenden Wörter als weiße Etiketten, die gelegten grau durchgestrichen. Rechts der neue: die Kopfzeile von Wuertplaz mit Heft, „?“ und neuem Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Meergrün, 5 von 10 Wörtern um einen meergrünen Balken, die grüne Karte „Mille : moulin“ und das Raster aus erhabenen Feldern auf einer hellen meergrünen Matte, dann die zu legenden Wörter als Holzsteine: KAZ, RAND, LOFT, PRESS und WÉIST, dazu MILLE und KONTE grün gewonnen.",
-     "legende": "Links vorher, rechts jetzt."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7040.png",
-   "image_alt": "Wuertplaz vorher und nachher, bei 5 von 10 Wörtern mit der Karte „Bonus surprise!“ auf dem Bildschirm. Links der alte Bildschirm: graue und meergrüne Schaltflächen für den Schwierigkeitsgrad, die Übersetzung auf einem grünen Streifen, ein Raster aus flachen Feldern und die zu legenden Wörter als weiße Etiketten, die gelegten grau durchgestrichen. Rechts der neue: die Kopfzeile von Wuertplaz mit Heft, „?“ und neuem Raster, der Schwierigkeitsgrad als Pille mit „Normal“ in Meergrün, 5 von 10 Wörtern um einen meergrünen Balken, die grüne Karte „Mille : moulin“ und das Raster aus erhabenen Feldern auf einer hellen meergrünen Matte, dann die zu legenden Wörter als Holzsteine: KAZ, RAND, LOFT, PRESS und WÉIST, dazu MILLE und KONTE grün gewonnen.",
    "image_legende": "Links vorher, rechts jetzt."
   }
  ]

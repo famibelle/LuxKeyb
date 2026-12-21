@@ -1,4 +1,24 @@
 {
+  "70.10.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertsich tem o seu balanço de fim de grelha",
+            "texte": "Depois de aberta a saqueta, a grelha terminada é festejada sob uma chuva de confettis nas cores da bandeira: os pontos da grelha rolam no contador, e três casas dizem como foi jogada, a precisão dos traços (os que deram uma palavra), as pistas usadas e as palavras encontradas. Por baixo, as palavras da grelha voltam com a tradução, para reler uma última vez, e «Jogar outra vez» abre uma nova grelha. Sem cronómetro nem série de dias."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O balanço do fim de uma grelha do Wuertsich. À esquerda, «Bravo!» com confettis por cima do contador em 270, depois três casas: 83 % de precisão, 1 pista usada, 5 / 5 palavras. À direita, o mesmo balanço depois dos confettis: «Parabéns! Todas as palavras encontradas!» e as palavras da grelha com a tradução francesa, jonk «jeune», Wanter «hiver», Termen «terme», ganzer «entier», Éierung «hommage, distinction», depois os botões «Jogar outra vez» e «Fechar».",
+        "legende": "À esquerda os confettis, à direita o balanço."
+      }
+    ]
+  },
   "70.9.0": {
     "intro": "",
     "sections": [

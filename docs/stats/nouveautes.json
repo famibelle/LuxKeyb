@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.9.0",
+ "derniere_version": "70.10.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.10.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertsich a son bilan de fin de grille",
+       "texte": "Une fois la pochette ouverte, la grille finie se fête sous une pluie de confettis aux couleurs du drapeau : les points de la grille roulent au compteur, et trois cases disent comment elle s'est jouée, la précision des tracés (ceux qui ont donné un mot), les indices pris et les mots trouvés. Dessous, les mots de la grille reviennent avec leur traduction, à relire une dernière fois, et « Rejouer » ouvre une nouvelle grille. Ni chronomètre ni série de jours."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7100.png",
+     "alt": "Le bilan de fin de grille de Wuertsich. À gauche, « Bravo ! » avec des confettis qui jaillissent sur le compteur à 270, puis trois cases : 83 % de précision, 1 indice pris, 5 / 5 mots. À droite, le même bilan une fois les confettis partis : « Félicitations ! Tous les mots trouvés ! » et les mots de la grille avec leur traduction, jonk « jeune », Wanter « hiver », Termen « terme », ganzer « entier », Éierung « hommage, distinction », puis les boutons « Rejouer » et « Fermer ».",
+     "legende": "À gauche les confettis, à droite le bilan."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7100.png",
+   "image_alt": "Le bilan de fin de grille de Wuertsich. À gauche, « Bravo ! » avec des confettis qui jaillissent sur le compteur à 270, puis trois cases : 83 % de précision, 1 indice pris, 5 / 5 mots. À droite, le même bilan une fois les confettis partis : « Félicitations ! Tous les mots trouvés ! » et les mots de la grille avec leur traduction, jonk « jeune », Wanter « hiver », Termen « terme », ganzer « entier », Éierung « hommage, distinction », puis les boutons « Rejouer » et « Fermer ».",
+   "image_legende": "À gauche les confettis, à droite le bilan."
+  },
   {
    "version": "70.9.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertluck_7050.png",
    "image_alt": "Wuertlück avant et après, sur la première phrase. À gauche, l'ancien écran : une fine barre de progression, la phrase « Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol. » avec un trait vide, et les quatre réponses en boutons blancs empilés. À droite, le nouveau : une rangée de perles, la première en bois, la phrase « Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht… » avec le mot hëllefen posé en vert dans son trou, la bulle « hëllefen · aider » dessous, puis les tuiles de bois : maachen éteinte après un essai, erklären et mellen encore libres.",
-   "image_legende": "À gauche avant, à droite maintenant."
-  },
-  {
-   "version": "70.4.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertplaz se joue sur la table de jeu",
-       "texte": "La traduction gagnée et la grille sont posées ensemble sur le tapis vert d'eau du jeu, chaque case en relief, et les mots à placer deviennent des tuiles de bois qu'on prend : cernées une fois choisies, creusées une fois posées, vertes une fois gagnées, avec une encre plus foncée qui se lit mieux. L'entrée du carnet rejoint l'en-tête, comme dans les six autres jeux, avec les règles et les crédits derrière le « ? » et la nouvelle grille dans son icône ; la difficulté se choisit dans une pilule, une barre montre les mots justes, et « Solution » devient un bouton cerné. Avec Wuertplaz, les sept jeux sont désormais tous sur la même table."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7040.png",
-     "alt": "Wuertplaz avant et après, à 5 mots sur 10 avec la carte « Bonus surprise ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et vert d'eau, la traduction sur un bandeau vert, une grille de cases plates et les mots à poser en étiquettes blanches, ceux posés barrés en gris. À droite, le nouveau : l'en-tête de Wuertplaz avec le carnet, le « ? » et la nouvelle grille, la difficulté en pilule avec « Normal » en vert d'eau, 5 mots sur 10 autour d'une barre vert d'eau, la carte verte « Mille : moulin » et la grille de cases en relief sur un tapis vert d'eau pâle, puis les mots à poser en tuiles de bois : KAZ, RAND, LOFT, PRESS et WÉIST, avec MILLE et KONTE gagnés en vert.",
-     "legende": "À gauche avant, à droite maintenant."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7040.png",
-   "image_alt": "Wuertplaz avant et après, à 5 mots sur 10 avec la carte « Bonus surprise ! » à l'écran. À gauche, l'ancien écran : des boutons de difficulté gris et vert d'eau, la traduction sur un bandeau vert, une grille de cases plates et les mots à poser en étiquettes blanches, ceux posés barrés en gris. À droite, le nouveau : l'en-tête de Wuertplaz avec le carnet, le « ? » et la nouvelle grille, la difficulté en pilule avec « Normal » en vert d'eau, 5 mots sur 10 autour d'une barre vert d'eau, la carte verte « Mille : moulin » et la grille de cases en relief sur un tapis vert d'eau pâle, puis les mots à poser en tuiles de bois : KAZ, RAND, LOFT, PRESS et WÉIST, avec MILLE et KONTE gagnés en vert.",
    "image_legende": "À gauche avant, à droite maintenant."
   }
  ]

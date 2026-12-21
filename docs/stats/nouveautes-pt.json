@@ -1,9 +1,38 @@
 {
  "genere_le": "2026-12-21",
- "derniere_version": "70.9.0",
+ "derniere_version": "70.10.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "70.10.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertsich tem o seu balanço de fim de grelha",
+       "texte": "Depois de aberta a saqueta, a grelha terminada é festejada sob uma chuva de confettis nas cores da bandeira: os pontos da grelha rolam no contador, e três casas dizem como foi jogada, a precisão dos traços (os que deram uma palavra), as pistas usadas e as palavras encontradas. Por baixo, as palavras da grelha voltam com a tradução, para reler uma última vez, e «Jogar outra vez» abre uma nova grelha. Sem cronómetro nem série de dias."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertsich_7100.png",
+     "alt": "O balanço do fim de uma grelha do Wuertsich. À esquerda, «Bravo!» com confettis por cima do contador em 270, depois três casas: 83 % de precisão, 1 pista usada, 5 / 5 palavras. À direita, o mesmo balanço depois dos confettis: «Parabéns! Todas as palavras encontradas!» e as palavras da grelha com a tradução francesa, jonk «jeune», Wanter «hiver», Termen «terme», ganzer «entier», Éierung «hommage, distinction», depois os botões «Jogar outra vez» e «Fechar».",
+     "legende": "À esquerda os confettis, à direita o balanço."
+    }
+   ],
+   "image": "Screenshots/lux_wuertsich_7100.png",
+   "image_alt": "O balanço do fim de uma grelha do Wuertsich. À esquerda, «Bravo!» com confettis por cima do contador em 270, depois três casas: 83 % de precisão, 1 pista usada, 5 / 5 palavras. À direita, o mesmo balanço depois dos confettis: «Parabéns! Todas as palavras encontradas!» e as palavras da grelha com a tradução francesa, jonk «jeune», Wanter «hiver», Termen «terme», ganzer «entier», Éierung «hommage, distinction», depois os botões «Jogar outra vez» e «Fechar».",
+   "image_legende": "À esquerda os confettis, à direita o balanço."
+  },
   {
    "version": "70.9.0",
    "date": "2026-12-21",
@@ -147,35 +176,6 @@
    ],
    "image": "Screenshots/lux_wuertluck_7050.png",
    "image_alt": "O Wuertlück antes e depois, na primeira frase. À esquerda, o ecrã antigo: uma barra de progresso fina, a frase «Och de Chauffeur vum Pick Up gouf ganz uerg ___ a koum an d'Spidol.» com uma linha em branco e as quatro respostas em botões brancos uns por baixo dos outros. À direita, o novo: uma fila de pérolas, a primeira de madeira, a frase «Fir hinnen ze hëllefen, gëtt et elo dës Zesummenaarbecht…» com a palavra hëllefen a verde no seu buraco, por baixo a bolha «hëllefen · aider», depois as peças de madeira: maachen apagada depois de um erro, erklären e mellen ainda livres.",
-   "image_legende": "Antes à esquerda, agora à direita."
-  },
-  {
-   "version": "70.4.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertplaz joga-se na mesa de jogo",
-       "texte": "A tradução ganha e a grelha estão pousadas juntas no tapete verde-água do jogo, cada casa em relevo, e as palavras a colocar passam a peças de madeira que se pegam: contornadas quando escolhidas, escavadas quando colocadas, verdes quando ganhas, com uma tinta mais escura que se lê melhor. A entrada do caderno passa para o cabeçalho, como nos outros seis jogos, com as regras e os créditos atrás do «?» e a nova grelha no seu ícone; a dificuldade escolhe-se numa pílula, uma barra mostra as palavras certas, e «Solução» passa a botão contornado. Com o Wuertplaz, os sete jogos estão agora todos na mesma mesa."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7040.png",
-     "alt": "O Wuertplaz antes e depois, com 5 de 10 palavras e o cartão «Bonus surprise!» no ecrã. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e verde-água, a tradução numa faixa verde, uma grelha de casas planas e as palavras a colocar em etiquetas brancas, as colocadas riscadas a cinzento. À direita, o novo: o cabeçalho do Wuertplaz com caderno, «?» e nova grelha, a dificuldade numa pílula com «Normal» a verde-água, 5 de 10 palavras à volta de uma barra verde-água, o cartão verde «Mille : moulin» e a grelha de casas em relevo sobre um tapete verde-água claro, depois as palavras a colocar em peças de madeira: KAZ, RAND, LOFT, PRESS e WÉIST, com MILLE e KONTE ganhas a verde.",
-     "legende": "Antes à esquerda, agora à direita."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7040.png",
-   "image_alt": "O Wuertplaz antes e depois, com 5 de 10 palavras e o cartão «Bonus surprise!» no ecrã. À esquerda, o ecrã antigo: botões de dificuldade cinzentos e verde-água, a tradução numa faixa verde, uma grelha de casas planas e as palavras a colocar em etiquetas brancas, as colocadas riscadas a cinzento. À direita, o novo: o cabeçalho do Wuertplaz com caderno, «?» e nova grelha, a dificuldade numa pílula com «Normal» a verde-água, 5 de 10 palavras à volta de uma barra verde-água, o cartão verde «Mille : moulin» e a grelha de casas em relevo sobre um tapete verde-água claro, depois as palavras a colocar em peças de madeira: KAZ, RAND, LOFT, PRESS e WÉIST, com MILLE e KONTE ganhas a verde.",
    "image_legende": "Antes à esquerda, agora à direita."
   }
  ]

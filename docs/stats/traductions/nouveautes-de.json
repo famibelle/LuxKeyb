@@ -1,4 +1,24 @@
 {
+  "70.10.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertsich hat seine Bilanz am Ende des Rasters",
+            "texte": "Sobald das Päckchen geöffnet ist, wird das fertige Raster unter einem Konfettiregen in den Farben der Flagge gefeiert: Die Punkte des Rasters rollen auf dem Zähler, und drei Felder zeigen, wie es gespielt wurde, die Genauigkeit der Züge (die, die ein Wort ergaben), die genutzten Tipps und die gefundenen Wörter. Darunter kommen die Wörter des Rasters mit ihrer Übersetzung zurück, zum letzten Nachlesen, und „Nochmal spielen“ öffnet ein neues Raster. Keine Stoppuhr und keine Tagesserie."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Bilanz am Ende eines Wuertsich-Rasters. Links „Bravo!“ mit Konfetti über dem Zähler bei 270, dann drei Felder: 83 % Genauigkeit, 1 genutzter Tipp, 5 / 5 Wörter. Rechts dieselbe Bilanz, wenn das Konfetti weg ist: „Glückwunsch! Alle Wörter gefunden!“ und die Wörter des Rasters mit französischer Übersetzung, jonk „jeune“, Wanter „hiver“, Termen „terme“, ganzer „entier“, Éierung „hommage, distinction“, dann die Knöpfe „Nochmal spielen“ und „Schließen“.",
+        "legende": "Links das Konfetti, rechts die Bilanz."
+      }
+    ]
+  },
   "70.9.0": {
     "intro": "",
     "sections": [

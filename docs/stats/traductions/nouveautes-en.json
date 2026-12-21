@@ -1,4 +1,24 @@
 {
+  "70.10.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertsich has its end-of-grid summary",
+            "texte": "Once the pack has been opened, the finished grid is celebrated under a shower of confetti in the flag's colours: the grid's points roll on the counter, and three boxes tell how it was played, the accuracy of your traces (those that found a word), the hints used and the words found. Below, the grid's words come back with their translations, to read one last time, and “Play again” opens a new grid. No timer and no daily streak."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertsich's end-of-grid summary. On the left, “Bravo!” with confetti bursting over the counter at 270, then three boxes: 83 % accuracy, 1 hint used, 5 / 5 words. On the right, the same summary once the confetti has gone: “Well done! All words found!” and the grid's words with their French translations, jonk “jeune”, Wanter “hiver”, Termen “terme”, ganzer “entier”, Éierung “hommage, distinction”, then the “Play again” and “Close” buttons.",
+        "legende": "On the left the confetti, on the right the summary."
+      }
+    ]
+  },
   "70.9.0": {
     "intro": "",
     "sections": [
