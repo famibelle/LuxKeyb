@@ -76,4 +76,13 @@ class ComboTest {
             Combo.carteEnPlus(listOf("Kaffi", "Wäin"), "Kaffi", listOf("Wäin"), { false }, { true })
         )
     }
+
+    /** 60.0.0 : le palier s'entend quand le multiplicateur change, pas après. */
+    @Test
+    fun palierQuandLeMultiplicateurChange() {
+        val paliers = (1..10).filter { Combo.palierAtteint(it) }
+        assertEquals(listOf(Combo.SEUIL_X2, Combo.SEUIL_X3), paliers)
+        for (n in paliers) assertTrue(Combo.multiplicateur(n) > Combo.multiplicateur(n - 1))
+        assertFalse(Combo.palierAtteint(0))
+    }
 }

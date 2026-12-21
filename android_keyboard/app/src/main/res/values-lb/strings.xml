@@ -1043,13 +1043,7 @@
     <string name="bonus_chances">🎁 No all richteger Äntwert: ✨ Glanz 1 vun %1$d · 🃏 Extrakaart 1 vun %2$d · ⚡ duebel Punkten 1 vun %3$d</string>
     <string name="bonus_regle">Iwwerraschungsbonus: No all richteger Äntwert gëtt et eng Chance vun 1 op 5 op e Bonus. An 1 vun 20 Fäll kritt d\'Kaart vum Wuert e Glanz, an 1 vun 20 gëtt et eng Extrakaart, an 1 vun 10 zielt d\'Äntwert duebel. Den Zoufall ännert ni d\'Seltenheet vun enger Kaart: Si bleift déi vum Wuert.</string>
     <string name="carte_brillante">Glänzeg Kaart</string>
-    <!-- Quasi-gain et relance (recompense/QuasiGain.kt, EncoreUnCoup.kt) -->
-    <string name="quasi_presque">Bal!</string>
-    <string name="quasi_brillant_a_cote">De Glanz war direkt dernieft.</string>
-    <string name="quasi_relancer">🎡 Nei dréinen: en neit Wuert</string>
-    <string name="rouleau_brillant">✨ Glanz</string>
-    <string name="rouleau_carte">🃏 Extrakaart</string>
-    <string name="rouleau_double">⚡ Punkten ×2</string>
+    <!-- Encore un coup (recompense/EncoreUnCoup.kt) -->
     <string name="encore_titre">Nach ee Versuch</string>
     <string name="encore_offre">%1$d vun %2$d, et feelt „%3$s“. Äntwert richteg op e Wuert aus Ärem Carnet, an Dir spillt déi verpasste Fro nach eng Kéier.</string>
     <string name="encore_reviser">E Wuert widderhuelen: %s</string>
@@ -1059,7 +1053,7 @@
     <string name="encore_faux">„%1$s“ heescht %2$s. Dës Kéier kee neie Versuch, an et ass näischt verluer.</string>
     <string name="encore_rejouer">Déi verpasste Fro nach eng Kéier spillen</string>
     <string name="encore_rattrape">✅ Nogeholl! D\'Kaart „%s“ gehéiert Iech.</string>
-    <string name="relance_regle">Bal: Wann e Bonus duebel Punkten gëtt, weist d\'Rull de Glanz direkt dernieft, an de Knäppchen „Nei dréinen“ mécht en neit Wuert op: Déi nächst richteg Äntwert probéiert hiert Gléck nach eng Kéier. Nach ee Versuch: Wann eng Fro verpasst gouf, äntwert um Enn vun der Partie richteg op e Wuert aus Ärem Carnet, fir se nach eng Kéier ze spillen an hir Kaart ze gewannen. De Score ännert sech net.</string>
+    <string name="encore_regle">Nach ee Versuch: Wann eng Fro verpasst gouf, äntwert um Enn vun der Partie richteg op e Wuert aus Ärem Carnet, fir se nach eng Kéier ze spillen an hir Kaart ze gewannen. De Score ännert sech net.</string>
     <!-- Étoiles et bouquet final (recompense/Etoiles.kt) -->
     <plurals name="etoiles_description">
         <item quantity="one">%d Stär vun 3</item>

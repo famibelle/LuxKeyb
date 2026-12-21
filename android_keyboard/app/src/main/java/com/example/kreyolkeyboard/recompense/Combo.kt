@@ -36,6 +36,12 @@ object Combo {
     fun jaugePleine(serie: Int): Boolean = serie > 0 && serie % ENCOCHES == 0
 
     /**
+     * Vrai quand la réponse qui porte la série à [serie] fait passer le
+     * multiplicateur à ×2 ou à ×3 : un palier, qui s'entend (60.0.0).
+     */
+    fun palierAtteint(serie: Int): Boolean = serie == SEUIL_X2 || serie == SEUIL_X3
+
+    /**
      * L'état du combo d'une partie : la série en cours et les points gagnés.
      * Immuable, pour survivre tel quel à une rotation.
      */

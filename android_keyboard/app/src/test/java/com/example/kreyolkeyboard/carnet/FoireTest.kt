@@ -5,7 +5,7 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Les règles du chenillard et de la jauge de la pochette ([Foire]). */
+/** Les règles de la jauge de la pochette ([Foire]). */
 class FoireTest {
 
     @Test
@@ -27,15 +27,5 @@ class FoireTest {
         assertEquals(0f, Foire.cible(Rarete.COMMUN), 0f)
         assertEquals(1f, Foire.cible(Rarete.TRES_RARE), 0f)
         assertEquals(Rarete.values().size, Rarete.values().map { Foire.cible(it) }.toSet().size)
-    }
-
-    @Test
-    fun `deux ampoules voisines ne s allument jamais ensemble`() {
-        for (ms in listOf(0L, 50L, Foire.BATTEMENT, 3 * Foire.BATTEMENT + 10)) {
-            for (rang in 0 until 10) {
-                assertNotEquals(Foire.allumee(rang, ms), Foire.allumee(rang + 1, ms))
-            }
-        }
-        assertNotEquals(Foire.allumee(0, 0L), Foire.allumee(0, Foire.BATTEMENT))
     }
 }

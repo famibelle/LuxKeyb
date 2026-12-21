@@ -3,6 +3,8 @@ package com.example.kreyolkeyboard.carnet
 import android.content.Context
 import android.media.AudioManager
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,10 +63,11 @@ class CarillonTest {
                 Sensations.Geste.MONTEE -> 450f
                 else -> 0f
             }
-            // Un geste muet (une erreur, une grille bouclée) n'a pas de son,
-            // mais il doit alors se sentir : rien du tout ne serait une panne.
+            // Un geste muet n'a pas de son. Une grille bouclée doit alors se
+            // sentir ; seules les erreurs n'ont rien du tout (60.0.0).
             if (g.muet) {
-                assertTrue("$g est muet, donc il doit vibrer", g.vibration > 0f)
+                if (g in ERREURS) assertEquals("$g ne vibre pas", 0f, g.vibration, 0f)
+                else assertTrue("$g est muet, donc il doit vibrer", g.vibration > 0f)
                 continue
             }
             val pcm = Sensations.son(g, parametre)!!
@@ -73,7 +76,7 @@ class CarillonTest {
             assertTrue("$g finit dans le silence", kotlin.math.abs(pcm.last().toInt()) < 60)
             val ms = pcm.size * 1000 / 44_100
             val plafond = if (g == Sensations.Geste.SERIE || g == Sensations.Geste.MONTEE ||
-                g == Sensations.Geste.FIN_SESSION) 1300 else 400
+                g == Sensations.Geste.FIN_SESSION || g == Sensations.Geste.GRAND_MOMENT) 1300 else 400
             assertTrue("$g ne dépasse pas $plafond ms (mesuré $ms)", ms <= plafond)
         }
     }
@@ -97,10 +100,9 @@ class CarillonTest {
             crete(Sensations.Geste.RABAT) < crete(Sensations.Geste.REVISION_SU))
         assertTrue("une série complétée au-dessus du carillon d'une très rare",
             crete(Sensations.Geste.SERIE) > Carillon.echantillons().maxOf { kotlin.math.abs(it.toInt()) })
-        // « Pas su » ne doit jamais sonner plus fort que « Je savais » : le
-        // son ne reproche rien à celui qui révise.
-        assertTrue("« pas su » sous « je savais »",
-            crete(Sensations.Geste.REVISION_MANQUE) <= crete(Sensations.Geste.REVISION_SU))
+        // « Pas su » ne sonne plus du tout (60.0.0) : le son ne reproche rien
+        // à celui qui révise.
+        assertNull("« pas su » est muet", Sensations.son(Sensations.Geste.REVISION_MANQUE))
         // Les jeux se jouent dix minutes : leurs sons passent sous ceux du
         // carnet, et la lettre posée est le son le plus discret de l'appli.
         assertTrue("la lettre d'un jeu sous le retournement d'une carte",
@@ -196,5 +198,63 @@ class CarillonTest {
             pcm.forEachIndexed { i, s -> b[2 * i] = s.toByte(); b[2 * i + 1] = (s.toInt() shr 8).toByte() }
             r.write(b)
         }
+    }
+    /**
+     * L'échelle de la 60.0.0 : chaque cran s'entend plus que le précédent,
+     * et le grand moment d'un jeu reste sous la série complétée, le seul
+     * événement de la collection.
+     */
+    @Test
+    fun quatreCransQuiMontent() {
+        fun crete(g: Sensations.Geste) = Sensations.son(g)!!.maxOf { kotlin.math.abs(it.toInt()) }
+        val crans = listOf(
+            Sensations.Geste.LETTRE, Sensations.Geste.MOT_TROUVE,
+            Sensations.Geste.PALIER, Sensations.Geste.GRAND_MOMENT
+        )
+        assertEquals(listOf(1, 2, 3, 4), crans.map { it.cran })
+        for (i in 1 until crans.size) {
+            assertTrue("${crans[i]} plus fort que ${crans[i - 1]}", crete(crans[i]) > crete(crans[i - 1]))
+            assertTrue("${crans[i]} vibre plus que ${crans[i - 1]}", crans[i].vibration > crans[i - 1].vibration)
+        }
+        assertTrue("le grand moment sous la série", crete(Sensations.Geste.GRAND_MOMENT) < crete(Sensations.Geste.SERIE))
+        assertTrue("la série vibre plus que le grand moment",
+            Sensations.Geste.SERIE.vibration > Sensations.Geste.GRAND_MOMENT.vibration)
+        // Les étoiles montent : do, mi, sol, et chacune s'entend.
+        val etoiles = (0..2).map { Sensations.son(Sensations.Geste.ETOILE, it.toFloat())!! }
+        assertEquals(3, etoiles.map { it.toList() }.toSet().size)
+        etoiles.forEach { assertTrue(it.maxOf { v -> kotlin.math.abs(v.toInt()) } > 600) }
+    }
+
+    /** Une erreur ne se fait ni entendre ni sentir, où qu'elle soit (60.0.0). */
+    @Test
+    fun uneErreurNeFaitRien() {
+        for (g in ERREURS) {
+            assertTrue("$g est muet", g.muet)
+            assertNull("$g n'a pas de son", Sensations.son(g))
+            assertEquals("$g ne vibre pas", 0f, g.vibration, 0f)
+            assertEquals("$g n'a pas de cran", 0, g.cran)
+        }
+    }
+
+    @Test
+    fun leCranLePlusHautLEmporte() {
+        assertEquals(Sensations.Geste.GRAND_MOMENT, Sensations.plusFort(Sensations.Geste.MOT_TROUVE, Sensations.Geste.GRAND_MOMENT))
+        assertEquals(Sensations.Geste.GRAND_MOMENT, Sensations.plusFort(Sensations.Geste.GRAND_MOMENT, Sensations.Geste.PALIER))
+        assertEquals(Sensations.Geste.PALIER, Sensations.plusFort(Sensations.Geste.MOT_TROUVE, Sensations.Geste.PALIER))
+        assertEquals(Sensations.Geste.MOT_TROUVE, Sensations.plusFort(Sensations.Geste.ESSAI_RATE, Sensations.Geste.MOT_TROUVE))
+    }
+
+    /** Deux paliers à moins d'une demi-seconde : le second se tait. */
+    @Test
+    fun pasDeRafale() {
+        Sensations.oublierRafale()
+        assertFalse(Sensations.rafale(10_000L))
+        assertTrue(Sensations.rafale(10_000L + Sensations.ECART_RAFALE - 1))
+        assertFalse(Sensations.rafale(10_000L + Sensations.ECART_RAFALE))
+        Sensations.oublierRafale()
+    }
+
+    private companion object {
+        val ERREURS = setOf(Sensations.Geste.ESSAI_RATE, Sensations.Geste.REVISION_MANQUE)
     }
 }

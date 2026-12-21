@@ -304,10 +304,15 @@ même jour, qui permettait le décor et refusait le mécanisme. L'idée de dépa
 reste la sienne : plus les gens restent dans l'appli, plus leur
 luxembourgeois progresse.
 
-Le décor (rouleaux, chenillard, néons, jauges, tickets) reste permis ; il
-n'est que l'habillage. Ce qui compte, ce sont les quatre mécaniques choisies.
+Précision du 21 décembre 2026 : la mécanique, ce sont **les effets**. Chaque
+geste du joueur reçoit une réponse du téléphone (un son, une image, une
+animation, une vibration), d'autant plus forte que le moment est grand. Le
+décor de foire ne compte pas : le chenillard d'ampoules de la pochette et le
+rouleau à ampoules de Wuertlück sont partis en 60.0.0. Les pastilles
+bordées d'or restent : elles annoncent une récompense, elles ne décorent pas.
+Une mauvaise réponse reste neutre et silencieuse.
 
-### Les quatre mécaniques retenues
+### Les mécaniques retenues
 
 1. **Le bonus surprise mérité.** Après une bonne réponse, une chance de
    gagner un bonus : une carte en plus, une finition brillante. C'est la
@@ -320,18 +325,17 @@ n'est que l'habillage. Ce qui compte, ce sont les quatre mécaniques choisies.
    tombe quand un mot passe « acquis » dans les révisions
    (`REVISION-CARNET.md`). La récompense la plus forte va à ce qui fait le
    plus progresser.
-4. **Le quasi-gain et la relance.** Les rouleaux peuvent s'arrêter « juste à
-   côté » d'un meilleur lot, et un bouton propose de relancer. Choisi par le
-   propriétaire, contre l'avis de Claude qui le jugeait le levier le plus
-   addictif pour un public d'enfants : à appliquer avec les garde-fous
-   ci-dessous.
+4. **Encore un coup.** En fin de partie, une question manquée se rejoue si
+   le joueur répond juste à un mot de son carnet. Le quasi-gain qui
+   l'accompagnait (un rouleau arrêté « juste à côté » du brillant, et un
+   bouton « Relancer ») est retiré en 60.0.0 avec le rouleau : sans lui, il
+   ne restait qu'une phrase, et c'était le levier le plus proche du jeu
+   d'argent.
 
 ### Les garde-fous
 
-- **Une relance se gagne par un mot.** « Relancer » ouvre une nouvelle
-  question ou une nouvelle grille : le joueur relance en rejouant, jamais en
-  touchant un levier à vide. Le quasi-gain montre ce que le **prochain mot
-  réussi** peut rapporter.
+- **Un second essai se gagne par un mot.** « Encore un coup » se mérite en
+  répondant juste à un mot du carnet, jamais en touchant un levier à vide.
 - **La rareté d'une carte ne se tire pas.** Elle reste la fréquence du mot.
   Le hasard ne décide que des bonus (carte en plus, finition, multiplicateur).
 - **Pas d'argent.** Ni mise, ni jeton, ni pièce, ni monnaie, ni achat
@@ -347,13 +351,34 @@ n'est que l'habillage. Ce qui compte, ce sont les quatre mécaniques choisies.
   insistant, pas de minuteur, pas d'offre qui expire (section 7).
 - **« Passer »** est offert dès le premier instant ; en animations réduites,
   on montre directement l'état final ; les sons suivent `Sensations`, et
-  aucun son ne sanctionne une erreur.
+  une erreur n'a ni son ni vibration.
+
+### Une réponse du téléphone à chaque geste (60.0.0)
+
+Quatre crans, dans `carnet/Sensations.kt`. Un geste ne fait entendre que le
+cran le plus haut de ce qu'il a déclenché (un mot trouvé qui donne un bonus
+sonne une fois, en grand moment), et un palier ou un grand moment qui suit
+l'autre de moins d'une demi-seconde se tait.
+
+| Cran | Quand | Son | Vibration | Image |
+|---|---|---|---|---|
+| 1. Effleurement | lettre, case | tic | très légère | — |
+| 2. Réussite | bonne réponse, mot trouvé | deux notes à la quarte | moyenne | le mot en vert |
+| 3. Palier | combo ×2 ou ×3, joker gagné, objectif du chemin, question rattrapée | trois notes en accord (sol, si, ré) | nette | pastille |
+| 4. Grand moment | bonus surprise, carte en plus, sans-faute, record | étincelle et accord de do | forte | pastille bordée d'or |
+| Bilan | chaque étoile qui s'allume | do, mi, sol | légère | l'étoile |
+| Erreur | mauvaise réponse, « pas su » | rien | rien | la correction à l'écran |
+
+Le son suit le réglage « sons des cartes » et le téléphone en silencieux ; la
+vibration suit le retour tactile. En animations réduites, l'image ne bouge
+pas, mais le son et la vibration restent. 60.0.0 l'applique à Wuertlück et au
+bilan partagé ; les autres jeux suivent, un par version.
 
 ### Où en est chaque jeu (21 décembre 2026, versions 52 à 58)
 
 | Jeu | Ce qu'il a reçu | Pourquoi pas le reste |
 |---|---|---|
-| Wuertlück | combo et jauge, bonus surprise (brillant, carte en plus, points doublés), quasi-gain et relance, étoiles et bouquet final, joker (mot de 9 lettres ou plus) | — |
+| Wuertlück | combo et jauge, bonus surprise (brillant, carte en plus, points doublés), encore un coup, étoiles et bouquet final, joker (mot de 9 lettres ou plus) ; les quatre crans de réponse depuis 60.0.0 | le quasi-gain, retiré en 60.0.0 |
 | Révisions | jackpot de maîtrise quand un mot passe « acquis » | — |
 | Zuelwuert | combo, bonus surprise sans carte en plus, étoiles et record par difficulté, joker gagné par une série de 3 | offrir un nombre non écrit n'apprendrait rien : la case de la carte compte double |
 | Wuertmix | combo (seul « Passer » le casse), bonus sans carte en plus, étoiles et record | — |

@@ -802,22 +802,16 @@ object Booster {
             face.visibility = View.INVISIBLE
             face.setLayerType(View.LAYER_TYPE_HARDWARE, null)
             page.addView(face)
-            // La foire autour du dos : le chenillard derrière lui, la jauge à
-            // sa droite. Ils montrent la rareté déjà tirée et s'effacent au
-            // retournement (voir [Foire]).
-            val chenillard = Chenillard(ctx, dos).apply {
-                layoutParams = FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT,
-                    FrameLayout.LayoutParams.MATCH_PARENT
-                )
-            }
+            // La jauge à droite du dos : elle montre la rareté déjà tirée et
+            // s'efface au retournement (voir [Foire]). Le chenillard d'ampoules
+            // qui l'entourait est parti en 60.0.0 : la récompense est dans ce
+            // que fait le téléphone, pas dans la décoration.
             val jauge = Jauge(ctx, dos, rarete).apply {
                 layoutParams = FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT,
                     FrameLayout.LayoutParams.MATCH_PARENT
                 )
             }
-            page.addView(chenillard)
             page.addView(dos)
             page.addView(jauge)
 
@@ -861,7 +855,6 @@ object Booster {
                 }
             }
             if (rarete != Rarete.TRES_RARE) halo?.animate()?.alpha(1f)?.setDuration(attente)?.start()
-            chenillard.allumer()
             // Le palet arrive un peu avant le retournement : on le voit posé.
             jauge.monter((attente * 0.8f).toLong())
 
@@ -896,7 +889,6 @@ object Booster {
                     .withEndAction {
                         if (abandonnee()) return@withEndAction
                         page.removeView(dos)
-                        chenillard.eteindre()
                         jauge.effacer()
                         // Le halo reste derrière la carte révélée et s'efface
                         // doucement : la lueur ne s'éteint pas au moment où

@@ -1052,13 +1052,7 @@
     <string name="bonus_chances">🎁 After each right answer: ✨ shine 1 in %1$d · 🃏 bonus card 1 in %2$d · ⚡ double points 1 in %3$d</string>
     <string name="bonus_regle">Surprise bonus: after each right answer, 1 chance in 5 to win a bonus. 1 in 20 that the word\'s card gets a shiny finish, 1 in 20 to win a bonus card, 1 in 10 that the answer counts double. Chance never changes a card\'s rarity: it stays that of the word.</string>
     <string name="carte_brillante">Shiny card</string>
-    <!-- Quasi-gain et relance (recompense/QuasiGain.kt, EncoreUnCoup.kt) -->
-    <string name="quasi_presque">So close!</string>
-    <string name="quasi_brillant_a_cote">The shine was right next to it.</string>
-    <string name="quasi_relancer">🎡 Spin again: a new word</string>
-    <string name="rouleau_brillant">✨ Shine</string>
-    <string name="rouleau_carte">🃏 Bonus card</string>
-    <string name="rouleau_double">⚡ Points ×2</string>
+    <!-- Encore un coup (recompense/EncoreUnCoup.kt) -->
     <string name="encore_titre">One more go</string>
     <string name="encore_offre">%1$d out of %2$d, “%3$s” is missing. Answer one word from your collection correctly, and you replay the missed question.</string>
     <string name="encore_reviser">Review a word: %s</string>
@@ -1068,7 +1062,7 @@
     <string name="encore_faux">“%1$s” means %2$s. No extra go this time, and nothing is lost.</string>
     <string name="encore_rejouer">Replay the missed question</string>
     <string name="encore_rattrape">✅ Caught up! The “%s” card is yours.</string>
-    <string name="relance_regle">So close: when a bonus gives double points, the reel shows the shine right next to it, and the “Spin again” button opens a new word: the next right answer tries its luck again. One more go: if a question was missed, at the end of the game answer one word from your collection correctly to replay it and win its card. The score does not change.</string>
+    <string name="encore_regle">One more go: if a question was missed, at the end of the game answer one word from your collection correctly to replay it and win its card. The score does not change.</string>
     <!-- Étoiles et bouquet final (recompense/Etoiles.kt) -->
     <plurals name="etoiles_description">
         <item quantity="one">%d star out of 3</item>
