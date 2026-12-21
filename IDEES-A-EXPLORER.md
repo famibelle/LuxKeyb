@@ -493,6 +493,22 @@ est publié. La récompense se prend, elle ne se reçoit pas.
 À faire d'abord si on le fait : **14** et **19**, qui tiennent chacune en
 quelques lignes.
 
+*Suite le 2026-12-20 :* une vidéo du propriétaire (un sachet du commerce
+incliné sous une lampe) a donné dix-huit idées de plus pour le sachet : le
+reflet qui suit l'inclinaison, le voile qui délave l'image, le sachet bombé,
+l'ombre portée, les plis du film, la face en couches… Elles sont détaillées
+dans `IDEES-POCHETTE.md`. Le 2026-12-21, un enregistrement du sachet qu'on
+manipule y a ajouté cinq idées de son (section E) : le froissement sous le
+doigt, le coup sourd quand on appuie, et la comparaison avec le grain de
+déchirure. Les trois cartes du sachet ont donné treize idées pour nos cartes
+(le mot de base et ses formes comme des stades, le bandeau d'identité, le
+fond pailleté des rares, une variante brodée…) : `IDEES-CARTES.md`. Le
+magazine pour enfants qui offrait ce sachet a donné douze idées de jeux, de
+supports et de diffusion (observer puis répondre, la phrase cachée, le
+théâtre de papier à découper, la pochette découverte offerte, les dessins
+d'enfants…) : `IDEES-MAGAZINE.md`. Le cahier des charges pour créer notre
+propre magazine, à donner à une autre session : `MAGAZINE-CAHIER-DES-CHARGES.md`.
+
 ### Le son de l'ouverture
 
 *Noté le 2026-12-12, d'après les pistes son des vidéos (analysées, pas
