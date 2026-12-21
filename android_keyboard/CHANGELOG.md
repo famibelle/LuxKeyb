@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [73.1.0] - 2026-12-21
+
+### ✨ Nouveautés
+
+- **Wuertsich cache des mots du dictionnaire officiel.** Les mots à chercher viennent maintenant du LOD : des noms, des verbes, des adjectifs et des adverbes, chacun avec sa traduction et au moins une phrase d'exemple. Fini les noms de lieux, les sigles et les formes conjuguées rares que la grille tirait du dictionnaire du clavier. Les essentiels qui manquent au carnet passent toujours devant.
+
 ## [73.0.0] - 2026-12-21
 
 ### ✨ Nouveautés
