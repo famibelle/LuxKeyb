@@ -13,7 +13,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### ✨ Nouveautés
 
-- **Kräizwuert se colore mot à mot.** Chaque mot trouvé prend sa propre couleur pastel dans la grille, et sa définition, dans la liste, se barre de la même couleur : on voit d'un coup d'œil ce qui est fait et ce qui reste. Un mot juste fait jaillir une gerbe de paillettes et s'affiche un instant avec sa définition, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot faux ne se signale plus en rouge : ses lettres restent en gris, sans son. Deux indices par grille écrivent la prochaine bonne lettre du mot choisi ; le mot reste à finir, et il rejoint le carnet comme les autres. À la fin, après la pochette, le bilan donne la précision, les indices pris et les mots trouvés sous une pluie de confettis, et « Relire » repasse chaque mot avec sa définition.
+- **Kräizwuert se colore mot à mot.** Chaque mot trouvé prend sa propre couleur pastel dans la grille, et sa définition, dans la liste, se barre de la même couleur : on voit d'un coup d'œil ce qui est fait et ce qui reste. Un mot juste fait jaillir une gerbe de paillettes et s'affiche un instant avec sa définition, et le carillon monte d'un demi-ton à chaque mot d'affilée. Un mot faux ne se signale plus en rouge : ses lettres restent en gris, sans son. Deux indices par grille écrivent la prochaine bonne lettre du mot choisi ; le mot reste à finir, et il rejoint le carnet comme les autres. À la fin, après la pochette, le bilan donne la précision, les indices pris et les mots trouvés sous une pluie de confettis, puis chaque mot de la grille retombe avec sa définition.
 
 ## [71.1.0] - 2026-12-21
 
