@@ -1086,4 +1086,9 @@
     <string name="bonus_regle_nombres">Überraschungsbonus: Nach jeder richtigen Antwort gibt es eine Chance von 1 zu 5 auf einen Bonus. In 1 von 20 Fällen bekommt die Karte der Zahl einen Glanz, in 3 von 20 zählt die Antwort doppelt. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die der Zahl.</string>
     <string name="joker_a_gagner_serie">🃏 Joker: %1$d richtige Antworten in Folge, um ihn zu gewinnen</string>
     <string name="joker_regle_nombres">Joker: %1$d richtige Antworten in Folge bringen Ihnen einen Joker. Er entfernt zwei falsche Schreibweisen aus der aktuellen Frage. Sie haben immer nur einen, und er endet mit der Partie.</string>
+    <string name="combo_regle_mots">Combo: Ab 2 gefundenen Wörtern in Folge zählt jedes Wort 2 Combo-Punkte, ab 4 zählt es 3. Ein Wort zu überspringen leert die Leiste, verloren geht nichts.</string>
+    <string name="bonus_regle_mots">Überraschungsbonus: Nach jedem gefundenen Wort gibt es eine Chance von 1 zu 5 auf einen Bonus. In 1 von 20 Fällen bekommt die Karte des Wortes einen Glanz, in 3 von 20 zählt das Wort doppelt. Der Zufall ändert nie die Seltenheit einer Karte: Sie bleibt die des Wortes.</string>
+    <string name="etoiles_regle_mots" formatted="false">Sterne: ein Stern ab der Hälfte der gefundenen Wörter, zwei ab 80 %, drei, wenn alle Wörter gefunden sind. Ihr bestes Ergebnis steht unter dem Fortschrittsbalken. Großes Finale: Die laufende Serie am Ende der Partie bringt einen Punkt pro Wort in Folge.</string>
+    <string name="etoiles_meilleur">Bestes Ergebnis: %s</string>
+    <string name="etoiles_record_simple">⭐ Neuer Rekord: %s</string>
 </resources>

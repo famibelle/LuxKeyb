@@ -6218,6 +6218,15 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var btnHint: Button
         private lateinit var btnClear: Button
         private lateinit var progressBar: ProgressBar
+        private lateinit var jaugeCombo: JaugeCombo
+        private lateinit var tvRecord: TextView
+        private var pastilleBonus: View? = null
+
+        /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
+        internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
+        private var combo: Combo.Etat
+            get() = memoire.combo
+            set(valeur) { memoire.combo = valeur }
         
         private var scrambledAdapter: com.example.kreyolkeyboard.wordscramble.ScrambledLettersAdapter? = null
         private var answerAdapter: com.example.kreyolkeyboard.wordscramble.AnswerLettersAdapter? = null
@@ -6239,6 +6248,15 @@ class SettingsActivity : AppCompatActivity() {
             var difficulty = com.example.kreyolkeyboard.wordscramble.ScrambleDifficulty.NORMAL
             val gagnes = mutableListOf<String>()
             val neuves = mutableSetOf<String>()
+            /** La série de mots trouvés et les points de combo de la partie. */
+            var combo = Combo.Etat()
+            /** Ce que le dernier mot trouvé a rapporté de plus : le bonus. */
+            var annonces: List<String> = emptyList()
+            /** La fin de partie est comptée : étoiles, record et bouquet final. */
+            var finComptee = false
+            var etoiles = 0
+            var bouquet = 0
+            var record = false
         }
 
         private val memoire by lazy {
@@ -6360,8 +6378,48 @@ class SettingsActivity : AppCompatActivity() {
                             progress = 0
                         }
                         addView(progressBar)
+
+                        // Le meilleur résultat, en étoiles.
+                        tvRecord = TextView(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { topMargin = 8 }
+                            textSize = 13f
+                            setTextColor(Color.parseColor("#6D4C41"))
+                            visibility = View.GONE
+                        }
+                        addView(tvRecord)
                     }
                     addView(progressLayout)
+
+                    // Le combo, comme dans Wuertlück : les mots trouvés
+                    // d'affilée font monter les points.
+                    jaugeCombo = JaugeCombo(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { bottomMargin = 16 }
+                    }
+                    addView(jaugeCombo)
+
+                    // Les chances du bonus surprise, toujours à l'écran
+                    // (GAMIFICATION-CARNET.md §10).
+                    addView(TextView(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { topMargin = -8; bottomMargin = 20 }
+                        text = getString(
+                            R.string.bonus_chances_nombres,
+                            BonusSurprise.Lot.BRILLANT.surN,
+                            BonusSurprise.casesDoubleSansCarte,
+                            BonusSurprise.TIRAGES
+                        )
+                        textSize = 11f
+                        setTextColor(Color.parseColor("#6D4C41"))
+                        setPadding(8, 0, 8, 0)
+                    })
                     
                     // Titre
                     val title = TextView(activity).apply {
@@ -6532,6 +6590,35 @@ class SettingsActivity : AppCompatActivity() {
                         addView(btnSkip)
                     }
                     addView(buttonRow2)
+
+                    // Les règles des récompenses.
+                    addView(LinearLayout(activity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply { topMargin = 32 }
+                        orientation = LinearLayout.VERTICAL
+                        setPadding(24, 20, 24, 20)
+                        background = GradientDrawable().apply {
+                            cornerRadius = 12f
+                            setColor(Color.WHITE)
+                        }
+                        addView(TextView(activity).apply {
+                            text = getString(R.string.sa_regles_du_jeu)
+                            textSize = 16f
+                            setTypeface(null, Typeface.BOLD)
+                            setTextColor(Color.parseColor("#333333"))
+                            setPadding(0, 0, 0, 12)
+                        })
+                        addView(TextView(activity).apply {
+                            text = getString(R.string.combo_regle_mots) +
+                                "\n\n" + getString(R.string.bonus_regle_mots) +
+                                "\n\n" + getString(R.string.etoiles_regle_mots)
+                            textSize = 14f
+                            setLineSpacing(0f, 1.2f)
+                            setTextColor(Color.parseColor("#333333"))
+                        })
+                    })
                 }
                 
                 addView(mainLayout)
@@ -6548,6 +6635,8 @@ class SettingsActivity : AppCompatActivity() {
                             // lettres déjà placées.
                             Pochette.rafraichir(boutonCarnet, requireContext())
                             progressBar.max = gameWords.size
+                            jaugeCombo.montrer(combo, anime = false, annonces = memoire.annonces)
+                            montrerRecord()
                             if (currentWordIndex < gameWords.size) afficherMot()
                         }
                     }
@@ -6563,6 +6652,12 @@ class SettingsActivity : AppCompatActivity() {
             wordsCorrect = 0
             gagnes.clear()
             neuves.clear()
+            combo = Combo.Etat()
+            memoire.annonces = emptyList()
+            memoire.finComptee = false
+            jaugeCombo.montrer(combo, anime = false)
+            Fanfare.retirer(pastilleBonus)
+            montrerRecord()
             enleverPochette()
             Pochette.rafraichir(boutonCarnet, requireContext())
             
@@ -6703,6 +6798,7 @@ class SettingsActivity : AppCompatActivity() {
 
                 encarter(currentWord)
                 wordsCorrect++
+                compterCombo(currentWord, juste = true)
                 currentWordIndex++
                 loadNextWord()
             } else {
@@ -6716,6 +6812,7 @@ class SettingsActivity : AppCompatActivity() {
             val revelation = if (glose != null) getString(R.string.sa_le_mot_etait_2, currentWord, glose)
                              else getString(R.string.sa_le_mot_etait, currentWord)
             Toast.makeText(requireContext(), revelation, Toast.LENGTH_SHORT).show()
+            compterCombo(currentWord, juste = false)
             currentWordIndex++
             loadNextWord()
         }
@@ -6758,6 +6855,7 @@ class SettingsActivity : AppCompatActivity() {
          */
         private fun endGame() {
             val manche = gameWords
+            compterLaFin()
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,
@@ -6772,14 +6870,83 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun montrerLeBilan() {
             val ctx = requireContext()
+            val points = combo.points
+            val lignes = mutableListOf(getString(R.string.sa_score_final_mots_reussis, score, wordsCorrect, gameWords.size))
+            lignes += getString(
+                R.string.combo_bilan,
+                resources.getQuantityString(R.plurals.combo_points, points, points)
+            )
+            if (memoire.bouquet > 0) lignes += resources.getQuantityString(
+                R.plurals.bouquet_final, memoire.bouquet, combo.serie, memoire.bouquet
+            )
+            if (memoire.record) lignes += getString(R.string.etoiles_record_simple, Etoiles.texte(memoire.etoiles))
             BilanPartie.montrer(
                 context = ctx,
                 titre = getString(R.string.sa_partie_terminee),
-                message = getString(R.string.sa_score_final_mots_reussis, score, wordsCorrect, gameWords.size),
+                message = lignes.joinToString("\n"),
                 score = wordsCorrect,
                 sur = gameWords.size,
                 mots = gagnes.map { BilanPartie.Mot(it, TranslationDictionary.traduire(ctx, it)) },
+                etoiles = memoire.etoiles,
                 rejouer = { startNewGame() }
+            )
+        }
+
+        private val cleEtoiles = "wuertmix"
+
+        /** Le meilleur résultat, sous la barre de progression. */
+        private fun montrerRecord() {
+            val ctx = context ?: return
+            val record = Etoiles.record(ctx, cleEtoiles)
+            tvRecord.visibility = if (record > 0) View.VISIBLE else View.GONE
+            tvRecord.text = getString(R.string.etoiles_meilleur, Etoiles.texte(record))
+        }
+
+        /** Compte la fin de partie une seule fois : bouquet final, étoiles, record. */
+        private fun compterLaFin() {
+            if (memoire.finComptee) return
+            val ctx = context ?: return
+            memoire.finComptee = true
+            memoire.bouquet = Etoiles.bouquet(combo.serie)
+            combo = combo.copy(points = combo.points + memoire.bouquet)
+            memoire.etoiles = Etoiles.pour(wordsCorrect, gameWords.size)
+            memoire.record = Etoiles.noter(ctx, cleEtoiles, memoire.etoiles)
+            jaugeCombo.montrer(combo, anime = false)
+            montrerRecord()
+        }
+
+        /**
+         * Fait avancer le combo : un mot trouvé le monte et tire le bonus
+         * surprise (un brillant sur sa carte, ou le mot compté double) ; un
+         * mot passé vide la jauge, sans rien de plus.
+         */
+        private fun compterCombo(forme: String, juste: Boolean) {
+            val ctx = context ?: return
+            combo = combo.apres(juste)
+            val anime = !Pochette.animationsReduites(ctx)
+            val annonces = mutableListOf<String>()
+            var lot = if (juste) BonusSurprise.tirerSansCarte(hasard) else null
+            if (lot == BonusSurprise.Lot.BRILLANT) {
+                if (Carnet.faireBriller(ctx, forme)) {
+                    Pochette.rafraichir(boutonCarnet, ctx)
+                    annonces += getString(R.string.bonus_brillant, forme)
+                } else {
+                    lot = BonusSurprise.Lot.DOUBLE
+                }
+            }
+            if (lot == BonusSurprise.Lot.DOUBLE) {
+                val avant = combo.points
+                combo = combo.doubler()
+                annonces += getString(R.string.bonus_double, combo.points - avant)
+            }
+            memoire.annonces = annonces
+            jaugeCombo.montrer(combo, anime, annonces)
+            Fanfare.retirer(pastilleBonus)
+            if (lot == null) return
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            pastilleBonus = Fanfare.afficher(
+                hote, gridScrambled, getString(R.string.bonus_titre), annonces.last(),
+                BonusSurprise.STYLE, anime, 0.5f
             )
         }
 
@@ -6803,6 +6970,7 @@ class SettingsActivity : AppCompatActivity() {
         
         override fun onDestroyView() {
             super.onDestroyView()
+            Fanfare.retirer(pastilleBonus)
             enleverPochette()
             rootView = null
         }

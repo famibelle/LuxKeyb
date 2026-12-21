@@ -1086,4 +1086,9 @@
     <string name="bonus_regle_nombres">Bónus surpresa: depois de cada resposta certa, 1 hipótese em 5 de ganhar um bónus. 1 em 20 de a carta do número ganhar um brilho, 3 em 20 de a resposta contar a dobrar. O acaso nunca muda a raridade de uma carta: continua a ser a do número.</string>
     <string name="joker_a_gagner_serie">🃏 Joker: %1$d respostas certas seguidas para o ganhar</string>
     <string name="joker_regle_nombres">Joker: %1$d respostas certas seguidas dão-lhe um joker. Ele retira duas grafias erradas da pergunta em curso. Só pode ter um de cada vez, e acaba com a partida.</string>
+    <string name="combo_regle_mots">Combo: a partir de 2 palavras encontradas seguidas, cada palavra vale 2 pontos de combo, a partir de 4 vale 3. Saltar uma palavra esvazia a barra, sem perder nada.</string>
+    <string name="bonus_regle_mots">Bónus surpresa: depois de cada palavra encontrada, 1 hipótese em 5 de ganhar um bónus. 1 em 20 de a carta da palavra ganhar um brilho, 3 em 20 de a palavra contar a dobrar. O acaso nunca muda a raridade de uma carta: continua a ser a da palavra.</string>
+    <string name="etoiles_regle_mots" formatted="false">Estrelas: uma estrela a partir de metade das palavras encontradas, duas a partir de 80 %, três quando todas as palavras são encontradas. O seu melhor resultado aparece por baixo da barra de progresso. Grande final: a série em curso no fim da partida dá um ponto por cada palavra encontrada seguida.</string>
+    <string name="etoiles_meilleur">Melhor resultado: %s</string>
+    <string name="etoiles_record_simple">⭐ Novo recorde: %s</string>
 </resources>
