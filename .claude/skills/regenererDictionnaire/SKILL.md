@@ -21,9 +21,9 @@ Depuis `Dictionnaires/`. L'ordre compte : chaque script lit ce que les précéde
 ```bash
 python LuxembourgishComplet.py --strict        # dictionnaire + n-grammes (remplace, ne fusionne jamais)
 python generate_lod_forms.py --strict          # formes du LOD absentes du dico + filtre de Bloom
-python generate_cloze.py --strict              # Wuertlück : lit le dico et les n-grammes
 python generate_translations.py --strict       # gloses fr/de/en/pt, familles, exemples, ids LOD, catégories, noms propres
 python generate_vivier_lod.py --strict         # vivier des jeux et rang des cartes (73.0.0) : le seul LOD, A1 → A2 → le reste
+python generate_cloze.py --strict              # Wuertlück (73.6.0) : exemples du LOD, leurres du vivier de même nature et genre
 python generate_identite.py --strict           # fiche du carnet : prononciation, pluriel, niveau, conjugaison, déclinaison, synonymes
 for L in fr de en pt; do python generate_crossword.py --strict --langue $L & done; wait      # Kräizwuert : lit le vivier (73.2.0), niveaux A1-A2 / rang 3 000 / rang 9 000
 python generate_chassecroise.py --strict --langue fr                                        # Wuertplaz, après Kräizwuert : le français d'abord

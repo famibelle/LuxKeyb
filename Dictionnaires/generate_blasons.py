@@ -1001,10 +1001,22 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from generate_vivier_lod import mots_ecartes, plier
     ecartes = mots_ecartes()
+    # Et depuis que Wuertlück pose les exemples du LOD (73.6.0), un mot hors
+    # des grilles et des phrases ne sort plus que d'un tirage (le vivier
+    # glosé, de 3 à 10 lettres, comme BlasonsAssetTest) ou du jeu imprimé :
+    # « Ae », deux lettres, n'était plus qu'une réponse de l'ancien Wuertlück.
+    with open(os.path.join(ACTIFS, 'luxemburgish_translations.json'), encoding='utf-8') as f:
+        glosees = set(json.load(f)['translations'])
+    with open(os.path.join(ACTIFS, 'luxemburgish_vivier.json'), encoding='utf-8') as f:
+        tirables = {m[0] for m in json.load(f)['mots']
+                    if 3 <= len(m[0]) <= 10 and (m[0] in glosees or m[0].lower() in glosees)}
+    with open(os.path.join(ACTIFS, 'cartes_imprimees.json'), encoding='utf-8') as f:
+        imprimes = {c.split('#')[0] for e in json.load(f)['ensembles'].values() for c in e['cartes']}
     injouables = {m for m in absents
-                  if (m in noms_propres or plier(m) in ecartes) and m not in essentiels}
+                  if m not in essentiels and m not in imprimes
+                  and (m in noms_propres or plier(m) in ecartes or m not in tirables)}
     if injouables:
-        print('meuble retiré, nom propre ou mot écarté hors des grilles : ' + ', '.join(sorted(injouables)))
+        print('meuble retiré, mot qu\'aucun jeu ne donne : ' + ', '.join(sorted(injouables)))
 
     blasons = {}
     for lemme in sorted(set(champs) | (set(MEUBLES) - injouables)):

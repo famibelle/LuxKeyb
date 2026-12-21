@@ -68,25 +68,26 @@ Le code ne les tire jamais. Il faut soit corriger la KDoc, soit faire de la
 place à ces produits en Facile. Si la seconde option est retenue, la série
 grandit d'autant.
 
-### Les cartes illustrées : 107 dessins sur 111 sont atteignables
+### Les cartes illustrées : 232 dessins sur 236 sont atteignables
 
-Les dessins sont attribués par lemme dans `luxemburgish_blasons.json` (120 lemmes,
-111 dessins distincts, sept dessins partagés entre plusieurs mots :
+Les dessins sont attribués par lemme dans `luxemburgish_blasons.json` (309 lemmes
+à la 73.6.0, 236 dessins distincts, certains partagés entre plusieurs mots :
 `horloge` ← Auer, Zäit ; `piece` ← Cent, Euro, Su ; etc.). Un lemme est
 **gagnable** si au moins une forme de sa famille peut sortir d'un jeu :
 - grilles de Kräizwuert et de Wuertplaz ;
-- réponses de Wuertlück ;
-- ou réserve de tirage de Wuertsich (3 à 8 lettres), Wuertmix (4 à 10) ou
-  Wuertriet (5) : forme du dictionnaire, glose instructive, ni nom propre ni
-  fragment, ni mot écarté par `MotsEcartes`.
+- réponses et leurres de Wuertlück (exemples du LOD depuis la 73.6.0) ;
+- ou réserve de tirage de Wuertsich, Wuertmix et Wuertriet (le vivier du LOD,
+  de 3 à 10 lettres à eux trois, glosé) ;
+- ou une carte du jeu imprimé, ou un essentiel.
 
-Résultat :
+`generate_blasons.py` retire le meuble d'un lemme qui n'est dans aucun de ces
+cas : il ne pourrait orner aucune carte (`BlasonsAssetTest`).
 
 | | Lemmes | Dessins |
 |---|---:|---:|
-| Illustrés | 120 | 111 |
-| Gagnables | **116** | **107** |
-| Jamais atteignables | 4 | 4 |
+| Illustrés | 309 | 236 |
+| Gagnables | **303** | **232** |
+| Jamais atteignables | 6 | 4 |
 
 Les quatre dessins perdus, et pourquoi :
 
@@ -95,7 +96,10 @@ Les quatre dessins perdus, et pourquoi :
 | `Engel` | ange | `MotsEcartes`, religion : jamais proposé |
 | `Kierch` | église | `MotsEcartes`, religion : jamais proposé |
 | `Paräis` | tour Eiffel | glosé « Paris » : nom propre, hors des tirages |
-| `Coronavirus` | virus | 11 lettres, glosé par lui-même : hors de tout vivier (le dessin passe à `Virus` à la 73.3.0) |
+| `Europa` | Europe | nom propre, hors des tirages depuis que Wuertlück a quitté la presse |
+
+`Ae` (l'œil) et `Su` (la pièce) perdent aussi leur meuble, mais leur dessin
+reste porté par `A` et par `Cent` et `Euro`.
 
 Quatre lemmes ne se gagnent que sous une forme fléchie (`Pizza` par `Pizzaen`,
 `Restaurant` par `Restaurante`, `Su` par `Suen`, `Tunnel` par `Tunnellen`).

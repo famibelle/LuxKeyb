@@ -571,11 +571,11 @@
     <string name="sa_essai">Versuch %1$s/%2$s</string>
     <string name="sa_domaj">😔 Domaj!</string>
     <string name="sa_le_mot_etait">Das Wort war: %1$s</string>
-    <string name="sa_chaque_phrase_est_une_phrase">Jeder Satz ist ein echter luxemburgischer Satz, in dem ein Wort fehlt. Von den vier Vorschlägen ist nur einer der, den der Autor geschrieben hat: Die drei anderen sind Wörter, die der Korpus an derselben Stelle belegt, sie klingen also richtig, solange man nicht den ganzen Satz liest.\n\nDie Schwierigkeit hängt davon ab, wie häufig das fehlende Wort ist: häufig bei „Leicht“, selten bei „Schwer“.</string>
+    <string name="sa_chaque_phrase_est_une_phrase">Jeder Satz ist ein Beispiel aus dem Lëtzebuerger Online Dictionnaire, geschrieben von den Lexikografen des Zenter fir d\'Lëtzebuerger Sprooch, und in jedem fehlt ein Wort. Von den vier Vorschlägen ist nur einer richtig: Die drei anderen sind Wörter derselben Wortart, bei einem Nomen desselben Geschlechts, und nur wer den ganzen Satz liest, kann sie unterscheiden.\n\nDie Schwierigkeit hängt vom fehlenden Wort und vom Satz ab: „Leicht“ fragt Wörter aus den Lehrbüchern A1 und A2 in einfachen Sätzen ab, „Normal“ häufige Wörter, „Schwer“ geht bis zu den seltenen.</string>
     <string name="wuertlueck_tuiles_regle">Die Kacheln: Ziehen Sie eine Kachel in die Lücke im Satz oder tippen Sie sie an, dann setzt sie sich hinein. Passt sie nicht, wird sie grau und Sie versuchen es noch einmal; ein Wort, das Sie nach einem Fehlversuch finden, ergänzt den Satz, bringt aber weder Punkt noch Karte. Nach einer richtigen Antwort kommt der nächste Satz von selbst: Tippen Sie auf den Tisch, um ihn früher zu holen.</string>
-    <string name="sa_phrases_extraites_des_corpus">Sätze aus den Korpora:\n</string>
+    <string name="sa_phrases_extraites_des_corpus">Quelle der Sätze:\n</string>
     <string name="sa_les_phrases_du_wuertluck_ont">Die Sätze von Wuertlück konnten nicht geladen werden.</string>
-    <string name="sa_phrase_du_corpus">Satz aus dem Korpus %1$s</string>
+    <string name="sa_phrase_du_corpus">Beispiel aus dem %1$s</string>
     <string name="sa_richteg">✅ Richteg!%1$s</string>
     <string name="sa_la_phrase_disait">❌ Im Satz stand „%1$s“</string>
     <string name="sa_question_2">Frage 1 / %1$s</string>

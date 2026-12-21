@@ -32,15 +32,14 @@ class ClozeAssetTest {
     }
 
     @Test
-    fun `l'actif porte l'attribution des corpus`() {
+    fun `l'actif cite le LOD`() {
         val sources = charger().getJSONArray("sources")
-        assertTrue("aucune source citée", sources.length() >= 2)
+        assertTrue("aucune source citée", sources.length() >= 1)
         val texte = (0 until sources.length()).joinToString(" ") { sources.getString(it) }
-        // LuxAlign est en CC BY-NC et LETZ en CC BY : la citation des auteurs
-        // est une obligation de licence, et les phrases livrées ici en sont des
-        // extraits directs.
-        assertTrue("LuxAlign non cité", texte.contains("LuxAlign"))
-        assertTrue("LETZ non cité", texte.contains("LETZ"))
+        // Depuis la 73.6.0, les phrases sont les exemples du LOD (CC0) : plus
+        // aucune n'est un extrait de LuxAlign (CC BY-NC) ni de LETZ (CC BY).
+        assertTrue("LOD non cité", texte.contains("LOD"))
+        assertTrue("LuxAlign cité alors qu'il ne fournit plus rien", !texte.contains("LuxAlign"))
     }
 
     @Test
@@ -110,31 +109,37 @@ class ClozeAssetTest {
     }
 
     @Test
-    fun `les reponses sont des mots du dictionnaire livre`() {
-        val dictionnaire = File("src/main/assets/luxemburgish_dict.json")
-        assertTrue("luxemburgish_dict.json manquant", dictionnaire.exists())
-        val formes = org.json.JSONArray(dictionnaire.readText()).let { tableau ->
-            (0 until tableau.length())
-                .map { tableau.getJSONArray(it).getString(0) }
-                .toSet()
-        }
+    fun `les reponses et les leurres sont des mots du vivier LOD`() {
+        val vivier = JSONObject(File("src/main/assets/luxemburgish_vivier.json").readText())
+        val mots = vivier.getJSONArray("mots").let { t -> (0 until t.length()).map { t.getJSONArray(it).getString(0) }.toSet() }
 
         val items = charger().getJSONArray("items")
         for (i in 0 until items.length()) {
             val item = items.getJSONObject(i)
             // La casse compte : le mot est affiché tel quel, et proposer
-            // « joer » là où le corpus écrit « Joer » apprendrait une faute.
+            // « joer » là où le LOD écrit « Joer » apprendrait une faute.
             assertTrue(
-                "question #$i : réponse « ${item.getString("a")} » hors dictionnaire",
-                formes.contains(item.getString("a"))
+                "question #$i : réponse « ${item.getString("a")} » hors du vivier",
+                item.getString("a") in mots
             )
+            assertEquals("question #$i : source", "LOD", item.getString("src"))
             val leurres = item.getJSONArray("d")
             for (j in 0 until leurres.length()) {
                 assertTrue(
-                    "question #$i : leurre « ${leurres.getString(j)} » hors dictionnaire",
-                    formes.contains(leurres.getString(j))
+                    "question #$i : leurre « ${leurres.getString(j)} » hors du vivier",
+                    leurres.getString(j) in mots
                 )
             }
+        }
+    }
+
+    @Test
+    fun `la phrase commence par une majuscule et finit par une ponctuation`() {
+        val items = charger().getJSONArray("items")
+        for (i in 0 until items.length()) {
+            val s = items.getJSONObject(i).getString("s")
+            assertTrue("question #$i : « $s »", s.first().isUpperCase())
+            assertTrue("question #$i : « $s »", s.last() in ".!?…")
         }
     }
 

@@ -10,13 +10,14 @@ import java.io.BufferedReader
 import java.io.InputStreamReader
 
 /**
- * Modèles de données pour le jeu « Wuertlück » : une phrase luxembourgeoise
- * authentique dont un mot a été retiré, et quatre propositions.
+ * Modèles de données pour le jeu « Wuertlück » : un exemple du LOD dont un
+ * mot a été retiré, et quatre propositions.
  *
  * L'actif `luxemburgish_cloze.json` est produit par
- * `Dictionnaires/generate_cloze.py`, qui choisit le mot masqué et fabrique les
- * leurres à partir du dictionnaire et du modèle n-grammes livrés. Rien n'est
- * recalculé ici : ce fichier ne fait que lire, tirer au sort et mélanger.
+ * `Dictionnaires/generate_cloze.py` (depuis la 73.6.0) : le mot masqué est le
+ * mot de l'article, et les leurres des mots du vivier de même nature et de
+ * même genre. Rien n'est recalculé ici : ce fichier ne fait que lire, tirer au
+ * sort et mélanger.
  */
 
 enum class ClozeDifficulty(val level: Int, @StringRes val label: Int) {
@@ -103,12 +104,9 @@ object ClozeData {
                     propositions.add(leurres.getString(j))
                 }
 
-                // Les phrases viennent de dépêches : elles parlent parfois
-                // d'autre chose que du mot à trouver. Le filtre porte sur la
-                // phrase entière et pas seulement sur les propositions — quatre
-                // items sur 1 600 au moment de l'écriture, dont un sur une
-                // attaque contre un musée. Il est appliqué ici plutôt qu'à la
-                // génération pour que l'actif déjà livré en profite aussi.
+                // Le générateur écarte déjà les exemples qui portent un mot
+                // écarté ; le filtre reste ici pour qu'un mot ajouté à
+                // MotsEcartes s'applique sans régénérer l'actif.
                 if (MotsEcartes.phraseEcartee(phrase) ||
                     propositions.any { MotsEcartes.estEcarte(it) }
                 ) continue
