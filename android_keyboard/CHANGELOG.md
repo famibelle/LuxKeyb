@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.9.0] - 2026-12-22
+
+### ✨ Améliorations
+
+- **Choisir son clavier en le voyant** : dans les réglages, l'apparence et la disposition se choisissent sur des claviers en miniature, avec leurs vraies lettres, au lieu d'une liste de noms. La position choisie porte une plaque de bois.
+- **Les quatre interrupteurs sur une seule carte** : les propositions en français, la vibration, le son de frappe et les sons des cartes, une ligne chacun. Toute la ligne bascule, pas seulement l'interrupteur, et le bandeau bleu laisse la place au titre sur le carton.
+
 ## [74.8.0] - 2026-12-22
 
 ### ✨ Améliorations
