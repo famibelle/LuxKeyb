@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.0.0] - 2026-12-22
+
+### ✨ Nouveautés
+
+- **L'application prend la matière des jeux.** Le fond gris et le bandeau bleu laissent place au papier chaud des plateaux : un carton autour, du papier pour les cartes, du bois pour ce qui se gagne. Les écrans suivront un par un, à commencer par le cadre.
+- **Les quatre destinations passent en bas de l'écran**, sous le pouce : Haut, Spiller, Wierderbuch et Mäi Lëtzebuergesch, chacune avec son dessin, et une plaque de bois sous celle où vous êtes.
+- **Le titre et ses deux boutons se lisent mieux.** L'aide et les réglages sont devenus deux pastilles de papier, et le titre est écrit à l'encre sur le carton : il se détache quatre fois mieux qu'en blanc sur le bleu précédent.
+
 ## [73.6.0] - 2026-12-21
 
 ### ✨ Nouveautés
