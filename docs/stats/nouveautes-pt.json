@@ -1,9 +1,55 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.0.0",
+ "derniere_version": "74.1.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.1.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O ecrã inicial mostra as suas cartas do dia em vez de as contar",
+       "texte": "As três primeiras cartas a rever aparecem tal como são, com a sua paisagem e a sua palavra; o número passa para a direita do título."
+      },
+      {
+       "titre": "A palavra do dia passa para o topo",
+       "texte": "É o gesto do dia, demora dois segundos, e é agora a primeira coisa que se vê ao abrir a aplicação."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "Deixa de haver uma carta vazia no ecrã inicial",
+       "texte": "A carta de progresso ficava por vezes nas reticências enquanto o seu histórico era lido: dá lugar, já está em « Mäi Lëtzebuergesch »."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_accueil_7410.png",
+     "alt": "Duas vezes o ecrã inicial. 1. Antes: um cartão roxo anuncia « 12 cartas a rever », e mais abaixo um cartão fica vazio. 2. Depois: a bolsa da palavra do dia no topo, depois as três primeiras cartas a rever com a sua paisagem e a sua palavra, e o botão « Rever agora ».",
+     "legende": "As cartas do dia mostram-se em vez de serem contadas."
+    }
+   ],
+   "image": "Screenshots/lux_accueil_7410.png",
+   "image_alt": "Duas vezes o ecrã inicial. 1. Antes: um cartão roxo anuncia « 12 cartas a rever », e mais abaixo um cartão fica vazio. 2. Depois: a bolsa da palavra do dia no topo, depois as três primeiras cartas a rever com a sua paisagem e a sua palavra, e o botão « Rever agora ».",
+   "image_legende": "As cartas do dia mostram-se em vez de serem contadas.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.1.0"
+  },
   {
    "version": "74.0.0",
    "date": "2026-12-22",
@@ -169,48 +215,6 @@
    "image_alt": "Uma grelha Normal do Wuertplaz terminada: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee e Café.",
    "image_legende": "O Wuertplaz tira agora as suas palavras do LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.3.0"
-  },
-  {
-   "version": "73.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Kräizwuert pede palavras do dicionário oficial, ordenadas por nível",
-       "texte": "As grelhas vêm agora do LOD, e a dificuldade segue a ordem de aprendizagem: «Fácil» só pede palavras dos manuais A1 e A2, «Normal» palavras comuns, «Difícil» vai até às raras. Acabaram-se as formas conjugadas e as palavras que ninguém aprende. As grelhas fáceis vão buscar palavras a um conjunto cinco vezes maior do que antes."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "Kräizwuert: a última coluna já não sai do tapete",
-       "texte": "Uma grelha que ocupava toda a largura era cortada na margem direita."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_7320.png",
-     "alt": "Uma grelha Normal do Kräizwuert terminada: Verloscht, Hautdokter, Generéis, Zeitung, Opginn e outras, as dez colunas no tapete.",
-     "legende": "O Kräizwuert tira agora as suas palavras do LOD, por nível."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_7320.png",
-   "image_alt": "Uma grelha Normal do Kräizwuert terminada: Verloscht, Hautdokter, Generéis, Zeitung, Opginn e outras, as dez colunas no tapete.",
-   "image_legende": "O Kräizwuert tira agora as suas palavras do LOD, por nível.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
   }
  ]
 }

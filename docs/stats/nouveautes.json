@@ -1,9 +1,55 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.0.0",
+ "derniere_version": "74.1.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.1.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "L'accueil montre vos cartes du jour au lieu de les compter",
+       "texte": "Les trois premières cartes à revoir s'affichent telles qu'elles sont, avec leur paysage et leur mot ; le nombre passe à droite du titre."
+      },
+      {
+       "titre": "Le mot du jour passe en tête",
+       "texte": "C'est le geste du jour, il prend deux secondes, et il est maintenant la première chose que l'on voit en ouvrant l'application."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Plus de carte vide sur l'accueil",
+       "texte": "La carte de progression y restait parfois sur ses points de suspension, le temps de lire votre historique : elle laisse la place, elle est déjà dans « Mäi Lëtzebuergesch »."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_accueil_7410.png",
+     "alt": "Deux fois l'accueil. 1. Avant : une carte violette annonce « 12 cartes à revoir », et plus bas une carte reste vide. 2. Après : la pochette du mot du jour en tête, puis les trois premières cartes à revoir avec leur paysage et leur mot, et le bouton « Réviser maintenant ».",
+     "legende": "Les cartes du jour se montrent au lieu d'être comptées."
+    }
+   ],
+   "image": "Screenshots/lux_accueil_7410.png",
+   "image_alt": "Deux fois l'accueil. 1. Avant : une carte violette annonce « 12 cartes à revoir », et plus bas une carte reste vide. 2. Après : la pochette du mot du jour en tête, puis les trois premières cartes à revoir avec leur paysage et leur mot, et le bouton « Réviser maintenant ».",
+   "image_legende": "Les cartes du jour se montrent au lieu d'être comptées.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.1.0"
+  },
   {
    "version": "74.0.0",
    "date": "2026-12-22",
@@ -169,48 +215,6 @@
    "image_alt": "Une grille Normal de Wuertplaz terminée : Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee et Café.",
    "image_legende": "Wuertplaz tire maintenant ses mots du LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.3.0"
-  },
-  {
-   "version": "73.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Kräizwuert demande des mots du dictionnaire officiel, rangés par niveau",
-       "texte": "Les grilles viennent maintenant du LOD, et la difficulté suit l'ordre d'apprentissage : « Facile » ne demande que des mots des manuels A1 et A2, « Normal » des mots communs, « Difficile » va jusqu'aux mots rares. Plus de formes conjuguées ni de mots que personne n'apprend. Les grilles faciles puisent dans cinq fois plus de mots qu'avant."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Kräizwuert : la dernière colonne ne déborde plus du tapis",
-       "texte": "Une grille qui occupait toute sa largeur se coupait sur le bord droit."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_7320.png",
-     "alt": "Une grille Normal de Kräizwuert terminée : Verloscht, Hautdokter, Generéis, Zeitung, Opginn et d'autres, les dix colonnes sur le tapis.",
-     "legende": "Kräizwuert tire maintenant ses mots du LOD, par niveau."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_7320.png",
-   "image_alt": "Une grille Normal de Kräizwuert terminée : Verloscht, Hautdokter, Generéis, Zeitung, Opginn et d'autres, les dix colonnes sur le tapis.",
-   "image_legende": "Kräizwuert tire maintenant ses mots du LOD, par niveau.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
   }
  ]
 }

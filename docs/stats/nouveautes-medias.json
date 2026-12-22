@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "74.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_accueil_7410.png",
+        "alt": "Deux fois l'accueil. 1. Avant : une carte violette annonce « 12 cartes à revoir », et plus bas une carte reste vide. 2. Après : la pochette du mot du jour en tête, puis les trois premières cartes à revoir avec leur paysage et leur mot, et le bouton « Réviser maintenant ».",
+        "legende": "Les cartes du jour se montrent au lieu d'être comptées."
+      }
+    ]
+  },
   "74.0.0": {
     "images": [
       {

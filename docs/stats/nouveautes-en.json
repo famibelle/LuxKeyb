@@ -1,9 +1,55 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.0.0",
+ "derniere_version": "74.1.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.1.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The home screen shows your cards of the day instead of counting them",
+       "texte": "The first three cards to review appear as they are, with their landscape and their word; the number moves to the right of the title."
+      },
+      {
+       "titre": "The word of the day comes first",
+       "texte": "It is the gesture of the day, it takes two seconds, and it is now the first thing you see when you open the app."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "No more empty card on the home screen",
+       "texte": "The progress card sometimes stayed on its ellipsis while your history was read: it makes way, it is already in “Mäi Lëtzebuergesch”."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_accueil_7410.png",
+     "alt": "The home screen twice. 1. Before: a purple card announces “12 cards to review”, and further down a card stays empty. 2. After: the word of the day pouch at the top, then the first three cards to review with their landscape and their word, and the “Review now” button.",
+     "legende": "The cards of the day show themselves instead of being counted."
+    }
+   ],
+   "image": "Screenshots/lux_accueil_7410.png",
+   "image_alt": "The home screen twice. 1. Before: a purple card announces “12 cards to review”, and further down a card stays empty. 2. After: the word of the day pouch at the top, then the first three cards to review with their landscape and their word, and the “Review now” button.",
+   "image_legende": "The cards of the day show themselves instead of being counted.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.1.0"
+  },
   {
    "version": "74.0.0",
    "date": "2026-12-22",
@@ -169,48 +215,6 @@
    "image_alt": "A finished Normal Wuertplaz grid: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee and Café.",
    "image_legende": "Wuertplaz now draws its words from the LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.3.0"
-  },
-  {
-   "version": "73.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Kräizwuert asks for words from the official dictionary, sorted by level",
-       "texte": "The grids now come from the LOD, and the difficulty follows the learning order: “Easy” only asks for words from the A1 and A2 textbooks, “Normal” for common words, “Hard” goes up to rare ones. No more conjugated forms or words nobody learns. Easy grids draw from five times more words than before."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "Kräizwuert: the last column no longer sticks out of the mat",
-       "texte": "A grid that used its full width was cut off on the right edge."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_7320.png",
-     "alt": "A finished Normal Kräizwuert grid: Verloscht, Hautdokter, Generéis, Zeitung, Opginn and others, all ten columns on the mat.",
-     "legende": "Kräizwuert now draws its words from the LOD, by level."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_7320.png",
-   "image_alt": "A finished Normal Kräizwuert grid: Verloscht, Hautdokter, Generéis, Zeitung, Opginn and others, all ten columns on the mat.",
-   "image_legende": "Kräizwuert now draws its words from the LOD, by level.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
   }
  ]
 }

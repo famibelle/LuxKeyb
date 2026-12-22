@@ -1,4 +1,37 @@
 {
+  "74.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The home screen shows your cards of the day instead of counting them",
+            "texte": "The first three cards to review appear as they are, with their landscape and their word; the number moves to the right of the title."
+          },
+          {
+            "titre": "The word of the day comes first",
+            "texte": "It is the gesture of the day, it takes two seconds, and it is now the first thing you see when you open the app."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "No more empty card on the home screen",
+            "texte": "The progress card sometimes stayed on its ellipsis while your history was read: it makes way, it is already in “Mäi Lëtzebuergesch”."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The home screen twice. 1. Before: a purple card announces “12 cards to review”, and further down a card stays empty. 2. After: the word of the day pouch at the top, then the first three cards to review with their landscape and their word, and the “Review now” button.",
+        "legende": "The cards of the day show themselves instead of being counted."
+      }
+    ]
+  },
   "74.0.0": {
     "intro": "A new look, screen by screen. This version changes the frame.",
     "sections": [

@@ -1,9 +1,55 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.0.0",
+ "derniere_version": "74.1.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.1.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Der Startbildschirm zeigt Ihre Karten des Tages, statt sie zu zählen",
+       "texte": "Die ersten drei zu wiederholenden Karten erscheinen so, wie sie sind, mit ihrer Landschaft und ihrem Wort; die Zahl steht rechts neben dem Titel."
+      },
+      {
+       "titre": "Das Wort des Tages steht an erster Stelle",
+       "texte": "Es ist die Geste des Tages, sie dauert zwei Sekunden, und sie ist jetzt das Erste, was man beim Öffnen der App sieht."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Keine leere Karte mehr auf dem Startbildschirm",
+       "texte": "Die Fortschrittskarte blieb manchmal bei ihren Auslassungspunkten, solange Ihr Verlauf gelesen wurde: Sie macht Platz, sie steht ohnehin schon in „Mäi Lëtzebuergesch“."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_accueil_7410.png",
+     "alt": "Zweimal der Startbildschirm. 1. Vorher: Eine violette Karte meldet „12 Karten zu wiederholen“, und weiter unten bleibt eine Karte leer. 2. Nachher: oben das Tütchen mit dem Wort des Tages, dann die ersten drei zu wiederholenden Karten mit Landschaft und Wort, und die Schaltfläche „Jetzt wiederholen“.",
+     "legende": "Die Karten des Tages zeigen sich, statt gezählt zu werden."
+    }
+   ],
+   "image": "Screenshots/lux_accueil_7410.png",
+   "image_alt": "Zweimal der Startbildschirm. 1. Vorher: Eine violette Karte meldet „12 Karten zu wiederholen“, und weiter unten bleibt eine Karte leer. 2. Nachher: oben das Tütchen mit dem Wort des Tages, dann die ersten drei zu wiederholenden Karten mit Landschaft und Wort, und die Schaltfläche „Jetzt wiederholen“.",
+   "image_legende": "Die Karten des Tages zeigen sich, statt gezählt zu werden.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.1.0"
+  },
   {
    "version": "74.0.0",
    "date": "2026-12-22",
@@ -169,48 +215,6 @@
    "image_alt": "Ein fertiges Wuertplaz-Gitter auf Normal: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee und Café.",
    "image_legende": "Wuertplaz nimmt seine Wörter jetzt aus dem LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.3.0"
-  },
-  {
-   "version": "73.2.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Kräizwuert fragt Wörter aus dem offiziellen Wörterbuch ab, nach Niveau geordnet",
-       "texte": "Die Gitter kommen jetzt aus dem LOD, und die Schwierigkeit folgt der Lernreihenfolge: „Leicht“ fragt nur Wörter aus den Lehrbüchern A1 und A2 ab, „Normal“ häufige Wörter, „Schwer“ geht bis zu den seltenen. Keine konjugierten Formen mehr und keine Wörter, die niemand lernt. Die leichten Gitter schöpfen aus dreimal mehr Wörtern als vorher."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Kräizwuert: Die letzte Spalte ragt nicht mehr über die Matte hinaus",
-       "texte": "Ein Gitter, das seine ganze Breite nutzte, wurde am rechten Rand abgeschnitten."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_kraizwuert_7320.png",
-     "alt": "Ein fertiges Kräizwuert-Gitter auf Normal: Verloscht, Hautdokter, Generéis, Zeitung, Opginn und weitere, alle zehn Spalten auf der Matte.",
-     "legende": "Kräizwuert nimmt seine Wörter jetzt aus dem LOD, nach Niveau."
-    }
-   ],
-   "image": "Screenshots/lux_kraizwuert_7320.png",
-   "image_alt": "Ein fertiges Kräizwuert-Gitter auf Normal: Verloscht, Hautdokter, Generéis, Zeitung, Opginn und weitere, alle zehn Spalten auf der Matte.",
-   "image_legende": "Kräizwuert nimmt seine Wörter jetzt aus dem LOD, nach Niveau.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
   }
  ]
 }

@@ -1,4 +1,37 @@
 {
+  "74.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Der Startbildschirm zeigt Ihre Karten des Tages, statt sie zu zählen",
+            "texte": "Die ersten drei zu wiederholenden Karten erscheinen so, wie sie sind, mit ihrer Landschaft und ihrem Wort; die Zahl steht rechts neben dem Titel."
+          },
+          {
+            "titre": "Das Wort des Tages steht an erster Stelle",
+            "texte": "Es ist die Geste des Tages, sie dauert zwei Sekunden, und sie ist jetzt das Erste, was man beim Öffnen der App sieht."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Keine leere Karte mehr auf dem Startbildschirm",
+            "texte": "Die Fortschrittskarte blieb manchmal bei ihren Auslassungspunkten, solange Ihr Verlauf gelesen wurde: Sie macht Platz, sie steht ohnehin schon in „Mäi Lëtzebuergesch“."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zweimal der Startbildschirm. 1. Vorher: Eine violette Karte meldet „12 Karten zu wiederholen“, und weiter unten bleibt eine Karte leer. 2. Nachher: oben das Tütchen mit dem Wort des Tages, dann die ersten drei zu wiederholenden Karten mit Landschaft und Wort, und die Schaltfläche „Jetzt wiederholen“.",
+        "legende": "Die Karten des Tages zeigen sich, statt gezählt zu werden."
+      }
+    ]
+  },
   "74.0.0": {
     "intro": "Ein neues Aussehen, Bildschirm für Bildschirm. Diese Version ändert den Rahmen.",
     "sections": [
