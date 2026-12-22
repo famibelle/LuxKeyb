@@ -9,6 +9,17 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.10.0] - 2026-12-22
+
+### ✨ Améliorations
+
+- **L'aide s'ouvre en grand** : le sommaire « Aide » n'est plus une boîte grise posée au milieu de l'écran, dont le dernier sujet était coupé. C'est un écran de l'application, avec « Toute la visite » en tête et les sujets rangés par thème sur des cartes de papier.
+- **Les filtres du carnet tiennent sur une rangée** : les jeux passent derrière une puce « Jeux », qui ouvre leur liste avec le nombre de cartes que chacun vous a données. Vos cartes commencent plus haut.
+
+### 🐛 Corrections
+
+- **Le nom d'un jeu se lit mieux sur sa puce** : sur le vert de Zuelwuert et le doré des cartes cadeaux, le blanc était trop pâle.
+
 ## [74.9.0] - 2026-12-22
 
 ### ✨ Améliorations
