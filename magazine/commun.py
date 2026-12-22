@@ -76,13 +76,17 @@ def vign(nom, c=None, vb='-56 -56 112 112', st='width:22mm;height:22mm'):
 
 
 # ---------- la carte du numéro ----------
-# Kanéngchen, telle qu'elle est imprimée (cartes-imprimables/boite/liste.csv, n° 014).
-# Pour changer de carte : cette ligne, cartes/c<n>.jpg de chaque numéro, et les textes des trois pages.
-# Ce mot de dix lettres, très rare, n'est tiré par aucun jeu de l'application (ni grille, ni
-# phrase, ni tirage) : la carte vient du code de la boîte, ou d'un ami qui la cède.
+# La carte du numéro : une par magazine, telle qu'elle est imprimée (cartes-imprimables/boite/liste.csv).
+# Elle doit être très rare sur le papier ET dans l'application (rang 9 000 et plus dans
+# luxemburgish_vivier.json), et se gagner dans un jeu : Wuertsich tire au hasard les mots de 3 à
+# 7 lettres du vivier (WordSearchGenerator.selectWordsForGrid). C'est vérifié ici.
 BOITE = [l.split(',') for l in (Path(__file__).resolve().parent.parent / 'cartes-imprimables/boite/liste.csv').read_text().splitlines()]
-assert ['014', 'Kanéngchen', 'Déieren', 'nom', '10', '3', 'Très rare', 'lapin'] in BOITE
-assert ['027', 'Ënn', 'Iessen', 'nom', '3', '1', 'Très rare', 'oignon'] in BOITE      # la comparaison des étoiles
+VIVIER = (Path(__file__).resolve().parent.parent / 'android_keyboard/app/src/main/assets/luxemburgish_vivier.json').read_text()
+def carte_du_numero(n, mot, paquet, force, cout, sens):
+    assert [n, mot, paquet, 'nom', str(force), str(cout), 'Très rare', sens] in BOITE, mot
+    mots, rangs = VIVIER.split('"rangs":')
+    assert f'["{mot}","n",' in mots and 3 <= len(mot) <= 7, mot
+    assert int(rangs.split(f'["{mot}",')[1].split(']')[0]) >= 9000, mot
 # où est chaque information sur la carte (mm, format 63 × 88), et de quel côté sort son repère
 # La fenêtre montre toujours un lieu du Luxembourg (Lieu, dans carnet/Paysages.kt), et son heure dit la rareté.
 # Ici STAD : le Grund vu de la Corniche (references/paysages/README.md).

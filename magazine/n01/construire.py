@@ -91,13 +91,14 @@ pages.append('<i data-titre="Les animaux, suite" hidden=""></i>' + '<img src="..
 
 # 6 la carte
 CIELC = [('soleil', 'den Dag', 'le jour', SOLEIL), ('lune', "d'Nuecht", 'la nuit', NUIT)]      # une carte très rare est toujours peinte la nuit
-pages.append(tete('La carte du numéro', 'Une carte très rare du jeu Wuertduell !', VIOLET) + carte_lue(14, 24, 54, 84, ('force', 'scene', 'nom', 'etoiles'))
- + boite(126, 52, 72, 62, """<div class="gros" style="font-size:27pt">d'Kanéngchen</div><div class="gsens" style="margin-bottom:3mm">le lapin</div>
-<table class="fiche" style="font-size:13.4pt"><tr><td style="width:24mm">Un lapin</td><td><b>eng Kanéngchen</b></td></tr><tr><td>Des lapins</td><td><b>Kanéngercher</b></td></tr></table>""")
- + boite(126, 112, 72, 68, lecture([('La Force', 'Compte les lettres : il y en a dix.'), ('La scène', 'Un vrai lieu du Luxembourg.'), ('Le mot', 'Lis-le à voix haute.'), ('Les étoiles', 'Quatre sur cinq : elle est très rare.')]))
- + boite(12, 183, 186, 52, '<h3>Derrière le lapin : le Grund</h3><p style="margin-bottom:2mm">Le Grund est un quartier de la ville de Luxembourg. Ses maisons se serrent au bord d\'une rivière, l\'Alzette. Tu le vois aussi en haut de cette page.</p><p style="margin-bottom:1mm"><b>Et sur la carte, quel moment est-ce ?</b></p><div class="ch" style="font-size:15pt;grid-template-columns:1fr 1fr">' + ''.join(f'<div style="flex-direction:row;gap:4mm;justify-content:center">{vign(n, c, st="width:12mm;height:12mm")}<span><b>{w}</b><small style="display:block">{f}</small></span><i style="margin:0"></i></div>' for n, w, f, c in CIELC) + '</div>', 'enc or')
- + boite(12, 239, 100, 40, "<h3>Où la trouver ?</h3><p><b>Dans la boîte</b> du Wuertduell : carte n° 014.</p><p style='margin:0'><b>Pas dans les jeux</b> de l'application ! Scanne le code de la boîte avec un adulte, ou demande à un ami de te la céder.</p>", 'enc', 'font-size:12pt;line-height:1.25')
- + boite(118, 239, 80, 40, '<h3>Dessine ton lapin</h3>', 'cadre'))
+carte_du_numero('005', 'Ameis', 'Déieren', 5, 2, 'fourmi')
+pages.append(tete('La carte du numéro', 'Une carte très rare du jeu Wuertduell !', VIOLET) + carte_lue(5, 24, 54, 84, ('force', 'scene', 'nom', 'etoiles'))
+ + boite(126, 52, 72, 62, """<div class="gros" style="font-size:27pt">d'Ameis</div><div class="gsens" style="margin-bottom:3mm">la fourmi</div>
+<table class="fiche" style="font-size:13.4pt"><tr><td style="width:24mm">Une fourmi</td><td><b>eng Ameis</b></td></tr><tr><td>Des fourmis</td><td><b>Ameisen</b></td></tr></table>""")
+ + boite(126, 112, 72, 68, lecture([('La Force', 'Compte les lettres : il y en a cinq.'), ('La scène', 'Un vrai lieu du Luxembourg.'), ('Le mot', 'Lis-le à voix haute.'), ('Les étoiles', 'Quatre sur cinq : elle est très rare.')]))
+ + boite(12, 183, 186, 52, '<h3>Derrière la fourmi : le Grund</h3><p style="margin-bottom:2mm">Le Grund est un quartier de la ville de Luxembourg. Ses maisons se serrent au bord d\'une rivière, l\'Alzette. Tu le vois aussi en haut de cette page.</p><p style="margin-bottom:1mm"><b>Et sur la carte, quel moment est-ce ?</b></p><div class="ch" style="font-size:15pt;grid-template-columns:1fr 1fr">' + ''.join(f'<div style="flex-direction:row;gap:4mm;justify-content:center">{vign(n, c, st="width:12mm;height:12mm")}<span><b>{w}</b><small style="display:block">{f}</small></span><i style="margin:0"></i></div>' for n, w, f, c in CIELC) + '</div>', 'enc or')
+ + boite(12, 239, 100, 40, "<h3>Où la trouver ?</h3><p><b>Dans l'application</b> : joue à Wuertsich, les mots cachés. Ses mots sont tirés au hasard : il faut beaucoup de chance !</p><p style='margin:0'><b>Dans la boîte</b> du Wuertduell : carte n° 005.</p>", 'enc', 'font-size:12pt;line-height:1.25')
+ + boite(118, 239, 80, 40, '<h3>Dessine ta fourmi</h3>', 'cadre'))
 
 # 7-8 regarde bien : la scène et ses questions partagent les mêmes données
 def scene():

@@ -67,7 +67,7 @@ ul,ol{margin:0}
 .essentiel li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 14px;font-size:15px}
 .essentiel strong{color:#fff}
 
-section{padding-block:44px 8px}h2{font-size:30px;color:var(--titre)}.texte{margin-top:10px;max-width:62ch}.numero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}.numero img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 26px rgba(0,0,0,.22)}.bouton{display:inline-block;margin:18px 10px 0 0;background:#C41627;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:12px 22px}.bouton.b2{background:#003876;border:1px solid #7FA6D0}.numero ul{margin-top:12px;padding-left:20px;display:grid;gap:4px}.carte img{border-radius:7.4%/5%}.une{display:block}.public{font-weight:700;color:var(--rouge-texte)}.pied{margin-top:44px;padding-block:24px;border-top:1px solid var(--filet);font-size:15px;color:var(--encre-douce)}@media(max-width:640px){.numero{grid-template-columns:1fr}.numero img{max-width:260px}}</style>
+section{padding-block:44px 8px}h2{font-size:30px;color:var(--titre)}.texte{margin-top:10px;max-width:62ch}.numero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}.numero img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 26px rgba(0,0,0,.22)}.bouton{display:inline-block;margin:18px 10px 0 0;background:#C41627;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:12px 22px}.bouton.b2{background:#003876;border:1px solid #7FA6D0}.numero ul{margin-top:12px;padding-left:20px;display:grid;gap:4px}.cartes{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.cartes li{display:flex;flex-direction:column}.cartes img{display:block;width:100%;height:auto;border-radius:7.4%/5%;box-shadow:0 8px 26px rgba(0,0,0,.22);margin-bottom:14px}.cartes .nom{font-family:var(--display);font-size:20px;color:var(--titre)}.une{display:block}.public{font-weight:700;color:var(--rouge-texte)}.pied{margin-top:44px;padding-block:24px;border-top:1px solid var(--filet);font-size:15px;color:var(--encre-douce)}@media(max-width:640px){.numero{grid-template-columns:1fr}.numero img{max-width:260px}.cartes{grid-template-columns:1fr}.cartes img{max-width:260px}}</style>
 </head>
 <body>
 <header class="ouverture">
@@ -140,20 +140,16 @@ section{padding-block:44px 8px}h2{font-size:30px;color:var(--titre)}.texte{margi
   </div>
 </section>
 <section id="carte" aria-labelledby="t-carte">
-  <div class="enveloppe numero carte">
-    <img src="magazine/carte-du-numero.webp" alt="Carte Kanéngchen, lapin : un lapin doré devant les maisons du Grund éclairées la nuit, dans un cadre d'or" width="600" height="880" loading="lazy">
-    <div>
-      <p class="public">La carte du numéro, dans les trois magazines</p>
-      <h2 id="t-carte">Kanéngchen, le lapin</h2>
-      <p class="texte">Chaque magazine présente une carte du Wuertduell, notre jeu de cartes. Celle-ci est très rare&nbsp;: quatre étoiles sur cinq et un cadre d'or.</p>
-      <ul>
-        <li><b>La scène</b>&nbsp;: derrière le lapin, c'est le Grund, la nuit, un quartier de Luxembourg-ville au bord de l'Alzette&nbsp;;</li>
-        <li><b>Sa Force</b>&nbsp;: 10, comme les dix lettres du mot&nbsp;;</li>
-        <li><b>Où la trouver</b>&nbsp;: dans la boîte de départ du jeu, carte n°&nbsp;014. Aucun jeu de l'application ne la donne.</li>
-      </ul>
-      <p class="texte">Pour apprendre à la lire, ouvrez la page&nbsp;6 du magazine des enfants, ou la page&nbsp;15 des magazines A1 et A2.</p>
-      <p><a class="bouton" href="precommande.html">Réserver la boîte</a><a class="bouton b2" href="regle-du-jeu.html">Lire la règle du jeu</a></p>
-    </div>
+  <div class="enveloppe">
+    <h2 id="t-carte">Les cartes du numéro</h2>
+    <p class="texte">Chaque magazine présente une carte très rare du Wuertduell, notre jeu de cartes, et vous apprend à la lire. Derrière le dessin, la scène montre toujours un lieu du Luxembourg. Ici, c'est le Grund, la nuit, au bord de l'Alzette.</p>
+    <ul class="cartes">
+      <li><img src="magazine/carte-ameis.webp" alt="Carte Ameis, la fourmi : une fourmi dorée devant les maisons du Grund éclairées la nuit, dans un cadre d'or" width="600" height="880" loading="lazy"><b class="nom">Ameis, la fourmi</b><a href="magazine/wuertschatz-n01.pdf">Les animaux</a><span>Enfants, page&nbsp;6</span></li>
+      <li><img src="magazine/carte-promm.webp" alt="Carte Promm, la prune : deux prunes dorées devant les maisons du Grund éclairées la nuit, dans un cadre d'or" width="600" height="880" loading="lazy"><b class="nom">Promm, la prune</b><a href="magazine/wuertschatz-a1-n01.pdf">Un samedi en ville</a><span>A1, page&nbsp;15</span></li>
+      <li><img src="magazine/carte-delfin.webp" alt="Carte Delfin, le dauphin : un dauphin doré devant les maisons du Grund éclairées la nuit, dans un cadre d'or" width="600" height="880" loading="lazy"><b class="nom">Delfin, le dauphin</b><a href="magazine/wuertschatz-a2-n01.pdf">Un week-end au vert</a><span>A2, page&nbsp;15</span></li>
+    </ul>
+    <p class="texte"><b>Où les trouver&nbsp;?</b> Dans l'application, en jouant à Wuertsich, les mots cachés. Ses mots sont tirés au hasard&nbsp;: il faut beaucoup de chance. Elles sont aussi dans la boîte de départ du Wuertduell.</p>
+    <p><a class="bouton" href="precommande.html">Réserver la boîte</a><a class="bouton b2" href="regle-du-jeu.html">Lire la règle du jeu</a></p>
   </div>
 </section>
 <section aria-labelledby="t-lire">

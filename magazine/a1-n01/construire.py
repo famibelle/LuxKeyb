@@ -19,7 +19,7 @@ pages.append(couverture('A1', 'Le magazine pour débuter en luxembourgeois', 'Un
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'À la boulangerie'), (6, 'La règle du numéro', 'Le n qui disparaît'), (7, 'Quatre verbes pour tout dire', 'Être, avoir, aller, prendre'), (8, 'Les nombres', 'Compter et payer'),
-       (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés', 'Dix mots du numéro'), (15, 'La carte du numéro', 'Kanéngchen, le lapin'), (16, 'Les solutions', 'Et pour continuer')]
+       (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés', 'Dix mots du numéro'), (15, 'La carte du numéro', 'Promm, la prune'), (16, 'Les solutions', 'Et pour continuer')]
 pages.append('<div class="colonne">' + decor('stad_haut', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(LEA, 34, 280, 1.15), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, '<div class="moien">Moien !</div><p class="gd">Vous vivez au Luxembourg, vous y travaillez, ou vous aimez quelqu\'un qui y a grandi. Vous connaissez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
  + boite(76, 88, 122, 190, ''.join(f'<div class="som"><b>{orne("medaillon", "")}<span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM))
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>commander un café et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une vraie petite histoire</li></ul>", 'clair')
@@ -142,15 +142,16 @@ pages.append(rub('Mots croisés', 'Dix mots du numéro', 'Les accents comptent :
  + boite(12, 206, 90, 74, '<h2>Horizontalement</h2>' + defs('h'), 'clair df') + boite(108, 206, 90, 74, '<h2>Verticalement</h2>' + defs('v'), 'clair df'))
 
 # 15 la carte du numéro
-lod("d'Kanner wënsche sech eng Kanéngchen als Hausdéier")
+lod("d'Tatta huet Gebeess mat Prommen aus hirem Bongert gekacht")
 lod('ech wunnen am Gronn')
 SCENE = [('Kierch', "l'église"), ('Haus', 'la maison'), ('Waasser', "l'eau"), ('Nuecht', 'la nuit')]
-pages.append(rub('La carte du numéro', 'Kanéngchen, le lapin', 'Une carte très rare du <b>Wuertduell</b>, notre jeu de mots à deux. Comment la lire ?')
- + carte_lue(14, 24, 61, 70, ('force', 'scene', 'nom', 'nature', 'cout', 'etoiles'))
- + boite(110, 61, 88, 98, lecture([('Sa Force : 10', 'Le mot a dix lettres.'), ('La scène', 'Un lieu du Luxembourg : ici, le Grund.'), ('Le mot', 'Lisez-le à voix haute avant de jouer.'), ('Nom féminin', '<b class="lb" style="display:inline">d\'Kanéngchen</b>, <b class="lb" style="display:inline">eng Kanéngchen</b>.'), ('Son coût : trois pièces', 'Ce que vous payez pour la poser.'), ('Quatre étoiles sur cinq', 'Très rare : cadre d\'or, scène de nuit.')]), '', 'display:flex;align-items:center')
- + boite(12, 212, 90, 46, """<h2>À retenir</h2><p><b class="lb">D'Kanner wënsche sech eng Kanéngchen als Hausdéier.</b><br>Les enfants aimeraient un lapin à la maison.</p><p style='margin:0'><b class="lb">Ech wunnen am Gronn.</b> J'habite au Grund.</p>""", 'jaune', 'font-size:11.8pt')
- + boite(108, 212, 90, 46, """<h2>Où la trouver</h2><p><b>Dans la boîte.</b> La boîte de départ du Wuertduell, paquet Déieren, carte n° 014. En précommande sur notre site.</p><p><b>Dans l'application.</b> Aucun jeu ne la donne. Scannez le code de la boîte, ou demandez à un ami de vous la céder.</p>""", 'clair', 'font-size:11.8pt')
- + boite(12, 169, 186, 35, """<h2>La scène : le Grund, la nuit</h2><p style="margin-bottom:1.6mm">Derrière le lapin, un vrai lieu : le <b>Grund</b>, <b class="lb">de Gronn</b>, un quartier de Luxembourg-ville. Ses maisons longent l'<b>Alzette</b>, au pied du rempart et de la ville haute. Le même lieu, de jour, ouvre cette page.</p><div class="mots">""" + ''.join(f'<span><b class="lb">{article(w)}</b> {f}</span>' for w, f in SCENE) + '</div>', 'clair', 'font-size:11.8pt')
+carte_du_numero('032', 'Promm', 'Iessen', 5, 2, 'prune')
+pages.append(rub('La carte du numéro', 'Promm, la prune', 'Une carte très rare du <b>Wuertduell</b>, notre jeu de mots à deux. Comment la lire ?')
+ + carte_lue(32, 24, 61, 70, ('force', 'scene', 'nom', 'nature', 'cout', 'etoiles'))
+ + boite(110, 61, 88, 98, lecture([('Sa Force : 5', 'Le mot a cinq lettres.'), ('La scène', 'Un lieu du Luxembourg : ici, le Grund.'), ('Le mot', 'Lisez-le à voix haute avant de jouer.'), ('Nom féminin', '<b class="lb" style="display:inline">d\'Promm</b>, <b class="lb" style="display:inline">eng Promm</b>.'), ('Son coût : deux pièces', 'Ce que vous payez pour la poser.'), ('Quatre étoiles sur cinq', 'Très rare : cadre d\'or, scène de nuit.')]), '', 'display:flex;align-items:center')
+ + boite(12, 212, 90, 46, """<h2>À retenir</h2><p><b class="lb">D'Tatta huet Gebeess mat Prommen aus hirem Bongert gekacht.</b><br>La tante a fait de la confiture avec les prunes de son verger.</p><p style='margin:0'><b class="lb">Ech wunnen am Gronn.</b> J'habite au Grund.</p>""", 'jaune', 'font-size:11.8pt')
+ + boite(108, 212, 90, 46, """<h2>Où la trouver</h2><p><b>Dans l'application.</b> Jouez à Wuertsich, les mots cachés. Ses mots sont tirés au hasard : il faut beaucoup de chance.</p><p><b>Dans la boîte.</b> La boîte de départ du Wuertduell, paquet Iessen, carte n° 032.</p>""", 'clair', 'font-size:11.8pt')
+ + boite(12, 169, 186, 35, """<h2>La scène : le Grund, la nuit</h2><p style="margin-bottom:1.6mm">Derrière la prune, un vrai lieu : le <b>Grund</b>, <b class="lb">de Gronn</b>, un quartier de Luxembourg-ville. Ses maisons longent l'<b>Alzette</b>, au pied du rempart et de la ville haute. Le même lieu, de jour, ouvre cette page.</p><div class="mots">""" + ''.join(f'<span><b class="lb">{article(w)}</b> {f}</span>' for w, f in SCENE) + '</div>', 'clair', 'font-size:11.8pt')
  + boite(12, 266, 186, 15, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Partagez les cartes des pages 9 et 10. Chacun en retourne une et lit son mot. Le plus long gagne les deux.</p>", 'jaune'))
 
 # 16 solutions
