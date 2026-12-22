@@ -41,7 +41,15 @@ SOM = [(3, 'Le message caché', 'crayon', CIEL), (4, 'Les animaux', 'oeil', SAPI
 PIC = dict(crayon='<path d="M4 20L6 14L17 3L21 7L10 18Z M6 14L10 18" fill="none"/>', oeil='<path d="M2 12Q12 2 22 12Q12 22 2 12Z" fill="none"/><circle cx="12" cy="12" r="3.4"/>',
            ciseaux='<circle cx="6" cy="18" r="3" fill="none"/><circle cx="18" cy="18" r="3" fill="none"/><path d="M8 16L17 3M16 16L7 3" fill="none"/>', cartes='<rect x="4" y="5" width="10" height="15" rx="2" fill="none"/><path d="M11 3L19 5L16 19" fill="none"/>')
 lig = ''.join(f'<div class="som"><span class="pn"><b>{p}</b></span><span>{t}</span><svg viewBox="0 0 24 24" class="pic" style="color:{k}">{PIC[i]}</svg></div>' for p, t, i, k in SOM)
-c = m('chat', 34, 272, 34) + m('chien', 82, 270, 44) + m('lapin', 122, 276, 26) + m('fourmi', 182, 268, 13) + m('fourmi', 166, 269, 13) + m('fourmi', 150, 268, 13)
+def terrain(d, fond):
+    return ''.join(f'<path d="{d}" transform="translate(0 {-q})" fill="#10202A" opacity=".09"/>' for q in (1.6, 2.6, 3.6)) + f'<path d="{d}" transform="translate(0 -.9)" fill="{TRANCHE}"/><path d="{d}" fill="{fond}"/>'
+def herbes(x0, x1, y0, y1, n, coul):
+    o = ''
+    for _ in range(n):
+        x, y = brins.uniform(x0, x1), brins.uniform(y0, y1); o += f'M{x:.1f} {y:.1f}l-1.6-4M{x:.1f} {y:.1f}l.3-5M{x:.1f} {y:.1f}l2-3.6'
+    return f'<path d="{o}" stroke="{coul}" stroke-width=".7" stroke-linecap="round" fill="none"/>'
+brins = random.Random(5)
+c = terrain('M-4 270C40 264 90 272 130 267S190 265 214 269V300H-4Z', '#5FA53C') + herbes(4, 120, 276, 294, 16, '#4A8B2C') + m('chat', 30, 271, 34) + m('chien', 80, 267, 44) + m('lapin', 118, 275, 26) + m('fourmi', 184, 274, 13) + m('fourmi', 168, 274.5, 13) + m('fourmi', 152, 274, 13)
 pages.append('<div class="bas">' + decor('conzefenn_commun', 'width:100%;height:100%;display:block', '50% 88%') + dechire() + '</div>' + plein(c) + f'''<div class="moien">Moien !</div>
 {boite(12, 43, 186, 38, "<p><b>Moien</b>, ça veut dire <b>bonjour</b> en luxembourgeois.</p><p>Dans ce magazine, tu vas chercher, dessiner, découper et jouer. Et à chaque page, tu apprends des mots nouveaux. Prends un crayon, c'est parti !</p>", 'texte')}
 {boite(12, 82, 186, 164, '<h2>Dans ce numéro</h2>' + lig)}''')
@@ -78,17 +86,27 @@ pages.append(tete('Le message caché', "Trouve d'où vient chaque petit morceau.
              + boite(12, 186, 186, 66, frag, 'frags') + boite(12, 262, 186, 14, '<b>Tu as trouvé ?</b> Lis la phrase à voix haute !', 'texte', 'text-align:center'))
 
 # 4-5 imagier, une seule scène sur deux pages
-c = f'<path d="M0 252Q60 240 120 248Q230 262 296 297H0Z" fill="{TRANCHE}"/><path d="M0 254Q60 242 120 250Q228 264 288 297H0Z" fill="#2FB3D0"/>'
-POS = dict(Hond=(62, 126, 62), Kaz=(148, 132, 52), Päerd=(62, 200, 66), Fësch=(104, 262, 46), Kallef=(150, 206, 56), Léiw=(352, 130, 62), Elefant=(262, 138, 72), Kanéngchen=(252, 224, 48), Bei=(318, 192, 34), Ameis=(366, 230, 40))
+# Le décor donne le ciel et la forêt ; le sol est en collines nettes, pour que chaque animal ait les pieds sur l'herbe.
+# Les grands au fond, les petits devant. Les deux animaux venus de loin ont leur colline dorée et leur arbre.
+c = terrain('M-4 124C60 114 130 128 210 120S360 116 424 122V300H-4Z', '#86B94A') + herbes(4, 192, 134, 172, 26, '#6FA338')
+c += terrain('M190 192C202 152 232 128 284 122S390 116 424 118V300H190Z', '#E8BC5E') + herbes(236, 416, 134, 176, 22, '#C9963A')
+c += f'<path d="M324 134Q327 116 322 104M325 118Q329 110 336 105" stroke="#7A4A22" stroke-width="2.6" fill="none" stroke-linecap="round"/>' + terrain('M300 104Q302 95 314 94Q326 86 340 93Q353 94 354 103Q328 108 300 104Z', '#5E8F35')
+c += terrain('M-4 184C50 174 110 188 200 180S340 176 424 186V300H-4Z', '#5FA53C') + herbes(4, 416, 196, 236, 46, '#4A8B2C')
+c += terrain('M190 262C250 244 340 250 424 244V300H190Z', '#47902F') + herbes(300, 416, 256, 262, 8, '#36761F')
+c += f'<path d="M-4 250Q60 239 130 246Q236 258 300 300H-4Z" fill="{TRANCHE}"/><path d="M-4 252Q60 241 130 248Q234 260 292 300H-4Z" fill="#2FB3D0"/>' + ''.join(f'<path d="M{x} {y}q4-2.4 8 0t8 0" stroke="#BFEAF2" stroke-width=".9" fill="none" stroke-linecap="round"/>' for x, y in ((24, 262), (48, 280), (150, 264), (168, 284), (222, 284)))
+c += '<path d="M272 188C282 178 286 200 294 192" stroke="#FFFDF5" stroke-width="1" stroke-dasharray="0 2.6" stroke-linecap="round" fill="none"/><ellipse cx="312" cy="222" rx="9" ry="1.4" fill="#10202A" opacity=".16"/>'
+# animal : milieu, ligne des pieds, taille
+POS = dict(Päerd=(58, 157, 76), Kallef=(154, 157, 60), Elefant=(266, 159, 84), Léiw=(376, 159, 62), Hond=(52, 215, 54), Kaz=(150, 215, 44), Kanéngchen=(248, 217, 40), Bei=(312, 199, 34), Ameis=(376, 224, 38), Fësch=(108, 272, 48))
 et = {4: '', 5: ''}
-for w, (x, y, t_) in POS.items():
-    n, a, f = PAR[w]; c += m(n, x, y, t_)
+for w, (x, pied, t_) in POS.items():
+    n, a, f = PAR[w]; vole = w in ('Bei', 'Fësch')
+    if not vole: c += f'<ellipse cx="{x}" cy="{pied}" rx="{t_*.46:.1f}" ry="{t_*.045:.1f}" fill="#10202A" opacity=".2"/>'
+    c += m(n, x, pied - t_ * (.2 if vole else .475), t_)
     p, xx = (4, x) if x < 210 else (5, x - 210)
-    yy = y + t_ * (.5 if w not in ('Bei', 'Fësch') else .27) + (1 if w != 'Fësch' else -1)
-    et[p] += f'<div class="etiq" style="left:{xx-26}mm;top:{yy}mm"><b>{a}</b><small>{f}</small></div>'
-c += ''.join(fleur(x, y, k) for x, y, k in [(304, 214, ROSE), (326, 216, '#fff'), (292, 262, ROUGE), (340, 268, ROSE), (398, 262, '#fff'), (222, 270, SOLEIL), (384, 210, ROSE)])
+    et[p] += f'<div class="etiq" style="left:{xx-26}mm;top:{pied+2.5}mm"><b>{a}</b><small>{f}</small></div>'
+c += ''.join(fleur(x, y, k) for x, y, k in [(341, 198, ROSE), (348, 202, '#fff'), (336, 205, SOLEIL), (12, 226, ROUGE), (98, 208, '#fff'), (196, 232, ROSE), (222, 204, SOLEIL), (288, 236, ROUGE), (406, 232, '#fff'), (100, 190, SOLEIL), (412, 200, ROSE)])
 pages.append('<img src="../decors/pre_double.jpg" style="position:absolute;top:0;left:0;width:420mm;height:297mm;object-fit:cover">' + plein(c, '0 0 210 297') + tete('Les animaux', "Montre un animal et dis son nom à voix haute.", SAPIN) + et[4])
-pages.append('<i data-titre="Les animaux, suite" hidden=""></i>' + '<img src="../decors/pre_double.jpg" style="position:absolute;top:0;right:0;width:420mm;height:297mm;object-fit:cover">' + plein(c, '210 0 210 297') + et[5] + f'<div class="bulle" style="left:14mm;top:14mm;width:120mm"><b>À toi !</b> Quel est ton animal préféré ? Et le mot le plus long ?</div>'
+pages.append('<i data-titre="Les animaux, suite" hidden=""></i>' + '<img src="../decors/pre_double.jpg" style="position:absolute;top:0;right:0;width:420mm;height:297mm;object-fit:cover">' + plein(c, '210 0 210 297') + et[5] + f'<div class="bulle" style="left:14mm;top:46mm;width:120mm"><b>À toi !</b> Quel est ton animal préféré ? Et le mot le plus long ?</div>'
              + f'<div class="bulle" style="left:92mm;top:266mm;width:106mm"><b>d\'Déier</b> : l\'animal. <b>d\'Déieren</b> : les animaux.</div>')
 
 # 6 la carte
