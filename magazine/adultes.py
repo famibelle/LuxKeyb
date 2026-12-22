@@ -219,13 +219,14 @@ def regles(*debuts):
     return ''.join(r for r in re.findall(r'[^{}]+\{[^{}]*\}', CSS) if r.strip().startswith(debuts))
 def folio(i, serie, geste):
     return f'<div class="folio {"d" if i % 2 or i == 2 else "g"}"><span><b>{i}</b></span>{serie}' + (f' · {geste}' if geste else '') + '</div>'
-def ecrire(ici, pages, titre, suite, serie='a1'):
-    """[suite] : pour chaque page, le paysage de son bandeau et ce qu'on y fait."""
+def ecrire(ici, pages, titre, suite, serie='a1', numeros=None):
+    """[suite] : pour chaque page, le paysage de son bandeau et ce qu'on y fait. [numeros] : pour une maquette, les seules pages montrées."""
+    numeros = numeros or range(1, 17)
     corps = ''
-    for i, (p, (lieu, geste)) in enumerate(zip(pages, suite), 1):
+    for i, p, (lieu, geste) in zip(numeros, pages, suite):
         extra = {1: ' couv', 16: ' dos16'}.get(i, '')
         corps += f'<section class="page{extra}">' + p.replace('@D@', lieu) + (folio(i, titre.replace(', ', ' · '), geste) if 1 < i < 16 else '') + '</section>'
     corps = re.sub(r' ([?!:;»€])', '\u00a0\\1', corps).replace('« ', '«\u00a0').replace('@M@', 'bronze')
-    assert len(pages) == len(suite) == 16 and '@' not in corps and '—' not in corps and '–' not in corps
+    assert len(pages) == len(suite) == len(numeros) and '@' not in corps and '—' not in corps and '–' not in corps
     (ici / 'index.html').write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{titre}</title><style>{CSS}:root{{{PALETTES[serie]}}}</style></head><body>{corps}</body></html>')
-    print('16 pages')
+    print(len(pages), 'pages')
