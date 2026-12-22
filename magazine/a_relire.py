@@ -10,7 +10,7 @@ MOTIFS = r'<div class="bul[^>]*>(.*?)</div>|<p class="[gd]">(.*?)<small|<b class
 FR = re.compile(r"[àèêùçœ]|\b(le|la|les|vous|une?|pour|son|ce|mots|puis|grand|ou)\b", re.I)
 for n, t in (('a1-n01', 'A1, « Un samedi en ville »'), ('a2-n01', 'A2, « Un week-end au vert »')):
     o += ['', f'## {t}', '']; vu = set()
-    for i, p in enumerate((RACINE / f'magazine/{n}/index.html').read_text().split('<section class="page">')[1:], 1):
+    for i, p in enumerate(re.split(r'<section class="page[^>]*>', (RACINE / f'magazine/{n}/index.html').read_text())[1:], 1):
         l = []
         for g in re.finditer(MOTIFS, p, re.S):
             x = next(z for z in g.groups() if z is not None)
@@ -20,4 +20,5 @@ for n, t in (('a1-n01', 'A1, « Un samedi en ville »'), ('a2-n01', 'A2, « Un w
                 if FR.search(f) or not re.search(r'[.!?…]$|^(E Weekend|Dem Léa)', f) and i != 16: continue
                 vu.add(f); l.append(f)
         if l: o += [f'**Page {i}**', ''] + [f'- [ ] {f}' for f in l] + ['']
+assert sum(f.startswith('- [ ]') for f in o) > 50, 'liste presque vide : la structure des pages a changé'
 (RACINE / 'magazine/A-RELIRE.md').write_text('\n'.join(o).rstrip() + '\n')

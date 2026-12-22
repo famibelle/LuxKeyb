@@ -13,33 +13,17 @@ sys.path.insert(0, str(ICI.parent))
 from adultes import *
 pages = []
 DAME = dict(peau='#EFC3A0', chev='#B9BEC6', haut='#7A4FB5', long=True)
-SOMBRE = '#16713B'
-sil = lambda n, c=NUIT, t='24mm': svg('-52 -52 104 104', m(n, 0, 0, 88, c, bord=False), f'width:{t};height:{t};margin:0 auto')
-def sapins(y, graine, w=210, n=16, c=SOMBRE, t=(18, 30)):
-    r = random.Random(graine); o = ''
-    for i in range(n):
-        x, h = (i + r.uniform(.1, .9)) * w / n, r.uniform(*t)
-        o += f'<path d="M{x:.1f} {y-h:.1f}L{x+h*.27:.1f} {y:.1f}H{x-h*.27:.1f}Z" fill="{c}"/>'
-    return o
-def bus(x, y, k=1):
-    f = ''.join(f'<rect x="{5+i*11}" y="-19" width="9" height="8" rx="1.2" fill="#CFEFFB"/>' for i in range(5))
-    return f'<g transform="translate({x} {y}) scale({k})"><rect y="-23" width="62" height="20" rx="3.4" fill="{ROUGE}" stroke="#fff" stroke-width="1.4"/>{f}<path d="M0-7H62" stroke="#fff"/><circle cx="13" cy="-2.4" r="3.6" fill="{NUIT}"/><circle cx="49" cy="-2.4" r="3.6" fill="{NUIT}"/></g>'
 
 # 1 couverture
-c = f'<rect width="210" height="297" fill="#BFE6F5"/><circle cx="46" cy="136" r="20" fill="{SOLEIL}"/>' + nuage(176, 74, 1.1) + nuage(98, 112, .8)
-c += f'<path d="M0 190Q34 160 74 176Q126 128 168 138Q196 144 210 160V297H0Z" fill="{SAPIN}"/>' + chateau(118, 114, .62)
-c += sapins(190, 3, n=13) + f'<path d="M0 190Q60 178 110 188T210 182V297H0Z" fill="{HERBE}"/><path d="M0 212Q100 200 210 214V226Q100 212 0 224Z" fill="{FONCE}"/>' + bus(126, 215, 1.05)
-c += f'<path d="M0 262Q60 246 120 256T210 250V297H0Z" fill="{SAPIN}"/>' + pp(LEA, 44, 270, 1.35) + pp(TOM, 92, 274, 1.35, inv=True)
-pages.append(plein(c) + '''<div class="ctitre">Wuertschatz</div><div class="csous">Le magazine pour avancer en luxembourgeois</div>
-<div class="cniv"><b>A2</b><span>adultes</span></div><div class="cgros">Un week-end<br>au vert</div>
-<div class="cacc" style="top:262mm"><b>Raconter hier</b>Le passé en une page</div><div class="cacc" style="top:278mm"><b>Demander son chemin</b>Et comprendre la réponse</div>''')
+pages.append(couverture(1, 'A2', 'Le magazine pour avancer en luxembourgeois', 'Un week-end au vert', 'veianen_commun', 'bus', 'argent',
+    [('Raconter hier', 'Le passé en une page'), ('Demander son chemin', 'Et comprendre la réponse'), ('Douze cartes', 'À découper et à garder')]))
 
 # 2 édito et sommaire
 SOM = [(3, 'Une invitation', 'Proposer, accepter, refuser'), (4, 'Une scène, six répliques', 'Demander son chemin'), (6, 'La règle du numéro', 'Hunn ou sinn, pour parler du passé'), (7, 'À vous de raconter', "Le passé, en s'exerçant"), (8, 'Comparer', 'Plus grand, moins cher, le meilleur'),
        (9, 'Douze cartes à découper', 'Le vocabulaire du week-end'), (11, 'La météo', "Et ce qu'on fait quand il pleut"), (12, 'Lecture', 'Un week-end dans le Nord'), (14, 'Mots croisés', 'Onze mots du numéro'), (15, 'Dire pourquoi', 'Le verbe part au bout'), (16, 'Les solutions', 'Et pour continuer')]
 pages.append('<div class="bande"></div>' + boite(76, 16, 122, 66, '<div class="moien">Moien !</div><p class="gd">Vous savez commander un café et dire l\'heure. Mais le lundi, on vous demande : « Et ce week-end ? » Ce numéro vous donne de quoi répondre. Léa et Tom partent deux jours dans le nord du pays. Partez avec eux.</p>')
  + boite(76, 88, 122, 190, ''.join(f'<div class="som"><b>{p}</b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM))
- + boite(10, 18, 52, 108, "<h2>À la fin, vous saurez</h2><ul><li>inviter quelqu'un, et répondre</li><li>demander votre chemin</li><li>raconter ce que vous avez fait</li><li>comparer deux choses</li><li>parler de la météo</li><li>dire pourquoi</li></ul>", 'clair')
+ + boite(10, 18, 52, 108, "<h2>Vous saurez</h2><ul><li>inviter quelqu'un, et répondre</li><li>demander votre chemin</li><li>raconter ce que vous avez fait</li><li>comparer deux choses</li><li>parler de la météo</li><li>dire pourquoi</li></ul>", 'clair')
  + boite(10, 134, 52, 96, '<h2>Mode d\'emploi</h2><p><b class="lb">En rouge</b>, le luxembourgeois. Lisez-le à voix haute.</p><p>Essayez de comprendre avant de regarder la traduction.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 16.</p>', 'clair'))
 
 # 3 l'invitation
@@ -56,12 +40,8 @@ pages.append(rub('Une invitation', 'Hues du Loscht?', "Littéralement : « As-tu
 lod('entschëllegt, Monsieur, kéint Dir mir soen, wéi vill Auer et ass?'); lod('fuer nach e Stéck riichtaus an dann op der nächster Kräizung no riets!')
 PAN = [('g', "Entschëllegt, kéint Dir mir soen, wou d'Schlass ass?", "Excusez-moi, pourriez-vous me dire où est le château ?"), ('d', "Jo, gär. Gitt riichtaus bis bei d'Kräizung.", "Oui, volontiers. Allez tout droit jusqu'au carrefour."),
        ('g', 'An dann?', 'Et ensuite ?'), ('d', "Dann no lénks, laanscht d'Kierch.", "Ensuite à gauche, le long de l'église."), ('g', 'Ass et wäit?', "C'est loin ?"), ('d', 'Nee, zéng Minutten zu Fouss. E\u00a0schéine Weekend!', 'Non, dix minutes à pied. Bon week-end !')]
-FOND = ['#DDF1FA', '#FFE59A', '#CFEBDD'] * 2
-def case(i):
-    o = f'<rect y="-15" width="90" height="85" fill="{FOND[i]}"/><path d="M0 44Q30 20 62 30T90 34V70H0Z" fill="#A4D65E"/>' + chateau(33, 13, .26) + sapins(46, i + 2, 90, 9, SAPIN, (8, 14))
-    o += f'<path d="M0 48Q45 42 90 48V70H0Z" fill="{HERBE}"/>' + pp(LEA, 20, 60, .82) + pp(DAME, 70, 60, .8, inv=True)
-    return f'<div class="pan">{svg("0 -14 90 84", o, "width:100%;border-radius:3mm")}<div class="bul {PAN[i][0]}">{PAN[i][1]}</div><p><b>{i+1}</b> {PAN[i][2]}</p></div>'
-pages.append(rub('Une scène, six répliques', 'Demander son chemin', 'Léa est à Vianden, <b class="lb">Veianen</b> en luxembourgeois. Elle cherche le château.') + boite(12, 58, 186, 222, ''.join(case(i) for i in range(4)), 'pans'))
+case = lambda i: pan(i + 1, *PAN[i], 'veianen_commun', pp(LEA, 20, 58, .86) + pp(DAME, 70, 58, .84, inv=True), '88% 100%')
+pages.append(rub('Une scène, six répliques', 'Demander son chemin', 'Léa est à Vianden, <b class="lb">Veianen</b> en luxembourgeois. Elle cherche le château.') + boite(12, 60, 186, 220, ''.join(case(i) for i in range(4)), 'pans'))
 # le plan : une rue, trois carrefours, un lieu à chaque bout
 LIEUX = {(1, 'riets'): ("d'Kierch", 'eglise'), (1, 'lénks'): ('de Camping', 'tente'), (2, 'riets'): ('de Restaurant', 'restaurant'), (2, 'lénks'): ("d'Schoul", 'ecole'), (3, 'riets'): ('de Séi', 'lac'), (3, 'lénks'): ('den Hotel', 'lit')}
 ORD = {1: 'éischter', 2: 'zweeter', 3: 'drëtter'}
@@ -70,10 +50,10 @@ def plan():
     o = f'<rect width="90" height="96" rx="3" fill="#E6F2DA"/><path d="M45 0V96M0 76H90M0 47H90M0 18H90" stroke="#fff" stroke-width="7"/><circle cx="45" cy="91" r="3.4" fill="{ROUGE}"/><path d="M45 86V80M42.6 82.4L45 79.6L47.4 82.4" stroke="{ROUGE}" stroke-width="1.4" fill="none"/>'
     for (n, d), (t, i) in LIEUX.items():
         x, y = (72 if d == 'riets' else 18), 76 - 29 * (n - 1)
-        o += m(i, x, y - 10, 11, NUIT, bord=False) + f'<text x="{x}" y="{y+1.4}" text-anchor="middle" font-size="4.4" font-weight="700" fill="{CORAIL}">{t}</text>'
+        o += piece(i, x, y - 10, 11, '#E9C48A') + f'<text x="{x}" y="{y+1.4}" text-anchor="middle" font-size="4.4" font-weight="700" fill="{CORAIL}">{t}</text>'
     return svg('0 0 90 96', o, 'width:90mm;height:96mm')
 iti = lambda n, d: f'Gitt riichtaus. Op der {ORD[n]} Kräizung gitt Dir no {d}.'
-pages.append(boite(12, 16, 186, 104, ''.join(case(i) for i in (4, 5)), 'pans')
+pages.append('<i data-titre="Demander son chemin, suite" hidden=""></i>' + boite(12, 16, 186, 104, ''.join(case(i) for i in (4, 5)), 'pans')
  + boite(12, 126, 90, 96, plan()) + boite(108, 126, 90, 96, '<h2><span class="cr">✎</span> Où arrivez-vous ?</h2><p>Un autre village. Partez du point rouge.</p>' + ''.join(f'<p class="lb" style="margin-bottom:0">{i}. {iti(*x)}</p><p class="lig"><i></i></p>' for i, x in enumerate(ITI, 1)), 'exo')
  + boite(12, 230, 90, 50, '<h2>Les mots du chemin</h2><table class="voc">' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in [('riichtaus', 'tout droit'), ('no lénks', 'à gauche'), ('no riets', 'à droite')]) + '</table>', 'jaune')
  + boite(108, 230, 90, 50, "<h2><span class='cr'>✎</span> Et l'hôtel ?</h2><p>Expliquez le chemin à Léa.</p><p class='lig'><i></i></p><p class='lig'><i></i></p>", 'exo'))
@@ -125,20 +105,20 @@ pages.append(rub('Comparer', 'Plus grand, moins cher', 'Une seule recette : <b c
 # 9-10 douze cartes
 CARTES = [('foret', 'Bësch', 'la forêt', 'Mir sinn an de Bësch gaangen.'), ('lac', 'Séi', 'le lac', 'Mir sinn ëm de Séi gaangen.'), ('chevreuil', 'Réi', 'le chevreuil', 'Ech hunn e Réi gesinn.'), ('soleil', 'Sonn', 'le soleil', "Haut schéngt d'Sonn."), ('pluie', 'Reen', 'la pluie', 'Et huet de ganzen Dag gereent.'), ('flocon', 'Schnéi', 'la neige', 'An der Nuecht huet et geschneit.'),
           ('valise', 'Wallis', 'la valise', 'Ech hu meng Wallis gepak.'), ('cle', 'Schlëssel', 'la clé', 'Ech hunn de Schlëssel fonnt.'), ('chaussure', 'Schong', 'la chaussure', 'Ech hunn nei Schong kaaft.'), ('eglise', 'Kierch', "l'église", 'Mir treffen eis virun der Kierch.'), ('telephone', 'Handy', 'le portable', 'Ech hu mäin Handy vergiess.'), ('photo', 'Foto', 'la photo', 'Ech hunn eng Foto gemaach.')]
-CC = [SAPIN, NUIT, ROUGE, NUIT]
+PAYS = 'felsmillen ourdall veianen conzefenn'.split()
 def grille(dos):
     o = ''
     for i, (n, w, f, p) in enumerate(CARTES):
-        assert trouve(TRAD, w); col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 27 + li * 64
-        o += boite(x, y, 62, 64, f'<b>{f}</b><p>{p}</p>' if dos else svg('-52 -52 104 104', m(n, 0, 0, 90, CC[li], bord=False), 'width:32mm;height:32mm;margin:4mm auto 2mm') + f'<b>{article(w)}</b>', 'fc' + (' dos' if dos else ''))
+        assert trouve(TRAD, w); col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
+        o += boite(x, y, 62, 64, f'<b>{f}</b><p>{p}</p>' if dos else minicarte(i, n, article(w), genre(w), 'mini_' + PAYS[li], 'argent'), 'fc' + (' dos' if dos else ' rec'))
     return o
-pages.append('<div class="rub">À découper : douze cartes</div>' + grille(False))
-pages.append('<div class="rub">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+pages.append('<div class="rub seul">À découper : douze cartes</div>' + grille(False))
+pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
 
 # 11 la météo
 def ic(k, t='22mm'):
     n = f'<path d="M-30 16a14 14 0 0 1 3-28 21 21 0 0 1 39-7 17 17 0 0 1 21 14 11 11 0 0 1-2 21Z" fill="{GRIS}"/>'
-    v = ''.join(f'<path d="M-34 {y}H{x}Q{x+13} {y} {x+12} {y-10}Q{x+8} {y-19} {x-3} {y-13}" fill="none" stroke="{NUIT}" stroke-width="5.5" stroke-linecap="round"/>' for y, x in ((-4, 14), (18, 22)))
+    v = ''.join(f'<path d="M-34 {y}H{x}Q{x+13} {y} {x+12} {y-10}Q{x+8} {y-19} {x-3} {y-13}" fill="none" stroke="{TRAIT}" stroke-width="5.5" stroke-linecap="round"/>' for y, x in ((-4, 14), (18, 22)))
     return svg('-52 -52 104 104', {'nuage': n, 'vent': v}.get(k) or m(k, 0, 0, 84, {'soleil': '#E58A00', 'pluie': '#00739F'}.get(k, NUIT), bord=False), f'width:{t};height:{t};margin:0 auto')
 MET = [('soleil', "D'Sonn schéngt.", 'Le soleil brille.'), ('nuage', 'Et ass bedeckt.', 'Le ciel est couvert.'), ('pluie', 'Et reent.', 'Il pleut.'), ('vent', 'De Wand bléist.', 'Le vent souffle.'), ('orage', 'Et donnert.', 'Il y a du tonnerre.'), ('flocon', 'Et schneit.', 'Il neige.')]
 SEM = [('Méindeg', 'pluie', 9), ('Dënschdeg', 'vent', 11), ('Mëttwoch', 'soleil', 19), ('Donneschdeg', 'nuage', 13), ('Freideg', 'flocon', 0)]
@@ -153,17 +133,14 @@ pages.append(rub('La météo', "Wéi gëtt d'Wieder?", '« Quel temps fera-t-il 
 TXT = ["Leschte Samschdeg sinn ech ëm siwen Auer opgestanen. D'Sonn huet geschéngt. Ech hu séier e Kaffi gedronk.", "Den Tom huet op der Gare gewaart. Mir si mam Zuch an da mam Bus op Veianen gefuer.", "Do hu mir d'Schlass besicht. Et läit uewen um Bierg, an d'Aussiicht ass wonnerschéin.",
        "Mëttes hu mir am Bësch e Picknick gemaach. Op eemol huet den Tom geruff: „Kuck do, e Réi!“ Ech wollt eng Foto maachen, mee d'Réi war méi séier.", "Nomëttes huet et gereent. Mir haten nëmmen ee Prabbeli fir zwee, an hu vill gelaacht.", "Owes ware mir midd, awer glécklech. Mir hunn an engem klengen Hotel geschlof."]
 GLO = [('opgestanen', 'levé'), ('séier', 'vite'), ('gewaart', 'attendu'), ('besicht', 'visité'), ('uewen', 'en haut'), ("d'Aussiicht", 'la vue'), ('wonnerschéin', 'magnifique'), ('op eemol', 'tout à coup'), ('geruff', 'crié'), ('nëmmen', 'seulement'), ('gelaacht', 'ri'), ('glécklech', 'heureux')]
-c = f'<rect width="420" height="92" fill="#BFE6F5"/><circle cx="40" cy="24" r="13" fill="{SOLEIL}"/>' + nuage(96, 22, .8) + nuage(330, 24, 1.2, '#DDE3EA') + nuage(376, 34, 1, '#C9D1DB')
-c += f'<path d="M0 70Q60 44 120 60Q190 60 250 34Q300 26 340 52Q390 66 420 50V92H0Z" fill="{SAPIN}"/>' + chateau(244, 15, .47) + sapins(74, 8, 420, 30, SOMBRE, (12, 22)) + f'<path d="M0 74Q100 66 210 74T420 72V92H0Z" fill="{HERBE}"/>'
-c += pp(LEA, 60, 72, .95) + pp(TOM, 108, 72, .95, inv=True) + m('chevreuil', 372, 68, 24, '#7A4521', bord=False) + ''.join(f'<path d="M{x} {y}l-1.6 5" stroke="#00739F" stroke-width="1"/>' for x, y in [(k * 9 + 316, 38 + (k * 7) % 12) for k in range(9)])
 QR = [('Wéini ass d\'Léa opgestanen?', 'ëm siwen Auer'), ('Wou ass d\'Schlass?', 'zu Veianen, uewen um Bierg'), ('Wat hu si am Bësch gesinn?', 'e Réi'), ("Wéi war d'Wieder nomëttes?", 'et huet gereent'), ('Wou hu si geschlof?', 'an engem klengen Hotel')]
-ban = 'position:absolute;left:0;top:0;width:210mm;height:92mm'
-pages.append(svg('0 0 210 92', c, ban) + boite(12, 99, 120, 30, '<div class="rub st">Lecture</div><h1 class="st" style="font-size:25pt;margin-top:2mm">E Weekend am Éislek</h1>') + boite(12, 130, 118, 152, ''.join(f'<p style="font-size:16pt;line-height:1.4;margin-bottom:3.2mm">{t}</p>' for t in TXT), 'lect')
- + boite(136, 104, 62, 148, '<h2>Les mots nouveaux</h2><table class="voc" style="font-size:12.4pt">' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in GLO) + '</table>', 'clair'))
-pages.append(svg('210 0 210 92', c, ban)
+pluie = ''.join(f'<path d="M{(k * 37) % 186} {(k * 23) % 70}l-1.6 6" stroke="#EAF6FC" stroke-width=".9" stroke-linecap="round" opacity=".8"/>' for k in range(60))
+pages.append(rub('Lecture', 'E Weekend am Éislek') + fenetre(12, 38, 186, 72, 'veianen_peu_commun', pp(LEA, 62, 60, .95) + pp(TOM, 108, 60, .95, inv=True), '50% 30%') + boite(12, 118, 118, 164, ''.join(f'<p style="font-size:16pt;line-height:1.4;margin-bottom:3.2mm">{t}</p>' for t in TXT), 'lect')
+ + boite(136, 122, 62, 148, '<h2>Les mots nouveaux</h2><table class="voc" style="font-size:12.4pt">' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in GLO) + '</table>', 'clair'))
+pages.append(fenetre(12, 12, 186, 78, 'ourdall_commun', pluie + piece('chevreuil', 133, 47, 27, '#E8A05A'), '50% 60%')
  + boite(12, 100, 186, 84, '<h2><span class="cr">✎</span> Répondez en quelques mots</h2>' + ''.join(f'<p class="lig"><b class="lb">{i}. {q}</b> <i></i></p>' for i, (q, _) in enumerate(QR, 1)) + "<p class='pt'>Wéini : quand. Wou : où. Wat : quoi. Wéi : comment.</p>", 'exo')
- + boite(12, 192, 110, 88, '<h2><span class="cr">✎</span> Mäi Weekend</h2><p>Racontez le vôtre. Quatre phrases suffisent.</p>' + ''.join(f'<p class="lig"><b class="lb">{a}</b> <i></i></p>' for a in ['Samschdeg sinn ech', 'Mëttes hunn ech', 'Nomëttes hunn ech', 'Owes war ech']), 'exo')
- + boite(128, 192, 70, 88, "<h2>Le saviez-vous ?</h2><p><b class='lb'>D'Éislek</b>, c'est le nord du pays, ses collines et ses forêts. Le point le plus haut du Luxembourg s'y trouve : le <b>Kneiff, 560 mètres</b>.</p><p>Et en train comme en bus, le trajet est gratuit, sauf en première classe.</p>", 'jaune'))
+ + boite(12, 194, 110, 86, '<h2><span class="cr">✎</span> Mäi Weekend</h2><p>Racontez le vôtre. Quatre phrases suffisent.</p>' + ''.join(f'<p class="lig"><b class="lb">{a}</b> <i></i></p>' for a in ['Samschdeg sinn ech', 'Mëttes hunn ech', 'Nomëttes hunn ech', 'Owes war ech']), 'exo')
+ + boite(130, 194, 68, 86, "<h2>Le saviez-vous ?</h2><p><b class='lb'>D'Éislek</b>, c'est le nord du pays, ses collines et ses forêts. Le point le plus haut du Luxembourg s'y trouve : le <b>Kneiff, 560 mètres</b>.</p><p>Et en train comme en bus, le trajet est gratuit, sauf en première classe.</p>", 'jaune'))
 
 # 14 mots croisés
 DEF = dict(BËSCH='On y trouve beaucoup d\'arbres', RÉI='Tom en a vu un', REEN='Elle tombe des nuages', SONN='Elle brille', WALLIS='On la remplit avant de partir', KIERCH='Son clocher se voit de loin', FOTO='Un souvenir en image', SCHLASS='Celui de Vianden domine la ville', WIEDER='Il est beau, ou mauvais', BIERG='On y monte à pied', HOTEL='On y passe la nuit')
@@ -195,4 +172,4 @@ pages.append(rub('Les solutions', 'Alors, ce week-end ?') + boite(12, 40, 92, 12
  + boite(12, 234, 90, 26, "<h2>Pour continuer</h2><p>Le dictionnaire officiel, avec le son de chaque mot : <b>lod.lu</b></p>", 'clair') + boite(108, 234, 90, 26, "<h2>Dans le prochain numéro</h2><p><b class='lb'>Beim Dokter</b> : expliquer ce qui ne va pas.</p>", 'jaune')
  + boite(12, 264, 172, 20, OURS + 'Transports : luxembourg.public.lu. ' + RELU, 'ours'))
 
-ecrire(ICI, pages, 'Wuertschatz A2, n° 1')
+ecrire(ICI, pages, 'Wuertschatz A2, n° 1', 'argent')

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Numéro 1 du magazine pour enfants : écrit index.html (16 pages A4).
 
-    python3 magazine/n01/construire.py && node magazine/pdf.js magazine/n01 maquette-n01.pdf
+    python3 magazine/n01/construire.py && node magazine/pdf.js magazine/n01 wuertschatz-n01.pdf
 
 Les solutions sortent des mêmes données que les jeux, jamais recopiées.
 """
@@ -10,6 +10,8 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from commun import *
+from adultes import couverture, regles, decor, RIV
+def tete(titre, sous, c=None): return f'<div class="tetec"><h1>{titre}</h1>{RIV}</div><div class="sous">{sous}</div>'
 
 # ---------- les mots (vérifiés dans luxemburgish_identite.json) ----------
 ANIMAUX = [('chien', 'den', 'Hond', 'chien'), ('chat', "d'", 'Kaz', 'chat'), ('cheval', "d'", 'Päerd', 'cheval'),
@@ -21,18 +23,8 @@ PAR = {w: (n, art(a, w), f) for n, a, w, f in ANIMAUX}
 pages = []
 
 # 1 couverture
-c = f'<rect width="210" height="297" fill="{CIEL}"/>' + soleil(178, 92, 13) + nuage(28, 98, 1.3) + nuage(120, 82, .9)
-c += colline(172, 7, '#8FD3C8', ph=1) + chateau(112, 122, .95) + colline(196, 7, PRE, ph=2.4) + arbre(192, 206, 1.2) + arbre(16, 214, 1.4, HERBE)
-c += colline(226, 6, HERBE, ph=.4) + m('hirondelle', 95, 105, 20) + m('hirondelle', 72, 118, 14)
-c += m('chat', 176, 224, 42) + m('chien', 70, 206, 112) + colline(268, 4, SAPIN, ph=4)
-c += m('lapin', 128, 253, 34) + ''.join(fleur(x, y, k) for x, y, k in [(12, 262, ROSE), (30, 268, '#fff'), (150, 266, ROUGE), (166, 262, ROSE), (196, 262, '#fff')]) + m('abeille', 158, 247, 14)
-pages.append(plein(c) + f'''<div class="titre">Wuertschatz</div>
-<div class="soustitre">Le magazine pour jouer en luxembourgeois</div>
-<div class="num">N° 1<br><small>Printemps 2027</small></div>
-<div class="accroche" style="left:12mm;top:112mm;background:{ROUGE};transform:rotate(-4deg)">Les animaux !</div>
-<div class="accroche p" style="left:10mm;top:271mm;background:#fff;color:{NUIT}">Un théâtre à découper</div>
-<div class="accroche p" style="left:77mm;top:271mm;background:{SOLEIL};color:{NUIT}">Quel animal es-tu ?</div>
-<div class="accroche p" style="left:138mm;top:271mm;background:#fff;color:{NUIT}">Apprends à dessiner</div>''')
+pages.append(couverture(1, 'N° 1', 'Le magazine pour jouer en luxembourgeois', 'Les animaux !', 'conzefenn_commun', 'chien', 'or_',
+    [('Un théâtre', 'à découper'), ('Un quiz', 'Quel animal es-tu ?'), ('Un dessin', 'pas à pas')], 'Enfants', 'Printemps 2027'))
 
 # 2 bienvenue et sommaire
 SOM = [(3, 'Le message caché', 'crayon', CIEL), (4, 'Les animaux', 'oeil', SAPIN), (6, 'La carte du numéro', 'oeil', VIOLET), (7, 'Regarde bien !', 'oeil', ROUGE),
@@ -77,9 +69,7 @@ pages.append(tete('Le message caché', "Trouve d'où vient chaque petit morceau.
              + boite(12, 186, 186, 66, frag, 'frags') + boite(12, 262, 186, 14, '<b>Tu as trouvé ?</b> Lis la phrase à voix haute !', 'texte', 'text-align:center'))
 
 # 4-5 imagier, une seule scène sur deux pages
-c = '<rect width="420" height="297" fill="#9BDCF5"/>' + soleil(385, 58, 13) + nuage(150, 62) + nuage(300, 50, 1.2) + nuage(40, 78, .9)
-c += colline(112, 8, '#8FD3C8', 420, ph=1) + chateau(228, 66, .75) + colline(136, 7, PRE, 420, ph=3) + arbre(20, 146, 1.4) + arbre(196, 150, 1.2, HERBE) + arbre(405, 152, 1.5)
-c += colline(196, 6, HERBE, 420, ph=.5) + f'<path d="M0 252Q60 240 120 248Q230 262 296 297H0Z" fill="#fff"/><path d="M0 254Q60 242 120 250Q228 264 288 297H0Z" fill="{CIEL}"/>'
+c = f'<path d="M0 252Q60 240 120 248Q230 262 296 297H0Z" fill="{TRANCHE}"/><path d="M0 254Q60 242 120 250Q228 264 288 297H0Z" fill="#2FB3D0"/>'
 POS = dict(Hond=(62, 126, 62), Kaz=(148, 132, 52), Päerd=(62, 200, 66), Fësch=(104, 262, 46), Kallef=(150, 206, 56), Léiw=(352, 130, 62), Elefant=(262, 138, 72), Kanéngchen=(252, 224, 48), Bei=(318, 192, 34), Ameis=(366, 230, 40))
 et = {4: '', 5: ''}
 for w, (x, y, t_) in POS.items():
@@ -88,8 +78,8 @@ for w, (x, y, t_) in POS.items():
     yy = y + t_ * (.5 if w not in ('Bei', 'Fësch') else .27) + (1 if w != 'Fësch' else -1)
     et[p] += f'<div class="etiq" style="left:{xx-26}mm;top:{yy}mm"><b>{a}</b><small>{f}</small></div>'
 c += ''.join(fleur(x, y, k) for x, y, k in [(304, 214, ROSE), (326, 216, '#fff'), (292, 262, ROUGE), (340, 268, ROSE), (398, 262, '#fff'), (222, 270, SOLEIL), (384, 210, ROSE)])
-pages.append(plein(c, '0 0 210 297') + tete('Les animaux', "Montre un animal et dis son nom à voix haute.", SAPIN) + et[4])
-pages.append(plein(c, '210 0 210 297') + et[5] + f'<div class="bulle" style="left:14mm;top:14mm;width:120mm"><b>À toi !</b> Quel est ton animal préféré ? Et le mot le plus long ?</div>'
+pages.append('<img src="../decors/pre_double.jpg" style="position:absolute;top:0;left:0;width:420mm;height:297mm;object-fit:cover">' + plein(c, '0 0 210 297') + tete('Les animaux', "Montre un animal et dis son nom à voix haute.", SAPIN) + et[4])
+pages.append('<i data-titre="Les animaux, suite" hidden=""></i>' + '<img src="../decors/pre_double.jpg" style="position:absolute;top:0;right:0;width:420mm;height:297mm;object-fit:cover">' + plein(c, '210 0 210 297') + et[5] + f'<div class="bulle" style="left:14mm;top:14mm;width:120mm"><b>À toi !</b> Quel est ton animal préféré ? Et le mot le plus long ?</div>'
              + f'<div class="bulle" style="left:92mm;top:266mm;width:106mm"><b>d\'Déier</b> : l\'animal. <b>d\'Déieren</b> : les animaux.</div>')
 
 # 6 la carte
@@ -202,7 +192,7 @@ for niv in range(3):
             else:
                 f_, l_ = fleche(x + W, y + (5 if b else -5), 226, y2, not b); fl += f_
                 labs += f'<g transform="translate({cx[2]+W+10} {y+(6.5 if b else -6.5)})"><rect x="-7" y="-3.6" width="14" height="7.2" rx="3.6" fill="{NEE if b else JO}"/><text y="1.7" text-anchor="middle" font-size="4.8" font-weight="700" fill="#fff">{"Nee" if b else "Jo"}</text></g>'
-fond = '<rect width="420" height="297" fill="#EAF6FC"/>'
+fond = '<rect width="420" height="297" fill="#E8F4F7"/>'
 port = ''.join(boite(17, cy(3, i) - 12.7, 181, 25.4, vign(PAR[w][0], st='width:25mm;height:24mm;flex:none') + f'<div><b>{PAR[w][1]}</b> <small>{PAR[w][2]}</small><p>{t}</p></div>', 'port') for i, (w, t) in enumerate(FIN))
 pages.append(plein(fond + fl + labs) + tete('Quel animal es-tu ?', "Réponds et suis les flèches : <b>Jo</b>, c'est oui. <b>Nee</b>, c'est non.", NUIT) + bl)
 pages.append(plein(fond + fl + labs, '210 0 210 297') + '<div class="tete2">Tu es…</div>' + port)
@@ -283,11 +273,14 @@ CSS = '''@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}html,body{margi
 .liste{display:grid;align-content:space-between}.liste>div{display:flex;gap:3mm;align-items:center}.liste small{display:block;line-height:1}.liste b{font-size:15pt;line-height:1.1}
 .sol{display:inline-block;margin:0 2.4mm .6mm 0}.sol b{color:#C41627}.par{background:#EAF6FC;padding-right:42mm;font-size:12pt}.par p{line-height:1.25}.qr{position:absolute;right:6mm;top:17mm;width:31mm}.proch{background:#C41627;color:#fff;border-radius:5mm;padding:5mm 7mm}.proch h2,.proch .gros{color:#fff}.ours{font-size:9pt;line-height:1.3;color:#44566B}
 .pied{position:absolute;bottom:5mm;z-index:4;background:#003876;color:#fff;width:10mm;height:9.4mm;border-radius:1.6mm 1.6mm 5mm 5mm;text-align:center;font-weight:700;font-size:12pt;line-height:8mm}'''
+CSS = "@font-face{font-family:Lora;src:url(../polices/lora-carnet.ttf)}" + CSS + regles('.mt', '.tetec', '.rv', '.gem', '.gc', '.gfen', '.gg', '.gplaque', '.gnat', '.gpan', '.gacc', '.gnum', '.gd2', '.page.or_', '.page.couv').replace('Lora,SS', 'Lora,Fredoka').replace('}.page.or_', '}.page.or_') + '''
+.page{background:#F2F8E9}.p3,.p6,.p11,.p14{background:#FDF3E3}.p7,.p8,.p15{background:#E8F4F7}.p9,.p10{background:#fff}.gg b{font-size:25pt}.gpan h1{font-family:Lora,Fredoka;font-weight:700}
+.sous{text-align:center;color:#4A3208;top:30.5mm}.tetec h1{font-family:Lora,Fredoka;font-weight:700}.p4 .sous{left:44mm;right:44mm;background:#FBF1D8;border:.4mm solid #8E6216;border-radius:5mm;padding:.8mm 3mm}.tete2{font-family:Lora,Fredoka;color:#4A3208}h2,h3,.gros,.etiq b,.port b,.chif,.moien{color:#4A3208}.moien{font-family:Lora,Fredoka;color:#C41627}.enc,.q,.pas,.port,.qz,.par{background:#FFFDF5;border:.7mm solid #E0B74E;outline:.25mm solid #4A3208;border-radius:3mm}.or,.dep{background:#FFE59A}.et{background:#FFFDF5;border:.6mm solid #E0B74E}.etiq b,.etiq small{background:#FBF1D8}.etiq b{border:.4mm solid #8E6216;font-family:Lora,Fredoka}.cadre{border-color:#B08A3C;background:#FFFDF5}.bulle{border:.5mm solid #E0B74E}.pied.gem{border-radius:50%;width:10mm;height:10mm;line-height:1;background:radial-gradient(circle at 34% 28%,#FFD9E0,#E8455A 34%,#8F1426 80%);border:.7mm solid #E0B74E}.gem.gg{background:radial-gradient(circle at 34% 28%,#FFD9E0,#E8455A 34%,#8F1426 80%)}.proch{border:.7mm solid #E0B74E}.fiche td{border-color:#E0B74E}.fiche td:first-child{color:#8E6216}'''
 CSS = CSS.replace('width:62mm;font-size:12pt;line-height:1.1;z-index:3;display:none', 'width:186mm;font-size:12.5pt;line-height:1.1;z-index:3;display:flex;justify-content:space-between') + '.etapes span{display:flex;align-items:center;gap:1.6mm;max-width:60mm}.etapes b{background:#C4560A;color:#fff;border-radius:50%;width:7mm;height:7mm;line-height:6.8mm;text-align:center;flex:none}'
 corps = ''
 for i, p in enumerate(pages, 1):
     cote = 'left:6mm' if i % 2 == 0 else 'right:6mm'
-    corps += f'<section class="page">{p}' + (f'<div class="pied" style="{cote}">{i}</div>' if i > 1 else '') + '</section>'
+    corps += f'<section class="page or_ p{i}{" couv" if i == 1 else ""}">' + (p if i in (1,) else p + '<div class="mt"></div>') + (f'<div class="pied gem" style="{cote}">{i}</div>' if i > 1 else '') + '</section>'
 corps = re.sub(r' ([?!:;»])', '\u00a0\\1', corps).replace('« ', '«\u00a0')
 assert len(pages) == 16 and '—' not in corps and '–' not in corps
 (ICI / 'index.html').write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Wuertschatz n° 1</title><link rel="stylesheet" href="../../docs/assets/fredoka-embed.css"><style>{CSS}</style></head><body>{corps}</body></html>')

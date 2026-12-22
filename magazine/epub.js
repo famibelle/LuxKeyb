@@ -9,7 +9,7 @@ const x = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&qu
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 1.6 });
   await p.goto('file://' + S + '/index.html'); await p.evaluate(() => document.fonts.ready);
   const res = await p.evaluate(() => { const s = new XMLSerializer();
-    return { css: document.querySelector('style').textContent, pages: [...document.querySelectorAll('.page')].map(e => ({ x: s.serializeToString(e), imgs: [...e.querySelectorAll('img')].map(i => i.getAttribute('src')), t: (e.querySelector('.tete,.tete2,.moien,.titre') || e).innerText.split('\n')[0].trim() })) }; });
+    return { css: document.querySelector('style').textContent, pages: [...document.querySelectorAll('.page')].map(e => ({ x: s.serializeToString(e), imgs: [...e.querySelectorAll('img')].map(i => i.getAttribute('src')), t: e.querySelector('[data-titre]')?.dataset.titre || (e.querySelector('h1,.tete,.tete2,.moien,.titre') || e).innerText.split('\n')[0].replace('✎', '').trim() })) }; });
   await p.locator('.page').first().screenshot({ path: E + '/img/couverture.jpg', type: 'jpeg', quality: 88 });
   await b.close();
   // les polices sortent du CSS embarqué
@@ -18,7 +18,7 @@ const x = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&qu
   fs.writeFileSync(E + '/style.css', fred + '\n' + res.css.replace(/@page\{[^}]*\}/, '') + '\nbody{width:794px;height:1123px;overflow:hidden}');
   // les polices en fichiers (numéros pour adultes)
   let css = fs.readFileSync(E + '/style.css', 'utf8');
-  for (const u of new Set([...css.matchAll(/url\((\.\.\/polices\/[^)]+)\)/g)].map(m => m[1]))) { const f = path.basename(u); fs.copyFileSync(path.resolve(S, u), E + '/' + f); items.push(`<item id="g${++n}" href="${f}" media-type="font/woff2"/>`); css = css.split(u).join(f); }
+  for (const u of new Set([...css.matchAll(/url\((\.\.\/polices\/[^)]+)\)/g)].map(m => m[1]))) { const f = path.basename(u); fs.copyFileSync(path.resolve(S, u), E + '/' + f); items.push(`<item id="g${++n}" href="${f}" media-type="font/${path.extname(f).slice(1)}"/>`); css = css.split(u).join(f); }
   fs.writeFileSync(E + '/style.css', css);
   const vus = new Map(), spine = [], toc = [];
   res.pages.forEach((pg, i) => { let h = pg.x; const id = 'p' + String(i + 1).padStart(2, '0');
