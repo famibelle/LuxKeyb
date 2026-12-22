@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "74.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_reveil_7420.png",
+        "alt": "L'écran « Votre clavier dort » : le titre, trois repères (installé, à choisir, correcteur), une note qui montre la ligne « De Lëtzebuerger Clavier » à choisir dans la liste d'Android, le bouton rouge « Le réveiller », et en bas le clavier dessiné en gris, endormi.",
+        "legende": "Quand ce n'est plus lui qui s'ouvre, le clavier se montre endormi."
+      }
+    ]
+  },
   "74.1.0": {
     "images": [
       {

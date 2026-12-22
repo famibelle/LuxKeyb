@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.1.0",
+ "derniere_version": "74.2.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.2.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "„Ihre Tastatur schläft“",
+       "texte": "Wenn sich nicht mehr die luxemburgische Tastatur öffnet, sobald Sie schreiben, erklärt die Seite das nicht mehr in drei Absätzen: Sie zeigt die schlafende Tastatur, den Namen, den Sie in der Android-Liste wählen müssen, und eine einzige Schaltfläche, „Aufwecken“."
+      },
+      {
+       "titre": "Die Korrektur lässt sich leichter einrichten",
+       "texte": "Die drei Berührungen auf dem Android-Bildschirm stehen nummeriert untereinander, statt in einem Absatz in Kleinschrift unterzugehen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_reveil_7420.png",
+     "alt": "Der Bildschirm „Ihre Tastatur schläft“: der Titel, drei Markierungen (installiert, auszuwählen, Korrektur), ein Hinweis mit der Zeile „De Lëtzebuerger Clavier“, die in der Android-Liste zu wählen ist, die rote Schaltfläche „Aufwecken“ und unten die grau gezeichnete, schlafende Tastatur.",
+     "legende": "Wenn sie sich nicht mehr öffnet, zeigt sich die Tastatur schlafend."
+    }
+   ],
+   "image": "Screenshots/lux_reveil_7420.png",
+   "image_alt": "Der Bildschirm „Ihre Tastatur schläft“: der Titel, drei Markierungen (installiert, auszuwählen, Korrektur), ein Hinweis mit der Zeile „De Lëtzebuerger Clavier“, die in der Android-Liste zu wählen ist, die rote Schaltfläche „Aufwecken“ und unten die grau gezeichnete, schlafende Tastatur.",
+   "image_legende": "Wenn sie sich nicht mehr öffnet, zeigt sich die Tastatur schlafend.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
+  },
   {
    "version": "74.1.0",
    "date": "2026-12-22",
@@ -181,40 +215,6 @@
    "image_alt": "Das Ende einer Wuertmix-Runde: 10 von 10 und die Wörter der Runde mit ihrer Übersetzung, Kaddo, Zwerg, méindes, Summer, stramm.",
    "image_legende": "Wuertmix nimmt seine Wörter jetzt aus dem LOD, nach Niveau.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.4.0"
-  },
-  {
-   "version": "73.3.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertplaz setzt Wörter aus dem offiziellen Wörterbuch ein",
-       "texte": "Die Gitter nehmen ihre Wörter jetzt aus dem LOD, bis zu den seltenen und einer Handvoll sehr seltener. Die Schwierigkeit bleibt die des Gitters (wie viele Wörter gleich lang sind), nicht die des Wortschatzes. Jedes Gitter verspricht wieder mindestens eine ungewöhnliche Karte, und jede Landschaft im Album bleibt erreichbar, die Nacht eingeschlossen."
-      },
-      {
-       "titre": "Die Virus-Zeichnung wandert auf die Karte „Virus“",
-       "texte": "Sie schmückte „Coronavirus“, das kein Gitter mehr liefert."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7330.png",
-     "alt": "Ein fertiges Wuertplaz-Gitter auf Normal: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee und Café.",
-     "legende": "Wuertplaz nimmt seine Wörter jetzt aus dem LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7330.png",
-   "image_alt": "Ein fertiges Wuertplaz-Gitter auf Normal: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee und Café.",
-   "image_legende": "Wuertplaz nimmt seine Wörter jetzt aus dem LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.3.0"
   }
  ]
 }

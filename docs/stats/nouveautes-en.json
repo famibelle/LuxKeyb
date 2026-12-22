@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.1.0",
+ "derniere_version": "74.2.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.2.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "“Your keyboard is asleep”",
+       "texte": "When the Luxembourgish keyboard is no longer the one that opens as you write, the page no longer explains it in three paragraphs: it shows the keyboard asleep, the name to choose in the Android list, and a single button, “Wake it up”."
+      },
+      {
+       "titre": "The spell checker is easier to follow",
+       "texte": "The three taps to make on the Android screen are numbered one under the other, instead of being buried in a paragraph of small print."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_reveil_7420.png",
+     "alt": "The “Your keyboard is asleep” screen: the title, three markers (installed, to choose, spell check), a note showing the “De Lëtzebuerger Clavier” line to choose in the Android list, the red “Wake it up” button, and at the bottom the keyboard drawn in grey, asleep.",
+     "legende": "When it is no longer the one that opens, the keyboard shows itself asleep."
+    }
+   ],
+   "image": "Screenshots/lux_reveil_7420.png",
+   "image_alt": "The “Your keyboard is asleep” screen: the title, three markers (installed, to choose, spell check), a note showing the “De Lëtzebuerger Clavier” line to choose in the Android list, the red “Wake it up” button, and at the bottom the keyboard drawn in grey, asleep.",
+   "image_legende": "When it is no longer the one that opens, the keyboard shows itself asleep.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
+  },
   {
    "version": "74.1.0",
    "date": "2026-12-22",
@@ -181,40 +215,6 @@
    "image_alt": "The end of a Wuertmix round: 10 out of 10, and the words of the round with their translation, Kaddo, Zwerg, méindes, Summer, stramm.",
    "image_legende": "Wuertmix now draws its words from the LOD, by level.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.4.0"
-  },
-  {
-   "version": "73.3.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertplaz places words from the official dictionary",
-       "texte": "The grids now take their words from the LOD, up to rare words and a handful of very rare ones. The difficulty is still that of the grid (how many words share the same length), not that of the vocabulary. Every grid again promises at least one uncommon card, and every landscape in the album can still be reached, night included."
-      },
-      {
-       "titre": "The virus drawing moves to the “Virus” card",
-       "texte": "It decorated “Coronavirus”, which no grid gives any more."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7330.png",
-     "alt": "A finished Normal Wuertplaz grid: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee and Café.",
-     "legende": "Wuertplaz now draws its words from the LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7330.png",
-   "image_alt": "A finished Normal Wuertplaz grid: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee and Café.",
-   "image_legende": "Wuertplaz now draws its words from the LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.3.0"
   }
  ]
 }

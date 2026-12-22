@@ -1,4 +1,28 @@
 {
+  "74.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "„Ihre Tastatur schläft“",
+            "texte": "Wenn sich nicht mehr die luxemburgische Tastatur öffnet, sobald Sie schreiben, erklärt die Seite das nicht mehr in drei Absätzen: Sie zeigt die schlafende Tastatur, den Namen, den Sie in der Android-Liste wählen müssen, und eine einzige Schaltfläche, „Aufwecken“."
+          },
+          {
+            "titre": "Die Korrektur lässt sich leichter einrichten",
+            "texte": "Die drei Berührungen auf dem Android-Bildschirm stehen nummeriert untereinander, statt in einem Absatz in Kleinschrift unterzugehen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Bildschirm „Ihre Tastatur schläft“: der Titel, drei Markierungen (installiert, auszuwählen, Korrektur), ein Hinweis mit der Zeile „De Lëtzebuerger Clavier“, die in der Android-Liste zu wählen ist, die rote Schaltfläche „Aufwecken“ und unten die grau gezeichnete, schlafende Tastatur.",
+        "legende": "Wenn sie sich nicht mehr öffnet, zeigt sich die Tastatur schlafend."
+      }
+    ]
+  },
   "74.1.0": {
     "intro": "",
     "sections": [

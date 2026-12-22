@@ -1,4 +1,28 @@
 {
+  "74.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "« O seu teclado está a dormir »",
+            "texte": "Quando já não é o teclado luxemburguês que se abre quando escreve, a página deixa de o explicar em três parágrafos: mostra o teclado adormecido, o nome a escolher na lista do Android e um único botão, « Acordá-lo »."
+          },
+          {
+            "titre": "O corretor é mais fácil de seguir",
+            "texte": "Os três toques a dar no ecrã do Android estão numerados um abaixo do outro, em vez de ficarem perdidos num parágrafo em letra pequena."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O ecrã « O seu teclado está a dormir »: o título, três marcas (instalado, a escolher, corretor), uma nota que mostra a linha « De Lëtzebuerger Clavier » a escolher na lista do Android, o botão vermelho « Acordá-lo » e, em baixo, o teclado desenhado a cinzento, adormecido.",
+        "legende": "Quando já não é ele que se abre, o teclado mostra-se adormecido."
+      }
+    ]
+  },
   "74.1.0": {
     "intro": "",
     "sections": [

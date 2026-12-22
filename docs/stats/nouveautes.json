@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.1.0",
+ "derniere_version": "74.2.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.2.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "« Votre clavier dort »",
+       "texte": "Quand ce n'est plus le clavier luxembourgeois qui s'ouvre quand vous écrivez, la page ne vous l'explique plus en trois paragraphes : elle montre le clavier endormi, le nom à choisir dans la liste d'Android, et un seul bouton, « Le réveiller »."
+      },
+      {
+       "titre": "Le correcteur se laisse suivre",
+       "texte": "Les trois touchers à faire dans l'écran d'Android sont numérotés l'un sous l'autre, au lieu d'être noyés dans un paragraphe en petits caractères."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_reveil_7420.png",
+     "alt": "L'écran « Votre clavier dort » : le titre, trois repères (installé, à choisir, correcteur), une note qui montre la ligne « De Lëtzebuerger Clavier » à choisir dans la liste d'Android, le bouton rouge « Le réveiller », et en bas le clavier dessiné en gris, endormi.",
+     "legende": "Quand ce n'est plus lui qui s'ouvre, le clavier se montre endormi."
+    }
+   ],
+   "image": "Screenshots/lux_reveil_7420.png",
+   "image_alt": "L'écran « Votre clavier dort » : le titre, trois repères (installé, à choisir, correcteur), une note qui montre la ligne « De Lëtzebuerger Clavier » à choisir dans la liste d'Android, le bouton rouge « Le réveiller », et en bas le clavier dessiné en gris, endormi.",
+   "image_legende": "Quand ce n'est plus lui qui s'ouvre, le clavier se montre endormi.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
+  },
   {
    "version": "74.1.0",
    "date": "2026-12-22",
@@ -181,40 +215,6 @@
    "image_alt": "La fin d'une partie de Wuertmix : 10 sur 10, et les mots de la partie avec leur traduction, Kaddo, Zwerg, méindes, Summer, stramm.",
    "image_legende": "Wuertmix tire maintenant ses mots du LOD, par niveau.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.4.0"
-  },
-  {
-   "version": "73.3.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertplaz case des mots du dictionnaire officiel",
-       "texte": "Les grilles prennent maintenant leurs mots dans le LOD, jusqu'aux mots rares et une poignée de très rares. La difficulté reste celle de la grille (combien de mots partagent la même longueur), pas celle du vocabulaire. Chaque grille promet de nouveau au moins une carte peu commune, et chaque paysage de l'album reste atteignable, nuit comprise."
-      },
-      {
-       "titre": "Le dessin du virus passe sur la carte « Virus »",
-       "texte": "Il ornait « Coronavirus », que plus aucune grille ne donne."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7330.png",
-     "alt": "Une grille Normal de Wuertplaz terminée : Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee et Café.",
-     "legende": "Wuertplaz tire maintenant ses mots du LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7330.png",
-   "image_alt": "Une grille Normal de Wuertplaz terminée : Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee et Café.",
-   "image_legende": "Wuertplaz tire maintenant ses mots du LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.3.0"
   }
  ]
 }

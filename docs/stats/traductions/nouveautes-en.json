@@ -1,4 +1,28 @@
 {
+  "74.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "“Your keyboard is asleep”",
+            "texte": "When the Luxembourgish keyboard is no longer the one that opens as you write, the page no longer explains it in three paragraphs: it shows the keyboard asleep, the name to choose in the Android list, and a single button, “Wake it up”."
+          },
+          {
+            "titre": "The spell checker is easier to follow",
+            "texte": "The three taps to make on the Android screen are numbered one under the other, instead of being buried in a paragraph of small print."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The “Your keyboard is asleep” screen: the title, three markers (installed, to choose, spell check), a note showing the “De Lëtzebuerger Clavier” line to choose in the Android list, the red “Wake it up” button, and at the bottom the keyboard drawn in grey, asleep.",
+        "legende": "When it is no longer the one that opens, the keyboard shows itself asleep."
+      }
+    ]
+  },
   "74.1.0": {
     "intro": "",
     "sections": [

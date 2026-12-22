@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.1.0",
+ "derniere_version": "74.2.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.2.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "« O seu teclado está a dormir »",
+       "texte": "Quando já não é o teclado luxemburguês que se abre quando escreve, a página deixa de o explicar em três parágrafos: mostra o teclado adormecido, o nome a escolher na lista do Android e um único botão, « Acordá-lo »."
+      },
+      {
+       "titre": "O corretor é mais fácil de seguir",
+       "texte": "Os três toques a dar no ecrã do Android estão numerados um abaixo do outro, em vez de ficarem perdidos num parágrafo em letra pequena."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_reveil_7420.png",
+     "alt": "O ecrã « O seu teclado está a dormir »: o título, três marcas (instalado, a escolher, corretor), uma nota que mostra a linha « De Lëtzebuerger Clavier » a escolher na lista do Android, o botão vermelho « Acordá-lo » e, em baixo, o teclado desenhado a cinzento, adormecido.",
+     "legende": "Quando já não é ele que se abre, o teclado mostra-se adormecido."
+    }
+   ],
+   "image": "Screenshots/lux_reveil_7420.png",
+   "image_alt": "O ecrã « O seu teclado está a dormir »: o título, três marcas (instalado, a escolher, corretor), uma nota que mostra a linha « De Lëtzebuerger Clavier » a escolher na lista do Android, o botão vermelho « Acordá-lo » e, em baixo, o teclado desenhado a cinzento, adormecido.",
+   "image_legende": "Quando já não é ele que se abre, o teclado mostra-se adormecido.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
+  },
   {
    "version": "74.1.0",
    "date": "2026-12-22",
@@ -181,40 +215,6 @@
    "image_alt": "O fim de uma partida de Wuertmix: 10 em 10, e as palavras da partida com a sua tradução, Kaddo, Zwerg, méindes, Summer, stramm.",
    "image_legende": "O Wuertmix tira agora as suas palavras do LOD, por nível.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.4.0"
-  },
-  {
-   "version": "73.3.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertplaz coloca palavras do dicionário oficial",
-       "texte": "As grelhas vão agora buscar as palavras ao LOD, até às raras e a um punhado de muito raras. A dificuldade continua a ser a da grelha (quantas palavras têm o mesmo comprimento), não a do vocabulário. Cada grelha volta a prometer pelo menos uma carta pouco comum, e todas as paisagens do álbum continuam ao alcance, noite incluída."
-      },
-      {
-       "titre": "O desenho do vírus passa para a carta «Virus»",
-       "texte": "Decorava «Coronavirus», que nenhuma grelha volta a dar."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_7330.png",
-     "alt": "Uma grelha Normal do Wuertplaz terminada: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee e Café.",
-     "legende": "O Wuertplaz tira agora as suas palavras do LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_7330.png",
-   "image_alt": "Uma grelha Normal do Wuertplaz terminada: Säit, Flopp, Chat, Pengel, Ageheien, Asetzen, Ënnerleif, Fee e Café.",
-   "image_legende": "O Wuertplaz tira agora as suas palavras do LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.3.0"
   }
  ]
 }
