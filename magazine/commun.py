@@ -7,8 +7,6 @@ M = M.get('meubles', M)
 ROUGE, CIEL, NUIT, ENCRE = '#ED2939', '#00A1DE', '#003876', '#1A1A1A'
 SOLEIL, HERBE, PRE, SAPIN, ORANGE, CREME = '#FFC933', '#6CBF4B', '#A4D65E', '#1E8E4E', '#F58220', '#FFF6E3'
 VIOLET, ROSE, BRUN, GRIS = '#7A4FB5', '#F78FB3', '#9A5B2E', '#6B7A8C'
-YEUX = dict(chat=(37, -4), chien=(37, -13), cheval=(36, -25), poisson=(35, 1), abeille=(36, -13), veau=(37, -5),
-            elephant=(9, -17), lapin=(24, -21), lion=(38, -17), hirondelle=(28, -17))
 COUL = dict(chat=ORANGE, chien=BRUN, cheval='#B5452C', poisson=ROUGE, abeille='#E0A100', veau=ENCRE, fourmi=NUIT,
             elephant=GRIS, lapin=VIOLET, lion='#E58A00', hirondelle=NUIT)
 
@@ -16,7 +14,7 @@ TRANCHE = '#C98F45'     # le bord des découpes, celui des décors de cartes
 
 # ---------- briques de dessin ----------
 def m(nom, x, y, t, c=None, inv=False, bord=True):
-    """Une silhouette en papier découpé : liseré blanc, ombre décalée, œil."""
+    """Une silhouette en papier découpé : liseré de kraft, ombre décalée. Sans œil : demande du propriétaire."""
     c = c or COUL.get(nom, NUIT)
     k = t / 100
     d = M[nom]
@@ -25,10 +23,6 @@ def m(nom, x, y, t, c=None, inv=False, bord=True):
         o += f'<path d="{d}" transform="translate({-2 if inv else 2} 3)" fill="#24405f" stroke="#24405f" stroke-width="7" stroke-linejoin="round" opacity=".28"/>'
         o += f'<path d="{d}" fill="{TRANCHE}" stroke="{TRANCHE}" stroke-width="5" stroke-linejoin="round"/>'
     o += f'<path d="{d}" fill="{c}" fill-rule="evenodd"/>'
-    if nom in YEUX and bord:
-        a, b = YEUX[nom]
-        r = 2.1 if nom in ('abeille', 'poisson', 'chat', 'chien', 'veau', 'lion') else 2.6
-        o += f'<circle cx="{a}" cy="{b}" r="{r}" fill="#fff"/><circle cx="{a+.4}" cy="{b}" r="{r*.55}" fill="{ENCRE}"/>'
     return o + '</g>'
 
 def colline(y, amp, c, w=210, h=297, ph=0.0, f=1.0):
