@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.1.0] - 2026-12-22
+
+### ✨ Nouveautés
+
+- **Le sachet s'entend** : le doigt posé dessus fait un petit bruit sourd, et s'il bouge, le plastique se froisse, d'autant plus que le geste est rapide. Le bruit s'arrête avec le doigt.
+- **Une déchirure qui suit le doigt** : le plastique crépite tout le long du geste et se tend à mesure qu'il s'ouvre, au lieu de cinq petits bruits. Les éclats qui retombent font le même bruit de plastique.
+- **Vos réglages sont respectés** : ces sons suivent le réglage « Sons des cartes » et se taisent quand le téléphone est en silencieux ou en vibreur.
+
 ## [75.0.0] - 2026-12-22
 
 ### ✨ Nouveautés
