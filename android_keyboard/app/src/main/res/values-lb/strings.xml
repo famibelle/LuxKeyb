@@ -976,6 +976,8 @@
         <item quantity="one">%1$d Stär vun %2$d zu %3$s</item>
         <item quantity="other">%1$d Stären vun %2$d zu %3$s</item>
     </plurals>
+    <string name="carnet_aujourdhui">HAUT</string>
+    <string name="carnet_vos_cartes">ÄR KAARTEN</string>
     <string name="mai_ce_que_vous_jouez">WAT DIR SPILLT</string>
     <string name="chemin_niveau_sur">Niveau %1$d vun %2$d</string>
     <string name="chemin_continuer">Weider</string>
