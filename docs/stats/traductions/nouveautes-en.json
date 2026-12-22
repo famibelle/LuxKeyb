@@ -1,4 +1,61 @@
 {
+  "75.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "You can hear the pack",
+            "texte": "A finger resting on it makes a soft thud, and if it moves, the plastic crinkles, more so the faster the gesture. The sound stops with the finger."
+          },
+          {
+            "titre": "A tear that follows your finger",
+            "texte": "The plastic crackles all along the gesture and tightens as it opens, instead of five little sounds. The shards falling back make the same plastic sound."
+          },
+          {
+            "titre": "Your settings are respected",
+            "texte": "These sounds follow the “Card sounds” setting and go quiet when the phone is on silent or vibrate."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The same Wuertplaz pack as in 75.0.0. 1. The closed pack, its reflection sliding as the phone tilts. 2. A finger rests in the middle. 3. The top strip tears. 4. The flap flies off in shards. 5. The card comes out.",
+        "legende": "The same gesture, now with what you hear.",
+        "son_legende": "Listen to the pack: the finger resting, the crinkled plastic, the tear crackling and tightening, the flap, the shards, then the card turning over and the chime of a very rare card."
+      }
+    ]
+  },
+  "75.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "A new pack for the cards you win",
+            "texte": "Red and shiny like a real pack of cards, it carries the name of the game you have just won, its symbol in the corner and “Gewonnen!” in gold letters. Behind the fan of cards, a castle and paper hills. A scanned paper card arrives in a “Gescannt!” pack, the word of the day in its own."
+          },
+          {
+            "titre": "The light follows your hand",
+            "texte": "Tilt the phone and the reflection slides over the pack, its folds and its seal shine as it passes, and the scenery moves a little, like a pack held under a lamp. In the evening, the light is warmer. With reduced animations, it stays still."
+          },
+          {
+            "titre": "The pack gives under your finger",
+            "texte": "Put your finger on it and a small dent forms."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The pack of a won Wuertplaz game, on a dark background. 1. The red, shiny pack, closed: at the top “Wuertplaz” and “Kaarte fir ze sammelen”, in the middle a fan of three cards in front of a blue castle and hills, at the bottom “Gewonnen!” in gold letters and “3 Kaarten”. The phone tilts one way then the other, and the reflection slides over the plastic. 2. A finger rests in the middle: the plastic dips a little. 3. The silver strip at the top tears along the dotted line. 4. The flap flies off in red shards. 5. A card comes out of the pack and shows its back, large.",
+        "legende": "The pack tilts with the phone, gives under the finger and tears open."
+      }
+    ]
+  },
   "74.6.0": {
     "intro": "",
     "sections": [

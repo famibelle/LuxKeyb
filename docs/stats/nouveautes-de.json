@@ -1,9 +1,87 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.10.0",
+ "derniere_version": "75.1.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.1.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Man hört das Päckchen",
+       "texte": "Ein aufgelegter Finger macht ein leises, dumpfes Geräusch, und wenn er sich bewegt, knistert die Folie, umso mehr, je schneller die Geste ist. Das Geräusch hört mit dem Finger auf."
+      },
+      {
+       "titre": "Ein Riss, der dem Finger folgt",
+       "texte": "Die Folie knistert die ganze Geste entlang und spannt sich, je weiter sie aufgeht, statt fünf kleiner Geräusche. Die zurückfallenden Splitter machen dasselbe Foliengeräusch."
+      },
+      {
+       "titre": "Ihre Einstellungen werden beachtet",
+       "texte": "Diese Töne folgen der Einstellung „Kartenklänge“ und schweigen, wenn das Telefon lautlos oder auf Vibration gestellt ist."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_7500.gif",
+     "alt": "Dasselbe Wuertplaz-Päckchen wie in 75.0.0. 1. Das geschlossene Päckchen, dessen Glanz gleitet, wenn sich das Telefon neigt. 2. Ein Finger legt sich in die Mitte. 3. Der obere Streifen reißt. 4. Die Lasche fliegt in Splittern davon. 5. Die Karte kommt heraus.",
+     "legende": "Dieselbe Geste, jetzt mit dem, was man hört.",
+     "son": "sons/lux_sachet_7510.mp3",
+     "son_legende": "Hören Sie das Päckchen: der Finger, der sich auflegt, die knisternde Folie, der Riss, der knistert und sich spannt, die Lasche, die Splitter, dann die Karte, die sich umdreht, und das Glockenspiel einer sehr seltenen Karte."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_7500.gif",
+   "image_alt": "Dasselbe Wuertplaz-Päckchen wie in 75.0.0. 1. Das geschlossene Päckchen, dessen Glanz gleitet, wenn sich das Telefon neigt. 2. Ein Finger legt sich in die Mitte. 3. Der obere Streifen reißt. 4. Die Lasche fliegt in Splittern davon. 5. Die Karte kommt heraus.",
+   "image_legende": "Dieselbe Geste, jetzt mit dem, was man hört.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.1.0"
+  },
+  {
+   "version": "75.0.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Ein neues Päckchen für Ihre gewonnenen Karten",
+       "texte": "Rot und glänzend wie ein echtes Kartenpäckchen, trägt es den Namen des Spiels, das Sie gerade gewonnen haben, sein Symbol in der Ecke und „Gewonnen!“ in goldenen Buchstaben. Hinter dem Kartenfächer eine Burg und Hügel aus Papier. Eine gescannte Papierkarte kommt in einem Päckchen „Gescannt!“, das Wort des Tages in seinem eigenen."
+      },
+      {
+       "titre": "Das Licht folgt Ihrer Hand",
+       "texte": "Neigen Sie das Telefon: Der Glanz gleitet über das Päckchen, seine Falten und seine Naht leuchten im Vorbeigehen auf, und die Landschaft bewegt sich ein wenig, wie ein Päckchen unter einer Lampe. Am Abend ist das Licht wärmer. Mit reduzierten Animationen bleibt es still."
+      },
+      {
+       "titre": "Das Päckchen gibt unter dem Finger nach",
+       "texte": "Legen Sie den Finger darauf, und eine kleine Mulde entsteht."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_7500.gif",
+     "alt": "Das Päckchen einer gewonnenen Wuertplaz-Partie, auf dunklem Grund. 1. Das rote, glänzende Päckchen, geschlossen: oben „Wuertplaz“ und „Kaarte fir ze sammelen“, in der Mitte ein Fächer aus drei Karten vor einer blauen Burg und Hügeln, unten „Gewonnen!“ in goldenen Buchstaben und „3 Kaarten“. Das Telefon neigt sich nach einer Seite, dann nach der anderen, und der Glanz gleitet über die Folie. 2. Ein Finger legt sich in die Mitte: die Folie gibt ein wenig nach. 3. Der silberne Streifen oben reißt entlang der gepunkteten Linie. 4. Die Lasche fliegt in roten Splittern davon. 5. Eine Karte kommt aus dem Päckchen und zeigt groß ihre Rückseite.",
+     "legende": "Das Päckchen neigt sich mit dem Telefon, gibt unter dem Finger nach und reißt auf."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_7500.gif",
+   "image_alt": "Das Päckchen einer gewonnenen Wuertplaz-Partie, auf dunklem Grund. 1. Das rote, glänzende Päckchen, geschlossen: oben „Wuertplaz“ und „Kaarte fir ze sammelen“, in der Mitte ein Fächer aus drei Karten vor einer blauen Burg und Hügeln, unten „Gewonnen!“ in goldenen Buchstaben und „3 Kaarten“. Das Telefon neigt sich nach einer Seite, dann nach der anderen, und der Glanz gleitet über die Folie. 2. Ein Finger legt sich in die Mitte: die Folie gibt ein wenig nach. 3. Der silberne Streifen oben reißt entlang der gepunkteten Linie. 4. Die Lasche fliegt in roten Splittern davon. 5. Eine Karte kommt aus dem Päckchen und zeigt groß ihre Rückseite.",
+   "image_legende": "Das Päckchen neigt sich mit dem Telefon, gibt unter dem Finger nach und reißt auf.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.0.0"
+  },
   {
    "version": "74.10.0",
    "date": "2026-12-22",
@@ -152,78 +230,6 @@
    "image_alt": "Zwei Bildschirme. 1. Der Reiter Mäi Lëtzebuergesch: unter der Stufenkarte zeigt ein Streifen „was Sie spielen“ fünf Stationen der Reise, Station 1 in hellem Holz mit ihren drei leeren Sternen, darüber ein Schild GUTTLAND, dann „Stufe 1 von 36“, „0 von 18 Sternen in Guttland“ und eine rote Schaltfläche „Weiter“. 2. Der Reisebildschirm: der Titel „Meine Reise“ mit der Sternzahl in einer Pille, die gelbe Straße in ihrem Rahmen, und unten das Blatt der Stufe mit dem Bild von Wuertlück, „STUFE 1 VON 36“, dem Ziel, drei zu gewinnenden Sternen und der roten Schaltfläche „Spielen“.",
    "image_legende": "Die Reise ist zu Ihrem Fortschritt gezogen, und ihre Karte liest sich auf einen Blick.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.7.0"
-  },
-  {
-   "version": "74.6.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "„Mäi Lëtzebuergesch“ passt auf einen Bildschirm",
-       "texte": "Ihr Niveau, das Wort des Tages und Ihre Wörter, in dieser Reihenfolge; die drei Wortlisten warten hinter der Zeile, die sie ankündigt, und Ihre Titel hinter der ihren."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Die Zahl der entdeckten Wörter und die Liste stimmen wieder überein",
-       "texte": "Die Seite zeigte „7 entdeckte Wörter“ über einer Liste von fünf: Wörter mit weniger als drei Buchstaben wurden gezählt, aber nicht gezeigt. „an“, „ech“ und „du“ sind da."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mailux_7460.png",
-     "alt": "Der Reiter „Mäi Lëtzebuergesch“, vorher und nachher. 1. Vorher: ein zentriertes Niveau-Abzeichen, ein Balken, eine Teilen-Schaltfläche, dann ein Raster von elf Titeln, das den Bildschirm füllt. 2. Nachher: der Seitentitel, eine petrolfarbene Karte „Ufänger“ mit dem Rang in einem Ring, ihr Balken und die Teilen-Schaltfläche, das Wort des Tages auf seiner Karte, dann „IHRE WÖRTER“ mit 7 entdeckten Wörtern, 23 Verwendungen, einer Wortzeile und einem Pfeil, und schließlich „Meine Titel, 6 von 11 erreicht“.",
-     "legende": "Drei Themen statt sieben Blöcke; die Listen warten hinter ihrem Pfeil."
-    }
-   ],
-   "image": "Screenshots/lux_mailux_7460.png",
-   "image_alt": "Der Reiter „Mäi Lëtzebuergesch“, vorher und nachher. 1. Vorher: ein zentriertes Niveau-Abzeichen, ein Balken, eine Teilen-Schaltfläche, dann ein Raster von elf Titeln, das den Bildschirm füllt. 2. Nachher: der Seitentitel, eine petrolfarbene Karte „Ufänger“ mit dem Rang in einem Ring, ihr Balken und die Teilen-Schaltfläche, das Wort des Tages auf seiner Karte, dann „IHRE WÖRTER“ mit 7 entdeckten Wörtern, 23 Verwendungen, einer Wortzeile und einem Pfeil, und schließlich „Meine Titel, 6 von 11 erreicht“.",
-   "image_legende": "Drei Themen statt sieben Blöcke; die Listen warten hinter ihrem Pfeil.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.6.0"
-  },
-  {
-   "version": "74.5.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Das Wierderbuch öffnet sich mit etwas zu lesen",
-       "texte": "Das Wort des Tages steht groß da, mit seiner Bedeutung, seiner Wortart, einem Satz aus dem offiziellen Wörterbuch und dessen Übersetzung, dazu zwei Einstiege zum Stöbern: die häufigsten Wörter und die in den Spielen gewonnenen Wörter. Suchfeld und Einträge bleiben unverändert."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wierderbuch_7450.png",
-     "alt": "Zwei Bildschirme des Wörterbuchs Wierderbuch. 1. Die Startansicht: das Suchfeld, dann das Wort des Tages „goen“ auf einer nachtblauen Karte, mit seiner Bedeutung „gehen, fahren, weggehen“, der Angabe „Verb“, einem Beispielsatz und dessen Übersetzung, danach zwei Zeilen: „Die häufigsten Wörter“ und „Die Wörter Ihrer Karten“. 2. Eine davon geöffnet: die Liste der häufigsten Wörter, jedes mit Wortart und Bedeutung.",
-     "legende": "Das Wörterbuch öffnet sich mit einem Wort zum Lesen, nicht mit einem leeren Feld."
-    }
-   ],
-   "image": "Screenshots/lux_wierderbuch_7450.png",
-   "image_alt": "Zwei Bildschirme des Wörterbuchs Wierderbuch. 1. Die Startansicht: das Suchfeld, dann das Wort des Tages „goen“ auf einer nachtblauen Karte, mit seiner Bedeutung „gehen, fahren, weggehen“, der Angabe „Verb“, einem Beispielsatz und dessen Übersetzung, danach zwei Zeilen: „Die häufigsten Wörter“ und „Die Wörter Ihrer Karten“. 2. Eine davon geöffnet: die Liste der häufigsten Wörter, jedes mit Wortart und Bedeutung.",
-   "image_legende": "Das Wörterbuch öffnet sich mit einem Wort zum Lesen, nicht mit einem leeren Feld.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.5.0"
   }
  ]
 }

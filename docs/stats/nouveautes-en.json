@@ -1,9 +1,87 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.10.0",
+ "derniere_version": "75.1.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.1.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "You can hear the pack",
+       "texte": "A finger resting on it makes a soft thud, and if it moves, the plastic crinkles, more so the faster the gesture. The sound stops with the finger."
+      },
+      {
+       "titre": "A tear that follows your finger",
+       "texte": "The plastic crackles all along the gesture and tightens as it opens, instead of five little sounds. The shards falling back make the same plastic sound."
+      },
+      {
+       "titre": "Your settings are respected",
+       "texte": "These sounds follow the “Card sounds” setting and go quiet when the phone is on silent or vibrate."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_7500.gif",
+     "alt": "The same Wuertplaz pack as in 75.0.0. 1. The closed pack, its reflection sliding as the phone tilts. 2. A finger rests in the middle. 3. The top strip tears. 4. The flap flies off in shards. 5. The card comes out.",
+     "legende": "The same gesture, now with what you hear.",
+     "son": "sons/lux_sachet_7510.mp3",
+     "son_legende": "Listen to the pack: the finger resting, the crinkled plastic, the tear crackling and tightening, the flap, the shards, then the card turning over and the chime of a very rare card."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_7500.gif",
+   "image_alt": "The same Wuertplaz pack as in 75.0.0. 1. The closed pack, its reflection sliding as the phone tilts. 2. A finger rests in the middle. 3. The top strip tears. 4. The flap flies off in shards. 5. The card comes out.",
+   "image_legende": "The same gesture, now with what you hear.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.1.0"
+  },
+  {
+   "version": "75.0.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "A new pack for the cards you win",
+       "texte": "Red and shiny like a real pack of cards, it carries the name of the game you have just won, its symbol in the corner and “Gewonnen!” in gold letters. Behind the fan of cards, a castle and paper hills. A scanned paper card arrives in a “Gescannt!” pack, the word of the day in its own."
+      },
+      {
+       "titre": "The light follows your hand",
+       "texte": "Tilt the phone and the reflection slides over the pack, its folds and its seal shine as it passes, and the scenery moves a little, like a pack held under a lamp. In the evening, the light is warmer. With reduced animations, it stays still."
+      },
+      {
+       "titre": "The pack gives under your finger",
+       "texte": "Put your finger on it and a small dent forms."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_7500.gif",
+     "alt": "The pack of a won Wuertplaz game, on a dark background. 1. The red, shiny pack, closed: at the top “Wuertplaz” and “Kaarte fir ze sammelen”, in the middle a fan of three cards in front of a blue castle and hills, at the bottom “Gewonnen!” in gold letters and “3 Kaarten”. The phone tilts one way then the other, and the reflection slides over the plastic. 2. A finger rests in the middle: the plastic dips a little. 3. The silver strip at the top tears along the dotted line. 4. The flap flies off in red shards. 5. A card comes out of the pack and shows its back, large.",
+     "legende": "The pack tilts with the phone, gives under the finger and tears open."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_7500.gif",
+   "image_alt": "The pack of a won Wuertplaz game, on a dark background. 1. The red, shiny pack, closed: at the top “Wuertplaz” and “Kaarte fir ze sammelen”, in the middle a fan of three cards in front of a blue castle and hills, at the bottom “Gewonnen!” in gold letters and “3 Kaarten”. The phone tilts one way then the other, and the reflection slides over the plastic. 2. A finger rests in the middle: the plastic dips a little. 3. The silver strip at the top tears along the dotted line. 4. The flap flies off in red shards. 5. A card comes out of the pack and shows its back, large.",
+   "image_legende": "The pack tilts with the phone, gives under the finger and tears open.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.0.0"
+  },
   {
    "version": "74.10.0",
    "date": "2026-12-22",
@@ -152,78 +230,6 @@
    "image_alt": "Two screens. 1. The Mäi Lëtzebuergesch tab: under the level card, a “what you play” strip shows five milestones of the journey, milestone 1 in light wood with its three empty stars, a GUTTLAND sign above it, then “Level 1 of 36”, “0 of 18 stars in Guttland” and a red “Continue” button. 2. The journey screen: the title “My journey” with the star count in a pill, the yellow road in its frame, and at the bottom the level sheet with the Wuertlück thumbnail, “LEVEL 1 OF 36”, the goal, three stars to win and the red “Play” button.",
    "image_legende": "The journey has joined your progress, and its map reads at a glance.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.7.0"
-  },
-  {
-   "version": "74.6.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "“Mäi Lëtzebuergesch” fits on one screen",
-       "texte": "Your level, the word of the day and your words, in that order; the three word lists wait behind the row that announces them, and your titles behind theirs."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The count of discovered words and the list now agree",
-       "texte": "The page showed “7 words discovered” above a list of five: words shorter than three letters were counted but not shown. “an”, “ech” and “du” are there."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mailux_7460.png",
-     "alt": "The “Mäi Lëtzebuergesch” tab, before and after. 1. Before: a centred level badge, a bar, a share button, then a grid of eleven titles filling the screen. 2. After: the page title, a teal “Ufänger” card with its rank in a ring, its bar and the share button, the word of the day on its own card, then “YOUR WORDS” with 7 words discovered, 23 uses, a row of words and a chevron, and finally “My titles, 6 earned out of 11”.",
-     "legende": "Three subjects instead of seven blocks; the lists wait behind their chevron."
-    }
-   ],
-   "image": "Screenshots/lux_mailux_7460.png",
-   "image_alt": "The “Mäi Lëtzebuergesch” tab, before and after. 1. Before: a centred level badge, a bar, a share button, then a grid of eleven titles filling the screen. 2. After: the page title, a teal “Ufänger” card with its rank in a ring, its bar and the share button, the word of the day on its own card, then “YOUR WORDS” with 7 words discovered, 23 uses, a row of words and a chevron, and finally “My titles, 6 earned out of 11”.",
-   "image_legende": "Three subjects instead of seven blocks; the lists wait behind their chevron.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.6.0"
-  },
-  {
-   "version": "74.5.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The Wierderbuch opens on something to read",
-       "texte": "The word of the day is there in full, with its meaning, its part of speech, a sentence from the official dictionary and its translation, plus two ways to wander in: the most common words, and the words won in the games. The search field and the entries are unchanged."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wierderbuch_7450.png",
-     "alt": "Two screens of the Wierderbuch dictionary. 1. The landing: the search field, then the word of the day “goen” on a navy card, with its meaning “to walk, to go, to leave”, the label “Verb”, an example sentence and its translation, then two rows: “The most common words” and “The words on your cards”. 2. One of them opened: the list of the most common words, each with its part of speech and its meaning.",
-     "legende": "The dictionary opens on a word to read, not on an empty field."
-    }
-   ],
-   "image": "Screenshots/lux_wierderbuch_7450.png",
-   "image_alt": "Two screens of the Wierderbuch dictionary. 1. The landing: the search field, then the word of the day “goen” on a navy card, with its meaning “to walk, to go, to leave”, the label “Verb”, an example sentence and its translation, then two rows: “The most common words” and “The words on your cards”. 2. One of them opened: the list of the most common words, each with its part of speech and its meaning.",
-   "image_legende": "The dictionary opens on a word to read, not on an empty field.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.5.0"
   }
  ]
 }

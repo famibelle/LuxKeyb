@@ -1,9 +1,87 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.10.0",
+ "derniere_version": "75.1.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.1.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le sachet s'entend",
+       "texte": "Le doigt posé dessus fait un petit bruit sourd, et s'il bouge, le plastique se froisse, d'autant plus que le geste est rapide. Le bruit s'arrête avec le doigt."
+      },
+      {
+       "titre": "Une déchirure qui suit le doigt",
+       "texte": "Le plastique crépite tout le long du geste et se tend à mesure qu'il s'ouvre, au lieu de cinq petits bruits. Les éclats qui retombent font le même bruit de plastique."
+      },
+      {
+       "titre": "Vos réglages sont respectés",
+       "texte": "Ces sons suivent le réglage « Sons des cartes » et se taisent quand le téléphone est en silencieux ou en vibreur."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_7500.gif",
+     "alt": "Le même sachet de Wuertplaz que pour la 75.0.0. 1. Le sachet fermé, dont le reflet glisse quand le téléphone penche. 2. Un doigt se pose au milieu. 3. La bande du haut se déchire. 4. Le rabat s'envole en éclats. 5. La carte sort.",
+     "legende": "Le même geste, maintenant avec ce qu'on entend.",
+     "son": "sons/lux_sachet_7510.mp3",
+     "son_legende": "Écoutez le sachet : le doigt qui se pose, le plastique froissé, la déchirure qui crépite et se tend, le rabat, les éclats, puis la carte qui se retourne et le carillon d'une carte très rare."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_7500.gif",
+   "image_alt": "Le même sachet de Wuertplaz que pour la 75.0.0. 1. Le sachet fermé, dont le reflet glisse quand le téléphone penche. 2. Un doigt se pose au milieu. 3. La bande du haut se déchire. 4. Le rabat s'envole en éclats. 5. La carte sort.",
+   "image_legende": "Le même geste, maintenant avec ce qu'on entend.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.1.0"
+  },
+  {
+   "version": "75.0.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Un nouveau sachet pour vos cartes gagnées",
+       "texte": "Rouge et brillant comme un vrai paquet de cartes, il porte le nom du jeu que vous venez de gagner, son symbole dans le coin et « Gewonnen! » en lettres d'or. Derrière l'éventail de cartes, un château et des collines de papier. Une carte en papier scannée arrive dans un sachet « Gescannt! », le mot du jour dans le sien."
+      },
+      {
+       "titre": "La lumière suit votre main",
+       "texte": "Penchez le téléphone, le reflet glisse sur le sachet, ses plis et sa soudure brillent au passage, et le décor bouge un peu, comme un sachet tenu sous une lampe. Le soir, la lumière est plus chaude. Avec les animations réduites, elle reste immobile."
+      },
+      {
+       "titre": "Le sachet cède sous le doigt",
+       "texte": "Posez le doigt dessus, un petit creux se forme."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_7500.gif",
+     "alt": "Le sachet d'une partie de Wuertplaz gagnée, sur fond sombre. 1. Le sachet rouge et brillant, fermé : en haut « Wuertplaz » et « Kaarte fir ze sammelen », au milieu un éventail de trois cartes devant un château bleu et des collines, en bas « Gewonnen! » en lettres d'or et « 3 Kaarten ». Le téléphone penche d'un côté puis de l'autre, et le reflet glisse sur le plastique. 2. Un doigt se pose au milieu : le plastique se creuse un peu. 3. La bande argentée du haut se déchire le long des pointillés. 4. Le rabat s'envole en éclats rouges. 5. Une carte sort du sachet et se montre de dos, en grand.",
+     "legende": "Le sachet se penche avec le téléphone, cède sous le doigt et se déchire."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_7500.gif",
+   "image_alt": "Le sachet d'une partie de Wuertplaz gagnée, sur fond sombre. 1. Le sachet rouge et brillant, fermé : en haut « Wuertplaz » et « Kaarte fir ze sammelen », au milieu un éventail de trois cartes devant un château bleu et des collines, en bas « Gewonnen! » en lettres d'or et « 3 Kaarten ». Le téléphone penche d'un côté puis de l'autre, et le reflet glisse sur le plastique. 2. Un doigt se pose au milieu : le plastique se creuse un peu. 3. La bande argentée du haut se déchire le long des pointillés. 4. Le rabat s'envole en éclats rouges. 5. Une carte sort du sachet et se montre de dos, en grand.",
+   "image_legende": "Le sachet se penche avec le téléphone, cède sous le doigt et se déchire.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.0.0"
+  },
   {
    "version": "74.10.0",
    "date": "2026-12-22",
@@ -152,78 +230,6 @@
    "image_alt": "Deux écrans. 1. L'onglet Mäi Lëtzebuergesch : sous la carte du niveau, un bandeau « ce que vous jouez » montre cinq jalons du voyage, le jalon 1 en bois clair avec ses trois étoiles vides, un panneau GUTTLAND au-dessus, puis « Niveau 1 sur 36 », « 0 étoile sur 18 à Guttland » et un bouton rouge « Continuer ». 2. L'écran du voyage : le titre « Mon voyage » avec le total d'étoiles dans une pastille, la route jaune dans son cadre, et en bas la fiche du niveau avec la vignette de Wuertlück, « NIVEAU 1 SUR 36 », l'objectif, trois étoiles à gagner et le bouton rouge « Jouer ».",
    "image_legende": "Le voyage a rejoint votre progression, et sa carte se lit d'un coup d'œil.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.7.0"
-  },
-  {
-   "version": "74.6.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "« Mäi Lëtzebuergesch » tient sur un écran",
-       "texte": "Votre niveau, le mot du jour et vos mots, dans cet ordre ; les trois listes de mots attendent derrière la ligne qui les annonce, et vos titres derrière la leur."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Le compte des mots découverts et la liste disent enfin la même chose",
-       "texte": "La page affichait « 7 mots découverts » au-dessus d'une liste de cinq : les mots de moins de trois lettres étaient comptés mais pas montrés. « an », « ech », « du » sont là."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mailux_7460.png",
-     "alt": "L'onglet « Mäi Lëtzebuergesch », avant et après. 1. Avant : un écusson de niveau centré, une barre, un bouton de partage, puis une grille de onze titres qui remplit l'écran. 2. Après : le titre de la page, une carte sarcelle « Ufänger » avec son rang dans un anneau, sa barre et le bouton de partage, le mot du jour sur sa carte, puis « VOS MOTS » avec 7 mots découverts, 23 utilisations, une ligne de mots et un chevron, et enfin « Mes titres, 6 gagnés sur 11 ».",
-     "legende": "Trois sujets au lieu de sept blocs ; les listes attendent derrière leur chevron."
-    }
-   ],
-   "image": "Screenshots/lux_mailux_7460.png",
-   "image_alt": "L'onglet « Mäi Lëtzebuergesch », avant et après. 1. Avant : un écusson de niveau centré, une barre, un bouton de partage, puis une grille de onze titres qui remplit l'écran. 2. Après : le titre de la page, une carte sarcelle « Ufänger » avec son rang dans un anneau, sa barre et le bouton de partage, le mot du jour sur sa carte, puis « VOS MOTS » avec 7 mots découverts, 23 utilisations, une ligne de mots et un chevron, et enfin « Mes titres, 6 gagnés sur 11 ».",
-   "image_legende": "Trois sujets au lieu de sept blocs ; les listes attendent derrière leur chevron.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.6.0"
-  },
-  {
-   "version": "74.5.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le Wierderbuch s'ouvre sur quelque chose à lire",
-       "texte": "Le mot du jour y est en grand, avec son sens, sa nature, une phrase du dictionnaire officiel et sa traduction, et deux entrées pour flâner : les mots les plus courants, et les mots gagnés dans les jeux. Le champ de recherche et les fiches ne changent pas."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wierderbuch_7450.png",
-     "alt": "Deux écrans du dictionnaire Wierderbuch. 1. L'arrivée : le champ de recherche, puis le mot du jour « goen » sur une carte bleu nuit, avec son sens « marcher, aller, s'en aller », la mention « Verbe », une phrase d'exemple et sa traduction, puis deux lignes : « Les mots les plus courants » et « Les mots de vos cartes ». 2. Une porte ouverte : la liste des mots les plus courants, chacun avec sa nature et son sens.",
-     "legende": "Le dictionnaire s'ouvre sur un mot à lire, pas sur un champ vide."
-    }
-   ],
-   "image": "Screenshots/lux_wierderbuch_7450.png",
-   "image_alt": "Deux écrans du dictionnaire Wierderbuch. 1. L'arrivée : le champ de recherche, puis le mot du jour « goen » sur une carte bleu nuit, avec son sens « marcher, aller, s'en aller », la mention « Verbe », une phrase d'exemple et sa traduction, puis deux lignes : « Les mots les plus courants » et « Les mots de vos cartes ». 2. Une porte ouverte : la liste des mots les plus courants, chacun avec sa nature et son sens.",
-   "image_legende": "Le dictionnaire s'ouvre sur un mot à lire, pas sur un champ vide.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.5.0"
   }
  ]
 }

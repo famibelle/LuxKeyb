@@ -1,4 +1,61 @@
 {
+  "75.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Man hört das Päckchen",
+            "texte": "Ein aufgelegter Finger macht ein leises, dumpfes Geräusch, und wenn er sich bewegt, knistert die Folie, umso mehr, je schneller die Geste ist. Das Geräusch hört mit dem Finger auf."
+          },
+          {
+            "titre": "Ein Riss, der dem Finger folgt",
+            "texte": "Die Folie knistert die ganze Geste entlang und spannt sich, je weiter sie aufgeht, statt fünf kleiner Geräusche. Die zurückfallenden Splitter machen dasselbe Foliengeräusch."
+          },
+          {
+            "titre": "Ihre Einstellungen werden beachtet",
+            "texte": "Diese Töne folgen der Einstellung „Kartenklänge“ und schweigen, wenn das Telefon lautlos oder auf Vibration gestellt ist."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dasselbe Wuertplaz-Päckchen wie in 75.0.0. 1. Das geschlossene Päckchen, dessen Glanz gleitet, wenn sich das Telefon neigt. 2. Ein Finger legt sich in die Mitte. 3. Der obere Streifen reißt. 4. Die Lasche fliegt in Splittern davon. 5. Die Karte kommt heraus.",
+        "legende": "Dieselbe Geste, jetzt mit dem, was man hört.",
+        "son_legende": "Hören Sie das Päckchen: der Finger, der sich auflegt, die knisternde Folie, der Riss, der knistert und sich spannt, die Lasche, die Splitter, dann die Karte, die sich umdreht, und das Glockenspiel einer sehr seltenen Karte."
+      }
+    ]
+  },
+  "75.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Ein neues Päckchen für Ihre gewonnenen Karten",
+            "texte": "Rot und glänzend wie ein echtes Kartenpäckchen, trägt es den Namen des Spiels, das Sie gerade gewonnen haben, sein Symbol in der Ecke und „Gewonnen!“ in goldenen Buchstaben. Hinter dem Kartenfächer eine Burg und Hügel aus Papier. Eine gescannte Papierkarte kommt in einem Päckchen „Gescannt!“, das Wort des Tages in seinem eigenen."
+          },
+          {
+            "titre": "Das Licht folgt Ihrer Hand",
+            "texte": "Neigen Sie das Telefon: Der Glanz gleitet über das Päckchen, seine Falten und seine Naht leuchten im Vorbeigehen auf, und die Landschaft bewegt sich ein wenig, wie ein Päckchen unter einer Lampe. Am Abend ist das Licht wärmer. Mit reduzierten Animationen bleibt es still."
+          },
+          {
+            "titre": "Das Päckchen gibt unter dem Finger nach",
+            "texte": "Legen Sie den Finger darauf, und eine kleine Mulde entsteht."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Das Päckchen einer gewonnenen Wuertplaz-Partie, auf dunklem Grund. 1. Das rote, glänzende Päckchen, geschlossen: oben „Wuertplaz“ und „Kaarte fir ze sammelen“, in der Mitte ein Fächer aus drei Karten vor einer blauen Burg und Hügeln, unten „Gewonnen!“ in goldenen Buchstaben und „3 Kaarten“. Das Telefon neigt sich nach einer Seite, dann nach der anderen, und der Glanz gleitet über die Folie. 2. Ein Finger legt sich in die Mitte: die Folie gibt ein wenig nach. 3. Der silberne Streifen oben reißt entlang der gepunkteten Linie. 4. Die Lasche fliegt in roten Splittern davon. 5. Eine Karte kommt aus dem Päckchen und zeigt groß ihre Rückseite.",
+        "legende": "Das Päckchen neigt sich mit dem Telefon, gibt unter dem Finger nach und reißt auf."
+      }
+    ]
+  },
   "74.6.0": {
     "intro": "",
     "sections": [

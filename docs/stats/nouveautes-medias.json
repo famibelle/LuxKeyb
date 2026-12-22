@@ -1,5 +1,25 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_sachet_7500.gif",
+        "alt": "Le même sachet de Wuertplaz que pour la 75.0.0. 1. Le sachet fermé, dont le reflet glisse quand le téléphone penche. 2. Un doigt se pose au milieu. 3. La bande du haut se déchire. 4. Le rabat s'envole en éclats. 5. La carte sort.",
+        "legende": "Le même geste, maintenant avec ce qu'on entend.",
+        "son": "sons/lux_sachet_7510.mp3",
+        "son_legende": "Écoutez le sachet : le doigt qui se pose, le plastique froissé, la déchirure qui crépite et se tend, le rabat, les éclats, puis la carte qui se retourne et le carillon d'une carte très rare."
+      }
+    ]
+  },
+  "75.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_sachet_7500.gif",
+        "alt": "Le sachet d'une partie de Wuertplaz gagnée, sur fond sombre. 1. Le sachet rouge et brillant, fermé : en haut « Wuertplaz » et « Kaarte fir ze sammelen », au milieu un éventail de trois cartes devant un château bleu et des collines, en bas « Gewonnen! » en lettres d'or et « 3 Kaarten ». Le téléphone penche d'un côté puis de l'autre, et le reflet glisse sur le plastique. 2. Un doigt se pose au milieu : le plastique se creuse un peu. 3. La bande argentée du haut se déchire le long des pointillés. 4. Le rabat s'envole en éclats rouges. 5. Une carte sort du sachet et se montre de dos, en grand.",
+        "legende": "Le sachet se penche avec le téléphone, cède sous le doigt et se déchire."
+      }
+    ]
+  },
   "74.6.0": {
     "images": [
       {

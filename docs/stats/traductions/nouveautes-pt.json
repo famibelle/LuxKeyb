@@ -1,4 +1,61 @@
 {
+  "75.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A saqueta ouve-se",
+            "texte": "Um dedo pousado nela faz um pequeno som abafado e, se se mexer, o plástico amarrota-se, tanto mais quanto mais rápido for o gesto. O som para com o dedo."
+          },
+          {
+            "titre": "Um rasgão que segue o dedo",
+            "texte": "O plástico crepita ao longo de todo o gesto e estica-se à medida que abre, em vez de cinco pequenos sons. Os estilhaços que caem fazem o mesmo som de plástico."
+          },
+          {
+            "titre": "As suas definições são respeitadas",
+            "texte": "Estes sons seguem a definição «Sons das cartas» e calam-se quando o telemóvel está em silêncio ou em vibração."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A mesma saqueta de Wuertplaz da 75.0.0. 1. A saqueta fechada, cujo reflexo desliza quando o telemóvel se inclina. 2. Um dedo pousa ao meio. 3. A tira de cima rasga-se. 4. A aba voa em estilhaços. 5. A carta sai.",
+        "legende": "O mesmo gesto, agora com o que se ouve.",
+        "son_legende": "Ouça a saqueta: o dedo que pousa, o plástico amarrotado, o rasgão que crepita e se estica, a aba, os estilhaços, depois a carta que se vira e o carrilhão de uma carta muito rara."
+      }
+    ]
+  },
+  "75.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Uma saqueta nova para as cartas que ganha",
+            "texte": "Vermelha e brilhante como um verdadeiro pacote de cartas, traz o nome do jogo que acabou de ganhar, o seu símbolo no canto e «Gewonnen!» em letras douradas. Atrás do leque de cartas, um castelo e colinas de papel. Uma carta de papel digitalizada chega numa saqueta «Gescannt!», a palavra do dia na sua."
+          },
+          {
+            "titre": "A luz segue a sua mão",
+            "texte": "Incline o telemóvel: o reflexo desliza pela saqueta, as dobras e a solda brilham à passagem, e o cenário mexe-se um pouco, como uma saqueta segurada debaixo de um candeeiro. À noite, a luz é mais quente. Com as animações reduzidas, fica parada."
+          },
+          {
+            "titre": "A saqueta cede debaixo do dedo",
+            "texte": "Pouse o dedo nela e forma-se uma pequena cova."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A saqueta de uma partida de Wuertplaz ganha, sobre fundo escuro. 1. A saqueta vermelha e brilhante, fechada: em cima «Wuertplaz» e «Kaarte fir ze sammelen», ao meio um leque de três cartas à frente de um castelo azul e de colinas, em baixo «Gewonnen!» em letras douradas e «3 Kaarten». O telemóvel inclina-se para um lado e depois para o outro, e o reflexo desliza pelo plástico. 2. Um dedo pousa ao meio: o plástico afunda um pouco. 3. A tira prateada de cima rasga-se ao longo do picotado. 4. A aba voa em estilhaços vermelhos. 5. Uma carta sai da saqueta e mostra o verso, em grande.",
+        "legende": "A saqueta inclina-se com o telemóvel, cede debaixo do dedo e rasga-se."
+      }
+    ]
+  },
   "74.6.0": {
     "intro": "",
     "sections": [
