@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.8.0] - 2026-12-22
+
+### ✨ Améliorations
+
+- **Le carnet s'ouvre sur vos cartes** : les nouvelles du jour (l'Avent, le thème, les cartes presque acquises) et « Recevoir » tiennent sur une seule carte de papier au lieu de trois bandeaux de couleur et d'un bouton dans le bandeau violet. Les lignes qui n'ont rien à dire s'effacent, et la collection commence plus haut.
+
 ## [74.7.0] - 2026-12-22
 
 ### ✨ Améliorations
