@@ -596,91 +596,12 @@ class SettingsActivity : AppCompatActivity() {
      * plus tard pour la dictée ou le partage d'une carte, et refaire huit
      * étapes pour y arriver l'en dissuaderait. Les sujets des cartes ouvrent
      * le carnet, où leur visite se joue sur une vraie carte.
+     *
+     * Depuis la 74.10.0 c'est un écran, [SommaireAide], et non plus la boîte
+     * de dialogue grise du système.
      */
     private fun ouvrirSommaireVisite() {
-        // Les vues prennent le contexte du dialogue, et ses couleurs de texte :
-        // le dialogue suit le thème sombre du téléphone, une encre fixe y
-        // disparaissait.
-        val constructeur = AlertDialog.Builder(this)
-        val ctx = constructeur.context
-        fun couleur(attr: Int) = android.util.TypedValue().let { v ->
-            ctx.theme.resolveAttribute(attr, v, true)
-            if (v.resourceId != 0) androidx.core.content.ContextCompat.getColor(ctx, v.resourceId) else v.data
-        }
-        val encre = couleur(android.R.attr.textColorPrimary)
-        val gris = couleur(android.R.attr.textColorSecondary)
-        var dialogue: AlertDialog? = null
-        fun ligne(emoji: String, titre: String, gras: Boolean = false, action: () -> Unit) =
-            LinearLayout(ctx).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                minimumHeight = enDp(48)
-                setPadding(enDp(24), enDp(6), enDp(24), enDp(6))
-                isClickable = true
-                isFocusable = true
-                background = android.util.TypedValue().let { v ->
-                    ctx.theme.resolveAttribute(android.R.attr.selectableItemBackground, v, true)
-                    androidx.core.content.ContextCompat.getDrawable(ctx, v.resourceId)
-                }
-                addView(TextView(ctx).apply {
-                    text = emoji
-                    textSize = 20f
-                    setPadding(0, 0, enDp(16), 0)
-                })
-                addView(TextView(ctx).apply {
-                    text = titre
-                    textSize = 16f
-                    setTextColor(encre)
-                    if (gras) setTypeface(null, Typeface.BOLD)
-                })
-                setOnClickListener {
-                    dialogue?.dismiss()
-                    action()
-                }
-            }
-        fun intertitre(texte: Int) = TextView(ctx).apply {
-            text = getString(texte)
-            textSize = 13f
-            setTextColor(gris)
-            setTypeface(null, Typeface.BOLD)
-            setPadding(enDp(24), enDp(16), enDp(24), enDp(4))
-        }
-        val titres = mapOf(
-            VisiteGuidee.Sujet.ACCUEIL to R.string.visite_sujet_accueil,
-            VisiteGuidee.Sujet.REGLAGES to R.string.visite_sujet_reglages,
-            VisiteGuidee.Sujet.JEUX to R.string.visite_sujet_jeux,
-            VisiteGuidee.Sujet.DICTIONNAIRE to R.string.visite_sujet_dico,
-            VisiteGuidee.Sujet.PROGRES to R.string.visite_sujet_progres,
-            VisiteGuidee.Sujet.GESTES to R.string.visite_sujet_gestes,
-            VisiteGuidee.Sujet.DICTEE to R.string.visite_sujet_dictee,
-            VisiteGuidee.Sujet.LIRE_UNE_CARTE to R.string.visite_sujet_lire,
-            VisiteGuidee.Sujet.PARTAGER to R.string.visite_sujet_partager,
-            VisiteGuidee.Sujet.DONNER_OU_RECEVOIR to R.string.visite_sujet_echanger
-        )
-        val groupes = listOf(R.string.visite_groupe_clavier, R.string.visite_groupe_cartes, R.string.visite_groupe_application)
-        val liste = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(0, enDp(8), 0, enDp(8))
-            addView(ligne("▶️", getString(R.string.visite_toute), gras = true) {
-                onboardingPrefs().edit().putBoolean(VisiteGuidee.VISITE_CARNET, false).apply()
-                lancerVisite()
-            })
-            VisiteGuidee.Sujet.entries.groupBy { it.groupe }.forEach { (groupe, sujets) ->
-                addView(intertitre(groupes[groupe]))
-                sujets.forEach { sujet ->
-                    addView(ligne(sujet.emoji, getString(titres.getValue(sujet))) { ouvrirSujet(sujet) })
-                }
-            }
-            addView(intertitre(R.string.aide_groupe_lire))
-            addView(ligne("📖", getString(R.string.aide_guide_complet)) {
-                SheetFragment.pour(SheetFragment.PAGE_GUIDE).show(supportFragmentManager, "sheet_${SheetFragment.PAGE_GUIDE}")
-            })
-        }
-        dialogue = constructeur
-            .setTitle(getString(R.string.aide_titre))
-            .setView(ScrollView(ctx).apply { addView(liste) })
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        SommaireAide().show(supportFragmentManager, "aide")
     }
 
     /**
@@ -16205,6 +16126,233 @@ class SettingsActivity : AppCompatActivity() {
      * manifeste et deux cycles de vie de plus pour un contenu qu'on ouvre et
      * qu'on referme.
      */
+    /**
+     * Le sommaire de l'aide : un écran de la matière commune (74.10.0).
+     *
+     * C'était la boîte de dialogue grise du système, la dernière de
+     * l'application : elle flottait au milieu de l'écran, son dernier sujet
+     * était coupé en bas, et son unique bouton disait « ANNULER » en
+     * majuscules, dans un turquoise qui n'existe nulle part ailleurs ici. Le
+     * contenu n'a pas bougé d'une ligne, seule la matière change : le carton,
+     * le papier des cartes, le rouge du drapeau pour l'action qu'on
+     * recommande à qui ouvre l'aide pour la première fois.
+     *
+     * Plein écran comme [SheetFragment], et pour la même raison : le sommaire
+     * compte douze lignes et quatre groupes, un dialogue les coupe.
+     */
+    class SommaireAide : androidx.fragment.app.DialogFragment() {
+
+        override fun onCreate(savedInstanceState: android.os.Bundle?) {
+            super.onCreate(savedInstanceState)
+            setStyle(STYLE_NORMAL, android.R.style.Theme_DeviceDefault_Light_NoActionBar)
+        }
+
+        override fun onCreateView(
+            inflater: android.view.LayoutInflater,
+            container: android.view.ViewGroup?,
+            savedInstanceState: android.os.Bundle?
+        ): View {
+            val activite = requireActivity() as SettingsActivity
+            val ctx = activite
+            fun dp(v: Float) = (v * resources.displayMetrics.density).toInt()
+            val encre = Matiere.couleur(Matiere.ENCRE)
+            val attenuee = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+
+            val colonne = LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
+            }
+
+            val entete = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(4f), dp(4f), dp(16f), dp(4f))
+                addView(TextView(ctx).apply {
+                    text = "‹"
+                    textSize = 30f
+                    setTextColor(encre)
+                    setPadding(dp(16f), 0, dp(16f), dp(6f))
+                    isClickable = true
+                    isFocusable = true
+                    contentDescription = getString(R.string.fermer)
+                    setOnClickListener { dismiss() }
+                })
+                addView(TextView(ctx).apply {
+                    text = getString(R.string.aide_titre)
+                    textSize = 22f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(encre)
+                })
+            }
+            colonne.addView(entete)
+
+            val liste = LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12f), dp(4f), dp(12f), dp(12f))
+            }
+
+            // L'action qu'on recommande à qui ouvre l'aide pour la première
+            // fois : le rouge du drapeau, le seul de l'écran.
+            liste.addView(TextView(ctx).apply {
+                text = "▶️  " + getString(R.string.visite_toute)
+                textSize = 17f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.WHITE)
+                gravity = Gravity.CENTER
+                background = Matiere.pilule(ctx, "#ED2939", 24f)
+                setPadding(dp(16f), dp(14f), dp(16f), dp(14f))
+                isClickable = true
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins(dp(4f), dp(4f), dp(4f), dp(6f)) }
+                setOnClickListener {
+                    dismiss()
+                    activite.onboardingPrefs().edit()
+                        .putBoolean(VisiteGuidee.VISITE_CARNET, false).apply()
+                    activite.lancerVisite()
+                }
+            })
+            // Le nombre d'étapes est écrit en toutes lettres : « 8 étapes,
+            // deux minutes » mêlait un chiffre et un mot dans la même phrase.
+            // `VisiteGuideeTest` échoue si ce nombre change.
+            liste.addView(TextView(ctx).apply {
+                text = getString(R.string.aide_visite_duree)
+                textSize = 13f
+                setTextColor(attenuee)
+                gravity = Gravity.CENTER
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(16f) }
+            })
+
+            fun ligne(emoji: String, titre: String, action: () -> Unit) = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = dp(52f)
+                setPadding(dp(14f), dp(10f), dp(14f), dp(10f))
+                isClickable = true
+                isFocusable = true
+                addView(TextView(ctx).apply {
+                    text = emoji
+                    textSize = 19f
+                    width = dp(46f)
+                })
+                addView(TextView(ctx).apply {
+                    text = titre
+                    textSize = 16f
+                    setTextColor(encre)
+                    layoutParams = LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                    )
+                })
+                addView(TextView(ctx).apply {
+                    text = "›"
+                    textSize = 20f
+                    setTextColor(attenuee)
+                })
+                setOnClickListener {
+                    dismiss()
+                    action()
+                }
+            }
+
+            fun groupe(@androidx.annotation.StringRes titre: Int, lignes: List<View>) {
+                liste.addView(Matiere.surtitre(ctx, getString(titre)).apply {
+                    setPadding(dp(8f), dp(6f), dp(8f), 0)
+                })
+                liste.addView(LinearLayout(ctx).apply {
+                    orientation = LinearLayout.VERTICAL
+                    background = Matiere.papier(ctx, 16f)
+                    setPadding(0, dp(4f), 0, dp(4f))
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply { bottomMargin = dp(14f) }
+                    lignes.forEachIndexed { i, vue ->
+                        if (i > 0) addView(View(ctx).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT, dp(1f)
+                            ).apply { setMargins(dp(60f), 0, dp(14f), 0) }
+                            setBackgroundColor(Matiere.couleur(Matiere.FILET))
+                        })
+                        addView(vue)
+                    }
+                })
+            }
+
+            val titres = mapOf(
+                VisiteGuidee.Sujet.ACCUEIL to R.string.visite_sujet_accueil,
+                VisiteGuidee.Sujet.REGLAGES to R.string.visite_sujet_reglages,
+                VisiteGuidee.Sujet.JEUX to R.string.visite_sujet_jeux,
+                VisiteGuidee.Sujet.DICTIONNAIRE to R.string.visite_sujet_dico,
+                VisiteGuidee.Sujet.PROGRES to R.string.visite_sujet_progres,
+                VisiteGuidee.Sujet.GESTES to R.string.visite_sujet_gestes,
+                VisiteGuidee.Sujet.DICTEE to R.string.visite_sujet_dictee,
+                VisiteGuidee.Sujet.LIRE_UNE_CARTE to R.string.visite_sujet_lire,
+                VisiteGuidee.Sujet.PARTAGER to R.string.visite_sujet_partager,
+                VisiteGuidee.Sujet.DONNER_OU_RECEVOIR to R.string.visite_sujet_echanger
+            )
+            val groupes = listOf(
+                R.string.visite_groupe_clavier,
+                R.string.visite_groupe_cartes,
+                R.string.visite_groupe_application
+            )
+            VisiteGuidee.Sujet.entries.groupBy { it.groupe }.forEach { (rang, sujets) ->
+                groupe(groupes[rang], sujets.map { sujet ->
+                    ligne(sujet.emoji, getString(titres.getValue(sujet))) {
+                        activite.ouvrirSujet(sujet)
+                    }
+                })
+            }
+            groupe(R.string.aide_groupe_lire, listOf(
+                ligne("📖", getString(R.string.aide_guide_complet)) {
+                    SheetFragment.pour(SheetFragment.PAGE_GUIDE)
+                        .show(activite.supportFragmentManager, "sheet_${SheetFragment.PAGE_GUIDE}")
+                }
+            ))
+
+            val defilement = ScrollView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+                )
+                addView(liste)
+            }
+            colonne.addView(defilement)
+
+            val pied = LinearLayout(ctx).apply {
+                gravity = Gravity.CENTER
+                setPadding(0, dp(6f), 0, dp(12f))
+                addView(TextView(ctx).apply {
+                    text = getString(R.string.fermer)
+                    textSize = 16f
+                    setTextColor(encre)
+                    background = Matiere.creux(ctx, 24f)
+                    setPadding(dp(44f), dp(12f), dp(44f), dp(12f))
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener { dismiss() }
+                })
+            }
+            colonne.addView(pied)
+
+            BordABord.appliquer(
+                colonne, haut = entete, bas = pied,
+                lateraux = { listOf(entete, defilement, pied) }
+            )
+            return colonne
+        }
+
+        override fun onStart() {
+            super.onStart()
+            dialog?.window?.setLayout(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+    }
+
     class SheetFragment : androidx.fragment.app.DialogFragment() {
 
         companion object {

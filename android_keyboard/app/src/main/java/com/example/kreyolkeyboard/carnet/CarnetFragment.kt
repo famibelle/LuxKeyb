@@ -24,6 +24,7 @@ import android.widget.TextView
 import androidx.fragment.app.DialogFragment
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
+import com.example.kreyolkeyboard.Matiere
 import com.example.kreyolkeyboard.TranslationDictionary
 import com.example.kreyolkeyboard.VisiteGuidee
 import com.example.kreyolkeyboard.applicatifDansLaLangue
@@ -207,8 +208,23 @@ class CarnetFragment : DialogFragment() {
     private lateinit var tvResume: TextView
     private lateinit var champRecherche: android.widget.EditText
     private lateinit var ligneTri: LinearLayout
-    private lateinit var ligneJeux: LinearLayout
-    private lateinit var defilementJeux: HorizontalScrollView
+
+    /**
+     * La puce « Jeux », en tête de l'unique rangée de filtres, et le filet qui
+     * la sépare des tris (74.10.0).
+     *
+     * Les filtres tenaient sur deux rangées, les jeux puis les tris : 170 px
+     * pris avant la première carte, dont une rangée qui ne sert qu'à qui a
+     * joué à plusieurs jeux. Les jeux passent derrière cette puce, qui ouvre
+     * leur feuille ; en échange d'un toucher de plus, la feuille dit ce que
+     * les puces ne disaient pas, combien de cartes chaque jeu a données.
+     */
+    private lateinit var puceJeux: TextView
+    private lateinit var separateurJeux: View
+    private lateinit var defilementFiltres: HorizontalScrollView
+
+    /** Les jeux qui ont déjà donné une carte, dans l'ordre de [JeuCarte]. */
+    private var jeuxPresents: List<JeuCarte> = emptyList()
 
     private val accent = Carnet.COULEUR
 
@@ -526,24 +542,30 @@ class CarnetFragment : DialogFragment() {
         colonne.addView(champRecherche)
 
 
-        // Le filtre par jeu défile : sept jeux et un « Tous » ne tiennent pas
-        // sur la largeur d'un téléphone, et une ligne qui se replie en deux
-        // repousserait la collection hors de l'écran.
-        ligneJeux = LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(12f), 0, dp(12f), dp(6f))
-        }
-        defilementJeux = HorizontalScrollView(ctx).apply {
-            isHorizontalScrollBarEnabled = false
+        // La puce des jeux, puis les tris : une seule rangée, qui défile.
+        puceJeux = TextView(ctx).apply {
+            // 14 sp gras, et non 13 : remplie de la couleur du jeu, la puce
+            // porte du blanc, qui descend à 3,25:1 sur le doré du cadeau et
+            // à 4,32:1 sur le vert de Zuelwuert. Au-dessus de 18,7 px en
+            // gras, le seuil est 3:1 (skill design-application) ; à 13 sp
+            // ces deux-là étaient sous le plancher, déjà avant la 74.10.0.
+            textSize = 14f
+            setTypeface(null, Typeface.BOLD)
+            setPadding(dp(12f), dp(7f), dp(12f), dp(7f))
+            isClickable = true
             visibility = View.GONE
-            addView(ligneJeux)
+            setOnClickListener { ouvrirChoixDeJeu() }
         }
-        colonne.addView(defilementJeux)
+        separateurJeux = View(ctx).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(1f), dp(26f)).apply {
+                setMargins(dp(10f), 0, dp(10f), 0)
+            }
+            setBackgroundColor(Matiere.couleur("#CFC7B8"))
+            visibility = View.GONE
+        }
 
         ligneTri = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(12f), 0, dp(12f), dp(8f))
-            visibility = View.GONE
         }
         Tri.values().forEach { t ->
             ligneTri.addView(TextView(ctx).apply {
@@ -552,7 +574,7 @@ class CarnetFragment : DialogFragment() {
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { setMargins(dp(4f), 0, dp(4f), 0) }
                 setText(t.libelle)
-                textSize = 13f
+                textSize = 14f
                 setTypeface(null, Typeface.BOLD)
                 setPadding(dp(14f), dp(7f), dp(14f), dp(7f))
                 tag = t
@@ -567,14 +589,21 @@ class CarnetFragment : DialogFragment() {
                 }
             })
         }
-        // La ligne de tri défile comme celle des jeux : « Étagère » est le
-        // quatrième bouton, et quatre puces dépassent la largeur d'un petit
-        // téléphone. Le `ScrollView` se replie tout seul quand `ligneTri` passe
-        // en `GONE`, il n'y a donc rien de plus à piloter.
-        colonne.addView(HorizontalScrollView(ctx).apply {
+        // La rangée défile : la puce des jeux et cinq tris dépassent la
+        // largeur d'un petit téléphone.
+        defilementFiltres = HorizontalScrollView(ctx).apply {
             isHorizontalScrollBarEnabled = false
-            addView(ligneTri)
-        })
+            visibility = View.GONE
+            addView(LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(12f), 0, dp(12f), dp(8f))
+                addView(puceJeux)
+                addView(separateurJeux)
+                addView(ligneTri)
+            })
+        }
+        colonne.addView(defilementFiltres)
 
         conteneurGrille = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
@@ -705,7 +734,7 @@ class CarnetFragment : DialogFragment() {
                 contenus = prets
                 vignettesFaites.clear()
                 vignettesFaites.putAll(faites)
-                ligneTri.visibility = if (prets.isEmpty()) View.GONE else View.VISIBLE
+                defilementFiltres.visibility = if (prets.isEmpty()) View.GONE else View.VISIBLE
                 construireFiltres()
                 surlignerTri()
                 remplirGrille()
@@ -758,67 +787,162 @@ class CarnetFragment : DialogFragment() {
      */
 
     /**
-     * Les filtres, un par jeu qui a déjà donné une carte, plus « Tous ».
+     * La puce « Jeux », montrée dès que deux jeux ont donné une carte.
      *
-     * Un seul jeu représenté ne mérite pas de filtre : le bouton « Tous » et le
-     * bouton du jeu diraient la même chose.
+     * Un seul jeu représenté ne mérite pas de filtre : la feuille n'aurait
+     * que « Tous les jeux » et ce jeu-là, qui diraient la même chose.
      */
     private fun construireFiltres() {
-        val ctx = context ?: return
-        val d = resources.displayMetrics.density
-        ligneJeux.removeAllViews()
-
-        val presents = JeuCarte.values().filter { jeu ->
+        jeuxPresents = JeuCarte.values().filter { jeu ->
             contenus.any { jeu in it.carte.jeux }
         }
-        if (presents.size < 2) {
-            defilementJeux.visibility = View.GONE
+        if (jeuxPresents.size < 2) {
+            montrerPuceJeux(false)
             filtre = null
             return
         }
-        defilementJeux.visibility = View.VISIBLE
-
-        fun puce(libelle: String, jeu: JeuCarte?) = TextView(ctx).apply {
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { setMargins((4 * d).toInt(), 0, (4 * d).toInt(), 0) }
-            text = libelle
-            textSize = 13f
-            setTypeface(null, Typeface.BOLD)
-            setPadding((12 * d).toInt(), (7 * d).toInt(), (12 * d).toInt(), (7 * d).toInt())
-            tag = jeu
-            isClickable = true
-            setOnClickListener {
-                filtre = jeu
-                surlignerFiltres()
-                remplirGrille()
-                remonterEnHaut()
-            }
-        }
-
-        ligneJeux.addView(puce(getString(R.string.carnet_tous), null))
-        presents.forEach { ligneJeux.addView(puce("${it.emoji} ${it.libelle(ctx)}", it)) }
-        if (filtre != null && filtre !in presents) filtre = null
+        montrerPuceJeux(true)
+        if (filtre != null && filtre !in jeuxPresents) filtre = null
         surlignerFiltres()
     }
 
+    private fun montrerPuceJeux(montrer: Boolean) {
+        val etat = if (montrer) View.VISIBLE else View.GONE
+        puceJeux.visibility = etat
+        separateurJeux.visibility = etat
+    }
+
+    /**
+     * La puce dit le filtre en cours : « Jeux ▾ » tant qu'on les voit tous,
+     * sinon le nom du jeu dans sa couleur, celle de la carte du hub et du mot
+     * sur la vignette. Elle ouvre la feuille dans les deux cas, chevron
+     * compris : une croix qui enlève le filtre aurait donné deux sens à la
+     * même puce, et il faudrait trois touchers pour passer d'un jeu à l'autre.
+     */
     private fun surlignerFiltres() {
+        val ctx = context ?: return
         val d = resources.displayMetrics.density
-        for (i in 0 until ligneJeux.childCount) {
-            val vue = ligneJeux.getChildAt(i) as TextView
-            val jeu = vue.tag as? JeuCarte
-            val actif = jeu == filtre
-            // Chaque filtre prend la couleur de son jeu : c'est la même que
-            // celle de la carte du hub et que celle du mot sur la vignette.
-            val couleur = jeu?.encre ?: accent
-            vue.setTextColor(if (actif) Color.WHITE else couleur)
-            vue.background = GradientDrawable().apply {
-                cornerRadius = 20f * d
-                setColor(if (actif) couleur else Color.WHITE)
-                setStroke((1 * d).toInt(), couleur)
-            }
+        val jeu = filtre
+        val couleur = jeu?.encre ?: Matiere.couleur(Matiere.ENCRE)
+        puceJeux.text = if (jeu == null) "${getString(R.string.carnet_jeux)}  ▾"
+            else "${jeu.emoji} ${jeu.libelle(ctx)}  ▾"
+        puceJeux.setTextColor(if (jeu == null) couleur else Color.WHITE)
+        puceJeux.background = GradientDrawable().apply {
+            cornerRadius = 20f * d
+            setColor(if (jeu == null) Matiere.couleur(Matiere.PAPIER) else couleur)
+            setStroke((1 * d).toInt(), if (jeu == null) Matiere.couleur("#C9C1B4") else couleur)
         }
+    }
+
+    private fun choisirJeu(jeu: JeuCarte?) {
+        filtre = jeu
+        surlignerFiltres()
+        remplirGrille()
+        remonterEnHaut()
+    }
+
+    /**
+     * La feuille des jeux, posée au bas de l'écran : « Tous les jeux », puis
+     * un jeu par ligne avec le nombre de cartes qu'il a données. Ce nombre
+     * est ce que les anciennes puces ne pouvaient pas dire.
+     */
+    private fun ouvrirChoixDeJeu() {
+        val ctx = context ?: return
+        val d = resources.displayMetrics.density
+        fun dp(v: Float) = (v * d).toInt()
+
+        val feuille = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable().apply {
+                val r = dp(20f).toFloat()
+                cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f)
+                setColor(Matiere.couleur(Matiere.PAPIER))
+            }
+            setPadding(0, dp(10f), 0, dp(20f))
+        }
+        feuille.addView(View(ctx).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(44f), dp(5f)).apply {
+                gravity = Gravity.CENTER_HORIZONTAL
+                bottomMargin = dp(14f)
+            }
+            background = GradientDrawable().apply {
+                cornerRadius = dp(3f).toFloat()
+                setColor(Matiere.couleur("#D8D1C4"))
+            }
+        })
+        feuille.addView(Matiere.surtitre(ctx, getString(R.string.carnet_filtrer_par_jeu)).apply {
+            setPadding(dp(20f), 0, dp(20f), dp(6f))
+        })
+
+        val dialogue = android.app.Dialog(ctx)
+        dialogue.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+
+        // Le nom est écrit à l'encre, pas dans la couleur du jeu : sur le
+        // papier, le vert de Zuelwuert fait 4,08:1 et le doré du cadeau
+        // 3,07:1, sous le seuil du texte courant. L'emoji porte l'identité,
+        // et la couleur revient sur la puce une fois le jeu choisi.
+        fun ligne(emoji: String?, nom: String, nombre: Int, choisi: Boolean, jeu: JeuCarte?) {
+            if (feuille.childCount > 2) feuille.addView(View(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(1f)
+                ).apply { setMargins(dp(20f), 0, dp(20f), 0) }
+                setBackgroundColor(Matiere.couleur(Matiere.FILET))
+            })
+            feuille.addView(LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = dp(56f)
+                setPadding(dp(20f), dp(10f), dp(20f), dp(10f))
+                isClickable = true
+                addView(TextView(ctx).apply {
+                    text = emoji.orEmpty()
+                    textSize = 17f
+                    width = dp(44f)
+                })
+                addView(TextView(ctx).apply {
+                    text = nom
+                    textSize = 16f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE))
+                    if (choisi) setTypeface(null, Typeface.BOLD)
+                    layoutParams = LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                    )
+                })
+                addView(TextView(ctx).apply {
+                    text = nombre.toString()
+                    textSize = 15f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                })
+                addView(TextView(ctx).apply {
+                    text = if (choisi) "✓" else ""
+                    textSize = 18f
+                    setTextColor(accent)
+                    width = dp(36f)
+                    gravity = Gravity.END
+                })
+                setOnClickListener {
+                    dialogue.dismiss()
+                    choisirJeu(jeu)
+                }
+            })
+        }
+
+        ligne(null, getString(R.string.carnet_tous_les_jeux), contenus.size, filtre == null, null)
+        jeuxPresents.forEach { jeu ->
+            ligne(jeu.emoji, jeu.libelle(ctx),
+                contenus.count { jeu in it.carte.jeux }, jeu == filtre, jeu)
+        }
+
+        dialogue.setContentView(ScrollView(ctx).apply { addView(feuille) })
+        dialogue.window?.apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.TRANSPARENT))
+            setLayout(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            setGravity(Gravity.BOTTOM)
+        }
+        dialogue.show()
     }
 
     private fun surlignerTri() {
@@ -1070,16 +1194,14 @@ class CarnetFragment : DialogFragment() {
             // viderait la série des sept jeux de six emplacements sur sept.
             // La recherche non plus ne s'y applique pas, et son champ se cache.
             montrerAlbum(false)
-            defilementJeux.visibility = View.GONE
+            montrerPuceJeux(false)
             champRecherche.visibility = View.GONE
             remplirSeries(ctx)
             return
         }
         champRecherche.visibility = View.VISIBLE
         // Le filtre revient en quittant les séries, s'il a lieu d'être.
-        if (defilementJeux.visibility == View.GONE && ligneJeux.childCount > 0) {
-            defilementJeux.visibility = View.VISIBLE
-        }
+        if (puceJeux.visibility == View.GONE && jeuxPresents.size >= 2) montrerPuceJeux(true)
 
         val ordonnes = ordonner(visibles, tri)
         if (enAlbum()) {

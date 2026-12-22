@@ -980,6 +980,10 @@
     <string name="ks_sons_cartes_detail">quand vous gagnez une carte</string>
     <string name="carnet_aujourdhui">AUJOURD\'HUI</string>
     <string name="carnet_vos_cartes">VOS CARTES</string>
+    <string name="carnet_jeux">Jeux</string>
+    <string name="carnet_filtrer_par_jeu">Filtrer par jeu</string>
+    <string name="carnet_tous_les_jeux">Tous les jeux</string>
+    <string name="aide_visite_duree">huit étapes, deux minutes</string>
     <string name="mai_ce_que_vous_jouez">CE QUE VOUS JOUEZ</string>
     <string name="chemin_niveau_sur">Niveau %1$d sur %2$d</string>
     <string name="chemin_continuer">Continuer</string>
