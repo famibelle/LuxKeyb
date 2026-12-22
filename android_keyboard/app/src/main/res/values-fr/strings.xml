@@ -1145,6 +1145,10 @@
     <string name="chemin_regle_theme">Un niveau à thème se gagne en trouvant ses mots : l\'objectif atteint vaut au moins une étoile.</string>
 
     <string name="sa_correcteur">CORRECTEUR</string>
+    <string name="accueil_jouer">JOUER</string>
+    <string name="accueil_tous_les_jeux">les 8 jeux ›</string>
+    <string name="spiller_accroche">Chaque partie gagnée donne une carte.</string>
+    <string name="spiller_les_jeux">LES HUIT JEUX</string>
     <!-- Le clavier endormi (74.2.0) -->
     <string name="reveil_titre">Votre clavier dort</string>
     <string name="reveil_sous_titre">ce n’est pas lui qui s’ouvre quand vous écrivez</string>

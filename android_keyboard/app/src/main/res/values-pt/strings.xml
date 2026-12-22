@@ -1145,6 +1145,10 @@
     <string name="chemin_regle_theme">Um nível com tema ganha-se encontrando as suas palavras: o objetivo alcançado vale pelo menos uma estrela.</string>
 
     <string name="sa_correcteur">CORRETOR</string>
+    <string name="accueil_jouer">JOGAR</string>
+    <string name="accueil_tous_les_jeux">os 8 jogos ›</string>
+    <string name="spiller_accroche">Cada partida ganha dá uma carta.</string>
+    <string name="spiller_les_jeux">OS OITO JOGOS</string>
     <!-- Le clavier endormi (74.2.0) -->
     <string name="reveil_titre">O seu teclado está a dormir</string>
     <string name="reveil_sous_titre">não é ele que se abre quando escreve</string>

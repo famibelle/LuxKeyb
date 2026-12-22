@@ -1145,6 +1145,10 @@
     <string name="chemin_regle_theme">Ein Themen-Level gewinnt man, indem man seine Wörter findet: Das erreichte Ziel ist mindestens einen Stern wert.</string>
 
     <string name="sa_correcteur">KORREKTUR</string>
+    <string name="accueil_jouer">SPIELEN</string>
+    <string name="accueil_tous_les_jeux">alle 8 Spiele ›</string>
+    <string name="spiller_accroche">Jede gewonnene Partie bringt eine Karte.</string>
+    <string name="spiller_les_jeux">DIE ACHT SPIELE</string>
     <!-- Le clavier endormi (74.2.0) -->
     <string name="reveil_titre">Ihre Tastatur schläft</string>
     <string name="reveil_sous_titre">sie öffnet sich nicht mehr, wenn Sie schreiben</string>

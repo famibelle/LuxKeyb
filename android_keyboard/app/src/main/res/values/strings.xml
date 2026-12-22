@@ -1154,6 +1154,10 @@
     <string name="chemin_regle_theme">A theme level is won by finding its words: reaching the goal is worth at least one star.</string>
 
     <string name="sa_correcteur">SPELL CHECK</string>
+    <string name="accueil_jouer">PLAY</string>
+    <string name="accueil_tous_les_jeux">all 8 games ›</string>
+    <string name="spiller_accroche">Every game you win gives a card.</string>
+    <string name="spiller_les_jeux">THE EIGHT GAMES</string>
     <!-- Le clavier endormi (74.2.0) -->
     <string name="reveil_titre">Your keyboard is asleep</string>
     <string name="reveil_sous_titre">it is not the one that opens when you write</string>

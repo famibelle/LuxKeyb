@@ -1145,6 +1145,10 @@
     <string name="chemin_regle_theme">En Niveau mat Thema gewënnt een, andeems ee seng Wierder fënnt: Dat erreecht Zil ass mindestens e Stär wäert.</string>
 
     <string name="sa_correcteur">KORREKTER</string>
+    <string name="accueil_jouer">SPILLEN</string>
+    <string name="accueil_tous_les_jeux">all 8 Spiller ›</string>
+    <string name="spiller_accroche">All gewonne Partie gëtt eng Kaart.</string>
+    <string name="spiller_les_jeux">DÉI AACHT SPILLER</string>
     <!-- Le clavier endormi (74.2.0) -->
     <string name="reveil_titre">Är Tastatur schléift</string>
     <string name="reveil_sous_titre">si ass et net, déi opgeet, wann Dir schreift</string>

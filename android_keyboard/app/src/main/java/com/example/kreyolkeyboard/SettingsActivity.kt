@@ -1945,30 +1945,12 @@ class SettingsActivity : AppCompatActivity() {
         // 2. Les cartes à revoir, montrées plutôt qu'annoncées.
         colonne.addView(sectionARevoir())
 
-        // 3. Le dernier jeu. « Rejouer » et non « Reprendre » : le jeu repart
-        // d'une partie neuve, chaque grille étant calculée pour l'écran.
-        val nomJeu = accueilPrefs().getString(PREF_DERNIER_JEU_NOM, null)
-        val emojiJeu = accueilPrefs().getString(PREF_DERNIER_JEU_EMOJI, null)
-        colonne.addView(carteAccueil(Color.WHITE).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            addView(texteAccueil(emojiJeu ?: "🎮", 30f, encre).apply {
-                setPadding(0, 0, enDp(14), 0)
-            })
-            addView(LinearLayout(this@SettingsActivity).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                if (nomJeu != null) {
-                    addView(texteAccueil(getString(R.string.sa_rejouer_2, nomJeu), 18f, encre, gras = true))
-                    addView(texteAccueil(getString(R.string.sa_votre_dernier_jeu), 14f, gris))
-                } else {
-                    addView(texteAccueil(getString(R.string.sa_choisir_un_jeu), 18f, encre, gras = true))
-                    addView(texteAccueil(getString(R.string.sa_sept_jeux_pour_apprendre_les), 14f, gris))
-                }
-            })
-            addView(texteAccueil("›", 26f, gris))
-            setOnClickListener { ouvrirSpiller(nomJeu) }
-        })
+        // 3. La bande des jeux. Une ligne « Rejouer à Wuertmix » tenait
+        // lieu de hub sur l'accueil : elle ne proposait qu'un jeu, celui
+        // d'hier, et les sept autres n'existaient pas tant qu'on n'avait pas
+        // trouvé l'onglet. La bande les montre tous, en vignettes, et met en
+        // tête celui que le voyage demande aujourd'hui.
+        colonne.addView(bandeDesJeux())
 
         // La progression a quitté l'accueil en 74.1.0 : elle est le sujet
         // entier de « Mäi Lëtzebuergesch », et sa carte restait souvent sur
@@ -2018,6 +2000,67 @@ class SettingsActivity : AppCompatActivity() {
      * Elles se préparent sur un fil : [CarteCarnet.contenu] lit le
      * dictionnaire et ses exemples, ce qui figerait l'onglet à chaque retour.
      */
+    /**
+     * La bande des jeux de l'accueil : les huit vignettes, à faire défiler,
+     * le niveau du jour en tête.
+     *
+     * Elle donne à l'accueil ce que le hub a déjà : de quoi reconnaître un
+     * jeu sans le lire. L'ordre n'est pas figé, c'est le propos : le jeu du
+     * niveau en cours vient d'abord, puis le dernier joué, puis les autres
+     * dans l'ordre du hub.
+     */
+    private fun bandeDesJeux(): View {
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        val largeur = enDp(128)
+
+        val bloc = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = enDp(12) }
+        }
+
+        bloc.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(enDp(2), 0, enDp(2), enDp(8))
+            addView(Matiere.surtitre(this@SettingsActivity, getString(R.string.accueil_jouer)),
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            addView(texteAccueil(getString(R.string.accueil_tous_les_jeux), 14f, gris, gras = true).apply {
+                setOnClickListener { ouvrirSpiller() }
+            })
+        })
+
+        // L'ordre : le niveau du jour, puis le dernier joué, puis le hub.
+        val duChemin = com.example.kreyolkeyboard.chemin.Chemin.let { c ->
+            c.niveau(c.actuel(this))?.jeu?.nom
+        }
+        val dernier = accueilPrefs().getString(PREF_DERNIER_JEU_NOM, null)
+        val tous = JeuCarte.JEUX.map { it.nom }
+        val ordre = (listOfNotNull(duChemin, dernier).filter { it in tous } + tous).distinct()
+
+        val rangee = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(enDp(2), 0, enDp(2), enDp(4))
+        }
+        ordre.forEach { nom ->
+            val jeu = JeuCarte.JEUX.firstOrNull { it.nom == nom } ?: return@forEach
+            val scene = VignetteJeu.scenePour(nom) ?: return@forEach
+            rangee.addView(VignetteJeu(this, nom, scene, jeu.couleur).apply {
+                setOnClickListener { ouvrirSpiller(nom) }
+            }, LinearLayout.LayoutParams(largeur, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                marginEnd = enDp(10)
+            })
+        }
+        bloc.addView(HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(rangee)
+        })
+        return bloc
+    }
+
     private fun sectionARevoir(): View {
         val bloc = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -15070,23 +15113,30 @@ class SettingsActivity : AppCompatActivity() {
                 setPadding(20, 24, 20, 24)
             }
 
+            val d0 = resources.displayMetrics.density
             colonne.addView(TextView(activity).apply {
-                text = "🎮 Spiller"
-                textSize = 22f
+                text = "Spiller"
+                textSize = 24f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.parseColor("#1C1C1C"))
-                setPadding(4, 0, 4, 6)
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
+                setPadding((4 * d0).toInt(), 0, (4 * d0).toInt(), (2 * d0).toInt())
             })
+            // Une ligne, pas un paragraphe : le hub se parcourt des yeux. Ce
+            // que chaque jeu demande, sa vignette le montre, et sa fiche le
+            // dit en entier.
             colonne.addView(TextView(activity).apply {
-                text = getString(R.string.sa_huit_facons_de_travailler_son)
-                textSize = 14f
-                setTextColor(Color.parseColor("#666666"))
-                setLineSpacing(0f, 1.25f)
-                setPadding(4, 0, 4, 20)
+                text = getString(R.string.spiller_accroche)
+                textSize = 15f
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                setPadding((4 * d0).toInt(), 0, (4 * d0).toInt(), (18 * d0).toInt())
             })
 
-            colonne.addView(banniereCarnet(activity))
             colonne.addView(banniereChemin(activity))
+            colonne.addView(banniereCarnet(activity))
+
+            colonne.addView(Matiere.surtitre(activity, getString(R.string.spiller_les_jeux)).apply {
+                setPadding((4 * d0).toInt(), (4 * d0).toInt(), 0, (10 * d0).toInt())
+            })
 
             // Deux cartes par ligne : une carte pleine largeur par jeu aurait
             // poussé les derniers hors de l'écran, là où on ne les découvre
@@ -15102,7 +15152,7 @@ class SettingsActivity : AppCompatActivity() {
                     layoutParams = LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply { bottomMargin = 16 }
+                    ).apply { bottomMargin = (12 * d0).toInt() }
                     paire.forEachIndexed { rang, jeu ->
                         addView(carteJeu(activity, jeu, marginDroite = rang < paire.size - 1))
                     }
@@ -15143,27 +15193,26 @@ class SettingsActivity : AppCompatActivity() {
         private fun banniereCarnet(activity: SettingsActivity): View {
             val d = resources.displayMetrics.density
             fun dp(v: Float) = (v * d).toInt()
-            val accent = Carnet.COULEUR
 
             return LinearLayout(activity).apply {
                 tag = "visite_carnet"
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(16f), dp(16f), dp(16f), dp(16f))
+                setPadding(dp(14f), dp(12f), dp(14f), dp(12f))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply { bottomMargin = dp(18f) }
-                background = GradientDrawable().apply {
-                    cornerRadius = 16f * d
-                    setColor(accent)
-                }
+                // Sur papier, et non plus sur un aplat violet : la bannière du
+                // voyage est juste au-dessus, et deux aplats pleins à la suite
+                // faisaient deux titres qui se disputent l'écran. Le violet
+                // reste, sur le picto et sur ce qui est dû aujourd'hui.
+                background = Matiere.papier(activity)
 
-                addView(TextView(activity).apply {
-                    text = "📔"
-                    textSize = 34f
-                    setPadding(0, 0, dp(14f), 0)
-                })
+                addView(PictoCartes(activity), LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { marginEnd = dp(12f) })
 
                 addView(LinearLayout(activity).apply {
                     orientation = LinearLayout.VERTICAL
@@ -15174,11 +15223,11 @@ class SettingsActivity : AppCompatActivity() {
                         text = "Mäi Carnet"
                         textSize = 18f
                         setTypeface(null, Typeface.BOLD)
-                        setTextColor(Color.WHITE)
+                        setTextColor(Matiere.couleur(Matiere.ENCRE))
                     })
                     tvCarnetTotal = TextView(activity).apply {
                         textSize = 13f
-                        setTextColor(0xFFE8E0FF.toInt())
+                        setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                         setLineSpacing(0f, 1.2f)
                     }
                     addView(tvCarnetTotal)
@@ -15188,26 +15237,21 @@ class SettingsActivity : AppCompatActivity() {
                     tvCarnetRevision = TextView(activity).apply {
                         textSize = 13f
                         setTypeface(null, Typeface.BOLD)
-                        setPadding(0, dp(4f), 0, 0)
+                        setPadding(0, dp(2f), 0, 0)
                     }
                     addView(tvCarnetRevision)
                     tvCarnetDetail = TextView(activity).apply {
                         textSize = 13f
-                        setPadding(0, dp(4f), 0, 0)
+                        setPadding(0, dp(2f), 0, 0)
                     }
                     addView(tvCarnetDetail)
                 })
 
                 addView(TextView(activity).apply {
-                    text = getString(R.string.sa_ouvrir)
-                    textSize = 14f
-                    setTypeface(null, Typeface.BOLD)
-                    setTextColor(accent)
-                    setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
-                    background = GradientDrawable().apply {
-                        cornerRadius = 20f * d
-                        setColor(Color.WHITE)
-                    }
+                    text = "›"
+                    textSize = 22f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                    setPadding(dp(10f), 0, dp(4f), 0)
                 })
 
                 isClickable = true
@@ -15321,21 +15365,21 @@ class SettingsActivity : AppCompatActivity() {
                 } else {
                     visibility = View.VISIBLE
                     text = resources.getQuantityString(R.plurals.cartes_a_revoir_aujourdhui, dues, dues)
-                    setTextColor(Color.WHITE)
+                    setTextColor(Carnet.COULEUR)
                 }
             }
             val jeux = Carnet.jeuxRepresentes(ctx)
             tvCarnetDetail?.apply {
                 if (jeux.isEmpty()) {
                     text = getString(R.string.sa_les_sept_jeux_versent)
-                    setTextColor(0xFFCFC2F0.toInt())
+                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                 } else {
                     // Les emojis des jeux qui ont déjà donné une carte : la
                     // collection se lit d'un coup d'œil comme une carte de
                     // progression, sans compter ni classer.
                     text = jeux.joinToString(" ") { it.emoji } +
                         getString(R.string.sa_jeux, jeux.size, JeuCarte.JEUX.size)
-                    setTextColor(0xFFE8E0FF.toInt())
+                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                 }
             }
         }
@@ -15356,7 +15400,60 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        private fun carteJeu(activity: SettingsActivity, jeu: Jeu, marginDroite: Boolean) =
+        /**
+         * Une tuile du hub : la vignette peinte du jeu, son nom sur la
+         * plaque, et rien d'autre.
+         *
+         * Elle portait un emoji de 40 sp, le titre en couleur et deux lignes
+         * de résumé sur une carte blanche. Le résumé disparaît avec la
+         * 74.3.0 : l'image dit ce que le jeu demande mieux que « Remettez les
+         * lettres dans l'ordre », et le texte complet reste à une touche, sur
+         * la fiche du jeu, que le ⓘ de la plaque ouvre. Les jeux sans
+         * vignette (il n'y en a pas aujourd'hui) gardent l'ancienne carte.
+         */
+        private fun carteJeu(activity: SettingsActivity, jeu: Jeu, marginDroite: Boolean): View {
+            val d = resources.displayMetrics.density
+            val scene = VignetteJeu.scenePour(jeu.nom) ?: return carteJeuSansVignette(activity, jeu, marginDroite)
+            val titre = jeu.titre?.let { activity.getString(it) } ?: jeu.nom
+            val fiche = com.example.kreyolkeyboard.carnet.JeuCarte.values()
+                .firstOrNull { it.nom == jeu.nom && it in com.example.kreyolkeyboard.carnet.FicheJeu.JEUX }
+
+            return FrameLayout(activity).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                ).apply { if (marginDroite) rightMargin = (12 * d).toInt() }
+                addView(VignetteJeu(activity, titre, scene, Color.parseColor(jeu.couleur)),
+                    FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT
+                    ))
+                // Le ⓘ de la fiche, dans le coin de la plaque : il doit rester
+                // touchable sans que le doigt ouvre le jeu.
+                fiche?.let { jc ->
+                    addView(TextView(activity).apply {
+                        text = "ⓘ"
+                        textSize = 17f
+                        setTextColor(Color.WHITE)
+                        gravity = Gravity.CENTER
+                        contentDescription = getString(R.string.jeu_fiche_lien)
+                        setPadding((12 * d).toInt(), (8 * d).toInt(), (12 * d).toInt(), (8 * d).toInt())
+                        setOnClickListener {
+                            com.example.kreyolkeyboard.carnet.FicheJeu.montrer(
+                                activity, jc, getString(jeu.resume))
+                        }
+                    }, FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT,
+                        Gravity.BOTTOM or Gravity.END
+                    ))
+                }
+                isClickable = true
+                setOnClickListener { ouvrirLeJeu(jeu) }
+            }
+        }
+
+        /** L'ancienne carte blanche, pour un jeu qui n'aurait pas de vignette. */
+        private fun carteJeuSansVignette(activity: SettingsActivity, jeu: Jeu, marginDroite: Boolean) =
             LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
@@ -15393,26 +15490,6 @@ class SettingsActivity : AppCompatActivity() {
                     setTextColor(Color.parseColor("#777777"))
                     setLineSpacing(0f, 1.2f)
                 })
-                // « ⓘ Fiche du jeu » : ce que le jeu fait gagner, avant d'y
-                // jouer. Voir [com.example.kreyolkeyboard.carnet.FicheJeu].
-                com.example.kreyolkeyboard.carnet.JeuCarte.values()
-                    .firstOrNull { it.nom == jeu.nom && it in com.example.kreyolkeyboard.carnet.FicheJeu.JEUX }
-                    ?.let { jc ->
-                        addView(TextView(activity).apply {
-                            text = getString(R.string.jeu_fiche_lien)
-                            textSize = 13f
-                            setTypeface(null, Typeface.BOLD)
-                            gravity = Gravity.CENTER
-                            setTextColor(jc.encre)
-                            val d = resources.displayMetrics.density
-                            setPadding((8 * d).toInt(), (10 * d).toInt(), (8 * d).toInt(), (2 * d).toInt())
-                            isClickable = true
-                            setOnClickListener {
-                                com.example.kreyolkeyboard.carnet.FicheJeu.montrer(activity, jc, getString(jeu.resume))
-                            }
-                        })
-                    }
-
                 isClickable = true
                 setOnClickListener { ouvrirLeJeu(jeu) }
             }
