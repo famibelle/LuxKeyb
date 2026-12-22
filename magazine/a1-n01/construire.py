@@ -36,10 +36,10 @@ pages.append(rub('Premiers mots', 'Six mots de politesse', "Avec ces six mots, v
 # 4-5 la scène
 PAN = [("d", "Moien! Wat kritt Dir?", "Bonjour ! Que désirez-vous ?"), ("g", "Moien! Ech hätt gär zwee Croissanten, wannechgelift.", "Bonjour ! Je voudrais deux croissants, s'il vous plaît."),
        ("d", "Soss nach eppes?", "Et avec ceci ?"), ("g", "Jo, e Kaffi, wannechgelift.", "Oui, un café, s'il vous plaît."), ("d", "Dat mécht siwen Euro.", "Cela fait sept euros."), ("g", "Merci, äddi! E schéine Weekend!", "Merci, au revoir ! Bon week-end !")]
-ETAL = {0: [('petit_pain', 48)], 1: [('petit_pain', 45), ('petit_pain', 56)], 2: [('petit_pain', 45), ('petit_pain', 56)], 3: [('cafe', 47)], 4: [('petit_pain', 44), ('cafe', 56)], 5: []}
+ETAL = {0: [('petit_pain', 48)], 1: [('petit_pain', 45), ('petit_pain', 56)], 2: [('petit_pain', 45), ('petit_pain', 56)], 3: [('cafe', 47)], 4: [('cafe', 44)], 5: []}
 def case(i, l):
     o = ''.join(f'<path d="M{x} -21H{x+9}V-10Q{x+4.5} -5 {x} -10Z" fill="{ROUGE if k % 2 else "#FFFDF5"}" stroke="{KRAFT}" stroke-width=".6"/>' for k, x in enumerate(range(0, 90, 9)))
-    o += pp(VEND, 68, 56, .72, inv=True) + pp(LEA, 24 if i == 5 else 20, 60, .82, geste={1: 'tenir', 3: 'tenir', 5: 'salut'}.get(i, 'bas')) + bois('M38 56H91V67H38Z') + bois('M36 52.6H91V57H36Z', '#B9773F')
+    o += pp(VEND, 69, 51, .74, inv=True, geste='servir' if i > 3 else 'bas') + pp(LEA, 24 if i == 5 else 20, 60, .82, geste={1: 'parler', 3: 'parler', 5: 'salut'}.get(i, 'bas')) + bois('M38 56H91V67H38Z') + bois('M36 52.6H91V57H36Z', '#B9773F')
     return pan(i + 1, *PAN[i], 'stad_commun', o + ''.join(piece(n, x, 48, 11, '#D99A3E' if n != 'cafe' else '#FFFDF5') for n, x in ETAL[i]), '62% 100%')
 pages.append(rub('Une scène, six répliques', 'À la boulangerie', "Lisez d'abord les bulles. La traduction est sous chaque image.", h=52) + boite(12, 74, 186, 206, ''.join(case(i, 0) for i in range(4)), 'pans'))
 NB = 'eent zwee dräi véier fënnef sechs siwen aacht néng zéng eelef zwielef dräizéng véierzéng fofzéng siechzéng siwwenzéng uechtzéng nonzéng zwanzeg'.split()
