@@ -125,4 +125,12 @@ class VisiteGuideeTest {
         // La carte entière du carnet sur le A21s : ni dessous ni dessus
         assertEquals(false to 40, VisiteGuidee.placement(100f, 1180f, 1600, 600, 16, 40))
     }
+
+    @Test
+    fun `la visite de l'application compte huit etapes`() {
+        // Le sommaire de l'aide écrit ce nombre en toutes lettres, dans les
+        // cinq langues (`aide_visite_duree`). Si une étape est ajoutée ou
+        // retirée, corriger ces cinq chaînes avant de changer ce test.
+        assertEquals(8, VisiteGuidee.ETAPES_APPLICATION)
+    }
 }

@@ -980,6 +980,10 @@
     <string name="ks_sons_cartes_detail">wann Dir eng Kaart gewannt</string>
     <string name="carnet_aujourdhui">HAUT</string>
     <string name="carnet_vos_cartes">ÄR KAARTEN</string>
+    <string name="carnet_jeux">Spiller</string>
+    <string name="carnet_filtrer_par_jeu">No Spill filteren</string>
+    <string name="carnet_tous_les_jeux">All Spiller</string>
+    <string name="aide_visite_duree">aacht Schrëtt, zwou Minutten</string>
     <string name="mai_ce_que_vous_jouez">WAT DIR SPILLT</string>
     <string name="chemin_niveau_sur">Niveau %1$d vun %2$d</string>
     <string name="chemin_continuer">Weider</string>
