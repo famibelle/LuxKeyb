@@ -90,12 +90,14 @@ pages.append('<i data-titre="Les animaux, suite" hidden=""></i>' + '<img src="..
              + f'<div class="bulle" style="left:92mm;top:266mm;width:106mm"><b>d\'Déier</b> : l\'animal. <b>d\'Déieren</b> : les animaux.</div>')
 
 # 6 la carte
-pages.append(tete('La carte du numéro', 'Une carte du jeu Wuertduell, à découvrir dans chaque magazine.', VIOLET) + carte(3, 14, 54, 92, -3)
- + boite(116, 52, 82, 134, '''<div class="gros">den Hond</div><div class="gsens">le chien</div>
-<table class="fiche"><tr><td>Carte</td><td>numéro 3</td></tr><tr><td>Un chien</td><td><b>en Hond</b></td></tr><tr><td>Deux chiens</td><td><b>zwee Hënn</b></td></tr><tr><td>Sa Force</td><td><b>4</b>, comme ses 4 lettres :<br>H, O, N, D</td></tr></table>''')
- + boite(12, 200, 114, 32, "<h3>Le secret du mot</h3><p>Quand il y a plusieurs chiens, le <b>o</b> se change en <b>ë</b> : un <b>Hond</b>, deux <b>Hënn</b>.</p>", 'enc')
- + boite(12, 238, 114, 34, "<h3>Lis comme un grand !</h3><p>« D'Hënn hunn déi ganz Nuecht gebillt. »</p><p class='aide'>Les chiens ont aboyé toute la nuit.</p>", 'enc')
- + plein(m('chien', 166, 236, 66) + m('chien', 146, 270, 30, ORANGE) + m('chien', 184, 270, 30, GRIS, True)))
+BOUGIES = [(3, 'dräi'), (4, 'véier'), (5, 'fënnef')]      # le gâteau de la carte a cinq bougies
+pages.append(tete('La carte du numéro', 'Une carte du jeu Wuertduell, à découvrir dans chaque magazine.', VIOLET) + carte_lue(28, 24, 54, 84, ('force', 'nom', 'etoiles'))
+ + boite(126, 52, 72, 62, """<div class="gros">de Kuch</div><div class="gsens" style="margin-bottom:3mm">le gâteau</div>
+<table class="fiche"><tr><td style="width:36mm">Un gâteau</td><td><b>e Kuch</b></td></tr><tr><td>Deux gâteaux</td><td><b>zwee Kuchen</b></td></tr></table>""")
+ + boite(126, 118, 72, 60, lecture([('La Force', 'Compte les lettres : K, U, C, H. Il y en a 4 !'), ('Le mot', 'Lis-le à voix haute.'), ('Les étoiles', 'Deux sur cinq : elle est peu commune.')]))
+ + boite(12, 184, 186, 33, '<h3>Regarde bien le gâteau : combien de bougies ?</h3><div class="ch" style="font-size:15pt">' + ''.join(f'<div style="flex-direction:row;gap:3mm;justify-content:center"><span class="chif" style="margin:0">{n}</span><b>{w}</b><i style="margin:0"></i></div>' for n, w in BOUGIES) + '</div>', 'enc or')
+ + boite(12, 224, 100, 53, "<h3>Où la trouver ?</h3><p><b>Dans la boîte</b> de départ du Wuertduell : c'est la carte n° 028. On peut la précommander.</p><p style='margin:0'><b>Dans l'application</b> : trouve le mot dans Kräizwuert, Wuertplaz ou Wuertlück.</p>", 'enc', 'font-size:12.6pt')
+ + boite(118, 224, 80, 53, '<h3>Dessine ton gâteau</h3>', 'cadre'))
 
 # 7-8 regarde bien : la scène et ses questions partagent les mêmes données
 def scene():
@@ -248,9 +250,9 @@ pages.append(tete('Les mots mêlés', "Trouve les 8 animaux : de gauche à droit
 # 16 solutions et fin
 r1 = ' '.join(f'<span class="sol"><b>{i}</b> {q[3]}</span>' for i, q in enumerate(QUEST, 1))
 pages.append(tete('Les solutions', '', GRIS)
- + boite(12, 36, 112, 28, f'<h3>Page 3 : le message caché</h3><p><b>{PHRASE.capitalize().replace("déiere", "Déiere")}.</b><br>{SENS}.</p>') + boite(12, 66, 112, 40, f'<h3>Page 8 : as-tu bonne mémoire ?</h3><p>{r1}</p>')
+ + boite(12, 36, 112, 28, f'<h3>Page 3 : le message caché</h3><p><b>{PHRASE.capitalize().replace("déiere", "Déiere")}.</b><br>{SENS}.</p>') + boite(12, 60, 112, 16, f'<h3>Page 6 : les bougies</h3><p><b>{BOUGIES[2][1]}</b>, cinq.</p>') + boite(12, 80, 112, 32, f'<h3>Page 8 : as-tu bonne mémoire ?</h3><p>{r1}</p>')
  + boite(132, 36, 66, 74, '<h3>Page 15 : les mots mêlés</h3>' + svg('0 0 100 100', grid(True), 'width:62mm;height:62mm'))
- + orne('nuit', 'nuit') + boite(12, 116, 186, 74, f'''<h2>Pour les parents</h2><p>Dans ce numéro, votre enfant découvre dix animaux, les nombres de 1 à 3, trois couleurs et les parties du corps, en luxembourgeois. Lisez les mots à voix haute ensemble : c'est la meilleure façon de les retenir.</p>
+ + orne('nuit', 'nuit') + boite(12, 116, 186, 74, f'''<h2>Pour les parents</h2><p>Dans ce numéro, votre enfant découvre dix animaux, les nombres de 1 à 5, trois couleurs et les parties du corps, en luxembourgeois. Lisez les mots à voix haute ensemble : c'est la meilleure façon de les retenir.</p>
 <p>Le <b>Wuertduell</b> est un jeu de cartes pour apprendre des mots en jouant. La règle complète est sur le site.</p><p>Et pour vous, <b>De Lëtzebuerger Clavier</b> : un clavier gratuit pour écrire le luxembourgeois sur votre téléphone. Ce que vous tapez reste sur votre téléphone.</p><img class="qr" src="../../docs/assets/qr-luxkeyb-site.png">''', 'enc par')
  + boite(12, 198, 186, 50, f'<h2>Dans le prochain numéro</h2><div class="gros" style="font-size:30pt">Iessen !</div><p style="font-size:14pt;margin:1mm 0">Les mots de la cuisine, cet été.</p>', 'proch')
  + plein(m('gateau', 128, 224, 32, '#fff', bord=False) + m('pomme', 156, 226, 24, SOLEIL, bord=False) + m('banane', 180, 226, 26, SOLEIL, bord=False))
@@ -289,6 +291,7 @@ h2,h3,.gros,.etiq b,.port b,.chif{color:#4A3208}.moien{font-family:Lora,Fredoka;
 .enc,.q,.pas,.port,.qz,.par{background:#FFFDF5;border:.8mm solid #E0B74E;outline:.3mm solid #4A3208;border-radius:3.4mm;box-shadow:.7mm 1.1mm 0 rgba(40,26,8,.2)}.or,.dep{background:linear-gradient(#FFF3CB,#FBDF94)}.et{background:#FFFDF5;border:.7mm solid #E0B74E;outline:.25mm solid #4A3208;border-radius:3.4mm}.n,.q h3 span{font-family:Lora,Fredoka}
 .etiq b,.etiq small{background:#FBF1D8}.etiq b{border:.5mm solid #8E6216;font-family:Lora,Fredoka;box-shadow:.5mm .8mm 0 rgba(30,18,4,.35)}.cadre{border-color:#B08A3C;background:#FFFDF5}.bulle{border:.6mm solid #E0B74E;outline:.25mm solid #4A3208;box-shadow:.7mm 1.1mm 0 rgba(30,18,4,.3)}.fiche td{border-color:#E0B74E}.fiche td:first-child{color:#8E6216}
 .proch{background:linear-gradient(#D9283A,#A81222);border:.8mm solid #E0B74E;outline:.3mm solid #4A3208}.p16 .ours{color:#E3DAC6}.p4 .folio,.p5 .folio,.p2 .folio{background:#FBF1D8;border-radius:7mm;padding:0 0 0 4mm}.p4 .folio{padding:0 4mm 0 0}.p9 .folio,.p10 .folio{bottom:2.2mm}.p7 .b>svg{border:1mm solid #E0B74E;outline:.3mm solid #4A3208}'''
+CSS += CSS_CARTE
 CSS = CSS.replace('width:62mm;font-size:12pt;line-height:1.1;z-index:3;display:none', 'width:186mm;font-size:12.5pt;line-height:1.1;z-index:3;display:flex;justify-content:space-between') + '.etapes span{display:flex;align-items:center;gap:1.6mm;max-width:60mm}.etapes b{background:#C4560A;color:#fff;border-radius:50%;width:7mm;height:7mm;line-height:6.8mm;text-align:center;flex:none}'
 corps = ''
 for i, p in enumerate(pages, 1):

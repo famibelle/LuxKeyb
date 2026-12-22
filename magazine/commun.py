@@ -74,3 +74,24 @@ def tete(titre, sous, c=ROUGE):
 def vign(nom, c=None, vb='-56 -56 112 112', st='width:22mm;height:22mm'):
     return svg(vb, m(nom, 0, 0, 100, c), st)
 
+
+# ---------- la carte du numéro ----------
+# Kuch, telle qu'elle est imprimée (cartes-imprimables/boite/liste.csv, n° 028).
+# Pour changer de carte : ce dictionnaire, puis cartes/c<n>.jpg de chaque numéro.
+KUCH = dict(n=28, mot='Kuch', sens='gâteau', force=4, cout=1, rarete='Peu commun', etoiles=2, paquet='Iessen')
+_l = next(l.split(',') for l in (Path(__file__).resolve().parent.parent / 'cartes-imprimables/boite/liste.csv').read_text().splitlines() if l.startswith('028,'))
+assert _l == ['028', KUCH['mot'], KUCH['paquet'], 'nom', str(KUCH['force']), str(KUCH['cout']), KUCH['rarete'], KUCH['sens']], _l
+# où est chaque information sur la carte (mm, format 63 × 88), et de quel côté sort son repère
+REPERES = dict(force=(5, 9, 'g'), nom=(12, 41, 'g'), nature=(21.2, 51.5, 'g'), cout=(9.8, 75, 'g'), etoiles=(58.6, 84.3, 'd'))
+def carte_lue(n, x, y, l, reperes):
+    """Une carte bien droite, et des repères numérotés autour, reliés à ce qu'ils expliquent."""
+    k = l / 63; t = p = ''
+    for i, nom in enumerate(reperes, 1):
+        a, b, cote = REPERES[nom]; x1, y1 = x + a * k, y + b * k; x0 = x - 7 if cote == 'g' else x + l + 7
+        t += f'<path d="M{x0} {y1}H{x1}" stroke="#FFFDF5" stroke-width="1.5"/><path d="M{x0} {y1}H{x1}" stroke="{ROUGE}" stroke-width=".7"/><circle cx="{x1}" cy="{y1}" r="1.3" fill="{ROUGE}" stroke="#FFFDF5" stroke-width=".5"/>'
+        p += f'<span class="rep" style="left:{x0-4}mm;top:{y1-4}mm">{i}</span>'
+    return carte(n, x, y, l) + plein(t) + p
+def lecture(textes):
+    """La légende des repères, dans le même ordre."""
+    return '<div class="lecture">' + ''.join(f'<p><span class="rep">{i}</span><span><b>{a}</b>{b}</span></p>' for i, (a, b) in enumerate(textes, 1)) + '</div>'
+CSS_CARTE = '.rep{position:absolute;width:8mm;height:8mm;border-radius:50%;background:#C41627;color:#fff;border:.5mm solid #FFFDF5;font-weight:700;font-size:13pt;line-height:1;display:flex;align-items:center;justify-content:center}.lecture p{display:flex;gap:3mm;margin:0 0 3mm;line-height:1.22}.lecture .rep{position:static;flex:none}.lecture b{display:block}'
