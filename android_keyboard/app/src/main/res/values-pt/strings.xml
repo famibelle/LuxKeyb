@@ -389,7 +389,7 @@
     <string name="sa_faites_reconnaitre_vos_mots_luxembourgeois">Faça com que as suas palavras luxemburguesas sejam reconhecidas nas Mensagens, nas Notas e noutros sítios, sem traço vermelho por baixo.</string>
     <string name="sa_android_vous_previendra_qu_un">O Android vai avisar que um corretor pode ler o texto escrito. O nosso compara-o com o dicionário da aplicação, sem guardar nada nem enviar nada.</string>
     <string name="sa_dans_ecran_qui_ouvre_allumez_2">No ecrã que se abre, ligue o interruptor «Utilizar o corretor ortográfico».</string>
-    <string name="sa_dans_ecran_qui_ouvre_allumez">No ecrã que se abre:\n1. toque em «Corretor ortográfico predefinido», em baixo\n2. escolha «Corretor Lëtzebuergesch • Luxemburgo»\n3. confirme o aviso do Android</string>
+    <string name="sa_dans_ecran_qui_ouvre_allumez">No ecrã que se abre:\n1. toque em «Corretor ortográfico predefinido», em baixo\n2. escolha «Corretor Lëtzebuergesch »\n3. confirme o aviso do Android</string>
     <string name="sa_ce_qu_android_va_vous">"ⓘ  O que o Android lhe vai pedir"</string>
     <string name="sa_masquer">"▲  Ocultar"</string>
     <string name="sa_notre_mission">🌟 A nossa missão</string>
@@ -1143,4 +1143,17 @@
     <string name="chemin_nouvelle_region">Nova região!</string>
     <string name="chemin_objectif_mots">%1$d palavras: %2$s</string>
     <string name="chemin_regle_theme">Um nível com tema ganha-se encontrando as suas palavras: o objetivo alcançado vale pelo menos uma estrela.</string>
+
+    <string name="sa_correcteur">CORRETOR</string>
+    <!-- Le clavier endormi (74.2.0) -->
+    <string name="reveil_titre">O seu teclado está a dormir</string>
+    <string name="reveil_sous_titre">não é ele que se abre quando escreve</string>
+    <string name="reveil_jalon_installe">instalado</string>
+    <string name="reveil_jalon_a_choisir">a escolher</string>
+    <string name="reveil_jalon_correcteur">corretor</string>
+    <string name="reveil_note">Na lista que se abre, escolha:</string>
+    <string name="reveil_note_bas">Está muitas vezes mesmo no fim.</string>
+    <string name="reveil_action">Acordá-lo</string>
+    <string name="reveil_rassurance">Os seus outros teclados continuam instalados.</string>
+    <string name="reveil_attente">Está pronto desde a instalação. Está à espera.</string>
 </resources>

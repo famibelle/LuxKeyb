@@ -1510,8 +1510,12 @@ class SettingsActivity : AppCompatActivity() {
         // chercher dans le clavier, et le seul chemin de retour passe par
         // l'application ou par la petite icône de la barre de navigation. La
         // carte est donc placée en tête, avant même la configuration rapide.
-        if (hasCompletedBefore && isEnabled && !isSelected) {
-            mainLayout.addView(createRetourClavierCard())
+        // Le clavier endormi prend l'écran à lui seul : il n'y a qu'une
+        // chose à faire, et la carte de configuration la redisait en trois
+        // paragraphes sous elle.
+        val endormi = hasCompletedBefore && isEnabled && !isSelected
+        if (endormi) {
+            mainLayout.addView(creerClavierEndormi())
             mainLayout.addView(createSpacing(16))
         }
 
@@ -1564,9 +1568,11 @@ class SettingsActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
         }
-        remplirCarteConfig(conteneurConfig, isEnabled, isSelected, hasCompletedBefore, showIncompleteNudge)
-        cible.addView(conteneurConfig)
-        cible.addView(createSpacing(24))
+        if (!endormi) {
+            remplirCarteConfig(conteneurConfig, isEnabled, isSelected, hasCompletedBefore, showIncompleteNudge)
+            cible.addView(conteneurConfig)
+            cible.addView(createSpacing(24))
+        }
 
         // Essai du clavier : un vrai clavier interactif avec suggestions
         // bilingues, à essayer sans rien installer. Il ouvrait l'onglet, pour
@@ -1586,19 +1592,21 @@ class SettingsActivity : AppCompatActivity() {
         // critiques (fonctionne même sans avoir activé le clavier Kréyòl),
         // sortie du parcours numéroté pour ne pas laisser croire à une
         // "étape 4" alors que la barre de progression annonce 3 étapes
-        val extrasTitle = TextView(this).apply {
-            text = getString(R.string.sa_pour_aller_plus_loin_optionnel)
-            textSize = 16f
-            setTextColor(Color.parseColor("#666666"))
-            setTypeface(null, Typeface.BOLD)
-            setPadding(0, 0, 0, 12)
-        }
-        cible.addView(extrasTitle)
+        if (!endormi) {
+            val extrasTitle = TextView(this).apply {
+                text = getString(R.string.sa_pour_aller_plus_loin_optionnel)
+                textSize = 16f
+                setTextColor(Color.parseColor("#666666"))
+                setTypeface(null, Typeface.BOLD)
+                setPadding(0, 0, 0, 12)
+            }
+            cible.addView(extrasTitle)
 
-        cible.addView(createGroussschreiwungCard())
-        cible.addView(createSpacing(16))
-        cible.addView(createSpellCheckerCard())
-        cible.addView(createSpacing(24))
+            cible.addView(createGroussschreiwungCard())
+            cible.addView(createSpacing(16))
+            cible.addView(createSpellCheckerCard())
+            cible.addView(createSpacing(24))
+        }
 
         // Bascule d'un clavier à l'autre : l'aller et le retour n'utilisent
         // pas le même geste (chemins vérifiés à l'émulateur), et c'est le
@@ -2279,44 +2287,87 @@ class SettingsActivity : AppCompatActivity() {
      * directement le bon écran d'Android ; « Plus tard » la retire de
      * l'accueil, la carte complète restant dans le volet.
      */
+    /**
+     * La carte du correcteur, sur l'accueil.
+     *
+     * Le mode d'emploi est le même depuis la 44.1.0 (relevé sur un Redmi :
+     * l'interrupteur du haut est déjà allumé chez presque tout le monde, tout
+     * se joue sur « Correcteur par défaut », une ligne du bas qui porte une
+     * roue dentée et se lit comme un réglage du correcteur en place). Ce qui
+     * change en 74.2.0, c'est qu'il se lit : les trois touchers étaient un
+     * paragraphe de 13 sp en gris, ils deviennent trois lignes numérotées.
+     *
+     * Les numéros sont découpés dans la chaîne traduite, de la forme
+     * « intro\n1. …\n2. … » dans les cinq langues : une seule chaîne à
+     * traduire, et aucune de perdue si l'une d'elles n'a pas cette forme
+     * (elle s'affiche alors d'un bloc, comme avant).
+     */
     private fun carteCorrecteurAccueil(): LinearLayout {
-        val encre = Color.parseColor("#1C1C1C")
-        val gris = Color.parseColor("#6B6B6B")
-        val bleu = Color.parseColor("#0080FF")
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
         val coupe = isSpellCheckerChosenButOff()
-        val carte = carteAccueil(Color.WHITE)
+        val carte = Matiere.carte(this)
         return carte.apply {
+            addView(Matiere.surtitre(this@SettingsActivity, getString(R.string.sa_correcteur)))
             addView(texteAccueil(getString(R.string.sa_fini_le_trait_rouge_sous), 18f, encre, gras = true))
             addView(texteAccueil(
                 if (coupe) getString(R.string.sa_la_correction_orthographique_est_coupee)
                 else getString(R.string.sa_android_souligne_vos_mots_luxembourgeois),
                 14f, gris).apply { setPadding(0, enDp(4), 0, 0) })
-            // Le bouton ouvre un écran d'Android qui ne dit pas quoi y faire.
-            // Son interrupteur du haut est déjà allumé sur la plupart des
-            // téléphones, et tout se joue sur « Correcteur par défaut », une
-            // ligne du bas qui porte une roue dentée et se lit comme un réglage
-            // du correcteur en place. Le mode d'emploi existait, mais il était
-            // resté dans createSpellCheckerCard(), au fond du volet replié, quand
-            // cette carte est remontée sur l'accueil : l'utilisateur arrivait
-            // devant l'écran sans rien pour le guider et repartait sans avoir
-            // choisi. Relevé sur un Redmi en 44.1.0, système en français, notre
-            // clavier par défaut, correction orthographique allumée et
-            // selected_spell_checker toujours celui de Gboard.
-            if (!coupe) addView(texteAccueil(
-                getString(R.string.sa_dans_ecran_qui_ouvre_allumez),
-                13f, gris).apply { setPadding(0, enDp(10), 0, 0) })
-            // L'avertissement d'Android parle de mots de passe et de cartes
-            // bancaires : dit d'avance, il fait moins peur.
-            if (!coupe) addView(texteAccueil(
-                getString(R.string.sa_android_affichera_un_avertissement_comme),
-                12f, Color.parseColor("#9E9E9E")).apply { setPadding(0, enDp(6), 0, 0) })
+
+            if (!coupe) {
+                val lignes = getString(R.string.sa_dans_ecran_qui_ouvre_allumez).split("\n")
+                addView(texteAccueil(lignes.first(), 14f, encre).apply {
+                    setPadding(0, enDp(14), 0, enDp(8))
+                })
+                lignes.drop(1).forEachIndexed { i, ligne ->
+                    addView(LinearLayout(this@SettingsActivity).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        setPadding(0, 0, 0, enDp(8))
+                        addView(TextView(this@SettingsActivity).apply {
+                            text = (i + 1).toString()
+                            textSize = 13f
+                            gravity = Gravity.CENTER
+                            setTextColor(Color.WHITE)
+                            setTypeface(null, Typeface.BOLD)
+                            background = GradientDrawable().apply {
+                                shape = GradientDrawable.OVAL
+                                setColor(Matiere.couleur(Matiere.ENCRE_BOIS))
+                            }
+                            layoutParams = LinearLayout.LayoutParams(enDp(22), enDp(22)).apply {
+                                marginEnd = enDp(10)
+                            }
+                        })
+                        addView(texteAccueil(ligne.substringAfter(". ", ligne), 14f, encre),
+                            LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ))
+                    })
+                }
+                // L'avertissement d'Android parle de mots de passe et de cartes
+                // bancaires : dit d'avance, il fait moins peur.
+                addView(texteAccueil(
+                    getString(R.string.sa_android_affichera_un_avertissement_comme),
+                    13f, gris).apply { setPadding(0, enDp(4), 0, 0) })
+            }
+
             addView(LinearLayout(this@SettingsActivity).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(0, enDp(12), 0, 0)
-                addView(boutonAccueil(if (coupe) getString(R.string.sa_rallumer) else getString(R.string.sa_activer), bleu, Color.WHITE) {
-                    openSpellCheckerSettings()
-                }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = 0 })
+                setPadding(0, enDp(14), 0, 0)
+                addView(Button(this@SettingsActivity).apply {
+                    text = if (coupe) getString(R.string.sa_rallumer) else getString(R.string.sa_activer)
+                    textSize = 16f
+                    isAllCaps = false
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Color.WHITE)
+                    background = Matiere.pilule(this@SettingsActivity, "#ED2939", 24f)
+                    stateListAnimator = null
+                    minHeight = enDp(48)
+                    minWidth = enDp(140)
+                    setOnClickListener { openSpellCheckerSettings() }
+                })
                 addView(texteAccueil(getString(R.string.sa_plus_tard), 15f, gris).apply {
                     setPadding(enDp(20), enDp(12), enDp(20), enDp(12))
                     setOnClickListener {
@@ -2590,6 +2641,141 @@ class SettingsActivity : AppCompatActivity() {
      * l'onglet : c'est l'écran que lit quelqu'un qui a perdu son clavier et qui
      * ne sait pas pourquoi, et rien d'utile n'y descend sous 16 sp.
      */
+    /**
+     * L'écran du clavier endormi : installé, mais ce n'est plus lui qui
+     * s'ouvre quand on écrit.
+     *
+     * Android interdit à un clavier de se remettre en service lui-même : un
+     * IME peut demander à partir (`showInputMethodPicker`), jamais à revenir.
+     * Une fois l'autre clavier actif, le seul chemin de retour passe par
+     * cette page, et l'observation de terrain est que personne n'en revient
+     * tout seul. Jusqu'à la 74.1.0 c'était une carte orange avec trois
+     * paragraphes et un bouton bleu ; on y lisait tout sauf ce qu'il faut
+     * faire.
+     *
+     * Trois changements, et c'est tout ce que l'écran dit : le clavier se
+     * **montre** (endormi, en gris, sous la page), la ligne à toucher est
+     * **dessinée** telle qu'elle apparaîtra dans la liste d'Android, et le
+     * reste a disparu.
+     */
+    private fun creerClavierEndormi(): LinearLayout {
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        val rouge = Color.parseColor("#ED2939")
+
+        val colonne = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        }
+
+        colonne.addView(texteAccueil(getString(R.string.reveil_titre), 24f, encre, gras = true))
+        colonne.addView(texteAccueil(getString(R.string.reveil_sous_titre), 16f, gris).apply {
+            setPadding(0, 0, 0, enDp(12))
+        })
+
+        // Les trois jalons de l'activation. Le point plein marque celui qui
+        // reste à faire : on voit d'un coup d'œil où l'on en est.
+        colonne.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, 0, 0, enDp(16))
+            fun jalon(texte: String, etat: Int) {
+                addView(View(this@SettingsActivity).apply {
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        when (etat) {
+                            0 -> setColor(Color.parseColor(Encres.VERT))
+                            1 -> setColor(Matiere.couleur(Matiere.ENCRE_BOIS))
+                            else -> {
+                                setColor(Color.TRANSPARENT)
+                                setStroke(enDp(2), Matiere.couleur(Matiere.FILET))
+                            }
+                        }
+                    }
+                    layoutParams = LinearLayout.LayoutParams(enDp(14), enDp(14)).apply {
+                        marginEnd = enDp(6)
+                    }
+                })
+                // Les trois libellés gardent la même encre lisible (5,15:1
+                // sur le carton) : c'est la pastille, pas un gris pâle, qui
+                // dit où l'on en est.
+                addView(texteAccueil(texte, 15f, gris, gras = etat == 1),
+                    LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { marginEnd = enDp(18) })
+            }
+            jalon(getString(R.string.reveil_jalon_installe), 0)
+            jalon(getString(R.string.reveil_jalon_a_choisir), 1)
+            jalon(getString(R.string.reveil_jalon_correcteur), 2)
+        })
+
+        // La note de papier : la ligne à toucher, dessinée comme Android la
+        // montrera, cerclée de rouge. C'est la seule chose à retenir.
+        colonne.addView(Matiere.carte(this).apply {
+            addView(texteAccueil(getString(R.string.reveil_note), 16f, encre))
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                background = GradientDrawable().apply {
+                    cornerRadius = enDp(12).toFloat()
+                    setColor(Color.WHITE)
+                    setStroke(enDp(2), rouge)
+                }
+                setPadding(enDp(12), enDp(10), enDp(12), enDp(10))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = enDp(10); bottomMargin = enDp(10) }
+                // Notre icône et notre nom, et rien d'autre : la liste
+                // d'Android n'a pas la même forme d'un téléphone à l'autre
+                // (bouton radio chez Samsung, pastille cochée ailleurs, le
+                // nom en tête d'un groupe sur Android 16). Ce qui ne change
+                // pas, c'est le nom à chercher.
+                addView(ImageView(this@SettingsActivity).apply {
+                    setImageResource(R.mipmap.ic_launcher)
+                    layoutParams = LinearLayout.LayoutParams(enDp(28), enDp(28)).apply {
+                        marginEnd = enDp(12)
+                    }
+                })
+                addView(texteAccueil(getString(R.string.app_name), 16f, encre))
+            })
+            addView(texteAccueil(getString(R.string.reveil_note_bas), 14f, gris))
+        })
+
+        // Le seul bouton de l'écran.
+        colonne.addView(Button(this).apply {
+            text = getString(R.string.reveil_action)
+            textSize = 18f
+            isAllCaps = false
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.WHITE)
+            background = Matiere.pilule(this@SettingsActivity, "#ED2939", 28f)
+            stateListAnimator = null
+            minHeight = enDp(56)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(6) }
+            setOnClickListener { openInputMethodPicker() }
+        })
+        colonne.addView(texteAccueil(getString(R.string.reveil_rassurance), 14f, gris).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(0, enDp(10), 0, enDp(18))
+        })
+
+        // Le clavier lui-même, endormi : la disposition par défaut en gris,
+        // sous la page. Il est là, il attend.
+        colonne.addView(texteAccueil(getString(R.string.reveil_attente), 14f, gris).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(0, 0, 0, enDp(10))
+        })
+        colonne.addView(ClavierEndormi(this), LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ))
+        return colonne
+    }
+
     private fun createRetourClavierCard(): LinearLayout {
         val card = createRoundedCard("#FFF3E0")
 

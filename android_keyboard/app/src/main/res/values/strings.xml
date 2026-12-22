@@ -393,7 +393,7 @@
     <string name="sa_faites_reconnaitre_vos_mots_luxembourgeois">Get your Luxembourgish words recognised in Messages, Notes and elsewhere, with no red line under them.</string>
     <string name="sa_android_vous_previendra_qu_un">Android will warn you that a spell checker can read the text you type. Ours compares it with the app\'s dictionary, without keeping or sending anything.</string>
     <string name="sa_dans_ecran_qui_ouvre_allumez_2">On the screen that opens, turn on the “Use spell checker” switch.</string>
-    <string name="sa_dans_ecran_qui_ouvre_allumez">On the screen that opens:\n1. tap “Default spell checker”, at the bottom\n2. choose “Lëtzebuergesch spell checker • Luxembourg”\n3. confirm the Android warning</string>
+    <string name="sa_dans_ecran_qui_ouvre_allumez">On the screen that opens:\n1. tap “Default spell checker”, at the bottom\n2. choose “Lëtzebuergesch spell checker”\n3. confirm the Android warning</string>
     <string name="sa_ce_qu_android_va_vous">"ⓘ  What Android will ask you"</string>
     <string name="sa_masquer">"▲  Hide"</string>
     <string name="sa_notre_mission">🌟 Our mission</string>
@@ -1152,4 +1152,17 @@
     <string name="chemin_nouvelle_region">New region!</string>
     <string name="chemin_objectif_mots">%1$d words: %2$s</string>
     <string name="chemin_regle_theme">A theme level is won by finding its words: reaching the goal is worth at least one star.</string>
+
+    <string name="sa_correcteur">SPELL CHECK</string>
+    <!-- Le clavier endormi (74.2.0) -->
+    <string name="reveil_titre">Your keyboard is asleep</string>
+    <string name="reveil_sous_titre">it is not the one that opens when you write</string>
+    <string name="reveil_jalon_installe">installed</string>
+    <string name="reveil_jalon_a_choisir">to choose</string>
+    <string name="reveil_jalon_correcteur">spell check</string>
+    <string name="reveil_note">In the list that opens, choose:</string>
+    <string name="reveil_note_bas">It is often right at the bottom.</string>
+    <string name="reveil_action">Wake it up</string>
+    <string name="reveil_rassurance">Your other keyboards stay installed.</string>
+    <string name="reveil_attente">It has been ready since you installed it. It is waiting.</string>
 </resources>

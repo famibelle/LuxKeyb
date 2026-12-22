@@ -389,7 +389,7 @@
     <string name="sa_faites_reconnaitre_vos_mots_luxembourgeois">Loosst Är lëtzebuergesch Wierder a Messages, an den Notizen an anzwousch anescht erkennen, ouni roude Stréch drënner.</string>
     <string name="sa_android_vous_previendra_qu_un">Android warnt Iech, datt eng Korrektur den Text liese kann, deen Dir agitt. Eis vergläicht en mam Dictionnaire vun der App, ouni eppes ze späicheren oder ze schécken.</string>
     <string name="sa_dans_ecran_qui_ouvre_allumez_2">Maacht um Bildschierm, deen opgeet, de Schalter vun der Rechtschreifkorrektur un.</string>
-    <string name="sa_dans_ecran_qui_ouvre_allumez">Um Bildschierm, deen opgeet:\n1. op „Standardkorrektur“ tippen, ganz ënnen\n2. „Korrektur Lëtzebuergesch • Lëtzebuerg“ wielen\n3. d\'Warnung vun Android confirméieren</string>
+    <string name="sa_dans_ecran_qui_ouvre_allumez">Um Bildschierm, deen opgeet:\n1. op „Standardkorrektur“ tippen, ganz ënnen\n2. „Korrektur Lëtzebuergesch“ wielen\n3. d\'Warnung vun Android confirméieren</string>
     <string name="sa_ce_qu_android_va_vous">"ⓘ  Wat Android Iech freet"</string>
     <string name="sa_masquer">"▲  Verstoppen"</string>
     <string name="sa_notre_mission">🌟 Eis Missioun</string>
@@ -1143,4 +1143,17 @@
     <string name="chemin_nouvelle_region">Nei Regioun!</string>
     <string name="chemin_objectif_mots">%1$d Wierder: %2$s</string>
     <string name="chemin_regle_theme">En Niveau mat Thema gewënnt een, andeems ee seng Wierder fënnt: Dat erreecht Zil ass mindestens e Stär wäert.</string>
+
+    <string name="sa_correcteur">KORREKTER</string>
+    <!-- Le clavier endormi (74.2.0) -->
+    <string name="reveil_titre">Är Tastatur schléift</string>
+    <string name="reveil_sous_titre">si ass et net, déi opgeet, wann Dir schreift</string>
+    <string name="reveil_jalon_installe">installéiert</string>
+    <string name="reveil_jalon_a_choisir">auszewielen</string>
+    <string name="reveil_jalon_correcteur">Korrekter</string>
+    <string name="reveil_note">An der Lëscht, déi opgeet, wielt:</string>
+    <string name="reveil_note_bas">Dat steet dacks ganz ënnen.</string>
+    <string name="reveil_action">Opwecken</string>
+    <string name="reveil_rassurance">Är aner Tastature bleiwen installéiert.</string>
+    <string name="reveil_attente">Si ass zënter der Installatioun prett. Si waart.</string>
 </resources>

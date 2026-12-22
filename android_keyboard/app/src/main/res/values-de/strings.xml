@@ -389,7 +389,7 @@
     <string name="sa_faites_reconnaitre_vos_mots_luxembourgeois">Lassen Sie Ihre luxemburgischen Wörter in Messages, Notizen und anderswo erkennen, ohne rote Linie darunter.</string>
     <string name="sa_android_vous_previendra_qu_un">Android weist Sie darauf hin, dass eine Rechtschreibprüfung den eingegebenen Text lesen kann. Unsere vergleicht ihn mit dem Wörterbuch der App, ohne etwas zu speichern oder zu senden.</string>
     <string name="sa_dans_ecran_qui_ouvre_allumez_2">Schalten Sie auf dem Bildschirm, der sich öffnet, „Rechtschreibprüfung verwenden“ ein.</string>
-    <string name="sa_dans_ecran_qui_ouvre_allumez">Auf dem Bildschirm, der sich öffnet:\n1. unten auf „Standard-Rechtschreibprüfung“ tippen\n2. „Lëtzebuergesch-Rechtschreibprüfung • Luxemburg“ wählen\n3. die Android-Warnung bestätigen</string>
+    <string name="sa_dans_ecran_qui_ouvre_allumez">Auf dem Bildschirm, der sich öffnet:\n1. unten auf „Standard-Rechtschreibprüfung“ tippen\n2. „Lëtzebuergesch-Rechtschreibprüfung“ wählen\n3. die Android-Warnung bestätigen</string>
     <string name="sa_ce_qu_android_va_vous">"ⓘ  Was Android Sie fragen wird"</string>
     <string name="sa_masquer">"▲  Ausblenden"</string>
     <string name="sa_notre_mission">🌟 Unsere Mission</string>
@@ -1143,4 +1143,17 @@
     <string name="chemin_nouvelle_region">Neue Region!</string>
     <string name="chemin_objectif_mots">%1$d Wörter: %2$s</string>
     <string name="chemin_regle_theme">Ein Themen-Level gewinnt man, indem man seine Wörter findet: Das erreichte Ziel ist mindestens einen Stern wert.</string>
+
+    <string name="sa_correcteur">KORREKTUR</string>
+    <!-- Le clavier endormi (74.2.0) -->
+    <string name="reveil_titre">Ihre Tastatur schläft</string>
+    <string name="reveil_sous_titre">sie öffnet sich nicht mehr, wenn Sie schreiben</string>
+    <string name="reveil_jalon_installe">installiert</string>
+    <string name="reveil_jalon_a_choisir">auszuwählen</string>
+    <string name="reveil_jalon_correcteur">Korrektur</string>
+    <string name="reveil_note">Wählen Sie in der Liste, die sich öffnet:</string>
+    <string name="reveil_note_bas">Das steht oft ganz unten.</string>
+    <string name="reveil_action">Aufwecken</string>
+    <string name="reveil_rassurance">Ihre anderen Tastaturen bleiben installiert.</string>
+    <string name="reveil_attente">Sie ist seit der Installation bereit. Sie wartet.</string>
 </resources>

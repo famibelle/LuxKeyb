@@ -389,7 +389,7 @@
     <string name="sa_faites_reconnaitre_vos_mots_luxembourgeois">Faites reconnaître vos mots luxembourgeois dans Messages, Notes et ailleurs, sans trait rouge dessous.</string>
     <string name="sa_android_vous_previendra_qu_un">Android vous préviendra qu\'un correcteur peut lire le texte saisi. Le nôtre le compare au dictionnaire de l\'application, sans rien conserver ni rien envoyer.</string>
     <string name="sa_dans_ecran_qui_ouvre_allumez_2">Dans l\'écran qui s\'ouvre, activez « Utiliser le correcteur orthographique ».</string>
-    <string name="sa_dans_ecran_qui_ouvre_allumez">Dans l\'écran qui s\'ouvre :\n1. touchez « Correcteur par défaut », tout en bas\n2. choisissez « Correcteur Lëtzebuergesch • Luxembourg »\n3. confirmez l\'avertissement d\'Android</string>
+    <string name="sa_dans_ecran_qui_ouvre_allumez">Dans l\'écran qui s\'ouvre :\n1. touchez « Correcteur par défaut », tout en bas\n2. choisissez « Correcteur Lëtzebuergesch »\n3. confirmez l\'avertissement d\'Android</string>
     <string name="sa_ce_qu_android_va_vous">"ⓘ  Ce qu\'Android va vous demander"</string>
     <string name="sa_masquer">"▲  Masquer"</string>
     <string name="sa_notre_mission">🌟 Notre Mission</string>
@@ -1143,4 +1143,17 @@
     <string name="chemin_nouvelle_region">Nouvelle région !</string>
     <string name="chemin_objectif_mots">%1$d mots : %2$s</string>
     <string name="chemin_regle_theme">Un niveau à thème se gagne en trouvant ses mots : l\'objectif atteint vaut au moins une étoile.</string>
+
+    <string name="sa_correcteur">CORRECTEUR</string>
+    <!-- Le clavier endormi (74.2.0) -->
+    <string name="reveil_titre">Votre clavier dort</string>
+    <string name="reveil_sous_titre">ce n’est pas lui qui s’ouvre quand vous écrivez</string>
+    <string name="reveil_jalon_installe">installé</string>
+    <string name="reveil_jalon_a_choisir">à choisir</string>
+    <string name="reveil_jalon_correcteur">correcteur</string>
+    <string name="reveil_note">Dans la liste qui s’ouvre, choisissez :</string>
+    <string name="reveil_note_bas">C’est souvent tout en bas.</string>
+    <string name="reveil_action">Le réveiller</string>
+    <string name="reveil_rassurance">Vos autres claviers restent installés.</string>
+    <string name="reveil_attente">Il est prêt depuis l’installation. Il attend.</string>
 </resources>
