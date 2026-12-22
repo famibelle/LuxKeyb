@@ -806,6 +806,11 @@
     <string name="carte_avent_medaillon">GEFUNDEN IM</string>
     <string name="carte_provenance_mot_du_jour">Am %1$s beim Wort des Tages gefunden</string>
     <string name="carte_mot_du_jour_medaillon">GEFUNDEN BEIM</string>
+    <!-- La carte de plus de la pochette (Surprise.kt). -->
+    <string name="jeu_surprise">Überraschung</string>
+    <string name="carte_surprise_medaillon">ALS</string>
+    <string name="carte_provenance_surprise">Als Überraschung dazugelegt am %1$s</string>
+    <string name="pochette_surprise">✨ Überraschungskarte</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d von 24 Türchen geöffnet</string>
     <string name="avent_explication">Ein Türchen pro Tag, vom 1. bis 24. Dezember. Ein vergessenes Türchen wartet bis zum 6. Januar auf Sie.</string>
     <string name="avent_pas_encore">Dieses Türchen öffnet sich am %1$d. Dezember.</string>

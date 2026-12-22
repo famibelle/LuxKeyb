@@ -806,6 +806,11 @@
     <string name="carte_avent_medaillon">TROUVÉE EN</string>
     <string name="carte_provenance_mot_du_jour">Trouvée le %1$s dans le mot du jour</string>
     <string name="carte_mot_du_jour_medaillon">TROUVÉE AU</string>
+    <!-- La carte de plus de la pochette (Surprise.kt). -->
+    <string name="jeu_surprise">Surprise</string>
+    <string name="carte_surprise_medaillon">GLISSÉE EN</string>
+    <string name="carte_provenance_surprise">Glissée en surprise le %1$s</string>
+    <string name="pochette_surprise">✨ Carte surprise</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner : %1$d cases ouvertes sur 24</string>
     <string name="avent_explication">Une case par jour, du 1er au 24 décembre. Une case oubliée vous attend jusqu\'au 6 janvier.</string>
     <string name="avent_pas_encore">Cette case s\'ouvre le %1$d décembre.</string>

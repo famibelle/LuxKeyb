@@ -806,6 +806,11 @@
     <string name="carte_avent_medaillon">FONNT AM</string>
     <string name="carte_provenance_mot_du_jour">De %1$s beim Wuert vum Dag fonnt</string>
     <string name="carte_mot_du_jour_medaillon">FONNT BEIM</string>
+    <!-- La carte de plus de la pochette (Surprise.kt). -->
+    <string name="jeu_surprise">Iwwerraschung</string>
+    <string name="carte_surprise_medaillon">ALS</string>
+    <string name="carte_provenance_surprise">Als Iwwerraschung derbäi den %1$s</string>
+    <string name="pochette_surprise">✨ Iwwerraschungskaart</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d vun 24 Diere op</string>
     <string name="avent_explication">Eng Dier pro Dag, vum 1. bis 24. Dezember. Eng vergiesse Dier waart op Iech bis den 6. Januar.</string>
     <string name="avent_pas_encore">Dës Dier geet den %1$d. Dezember op.</string>

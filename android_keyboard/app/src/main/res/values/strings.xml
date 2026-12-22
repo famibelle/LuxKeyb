@@ -810,6 +810,11 @@
     <string name="carte_avent_medaillon">FOUND IN</string>
     <string name="carte_provenance_mot_du_jour">Found on %1$s in the word of the day</string>
     <string name="carte_mot_du_jour_medaillon">FOUND IN THE</string>
+    <!-- La carte de plus de la pochette (Surprise.kt). -->
+    <string name="jeu_surprise">Surprise</string>
+    <string name="carte_surprise_medaillon">FOUND BY</string>
+    <string name="carte_provenance_surprise">Slipped in as a surprise on %1$s</string>
+    <string name="pochette_surprise">✨ Surprise card</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d of 24 boxes opened</string>
     <string name="avent_explication">One box a day, from 1 to 24 December. A box you missed waits for you until 6 January.</string>
     <string name="avent_pas_encore">This box opens on %1$d December.</string>

@@ -2080,6 +2080,7 @@ object Ornement {
             JeuCarte.PAPIER -> R.string.carte_papier_medaillon
             JeuCarte.AVENT -> R.string.carte_avent_medaillon
             JeuCarte.MOT_DU_JOUR -> R.string.carte_mot_du_jour_medaillon
+            JeuCarte.SURPRISE -> R.string.carte_surprise_medaillon
             else -> R.string.carte_gagne_a_medaillon
         }
         texteSurArc(c, p, context.getString(dessus), cx, cy, R_EMAIL + 2.2f, true)
@@ -2445,6 +2446,25 @@ object Ornement {
                 c.restore()
                 c.drawRoundRect(cx - 2.5f, cy - 5.5f, cx + 6.5f, cy + 6.5f, 1.5f, 1.5f, p)
                 c.drawCircle(cx + 2f, cy + 0.5f, 1.4f, p)
+            }
+            // Une étincelle à quatre branches, aux côtés creusés, et sa
+            // petite sœur en haut à droite : le signe de la carte de plus.
+            JeuCarte.SURPRISE -> {
+                p.strokeWidth = 1.2f
+                fun etincelle(dx: Float, dy: Float, r: Float) {
+                    val creux = r * 0.18f
+                    val e = Path().apply {
+                        moveTo(cx + dx, cy + dy - r)
+                        quadTo(cx + dx + creux, cy + dy - creux, cx + dx + r, cy + dy)
+                        quadTo(cx + dx + creux, cy + dy + creux, cx + dx, cy + dy + r)
+                        quadTo(cx + dx - creux, cy + dy + creux, cx + dx - r, cy + dy)
+                        quadTo(cx + dx - creux, cy + dy - creux, cx + dx, cy + dy - r)
+                        close()
+                    }
+                    c.drawPath(e, p)
+                }
+                etincelle(-1f, 1f, 6.6f)
+                etincelle(5f, -5.5f, 2.6f)
             }
         }
         p.style = Paint.Style.FILL
