@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.4.0] - 2026-12-22
+
+### ✨ Nouveautés
+
+- **Une partie prend tout l'écran.** Le bandeau et la barre du bas s'effacent le temps du jeu : la grille, les lettres et les boutons gagnent la place qu'ils prenaient. On revient au choix des jeux par la flèche, en haut à gauche du jeu.
+
 ## [74.3.0] - 2026-12-22
 
 ### ✨ Nouveautés
