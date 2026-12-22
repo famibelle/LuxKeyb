@@ -12,7 +12,7 @@ sys.path.insert(0, str(ICI.parent))
 from commun import *
 from adultes import couverture, regles, decor, bandeau, plaque, folio, orne, dechire
 GESTE = {3: 'Cherche', 4: 'Apprends', 6: 'Collectionne', 7: 'Observe', 8: 'Joue', 9: 'Découpe', 10: 'Découpe', 11: 'Dessine', 12: 'Joue', 13: 'Joue', 14: 'Joue', 15: 'Cherche', 16: 'Vérifie'}
-LIEUX = {3: 'fouer', 6: 'stad', 7: 'veianen', 8: 'veianen', 9: 'ourdall', 10: 'mellerdall', 11: 'conzefenn', 12: 'rout_breck', 13: 'rout_breck', 14: 'nei_breck', 15: 'mellerdall', 16: 'gelle_fra'}
+LIEUX = {3: 'fouer', 6: 'pafendall', 7: 'veianen', 8: 'veianen', 9: 'ourdall', 10: 'mellerdall', 11: 'conzefenn', 12: 'rout_breck', 13: 'rout_breck', 14: 'nei_breck', 15: 'mellerdall', 16: 'gelle_fra'}
 def tete(titre, sous, c=None):
     """L'ouverture d'une page : le paysage, l'étiquette et la plaque. Pages 9, 10 et 16, plus basse : le contenu commence tôt."""
     n = len(pages) + 1; court = n in (9, 10, 16)
@@ -90,15 +90,15 @@ pages.append('<i data-titre="Les animaux, suite" hidden=""></i>' + '<img src="..
              + f'<div class="bulle" style="left:92mm;top:266mm;width:106mm"><b>d\'Déier</b> : l\'animal. <b>d\'Déieren</b> : les animaux.</div>')
 
 # 6 la carte
-CIELC = [('soleil', 'den Dag', 'le jour', SOLEIL), ('lune', "d'Nuecht", 'la nuit', NUIT)]      # une carte très rare est toujours peinte la nuit
-carte_du_numero('005', 'Ameis', 'Déieren', 5, 2, 'fourmi')
-pages.append(tete('La carte du numéro', 'Une carte très rare du jeu Wuertduell !', VIOLET) + carte_lue(5, 24, 54, 84, ('force', 'scene', 'nom', 'etoiles'))
- + boite(126, 52, 72, 62, """<div class="gros" style="font-size:27pt">d'Ameis</div><div class="gsens" style="margin-bottom:3mm">la fourmi</div>
-<table class="fiche" style="font-size:13.4pt"><tr><td style="width:24mm">Une fourmi</td><td><b>eng Ameis</b></td></tr><tr><td>Des fourmis</td><td><b>Ameisen</b></td></tr></table>""")
- + boite(126, 112, 72, 68, lecture([('La Force', 'Compte les lettres : il y en a cinq.'), ('La scène', 'Un vrai lieu du Luxembourg.'), ('Le mot', 'Lis-le à voix haute.'), ('Les étoiles', 'Quatre sur cinq : elle est très rare.')]))
- + boite(12, 183, 186, 52, '<h3>Derrière la fourmi : le Grund</h3><p style="margin-bottom:2mm">Le Grund est un quartier de la ville de Luxembourg. Ses maisons se serrent au bord d\'une rivière, l\'Alzette. Tu le vois aussi en haut de cette page.</p><p style="margin-bottom:1mm"><b>Et sur la carte, quel moment est-ce ?</b></p><div class="ch" style="font-size:15pt;grid-template-columns:1fr 1fr">' + ''.join(f'<div style="flex-direction:row;gap:4mm;justify-content:center">{vign(n, c, st="width:12mm;height:12mm")}<span><b>{w}</b><small style="display:block">{f}</small></span><i style="margin:0"></i></div>' for n, w, f, c in CIELC) + '</div>', 'enc or')
- + boite(12, 239, 100, 40, "<h3>Où la trouver ?</h3><p><b>Dans l'application</b> : joue à Wuertsich, les mots cachés. Ses mots sont tirés au hasard : il faut beaucoup de chance !</p><p style='margin:0'><b>Dans la boîte</b> du Wuertduell : carte n° 005.</p>", 'enc', 'font-size:12pt;line-height:1.25')
- + boite(118, 239, 80, 40, '<h3>Dessine ta fourmi</h3>', 'cadre'))
+CIELC = [('soleil', 'de Moien', 'le matin', SOLEIL), ('lune', 'den Owend', 'le soir', NUIT)]      # une carte rare est toujours peinte le soir
+carte_du_numero('Helm', 'casque', 'chassecroise', {2: 1, 3: 1})
+pages.append(tete('La carte du numéro', "Une carte rare de l'application, à gagner en jouant !", VIOLET) + carte_lue('helm', 26, 55, 80, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
+ + boite(126, 52, 72, 54, """<div class="gros" style="font-size:27pt">den Helm</div><div class="gsens" style="margin-bottom:2mm">le casque</div>
+<table class="fiche" style="font-size:13.4pt"><tr><td style="width:27mm">Un casque</td><td><b>en Helm</b></td></tr><tr><td>Des casques</td><td><b>Helmen</b></td></tr></table>""")
+ + boite(126, 106, 72, 76, lecture([('Le nombre', 'Quatre lettres : H, E, L, M.'), ('La scène', 'Un vrai lieu du Luxembourg.'), ('Le mot', 'Lis-le à voix haute.'), ('Le jeu', 'Celui où tu gagnes la carte.'), ('Les étoiles', 'Trois sur cinq : elle est rare.')]))
+ + boite(12, 183, 186, 52, '<h3>Derrière le casque : le Pfaffenthal</h3><p style="margin-bottom:2mm">C\'est un quartier de la ville de Luxembourg. Un grand ascenseur monte jusqu\'à la ville haute. Cherche sa tour sur la carte !</p><p style="margin-bottom:1mm"><b>Sur la carte, le soleil se couche. Quel moment est-ce ?</b></p><div class="ch" style="font-size:15pt;grid-template-columns:1fr 1fr">' + ''.join(f'<div style="flex-direction:row;gap:4mm;justify-content:center">{vign(n, c, st="width:12mm;height:12mm")}<span><b>{w}</b><small style="display:block">{f}</small></span><i style="margin:0"></i></div>' for n, w, f, c in CIELC) + '</div>', 'enc or')
+ + boite(12, 239, 100, 40, "<h3>Où la gagner ?</h3><p style='margin:0'>Dans l'application, joue à <b>Wuertplaz</b>, les mots à placer. Le casque se cache dans une grille Normal et dans une grille Difficile. Place le mot : la carte est à toi !</p>", 'enc', 'font-size:12.4pt;line-height:1.25')
+ + boite(118, 239, 80, 40, '<h3>Dessine ton casque</h3>', 'cadre'))
 
 # 7-8 regarde bien : la scène et ses questions partagent les mêmes données
 def scene():

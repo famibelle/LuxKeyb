@@ -76,30 +76,33 @@ def vign(nom, c=None, vb='-56 -56 112 112', st='width:22mm;height:22mm'):
 
 
 # ---------- la carte du numéro ----------
-# La carte du numéro : une par magazine, telle qu'elle est imprimée (cartes-imprimables/boite/liste.csv).
-# Elle doit être très rare sur le papier ET dans l'application (rang 9 000 et plus dans
-# luxemburgish_vivier.json), et se gagner dans un jeu : Wuertsich tire au hasard les mots de 3 à
-# 7 lettres du vivier (WordSearchGenerator.selectWordsForGrid). C'est vérifié ici.
-BOITE = [l.split(',') for l in (Path(__file__).resolve().parent.parent / 'cartes-imprimables/boite/liste.csv').read_text().splitlines()]
-VIVIER = (Path(__file__).resolve().parent.parent / 'android_keyboard/app/src/main/assets/luxemburgish_vivier.json').read_text()
-def carte_du_numero(n, mot, paquet, force, cout, sens):
-    assert [n, mot, paquet, 'nom', str(force), str(cout), 'Très rare', sens] in BOITE, mot
-    mots, rangs = VIVIER.split('"rangs":')
-    assert f'["{mot}","n",' in mots and 3 <= len(mot) <= 7, mot
-    assert int(rangs.split(f'["{mot}",')[1].split(']')[0]) >= 9000, mot
-# où est chaque information sur la carte (mm, format 63 × 88), et de quel côté sort son repère
-# La fenêtre montre toujours un lieu du Luxembourg (Lieu, dans carnet/Paysages.kt), et son heure dit la rareté.
-# Ici STAD : le Grund vu de la Corniche (references/paysages/README.md).
-REPERES = dict(force=(5, 9, 'g'), scene=(51, 27, 'd'), nom=(12, 41, 'g'), nature=(21.2, 51.5, 'g'), cout=(9.8, 75, 'g'), etoiles=(58.6, 84.3, 'd'))
+# Une carte rare de l'application par magazine, chacune dans un autre lieu du Luxembourg. L'image est
+# dessinée par le code de l'application (CartesDuNumeroTest.kt) : le lieu et l'heure sont donc les vrais.
+# La carte doit être au moins rare (rang 6 500 et plus, Rarete.SEUIL_PEU_COMMUN) et se gagner dans une
+# grille précise de Wuertplaz ou de Kräizwuert. C'est vérifié ici, avec les grilles de l'application en français.
+import json
+ACTIFS = Path(__file__).resolve().parent.parent / 'android_keyboard/app/src/main/assets'
+def carte_du_numero(mot, sens, jeu, grilles):
+    """grilles : par niveau (1 facile, 2 normal, 3 difficile), combien de grilles sur cent contiennent le mot."""
+    rangs = (ACTIFS / 'luxemburgish_vivier.json').read_text().split('"rangs":')[1]
+    assert int(rangs.split(f'["{mot}",')[1].split(']')[0]) >= 6500, mot
+    assert json.loads((ACTIFS / 'luxemburgish_translations.json').read_text())['translations'][mot] == sens, mot
+    g = json.loads((ACTIFS / f'luxemburgish_{jeu}.json').read_text())['grilles']; vu = {}
+    assert all(sum(x['l'] == n for x in g) == 100 for n in (1, 2, 3))
+    for x in g:
+        if any(w['f'] == mot for w in x['mots']): vu[x['l']] = vu.get(x['l'], 0) + 1
+    assert vu == grilles, (mot, vu)
+# où est chaque information sur la carte de l'application (en largeurs de carte), et de quel côté sort son repère
+REPERES = dict(force=(.05, .126, 'g'), scene=(.85, .42, 'd'), nom=(.16, .69, 'g'), nature=(.335, .86, 'g'), jeu=(.455, 1.363, 'g'), etoiles=(.955, 1.436, 'd'))
 def carte_lue(n, x, y, l, reperes):
-    """Une carte bien droite, et des repères numérotés autour, reliés à ce qu'ils expliquent."""
-    k = l / 63; t = p = ''
+    """Une carte de l'application bien droite (300 × 440), et des repères numérotés reliés à ce qu'ils expliquent."""
+    t = p = ''
     for i, nom in enumerate(reperes, 1):
-        a, b, cote = REPERES[nom]; x1, y1 = x + a * k, y + b * k; x0 = x - 7 if cote == 'g' else x + l + 7
+        a, b, cote = REPERES[nom]; x1, y1 = x + a * l, y + b * l; x0 = x - 7 if cote == 'g' else x + l + 7
         t += f'<path d="M{x0} {y1}H{x1}" stroke="#FFFDF5" stroke-width="1.5"/><path d="M{x0} {y1}H{x1}" stroke="{ROUGE}" stroke-width=".7"/><circle cx="{x1}" cy="{y1}" r="1.3" fill="{ROUGE}" stroke="#FFFDF5" stroke-width=".5"/>'
         p += f'<span class="rep" style="left:{x0-4}mm;top:{y1-4}mm">{i}</span>'
-    return carte(n, x, y, l) + plein(t) + p
+    return f'<img src="cartes/{n}.webp" class="cartapp" style="left:{x}mm;top:{y}mm;width:{l}mm;height:{l*440/300:.2f}mm">' + plein(t) + p
 def lecture(textes):
     """La légende des repères, dans le même ordre."""
     return '<div class="lecture">' + ''.join(f'<p><span class="rep">{i}</span><span><b>{a}</b>{b}</span></p>' for i, (a, b) in enumerate(textes, 1)) + '</div>'
-CSS_CARTE = '.rep{position:absolute;width:8mm;height:8mm;border-radius:50%;background:#C41627;color:#fff;border:.5mm solid #FFFDF5;font-weight:700;font-size:13pt;line-height:1;display:flex;align-items:center;justify-content:center}.lecture p{display:flex;gap:3mm;margin:0 0 3mm;line-height:1.22}.lecture .rep{position:static;flex:none}.lecture b{display:block}'
+CSS_CARTE = '.cartapp{position:absolute;filter:drop-shadow(0 1mm 1.4mm rgba(0,0,0,.35))}.rep{position:absolute;width:8mm;height:8mm;border-radius:50%;background:#C41627;color:#fff;border:.5mm solid #FFFDF5;font-weight:700;font-size:13pt;line-height:1;display:flex;align-items:center;justify-content:center}.lecture p{display:flex;gap:3mm;margin:0 0 3mm;line-height:1.22}.lecture .rep{position:static;flex:none}.lecture b{display:block}'
