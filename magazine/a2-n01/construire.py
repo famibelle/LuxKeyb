@@ -15,9 +15,8 @@ pages = []
 DAME = dict(peau='#EFC3A0', chev='#B9BEC6', haut='#7A4FB5', long=True)
 
 # 1 couverture
-pages.append(couverture('A2', 'Le magazine pour avancer en luxembourgeois', 'Un week-end au vert', 'veianen_haut',
-    svg('-75 -64 150 128', objet('bus', 'argent', 100), 'position:absolute;left:4mm;top:92mm;width:142mm;height:121mm') + carte(27, 148, 128, 46, 7),
-    [('Raconter hier', 'Le passé en une page'), ('Demander son chemin', 'Et comprendre la réponse'), ('Douze cartes', 'À découper')], '<span>N° 1</span><span>Adultes, niveau A2</span><span>Gratuit</span>'))
+pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le magazine pour avancer en luxembourgeois', 'N° 1 · Adultes · Gratuit', 'Un week-end au vert', ['Raconter hier', 'Demander son chemin', 'Douze cartes à découper'], 'veianen_haut', 96,
+    route(261) + sol(92, 278, 70) + bus(90, 218, 134)))
 
 # 2 édito et sommaire
 SOM = [(3, 'Une invitation', 'Proposer, accepter, refuser'), (4, 'Une scène, six répliques', 'Demander son chemin'), (6, 'La règle du numéro', 'Hunn ou sinn, pour parler du passé'), (7, 'À vous de raconter', "Le passé, en s'exerçant"), (8, 'Comparer', 'Plus grand, moins cher, le meilleur'),

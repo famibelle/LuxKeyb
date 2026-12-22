@@ -1,6 +1,7 @@
 """Ce que partagent les numéros pour adultes (A1, A2) : données, personnages, grille, style."""
 import json, re, random, math
 from commun import *
+from une import *
 A = RACINE / 'android_keyboard/app/src/main/assets'
 charge = lambda n: json.loads((A / f'luxemburgish_{n}.json').read_text())
 IDENT, CAT, TRAD = charge('identite')['articles'], charge('categories'), charge('translations')['translations']
@@ -56,15 +57,6 @@ def decor(n, st, pos='50% 50%'): return f'<img src="../decors/{n}.jpg" style="ob
 def fenetre(x, y, w, h, n, corps='', pos='50% 100%'):
     """La fenêtre d'une carte : un lieu derrière, les personnages devant, un cadre de métal autour."""
     return f'<div class="b fen" style="left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm">{decor(n, "position:absolute;inset:0;width:100%;height:100%", pos)}{svg(f"0 0 {w} {h}", corps, "position:absolute;inset:0;width:100%;height:100%") if corps else ""}</div>'
-def titre_journal():
-    """Le nom du magazine en lettres de papier découpé : ombre, tranche de kraft, papier, encre."""
-    t = lambda x, y, a: f'<text x="{105 + x}" y="{39 + y}" text-anchor="middle" font-size="37.5" font-weight="700" stroke-linejoin="round" textLength="188" lengthAdjust="spacingAndGlyphs" {a}>Wuertschatz</text>'
-    return svg('0 0 210 60', t(1.1, 1.5, 'fill="#24190C" stroke="#24190C" stroke-width="5.4" opacity=".35"') + t(0, 0, 'fill="#8A5E34" stroke="#8A5E34" stroke-width="5.6"') + t(0, 0, 'fill="#FFFCF2" stroke="#FFFCF2" stroke-width="4"') + t(0, 0, 'fill="#C41627"'), 'position:absolute;left:0;top:0;width:210mm;height:60mm').replace('<svg ', '<svg class="journal" ', 1)
-def couverture(niveau, sous, titre, fond, corps, accroches, bas, pos='50% 100%'):
-    """La une : un paysage pleine page, le titre du journal, une gemme, des accroches sur plaques."""
-    return (decor(fond, 'position:absolute;inset:0;width:100%;height:100%', pos) + titre_journal() + f'<div class="usous">{sous}</div>' + corps
-            + f'<div class="ugem">{orne("gemme")}<b>{niveau}</b></div><div class="utitre">{RIV}<h1>{titre}</h1></div>'
-            + '<div class="uacc">' + ''.join(f'<p>{RIV}<b>{a}</b>{b}</p>' for a, b in accroches) + f'</div><div class="ubas">{bas}</div>')
 def minicarte(i, nom, mot, genre, lieu, metal='bronze'):
     return f'<div class="mc">{decor(lieu, "width:100%;height:100%;display:block")}{svg("-75 -64 150 128", objet(nom, metal, 90), "position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:34mm;width:40mm")}</div><div class="mp">{mot}{RIV}</div><div class="mn">{genre}</div>'
 def genre(w):
@@ -191,12 +183,12 @@ CSS += '''
 .mc{border-width:1mm}.mp{box-shadow:.4mm .7mm 0 rgba(40,26,8,.3)}.fc.rec{background:linear-gradient(#FFFDF5,#F1E4C6)}.argent .fc.rec{background:linear-gradient(#F4FAFE,#CFE3F0)}.fc.dos{background:#FFFDF5;padding-bottom:18mm}.fc.dos img{position:absolute;left:0;right:0;margin:auto;bottom:4.5mm;width:13mm}.hrs .lb{font-size:10.4pt}.ex{display:flex;flex-direction:column;justify-content:center}
 .nuit{position:absolute;left:0;top:150mm;width:210mm;height:147mm}.bleu{background:none;border:0;outline:0;padding:0 84mm 0 0;color:#F6EFDD}.bleu>h2:first-child{position:static!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-family:Lora,SS!important;font-size:21pt!important;color:#FFF0BC!important;margin:0 0 3mm!important}.bleu>h2:first-child{white-space:normal!important}.bleu p{font-size:13.4pt}.cap{right:38mm;top:1mm;width:42mm}.qr{right:0;top:1mm;width:33mm}.dos16 .ours{color:#E3DAC6}.dos16 .clair{background:#FFFCF2}
 .folio{position:absolute;bottom:4.2mm;height:12mm;display:flex;align-items:center;gap:2.4mm;font-size:10pt;font-weight:600;color:#5A4B33}.folio span{position:relative;width:11.6mm;height:12mm;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Lora,SS;font-weight:700;font-size:13pt;text-shadow:0 .3mm 0 rgba(0,0,0,.6)}.folio img{position:absolute;inset:0;width:100%;height:100%}.folio b{position:relative;margin-top:-.4mm}.folio.g{left:11mm}.folio.d{right:11mm;flex-direction:row-reverse}
-.journal text{font-family:Lora}.usous{position:absolute;left:0;right:0;top:48.5mm;margin:auto;width:fit-content;background:linear-gradient(var(--hi),var(--mi));border:.6mm solid var(--tr);border-radius:8mm;padding:1.2mm 8mm;font-weight:700;font-size:15.5pt;color:#2B1C0A;box-shadow:inset 0 0 0 .35mm rgba(255,255,255,.55),.6mm 1mm 0 rgba(30,18,4,.35)}
-.ugem{position:absolute;right:11mm;top:64mm;width:40mm;height:40mm;display:flex;align-items:center;justify-content:center}.ugem b{position:relative;font-family:Lora,SS;font-size:46pt;color:#fff;line-height:1;text-shadow:0 .7mm 0 rgba(0,0,0,.45);margin-top:-2mm}
-.utitre,.uacc p{background:linear-gradient(#FBF1D8,#F0E1BB 55%,#DCC69B);border:1mm solid var(--lo);outline:.35mm solid var(--tr);border-radius:2mm;box-shadow:1.1mm 1.7mm 0 rgba(30,18,4,.4)}.utitre{position:absolute;left:12mm;top:213mm;padding:4mm 13mm 5mm}.utitre h1{position:static;font-size:47pt;line-height:1;color:#C41627;white-space:nowrap}
-.argent .utitre,.argent .uacc p{background:linear-gradient(#FAFCFD,#D9E1E8 60%,#B9C5D0)}.or_ .utitre,.or_ .uacc p{background:linear-gradient(#FFF6D8,#F3D98C 60%,#DDB352)}
-.uacc{position:absolute;left:12mm;right:12mm;top:246mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm}.uacc p{position:relative;margin:0;padding:4mm 6mm;font-size:13.5pt;line-height:1.2;color:#2B1C0A;height:27mm;display:flex;flex-direction:column;justify-content:center}.uacc b{font-family:Lora,SS;font-size:15.5pt;line-height:1.1;margin-bottom:1mm}.uacc .rv{width:1.8mm;height:1.8mm;margin:-.3mm}
-.ubas{position:absolute;left:0;right:0;bottom:0;background:#2B1C0A;color:#FBF1D8;font-weight:600;font-size:11.5pt;padding:1.4mm 12mm 1.8mm;display:flex;justify-content:space-between}.orne{position:absolute;inset:0;width:100%;height:100%}
+
+
+
+
+
+.orne{position:absolute;inset:0;width:100%;height:100%}
 .sols.clair{display:block;padding:4mm 4.4mm}
 .six div,.nbs div,.jours div,.lettres span{box-shadow:inset 0 0 0 .3mm rgba(255,255,255,.55),.5mm .8mm 0 rgba(40,26,8,.25)}.nbs div{background:linear-gradient(#FFFCF2,#F0EADA);border:.5mm solid var(--mi)}.nbs .dz{background:linear-gradient(#FFF0B8,#F6CF66)}.nbs span{color:#A81222}
 .prix>div,.met div{border:.8mm solid var(--mi);outline:.3mm solid var(--tr);border-radius:3.4mm;box-shadow:.6mm .9mm 0 rgba(40,26,8,.22);background:linear-gradient(#FFFCF2,#F0EADA)}.met div{padding:0;overflow:hidden}.met svg{width:100%!important;height:25mm!important;margin:0 0 1.2mm!important;border-bottom:.6mm solid var(--mi)}.met b{line-height:1.15}
@@ -204,6 +196,7 @@ CSS += '''
 .cx{background:radial-gradient(circle at 50% 45%,#22356F,#0B1333);border:1.2mm solid var(--mi);outline:.35mm solid var(--tr);border-radius:4.4mm;box-shadow:.7mm 1.1mm 0 rgba(40,26,8,.25)}
 .serie{position:absolute;top:288.9mm;height:6.5mm;width:71mm;left:13mm;text-align:center;font-weight:700;font-size:9.4pt;line-height:6.2mm;color:#2B1C0A}.serie.d{left:126mm}'''
 CSS += CSS_CARTE + '.lecture{font-size:12.6pt}.gour{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;text-align:center}.gour b{display:block;font-size:11.4pt;line-height:1.15}.gour span{font-size:10.6pt;line-height:1.15;display:block;margin-top:.8mm}.mots{display:flex;justify-content:space-between}.duo2{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}'
+CSS += CSS_UNE
 def regles(*debuts):
     """Les règles de style du cadre et de la plaque, pour le numéro enfants."""
     return ''.join(r for r in re.findall(r'[^{}]+\{[^{}]*\}', CSS) if r.strip().startswith(debuts))

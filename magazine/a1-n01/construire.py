@@ -13,9 +13,8 @@ sys.path.insert(0, str(ICI.parent))
 from adultes import *
 pages = []
 # 1 couverture
-pages.append(couverture('A1', 'Le magazine pour débuter en luxembourgeois', 'Un samedi en ville', 'stad_haut',
-    svg('-75 -64 150 128', objet('tram', 'bronze', 100), 'position:absolute;left:4mm;top:92mm;width:142mm;height:121mm') + carte(6, 148, 128, 46, 7),
-    [('À la boulangerie', 'Commandez sans stress'), ('Le n qui disparaît', 'La règle, enfin claire'), ('Douze cartes', 'À découper')], '<span>N° 1</span><span>Adultes, niveau A1</span><span>Gratuit</span>'))
+pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le magazine pour débuter en luxembourgeois', 'N° 1 · Adultes · Gratuit', 'Un samedi en ville', ['À la boulangerie', 'Le n qui disparaît', 'Douze cartes à découper'], 'stad_haut', 0,
+    sol(98, 286, 70) + tram(98, 220, 142)))
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'À la boulangerie'), (6, 'La règle du numéro', 'Le n qui disparaît'), (7, 'Quatre verbes pour tout dire', 'Être, avoir, aller, prendre'), (8, 'Les nombres', 'Compter et payer'),

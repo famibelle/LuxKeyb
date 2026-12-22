@@ -10,7 +10,9 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from commun import *
-from adultes import couverture, regles, decor, bandeau, plaque, folio, orne, dechire
+import une
+from une import couverture, sol, CSS_UNE
+from adultes import regles, decor, bandeau, plaque, folio, orne, dechire
 GESTE = {3: 'Cherche', 4: 'Apprends', 6: 'Collectionne', 7: 'Observe', 8: 'Joue', 9: 'Découpe', 10: 'Découpe', 11: 'Dessine', 12: 'Joue', 13: 'Joue', 14: 'Joue', 15: 'Cherche', 16: 'Vérifie'}
 LIEUX = {3: 'fouer', 6: 'pafendall', 7: 'veianen', 8: 'veianen', 9: 'ourdall', 10: 'mellerdall', 11: 'conzefenn', 12: 'rout_breck', 13: 'rout_breck', 14: 'nei_breck', 15: 'mellerdall', 16: 'gelle_fra'}
 def tete(titre, sous, c=None):
@@ -29,9 +31,8 @@ PAR = {w: (n, art(a, w), f) for n, a, w, f in ANIMAUX}
 pages = []
 
 # 1 couverture
-pages.append(couverture('<span style="font-size:31pt">n° 1</span>', 'Le magazine pour jouer en luxembourgeois', 'Les animaux !', 'conzefenn_haut',
-    plein(m('cheval', 62, 168, 100) + m('chat', 118, 192, 44) + m('lapin', 32, 200, 34) + m('chien', 158, 190, 62, '#C9782E') + m('abeille', 34, 82, 24) + m('hirondelle', 128, 84, 26)),
-    [('Un théâtre', 'à découper'), ('Un quiz', 'Quel animal es-tu ?'), ('Un dessin', 'pas à pas')], '<span>Printemps 2027</span><span>Pour les enfants</span><span>Gratuit</span>'))
+pages.append(couverture(('#FFC72E', '#C41627', '#3A1A08'), 'Enfants', 'Le magazine pour jouer en luxembourgeois', 'N° 1 · Printemps 2027 · Gratuit', 'Les animaux !', ['Un théâtre à découper', 'Quel animal es-tu ?', 'Dessine un chien'], 'conzefenn_haut', 0,
+    sol(94, 266, 62, 4) + une.cheval(92, 196, 150) + sol(172, 275, 27) + une.chien(168, 246, 62) + sol(39, 284, 23) + une.chat(38, 262, 50) + sol(112, 288, 15) + une.lapin(112, 268, 42) + une.hirondelle(180, 98, 30)))
 
 # 2 bienvenue et sommaire
 SOM = [(3, 'Le message caché', 'crayon', CIEL), (4, 'Les animaux', 'oeil', SAPIN), (6, 'La carte du numéro', 'oeil', VIOLET), (7, 'Regarde bien !', 'oeil', ROUGE),
@@ -283,9 +284,9 @@ CSS = '''@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}html,body{margi
 .liste{display:grid;align-content:space-between}.liste>div{display:flex;gap:3mm;align-items:center}.liste small{display:block;line-height:1}.liste b{font-size:15pt;line-height:1.1}
 .sol{display:inline-block;margin:0 2.4mm .6mm 0}.sol b{color:#C41627}.par{background:#EAF6FC;padding-right:42mm;font-size:12pt}.par p{line-height:1.25}.qr{position:absolute;right:6mm;top:17mm;width:31mm}.proch{background:#C41627;color:#fff;border-radius:5mm;padding:5mm 7mm}.proch h2,.proch .gros{color:#fff}.ours{font-size:9pt;line-height:1.3;color:#44566B}
 .pied{position:absolute;bottom:5mm;z-index:4;background:#003876;color:#fff;width:10mm;height:9.4mm;border-radius:1.6mm 1.6mm 5mm 5mm;text-align:center;font-weight:700;font-size:12pt;line-height:8mm}'''
-CSS = "@font-face{font-family:Lora;src:url(../polices/lora-carnet.ttf)}" + CSS + regles('.bd', '.dech', '.papier', '.tetec', '.rv', '.rub', '.orne', '.folio', '.journal', '.usous', '.ugem', '.utitre', '.uacc', '.ubas', '.nuit', '.page.or_', '.or_ .tetec', '.or_ .utitre').replace('Lora,SS', 'Lora,Fredoka').replace('font-family:SS', 'font-family:Fredoka') + '''
+CSS = CSS_UNE + "@font-face{font-family:Lora;src:url(../polices/lora-carnet.ttf)}" + CSS + regles('.bd', '.dech', '.papier', '.tetec', '.rv', '.rub', '.orne', '.folio', '.nuit', '.page.or_', '.or_ .tetec').replace('Lora,SS', 'Lora,Fredoka').replace('font-family:SS', 'font-family:Fredoka') + '''
 .page{--fond:#FFFDF7;background:var(--fond)}.p3,.p11{--fond:#FDF3E3}.p6{--fond:#F4EEFB}.p7,.p8,.p12,.p13{--fond:#E8F4F7}.p15,.p2{--fond:#EFF7E4}
-h1{margin:0;font-weight:700}.tetec h1,.utitre h1,.uacc b{font-family:Lora,Fredoka}.sous{text-align:left;color:#4A3208;top:39.6mm;line-height:1.15;font-size:14pt}.p4 .sous{right:auto;width:fit-content;top:37mm;background:#FBF1D8;border:.5mm solid #8E6216;border-radius:5mm;padding:1mm 4mm;box-shadow:.6mm 1mm 0 rgba(30,18,4,.3)}
+h1{margin:0;font-weight:700}.tetec h1{font-family:Lora,Fredoka}.sous{text-align:left;color:#4A3208;top:39.6mm;line-height:1.15;font-size:14pt}.p4 .sous{right:auto;width:fit-content;top:37mm;background:#FBF1D8;border:.5mm solid #8E6216;border-radius:5mm;padding:1mm 4mm;box-shadow:.6mm 1mm 0 rgba(30,18,4,.3)}
 .court .rub{top:2.6mm}.court .tetec{top:8.4mm;height:14.5mm}.court .tetec h1{font-size:23pt}.court .sous{top:27.5mm}
 .bas{position:absolute;left:0;right:0;bottom:0;height:52mm;overflow:hidden}.bas .dech{bottom:auto;top:-.3mm;transform:rotate(180deg)}
 h2,h3,.gros,.etiq b,.port b,.chif{color:#4A3208}.moien{font-family:Lora,Fredoka;color:#C41627}.pn{position:relative;background:none;width:11mm;height:11.4mm;display:flex;align-items:center;justify-content:center}.pn img{position:absolute;inset:0;width:100%;height:100%}.pn b{position:relative;font-family:Lora,Fredoka;line-height:1;margin-top:-.6mm;text-shadow:0 .3mm 0 rgba(0,0,0,.6)}
