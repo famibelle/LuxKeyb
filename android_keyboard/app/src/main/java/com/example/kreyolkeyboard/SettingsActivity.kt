@@ -165,6 +165,12 @@ class SettingsActivity : AppCompatActivity() {
      */
     private lateinit var enTete: LinearLayout
 
+    /**
+     * La coque est masquée parce que le clavier n'est pas encore installé :
+     * sortir d'une partie ne doit pas la faire réapparaître.
+     */
+    private var coqueMasqueeParInstallation = false
+
     /** Un écran qui sait recevoir les touches d'un clavier physique. */
     interface JeuAuClavier {
         fun surToucheClavier(event: android.view.KeyEvent): Boolean
@@ -267,6 +273,15 @@ class SettingsActivity : AppCompatActivity() {
         private const val PREF_DERNIER_JEU_EMOJI = "dernier_jeu_emoji"
         /** Nom de la Boîte de Leitner dans GamesFragment.jeux : le bouton « Réviser » l'ouvre. */
         private const val JEU_LEITNER = "Boîte de Leitner"
+
+        /**
+         * Ce que fait le chevron de l'en-tête d'un jeu : refermer la partie
+         * et revenir au hub. Le jeu ne sait pas dans quel cadre il est posé ;
+         * son parent, lui, le sait.
+         */
+        internal fun retourAuHub(jeu: Fragment): () -> Unit = {
+            (jeu.parentFragment as? GamesFragment)?.fermerLeJeu()
+        }
         private const val JEU_CHEMIN = "Chemin"
 
         /** Code de la demande de permission POST_NOTIFICATIONS (pastille de niveau). */
@@ -777,6 +792,7 @@ class SettingsActivity : AppCompatActivity() {
         if (!aDejaActiveLeClavier()) {
             tabBar.visibility = View.GONE
             enTete.visibility = View.GONE
+            coqueMasqueeParInstallation = true
             viewPager.isUserInputEnabled = false
         }
         majBandeauInstallation()
@@ -808,6 +824,7 @@ class SettingsActivity : AppCompatActivity() {
      * d'installation garderait un bandeau sans barre.
      */
     private fun revelerCoque() {
+        coqueMasqueeParInstallation = false
         listOf(enTete, tabBar).forEach { vue ->
             if (vue.visibility == View.VISIBLE) return@forEach
             vue.visibility = View.VISIBLE
@@ -1843,6 +1860,26 @@ class SettingsActivity : AppCompatActivity() {
             .putString(PREF_DERNIER_JEU_NOM, nom)
             .putString(PREF_DERNIER_JEU_EMOJI, emoji)
             .apply()
+    }
+
+    /**
+     * Une partie prend tout l'écran : le bandeau et la barre des
+     * destinations s'effacent le temps du jeu (74.4.0).
+     *
+     * Une grille de Kräizwuert ou la table de Wuertmix se jouent au pouce,
+     * et les 60 dp de la barre leur manquaient ; surtout, la barre propose
+     * de partir ailleurs au moment précis où l'on vient de choisir où être.
+     * On revient par le chevron de l'en-tête du jeu, ou par le retour
+     * d'Android, qui faisait déjà exactement cela.
+     */
+    internal fun pleinEcranJeu(actif: Boolean) {
+        if (!::enTete.isInitialized) return
+        // Tant que le clavier n'est pas actif, la coque est déjà masquée :
+        // ne pas la faire réapparaître en sortant d'une partie.
+        if (!actif && coqueMasqueeParInstallation) return
+        val visible = if (actif) View.GONE else View.VISIBLE
+        enTete.visibility = visible
+        tabBar.visibility = visible
     }
 
     /** Ouvre l'onglet Spiller, et le jeu [nom] dedans s'il est donné. */
@@ -6259,7 +6296,8 @@ class SettingsActivity : AppCompatActivity() {
                     val enTete = TableDeJeu.enTete(
                         activity, "🎲 Wuertsich", violet, boutonCarnet,
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
-                        nouvelle = { generateNewPuzzle() }
+                        nouvelle = { generateNewPuzzle() },
+                        retour = retourAuHub(this@WordSearchFragment)
                     )
                     addView(enTete)
 
@@ -6980,7 +7018,8 @@ class SettingsActivity : AppCompatActivity() {
                     addView(TableDeJeu.enTete(
                         activity, "🔤 Wuertmix", bleu, boutonCarnet,
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
-                        nouvelle = { startNewGame() }
+                        nouvelle = { startNewGame() },
+                        retour = retourAuHub(this@WordScrambleFragment)
                     ))
 
                     // Le mot en cours à gauche, le score à droite, la barre entre les deux.
@@ -7861,7 +7900,8 @@ class SettingsActivity : AppCompatActivity() {
                     addView(TableDeJeu.enTete(
                         activity, "🟩 Wuertriet", vert, boutonCarnet,
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
-                        nouvelle = { startNewGame() }
+                        nouvelle = { startNewGame() },
+                        retour = retourAuHub(this@WuertrietFragment)
                     ))
 
                     // La série à gauche, les essais à droite, la barre entre
@@ -8845,7 +8885,8 @@ class SettingsActivity : AppCompatActivity() {
                     addView(TableDeJeu.enTete(
                         activity, "📝 Wuertlück", couleurJeu, boutonCarnet,
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
-                        nouvelle = { startNewRound() }
+                        nouvelle = { startNewRound() },
+                        retour = retourAuHub(this@ClozeFragment)
                     ))
 
                     // Choix de la difficulté : elle porte sur la fréquence du
@@ -10350,7 +10391,8 @@ class SettingsActivity : AppCompatActivity() {
                     addView(TableDeJeu.enTete(
                         activity, "🔢 Zuelwuert", couleurJeu, boutonCarnet,
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
-                        nouvelle = { startNewRound() }
+                        nouvelle = { startNewRound() },
+                        retour = retourAuHub(this@ZuelenFragment)
                     ))
 
                     // La difficulté porte sur les tables tirées, sur la finesse
@@ -11560,7 +11602,8 @@ class SettingsActivity : AppCompatActivity() {
                     val entete = TableDeJeu.enTete(
                         activity, "🧩 Kräizwuert", couleurJeu, boutonCarnet,
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
-                        nouvelle = { nouvelleGrille() }
+                        nouvelle = { nouvelleGrille() },
+                        retour = retourAuHub(this@CrosswordFragment)
                     )
                     addView(entete)
 
@@ -12885,7 +12928,8 @@ class SettingsActivity : AppCompatActivity() {
                     val entete = TableDeJeu.enTete(
                         activity, "🔡 Wuertplaz", couleurNeutre, boutonCarnet,
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
-                        nouvelle = { nouvelleGrille() }
+                        nouvelle = { nouvelleGrille() },
+                        retour = retourAuHub(this@ChasseCroiseFragment)
                     )
                     addView(entete)
 
@@ -15513,11 +15557,17 @@ class SettingsActivity : AppCompatActivity() {
             }
             grilleChoix?.visibility = View.GONE
             conteneur.visibility = View.VISIBLE
-            barreRetour?.visibility = View.VISIBLE
+            // Les sept jeux portent le chevron de sortie dans leur propre
+            // en-tête (74.4.0) ; la Boîte de Leitner et le chemin, qui n'en
+            // ont pas, gardent la barre au-dessus.
+            barreRetour?.visibility =
+                if (VignetteJeu.scenePour(jeu.nom) != null && jeu.nom != JEU_LEITNER) View.GONE
+                else View.VISIBLE
+            (activity as? SettingsActivity)?.pleinEcranJeu(true)
             retourAuChoix.isEnabled = true
         }
 
-        private fun fermerLeJeu() {
+        internal fun fermerLeJeu() {
             val conteneur = conteneurJeu ?: return
             // La fin d'un niveau du chemin : retour au chemin, qui montre ses
             // étoiles, plutôt qu'au choix des jeux.
@@ -15541,6 +15591,7 @@ class SettingsActivity : AppCompatActivity() {
             conteneur.visibility = View.GONE
             barreRetour?.visibility = View.GONE
             grilleChoix?.visibility = View.VISIBLE
+            (activity as? SettingsActivity)?.pleinEcranJeu(false)
             retourAuChoix.isEnabled = false
         }
 

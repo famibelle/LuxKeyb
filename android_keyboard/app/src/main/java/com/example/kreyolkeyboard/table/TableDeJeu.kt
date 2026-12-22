@@ -238,13 +238,22 @@ object TableDeJeu {
         encre: Int,
         carnet: View,
         regles: () -> Unit,
-        nouvelle: () -> Unit
+        nouvelle: () -> Unit,
+        retour: (() -> Unit)? = null
     ): LinearLayout = LinearLayout(ctx).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
         )
+        // Le chevron de sortie, depuis la 74.4.0 : une partie occupe tout
+        // l'écran, barre des destinations comprise, et c'est par lui qu'on
+        // revient. Il tient dans l'en-tête du jeu plutôt que dans une barre
+        // au-dessus : deux barres l'une sur l'autre mangeaient la table.
+        retour?.let {
+            addView(icone(ctx, R.drawable.ic_retour, sansEmoji(ctx.getString(R.string.sa_tous_les_jeux)), it),
+                LinearLayout.LayoutParams(dp(ctx, 48f), dp(ctx, 48f)).apply { marginEnd = dp(ctx, 2f) })
+        }
         addView(TextView(ctx).apply {
             text = nom
             textSize = 20f
