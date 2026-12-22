@@ -19,11 +19,12 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Une invitation', 'Proposer, accepter, refuser'), (4, 'Une scène, six répliques', 'Demander son chemin'), (6, 'La règle du numéro', 'Hunn ou sinn, pour parler du passé'), (7, 'À vous de raconter', "Le passé, en s'exerçant"), (8, 'Comparer', 'Plus grand, moins cher, le meilleur'),
-       (9, 'Douze cartes à découper', 'Le vocabulaire du week-end'), (11, 'La météo', "Et ce qu'on fait quand il pleut"), (12, 'Lecture', 'Un week-end dans le Nord'), (14, 'Mots croisés', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Safe, et dire pourquoi'), (16, 'Les solutions', 'Et pour continuer')]
+       (9, 'Douze cartes à découper', 'Le vocabulaire du week-end'), (11, 'La météo', "Et ce qu'on fait quand il pleut"), (12, 'Lecture', 'Un week-end dans le Nord'), (14, 'Mots croisés et solutions', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Safe, et dire pourquoi'), (16, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('veianen_haut', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(TOM, 32, 293, 1.1, inv=True, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 66, '<div class="moien">Moien !</div><p class="gd">Vous savez commander un café et dire l\'heure. Mais le lundi, on vous demande : « Et ce week-end ? » Ce numéro vous donne de quoi répondre. Léa et Tom partent deux jours dans le nord du pays. Partez avec eux.</p>')
- + boite(76, 88, 122, 190, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM))
+ + boite(76, 69, 122, 155, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 108, "<h2>Vous saurez</h2><ul><li>inviter quelqu'un, et répondre</li><li>demander votre chemin</li><li>raconter ce que vous avez fait</li><li>comparer deux choses</li><li>parler de la météo</li><li>dire pourquoi</li></ul>", 'clair')
- + boite(10, 134, 52, 96, '<h2>Mode d\'emploi</h2><p><b class="lb">En rouge</b>, le luxembourgeois. Lisez-le à voix haute.</p><p>Essayez de comprendre avant de regarder la traduction.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 16.</p>', 'clair'))
+ + boite(10, 132, 52, 98, '<h2>Mode d\'emploi</h2><p><b class="lb">En rouge</b>, le luxembourgeois. Lisez-le à voix haute.</p><p>Essayez de comprendre avant de regarder la traduction.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 14.</p><p>Un mot à chercher : <b>lod.lu</b></p>', 'clair')
+ + mentions(227, 52, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 l'invitation
 lod('hues de keng Loscht, mat mir an d\'Stad ze goen?'); lod('dat ass eng super Iddi'); lod('mir treffen eis ëm aacht Auer owes')
@@ -146,13 +147,21 @@ pages.append(bandeau(92, corps=pluie + piece('chevreuil', 146, 52, 30, '#E8A05A'
 DEF = dict(BËSCH='On y trouve beaucoup d\'arbres', RÉI='Tom en a vu un', REEN='Elle tombe des nuages', SONN='Elle brille', WALLIS='On la remplit avant de partir', KIERCH='Son clocher se voit de loin', FOTO='Un souvenir en image', SCHLASS='Celui de Vianden domine la ville', WIEDER='Il est beau, ou mauvais', BIERG='On y monte à pied', HOTEL='On y passe la nuit')
 GX, PX_, LX, HX = croise(DEF)
 num = numeros(PX_); assert len(PX_) == len(DEF)
-EC = min(11.5, 180 / LX, 126 / HX)
+WL = [('Ech huelen e Prabbeli.', 'Et reent.', 'Ech huelen e Prabbeli, well et reent.'), ('Ech gi schlofen.', 'Ech si midd.', 'Ech gi schlofen, well ech midd sinn.'), ('Mir bleiwen doheem.', 'Et ass kal.', 'Mir bleiwen doheem, well et kal ass.'), ('Ech si frou.', "D'Sonn schéngt.", "Ech si frou, well d'Sonn schéngt.")]
+def rep(t): s, f, r, pt = t; return f'Gëschter <b>{f}</b> {s if s == "Dir" else s.lower()} {r} <b>{pt}</b>'
+def phr(t):          # après « gëschter », le verbe précède le pronom : la règle du n s'applique devant lui
+    s, f, r, pt = t
+    if f in ('hunn', 'sinn', 'hu', 'si'): f = {'hu': 'hunn', 'si': 'sinn'}.get(f, f); f = f if s[0].lower() in GARDE else f[:2]
+    return rep(((('hie' if s == 'Hien' and r[0].lower() not in GARDE else s)), f, r, pt))
+sol = S('Page 5', num_l(LIEUX[x][0] for x in ITI) + f"<br>L'hôtel : {iti(3, 'lénks')}") + S('Page 7', '<br>'.join(f'{i}. {phr(t)}' for i, (_, _, t) in enumerate(TR, 1))) + S('Page 8', num_l(adj(w)[k] for _, w, k, _ in CP)) + S('Page 11', num_l(r[0] for r in REP))
+EC = min(9.6, 94 / LX, 84 / HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Sans article, et avec les accents : <b class="lb">é</b>, <b class="lb">ë</b> et <b class="lb">e</b> sont trois lettres différentes.')
- + boite(12, 60, 186, 132, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
- + boite(12, 200, 90, 80, '<h2>Horizontalement</h2>' + definitions(DEF, PX_, num, 'h'), 'clair df') + boite(108, 200, 90, 80, '<h2>Verticalement</h2>' + definitions(DEF, PX_, num, 'v'), 'clair df'))
+ + boite(12, 60, 100, 97, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
+ + boite(118, 62, 80, 46, '<h2>Horizontalement</h2>' + definitions(DEF, PX_, num, 'h'), 'clair df dfp') + boite(118, 115, 80, 42, '<h2>Verticalement</h2>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp')
+ + boite(12, 168, 186, 113, '<h2>Les solutions</h2><div class="solp"><div>' + sol + '</div><div>' + S('Page 13', num_l(b for _, b in QR)) + S('Page 15', '<br>'.join(f'{i}. {z}' for i, (_, _, z) in enumerate(WL, 1)))
+  + '<h3>Page 14, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:62mm;height:{62*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
 
 # 15 dire pourquoi
-WL = [('Ech huelen e Prabbeli.', 'Et reent.', 'Ech huelen e Prabbeli, well et reent.'), ('Ech gi schlofen.', 'Ech si midd.', 'Ech gi schlofen, well ech midd sinn.'), ('Mir bleiwen doheem.', 'Et ass kal.', 'Mir bleiwen doheem, well et kal ass.'), ('Ech si frou.', "D'Sonn schéngt.", "Ech si frou, well d'Sonn schéngt.")]
 VE = lambda p, v, f: (lod(p), f'<p style="font-size:16pt;margin:0"><b>{(p[0].upper()+p[1:])[:-len(v)]}<span class="vb">{v}</span></b></p><p style="color:#33475C;margin-bottom:3.4mm">{f}</p>')[1]
 lod("d'Waasser am Séi ass kristallkloer")
 carte_du_numero('Safe', 'coffre-fort', 'crossword', {3: 2})
@@ -164,18 +173,12 @@ pages.append(rub('La carte du numéro', 'Safe, et dire pourquoi', 'Le coffre-for
  + boite(12, 192, 186, 27, '<h2>À retenir : le verbe part au bout</h2>' + VE("d'Maus gouf vun der Kaz geholl, well se onvirsiichteg war", 'war', "Le chat a attrapé la souris, parce qu'elle était imprudente.").replace('margin-bottom:3.4mm', 'margin-bottom:1.6mm') + '<p style="margin:0">Même chose avec <b class="lb">wann</b>, quand, et <b class="lb">datt</b>, que.</p>', 'jaune')
  + boite(12, 226, 186, 56, '<h2><span class="cr">✎</span> Faites-en une seule phrase, avec <b class="lb">well</b></h2><div class="duo2">' + ''.join(f'<div><p style="margin:0">{i}. <b class="lb">{a} {b}</b></p><p class="lig"><i></i></p></div>' for i, (a, b, _) in enumerate(WL, 1)) + '</div><p class="lig"><b class="lb">Ech brauch e Safe, well</b> <i></i></p>', 'exo'))
 
-# 16 solutions
-def rep(t): s, f, r, pt = t; return f'Gëschter <b>{f}</b> {s if s == "Dir" else s.lower()} {r} <b>{pt}</b>'
-def phr(t):          # après « gëschter », le verbe précède le pronom : la règle du n s'applique devant lui
-    s, f, r, pt = t
-    if f in ('hunn', 'sinn', 'hu', 'si'): f = {'hu': 'hunn', 'si': 'sinn'}.get(f, f); f = f if s[0].lower() in GARDE else f[:2]
-    return rep(((('hie' if s == 'Hien' and r[0].lower() not in GARDE else s)), f, r, pt))
-sol = S('Page 5', num_l(LIEUX[x][0] for x in ITI) + f"<br>L'hôtel : {iti(3, 'lénks')}") + S('Page 7', '<br>'.join(f'{i}. {phr(t)}' for i, (_, _, t) in enumerate(TR, 1))) + S('Page 8', num_l(adj(w)[k] for _, w, k, _ in CP)) + S('Page 11', num_l(r[0] for r in REP))
-sol2 = '<h3>Page 14</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:62mm;height:{min(70, 62*HX/LX):.1f}mm;margin-bottom:3mm')
-pages.append(rub('Les solutions', 'Alors, ce week-end ?') + boite(12, 39, 92, 108, sol, 'sols') + boite(108, 40, 90, 110, sol2 + S('Page 13', num_l(b for _, b in QR)) + S('Page 15', '<br>'.join(f'{i}. {z}' for i, (_, _, z) in enumerate(WL, 1))), 'sols')
- + bas_de_page(147) + boite(14, 151, 182, 70, APPLI, 'bleu')
- + boite(12, 224, 90, 20, "<h2>Pour continuer</h2><p>Le dictionnaire officiel, avec le son de chaque mot : <b>lod.lu</b></p>", 'clair') + boite(108, 224, 90, 20, "<h2>Le mois prochain</h2><p><b class='lb'>Beim Dokter</b> : expliquer ce qui ne va pas.</p>", 'jaune')
- + mentions(249, 42, SOURCES, 'Lora et Source Sans 3'))
+# 16 l'application
+PHRASE = 'Dat ass eng super Iddi! Mir treffen eis ëm aacht Auer op der Gare'; assert all(z in ' '.join(b for _, b, _ in SMS) for z in ('Dat ass eng super Iddi!', 'Mir treffen eis ëm aacht Auer op der Gare'))
+pages.append(promo('a2-n01', 'veianen_haut', 'Vous savez le dire ?<br>Écrivez-le.', 'Un clavier qui connaît les mots du luxembourgeois, et qui vous souffle la suite.',
+    'Léa', svg('-16.5 -60 34 34', pp(LEA, 0, 0, 1)), '<p class="lb">Hues du Loscht, de Weekend mat mir an d\'Éislek ze fueren?</p>', 'Dat ass eng super Iddi! Mir <u>tref</u>',
+    '<p>Léa vous invite. Répondez-lui :</p><p><b class="lb">' + PHRASE + '.</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre réponse.</li></ol>', 35, PHRASE,
+    '<p><b>Le mois prochain :</b> Beim Dokter</p><p>famibelle.github.io/LuxKeyb</p>'))
 
 SUITE = [('', ''), ('', ''), ('nei_breck_commun', 'Inviter'), ('veianen_commun', 'Lire'), ('', "S'orienter"), ('ourdall_commun', 'Comprendre'), ('mellerdall_commun', 'Écrire'), ('fouer_commun', 'Comparer'), ('', 'Découper'), ('', 'Réviser'),
          ('rout_breck_commun', 'Parler'), ('veianen_peu_commun', 'Lire'), ('ourdall_commun', 'Écrire'), ('felsmillen_commun', 'Jouer'), ('esch_sauer_commun', 'Expliquer'), ('veianen_commun', '')]

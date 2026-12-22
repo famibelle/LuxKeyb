@@ -165,16 +165,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Wéi war d'Wieder nomëttes?
 - [ ] Wou hu si geschlof?
 
-**Page 15**
-
-- [ ] Ech huelen e Prabbeli.
-- [ ] Ech gi schlofen.
-- [ ] Ech si midd.
-- [ ] Mir bleiwen doheem.
-- [ ] Et ass kal.
-- [ ] Ech si frou.
-
-**Page 16**
+**Page 14**
 
 - [ ] Gëschter hunn ech e Kaffi gedronk
 - [ ] Gëschter si mir op Veianen gefuer
@@ -188,3 +179,12 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ech gi schlofen, well ech midd sinn.
 - [ ] Mir bleiwen doheem, well et kal ass.
 - [ ] Ech si frou, well d'Sonn schéngt.
+
+**Page 15**
+
+- [ ] Ech huelen e Prabbeli.
+- [ ] Ech gi schlofen.
+- [ ] Ech si midd.
+- [ ] Mir bleiwen doheem.
+- [ ] Et ass kal.
+- [ ] Ech si frou.

@@ -158,14 +158,10 @@ pages.append(rub('La carte du numéro', 'Hummer, le marteau', "Une carte rare de
 
 # 16 l'application : un défi avec les mots du numéro. 21 touches pour 44 caractères : compté par docs/simulateur.html (à recompter si la phrase change)
 PHRASE = 'Ech hätt gär zwee Croissanten, wannechgelift'; assert len(PHRASE) == 44 and PHRASE in PAN[1][1]
-PLAY = 'https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard&referrer=utm_source%3Dmagazine%26utm_medium%3Dimprime%26utm_campaign%3Da1-n01'
-pages.append('<div class="app">' + decor('stad_haut', 'position:absolute;left:0;top:0;width:210mm;height:297mm', '50% 100%')
- + plein(feuille('M-4 99C26 88 52 94 78 88S130 76 156 82S196 74 214 78V-6H-4Z') + feuille('M-4 279C26 271 52 278 78 275S130 270 156 275S196 271 214 274V301H-4Z', -1))
- + '<p class="sur">Notre application</p><h1>Vous le parlez un peu ?<br>Écrivez-le.</h1><p class="chp">Un clavier qui connaît les mots du luxembourgeois, et qui vous souffle la suite.</p></div>'
- + '<div class="tel" style="left:12mm;top:84mm;width:94mm;height:182mm"><div><div class="qui">' + svg('-16.5 -60 34 34', pp(VEND, 0, 0, 1)) + 'La boulangerie</div><div class="fil"><p class="lb">Moien! Wat kritt Dir?</p></div><p class="ecr">Ech hätt gär zwee Croissanten, <u>wann</u><i></i></p><img src="appli/clavier.webp" alt=""></div></div>'
- + boite(114, 97, 84, 92, '<h2>Le défi du mois</h2><p>Commandez vos croissants par message :</p><p><b class="lb">' + PHRASE + '.</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol><div class="match"><div><strong>44</strong>caractères à écrire</div><div><strong>21</strong>touches suffisent</div></div>', 'clair defi')
- + boite(114, 199, 84, 68, '<h2>Installez-le</h2><div class="inst">' + qr(PLAY, 'installer De Lëtzebuerger Clavier') + '<div><p><b>De Lëtzebuerger Clavier</b></p><p>Gratuit, pour téléphone Android.</p></div></div><p class="pt">Ce que vous tapez reste sur votre téléphone. Seule la dictée envoie votre voix, au service de l\'Université du Luxembourg.</p>', 'clair')
- + '<div class="app"><div class="bas"><p><b>Le mois prochain :</b> Am Restaurant</p><p>famibelle.github.io/LuxKeyb</p></div></div>')
+pages.append(promo('a1-n01', 'stad_haut', 'Vous le parlez un peu ?<br>Écrivez-le.', 'Un clavier qui connaît les mots du luxembourgeois, et qui vous souffle la suite.',
+    'La boulangerie', svg('-16.5 -60 34 34', pp(VEND, 0, 0, 1)), '<p class="lb">Moien! Wat kritt Dir?</p>', 'Ech hätt gär zwee Croissanten, <u>wann</u>',
+    '<p>Commandez vos croissants par message :</p><p><b class="lb">' + PHRASE + '.</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 21, PHRASE,
+    '<p><b>Le mois prochain :</b> Am Restaurant</p><p>famibelle.github.io/LuxKeyb</p>'))
 
 SUITE = [('', ''), ('', ''), ('gelle_fra_commun', 'Parler'), ('stad_commun', 'Lire'), ('', 'Commander'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('fouer_commun', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
          ('ourdall_commun', 'Parler'), ('stad_commun', 'Lire'), ('nei_breck_commun', 'Écrire'), ('mellerdall_commun', 'Jouer'), ('belval_commun', 'Découvrir'), ('gelle_fra_commun', '')]

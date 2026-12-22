@@ -12,7 +12,7 @@ sys.path.insert(0, str(ICI.parent))
 from commun import *
 import une
 from une import couverture, sol, ouverture, bas_de_page, CSS_UNE, CSS_PAPIER, PALETTES
-from adultes import regles, decor, bandeau, folio, dechire
+from adultes import regles, decor, bandeau, folio, dechire, promo, pp, DAME
 GESTE = {3: 'Cherche', 4: 'Apprends', 6: 'Collectionne', 7: 'Observe', 8: 'Joue', 9: 'Découpe', 10: 'Découpe', 11: 'Dessine', 12: 'Joue', 13: 'Joue', 14: 'Joue', 15: 'Cherche', 16: 'Vérifie'}
 LIEUX = {3: 'fouer', 6: 'pafendall', 7: 'veianen', 8: 'veianen', 9: 'ourdall', 10: 'mellerdall', 11: 'conzefenn', 12: 'rout_breck', 13: 'rout_breck', 14: 'nei_breck', 15: 'mellerdall', 16: 'gelle_fra'}
 SUJETS = {3: ('crayon', '#0E5C73', 25), 6: ('casque', '#C41627', 24), 7: ('horloge', '#C41627', 20), 8: ('crayon', '#C41627', 25), 11: ('crayon', '#0E5C73', 25), 14: ('ballons', '#C41627', 26), 15: ('poisson', '#C41627', 28)}
@@ -37,7 +37,7 @@ pages.append(couverture(('#FFC72E', '#C41627', '#3A1A08'), 'Enfants', 'Le magazi
 
 # 2 bienvenue et sommaire
 SOM = [(3, 'Le message caché', 'crayon', CIEL), (4, 'Les animaux', 'oeil', SAPIN), (6, 'La carte du numéro', 'oeil', VIOLET), (7, 'Regarde bien !', 'oeil', ROUGE),
-       (9, 'Le théâtre à découper', 'ciseaux', ORANGE), (11, 'Dessine un chien', 'crayon', BRUN), (12, 'Quel animal es-tu ?', 'crayon', NUIT), (14, 'Le jeu de cartes', 'cartes', ROUGE), (15, 'Les mots mêlés', 'crayon', SAPIN), (16, 'Les solutions', 'oeil', GRIS)]
+       (9, 'Le théâtre à découper', 'ciseaux', ORANGE), (11, 'Dessine un chien', 'crayon', BRUN), (12, 'Quel animal es-tu ?', 'crayon', NUIT), (14, 'Le jeu de cartes, et les solutions', 'cartes', ROUGE), (15, 'Les mots mêlés', 'crayon', SAPIN), (16, 'Pour les parents, et un jeu pour toi', 'oeil', GRIS)]
 PIC = dict(crayon='<path d="M4 20L6 14L17 3L21 7L10 18Z M6 14L10 18" fill="none"/>', oeil='<path d="M2 12Q12 2 22 12Q12 22 2 12Z" fill="none"/><circle cx="12" cy="12" r="3.4"/>',
            ciseaux='<circle cx="6" cy="18" r="3" fill="none"/><circle cx="18" cy="18" r="3" fill="none"/><path d="M8 16L17 3M16 16L7 3" fill="none"/>', cartes='<rect x="4" y="5" width="10" height="15" rx="2" fill="none"/><path d="M11 3L19 5L16 19" fill="none"/>')
 lig = ''.join(f'<div class="som"><span class="pn"><b>{p}</b></span><span>{t}</span><svg viewBox="0 0 24 24" class="pic" style="color:{k}">{PIC[i]}</svg></div>' for p, t, i, k in SOM)
@@ -233,11 +233,11 @@ pages.append(tete('Le jeu de cartes', "La Bataille des mots : un jeu pour 2, en 
  + ''.join(boite(12, y, 53, 18, f'<b>{a}</b><br>{b}', 'ann') for y, a, b in [(50, 'La Force', 'le nombre de lettres'), (70, 'Le dessin', 'ce que dit le mot'), (88, 'Le mot', 'à lire à voix haute'), (106, 'Le sens', 'pour vérifier')])
  + boite(152, 56, 46, 74, "<h3>La règle d'or</h3><p>Pour jouer une carte, lis son mot <b>à voix haute</b> !</p>", 'enc or')
  + boite(12, 149, 186, 10, '<h2>Comment jouer ?</h2>')
- + boite(12, 162, 58, 112, "<span class='n'>1</span><p>Mélangez les cartes. Faites deux paquets, faces cachées : un pour chaque joueur.</p>", 'pas')
- + boite(76, 162, 58, 112, "<span class='n'>2</span><p>Chacun retourne une carte et lit son mot à voix haute.</p>", 'pas')
- + boite(140, 162, 58, 112, "<span class='n'>3</span><p>Le mot le plus long gagne les deux cartes. <b>Päerd</b> (5) bat <b>Kaz</b> (3) !</p>", 'pas')
- + plein(''.join(f'<g transform="rotate({r} {x} 246)"><rect x="{x-11}" y="230" width="22" height="31" rx="2.4" fill="{NUIT}" stroke="#fff" stroke-width="1.2"/><rect x="{x-8}" y="233" width="16" height="25" rx="1.6" fill="none" stroke="{CIEL}" stroke-width=".8"/><text x="{x}" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ë</text></g>' for x, r in [(27, -8), (30, 0), (52, 0), (55, 8)]))
- + carte(1, 80, 226, 23, -4) + carte(7, 107, 226, 23, 4) + carte(7, 163, 222, 27, 6) + carte(1, 148, 229, 21, -8))
+ + boite(12, 160, 58, 64, "<span class='n'>1</span><p>Mélangez les cartes. Faites deux paquets, faces cachées : un pour chaque joueur.</p>", 'pas')
+ + boite(76, 160, 58, 64, "<span class='n'>2</span><p>Chacun retourne une carte et lit son mot à voix haute.</p>", 'pas')
+ + boite(140, 160, 58, 64, "<span class='n'>3</span><p>Le mot le plus long gagne les deux cartes. <b>Päerd</b> (5) bat <b>Kaz</b> (3) !</p>", 'pas')
+ + plein('<g transform="translate(41 211) scale(.68) translate(-41 -246)">' + ''.join(f'<g transform="rotate({r} {x} 246)"><rect x="{x-11}" y="230" width="22" height="31" rx="2.4" fill="{NUIT}" stroke="#fff" stroke-width="1.2"/><rect x="{x-8}" y="233" width="16" height="25" rx="1.6" fill="none" stroke="{CIEL}" stroke-width=".8"/><text x="{x}" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Ë</text></g>' for x, r in [(27, -8), (30, 0), (52, 0), (55, 8)]) + '</g>')
+ + carte(1, 87, 200, 15.5, -4) + carte(7, 107, 200, 15.5, 4) + carte(7, 169, 199, 16.5, 6) + carte(1, 156, 201, 15, -8) + '@SOL@')
 
 # 15 mots mêlés
 MOTS = ['Hond', 'Kaz', 'Päerd', 'Fësch', 'Léiw', 'Bei', 'Ameis', 'Kallef']
@@ -268,16 +268,22 @@ liste = ''.join(f'<div>{vign(PAR[w][0], st="width:15mm;height:15mm")}<span><b>{w
 pages.append(tete('Les mots mêlés', "Trouve les 8 animaux : de gauche à droite, de haut en bas ou en diagonale.", SAPIN) + boite(12, 50, 124, 124, svg('-1 -1 102 102', grid(), 'width:124mm;height:124mm'))
  + boite(144, 50, 54, 124, liste, 'liste') + boite(12, 184, 186, 96, "<h3>Dessine ton mot préféré</h3><p>Choisis un mot du magazine, dessine-le et écris-le dessous.</p><div class='ligne'></div>", 'cadre'))
 
-# 16 solutions et fin
+# les solutions, en bas de la page 14 : elles se calculent après les mots mêlés
 r1 = ' '.join(f'<span class="sol"><b>{i}</b> {q[3]}</span>' for i, q in enumerate(QUEST, 1))
-pages.append(tete('Les solutions', '', GRIS)
- + boite(12, 36, 112, 28, f'<h3>Page 3 : le message caché</h3><p><b>{PHRASE.capitalize().replace("déiere", "Déiere")}.</b><br>{SENS}.</p>') + boite(12, 60, 112, 16, f'<h3>Page 6 : le ciel de la carte</h3><p><b>{CIELC[1][1]}</b>, {CIELC[1][2]}.</p>') + boite(12, 80, 112, 32, f'<h3>Page 8 : as-tu bonne mémoire ?</h3><p>{r1}</p>')
- + boite(132, 36, 66, 74, '<h3>Page 15 : les mots mêlés</h3>' + svg('0 0 100 100', grid(True), 'width:62mm;height:62mm'))
- + bas_de_page(148) + boite(12, 114, 186, 68, f'''<h2>Pour les parents</h2><p>Dans ce numéro, votre enfant découvre dix animaux, les nombres de 1 à 3, trois couleurs et les parties du corps, en luxembourgeois. Lisez les mots à voix haute ensemble : c'est la meilleure façon de les retenir.</p>
-<p>Le <b>Wuertduell</b> est un jeu de cartes pour apprendre des mots en jouant. La règle complète est sur le site.</p><p>Et pour vous, <b>De Lëtzebuerger Clavier</b> : un clavier gratuit pour écrire le luxembourgeois sur votre téléphone. Ce que vous tapez reste sur votre téléphone.</p><img class="qr" src="../../docs/assets/qr-luxkeyb-site.png">''', 'enc par')
- + boite(12, 189, 186, 40, f'<h2>Dans le prochain numéro</h2><div class="gros" style="font-size:30pt">Iessen !</div><p style="font-size:14pt;margin:1mm 0">Les mots de la cuisine, le mois prochain.</p>', 'proch')
- + plein(m('gateau', 128, 209, 32, '#fff', bord=False) + m('pomme', 156, 211, 24, SOLEIL, bord=False) + m('banane', 180, 211, 26, SOLEIL, bord=False))
- + mentions(238, 50, "Mots et phrase d'exemple : Lëtzebuerger Online Dictionnaire, Zenter fir d'Lëtzebuerger Sprooch (CC0). Silhouettes : domaine public et CC0 (PhyloPic, Openclipart, Pinhead, Maki).", 'Fredoka et Lora'))
+pages[13] = pages[13].replace('@SOL@', boite(12, 230, 134, 52, f'<h2>Les solutions</h2><p><b>Page 3 : {PHRASE.capitalize().replace("déiere", "Déiere")}.</b> {SENS}.</p><p><b>Page 6 : {CIELC[1][1]}</b>, {CIELC[1][2]}.</p><p style="margin:0"><b>Page 8 :</b> {r1}</p>', 'solk')
+ + boite(150, 230, 48, 52, '<p style="margin:0 0 1mm"><b>Page 15</b>, à l\'envers</p>' + svg('0 0 100 100', grid(True), 'width:43mm;height:43mm;transform:rotate(180deg)'), 'solk'))
+
+# 16 pour les parents : l'application, et un jeu pour l'enfant sur le clavier imprimé
+PH16 = 'Moien, wéi geet et?'
+TOUCHES = [('Päerd', 'ä'), ('Fësch', 'ë'), ('Léiw', 'é')]
+photo = '<div class="photo">' + svg('0 2 60 30', '<rect width="60" height="34" fill="#9BDCF5"/><path d="M0 24Q20 19 36 23T60 21V34H0Z" fill="#5FA53C"/>' + m('cheval', 20, 17, 25) + m('chien', 45, 22, 19), 'width:62mm;height:31mm') + '</div>'
+jeu = boite(12, 204, 186, 25, '<div class="jeu"><p><b>Et toi ?</b> Il manque une lettre à chaque animal. Cherche-la sur le clavier et entoure-la !</p>' + ''.join(f'<div>{vign(PAR[w][0], st="width:15mm;height:13mm")}<span><b>{w.replace(l, "<i></i>")}</b><small>{PAR[w][2]}</small></span></div>' for w, l in TOUCHES) + '</div>', 'jeub')
+pages.append(promo('n01', 'conzefenn_haut', 'Votre enfant apprend. Et vous ?', 'Lisez les mots à voix haute ensemble : c\'est la meilleure façon de les retenir. Et pour les écrire, votre téléphone peut vous aider.',
+    'Bomi', svg('-16.5 -60 34 34', pp(DAME, 0, 0, 1)), photo, 'Moien, <u>wé</u>',
+    '<p><b>Bomi</b>, c\'est mamie. Elle vous envoie une photo. Répondez-lui :</p><p><b class="lb">' + PH16 + '</b><br>Bonjour, comment ça va ?</p>', 12, PH16,
+    '<p><b>Le mois prochain :</b> Iessen !, les mots de la cuisine</p><p>Le jeu Wuertduell : famibelle.github.io/LuxKeyb</p>',
+    t=59, h=141, d=67, hd=63, pt=31, pos='50% 100%', pied=242, sur='Pour les parents : notre application',
+    plus=jeu + mentions(248.5, 41, "Mots : Lëtzebuerger Online Dictionnaire, Zenter fir d'Lëtzebuerger Sprooch (CC0). Silhouettes : domaine public et CC0 (PhyloPic, Openclipart, Pinhead, Maki).", 'Fredoka et Lora')))
 
 CSS = '''@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}html,body{margin:0}body{font-family:Fredoka;font-weight:500;color:#1A1A1A;font-size:13pt;line-height:1.32;-webkit-print-color-adjust:exact}
 .page{position:relative;width:210mm;height:297mm;overflow:hidden;break-after:page;background:#fff}.page:last-child{break-after:auto}svg{display:block}text{font-family:Fredoka}
@@ -319,6 +325,11 @@ CSS += CSS_CARTE + CSS_UNE + CSS_PAPIER + '''
 .n,.q h3 span{border-radius:0;background:var(--acc)}.proch{background:var(--acc);border:0;outline:0;border-radius:0}.p7 .b>svg{border:0;outline:0}.fiche td{border-color:var(--fil)}.som{border-bottom:.3mm solid var(--fil)}.pn b{color:var(--acc);font-size:21pt;text-shadow:none;margin:0}.pn{justify-content:flex-start}
 h2,h3,.gros,.etiq b,.port b,.chif{color:#3A1A08}.p16 .ours,.leg,.leg p>b:first-child,.ours>h2:first-child{color:var(--ptx)!important}.p4 .folio,.p5 .folio,.p2 .folio{background:#FFFDF5;border-radius:0}.etapes b{border-radius:0!important;background:var(--acc)!important}.aide{color:#5A4B33}
 '''
+CSS += regles('.app', '.tel', '.defi', '.match', '.inst').replace('font-family:SS', 'font-family:Fredoka') + '''
+.lb{color:#C41627}.p16 .clair{background:#FFFDF5}.p16 .b.defi>h2:first-child{position:absolute;left:5mm;top:-4mm;margin:0;background:var(--acc);color:#FFF8E6;font-size:12.6pt;padding:1mm 4mm 1.2mm}.p16 .defi{padding:7mm 5mm 3mm;font-size:12.4pt;line-height:1.28}.p16 .defi .pt{font-size:10.8pt;line-height:1.25;margin:0}.p16 .inst svg{width:30mm;height:30mm}.p16 .inst{padding-top:0;margin-bottom:1.6mm}.p16 .match strong{font-size:31pt}
+.p16 .chp{font-size:13pt}.p16 .app .finp{bottom:49.5mm;font-size:11.6pt}.photo{border-radius:0 4mm 4mm 4mm;overflow:hidden;width:62mm;height:31mm}.p16 .tel .fil{padding-top:3mm}
+.jeub{background:#FFFDF5;padding:4mm 5mm;display:flex;align-items:center}.jeu{display:flex;align-items:center;gap:5mm;width:100%}.jeu p{margin:0;flex:1;font-size:12.6pt;line-height:1.25}.jeu>div{display:flex;align-items:center;gap:2mm}.jeu span b{display:block;font-size:16pt;line-height:1.1;white-space:nowrap}.jeu i{display:inline-block;width:5mm;height:6mm;border:.5mm solid #C41627;margin:0 .5mm -1mm;background:#fff}.jeu small{display:block}
+.p14 .pas{padding:3mm 4mm;font-size:12.4pt}.p14 .pas p{margin-top:1mm;line-height:1.22}.solk{font-size:12.2pt;line-height:1.28}.solk h2{font-size:17pt}.solk p{margin-bottom:1.4mm}'''
 CSS = CSS.replace('width:62mm;font-size:12pt;line-height:1.1;z-index:3;display:none', 'width:186mm;font-size:12.5pt;line-height:1.1;z-index:3;display:flex;justify-content:space-between') + '.etapes span{display:flex;align-items:center;gap:1.6mm;max-width:60mm}.etapes b{background:#C4560A;color:#fff;border-radius:50%;width:7mm;height:7mm;line-height:6.8mm;text-align:center;flex:none}'
 corps = ''
 for i, p in enumerate(pages, 1):

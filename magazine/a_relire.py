@@ -17,7 +17,7 @@ for n, t in (('a1-n01', 'A1, « Un samedi en ville »'), ('a2-n01', 'A2, « Un w
             for f in re.split(r'</p>|(?<=[.!?]) (?=[A-ZÄËÉ„])', x):
                 f = net(f)
                 if len(f.split()) < 3 or cle(f) in ref or f in vu: continue
-                if FR.search(f) or not re.search(r'[.!?…]$|^(E Weekend|Dem Léa)', f) and i != 16: continue
+                if FR.search(f) or not re.search(r'[.!?…]$|^(E Weekend|Dem Léa)', f) and i != 14: continue
                 vu.add(f); l.append(f)
         if l: o += [f'**Page {i}**', ''] + [f'- [ ] {f}' for f in l] + ['']
 assert sum(f.startswith('- [ ]') for f in o) > 50, 'liste presque vide : la structure des pages a changé'
