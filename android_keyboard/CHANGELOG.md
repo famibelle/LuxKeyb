@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.7.0] - 2026-12-22
+
+### ✨ Améliorations
+
+- **Votre voyage est dans « Mäi Lëtzebuergesch »** : la carte des niveaux quitte le dessus des jeux pour rejoindre le niveau et les mots, puisque c'est le même parcours. On y voit le jalon du jour, les deux d'avant, les deux d'après, la région où l'on marche, et « Continuer » reprend la partie là où elle s'est arrêtée.
+- **La carte du voyage se lit mieux** : le pays tient dans un cadre posé sur le carton, le titre et le total d'étoiles sont en haut sans bandeau, et la fiche du niveau montre la vignette du jeu, son nom en grand et les trois étoiles à gagner.
+
 ## [74.6.0] - 2026-12-22
 
 ### ✨ Nouveautés
