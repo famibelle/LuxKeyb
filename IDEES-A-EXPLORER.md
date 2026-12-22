@@ -509,6 +509,9 @@ théâtre de papier à découper, la pochette découverte offerte, les dessins
 d'enfants…) : `IDEES-MAGAZINE.md`. Le cahier des charges pour créer notre
 propre magazine, à donner à une autre session : `MAGAZINE-CAHIER-DES-CHARGES.md`.
 
+*Le 2026-12-22 :* une maquette réunit les idées du sachet et des cartes,
+chacune à allumer ou éteindre : `maquettes/sachet-et-cartes.html`.
+
 ### Le son de l'ouverture
 
 *Noté le 2026-12-12, d'après les pistes son des vidéos (analysées, pas

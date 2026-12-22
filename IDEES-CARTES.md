@@ -28,6 +28,11 @@ Le sachet était offert en couverture d'un magazine pour enfants : voir
 - les mots, sens et formes viennent du LOD (CC0) ; **jamais** une phrase du
   corpus RTL (CC BY-NC) sur une carte.
 
+**Maquette** (2026-12-22) : `maquettes/sachet-et-cartes.html`, à ouvrir dans
+un navigateur. Le sachet et trois cartes (Hond, Hënn, lafen), chaque idée
+allumée ou éteinte à part, « Aujourd'hui » face à « Avec les idées ». Elle se
+reconstruit avec `python3 maquettes/construire.py`.
+
 ---
 
 ## Sommaire

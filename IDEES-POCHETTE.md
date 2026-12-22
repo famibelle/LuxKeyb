@@ -26,6 +26,11 @@ personnages, ni le jaune et le bleu du sachet filmé, ni sa typographie. Le
 sachet reste rouge drapeau (`SACHET`, `#ED2939`), avec les dos de cartes
 gravés de l'appli.
 
+**Maquette** (2026-12-22) : `maquettes/sachet-et-cartes.html`, à ouvrir dans
+un navigateur. Le sachet et trois cartes (Hond, Hënn, lafen), chaque idée
+allumée ou éteinte à part, « Aujourd'hui » face à « Avec les idées ». Elle se
+reconstruit avec `python3 maquettes/construire.py`.
+
 ---
 
 ## Sommaire
