@@ -251,14 +251,14 @@ fl, bl = '', ''
 def fleche(x1, y1, x2, y2, oui):
     k = JO if oui else NEE; mx = (x1 + x2) / 2
     a = 1 if x2 - x1 < 12 else 0
-    lab = f'<g transform="translate({mx} {(y1+y2)/2})"><rect x="-6.4" y="-3.4" width="12.8" height="6.8" rx="3.4" fill="{k}"/><text y="1.7" text-anchor="middle" font-size="4.6" font-weight="700" fill="#fff">{"Jo" if oui else "Neen"}</text></g>'
+    lab = f'<g transform="translate({mx} {(y1+y2)/2})"><rect x="-6.4" y="-3.4" width="12.8" height="6.8" rx="3.4" fill="{k}"/><text y="1.7" text-anchor="middle" font-size="4.6" font-weight="700" fill="#fff">{"Jo" if oui else "Nee"}</text></g>'
     return f'<path d="M{x1} {y1}C{mx} {y1} {mx} {y2} {x2-2.4} {y2}" fill="none" stroke="{k}" stroke-width="1.5"/><path d="M{x2-3} {y2-2}L{x2} {y2}L{x2-3} {y2+2}Z" fill="{k}"/>', lab
 labs = ''
 def vert(x, y1, y2, xb, oui):
     k = JO if oui else NEE
     s = f'<path d="M{x} {y1}V{y2-4 if y2>y1 else y2+4}Q{x} {y2} {x+4} {y2}H{xb-2.5}" fill="none" stroke="{k}" stroke-width="1.6"/><path d="M{xb-3} {y2-2.2}L{xb+.4} {y2}L{xb-3} {y2+2.2}Z" fill="{k}"/>'
     my = y1 + (y2 - y1) * .5
-    return s + f'<g transform="translate({x} {my})"><rect x="-7.5" y="-4" width="15" height="8" rx="4" fill="{k}"/><text y="1.9" text-anchor="middle" font-size="5.2" font-weight="700" fill="#fff">{"Jo" if oui else "Neen"}</text></g>'
+    return s + f'<g transform="translate({x} {my})"><rect x="-7.5" y="-4" width="15" height="8" rx="4" fill="{k}"/><text y="1.9" text-anchor="middle" font-size="5.2" font-weight="700" fill="#fff">{"Jo" if oui else "Nee"}</text></g>'
 idx = 0; H = [34, 34, 30]
 for niv in range(3):
     for i in range(2 ** niv):
@@ -269,10 +269,10 @@ for niv in range(3):
             if niv < 2: fl += vert(x + W * .72, y + (H[niv] / 2 if b else -H[niv] / 2), y2, cx[niv + 1], not b)
             else:
                 f_, l_ = fleche(x + W, y + (5 if b else -5), 226, y2, not b); fl += f_
-                labs += f'<g transform="translate({cx[2]+W+10} {y+(6.5 if b else -6.5)})"><rect x="-7" y="-3.6" width="14" height="7.2" rx="3.6" fill="{NEE if b else JO}"/><text y="1.7" text-anchor="middle" font-size="4.8" font-weight="700" fill="#fff">{"Neen" if b else "Jo"}</text></g>'
+                labs += f'<g transform="translate({cx[2]+W+10} {y+(6.5 if b else -6.5)})"><rect x="-7" y="-3.6" width="14" height="7.2" rx="3.6" fill="{NEE if b else JO}"/><text y="1.7" text-anchor="middle" font-size="4.8" font-weight="700" fill="#fff">{"Nee" if b else "Jo"}</text></g>'
 fond = '<rect width="420" height="297" fill="#EAF6FC"/>'
 port = ''.join(boite(17, cy(3, i) - 12.7, 181, 25.4, vign(PAR[w][0], st='width:25mm;height:24mm;flex:none') + f'<div><b>{PAR[w][1]}</b> <small>{PAR[w][2]}</small><p>{t}</p></div>', 'port') for i, (w, t) in enumerate(FIN))
-pages.append(plein(fond + fl + labs) + tete('Quel animal es-tu ?', "Réponds et suis les flèches : <b>Jo</b>, c'est oui. <b>Neen</b>, c'est non.", NUIT) + bl)
+pages.append(plein(fond + fl + labs) + tete('Quel animal es-tu ?', "Réponds et suis les flèches : <b>Jo</b>, c'est oui. <b>Nee</b>, c'est non.", NUIT) + bl)
 pages.append(plein(fond + fl + labs, '210 0 210 297') + '<div class="tete2">Tu es…</div>' + port)
 
 # 14 jeu de cartes
@@ -325,7 +325,7 @@ pages.append(tete('Les solutions', '', GRIS)
 <p>Le <b>Wuertduell</b> est un jeu de cartes pour apprendre des mots en jouant. La règle complète est sur le site.</p><p>Et pour vous, <b>De Lëtzebuerger Clavier</b> : un clavier gratuit pour écrire le luxembourgeois sur votre téléphone. Ce que vous tapez reste sur votre téléphone.</p><img class="qr" src="../../docs/assets/qr-luxkeyb-site.png">''', 'enc par')
  + boite(12, 198, 186, 50, f'<h2>Dans le prochain numéro</h2><div class="gros" style="font-size:30pt">Iessen !</div><p style="font-size:14pt;margin:1mm 0">Les mots de la cuisine, cet été.</p>', 'proch')
  + plein(m('gateau', 128, 224, 32, '#fff', bord=False) + m('pomme', 156, 226, 24, SOLEIL, bord=False) + m('banane', 180, 226, 26, SOLEIL, bord=False))
- + boite(12, 253, 186, 28, "Éditeur : LuxKeyb asbl, RCS Luxembourg F16068. Mots et phrase d'exemple : Lëtzebuerger Online Dictionnaire, Zenter fir d'Lëtzebuerger Sprooch (CC0). Silhouettes : domaine public et CC0 (PhyloPic, Openclipart, Pinhead, Maki). <b>Maquette : le luxembourgeois est à faire valider, le titre est provisoire.</b>", 'ours'))
+ + boite(12, 253, 186, 28, "Éditeur : LuxKeyb asbl, RCS Luxembourg F16068. Mots et phrase d'exemple : Lëtzebuerger Online Dictionnaire, Zenter fir d'Lëtzebuerger Sprooch (CC0). Silhouettes : domaine public et CC0 (PhyloPic, Openclipart, Pinhead, Maki). Usage scolaire et familial libre, vente interdite sans accord écrit. <b>Le luxembourgeois est en cours de relecture.</b>", 'ours'))
 
 CSS = '''@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}html,body{margin:0}body{font-family:Fredoka;font-weight:500;color:#1A1A1A;font-size:13pt;line-height:1.32;-webkit-print-color-adjust:exact}
 .page{position:relative;width:210mm;height:297mm;overflow:hidden;break-after:page;background:#fff}.page:last-child{break-after:auto}svg{display:block}text{font-family:Fredoka}
@@ -358,5 +358,5 @@ for i, p in enumerate(pages, 1):
     corps += f'<section class="page">{p}' + (f'<div class="pied" style="{cote}">{i}</div>' if i > 1 else '') + '</section>'
 corps = re.sub(r' ([?!:;»])', '\u00a0\\1', corps).replace('« ', '«\u00a0')
 assert len(pages) == 16 and '—' not in corps and '–' not in corps
-(ICI / 'index.html').write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Wuertschatz n° 1, maquette</title><link rel="stylesheet" href="../../docs/assets/fredoka-embed.css"><style>{CSS}</style></head><body>{corps}</body></html>')
+(ICI / 'index.html').write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Wuertschatz n° 1</title><link rel="stylesheet" href="../../docs/assets/fredoka-embed.css"><style>{CSS}</style></head><body>{corps}</body></html>')
 print('16 pages')

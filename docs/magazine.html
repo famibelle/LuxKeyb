@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wuertschatz, le magazine pour jouer en luxembourgeois</title>
+<meta name="description" content="Wuertschatz, le magazine pour les enfants qui découvrent le luxembourgeois en jouant. Numéro 1 : les animaux. Gratuit, en EPUB et en PDF à imprimer.">
+<link rel="canonical" href="https://famibelle.github.io/LuxKeyb/magazine.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="De Lëtzebuerger Clavier">
+<meta property="og:title" content="Wuertschatz, le magazine pour jouer en luxembourgeois">
+<meta property="og:description" content="Wuertschatz, le magazine pour les enfants qui découvrent le luxembourgeois en jouant. Numéro 1 : les animaux. Gratuit, en EPUB et en PDF à imprimer.">
+<meta property="og:url" content="https://famibelle.github.io/LuxKeyb/magazine.html">
+<meta property="og:image" content="https://famibelle.github.io/LuxKeyb/magazine/wuertschatz-n01.jpg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fredoka-embed.css">
+<script>(function(){try{var t=localStorage.getItem('kreyol-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script defer src="assets/theme.js"></script>
+<!-- Page du magazine. Les fichiers viennent de magazine/ (construire.py, pdf.js, epub.js). -->
+<style>
+:root{
+  color-scheme:light;
+  --nuit:#003876; --rouge:#ED2939; --ciel:#00A1DE; --vert:#1E8E4E;
+  --encre:#1C2624; --encre-douce:#4A5654; --papier:#F5F5F5; --carte:#FFFFFF;
+  --filet:#DDE3E6; --lien:#003876; --titre:#003876; --doux:#EEF3F8;
+  --sur-nuit:#FFFFFF; --sur-nuit-doux:#C8D7EA;
+  --display:"Fredoka","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  --texte:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --nuit:#0A2A57; --encre:#E8EEF2; --encre-douce:#AEBBC4; --papier:#111A22; --carte:#18232D;
+  --filet:#2A3742; --lien:#7FD0F0; --titre:#E8EEF2; --doux:#1D2A36; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --nuit:#0A2A57; --encre:#E8EEF2; --encre-douce:#AEBBC4; --papier:#111A22; --carte:#18232D;
+  --filet:#2A3742; --lien:#7FD0F0; --titre:#E8EEF2; --doux:#1D2A36; color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--papier);color:var(--encre);font-family:var(--texte);font-size:17px;line-height:1.6}
+img{max-width:100%}
+a{color:var(--lien)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ciel);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.15;margin:0}
+p{margin:0}
+ul,ol{margin:0}
+.enveloppe{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mot{font-style:italic}
+
+/* ---------- En-tête ---------- */
+.ouverture{background:var(--nuit);color:var(--sur-nuit)}
+.entete{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding-block:18px}
+.marque{display:flex;align-items:center;gap:10px;color:var(--sur-nuit);text-decoration:none;font-family:var(--display);font-weight:600;font-size:19px;margin-right:auto}
+.marque img{width:40px;height:40px;border-radius:12px;background:#fff;padding:3px}
+.liens-tete{display:flex;gap:4px;font-size:15px;flex-wrap:wrap}
+.liens-tete a{color:var(--sur-nuit-doux);text-decoration:none;padding:6px 8px;border-radius:6px}
+.liens-tete a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.theme-toggle{font:inherit;font-size:14px;cursor:pointer;background:transparent;color:var(--sur-nuit-doux);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px}
+.theme-toggle:hover{color:#fff;border-color:#fff}
+.titre{padding-block:22px 40px}
+.surtitre{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ciel);font-weight:700;margin-bottom:10px}
+.titre h1{font-size:clamp(34px,6vw,54px)}
+.titre h1 span{display:block;color:var(--rouge)}
+.chapo{color:var(--sur-nuit-doux);font-size:19px;max-width:56ch;margin-top:14px}
+.essentiel{list-style:none;padding:0;margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.essentiel li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 14px;font-size:15px}
+.essentiel strong{color:#fff}
+
+section{padding-block:44px 8px}h2{font-size:30px;color:var(--titre)}.texte{margin-top:10px;max-width:62ch}.numero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}.numero img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 26px rgba(0,0,0,.22)}.bouton{display:inline-block;margin:18px 10px 0 0;background:#C41627;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:12px 22px}.bouton.b2{background:#003876;border:1px solid #7FA6D0}.numero ul{margin-top:12px;padding-left:20px;display:grid;gap:4px}.pied{margin-top:44px;padding-block:24px;border-top:1px solid var(--filet);font-size:15px;color:var(--encre-douce)}@media(max-width:640px){.numero{grid-template-columns:1fr}.numero img{max-width:260px}}</style>
+</head>
+<body>
+<header class="ouverture">
+  <div class="enveloppe">
+    <div class="entete">
+      <a class="marque" href="./"><img src="assets/logo/luxkeyb-logo-192.png" alt="" width="40" height="40">de Lëtzebuerger Clavier</a>
+      <nav class="liens-tete" aria-label="Site"><a href="./">Accueil</a> <a href="guide.html">Guide</a> <a href="precommande.html">La boutique</a> <a href="faq.html">Aide</a></nav>
+      <button type="button" class="theme-toggle" aria-label="Passer en mode sombre">🌙 Fond sombre</button>
+    </div>
+    <div class="titre">
+      <p class="surtitre">Le magazine</p>
+      <h1>Wuertschatz</h1>
+      <p class="chapo">Seize pages à lire et à jouer en famille. Les consignes sont en français, les mots à découvrir en luxembourgeois.</p>
+    </div>
+  </div>
+</header>
+<main>
+<section>
+  <div class="enveloppe numero">
+    <img src="magazine/wuertschatz-n01.jpg" alt="Couverture du numéro 1 : un chien, un chat et un lapin devant un château" width="1270" height="1797">
+    <div>
+      <h2>Numéro 1&nbsp;: les animaux</h2>
+      <ul>
+        <li>un message caché dans une image&nbsp;;</li>
+        <li>une grande scène avec dix animaux à nommer&nbsp;;</li>
+        <li>un jeu de mémoire et des mots mêlés&nbsp;;</li>
+        <li>un théâtre à colorier et à découper&nbsp;;</li>
+        <li>un chien à dessiner en six étapes&nbsp;;</li>
+        <li>«&nbsp;Quel animal es-tu&nbsp;?&nbsp;», et les solutions à la fin.</li>
+      </ul>
+      <p><a class="bouton" href="magazine/wuertschatz-n01.epub" download>Télécharger l'EPUB</a><a class="bouton b2" href="magazine/wuertschatz-n01.pdf">Le PDF à imprimer</a></p>
+      <p class="texte">L'EPUB se lit sur tablette, téléphone ou ordinateur, dans une application de lecture. Pour écrire, colorier et découper, imprimez le PDF en A4, recto verso.</p>
+      <p class="texte">C'est gratuit. Le luxembourgeois de ce numéro est en cours de relecture.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <div class="enveloppe">
+    <p><a href="./">Accueil</a> · <a href="regle-du-jeu.html">La règle du jeu de cartes</a> · <a href="precommande.html">La boutique du Wuertduell</a> · <a href="faq.html">Aide</a></p>
+    <p style="margin:1em 0 0">LuxKeyb asbl · association sans but lucratif · RCS Luxembourg F16068 · siège à Rambrouch</p>
+  </div>
+</footer>
+</body>
+</html>
