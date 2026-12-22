@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.2.0] - 2026-12-22
+
+### ✨ Nouveautés
+
+- **« Votre clavier dort ».** Quand ce n'est plus le clavier luxembourgeois qui s'ouvre quand vous écrivez, la page ne vous l'explique plus en trois paragraphes : elle montre le clavier endormi, le nom à choisir dans la liste d'Android, et un seul bouton, « Le réveiller ».
+- **Le correcteur se laisse suivre.** Les trois touchers à faire dans l'écran d'Android sont numérotés l'un sous l'autre, au lieu d'être noyés dans un paragraphe en petits caractères.
+
 ## [74.1.0] - 2026-12-22
 
 ### ✨ Nouveautés
