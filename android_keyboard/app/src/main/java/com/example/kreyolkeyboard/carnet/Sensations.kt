@@ -42,8 +42,30 @@ object Sensations {
      * est un frôlement, une série complétée est un événement.
      */
     enum class Geste(val vibration: Float, val muet: Boolean = false, val cran: Int = 0) {
-        /** Un cran de déchirure : le paramètre est l'avancement, de 0 à 1. */
-        DECHIRURE(0.12f),
+        /**
+         * Un cran de déchirure, tous les cinquièmes : il se **sent**, il ne
+         * s'entend plus. Le film qui se déchire a son propre son, continu,
+         * qui suit le doigt ([FILM_DECHIRE], 2026-12-22).
+         */
+        DECHIRURE(0.12f, muet = true),
+
+        /**
+         * Le film qui se déchire sous le doigt : une bouffée de clics,
+         * relancée par [Dechirure] tant que le doigt avance. Le paramètre est
+         * l'avancement, de 0 à 1. Aucune vibration : le cran s'en charge.
+         */
+        FILM_DECHIRE(0f),
+
+        /**
+         * Le film qui se froisse sous le doigt qui bouge sans déchirer : une
+         * bouffée de clics, relancée tant que le doigt bouge. Le paramètre est
+         * la vitesse du doigt, de 0 à 1. Aucune vibration : des dizaines de
+         * secousses par seconde feraient du bruit, pas du relief.
+         */
+        FROISSEMENT(0f),
+
+        /** Le doigt qui se pose sur le sachet : un coup sourd, et le film qui cède. */
+        PRESSION(0.10f),
 
         /** Le rabat du sachet qui se détache et s'envole. */
         RABAT(0.55f),
@@ -165,13 +187,16 @@ object Sensations {
 
     /**
      * Les échantillons du geste. [parametre] n'a de sens que pour
-     * [Geste.DECHIRURE] (l'avancement, de 0 à 1) et [Geste.MONTEE] (la durée
-     * du retournement, en millisecondes) ; ailleurs il est ignoré.
+     * [Geste.FILM_DECHIRE] (l'avancement, de 0 à 1), [Geste.FROISSEMENT] (la
+     * vitesse du doigt, de 0 à 1) et [Geste.MONTEE] (la durée du
+     * retournement, en millisecondes) ; ailleurs il est ignoré.
      *
      * Public pour les tests, qui écoutent sans haut-parleur.
      */
     fun son(geste: Geste, parametre: Float = 0f): ShortArray? = when (geste) {
-        Geste.DECHIRURE -> Carillon.grainDechirure(parametre)
+        Geste.FILM_DECHIRE -> Carillon.dechirure(parametre)
+        Geste.FROISSEMENT -> Carillon.froissement(parametre)
+        Geste.PRESSION -> Carillon.coupSourd()
         Geste.RABAT -> Carillon.rabat()
         Geste.ECLATS -> Carillon.eclats()
         Geste.MONTEE -> Carillon.montee(parametre.toInt())
@@ -190,7 +215,7 @@ object Sensations {
         Geste.INDICE -> Carillon.indice()
         Geste.LETTRE_JUSTE -> Carillon.noteJuste(parametre.toInt())
         // Les deux gestes muets : voir leur déclaration.
-        Geste.ESSAI_RATE, Geste.REVISION_MANQUE, Geste.GRILLE_FINIE -> null
+        Geste.DECHIRURE, Geste.ESSAI_RATE, Geste.REVISION_MANQUE, Geste.GRILLE_FINIE -> null
     }
 
     /**

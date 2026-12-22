@@ -762,6 +762,8 @@ le toucher, appuyer dessus ou le pencher sans qu'il réponde à l'oreille.
 
 ### 19. Le froissement sous le doigt
 
+✅ Fait le 2026-12-22 dans `carnet/Carillon.kt`, `carnet/Sensations.kt` et `carnet/Dechirure.kt`, d'après la planche d'écoute, à la demande du propriétaire ; pas encore publié. Geste `FROISSEMENT` : une bouffée de 180 ms relancée tant que le doigt, posé sur le sachet, bouge sans déchirer. Mesuré sur l'appli : clics de 2,5 ms, le corps entre 1 et 2 kHz comme l'enregistrement. Sans vibration.
+
 **Ce qu'on entend.** Un flot de clics brefs tant que la main bouge, qui
 s'arrête net avec elle.
 
@@ -809,6 +811,8 @@ bouffée (le filtre de `bruit` est déjà écrit), joué comme les autres sons d
 
 ### 20. Le coup sourd du doigt qui appuie
 
+✅ Fait le 2026-12-22 dans `carnet/Carillon.kt`, `carnet/Sensations.kt` et `carnet/Dechirure.kt`, d'après la planche d'écoute, à la demande du propriétaire ; pas encore publié. Geste `PRESSION`, joué quand le doigt se pose sur le sachet, avec une vibration de 0,10. À écouter sur le A21s : le grave y passera mal, les clics portent le geste.
+
 **Ce qu'on entend.** À 0,43, 0,61, 1,32 et 1,46–1,51 s, un coup grave, sous
 250 Hz, **doublé** (deux impulsions à 6 à 9 ms d'écart), parfois suivi de
 quelques clics. C'est le plus fort de l'enregistrement dans le grave.
@@ -837,6 +841,8 @@ qui le suivent portent alors l'information. À écouter sur l'appareil.
 
 ### 21. Un froissement quand on penche le téléphone
 
+⏳ Pas fait, comme prévu : à décider après avoir entendu 19 et 20 sur le téléphone.
+
 **Ce qu'on entend.** Sur l'enregistrement, le sachet froisse pendant toute
 la manipulation, c'est-à-dire pendant qu'on l'incline.
 
@@ -861,6 +867,8 @@ d'une bouffée par seconde.
 
 ### 22. Le grain de déchirure, à comparer
 
+✅ Fait le 2026-12-22 dans `carnet/Carillon.kt`, `carnet/Sensations.kt` et `carnet/Dechirure.kt`, d'après la planche d'écoute, à la demande du propriétaire ; pas encore publié. Le propriétaire a choisi la **déchirure continue** : geste `FILM_DECHIRE`, une bouffée de clics relancée tant que la fente avance, 25 à 40 clics par seconde, centre qui monte de 1,5 à 2,4 kHz. Le cran de `DECHIRURE` ne fait plus que vibrer, tous les cinquièmes. Les **éclats** sont devenus quatre clics de film au lieu de quatre notes pures (choix du propriétaire). Reste à faire : un enregistrement d'une vraie déchirure, pour la régler.
+
 **Ce qu'on entend.** L'enregistrement ne contient **pas** de déchirure : on
 ne peut donc pas en déduire le bon son de déchirure. Mais il dit ce qu'est
 la matière du film : des clics de **2 ms**, larges, jusqu'à 15 kHz.
@@ -884,6 +892,8 @@ enregistré.
 ---
 
 ### 23. Fabriquer le son, plutôt que lire l'enregistrement
+
+✅ Fait le 2026-12-22 dans `carnet/Carillon.kt`, `carnet/Sensations.kt` et `carnet/Dechirure.kt`, d'après la planche d'écoute, à la demande du propriétaire ; pas encore publié. Tout est fabriqué, et tiré au hasard à chaque fois. La planche d'écoute a été faite hors dépôt.
 
 **La question.** L'enregistrement appartient au propriétaire : on aurait le
 droit de le mettre dans l'appli. Faut-il le faire ?

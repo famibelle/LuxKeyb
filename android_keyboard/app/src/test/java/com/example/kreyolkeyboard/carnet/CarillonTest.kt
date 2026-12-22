@@ -59,7 +59,8 @@ class CarillonTest {
         fun crete(p: ShortArray) = p.maxOf { kotlin.math.abs(it.toInt()) }
         for (g in Sensations.Geste.values()) {
             val parametre = when (g) {
-                Sensations.Geste.DECHIRURE -> 0.6f
+                Sensations.Geste.FILM_DECHIRE -> 0.6f
+                Sensations.Geste.FROISSEMENT -> 1f
                 Sensations.Geste.MONTEE -> 450f
                 else -> 0f
             }
@@ -92,10 +93,16 @@ class CarillonTest {
         fun crete(g: Sensations.Geste, p: Float = 0f) =
             Sensations.son(g, p)!!.maxOf { kotlin.math.abs(it.toInt()) }
         val retournement = crete(Sensations.Geste.RETOURNEMENT)
-        assertTrue("le retournement est le plus discret",
-            retournement < crete(Sensations.Geste.DECHIRURE, 0.6f))
-        assertTrue("la déchirure sous le rabat",
-            crete(Sensations.Geste.DECHIRURE, 0.6f) < crete(Sensations.Geste.RABAT))
+        // Les sons du film sont tirés au hasard à chaque fois : on compare
+        // leur plus forte bouffée sur dix tirages, c'est-à-dire leur volume.
+        fun fort(son: (Long) -> ShortArray) = (1L..10L).maxOf { g -> son(g).maxOf { kotlin.math.abs(it.toInt()) } }
+        val dechirure = fort { Carillon.dechirure(0.6f, it) }
+        assertTrue("le retournement sous le film qui se déchire", retournement < dechirure)
+        assertTrue("le froissement sous le film qui se déchire",
+            fort { Carillon.froissement(1f, it) } < dechirure)
+        assertTrue("la déchirure sous le rabat", dechirure < crete(Sensations.Geste.RABAT))
+        assertTrue("le doigt qui appuie sous le rabat",
+            fort { Carillon.coupSourd(it) } < crete(Sensations.Geste.RABAT))
         assertTrue("le rabat sous la révision",
             crete(Sensations.Geste.RABAT) < crete(Sensations.Geste.REVISION_SU))
         assertTrue("une série complétée au-dessus du carillon d'une très rare",
@@ -119,7 +126,8 @@ class CarillonTest {
         System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { d ->
             Sensations.Geste.values().filterNot { it.muet }.forEachIndexed { i, g ->
                 val parametre = when (g) {
-                    Sensations.Geste.DECHIRURE -> 0.6f
+                    Sensations.Geste.FILM_DECHIRE -> 0.6f
+                    Sensations.Geste.FROISSEMENT -> 1f
                     Sensations.Geste.MONTEE -> 450f
                     else -> 0f
                 }
@@ -129,14 +137,50 @@ class CarillonTest {
         }
     }
 
-    /** La déchirure se tend : le grain monte avec l'avancement de la fente. */
+    /**
+     * La déchirure se tend : à mesure que la fente avance, le film se
+     * déchire plus aigu (plus de passages par zéro là où il sonne) et un peu
+     * plus fort. Une bouffée reste brève : le doigt s'arrête, le son aussi.
+     */
     @Test
     fun laDechirureSeTend() {
-        val debut = Carillon.grainDechirure(0f)
-        val fin = Carillon.grainDechirure(1f)
+        fun aigu(p: ShortArray): Double {
+            val seuil = p.maxOf { kotlin.math.abs(it.toInt()) } / 10
+            var actifs = 0; var passages = 0
+            for (k in 1 until p.size) {
+                if (kotlin.math.abs(p[k].toInt()) < seuil) continue
+                actifs++
+                if ((p[k] >= 0) != (p[k - 1] >= 0)) passages++
+            }
+            return passages.toDouble() / actifs.coerceAtLeast(1)
+        }
+        val debut = (1L..10L).map { Carillon.dechirure(0f, it) }
+        val fin = (1L..10L).map { Carillon.dechirure(1f, it) }
+        assertTrue("le film se tend", fin.sumOf { aigu(it) } > debut.sumOf { aigu(it) })
         fun crete(p: ShortArray) = p.maxOf { kotlin.math.abs(it.toInt()) }
-        assertTrue("le dernier cran s'entend un peu plus", crete(fin) > crete(debut))
-        assertTrue("un cran reste un grain", debut.size < 44_100 / 50)
+        assertTrue("la fin s'entend un peu plus", fin.maxOf { crete(it) } > debut.maxOf { crete(it) })
+        assertEquals("une bouffée dure ${Carillon.BOUFFEE_MS} ms", 44_100 * Carillon.BOUFFEE_MS / 1000, debut[0].size)
+    }
+
+    /**
+     * Le froissement suit le doigt (idée 19) : plus de clics pour un doigt
+     * rapide que pour un doigt lent, jamais deux fois le même, et la bouffée
+     * finit dans le silence, pour que deux bouffées s'enchaînent sans
+     * pulsation.
+     */
+    @Test
+    fun leFroissementSuitLeDoigt() {
+        fun energie(p: ShortArray) = p.sumOf { it.toDouble() * it }
+        val lent = (1L..10L).sumOf { energie(Carillon.froissement(0.1f, it)) }
+        val rapide = (1L..10L).sumOf { energie(Carillon.froissement(1f, it)) }
+        assertTrue("un doigt rapide froisse plus", rapide > lent * 2)
+        assertFalse("deux froissements ne sont pas identiques",
+            Carillon.froissement(1f, 1L).contentEquals(Carillon.froissement(1f, 2L)))
+        for (g in 1L..10L) {
+            val p = Carillon.froissement(1f, g)
+            val fin = p.takeLast(44).maxOf { kotlin.math.abs(it.toInt()) }
+            assertTrue("la bouffée $g finit dans le silence ($fin)", fin < 60)
+        }
     }
 
     /**
@@ -158,8 +202,10 @@ class CarillonTest {
                 piste[i] = (piste[i] + pcm[k]).coerceIn(-32_767, 32_767).toShort()
             }
         }
-        // La main déchire en un peu plus d'une seconde, cinq crans.
-        for (i in 0 until 5) poser(Carillon.grainDechirure(i / 4f), 200 + i * 230)
+        // Le doigt se pose, puis déchire en un peu plus d'une seconde : une
+        // bouffée de film tous les 165 ms, comme [Dechirure] les relance.
+        poser(Carillon.coupSourd(5L), 80)
+        for (i in 0 until 7) poser(Carillon.dechirure(i / 6f, 20L + i), 200 + i * (Carillon.BOUFFEE_MS - 15))
         poser(Carillon.rabat(), 1_380)
         poser(Carillon.eclats(3L), 1_500)
         // La carte se retourne : claquement, montée, puis le carillon.

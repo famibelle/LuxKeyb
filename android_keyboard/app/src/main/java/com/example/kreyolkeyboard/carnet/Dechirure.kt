@@ -1063,6 +1063,48 @@ class Dechirure(
     private var glisse = false
     private val seuil = ViewConfiguration.get(context).scaledTouchSlop
 
+    // --- Le son du film sous le doigt (IDEES-POCHETTE.md, idées 19, 20, 22) ---
+
+    /** Le doigt s'est posé sur le sachet, pas à côté : lui seul froisse. */
+    private var surLeSachet = false
+    private var dernierX = 0f
+    private var dernierY = 0f
+    private var dernierT = 0L
+    /** La vitesse du doigt, lissée, en dp par milliseconde. */
+    private var vitesseDoigt = 0f
+    /** Quand la bouffée en cours se termine : on n'en relance une qu'après. */
+    private var finBouffee = 0L
+    /** L'avancement au moment de la dernière bouffée de déchirure. */
+    private var avanceSonnee = 0f
+
+    /**
+     * Le film répond au doigt qui bouge, une bouffée à la fois : quand la
+     * précédente finit et que le doigt bouge encore, on en relance une. Le
+     * doigt s'arrête, le son s'arrête avec la bouffée en cours, sans traîne.
+     * Si la fente avance, c'est le film qui se déchire ; sinon, s'il a été
+     * posé sur le sachet, le film se froisse, d'autant plus serré que le
+     * doigt va vite.
+     */
+    private fun sonDuFilm(ev: MotionEvent) {
+        val dt = (ev.eventTime - dernierT).coerceAtLeast(1L)
+        val distance = kotlin.math.hypot(ev.x - dernierX, ev.y - dernierY)
+        vitesseDoigt = 0.6f * vitesseDoigt + 0.4f * distance / d / dt
+        dernierX = ev.x; dernierY = ev.y; dernierT = ev.eventTime
+        if (ev.eventTime < finBouffee) return
+        when {
+            avance > avanceSonnee + 0.005f -> {
+                avanceSonnee = avance
+                Sensations.jouer(this, Sensations.Geste.FILM_DECHIRE, avance)
+            }
+            surLeSachet && distance > 0.5f * d ->
+                // 1,2 dp par milliseconde : un geste franc, déjà « rapide ».
+                Sensations.jouer(this, Sensations.Geste.FROISSEMENT, (vitesseDoigt / 1.2f).coerceIn(0f, 1f))
+            else -> return
+        }
+        // Un peu avant la fin de la bouffée : le temps de la fabriquer.
+        finBouffee = ev.eventTime + Carillon.BOUFFEE_MS - 15
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(ev: MotionEvent): Boolean {
         if (finie) return true
@@ -1079,6 +1121,15 @@ class Dechirure(
                 }
                 invalidate()
                 parent?.requestDisallowInterceptTouchEvent(true)
+                // Le coup sourd du film qui cède sous le doigt (idée 20).
+                surLeSachet = corps.contains(ev.x, ev.y)
+                dernierX = ev.x; dernierY = ev.y; dernierT = ev.eventTime
+                vitesseDoigt = 0f
+                avanceSonnee = avance
+                if (surLeSachet) {
+                    Sensations.jouer(this, Sensations.Geste.PRESSION)
+                    finBouffee = ev.eventTime + 80L
+                } else finBouffee = 0L
             }
             MotionEvent.ACTION_MOVE -> {
                 val dx = ev.x - departX
@@ -1086,16 +1137,17 @@ class Dechirure(
                 if (glisse) {
                     val avant = avance
                     avance = max(avance, avanceDepart + abs(dx) / (corps.width() * 0.9f))
-                    // Un petit cran sous le doigt tous les cinquièmes, et son
-                    // grain : le film se tend à mesure que la fente s'allonge
-                    // (voir [Sensations.Geste.DECHIRURE]). Passe par
-                    // [Sensations] et non par `performHapticFeedback`, qui
-                    // ignorait le réglage « Vibration » de l'appli.
+                    // Un petit cran sous le doigt tous les cinquièmes (voir
+                    // [Sensations.Geste.DECHIRURE]) ; le son, lui, suit le
+                    // doigt (voir [sonDuFilm]). Passe par [Sensations] et non
+                    // par `performHapticFeedback`, qui ignorait le réglage
+                    // « Vibration » de l'appli.
                     if ((avant * 5).toInt() != (avance * 5).toInt()) {
                         Sensations.jouer(this, Sensations.Geste.DECHIRURE, avance)
                     }
                     if (avance >= 1f) finir()
                 }
+                if (!finie) sonDuFilm(ev)
             }
             MotionEvent.ACTION_CANCEL -> { doigtPose = false; invalidate() }
             MotionEvent.ACTION_UP -> {

@@ -197,20 +197,169 @@ object Carillon {
     // deux sont mis d'accord.
     // ---------------------------------------------------------------------
 
+    // ---------------------------------------------------------------------
+    // Le film du sachet, d'après l'enregistrement du propriétaire
+    // (IDEES-POCHETTE.md, section E, idées 19, 20 et 22). Un froissement n'est
+    // pas un souffle : ce sont des clics très brefs, larges, dont le nombre
+    // et l'irrégularité font le bruit. Réglé le 2026-12-22 sur les mesures de
+    // l'enregistrement (46 clics par seconde pour une main rapide, écart
+    // médian 15 ms, clics de 2 ms, le corps entre 1 et 2 kHz), présenté sur
+    // une planche d'écoute, puis intégré à la demande du propriétaire.
+    //
+    // Contrairement aux autres sons, ceux-ci sont tirés au hasard à chaque
+    // fois : un froissement qui se répète à l'identique s'entend tout de
+    // suite.
+    // ---------------------------------------------------------------------
+
+    /** La durée d'une bouffée de film : [Dechirure] en relance une tant que le doigt bouge. */
+    const val BOUFFEE_MS = 180
+
+    /** Ce qu'il faut laisser libre à la fin d'une bouffée pour que le dernier clic s'éteigne dedans. */
+    private const val QUEUE_CLIC_MS = 14
+
     /**
-     * Un cran de déchirure, celui que le doigt sent déjà tous les cinquièmes.
-     * [avance] va de 0 à 1 : le centre monte de 2,6 à 3,8 kHz, parce qu'un
-     * film qui se déchire se tend à mesure que la fente s'allonge. Douze
-     * millisecondes : un grain, pas un crissement ; c'est leur chapelet qui
-     * fait le bruit du sachet, comme à la main.
+     * Un clic de film ajouté dans [sortie] à partir de l'échantillon
+     * [depart] : une impulsion de bruit qui tombe à -20 dB en [dureeMs],
+     * passée dans un passe-bande large centré sur [centre]. Sa crête vaut
+     * [force].
      */
-    fun grainDechirure(avance: Float): ShortArray {
+    private fun clic(
+        sortie: FloatArray, depart: Int, r: java.util.Random,
+        centre: Float, dureeMs: Float, force: Float, q: Double = 1.4
+    ) {
+        val n = (FREQUENCE * dureeMs / 1000).toInt().coerceAtLeast(4)
+        val queue = FREQUENCE * 3 / 1000
+        val tau = dureeMs / 1000f / 2.3f
+        val w = 2 * PI * centre / FREQUENCE
+        val alpha = kotlin.math.sin(w) / (2 * q)
+        val b0 = alpha; val a0 = 1 + alpha
+        val a1 = -2 * kotlin.math.cos(w); val a2 = 1 - alpha
+        var x1 = 0.0; var x2 = 0.0; var y1 = 0.0; var y2 = 0.0
+        val tampon = FloatArray(n + queue)
+        var crete = 1e-9f
+        for (k in tampon.indices) {
+            val t = k.toFloat() / FREQUENCE
+            var env = exp(-t / tau)
+            if (k >= n) env *= 1f - (k - n).toFloat() / queue
+            val x = r.nextGaussian() * env
+            val y = (b0 * x - b0 * x2 - a1 * y1 - a2 * y2) / a0
+            x2 = x1; x1 = x; y2 = y1; y1 = y
+            tampon[k] = y.toFloat()
+            crete = maxOf(crete, kotlin.math.abs(tampon[k]))
+        }
+        for (k in tampon.indices) {
+            val i = depart + k
+            if (i >= sortie.size) break
+            sortie[i] += tampon[k] / crete * force
+        }
+    }
+
+    /** Le centre d'un clic : la plupart vers 1,1 à 1,5 kHz, de 0,6 à 5 kHz. */
+    private fun centreFilm(r: java.util.Random): Float =
+        (1150.0 * exp(0.45 * r.nextGaussian())).toFloat().coerceIn(600f, 5000f)
+
+    /** 0,6 à 2 ms jusqu'à -20 dB le plus souvent, quelques-uns jusqu'à 10 ms. */
+    private fun dureeClic(r: java.util.Random): Float =
+        if (r.nextFloat() < 0.05f) 6f + 4f * r.nextFloat() else 0.6f + 1.4f * r.nextFloat()
+
+    /** Un écart tiré selon une loi exponentielle de taux [taux] par seconde, jamais sous 6 ms. */
+    private fun ecart(r: java.util.Random, taux: Double): Double =
+        maxOf(0.006, -kotlin.math.ln(1.0 - r.nextDouble()) / taux)
+
+    /**
+     * Une bouffée sans fondu ni normalisation : un clic seul reste faible, et
+     * deux bouffées qui s'enchaînent ne s'entendent pas comme une pulsation.
+     * La crête ne dépasse jamais [volume] et rien ne coupe un clic : la
+     * dernière place est laissée libre ([QUEUE_CLIC_MS]).
+     */
+    private fun bouffee(sortie: FloatArray, volume: Float): ShortArray {
+        val crete = sortie.maxOf { kotlin.math.abs(it) }
+        val gain = volume / maxOf(1f, crete)
+        return ShortArray(sortie.size) { k -> (sortie[k] * gain * Short.MAX_VALUE).toInt().toShort() }
+    }
+
+    /**
+     * Le froissement sous le doigt (idée 19) : une bouffée de [BOUFFEE_MS],
+     * dont le nombre de clics suit la [vitesse] du doigt, de 0 à 1 : environ
+     * 8 par seconde pour un doigt lent, 46 pour un doigt rapide. Un doigt
+     * rapide frotte : un clic sur trois est plus aigu (4 à 5 kHz) et les
+     * écarts se resserrent. Volume 0,04 : il accompagne, sous le film qui se
+     * déchire.
+     */
+    fun froissement(vitesse: Float, graine: Long = System.nanoTime()): ShortArray {
+        val v = vitesse.coerceIn(0f, 1f)
+        val r = java.util.Random(graine)
+        val sortie = FloatArray(FREQUENCE * BOUFFEE_MS / 1000)
+        val fin = (BOUFFEE_MS - QUEUE_CLIC_MS) / 1000.0
+        // Le premier clic tombe tout de suite : le doigt vient de bouger.
+        var t = r.nextDouble() * 0.01
+        var i = 0
+        while (t < fin) {
+            val frotte = v > 0.7f && r.nextFloat() < 0.6f
+            val aigu = frotte && i % 3 == 0
+            val centre = if (aigu) 4000f + 1000f * r.nextFloat() else centreFilm(r)
+            clic(sortie, (t * FREQUENCE).toInt(), r, centre, dureeClic(r), 0.4f + 0.6f * r.nextFloat(), if (aigu) 1.5 else 1.4)
+            i++
+            t += ecart(r, (8.0 + 30.0 * v) * if (frotte) 1.5 else 1.0)
+        }
+        return bouffee(sortie, 0.04f)
+    }
+
+    /**
+     * Le film qui se déchire (idée 22, version continue choisie par le
+     * propriétaire le 2026-12-22) : une bouffée de [BOUFFEE_MS] de clics
+     * serrés, 25 à 40 par seconde, dont le centre monte de 1,5 à 2,4 kHz avec
+     * l'[avance] de la fente : le film se tend. Remplace le grain de 12 ms
+     * joué à chaque cinquième, plus aigu et trop rare pour un film.
+     */
+    fun dechirure(avance: Float, graine: Long = System.nanoTime()): ShortArray {
         val a = avance.coerceIn(0f, 1f)
-        return bruit(
-            dureeMs = 12, centreDebut = 2600f + 1200f * a, centreFin = 3000f + 1200f * a,
-            q = 0.9, volume = 0.05f + 0.02f * a, graine = 7L + (a * 5).toLong(),
-            enveloppe = { t -> exp(-t * 3.5f) }
-        )
+        val r = java.util.Random(graine)
+        val sortie = FloatArray(FREQUENCE * BOUFFEE_MS / 1000)
+        val fin = (BOUFFEE_MS - QUEUE_CLIC_MS) / 1000.0
+        var t = r.nextDouble() * 0.01
+        while (t < fin) {
+            val centre = ((1500f + 900f * a) * exp(0.35 * r.nextGaussian()).toFloat()).coerceIn(1000f, 6000f)
+            clic(sortie, (t * FREQUENCE).toInt(), r, centre, 0.8f + 1.7f * r.nextFloat(), 0.45f + 0.55f * r.nextFloat())
+            t += ecart(r, 25.0 + 15.0 * a)
+        }
+        return bouffee(sortie, 0.05f + 0.02f * a)
+    }
+
+    /**
+     * Le doigt qui appuie sur le sachet (idée 20) : deux chocs graves, la
+     * seconde 6 à 9 ms après la première et plus faible, puis le film qui
+     * cède en deux ou trois clics. Sur un petit haut-parleur, le grave passe
+     * mal : ce sont alors les clics qui portent le geste.
+     */
+    fun coupSourd(graine: Long = System.nanoTime()): ShortArray {
+        val r = java.util.Random(graine)
+        val sortie = FloatArray(FREQUENCE * 160 / 1000)
+        val f = 90.0 + 50.0 * r.nextDouble()
+        // Le souffle grave qui fait un choc plutôt qu'une note.
+        val w = 2 * PI * 180.0 / FREQUENCE
+        val alpha = kotlin.math.sin(w) / (2 * 0.7)
+        val b0 = alpha; val a0 = 1 + alpha
+        val a1 = -2 * kotlin.math.cos(w); val a2 = 1 - alpha
+        for ((decalage, force) in listOf(0.0 to 1f, (0.006 + 0.003 * r.nextDouble()) to 0.7f)) {
+            val depart = (decalage * FREQUENCE).toInt()
+            var x1 = 0.0; var x2 = 0.0; var y1 = 0.0; var y2 = 0.0
+            for (k in 0 until FREQUENCE * 45 / 1000) {
+                val t = k.toDouble() / FREQUENCE
+                val x = r.nextGaussian() * exp(-t / 0.006)
+                val y = (b0 * x - b0 * x2 - a1 * y1 - a2 * y2) / a0
+                x2 = x1; x1 = x; y2 = y1; y1 = y
+                val i = depart + k
+                if (i >= sortie.size) break
+                sortie[i] += force * (kotlin.math.sin(2 * PI * f * t) * exp(-t / 0.010) + 0.5 * y).toFloat()
+            }
+        }
+        val pic = sortie.maxOf { kotlin.math.abs(it) }
+        repeat(2 + r.nextInt(2)) { k ->
+            val t = 0.02 + 0.012 * k + 0.01 * r.nextDouble()
+            clic(sortie, (t * FREQUENCE).toInt(), r, centreFilm(r), dureeClic(r).coerceAtMost(3f), pic * (0.25f + 0.2f * r.nextFloat()))
+        }
+        return normaliser(sortie, 0.06f)
     }
 
     /**
@@ -224,23 +373,19 @@ object Carillon {
     )
 
     /**
-     * Les éclats qui retombent : quatre grains très brefs, tirés au hasard
-     * dans le temps et dans la hauteur. Le seul son de l'appli qui change
-     * d'une fois sur l'autre, parce que des confettis qui retombent toujours
-     * pareil ne sont plus des confettis.
+     * Les éclats qui retombent : quatre clics de film brefs et clairs, tirés
+     * au hasard dans le temps et dans la hauteur. Ils étaient quatre petites
+     * notes pures, des tintements ; le propriétaire a choisi le 2026-12-22 la
+     * même matière que le reste du sachet. Ils changent d'une fois sur
+     * l'autre, parce que des confettis qui retombent toujours pareil ne sont
+     * plus des confettis.
      */
     fun eclats(graine: Long = System.nanoTime()): ShortArray {
-        val n = FREQUENCE * 280 / 1000
         val r = java.util.Random(graine)
-        val sortie = FloatArray(n)
+        val sortie = FloatArray(FREQUENCE * 280 / 1000)
         repeat(4) {
-            val depart = (r.nextFloat() * 0.72f * n).toInt()
-            val f = 2600f + r.nextFloat() * 2600f
-            val force = 0.5f + r.nextFloat() * 0.5f
-            for (k in depart until minOf(n, depart + FREQUENCE * 18 / 1000)) {
-                val t = (k - depart).toFloat() / FREQUENCE
-                sortie[k] += sin(2 * PI * f * t).toFloat() * exp(-t * 90f) * force
-            }
+            val depart = (r.nextFloat() * 0.2f * FREQUENCE).toInt()
+            clic(sortie, depart, r, 2600f + 2600f * r.nextFloat(), 1.5f + 2.5f * r.nextFloat(), 0.5f + 0.5f * r.nextFloat(), q = 0.7)
         }
         return normaliser(sortie, 0.05f)
     }
