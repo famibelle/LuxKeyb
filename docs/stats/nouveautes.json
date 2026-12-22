@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "73.6.0",
- "derniere_date": "2026-12-21",
+ "derniere_version": "74.0.0",
+ "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.0.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "L'application prend la matière des jeux",
+       "texte": "Le fond gris et le bandeau bleu laissent place au papier chaud des plateaux : un carton autour, du papier pour les cartes, du bois pour ce qui se gagne. Les écrans suivront un par un, à commencer par le cadre."
+      },
+      {
+       "titre": "Les quatre destinations passent en bas de l'écran",
+       "texte": "Sous le pouce : Haut, Spiller, Wierderbuch et Mäi Lëtzebuergesch, chacune avec son dessin, et une plaque de bois sous celle où vous êtes."
+      },
+      {
+       "titre": "Le titre et ses deux boutons se lisent mieux",
+       "texte": "L'aide et les réglages sont devenus deux pastilles de papier, et le titre est écrit à l'encre sur le carton : il se détache quatre fois mieux qu'en blanc sur le bleu précédent."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_coque_7400.png",
+     "alt": "Deux fois le même écran Mäi Lëtzebuergesch. 1. Avant : bandeau bleu, onglets en haut avec des emojis, fond gris. 2. Après : le titre à l'encre sur le carton, les destinations en bas de l'écran avec un dessin chacune, et une plaque de bois sous celle où l'on est.",
+     "legende": "Le même écran, avant et après : le cadre change, les écrans suivront."
+    }
+   ],
+   "image": "Screenshots/lux_coque_7400.png",
+   "image_alt": "Deux fois le même écran Mäi Lëtzebuergesch. 1. Avant : bandeau bleu, onglets en haut avec des emojis, fond gris. 2. Après : le titre à l'encre sur le carton, les destinations en bas de l'écran avec un dessin chacune, et une plaque de bois sous celle où l'on est.",
+   "image_legende": "Le même écran, avant et après : le cadre change, les écrans suivront.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.0.0"
+  },
   {
    "version": "73.6.0",
    "date": "2026-12-21",
@@ -173,36 +211,6 @@
    "image_alt": "Une grille Normal de Kräizwuert terminée : Verloscht, Hautdokter, Generéis, Zeitung, Opginn et d'autres, les dix colonnes sur le tapis.",
    "image_legende": "Kräizwuert tire maintenant ses mots du LOD, par niveau.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
-  },
-  {
-   "version": "73.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertsich cache des mots du dictionnaire officiel",
-       "texte": "Les mots à chercher viennent maintenant du LOD : des noms, des verbes, des adjectifs et des adverbes, chacun avec sa traduction et au moins une phrase d'exemple. Fini les noms de lieux, les sigles et les formes conjuguées rares que la grille tirait du dictionnaire du clavier. Les essentiels qui manquent au carnet passent toujours devant."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7310.png",
-     "alt": "Une grille de Wuertsich : Wunneng, Pai et Foto trouvés, Defekt en cours de tracé, Geiereg encore à trouver.",
-     "legende": "Wuertsich tire maintenant ses mots du LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7310.png",
-   "image_alt": "Une grille de Wuertsich : Wunneng, Pai et Foto trouvés, Defekt en cours de tracé, Geiereg encore à trouver.",
-   "image_legende": "Wuertsich tire maintenant ses mots du LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.1.0"
   }
  ]
 }

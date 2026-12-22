@@ -1,4 +1,32 @@
 {
+  "74.0.0": {
+    "intro": "Um novo aspeto, ecrã a ecrã. Esta versão muda a moldura.",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A aplicação ganha a matéria dos jogos",
+            "texte": "O fundo cinzento e a faixa azul dão lugar ao papel quente dos tabuleiros: cartão à volta, papel para as cartas, madeira para o que se ganha. Os ecrãs vão seguir um a um, a começar pela moldura."
+          },
+          {
+            "titre": "Os quatro destinos passam para o fundo do ecrã",
+            "texte": "Ao alcance do polegar: Haut, Spiller, Wierderbuch e Mäi Lëtzebuergesch, cada um com o seu desenho, e uma placa de madeira sob aquele em que se está."
+          },
+          {
+            "titre": "O título e os seus dois botões leem-se melhor",
+            "texte": "A ajuda e as definições tornaram-se dois discos de papel, e o título está escrito a tinta sobre o cartão: destaca-se quatro vezes melhor do que a branco sobre o azul anterior."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O mesmo ecrã Mäi Lëtzebuergesch duas vezes. 1. Antes: faixa azul, separadores no topo com emojis, fundo cinzento. 2. Depois: o título a tinta sobre cartão, os destinos no fundo do ecrã com um desenho cada, e uma placa de madeira sob aquele em que se está.",
+        "legende": "O mesmo ecrã, antes e depois: a moldura muda, os ecrãs vão seguir."
+      }
+    ]
+  },
   "73.6.0": {
     "intro": "",
     "sections": [

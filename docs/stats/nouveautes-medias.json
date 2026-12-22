@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "74.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_coque_7400.png",
+        "alt": "Deux fois le même écran Mäi Lëtzebuergesch. 1. Avant : bandeau bleu, onglets en haut avec des emojis, fond gris. 2. Après : le titre à l'encre sur le carton, les destinations en bas de l'écran avec un dessin chacune, et une plaque de bois sous celle où l'on est.",
+        "legende": "Le même écran, avant et après : le cadre change, les écrans suivront."
+      }
+    ]
+  },
   "73.6.0": {
     "images": [
       {

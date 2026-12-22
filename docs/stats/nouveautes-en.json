@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "73.6.0",
- "derniere_date": "2026-12-21",
+ "derniere_version": "74.0.0",
+ "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.0.0",
+   "date": "2026-12-22",
+   "intro": "A new look, screen by screen. This version changes the frame.",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The app takes on the material of the games",
+       "texte": "The grey background and the blue banner give way to the warm paper of the boards: cardboard around, paper for the cards, wood for what you win. The screens will follow one by one, starting with the frame."
+      },
+      {
+       "titre": "The four destinations move to the bottom of the screen",
+       "texte": "Under your thumb: Haut, Spiller, Wierderbuch and Mäi Lëtzebuergesch, each with its own drawing, and a wooden plate under the one you are on."
+      },
+      {
+       "titre": "The title and its two buttons read better",
+       "texte": "Help and settings have become two paper discs, and the title is written in ink on the cardboard: it stands out four times better than in white on the previous blue."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_coque_7400.png",
+     "alt": "The same Mäi Lëtzebuergesch screen twice. 1. Before: blue banner, tabs at the top with emoji, grey background. 2. After: the title in ink on cardboard, the destinations at the bottom of the screen with a drawing each, and a wooden plate under the one you are on.",
+     "legende": "The same screen, before and after: the frame changes, the screens will follow."
+    }
+   ],
+   "image": "Screenshots/lux_coque_7400.png",
+   "image_alt": "The same Mäi Lëtzebuergesch screen twice. 1. Before: blue banner, tabs at the top with emoji, grey background. 2. After: the title in ink on cardboard, the destinations at the bottom of the screen with a drawing each, and a wooden plate under the one you are on.",
+   "image_legende": "The same screen, before and after: the frame changes, the screens will follow.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.0.0"
+  },
   {
    "version": "73.6.0",
    "date": "2026-12-21",
@@ -173,36 +211,6 @@
    "image_alt": "A finished Normal Kräizwuert grid: Verloscht, Hautdokter, Generéis, Zeitung, Opginn and others, all ten columns on the mat.",
    "image_legende": "Kräizwuert now draws its words from the LOD, by level.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
-  },
-  {
-   "version": "73.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertsich hides words from the official dictionary",
-       "texte": "The words to find now come from the LOD: nouns, verbs, adjectives and adverbs, each with its translation and at least one example sentence. No more place names, acronyms or rare conjugated forms that the grid used to take from the keyboard's dictionary. The essentials missing from your collection still come first."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7310.png",
-     "alt": "A Wuertsich grid with Wunneng, Pai and Foto found, Defekt being traced, and Geiereg still to find.",
-     "legende": "Wuertsich now draws its words from the LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7310.png",
-   "image_alt": "A Wuertsich grid with Wunneng, Pai and Foto found, Defekt being traced, and Geiereg still to find.",
-   "image_legende": "Wuertsich now draws its words from the LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.1.0"
   }
  ]
 }

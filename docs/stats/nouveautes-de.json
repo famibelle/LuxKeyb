@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "73.6.0",
- "derniere_date": "2026-12-21",
+ "derniere_version": "74.0.0",
+ "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.0.0",
+   "date": "2026-12-22",
+   "intro": "Ein neues Aussehen, Bildschirm für Bildschirm. Diese Version ändert den Rahmen.",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Die App bekommt das Material der Spiele",
+       "texte": "Der graue Hintergrund und das blaue Band weichen dem warmen Papier der Spielbretter: Karton ringsum, Papier für die Karten, Holz für das, was man gewinnt. Die Bildschirme folgen einer nach dem anderen, beginnend mit dem Rahmen."
+      },
+      {
+       "titre": "Die vier Ziele wandern an den unteren Bildschirmrand",
+       "texte": "In Daumenreichweite: Haut, Spiller, Wierderbuch und Mäi Lëtzebuergesch, jedes mit seiner eigenen Zeichnung, und ein Holzschild unter dem, auf dem man sich befindet."
+      },
+      {
+       "titre": "Der Titel und seine beiden Schaltflächen sind besser lesbar",
+       "texte": "Hilfe und Einstellungen sind zwei Papierscheiben geworden, und der Titel steht in Tinte auf dem Karton: Er hebt sich viermal besser ab als zuvor weiß auf Blau."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_coque_7400.png",
+     "alt": "Derselbe Bildschirm Mäi Lëtzebuergesch zweimal. 1. Vorher: blaues Band, Reiter oben mit Emojis, grauer Hintergrund. 2. Nachher: der Titel in Tinte auf Karton, die Ziele unten am Bildschirm mit je einer Zeichnung, und ein Holzschild unter dem, auf dem man sich befindet.",
+     "legende": "Derselbe Bildschirm, vorher und nachher: der Rahmen ändert sich, die Bildschirme folgen."
+    }
+   ],
+   "image": "Screenshots/lux_coque_7400.png",
+   "image_alt": "Derselbe Bildschirm Mäi Lëtzebuergesch zweimal. 1. Vorher: blaues Band, Reiter oben mit Emojis, grauer Hintergrund. 2. Nachher: der Titel in Tinte auf Karton, die Ziele unten am Bildschirm mit je einer Zeichnung, und ein Holzschild unter dem, auf dem man sich befindet.",
+   "image_legende": "Derselbe Bildschirm, vorher und nachher: der Rahmen ändert sich, die Bildschirme folgen.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.0.0"
+  },
   {
    "version": "73.6.0",
    "date": "2026-12-21",
@@ -173,36 +211,6 @@
    "image_alt": "Ein fertiges Kräizwuert-Gitter auf Normal: Verloscht, Hautdokter, Generéis, Zeitung, Opginn und weitere, alle zehn Spalten auf der Matte.",
    "image_legende": "Kräizwuert nimmt seine Wörter jetzt aus dem LOD, nach Niveau.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
-  },
-  {
-   "version": "73.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertsich versteckt Wörter aus dem offiziellen Wörterbuch",
-       "texte": "Die gesuchten Wörter kommen jetzt aus dem LOD: Substantive, Verben, Adjektive und Adverbien, jedes mit seiner Übersetzung und mindestens einem Beispielsatz. Schluss mit Ortsnamen, Abkürzungen und seltenen konjugierten Formen, die das Gitter aus dem Wörterbuch der Tastatur zog. Die Grundwörter, die in der Sammlung fehlen, kommen weiterhin zuerst."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7310.png",
-     "alt": "Ein Wuertsich-Gitter: Wunneng, Pai und Foto gefunden, Defekt wird gerade gezogen, Geiereg fehlt noch.",
-     "legende": "Wuertsich nimmt seine Wörter jetzt aus dem LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7310.png",
-   "image_alt": "Ein Wuertsich-Gitter: Wunneng, Pai und Foto gefunden, Defekt wird gerade gezogen, Geiereg fehlt noch.",
-   "image_legende": "Wuertsich nimmt seine Wörter jetzt aus dem LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.1.0"
   }
  ]
 }

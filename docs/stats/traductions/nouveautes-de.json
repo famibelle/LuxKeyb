@@ -1,4 +1,32 @@
 {
+  "74.0.0": {
+    "intro": "Ein neues Aussehen, Bildschirm für Bildschirm. Diese Version ändert den Rahmen.",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Die App bekommt das Material der Spiele",
+            "texte": "Der graue Hintergrund und das blaue Band weichen dem warmen Papier der Spielbretter: Karton ringsum, Papier für die Karten, Holz für das, was man gewinnt. Die Bildschirme folgen einer nach dem anderen, beginnend mit dem Rahmen."
+          },
+          {
+            "titre": "Die vier Ziele wandern an den unteren Bildschirmrand",
+            "texte": "In Daumenreichweite: Haut, Spiller, Wierderbuch und Mäi Lëtzebuergesch, jedes mit seiner eigenen Zeichnung, und ein Holzschild unter dem, auf dem man sich befindet."
+          },
+          {
+            "titre": "Der Titel und seine beiden Schaltflächen sind besser lesbar",
+            "texte": "Hilfe und Einstellungen sind zwei Papierscheiben geworden, und der Titel steht in Tinte auf dem Karton: Er hebt sich viermal besser ab als zuvor weiß auf Blau."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Derselbe Bildschirm Mäi Lëtzebuergesch zweimal. 1. Vorher: blaues Band, Reiter oben mit Emojis, grauer Hintergrund. 2. Nachher: der Titel in Tinte auf Karton, die Ziele unten am Bildschirm mit je einer Zeichnung, und ein Holzschild unter dem, auf dem man sich befindet.",
+        "legende": "Derselbe Bildschirm, vorher und nachher: der Rahmen ändert sich, die Bildschirme folgen."
+      }
+    ]
+  },
   "73.6.0": {
     "intro": "",
     "sections": [

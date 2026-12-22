@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "73.6.0",
- "derniere_date": "2026-12-21",
+ "derniere_version": "74.0.0",
+ "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.0.0",
+   "date": "2026-12-22",
+   "intro": "Um novo aspeto, ecrã a ecrã. Esta versão muda a moldura.",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A aplicação ganha a matéria dos jogos",
+       "texte": "O fundo cinzento e a faixa azul dão lugar ao papel quente dos tabuleiros: cartão à volta, papel para as cartas, madeira para o que se ganha. Os ecrãs vão seguir um a um, a começar pela moldura."
+      },
+      {
+       "titre": "Os quatro destinos passam para o fundo do ecrã",
+       "texte": "Ao alcance do polegar: Haut, Spiller, Wierderbuch e Mäi Lëtzebuergesch, cada um com o seu desenho, e uma placa de madeira sob aquele em que se está."
+      },
+      {
+       "titre": "O título e os seus dois botões leem-se melhor",
+       "texte": "A ajuda e as definições tornaram-se dois discos de papel, e o título está escrito a tinta sobre o cartão: destaca-se quatro vezes melhor do que a branco sobre o azul anterior."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_coque_7400.png",
+     "alt": "O mesmo ecrã Mäi Lëtzebuergesch duas vezes. 1. Antes: faixa azul, separadores no topo com emojis, fundo cinzento. 2. Depois: o título a tinta sobre cartão, os destinos no fundo do ecrã com um desenho cada, e uma placa de madeira sob aquele em que se está.",
+     "legende": "O mesmo ecrã, antes e depois: a moldura muda, os ecrãs vão seguir."
+    }
+   ],
+   "image": "Screenshots/lux_coque_7400.png",
+   "image_alt": "O mesmo ecrã Mäi Lëtzebuergesch duas vezes. 1. Antes: faixa azul, separadores no topo com emojis, fundo cinzento. 2. Depois: o título a tinta sobre cartão, os destinos no fundo do ecrã com um desenho cada, e uma placa de madeira sob aquele em que se está.",
+   "image_legende": "O mesmo ecrã, antes e depois: a moldura muda, os ecrãs vão seguir.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.0.0"
+  },
   {
    "version": "73.6.0",
    "date": "2026-12-21",
@@ -173,36 +211,6 @@
    "image_alt": "Uma grelha Normal do Kräizwuert terminada: Verloscht, Hautdokter, Generéis, Zeitung, Opginn e outras, as dez colunas no tapete.",
    "image_legende": "O Kräizwuert tira agora as suas palavras do LOD, por nível.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.2.0"
-  },
-  {
-   "version": "73.1.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertsich esconde palavras do dicionário oficial",
-       "texte": "As palavras a encontrar vêm agora do LOD: nomes, verbos, adjetivos e advérbios, cada um com a sua tradução e pelo menos uma frase de exemplo. Acabaram-se os nomes de lugares, as siglas e as formas conjugadas raras que a grelha tirava do dicionário do teclado. As palavras essenciais que faltam na coleção continuam a vir primeiro."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertsich_7310.png",
-     "alt": "Uma grelha do Wuertsich: Wunneng, Pai e Foto encontradas, Defekt a ser traçada e Geiereg ainda por encontrar.",
-     "legende": "O Wuertsich tira agora as suas palavras do LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertsich_7310.png",
-   "image_alt": "Uma grelha do Wuertsich: Wunneng, Pai e Foto encontradas, Defekt a ser traçada e Geiereg ainda por encontrar.",
-   "image_legende": "O Wuertsich tira agora as suas palavras do LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.1.0"
   }
  ]
 }

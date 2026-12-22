@@ -1,4 +1,32 @@
 {
+  "74.0.0": {
+    "intro": "A new look, screen by screen. This version changes the frame.",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The app takes on the material of the games",
+            "texte": "The grey background and the blue banner give way to the warm paper of the boards: cardboard around, paper for the cards, wood for what you win. The screens will follow one by one, starting with the frame."
+          },
+          {
+            "titre": "The four destinations move to the bottom of the screen",
+            "texte": "Under your thumb: Haut, Spiller, Wierderbuch and Mäi Lëtzebuergesch, each with its own drawing, and a wooden plate under the one you are on."
+          },
+          {
+            "titre": "The title and its two buttons read better",
+            "texte": "Help and settings have become two paper discs, and the title is written in ink on the cardboard: it stands out four times better than in white on the previous blue."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The same Mäi Lëtzebuergesch screen twice. 1. Before: blue banner, tabs at the top with emoji, grey background. 2. After: the title in ink on cardboard, the destinations at the bottom of the screen with a drawing each, and a wooden plate under the one you are on.",
+        "legende": "The same screen, before and after: the frame changes, the screens will follow."
+      }
+    ]
+  },
   "73.6.0": {
     "intro": "",
     "sections": [
