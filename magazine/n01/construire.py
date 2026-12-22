@@ -5,79 +5,11 @@
 
 Les solutions sortent des mêmes données que les jeux, jamais recopiées.
 """
-import json, math, random, re
+import sys, re, random, math
 from pathlib import Path
 ICI = Path(__file__).resolve().parent
-RACINE = ICI.parents[1]
-M = json.loads((RACINE / 'scripts/meubles.json').read_text())
-M = M.get('meubles', M)
-ROUGE, CIEL, NUIT, ENCRE = '#ED2939', '#00A1DE', '#003876', '#1A1A1A'
-SOLEIL, HERBE, PRE, SAPIN, ORANGE, CREME = '#FFC933', '#6CBF4B', '#A4D65E', '#1E8E4E', '#F58220', '#FFF6E3'
-VIOLET, ROSE, BRUN, GRIS = '#7A4FB5', '#F78FB3', '#9A5B2E', '#6B7A8C'
-YEUX = dict(chat=(37, -4), chien=(37, -13), cheval=(36, -25), poisson=(35, 1), abeille=(36, -13), veau=(37, -5),
-            elephant=(9, -17), lapin=(24, -21), lion=(38, -17), hirondelle=(28, -17))
-COUL = dict(chat=ORANGE, chien=BRUN, cheval='#B5452C', poisson=ROUGE, abeille='#E0A100', veau=ENCRE, fourmi=NUIT,
-            elephant=GRIS, lapin=VIOLET, lion='#E58A00', hirondelle=NUIT)
-
-# ---------- briques de dessin ----------
-def m(nom, x, y, t, c=None, inv=False, bord=True):
-    """Une silhouette en papier découpé : liseré blanc, ombre décalée, œil."""
-    c = c or COUL.get(nom, NUIT)
-    k = t / 100
-    d = M[nom]
-    o = f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">'
-    if bord:
-        o += f'<path d="{d}" transform="translate({-2 if inv else 2} 3)" fill="#24405f" stroke="#24405f" stroke-width="7" stroke-linejoin="round" opacity=".28"/>'
-        o += f'<path d="{d}" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>'
-    o += f'<path d="{d}" fill="{c}" fill-rule="evenodd"/>'
-    if nom in YEUX and bord:
-        a, b = YEUX[nom]
-        r = 2.1 if nom in ('abeille', 'poisson', 'chat', 'chien', 'veau', 'lion') else 2.6
-        o += f'<circle cx="{a}" cy="{b}" r="{r}" fill="#fff"/><circle cx="{a+.4}" cy="{b}" r="{r*.55}" fill="{ENCRE}"/>'
-    return o + '</g>'
-
-def colline(y, amp, c, w=210, h=297, ph=0.0, f=1.0):
-    pts = [(x, y + amp * math.sin(x / w * 6.283 * f + ph) + amp * .35 * math.sin(x / w * 13 * f + ph * 2)) for x in range(0, w + 1, 3)]
-    p = 'M' + ' '.join(f'{a} {b:.1f}' for a, b in pts) + f'L{w} {h}L0 {h}Z'
-    return f'<path d="{p}" transform="translate(0 -1.6)" fill="#24405f" opacity=".2"/><path d="{p}" fill="#fff" transform="translate(0 -.8)"/><path d="{p}" fill="{c}"/>'
-
-def nuage(x, y, k=1.0, c='#fff'):
-    return f'<g transform="translate({x} {y}) scale({k})"><path d="M-14 6a6 6 0 0 1 1-12 9 9 0 0 1 16-3 7 7 0 0 1 11 5 5 5 0 0 1 0 10Z" fill="#24405f" opacity=".16" transform="translate(1 1.6)"/><path d="M-14 6a6 6 0 0 1 1-12 9 9 0 0 1 16-3 7 7 0 0 1 11 5 5 5 0 0 1 0 10Z" fill="{c}"/></g>'
-
-def soleil(x, y, r):
-    ray = ''.join(f'<path d="M{-r*.16:.2f} {-r*1.18:.2f}L0 {-r*1.6:.2f}L{r*.16:.2f} {-r*1.18:.2f}Z" transform="rotate({a})" fill="{SOLEIL}"/>' for a in range(0, 360, 30))
-    return f'<g transform="translate({x} {y})">{ray}<circle r="{r}" fill="#fff"/><circle r="{r*.9}" fill="{SOLEIL}"/></g>'
-
-def fleur(x, y, c, h=7):
-    p = ''.join(f'<circle cx="{1.7*math.cos(a):.2f}" cy="{1.7*math.sin(a):.2f}" r="1.35" fill="{c}"/>' for a in [i * 1.2566 for i in range(5)])
-    return f'<g transform="translate({x} {y})"><path d="M0 0V{h}" stroke="{SAPIN}" stroke-width=".9"/>{p}<circle r="1.1" fill="{SOLEIL}"/></g>'
-
-def arbre(x, y, k=1.0, c=SAPIN):
-    return f'<g transform="translate({x} {y}) scale({k})"><path d="M-2.5 0L-1.8-16H1.8L2.5 0Z" fill="{BRUN}"/><path d="M-13-16a8 8 0 0 1 2-14 11 11 0 0 1 21-2 8 8 0 0 1 3 16Z" fill="#fff" stroke="#fff" stroke-width="1.6"/><path d="M-13-16a8 8 0 0 1 2-14 11 11 0 0 1 21-2 8 8 0 0 1 3 16Z" fill="{c}"/><path d="M-6-26a6 6 0 0 1 8-5M3-21a5 5 0 0 0 6-3" stroke="#fff" stroke-width=".9" fill="none" opacity=".5" stroke-linecap="round"/></g>'
-
-def maison(x, y, k=1.0, mur='#FFE3A8', toit=ROUGE):
-    return f'<g transform="translate({x} {y}) scale({k})"><rect x="-17" y="-25" width="34" height="25" fill="{mur}" stroke="#fff" stroke-width="1.2"/><path d="M-21-24L-13-40H13L21-24Z" fill="{toit}" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><rect x="-4" y="-14" width="8" height="14" rx="1" fill="{BRUN}"/><rect x="-14" y="-19" width="7" height="7" fill="{CIEL}" stroke="#fff"/><rect x="7" y="-19" width="7" height="7" fill="{CIEL}" stroke="#fff"/></g>'
-
-CHATEAU = 'M0 40V16H6V4L11-8L16 4V12H22V2H38V-4L44-20L50-4V6H56V0L61-12L66 0V14H74V8L79-4L84 8V40Z'
-def chateau(x, y, k=1.0, mur='#F2D9B0'):
-    fen = ''.join(f'<rect x="{a}" y="{b}" width="2.6" height="5" rx="1.3" fill="{NUIT}"/>' for a, b in [(9.7, 9), (27, 12), (33, 12), (42.7, 2), (42.7, 14), (59.7, 6), (77.7, 14), (27, 24), (59.7, 20)])
-    toits = ''.join(f'<path d="{d}" fill="{NUIT}"/>' for d in ['M5 4L11-8L17 4Z', 'M37-4L44-20L51-4Z', 'M55 0L61-12L67 0Z', 'M73 8L79-4L85 8Z'])
-    return f'<g transform="translate({x} {y}) scale({k})"><path d="{CHATEAU}" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="{CHATEAU}" fill="{mur}"/>{toits}{fen}</g>'
-
-def svg(vb, corps, style=''):
-    return f'<svg viewBox="{vb}" style="{style}" xmlns="http://www.w3.org/2000/svg">{corps}</svg>'
-def plein(corps, vb='0 0 210 297'):
-    return svg(vb, corps, 'position:absolute;inset:0;width:100%;height:100%')
-def boite(x, y, w, h, html, cls='', st=''):
-    return f'<div class="b {cls}" style="left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm;{st}">{html}</div>'
-def carte(n, x, y, l, rot=0):
-    k = l / 63
-    return (f'<div class="carte" style="left:{x}mm;top:{y}mm;width:{l}mm;height:{l*88/63:.2f}mm;border-radius:{3.2*k:.2f}mm;transform:rotate({rot}deg)">'
-            f'<img src="cartes/c{n}.jpg" style="position:absolute;left:{-3*k:.2f}mm;top:{-3*k:.2f}mm;width:{69*k:.2f}mm"></div>')
-def tete(titre, sous, c=ROUGE):
-    return f'<div class="tete" style="background:{c}">{titre}</div><div class="sous">{sous}</div>'
-def vign(nom, c=None, vb='-56 -56 112 112', st='width:22mm;height:22mm'):
-    return svg(vb, m(nom, 0, 0, 100, c), st)
+sys.path.insert(0, str(ICI.parent))
+from commun import *
 
 # ---------- les mots (vérifiés dans luxemburgish_identite.json) ----------
 ANIMAUX = [('chien', 'den', 'Hond', 'chien'), ('chat', "d'", 'Kaz', 'chat'), ('cheval', "d'", 'Päerd', 'cheval'),
