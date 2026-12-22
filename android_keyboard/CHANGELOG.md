@@ -9,6 +9,16 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.6.0] - 2026-12-22
+
+### ✨ Nouveautés
+
+- **« Mäi Lëtzebuergesch » tient sur un écran.** Votre niveau, le mot du jour et vos mots, dans cet ordre ; les trois listes de mots attendent derrière la ligne qui les annonce, et vos titres derrière la leur.
+
+### 🐛 Corrections
+
+- **Le compte des mots découverts et la liste disent enfin la même chose.** La page affichait « 7 mots découverts » au-dessus d'une liste de cinq : les mots de moins de trois lettres étaient comptés mais pas montrés. « an », « ech », « du » sont là.
+
 ## [74.5.0] - 2026-12-22
 
 ### ✨ Nouveautés
