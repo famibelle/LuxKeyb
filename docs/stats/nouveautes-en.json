@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.6.0",
+ "derniere_version": "74.7.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.7.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "Your journey now lives in Mäi Lëtzebuergesch",
+       "texte": "The map of levels leaves the top of the games and joins your rank and your words, because it is the same journey. You see today's milestone, the two before, the two after, the region you are walking through, and “Continue” picks the game back up where you left it."
+      },
+      {
+       "titre": "The journey map reads better",
+       "texte": "The country sits in a frame on the card stock, the title and the star count are at the top without a banner, and the level sheet shows the game's thumbnail, its name in large type and the three stars to win."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_voyage_7470.png",
+     "alt": "Two screens. 1. The Mäi Lëtzebuergesch tab: under the level card, a “what you play” strip shows five milestones of the journey, milestone 1 in light wood with its three empty stars, a GUTTLAND sign above it, then “Level 1 of 36”, “0 of 18 stars in Guttland” and a red “Continue” button. 2. The journey screen: the title “My journey” with the star count in a pill, the yellow road in its frame, and at the bottom the level sheet with the Wuertlück thumbnail, “LEVEL 1 OF 36”, the goal, three stars to win and the red “Play” button.",
+     "legende": "The journey has joined your progress, and its map reads at a glance."
+    }
+   ],
+   "image": "Screenshots/lux_voyage_7470.png",
+   "image_alt": "Two screens. 1. The Mäi Lëtzebuergesch tab: under the level card, a “what you play” strip shows five milestones of the journey, milestone 1 in light wood with its three empty stars, a GUTTLAND sign above it, then “Level 1 of 36”, “0 of 18 stars in Guttland” and a red “Continue” button. 2. The journey screen: the title “My journey” with the star count in a pill, the yellow road in its frame, and at the bottom the level sheet with the Wuertlück thumbnail, “LEVEL 1 OF 36”, the goal, three stars to win and the red “Play” button.",
+   "image_legende": "The journey has joined your progress, and its map reads at a glance.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.7.0"
+  },
   {
    "version": "74.6.0",
    "date": "2026-12-22",
@@ -177,52 +211,6 @@
    "image_alt": "The “Your keyboard is asleep” screen: the title, three markers (installed, to choose, spell check), a note showing the “De Lëtzebuerger Clavier” line to choose in the Android list, the red “Wake it up” button, and at the bottom the keyboard drawn in grey, asleep.",
    "image_legende": "When it is no longer the one that opens, the keyboard shows itself asleep.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
-  },
-  {
-   "version": "74.1.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The home screen shows your cards of the day instead of counting them",
-       "texte": "The first three cards to review appear as they are, with their landscape and their word; the number moves to the right of the title."
-      },
-      {
-       "titre": "The word of the day comes first",
-       "texte": "It is the gesture of the day, it takes two seconds, and it is now the first thing you see when you open the app."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "No more empty card on the home screen",
-       "texte": "The progress card sometimes stayed on its ellipsis while your history was read: it makes way, it is already in “Mäi Lëtzebuergesch”."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_accueil_7410.png",
-     "alt": "The home screen twice. 1. Before: a purple card announces “12 cards to review”, and further down a card stays empty. 2. After: the word of the day pouch at the top, then the first three cards to review with their landscape and their word, and the “Review now” button.",
-     "legende": "The cards of the day show themselves instead of being counted."
-    }
-   ],
-   "image": "Screenshots/lux_accueil_7410.png",
-   "image_alt": "The home screen twice. 1. Before: a purple card announces “12 cards to review”, and further down a card stays empty. 2. After: the word of the day pouch at the top, then the first three cards to review with their landscape and their word, and the “Review now” button.",
-   "image_legende": "The cards of the day show themselves instead of being counted.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.1.0"
   }
  ]
 }

@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.6.0",
+ "derniere_version": "74.7.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.7.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Votre voyage est dans « Mäi Lëtzebuergesch »",
+       "texte": "La carte des niveaux quitte le dessus des jeux pour rejoindre le niveau et les mots, puisque c'est le même parcours. On y voit le jalon du jour, les deux d'avant, les deux d'après, la région où l'on marche, et « Continuer » reprend la partie là où elle s'est arrêtée."
+      },
+      {
+       "titre": "La carte du voyage se lit mieux",
+       "texte": "Le pays tient dans un cadre posé sur le carton, le titre et le total d'étoiles sont en haut sans bandeau, et la fiche du niveau montre la vignette du jeu, son nom en grand et les trois étoiles à gagner."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_voyage_7470.png",
+     "alt": "Deux écrans. 1. L'onglet Mäi Lëtzebuergesch : sous la carte du niveau, un bandeau « ce que vous jouez » montre cinq jalons du voyage, le jalon 1 en bois clair avec ses trois étoiles vides, un panneau GUTTLAND au-dessus, puis « Niveau 1 sur 36 », « 0 étoile sur 18 à Guttland » et un bouton rouge « Continuer ». 2. L'écran du voyage : le titre « Mon voyage » avec le total d'étoiles dans une pastille, la route jaune dans son cadre, et en bas la fiche du niveau avec la vignette de Wuertlück, « NIVEAU 1 SUR 36 », l'objectif, trois étoiles à gagner et le bouton rouge « Jouer ».",
+     "legende": "Le voyage a rejoint votre progression, et sa carte se lit d'un coup d'œil."
+    }
+   ],
+   "image": "Screenshots/lux_voyage_7470.png",
+   "image_alt": "Deux écrans. 1. L'onglet Mäi Lëtzebuergesch : sous la carte du niveau, un bandeau « ce que vous jouez » montre cinq jalons du voyage, le jalon 1 en bois clair avec ses trois étoiles vides, un panneau GUTTLAND au-dessus, puis « Niveau 1 sur 36 », « 0 étoile sur 18 à Guttland » et un bouton rouge « Continuer ». 2. L'écran du voyage : le titre « Mon voyage » avec le total d'étoiles dans une pastille, la route jaune dans son cadre, et en bas la fiche du niveau avec la vignette de Wuertlück, « NIVEAU 1 SUR 36 », l'objectif, trois étoiles à gagner et le bouton rouge « Jouer ».",
+   "image_legende": "Le voyage a rejoint votre progression, et sa carte se lit d'un coup d'œil.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.7.0"
+  },
   {
    "version": "74.6.0",
    "date": "2026-12-22",
@@ -177,52 +211,6 @@
    "image_alt": "L'écran « Votre clavier dort » : le titre, trois repères (installé, à choisir, correcteur), une note qui montre la ligne « De Lëtzebuerger Clavier » à choisir dans la liste d'Android, le bouton rouge « Le réveiller », et en bas le clavier dessiné en gris, endormi.",
    "image_legende": "Quand ce n'est plus lui qui s'ouvre, le clavier se montre endormi.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
-  },
-  {
-   "version": "74.1.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "L'accueil montre vos cartes du jour au lieu de les compter",
-       "texte": "Les trois premières cartes à revoir s'affichent telles qu'elles sont, avec leur paysage et leur mot ; le nombre passe à droite du titre."
-      },
-      {
-       "titre": "Le mot du jour passe en tête",
-       "texte": "C'est le geste du jour, il prend deux secondes, et il est maintenant la première chose que l'on voit en ouvrant l'application."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Plus de carte vide sur l'accueil",
-       "texte": "La carte de progression y restait parfois sur ses points de suspension, le temps de lire votre historique : elle laisse la place, elle est déjà dans « Mäi Lëtzebuergesch »."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_accueil_7410.png",
-     "alt": "Deux fois l'accueil. 1. Avant : une carte violette annonce « 12 cartes à revoir », et plus bas une carte reste vide. 2. Après : la pochette du mot du jour en tête, puis les trois premières cartes à revoir avec leur paysage et leur mot, et le bouton « Réviser maintenant ».",
-     "legende": "Les cartes du jour se montrent au lieu d'être comptées."
-    }
-   ],
-   "image": "Screenshots/lux_accueil_7410.png",
-   "image_alt": "Deux fois l'accueil. 1. Avant : une carte violette annonce « 12 cartes à revoir », et plus bas une carte reste vide. 2. Après : la pochette du mot du jour en tête, puis les trois premières cartes à revoir avec leur paysage et leur mot, et le bouton « Réviser maintenant ».",
-   "image_legende": "Les cartes du jour se montrent au lieu d'être comptées.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.1.0"
   }
  ]
 }

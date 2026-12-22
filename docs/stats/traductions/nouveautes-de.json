@@ -3443,5 +3443,29 @@
         "legende": "Eine sehr seltene Karte wird geneigt: Jeder Karton hat seinen weißen Rand, auch nachts."
       }
     ]
+  },
+  "74.7.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Ihre Reise steht jetzt in Mäi Lëtzebuergesch",
+            "texte": "Die Karte der Stufen verlässt den Kopf der Spiele und rückt zu Ihrem Rang und Ihren Wörtern, denn es ist derselbe Weg. Sie sehen die Station von heute, die zwei davor, die zwei danach, die Region, durch die Sie gehen, und „Weiter“ nimmt die Partie dort auf, wo sie aufgehört hat."
+          },
+          {
+            "titre": "Die Reisekarte liest sich besser",
+            "texte": "Das Land sitzt in einem Rahmen auf dem Karton, Titel und Sternzahl stehen oben ohne Banner, und das Blatt der Stufe zeigt das Bild des Spiels, seinen Namen groß und die drei Sterne, die zu holen sind."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme. 1. Der Reiter Mäi Lëtzebuergesch: unter der Stufenkarte zeigt ein Streifen „was Sie spielen“ fünf Stationen der Reise, Station 1 in hellem Holz mit ihren drei leeren Sternen, darüber ein Schild GUTTLAND, dann „Stufe 1 von 36“, „0 von 18 Sternen in Guttland“ und eine rote Schaltfläche „Weiter“. 2. Der Reisebildschirm: der Titel „Meine Reise“ mit der Sternzahl in einer Pille, die gelbe Straße in ihrem Rahmen, und unten das Blatt der Stufe mit dem Bild von Wuertlück, „STUFE 1 VON 36“, dem Ziel, drei zu gewinnenden Sternen und der roten Schaltfläche „Spielen“.",
+        "legende": "Die Reise ist zu Ihrem Fortschritt gezogen, und ihre Karte liest sich auf einen Blick."
+      }
+    ]
   }
 }

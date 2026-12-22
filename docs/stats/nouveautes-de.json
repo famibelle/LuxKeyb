@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.6.0",
+ "derniere_version": "74.7.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.7.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Ihre Reise steht jetzt in Mäi Lëtzebuergesch",
+       "texte": "Die Karte der Stufen verlässt den Kopf der Spiele und rückt zu Ihrem Rang und Ihren Wörtern, denn es ist derselbe Weg. Sie sehen die Station von heute, die zwei davor, die zwei danach, die Region, durch die Sie gehen, und „Weiter“ nimmt die Partie dort auf, wo sie aufgehört hat."
+      },
+      {
+       "titre": "Die Reisekarte liest sich besser",
+       "texte": "Das Land sitzt in einem Rahmen auf dem Karton, Titel und Sternzahl stehen oben ohne Banner, und das Blatt der Stufe zeigt das Bild des Spiels, seinen Namen groß und die drei Sterne, die zu holen sind."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_voyage_7470.png",
+     "alt": "Zwei Bildschirme. 1. Der Reiter Mäi Lëtzebuergesch: unter der Stufenkarte zeigt ein Streifen „was Sie spielen“ fünf Stationen der Reise, Station 1 in hellem Holz mit ihren drei leeren Sternen, darüber ein Schild GUTTLAND, dann „Stufe 1 von 36“, „0 von 18 Sternen in Guttland“ und eine rote Schaltfläche „Weiter“. 2. Der Reisebildschirm: der Titel „Meine Reise“ mit der Sternzahl in einer Pille, die gelbe Straße in ihrem Rahmen, und unten das Blatt der Stufe mit dem Bild von Wuertlück, „STUFE 1 VON 36“, dem Ziel, drei zu gewinnenden Sternen und der roten Schaltfläche „Spielen“.",
+     "legende": "Die Reise ist zu Ihrem Fortschritt gezogen, und ihre Karte liest sich auf einen Blick."
+    }
+   ],
+   "image": "Screenshots/lux_voyage_7470.png",
+   "image_alt": "Zwei Bildschirme. 1. Der Reiter Mäi Lëtzebuergesch: unter der Stufenkarte zeigt ein Streifen „was Sie spielen“ fünf Stationen der Reise, Station 1 in hellem Holz mit ihren drei leeren Sternen, darüber ein Schild GUTTLAND, dann „Stufe 1 von 36“, „0 von 18 Sternen in Guttland“ und eine rote Schaltfläche „Weiter“. 2. Der Reisebildschirm: der Titel „Meine Reise“ mit der Sternzahl in einer Pille, die gelbe Straße in ihrem Rahmen, und unten das Blatt der Stufe mit dem Bild von Wuertlück, „STUFE 1 VON 36“, dem Ziel, drei zu gewinnenden Sternen und der roten Schaltfläche „Spielen“.",
+   "image_legende": "Die Reise ist zu Ihrem Fortschritt gezogen, und ihre Karte liest sich auf einen Blick.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.7.0"
+  },
   {
    "version": "74.6.0",
    "date": "2026-12-22",
@@ -177,52 +211,6 @@
    "image_alt": "Der Bildschirm „Ihre Tastatur schläft“: der Titel, drei Markierungen (installiert, auszuwählen, Korrektur), ein Hinweis mit der Zeile „De Lëtzebuerger Clavier“, die in der Android-Liste zu wählen ist, die rote Schaltfläche „Aufwecken“ und unten die grau gezeichnete, schlafende Tastatur.",
    "image_legende": "Wenn sie sich nicht mehr öffnet, zeigt sich die Tastatur schlafend.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
-  },
-  {
-   "version": "74.1.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Der Startbildschirm zeigt Ihre Karten des Tages, statt sie zu zählen",
-       "texte": "Die ersten drei zu wiederholenden Karten erscheinen so, wie sie sind, mit ihrer Landschaft und ihrem Wort; die Zahl steht rechts neben dem Titel."
-      },
-      {
-       "titre": "Das Wort des Tages steht an erster Stelle",
-       "texte": "Es ist die Geste des Tages, sie dauert zwei Sekunden, und sie ist jetzt das Erste, was man beim Öffnen der App sieht."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Keine leere Karte mehr auf dem Startbildschirm",
-       "texte": "Die Fortschrittskarte blieb manchmal bei ihren Auslassungspunkten, solange Ihr Verlauf gelesen wurde: Sie macht Platz, sie steht ohnehin schon in „Mäi Lëtzebuergesch“."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_accueil_7410.png",
-     "alt": "Zweimal der Startbildschirm. 1. Vorher: Eine violette Karte meldet „12 Karten zu wiederholen“, und weiter unten bleibt eine Karte leer. 2. Nachher: oben das Tütchen mit dem Wort des Tages, dann die ersten drei zu wiederholenden Karten mit Landschaft und Wort, und die Schaltfläche „Jetzt wiederholen“.",
-     "legende": "Die Karten des Tages zeigen sich, statt gezählt zu werden."
-    }
-   ],
-   "image": "Screenshots/lux_accueil_7410.png",
-   "image_alt": "Zweimal der Startbildschirm. 1. Vorher: Eine violette Karte meldet „12 Karten zu wiederholen“, und weiter unten bleibt eine Karte leer. 2. Nachher: oben das Tütchen mit dem Wort des Tages, dann die ersten drei zu wiederholenden Karten mit Landschaft und Wort, und die Schaltfläche „Jetzt wiederholen“.",
-   "image_legende": "Die Karten des Tages zeigen sich, statt gezählt zu werden.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.1.0"
   }
  ]
 }

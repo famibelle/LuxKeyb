@@ -1547,5 +1547,14 @@
         "legende": "Onze titres à gagner en jouant."
       }
     ]
+  },
+  "74.7.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_voyage_7470.png",
+        "alt": "Deux écrans. 1. L'onglet Mäi Lëtzebuergesch : sous la carte du niveau, un bandeau « ce que vous jouez » montre cinq jalons du voyage, le jalon 1 en bois clair avec ses trois étoiles vides, un panneau GUTTLAND au-dessus, puis « Niveau 1 sur 36 », « 0 étoile sur 18 à Guttland » et un bouton rouge « Continuer ». 2. L'écran du voyage : le titre « Mon voyage » avec le total d'étoiles dans une pastille, la route jaune dans son cadre, et en bas la fiche du niveau avec la vignette de Wuertlück, « NIVEAU 1 SUR 36 », l'objectif, trois étoiles à gagner et le bouton rouge « Jouer ».",
+        "legende": "Le voyage a rejoint votre progression, et sa carte se lit d'un coup d'œil."
+      }
+    ]
   }
 }

@@ -3443,5 +3443,29 @@
         "legende": "Uma carta muito rara a ser inclinada: cada cartão tem o seu bordo branco, mesmo de noite."
       }
     ]
+  },
+  "74.7.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "A sua viagem está em Mäi Lëtzebuergesch",
+            "texte": "O mapa dos níveis sai de cima dos jogos e junta-se ao seu nível e às suas palavras, porque é o mesmo percurso. Vê o marco de hoje, os dois anteriores, os dois seguintes, a região por onde caminha, e «Continuar» retoma o jogo onde o deixou."
+          },
+          {
+            "titre": "O mapa da viagem lê-se melhor",
+            "texte": "O país fica num quadro sobre o cartão, o título e o total de estrelas estão em cima sem faixa, e a ficha do nível mostra a miniatura do jogo, o seu nome em grande e as três estrelas a ganhar."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs. 1. O separador Mäi Lëtzebuergesch: sob o cartão do nível, uma faixa «o que joga» mostra cinco marcos da viagem, o marco 1 em madeira clara com as suas três estrelas vazias, uma placa GUTTLAND por cima, depois «Nível 1 de 36», «0 estrelas em 18 em Guttland» e um botão vermelho «Continuar». 2. O ecrã da viagem: o título «A minha viagem» com o total de estrelas numa pastilha, a estrada amarela no seu quadro, e em baixo a ficha do nível com a miniatura de Wuertlück, «NÍVEL 1 DE 36», o objetivo, três estrelas a ganhar e o botão vermelho «Jogar».",
+        "legende": "A viagem juntou-se ao seu progresso, e o seu mapa lê-se num relance."
+      }
+    ]
   }
 }

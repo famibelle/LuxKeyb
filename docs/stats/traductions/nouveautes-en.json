@@ -3443,5 +3443,29 @@
         "legende": "A very rare card being tilted: each piece has its white border, even at night."
       }
     ]
+  },
+  "74.7.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Your journey now lives in Mäi Lëtzebuergesch",
+            "texte": "The map of levels leaves the top of the games and joins your rank and your words, because it is the same journey. You see today's milestone, the two before, the two after, the region you are walking through, and “Continue” picks the game back up where you left it."
+          },
+          {
+            "titre": "The journey map reads better",
+            "texte": "The country sits in a frame on the card stock, the title and the star count are at the top without a banner, and the level sheet shows the game's thumbnail, its name in large type and the three stars to win."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two screens. 1. The Mäi Lëtzebuergesch tab: under the level card, a “what you play” strip shows five milestones of the journey, milestone 1 in light wood with its three empty stars, a GUTTLAND sign above it, then “Level 1 of 36”, “0 of 18 stars in Guttland” and a red “Continue” button. 2. The journey screen: the title “My journey” with the star count in a pill, the yellow road in its frame, and at the bottom the level sheet with the Wuertlück thumbnail, “LEVEL 1 OF 36”, the goal, three stars to win and the red “Play” button.",
+        "legende": "The journey has joined your progress, and its map reads at a glance."
+      }
+    ]
   }
 }

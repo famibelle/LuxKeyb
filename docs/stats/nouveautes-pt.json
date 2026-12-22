@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.6.0",
+ "derniere_version": "74.7.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.7.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "A sua viagem está em Mäi Lëtzebuergesch",
+       "texte": "O mapa dos níveis sai de cima dos jogos e junta-se ao seu nível e às suas palavras, porque é o mesmo percurso. Vê o marco de hoje, os dois anteriores, os dois seguintes, a região por onde caminha, e «Continuar» retoma o jogo onde o deixou."
+      },
+      {
+       "titre": "O mapa da viagem lê-se melhor",
+       "texte": "O país fica num quadro sobre o cartão, o título e o total de estrelas estão em cima sem faixa, e a ficha do nível mostra a miniatura do jogo, o seu nome em grande e as três estrelas a ganhar."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_voyage_7470.png",
+     "alt": "Dois ecrãs. 1. O separador Mäi Lëtzebuergesch: sob o cartão do nível, uma faixa «o que joga» mostra cinco marcos da viagem, o marco 1 em madeira clara com as suas três estrelas vazias, uma placa GUTTLAND por cima, depois «Nível 1 de 36», «0 estrelas em 18 em Guttland» e um botão vermelho «Continuar». 2. O ecrã da viagem: o título «A minha viagem» com o total de estrelas numa pastilha, a estrada amarela no seu quadro, e em baixo a ficha do nível com a miniatura de Wuertlück, «NÍVEL 1 DE 36», o objetivo, três estrelas a ganhar e o botão vermelho «Jogar».",
+     "legende": "A viagem juntou-se ao seu progresso, e o seu mapa lê-se num relance."
+    }
+   ],
+   "image": "Screenshots/lux_voyage_7470.png",
+   "image_alt": "Dois ecrãs. 1. O separador Mäi Lëtzebuergesch: sob o cartão do nível, uma faixa «o que joga» mostra cinco marcos da viagem, o marco 1 em madeira clara com as suas três estrelas vazias, uma placa GUTTLAND por cima, depois «Nível 1 de 36», «0 estrelas em 18 em Guttland» e um botão vermelho «Continuar». 2. O ecrã da viagem: o título «A minha viagem» com o total de estrelas numa pastilha, a estrada amarela no seu quadro, e em baixo a ficha do nível com a miniatura de Wuertlück, «NÍVEL 1 DE 36», o objetivo, três estrelas a ganhar e o botão vermelho «Jogar».",
+   "image_legende": "A viagem juntou-se ao seu progresso, e o seu mapa lê-se num relance.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.7.0"
+  },
   {
    "version": "74.6.0",
    "date": "2026-12-22",
@@ -177,52 +211,6 @@
    "image_alt": "O ecrã « O seu teclado está a dormir »: o título, três marcas (instalado, a escolher, corretor), uma nota que mostra a linha « De Lëtzebuerger Clavier » a escolher na lista do Android, o botão vermelho « Acordá-lo » e, em baixo, o teclado desenhado a cinzento, adormecido.",
    "image_legende": "Quando já não é ele que se abre, o teclado mostra-se adormecido.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
-  },
-  {
-   "version": "74.1.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O ecrã inicial mostra as suas cartas do dia em vez de as contar",
-       "texte": "As três primeiras cartas a rever aparecem tal como são, com a sua paisagem e a sua palavra; o número passa para a direita do título."
-      },
-      {
-       "titre": "A palavra do dia passa para o topo",
-       "texte": "É o gesto do dia, demora dois segundos, e é agora a primeira coisa que se vê ao abrir a aplicação."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "Deixa de haver uma carta vazia no ecrã inicial",
-       "texte": "A carta de progresso ficava por vezes nas reticências enquanto o seu histórico era lido: dá lugar, já está em « Mäi Lëtzebuergesch »."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_accueil_7410.png",
-     "alt": "Duas vezes o ecrã inicial. 1. Antes: um cartão roxo anuncia « 12 cartas a rever », e mais abaixo um cartão fica vazio. 2. Depois: a bolsa da palavra do dia no topo, depois as três primeiras cartas a rever com a sua paisagem e a sua palavra, e o botão « Rever agora ».",
-     "legende": "As cartas do dia mostram-se em vez de serem contadas."
-    }
-   ],
-   "image": "Screenshots/lux_accueil_7410.png",
-   "image_alt": "Duas vezes o ecrã inicial. 1. Antes: um cartão roxo anuncia « 12 cartas a rever », e mais abaixo um cartão fica vazio. 2. Depois: a bolsa da palavra do dia no topo, depois as três primeiras cartas a rever com a sua paisagem e a sua palavra, e o botão « Rever agora ».",
-   "image_legende": "As cartas do dia mostram-se em vez de serem contadas.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.1.0"
   }
  ]
 }
