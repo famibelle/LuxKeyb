@@ -18,11 +18,12 @@ pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'À la boulangerie'), (6, 'La règle du numéro', 'Le n qui disparaît'), (7, 'Quatre verbes pour tout dire', 'Être, avoir, aller, prendre'), (8, 'Les nombres', 'Compter et payer'),
-       (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés', 'Dix mots du numéro'), (15, 'La carte du numéro', 'Hummer, le marteau'), (16, 'Les solutions', 'Et pour continuer')]
+       (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés et solutions', 'Dix mots du numéro'), (15, 'La carte du numéro', 'Hummer, le marteau'), (16, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('stad_haut', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(LEA, 40, 277, 1.2, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, '<div class="moien">Moien !</div><p class="gd">Vous vivez au Luxembourg, vous y travaillez, ou vous aimez quelqu\'un qui y a grandi. Vous connaissez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
- + boite(76, 88, 122, 190, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM))
+ + boite(76, 66, 122, 158, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>commander un café et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une vraie petite histoire</li></ul>", 'clair')
- + boite(10, 124, 52, 92, '<h2>Mode d\'emploi</h2><p><b class="lb">En rouge</b>, le luxembourgeois. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair'))
+ + boite(10, 122, 52, 96, '<h2>Mode d\'emploi</h2><p><b class="lb">En rouge</b>, le luxembourgeois. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 14.</p><p>Pour chercher un mot et l\'entendre : <b>lod.lu</b></p>', 'clair')
+ + mentions(227, 52, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 premiers mots
 SAL = [('Moien', 'bonjour, à toute heure'), ('Äddi', 'au revoir'), ('Merci', 'merci'), ('Wannechgelift', "s'il vous plaît"), ('Jo', 'oui'), ('Nee', 'non')]
@@ -135,10 +136,13 @@ num = numeros(PX_)
 assert len(PX_) == len(DEF)
 grillex = lambda sol=False: grille_croisee(GX, num, sol)
 defs = lambda d: definitions(DEF, PX_, num, d)
-EC = min(11.5, 180 / LX, 128 / HX)
+sol = S('Page 5', num_l(f'{b}' for _, b in CMD)) + S('Page 6', ' · '.join(article(w) for w in REG)) + S('Page 7', num_l(t[3] for t in TROU)) + S('Page 8', ' · '.join(f'{w} : {NB.index(w)+1}' for (w,) in DEC) + '<br>' + ' · '.join(f'{n} : {NB[n-1]}' for n in ECR))
+sol += S('Page 11', ' · '.join(heure_lb(*x) for x in FAH)) + S('Page 13', num_l('vrai' if v else 'faux' for _, v in VF))
+EC = min(9.6, 100 / LX, 84 / HX)
 pages.append(rub('Mots croisés', 'Dix mots du numéro', 'Les accents comptent : <b class="lb">é</b> et <b class="lb">e</b> sont deux lettres différentes.')
- + boite(12, 64, 186, 134, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grillex(), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
- + boite(12, 206, 90, 74, '<h2>Horizontalement</h2>' + defs('h'), 'clair df') + boite(108, 206, 90, 74, '<h2>Verticalement</h2>' + defs('v'), 'clair df'))
+ + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grillex(), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
+ + boite(118, 64, 80, 49, '<h2>Horizontalement</h2>' + defs('h'), 'clair df dfp') + boite(118, 121, 80, 47, '<h2>Verticalement</h2>' + defs('v'), 'clair df dfp')
+ + boite(12, 180, 186, 100, '<h2>Les solutions</h2><div class="solp"><div>' + sol + '</div><div><h3>Page 14, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grillex(True), f'width:52mm;height:{52*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
 # 15 la carte du numéro
 lod('schlo dech net mam Hummer op den Daum!'); lod('ech wunnen um Belval')
@@ -152,13 +156,16 @@ pages.append(rub('La carte du numéro', 'Hummer, le marteau', "Une carte rare de
  + boite(96, 212, 102, 46, "<h2>Ajoutez-la à votre carnet</h2>" + flashcode('a1-n01', 'Hummer') + "<p style='margin:0 0 1.6mm'>Dans l'application, ouvrez votre carnet, touchez <b>Recevoir</b> et visez ce code.</p><p style='margin:0'>Ou gagnez-la à <b>Wuertplaz</b>, au niveau Difficile.</p>", 'clair avecqr', 'font-size:11.8pt')
  + boite(12, 266, 186, 15, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Partagez les cartes des pages 9 et 10. Chacun en retourne une et lit son mot. Le plus long l'emporte.</p>", 'jaune'))
 
-# 16 solutions
-sol = S('Page 5', num_l(f'{b}' for _, b in CMD)) + S('Page 6', ' · '.join(article(w) for w in REG)) + S('Page 7', num_l(t[3] for t in TROU)) + S('Page 8', ' · '.join(f'{w} : {NB.index(w)+1}' for (w,) in DEC) + '<br>' + ' · '.join(f'{n} : {NB[n-1]}' for n in ECR))
-sol += S('Page 11', ' · '.join(heure_lb(*x) for x in FAH)) + S('Page 13', num_l('vrai' if v else 'faux' for _, v in VF))
-pages.append(rub('Les solutions', 'Alors, ce samedi ?') + boite(12, 40, 116, 104, sol, 'sols clair') + boite(132, 40, 66, 104, '<h3>Page 14</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grillex(True), f'width:55mm;height:{min(88, 55*HX/LX):.1f}mm'), 'sols clair')
- + bas_de_page(145) + boite(14, 150, 182, 70, APPLI, 'bleu')
- + boite(12, 223, 90, 20, "<h2>Pour continuer</h2><p>Le dictionnaire officiel, avec le son de chaque mot : <b>lod.lu</b></p>", 'clair') + boite(108, 223, 90, 20, "<h2>Le mois prochain</h2><p><b class='lb'>Am Restaurant</b> : réserver, choisir, payer.</p>", 'jaune')
- + mentions(248, 42, SOURCES, 'Lora et Source Sans 3'))
+# 16 l'application : un défi avec les mots du numéro. 21 touches pour 44 caractères : compté par docs/simulateur.html (à recompter si la phrase change)
+PHRASE = 'Ech hätt gär zwee Croissanten, wannechgelift'; assert len(PHRASE) == 44 and PHRASE in PAN[1][1]
+PLAY = 'https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard&referrer=utm_source%3Dmagazine%26utm_medium%3Dimprime%26utm_campaign%3Da1-n01'
+pages.append('<div class="app">' + decor('stad_haut', 'position:absolute;left:0;top:0;width:210mm;height:297mm', '50% 100%')
+ + plein(feuille('M-4 99C26 88 52 94 78 88S130 76 156 82S196 74 214 78V-6H-4Z') + feuille('M-4 279C26 271 52 278 78 275S130 270 156 275S196 271 214 274V301H-4Z', -1))
+ + '<p class="sur">Notre application</p><h1>Vous le parlez un peu ?<br>Écrivez-le.</h1><p class="chp">Un clavier qui connaît les mots du luxembourgeois, et qui vous souffle la suite.</p></div>'
+ + '<div class="tel" style="left:12mm;top:84mm;width:94mm;height:182mm"><div><div class="qui">' + svg('-16.5 -60 34 34', pp(VEND, 0, 0, 1)) + 'La boulangerie</div><div class="fil"><p class="lb">Moien! Wat kritt Dir?</p></div><p class="ecr">Ech hätt gär zwee Croissanten, <u>wann</u><i></i></p><img src="appli/clavier.webp" alt=""></div></div>'
+ + boite(114, 97, 84, 92, '<h2>Le défi du mois</h2><p>Commandez vos croissants par message :</p><p><b class="lb">' + PHRASE + '.</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol><div class="match"><div><strong>44</strong>caractères à écrire</div><div><strong>21</strong>touches suffisent</div></div>', 'clair defi')
+ + boite(114, 199, 84, 68, '<h2>Installez-le</h2><div class="inst">' + qr(PLAY, 'installer De Lëtzebuerger Clavier') + '<div><p><b>De Lëtzebuerger Clavier</b></p><p>Gratuit, pour téléphone Android.</p></div></div><p class="pt">Ce que vous tapez reste sur votre téléphone. Seule la dictée envoie votre voix, au service de l\'Université du Luxembourg.</p>', 'clair')
+ + '<div class="app"><div class="bas"><p><b>Le mois prochain :</b> Am Restaurant</p><p>famibelle.github.io/LuxKeyb</p></div></div>')
 
 SUITE = [('', ''), ('', ''), ('gelle_fra_commun', 'Parler'), ('stad_commun', 'Lire'), ('', 'Commander'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('fouer_commun', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
          ('ourdall_commun', 'Parler'), ('stad_commun', 'Lire'), ('nei_breck_commun', 'Écrire'), ('mellerdall_commun', 'Jouer'), ('belval_commun', 'Découvrir'), ('gelle_fra_commun', '')]
