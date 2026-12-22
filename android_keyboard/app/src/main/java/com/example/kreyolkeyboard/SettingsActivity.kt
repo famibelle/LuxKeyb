@@ -247,6 +247,10 @@ class SettingsActivity : AppCompatActivity() {
 
         /** Largeur du rail d'onglets d'une tablette couchée. */
         const val RAIL_LARGEUR_DP = 104
+        /** La sarcelle de la progression, et son encre pâle sur elle. */
+        private const val SARCELLE = "#0E6E76"
+        private val SARCELLE_PALE = Color.parseColor("#BFE0E3")
+
         private const val TAB_SPILLER = 1
         private const val TAB_WIERDERBUCH = 2
 
@@ -4746,7 +4750,7 @@ class SettingsActivity : AppCompatActivity() {
         val mainLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(0, 0, 0, 0)
-            setBackgroundColor(Color.WHITE)
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -4759,8 +4763,18 @@ class SettingsActivity : AppCompatActivity() {
         // Container principal
         val statsContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(24, 32, 24, 32)
+            setPadding(enDp(16), enDp(10), enDp(16), enDp(24))
         }
+
+        // Le titre de la page, puis un surtitre par sujet : l'onglet
+        // enchaînait quatre listes sans jamais dire de quoi il parle.
+        statsContainer.addView(TextView(this).apply {
+            text = "Mäi Lëtzebuergesch"
+            textSize = 24f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
+        })
+        statsContainer.addView(Matiere.surtitre(this, getString(R.string.mai_ce_que_vous_ecrivez)))
         
         // === Niveau - Badge minimaliste ===
         val level = getCurrentLevel(stats.wordsDiscovered)
@@ -4796,8 +4810,15 @@ class SettingsActivity : AppCompatActivity() {
         
         val levelContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(24, 24, 24, 40)
+            background = GradientDrawable().apply {
+                cornerRadius = enDp(16).toFloat()
+                setColor(Color.parseColor(SARCELLE))
+            }
+            setPadding(enDp(18), enDp(16), enDp(18), enDp(16))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
         }
 
         // v29.3.0 : l'écran s'ouvrait sur « 0.0% » en très gros et « 7 mots
@@ -4807,35 +4828,55 @@ class SettingsActivity : AppCompatActivity() {
         // passe en petit, sans pourcentage tant qu'il ne dépasse pas 1 %.
         val levelBadge = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
-            setPadding(24, 16, 24, 16)
+            gravity = Gravity.CENTER_VERTICAL
         }
 
         val levelEmojiText = TextView(this).apply {
             text = levelEmoji
-            textSize = 48f
-            setPadding(0, 0, 16, 0)
+            textSize = 34f
+            setPadding(0, 0, enDp(10), 0)
         }
 
         val levelNameText = TextView(this).apply {
             text = levelName
-            textSize = 28f
-            setTextColor(Color.parseColor("#1C1C1C"))
+            textSize = 26f
+            setTextColor(Color.WHITE)
             setTypeface(null, Typeface.BOLD)
+            layoutParams = LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+            )
         }
 
         levelBadge.addView(levelEmojiText)
         levelBadge.addView(levelNameText)
+        // Le rang en chiffre, dans son anneau : huit paliers, on aime savoir
+        // lequel on tient.
+        levelBadge.addView(TextView(this).apply {
+            text = "${getCurrentLevelIndex(stats.wordsDiscovered) + 1}"
+            textSize = 20f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.TRANSPARENT)
+                setStroke(enDp(2), 0x66FFFFFF)
+            }
+            layoutParams = LinearLayout.LayoutParams(enDp(46), enDp(46))
+        })
         levelContainer.addView(levelBadge)
 
         val totalWords = getTotalDictionaryWords()
         val auSommet = getCurrentLevelIndex(stats.wordsDiscovered) == LuxLevels.MAX_INDEX
 
         creerBarreNiveau(stats.wordsDiscovered)?.let { barre ->
-            levelContainer.addView(FrameLayout(this).apply {
-                setPadding(enDp(24), 0, enDp(24), 0)
-                addView(barre)
-            })
+            // Sur la sarcelle, la piste grise et le remplissage sarcelle
+            // disparaissaient l'un dans l'autre.
+            (barre as? android.widget.ProgressBar)?.apply {
+                progressTintList = android.content.res.ColorStateList.valueOf(Color.parseColor(Matiere.BOIS))
+                progressBackgroundTintList = android.content.res.ColorStateList.valueOf(0x33000000)
+            }
+            levelContainer.addView(FrameLayout(this).apply { addView(barre) })
         }
 
         val progressMessage = TextView(this).apply {
@@ -4845,9 +4886,8 @@ class SettingsActivity : AppCompatActivity() {
                 resources.getQuantityString(R.plurals.encore_mots_avant, wordsRemaining, nombre(wordsRemaining), nextLevelName)
             }
             textSize = 17f
-            setTextColor(Color.parseColor("#1C1C1C"))
-            gravity = Gravity.CENTER
-            setPadding(16, 8, 16, 8)
+            setTextColor(Color.WHITE)
+            setPadding(0, enDp(4), 0, enDp(2))
         }
         levelContainer.addView(progressMessage)
 
@@ -4859,9 +4899,8 @@ class SettingsActivity : AppCompatActivity() {
             )
             text = if (part >= 1.0) "$mots (${part.toInt()} %)" else mots
             textSize = 14f
-            setTextColor(Color.parseColor("#777777"))
-            gravity = Gravity.CENTER
-            setPadding(16, 0, 16, 24)
+            setTextColor(SARCELLE_PALE)
+            setPadding(0, 0, 0, enDp(12))
         }
         levelContainer.addView(percentageLabel)
 
@@ -4876,9 +4915,10 @@ class SettingsActivity : AppCompatActivity() {
             text = getString(R.string.sa_partager_ma_carte_de_niveau_2)
             textSize = 15f
             isAllCaps = false
-            setTextColor(Color.WHITE)
-            setBackgroundColor(Color.parseColor("#0E6E76"))
-            setPadding(24, 16, 24, 16)
+            setTextColor(Color.parseColor(SARCELLE))
+            background = Matiere.pilule(this@SettingsActivity, "#FFFFFF", 22f)
+            stateListAnimator = null
+            setPadding(enDp(20), enDp(10), enDp(20), enDp(10))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -4907,8 +4947,12 @@ class SettingsActivity : AppCompatActivity() {
         val wordContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(24, 40, 24, 40)
-            setBackgroundColor(Color.parseColor("#FAFAFA"))
+            setPadding(enDp(16), enDp(20), enDp(16), enDp(20))
+            background = Matiere.papier(this@SettingsActivity, 16f)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(12) }
         }
         
         val wordLabel = TextView(this).apply {
@@ -5105,21 +5149,161 @@ class SettingsActivity : AppCompatActivity() {
             Encres.VERT
         )
         
-        // Assembler
+        // Assembler.
+        //
+        // L'onglet empilait sept blocs de même poids : le niveau, les titres,
+        // le mot du jour, trois listes de mots et un couple de chiffres. On
+        // lisait tout ou rien. Il tient maintenant en trois sujets, et les
+        // listes attendent derrière leur chevron.
         statsContainer.addView(levelContainer)
-        // Les titres de la collection : voir [Titres].
-        statsContainer.addView(com.example.kreyolkeyboard.carnet.Titres.section(this))
         statsContainer.addView(wordContainer)
-        statsContainer.addView(wordsToDiscoverContainer)
-        statsContainer.addView(top5Container)
-        statsContainer.addView(statsGridContainer)
-        statsContainer.addView(discoveredWordsContainer)
+        statsContainer.addView(Matiere.surtitre(this, getString(R.string.mai_vos_mots)))
+        statsContainer.addView(carteDeVosMots(stats, listOf(
+            wordsToDiscoverContainer, top5Container, discoveredWordsContainer
+        )))
+        statsContainer.addView(ligneDesTitres())
         
         mainLayout.addView(statsContainer)
         
         return mainLayout
     }
     
+    /**
+     * « Vos mots » : les deux chiffres, puis la première ligne des mots
+     * découverts et un chevron qui ouvre les listes entières.
+     *
+     * Les trois listes (à découvrir, les plus employés, découverts) prenaient
+     * trois écrans sur une page où l'on vient voir sa progression. Elles sont
+     * gardées telles quelles, derrière la ligne qui les annonce.
+     */
+    private fun carteDeVosMots(stats: VocabularyStats, listes: List<View>): View {
+        val carte = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = Matiere.papier(this@SettingsActivity, 16f)
+            setPadding(enDp(16), enDp(14), enDp(16), enDp(6))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = enDp(12) }
+        }
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(createStatBlock("${stats.wordsDiscovered}", getString(R.string.sa_mots_decouverts_2)))
+            addView(createStatBlock("${stats.totalUsages}", getString(R.string.sa_utilisations)))
+        })
+        carte.addView(View(this).apply {
+            setBackgroundColor(Matiere.couleur(Matiere.FILET))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, enDp(1)
+            ).apply { topMargin = enDp(8) }
+        })
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, enDp(12), 0, enDp(12))
+            isClickable = true
+            setOnClickListener { ouvrirLesListesDeMots(listes) }
+            addView(TextView(this@SettingsActivity).apply {
+                text = stats.discoveredWordsList.take(5).joinToString(" \u00b7 ")
+                    .ifBlank { getString(R.string.mai_aucun_mot_encore) }
+                textSize = 16f
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+            })
+            addView(TextView(this@SettingsActivity).apply {
+                text = "\u203a"
+                textSize = 20f
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+            })
+        })
+        return carte
+    }
+
+    /** Les trois listes de mots, en plein écran, telles qu'elles étaient. */
+    private fun ouvrirLesListesDeMots(listes: List<View>) {
+        val colonne = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(enDp(16), enDp(8), enDp(16), enDp(24))
+            listes.forEach { vue ->
+                (vue.parent as? ViewGroup)?.removeView(vue)
+                addView(vue)
+            }
+        }
+        AlertDialog.Builder(this)
+            .setTitle(getString(R.string.mai_vos_mots))
+            // Le cadre du dialogue suit le thème du système : sur un
+            // téléphone en sombre, ces listes, dessinées pour du papier, se
+            // retrouvaient sur du noir. On pose le papier dessous.
+            .setView(ScrollView(this).apply {
+                setBackgroundColor(Matiere.couleur(Matiere.PAPIER))
+                addView(colonne)
+            })
+            .setPositiveButton(getString(R.string.fermer), null)
+            .show()
+    }
+
+    /** « Mes titres », en une ligne : le compte, des pastilles, un chevron. */
+    private fun ligneDesTitres(): View {
+        val ligne = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = Matiere.papier(this@SettingsActivity, 16f)
+            setPadding(enDp(16), enDp(14), enDp(16), enDp(14))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            isClickable = true
+        }
+        val textes = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+            )
+        }
+        textes.addView(TextView(this).apply {
+            text = getString(R.string.mai_mes_titres)
+            textSize = 16f
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
+        })
+        val detail = TextView(this).apply {
+            text = getString(R.string.mai_titres_gagnes, 0, com.example.kreyolkeyboard.carnet.Titre.values().size)
+            textSize = 14f
+            setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+        }
+        textes.addView(detail)
+        ligne.addView(textes)
+        ligne.addView(TextView(this).apply {
+            text = "\u203a"
+            textSize = 20f
+            setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+        })
+        ligne.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setView(ScrollView(this).apply {
+                    setBackgroundColor(Matiere.couleur(Matiere.PAPIER))
+                    addView(com.example.kreyolkeyboard.carnet.Titres.section(this@SettingsActivity))
+                })
+                .setPositiveButton(getString(R.string.fermer), null)
+                .show()
+        }
+        // Les titres lisent les rangs de fréquence : hors du fil principal.
+        Thread {
+            val obtenus = com.example.kreyolkeyboard.carnet.Titres.obtenus(this).size
+            runOnUiThread {
+                if (!isFinishing && !isDestroyed) detail.text = getString(
+                    R.string.mai_titres_gagnes, obtenus,
+                    com.example.kreyolkeyboard.carnet.Titre.values().size
+                )
+            }
+        }.start()
+        return ligne
+    }
+
     private fun createStatBlock(number: String, label: String): LinearLayout {
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -5351,17 +5535,21 @@ class SettingsActivity : AppCompatActivity() {
                         // Un mot est "découvert" dès qu'il a été utilisé au moins une fois
                         // (même définition que CreoleDictionaryWithUsage.getDiscoveredWordsCount())
                         wordsDiscovered++
-                        // Ne garder que les mots de 3 lettres ou plus pour l'affichage
-                        if (word.length >= 3) {
-                            discoveredWords.add(word)
-                        }
+                        // Tous les mots, y compris « an », « ech », « du ».
+                        // La liste écartait les mots de moins de trois
+                        // lettres alors que le compteur les comptait : la
+                        // page affichait « 7 mots découverts » au-dessus
+                        // d'une liste de cinq, et le niveau se calcule sur
+                        // sept. Le plus court des mots luxembourgeois est
+                        // aussi le plus employé.
+                        discoveredWords.add(word)
                     }
                 }
                 
                 Log.d("SettingsActivity", "Mots avec usage > 0: ${motsTrouves.joinToString(", ")}")
                 Log.d("SettingsActivity", "Total: $totalDictWords mots, Usage: $totalUsages, Découverts: $wordsDiscovered")
                 
-                val topWords = wordUsages.filter { it.first.length >= 3 }.sortedByDescending { it.second }.take(5)
+                val topWords = wordUsages.sortedByDescending { it.second }.take(5)
                     .map { formeAffichee(it.first) to it.second }
                 val coverage = if (totalDictWords > 0) (wordsDiscovered.toFloat() / totalDictWords * 100) else 0f
                 

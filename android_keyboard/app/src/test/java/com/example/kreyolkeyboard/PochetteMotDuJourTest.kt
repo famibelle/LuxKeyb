@@ -75,7 +75,7 @@ class PochetteMotDuJourTest {
             // Le bloc du mot du jour est plus bas : on y fait défiler l'onglet.
             fun vues(v: View): List<View> = listOf(v) + ((v as? ViewGroup)?.let { g -> (0 until g.childCount).flatMap { vues(g.getChildAt(it)) } } ?: emptyList())
             val repere = vues(decor).filterIsInstance<TextView>()
-                .first { it.text.toString() == activite.getString(R.string.sa_mots_les_plus_utilises) }
+                .first { it.text.toString() == activite.getString(R.string.mai_vos_mots) }
             var parent = repere.parent
             var y = repere.top
             while (parent != null && parent !is android.widget.ScrollView && parent !is androidx.core.widget.NestedScrollView) {
@@ -90,8 +90,11 @@ class PochetteMotDuJourTest {
             java.io.File(dossier, "motdujour/stats_scelle.png").apply { parentFile!!.mkdirs() }
                 .outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
         }
+        // Le repère de l'onglet construit : « Mots les plus utilisés » a
+        // rejoint les listes derrière leur chevron en 74.6.0 ; « Vos mots »
+        // est le titre qui les annonce.
         assertTrue("l'onglet de progression est construit : $lusStats",
-            activite.getString(R.string.sa_mots_les_plus_utilises) in lusStats)
+            activite.getString(R.string.mai_vos_mots) in lusStats)
         val lus = lusAccueil + lusStats
         assertTrue("la pochette du mot neuf est scellée : $lus", attendu in lus)
         assertFalse("le mot neuf ne se montre pas avant d'être ouvert",

@@ -972,6 +972,11 @@
     <string name="act_voir_site">Voir le site de l\'INLL</string>
     <string name="act_source">Source : Institut national des langues Luxembourg, inll.lu. Les actualités sont chargées depuis son site quand vous ouvrez cette page.</string>
     <!-- Wierderbuch sur tablette : le panneau de la fiche, vide -->
+    <string name="mai_ce_que_vous_ecrivez">CE QUE VOUS ÉCRIVEZ</string>
+    <string name="mai_vos_mots">VOS MOTS</string>
+    <string name="mai_aucun_mot_encore">Vos mots apparaîtront ici.</string>
+    <string name="mai_mes_titres">Mes titres</string>
+    <string name="mai_titres_gagnes">%1$d gagnés sur %2$d</string>
     <string name="wb_sous_titre">Cherchez en luxembourgeois ou en français.</string>
     <string name="wb_titre">Wierderbuch</string>
     <string name="wb_par_ou_commencer">PAR OÙ COMMENCER</string>

@@ -972,6 +972,11 @@
     <string name="act_voir_site">De Site vum INLL kucken</string>
     <string name="act_source">Quell: Institut national des langues Luxembourg, inll.lu. D\'Neiegkeete ginn um Site gelueden, wann Dir dës Säit opmaacht.</string>
     <!-- Wierderbuch sur tablette : le panneau de la fiche, vide -->
+    <string name="mai_ce_que_vous_ecrivez">WAT DIR SCHREIWT</string>
+    <string name="mai_vos_mots">ÄR WIERDER</string>
+    <string name="mai_aucun_mot_encore">Är Wierder erschéngen hei.</string>
+    <string name="mai_mes_titres">Mäin Titelen</string>
+    <string name="mai_titres_gagnes">%1$d vun %2$d gewonnen</string>
     <string name="wb_sous_titre">Sicht op Lëtzebuergesch oder op Franzéisch.</string>
     <string name="wb_titre">Wierderbuch</string>
     <string name="wb_par_ou_commencer">WOU UFÄNKEN</string>
