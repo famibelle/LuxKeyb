@@ -1,9 +1,43 @@
 {
- "genere_le": "2026-12-21",
- "derniere_version": "73.5.0",
+ "genere_le": "2026-12-22",
+ "derniere_version": "73.6.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.6.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertlück uses the example sentences of the official dictionary",
+       "texte": "Every sentence is now an example from the LOD, written by the lexicographers of the Zenter fir d'Lëtzebuerger Sprooch, instead of a press extract. The missing word is the word of the entry, and the card you win carries that word. The other three options are of the same kind and, for a noun, of the same gender: the article no longer gives the answer away, you have to understand the sentence."
+      },
+      {
+       "titre": "The difficulty depends on the word and on the sentence",
+       "texte": "“Easy” asks for words from the A1 and A2 textbooks in simple sentences, “Normal” for common words, “Hard” goes up to rare ones. Every theme of the level path keeps its sentences at every difficulty."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_7360.png",
+     "alt": "Wuertlück: an example from the LOD, the word found with its translation, and the sentences of the round at the end.",
+     "legende": "Wuertlück now asks about the LOD's example sentences."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_7360.png",
+   "image_alt": "Wuertlück: an example from the LOD, the word found with its translation, and the sentences of the round at the end.",
+   "image_legende": "Wuertlück now asks about the LOD's example sentences.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.6.0"
+  },
   {
    "version": "73.5.0",
    "date": "2026-12-21",
@@ -169,44 +203,6 @@
    "image_alt": "A Wuertsich grid with Wunneng, Pai and Foto found, Defekt being traced, and Geiereg still to find.",
    "image_legende": "Wuertsich now draws its words from the LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.1.0"
-  },
-  {
-   "version": "73.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The words to learn now come from the official dictionary, the LOD",
-       "texte": "The word of the day, “Words to discover” and the rarity of cards no longer follow how often a word appears in newspapers, but the LOD's learning order: first the words of the A1 and A2 textbooks, then those with the most examples. The first 3,000 are common, beyond 9,000 very rare. A card's sheet says so: “Among the first 1,000 words to learn”."
-      },
-      {
-       "titre": "The word of the day comes from the textbooks first",
-       "texte": "A beginner gets Waasser, Schoul or Kanner before the scholarly words."
-      },
-      {
-       "titre": "The rarity of some cards you already have changes",
-       "texte": "A word that is frequent in the press but absent from the textbooks becomes rarer; a textbook word becomes common. The cards stay in your collection, with their reviews. The keyboard keeps its own dictionary: its predictions and corrections do not change."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_rang_lod_7300.png",
-     "alt": "The identity table of the Haus card: noun, plural Haiser, level A2, and the line Rank: Among the first 1,000 words to learn.",
-     "legende": "The rank of a card now comes from the LOD."
-    }
-   ],
-   "image": "Screenshots/lux_rang_lod_7300.png",
-   "image_alt": "The identity table of the Haus card: noun, plural Haiser, level A2, and the line Rank: Among the first 1,000 words to learn.",
-   "image_legende": "The rank of a card now comes from the LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.0.0"
   }
  ]
 }

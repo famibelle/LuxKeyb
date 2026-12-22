@@ -1,9 +1,43 @@
 {
- "genere_le": "2026-12-21",
- "derniere_version": "73.5.0",
+ "genere_le": "2026-12-22",
+ "derniere_version": "73.6.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.6.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertlück usa as frases de exemplo do dicionário oficial",
+       "texte": "Cada frase é agora um exemplo do LOD, escrito pelos lexicógrafos do Zenter fir d'Lëtzebuerger Sprooch, e já não um excerto de imprensa. A palavra em falta é a palavra do artigo, e a carta ganha leva essa palavra. As outras três propostas são da mesma classe e, no caso de um nome, do mesmo género: o artigo já não denuncia a resposta, é preciso compreender a frase."
+      },
+      {
+       "titre": "A dificuldade depende da palavra e da frase",
+       "texte": "«Fácil» pede palavras dos manuais A1 e A2 em frases simples, «Normal» palavras comuns, «Difícil» vai até às raras. Cada tema do caminho de níveis mantém as suas frases em cada dificuldade."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_7360.png",
+     "alt": "Wuertlück: um exemplo do LOD, a palavra encontrada com a sua tradução e, no fim, as frases da partida.",
+     "legende": "O Wuertlück usa agora as frases de exemplo do LOD."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_7360.png",
+   "image_alt": "Wuertlück: um exemplo do LOD, a palavra encontrada com a sua tradução e, no fim, as frases da partida.",
+   "image_legende": "O Wuertlück usa agora as frases de exemplo do LOD.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.6.0"
+  },
   {
    "version": "73.5.0",
    "date": "2026-12-21",
@@ -169,44 +203,6 @@
    "image_alt": "Uma grelha do Wuertsich: Wunneng, Pai e Foto encontradas, Defekt a ser traçada e Geiereg ainda por encontrar.",
    "image_legende": "O Wuertsich tira agora as suas palavras do LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.1.0"
-  },
-  {
-   "version": "73.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "As palavras a aprender vêm agora do dicionário oficial, o LOD",
-       "texte": "A palavra do dia, as «Palavras para descobrir» e a raridade das cartas já não seguem a frequência de uma palavra nos jornais, mas a ordem de aprendizagem do LOD: primeiro as palavras dos manuais A1 e A2, depois as que têm mais exemplos. As primeiras 3 000 são comuns, a partir de 9 000 muito raras. A ficha de uma carta di-lo: «Entre as primeiras 1 000 palavras a aprender»."
-      },
-      {
-       "titre": "A palavra do dia sai primeiro dos manuais",
-       "texte": "Quem começa recebe Waasser, Schoul ou Kanner antes das palavras eruditas."
-      },
-      {
-       "titre": "A raridade de algumas cartas já ganhas muda",
-       "texte": "Uma palavra frequente na imprensa mas ausente dos manuais torna-se mais rara; uma palavra dos manuais torna-se comum. As cartas ficam na coleção, com as suas revisões. O teclado mantém o seu próprio dicionário: as previsões e as correções não mudam."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_rang_lod_7300.png",
-     "alt": "A tabela de identidade da carta Haus: nome, plural Haiser, nível A2 e a linha Posição: Entre as primeiras 1 000 palavras a aprender.",
-     "legende": "A posição de uma carta vem agora do LOD."
-    }
-   ],
-   "image": "Screenshots/lux_rang_lod_7300.png",
-   "image_alt": "A tabela de identidade da carta Haus: nome, plural Haiser, nível A2 e a linha Posição: Entre as primeiras 1 000 palavras a aprender.",
-   "image_legende": "A posição de uma carta vem agora do LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.0.0"
   }
  ]
 }

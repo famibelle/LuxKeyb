@@ -1,4 +1,28 @@
 {
+  "73.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wuertlück usa as frases de exemplo do dicionário oficial",
+            "texte": "Cada frase é agora um exemplo do LOD, escrito pelos lexicógrafos do Zenter fir d'Lëtzebuerger Sprooch, e já não um excerto de imprensa. A palavra em falta é a palavra do artigo, e a carta ganha leva essa palavra. As outras três propostas são da mesma classe e, no caso de um nome, do mesmo género: o artigo já não denuncia a resposta, é preciso compreender a frase."
+          },
+          {
+            "titre": "A dificuldade depende da palavra e da frase",
+            "texte": "«Fácil» pede palavras dos manuais A1 e A2 em frases simples, «Normal» palavras comuns, «Difícil» vai até às raras. Cada tema do caminho de níveis mantém as suas frases em cada dificuldade."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück: um exemplo do LOD, a palavra encontrada com a sua tradução e, no fim, as frases da partida.",
+        "legende": "O Wuertlück usa agora as frases de exemplo do LOD."
+      }
+    ]
+  },
   "73.5.0": {
     "intro": "",
     "sections": [

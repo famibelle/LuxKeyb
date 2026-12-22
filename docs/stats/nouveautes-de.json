@@ -1,9 +1,43 @@
 {
- "genere_le": "2026-12-21",
- "derniere_version": "73.5.0",
+ "genere_le": "2026-12-22",
+ "derniere_version": "73.6.0",
  "derniere_date": "2026-12-21",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "73.6.0",
+   "date": "2026-12-21",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Wuertlück stellt die Beispielsätze des offiziellen Wörterbuchs",
+       "texte": "Jeder Satz ist jetzt ein Beispiel aus dem LOD, geschrieben von den Lexikografen des Zenter fir d'Lëtzebuerger Sprooch, und kein Presseauszug mehr. Das fehlende Wort ist das Wort des Artikels, und die gewonnene Karte trägt dieses Wort. Die drei anderen Vorschläge gehören zur selben Wortart und haben bei einem Nomen dasselbe Geschlecht: Der Artikel verrät die Antwort nicht mehr, man muss den Satz verstehen."
+      },
+      {
+       "titre": "Die Schwierigkeit hängt vom Wort und vom Satz ab",
+       "texte": "„Leicht“ fragt Wörter aus den Lehrbüchern A1 und A2 in einfachen Sätzen ab, „Normal“ häufige Wörter, „Schwer“ geht bis zu den seltenen. Jedes Thema des Levelpfads behält seine Sätze auf jeder Schwierigkeitsstufe."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_7360.png",
+     "alt": "Wuertlück: ein Beispiel aus dem LOD, das gefundene Wort mit seiner Übersetzung und am Ende die Sätze der Runde.",
+     "legende": "Wuertlück fragt jetzt die Beispielsätze des LOD ab."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_7360.png",
+   "image_alt": "Wuertlück: ein Beispiel aus dem LOD, das gefundene Wort mit seiner Übersetzung und am Ende die Sätze der Runde.",
+   "image_legende": "Wuertlück fragt jetzt die Beispielsätze des LOD ab.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.6.0"
+  },
   {
    "version": "73.5.0",
    "date": "2026-12-21",
@@ -169,44 +203,6 @@
    "image_alt": "Ein Wuertsich-Gitter: Wunneng, Pai und Foto gefunden, Defekt wird gerade gezogen, Geiereg fehlt noch.",
    "image_legende": "Wuertsich nimmt seine Wörter jetzt aus dem LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.1.0"
-  },
-  {
-   "version": "73.0.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Die Lernwörter kommen jetzt aus dem offiziellen Wörterbuch, dem LOD",
-       "texte": "Das Wort des Tages, die „Wörter zum Entdecken“ und die Seltenheit der Karten richten sich nicht mehr danach, wie oft ein Wort in Zeitungen vorkommt, sondern nach der Lernreihenfolge des LOD: zuerst die Wörter der Lehrbücher A1 und A2, dann die mit den meisten Beispielen. Die ersten 3 000 sind häufig, ab 9 000 sehr selten. Das Datenblatt einer Karte sagt es: „Unter den ersten 1 000 Wörtern zum Lernen“."
-      },
-      {
-       "titre": "Das Wort des Tages kommt zuerst aus den Lehrbüchern",
-       "texte": "Wer anfängt, bekommt Waasser, Schoul oder Kanner vor den gelehrten Wörtern."
-      },
-      {
-       "titre": "Die Seltenheit mancher schon gewonnener Karten ändert sich",
-       "texte": "Ein Wort, das in der Presse häufig ist, aber in den Lehrbüchern fehlt, wird seltener; ein Lehrbuchwort wird häufig. Die Karten bleiben in der Sammlung, mit ihren Wiederholungen. Die Tastatur behält ihr eigenes Wörterbuch: Vorschläge und Korrekturen ändern sich nicht."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_rang_lod_7300.png",
-     "alt": "Die Identitätstabelle der Karte Haus: Substantiv, Plural Haiser, Niveau A2 und die Zeile Rang: Unter den ersten 1 000 Wörtern zum Lernen.",
-     "legende": "Der Rang einer Karte kommt jetzt aus dem LOD."
-    }
-   ],
-   "image": "Screenshots/lux_rang_lod_7300.png",
-   "image_alt": "Die Identitätstabelle der Karte Haus: Substantiv, Plural Haiser, Niveau A2 und die Zeile Rang: Unter den ersten 1 000 Wörtern zum Lernen.",
-   "image_legende": "Der Rang einer Karte kommt jetzt aus dem LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.0.0"
   }
  ]
 }

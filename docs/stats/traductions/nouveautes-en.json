@@ -1,4 +1,28 @@
 {
+  "73.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertlück uses the example sentences of the official dictionary",
+            "texte": "Every sentence is now an example from the LOD, written by the lexicographers of the Zenter fir d'Lëtzebuerger Sprooch, instead of a press extract. The missing word is the word of the entry, and the card you win carries that word. The other three options are of the same kind and, for a noun, of the same gender: the article no longer gives the answer away, you have to understand the sentence."
+          },
+          {
+            "titre": "The difficulty depends on the word and on the sentence",
+            "texte": "“Easy” asks for words from the A1 and A2 textbooks in simple sentences, “Normal” for common words, “Hard” goes up to rare ones. Every theme of the level path keeps its sentences at every difficulty."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück: an example from the LOD, the word found with its translation, and the sentences of the round at the end.",
+        "legende": "Wuertlück now asks about the LOD's example sentences."
+      }
+    ]
+  },
   "73.5.0": {
     "intro": "",
     "sections": [

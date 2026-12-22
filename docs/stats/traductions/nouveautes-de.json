@@ -1,4 +1,28 @@
 {
+  "73.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertlück stellt die Beispielsätze des offiziellen Wörterbuchs",
+            "texte": "Jeder Satz ist jetzt ein Beispiel aus dem LOD, geschrieben von den Lexikografen des Zenter fir d'Lëtzebuerger Sprooch, und kein Presseauszug mehr. Das fehlende Wort ist das Wort des Artikels, und die gewonnene Karte trägt dieses Wort. Die drei anderen Vorschläge gehören zur selben Wortart und haben bei einem Nomen dasselbe Geschlecht: Der Artikel verrät die Antwort nicht mehr, man muss den Satz verstehen."
+          },
+          {
+            "titre": "Die Schwierigkeit hängt vom Wort und vom Satz ab",
+            "texte": "„Leicht“ fragt Wörter aus den Lehrbüchern A1 und A2 in einfachen Sätzen ab, „Normal“ häufige Wörter, „Schwer“ geht bis zu den seltenen. Jedes Thema des Levelpfads behält seine Sätze auf jeder Schwierigkeitsstufe."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertlück: ein Beispiel aus dem LOD, das gefundene Wort mit seiner Übersetzung und am Ende die Sätze der Runde.",
+        "legende": "Wuertlück fragt jetzt die Beispielsätze des LOD ab."
+      }
+    ]
+  },
   "73.5.0": {
     "intro": "",
     "sections": [

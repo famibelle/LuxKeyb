@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "73.6.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertlueck_7360.png",
+        "alt": "Wuertlück : un exemple du LOD, le mot trouvé avec sa traduction, et à la fin les phrases de la partie.",
+        "legende": "Wuertlück pose maintenant les phrases d'exemple du LOD."
+      }
+    ]
+  },
   "73.5.0": {
     "images": [
       {
