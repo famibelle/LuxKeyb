@@ -94,13 +94,13 @@ pages.append('<i data-titre="Les animaux, suite" hidden=""></i>' + '<img src="..
 # 6 la carte
 CIELC = [('soleil', 'de Moien', 'le matin', SOLEIL), ('lune', 'den Owend', 'le soir', NUIT)]      # une carte rare est toujours peinte le soir
 carte_du_numero('Helm', 'casque', 'chassecroise', {2: 1, 3: 1})
-pages.append(tete('La carte du numéro', "Une carte rare de l'application, à gagner en jouant !", VIOLET) + carte_lue('helm', 26, 55, 80, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
+pages.append(tete('La carte du numéro', "Une carte rare de l'application, à scanner ou à gagner en jouant !", VIOLET) + carte_lue('helm', 26, 55, 80, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
  + boite(126, 52, 72, 54, """<div class="gros" style="font-size:27pt">den Helm</div><div class="gsens" style="margin-bottom:2mm">le casque</div>
 <table class="fiche" style="font-size:13.4pt"><tr><td style="width:27mm">Un casque</td><td><b>en Helm</b></td></tr><tr><td>Des casques</td><td><b>Helmen</b></td></tr></table>""")
  + boite(126, 106, 72, 76, lecture([('Le nombre', 'Quatre lettres : H, E, L, M.'), ('La scène', 'Un vrai lieu du Luxembourg.'), ('Le mot', 'Lis-le à voix haute.'), ('Le jeu', 'Celui où tu gagnes la carte.'), ('Les étoiles', 'Trois sur cinq : elle est rare.')]))
  + boite(12, 183, 186, 52, '<h3>Derrière le casque : le Pfaffenthal</h3><p style="margin-bottom:2mm">C\'est un quartier de la ville de Luxembourg. Un grand ascenseur monte jusqu\'à la ville haute. Cherche sa tour sur la carte !</p><p style="margin-bottom:1mm"><b>Sur la carte, le soleil se couche. Quel moment est-ce ?</b></p><div class="ch" style="font-size:15pt;grid-template-columns:1fr 1fr">' + ''.join(f'<div style="flex-direction:row;gap:4mm;justify-content:center">{vign(n, c, st="width:12mm;height:12mm")}<span><b>{w}</b><small style="display:block">{f}</small></span><i style="margin:0"></i></div>' for n, w, f, c in CIELC) + '</div>', 'enc or')
- + boite(12, 239, 100, 40, "<h3>Où la gagner ?</h3><p style='margin:0'>Dans l'application, joue à <b>Wuertplaz</b>, les mots à placer. Le casque se cache dans une grille Normal et dans une grille Difficile. Place le mot : la carte est à toi !</p>", 'enc', 'font-size:12.4pt;line-height:1.25')
- + boite(118, 239, 80, 40, '<h3>Dessine ton casque</h3>', 'cadre'))
+ + boite(12, 239, 116, 40, flashcode('n01', 'Helm') + "<h3>Prends la carte !</h3><p style='margin:0 0 1.4mm'>Dans l'application, ouvre ton carnet, touche <b>Recevoir</b> et vise ce code.</p><p style='margin:0'>Ou gagne-la en jouant à <b>Wuertplaz</b>.</p>", 'enc', 'font-size:12.4pt;line-height:1.25')
+ + boite(134, 239, 64, 40, '<h3>Dessine ton casque</h3>', 'cadre'))
 
 # 7-8 regarde bien : la scène et ses questions partagent les mêmes données
 def scene():

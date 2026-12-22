@@ -93,6 +93,17 @@ def carte_lue(n, x, y, l, reperes):
         t += f'<path d="M{x0} {y1}H{x1}" stroke="#FFFDF5" stroke-width="1.5"/><path d="M{x0} {y1}H{x1}" stroke="{ROUGE}" stroke-width=".7"/><circle cx="{x1}" cy="{y1}" r="1.3" fill="{ROUGE}" stroke="#FFFDF5" stroke-width=".5"/>'
         p += f'<span class="rep" style="left:{x0-4}mm;top:{y1-4}mm">{i}</span>'
     return f'<img src="cartes/{n}.webp" class="cartapp" style="left:{x}mm;top:{y}mm;width:{l}mm;height:{l*440/300:.2f}mm">' + plein(t) + p
+def flashcode(numero, mot):
+    """Le code qui verse la carte du numéro dans le carnet de l'application (bouton « Recevoir »).
+
+    Une remise de `carnet/Cession.kt` (LUXKEYB:C:3) : tous les lecteurs peuvent la scanner, une fois par téléphone, grâce
+    au jeton propre au numéro. Ne jamais changer le jeton d'un numéro paru. Rien de secret : ces cartes se gagnent en jouant,
+    et aucune carte réservée (Fierkelsmaart, boîtes) ne doit passer par là."""
+    import hashlib, segno
+    jeton = hashlib.sha256(f'wuertschatz:{numero}:{mot}'.encode()).hexdigest()[:16]
+    q = segno.make(f'LUXKEYB:C:3:{jeton}::{mot}', error='m', micro=False); m = [list(l) for l in q.matrix]; n = len(m)
+    d = ''.join(f'M{x} {y}h1v1h-1z' for y, l in enumerate(m) for x, v in enumerate(l) if v)
+    return f'<svg class="flash" viewBox="-3 -3 {n+6} {n+6}" shape-rendering="crispEdges" role="img" aria-label="Code à scanner dans l\'application pour recevoir la carte {mot}"><rect x="-3" y="-3" width="{n+6}" height="{n+6}" fill="#fff"/><path d="{d}" fill="#1B1610"/></svg>'
 def lecture(textes):
     """La légende des repères, dans le même ordre."""
     return '<div class="lecture">' + ''.join(f'<p><span class="rep">{i}</span><span><b>{a}</b>{b}</span></p>' for i, (a, b) in enumerate(textes, 1)) + '</div>'
@@ -110,4 +121,4 @@ def mentions(y, h, sources, polices):
          ('Langue', '<b>Le luxembourgeois est en cours de relecture.</b>')]
     return boite(12, y, 186, h, '<h2>Mentions légales</h2><div class="leg">' + ''.join(f'<p><b>{a} :</b> {b}</p>' for a, b in L) + '</div>', 'ours')
 CSS_LEGAL = '.ours>h2:first-child{all:unset;display:block;font-family:Lora;font-weight:700;font-size:13pt;color:#FFF0BC;margin:0 0 1.6mm}.leg{columns:2;column-gap:8mm;font-size:8.6pt;line-height:1.27;color:#F1E9D6}.leg p{margin:0 0 .9mm;break-inside:avoid;font-size:inherit;line-height:inherit}.leg p>b:first-child{color:#FFF0BC}'
-CSS_CARTE = CSS_LEGAL + '.cartapp{position:absolute;filter:drop-shadow(0 1mm 1.4mm rgba(0,0,0,.35))}.rep{position:absolute;width:8mm;height:8mm;border-radius:50%;background:#C41627;color:#fff;border:.5mm solid #FFFDF5;font-weight:700;font-size:13pt;line-height:1;display:flex;align-items:center;justify-content:center}.lecture p{display:flex;gap:3mm;margin:0 0 3mm;line-height:1.22}.lecture .rep{position:static;flex:none}.lecture b{display:block}'
+CSS_CARTE = CSS_LEGAL + '.flash{float:right;width:31mm;height:31mm;margin:0 0 0 4mm}.cartapp{position:absolute;filter:drop-shadow(0 1mm 1.4mm rgba(0,0,0,.35))}.rep{position:absolute;width:8mm;height:8mm;border-radius:50%;background:#C41627;color:#fff;border:.5mm solid #FFFDF5;font-weight:700;font-size:13pt;line-height:1;display:flex;align-items:center;justify-content:center}.lecture p{display:flex;gap:3mm;margin:0 0 3mm;line-height:1.22}.lecture .rep{position:static;flex:none}.lecture b{display:block}'

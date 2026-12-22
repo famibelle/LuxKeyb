@@ -2,6 +2,7 @@
 import json, re, random, math
 from commun import *
 from une import *
+from personnages import perso
 A = RACINE / 'android_keyboard/app/src/main/assets'
 charge = lambda n: json.loads((A / f'luxemburgish_{n}.json').read_text())
 IDENT, CAT, TRAD = charge('identite')['articles'], charge('categories'), charge('translations')['translations']
@@ -37,16 +38,6 @@ SUJETS = {'Six mots de politesse': ('cafe', '#C41627', 25), 'À la boulangerie':
 # ---------- dessin ----------
 KRAFT, TRAIT = '#8A5E34', '#3E2910'
 _id = 0
-def perso(x, y, k, peau, chev, haut, long=False, inv=False):
-    p = []
-    if long: p.append(('M-11-34Q-13-52 0-53Q13-52 11-34L12-18H-12Z', chev))
-    p += [('M-19 20V-4Q-19-17-6-18H6Q19-17 19-4V20Z', haut), ('M-4-26H4V-17Q0-13-4-17Z', peau), ('M-9.6-35A9.6 11.4 0 0 1 9.6-35A9.6 11.4 0 0 1-9.6-35Z', peau)]
-    p.append(('M-10-34Q-12-50 0-50Q12-50 10-34Q8-43 1-44Q-7-43-10-34Z' if long else 'M-10-36Q-12-50 1-50Q13-49 10-36Q8-42 3-43Q-5-41-10-36Z', chev))
-    ombre = lambda d: ''.join(f'<path d="{d}" transform="translate({-q if inv else q} {q*.6})" fill="#10202A" opacity=".12"/>' for q in (1, 2))
-    o = f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">' + ''.join(ombre(d) for d, _ in p)
-    for d, c in p: o += f'<path d="{d}" transform="translate(.35 .6)" fill="#1A0D00" opacity=".22"/><path d="{d}" fill="{c}" stroke="{eclaircir(c, .28)}" stroke-width=".45"/>'
-    if haut != '#fff': o += f'<path d="M-6.4-18Q0-7.5 6.4-18L4-18.4Q0-12.6-4-18.4Z" fill="{eclaircir(haut, .3)}"/>'
-    return o + f'<circle cx="8" cy="-31" r="1.7" fill="#D9483B" opacity=".28"/><circle cx="1" cy="-35" r="1.1" fill="{ENCRE}"/><circle cx="6.6" cy="-35" r="1.1" fill="{ENCRE}"/><path d="M1.5-29.6Q4.4-27.4 7-29.8" stroke="{ENCRE}" stroke-width="1" fill="none" stroke-linecap="round"/></g>'
 OBJETS = dict(cafe='#C41627', petit_pain='#C9853A', fromage='#F2B632', eau='#2E8FB3', pomme='#C4302B', horloge='#0E5C73', train='#0E5C73', tram=ROUGE, bus='#E08A1E', boutique='#B8472F', maison='#B8472F', livre='#6A4C8C', foret='#1F6B3A', lac='#2E8FB3', chevreuil='#B8561C', soleil='#F2A81D', pluie='#2E6F99', flocon='#5C9CC0', valise='#8E4A2A', cle='#C98A1B', chaussure='#7A4A2C', eglise='#8C7B63', telephone='#2B2A2E', photo='#17404F')
 def objet(nom, metal='', t=100, pied=True):
     """Un objet en papier découpé, comme sur la une."""
@@ -60,10 +51,8 @@ def minicarte(i, nom, mot, genre, lieu, metal='bronze'):
 def genre(w):
     g = trouve(CAT, w); g = g if isinstance(g, str) else json.dumps(g)
     return next(v for k, v in (('M', 'masculin'), ('F', 'féminin'), ('N', 'neutre')) if re.search(rf'\b{k}\b', g))
-LEA = dict(peau='#E9B48E', chev='#5A2E1A', haut=ROUGE, long=True)
-VEND = dict(peau='#C98A5E', chev='#1E1A1A', haut='#fff')
-TOM = dict(peau='#F1C9A5', chev='#C98B2E', haut=NUIT)
-def pp(P, x, y, k=1, **q): return perso(x, y, k, **{**P, **q})
+LEA, TOM, VEND, DAME = 'lea', 'tom', 'vendeur', 'dame'
+def pp(qui, x, y, k=1, **q): return perso(qui, x, y, k, **q)
 def piece(nom, x, y, t, c): return decoupe(nom, x, y, t, c, True)
 def ciel(nom, c, haut, bas):
     """Une vignette de météo : le ciel en bandes de papier, le temps qu'il fait devant."""
@@ -201,6 +190,7 @@ CSS += CSS_UNE + CSS_PAPIER + '''
 .pan p b{background:var(--acc);border-radius:0}.px{border-radius:0}.sms .g,.sms .d{border:0}.sms{background:var(--ton)}.sms .d{background:var(--acc)}.sms .d small{color:#FFF1DC}
 .fc.rec,.argent .fc.rec{background:#fff}.mc{border:0;outline:0;border-radius:0;left:0;right:0;top:0;height:45mm}.mc>img{opacity:.5}.mp{background:none;border:0;outline:0;box-shadow:none;top:45.6mm;height:10mm;color:var(--acc);font-size:19pt}.mn{background:none;border:0;padding:0;color:#5A4B33;bottom:3.4mm;font-weight:600}
 .cx{background:var(--pap);border:0;outline:0;border-radius:0;box-shadow:none}.bleu,.bleu>h2:first-child{color:var(--ptx)!important}.dos16 .ours,.leg,.leg p>b:first-child,.ours>h2:first-child{color:var(--ptx)!important}.dos16 .clair{background:#FFFDF5}.sols.clair{background:none!important;padding:0 2mm}.dos16 .jaune{background:#FFFDF5}.cap,.qr{border-radius:0}
+.avecqr{padding-right:43mm!important}.avecqr .flash{position:absolute;right:5mm;top:50%;margin:-16.5mm 0 0;float:none;width:33mm;height:33mm}.avecqr.bas .flash{width:25mm;height:25mm;margin-top:-12.5mm}
 .voc td,.ptc td,.vf td,.vf th{border-color:var(--fil)}.sem b{color:#33260F}.vb{border-radius:0}
 '''
 def regles(*debuts):

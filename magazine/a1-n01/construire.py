@@ -19,7 +19,7 @@ pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'À la boulangerie'), (6, 'La règle du numéro', 'Le n qui disparaît'), (7, 'Quatre verbes pour tout dire', 'Être, avoir, aller, prendre'), (8, 'Les nombres', 'Compter et payer'),
        (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés', 'Dix mots du numéro'), (15, 'La carte du numéro', 'Hummer, le marteau'), (16, 'Les solutions', 'Et pour continuer')]
-pages.append('<div class="colonne">' + decor('stad_haut', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(LEA, 34, 280, 1.15), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, '<div class="moien">Moien !</div><p class="gd">Vous vivez au Luxembourg, vous y travaillez, ou vous aimez quelqu\'un qui y a grandi. Vous connaissez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
+pages.append('<div class="colonne">' + decor('stad_haut', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(LEA, 40, 277, 1.2, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, '<div class="moien">Moien !</div><p class="gd">Vous vivez au Luxembourg, vous y travaillez, ou vous aimez quelqu\'un qui y a grandi. Vous connaissez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
  + boite(76, 88, 122, 190, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM))
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>commander un café et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une vraie petite histoire</li></ul>", 'clair')
  + boite(10, 124, 52, 92, '<h2>Mode d\'emploi</h2><p><b class="lb">En rouge</b>, le luxembourgeois. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair'))
@@ -28,7 +28,7 @@ pages.append('<div class="colonne">' + decor('stad_haut', 'width:100%;height:100
 SAL = [('Moien', 'bonjour, à toute heure'), ('Äddi', 'au revoir'), ('Merci', 'merci'), ('Wannechgelift', "s'il vous plaît"), ('Jo', 'oui'), ('Nee', 'non')]
 pages.append(rub('Premiers mots', 'Six mots de politesse', "Avec ces six mots, vous pouvez déjà entrer dans n'importe quel magasin.")
  + boite(12, 66, 186, 62, ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in SAL), 'six')
- + fenetre(12, 134, 186, 80, 'gelle_fra_commun', pp(LEA, 38, 62, 1.15) + pp(TOM, 148, 62, 1.15, inv=True), '50% 78%')
+ + fenetre(12, 134, 186, 80, 'gelle_fra_commun', pp(LEA, 38, 63, 1.12) + pp(TOM, 148, 63, 1.12, inv=True), '50% 78%')
  + '<div class="bul g" style="left:62mm;top:142mm">Moien! Ech heesche Léa. Wéi heeschs du?</div><div class="bul d" style="right:62mm;top:161mm">Ech heeschen Tom. Wou wunns du?</div><div class="bul g" style="left:62mm;top:180mm">Ech wunnen zu Esch. An du?</div><div class="bul d" style="right:62mm;top:198mm">Ech wunnen zu Miersch.</div>'
  + boite(12, 222, 90, 58, "<h2>Ce qu'ils disent</h2><p>Bonjour ! Je m'appelle Léa. Comment t'appelles-tu ?<br>Je m'appelle Tom. Où habites-tu ?<br>J'habite à Esch. Et toi ?<br>J'habite à Mersch.</p>", 'clair')
  + boite(108, 222, 90, 58, '<h2><span class="cr">✎</span> À vous</h2><p class="lig">Ech heeschen <i></i></p><p class="lig">Ech wunnen zu <i></i></p><p class="pt">Avec une personne que vous vouvoyez, dites : <b class="lb">Wéi heescht Dir?</b></p>', 'clair'))
@@ -39,7 +39,7 @@ PAN = [("d", "Moien! Wat kritt Dir?", "Bonjour ! Que désirez-vous ?"), ("g", "M
 ETAL = {0: [('petit_pain', 48)], 1: [('petit_pain', 45), ('petit_pain', 56)], 2: [('petit_pain', 45), ('petit_pain', 56)], 3: [('cafe', 47)], 4: [('petit_pain', 44), ('cafe', 56)], 5: []}
 def case(i, l):
     o = ''.join(f'<path d="M{x} -21H{x+9}V-10Q{x+4.5} -5 {x} -10Z" fill="{ROUGE if k % 2 else "#FFFDF5"}" stroke="{KRAFT}" stroke-width=".6"/>' for k, x in enumerate(range(0, 90, 9)))
-    o += pp(VEND, 68, 56, .72, inv=True) + pp(LEA, 20, 60, .82) + bois('M38 56H91V67H38Z') + bois('M36 52.6H91V57H36Z', '#B9773F')
+    o += pp(VEND, 68, 56, .72, inv=True) + pp(LEA, 24 if i == 5 else 20, 60, .82, geste={1: 'tenir', 3: 'tenir', 5: 'salut'}.get(i, 'bas')) + bois('M38 56H91V67H38Z') + bois('M36 52.6H91V57H36Z', '#B9773F')
     return pan(i + 1, *PAN[i], 'stad_commun', o + ''.join(piece(n, x, 48, 11, '#D99A3E' if n != 'cafe' else '#FFFDF5') for n, x in ETAL[i]), '62% 100%')
 pages.append(rub('Une scène, six répliques', 'À la boulangerie', "Lisez d'abord les bulles. La traduction est sous chaque image.", h=52) + boite(12, 74, 186, 206, ''.join(case(i, 0) for i in range(4)), 'pans'))
 NB = 'eent zwee dräi véier fënnef sechs siwen aacht néng zéng eelef zwielef dräizéng véierzéng fofzéng siechzéng siwwenzéng uechtzéng nonzéng zwanzeg'.split()
@@ -121,7 +121,7 @@ pages.append(rub("L'heure et les jours", 'Wéi vill Auer ass et?', "« Quelle he
 TXT = ["Moien! Ech heesche Léa. Ech wunnen zu Esch.", "Haut ass Samschdeg. Et ass sonneg. Ech huelen den Zuch an d'Stad.", "Ëm zéng Auer drénken ech e Kaffi.", "Duerno ginn ech op de Maart. Ech kafen Äppel a Kéis. Dat kascht néng Euro.", "Mëttes iessen ech mat mengem Frënd Tom. Mir iessen eng Zopp.", "Owes sinn ech midd, awer frou."]
 GLO = [('haut', "aujourd'hui"), ('sonneg', 'ensoleillé'), ("an d'Stad", 'en ville'), ('duerno', 'ensuite'), ('de Maart', 'le marché'), ('Äppel', 'des pommes'), ('mëttes', 'à midi'), ('mäi Frënd', 'mon ami'), ('eng Zopp', 'une soupe'), ('owes', 'le soir'), ('awer frou', 'mais contente')]
 VF = [('Léa habite à Esch.', True), ('Elle prend le bus.', False), ('Elle boit un café à onze heures.', False), ('Elle achète des pommes et du fromage.', True), ('Elle paie sept euros.', False), ('Le soir, elle est fatiguée.', True)]
-pages.append(rub('Votre première lecture', 'Dem Léa säi Samschdeg', h=116, corps=pp(LEA, 78, 98, 1.02) + pp(TOM, 132, 98, 1.02, inv=True), pos='50% 72%')  + boite(12, 126, 116, 154, ''.join(f'<p>{t}</p>' for t in TXT), 'lect')
+pages.append(rub('Votre première lecture', 'Dem Léa säi Samschdeg', h=116, corps=pp(LEA, 82, 98, 1.02) + pp(TOM, 134, 97, 1.02, inv=True, geste='salut'), pos='50% 72%')  + boite(12, 126, 116, 154, ''.join(f'<p>{t}</p>' for t in TXT), 'lect')
  + boite(136, 126, 62, 144, '<h2>Les mots nouveaux</h2><table class="voc">' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in GLO) + '</table>', 'clair'))
 pages.append(bandeau(94, pos='50% 8%')
  + boite(12, 104, 186, 74, '<h2><span class="cr">✎</span> Avez-vous tout compris ?</h2><table class="vf"><tr><th></th><th>vrai</th><th>faux</th></tr>' + ''.join(f'<tr><td>{i}. {q}</td><td><i></i></td><td><i></i></td></tr>' for i, (q, _) in enumerate(VF, 1)) + '</table>', 'exo')
@@ -144,12 +144,12 @@ pages.append(rub('Mots croisés', 'Dix mots du numéro', 'Les accents comptent :
 lod('schlo dech net mam Hummer op den Daum!'); lod('ech wunnen um Belval')
 SCENE = [('Schmelz', "l'usine sidérurgique"), ('Himmel', 'le ciel'), ('Owend', 'le soir')]
 carte_du_numero('Hummer', 'marteau', 'chassecroise', {3: 1})
-pages.append(rub('La carte du numéro', 'Hummer, le marteau', "Une carte rare de notre application, à gagner en jouant. Comment la lire ?")
+pages.append(rub('La carte du numéro', 'Hummer, le marteau', "Une carte rare de notre application, à scanner ou à gagner en jouant.")
  + carte_lue('hummer', 25, 61, 66, ('force', 'scene', 'nom', 'nature', 'jeu', 'etoiles'))
  + boite(110, 61, 88, 98, lecture([('Le nombre : 6', 'Le mot a six lettres.'), ('La scène', 'Un lieu du Luxembourg : ici, Belval.'), ('Le mot', 'Lisez-le à voix haute.'), ('Nom masculin', '<b class="lb" style="display:inline">den Hummer</b>, <b class="lb" style="display:inline">en Hummer</b>.'), ('Le jeu', 'Celui où vous gagnez la carte.'), ('Trois étoiles sur cinq', 'Rare : cadre d\'argent, scène du soir.')]), '', 'display:flex;align-items:center')
  + boite(12, 169, 186, 35, """<h2>La scène : Belval, le soir</h2><p style="margin-bottom:1.6mm">Derrière le marteau, un vrai lieu : <b>Belval</b>, à Esch-sur-Alzette, dans le sud du pays. Ses hauts fourneaux ont fonctionné jusqu'en 1997. Aujourd'hui, l'université est à leurs pieds. Le même lieu, de jour, ouvre cette page.</p><div class="mots">""" + ''.join(f'<span><b class="lb">{article(w)}</b> {f}</span>' for w, f in SCENE) + '</div>', 'clair', 'font-size:11.8pt')
- + boite(12, 212, 90, 46, """<h2>À retenir</h2><p><b class="lb">Schlo dech net mam Hummer op den Daum!</b><br>Ne te tape pas sur le pouce avec le marteau !</p><p style='margin:0'><b class="lb">Ech wunnen um Belval.</b><br>J'habite à Belval.</p>""", 'jaune', 'font-size:11.8pt')
- + boite(108, 212, 90, 46, """<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, jouez à <b>Wuertplaz</b>, les mots à placer, au niveau Difficile. Le marteau est dans une grille sur cent. Placez le mot : la carte rejoint votre carnet.</p>""", 'clair', 'font-size:11.8pt')
+ + boite(12, 212, 78, 46, """<h2>À retenir</h2><p><b class="lb">Schlo dech net mam Hummer op den Daum!</b><br>Ne te tape pas sur le pouce avec le marteau !</p><p style='margin:0'><b class="lb">Ech wunnen um Belval.</b><br>J'habite à Belval.</p>""", 'jaune', 'font-size:11.8pt')
+ + boite(96, 212, 102, 46, "<h2>Ajoutez-la à votre carnet</h2>" + flashcode('a1-n01', 'Hummer') + "<p style='margin:0 0 1.6mm'>Dans l'application, ouvrez votre carnet, touchez <b>Recevoir</b> et visez ce code.</p><p style='margin:0'>Ou gagnez-la à <b>Wuertplaz</b>, au niveau Difficile.</p>", 'clair avecqr', 'font-size:11.8pt')
  + boite(12, 266, 186, 15, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Partagez les cartes des pages 9 et 10. Chacun en retourne une et lit son mot. Le plus long l'emporte.</p>", 'jaune'))
 
 # 16 solutions
