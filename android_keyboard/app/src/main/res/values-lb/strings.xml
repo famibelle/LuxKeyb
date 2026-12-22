@@ -972,6 +972,13 @@
     <string name="act_voir_site">De Site vum INLL kucken</string>
     <string name="act_source">Quell: Institut national des langues Luxembourg, inll.lu. D\'Neiegkeete ginn um Site gelueden, wann Dir dës Säit opmaacht.</string>
     <!-- Wierderbuch sur tablette : le panneau de la fiche, vide -->
+    <string name="wb_sous_titre">Sicht op Lëtzebuergesch oder op Franzéisch.</string>
+    <string name="wb_titre">Wierderbuch</string>
+    <string name="wb_par_ou_commencer">WOU UFÄNKEN</string>
+    <string name="wb_porte_courants">Déi heefegst Wierder</string>
+    <string name="wb_porte_courants_detail">déi, déi een ëmmer erëm begéint</string>
+    <string name="wb_porte_cartes">D\'Wierder vun Äre Kaarten</string>
+    <string name="wb_ouvrir_la_fiche">D\'Fiche opmaachen  ›</string>
     <string name="wb_choisir_un_mot">Tippt op e Wuert an der Lëscht, fir seng Fiche hei opzemaachen.</string>
     <string name="wb_voir_ma_carte">🎴 Meng Kaart am Mäi Carnet kucken</string>
     <!-- Visite guidée (reprise de KreyolKeyb 23.3.0, dictée en plus) : voir VisiteGuidee.kt -->

@@ -981,6 +981,13 @@
     <string name="act_voir_site">Visit the INLL website</string>
     <string name="act_source">Source: Institut national des langues Luxembourg, inll.lu. The news is loaded from its website when you open this page.</string>
     <!-- Wierderbuch sur tablette : le panneau de la fiche, vide -->
+    <string name="wb_sous_titre">Search in Luxembourgish or in French.</string>
+    <string name="wb_titre">Wierderbuch</string>
+    <string name="wb_par_ou_commencer">WHERE TO START</string>
+    <string name="wb_porte_courants">The most common words</string>
+    <string name="wb_porte_courants_detail">the ones you meet everywhere</string>
+    <string name="wb_porte_cartes">The words on your cards</string>
+    <string name="wb_ouvrir_la_fiche">Open the entry  ›</string>
     <string name="wb_choisir_un_mot">Tap a word in the list to open its entry here.</string>
     <string name="wb_voir_ma_carte">🎴 See my card in Mäi Carnet</string>
     <!-- Visite guidée (reprise de KreyolKeyb 23.3.0, dictée en plus) : voir VisiteGuidee.kt -->

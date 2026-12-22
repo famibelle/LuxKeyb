@@ -5647,10 +5647,10 @@ class SettingsActivity : AppCompatActivity() {
      * demande la dernière bande de [MotDuJour]. Le tirage du mot du jour a
      * besoin de l'ordre, que `formesCanoniques` perd en se rangeant par clé.
      */
-    private var formesEnTete: List<String> = emptyList()
+    internal var formesEnTete: List<String> = emptyList()
 
     /** Le mot du jour une fois lu, pour la pochette et le lien vers le Wierderbuch. */
-    private var motDuJourForme: String? = null
+    internal var motDuJourForme: String? = null
 
     /**
      * Ce qui montre le mot du jour ailleurs que là où sa pochette s'ouvre :
@@ -5675,7 +5675,7 @@ class SettingsActivity : AppCompatActivity() {
      * Forme d'un mot telle que le dictionnaire l'écrit, majuscule des noms
      * comprise. Repli sur le mot lui-même si le dictionnaire ne le connaît pas.
      */
-    private fun formeAffichee(mot: String): String {
+    internal fun formeAffichee(mot: String): String {
         getTotalDictionaryWords()
         return formesCanoniques[mot.lowercase()] ?: mot
     }
@@ -6073,7 +6073,7 @@ class SettingsActivity : AppCompatActivity() {
      * sur tout le dictionnaire, pour le jour où les neuf mille premières
      * formes seront toutes écrites.
      */
-    private fun getWordOfTheDay(): Pair<String, Int> {
+    internal fun getWordOfTheDay(): Pair<String, Int> {
         return try {
             val usageFile = File(filesDir, "luxemburgish_dict_with_usage.json")
             val usage = if (usageFile.exists()) JSONObject(usageFile.readText()) else null
@@ -14230,6 +14230,12 @@ class SettingsActivity : AppCompatActivity() {
             androidx.lifecycle.ViewModelProvider(this)[FicheOuverte::class.java]
         }
         private lateinit var conteneurResultats: LinearLayout
+
+        /** L'écran d'arrivée, montré tant que le champ est vide (74.5.0). */
+        private lateinit var accueilWierderbuch: LinearLayout
+
+        /** L'écran d'arrivée est en train de se préparer sur un fil de fond. */
+        private var accueilEnPreparation = false
         private lateinit var tvEtat: TextView
 
         // La recherche parcourt 20 000 entrées : à la vitesse de frappe, c'est
@@ -14256,11 +14262,11 @@ class SettingsActivity : AppCompatActivity() {
             }
 
             colonne.addView(TextView(activity).apply {
-                text = "📚 Wierderbuch"
-                textSize = 22f
+                text = getString(R.string.wb_titre)
+                textSize = 24f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.parseColor("#1976D2"))
-                setPadding(0, 0, 0, 8)
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
+                setPadding(0, 0, 0, enDp(2))
             })
 
             // Les gloses (2,7 Mo), les exemples (2,6 Mo) et les articles partent
@@ -14284,11 +14290,11 @@ class SettingsActivity : AppCompatActivity() {
             }.start()
 
             colonne.addView(TextView(activity).apply {
-                text = getString(R.string.sa_tapez_un_mot_luxembourgeois_ou)
+                text = getString(R.string.wb_sous_titre)
                 textSize = 14f
-                setTextColor(Color.parseColor("#666666"))
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                 setLineSpacing(0f, 1.2f)
-                setPadding(0, 0, 0, 20)
+                setPadding(0, 0, 0, enDp(14))
             })
 
             champRecherche = EditText(activity).apply {
@@ -14304,8 +14310,15 @@ class SettingsActivity : AppCompatActivity() {
                 setHintTextColor(Color.parseColor("#BBBBBB"))
                 setSingleLine(true)
                 imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
-                setPadding(24, 20, 24, 20)
-                setBackgroundColor(Color.WHITE)
+                setPadding(enDp(16), enDp(14), enDp(16), enDp(14))
+                background = Matiere.creux(activity, 14f)
+                compoundDrawablePadding = enDp(10)
+                setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    R.drawable.ic_recherche, 0, 0, 0
+                )
+                compoundDrawableTintList = android.content.res.ColorStateList.valueOf(
+                    Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+                )
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -14324,6 +14337,18 @@ class SettingsActivity : AppCompatActivity() {
                 })
             }
             colonne.addView(champRecherche)
+
+            // L'écran d'arrivée : ce qu'on voit tant qu'on n'a rien tapé.
+            // Un dictionnaire ouvert sur un champ vide ne dit pas ce qu'il
+            // sait ; celui-ci montre le mot du jour et deux portes d'entrée.
+            accueilWierderbuch = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = enDp(16) }
+            }
+            colonne.addView(accueilWierderbuch)
 
             tvEtat = TextView(activity).apply {
                 textSize = 15f
@@ -14436,6 +14461,18 @@ class SettingsActivity : AppCompatActivity() {
             val activity = activity as? SettingsActivity ?: return
             conteneurResultats.removeAllViews()
 
+            // Rien de tapé : l'écran d'arrivée prend la place de la liste.
+            accueilWierderbuch.visibility =
+                if (requete.isBlank()) View.VISIBLE else View.GONE
+            if (requete.isBlank()) {
+                conteneurResultats.removeAllViews()
+                tvEtat.text = ""
+                tvEtat.setOnClickListener(null)
+                tvEtat.setTextColor(Color.parseColor("#999999"))
+                construireAccueil(activity)
+                return
+            }
+
             var nettoyee = TranslationDictionary.nettoyerRequete(requete)
 
             // Le LOD n'a aucune entrée en chiffres : « 11 » ne trouvait rien.
@@ -14471,6 +14508,261 @@ class SettingsActivity : AppCompatActivity() {
 
             resultats.forEachIndexed { rang, resultat ->
                 conteneurResultats.addView(ligneResultat(activity, resultat, rang))
+            }
+        }
+
+        /**
+         * L'écran d'arrivée du dictionnaire.
+         *
+         * Il ne montre que ce que les données portent vraiment : le sens, la
+         * nature et l'exemple du LOD. Ni prononciation, ni niveau, ni
+         * enregistrement : nous ne les avons pas, et un dictionnaire qui
+         * invente ces lignes-là ne vaut plus rien.
+         */
+        private fun construireAccueil(activity: SettingsActivity) {
+            if (accueilWierderbuch.childCount > 0 || accueilEnPreparation) return
+            accueilEnPreparation = true
+            val ctx = activity.applicatifDansLaLangue()
+            // Ce qui ne demande rien aux données paraît tout de suite : sur un
+            // premier lancement, les gloses mettent une minute à s'analyser et
+            // l'onglet restait vide tout ce temps.
+            garnirAccueil(activity, null, null, null, 0)
+            // Les gloses (2,7 Mo) sont encore en train de s'analyser quand le
+            // ViewPager construit cet onglet à côté de l'accueil : chercher
+            // une fiche ici, sur le fil principal, attend le verrou de
+            // `charger` et Android propose de fermer l'appli. Tout ce qui lit
+            // les données se fait donc à côté, et seules les vues reviennent.
+            Thread {
+                // L'accueil tire le mot sur son propre fil : à l'ouverture,
+                // les deux onglets se construisent ensemble et le nôtre
+                // arrive souvent le premier. On le tire donc aussi, plutôt
+                // que de montrer une carte au hasard de la course.
+                val forme = (
+                    activity.motDuJourForme
+                        ?: activity.formeAffichee(activity.getWordOfTheDay().first)
+                            .also { activity.motDuJourForme = it }
+                    ).takeIf { MotDuJour.estOuverte(ctx) }
+                val duJour = forme?.let { TranslationDictionary.fiche(ctx, it) }
+                val nature = duJour?.let { TranslationDictionary.categorie(ctx, it.mot) }
+                val exemple = duJour?.let {
+                    TranslationDictionary.exemplesTraduits(ctx, it).firstOrNull()
+                }
+                val cartes = com.example.kreyolkeyboard.carnet.Carnet.cartes(ctx).size
+                activity.runOnUiThread {
+                    if (!isAdded) return@runOnUiThread
+                    // La carte du mot du jour passe en tête, la porte des
+                    // cartes à la fin : les deux ont dû attendre le disque.
+                    if (duJour != null) {
+                        accueilWierderbuch.addView(
+                            carteMotDuJour(activity, duJour, nature, exemple), 0
+                        )
+                    }
+                    // Avant le conseil, qui ferme l'écran.
+                    if (cartes > 0) accueilWierderbuch.addView(
+                        porteDesCartes(activity, cartes),
+                        maxOf(0, accueilWierderbuch.childCount - 1)
+                    )
+                }
+            }.start()
+        }
+
+        private fun garnirAccueil(
+            activity: SettingsActivity,
+            duJour: TranslationDictionary.Resultat?,
+            nature: Int?,
+            exemple: TranslationDictionary.Exemple?,
+            cartes: Int
+        ) {
+            val ctx = activity
+
+            accueilWierderbuch.addView(Matiere.surtitre(ctx, getString(R.string.wb_par_ou_commencer)).apply {
+                (layoutParams as? LinearLayout.LayoutParams)?.topMargin = enDp(20)
+            })
+
+            accueilWierderbuch.addView(porte(
+                activity,
+                getString(R.string.wb_porte_courants),
+                getString(R.string.wb_porte_courants_detail)
+            ) {
+                val mots = activity.formesEnTete.take(300)
+                    .map { TranslationDictionary.fiche(ctx, it) }
+                    .filter { it.glose.isNotBlank() }
+                    .take(40)
+                afficherListe(activity, getString(R.string.wb_porte_courants), mots)
+            })
+
+            accueilWierderbuch.addView(TextView(ctx).apply {
+                text = getString(R.string.sa_tapez_un_mot_luxembourgeois_ou)
+                textSize = 13f
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                setLineSpacing(0f, 1.2f)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = enDp(14) }
+            })
+        }
+
+        /** La porte des mots gagnés dans les jeux, quand il y en a. */
+        private fun porteDesCartes(activity: SettingsActivity, cartes: Int): View {
+            val ctx = activity.applicatifDansLaLangue()
+            return porte(
+                activity,
+                getString(R.string.wb_porte_cartes),
+                resources.getQuantityString(R.plurals.cartes, cartes, cartes)
+            ) {
+                val mots = com.example.kreyolkeyboard.carnet.Carnet.cartes(ctx)
+                    .sortedByDescending { it.premiereFois }.take(40)
+                    .map { TranslationDictionary.fiche(ctx, it.forme) }
+                afficherListe(activity, getString(R.string.wb_porte_cartes), mots)
+            }
+        }
+
+        /** Une porte d'entrée : un titre, une ligne de détail, un chevron. */
+        private fun porte(
+            activity: SettingsActivity,
+            titre: String,
+            detail: String,
+            action: () -> Unit
+        ): View = LinearLayout(activity).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = Matiere.papier(activity, 14f)
+            setPadding(enDp(16), enDp(14), enDp(16), enDp(14))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = enDp(10) }
+            isClickable = true
+            setOnClickListener { action() }
+            addView(LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+                addView(TextView(activity).apply {
+                    text = titre
+                    textSize = 16f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE))
+                })
+                addView(TextView(activity).apply {
+                    text = detail
+                    textSize = 14f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                })
+            })
+            addView(TextView(activity).apply {
+                text = "›"
+                textSize = 20f
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+            })
+        }
+
+        /** Une liste toute faite, à la place des résultats d'une recherche. */
+        private fun afficherListe(
+            activity: SettingsActivity,
+            titre: String,
+            resultats: List<TranslationDictionary.Resultat>
+        ) {
+            accueilWierderbuch.visibility = View.GONE
+            conteneurResultats.removeAllViews()
+            // Le titre de la liste ramène à l'écran d'arrivée : le champ est
+            // vide, rien d'autre ne l'y ramènerait.
+            tvEtat.text = "\u2039  " + titre
+            tvEtat.setTextColor(Matiere.couleur(Matiere.ENCRE))
+            tvEtat.setOnClickListener {
+                tvEtat.setOnClickListener(null)
+                tvEtat.setTextColor(Color.parseColor("#999999"))
+                afficherResultats("")
+            }
+            resultats.forEachIndexed { rang, resultat ->
+                conteneurResultats.addView(ligneResultat(activity, resultat, rang))
+            }
+            rootView?.post { rootView?.fullScroll(View.FOCUS_UP) }
+        }
+
+        /**
+         * Le mot du jour, en grand, une fois sa pochette ouverte sur Haut.
+         *
+         * Avant qu'elle le soit, rien ici : le mot se découvre à l'accueil, et
+         * le dictionnaire n'a pas à vendre la mèche.
+         */
+        private fun carteMotDuJour(
+            activity: SettingsActivity,
+            resultat: TranslationDictionary.Resultat,
+            nature: Int?,
+            exemple: TranslationDictionary.Exemple?
+        ): View {
+            val bleu = Color.parseColor("#003876")
+            val pale = Color.parseColor("#C8DCF0")
+            return LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                background = GradientDrawable().apply {
+                    cornerRadius = enDp(16).toFloat()
+                    setColor(bleu)
+                }
+                setPadding(enDp(18), enDp(16), enDp(18), enDp(16))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                isClickable = true
+                setOnClickListener { ouvrirFiche(activity, resultat) }
+
+                addView(TextView(activity).apply {
+                    text = getString(R.string.sa_mot_du_jour)
+                    textSize = 12f
+                    letterSpacing = 0.1f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(pale)
+                })
+                addView(TextView(activity).apply {
+                    text = resultat.mot
+                    textSize = 30f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Color.WHITE)
+                    setPadding(0, enDp(6), 0, 0)
+                })
+                if (resultat.glose.isNotBlank()) addView(TextView(activity).apply {
+                    text = resultat.glose
+                    textSize = 18f
+                    setTextColor(pale)
+                    setLineSpacing(0f, 1.15f)
+                })
+                nature?.let { code ->
+                    addView(TextView(activity).apply {
+                        text = getString(code)
+                        textSize = 14f
+                        setTextColor(pale)
+                        setPadding(0, enDp(2), 0, 0)
+                    })
+                }
+                exemple?.let { ex ->
+                    addView(TextView(activity).apply {
+                        text = TranslationDictionary.enGras(
+                            ex.phrase, ex.phrase, ex.vedettes, resultat.formes + resultat.mot
+                        )
+                        textSize = 16f
+                        setTextColor(Color.WHITE)
+                        setLineSpacing(0f, 1.2f)
+                        setPadding(0, enDp(14), 0, 0)
+                    })
+                    ex.traduction?.takeIf { it.isNotBlank() }?.let { fr ->
+                        addView(TextView(activity).apply {
+                            text = fr
+                            textSize = 14f
+                            setTextColor(pale)
+                            setLineSpacing(0f, 1.2f)
+                        })
+                    }
+                }
+                addView(TextView(activity).apply {
+                    text = getString(R.string.wb_ouvrir_la_fiche)
+                    textSize = 16f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Color.WHITE)
+                    setPadding(0, enDp(16), 0, 0)
+                })
             }
         }
 

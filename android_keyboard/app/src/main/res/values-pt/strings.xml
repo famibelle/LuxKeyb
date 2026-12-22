@@ -972,6 +972,13 @@
     <string name="act_voir_site">Abrir o site do INLL</string>
     <string name="act_source">Fonte: Institut national des langues Luxembourg, inll.lu. As notícias são carregadas a partir do site quando abre esta página.</string>
     <!-- Wierderbuch sur tablette : le panneau de la fiche, vide -->
+    <string name="wb_sous_titre">Procure em luxemburguês ou em francês.</string>
+    <string name="wb_titre">Wierderbuch</string>
+    <string name="wb_par_ou_commencer">POR ONDE COMEÇAR</string>
+    <string name="wb_porte_courants">As palavras mais comuns</string>
+    <string name="wb_porte_courants_detail">as que se encontram por toda a parte</string>
+    <string name="wb_porte_cartes">As palavras dos seus cartões</string>
+    <string name="wb_ouvrir_la_fiche">Abrir a ficha  ›</string>
     <string name="wb_choisir_un_mot">Toque numa palavra da lista para abrir a ficha aqui.</string>
     <string name="wb_voir_ma_carte">🎴 Ver a minha carta no Mäi Carnet</string>
     <!-- Visite guidée (reprise de KreyolKeyb 23.3.0, dictée en plus) : voir VisiteGuidee.kt -->
