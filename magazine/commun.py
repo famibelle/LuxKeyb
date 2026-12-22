@@ -76,11 +76,13 @@ def vign(nom, c=None, vb='-56 -56 112 112', st='width:22mm;height:22mm'):
 
 
 # ---------- la carte du numéro ----------
-# Kuch, telle qu'elle est imprimée (cartes-imprimables/boite/liste.csv, n° 028).
-# Pour changer de carte : ce dictionnaire, puis cartes/c<n>.jpg de chaque numéro.
-KUCH = dict(n=28, mot='Kuch', sens='gâteau', force=4, cout=1, rarete='Peu commun', etoiles=2, paquet='Iessen')
-_l = next(l.split(',') for l in (Path(__file__).resolve().parent.parent / 'cartes-imprimables/boite/liste.csv').read_text().splitlines() if l.startswith('028,'))
-assert _l == ['028', KUCH['mot'], KUCH['paquet'], 'nom', str(KUCH['force']), str(KUCH['cout']), KUCH['rarete'], KUCH['sens']], _l
+# Kanéngchen, telle qu'elle est imprimée (cartes-imprimables/boite/liste.csv, n° 014).
+# Pour changer de carte : cette ligne, cartes/c<n>.jpg de chaque numéro, et les textes des trois pages.
+# Ce mot de dix lettres, très rare, n'est tiré par aucun jeu de l'application (ni grille, ni
+# phrase, ni tirage) : la carte vient du code de la boîte, ou d'un ami qui la cède.
+BOITE = [l.split(',') for l in (Path(__file__).resolve().parent.parent / 'cartes-imprimables/boite/liste.csv').read_text().splitlines()]
+assert ['014', 'Kanéngchen', 'Déieren', 'nom', '10', '3', 'Très rare', 'lapin'] in BOITE
+assert ['027', 'Ënn', 'Iessen', 'nom', '3', '1', 'Très rare', 'oignon'] in BOITE      # la comparaison des étoiles
 # où est chaque information sur la carte (mm, format 63 × 88), et de quel côté sort son repère
 REPERES = dict(force=(5, 9, 'g'), nom=(12, 41, 'g'), nature=(21.2, 51.5, 'g'), cout=(9.8, 75, 'g'), etoiles=(58.6, 84.3, 'd'))
 def carte_lue(n, x, y, l, reperes):

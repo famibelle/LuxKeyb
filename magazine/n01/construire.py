@@ -90,14 +90,14 @@ pages.append('<i data-titre="Les animaux, suite" hidden=""></i>' + '<img src="..
              + f'<div class="bulle" style="left:92mm;top:266mm;width:106mm"><b>d\'Déier</b> : l\'animal. <b>d\'Déieren</b> : les animaux.</div>')
 
 # 6 la carte
-BOUGIES = [(3, 'dräi'), (4, 'véier'), (5, 'fënnef')]      # le gâteau de la carte a cinq bougies
-pages.append(tete('La carte du numéro', 'Une carte du jeu Wuertduell, à découvrir dans chaque magazine.', VIOLET) + carte_lue(28, 24, 54, 84, ('force', 'nom', 'etoiles'))
- + boite(126, 52, 72, 62, """<div class="gros">de Kuch</div><div class="gsens" style="margin-bottom:3mm">le gâteau</div>
-<table class="fiche"><tr><td style="width:36mm">Un gâteau</td><td><b>e Kuch</b></td></tr><tr><td>Deux gâteaux</td><td><b>zwee Kuchen</b></td></tr></table>""")
- + boite(126, 118, 72, 60, lecture([('La Force', 'Compte les lettres : K, U, C, H. Il y en a 4 !'), ('Le mot', 'Lis-le à voix haute.'), ('Les étoiles', 'Deux sur cinq : elle est peu commune.')]))
- + boite(12, 184, 186, 33, '<h3>Regarde bien le gâteau : combien de bougies ?</h3><div class="ch" style="font-size:15pt">' + ''.join(f'<div style="flex-direction:row;gap:3mm;justify-content:center"><span class="chif" style="margin:0">{n}</span><b>{w}</b><i style="margin:0"></i></div>' for n, w in BOUGIES) + '</div>', 'enc or')
- + boite(12, 224, 100, 53, "<h3>Où la trouver ?</h3><p><b>Dans la boîte</b> de départ du Wuertduell : c'est la carte n° 028. On peut la précommander.</p><p style='margin:0'><b>Dans l'application</b> : trouve le mot dans Kräizwuert, Wuertplaz ou Wuertlück.</p>", 'enc', 'font-size:12.6pt')
- + boite(118, 224, 80, 53, '<h3>Dessine ton gâteau</h3>', 'cadre'))
+CIELC = [('soleil', 'den Dag', 'le jour', SOLEIL), ('lune', "d'Nuecht", 'la nuit', NUIT)]      # une carte très rare est toujours peinte la nuit
+pages.append(tete('La carte du numéro', 'Une carte très rare du jeu Wuertduell !', VIOLET) + carte_lue(14, 24, 54, 84, ('force', 'nom', 'etoiles'))
+ + boite(126, 52, 72, 62, """<div class="gros" style="font-size:27pt">d'Kanéngchen</div><div class="gsens" style="margin-bottom:3mm">le lapin</div>
+<table class="fiche" style="font-size:13.4pt"><tr><td style="width:24mm">Un lapin</td><td><b>eng Kanéngchen</b></td></tr><tr><td>Des lapins</td><td><b>Kanéngercher</b></td></tr></table>""")
+ + boite(126, 118, 72, 62, lecture([('La Force', 'Compte les lettres du mot : il y en a 10 !'), ('Le mot', 'Lis-le à voix haute.'), ('Les étoiles', 'Quatre sur cinq : elle est très rare, avec un cadre en or.')]))
+ + boite(12, 184, 186, 33, '<h3>Regarde le ciel de la carte : quel moment est-ce ?</h3><div class="ch" style="font-size:15pt;grid-template-columns:1fr 1fr">' + ''.join(f'<div style="flex-direction:row;gap:4mm;justify-content:center">{vign(n, c, st="width:15mm;height:15mm")}<span><b>{w}</b><small style="display:block">{f}</small></span><i style="margin:0"></i></div>' for n, w, f, c in CIELC) + '</div>', 'enc or')
+ + boite(12, 224, 100, 53, "<h3>Où la trouver ?</h3><p><b>Dans la boîte</b> de départ du Wuertduell : c'est la carte n° 014. On peut la précommander.</p><p style='margin:0'><b>Dans l'application</b>, aucun jeu ne la donne. Scanne le code de la boîte avec un adulte, ou demande à un ami de te la céder.</p>", 'enc', 'font-size:12.4pt')
+ + boite(118, 224, 80, 53, '<h3>Dessine ton lapin</h3>', 'cadre'))
 
 # 7-8 regarde bien : la scène et ses questions partagent les mêmes données
 def scene():
@@ -250,9 +250,9 @@ pages.append(tete('Les mots mêlés', "Trouve les 8 animaux : de gauche à droit
 # 16 solutions et fin
 r1 = ' '.join(f'<span class="sol"><b>{i}</b> {q[3]}</span>' for i, q in enumerate(QUEST, 1))
 pages.append(tete('Les solutions', '', GRIS)
- + boite(12, 36, 112, 28, f'<h3>Page 3 : le message caché</h3><p><b>{PHRASE.capitalize().replace("déiere", "Déiere")}.</b><br>{SENS}.</p>') + boite(12, 60, 112, 16, f'<h3>Page 6 : les bougies</h3><p><b>{BOUGIES[2][1]}</b>, cinq.</p>') + boite(12, 80, 112, 32, f'<h3>Page 8 : as-tu bonne mémoire ?</h3><p>{r1}</p>')
+ + boite(12, 36, 112, 28, f'<h3>Page 3 : le message caché</h3><p><b>{PHRASE.capitalize().replace("déiere", "Déiere")}.</b><br>{SENS}.</p>') + boite(12, 60, 112, 16, f'<h3>Page 6 : le ciel de la carte</h3><p><b>{CIELC[1][1]}</b>, {CIELC[1][2]}.</p>') + boite(12, 80, 112, 32, f'<h3>Page 8 : as-tu bonne mémoire ?</h3><p>{r1}</p>')
  + boite(132, 36, 66, 74, '<h3>Page 15 : les mots mêlés</h3>' + svg('0 0 100 100', grid(True), 'width:62mm;height:62mm'))
- + orne('nuit', 'nuit') + boite(12, 116, 186, 74, f'''<h2>Pour les parents</h2><p>Dans ce numéro, votre enfant découvre dix animaux, les nombres de 1 à 5, trois couleurs et les parties du corps, en luxembourgeois. Lisez les mots à voix haute ensemble : c'est la meilleure façon de les retenir.</p>
+ + orne('nuit', 'nuit') + boite(12, 116, 186, 74, f'''<h2>Pour les parents</h2><p>Dans ce numéro, votre enfant découvre dix animaux, les nombres de 1 à 3, trois couleurs et les parties du corps, en luxembourgeois. Lisez les mots à voix haute ensemble : c'est la meilleure façon de les retenir.</p>
 <p>Le <b>Wuertduell</b> est un jeu de cartes pour apprendre des mots en jouant. La règle complète est sur le site.</p><p>Et pour vous, <b>De Lëtzebuerger Clavier</b> : un clavier gratuit pour écrire le luxembourgeois sur votre téléphone. Ce que vous tapez reste sur votre téléphone.</p><img class="qr" src="../../docs/assets/qr-luxkeyb-site.png">''', 'enc par')
  + boite(12, 198, 186, 50, f'<h2>Dans le prochain numéro</h2><div class="gros" style="font-size:30pt">Iessen !</div><p style="font-size:14pt;margin:1mm 0">Les mots de la cuisine, cet été.</p>', 'proch')
  + plein(m('gateau', 128, 224, 32, '#fff', bord=False) + m('pomme', 156, 226, 24, SOLEIL, bord=False) + m('banane', 180, 226, 26, SOLEIL, bord=False))
