@@ -1922,52 +1922,20 @@ class SettingsActivity : AppCompatActivity() {
             14f, gris
         ).apply { setPadding(0, 0, 0, enDp(14)) })
 
-        // 1. Les cartes à revoir. Le nombre est celui de la file du jour,
-        // plafonnée comme dans Spiller : jamais l'arriéré (voir majBanniereCarnet).
-        val total = Carnet.taille(this)
-        val dues = Carnet.aRevoir(this)
-        val violet = Carnet.COULEUR
-        colonne.addView(carteAccueil(violet).apply {
-            val blanc = Color.WHITE
-            val pale = Color.parseColor("#E8E0FF")
-            when {
-                dues > 0 -> {
-                    addView(texteAccueil(
-                        resources.getQuantityString(R.plurals.accueil_cartes_a_revoir, dues, dues),
-                        20f, blanc, gras = true))
-                    addView(texteAccueil(getString(R.string.sa_quelques_minutes_suffisent), 14f, pale))
-                    addView(boutonAccueil(getString(R.string.sa_reviser_maintenant), blanc, violet) {
-                        lancerRevisionDepuisAccueil()
-                    })
-                    setOnClickListener { lancerRevisionDepuisAccueil() }
-                }
-                total > 0 -> {
-                    addView(texteAccueil(getString(R.string.sa_rien_revoir_aujourd_hui), 20f, blanc, gras = true))
-                    addView(texteAccueil(
-                        resources.getQuantityString(R.plurals.accueil_cartes_carnet, total, total),
-                        14f, pale))
-                    addView(boutonAccueil(getString(R.string.sa_gagner_autres_cartes), blanc, violet) { ouvrirSpiller() })
-                    setOnClickListener { ouvrirSpiller() }
-                }
-                else -> {
-                    addView(texteAccueil(getString(R.string.sa_votre_carnet_est_vide), 20f, blanc, gras = true))
-                    addView(texteAccueil(
-                        getString(R.string.sa_chaque_mot_trouve_dans_un), 14f, pale))
-                    addView(boutonAccueil(getString(R.string.sa_jouer), blanc, violet) { ouvrirSpiller() })
-                    setOnClickListener { ouvrirSpiller() }
-                }
-            }
-        })
-
-        // 2. Le mot du jour, rempli en arrière-plan. Tant que sa pochette
+        // 1. Le mot du jour, rempli en arrière-plan. Tant que sa pochette
         // n'est pas déchirée, la carte ne montre pas le mot : elle montre la
-        // pochette, et c'est en l'ouvrant qu'on le découvre.
+        // pochette, et c'est en l'ouvrant qu'on le découvre. Elle passe en
+        // tête depuis la 74.1.0 : c'est le geste du jour, celui pour lequel
+        // on ouvre l'application, et il ne prend que deux secondes.
         val tvMot = texteAccueil("…", 30f, encre, gras = true)
         val tvGlose = texteAccueil("", 16f, gris).apply { visibility = View.GONE }
         val carteMot = carteAccueil(Color.WHITE)
         garnirCarteDuMotDuJour(carteMot, tvMot, tvGlose)
         motDuJourAReveler["accueil"] = { garnirCarteDuMotDuJour(carteMot, tvMot, tvGlose) }
         colonne.addView(carteMot)
+
+        // 2. Les cartes à revoir, montrées plutôt qu'annoncées.
+        colonne.addView(sectionARevoir())
 
         // 3. Le dernier jeu. « Rejouer » et non « Reprendre » : le jeu repart
         // d'une partie neuve, chaque grille étant calculée pour l'écran.
@@ -1994,22 +1962,14 @@ class SettingsActivity : AppCompatActivity() {
             setOnClickListener { ouvrirSpiller(nomJeu) }
         })
 
-        // 4. La progression, remplie en arrière-plan
-        val tvNiveau = texteAccueil("…", 18f, encre, gras = true)
-        val tvReste = texteAccueil("", 14f, gris)
-        val zoneBarre = FrameLayout(this)
-        colonne.addView(carteAccueil(Color.WHITE).apply {
-            addView(tvNiveau)
-            addView(zoneBarre)
-            addView(tvReste)
-            setOnClickListener { allerAOnglet(TAB_STATS) }
-        })
+        // La progression a quitté l'accueil en 74.1.0 : elle est le sujet
+        // entier de « Mäi Lëtzebuergesch », et sa carte restait souvent sur
+        // ses points de suspension, le temps que le fichier d'usage soit lu.
 
         Thread {
             val (mot, _) = getWordOfTheDay()
             val forme = formeAffichee(mot)
             val glose = TranslationDictionary.traduire(this, mot)
-            val decouverts = loadVocabularyStats().wordsDiscovered
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 motDuJourForme = forme
@@ -2027,21 +1987,133 @@ class SettingsActivity : AppCompatActivity() {
                 // déjà ouverte, et montrait le nouveau mot sans pochette. Le
                 // tirage vient de sceller la sienne (72.0.1).
                 garnirCarteDuMotDuJour(carteMot, tvMot, tvGlose)
-
-                val niveau = LuxLevels.LEVELS[getCurrentLevelIndex(decouverts)]
-                tvNiveau.text = "${niveau.emoji}  ${niveau.name}"
-                creerBarreNiveau(decouverts)?.let { zoneBarre.addView(it) }
-                val (suivant, reste) = getNextLevelInfo(decouverts)
-                tvReste.text = if (reste <= 0) getString(R.string.sa_vous_avez_atteint_le_plus)
-                    else resources.getQuantityString(R.plurals.encore_mots_avant, reste, nombre(reste), suivant) + " ›"
             }
         }.start()
 
-        // Sur une tablette couchée, les quatre cartes tiennent en deux rangées
-        // sous la salutation et la date.
+        // Sur une tablette couchée, les cartes tiennent en deux rangées sous
+        // la salutation et la date.
         if (DeuxColonnes.actives(this)) DeuxColonnes.parPaires(colonne, 2)
 
         return colonne
+    }
+
+    /**
+     * Les cartes à revoir aujourd'hui, montrées plutôt qu'annoncées.
+     *
+     * Jusqu'à la 74.0.0, l'accueil disait « 12 cartes à revoir » sur un aplat
+     * violet. On ne voyait pas une seule carte, alors que ce sont elles qu'on
+     * vient chercher, et c'est le seul endroit de l'application où le carnet
+     * se montre sans qu'on l'ouvre. Trois vignettes, les mêmes que dans le
+     * carnet et l'Adventskalenner ([CarteCarnet.vignette]), et le compte à
+     * droite du surtitre pour celles qui ne tiennent pas.
+     *
+     * Elles se préparent sur un fil : [CarteCarnet.contenu] lit le
+     * dictionnaire et ses exemples, ce qui figerait l'onglet à chaque retour.
+     */
+    private fun sectionARevoir(): View {
+        val bloc = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(4); bottomMargin = enDp(12) }
+        }
+        val file = Carnet.file(this)
+        val total = Carnet.taille(this)
+
+        // Rien à revoir : une carte de papier, et l'invitation à en gagner.
+        if (file.isEmpty()) {
+            bloc.addView(carteAccueil(Matiere.couleur(Matiere.PAPIER)).apply {
+                val encre = Matiere.couleur(Matiere.ENCRE)
+                val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+                if (total > 0) {
+                    addView(texteAccueil(getString(R.string.sa_rien_revoir_aujourd_hui), 20f, encre, gras = true))
+                    addView(texteAccueil(
+                        resources.getQuantityString(R.plurals.accueil_cartes_carnet, total, total), 14f, gris))
+                    addView(boutonAccueil(getString(R.string.sa_gagner_autres_cartes),
+                        Carnet.COULEUR, Color.WHITE) { ouvrirSpiller() })
+                } else {
+                    addView(texteAccueil(getString(R.string.sa_votre_carnet_est_vide), 20f, encre, gras = true))
+                    addView(texteAccueil(getString(R.string.sa_chaque_mot_trouve_dans_un), 14f, gris))
+                    addView(boutonAccueil(getString(R.string.sa_jouer),
+                        Carnet.COULEUR, Color.WHITE) { ouvrirSpiller() })
+                }
+                setOnClickListener { ouvrirSpiller() }
+            })
+            return bloc
+        }
+
+        val dues = Carnet.aRevoir(this)
+        bloc.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(Matiere.surtitre(this@SettingsActivity,
+                getString(R.string.accueil_a_revoir_aujourdhui)).apply {
+                layoutParams = LinearLayout.LayoutParams(0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            })
+            addView(texteAccueil(
+                resources.getQuantityString(R.plurals.cartes, dues, dues),
+                14f, Matiere.couleur(Matiere.ENCRE_ATTENUEE), gras = true))
+        })
+
+        // Trois vignettes de front, au plus : au-delà elles deviennent des
+        // timbres où le mot ne se lit plus.
+        val montrees = file.take(3)
+        val ecart = enDp(10)
+        // La largeur utile : l'écran (moins le rail sur tablette) moins les
+        // marges de la colonne de l'accueil.
+        val largeur = LargeurLecture.largeurEcran(this) - enDp(32)
+        val cote = ((largeur - ecart * (montrees.size - 1)) / montrees.size).coerceAtMost(enDp(150))
+        val rangee = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, cote
+            ).apply { topMargin = enDp(2) }
+        }
+        // Les places des cartes, creusées, le temps que le dictionnaire se
+        // charge : au premier lancement il met plusieurs secondes, et sans
+        // elles l'accueil montre un trou entre son surtitre et son bouton.
+        montrees.indices.forEach { i ->
+            rangee.addView(View(this).apply { background = Matiere.creux(this@SettingsActivity, 14f) },
+                LinearLayout.LayoutParams(cote, cote).apply { if (i > 0) marginStart = ecart })
+        }
+        bloc.addView(rangee)
+
+        bloc.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(10) }
+            addView(texteAccueil(getString(R.string.sa_quelques_minutes_suffisent), 14f,
+                Matiere.couleur(Matiere.ENCRE_ATTENUEE)).apply {
+                layoutParams = LinearLayout.LayoutParams(0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            })
+            addView(boutonAccueil(getString(R.string.sa_reviser_maintenant),
+                Carnet.COULEUR, Color.WHITE) {
+                lancerRevisionDepuisAccueil()
+            }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = 0 })
+        })
+
+        val ctx = applicatifDansLaLangue()
+        Thread {
+            TranslationDictionary.charger(ctx)
+            Carnet.preparer(ctx)
+            val contenus = montrees.map { CarteCarnet.contenu(ctx, it) }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                rangee.removeAllViews()
+                contenus.forEachIndexed { i, contenu ->
+                    rangee.addView(CarteCarnet.vignette(this, contenu, cote).apply {
+                        setOnClickListener { lancerRevisionDepuisAccueil() }
+                    }, LinearLayout.LayoutParams(cote, cote).apply {
+                        if (i > 0) marginStart = ecart
+                    })
+                }
+            }
+        }.start()
+        return bloc
     }
 
     /**

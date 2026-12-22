@@ -326,6 +326,7 @@
     <string name="sa_version_sources_des_donnees_licences">Version, data sources, licences</string>
     <string name="sa_quelques_minutes_suffisent">A few minutes is all it takes.</string>
     <string name="sa_reviser_maintenant">Review now</string>
+    <string name="accueil_a_revoir_aujourdhui">"To review today"</string>
     <string name="sa_rien_revoir_aujourd_hui">"✅  Nothing to review today"</string>
     <string name="sa_gagner_autres_cartes">Win more cards</string>
     <string name="sa_votre_carnet_est_vide">"📚  Your collection is empty"</string>

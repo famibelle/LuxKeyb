@@ -322,6 +322,7 @@
     <string name="sa_version_sources_des_donnees_licences">Version, sources des données, licences</string>
     <string name="sa_quelques_minutes_suffisent">Quelques minutes suffisent.</string>
     <string name="sa_reviser_maintenant">Réviser maintenant</string>
+    <string name="accueil_a_revoir_aujourdhui">"À revoir aujourd'hui"</string>
     <string name="sa_rien_revoir_aujourd_hui">"✅  Rien à revoir aujourd\'hui"</string>
     <string name="sa_gagner_autres_cartes">Gagner d\'autres cartes</string>
     <string name="sa_votre_carnet_est_vide">"📚  Votre carnet est vide"</string>

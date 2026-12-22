@@ -322,6 +322,7 @@
     <string name="sa_version_sources_des_donnees_licences">Versioun, Quelle vun den Donnéeën, Lizenzen</string>
     <string name="sa_quelques_minutes_suffisent">E puer Minutte genügen.</string>
     <string name="sa_reviser_maintenant">Elo widderhuelen</string>
+    <string name="accueil_a_revoir_aujourdhui">"Haut ze widderhuelen"</string>
     <string name="sa_rien_revoir_aujourd_hui">"✅  Haut näischt ze widderhuelen"</string>
     <string name="sa_gagner_autres_cartes">Aner Kaarte gewannen</string>
     <string name="sa_votre_carnet_est_vide">"📚  Äre Carnet ass eidel"</string>

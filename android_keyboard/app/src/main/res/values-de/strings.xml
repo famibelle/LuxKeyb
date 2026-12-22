@@ -322,6 +322,7 @@
     <string name="sa_version_sources_des_donnees_licences">Version, Datenquellen, Lizenzen</string>
     <string name="sa_quelques_minutes_suffisent">Ein paar Minuten genügen.</string>
     <string name="sa_reviser_maintenant">Jetzt wiederholen</string>
+    <string name="accueil_a_revoir_aujourdhui">"Heute zu wiederholen"</string>
     <string name="sa_rien_revoir_aujourd_hui">"✅  Heute nichts zu wiederholen"</string>
     <string name="sa_gagner_autres_cartes">Weitere Karten gewinnen</string>
     <string name="sa_votre_carnet_est_vide">"📚  Ihre Sammlung ist leer"</string>
