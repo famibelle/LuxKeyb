@@ -130,6 +130,8 @@ profondeur ni repères à lire sans texte.
 
 ### 1. Le reflet suit l'inclinaison du téléphone
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié. La lampe suit le roulis et le tangage du capteur de pesanteur (formules de la maquette).
+
 **Ce qu'on voit.** De 0,5 à 2 s, la tache de lumière traverse le sachet du
 haut à gauche vers le centre, puis repart. Elle bouge **avec la main**, et
 c'est ce mouvement qui dit « objet brillant » plus que la brillance
@@ -169,6 +171,8 @@ un objet ». À faire en premier.
 
 ### 2. Le voile de lumière qui délave l'image
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié. Voile et point chaud réunis en un seul dégradé, peint en blanc : même image que le mode « écran » pour une lumière blanche.
+
 **Ce qu'on voit.** À 0,5–0,75 s et à 1,5–1,75 s, là où la lumière tombe,
 l'illustration perd sa couleur et son contraste : les personnages bleus
 deviennent presque gris, le jaune du logo pâlit. Ce n'est **pas** un trait
@@ -201,6 +205,8 @@ peuvent être créés une fois et déplacés avec `setLocalMatrix`.
 ---
 
 ### 3. Les plis du film qui s'allument au passage de la lumière
+
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié.
 
 **Ce qu'on voit.** Le plastique n'est pas tendu. À 1,5 s, de petites lignes
 vives et irrégulières apparaissent sur le logo, sur le torse du personnage
@@ -236,6 +242,8 @@ rien à révéler).
 
 ### 4. Les stries de soudure qui scintillent une à une
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié. Soudure du haut en acier brossé.
+
 **Ce qu'on voit.** La soudure du haut est un miroir sombre à stries. Selon
 l'angle, ce sont des points gris (0,6 s) ou des bâtonnets blancs très vifs
 (2,8 s), et l'éclat court le long de la soudure comme une vague. Le bord de
@@ -267,6 +275,8 @@ peut-être mieux qu'un morceau rouge.
 
 ### 5. Une lumière qui change avec l'heure
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié. Teinte prise une fois à l'ouverture.
+
 **Ce qu'on voit.** Le reflet de la vidéo est celui d'une lampe chaude,
 légèrement jaune.
 
@@ -297,6 +307,8 @@ annonce déjà quelque chose : deux annonces se brouilleraient.
 
 ### 6. Un sachet bombé, pincé aux soudures
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié.
+
 **Ce qu'on voit.** Le sachet est gonflé au milieu par les cartes. Il se
 resserre vers les soudures, qui restent plates, et ses bords gauche et droit
 s'assombrissent en tournant vers l'arrière.
@@ -324,6 +336,8 @@ le même `dessinerPochette` : le pincement doit suivre les deux moitiés.
 ---
 
 ### 7. Une légère perspective quand on penche le téléphone
+
+⏳ Pas fait le 2026-12-22 : une perspective sur le canevas transformerait le découpage rectangulaire des deux moitiés en découpage quelconque, ce qui coûte cher sur le A21s ; à mesurer avant.
 
 **Ce qu'on voit.** Le sachet devient un trapèze : le haut s'éloigne (0,75 s)
 puis se rapproche (2 s).
@@ -353,6 +367,8 @@ s'en charge, sans repasser par `onDraw`.
 
 ### 8. L'ombre portée sous le sachet
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié.
+
 **Ce qu'on voit.** L'ombre de la main et du sachet sur la table, en bas de
 l'image.
 
@@ -378,6 +394,8 @@ lui ; la bande qui s'envole n'en a pas (elle est trop loin du fond).
 
 ### 9. Un mouvement de main, pas une boucle
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié.
+
 **Ce qu'on voit.** Les petits mouvements de la main sont irréguliers :
 jamais deux fois le même balancement.
 
@@ -398,6 +416,8 @@ total ne dépasse pas les amplitudes actuelles (4 dp, 1,2°).
 ---
 
 ### 10. Le doigt qui enfonce le film
+
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié. Le creux, son point clair et ses trois plis ; le sachet ne penche pas encore vers le doigt (voir l'idée 7).
 
 **Ce qu'on voit.** Le pouce pince le coin gauche du sachet ; le film se
 plisse autour de lui.
@@ -428,6 +448,8 @@ du 2026-12-21.
 
 ### 11. Des bords irisés aux couleurs du drapeau
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié. Reflet irisé par un dégradé circulaire en mode « écran », sur les seules bandes.
+
 **Ce qu'on voit.** Le pourtour de l'illustration est un cadre métallisé de
 bandes en biais et en courbe (jaune fluo, rose, noir) qui partent des coins.
 Leur couleur change légèrement avec l'angle.
@@ -452,6 +474,8 @@ aucune information, elles peuvent rester discrètes.
 
 ### 12. Un fond métallisé à rayons derrière l'éventail
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié.
+
 **Ce qu'on voit.** Derrière les personnages, un fond argenté avec des rayons
 qui partent du centre.
 
@@ -471,6 +495,8 @@ plis.
 ---
 
 ### 13. Une face en couches : un petit théâtre de papier
+
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié. Trois plans : collines bleu nuit et château, éventail, collines de papier ; ils glissent de 0,35, 0,7 et 1,15 fois le décalage.
 
 **Ce qu'on voit.** Les personnages débordent sur le bandeau du haut, et le
 titre de l'édition passe devant leurs pieds. Ce **chevauchement** donne la
@@ -509,6 +535,8 @@ dessins d'image par frame.
 
 ### 14. Une hiérarchie de lecture en six étages
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié. Textes imprimés en luxembourgeois, à faire relire : « Kaarte fir ze sammelen », « Gewonnen! » (partie gagnée), « Gescannt! » (carte en papier), « Seelen · garantéiert » et « Ganz seelen · garantéiert ». Titres en Fredoka Bold (OFL), réduite au latin : `assets/fonts/sachet_titre.ttf`.
+
 **Ce qu'on voit.** Le sachet se lit de haut en bas, sans hésitation :
 1. le **logo du jeu**, en grand, contour épais et remplissage vif ;
 2. un **bandeau** qui dit ce que c'est (« cartes à jouer à collectionner ») ;
@@ -546,6 +574,8 @@ Les tailles de texte suivent la largeur du sachet, comme aujourd'hui.
 
 ### 15. Un repère dans le coin pour le jeu d'origine
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié. Le pictogramme du jeu (son emoji) sur une pastille sombre.
+
 **Ce qu'on voit.** Une petite pastille « 6+ » dans le coin en haut à droite,
 sur la soudure.
 
@@ -563,6 +593,8 @@ le cartouche reste dans le coin, sans la toucher. Il s'envole avec la bande.
 ---
 
 ### 16. Le bandeau bas, ses coins et la pastille du nombre
+
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié.
 
 **Ce qu'on voit.** En bas, un bandeau gris translucide bordé de deux filets
 blancs, le nombre de cartes **dans un cercle**, puis le texte. Les deux coins
@@ -593,6 +625,8 @@ sont des triangles rouges, et celui de droite porte un emblème ton sur ton,
 
 ### 17. Le reflet ne doit jamais cacher l'essentiel
 
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié.
+
 **Ce qu'on voit.** De 0,75 à 1,25 s, « Pack loisir » et le titre de
 l'édition disparaissent presque sous la lumière.
 
@@ -610,6 +644,8 @@ l'angle.
   skill `design-application`).
 
 ### 18. Animations réduites et performance
+
+✅ Fait le 2026-12-22 dans `carnet/Dechirure.kt` et `carnet/FaceSachet.kt`, d'après la maquette validée par le propriétaire ; pas encore publié. Avec les animations réduites : ni capteur ni souffle, lampe fixe en haut à gauche. Les couches fixes sont rendues une fois et peintes comme motifs dans le contour (aucun `clipPath`).
 
 **Animations réduites** (réglage du système ou de l'appli) : le sachet est
 immobile, éclairé de face, sans perspective, sans scintillement des stries,

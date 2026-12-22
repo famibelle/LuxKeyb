@@ -4,14 +4,24 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapShader
 import android.graphics.Canvas
+import android.graphics.ComposeShader
 import android.graphics.Color
 import android.graphics.DashPathEffect
 import android.graphics.LinearGradient
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
+import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.SweepGradient
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorManager
 import android.graphics.Typeface
 import android.view.MotionEvent
 import android.view.View
@@ -20,6 +30,7 @@ import android.view.ViewGroup
 import android.view.animation.AccelerateInterpolator
 import com.example.kreyolkeyboard.R
 import kotlin.math.abs
+import kotlin.math.exp
 import kotlin.math.max
 
 /**
@@ -49,12 +60,17 @@ class Dechirure(
     /** Le palier le plus haut de la pochette : la couleur de la lumière qui monte (idée 22). */
     private val meilleure: Rarete = Rarete.COMMUN,
     /**
-     * Le nom gravé en or sur le sachet. Celui du jeu imprimé par défaut ; la
-     * pochette du mot du jour porte le sien, voir [TITRE].
+     * Le nom du jeu, en haut du sachet : celui de la partie gagnée, celui du
+     * jeu imprimé pour une carte scannée ([TITRE]), « Dageswuert » pour le
+     * mot du jour.
      */
     private val titre: String = TITRE,
+    /** Le jeu d'où vient la pochette : son pictogramme dans le coin (idée 15). */
+    private val jeu: JeuCarte? = null,
+    /** Le nom de la pochette, en grand et en or : voir [NOM_PARTIE]. */
+    private val nom: String? = null,
     private val surOuverte: () -> Unit
-) : View(context) {
+) : View(context), android.hardware.SensorEventListener {
 
     private val d = resources.displayMetrics.density
     /**
@@ -113,9 +129,17 @@ class Dechirure(
     private val consigne = context.getString(R.string.dechirer_consigne)
     private val compte = context.resources.getQuantityString(R.plurals.dechirer_cartes, nombre, nombre)
 
+    /**
+     * Ce qui ne bouge pas sur le sachet, rendu une fois : voir [FaceSachet].
+     * Tout ce qui est imprimé dessus est en luxembourgeois, comme un objet
+     * du pays ; la consigne et la description pour TalkBack restent dans la
+     * langue de l'appli.
+     */
+    private val sachet = FaceSachet(context, titre, nom, typePochette(meilleure), nombre, jeu?.emoji, SACHET)
+
     init {
         isClickable = true
-        contentDescription = consigne
+        contentDescription = "$consigne. $compte"
         setBackgroundColor(0xE6101418.toInt())
         if (!animations) post { finir() }
     }
@@ -124,10 +148,199 @@ class Dechirure(
         val lw = w * 0.62f
         val lh = lw * 1.42f
         corps.set((w - lw) / 2f, (h - lh) / 2f - 20f * d, (w + lw) / 2f, (h + lh) / 2f - 20f * d)
+        preparerSachet()
     }
 
-    /** La hauteur de la ligne de déchirure, à 15 % du haut de la pochette. */
-    private val ligne get() = corps.top + corps.height() * 0.15f
+    /**
+     * La ligne de déchirure, à 10 % du haut de la pochette : le bas de la
+     * soudure du haut, qui descend jusqu'aux pointillés (propriétaire,
+     * 2026-12-14). Elle était à 15 % ; la maquette du 2026-12-22 l'a remontée
+     * pour laisser la place aux six étages de la face.
+     */
+    private val ligne get() = corps.top + corps.height() * 0.10f
+
+    /** Le haut de la soudure du bas, à la hauteur de la maquette (24 sur 420). */
+    private val basSoudure get() = corps.bottom - corps.height() * 24f / 420f
+
+    // --- La face du sachet (maquette du 2026-12-22, idées 1 à 17 de IDEES-POCHETTE.md) ---
+
+    private val paintFace = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private var shFace: BitmapShader? = null
+    private var shFond: BitmapShader? = null
+    private var shDevant: BitmapShader? = null
+    private var shOmbrage: BitmapShader? = null
+    private var shTextes: BitmapShader? = null
+    private var shStries: BitmapShader? = null
+    private var shPlis: BitmapShader? = null
+    private val matrice = Matrix()
+    /** Le voile de lumière et son point chaud (idée 2), centrés sur l'origine et déplacés par [matrice]. */
+    private var voile: RadialGradient? = null
+    /** Les deux reflets en biais, déplacés le long de la diagonale. */
+    private var biais: LinearGradient? = null
+    /** Le reflet irisé des bords (idée 11), tourné par l'inclinaison. */
+    private var irise: SweepGradient? = null
+    private val paintIrise = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.SCREEN)
+    }
+    /** Les plis et les stries sous la lampe : refaits seulement quand la lampe a bougé. */
+    private var plisAllumes: Shader? = null
+    private var striesAllumees: Shader? = null
+    private var lampeFaiteX = Float.NaN
+    private var lampeFaiteY = Float.NaN
+    private val paintOmbre = Paint(Paint.FILTER_BITMAP_FLAG).apply { color = 0xFF3C1E0A.toInt() }
+
+    /**
+     * La teinte de la lampe, prise une fois à l'ouverture (idée 5) : blanc
+     * bleuté le jour, chaud le soir, bleu la nuit. La pochette ne reste pas
+     * ouverte assez longtemps pour changer d'heure.
+     */
+    private val lampe: Int = run {
+        val h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+        when {
+            h >= 21 || h < 6 -> 0xFFDCE6FF.toInt()
+            h >= 16 -> 0xFFFFE8C2.toInt()
+            else -> 0xFFF4F8FF.toInt()
+        }
+    }
+    /** La nuit, la lampe éclaire moins (k = 0,7 dans la maquette). */
+    private val forceLampe = if (lampe == 0xFFDCE6FF.toInt()) 0.7f else 1f
+
+    /** Les deux moitiés du sachet, refaites seulement quand la déchirure avance. */
+    private val cheminBande = Path()
+    private val cheminCorps = Path()
+    private var cheminsFaits = -1f
+
+    /** Rend la face fixe et les dégradés de la lumière, à la taille du sachet. */
+    private fun preparerSachet() {
+        if (corps.isEmpty) return
+        val l = corps.width()
+        val h = corps.height()
+        val contour = Path()
+        contour.moveTo(0f, 0f)
+        sertiLocal(contour, 0f, 0f, l, true)
+        val haut = ligne - corps.top
+        val bas = basSoudure - corps.top
+        var y = 4f * d
+        while (y < h - 4f * d) { contour.lineTo(l - sachet.retrait(y, haut, bas), y); y += 3f * d }
+        contour.lineTo(l, h)
+        sertiLocal(contour, h, l, 0f, false)
+        y = h - 4f * d
+        while (y > 4f * d) { contour.lineTo(sachet.retrait(y, haut, bas), y); y -= 3f * d }
+        contour.close()
+        sachet.preparer(l, h, contour, haut, bas)
+        fun sh(b: Bitmap?) = b?.let { BitmapShader(it, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
+        shFace = sh(sachet.face); shFond = sh(sachet.fond); shDevant = sh(sachet.devant)
+        shOmbrage = sh(sachet.ombrage); shTextes = sh(sachet.textes)
+        shStries = sh(sachet.stries); shPlis = sh(sachet.plis)
+        val t = lampe and 0xFFFFFF
+        fun a(v: Float) = ((v * forceLampe * 255).toInt().coerceIn(0, 255) shl 24) or t
+        // Le voile (rayon 0,8 de la largeur, 0,35 puis 0,17 à mi-course) et le
+        // point chaud (rayon 0,12, 0,85) réunis en un seul dégradé : un seul
+        // remplissage par image. Peint en blanc par-dessus, ce qui revient au
+        // mode « écran » de la maquette pour une lumière blanche.
+        voile = RadialGradient(
+            0f, 0f, l * 0.8f,
+            intArrayOf(a(0.9f), a(0.29f), a(0.17f), a(0f)),
+            floatArrayOf(0f, 0.15f, 0.45f, 1f), Shader.TileMode.CLAMP
+        )
+        val diag = (l + h) / 2f
+        biais = LinearGradient(
+            0f, 0f, diag, diag,
+            intArrayOf(a(0f), a(0f), a(0.40f), a(0f), a(0f), a(0.60f), a(0f), a(0f)),
+            floatArrayOf(0f, 0.285f, 0.36f, 0.435f, 0.515f, 0.55f, 0.585f, 1f),
+            Shader.TileMode.CLAMP
+        )
+        irise = SweepGradient(
+            0f, 0f,
+            intArrayOf(0x8CFF78A0.toInt(), 0x8CFFE678.toInt(), 0x8C78FFC8.toInt(), 0x9978BEFF.toInt(), 0x8CD28CFF.toInt(), 0x8CFF78A0.toInt()),
+            null
+        )
+        creux = null
+        eclatCreux = null
+        lampeFaiteX = Float.NaN
+        cheminsFaits = -1f
+    }
+
+    /** Le serti d'un bord, dans le repère du sachet : voir [serti]. */
+    private fun sertiLocal(chemin: Path, y: Float, de: Float, a: Float, haut: Boolean) {
+        val pas = 6f * d
+        val sens = if (a > de) 1f else -1f
+        var x = de
+        var i = 0
+        while ((a - x) * sens > 0f) {
+            chemin.lineTo(x, y + (if (i % 2 == 0) 0f else 4f * d) * (if (haut) 1f else -1f))
+            x += pas / 2f * sens; i++
+        }
+        chemin.lineTo(a, y)
+    }
+
+    /**
+     * Le type de pochette, sous son nom (idée 14) : le palier garanti, pour
+     * les seules pochettes qui en ont un à annoncer. Les mots sont ceux du
+     * carnet en luxembourgeois (`rarete_rare`, `rarete_tres_rare`).
+     */
+    private fun typePochette(r: Rarete): String? = when (r) {
+        Rarete.RARE -> "SEELEN · GARANTÉIERT"
+        Rarete.TRES_RARE -> "GANZ SEELEN · GARANTÉIERT"
+        else -> null
+    }
+
+    // --- L'inclinaison du téléphone (idée 1) ---
+
+    private val posture = Posture(this, 0.18f)
+    private var capteurs: SensorManager? = null
+    /** Le roulis et le tangage retenus, de -1 à 1 : ce qui déplace la lampe. */
+    private var roulis = if (animations) 0f else -0.25f
+    private var tangage = if (animations) 0f else -0.2f
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (sachet.face == null) preparerSachet()
+        if (!animations || Pochette.animationsReduites(context)) return
+        val manager = context.getSystemService(Context.SENSOR_SERVICE) as? SensorManager ?: return
+        val capteur = manager.getDefaultSensor(Sensor.TYPE_GRAVITY)
+            ?: manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+            ?: return
+        manager.registerListener(this, capteur, SensorManager.SENSOR_DELAY_UI)
+        capteurs = manager
+    }
+
+    override fun onSensorChanged(evenement: SensorEvent) {
+        posture.echantillon(evenement.values)
+        if (abs(posture.roulis - roulis) < 0.008f && abs(posture.tangage - tangage) < 0.008f) return
+        roulis = posture.roulis
+        tangage = posture.tangage
+        if (!finie) relancer()
+    }
+
+    override fun onAccuracyChanged(capteur: Sensor?, precision: Int) = Unit
+
+    /** Pour les captures : penche le téléphone sans capteur. */
+    internal fun incliner(roulis: Float, tangage: Float) {
+        this.roulis = roulis
+        this.tangage = tangage
+        invalidate()
+    }
+
+    /** Le souffle du reflet, de -0,23 à 0,23 : voir [respirer]. */
+    private var souffle = 0f
+
+    /** La lampe, dans le repère du sachet (formules de la maquette, idée 1). */
+    private val lampeX get() = corps.width() * (0.42f + 0.95f * roulis + 0.6f * souffle)
+    private val lampeY get() = corps.height() * (0.36f + 0.78f * tangage)
+
+    /** Un bruit lent et doux, pour que le sachet bouge comme une main et non comme une boucle (idée 9). */
+    private fun bruitDoux(t: Double): Float =
+        (0.5 * kotlin.math.sin(t * 1.7 + 0.3) + 0.3 * kotlin.math.sin(t * 2.9 + 1.1) + 0.2 * kotlin.math.sin(t * 4.3 + 2.0)).toFloat()
+
+    // --- Le doigt qui enfonce le film (idée 10) ---
+
+    private var doigtX = 0f
+    private var doigtY = 0f
+    private val plisDoigt = FloatArray(6)
+    private val paintCreux = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var creux: RadialGradient? = null
+    private var eclatCreux: RadialGradient? = null
 
     /**
      * L'heure de l'animation, en millisecondes depuis la pose : l'horloge, ou
@@ -147,6 +360,10 @@ class Dechirure(
      * geste ; et la couleur est le rouge du drapeau, celui des puces de
      * suggestion, pas le vert des sachets du commerce. On reprend les codes
      * du genre, jamais l'habillage d'une marque.
+     *
+     * Le 2026-12-22, la face a été refaite d'après la maquette validée par le
+     * propriétaire (`maquettes/sachet-et-cartes.html`, idées de
+     * `IDEES-POCHETTE.md`) : voir [FaceSachet] et [dessinerPochette].
      */
     /** Pour les captures : l'heure de l'animation, figée. */
     internal var instantFige: Long? = null
@@ -159,13 +376,16 @@ class Dechirure(
      * toujours avec les animations réduites.
      */
     private fun respirer(c: Canvas) {
-        if (!animations || finie || doigtPose || avance > 0f) { reflet = 0f; return }
+        if (!animations || finie || doigtPose || avance > 0f) { souffle = 0f; return }
         val t = instant() / 1000.0
+        // Trois rythmes premiers entre eux, plus un bruit doux sur chacun
+        // (idée 9) : la boucle ne se voit plus.
         val flotte = kotlin.math.sin(2 * Math.PI * t / 3.2).toFloat()
         val penche = kotlin.math.sin(2 * Math.PI * t / 4.6).toFloat()
-        c.translate(0f, flotte * 4f * d)
-        c.rotate(penche * 1.2f, corps.centerX(), corps.bottom)
-        reflet = kotlin.math.sin(2 * Math.PI * t / 5.4).toFloat() * 0.18f
+        val bob = flotte * 4f * (0.8f + 0.25f * bruitDoux(t * 0.7)) + 1.4f * bruitDoux(t * 1.3 + 4)
+        c.translate(0f, bob * d)
+        c.rotate(penche * 1.2f + 0.5f * bruitDoux(t * 0.9 + 9), corps.centerX(), corps.bottom)
+        souffle = kotlin.math.sin(2 * Math.PI * t / 5.4).toFloat() * 0.18f + 0.05f * bruitDoux(t * 0.5 + 2)
     }
 
     /**
@@ -354,15 +574,12 @@ class Dechirure(
      */
     private fun relancer() {
         if (corps.isEmpty) { postInvalidateOnAnimation(); return }
-        val m = corps.height() * 0.04f + 10f * d
+        val m = corps.height() * 0.04f + 10f * d + sachet.margeOmbre
         postInvalidateOnAnimation(
             (corps.left - m).toInt(), (corps.top - m).toInt(),
             (corps.right + m).toInt(), (corps.bottom + m).toInt()
         )
     }
-
-    /** Le décalage du reflet métallisé, de -0,18 à 0,18 : voir [respirer]. */
-    private var reflet = 0f
 
     override fun onDraw(c: Canvas) {
         if (corps.isEmpty) return
@@ -462,185 +679,246 @@ class Dechirure(
         return res
     }
 
-    /** Dessine la pochette entière, découpée entre [haut] et [bas]. */
-    private fun dessinerPochette(c: Canvas, haut: Float, bas: Float, alpha: Int) {
-        c.save()
-        // Le bord de la bande et du corps : une déchirure en dents de scie le
-        // long de la partie déjà ouverte.
-        val chemin = Path()
+    /**
+     * Le contour d'une moitié : la bande ([haut] au haut du sachet) ou le
+     * corps, déchirés en dents de scie le long de la partie déjà ouverte. Le
+     * corps a la taille pincée sous les soudures (idée 6).
+     */
+    private fun contourMoitie(chemin: Path, haut: Float, bas: Float) {
+        chemin.reset()
         val dent = 4f * d
         val coupe = corps.left + corps.width() * avance
-        val bord = { y: Float, depuisHaut: Boolean ->
-            var x = corps.left
-            var i = 0
-            while (x < coupe) {
-                chemin.lineTo(x, y + if (i % 2 == 0) 0f else if (depuisHaut) dent else -dent)
-                x += dent * 1.6f; i++
-            }
-            chemin.lineTo(coupe, y)
-        }
         if (haut == corps.top) {
             // La bande : sertie en haut, déchirée en bas.
             chemin.moveTo(corps.left, haut)
             serti(chemin, haut, corps.left, corps.right)
             chemin.lineTo(corps.right, bas)
             chemin.lineTo(coupe, bas)
-            val pts = mutableListOf<Pair<Float, Float>>()
             var x = coupe; var i = 0
             while (x > corps.left) {
-                pts += x to bas + if (i % 2 == 0) 0f else dent
+                chemin.lineTo(x, bas + if (i % 2 == 0) 0f else dent)
                 x -= dent * 1.6f; i++
             }
-            pts.forEach { (px, py) -> chemin.lineTo(px, py) }
             chemin.lineTo(corps.left, bas)
-            chemin.close()
         } else {
-            // Le corps : déchiré en haut, serti en bas.
+            // Le corps : déchiré en haut, pincé sur les flancs, serti en bas.
+            val h0 = ligne - corps.top
+            val b0 = basSoudure - corps.top
             chemin.moveTo(corps.left, haut)
-            bord(haut, true)
+            var x = corps.left; var i = 0
+            while (x < coupe) {
+                chemin.lineTo(x, haut + if (i % 2 == 0) 0f else dent)
+                x += dent * 1.6f; i++
+            }
+            chemin.lineTo(coupe, haut)
             chemin.lineTo(corps.right, haut)
+            var y = haut
+            while (y < bas) { chemin.lineTo(corps.right - sachet.retrait(y - corps.top, h0, b0), y); y += 3f * d }
             chemin.lineTo(corps.right, bas)
             serti(chemin, bas, corps.right, corps.left)
-            chemin.close()
+            y = bas
+            while (y > haut) { chemin.lineTo(corps.left + sachet.retrait(y - corps.top, h0, b0), y); y -= 3f * d }
         }
-        // Le contour est **rempli**, jamais découpé : `Canvas.clipPath` coûte
-        // environ 22 ms par appel sur un téléphone d'entrée de gamme (A21s,
-        // mesuré le 2026-12-14), quelle que soit la forme, parce que la carte
-        // graphique ne sait découper nativement qu'un rectangle et doit
-        // fabriquer un masque pour tout le reste. Deux appels par image, soit
-        // 45 ms, et le sachet plafonnait à vingt-deux images par seconde même
-        // une fois les dos gravés mis en mémoire (voir [dosPret]). Les trois
-        // couches qui couvraient tout le corps sont donc peintes dans le
-        // contour lui-même, ce qui donne exactement la même image.
-        //
-        // Reste un découpage **rectangulaire**, lui gratuit : il ne sert pas
-        // à denteler mais à séparer les deux moitiés du sachet, puisque la
-        // bande du haut et le corps sont dessinés par deux appels qui posent
-        // chacun, sans le savoir, les soudures, l'œillet et le bandeau de
-        // l'autre. Sans lui, le haut du sachet restait en place pendant que
-        // la bande s'envolait.
-        // Au ras de [haut] : la soudure du haut descend jusqu'aux pointillés,
-        // et elle débordait sous la ligne de déchirure dès qu'on laissait un
-        // point de marge au corps.
-        c.clipRect(corps.left - 4f * d, haut, corps.right + 4f * d, bas + dent)
-        val fond = couleur
-        p.shader = LinearGradient(
-            corps.left, corps.top, corps.right, corps.bottom,
-            intArrayOf(eclaircir(fond, 0.25f), fond, assombrir(fond, 0.35f)),
-            floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP
-        )
-        p.alpha = alpha
-        c.drawPath(chemin, p)
-        // Le reflet métallisé, en biais. Sur le sachet plastifié il est plus
-        // franc et doublé d'un second éclat étroit : c'est ce qui distingue
-        // au premier regard un film brillant d'un papier.
-        p.shader = LinearGradient(
-            corps.left, corps.top, corps.right, corps.top + corps.width(),
-            intArrayOf(0x00FFFFFF, 0x66FFFFFF, 0x00FFFFFF),
-            floatArrayOf(0.3f + reflet, 0.45f + reflet, 0.6f + reflet), Shader.TileMode.CLAMP
-        )
-        p.alpha = alpha
-        c.drawPath(chemin, p)
-        run {
-            p.shader = LinearGradient(
-                corps.left, corps.top, corps.right, corps.top + corps.width(),
-                intArrayOf(0x00FFFFFF, 0x99FFFFFF.toInt(), 0x00FFFFFF),
-                floatArrayOf(0.62f + reflet, 0.655f + reflet, 0.69f + reflet), Shader.TileMode.CLAMP
+        chemin.close()
+    }
+
+    /**
+     * Dessine une moitié du sachet, entre [haut] et [bas] : la face de la
+     * maquette du 2026-12-22, validée par le propriétaire.
+     *
+     * Le contour est **rempli**, jamais découpé : `Canvas.clipPath` coûte
+     * environ 22 ms par appel sur un téléphone d'entrée de gamme (A21s,
+     * mesuré le 2026-12-14), parce que la carte graphique ne sait découper
+     * nativement qu'un rectangle. Chaque couche de [FaceSachet] est donc posée
+     * comme le motif d'un pinceau ([BitmapShader]) avec lequel on remplit le
+     * contour : même image, dents et déchirure comprises, sans masque. Les
+     * deux contours sont gardés d'une image à l'autre tant que la déchirure
+     * n'avance pas, pour que le téléphone garde aussi leur tracé en mémoire.
+     *
+     * Reste un découpage **rectangulaire**, lui gratuit : il sépare les deux
+     * moitiés, que trois appels dessinent chacune sans savoir ce que pose
+     * l'autre. Sans lui, le haut du sachet restait en place pendant que la
+     * bande s'envolait.
+     *
+     * De bas en haut : l'ombre portée (idée 8), le film et ses rayons, le
+     * château, l'éventail et les collines de papier, qui glissent d'autant
+     * plus qu'ils sont près (idée 13) ; l'ombrage et les soudures ; les stries
+     * sous la lampe (idée 4) ; les textes ; les plis sous la lampe (idée 3) ;
+     * les deux reflets en biais et le voile (idées 1 et 2) ; le reflet irisé
+     * des bords (idée 11) ; les textes encore, à moitié, pour qu'aucun reflet
+     * ne les efface (idée 17) ; la fente ; le creux du doigt (idée 10).
+     */
+    private fun dessinerPochette(c: Canvas, haut: Float, bas: Float, alpha: Int) {
+        val face = shFace ?: return
+        if (cheminsFaits != avance) {
+            contourMoitie(cheminBande, corps.top, ligne)
+            contourMoitie(cheminCorps, ligne, corps.bottom)
+            cheminsFaits = avance
+        }
+        val bande = haut == corps.top
+        val chemin = if (bande) cheminBande else cheminCorps
+        val l = corps.width()
+        val h = corps.height()
+        val lx = lampeX
+        val ly = lampeY
+        val m = sachet.marge
+        c.save()
+        // L'ombre portée, sous le corps seulement : la bande qui s'envole ne
+        // doit pas laisser son ombre derrière elle. Elle part à l'opposé de la
+        // lampe.
+        if (!bande) sachet.ombre?.let { o ->
+            c.save()
+            c.clipRect(-width.toFloat(), ligne + 6f * d, 2f * width, 3f * height)
+            paintOmbre.alpha = alpha
+            c.drawBitmap(
+                o,
+                corps.left - sachet.margeOmbre - (lx / l - 0.5f) * sachet.x(14f),
+                corps.top - sachet.margeOmbre + sachet.x(10f),
+                paintOmbre
             )
-            p.alpha = alpha
-            c.drawPath(chemin, p)
+            c.restore()
         }
-        p.shader = null
-        soudure(c, corps.top, true, alpha)
-        soudure(c, corps.bottom, false, alpha)
+        c.clipRect(corps.left - 4f * d, haut, corps.right + 4f * d, bas + 4f * d)
+        paintFace.alpha = alpha
+        val px = roulis * sachet.x(7f)
+        val py = tangage * sachet.x(3f)
+        fun peindre(motif: Shader, dx: Float = 0f, dy: Float = 0f) {
+            matrice.setTranslate(corps.left - m + dx, corps.top - m + dy)
+            motif.setLocalMatrix(matrice)
+            paintFace.shader = motif
+            c.drawPath(chemin, paintFace)
+        }
+        peindre(face)
+        shFond?.let { peindre(it, px * 0.35f, py * 0.35f) }
+        eventail(c, alpha, px * 0.7f, py * 0.7f)
+        shDevant?.let { peindre(it, px * 1.15f, py * 1.1f) }
+        shOmbrage?.let { peindre(it) }
+        allumerLeFilm(lx, ly)
+        striesAllumees?.let { st ->
+            paintFace.shader = st
+            for (soudureHaut in booleanArrayOf(true, false)) {
+                val y0 = if (soudureHaut) corps.top else basSoudure
+                val y1 = if (soudureHaut) ligne else corps.bottom
+                val e = (ly - ((y0 + y1) / 2f - corps.top)) / (h * 0.55f)
+                paintFace.alpha = (alpha * 0.86f * forceLampe * exp(-e * e)).toInt()
+                c.drawRect(corps.left, y0, corps.right, y1, paintFace)
+            }
+            paintFace.alpha = alpha
+        }
+        shTextes?.let { peindre(it) }
+        plisAllumes?.let { paintFace.shader = it; c.drawPath(chemin, paintFace) }
+        biais?.let { b ->
+            val dec = (souffle + (0.35f * roulis + 0.15f * tangage).coerceIn(-0.4f, 0.4f)) * (l + h) / 2f
+            matrice.setTranslate(corps.left + dec, corps.top + dec)
+            b.setLocalMatrix(matrice)
+            paintFace.shader = b
+            c.drawPath(chemin, paintFace)
+        }
+        voile?.let { v ->
+            matrice.setTranslate(corps.left + lx, corps.top + ly)
+            v.setLocalMatrix(matrice)
+            paintFace.shader = v
+            c.drawPath(chemin, paintFace)
+        }
+        if (!bande) irise?.let { ir ->
+            c.save()
+            c.translate(corps.left, corps.top)
+            // Sous la déchirure : les bandes partent de la ligne.
+            c.clipRect(-4f * d, ligne - corps.top + 4f * d, l + 4f * d, h)
+            matrice.setRotate(Math.toDegrees((roulis * 2.2f + tangage).toDouble()).toFloat())
+            matrice.postTranslate(lx, ly)
+            ir.setLocalMatrix(matrice)
+            paintIrise.shader = ir
+            paintIrise.alpha = alpha
+            c.drawPath(sachet.bandes, paintIrise)
+            c.restore()
+        }
+        shTextes?.let {
+            paintFace.alpha = alpha * 140 / 255
+            peindre(it)
+            paintFace.alpha = alpha
+        }
+        paintFace.shader = null
         oeillet(c, alpha)
-        // L'emblème et le nom.
-        texte.alpha = alpha
-        texte.color = Color.WHITE
-        texte.alpha = alpha
-        texte.typeface = Typeface.DEFAULT
-        eventail(c, alpha)
-        bandeauDeTete(c, alpha)
-        texte.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
-        texte.textSize = corps.width() * 0.13f
-        texte.color = 0xFFFFE082.toInt()
-        texte.alpha = alpha
-        c.drawText(titre, corps.centerX(), corps.top + corps.height() * 0.30f, texte)
-        texte.typeface = Typeface.DEFAULT_BOLD
-        texte.textSize = corps.width() * 0.075f
-        texte.color = Color.WHITE
-        texte.alpha = alpha
-        c.drawText(compte.uppercase(), corps.centerX(), corps.bottom - corps.height() * 0.12f, texte)
+        if (!bande && doigtPose && !glisse && doigtY > ligne + 8f * d) creuser(c)
         c.restore()
     }
 
     /**
-     * La bande de soudure : le ruban écrasé par la presse, juste à l'intérieur
-     * de la denture, avec ses fines cannelures verticales. C'est la pièce qui
-     * dit « sachet scellé » avant même qu'on lise le titre.
+     * Refait les plis et les stries sous la lampe, quand elle a bougé d'un
+     * demi-point : ce sont deux motifs masqués par un dégradé centré sur elle.
+     * Au repos, rien n'est refait.
      */
-    private fun soudure(c: Canvas, y: Float, versLeBas: Boolean, alpha: Int) {
-        // Le bas d'un sachet est serti plus large que le haut : c'est par là
-        // qu'il a été rempli puis refermé.
-        // En haut, la soudure descend jusqu'aux pointillés (propriétaire,
-        // 2026-12-14) : c'est tout le rabat qu'on arrache d'un coup, et la
-        // ligne de déchirure se lit comme le bas du serti plutôt que comme
-        // un trait posé au milieu du sachet.
-        val h = if (versLeBas) ligne - corps.top else 19f * d
-        val de = if (versLeBas) y else y - h
-        p.shader = null
-        p.color = eclaircir(couleur, 0.22f)
-        p.alpha = alpha
-        // Le bord extérieur est denté comme celui du sachet : c'est le
-        // découpage du contour qui s'en chargeait avant (voir
-        // [dessinerPochette]), il est maintenant dans la forme même.
-        val bande = Path()
-        if (versLeBas) {
-            bande.moveTo(corps.left, de)
-            serti(bande, de, corps.left, corps.right)
-            bande.lineTo(corps.right, de + h)
-            bande.lineTo(corps.left, de + h)
-        } else {
-            bande.moveTo(corps.left, de)
-            bande.lineTo(corps.right, de)
-            bande.lineTo(corps.right, de + h)
-            serti(bande, de + h, corps.right, corps.left)
+    private fun allumerLeFilm(lx: Float, ly: Float) {
+        if (abs(lx - lampeFaiteX) < 0.5f * d && abs(ly - lampeFaiteY) < 0.5f * d) return
+        lampeFaiteX = lx
+        lampeFaiteY = ly
+        val m = sachet.marge
+        matrice.setTranslate(corps.left - m, corps.top - m)
+        shPlis?.let { pl ->
+            pl.setLocalMatrix(matrice)
+            val masque = RadialGradient(
+                corps.left + lx, corps.top + ly, corps.width() * 0.5f,
+                intArrayOf(0xFF000000.toInt(), 0x73000000, 0), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP
+            )
+            plisAllumes = ComposeShader(pl, masque, PorterDuff.Mode.DST_IN)
         }
-        bande.close()
-        c.drawPath(bande, p)
-        // Les cannelures de la presse : des stries fines, alternées, où la
-        // lumière s'accroche. C'est ce qui fait lire « serti » plutôt que
-        // « bande de couleur ».
-        var x = corps.left + 2f * d
-        var i = 0
-        // Du côté denté, chacune s'arrête où la dent s'arrête : c'est le
-        // découpage du contour qui le faisait, au pixel près, avant qu'on
-        // s'en passe. Les dents vont par deux pas de 3 points, pointe en
-        // dehors sur les pas pairs, creux de 4 points sur les impairs : on
-        // reprend la même rampe au milieu de la cannelure.
-        val profondeur = { xc: Float ->
-            val u = (((xc - corps.left) / (3f * d)) % 2f + 2f) % 2f
-            4f * d * (if (u <= 1f) u else 2f - u)
+        shStries?.let { st ->
+            st.setLocalMatrix(matrice)
+            // exp(-(x/26)²) de la maquette, en neuf paliers.
+            val r = sachet.x(26f)
+            val masque = LinearGradient(
+                corps.left + lx - 2f * r, 0f, corps.left + lx + 2f * r, 0f,
+                intArrayOf(0, 0x1B000000, 0x5E000000, 0xC7000000.toInt(), 0xFF000000.toInt(), 0xC7000000.toInt(), 0x5E000000, 0x1B000000, 0),
+                floatArrayOf(0f, 0.125f, 0.25f, 0.375f, 0.5f, 0.625f, 0.75f, 0.875f, 1f), Shader.TileMode.CLAMP
+            )
+            striesAllumees = ComposeShader(st, masque, PorterDuff.Mode.DST_IN)
         }
-        while (x < corps.right) {
-            p.color = if (i % 2 == 0) Color.WHITE else Color.BLACK
-            p.alpha = alpha * (if (i % 2 == 0) 58 else 40) / 255
-            val creux = profondeur(x + 0.75f * d)
-            val y1 = de + if (versLeBas) creux else 1.5f * d
-            val y2 = de + h - if (versLeBas) 1.5f * d else creux
-            c.drawRect(x, y1, x + 1.5f * d, y2, p)
-            x += 3.4f * d; i++
+    }
+
+    /**
+     * Le creux sous le doigt (idée 10) : un anneau sombre du côté opposé à la
+     * lampe, un point clair de l'autre, et trois plis qui rayonnent. Il ne
+     * vit que le temps d'un appui : dès que le doigt glisse, c'est la
+     * déchirure qui parle.
+     */
+    private fun creuser(c: Canvas) {
+        val lx = corps.left + lampeX
+        val ly = corps.top + lampeY
+        val ox = -(lx - doigtX) / corps.width() * sachet.x(6f)
+        val oy = -(ly - doigtY) / corps.height() * sachet.x(6f)
+        val r = sachet.x(24f)
+        val anneau = creux ?: RadialGradient(
+            0f, 0f, r, intArrayOf(0x0D3C0000, 0x663C0000, 0x003C0000), floatArrayOf(0.17f, 0.58f, 1f), Shader.TileMode.CLAMP
+        ).also { creux = it }
+        val point = eclatCreux ?: RadialGradient(
+            0f, 0f, sachet.x(10f), 0x8CFFFFFF.toInt(), 0x00FFFFFF, Shader.TileMode.CLAMP
+        ).also { eclatCreux = it }
+        paintCreux.style = Paint.Style.FILL
+        c.save(); c.translate(doigtX + ox, doigtY + oy)
+        paintCreux.shader = anneau
+        c.drawCircle(0f, 0f, r, paintCreux)
+        c.restore()
+        c.save(); c.translate(doigtX - ox, doigtY - oy)
+        paintCreux.shader = point
+        c.drawCircle(0f, 0f, sachet.x(10f), paintCreux)
+        c.restore()
+        paintCreux.shader = null
+        paintCreux.style = Paint.Style.STROKE
+        paintCreux.strokeCap = Paint.Cap.ROUND
+        for (i in 0 until 3) {
+            val a = plisDoigt[2 * i]
+            val co = kotlin.math.cos(a); val si = kotlin.math.sin(a)
+            val r0 = sachet.x(9f); val r1 = sachet.x(9f + plisDoigt[2 * i + 1])
+            val o = sachet.x(0.8f)
+            paintCreux.color = 0x4D460000
+            paintCreux.strokeWidth = sachet.x(1.6f)
+            c.drawLine(doigtX + co * r0 + o, doigtY + si * r0 + o, doigtX + co * r1 + o, doigtY + si * r1 + o, paintCreux)
+            paintCreux.color = 0xB3FFFFFF.toInt()
+            paintCreux.strokeWidth = sachet.x(0.9f)
+            c.drawLine(doigtX + co * r0, doigtY + si * r0, doigtX + co * r1, doigtY + si * r1, paintCreux)
         }
-        // Les deux filets du pli : un trait sombre côté corps, un trait clair
-        // juste à côté, qui donnent l'épaisseur du rabat.
-        val pli = if (versLeBas) de + h else de
-        p.color = Color.BLACK
-        p.alpha = alpha * 90 / 255
-        c.drawRect(corps.left, pli - 1.2f * d, corps.right, pli, p)
-        p.color = Color.WHITE
-        p.alpha = alpha * 80 / 255
-        c.drawRect(corps.left, pli, corps.right, pli + 1.2f * d, p)
-        p.alpha = alpha
+        paintCreux.style = Paint.Style.FILL
     }
 
     /**
@@ -680,42 +958,33 @@ class Dechirure(
     }
 
     /**
-     * Le bandeau de tête : la bande de couleur sur laquelle le titre se pose,
-     * et la pastille du nombre de cartes à sa droite, comme sur les sachets
-     * du commerce où le contenu est annoncé en haut.
-     */
-    private fun bandeauDeTete(c: Canvas, alpha: Int) {
-        val y = corps.top + corps.height() * 0.30f
-        val h = corps.width() * 0.20f
-        p.shader = null
-        // Teinté, pas opaque : le brillant du sachet passe dessous, sinon le
-        // bandeau se lit comme une étiquette collée par dessus.
-        p.color = 0xFF101418.toInt()
-        p.alpha = alpha * 150 / 255
-        c.drawRect(corps.left, y - h * 0.74f, corps.right, y + h * 0.26f, p)
-        p.color = eclaircir(couleur, 0.35f)
-        p.alpha = alpha * 220 / 255
-        c.drawRect(corps.left, y + h * 0.26f, corps.right, y + h * 0.33f, p)
-        p.alpha = alpha
-    }
-
-    /**
      * L'éventail de dos de cartes, à la place de l'emblème seul : trois cartes
      * posées en bouquet, celle du milieu bien droite. C'est ce que montrent
      * tous les sachets de cartes : ce qu'il y a dedans.
      */
-    private fun eventail(c: Canvas, alpha: Int) {
-        val l = corps.width() * 0.40f
+    private fun eventail(c: Canvas, alpha: Int, dx: Float, dy: Float) {
+        // Aux mesures de la maquette : des dos de 86 sur un sachet de 280,
+        // écartés de 50 et ouverts de 15 degrés, autour du centre des rayons.
+        val l = sachet.x(86f)
         val bmp = dosPret(l)
         val h = bmp.height.toFloat()
-        val cx = corps.centerX()
-        val cy = corps.centerY() + corps.height() * 0.07f
-        paintDos.alpha = alpha
-        for ((angle, ecart) in listOf(-13f to -0.26f, 13f to 0.26f, 0f to 0f)) {
+        val cx = corps.left + sachet.eventailX + dx
+        val cy = corps.top + sachet.eventailY + dy
+        val arrondi = l * 14f / Ornement.LARGEUR
+        for ((angle, ecart) in ECARTS_EVENTAIL) {
             c.save()
-            c.translate(cx + l * ecart, cy)
+            c.translate(cx + sachet.x(ecart), cy + if (ecart != 0f) sachet.x(12f) else 0f)
             c.rotate(angle)
             c.translate(-l / 2f, -h / 2f)
+            // L'ombre du dos sur le film, en deux passes douces.
+            paintColonne.style = Paint.Style.FILL
+            paintColonne.shader = null
+            paintColonne.color = 0xFF280000.toInt()
+            paintColonne.alpha = alpha * 40 / 255
+            c.drawRoundRect(-sachet.x(2f), sachet.x(1f), l + sachet.x(2f), h + sachet.x(5f), arrondi * 1.4f, arrondi * 1.4f, paintColonne)
+            paintColonne.alpha = alpha * 60 / 255
+            c.drawRoundRect(0f, sachet.x(2f), l, h + sachet.x(3f), arrondi, arrondi, paintColonne)
+            paintDos.alpha = alpha
             c.drawBitmap(bmp, 0f, 0f, paintDos)
             c.restore()
         }
@@ -761,8 +1030,17 @@ class Dechirure(
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
+        capteurs?.unregisterListener(this)
+        capteurs = null
+        posture.oublier()
         dosEnBoite.values.forEach { it.recycle() }
         dosEnBoite.clear()
+        // Les couches de la face : rendues à la mémoire, refaites si la vue
+        // revient (voir [onAttachedToWindow]).
+        shFace = null; shFond = null; shDevant = null; shOmbrage = null
+        shTextes = null; shStries = null; shPlis = null
+        plisAllumes = null; striesAllumees = null
+        sachet.liberer()
     }
 
     /** Le bord serti d'un sachet : de petites dents régulières. */
@@ -792,6 +1070,14 @@ class Dechirure(
             MotionEvent.ACTION_DOWN -> {
                 departX = ev.x; departY = ev.y; avanceDepart = avance; glisse = false
                 doigtPose = true
+                // Le creux du doigt (idée 10) : trois plis tirés au sort.
+                doigtX = ev.x; doigtY = ev.y
+                val r = java.util.Random()
+                for (i in 0 until 3) {
+                    plisDoigt[2 * i] = i * 2.1f + r.nextFloat() * 1.2f
+                    plisDoigt[2 * i + 1] = 10f + r.nextFloat() * 8f
+                }
+                invalidate()
                 parent?.requestDisallowInterceptTouchEvent(true)
             }
             MotionEvent.ACTION_MOVE -> {
@@ -887,28 +1173,40 @@ class Dechirure(
         const val RAYON_LUEUR = 14f
 
         /**
-         * Le nom gravé sur la pochette ordinaire, celle que les parties
-         * ouvrent : la marque du jeu imprimé. Il n'est pas traduit, comme les
-         * noms des sept jeux. Dix signes : au-delà, le titre vient buter sur
-         * le serti, puisqu'il est écrit à 13 % de la largeur du sachet sans
-         * être mesuré.
-         */
-        /**
          * La couleur du sachet : le rouge du drapeau
          * (`#ED2939`, celui des puces de suggestion), et non le vert d'un
          * sachet du commerce. On reprend la matière, pas la marque.
          */
         private const val SACHET = 0xFFED2939.toInt()
 
+        /**
+         * Le nom du jeu sur le sachet d'une carte en papier : la marque du jeu
+         * imprimé. Il n'est pas traduit, comme les noms des sept jeux. Le
+         * titre est mesuré et réduit s'il ne tient pas (voir [FaceSachet]).
+         */
         const val TITRE = "Wuertduell"
+
+        /**
+         * Le nom de la pochette d'une partie gagnée, en grand et en or
+         * (idée 14). Comme tout ce qui est imprimé sur le sachet, il est en
+         * luxembourgeois et n'est pas traduit. Brouillon à faire relire.
+         */
+        const val NOM_PARTIE = "Gewonnen!"
+
+        /** Le nom de la pochette d'une carte en papier scannée. Brouillon à faire relire. */
+        const val NOM_PAPIER = "Gescannt!"
+
+        /** L'éventail : l'angle de chaque dos et son écart au centre, en points de la maquette ; celui du milieu en dernier, devant. */
+        private val ECARTS_EVENTAIL = listOf(-15f to -50f, 15f to 50f, 0f to 0f)
 
         /** Pose la pochette scellée sur [hote], qui s'ouvre dans [surOuverte]. */
         fun poser(
             hote: ViewGroup, nombre: Int, animations: Boolean,
             meilleure: Rarete = Rarete.COMMUN, titre: String = TITRE,
+            jeu: JeuCarte? = null, nom: String? = null,
             surOuverte: () -> Unit
         ): Dechirure =
-            Dechirure(hote.context, nombre, animations, meilleure, titre, surOuverte).also {
+            Dechirure(hote.context, nombre, animations, meilleure, titre, jeu, nom, surOuverte).also {
                 hote.addView(it, ViewGroup.LayoutParams(-1, -1))
                 // Voir [FigerOrientation] : une rotation pendant la déchirure
                 // recréait l'activité et emportait la pochette avant qu'elle

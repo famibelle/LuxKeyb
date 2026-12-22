@@ -2166,7 +2166,8 @@ class CarnetFragment : DialogFragment() {
         val ctx = context ?: return
         val anime = !Pochette.animationsReduites(ctx)
         Dechirure.poser(racine, contenus.size, anime,
-            contenus.maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN) {
+            contenus.maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN,
+            jeu = JeuCarte.PAPIER, nom = Dechirure.NOM_PAPIER) {
             if (!isAdded) return@poser
             Booster.ouvrir(
                 racine, JeuCarte.PAPIER, contenus, neuves, anime,

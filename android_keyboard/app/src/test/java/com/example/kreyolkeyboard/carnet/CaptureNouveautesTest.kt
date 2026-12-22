@@ -911,6 +911,30 @@ class CaptureNouveautesTest {
         pochette.figer(1f, 1f, 0.85f); capturer(decor, "22c_pochette_tombe.png")
     }
 
+    /**
+     * Le sachet de la maquette du 2026-12-22 (`maquettes/sachet-et-cartes.html`),
+     * celui d'une partie de Wuertplaz gagnée : lampe au repos, penchée à
+     * gauche puis à droite, et le doigt posé.
+     */
+    @Test
+    fun sachetDeLaMaquette() {
+        assumeTrue(actif())
+        val ctx = RuntimeEnvironment.getApplication()
+        val p = Dechirure(
+            ctx, 3, true, Rarete.RARE, JeuCarte.WUERTPLAZ.nom, JeuCarte.WUERTPLAZ, Dechirure.NOM_PARTIE
+        ) {}
+        p.phaseFigee = 2f
+        p.instantFige = 0L
+        capturer(p, "23a_sachet.png")
+        for ((nom, r) in listOf("23b_sachet_gauche.png" to -0.5f, "23c_sachet_droite.png" to 0.5f)) {
+            p.incliner(r, 0.2f)
+            capturer(p, nom)
+        }
+        p.incliner(0f, 0f)
+        p.dispatchTouchEvent(android.view.MotionEvent.obtain(0L, 0L, android.view.MotionEvent.ACTION_DOWN, 360f, 900f, 0))
+        capturer(p, "23d_sachet_doigt.png")
+    }
+
     /** Idée 5 : « Wuertduell · n° 027/052 » au pied de la carte imprimée. */
     @Test
     fun numeroImprime() {
