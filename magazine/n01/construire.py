@@ -32,7 +32,7 @@ PAR = {w: (n, art(a, w), f) for n, a, w, f in ANIMAUX}
 pages = []
 
 # 1 couverture
-pages.append(couverture(('#FFC72E', '#C41627', '#3A1A08'), 'Enfants', 'Le magazine pour jouer en luxembourgeois', 'N° 1 · Printemps 2027 · Gratuit', 'Les animaux !', ['Un théâtre à découper', 'Quel animal es-tu ?', 'Dessine un chien'], 'conzefenn_haut', 0,
+pages.append(couverture(('#FFC72E', '#C41627', '#3A1A08'), 'Enfants', 'Le magazine pour jouer en luxembourgeois', 'N° 1 · Mensuel · Gratuit', 'Les animaux !', ['Un théâtre à découper', 'Quel animal es-tu ?', 'Dessine un chien'], 'conzefenn_haut', 0,
     sol(94, 266, 62, 4) + une.cheval(92, 196, 150) + sol(172, 275, 27) + une.chien(168, 246, 62) + sol(39, 284, 23) + une.chat(38, 262, 50) + sol(112, 288, 15) + une.lapin(112, 268, 42) + une.hirondelle(180, 98, 30)))
 
 # 2 bienvenue et sommaire
@@ -275,7 +275,7 @@ pages.append(tete('Les solutions', '', GRIS)
  + boite(132, 36, 66, 74, '<h3>Page 15 : les mots mêlés</h3>' + svg('0 0 100 100', grid(True), 'width:62mm;height:62mm'))
  + bas_de_page(148) + boite(12, 114, 186, 68, f'''<h2>Pour les parents</h2><p>Dans ce numéro, votre enfant découvre dix animaux, les nombres de 1 à 3, trois couleurs et les parties du corps, en luxembourgeois. Lisez les mots à voix haute ensemble : c'est la meilleure façon de les retenir.</p>
 <p>Le <b>Wuertduell</b> est un jeu de cartes pour apprendre des mots en jouant. La règle complète est sur le site.</p><p>Et pour vous, <b>De Lëtzebuerger Clavier</b> : un clavier gratuit pour écrire le luxembourgeois sur votre téléphone. Ce que vous tapez reste sur votre téléphone.</p><img class="qr" src="../../docs/assets/qr-luxkeyb-site.png">''', 'enc par')
- + boite(12, 189, 186, 40, f'<h2>Dans le prochain numéro</h2><div class="gros" style="font-size:30pt">Iessen !</div><p style="font-size:14pt;margin:1mm 0">Les mots de la cuisine, cet été.</p>', 'proch')
+ + boite(12, 189, 186, 40, f'<h2>Dans le prochain numéro</h2><div class="gros" style="font-size:30pt">Iessen !</div><p style="font-size:14pt;margin:1mm 0">Les mots de la cuisine, le mois prochain.</p>', 'proch')
  + plein(m('gateau', 128, 209, 32, '#fff', bord=False) + m('pomme', 156, 211, 24, SOLEIL, bord=False) + m('banane', 180, 211, 26, SOLEIL, bord=False))
  + mentions(238, 50, "Mots et phrase d'exemple : Lëtzebuerger Online Dictionnaire, Zenter fir d'Lëtzebuerger Sprooch (CC0). Silhouettes : domaine public et CC0 (PhyloPic, Openclipart, Pinhead, Maki).", 'Fredoka et Lora'))
 
