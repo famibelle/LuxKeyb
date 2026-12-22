@@ -11,14 +11,15 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from commun import *
 import une
-from une import couverture, sol, CSS_UNE
-from adultes import regles, decor, bandeau, plaque, folio, orne, dechire
+from une import couverture, sol, ouverture, bas_de_page, CSS_UNE, CSS_PAPIER, PALETTES
+from adultes import regles, decor, bandeau, folio, dechire
 GESTE = {3: 'Cherche', 4: 'Apprends', 6: 'Collectionne', 7: 'Observe', 8: 'Joue', 9: 'Découpe', 10: 'Découpe', 11: 'Dessine', 12: 'Joue', 13: 'Joue', 14: 'Joue', 15: 'Cherche', 16: 'Vérifie'}
 LIEUX = {3: 'fouer', 6: 'pafendall', 7: 'veianen', 8: 'veianen', 9: 'ourdall', 10: 'mellerdall', 11: 'conzefenn', 12: 'rout_breck', 13: 'rout_breck', 14: 'nei_breck', 15: 'mellerdall', 16: 'gelle_fra'}
+SUJETS = {3: ('crayon', '#0E5C73', 25), 6: ('casque', '#C41627', 24), 7: ('horloge', '#C41627', 20), 8: ('crayon', '#C41627', 25), 11: ('crayon', '#0E5C73', 25), 14: ('ballons', '#C41627', 26), 15: ('poisson', '#C41627', 28)}
 def tete(titre, sous, c=None):
-    """L'ouverture d'une page : le paysage, l'étiquette et la plaque. Pages 9, 10 et 16, plus basse : le contenu commence tôt."""
+    """L'ouverture d'une page, comme la une. Pages 9, 10 et 16, plus basse : le contenu commence tôt."""
     n = len(pages) + 1; court = n in (9, 10, 16)
-    return (f'<div class="{"court" if court else "ouv"}">' + ('' if n == 4 else bandeau(27 if court else 39)) + f'<div class="rub">{GESTE[n]}</div>' + plaque(titre)
+    return (f'<div class="{"court" if court else "ouv"}">' + ('' if n == 4 else bandeau(27 if court else 39)) + ouverture(GESTE[n], titre, SUJETS.get(n, ''), court=court)
             + (f'<div class="sous">{sous}</div>' if sous else '') + '</div>')
 
 # ---------- les mots (vérifiés dans luxemburgish_identite.json) ----------
@@ -39,7 +40,7 @@ SOM = [(3, 'Le message caché', 'crayon', CIEL), (4, 'Les animaux', 'oeil', SAPI
        (9, 'Le théâtre à découper', 'ciseaux', ORANGE), (11, 'Dessine un chien', 'crayon', BRUN), (12, 'Quel animal es-tu ?', 'crayon', NUIT), (14, 'Le jeu de cartes', 'cartes', ROUGE), (15, 'Les mots mêlés', 'crayon', SAPIN), (16, 'Les solutions', 'oeil', GRIS)]
 PIC = dict(crayon='<path d="M4 20L6 14L17 3L21 7L10 18Z M6 14L10 18" fill="none"/>', oeil='<path d="M2 12Q12 2 22 12Q12 22 2 12Z" fill="none"/><circle cx="12" cy="12" r="3.4"/>',
            ciseaux='<circle cx="6" cy="18" r="3" fill="none"/><circle cx="18" cy="18" r="3" fill="none"/><path d="M8 16L17 3M16 16L7 3" fill="none"/>', cartes='<rect x="4" y="5" width="10" height="15" rx="2" fill="none"/><path d="M11 3L19 5L16 19" fill="none"/>')
-lig = ''.join(f'<div class="som"><span class="pn">{orne("medaillon", "")}<b>{p}</b></span><span>{t}</span><svg viewBox="0 0 24 24" class="pic" style="color:{k}">{PIC[i]}</svg></div>' for p, t, i, k in SOM)
+lig = ''.join(f'<div class="som"><span class="pn"><b>{p}</b></span><span>{t}</span><svg viewBox="0 0 24 24" class="pic" style="color:{k}">{PIC[i]}</svg></div>' for p, t, i, k in SOM)
 c = m('chat', 34, 272, 34) + m('chien', 82, 270, 44) + m('lapin', 122, 276, 26) + m('fourmi', 182, 268, 13) + m('fourmi', 166, 269, 13) + m('fourmi', 150, 268, 13)
 pages.append('<div class="bas">' + decor('conzefenn_commun', 'width:100%;height:100%;display:block', '50% 88%') + dechire() + '</div>' + plein(c) + f'''<div class="moien">Moien !</div>
 {boite(12, 43, 186, 38, "<p><b>Moien</b>, ça veut dire <b>bonjour</b> en luxembourgeois.</p><p>Dans ce magazine, tu vas chercher, dessiner, découper et jouer. Et à chaque page, tu apprends des mots nouveaux. Prends un crayon, c'est parti !</p>", 'texte')}
@@ -122,7 +123,7 @@ QUEST = [('Combien de chiens as-tu vus ?', NB, 1, 'zwee'), ("Qui est sous l'arbr
  ('Combien y a-t-il de maisons ?', NB, 0, 'eent'), ("Qui n'était pas dans l'image ?", [ch('cheval', 'Päerd', 'cheval'), ch('elephant', 'Elefant', 'éléphant'), ch('chat', 'Kaz', 'chat')], 1, 'Elefant'),
  ('De quelle couleur est le toit ?', [COULQ[2], COULQ[0], COULQ[1]], 1, 'rout'), ("Combien d'oiseaux dans le ciel ?", NB, 2, 'dräi')]
 for q in QUEST: assert f'<b>{q[3]}</b>' in q[1][q[2]]
-s = scene(); assert s.count(M['hirondelle']) == 9 and s.count(M['chien']) == 6 and M['elephant'] not in s   # trois tracés par silhouette
+s = scene(); assert s.count(M['hirondelle']) == 18 and s.count(M['chien']) == 12 and M['elephant'] not in s   # six tracés par silhouette
 qs = ''.join(f'<div class="q"><h3><span>{i}</span>{q[0]}</h3><div class="ch">' + ''.join(f'<div>{x}<i></i></div>' for x in q[1]) + '</div></div>' for i, q in enumerate(QUEST, 1))
 pages.append(tete('As-tu bonne mémoire ?', "Sans revenir en arrière ! Coche la bonne case.") + boite(10, 47, 190, 228, qs, 'qs'))
 
@@ -254,7 +255,7 @@ r1 = ' '.join(f'<span class="sol"><b>{i}</b> {q[3]}</span>' for i, q in enumerat
 pages.append(tete('Les solutions', '', GRIS)
  + boite(12, 36, 112, 28, f'<h3>Page 3 : le message caché</h3><p><b>{PHRASE.capitalize().replace("déiere", "Déiere")}.</b><br>{SENS}.</p>') + boite(12, 60, 112, 16, f'<h3>Page 6 : le ciel de la carte</h3><p><b>{CIELC[1][1]}</b>, {CIELC[1][2]}.</p>') + boite(12, 80, 112, 32, f'<h3>Page 8 : as-tu bonne mémoire ?</h3><p>{r1}</p>')
  + boite(132, 36, 66, 74, '<h3>Page 15 : les mots mêlés</h3>' + svg('0 0 100 100', grid(True), 'width:62mm;height:62mm'))
- + orne('nuit', 'nuit') + boite(12, 114, 186, 68, f'''<h2>Pour les parents</h2><p>Dans ce numéro, votre enfant découvre dix animaux, les nombres de 1 à 3, trois couleurs et les parties du corps, en luxembourgeois. Lisez les mots à voix haute ensemble : c'est la meilleure façon de les retenir.</p>
+ + bas_de_page(148) + boite(12, 114, 186, 68, f'''<h2>Pour les parents</h2><p>Dans ce numéro, votre enfant découvre dix animaux, les nombres de 1 à 3, trois couleurs et les parties du corps, en luxembourgeois. Lisez les mots à voix haute ensemble : c'est la meilleure façon de les retenir.</p>
 <p>Le <b>Wuertduell</b> est un jeu de cartes pour apprendre des mots en jouant. La règle complète est sur le site.</p><p>Et pour vous, <b>De Lëtzebuerger Clavier</b> : un clavier gratuit pour écrire le luxembourgeois sur votre téléphone. Ce que vous tapez reste sur votre téléphone.</p><img class="qr" src="../../docs/assets/qr-luxkeyb-site.png">''', 'enc par')
  + boite(12, 189, 186, 40, f'<h2>Dans le prochain numéro</h2><div class="gros" style="font-size:30pt">Iessen !</div><p style="font-size:14pt;margin:1mm 0">Les mots de la cuisine, cet été.</p>', 'proch')
  + plein(m('gateau', 128, 209, 32, '#fff', bord=False) + m('pomme', 156, 211, 24, SOLEIL, bord=False) + m('banane', 180, 211, 26, SOLEIL, bord=False))
@@ -284,21 +285,27 @@ CSS = '''@page{size:210mm 297mm;margin:0}*{box-sizing:border-box}html,body{margi
 .liste{display:grid;align-content:space-between}.liste>div{display:flex;gap:3mm;align-items:center}.liste small{display:block;line-height:1}.liste b{font-size:15pt;line-height:1.1}
 .sol{display:inline-block;margin:0 2.4mm .6mm 0}.sol b{color:#C41627}.par{background:#EAF6FC;padding-right:42mm;font-size:12pt}.par p{line-height:1.25}.qr{position:absolute;right:6mm;top:17mm;width:31mm}.proch{background:#C41627;color:#fff;border-radius:5mm;padding:5mm 7mm}.proch h2,.proch .gros{color:#fff}.ours{font-size:9pt;line-height:1.3;color:#44566B}
 .pied{position:absolute;bottom:5mm;z-index:4;background:#003876;color:#fff;width:10mm;height:9.4mm;border-radius:1.6mm 1.6mm 5mm 5mm;text-align:center;font-weight:700;font-size:12pt;line-height:8mm}'''
-CSS = CSS_UNE + "@font-face{font-family:Lora;src:url(../polices/lora-carnet.ttf)}" + CSS + regles('.bd', '.dech', '.papier', '.tetec', '.rv', '.rub', '.orne', '.folio', '.nuit', '.page.or_', '.or_ .tetec').replace('Lora,SS', 'Lora,Fredoka').replace('font-family:SS', 'font-family:Fredoka') + '''
+CSS = "@font-face{font-family:Lora;src:url(../polices/lora-carnet.ttf)}" + CSS + regles('.bd', '.dech', '.papier', '.rub', '.folio').replace('Lora,SS', 'Lora,Fredoka').replace('font-family:SS', 'font-family:Fredoka') + '''
 .page{--fond:#FFFDF7;background:var(--fond)}.p3,.p11{--fond:#FDF3E3}.p6{--fond:#F4EEFB}.p7,.p8,.p12,.p13{--fond:#E8F4F7}.p15,.p2{--fond:#EFF7E4}
-h1{margin:0;font-weight:700}.tetec h1{font-family:Lora,Fredoka}.sous{text-align:left;color:#4A3208;top:39.6mm;line-height:1.15;font-size:14pt}.p4 .sous{right:auto;width:fit-content;top:37mm;background:#FBF1D8;border:.5mm solid #8E6216;border-radius:5mm;padding:1mm 4mm;box-shadow:.6mm 1mm 0 rgba(30,18,4,.3)}
-.court .rub{top:2.6mm}.court .tetec{top:8.4mm;height:14.5mm}.court .tetec h1{font-size:23pt}.court .sous{top:27.5mm}
+h1{margin:0;font-weight:700}.sous{text-align:left;color:#4A3208;top:39.6mm;line-height:1.15;font-size:14pt}.p4 .sous{right:auto;width:fit-content;top:37mm;background:#FBF1D8;border:.5mm solid #8E6216;border-radius:5mm;padding:1mm 4mm;box-shadow:.6mm 1mm 0 rgba(30,18,4,.3)}
+.court .rub{top:2.6mm}.court .sous{top:27.5mm}
 .bas{position:absolute;left:0;right:0;bottom:0;height:52mm;overflow:hidden}.bas .dech{bottom:auto;top:-.3mm;transform:rotate(180deg)}
 h2,h3,.gros,.etiq b,.port b,.chif{color:#4A3208}.moien{font-family:Lora,Fredoka;color:#C41627}.pn{position:relative;background:none;width:11mm;height:11.4mm;display:flex;align-items:center;justify-content:center}.pn img{position:absolute;inset:0;width:100%;height:100%}.pn b{position:relative;font-family:Lora,Fredoka;line-height:1;margin-top:-.6mm;text-shadow:0 .3mm 0 rgba(0,0,0,.6)}
 .enc,.q,.pas,.port,.qz,.par{background:#FFFDF5;border:.8mm solid #E0B74E;outline:.3mm solid #4A3208;border-radius:3.4mm;box-shadow:.7mm 1.1mm 0 rgba(40,26,8,.2)}.or,.dep{background:linear-gradient(#FFF3CB,#FBDF94)}.et{background:#FFFDF5;border:.7mm solid #E0B74E;outline:.25mm solid #4A3208;border-radius:3.4mm}.n,.q h3 span{font-family:Lora,Fredoka}
 .etiq b,.etiq small{background:#FBF1D8}.etiq b{border:.5mm solid #8E6216;font-family:Lora,Fredoka;box-shadow:.5mm .8mm 0 rgba(30,18,4,.35)}.cadre{border-color:#B08A3C;background:#FFFDF5}.bulle{border:.6mm solid #E0B74E;outline:.25mm solid #4A3208;box-shadow:.7mm 1.1mm 0 rgba(30,18,4,.3)}.fiche td{border-color:#E0B74E}.fiche td:first-child{color:#8E6216}
 .proch{background:linear-gradient(#D9283A,#A81222);border:.8mm solid #E0B74E;outline:.3mm solid #4A3208}.p16 .ours{color:#E3DAC6}.p4 .folio,.p5 .folio,.p2 .folio{background:#FBF1D8;border-radius:7mm;padding:0 0 0 4mm}.p4 .folio{padding:0 4mm 0 0}.p9 .folio,.p10 .folio{bottom:2.2mm}.p7 .b>svg{border:1mm solid #E0B74E;outline:.3mm solid #4A3208}'''
-CSS += CSS_CARTE
+CSS += CSS_CARTE + CSS_UNE + CSS_PAPIER + '''
+.sous{color:#3A1A08}.court .rub{top:4.6mm;font-size:11pt}.p4 .sous{background:#FFFDF5;border:0;border-radius:0;box-shadow:none;top:38mm}
+.enc,.q,.pas,.port,.qz,.par,.et{border:0;outline:0;border-radius:0;box-shadow:none;background:#fff}.page{--fond:#FFFDF7!important}.enc,.q,.pas,.et{background:var(--ton)}.port,.qz{background:#fff;border:.5mm solid var(--fil)}.enc.or,.or,.dep{background:var(--or)}.par{background:#FFFDF5}
+.et svg,.q svg{border:0}.cadre{border:.6mm dashed #C41627;border-radius:0;background:#fff}.bulle{border:0;outline:0;border-radius:0;box-shadow:.5mm .8mm 0 rgba(16,32,42,.25)}.etiq b{border:0;border-radius:0;background:#FFFDF5;box-shadow:.4mm .7mm 0 rgba(16,32,42,.25)}.etiq small{border-radius:0;background:#FFFDF5}
+.n,.q h3 span{border-radius:0;background:var(--acc)}.proch{background:var(--acc);border:0;outline:0;border-radius:0}.p7 .b>svg{border:0;outline:0}.fiche td{border-color:var(--fil)}.som{border-bottom:.3mm solid var(--fil)}.pn b{color:var(--acc);font-size:21pt;text-shadow:none;margin:0}.pn{justify-content:flex-start}
+h2,h3,.gros,.etiq b,.port b,.chif{color:#3A1A08}.p16 .ours,.leg,.leg p>b:first-child,.ours>h2:first-child{color:var(--ptx)!important}.p4 .folio,.p5 .folio,.p2 .folio{background:#FFFDF5;border-radius:0}.etapes b{border-radius:0!important;background:var(--acc)!important}.aide{color:#5A4B33}
+'''
 CSS = CSS.replace('width:62mm;font-size:12pt;line-height:1.1;z-index:3;display:none', 'width:186mm;font-size:12.5pt;line-height:1.1;z-index:3;display:flex;justify-content:space-between') + '.etapes span{display:flex;align-items:center;gap:1.6mm;max-width:60mm}.etapes b{background:#C4560A;color:#fff;border-radius:50%;width:7mm;height:7mm;line-height:6.8mm;text-align:center;flex:none}'
 corps = ''
 for i, p in enumerate(pages, 1):
-    corps += f'<section class="page or_ p{i}{" couv" if i == 1 else ""}">' + p.replace('@D@', LIEUX.get(i, '') + '_commun') + (folio(i, 'Wuertschatz · n° 1', '') if 1 < i < 16 else '') + '</section>'
-corps = re.sub(r' ([?!:;»])', '\u00a0\\1', corps).replace('« ', '«\u00a0').replace('@M@', 'or_')
+    corps += f'<section class="page p{i}{" couv" if i == 1 else ""}">' + p.replace('@D@', LIEUX.get(i, '') + '_commun') + (folio(i, 'Wuertschatz · n° 1', '') if 1 < i < 16 else '') + '</section>'
+corps = re.sub(r' ([?!:;»])', '\u00a0\\1', corps).replace('« ', '«\u00a0')
 assert len(pages) == 16 and '—' not in corps and '–' not in corps
-(ICI / 'index.html').write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Wuertschatz n° 1</title><link rel="stylesheet" href="../../docs/assets/fredoka-embed.css"><style>{CSS}</style></head><body>{corps}</body></html>')
+(ICI / 'index.html').write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Wuertschatz n° 1</title><link rel="stylesheet" href="../../docs/assets/fredoka-embed.css"><style>{CSS}:root{{{PALETTES['n01']}}}</style></head><body>{corps}</body></html>')
 print('16 pages')

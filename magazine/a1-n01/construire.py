@@ -20,7 +20,7 @@ pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le maga
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'À la boulangerie'), (6, 'La règle du numéro', 'Le n qui disparaît'), (7, 'Quatre verbes pour tout dire', 'Être, avoir, aller, prendre'), (8, 'Les nombres', 'Compter et payer'),
        (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés', 'Dix mots du numéro'), (15, 'La carte du numéro', 'Hummer, le marteau'), (16, 'Les solutions', 'Et pour continuer')]
 pages.append('<div class="colonne">' + decor('stad_haut', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(LEA, 34, 280, 1.15), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, '<div class="moien">Moien !</div><p class="gd">Vous vivez au Luxembourg, vous y travaillez, ou vous aimez quelqu\'un qui y a grandi. Vous connaissez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
- + boite(76, 88, 122, 190, ''.join(f'<div class="som"><b>{orne("medaillon", "")}<span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM))
+ + boite(76, 88, 122, 190, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM))
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>commander un café et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une vraie petite histoire</li></ul>", 'clair')
  + boite(10, 124, 52, 92, '<h2>Mode d\'emploi</h2><p><b class="lb">En rouge</b>, le luxembourgeois. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair'))
 
@@ -156,7 +156,7 @@ pages.append(rub('La carte du numéro', 'Hummer, le marteau', "Une carte rare de
 sol = S('Page 5', num_l(f'{b}' for _, b in CMD)) + S('Page 6', ' · '.join(article(w) for w in REG)) + S('Page 7', num_l(t[3] for t in TROU)) + S('Page 8', ' · '.join(f'{w} : {NB.index(w)+1}' for (w,) in DEC) + '<br>' + ' · '.join(f'{n} : {NB[n-1]}' for n in ECR))
 sol += S('Page 11', ' · '.join(heure_lb(*x) for x in FAH)) + S('Page 13', num_l('vrai' if v else 'faux' for _, v in VF))
 pages.append(rub('Les solutions', 'Alors, ce samedi ?') + boite(12, 40, 116, 104, sol, 'sols clair') + boite(132, 40, 66, 104, '<h3>Page 14</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grillex(True), f'width:55mm;height:{min(88, 55*HX/LX):.1f}mm'), 'sols clair')
- + orne('nuit', 'nuit', 'top:145mm;height:152mm') + boite(14, 150, 182, 70, APPLI, 'bleu')
+ + bas_de_page(145) + boite(14, 150, 182, 70, APPLI, 'bleu')
  + boite(12, 223, 90, 20, "<h2>Pour continuer</h2><p>Le dictionnaire officiel, avec le son de chaque mot : <b>lod.lu</b></p>", 'clair') + boite(108, 223, 90, 20, "<h2>Dans le prochain numéro</h2><p><b class='lb'>Am Restaurant</b> : réserver, choisir, payer.</p>", 'jaune')
  + mentions(248, 42, SOURCES, 'Lora et Source Sans 3'))
 

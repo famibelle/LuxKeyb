@@ -21,44 +21,42 @@ def lod(p):
     assert p in LOD, p
     return p
 orne = lambda n, cls='orne', st='': f'<img src="../ornements/{n}_@M@.webp" class="{cls}" style="{st}">'
-RIV = '<i class="rv a"></i><i class="rv c"></i><i class="rv e"></i><i class="rv g"></i>'
 def dechire(h=9, bas=True):
     """Le bord d'un paysage : une feuille de papier découpée, sa tranche de kraft, son ombre."""
     d = 'M-2 7Q18 1.5 42 4.6T92 4.2T140 5.4T186 3.4T212 5V12H-2Z'
-    return f'<svg viewBox="0 0 210 9" preserveAspectRatio="none" class="dech" style="height:{h}mm"><path d="{d}" transform="translate(0 -1.1)" fill="#24190C" opacity=".28"/><path d="{d}" class="papier" stroke="#C98F45" stroke-width="1.1"/></svg>'
+    return f'<svg viewBox="0 0 210 9" preserveAspectRatio="none" class="dech" style="height:{h}mm"><path d="{d}" transform="translate(0 -1.1)" fill="#10202A" opacity=".22"/><path d="{d}" class="papier" stroke="#C98F45" stroke-width="1.1"/></svg>'
 def bandeau(h, lieu='@D@', corps='', pos='50% 45%'):
     """Un paysage des cartes en pleine largeur, bord perdu, posé derrière la page découpée."""
     return f'<div class="bd" style="height:{h}mm">{decor(lieu, "width:100%;height:100%;display:block", pos)}{svg(f"0 0 210 {h}", corps, "position:absolute;inset:0;width:100%;height:100%") if corps else ""}{dechire()}</div>'
-def plaque(t): return f'<div class="tetec"><h1{" style=font-size:24pt" if len(t) > 26 else ""}>{t}</h1>{RIV}</div>'
 def rub(r, t, chapo='', h=39, corps='', pos='50% 45%'):
-    """L'ouverture d'un article : le paysage, la rubrique sur son étiquette, le titre sur sa plaque."""
-    return bandeau(h, corps=corps, pos=pos) + f'<div class="rub">{r}</div>' + plaque(t) + (f'<div class="chapo" style="top:{h + 1}mm"><p>{chapo}</p></div>' if chapo else '')
+    """L'ouverture d'un article : le paysage, puis la feuille de couleur qui porte la rubrique et le titre."""
+    return bandeau(h, corps=corps, pos=pos) + ouverture(r, t, '' if corps else SUJETS.get(t, '')) + (f'<div class="chapo" style="top:{h + 1}mm"><p>{chapo}</p></div>' if chapo else '')
+SUJETS = {'Six mots de politesse': ('cafe', '#C41627', 25), 'À la boulangerie': ('petit_pain', '#C9853A', 27), 'Compter et payer': ('ballons', '#C41627', 26), 'Wéi vill Auer ass et?': ('horloge', '#C41627', 21), 'Dix mots du numéro': ('crayon', '#E8A02E', 25), 'Le n qui disparaît': ('train', '#FFC72E', 28), 'Quatre verbes pour tout dire': '',
+          'Hues du Loscht?': ('telephone', '#C41627', 22), 'Demander son chemin': ('chaussure', '#C41627', 25), 'Hunn ou sinn ?': ('valise', '#0E5C73', 23), "Aujourd'hui, puis hier": ('photo', '#FFE9B8', 23), 'Plus grand, moins cher': ('ballons', '#0E5C73', 26), "Wéi gëtt d'Wieder?": ('parasol', '#FFC72E', 25), 'Onze mots du numéro': ('crayon', '#E8A02E', 25)}
 
 # ---------- dessin ----------
 KRAFT, TRAIT = '#8A5E34', '#3E2910'
-METAL = dict(acier=('#B9C0C4', '#7E878C', '#454C50', '#2E3437'), bronze=('#E3B475', '#B07C3C', '#68441A', '#3E2910'), argent=('#F2F6F9', '#B9C4CE', '#6E7C88', '#3D474F'), or_=('#FFF0BC', '#E0B74E', '#8E6216', '#4A3208'))
+_id = 0
 def perso(x, y, k, peau, chev, haut, long=False, inv=False):
     p = []
     if long: p.append(('M-11-34Q-13-52 0-53Q13-52 11-34L12-18H-12Z', chev))
     p += [('M-19 20V-4Q-19-17-6-18H6Q19-17 19-4V20Z', haut), ('M-4-26H4V-17Q0-13-4-17Z', peau), ('M-9.6-35A9.6 11.4 0 0 1 9.6-35A9.6 11.4 0 0 1-9.6-35Z', peau)]
     p.append(('M-10-34Q-12-50 0-50Q12-50 10-34Q8-43 1-44Q-7-43-10-34Z' if long else 'M-10-36Q-12-50 1-50Q13-49 10-36Q8-42 3-43Q-5-41-10-36Z', chev))
-    o = f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})"><g transform="translate({-1.8 if inv else 1.8} -1.4)" opacity=".3">' + ''.join(f'<path d="{d}" fill="#24190C"/>' for d, _ in p) + '</g>'
-    o += ''.join(f'<path d="{d}" fill="{c}" stroke="{KRAFT}" stroke-width=".8" stroke-linejoin="round"/>' for d, c in p)
-    return o + f'<circle cx="1" cy="-35" r="1.1" fill="{ENCRE}"/><circle cx="6.6" cy="-35" r="1.1" fill="{ENCRE}"/><path d="M1.5-29.6Q4.4-27.4 7-29.8" stroke="{ENCRE}" stroke-width="1" fill="none" stroke-linecap="round"/></g>'
-_id = 0
-def objet(nom, metal='bronze', t=100, pied=True):
-    """Le mot de la carte : une plaque de métal épaisse, sur une tige et un socle."""
-    global _id; _id += 1; hi, mi, lo, tr = METAL[metal]; d = M[nom]; k = t / 100
-    o = f'<defs><linearGradient id="n{_id}" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".42" stop-color="{hi}"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset=".6" stop-color="{hi}"/><stop offset="1" stop-color="{mi}"/></linearGradient></defs>'
-    if pied: o += f'<ellipse cx="0" cy="{59*k:.1f}" rx="{17*k:.1f}" ry="{4.6*k:.1f}" fill="{lo}" stroke="{tr}" stroke-width=".8"/><ellipse cx="0" cy="{57.6*k:.1f}" rx="{15*k:.1f}" ry="{3.4*k:.1f}" fill="{mi}"/><path d="M0 {20*k:.1f}V{57*k:.1f}" stroke="{lo}" stroke-width="{3.6*k:.1f}"/><path d="M{-.6*k:.1f} {20*k:.1f}V{57*k:.1f}" stroke="{hi}" stroke-width="{1.2*k:.1f}"/>'
-    o += f'<g transform="scale({k})"><path d="{d}" transform="translate(6 -4)" fill="#24190C" opacity=".22"/>' + ''.join(f'<path d="{d}" transform="translate({q} {q})" fill="{lo}" fill-rule="evenodd" stroke="{lo}" stroke-width="2.4" stroke-linejoin="round"/>' for q in (2.6, 1.8, 1))
-    return o + f'<path d="{d}" fill="url(#n{_id})" fill-rule="evenodd" stroke="{tr}" stroke-width="1.6" stroke-linejoin="round"/></g>'
+    ombre = lambda d: ''.join(f'<path d="{d}" transform="translate({-q if inv else q} {q*.6})" fill="#10202A" opacity=".12"/>' for q in (1, 2))
+    o = f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">' + ''.join(ombre(d) for d, _ in p)
+    for d, c in p: o += f'<path d="{d}" transform="translate(.35 .6)" fill="#1A0D00" opacity=".22"/><path d="{d}" fill="{c}" stroke="{eclaircir(c, .28)}" stroke-width=".45"/>'
+    if haut != '#fff': o += f'<path d="M-6.4-18Q0-7.5 6.4-18L4-18.4Q0-12.6-4-18.4Z" fill="{eclaircir(haut, .3)}"/>'
+    return o + f'<circle cx="8" cy="-31" r="1.7" fill="#D9483B" opacity=".28"/><circle cx="1" cy="-35" r="1.1" fill="{ENCRE}"/><circle cx="6.6" cy="-35" r="1.1" fill="{ENCRE}"/><path d="M1.5-29.6Q4.4-27.4 7-29.8" stroke="{ENCRE}" stroke-width="1" fill="none" stroke-linecap="round"/></g>'
+OBJETS = dict(cafe='#C41627', petit_pain='#C9853A', fromage='#F2B632', eau='#2E8FB3', pomme='#C4302B', horloge='#0E5C73', train='#0E5C73', tram=ROUGE, bus='#E08A1E', boutique='#B8472F', maison='#B8472F', livre='#6A4C8C', foret='#1F6B3A', lac='#2E8FB3', chevreuil='#B8561C', soleil='#F2A81D', pluie='#2E6F99', flocon='#5C9CC0', valise='#8E4A2A', cle='#C98A1B', chaussure='#7A4A2C', eglise='#8C7B63', telephone='#2B2A2E', photo='#17404F')
+def objet(nom, metal='', t=100, pied=True):
+    """Un objet en papier découpé, comme sur la une."""
+    return decoupe(nom, 0, 2, t, OBJETS.get(nom, '#0E5C73'), True)
 def decor(n, st, pos='50% 50%'): return f'<img src="../decors/{n}.jpg" style="object-fit:cover;object-position:{pos};{st}">'
 def fenetre(x, y, w, h, n, corps='', pos='50% 100%'):
     """La fenêtre d'une carte : un lieu derrière, les personnages devant, un cadre de métal autour."""
     return f'<div class="b fen" style="left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm">{decor(n, "position:absolute;inset:0;width:100%;height:100%", pos)}{svg(f"0 0 {w} {h}", corps, "position:absolute;inset:0;width:100%;height:100%") if corps else ""}</div>'
 def minicarte(i, nom, mot, genre, lieu, metal='bronze'):
-    return f'<div class="mc">{decor(lieu, "width:100%;height:100%;display:block")}{svg("-75 -64 150 128", objet(nom, metal, 90), "position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:34mm;width:40mm")}</div><div class="mp">{mot}{RIV}</div><div class="mn">{genre}</div>'
+    return f'<div class="mc">{decor(lieu, "width:100%;height:100%;display:block")}{svg("-75 -64 150 128", objet(nom, metal, 90), "position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:34mm;width:40mm")}</div><div class="mp">{mot}</div><div class="mn">{genre}</div>'
 def genre(w):
     g = trouve(CAT, w); g = g if isinstance(g, str) else json.dumps(g)
     return next(v for k, v in (('M', 'masculin'), ('F', 'féminin'), ('N', 'neutre')) if re.search(rf'\b{k}\b', g))
@@ -66,10 +64,7 @@ LEA = dict(peau='#E9B48E', chev='#5A2E1A', haut=ROUGE, long=True)
 VEND = dict(peau='#C98A5E', chev='#1E1A1A', haut='#fff')
 TOM = dict(peau='#F1C9A5', chev='#C98B2E', haut=NUIT)
 def pp(P, x, y, k=1, **q): return perso(x, y, k, **{**P, **q})
-def piece(nom, x, y, t, c):
-    """Une petite découpe de papier : aplat, tranche de kraft, ombre."""
-    k = t / 100; d = M[nom]
-    return f'<g transform="translate({x} {y}) scale({k})"><path d="{d}" transform="translate(7 -5)" fill="#24190C" opacity=".3"/><path d="{d}" fill="{c}" fill-rule="evenodd" stroke="{KRAFT}" stroke-width="4" stroke-linejoin="round"/></g>'
+def piece(nom, x, y, t, c): return decoupe(nom, x, y, t, c, True)
 def ciel(nom, c, haut, bas):
     """Une vignette de météo : le ciel en bandes de papier, le temps qu'il fait devant."""
     global _id; _id += 1
@@ -142,8 +137,8 @@ CSS = '''@font-face{font-family:SS;font-weight:400;src:url(../polices/source-san
 .page{background:#EDF6E2;--hi:#E3B475;--mi:#B07C3C;--lo:#68441A;--tr:#3E2910}.page.or_{--hi:#FFF0BC;--mi:#E0B74E;--lo:#8E6216;--tr:#4A3208}.page.argent{--hi:#F2F6F9;--mi:#B9C4CE;--lo:#6E7C88;--tr:#3D474F}
 .t1{background:#EDF6E2}.t2{background:#FBE9E6}.t3{background:#E4F2F6}.t4{background:#F3E9F6}
 
-.tetec{position:absolute;background:linear-gradient(#FBF1D8,#F0E1BB 55%,#DCC69B);border:.7mm solid var(--lo);outline:.3mm solid var(--tr);border-radius:1.4mm}.tetec{left:10mm;right:10mm;top:11mm;height:17.4mm;display:flex;align-items:center;justify-content:center}.tetec h1{position:static;font-size:27pt;color:#2B1C0A;white-space:nowrap;line-height:1}
-.rv{position:absolute;width:2.2mm;height:2.2mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--mi) 55%,var(--lo));border:.15mm solid var(--tr)}.rv.a{left:1.5mm;top:1.5mm}.rv.c{right:1.5mm;top:1.5mm}.rv.e{left:1.5mm;bottom:1.5mm}.rv.g{right:1.5mm;bottom:1.5mm}
+
+
 .rub,.rub.st{position:absolute;left:0;right:0;top:25.6mm;margin:auto;width:fit-content;border:.5mm solid var(--tr);border-radius:5mm;background:linear-gradient(var(--hi),var(--mi));color:#2B1C0A;padding:.5mm 6mm;font-size:11.5pt;z-index:2}.chapo{top:38mm;left:14mm;width:182mm;text-align:center;font-size:15pt}
 .clair,.jaune,.exo,.bleu,.sms,.pli{border:.7mm solid var(--mi);outline:.25mm solid var(--tr);border-radius:2.6mm;padding:6.4mm 5mm 3mm;background:#FFFDF5}.jaune{background:#FFF1C4}.exo{background:#fff}.b>h2:first-child{position:absolute;left:50%;top:0;transform:translate(-50%,-56%);white-space:nowrap;font-family:SS;font-weight:700;font-size:12.6pt;color:#2B1C0A;background:linear-gradient(var(--hi),var(--mi));border:.45mm solid var(--tr);border-radius:5mm;padding:.9mm 5mm 1.1mm;margin:0}
 .exo>h2:first-child{background:linear-gradient(#8FD08C,#3F9A4C);color:#0F2A12;border-color:#1F4F28}.exo>h2 .cr,.exo>h2 .lb{color:#0F2A12}.jaune>h2:first-child{background:linear-gradient(#FFF0BC,#E0B74E);border-color:#4A3208}
@@ -157,7 +152,7 @@ CSS = '''@font-face{font-family:SS;font-weight:400;src:url(../polices/source-san
 .six div{background:linear-gradient(#FBF1D8,#F0E1BB 55%,#DCC69B);border:.6mm solid var(--lo);outline:.25mm solid var(--tr);border-radius:1.4mm;color:#4A4234;position:relative;text-align:center}.six b{color:#2B1C0A}
 .bul{border:.4mm solid #8A5E34;z-index:2}.pan .pbox{position:relative;height:86mm;overflow:hidden;border:.9mm solid var(--mi);outline:.3mm solid var(--tr);border-radius:2.4mm}.pan p b,.sols b.n{background:#3E2910}
 .lettres span{background:linear-gradient(#FBF1D8,#DCC69B);color:#2B1C0A;border:.5mm solid var(--lo);line-height:11.6mm}.ex{background:#FFFDF5;border:.3mm solid #D9C9A5;border-left:1.6mm solid}.conj{background:#FFFDF5}.conj th{background:linear-gradient(var(--hi),var(--mi));color:#2B1C0A}.conj td{border-color:#E2D3AE}.nbs div{background:#FFFDF5;border:.3mm solid #D9C9A5}.nbs .dz{background:#FFE59A}.prix>div{background:#FFFDF5;border:.6mm solid var(--mi)}
-.fc{border:.3mm dashed #6B6150;background:#fff}.fc.rec{padding:0}.mc{position:absolute;left:3.4mm;right:3.4mm;top:3.4mm;height:39mm;overflow:hidden;border:.8mm solid var(--mi);outline:.25mm solid var(--tr);border-radius:2mm}.mp{position:absolute;left:2.4mm;right:2.4mm;top:38.6mm;height:11.4mm;display:flex;align-items:center;justify-content:center;font-family:Lora,SS;font-size:18pt;color:#2B1C0A;background:linear-gradient(#FBF1D8,#F0E1BB 55%,#DCC69B);border:.5mm solid var(--lo);outline:.2mm solid var(--tr);border-radius:1mm}.mp .rv{width:1.5mm;height:1.5mm;margin:-.5mm}.mn{position:absolute;left:0;right:0;bottom:3.6mm;margin:auto;width:fit-content;font-size:10.5pt;font-weight:700;background:linear-gradient(var(--hi),var(--mi));border:.35mm solid var(--tr);border-radius:4mm;padding:.3mm 4mm;color:#2B1C0A}.fc.dos{background:#FFFDF5}.fc.dos b{font-size:17pt}
+.fc{border:.3mm dashed #6B6150;background:#fff}.fc.rec{padding:0}.mc{position:absolute;left:3.4mm;right:3.4mm;top:3.4mm;height:39mm;overflow:hidden;border:.8mm solid var(--mi);outline:.25mm solid var(--tr);border-radius:2mm}.mp{position:absolute;left:2.4mm;right:2.4mm;top:38.6mm;height:11.4mm;display:flex;align-items:center;justify-content:center;font-family:Lora,SS;font-size:18pt;color:#2B1C0A;background:linear-gradient(#FBF1D8,#F0E1BB 55%,#DCC69B);border:.5mm solid var(--lo);outline:.2mm solid var(--tr);border-radius:1mm}.mn{position:absolute;left:0;right:0;bottom:3.6mm;margin:auto;width:fit-content;font-size:10.5pt;font-weight:700;background:linear-gradient(var(--hi),var(--mi));border:.35mm solid var(--tr);border-radius:4mm;padding:.3mm 4mm;color:#2B1C0A}.fc.dos{background:#FFFDF5}.fc.dos b{font-size:17pt}
 .jours div{background:linear-gradient(#FBF1D8,#DCC69B);color:#4A4234;border:.5mm solid var(--lo);border-radius:1.4mm}.jours b{color:#2B1C0A}.jours .we{background:linear-gradient(#E94A56,#B51526);color:#fff}.jours .we b{color:#fff}.voc td{border-color:#E2D3AE}.voc tr:first-child td{border-top:0}
 .sms .g{border:.3mm solid #D9C9A5}.sms .d{background:#22356F}.met div{background:#FFFDF5;border:.6mm solid var(--mi)}.vb{background:#FFE59A}.ours{font-size:8.4pt}
 .bande{left:5mm;top:5mm;width:65mm;height:287mm;background:#FFF1C4}.rub.seul{top:12mm}.met svg{height:20.6mm!important}'''
@@ -165,8 +160,8 @@ CSS += '''
 .page{background:#FFFDF7}.papier{fill:var(--fond,#FFFDF7)}.t2{background:#FFFDF7}.t1,.t3,.t4{background:#FFFDF7}
 .t1{--ton:#E8F3DB}.t2{--ton:#FBE7E4}.t3{--ton:#E0F0F6}.t4{--ton:#EFE6F5}
 .bd{position:absolute;left:0;right:0;top:0;overflow:hidden}.dech{position:absolute;left:0;bottom:-.3mm;width:100%}
-.tetec{left:12mm;right:auto;width:fit-content;top:16.5mm;height:18mm;padding:0 11mm;background:linear-gradient(#FBF1D8,#F0E1BB 55%,#DCC69B);border:.8mm solid var(--lo);outline:.3mm solid var(--tr);border-radius:1.6mm;box-shadow:.9mm 1.4mm 0 rgba(30,18,4,.35)}.tetec h1{position:static;font-size:28pt;color:#2B1C0A;white-space:nowrap;line-height:1;text-shadow:0 .35mm 0 #FFFBEF}
-.argent .tetec{background:linear-gradient(#FAFCFD,#D3DCE4 60%,#AEBBC7)}.or_ .tetec{background:linear-gradient(#FFF3C9,#EBC766 60%,#D0A03C)}
+
+
 .rub{left:17mm;right:auto;margin:0;top:9mm;font-size:12pt;padding:.6mm 6mm;box-shadow:inset 0 0 0 .3mm rgba(255,255,255,.55),.4mm .8mm 0 rgba(30,18,4,.35)}
 .rub.seul{top:11mm;left:12mm}.chapo{left:12mm;top:40mm;width:186mm;height:18mm;display:flex;align-items:center;text-align:left}.chapo p{margin:0;font-size:16pt;color:#3B3226;line-height:1.25}
 .clair,.jaune,.exo{display:flex;flex-direction:column;justify-content:center;border:0;outline:0;box-shadow:none;border-radius:3.4mm}.clair{background:var(--ton)}
@@ -181,7 +176,7 @@ CSS += '''
 .ex{border:0;border-left:1.8mm solid;border-radius:0 2.4mm 2.4mm 0;background:var(--ton)}.conj th{color:#2B1C0A}
 .sms{border:0;outline:0;background:var(--ton);border-radius:3.4mm;padding:5mm}
 .mc{border-width:1mm}.mp{box-shadow:.4mm .7mm 0 rgba(40,26,8,.3)}.fc.rec{background:linear-gradient(#FFFDF5,#F1E4C6)}.argent .fc.rec{background:linear-gradient(#F4FAFE,#CFE3F0)}.fc.dos{background:#FFFDF5;padding-bottom:18mm}.fc.dos img{position:absolute;left:0;right:0;margin:auto;bottom:4.5mm;width:13mm}.hrs .lb{font-size:10.4pt}.ex{display:flex;flex-direction:column;justify-content:center}
-.nuit{position:absolute;left:0;top:150mm;width:210mm;height:147mm}.bleu{background:none;border:0;outline:0;padding:0 84mm 0 0;color:#F6EFDD}.bleu>h2:first-child{position:static!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-family:Lora,SS!important;font-size:21pt!important;color:#FFF0BC!important;margin:0 0 3mm!important}.bleu>h2:first-child{white-space:normal!important}.bleu p{font-size:13.4pt}.cap{right:38mm;top:1mm;width:42mm}.qr{right:0;top:1mm;width:33mm}.dos16 .ours{color:#E3DAC6}.dos16 .clair{background:#FFFCF2}
+.bleu{background:none;border:0;outline:0;padding:0 84mm 0 0;color:#F6EFDD}.bleu>h2:first-child{position:static!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-family:Lora,SS!important;font-size:21pt!important;color:#FFF0BC!important;margin:0 0 3mm!important}.bleu>h2:first-child{white-space:normal!important}.bleu p{font-size:13.4pt}.cap{right:38mm;top:1mm;width:42mm}.qr{right:0;top:1mm;width:33mm}.dos16 .ours{color:#E3DAC6}.dos16 .clair{background:#FFFCF2}
 .folio{position:absolute;bottom:4.2mm;height:12mm;display:flex;align-items:center;gap:2.4mm;font-size:10pt;font-weight:600;color:#5A4B33}.folio span{position:relative;width:11.6mm;height:12mm;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Lora,SS;font-weight:700;font-size:13pt;text-shadow:0 .3mm 0 rgba(0,0,0,.6)}.folio img{position:absolute;inset:0;width:100%;height:100%}.folio b{position:relative;margin-top:-.4mm}.folio.g{left:11mm}.folio.d{right:11mm;flex-direction:row-reverse}
 
 
@@ -196,19 +191,30 @@ CSS += '''
 .cx{background:radial-gradient(circle at 50% 45%,#22356F,#0B1333);border:1.2mm solid var(--mi);outline:.35mm solid var(--tr);border-radius:4.4mm;box-shadow:.7mm 1.1mm 0 rgba(40,26,8,.25)}
 .serie{position:absolute;top:288.9mm;height:6.5mm;width:71mm;left:13mm;text-align:center;font-weight:700;font-size:9.4pt;line-height:6.2mm;color:#2B1C0A}.serie.d{left:126mm}'''
 CSS += CSS_CARTE + '.lecture{font-size:12.6pt}.gour{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;text-align:center}.gour b{display:block;font-size:11.4pt;line-height:1.15}.gour span{font-size:10.6pt;line-height:1.15;display:block;margin-top:.8mm}.mots{display:flex;justify-content:space-between}.duo2{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}'
-CSS += CSS_UNE
+CSS += CSS_UNE + CSS_PAPIER + '''
+.t1,.t2,.t3,.t4{--ton:inherit}.clair,.jaune,.exo,.sms{border:0;outline:0;box-shadow:none;border-radius:0}.clair{background:var(--ton)}.jaune{background:var(--or)}.exo{background:#fff;border:.5mm solid var(--exo)}
+.b>h2:first-child,.exo>h2:first-child,.jaune>h2:first-child{left:5mm;border:0;border-radius:0;box-shadow:none;background:var(--acc);color:#FFF8E6;font-size:12.6pt;padding:1mm 4mm 1.2mm}.exo>h2:first-child{background:var(--exo)}.b>h2:first-child .cr,.exo>h2 .lb,.b>h2:first-child .lb{color:#FFF8E6}
+.fen,.pan .pbox{border:0;outline:0;border-radius:0;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.18)}.bul{border:0;box-shadow:.4mm .7mm 0 rgba(16,32,42,.25)}
+.moien{color:var(--acc)}.som{border-color:var(--fil)}.som>b{font-size:21pt;color:var(--acc);justify-content:flex-start}.som>b span{text-shadow:none}
+.six div,.nbs div,.nbs .dz,.prix>div,.jours div,.lettres span,.ex,.conj,.met div{border:0;outline:0;box-shadow:none;border-radius:0}.six div,.nbs div,.prix>div,.met div,.ex{background:var(--ton)}.nbs .dz{background:var(--or)}.six b,.nbs b{color:var(--acc)}
+.lettres span{background:#fff;color:var(--acc);line-height:13mm}.conj{background:#fff}.conj th{background:var(--acc);color:#FFF8E6}.conj td{border-color:var(--fil)}.jours div{background:var(--ton);color:#33260F}.jours b{color:var(--acc)}.jours .we{background:var(--exo);color:#fff}.jours .we b{color:#fff}.ex{border-left:1.8mm solid}.met svg{border:0}
+.pan p b{background:var(--acc);border-radius:0}.px{border-radius:0}.sms .g,.sms .d{border:0}.sms{background:var(--ton)}.sms .d{background:var(--acc)}.sms .d small{color:#FFF1DC}
+.fc.rec,.argent .fc.rec{background:#fff}.mc{border:0;outline:0;border-radius:0;left:0;right:0;top:0;height:45mm}.mc>img{opacity:.5}.mp{background:none;border:0;outline:0;box-shadow:none;top:45.6mm;height:10mm;color:var(--acc);font-size:19pt}.mn{background:none;border:0;padding:0;color:#5A4B33;bottom:3.4mm;font-weight:600}
+.cx{background:var(--pap);border:0;outline:0;border-radius:0;box-shadow:none}.bleu,.bleu>h2:first-child{color:var(--ptx)!important}.dos16 .ours,.leg,.leg p>b:first-child,.ours>h2:first-child{color:var(--ptx)!important}.dos16 .clair{background:#FFFDF5}.sols.clair{background:none!important;padding:0 2mm}.dos16 .jaune{background:#FFFDF5}.cap,.qr{border-radius:0}
+.voc td,.ptc td,.vf td,.vf th{border-color:var(--fil)}.sem b{color:#33260F}.vb{border-radius:0}
+'''
 def regles(*debuts):
     """Les règles de style du cadre et de la plaque, pour le numéro enfants."""
     return ''.join(r for r in re.findall(r'[^{}]+\{[^{}]*\}', CSS) if r.strip().startswith(debuts))
 def folio(i, serie, geste):
-    return f'<div class="folio {"d" if i % 2 or i == 2 else "g"}"><span>{orne("medaillon", "")}<b>{i}</b></span>{serie}' + (f' · {geste}' if geste else '') + '</div>'
-def ecrire(ici, pages, titre, suite, metal='bronze'):
+    return f'<div class="folio {"d" if i % 2 or i == 2 else "g"}"><span><b>{i}</b></span>{serie}' + (f' · {geste}' if geste else '') + '</div>'
+def ecrire(ici, pages, titre, suite, serie='a1'):
     """[suite] : pour chaque page, le paysage de son bandeau et ce qu'on y fait."""
     corps = ''
     for i, (p, (lieu, geste)) in enumerate(zip(pages, suite), 1):
         extra = {1: ' couv', 16: ' dos16'}.get(i, '')
-        corps += f'<section class="page{extra} {metal} t{(i // 2) % 4 + 1}">' + p.replace('@D@', lieu) + (folio(i, titre.replace(', ', ' · '), geste) if 1 < i < 16 else '') + '</section>'
-    corps = re.sub(r' ([?!:;»€])', '\u00a0\\1', corps).replace('« ', '«\u00a0').replace('@M@', metal)
+        corps += f'<section class="page{extra}">' + p.replace('@D@', lieu) + (folio(i, titre.replace(', ', ' · '), geste) if 1 < i < 16 else '') + '</section>'
+    corps = re.sub(r' ([?!:;»€])', '\u00a0\\1', corps).replace('« ', '«\u00a0').replace('@M@', 'bronze')
     assert len(pages) == len(suite) == 16 and '@' not in corps and '—' not in corps and '–' not in corps
-    (ici / 'index.html').write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{titre}</title><style>{CSS}</style></head><body>{corps}</body></html>')
+    (ici / 'index.html').write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{titre}</title><style>{CSS}:root{{{PALETTES[serie]}}}</style></head><body>{corps}</body></html>')
     print('16 pages')
