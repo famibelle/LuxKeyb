@@ -13,14 +13,15 @@ sys.path.insert(0, str(ICI.parent))
 from adultes import *
 pages = []
 # 1 couverture
-pages.append(couverture(1, 'A1', 'Le magazine pour débuter en luxembourgeois', 'Un samedi en ville', 'stad_commun', 'tram', 'bronze',
-    [('À la boulangerie', 'Commandez sans stress'), ('Le n qui disparaît', 'La règle, enfin claire'), ('Douze cartes', 'À découper et à garder')]))
+pages.append(couverture('A1', 'Le magazine pour débuter en luxembourgeois', 'Un samedi en ville', 'stad_haut',
+    svg('-75 -64 150 128', objet('tram', 'bronze', 100), 'position:absolute;left:4mm;top:92mm;width:142mm;height:121mm') + carte(6, 148, 128, 46, 7),
+    [('À la boulangerie', 'Commandez sans stress'), ('Le n qui disparaît', 'La règle, enfin claire'), ('Douze cartes', 'À découper')], '<span>N° 1</span><span>Adultes, niveau A1</span><span>Gratuit</span>'))
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'À la boulangerie'), (6, 'La règle du numéro', 'Le n qui disparaît'), (7, 'Quatre verbes pour tout dire', 'Être, avoir, aller, prendre'), (8, 'Les nombres', 'Compter et payer'),
        (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés', 'Dix mots du numéro'), (15, 'À table', 'Cinq spécialités'), (16, 'Les solutions', 'Et pour continuer')]
-pages.append(f'<div class="bande"></div>' + boite(76, 16, 122, 60, '<div class="moien">Moien !</div><p class="gd">Vous vivez au Luxembourg, vous y travaillez, ou vous aimez quelqu\'un qui y a grandi. Vous connaissez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
- + boite(76, 88, 122, 190, ''.join(f'<div class="som"><b>{p}</b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM))
+pages.append('<div class="colonne">' + decor('stad_haut', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(LEA, 34, 280, 1.15), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, '<div class="moien">Moien !</div><p class="gd">Vous vivez au Luxembourg, vous y travaillez, ou vous aimez quelqu\'un qui y a grandi. Vous connaissez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
+ + boite(76, 88, 122, 190, ''.join(f'<div class="som"><b>{orne("medaillon", "")}<span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM))
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>commander un café et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une vraie petite histoire</li></ul>", 'clair')
  + boite(10, 124, 52, 92, '<h2>Mode d\'emploi</h2><p><b class="lb">En rouge</b>, le luxembourgeois. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair'))
 
@@ -41,7 +42,7 @@ def case(i, l):
     o = ''.join(f'<path d="M{x} -21H{x+9}V-10Q{x+4.5} -5 {x} -10Z" fill="{ROUGE if k % 2 else "#FFFDF5"}" stroke="{KRAFT}" stroke-width=".6"/>' for k, x in enumerate(range(0, 90, 9)))
     o += pp(VEND, 68, 56, .72, inv=True) + pp(LEA, 20, 60, .82) + bois('M38 56H91V67H38Z') + bois('M36 52.6H91V57H36Z', '#B9773F')
     return pan(i + 1, *PAN[i], 'stad_commun', o + ''.join(piece(n, x, 48, 11, '#D99A3E' if n != 'cafe' else '#FFFDF5') for n, x in ETAL[i]), '62% 100%')
-pages.append(rub('Une scène, six répliques', 'À la boulangerie', "Lisez d'abord les bulles. La traduction est sous chaque image.") + boite(12, 60, 186, 220, ''.join(case(i, 0) for i in range(4)), 'pans'))
+pages.append(rub('Une scène, six répliques', 'À la boulangerie', "Lisez d'abord les bulles. La traduction est sous chaque image.", h=52) + boite(12, 74, 186, 206, ''.join(case(i, 0) for i in range(4)), 'pans'))
 NB = 'eent zwee dräi véier fënnef sechs siwen aacht néng zéng eelef zwielef dräizéng véierzéng fofzéng siechzéng siwwenzéng uechtzéng nonzéng zwanzeg'.split()
 for w in NB: assert w in TRAD, w
 CMD = [('deux cafés', 'zwee Kaffi'), ('trois croissants', 'dräi Croissanten'), ('une pomme', 'en Apel'), ('un pain', 'e Brout')]
@@ -121,9 +122,9 @@ pages.append(rub("L'heure et les jours", 'Wéi vill Auer ass et?', "« Quelle he
 TXT = ["Moien! Ech heesche Léa. Ech wunnen zu Esch.", "Haut ass Samschdeg. Et ass sonneg. Ech huelen den Zuch an d'Stad.", "Ëm zéng Auer drénken ech e Kaffi.", "Duerno ginn ech op de Maart. Ech kafen Äppel a Kéis. Dat kascht néng Euro.", "Mëttes iessen ech mat mengem Frënd Tom. Mir iessen eng Zopp.", "Owes sinn ech midd, awer frou."]
 GLO = [('haut', "aujourd'hui"), ('sonneg', 'ensoleillé'), ("an d'Stad", 'en ville'), ('duerno', 'ensuite'), ('de Maart', 'le marché'), ('Äppel', 'des pommes'), ('mëttes', 'à midi'), ('mäi Frënd', 'mon ami'), ('eng Zopp', 'une soupe'), ('owes', 'le soir'), ('awer frou', 'mais contente')]
 VF = [('Léa habite à Esch.', True), ('Elle prend le bus.', False), ('Elle boit un café à onze heures.', False), ('Elle achète des pommes et du fromage.', True), ('Elle paie sept euros.', False), ('Le soir, elle est fatiguée.', True)]
-pages.append(rub('Votre première lecture', 'Dem Léa säi Samschdeg') + fenetre(12, 38, 186, 78, 'stad_commun', pp(LEA, 66, 66, 1) + pp(TOM, 114, 66, 1, inv=True), '50% 72%') + boite(12, 126, 116, 154, ''.join(f'<p>{t}</p>' for t in TXT), 'lect')
+pages.append(rub('Votre première lecture', 'Dem Léa säi Samschdeg', h=116, corps=pp(LEA, 78, 98, 1.02) + pp(TOM, 132, 98, 1.02, inv=True), pos='50% 72%')  + boite(12, 126, 116, 154, ''.join(f'<p>{t}</p>' for t in TXT), 'lect')
  + boite(136, 126, 62, 144, '<h2>Les mots nouveaux</h2><table class="voc">' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in GLO) + '</table>', 'clair'))
-pages.append(fenetre(12, 12, 186, 82, 'nei_breck_commun', '', '50% 8%')
+pages.append(bandeau(94, pos='50% 8%')
  + boite(12, 104, 186, 74, '<h2><span class="cr">✎</span> Avez-vous tout compris ?</h2><table class="vf"><tr><th></th><th>vrai</th><th>faux</th></tr>' + ''.join(f'<tr><td>{i}. {q}</td><td><i></i></td><td><i></i></td></tr>' for i, (q, _) in enumerate(VF, 1)) + '</table>', 'exo')
  + boite(12, 188, 110, 92, '<h2><span class="cr">✎</span> Et votre samedi ?</h2><p>Reprenez les phrases de Léa et changez ce qu\'il faut.</p>' + ''.join(f'<p class="lig"><b class="lb">{a}</b> <i></i></p>' for a in ['Ech heeschen', 'Ech huelen', 'Ech drénken', 'Ech kafen', 'Owes sinn ech']), 'exo')
  + boite(130, 188, 68, 92, "<h2>Le saviez-vous ?</h2><p>Au Luxembourg, le train, le tram et le bus sont <b>gratuits pour tout le monde</b> depuis le 29 février 2020. Seule la première classe du train reste payante.</p><p>Montez, et lisez les panneaux à voix basse : c'est une leçon offerte.</p>", 'jaune'))
@@ -152,9 +153,11 @@ pages.append(rub('À table', 'Cinq spécialités à savoir commander', "Commence
 # 16 solutions
 sol = S('Page 5', num_l(f'{b}' for _, b in CMD)) + S('Page 6', ' · '.join(article(w) for w in REG)) + S('Page 7', num_l(t[3] for t in TROU)) + S('Page 8', ' · '.join(f'{w} : {NB.index(w)+1}' for (w,) in DEC) + '<br>' + ' · '.join(f'{n} : {NB[n-1]}' for n in ECR))
 sol += S('Page 11', ' · '.join(heure_lb(*x) for x in FAH)) + S('Page 13', num_l('vrai' if v else 'faux' for _, v in VF))
-pages.append(rub('Les solutions', 'Alors, ce samedi ?') + boite(12, 44, 118, 100, sol, 'sols') + boite(136, 44, 62, 100, '<h3>Page 14</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grillex(True), f'width:62mm;height:{min(88, 62*HX/LX):.1f}mm'), 'sols')
- + boite(12, 152, 186, 72, APPLI, 'bleu')
- + boite(12, 232, 90, 26, "<h2>Pour continuer</h2><p>Le dictionnaire officiel, avec le son de chaque mot : <b>lod.lu</b></p>", 'clair') + boite(108, 232, 90, 26, "<h2>Dans le prochain numéro</h2><p><b class='lb'>Am Restaurant</b> : réserver, choisir, payer.</p>", 'jaune')
- + boite(12, 264, 172, 20, OURS + 'Transports : luxembourg.public.lu. ' + RELU, 'ours'))
+pages.append(rub('Les solutions', 'Alors, ce samedi ?') + boite(12, 40, 116, 104, sol, 'sols clair') + boite(132, 40, 66, 104, '<h3>Page 14</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grillex(True), f'width:55mm;height:{min(88, 55*HX/LX):.1f}mm'), 'sols clair')
+ + orne('nuit', 'nuit') + boite(14, 160, 182, 76, APPLI, 'bleu')
+ + boite(12, 244, 90, 26, "<h2>Pour continuer</h2><p>Le dictionnaire officiel, avec le son de chaque mot : <b>lod.lu</b></p>", 'clair') + boite(108, 244, 90, 26, "<h2>Dans le prochain numéro</h2><p><b class='lb'>Am Restaurant</b> : réserver, choisir, payer.</p>", 'jaune')
+ + boite(12, 275, 180, 18, OURS + 'Transports : luxembourg.public.lu. ' + RELU, 'ours'))
 
-ecrire(ICI, pages, 'Wuertschatz A1, n° 1')
+SUITE = [('', ''), ('', ''), ('gelle_fra_commun', 'Parler'), ('stad_commun', 'Lire'), ('', 'Commander'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('fouer_commun', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
+         ('ourdall_commun', 'Parler'), ('stad_commun', 'Lire'), ('nei_breck_commun', 'Écrire'), ('mellerdall_commun', 'Jouer'), ('conzefenn_commun', 'Goûter et jouer'), ('gelle_fra_commun', '')]
+ecrire(ICI, pages, 'Wuertschatz A1, n° 1', SUITE)

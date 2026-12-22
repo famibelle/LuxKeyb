@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wuertschatz, le magazine pour jouer en luxembourgeois</title>
-<meta name="description" content="Wuertschatz, le magazine pour les enfants qui découvrent le luxembourgeois en jouant. Numéro 1 : les animaux. Gratuit, en EPUB et en PDF à imprimer.">
+<title>Vos magazines pour apprendre le luxembourgeois : Wuertschatz</title>
+<meta name="description" content="Trois magazines gratuits pour apprendre le luxembourgeois : un pour les enfants, un pour débuter (A1), un pour avancer (A2). En EPUB ou en PDF à imprimer.">
 <link rel="canonical" href="https://famibelle.github.io/LuxKeyb/magazine.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="De Lëtzebuerger Clavier">
-<meta property="og:title" content="Wuertschatz, le magazine pour jouer en luxembourgeois">
-<meta property="og:description" content="Wuertschatz, le magazine pour les enfants qui découvrent le luxembourgeois en jouant. Numéro 1 : les animaux. Gratuit, en EPUB et en PDF à imprimer.">
+<meta property="og:title" content="Vos magazines pour apprendre le luxembourgeois">
+<meta property="og:description" content="Trois magazines gratuits pour apprendre le luxembourgeois : un pour les enfants, un pour débuter (A1), un pour avancer (A2). En EPUB ou en PDF à imprimer.">
 <meta property="og:url" content="https://famibelle.github.io/LuxKeyb/magazine.html">
 <meta property="og:image" content="https://famibelle.github.io/LuxKeyb/magazine/wuertschatz-n01.jpg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -25,16 +25,16 @@
   --nuit:#003876; --rouge:#ED2939; --ciel:#00A1DE; --vert:#1E8E4E;
   --encre:#1C2624; --encre-douce:#4A5654; --papier:#F5F5F5; --carte:#FFFFFF;
   --filet:#DDE3E6; --lien:#003876; --titre:#003876; --doux:#EEF3F8;
-  --sur-nuit:#FFFFFF; --sur-nuit-doux:#C8D7EA;
+  --rouge-texte:#C41627; --sur-nuit:#FFFFFF; --sur-nuit-doux:#C8D7EA;
   --display:"Fredoka","Trebuchet MS","Segoe UI",system-ui,sans-serif;
   --texte:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --nuit:#0A2A57; --encre:#E8EEF2; --encre-douce:#AEBBC4; --papier:#111A22; --carte:#18232D;
-  --filet:#2A3742; --lien:#7FD0F0; --titre:#E8EEF2; --doux:#1D2A36; color-scheme:dark;}}
+  --filet:#2A3742; --lien:#7FD0F0; --titre:#E8EEF2; --doux:#1D2A36; --rouge-texte:#FF9AA3; color-scheme:dark;}}
 :root[data-theme="dark"]{
   --nuit:#0A2A57; --encre:#E8EEF2; --encre-douce:#AEBBC4; --papier:#111A22; --carte:#18232D;
-  --filet:#2A3742; --lien:#7FD0F0; --titre:#E8EEF2; --doux:#1D2A36; color-scheme:dark;}
+  --filet:#2A3742; --lien:#7FD0F0; --titre:#E8EEF2; --doux:#1D2A36; --rouge-texte:#FF9AA3; color-scheme:dark;}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
@@ -67,7 +67,7 @@ ul,ol{margin:0}
 .essentiel li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 14px;font-size:15px}
 .essentiel strong{color:#fff}
 
-section{padding-block:44px 8px}h2{font-size:30px;color:var(--titre)}.texte{margin-top:10px;max-width:62ch}.numero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}.numero img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 26px rgba(0,0,0,.22)}.bouton{display:inline-block;margin:18px 10px 0 0;background:#C41627;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:12px 22px}.bouton.b2{background:#003876;border:1px solid #7FA6D0}.numero ul{margin-top:12px;padding-left:20px;display:grid;gap:4px}.pied{margin-top:44px;padding-block:24px;border-top:1px solid var(--filet);font-size:15px;color:var(--encre-douce)}@media(max-width:640px){.numero{grid-template-columns:1fr}.numero img{max-width:260px}}</style>
+section{padding-block:44px 8px}h2{font-size:30px;color:var(--titre)}.texte{margin-top:10px;max-width:62ch}.numero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}.numero img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 26px rgba(0,0,0,.22)}.bouton{display:inline-block;margin:18px 10px 0 0;background:#C41627;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:12px 22px}.bouton.b2{background:#003876;border:1px solid #7FA6D0}.numero ul{margin-top:12px;padding-left:20px;display:grid;gap:4px}.une{display:block}.public{font-weight:700;color:var(--rouge-texte)}.pied{margin-top:44px;padding-block:24px;border-top:1px solid var(--filet);font-size:15px;color:var(--encre-douce)}@media(max-width:640px){.numero{grid-template-columns:1fr}.numero img{max-width:260px}}</style>
 </head>
 <body>
 <header class="ouverture">
@@ -78,30 +78,72 @@ section{padding-block:44px 8px}h2{font-size:30px;color:var(--titre)}.texte{margi
       <button type="button" class="theme-toggle" aria-label="Passer en mode sombre">🌙 Fond sombre</button>
     </div>
     <div class="titre">
-      <p class="surtitre">Le magazine</p>
-      <h1>Wuertschatz</h1>
-      <p class="chapo">Seize pages à lire et à jouer en famille. Les consignes sont en français, les mots à découvrir en luxembourgeois.</p>
+      <p class="surtitre">Wuertschatz</p>
+      <h1>Vos magazines</h1>
+      <p class="chapo">Seize pages à lire, à écrire et à découper pour apprendre le luxembourgeois. Il y en a un pour les enfants et deux pour les adultes. Tous sont gratuits.</p>
     </div>
   </div>
 </header>
 <main>
-<section>
+<section id="enfants" aria-labelledby="t-enfants">
   <div class="enveloppe numero">
-    <img src="magazine/wuertschatz-n01.jpg" alt="Couverture du numéro 1 : un chien, un chat et un lapin devant un château" width="1270" height="1797">
+    <a class="une" href="magazine/wuertschatz-n01.pdf"><img src="magazine/wuertschatz-n01-640.webp" alt="Couverture, « Les animaux » : un cheval, un chien, un chat et un lapin en papier découpé dans une prairie d'Ardenne" width="640" height="906"></a>
     <div>
-      <h2>Numéro 1&nbsp;: les animaux</h2>
+      <p class="public">Pour les enfants · numéro 1</p>
+      <h2 id="t-enfants">Les animaux</h2>
+      <p class="texte">Pour jouer en famille. Les mots à découvrir sont en luxembourgeois, les consignes en français.</p>
       <ul>
         <li>un message caché dans une image&nbsp;;</li>
         <li>une grande scène avec dix animaux à nommer&nbsp;;</li>
-        <li>un jeu de mémoire et des mots mêlés&nbsp;;</li>
         <li>un théâtre à colorier et à découper&nbsp;;</li>
         <li>un chien à dessiner en six étapes&nbsp;;</li>
-        <li>«&nbsp;Quel animal es-tu&nbsp;?&nbsp;», et les solutions à la fin.</li>
+        <li>«&nbsp;Quel animal es-tu&nbsp;?&nbsp;», un jeu de mémoire et des mots mêlés.</li>
       </ul>
-      <p><a class="bouton" href="magazine/wuertschatz-n01.epub" download>Télécharger l'EPUB</a><a class="bouton b2" href="magazine/wuertschatz-n01.pdf">Le PDF à imprimer</a></p>
-      <p class="texte">L'EPUB se lit sur tablette, téléphone ou ordinateur, dans une application de lecture. Pour écrire, colorier et découper, imprimez le PDF en A4, recto verso.</p>
-      <p class="texte">C'est gratuit. Le luxembourgeois de ce numéro est en cours de relecture.</p>
+      <p><a class="bouton" href="magazine/wuertschatz-n01.pdf" aria-label="Lire ou imprimer le PDF : Les animaux">Lire ou imprimer le PDF</a><a class="bouton b2" href="magazine/wuertschatz-n01.epub" download aria-label="Télécharger l'EPUB : Les animaux">Télécharger l'EPUB</a></p>
     </div>
+  </div>
+</section>
+<section id="a1" aria-labelledby="t-a1">
+  <div class="enveloppe numero">
+    <a class="une" href="magazine/wuertschatz-a1-n01.pdf"><img src="magazine/wuertschatz-a1-n01-640.webp" alt="Couverture, « Un samedi en ville » : un tram devant les maisons du Grund, à Luxembourg" width="640" height="906" loading="lazy"></a>
+    <div>
+      <p class="public">Adultes, niveau A1 · numéro 1</p>
+      <h2 id="t-a1">Un samedi en ville</h2>
+      <p class="texte">Pour débuter. Suivez Léa du train au marché, et commandez votre café en luxembourgeois.</p>
+      <ul>
+        <li>six répliques à la boulangerie&nbsp;;</li>
+        <li>la règle du <span class="mot">n</span> qui disparaît&nbsp;;</li>
+        <li>les nombres, l'heure et les jours&nbsp;;</li>
+        <li>une première lecture, avec ses questions&nbsp;;</li>
+        <li>douze cartes à découper, et des mots croisés.</li>
+      </ul>
+      <p><a class="bouton" href="magazine/wuertschatz-a1-n01.pdf" aria-label="Lire ou imprimer le PDF : Un samedi en ville">Lire ou imprimer le PDF</a><a class="bouton b2" href="magazine/wuertschatz-a1-n01.epub" download aria-label="Télécharger l'EPUB : Un samedi en ville">Télécharger l'EPUB</a></p>
+    </div>
+  </div>
+</section>
+<section id="a2" aria-labelledby="t-a2">
+  <div class="enveloppe numero">
+    <a class="une" href="magazine/wuertschatz-a2-n01.pdf"><img src="magazine/wuertschatz-a2-n01-640.webp" alt="Couverture, « Un week-end au vert » : un bus dans la vallée de Vianden, au pied du château" width="640" height="906" loading="lazy"></a>
+    <div>
+      <p class="public">Adultes, niveau A2 · numéro 1</p>
+      <h2 id="t-a2">Un week-end au vert</h2>
+      <p class="texte">Pour avancer. Partez deux jours à Vianden, puis racontez votre week-end le lundi.</p>
+      <ul>
+        <li>une invitation à accepter ou à refuser&nbsp;;</li>
+        <li>demander son chemin, et comprendre la réponse&nbsp;;</li>
+        <li>le passé en une page, puis en s'exerçant&nbsp;;</li>
+        <li>comparer, parler de la météo, dire pourquoi&nbsp;;</li>
+        <li>douze cartes à découper, et des mots croisés.</li>
+      </ul>
+      <p><a class="bouton" href="magazine/wuertschatz-a2-n01.pdf" aria-label="Lire ou imprimer le PDF : Un week-end au vert">Lire ou imprimer le PDF</a><a class="bouton b2" href="magazine/wuertschatz-a2-n01.epub" download aria-label="Télécharger l'EPUB : Un week-end au vert">Télécharger l'EPUB</a></p>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="t-lire">
+  <div class="enveloppe">
+    <h2 id="t-lire">PDF ou EPUB&nbsp;?</h2>
+    <p class="texte">Pour écrire, colorier et découper, imprimez le PDF en A4, recto verso. L'EPUB se lit sur tablette, téléphone ou ordinateur, dans une application de lecture.</p>
+    <p class="texte">Le luxembourgeois de ces magazines est en cours de relecture. Vous avez vu une erreur&nbsp;? <a href="https://github.com/famibelle/LuxKeyb/issues">Dites-le-nous</a>.</p>
   </div>
 </section>
 </main>

@@ -177,6 +177,12 @@ p{margin:0}
 .cartes figure{margin:0}
 .cartes figure img{width:100%;height:auto;display:block}
 /* Les cartes à jouer : texte à gauche, photo de la maquette à droite. */
+.kiosque{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+.kiosque a{color:inherit;text-decoration:none;display:block}
+.kiosque img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 8px 26px rgba(0,0,0,.22);margin-bottom:14px}
+.kiosque strong{display:block;font-size:19px;color:var(--titre,inherit)}.kiosque span{color:var(--encre-douce)}
+.kiosque a:hover strong{text-decoration:underline}
+@media(max-width:640px){.kiosque{grid-template-columns:repeat(3,64vw);gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity}.kiosque a{scroll-snap-align:start}}
 .jeu-papier figure{margin:0}
 .jeu-papier figure img{width:100%;height:auto;display:block;border-radius:14px}
 .jeu-papier figcaption{font-size:15px;color:var(--encre-douce);margin-top:10px}
@@ -455,6 +461,18 @@ p{margin:0}
     </div>
   </section>
 
+  <section class="bande magazines" aria-labelledby="t-magazines">
+    <div class="enveloppe">
+      <h2 id="t-magazines">Ihre <span class="accent">Magazine</span></h2>
+      <p class="chapo">Sechzehn Seiten zum Lesen, Schreiben und Ausschneiden, um Luxemburgisch zu lernen. Kostenlos, mit Anleitungen auf Französisch.</p>
+      <div class="kiosque">
+        <a href="magazine.html#enfants"><img src="magazine/wuertschatz-n01-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="fr">Les animaux</strong><span>Für Kinder <small class="langue-fr" title="auf Französisch">FR</small></span></a>
+        <a href="magazine.html#a1"><img src="magazine/wuertschatz-a1-n01-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="fr">Un samedi en ville</strong><span>Erwachsene, Niveau A1 <small class="langue-fr" title="auf Französisch">FR</small></span></a>
+        <a href="magazine.html#a2"><img src="magazine/wuertschatz-a2-n01-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="fr">Un week-end au vert</strong><span>Erwachsene, Niveau A2 <small class="langue-fr" title="auf Französisch">FR</small></span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="bande" aria-labelledby="t-questions">
     <div class="enveloppe">
       <h2 id="t-questions">Ihre <span class="accent">Fragen</span></h2>
@@ -526,7 +544,7 @@ p{margin:0}
         <li><a href="association-de.html">Der Verein</a></li>
         <li><a href="precommande-de.html">Der Wuertduell-Shop</a></li>
         <li><a href="regle-du-jeu.html" hreflang="fr">Spielregeln der Karten <small class="langue-fr" title="auf Französisch">FR</small></a></li>
-        <li><a href="magazine.html" hreflang="fr">Das Magazin Wuertschatz <small class="langue-fr" title="auf Französisch">FR</small></a></li>
+        <li><a href="magazine.html" hreflang="fr">Ihre Magazine <small class="langue-fr" title="auf Französisch">FR</small></a></li>
         <li><a href="presse.html" hreflang="fr">Presse <small class="langue-fr" title="auf Französisch">FR</small></a></li>
         <li><a href="ambassadeurs.html" hreflang="fr">Botschafter <small class="langue-fr" title="auf Französisch">FR</small></a></li>
       </ul>
