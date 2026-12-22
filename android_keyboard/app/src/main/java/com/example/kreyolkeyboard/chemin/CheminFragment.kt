@@ -52,7 +52,7 @@ class CheminFragment : Fragment() {
 
         val colonne = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.FOND))
         }
 
         // L'en-tête : le titre et le total, comme le compteur d'un jeu.

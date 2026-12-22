@@ -98,7 +98,7 @@ class BoiteFragment : Fragment(), com.example.kreyolkeyboard.SettingsActivity.Je
         fun dp(v: Float) = (v * d).toInt()
 
         racine = FrameLayout(ctx).apply {
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.FOND))
             layoutParams = FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
