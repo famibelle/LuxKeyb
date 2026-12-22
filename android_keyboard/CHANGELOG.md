@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.3.0] - 2026-12-22
+
+### ✨ Nouveautés
+
+- **Les huit jeux se reconnaissent à leur image.** Chaque jeu porte désormais sa vignette peinte : la grille de Wuertriet, les lettres de bois de Wuertmix, la phrase à trou de Wuertlück. On voit ce que le jeu demande avant d'avoir lu son nom.
+- **L'accueil propose les huit jeux, et plus seulement le dernier.** Une bande les montre tous, en commençant par celui que votre voyage demande aujourd'hui.
+- **Spiller tient sur un regard.** Le pavé de texte du haut devient une ligne, et le carnet passe sur papier sous la bannière du voyage.
+
 ## [74.2.0] - 2026-12-22
 
 ### ✨ Nouveautés
