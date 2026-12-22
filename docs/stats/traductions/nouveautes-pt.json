@@ -1,4 +1,24 @@
 {
+  "74.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Uma partida ocupa todo o ecrã",
+            "texte": "A faixa de cima e a barra de baixo afastam-se durante o jogo: a grelha, as letras e os botões recuperam o espaço que elas ocupavam. Volta-se à escolha dos jogos pela seta, no canto superior esquerdo do jogo."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Duas partidas a decorrer, cada uma em todo o ecrã, sem faixa em cima nem barra em baixo. 1. Wuertmix: uma seta de regresso, o nome do jogo, o caderno, depois a mesa e as letras de madeira. 2. Wuertlück: a mesma seta, as três dificuldades, a frase com espaço em branco e as suas quatro respostas.",
+        "legende": "A partida tem o ecrã só para si; sai-se pela seta."
+      }
+    ]
+  },
   "74.3.0": {
     "intro": "",
     "sections": [

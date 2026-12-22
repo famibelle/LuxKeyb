@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.3.0",
+ "derniere_version": "74.4.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.4.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Une partie prend tout l'écran",
+       "texte": "Le bandeau et la barre du bas s'effacent le temps du jeu : la grille, les lettres et les boutons gagnent la place qu'ils prenaient. On revient au choix des jeux par la flèche, en haut à gauche du jeu."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pleinecran_7440.png",
+     "alt": "Deux parties en cours, chacune sur tout l'écran, sans bandeau en haut ni barre en bas. 1. Wuertmix : une flèche de retour, le nom du jeu, le carnet, puis la table et les lettres de bois. 2. Wuertlück : la même flèche, les trois difficultés, la phrase à trou et ses quatre réponses.",
+     "legende": "La partie a l'écran pour elle ; on en sort par la flèche."
+    }
+   ],
+   "image": "Screenshots/lux_pleinecran_7440.png",
+   "image_alt": "Deux parties en cours, chacune sur tout l'écran, sans bandeau en haut ni barre en bas. 1. Wuertmix : une flèche de retour, le nom du jeu, le carnet, puis la table et les lettres de bois. 2. Wuertlück : la même flèche, les trois difficultés, la phrase à trou et ses quatre réponses.",
+   "image_legende": "La partie a l'écran pour elle ; on en sort par la flèche.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.4.0"
+  },
   {
    "version": "74.3.0",
    "date": "2026-12-22",
@@ -193,36 +223,6 @@
    "image_alt": "Wuertlück : un exemple du LOD, le mot trouvé avec sa traduction, et à la fin les phrases de la partie.",
    "image_legende": "Wuertlück pose maintenant les phrases d'exemple du LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.6.0"
-  },
-  {
-   "version": "73.5.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertriet fait deviner des mots du dictionnaire officiel",
-       "texte": "Le mot à trouver est maintenant un mot de cinq lettres du LOD, jusqu'aux mots rares : plus de forme conjuguée ni de mot introuvable en six essais. Le jeu accepte toujours tous les mots que le clavier connaît."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_7350.png",
-     "alt": "La fin d'une partie de Wuertriet : trouvé en 2 essais, Affer (victime, offrande), et un brillant sur la carte Affer.",
-     "legende": "Wuertriet tire maintenant ses mots du LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_7350.png",
-   "image_alt": "La fin d'une partie de Wuertriet : trouvé en 2 essais, Affer (victime, offrande), et un brillant sur la carte Affer.",
-   "image_legende": "Wuertriet tire maintenant ses mots du LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.5.0"
   }
  ]
 }

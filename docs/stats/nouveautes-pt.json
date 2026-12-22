@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.3.0",
+ "derniere_version": "74.4.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.4.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Uma partida ocupa todo o ecrã",
+       "texte": "A faixa de cima e a barra de baixo afastam-se durante o jogo: a grelha, as letras e os botões recuperam o espaço que elas ocupavam. Volta-se à escolha dos jogos pela seta, no canto superior esquerdo do jogo."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pleinecran_7440.png",
+     "alt": "Duas partidas a decorrer, cada uma em todo o ecrã, sem faixa em cima nem barra em baixo. 1. Wuertmix: uma seta de regresso, o nome do jogo, o caderno, depois a mesa e as letras de madeira. 2. Wuertlück: a mesma seta, as três dificuldades, a frase com espaço em branco e as suas quatro respostas.",
+     "legende": "A partida tem o ecrã só para si; sai-se pela seta."
+    }
+   ],
+   "image": "Screenshots/lux_pleinecran_7440.png",
+   "image_alt": "Duas partidas a decorrer, cada uma em todo o ecrã, sem faixa em cima nem barra em baixo. 1. Wuertmix: uma seta de regresso, o nome do jogo, o caderno, depois a mesa e as letras de madeira. 2. Wuertlück: a mesma seta, as três dificuldades, a frase com espaço em branco e as suas quatro respostas.",
+   "image_legende": "A partida tem o ecrã só para si; sai-se pela seta.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.4.0"
+  },
   {
    "version": "74.3.0",
    "date": "2026-12-22",
@@ -193,36 +223,6 @@
    "image_alt": "Wuertlück: um exemplo do LOD, a palavra encontrada com a sua tradução e, no fim, as frases da partida.",
    "image_legende": "O Wuertlück usa agora as frases de exemplo do LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.6.0"
-  },
-  {
-   "version": "73.5.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertriet faz adivinhar palavras do dicionário oficial",
-       "texte": "A palavra a encontrar é agora uma palavra de cinco letras do LOD, até às raras: acabaram-se as formas conjugadas e as palavras impossíveis de encontrar em seis tentativas. O jogo continua a aceitar todas as palavras que o teclado conhece."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_7350.png",
-     "alt": "O fim de uma partida de Wuertriet: encontrada em 2 tentativas, Affer (vítima, oferenda), e um brilho na carta Affer.",
-     "legende": "O Wuertriet tira agora as suas palavras do LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_7350.png",
-   "image_alt": "O fim de uma partida de Wuertriet: encontrada em 2 tentativas, Affer (vítima, oferenda), e um brilho na carta Affer.",
-   "image_legende": "O Wuertriet tira agora as suas palavras do LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.5.0"
   }
  ]
 }

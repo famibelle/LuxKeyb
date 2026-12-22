@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "74.4.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_pleinecran_7440.png",
+        "alt": "Deux parties en cours, chacune sur tout l'écran, sans bandeau en haut ni barre en bas. 1. Wuertmix : une flèche de retour, le nom du jeu, le carnet, puis la table et les lettres de bois. 2. Wuertlück : la même flèche, les trois difficultés, la phrase à trou et ses quatre réponses.",
+        "legende": "La partie a l'écran pour elle ; on en sort par la flèche."
+      }
+    ]
+  },
   "74.3.0": {
     "images": [
       {

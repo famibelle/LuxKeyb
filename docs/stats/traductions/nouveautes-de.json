@@ -1,4 +1,24 @@
 {
+  "74.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Eine Partie nimmt den ganzen Bildschirm ein",
+            "texte": "Das Band oben und die Leiste unten treten während des Spiels zurück: Gitter, Buchstaben und Schaltflächen bekommen den Platz zurück, den jene beanspruchten. Zur Spieleauswahl geht es über den Pfeil links oben im Spiel."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei laufende Partien, jede auf dem ganzen Bildschirm, ohne Band oben und ohne Leiste unten. 1. Wuertmix: ein Zurück-Pfeil, der Name des Spiels, das Kartenheft, dann der Tisch und die Holzbuchstaben. 2. Wuertlück: derselbe Pfeil, die drei Schwierigkeiten, der Lückensatz und seine vier Antworten.",
+        "legende": "Die Partie hat den Bildschirm für sich; der Pfeil führt hinaus."
+      }
+    ]
+  },
   "74.3.0": {
     "intro": "",
     "sections": [

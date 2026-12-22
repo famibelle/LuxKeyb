@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.3.0",
+ "derniere_version": "74.4.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.4.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "A game takes the whole screen",
+       "texte": "The top banner and the bottom bar step aside while you play: the grid, the letters and the buttons get back the room they were taking. You return to the list of games with the arrow at the top left of the game."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pleinecran_7440.png",
+     "alt": "Two games in progress, each on the whole screen, with no banner at the top and no bar at the bottom. 1. Wuertmix: a back arrow, the name of the game, the notebook, then the table and the wooden letters. 2. Wuertlück: the same arrow, the three difficulties, the gapped sentence and its four answers.",
+     "legende": "The game has the screen to itself; the arrow takes you out."
+    }
+   ],
+   "image": "Screenshots/lux_pleinecran_7440.png",
+   "image_alt": "Two games in progress, each on the whole screen, with no banner at the top and no bar at the bottom. 1. Wuertmix: a back arrow, the name of the game, the notebook, then the table and the wooden letters. 2. Wuertlück: the same arrow, the three difficulties, the gapped sentence and its four answers.",
+   "image_legende": "The game has the screen to itself; the arrow takes you out.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.4.0"
+  },
   {
    "version": "74.3.0",
    "date": "2026-12-22",
@@ -193,36 +223,6 @@
    "image_alt": "Wuertlück: an example from the LOD, the word found with its translation, and the sentences of the round at the end.",
    "image_legende": "Wuertlück now asks about the LOD's example sentences.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.6.0"
-  },
-  {
-   "version": "73.5.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertriet makes you guess words from the official dictionary",
-       "texte": "The word to find is now a five-letter word from the LOD, up to rare words: no more conjugated forms or words impossible to find in six tries. The game still accepts every word the keyboard knows."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_7350.png",
-     "alt": "The end of a Wuertriet game: found in 2 tries, Affer (victim, offering), and a shine on the Affer card.",
-     "legende": "Wuertriet now draws its words from the LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_7350.png",
-   "image_alt": "The end of a Wuertriet game: found in 2 tries, Affer (victim, offering), and a shine on the Affer card.",
-   "image_legende": "Wuertriet now draws its words from the LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.5.0"
   }
  ]
 }

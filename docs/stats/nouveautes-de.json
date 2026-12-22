@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.3.0",
+ "derniere_version": "74.4.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.4.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Eine Partie nimmt den ganzen Bildschirm ein",
+       "texte": "Das Band oben und die Leiste unten treten während des Spiels zurück: Gitter, Buchstaben und Schaltflächen bekommen den Platz zurück, den jene beanspruchten. Zur Spieleauswahl geht es über den Pfeil links oben im Spiel."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_pleinecran_7440.png",
+     "alt": "Zwei laufende Partien, jede auf dem ganzen Bildschirm, ohne Band oben und ohne Leiste unten. 1. Wuertmix: ein Zurück-Pfeil, der Name des Spiels, das Kartenheft, dann der Tisch und die Holzbuchstaben. 2. Wuertlück: derselbe Pfeil, die drei Schwierigkeiten, der Lückensatz und seine vier Antworten.",
+     "legende": "Die Partie hat den Bildschirm für sich; der Pfeil führt hinaus."
+    }
+   ],
+   "image": "Screenshots/lux_pleinecran_7440.png",
+   "image_alt": "Zwei laufende Partien, jede auf dem ganzen Bildschirm, ohne Band oben und ohne Leiste unten. 1. Wuertmix: ein Zurück-Pfeil, der Name des Spiels, das Kartenheft, dann der Tisch und die Holzbuchstaben. 2. Wuertlück: derselbe Pfeil, die drei Schwierigkeiten, der Lückensatz und seine vier Antworten.",
+   "image_legende": "Die Partie hat den Bildschirm für sich; der Pfeil führt hinaus.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.4.0"
+  },
   {
    "version": "74.3.0",
    "date": "2026-12-22",
@@ -193,36 +223,6 @@
    "image_alt": "Wuertlück: ein Beispiel aus dem LOD, das gefundene Wort mit seiner Übersetzung und am Ende die Sätze der Runde.",
    "image_legende": "Wuertlück fragt jetzt die Beispielsätze des LOD ab.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.6.0"
-  },
-  {
-   "version": "73.5.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertriet lässt Wörter aus dem offiziellen Wörterbuch raten",
-       "texte": "Das gesuchte Wort ist jetzt ein Wort mit fünf Buchstaben aus dem LOD, bis zu den seltenen: keine konjugierten Formen mehr und keine Wörter, die in sechs Versuchen nicht zu finden sind. Das Spiel nimmt weiterhin jedes Wort an, das die Tastatur kennt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertriet_7350.png",
-     "alt": "Das Ende einer Wuertriet-Partie: in 2 Versuchen gefunden, Affer (Opfer, Opfergabe), und ein Glanz auf der Karte Affer.",
-     "legende": "Wuertriet nimmt seine Wörter jetzt aus dem LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertriet_7350.png",
-   "image_alt": "Das Ende einer Wuertriet-Partie: in 2 Versuchen gefunden, Affer (Opfer, Opfergabe), und ein Glanz auf der Karte Affer.",
-   "image_legende": "Wuertriet nimmt seine Wörter jetzt aus dem LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.5.0"
   }
  ]
 }

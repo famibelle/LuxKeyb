@@ -1,4 +1,24 @@
 {
+  "74.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "A game takes the whole screen",
+            "texte": "The top banner and the bottom bar step aside while you play: the grid, the letters and the buttons get back the room they were taking. You return to the list of games with the arrow at the top left of the game."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two games in progress, each on the whole screen, with no banner at the top and no bar at the bottom. 1. Wuertmix: a back arrow, the name of the game, the notebook, then the table and the wooden letters. 2. Wuertlück: the same arrow, the three difficulties, the gapped sentence and its four answers.",
+        "legende": "The game has the screen to itself; the arrow takes you out."
+      }
+    ]
+  },
   "74.3.0": {
     "intro": "",
     "sections": [
