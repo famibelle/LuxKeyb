@@ -84,7 +84,9 @@ BOITE = [l.split(',') for l in (Path(__file__).resolve().parent.parent / 'cartes
 assert ['014', 'Kanéngchen', 'Déieren', 'nom', '10', '3', 'Très rare', 'lapin'] in BOITE
 assert ['027', 'Ënn', 'Iessen', 'nom', '3', '1', 'Très rare', 'oignon'] in BOITE      # la comparaison des étoiles
 # où est chaque information sur la carte (mm, format 63 × 88), et de quel côté sort son repère
-REPERES = dict(force=(5, 9, 'g'), nom=(12, 41, 'g'), nature=(21.2, 51.5, 'g'), cout=(9.8, 75, 'g'), etoiles=(58.6, 84.3, 'd'))
+# La fenêtre montre toujours un lieu du Luxembourg (Lieu, dans carnet/Paysages.kt), et son heure dit la rareté.
+# Ici STAD : le Grund vu de la Corniche (references/paysages/README.md).
+REPERES = dict(force=(5, 9, 'g'), scene=(51, 27, 'd'), nom=(12, 41, 'g'), nature=(21.2, 51.5, 'g'), cout=(9.8, 75, 'g'), etoiles=(58.6, 84.3, 'd'))
 def carte_lue(n, x, y, l, reperes):
     """Une carte bien droite, et des repères numérotés autour, reliés à ce qu'ils expliquent."""
     k = l / 63; t = p = ''

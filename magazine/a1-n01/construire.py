@@ -143,15 +143,15 @@ pages.append(rub('Mots croisés', 'Dix mots du numéro', 'Les accents comptent :
 
 # 15 la carte du numéro
 lod("d'Kanner wënsche sech eng Kanéngchen als Hausdéier")
-BETES = [('chien', 'Hond', 'le chien'), ('chat', 'Kaz', 'le chat'), ('cheval', 'Päerd', 'le cheval'), ('poisson', 'Fësch', 'le poisson'), ('lion', 'Léiw', 'le lion')]
-assert {w for _, w, _ in BETES} <= {c[1] for c in BOITE}
+lod('ech wunnen am Gronn')
+SCENE = [('Kierch', "l'église"), ('Haus', 'la maison'), ('Waasser', "l'eau"), ('Nuecht', 'la nuit')]
 pages.append(rub('La carte du numéro', 'Kanéngchen, le lapin', 'Une carte très rare du <b>Wuertduell</b>, notre jeu de mots à deux. Comment la lire ?')
- + carte_lue(14, 24, 61, 70, ('force', 'nom', 'nature', 'cout', 'etoiles'))
- + boite(110, 61, 88, 98, lecture([('Sa Force : 10', 'Le mot a dix lettres.'), ('Le mot', 'Lisez-le à voix haute avant de jouer.'), ('Nom féminin', '<b class="lb" style="display:inline">d\'Kanéngchen</b>, <b class="lb" style="display:inline">eng Kanéngchen</b>.'), ('Son coût : trois pièces', 'Ce que vous payez pour la poser.'), ('Quatre étoiles sur cinq', 'Elle est très rare : cadre d\'or, et la nuit.')]), '', 'display:flex;align-items:center')
- + boite(12, 169, 90, 56, """<h2>À retenir</h2><p><b class="lb">D'Kanner wënsche sech eng Kanéngchen als Hausdéier.</b><br>Les enfants aimeraient un lapin à la maison.</p><p>Plus d'étoiles ne veut pas dire plus de Force : <b class="lb">Ënn</b>, l'oignon, est très rare aussi, et n'a que 3.</p>""", 'jaune', 'font-size:11.8pt')
- + boite(108, 169, 90, 56, """<h2>Où la trouver</h2><p><b>Dans la boîte.</b> La boîte de départ du Wuertduell, paquet Déieren, carte n° 014. En précommande sur notre site.</p><p><b>Dans l'application.</b> Aucun jeu ne la donne. Scannez le code de la boîte, ou demandez à un ami de vous la céder.</p>""", 'clair', 'font-size:11.8pt')
- + boite(12, 233, 186, 24, '<h2>Cinq autres animaux de la boîte</h2><div class="gour betes">' + ''.join(f'<div>{svg("-13 -13 26 26", m(n, 0, 0, 22), "width:13mm;height:13mm")}<p><b class="lb">{article(w)}</b><span>{f}</span></p></div>' for n, w, f in BETES) + '</div>', 'clair')
- + boite(12, 264, 186, 17, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Partagez les cartes des pages 9 et 10. Chacun en retourne une et lit son mot. Le mot le plus long gagne les deux.</p>", 'jaune'))
+ + carte_lue(14, 24, 61, 70, ('force', 'scene', 'nom', 'nature', 'cout', 'etoiles'))
+ + boite(110, 61, 88, 98, lecture([('Sa Force : 10', 'Le mot a dix lettres.'), ('La scène', 'Un lieu du Luxembourg : ici, le Grund.'), ('Le mot', 'Lisez-le à voix haute avant de jouer.'), ('Nom féminin', '<b class="lb" style="display:inline">d\'Kanéngchen</b>, <b class="lb" style="display:inline">eng Kanéngchen</b>.'), ('Son coût : trois pièces', 'Ce que vous payez pour la poser.'), ('Quatre étoiles sur cinq', 'Très rare : cadre d\'or, scène de nuit.')]), '', 'display:flex;align-items:center')
+ + boite(12, 212, 90, 46, """<h2>À retenir</h2><p><b class="lb">D'Kanner wënsche sech eng Kanéngchen als Hausdéier.</b><br>Les enfants aimeraient un lapin à la maison.</p><p style='margin:0'><b class="lb">Ech wunnen am Gronn.</b> J'habite au Grund.</p>""", 'jaune', 'font-size:11.8pt')
+ + boite(108, 212, 90, 46, """<h2>Où la trouver</h2><p><b>Dans la boîte.</b> La boîte de départ du Wuertduell, paquet Déieren, carte n° 014. En précommande sur notre site.</p><p><b>Dans l'application.</b> Aucun jeu ne la donne. Scannez le code de la boîte, ou demandez à un ami de vous la céder.</p>""", 'clair', 'font-size:11.8pt')
+ + boite(12, 169, 186, 35, """<h2>La scène : le Grund, la nuit</h2><p style="margin-bottom:1.6mm">Derrière le lapin, un vrai lieu : le <b>Grund</b>, <b class="lb">de Gronn</b>, un quartier de Luxembourg-ville. Ses maisons longent l'<b>Alzette</b>, au pied du rempart et de la ville haute. Le même lieu, de jour, ouvre cette page.</p><div class="mots">""" + ''.join(f'<span><b class="lb">{article(w)}</b> {f}</span>' for w, f in SCENE) + '</div>', 'clair', 'font-size:11.8pt')
+ + boite(12, 266, 186, 15, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Partagez les cartes des pages 9 et 10. Chacun en retourne une et lit son mot. Le plus long gagne les deux.</p>", 'jaune'))
 
 # 16 solutions
 sol = S('Page 5', num_l(f'{b}' for _, b in CMD)) + S('Page 6', ' · '.join(article(w) for w in REG)) + S('Page 7', num_l(t[3] for t in TROU)) + S('Page 8', ' · '.join(f'{w} : {NB.index(w)+1}' for (w,) in DEC) + '<br>' + ' · '.join(f'{n} : {NB[n-1]}' for n in ECR))
@@ -162,5 +162,5 @@ pages.append(rub('Les solutions', 'Alors, ce samedi ?') + boite(12, 40, 116, 104
  + boite(12, 275, 180, 18, OURS + 'Transports : luxembourg.public.lu. ' + RELU, 'ours'))
 
 SUITE = [('', ''), ('', ''), ('gelle_fra_commun', 'Parler'), ('stad_commun', 'Lire'), ('', 'Commander'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('fouer_commun', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
-         ('ourdall_commun', 'Parler'), ('stad_commun', 'Lire'), ('nei_breck_commun', 'Écrire'), ('mellerdall_commun', 'Jouer'), ('conzefenn_commun', 'Découvrir'), ('gelle_fra_commun', '')]
+         ('ourdall_commun', 'Parler'), ('stad_commun', 'Lire'), ('nei_breck_commun', 'Écrire'), ('mellerdall_commun', 'Jouer'), ('stad_commun', 'Découvrir'), ('gelle_fra_commun', '')]
 ecrire(ICI, pages, 'Wuertschatz A1, n° 1', SUITE)

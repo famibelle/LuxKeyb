@@ -204,7 +204,7 @@ CSS += '''
 .conj{border:.8mm solid var(--mi);outline:.3mm solid var(--tr);box-shadow:.7mm 1.1mm 0 rgba(40,26,8,.22)}.ex{border-radius:2.4mm;box-shadow:.6mm .9mm 0 rgba(40,26,8,.2)}
 .cx{background:radial-gradient(circle at 50% 45%,#22356F,#0B1333);border:1.2mm solid var(--mi);outline:.35mm solid var(--tr);border-radius:4.4mm;box-shadow:.7mm 1.1mm 0 rgba(40,26,8,.25)}
 .serie{position:absolute;top:288.9mm;height:6.5mm;width:71mm;left:13mm;text-align:center;font-weight:700;font-size:9.4pt;line-height:6.2mm;color:#2B1C0A}.serie.d{left:126mm}'''
-CSS += CSS_CARTE + '.lecture{font-size:12.6pt}.gour{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;text-align:center}.gour b{display:block;font-size:11.4pt;line-height:1.15}.gour span{font-size:10.6pt;line-height:1.15;display:block;margin-top:.8mm}.betes>div{display:flex;align-items:center;justify-content:center;gap:1.6mm;text-align:left}.betes p{margin:0}.duo2{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}'
+CSS += CSS_CARTE + '.lecture{font-size:12.6pt}.gour{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;text-align:center}.gour b{display:block;font-size:11.4pt;line-height:1.15}.gour span{font-size:10.6pt;line-height:1.15;display:block;margin-top:.8mm}.mots{display:flex;justify-content:space-between}.duo2{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}'
 def regles(*debuts):
     """Les règles de style du cadre et de la plaque, pour le numéro enfants."""
     return ''.join(r for r in re.findall(r'[^{}]+\{[^{}]*\}', CSS) if r.strip().startswith(debuts))
