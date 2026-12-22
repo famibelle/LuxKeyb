@@ -1,4 +1,53 @@
 {
+  "74.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "«Mäi Lëtzebuergesch» cabe num ecrã",
+            "texte": "O seu nível, a palavra do dia e as suas palavras, por esta ordem; as três listas de palavras esperam atrás da linha que as anuncia, e os seus títulos atrás da deles."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "A contagem das palavras descobertas e a lista dizem finalmente o mesmo",
+            "texte": "A página mostrava «7 palavras descobertas» por cima de uma lista de cinco: as palavras com menos de três letras eram contadas mas não mostradas. «an», «ech» e «du» estão lá."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O separador «Mäi Lëtzebuergesch», antes e depois. 1. Antes: um emblema de nível centrado, uma barra, um botão de partilha e depois uma grelha de onze títulos que enche o ecrã. 2. Depois: o título da página, um cartão azul-petróleo «Ufänger» com a sua posição num anel, a sua barra e o botão de partilha, a palavra do dia no seu cartão, depois «AS SUAS PALAVRAS» com 7 palavras descobertas, 23 utilizações, uma linha de palavras e um galo, e por fim «Os meus títulos, 6 ganhos em 11».",
+        "legende": "Três assuntos em vez de sete blocos; as listas esperam atrás do seu galo."
+      }
+    ]
+  },
+  "74.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O Wierderbuch abre com algo para ler",
+            "texte": "A palavra do dia está lá em grande, com o seu sentido, a sua classe gramatical, uma frase do dicionário oficial e a respetiva tradução, e duas entradas para passear: as palavras mais comuns e as palavras ganhas nos jogos. O campo de pesquisa e as fichas não mudam."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs do dicionário Wierderbuch. 1. A chegada: o campo de pesquisa e depois a palavra do dia «goen» num cartão azul-escuro, com o seu sentido «andar, ir, ir-se embora», a menção «Verbo», uma frase de exemplo e a sua tradução, e a seguir duas linhas: «As palavras mais comuns» e «As palavras dos seus cartões». 2. Uma delas aberta: a lista das palavras mais comuns, cada uma com a sua classe e o seu sentido.",
+        "legende": "O dicionário abre com uma palavra para ler, não com um campo vazio."
+      }
+    ]
+  },
   "74.4.0": {
     "intro": "",
     "sections": [

@@ -1,4 +1,53 @@
 {
+  "74.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "„Mäi Lëtzebuergesch“ passt auf einen Bildschirm",
+            "texte": "Ihr Niveau, das Wort des Tages und Ihre Wörter, in dieser Reihenfolge; die drei Wortlisten warten hinter der Zeile, die sie ankündigt, und Ihre Titel hinter der ihren."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Zahl der entdeckten Wörter und die Liste stimmen wieder überein",
+            "texte": "Die Seite zeigte „7 entdeckte Wörter“ über einer Liste von fünf: Wörter mit weniger als drei Buchstaben wurden gezählt, aber nicht gezeigt. „an“, „ech“ und „du“ sind da."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Reiter „Mäi Lëtzebuergesch“, vorher und nachher. 1. Vorher: ein zentriertes Niveau-Abzeichen, ein Balken, eine Teilen-Schaltfläche, dann ein Raster von elf Titeln, das den Bildschirm füllt. 2. Nachher: der Seitentitel, eine petrolfarbene Karte „Ufänger“ mit dem Rang in einem Ring, ihr Balken und die Teilen-Schaltfläche, das Wort des Tages auf seiner Karte, dann „IHRE WÖRTER“ mit 7 entdeckten Wörtern, 23 Verwendungen, einer Wortzeile und einem Pfeil, und schließlich „Meine Titel, 6 von 11 erreicht“.",
+        "legende": "Drei Themen statt sieben Blöcke; die Listen warten hinter ihrem Pfeil."
+      }
+    ]
+  },
+  "74.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Wierderbuch öffnet sich mit etwas zu lesen",
+            "texte": "Das Wort des Tages steht groß da, mit seiner Bedeutung, seiner Wortart, einem Satz aus dem offiziellen Wörterbuch und dessen Übersetzung, dazu zwei Einstiege zum Stöbern: die häufigsten Wörter und die in den Spielen gewonnenen Wörter. Suchfeld und Einträge bleiben unverändert."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme des Wörterbuchs Wierderbuch. 1. Die Startansicht: das Suchfeld, dann das Wort des Tages „goen“ auf einer nachtblauen Karte, mit seiner Bedeutung „gehen, fahren, weggehen“, der Angabe „Verb“, einem Beispielsatz und dessen Übersetzung, danach zwei Zeilen: „Die häufigsten Wörter“ und „Die Wörter Ihrer Karten“. 2. Eine davon geöffnet: die Liste der häufigsten Wörter, jedes mit Wortart und Bedeutung.",
+        "legende": "Das Wörterbuch öffnet sich mit einem Wort zum Lesen, nicht mit einem leeren Feld."
+      }
+    ]
+  },
   "74.4.0": {
     "intro": "",
     "sections": [

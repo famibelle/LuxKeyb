@@ -1,9 +1,81 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.4.0",
+ "derniere_version": "74.6.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.6.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "«Mäi Lëtzebuergesch» cabe num ecrã",
+       "texte": "O seu nível, a palavra do dia e as suas palavras, por esta ordem; as três listas de palavras esperam atrás da linha que as anuncia, e os seus títulos atrás da deles."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "A contagem das palavras descobertas e a lista dizem finalmente o mesmo",
+       "texte": "A página mostrava «7 palavras descobertas» por cima de uma lista de cinco: as palavras com menos de três letras eram contadas mas não mostradas. «an», «ech» e «du» estão lá."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_mailux_7460.png",
+     "alt": "O separador «Mäi Lëtzebuergesch», antes e depois. 1. Antes: um emblema de nível centrado, uma barra, um botão de partilha e depois uma grelha de onze títulos que enche o ecrã. 2. Depois: o título da página, um cartão azul-petróleo «Ufänger» com a sua posição num anel, a sua barra e o botão de partilha, a palavra do dia no seu cartão, depois «AS SUAS PALAVRAS» com 7 palavras descobertas, 23 utilizações, uma linha de palavras e um galo, e por fim «Os meus títulos, 6 ganhos em 11».",
+     "legende": "Três assuntos em vez de sete blocos; as listas esperam atrás do seu galo."
+    }
+   ],
+   "image": "Screenshots/lux_mailux_7460.png",
+   "image_alt": "O separador «Mäi Lëtzebuergesch», antes e depois. 1. Antes: um emblema de nível centrado, uma barra, um botão de partilha e depois uma grelha de onze títulos que enche o ecrã. 2. Depois: o título da página, um cartão azul-petróleo «Ufänger» com a sua posição num anel, a sua barra e o botão de partilha, a palavra do dia no seu cartão, depois «AS SUAS PALAVRAS» com 7 palavras descobertas, 23 utilizações, uma linha de palavras e um galo, e por fim «Os meus títulos, 6 ganhos em 11».",
+   "image_legende": "Três assuntos em vez de sete blocos; as listas esperam atrás do seu galo.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.6.0"
+  },
+  {
+   "version": "74.5.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wierderbuch abre com algo para ler",
+       "texte": "A palavra do dia está lá em grande, com o seu sentido, a sua classe gramatical, uma frase do dicionário oficial e a respetiva tradução, e duas entradas para passear: as palavras mais comuns e as palavras ganhas nos jogos. O campo de pesquisa e as fichas não mudam."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wierderbuch_7450.png",
+     "alt": "Dois ecrãs do dicionário Wierderbuch. 1. A chegada: o campo de pesquisa e depois a palavra do dia «goen» num cartão azul-escuro, com o seu sentido «andar, ir, ir-se embora», a menção «Verbo», uma frase de exemplo e a sua tradução, e a seguir duas linhas: «As palavras mais comuns» e «As palavras dos seus cartões». 2. Uma delas aberta: a lista das palavras mais comuns, cada uma com a sua classe e o seu sentido.",
+     "legende": "O dicionário abre com uma palavra para ler, não com um campo vazio."
+    }
+   ],
+   "image": "Screenshots/lux_wierderbuch_7450.png",
+   "image_alt": "Dois ecrãs do dicionário Wierderbuch. 1. A chegada: o campo de pesquisa e depois a palavra do dia «goen» num cartão azul-escuro, com o seu sentido «andar, ir, ir-se embora», a menção «Verbo», uma frase de exemplo e a sua tradução, e a seguir duas linhas: «As palavras mais comuns» e «As palavras dos seus cartões». 2. Uma delas aberta: a lista das palavras mais comuns, cada uma com a sua classe e o seu sentido.",
+   "image_legende": "O dicionário abre com uma palavra para ler, não com um campo vazio.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.5.0"
+  },
   {
    "version": "74.4.0",
    "date": "2026-12-22",
@@ -151,78 +223,6 @@
    "image_alt": "Duas vezes o ecrã inicial. 1. Antes: um cartão roxo anuncia « 12 cartas a rever », e mais abaixo um cartão fica vazio. 2. Depois: a bolsa da palavra do dia no topo, depois as três primeiras cartas a rever com a sua paisagem e a sua palavra, e o botão « Rever agora ».",
    "image_legende": "As cartas do dia mostram-se em vez de serem contadas.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.1.0"
-  },
-  {
-   "version": "74.0.0",
-   "date": "2026-12-22",
-   "intro": "Um novo aspeto, ecrã a ecrã. Esta versão muda a moldura.",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A aplicação ganha a matéria dos jogos",
-       "texte": "O fundo cinzento e a faixa azul dão lugar ao papel quente dos tabuleiros: cartão à volta, papel para as cartas, madeira para o que se ganha. Os ecrãs vão seguir um a um, a começar pela moldura."
-      },
-      {
-       "titre": "Os quatro destinos passam para o fundo do ecrã",
-       "texte": "Ao alcance do polegar: Haut, Spiller, Wierderbuch e Mäi Lëtzebuergesch, cada um com o seu desenho, e uma placa de madeira sob aquele em que se está."
-      },
-      {
-       "titre": "O título e os seus dois botões leem-se melhor",
-       "texte": "A ajuda e as definições tornaram-se dois discos de papel, e o título está escrito a tinta sobre o cartão: destaca-se quatro vezes melhor do que a branco sobre o azul anterior."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_coque_7400.png",
-     "alt": "O mesmo ecrã Mäi Lëtzebuergesch duas vezes. 1. Antes: faixa azul, separadores no topo com emojis, fundo cinzento. 2. Depois: o título a tinta sobre cartão, os destinos no fundo do ecrã com um desenho cada, e uma placa de madeira sob aquele em que se está.",
-     "legende": "O mesmo ecrã, antes e depois: a moldura muda, os ecrãs vão seguir."
-    }
-   ],
-   "image": "Screenshots/lux_coque_7400.png",
-   "image_alt": "O mesmo ecrã Mäi Lëtzebuergesch duas vezes. 1. Antes: faixa azul, separadores no topo com emojis, fundo cinzento. 2. Depois: o título a tinta sobre cartão, os destinos no fundo do ecrã com um desenho cada, e uma placa de madeira sob aquele em que se está.",
-   "image_legende": "O mesmo ecrã, antes e depois: a moldura muda, os ecrãs vão seguir.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.0.0"
-  },
-  {
-   "version": "73.6.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertlück usa as frases de exemplo do dicionário oficial",
-       "texte": "Cada frase é agora um exemplo do LOD, escrito pelos lexicógrafos do Zenter fir d'Lëtzebuerger Sprooch, e já não um excerto de imprensa. A palavra em falta é a palavra do artigo, e a carta ganha leva essa palavra. As outras três propostas são da mesma classe e, no caso de um nome, do mesmo género: o artigo já não denuncia a resposta, é preciso compreender a frase."
-      },
-      {
-       "titre": "A dificuldade depende da palavra e da frase",
-       "texte": "«Fácil» pede palavras dos manuais A1 e A2 em frases simples, «Normal» palavras comuns, «Difícil» vai até às raras. Cada tema do caminho de níveis mantém as suas frases em cada dificuldade."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_7360.png",
-     "alt": "Wuertlück: um exemplo do LOD, a palavra encontrada com a sua tradução e, no fim, as frases da partida.",
-     "legende": "O Wuertlück usa agora as frases de exemplo do LOD."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_7360.png",
-   "image_alt": "Wuertlück: um exemplo do LOD, a palavra encontrada com a sua tradução e, no fim, as frases da partida.",
-   "image_legende": "O Wuertlück usa agora as frases de exemplo do LOD.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.6.0"
   }
  ]
 }

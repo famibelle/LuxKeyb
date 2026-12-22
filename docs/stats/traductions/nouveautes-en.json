@@ -1,4 +1,53 @@
 {
+  "74.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "“Mäi Lëtzebuergesch” fits on one screen",
+            "texte": "Your level, the word of the day and your words, in that order; the three word lists wait behind the row that announces them, and your titles behind theirs."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The count of discovered words and the list now agree",
+            "texte": "The page showed “7 words discovered” above a list of five: words shorter than three letters were counted but not shown. “an”, “ech” and “du” are there."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The “Mäi Lëtzebuergesch” tab, before and after. 1. Before: a centred level badge, a bar, a share button, then a grid of eleven titles filling the screen. 2. After: the page title, a teal “Ufänger” card with its rank in a ring, its bar and the share button, the word of the day on its own card, then “YOUR WORDS” with 7 words discovered, 23 uses, a row of words and a chevron, and finally “My titles, 6 earned out of 11”.",
+        "legende": "Three subjects instead of seven blocks; the lists wait behind their chevron."
+      }
+    ]
+  },
+  "74.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The Wierderbuch opens on something to read",
+            "texte": "The word of the day is there in full, with its meaning, its part of speech, a sentence from the official dictionary and its translation, plus two ways to wander in: the most common words, and the words won in the games. The search field and the entries are unchanged."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two screens of the Wierderbuch dictionary. 1. The landing: the search field, then the word of the day “goen” on a navy card, with its meaning “to walk, to go, to leave”, the label “Verb”, an example sentence and its translation, then two rows: “The most common words” and “The words on your cards”. 2. One of them opened: the list of the most common words, each with its part of speech and its meaning.",
+        "legende": "The dictionary opens on a word to read, not on an empty field."
+      }
+    ]
+  },
   "74.4.0": {
     "intro": "",
     "sections": [

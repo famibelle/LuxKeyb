@@ -1,5 +1,23 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "74.6.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_mailux_7460.png",
+        "alt": "L'onglet « Mäi Lëtzebuergesch », avant et après. 1. Avant : un écusson de niveau centré, une barre, un bouton de partage, puis une grille de onze titres qui remplit l'écran. 2. Après : le titre de la page, une carte sarcelle « Ufänger » avec son rang dans un anneau, sa barre et le bouton de partage, le mot du jour sur sa carte, puis « VOS MOTS » avec 7 mots découverts, 23 utilisations, une ligne de mots et un chevron, et enfin « Mes titres, 6 gagnés sur 11 ».",
+        "legende": "Trois sujets au lieu de sept blocs ; les listes attendent derrière leur chevron."
+      }
+    ]
+  },
+  "74.5.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wierderbuch_7450.png",
+        "alt": "Deux écrans du dictionnaire Wierderbuch. 1. L'arrivée : le champ de recherche, puis le mot du jour « goen » sur une carte bleu nuit, avec son sens « marcher, aller, s'en aller », la mention « Verbe », une phrase d'exemple et sa traduction, puis deux lignes : « Les mots les plus courants » et « Les mots de vos cartes ». 2. Une porte ouverte : la liste des mots les plus courants, chacun avec sa nature et son sens.",
+        "legende": "Le dictionnaire s'ouvre sur un mot à lire, pas sur un champ vide."
+      }
+    ]
+  },
   "74.4.0": {
     "images": [
       {

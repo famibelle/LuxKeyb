@@ -1,9 +1,81 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.4.0",
+ "derniere_version": "74.6.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.6.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "„Mäi Lëtzebuergesch“ passt auf einen Bildschirm",
+       "texte": "Ihr Niveau, das Wort des Tages und Ihre Wörter, in dieser Reihenfolge; die drei Wortlisten warten hinter der Zeile, die sie ankündigt, und Ihre Titel hinter der ihren."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Die Zahl der entdeckten Wörter und die Liste stimmen wieder überein",
+       "texte": "Die Seite zeigte „7 entdeckte Wörter“ über einer Liste von fünf: Wörter mit weniger als drei Buchstaben wurden gezählt, aber nicht gezeigt. „an“, „ech“ und „du“ sind da."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_mailux_7460.png",
+     "alt": "Der Reiter „Mäi Lëtzebuergesch“, vorher und nachher. 1. Vorher: ein zentriertes Niveau-Abzeichen, ein Balken, eine Teilen-Schaltfläche, dann ein Raster von elf Titeln, das den Bildschirm füllt. 2. Nachher: der Seitentitel, eine petrolfarbene Karte „Ufänger“ mit dem Rang in einem Ring, ihr Balken und die Teilen-Schaltfläche, das Wort des Tages auf seiner Karte, dann „IHRE WÖRTER“ mit 7 entdeckten Wörtern, 23 Verwendungen, einer Wortzeile und einem Pfeil, und schließlich „Meine Titel, 6 von 11 erreicht“.",
+     "legende": "Drei Themen statt sieben Blöcke; die Listen warten hinter ihrem Pfeil."
+    }
+   ],
+   "image": "Screenshots/lux_mailux_7460.png",
+   "image_alt": "Der Reiter „Mäi Lëtzebuergesch“, vorher und nachher. 1. Vorher: ein zentriertes Niveau-Abzeichen, ein Balken, eine Teilen-Schaltfläche, dann ein Raster von elf Titeln, das den Bildschirm füllt. 2. Nachher: der Seitentitel, eine petrolfarbene Karte „Ufänger“ mit dem Rang in einem Ring, ihr Balken und die Teilen-Schaltfläche, das Wort des Tages auf seiner Karte, dann „IHRE WÖRTER“ mit 7 entdeckten Wörtern, 23 Verwendungen, einer Wortzeile und einem Pfeil, und schließlich „Meine Titel, 6 von 11 erreicht“.",
+   "image_legende": "Drei Themen statt sieben Blöcke; die Listen warten hinter ihrem Pfeil.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.6.0"
+  },
+  {
+   "version": "74.5.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Wierderbuch öffnet sich mit etwas zu lesen",
+       "texte": "Das Wort des Tages steht groß da, mit seiner Bedeutung, seiner Wortart, einem Satz aus dem offiziellen Wörterbuch und dessen Übersetzung, dazu zwei Einstiege zum Stöbern: die häufigsten Wörter und die in den Spielen gewonnenen Wörter. Suchfeld und Einträge bleiben unverändert."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wierderbuch_7450.png",
+     "alt": "Zwei Bildschirme des Wörterbuchs Wierderbuch. 1. Die Startansicht: das Suchfeld, dann das Wort des Tages „goen“ auf einer nachtblauen Karte, mit seiner Bedeutung „gehen, fahren, weggehen“, der Angabe „Verb“, einem Beispielsatz und dessen Übersetzung, danach zwei Zeilen: „Die häufigsten Wörter“ und „Die Wörter Ihrer Karten“. 2. Eine davon geöffnet: die Liste der häufigsten Wörter, jedes mit Wortart und Bedeutung.",
+     "legende": "Das Wörterbuch öffnet sich mit einem Wort zum Lesen, nicht mit einem leeren Feld."
+    }
+   ],
+   "image": "Screenshots/lux_wierderbuch_7450.png",
+   "image_alt": "Zwei Bildschirme des Wörterbuchs Wierderbuch. 1. Die Startansicht: das Suchfeld, dann das Wort des Tages „goen“ auf einer nachtblauen Karte, mit seiner Bedeutung „gehen, fahren, weggehen“, der Angabe „Verb“, einem Beispielsatz und dessen Übersetzung, danach zwei Zeilen: „Die häufigsten Wörter“ und „Die Wörter Ihrer Karten“. 2. Eine davon geöffnet: die Liste der häufigsten Wörter, jedes mit Wortart und Bedeutung.",
+   "image_legende": "Das Wörterbuch öffnet sich mit einem Wort zum Lesen, nicht mit einem leeren Feld.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.5.0"
+  },
   {
    "version": "74.4.0",
    "date": "2026-12-22",
@@ -151,78 +223,6 @@
    "image_alt": "Zweimal der Startbildschirm. 1. Vorher: Eine violette Karte meldet „12 Karten zu wiederholen“, und weiter unten bleibt eine Karte leer. 2. Nachher: oben das Tütchen mit dem Wort des Tages, dann die ersten drei zu wiederholenden Karten mit Landschaft und Wort, und die Schaltfläche „Jetzt wiederholen“.",
    "image_legende": "Die Karten des Tages zeigen sich, statt gezählt zu werden.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.1.0"
-  },
-  {
-   "version": "74.0.0",
-   "date": "2026-12-22",
-   "intro": "Ein neues Aussehen, Bildschirm für Bildschirm. Diese Version ändert den Rahmen.",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Die App bekommt das Material der Spiele",
-       "texte": "Der graue Hintergrund und das blaue Band weichen dem warmen Papier der Spielbretter: Karton ringsum, Papier für die Karten, Holz für das, was man gewinnt. Die Bildschirme folgen einer nach dem anderen, beginnend mit dem Rahmen."
-      },
-      {
-       "titre": "Die vier Ziele wandern an den unteren Bildschirmrand",
-       "texte": "In Daumenreichweite: Haut, Spiller, Wierderbuch und Mäi Lëtzebuergesch, jedes mit seiner eigenen Zeichnung, und ein Holzschild unter dem, auf dem man sich befindet."
-      },
-      {
-       "titre": "Der Titel und seine beiden Schaltflächen sind besser lesbar",
-       "texte": "Hilfe und Einstellungen sind zwei Papierscheiben geworden, und der Titel steht in Tinte auf dem Karton: Er hebt sich viermal besser ab als zuvor weiß auf Blau."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_coque_7400.png",
-     "alt": "Derselbe Bildschirm Mäi Lëtzebuergesch zweimal. 1. Vorher: blaues Band, Reiter oben mit Emojis, grauer Hintergrund. 2. Nachher: der Titel in Tinte auf Karton, die Ziele unten am Bildschirm mit je einer Zeichnung, und ein Holzschild unter dem, auf dem man sich befindet.",
-     "legende": "Derselbe Bildschirm, vorher und nachher: der Rahmen ändert sich, die Bildschirme folgen."
-    }
-   ],
-   "image": "Screenshots/lux_coque_7400.png",
-   "image_alt": "Derselbe Bildschirm Mäi Lëtzebuergesch zweimal. 1. Vorher: blaues Band, Reiter oben mit Emojis, grauer Hintergrund. 2. Nachher: der Titel in Tinte auf Karton, die Ziele unten am Bildschirm mit je einer Zeichnung, und ein Holzschild unter dem, auf dem man sich befindet.",
-   "image_legende": "Derselbe Bildschirm, vorher und nachher: der Rahmen ändert sich, die Bildschirme folgen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.0.0"
-  },
-  {
-   "version": "73.6.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertlück stellt die Beispielsätze des offiziellen Wörterbuchs",
-       "texte": "Jeder Satz ist jetzt ein Beispiel aus dem LOD, geschrieben von den Lexikografen des Zenter fir d'Lëtzebuerger Sprooch, und kein Presseauszug mehr. Das fehlende Wort ist das Wort des Artikels, und die gewonnene Karte trägt dieses Wort. Die drei anderen Vorschläge gehören zur selben Wortart und haben bei einem Nomen dasselbe Geschlecht: Der Artikel verrät die Antwort nicht mehr, man muss den Satz verstehen."
-      },
-      {
-       "titre": "Die Schwierigkeit hängt vom Wort und vom Satz ab",
-       "texte": "„Leicht“ fragt Wörter aus den Lehrbüchern A1 und A2 in einfachen Sätzen ab, „Normal“ häufige Wörter, „Schwer“ geht bis zu den seltenen. Jedes Thema des Levelpfads behält seine Sätze auf jeder Schwierigkeitsstufe."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_7360.png",
-     "alt": "Wuertlück: ein Beispiel aus dem LOD, das gefundene Wort mit seiner Übersetzung und am Ende die Sätze der Runde.",
-     "legende": "Wuertlück fragt jetzt die Beispielsätze des LOD ab."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_7360.png",
-   "image_alt": "Wuertlück: ein Beispiel aus dem LOD, das gefundene Wort mit seiner Übersetzung und am Ende die Sätze der Runde.",
-   "image_legende": "Wuertlück fragt jetzt die Beispielsätze des LOD ab.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.6.0"
   }
  ]
 }
