@@ -16,6 +16,10 @@ const x = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&qu
   let n = 0; const items = [];
   const fred = fs.readFileSync(path.join(__dirname, '../docs/assets/fredoka-embed.css'), 'utf8').replace(/url\(["']?data:[^,]*;base64,([^)"']+)["']?\)/g, (_, d) => { const f = `police${++n}.woff2`; fs.writeFileSync(E + '/' + f, Buffer.from(d, 'base64')); items.push(`<item id="f${n}" href="${f}" media-type="font/woff2"/>`); return `url(${f})`; });
   fs.writeFileSync(E + '/style.css', fred + '\n' + res.css.replace(/@page\{[^}]*\}/, '') + '\nbody{width:794px;height:1123px;overflow:hidden}');
+  // les polices en fichiers (numéros pour adultes)
+  let css = fs.readFileSync(E + '/style.css', 'utf8');
+  for (const u of new Set([...css.matchAll(/url\((\.\.\/polices\/[^)]+)\)/g)].map(m => m[1]))) { const f = path.basename(u); fs.copyFileSync(path.resolve(S, u), E + '/' + f); items.push(`<item id="g${++n}" href="${f}" media-type="font/woff2"/>`); css = css.split(u).join(f); }
+  fs.writeFileSync(E + '/style.css', css);
   const vus = new Map(), spine = [], toc = [];
   res.pages.forEach((pg, i) => { let h = pg.x; const id = 'p' + String(i + 1).padStart(2, '0');
     for (const s of new Set(pg.imgs)) { if (!vus.has(s)) { const f = 'img/' + path.basename(s); fs.copyFileSync(path.resolve(S, s), E + '/' + f); vus.set(s, f); items.push(`<item id="i${vus.size}" href="${f}" media-type="image/${/png$/.test(f) ? 'png' : /webp$/.test(f) ? 'webp' : 'jpeg'}"/>`); }

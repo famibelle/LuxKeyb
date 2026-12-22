@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Maquette du n° 1 du magazine : écrit index.html (16 pages A4).
+"""Numéro 1 du magazine pour enfants : écrit index.html (16 pages A4).
 
-    python3 magazine/n01/construire.py && node magazine/n01/pdf.js
+    python3 magazine/n01/construire.py && node magazine/pdf.js magazine/n01 maquette-n01.pdf
 
 Les solutions sortent des mêmes données que les jeux, jamais recopiées.
 """
