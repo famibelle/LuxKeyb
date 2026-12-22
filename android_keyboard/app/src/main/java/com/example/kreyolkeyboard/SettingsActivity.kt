@@ -2247,7 +2247,7 @@ class SettingsActivity : AppCompatActivity() {
                     return@runOnUiThread
                 }
                 val anime = !Pochette.animationsReduites(ctx)
-                Dechirure.poser(hote, 1, anime, contenu.rarete, MotDuJour.TITRE_POCHETTE) {
+                Dechirure.poser(hote, 1, anime, contenu.rarete, MotDuJour.TITRE_POCHETTE, JeuCarte.MOT_DU_JOUR) {
                     Booster.ouvrir(
                         hote = hote,
                         jeu = JeuCarte.MOT_DU_JOUR,

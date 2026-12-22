@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette · le sachet et les cartes</title>
+<meta name="claude:search" content="Maquette interactive d'un sachet de cartes à collectionner rouge et de trois cartes de vocabulaire luxembourgeois (Hond, Hënn, lafen). On bouge la souris ou le téléphone pour déplacer la lampe, on appuie sur le sachet ou les cartes, et on allume ou éteint chaque idée pour comparer avec la version actuelle. Rendu papier découpé, reflets, paillettes et voile de lumière.">
+<style>
+/*@POLICES@*/
+:root{
+  --rouge:#ED2939; --ciel:#00A1DE; --nuit:#003876; --encre:#1A1A1A;
+  --carton:#EDE3D1; --carton-fonce:#DCCDB2; --papier:#FBF6EA; --gris:#5E564B;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--carton);color:var(--encre);font:15px/1.45 Roboto,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Roboto,sans-serif;font-weight:700;margin:0;letter-spacing:.2px}
+.page{max-width:1320px;margin:0 auto;padding:0 24px 48px}
+header.tete{padding:28px 0 14px;display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
+header.tete h1{font-size:34px;line-height:1.05}
+header.tete h1 span{color:var(--rouge)}
+header.tete p{margin:6px 0 0;max-width:640px;color:var(--gris)}
+.sources{font-size:13px;color:var(--gris);margin-left:auto;text-align:right}
+.sources code{background:var(--papier);padding:1px 5px;border-radius:4px;font-size:12px}
+
+.barre{position:sticky;top:0;z-index:20;background:rgba(237,227,209,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--carton-fonce);margin:0 -24px;padding:10px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--papier);border:1.5px solid var(--encre);border-radius:999px;overflow:hidden}
+.seg button{font:700 14px Roboto,sans-serif;border:0;background:transparent;padding:8px 16px;cursor:pointer;color:var(--encre)}
+.seg button.actif{background:var(--encre);color:#fff}
+.seg button:focus-visible,.bascule:focus-within{outline:3px solid var(--ciel);outline-offset:2px}
+.groupe{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gris)}
+.groupe select{font:14px Roboto,sans-serif;padding:5px 8px;border-radius:8px;border:1.5px solid var(--carton-fonce);background:var(--papier);color:var(--encre)}
+.bascule{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--encre);cursor:pointer;user-select:none;border-radius:8px}
+.bascule input{appearance:none;width:34px;height:20px;border-radius:999px;background:#C9BBA2;position:relative;margin:0;cursor:pointer;transition:background .15s}
+.bascule input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.bascule input:checked{background:var(--encre)}
+.bascule input:checked::after{left:16px}
+.lampe{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gris)}
+.lampe .pad{width:58px;height:40px;border-radius:8px;background:var(--papier);border:1.5px solid var(--carton-fonce);position:relative}
+.lampe .pad i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFD54F;box-shadow:0 0 8px 3px rgba(255,213,79,.8)}
+.lampe b{color:var(--encre);font-weight:700}
+
+section.scene{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;margin-top:26px}
+.scene h2{font-size:24px;margin:0 0 4px}
+.scene .chapeau{color:var(--gris);margin:0 0 12px;font-size:14px}
+.plateau{position:relative;border-radius:18px;min-height:560px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 35%,#F7F0E3 0%,#E9DCC5 62%,#D8C6A7 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 -30px 60px rgba(120,90,50,.12);
+  display:flex;align-items:center;justify-content:center;touch-action:none}
+.plateau::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .24 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E")}
+.porte{position:relative;transform-style:preserve-3d;will-change:transform}
+#sachet{display:block;cursor:grab}
+#sachet:active{cursor:grabbing}
+.consigne{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:var(--gris);margin:0;pointer-events:none}
+
+.idees{background:var(--papier);border-radius:16px;padding:16px 16px 10px;align-self:start;
+  box-shadow:0 1px 0 rgba(0,0,0,.05),0 10px 26px -18px rgba(70,50,20,.45);max-height:calc(100vh - 90px);overflow:auto;position:sticky;top:70px}
+.idees h3{font-size:15px;color:var(--gris);margin:12px 0 6px;text-transform:none}
+.idees h3:first-child{margin-top:0}
+.idee{display:grid;grid-template-columns:22px 26px 1fr;gap:6px;align-items:start;padding:6px 6px;border-radius:10px;cursor:pointer}
+.idee:hover{background:#F3EBDD}
+.idee input{margin:3px 0 0;width:17px;height:17px;accent-color:var(--encre);cursor:pointer}
+.idee .n{font:700 12px Fredoka,Roboto,sans-serif;background:var(--encre);color:#fff;border-radius:6px;text-align:center;padding:2px 0;margin-top:1px}
+.idee.c .n{background:var(--nuit)}
+.idee b{display:block;font-size:14px;line-height:1.25}
+.idee small{display:block;color:var(--gris);font-size:12.5px;line-height:1.35;margin-top:1px}
+.idee.info{cursor:default;grid-template-columns:22px 26px 1fr}
+.idee.info:hover{background:transparent}
+.idee.off b{color:#8C8274}
+
+.table-cartes{width:100%;display:flex;gap:30px;align-items:center;justify-content:center;flex-wrap:wrap;padding:40px 20px 54px;perspective:1100px}
+.pile{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pile .legende{font-size:13px;color:var(--gris);text-align:center;max-width:250px;line-height:1.35}
+.pile .legende b{color:var(--encre)}
+
+/* --- La carte --- */
+.carte{position:relative;transform-style:preserve-3d;will-change:transform;touch-action:none;cursor:grab;
+  filter:drop-shadow(0 14px 16px rgba(60,40,15,.28)) drop-shadow(0 2px 3px rgba(60,40,15,.25))}
+.carte .abs{position:absolute}
+.carte .cadre{position:absolute;inset:0}
+.carte .face{position:absolute;overflow:hidden}
+.carte .rivets{position:absolute;pointer-events:none}
+.carte .fenetre{position:absolute;overflow:hidden}
+.carte .fenetre svg{display:block;width:100%;height:100%}
+.carte .reflet-cadre{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.carte .txt{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.carte .panneau{position:absolute;overflow:hidden}
+.carte .panneau .contenu{position:relative;z-index:1}
+.carte canvas.paillettes{position:absolute;pointer-events:none}
+.carte .grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .045' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .30 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E")}
+.medaillon-base{cursor:pointer}
+.carte.appel{animation:appel .9s ease-out}
+@keyframes appel{0%{filter:drop-shadow(0 0 0 rgba(255,213,79,0))}40%{filter:drop-shadow(0 0 18px rgba(255,200,60,.95))}100%{filter:drop-shadow(0 14px 16px rgba(60,40,15,.28))}}
+
+.note{margin-top:30px;background:var(--papier);border-radius:16px;padding:18px 22px;font-size:14px;color:var(--gris)}
+.note h3{color:var(--encre);font-size:17px;margin-bottom:6px}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li{margin:3px 0}
+
+section.scene.large{grid-template-columns:1fr}
+section.scene.large .idees{position:static;max-height:none;columns:3 300px;column-gap:22px}
+section.scene.large .idees h3{break-after:avoid}
+section.scene.large .idee{break-inside:avoid}
+@media (max-width:700px){
+  .barre{position:static;gap:10px 14px}
+  header.tete h1{font-size:28px}
+  .plateau{min-height:520px}
+}
+@media (max-width:980px){
+  section.scene{grid-template-columns:1fr}
+  .idees{position:static;max-height:none}
+  .sources{text-align:left;margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.carte.appel{animation:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="tete">
+  <div>
+    <h1>Le sachet et les cartes, <span>en maquette</span></h1>
+    <p>Bougez la souris sur la page (ou penchez le téléphone) : c'est la lampe qui bouge. Appuyez sur le sachet pour l'enfoncer, sur une carte pour l'incliner au doigt. Chaque idée s'allume et s'éteint à droite ; « Aujourd'hui » montre ce que fait l'appli, « Avec les idées » tout ce qui est proposé.</p>
+  </div>
+  <div class="sources">D'après <code>IDEES-POCHETTE.md</code>, <code>IDEES-CARTES.md</code><br>et <code>IDEES-A-EXPLORER.md</code> (la pochette scellée).<br>Une maquette pour juger à l'œil, pas le code de l'appli.</div>
+</header>
+
+<div class="barre" role="toolbar" aria-label="Réglages de la maquette">
+  <div class="seg" role="group" aria-label="Comparer">
+    <button type="button" id="b-avant">Aujourd'hui</button>
+    <button type="button" id="b-apres" class="actif">Avec les idées</button>
+  </div>
+  <div class="lampe" title="La position de la lampe : roulis et tangage"><div class="pad"><i id="pad-point"></i></div><span>Lampe : <b id="lampe-mode">automatique</b></span></div>
+  <label class="groupe">Heure (idée 5)
+    <select id="heure">
+      <option value="auto">celle du téléphone</option>
+      <option value="jour">jour</option>
+      <option value="soir">soir</option>
+      <option value="nuit">nuit</option>
+    </select>
+  </label>
+  <label class="bascule"><input type="checkbox" id="son"> Son</label>
+  <label class="bascule"><input type="checkbox" id="reduit"> Animations réduites</label>
+  <button type="button" id="b-tel" hidden style="font:700 13px Roboto;border:1.5px solid var(--encre);background:var(--papier);border-radius:999px;padding:6px 12px">Utiliser le téléphone</button>
+</div>
+
+<section class="scene" id="s-sachet">
+  <div>
+    <h2>Le sachet</h2>
+    <p class="chapeau">La pochette avant la déchirure : sa lumière, son volume, sa face. Le décor est celui d'une partie de Wuertplaz gagnée.</p>
+    <div class="plateau" id="plateau-sachet">
+      <div class="porte" id="porte-sachet"><canvas id="sachet" aria-label="Le sachet de cartes, à déchirer"></canvas></div>
+      <p class="consigne">Appuyez et glissez sur le sachet : le film se creuse sous le doigt.</p>
+    </div>
+  </div>
+  <aside class="idees" id="idees-sachet" aria-label="Idées du sachet"></aside>
+</section>
+
+<section class="scene large" id="s-cartes">
+  <div>
+    <h2>Les cartes</h2>
+    <p class="chapeau">Un mot de base, une de ses formes, et une carte imprimée du Wuertduell. Touchez le médaillon de « Hënn » : il ouvre la carte du mot de base.</p>
+    <div class="plateau" id="plateau-cartes"><div class="table-cartes" id="table-cartes"></div></div>
+  </div>
+  <aside class="idees" id="idees-cartes" aria-label="Idées des cartes"></aside>
+</section>
+
+<div class="note">
+  <h3>Ce que la maquette ne tranche pas</h3>
+  <ul>
+    <li>Les textes en luxembourgeois du sachet et des cartes (« Kaarte fir ze sammelen », « Gewonnen ! », « Rar garantéiert », la ligne « Wousst Dir ? », la ligne d'effet) sont des <b>brouillons</b> à écrire avec la skill <code>textesPublics</code> et à faire relire.</li>
+    <li>La glose et les phrases d'exemple viennent du dictionnaire de l'appli (LOD, CC0) ; le total de la carte « Hënn » (214/412) est un chiffre de démonstration : l'idée 6 demande de choisir entre le total de la série et celui du carnet.</li>
+    <li>Silhouettes : chien et chaussure de PhyloPic (Jody Taylor pour le chien), CC0, celles de <code>scripts/meubles.json</code>. Polices sous licence OFL.</li>
+    <li>Dans l'appli, rien de tout cela ne doit coûter un <code>clipPath</code> ni une allocation par image (idée 18) : la maquette, elle, ne se soucie pas du A21s.</li>
+  </ul>
+</div>
+</div>
+
+<script>
+"use strict";
+/* ================================================================
+   Réglages communs
+   ================================================================ */
+const IDEES_SACHET = [
+  {g:"La lumière sur le film"},
+  {id:"p1", n:1, t:"Le reflet suit l'inclinaison", d:"reflet = 0,35 × roulis + 0,15 × tangage, borné à ±0,4 ; le flottement s'y ajoute."},
+  {id:"p2", n:2, t:"Le voile qui délave l'image", d:"un dégradé radial de 0,8 × la largeur, 35 % au plus, en mode écran, et un point chaud au cœur."},
+  {id:"p3", n:3, t:"Les plis et le grain du film", d:"tirés au sort une fois ; ils ne s'allument que sous la lumière."},
+  {id:"p4", n:4, t:"Les stries de soudure", d:"la soudure du haut en gris acier, ses stries s'allument une à une, son bord ondule."},
+  {id:"p5", n:5, t:"La lumière de l'heure", d:"blanc froid le jour, doré le soir, bleuté et plus faible la nuit (menu Heure)."},
+  {g:"Le volume du sachet"},
+  {id:"p6", n:6, t:"Bombé, pincé aux soudures", d:"ombrage en cylindre, taille pincée sous les soudures, liseré clair sur les bords."},
+  {id:"p7", n:7, t:"Une légère perspective", d:"±3,5° quand on penche : moins que les cartes (6°)."},
+  {id:"p8", n:8, t:"L'ombre portée", d:"opposée à la lampe ; elle s'écarte et pâlit quand le sachet monte."},
+  {id:"p9", n:9, t:"Un mouvement de main", d:"un bruit doux s'ajoute au flottement : jamais deux fois le même geste."},
+  {id:"p10", n:10, t:"Le doigt enfonce le film", d:"un creux, trois plis qui rayonnent, le sachet penche vers le doigt."},
+  {g:"La face du sachet"},
+  {id:"p11", n:11, t:"Bords irisés aux couleurs du drapeau", d:"une bande blanche, une bleu ciel, irisées à la lumière ; pas de dégradé du rouge au bleu."},
+  {id:"p12", n:12, t:"Rayons derrière l'éventail", d:"des rayons rouge clair et rouge sombre, qui s'éclairent sous le voile."},
+  {id:"p13", n:13, t:"Une face en théâtre de papier", d:"trois plans (le château, l'éventail, les collines) qui glissent l'un sur l'autre."},
+  {id:"p14", n:14, t:"Six étages de lecture", d:"le jeu, « Kaarte fir ze sammelen », le décor, le nom de la pochette, son type, le nombre."},
+  {id:"p15", n:15, t:"Le jeu d'origine dans le coin", d:"le pictogramme de Wuertplaz, sur la soudure, loin de la fente."},
+  {id:"p16", n:16, t:"Le bandeau bas et la pastille", d:"le chiffre dans un cercle ; les coins en triangles, le médaillon d'édition ton sur ton."},
+  {g:"Garde-fous"},
+  {id:"p17", n:17, t:"Le reflet ne cache jamais le texte", d:"le voile est plafonné sur les textes, qui gardent leur contour sombre."},
+  {info:true, n:18, t:"Animations réduites", d:"le réglage en haut arrête le flottement et la lampe automatique."},
+  {g:"Le son (allumer « Son » en haut)"},
+  {id:"p19", n:19, t:"Le froissement sous le doigt", d:"des clics de 2 ms vers 1 à 2 kHz, jusqu'à 46 par seconde selon la vitesse."},
+  {id:"p20", n:20, t:"Le coup sourd quand on appuie", d:"deux coups graves, à 50 ms l'un de l'autre."},
+  {id:"p21", n:21, t:"Un froissement quand on penche", d:"seulement quand la lampe bouge vite, plus bas que sous le doigt."}
+];
+const IDEES_CARTES = [
+  {g:"Ce que la carte dit du mot"},
+  {id:"c1", n:1, t:"Le mot de base et ses formes", d:"l'onglet « Wuert » ou « Form », « Form vun : Hond », le médaillon de la carte de base."},
+  {id:"possede", sous:true, t:"J'ai la carte « Hond »", d:"sinon, le médaillon est en creux : une invitation à la chercher."},
+  {id:"c2", n:2, t:"Le bandeau d'identité", d:"Nr. · champ · lettres · syllabes · pluriel, sous la plaque du nom."},
+  {id:"c3", n:3, t:"« Wousst Dir ? »", d:"une ligne qui raconte le mot, sur les rares d'abord (Hënn)."},
+  {id:"c4", n:4, t:"« Opgepasst »", d:"le piège du mot (Hond : net Hund) ; jamais sur la carte imprimée."},
+  {id:"c5", n:5, t:"Le crédit du décor", d:"le lieu du paysage et l'auteur de la silhouette."},
+  {g:"Ce que la carte dit de la collection"},
+  {id:"c6", n:6, t:"Le numéro sur le total", d:"« 003/052 », la rareté collée au numéro."},
+  {id:"c7", n:7, t:"Le code d'édition et la langue", d:"« WD1 · FR » sur la carte imprimée, pour ne pas mélanger deux paquets."},
+  {g:"La matière de la carte"},
+  {id:"c9", n:9, t:"Les paillettes des rares", d:"elles suivent le balayage : une bande allumée, jamais tout le panneau. L'idée 8 en découle : la rareté se voit aussi à la matière."},
+  {id:"c10", n:10, t:"Le grain de papier du panneau", d:"des fibres à quelques pour cent, sous le texte."},
+  {id:"c11", n:11, t:"La variante brodée (sur Hond)", d:"les mêmes plans du décor, en points de fil. Une variante, pas un palier.", variante:true},
+  {id:"c12", n:12, t:"La couleur de la nature", d:"sur la pastille seulement, toujours avec son pictogramme."},
+  {g:"La carte imprimée"},
+  {id:"c13", n:13, t:"L'effet écrit comme une capacité", d:"une ligne : le pictogramme, la règle, la valeur en gros à droite."}
+];
+
+const S = {
+  idees:{}, tilt:{r:0,p:0}, cible:{r:0,p:0}, vitesse:0,
+  mode:"auto", dernierMouvement:-1e9, heure:"auto", son:false,
+  reduit: matchMedia("(prefers-reduced-motion: reduce)").matches,
+  orient:null, t0:performance.now()
+};
+[...IDEES_SACHET, ...IDEES_CARTES].forEach(i => { if (i.id) S.idees[i.id] = !i.variante; });
+const on = id => !!S.idees[id];
+
+/* Un tirage reproductible : la même graine donne les mêmes plis. */
+function graine(s){ return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+const borne = (v,a,b) => Math.max(a, Math.min(b, v));
+
+/* ================================================================
+   Le panneau des idées
+   ================================================================ */
+function listeIdees(conteneur, liste, classe){
+  conteneur.innerHTML = "";
+  for (const i of liste){
+    if (i.g){ const h = document.createElement("h3"); h.textContent = i.g; conteneur.appendChild(h); continue; }
+    const l = document.createElement("label");
+    l.className = "idee " + classe + (i.info ? " info" : "");
+    if (i.sous) l.style.marginLeft = "28px";
+    l.innerHTML = (i.info ? "<span></span>" : `<input type="checkbox" data-idee="${i.id}">`) +
+      (i.sous ? "" : `<span class="n">${i.n}</span>`) +
+      `<span><b>${i.t}</b><small>${i.d}</small></span>`;
+    if (i.sous) l.style.gridTemplateColumns = "22px 1fr";
+    conteneur.appendChild(l);
+  }
+  conteneur.querySelectorAll("input[data-idee]").forEach(inp => {
+    inp.checked = on(inp.dataset.idee);
+    inp.addEventListener("change", () => { S.idees[inp.dataset.idee] = inp.checked; changement(); });
+  });
+}
+function synchroniserCases(){
+  document.querySelectorAll("input[data-idee]").forEach(inp => {
+    inp.checked = on(inp.dataset.idee);
+    inp.closest(".idee").classList.toggle("off", !inp.checked);
+  });
+  const tous = Object.keys(S.idees).filter(k => k !== "c11" && k !== "possede");
+  const n = tous.filter(on).length;
+  document.getElementById("b-apres").classList.toggle("actif", n === tous.length);
+  document.getElementById("b-avant").classList.toggle("actif", n === 0);
+}
+function changement(){ synchroniserCases(); construireSachet(); rendreCartes(); }
+
+document.getElementById("b-avant").onclick = () => {
+  for (const k in S.idees) if (k !== "possede") S.idees[k] = false; changement();
+};
+document.getElementById("b-apres").onclick = () => {
+  for (const k in S.idees) if (k !== "c11") S.idees[k] = true; changement();
+};
+document.getElementById("heure").onchange = e => { S.heure = e.target.value; };
+const caseReduit = document.getElementById("reduit");
+caseReduit.checked = S.reduit;
+caseReduit.onchange = () => { S.reduit = caseReduit.checked; };
+document.getElementById("son").onchange = e => { S.son = e.target.checked; if (S.son) audio(); };
+
+/* ================================================================
+   La lampe : automatique, à la souris, ou au téléphone
+   ================================================================ */
+document.addEventListener("pointermove", e => {
+  if (e.pointerType === "touch") return;
+  if (e.target.closest(".barre") || e.target.closest(".idees")) return;
+  S.cible.r = borne((e.clientX / innerWidth - .5) * 2.2, -1, 1);
+  S.cible.p = borne((e.clientY / innerHeight - .5) * 2.2, -1, 1);
+  S.dernierMouvement = performance.now(); S.mode = "souris";
+});
+if (window.DeviceOrientationEvent && matchMedia("(pointer: coarse)").matches){
+  const b = document.getElementById("b-tel"); b.hidden = false;
+  const ecouter = () => {
+    let repos = null;
+    addEventListener("deviceorientation", ev => {
+      if (ev.gamma == null) return;
+      if (!repos) repos = {g:ev.gamma, b:ev.beta};
+      /* Le repos est relatif, comme dans l'appli : il glisse lentement vers la tenue du moment. */
+      repos.g += (ev.gamma - repos.g) * .01; repos.b += (ev.beta - repos.b) * .01;
+      S.cible.r = borne((ev.gamma - repos.g) / 25, -1, 1);
+      S.cible.p = borne((ev.beta - repos.b) / 25, -1, 1);
+      S.dernierMouvement = performance.now(); S.mode = "téléphone";
+    });
+    b.hidden = true;
+  };
+  b.onclick = () => {
+    if (typeof DeviceOrientationEvent.requestPermission === "function")
+      DeviceOrientationEvent.requestPermission().then(r => { if (r === "granted") ecouter(); });
+    else ecouter();
+  };
+}
+
+function avancerLampe(t, dt){
+  const inactif = performance.now() - S.dernierMouvement > 4000;
+  if (inactif && S.mode !== "auto") S.mode = "auto";
+  if (S.mode === "auto"){
+    if (S.reduit){ S.cible.r = -.25; S.cible.p = -.2; }
+    else { S.cible.r = .78 * Math.sin(t * .00052); S.cible.p = .55 * Math.sin(t * .00037 + 1.2); }
+  }
+  const avant = {r:S.tilt.r, p:S.tilt.p};
+  const k = 1 - Math.pow(1 - .12, dt / 16.7);
+  S.tilt.r += (S.cible.r - S.tilt.r) * k;
+  S.tilt.p += (S.cible.p - S.tilt.p) * k;
+  S.vitesse = Math.hypot(S.tilt.r - avant.r, S.tilt.p - avant.p) / Math.max(dt, 1) * 1000;
+  const pt = document.getElementById("pad-point");
+  pt.style.left = (50 + S.tilt.r * 42) + "%"; pt.style.top = (50 + S.tilt.p * 40) + "%";
+  document.getElementById("lampe-mode").textContent = S.mode;
+}
+
+function couleurLampe(){
+  if (!on("p5")) return {c:[255,255,255], k:1};
+  let h = S.heure;
+  if (h === "auto"){ const H = new Date().getHours(); h = H >= 21 || H < 6 ? "nuit" : H >= 16 ? "soir" : "jour"; }
+  if (h === "soir") return {c:[255,232,194], k:1};
+  if (h === "nuit") return {c:[220,230,255], k:.7};
+  return {c:[244,248,255], k:1};
+}
+
+/* ================================================================
+   Le son (idées 19 à 21) : du bruit filtré, rien de plus de 400 ms
+   ================================================================ */
+let AC = null, BRUIT = null, MAITRE = null;
+function audio(){
+  if (AC) { if (AC.state === "suspended") AC.resume(); return AC; }
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+  AC = new C();
+  BRUIT = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+  const d = BRUIT.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  MAITRE = AC.createGain(); MAITRE.gain.value = .22; MAITRE.connect(AC.destination);
+  return AC;
+}
+function clic(force, frequence){
+  if (!S.son || !AC) return;
+  const t = AC.currentTime + Math.random() * .004;
+  const s = AC.createBufferSource(); s.buffer = BRUIT;
+  const f = AC.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = frequence * (.75 + Math.random() * .6); f.Q.value = 1.1;
+  const g = AC.createGain(); g.gain.setValueAtTime(force, t); g.gain.exponentialRampToValueAtTime(.0008, t + .003);
+  s.connect(f).connect(g).connect(MAITRE); s.start(t, Math.random() * .9, .006);
+}
+function coupSourd(){
+  if (!S.son || !AC || !on("p20")) return;
+  [0, .05].forEach((dec, i) => {
+    const t = AC.currentTime + dec;
+    const s = AC.createBufferSource(); s.buffer = BRUIT;
+    const f = AC.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 340;
+    const g = AC.createGain(); g.gain.setValueAtTime(i ? .5 : .8, t); g.gain.exponentialRampToValueAtTime(.001, t + .07);
+    s.connect(f).connect(g).connect(MAITRE); s.start(t, Math.random() * .5, .08);
+  });
+}
+let reserveClics = 0, reserveInclinaison = 0;
+function froisser(vitessePx, dt){
+  if (!S.son || !on("p19")) return;
+  reserveClics += Math.min(46, vitessePx / 14) * dt / 1000;
+  while (reserveClics >= 1){ reserveClics -= 1; clic(.55, 1500); }
+}
+function froisserInclinaison(dt){
+  if (!S.son || !on("p21") || S.mode === "auto") return;
+  if (S.vitesse < .9) return;
+  reserveInclinaison += Math.min(18, S.vitesse * 6) * dt / 1000;
+  while (reserveInclinaison >= 1){ reserveInclinaison -= 1; clic(.2, 1800); }
+}
+
+/* ================================================================
+   LE SACHET
+   ================================================================ */
+const SW = 280, SH = 420, M = 56;      // le sachet, et la marge de l'ombre
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+const cv = document.getElementById("sachet");
+cv.width = (SW + 2 * M) * DPR; cv.height = (SH + 2 * M) * DPR;
+cv.style.width = (SW + 2 * M) + "px"; cv.style.height = (SH + 2 * M) + "px";
+const ctx = cv.getContext("2d");
+const SOUD_H = 30, SOUD_B = SH - 24, TIRETS = 41;
+
+function calque(w, h){ const c = document.createElement("canvas"); c.width = w * DPR; c.height = h * DPR; const x = c.getContext("2d"); x.setTransform(DPR,0,0,DPR,0,0); return [c, x]; }
+const [cFace, xFace] = calque(SW, SH);
+const [cTextes, xTextes] = calque(SW, SH);
+const [cFond, xFond] = calque(SW, SH);
+const [cEventail, xEventail] = calque(SW, SH);
+const [cDevant, xDevant] = calque(SW, SH);
+const [cOmbrage, xOmbrage] = calque(SW, SH);
+const [cPlis, xPlis] = calque(SW, SH);
+const [cTmp, xTmp] = calque(SW, SH);
+const [cOmbre, xOmbre] = calque(SW + 120, SH + 120);
+let contour = null, bandesIrisees = null;
+
+/* Le contour : soudures dentées, et la taille pincée sous les soudures (idée 6). */
+function faireContour(pince){
+  const p = new Path2D(), dent = 7, prof = 3.2;
+  const retrait = y => !pince || y < SOUD_H || y > SOUD_B ? 0 :
+    3.2 * Math.exp(-Math.pow((y - SOUD_H) / 8, 2)) + 3.2 * Math.exp(-Math.pow((y - SOUD_B) / 8, 2));
+  p.moveTo(0, prof);
+  for (let x = 0; x <= SW; x += dent) { p.lineTo(Math.min(x + dent / 2, SW), 0); p.lineTo(Math.min(x + dent, SW), prof); }
+  for (let y = prof; y <= SH - prof; y += 3) p.lineTo(SW - retrait(y), y);
+  for (let x = SW; x >= 0; x -= dent) { p.lineTo(Math.max(x - dent / 2, 0), SH); p.lineTo(Math.max(x - dent, 0), SH - prof); }
+  for (let y = SH - prof; y >= prof; y -= 3) p.lineTo(retrait(y), y);
+  p.closePath();
+  return p;
+}
+
+function dos(x, cx, cy, angle){
+  const w = 86, h = 120;
+  x.save(); x.translate(cx, cy); x.rotate(angle);
+  x.shadowColor = "rgba(40,0,0,.45)"; x.shadowBlur = 8; x.shadowOffsetY = 3;
+  rond(x, -w/2, -h/2, w, h, 7); x.fillStyle = "#003876"; x.fill();
+  x.shadowColor = "transparent";
+  x.lineWidth = 3; x.strokeStyle = "#E0B74E"; x.stroke();
+  rond(x, -w/2 + 7, -h/2 + 7, w - 14, h - 14, 4); x.lineWidth = 1; x.strokeStyle = "rgba(224,183,78,.75)"; x.stroke();
+  /* une rosace gravée */
+  x.strokeStyle = "rgba(224,183,78,.9)"; x.lineWidth = 1.1;
+  for (let i = 0; i < 12; i++){ const a = i * Math.PI / 6; x.beginPath(); x.moveTo(Math.cos(a) * 6, Math.sin(a) * 6); x.lineTo(Math.cos(a) * 20, Math.sin(a) * 20); x.stroke(); }
+  x.beginPath(); x.arc(0, 0, 21, 0, Math.PI * 2); x.stroke();
+  x.beginPath(); x.arc(0, 0, 5, 0, Math.PI * 2); x.fillStyle = "#ED2939"; x.fill(); x.stroke();
+  x.restore();
+}
+function rond(x, X, Y, w, h, r){ x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+
+function texteContour(x, t, X, Y, epaisseur, remplissage, filet){
+  x.lineJoin = "round"; x.miterLimit = 2;
+  x.lineWidth = epaisseur; x.strokeStyle = "#1A1A1A"; x.strokeText(t, X, Y);
+  if (filet){ x.lineWidth = filet; x.strokeStyle = "#FFFFFF"; x.strokeText(t, X, Y); }
+  x.fillStyle = remplissage; x.fillText(t, X, Y);
+}
+
+const ECV = {x: SW / 2, y: 196};
+function construireSachet(){
+  contour = faireContour(on("p6"));
+  /* --- la face fixe --- */
+  const f = xFace; f.clearRect(0, 0, SW, SH);
+  f.save(); f.clip(contour);
+  let g = f.createLinearGradient(0, 0, SW * .35, SH);
+  g.addColorStop(0, "#F44A58"); g.addColorStop(.45, "#ED2939"); g.addColorStop(1, "#B81D2B");
+  f.fillStyle = g; f.fillRect(0, 0, SW, SH);
+  if (on("p12")){
+    f.save(); f.translate(ECV.x, ECV.y);
+    const n = 22;
+    for (let i = 0; i < n; i++){
+      const a0 = i * 2 * Math.PI / n, a1 = a0 + Math.PI / n;
+      f.beginPath(); f.moveTo(0, 0); f.arc(0, 0, 420, a0, a1); f.closePath();
+      const rg = f.createRadialGradient(0, 0, 10, 0, 0, 260);
+      rg.addColorStop(0, "rgba(255,150,150,.55)"); rg.addColorStop(1, "rgba(255,120,120,0)");
+      f.fillStyle = rg; f.fill();
+    }
+    f.restore();
+  }
+  if (on("p11")){
+    bandesIrisees = new Path2D();
+    const arc = (cx, cy, r0, r1, a0, a1) => { const p = new Path2D(); p.arc(cx, cy, r1, a0, a1); p.arc(cx, cy, r0, a1, a0, true); p.closePath(); return p; };
+    const b1 = arc(-20, SOUD_H, 66, 73, 0, Math.PI / 2), b2 = arc(-20, SOUD_H, 77, 83, 0, Math.PI / 2);
+    const b3 = arc(SW + 20, SOUD_B, 66, 73, Math.PI, Math.PI * 1.5), b4 = arc(SW + 20, SOUD_B, 77, 83, Math.PI, Math.PI * 1.5);
+    f.fillStyle = "#FFFFFF"; f.fill(b1); f.fill(b3);
+    f.fillStyle = "#00A1DE"; f.fill(b2); f.fill(b4);
+    [b1, b2, b3, b4].forEach(b => bandesIrisees.addPath(b));
+  } else bandesIrisees = null;
+  if (!on("p13")) {
+    dos(f, ECV.x - 50, ECV.y + 12, -.26); dos(f, ECV.x + 50, ECV.y + 12, .26); dos(f, ECV.x, ECV.y, 0);
+  }
+  f.restore();
+
+  /* --- les trois plans du théâtre de papier (idée 13) --- */
+  [xFond, xEventail, xDevant].forEach(x => x.clearRect(0, 0, SW, SH));
+  if (on("p13")){
+    const x = xFond;
+    x.fillStyle = "#003876";
+    x.beginPath(); x.moveTo(-20, 222);
+    x.bezierCurveTo(10, 200, 40, 196, 70, 212); x.bezierCurveTo(120, 236, 170, 190, 214, 166); x.bezierCurveTo(250, 150, 280, 160, 310, 176);
+    x.lineTo(310, 290); x.lineTo(-20, 290); x.closePath(); x.fill();
+    /* Le château sur la colline */
+    x.beginPath();
+    const cx = 246, base = 168;
+    x.rect(cx - 34, base - 34, 68, 36); x.rect(cx - 44, base - 56, 20, 58); x.rect(cx + 20, base - 48, 18, 50); x.rect(cx - 8, base - 70, 16, 40);
+    for (let i = 0; i < 3; i++){ x.rect(cx - 44 + i * 7, base - 62, 4, 7); x.rect(cx + 20 + i * 6.5, base - 54, 4, 7); }
+    x.rect(cx - 8, base - 76, 4, 7); x.rect(cx + 4, base - 76, 4, 7);
+    x.fill();
+    x.fillStyle = "#FFD54F";
+    [[cx - 36, base - 44], [cx + 26, base - 36], [cx - 3, base - 58], [cx - 18, base - 20], [cx + 6, base - 20]].forEach(([a, b]) => x.fillRect(a, b, 3.5, 5));
+    const e = xEventail;
+    dos(e, ECV.x - 50, ECV.y + 12, -.26); dos(e, ECV.x + 50, ECV.y + 12, .26); dos(e, ECV.x, ECV.y, 0);
+    const d = xDevant;
+    d.save();
+    d.shadowColor = "rgba(60,0,0,.35)"; d.shadowBlur = 6; d.shadowOffsetY = -2;
+    d.fillStyle = "#FBF6EA";
+    d.beginPath(); d.moveTo(-20, 272);
+    d.bezierCurveTo(40, 236, 90, 252, 140, 262); d.bezierCurveTo(190, 272, 230, 240, 300, 256);
+    d.lineTo(300, 296); d.bezierCurveTo(220, 304, 120, 290, -20, 300); d.closePath(); d.fill();
+    d.restore();
+    /* le bord découpé laisse voir l'épaisseur du carton */
+    d.strokeStyle = "rgba(190,160,120,.8)"; d.lineWidth = 1;
+    d.beginPath(); d.moveTo(-20, 272); d.bezierCurveTo(40, 236, 90, 252, 140, 262); d.bezierCurveTo(190, 272, 230, 240, 300, 256); d.stroke();
+    /* quelques herbes en papier */
+    d.fillStyle = "#E9DFC9";
+    for (let i = 0; i < 9; i++){ const X = 14 + i * 31, Y = 278 + (i % 3) * 4; d.beginPath(); d.moveTo(X, Y); d.lineTo(X + 4, Y - 12 - (i % 2) * 5); d.lineTo(X + 8, Y); d.fill(); }
+  }
+
+  /* --- l'ombrage en cylindre (idée 6) --- */
+  const o = xOmbrage; o.clearRect(0, 0, SW, SH);
+  if (on("p6")){
+    o.save(); o.clip(contour);
+    g = o.createLinearGradient(0, 0, SW, 0);
+    g.addColorStop(0, "rgba(40,0,0,.34)"); g.addColorStop(.1, "rgba(40,0,0,.08)");
+    g.addColorStop(.3, "rgba(255,255,255,.10)"); g.addColorStop(.55, "rgba(0,0,0,0)");
+    g.addColorStop(.88, "rgba(40,0,0,.12)"); g.addColorStop(1, "rgba(40,0,0,.38)");
+    o.fillStyle = g; o.fillRect(0, SOUD_H, SW, SOUD_B - SOUD_H);
+    g = o.createLinearGradient(0, SOUD_H, 0, SOUD_H + 22); g.addColorStop(0, "rgba(40,0,0,.25)"); g.addColorStop(1, "rgba(40,0,0,0)");
+    o.fillStyle = g; o.fillRect(0, SOUD_H, SW, 22);
+    g = o.createLinearGradient(0, SOUD_B - 22, 0, SOUD_B); g.addColorStop(0, "rgba(40,0,0,0)"); g.addColorStop(1, "rgba(40,0,0,.28)");
+    o.fillStyle = g; o.fillRect(0, SOUD_B - 22, SW, 22);
+    o.restore();
+    o.lineWidth = 1.2; o.strokeStyle = "rgba(255,255,255,.3)"; o.stroke(contour);
+  }
+
+  /* --- les textes (repris par-dessus le voile si l'idée 17 est allumée) --- */
+  const t = xTextes; t.clearRect(0, 0, SW, SH);
+  t.save(); t.clip(contour); t.textAlign = "center"; t.textBaseline = "alphabetic";
+  if (on("p14")){
+    t.font = "700 31px Fredoka, Roboto, sans-serif";
+    texteContour(t, "Wuertplaz", SW / 2, 76, 6, "#FFFFFF");
+    t.fillStyle = "rgba(26,26,26,.55)"; t.fillRect(0, 85, SW, 17);
+    t.fillStyle = "rgba(255,255,255,.85)"; t.fillRect(0, 85, SW, .8); t.fillRect(0, 101.2, SW, .8);
+    t.font = "700 9.5px Roboto, sans-serif"; t.letterSpacing = "2.6px";
+    t.fillStyle = "#FFFFFF"; t.fillText("KAARTE FIR ZE SAMMELEN", SW / 2 + 1.3, 96.8);
+    t.letterSpacing = "0px";
+    t.save(); t.shadowColor = "rgba(40,0,0,.5)"; t.shadowOffsetY = 3; t.shadowBlur = 2;
+    t.font = "700 41px Fredoka, Roboto, sans-serif";
+    t.lineJoin = "round"; t.lineWidth = 8; t.strokeStyle = "#1A1A1A"; t.strokeText("Gewonnen !", SW / 2, 327);
+    t.restore();
+    const og = t.createLinearGradient(0, 296, 0, 330); og.addColorStop(0, "#FFE082"); og.addColorStop(1, "#FFB300");
+    t.font = "700 41px Fredoka, Roboto, sans-serif";
+    texteContour(t, "Gewonnen !", SW / 2, 327, 8, og, 2.6);
+    t.font = "700 11px Roboto, sans-serif"; t.letterSpacing = "3px";
+    texteContour(t, "RAR · GARANTÉIERT", SW / 2 + 1.5, 347, 3.4, "#FFFFFF");
+    t.letterSpacing = "0px";
+  } else {
+    t.fillStyle = "rgba(20,10,10,.45)"; t.fillRect(0, 48, SW, 42);
+    t.font = "700 26px 'Lora Carnet', Georgia, serif";
+    const og = t.createLinearGradient(0, 56, 0, 82); og.addColorStop(0, "#FFF0BC"); og.addColorStop(.5, "#E0B74E"); og.addColorStop(1, "#8E6216");
+    t.fillStyle = og; t.fillText("Wuertplaz", SW / 2, 78);
+  }
+  if (on("p16")){
+    const y0 = 358, y1 = 388;
+    t.fillStyle = "rgba(26,26,26,.55)"; t.fillRect(0, y0, SW, y1 - y0);
+    t.fillStyle = "rgba(255,255,255,.9)"; t.fillRect(0, y0, SW, 1); t.fillRect(0, y1 - 1, SW, 1);
+    /* les triangles des coins, et le médaillon d'édition ton sur ton */
+    t.fillStyle = "#C21F30";
+    t.beginPath(); t.moveTo(0, 346); t.lineTo(42, SOUD_B); t.lineTo(0, SOUD_B); t.closePath(); t.fill();
+    t.beginPath(); t.moveTo(SW, 346); t.lineTo(SW - 42, SOUD_B); t.lineTo(SW, SOUD_B); t.closePath(); t.fill();
+    t.save(); t.translate(SW - 14, 381); t.strokeStyle = "rgba(150,10,25,.9)"; t.fillStyle = "rgba(150,10,25,.55)";
+    t.beginPath(); t.arc(0, 0, 8.5, 0, Math.PI * 2); t.fill(); t.lineWidth = .8; t.beginPath(); t.arc(0, 0, 6, 0, Math.PI * 2); t.stroke();
+    for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4; t.beginPath(); t.moveTo(Math.cos(a) * 2, Math.sin(a) * 2); t.lineTo(Math.cos(a) * 4.6, Math.sin(a) * 4.6); t.stroke(); }
+    t.restore();
+    const px = SW / 2 - 30;
+    t.beginPath(); t.arc(px, (y0 + y1) / 2, 11.5, 0, Math.PI * 2); t.fillStyle = "#ED2939"; t.fill();
+    t.lineWidth = 2.2; t.strokeStyle = "#FFFFFF"; t.stroke();
+    t.font = "700 16px Fredoka, Roboto, sans-serif"; t.fillStyle = "#FFFFFF"; t.fillText("3", px, (y0 + y1) / 2 + 5.6);
+    t.textAlign = "left"; t.font = "700 15px Roboto, sans-serif"; t.fillText("Kaarten", px + 18, (y0 + y1) / 2 + 5.3);
+    t.textAlign = "center";
+  } else {
+    t.font = "700 14px Roboto, sans-serif"; t.letterSpacing = "1.5px"; t.fillStyle = "#FFFFFF";
+    t.fillText("3 KAARTEN", SW / 2, 378); t.letterSpacing = "0px";
+  }
+  if (on("p15")){
+    rond(t, SW - 42, 8, 28, 17, 4); t.fillStyle = "rgba(26,26,26,.85)"; t.fill();
+    t.fillStyle = "#FFFFFF";
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (!(i === 1 && j === 2)) t.fillRect(SW - 37 + i * 6.2, 10.5 + j * 4.2, 4.6, 3.3);
+    t.fillStyle = "#FFD54F"; t.fillRect(SW - 37 + 6.2, 10.5 + 8.4, 4.6, 3.3);
+  }
+  t.restore();
+
+  /* --- les plis et le grain du film (idée 3), tirés au sort une fois --- */
+  const pl = xPlis; pl.clearRect(0, 0, SW, SH);
+  const r = graine(7);
+  for (let x = 1; x < SW; x += 2 + r() * 1.4){ pl.fillStyle = `rgba(255,255,255,${.10 + r() * .14})`; pl.fillRect(x, SOUD_H, .5, SOUD_B - SOUD_H); }
+  for (let i = 0; i < 11; i++){
+    const x0 = 20 + r() * (SW - 40), y0 = 50 + r() * (SH - 110), L = 22 + r() * 40, a = -.9 + r() * 1.8;
+    const x1 = x0 + Math.cos(a) * L, y1 = y0 + Math.sin(a) * L, cx = (x0 + x1) / 2 + (r() - .5) * 14, cy = (y0 + y1) / 2 + (r() - .5) * 14;
+    pl.lineCap = "round";
+    pl.strokeStyle = "rgba(90,0,0,.35)"; pl.lineWidth = 1.4;
+    pl.beginPath(); pl.moveTo(x0 + 1, y0 + 1); pl.quadraticCurveTo(cx + 1, cy + 1, x1 + 1, y1 + 1); pl.stroke();
+    pl.strokeStyle = "rgba(255,255,255,.95)"; pl.lineWidth = .8 + r() * .7;
+    pl.beginPath(); pl.moveTo(x0, y0); pl.quadraticCurveTo(cx, cy, x1, y1); pl.stroke();
+  }
+
+  /* --- l'ombre portée, floutée une fois (idée 8) --- */
+  xOmbre.clearRect(0, 0, SW + 120, SH + 120);
+  xOmbre.filter = "blur(13px)"; xOmbre.fillStyle = "rgba(60,30,10,.42)";
+  rond(xOmbre, 64, 66, SW - 8, SH - 6, 14); xOmbre.fill(); xOmbre.filter = "none";
+}
+
+/* --- Le doigt --- */
+const doigt = {actif:false, x:0, y:0, plis:[], dernier:null, presse:0};
+cv.addEventListener("pointerdown", e => {
+  const p = versSachet(e); if (!p) return;
+  cv.setPointerCapture(e.pointerId);
+  doigt.actif = true; doigt.x = p.x; doigt.y = p.y; doigt.dernier = {x:e.clientX, y:e.clientY, t:performance.now()};
+  const r = graine((Math.random() * 1e9) | 0);
+  doigt.plis = [0, 1, 2].map(i => ({a: i * 2.1 + r() * 1.2, l: 10 + r() * 8}));
+  doigt.presse = performance.now();
+  audio(); coupSourd();
+});
+cv.addEventListener("pointermove", e => {
+  if (!doigt.actif) return;
+  const p = versSachet(e); if (p){ doigt.x = p.x; doigt.y = p.y; }
+  const t = performance.now(), d = doigt.dernier, dt = Math.max(1, t - d.t);
+  froisser(Math.hypot(e.clientX - d.x, e.clientY - d.y) / dt * 1000, dt);
+  doigt.dernier = {x:e.clientX, y:e.clientY, t};
+});
+["pointerup", "pointercancel"].forEach(n => cv.addEventListener(n, () => { doigt.actif = false; }));
+let pose = {x:0, y:0, rot:0};
+function versSachet(e){
+  const b = cv.getBoundingClientRect();
+  const k = (SW + 2 * M) / b.width;
+  let x = (e.clientX - b.left) * k - M - pose.x, y = (e.clientY - b.top) * k - M - pose.y;
+  return {x: borne(x, 0, SW), y: borne(y, 0, SH)};
+}
+
+/* --- Une image --- */
+function bruitDoux(t){ return .5 * Math.sin(t * 1.7 + .3) + .3 * Math.sin(t * 2.9 + 1.1) + .2 * Math.sin(t * 4.3 + 2.0); }
+function dessinerSachet(t){
+  const s = t / 1000, calme = S.reduit || doigt.actif;
+  let bob = calme ? 0 : 4 * Math.sin(2 * Math.PI * s / 3.2);
+  let rot = calme ? 0 : 1.2 * Math.PI / 180 * Math.sin(2 * Math.PI * s / 4.6);
+  let souffle = S.reduit ? 0 : .18 * Math.sin(2 * Math.PI * s / 5.4);
+  if (on("p9") && !calme){
+    bob = bob * (.8 + .25 * bruitDoux(s * .7)) + 1.4 * bruitDoux(s * 1.3 + 4);
+    rot += .5 * Math.PI / 180 * bruitDoux(s * .9 + 9);
+    souffle += .05 * bruitDoux(s * .5 + 2);
+  }
+  const {r, p} = S.tilt;
+  const refl = on("p1") ? borne(.35 * r + .15 * p, -.4, .4) : 0;
+  const Lx = on("p1") ? SW * (.42 + .95 * r + souffle * .6) : SW * (.32 + souffle * 1.2);
+  const Ly = on("p1") ? SH * (.36 + .78 * p) + bob : SH * .3;
+  const lampe = couleurLampe(), rgb = lampe.c.join(",");
+
+  /* La perspective (idée 7) et le doigt (idée 10) se font sur l'élément, comme le RenderNode */
+  let rx = 0, ry = 0;
+  if (on("p7")){ ry = r * 3.5; rx = -p * 3.5; }
+  if (on("p10") && doigt.actif){ ry += (doigt.x / SW - .5) * 2 * 1.6; rx -= (doigt.y / SH - .5) * 2 * 1.6; }
+  document.getElementById("porte-sachet").style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, SW + 2 * M, SH + 2 * M);
+
+  if (on("p8")){
+    const monte = -bob;
+    const sx = -(Lx / SW - .5) * 14, sy = 10 + monte * 1.2;
+    const k = 1 + monte * .012;
+    ctx.save(); ctx.globalAlpha = borne(1 - monte * .05, .6, 1);
+    ctx.translate(M + SW / 2 + sx, M + SH / 2 + sy); ctx.scale(k, k);
+    ctx.drawImage(cOmbre, -(SW + 120) / 2, -(SH + 120) / 2, SW + 120, SH + 120);
+    ctx.restore();
+  }
+
+  ctx.save();
+  pose = {x:0, y:bob};
+  ctx.translate(M + SW / 2, M + SH / 2 + bob); ctx.rotate(rot); ctx.translate(-SW / 2, -SH / 2);
+  ctx.save(); ctx.clip(contour);
+  ctx.drawImage(cFace, 0, 0, SW, SH);
+  if (on("p13")){
+    const dx = r * 7, dy = p * 3;
+    ctx.drawImage(cFond, dx * .35, dy * .35, SW, SH);
+    ctx.drawImage(cEventail, dx * .7, dy * .7, SW, SH);
+    ctx.drawImage(cDevant, dx * 1.15, dy * 1.1, SW, SH);
+  }
+  ctx.drawImage(cOmbrage, 0, 0, SW, SH);
+
+  /* Les soudures */
+  dessinerSoudure(ctx, 0, SOUD_H, true, Lx, Ly);
+  dessinerSoudure(ctx, SOUD_B, SH, false, Lx, Ly);
+  /* Les pointillés, et la lueur qui court dessus (déjà dans l'appli) */
+  ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(10, TIRETS); ctx.lineTo(SW - 10, TIRETS); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = "#FBF6EA"; ctx.beginPath(); ctx.moveTo(0, TIRETS - 4); ctx.lineTo(6, TIRETS); ctx.lineTo(0, TIRETS + 4); ctx.fill();
+  if (!S.reduit && !doigt.actif){
+    const ph = (s % 1.8) / 1.3;
+    if (ph <= 1){ const gx = 10 + ph * (SW - 20); const lg = ctx.createRadialGradient(gx, TIRETS, 0, gx, TIRETS, 14);
+      lg.addColorStop(0, "rgba(255,255,255,.95)"); lg.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = lg; ctx.fillRect(gx - 14, TIRETS - 14, 28, 28); }
+  }
+
+  ctx.drawImage(cTextes, 0, 0, SW, SH);
+
+  /* Les plis s'allument sous la lumière seulement (idée 3) */
+  if (on("p3")){
+    xTmp.globalCompositeOperation = "source-over"; xTmp.clearRect(0, 0, SW, SH);
+    xTmp.drawImage(cPlis, 0, 0, SW, SH);
+    xTmp.globalCompositeOperation = "destination-in";
+    const m = xTmp.createRadialGradient(Lx, Ly, 0, Lx, Ly, SW * .5);
+    m.addColorStop(0, "rgba(0,0,0,1)"); m.addColorStop(.55, "rgba(0,0,0,.45)"); m.addColorStop(1, "rgba(0,0,0,0)");
+    xTmp.fillStyle = m; xTmp.fillRect(0, 0, SW, SH);
+    xTmp.globalCompositeOperation = "source-over";
+    ctx.drawImage(cTmp, 0, 0, SW, SH);
+  }
+
+  /* Les deux reflets en biais (déjà dans l'appli), déplacés par l'inclinaison (idée 1) */
+  const dec = souffle + refl;
+  const bande = (centre, largeur, alpha) => {
+    const g = ctx.createLinearGradient(0, 0, (SW + SH) / 2, (SW + SH) / 2);
+    const a = borne(centre - largeur / 2, 0, 1), b = borne(centre, 0, 1), c = borne(centre + largeur / 2, 0, 1);
+    g.addColorStop(0, `rgba(${rgb},0)`); g.addColorStop(a, `rgba(${rgb},0)`); g.addColorStop(b, `rgba(${rgb},${alpha * lampe.k})`);
+    g.addColorStop(c, `rgba(${rgb},0)`); g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, SW, SH);
+  };
+  bande(.36 + dec, .15, .40); bande(.55 + dec, .07, .60);
+
+  /* Le voile et le point chaud (idée 2) */
+  if (on("p2")){
+    ctx.globalCompositeOperation = "screen";
+    let v = ctx.createRadialGradient(Lx, Ly, 0, Lx, Ly, SW * .8);
+    v.addColorStop(0, `rgba(${rgb},${.35 * lampe.k})`); v.addColorStop(.45, `rgba(${rgb},${.17 * lampe.k})`); v.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = v; ctx.fillRect(0, 0, SW, SH);
+    v = ctx.createRadialGradient(Lx, Ly, 0, Lx, Ly, SW * .12);
+    v.addColorStop(0, `rgba(${rgb},${.85 * lampe.k})`); v.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = v; ctx.fillRect(0, 0, SW, SH);
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  /* Le reflet irisé des bandes (idée 11) */
+  if (bandesIrisees && ctx.createConicGradient){
+    ctx.save(); ctx.clip(bandesIrisees);
+    ctx.globalCompositeOperation = "screen";
+    const cg = ctx.createConicGradient(r * 2.2 + p, Lx, Ly);
+    ["rgba(255,120,160,.55)", "rgba(255,230,120,.55)", "rgba(120,255,200,.55)", "rgba(120,190,255,.6)", "rgba(210,140,255,.55)", "rgba(255,120,160,.55)"]
+      .forEach((c, i, a) => cg.addColorStop(i / (a.length - 1), c));
+    ctx.fillStyle = cg; ctx.fillRect(0, 0, SW, SH);
+    ctx.restore();
+  }
+
+  /* Le texte reste lisible sous le voile (idée 17) */
+  if (on("p17") && on("p2")){ ctx.globalAlpha = .55; ctx.drawImage(cTextes, 0, 0, SW, SH); ctx.globalAlpha = 1; }
+
+  /* Le creux sous le doigt (idée 10) */
+  if (on("p10") && doigt.actif){
+    const age = Math.min(1, (performance.now() - doigt.presse) / 120);
+    const {x, y} = doigt, ox = -(Lx - x) / SW * 6, oy = -(Ly - y) / SH * 6;
+    let g = ctx.createRadialGradient(x + ox, y + oy, 4, x + ox, y + oy, 24 * age + 1);
+    g.addColorStop(0, "rgba(60,0,0,.05)"); g.addColorStop(.5, "rgba(60,0,0,.4)"); g.addColorStop(1, "rgba(60,0,0,0)");
+    ctx.fillStyle = g; ctx.fillRect(x - 40, y - 40, 80, 80);
+    g = ctx.createRadialGradient(x - ox, y - oy, 0, x - ox, y - oy, 10);
+    g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g; ctx.fillRect(x - 20, y - 20, 40, 40);
+    ctx.lineCap = "round";
+    for (const pl of doigt.plis){
+      const x0 = x + Math.cos(pl.a) * 9, y0 = y + Math.sin(pl.a) * 9, x1 = x + Math.cos(pl.a) * (9 + pl.l * age), y1 = y + Math.sin(pl.a) * (9 + pl.l * age);
+      ctx.strokeStyle = "rgba(70,0,0,.3)"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x0 + .8, y0 + .8); ctx.lineTo(x1 + .8, y1 + .8); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    }
+  }
+  ctx.restore();   // fin du contour
+
+  /* La fente de suspension, découpée, avec son bourrelet */
+  ctx.globalCompositeOperation = "destination-out";
+  rond(ctx, SW / 2 - 16, 9, 32, 10, 5); ctx.fill();
+  ctx.globalCompositeOperation = "source-over";
+  rond(ctx, SW / 2 - 17.5, 7.5, 35, 13, 6.5); ctx.lineWidth = 1.4; ctx.strokeStyle = on("p4") ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.4)"; ctx.stroke();
+  ctx.restore();
+}
+
+/* Les soudures : stries alternées aujourd'hui ; acier et stries qui s'allument une à une avec l'idée 4 */
+function dessinerSoudure(c, y0, y1, haut, Lx, Ly){
+  const acier = haut && on("p4"), scintille = on("p4");
+  if (acier){
+    const g = c.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, "#C9CFD3"); g.addColorStop(.45, "#7E878C"); g.addColorStop(.7, "#9AA3A9"); g.addColorStop(1, "#5D666B");
+    c.fillStyle = g; c.fillRect(0, y0, SW, y1 - y0);
+  } else {
+    c.fillStyle = "rgba(120,0,10,.18)"; c.fillRect(0, y0, SW, y1 - y0);
+  }
+  const ya = haut ? y0 + 5 : y0 + 5, yb = haut ? y1 - 4 : y1 - 4;
+  const rangs = scintille ? [[ya, (ya + yb) / 2 - 1], [(ya + yb) / 2 + 1, yb]] : [[ya, yb]];
+  const pres = scintille ? Math.exp(-Math.pow((Ly - (y0 + y1) / 2) / (SH * .55), 2)) : 0;
+  for (const [a, b] of rangs){
+    for (let x = 2, i = 0; x < SW - 1; x += 3, i++){
+      let alpha = .55;
+      if (scintille){
+        const d = (x - Lx) / 26;
+        alpha = .14 + .86 * Math.exp(-d * d) * pres * (.7 + .3 * Math.sin(i * 1.7 + a));
+      }
+      c.fillStyle = acier ? `rgba(255,255,255,${alpha})` : `rgba(255,255,255,${alpha * .9})`;
+      c.fillRect(x, a, 1.5, b - a);
+      c.fillStyle = acier ? "rgba(30,36,40,.45)" : "rgba(40,0,0,.35)";
+      c.fillRect(x + 1.5, a, 1.5, b - a);
+    }
+  }
+  /* les deux filets du pli ; le bord ondule avec l'idée 4 */
+  const yf = haut ? y1 : y0;
+  c.lineWidth = 1;
+  for (const [dy, col] of [[0, "rgba(255,255,255,.75)"], [1.4, "rgba(60,0,0,.45)"]]){
+    c.strokeStyle = col; c.beginPath();
+    for (let x = 0; x <= SW; x += 4){
+      const y = yf + dy + (scintille ? .6 * Math.sin(x * .23) + .3 * Math.sin(x * .071 + 1) : 0);
+      x ? c.lineTo(x, y) : c.moveTo(x, y);
+    }
+    c.stroke();
+  }
+}
+
+/* ================================================================
+   LES CARTES
+   ================================================================ */
+const METAUX = [
+  ["#DDE2E5", "#9AA3A8", "#5D666B", "#2E3437", "#9AA6AD"],   // étain
+  ["#E3B475", "#B07C3C", "#68441A", "#3E2910", "#5BB55F"],   // bronze
+  ["#F2F6F9", "#B9C4CE", "#6E7C88", "#3D474F", "#3D9BF0"],   // argent
+  ["#FFF0BC", "#E0B74E", "#8E6216", "#4A3208", "#C558E8"]    // or
+];
+const PALIERS = ["Commun", "Peu commun", "Rare", "Très rare"];
+const NATURES = {
+  nom:   {fond:"#B23A48", texte:"#FFFFFF"},
+  verbe: {fond:"#2F7D4F", texte:"#FFFFFF"}
+};
+const CHIEN = "@CHIEN@";
+const CHAUSSURE = "@CHAUSSURE@";
+
+const CARTES = [
+  { id:"hond", mot:"Hond", palier:1, force:4, gemme:"#A8325E", teinte:["#F6DAE4", "#EBC3D1"],
+    stade:"Wuert", nature:"Nom masculin", cle:"nom", glose:"chien, voyou",
+    exemple:"et soll een den Hond an d'Léngt huelen", vedette:"Hond", famille:"Hënn",
+    num:"003", total:"052", serieNum:"n° 003", lieu:"Mëllerdall", decor:"rochers",
+    identite:"Nr. 003 · Déieren · 4 Buschtawen · 1 Silb · Méi : Hënn",
+    opgepasst:"net « Hund » wéi op Däitsch", vues:3, sujet:"chien",
+    legende:"<b>Le mot de base</b>, peu commun. Son piège : « Opgepasst »." },
+  { id:"henn", mot:"Hënn", palier:2, force:4, gemme:"#A8325E", teinte:["#F3DCE6", "#E5C2D2"],
+    stade:"Form", formVun:"Hond", nature:"Nom masculin, pluriel", cle:"nom", glose:"chien, voyou",
+    exemple:"d'Hënn hunn déi ganz Nuecht gebillt", vedette:"Hënn", famille:"Hond",
+    num:"214", total:"412", serieNum:"n° 214", lieu:"Veianen", decor:"chateau",
+    identite:"Nr. 214 · Déieren · 4 Buschtawen · 1 Silb · Méizuel vun Hond",
+    wousst:"Vun Hond op Hënn : am Pluriel gëtt aus dem o en ë.", vues:1, sujet:"deux-chiens",
+    legende:"<b>Une forme</b>, rare : l'onglet « Form », le médaillon de sa carte de base, les paillettes." },
+  { id:"lafen", mot:"lafen", palier:0, force:5, gemme:"#3C9B4A", teinte:["#DDF0D6", "#C9E5BF"],
+    stade:"Wuert", nature:"Verbe", cle:"verbe", glose:"courir",
+    exemple:"du kanns méi séier lafen ewéi ech", vedette:"lafen", famille:"leeft, gelaf",
+    num:"015", total:"052", serieNum:"Wuertduell · n° 015", lieu:"Stauséi", decor:"lac",
+    identite:"Nr. 015 · Déieren · 5 Buschtawen · 2 Silben · gelaf", imprimee:true,
+    effet:{texte:"Fir een Nomm, dësen Tour", valeur:"+3"}, cout:2, sujet:"chaussure",
+    legende:"<b>La carte imprimée</b> du Wuertduell, commune : son effet écrit, son code d'édition." }
+];
+
+function decorSVG(c, id, mini){
+  const flou = mini ? "" : `<pattern id="fil-${id}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3" height="3" fill="none"/><line x1="0" y1="0" x2="0" y2="3" stroke="rgba(255,255,255,.55)" stroke-width=".9"/><line x1="1.5" y1="0" x2="1.5" y2="3" stroke="rgba(0,0,0,.22)" stroke-width=".7"/></pattern>`;
+  const brode = !mini && c.id === "hond" && on("c11");
+  const couche = (d, fill) => `<path d="${d}" fill="${fill}"/>` + (brode ? `<path d="${d}" fill="url(#fil-${id})"/>` : "");
+  let ciel, fond, milieu, devant;
+  if (c.decor === "rochers"){
+    ciel = ["#F7C98E", "#FCE7C4"];
+    fond = couche("M-6 41 L-6 8 L10 8 L10 4 L17 4 L17 41 Z M58 41 L58 6 L66 6 L66 2 L80 2 L80 41 Z", "#C98B5B");
+    milieu = couche("M-6 41 L-6 27 Q12 18 28 25 Q44 30 60 22 Q72 18 80 24 L80 41 Z", "#7FA65A");
+    devant = couche("M-6 41 L-6 34 Q20 31 40 33 Q60 35 80 32 L80 41 Z", "#D9B48A") + `<rect x="-6" y="37" width="90" height="1.6" fill="#7DB9E0"/>`;
+  } else if (c.decor === "chateau"){
+    ciel = ["#9ED3EE", "#E6F4FB"];
+    fond = couche("M-6 41 L-6 22 Q14 12 34 17 Q54 22 80 13 L80 41 Z", "#5E8F62") +
+      couche("M44 17 L44 7 L46 7 L46 5 L48 5 L48 7 L50 7 L50 5 L52 5 L52 9 L58 9 L58 4 L60 4 L60 2 L62 2 L62 4 L64 4 L64 16 Z", "#8E7C6B");
+    milieu = couche("M-6 41 L-6 28 Q16 21 36 27 Q58 33 80 24 L80 41 Z", "#86B865");
+    devant = couche("M-6 41 L-6 35 Q22 31 44 34 Q64 37 80 33 L80 41 Z", "#A7CF7E");
+  } else {
+    ciel = ["#B9DDF2", "#EEF7FC"];
+    fond = couche("M-6 41 L-6 15 Q10 8 26 13 Q42 18 58 10 Q70 5 80 11 L80 41 Z", "#2F5E3E");
+    milieu = couche("M-6 41 L-6 24 L80 24 L80 41 Z", "#4B9BCB") + `<path d="M-6 24 L80 24" stroke="#CFEAF8" stroke-width=".7"/>`;
+    devant = couche("M-6 41 L-6 32 Q18 29 40 31 Q62 33 80 30 L80 41 Z", "#C9B48C");
+  }
+  const sujet = s => {
+    if (s === "chaussure") return `<g transform="translate(37 22.5) scale(.17)"><path d="${CHAUSSURE}" fill="#F4ECDD" stroke="#7A6A55" stroke-width="2.4"/></g>`;
+    const un = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${-k} ${k})"><path d="${CHIEN}" fill="#F1E3CF" stroke="#8A7258" stroke-width="${2.2 / k * .2}"/></g>`;
+    const socle = (x, y, w) => `<rect x="${x - .5}" y="${y}" width="1" height="5" fill="#B39B78"/><ellipse cx="${x}" cy="${y + 5}" rx="${w}" ry="1" fill="#B39B78"/>`;
+    if (s === "deux-chiens") return socle(28, 27.5, 5) + un(28, 21.5, .14) + socle(50, 29, 4) + un(50, 24.5, .11);
+    return socle(37, 28.5, 6) + un(37, 20.5, .2);
+  };
+  const soleil = c.decor === "rochers" ? `<circle cx="64" cy="9" r="5" fill="#FFE6A0"/>` : c.decor === "chateau" ? `<circle cx="14" cy="8" r="4" fill="#FFF6D2"/>` : "";
+  return `<svg viewBox="${mini ? "17 5 40 36" : "0 0 74 41.5"}" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%" aria-hidden="true">
+    <defs><linearGradient id="ciel-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ciel[1]}"/><stop offset="1" stop-color="${ciel[0]}"/></linearGradient>${flou}</defs>
+    <rect x="-6" y="-2" width="90" height="46" fill="url(#ciel-${id})"/>${soleil}
+    <g class="plan" data-k=".3">${fond}</g>
+    <g class="plan" data-k=".6">${milieu}</g>
+    <g class="plan" data-k=".85">${sujet(mini ? (c.sujet === "deux-chiens" ? "chien" : c.sujet) : c.sujet)}</g>
+    <g class="plan" data-k="1.05">${devant}</g>
+  </svg>`;
+}
+
+function rivets(u, met, x, y, w, h, n, vertical){
+  let s = "";
+  for (let i = 0; i < n; i++){
+    const t = (i + .5) / n, cx = vertical ? x : x + w * t, cy = vertical ? y + h * t : y;
+    s += `<span class="abs" style="left:${(cx - .85) * u}px;top:${(cy - .85) * u}px;width:${1.7 * u}px;height:${1.7 * u}px;border-radius:50%;background:radial-gradient(circle at 35% 30%,${met[0]} 0 25%,${met[1]} 55%,${met[3]} 100%);box-shadow:0 ${.2 * u}px ${.3 * u}px rgba(0,0,0,.35)"></span>`;
+  }
+  return s;
+}
+
+function picto(cle, couleur, taille){
+  if (cle === "verbe") return `<svg width="${taille}" height="${taille}" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10 H13 M9 5 L14 10 L9 15" fill="none" stroke="${couleur}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 4 V16" stroke="${couleur}" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+  return `<svg width="${taille}" height="${taille}" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6" r="3.6" fill="${couleur}"/><path d="M3.5 18 Q4 11 10 11 Q16 11 16.5 18 Z" fill="${couleur}"/></svg>`;
+}
+
+function carteHTML(c, u){
+  const met = METAUX[c.palier], b = [4.2, 4.6, 5][c.palier] || 5;
+  const P = (x, y, w, h) => `left:${x * u}px;top:${y * u}px;width:${w * u}px;height:${h * u}px`;
+  const fs = v => `font-size:${v * u}px`;
+  const H = 139.7;
+  let h = "";
+  /* Le cadre en métal du palier */
+  h += `<div class="cadre" style="border-radius:${4.5 * u}px;background:linear-gradient(145deg,${met[0]} 0%,${met[1]} 32%,${met[0]} 52%,${met[1]} 72%,${met[2]} 100%);box-shadow:inset 0 0 0 ${.35 * u}px ${met[3]},inset 0 0 0 ${.9 * u}px ${met[0]}"></div>`;
+  h += `<div class="reflet-cadre" data-reflet style="border-radius:${4.5 * u}px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;padding:${b * u}px"></div>`;
+  if (c.palier >= 1){
+    h += rivets(u, met, b / 2, 14, 0, 106, 9, true) + rivets(u, met, 100 - b / 2, 14, 0, 106, 9, true);
+  }
+  /* La face, teinte du mot */
+  h += `<div class="face" style="${P(b, b, 100 - 2 * b, H - 2 * b)};border-radius:${2.2 * u}px;background:linear-gradient(180deg,${c.teinte[0]},${c.teinte[1]});box-shadow:inset 0 0 0 ${.4 * u}px rgba(0,0,0,.18)"></div>`;
+  if (c.palier >= 2 && on("c9")) h += `<canvas class="paillettes" data-zone="face" style="${P(b, b, 100 - 2 * b, H - 2 * b)};border-radius:${2.2 * u}px"></canvas>`;
+  /* La fenêtre du paysage */
+  h += `<div class="fenetre" style="${P(13, 11.5, 74, 41.5)};border-radius:${1.2 * u}px;box-shadow:0 0 0 ${.9 * u}px ${met[1]},0 0 0 ${1.3 * u}px ${met[2]},inset 0 ${.5 * u}px ${1.2 * u}px rgba(0,0,0,.25)">${decorSVG(c, c.id)}</div>`;
+  /* La pierre du haut et la gemme de la Force */
+  h += `<span class="abs" style="${P(46.5, 6.2, 7, 8.5)};border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff 0 12%,${c.gemme} 45%,#3A0F20 100%);box-shadow:0 0 0 ${.7 * u}px ${met[1]},0 0 0 ${1.1 * u}px ${met[2]}"></span>`;
+  h += `<div class="txt" style="${P(1.5, 1.5, 15.5, 15.5)};border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.75) 0 10%,${c.gemme} 42%,#2A0A16 120%);box-shadow:0 0 0 ${.9 * u}px ${met[1]},0 0 0 ${1.4 * u}px ${met[2]},0 ${.6 * u}px ${1 * u}px rgba(0,0,0,.35);color:#fff;font:700 ${8.5 * u}px Fredoka,Roboto,sans-serif;text-shadow:0 ${.3 * u}px ${.5 * u}px rgba(0,0,0,.5)">${c.force}</div>`;
+  /* L'onglet de stade (idée C1) */
+  if (on("c1")){
+    h += `<div class="txt" style="${P(18.5, 5.6, 17, 5)};clip-path:polygon(0 0,82% 0,100% 100%,0 100%);background:linear-gradient(180deg,${met[0]},${met[1]});color:${met[3]};font:700 ${3.1 * u}px Roboto,sans-serif;letter-spacing:${.25 * u}px;justify-content:flex-start;padding-left:${1.6 * u}px;box-shadow:inset 0 -${.3 * u}px 0 ${met[2]}">${c.stade.toUpperCase()}</div>`;
+  }
+  /* En haut à droite : la volute, ou le médaillon de la carte de base (idée C1) */
+  if (on("c1") && c.formVun){
+    const base = CARTES.find(x => x.mot === c.formVun), possede = on("possede");
+    h += `<div class="abs medaillon-base" data-vers="${base.id}" role="button" tabindex="0" aria-label="${possede ? "Ouvrir la carte " + base.mot : "Carte " + base.mot + " pas encore trouvée"}" style="${P(81, 1.5, 17.5, 17.5)};border-radius:50%;overflow:hidden;background:${met[1]};box-shadow:0 0 0 ${.8 * u}px ${met[0]},0 0 0 ${1.3 * u}px ${met[2]},0 ${.6 * u}px ${1 * u}px rgba(0,0,0,.35)">
+      <div style="position:absolute;inset:${1.1 * u}px;border-radius:50%;overflow:hidden;${possede ? "" : "filter:grayscale(1) contrast(.55) brightness(1.18);opacity:.75"}">${decorSVG(base, "mini-" + c.id, true)}</div>
+      ${possede ? "" : `<div style="position:absolute;inset:${1.6 * u}px;border-radius:50%;border:${.45 * u}px dashed rgba(60,60,60,.65)"></div>`}
+    </div>`;
+  } else {
+    h += `<svg class="abs" style="${P(86, 5, 9, 9)}" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 V7 Q4 3 9 3 H16 Q19 3 19 6 Q19 9 16 9 Q13 9 13 7" fill="none" stroke="${met[2]}" stroke-width="2.4" stroke-linecap="round"/><path d="M4 16 V7 Q4 3 9 3 H16 Q19 3 19 6 Q19 9 16 9 Q13 9 13 7" fill="none" stroke="${met[0]}" stroke-width="1" stroke-linecap="round"/></svg>`;
+  }
+  /* La plaque du nom : bois, parchemin, argent */
+  const plaque = c.palier === 0 ? ["#E2CBA3", "#C9AD80", "#9A7C52"] : c.palier === 1 ? ["#FBF1D8", "#F0E1BB", "#DCC69B"] : [met[0], met[1], met[2]];
+  const police = c.palier === 0 ? "700 " + (7.2 * u) + "px Roboto,sans-serif" : c.palier === 1 ? "700 " + (7.6 * u) + "px 'Lora Carnet',Georgia,serif" : "700 " + (9.4 * u) + "px 'Carnet Rare',Garamond,serif";
+  const avecForm = on("c1") && c.formVun;
+  const hp = avecForm ? 14.5 : 11.5;
+  h += `<div class="abs" style="${P(8.5, 50, 83, hp)};border-radius:${1.2 * u}px;background:linear-gradient(180deg,${plaque[0]},${plaque[1]} 55%,${plaque[2]});box-shadow:inset 0 0 0 ${.4 * u}px rgba(80,55,20,.45),0 ${.5 * u}px ${1 * u}px rgba(0,0,0,.28)"></div>`;
+  if (c.palier >= 1) h += rivets(u, met, 11, 52, 0, hp - 4, 2, true) + rivets(u, met, 89, 52, 0, hp - 4, 2, true);
+  h += `<div class="txt" style="${P(8.5, 50, 83, 11.5)};font:${police};color:#2B1E12;text-shadow:0 ${.15 * u}px 0 rgba(255,255,255,.6)">${c.mot}</div>`;
+  if (avecForm) h += `<div class="txt" style="${P(8.5, 59.2, 83, 4.4)};font:italic 400 ${3 * u}px Roboto,sans-serif;color:#3D474F">Form vun : <b style="font-style:normal;margin-left:${.6 * u}px">${c.formVun}</b></div>`;
+  let y = 50 + hp + .8;
+  /* Le bandeau d'identité (idée C2) */
+  if (on("c2")){
+    h += `<div class="txt ajuste" style="${P(10, y, 80, 4.6)};clip-path:polygon(2.5% 0,97.5% 0,100% 50%,97.5% 100%,2.5% 100%,0 50%);background:linear-gradient(180deg,${met[0]},${met[1]});color:${met[3]};font:700 ${2.75 * u}px Roboto,sans-serif"><span>${c.identite}</span></div>`;
+    y += 5;
+  }
+  /* La pastille de nature (idée C12) */
+  const nat = NATURES[c.cle];
+  const pil = on("c12") ? `background:${nat.fond};color:${nat.texte};box-shadow:inset 0 0 0 ${.35 * u}px rgba(0,0,0,.25)` : `background:linear-gradient(180deg,${met[0]},${met[1]});color:#2B1E12;box-shadow:inset 0 0 0 ${.35 * u}px ${met[2]}`;
+  y += .6;
+  h += `<div class="txt" style="${P(26, y, 48, 6.2)};border-radius:${3.1 * u}px;${pil};font:700 ${3.2 * u}px Roboto,sans-serif;gap:${1 * u}px">${on("c12") ? `<span style="display:inline-flex;background:rgba(255,255,255,.95);border-radius:50%;padding:${.35 * u}px">${picto(c.cle, nat.fond, 3.1 * u)}</span>` : ""}${c.nature}</div>`;
+  const yPan = y + 5;
+  /* Le panneau de texte */
+  const panH = 113 - yPan;
+  let corps = `<div style="font:700 ${4.8 * u}px Roboto,sans-serif;color:#1A1A1A;margin-bottom:${.6 * u}px">${c.glose}</div>`;
+  const ex = c.exemple.replace(c.vedette, `<b style="font-style:italic">${c.vedette}</b>`);
+  corps += `<div style="font:italic 400 ${3.35 * u}px/1.3 Roboto,sans-serif;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">« ${ex} »</div>`;
+  if (!(c.imprimee && on("c13"))){
+    const fam = avecForm ? "" : `<div style="font:400 ${2.9 * u}px Roboto,sans-serif;color:#7A7064;margin-top:${.8 * u}px">Même famille : ${c.famille}</div>`;
+    corps += fam;
+  }
+  if (c.opgepasst && on("c4")){
+    corps += `<div style="display:flex;align-items:center;gap:${.8 * u}px;margin-top:${1 * u}px;padding-top:${.8 * u}px;border-top:${.25 * u}px dashed #CDBB9A;font:400 ${2.8 * u}px Roboto,sans-serif;color:#7A2E1F">
+      <svg width="${3.2 * u}" height="${3.2 * u}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L19 18 H1 Z" fill="#E0A12B" stroke="#7A4E0B" stroke-width="1.2" stroke-linejoin="round"/><rect x="9" y="7" width="2" height="6" fill="#1A1A1A"/><rect x="9" y="14.5" width="2" height="2" fill="#1A1A1A"/></svg>
+      <span><b>Opgepasst</b> : ${c.opgepasst}</span></div>`;
+  }
+  if (c.wousst && on("c3")){
+    corps += `<div style="margin-top:${1 * u}px;padding-top:${.8 * u}px;border-top:${.25 * u}px dashed #CDBB9A;font:italic 400 ${2.75 * u}px/1.3 Roboto,sans-serif;color:#3D474F"><b style="font-style:normal;color:#003876">Wousst Dir ?</b> ${c.wousst}</div>`;
+  }
+  if (c.imprimee && on("c13")){
+    corps += `<div style="display:flex;align-items:center;gap:${1.2 * u}px;margin-top:${1.2 * u}px;padding:${.8 * u}px ${1 * u}px;border-radius:${1 * u}px;background:rgba(47,125,79,.1);box-shadow:inset 0 0 0 ${.25 * u}px rgba(47,125,79,.45)">
+      <span style="display:inline-flex;background:${nat.fond};border-radius:50%;padding:${.5 * u}px">${picto(c.cle, "#fff", 3 * u)}</span>
+      <span style="flex:1;font:700 ${2.9 * u}px Roboto,sans-serif;color:#1A1A1A">${c.effet.texte}</span>
+      <span style="font:700 ${6 * u}px Fredoka,Roboto,sans-serif;color:${nat.fond};line-height:1">${c.effet.valeur}</span></div>`;
+  }
+  h += `<div class="panneau" style="${P(14, yPan, 72, panH)};border-radius:${1.6 * u}px;background:#FBF8F0;box-shadow:inset 0 0 0 ${.45 * u}px #CDBB9A,0 ${.3 * u}px ${.6 * u}px rgba(0,0,0,.12)">
+    ${on("c10") ? `<div class="grain" style="opacity:.55;border-radius:inherit"></div>` : ""}
+    ${c.palier >= 2 && on("c9") ? `<canvas class="paillettes" data-zone="panneau" style="left:0;top:0;width:100%;height:100%"></canvas>` : ""}
+    <div class="contenu" style="padding:${3.6 * u}px ${3.4 * u}px ${2 * u}px">${corps}</div></div>`;
+  /* Les écus et le médaillon de provenance */
+  const ecu = (x, titre, contenu) => `<div class="abs" style="${P(x, 107, 21, 11)};clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);background:linear-gradient(180deg,${met[0]},${met[1]} 60%,${met[2]})"></div>
+     <div class="txt" style="${P(x, 107.6, 21, 3.4)};font:700 ${2.3 * u}px Roboto,sans-serif;letter-spacing:${.3 * u}px;color:${met[3]}">${titre}</div>
+     <div class="txt" style="${P(x, 111, 21, 4.4)};font:700 ${3.4 * u}px Roboto,sans-serif;color:#2B1E12">${contenu}</div>`;
+  if (c.imprimee){
+    const pieces = Array.from({length:4}, (_, i) => `<span style="display:inline-block;width:${2.5 * u}px;height:${2.5 * u}px;border-radius:50%;margin:0 ${.2 * u}px;${i < c.cout ? "background:radial-gradient(circle at 35% 30%,#FFF3B0,#E0A800 60%,#8A6500)" : "box-shadow:inset 0 0 0 " + .35 * u + "px #6B5536"}"></span>`).join("");
+    h += ecu(13, "COÛT", pieces) + ecu(66, "TYPE", picto(c.cle, NATURES[c.cle].fond, 3.6 * u));
+  } else {
+    h += ecu(13, "VUES", c.vues) + ecu(66, "NIVEAU", `<span style="letter-spacing:${.25 * u}px;font-size:${2.4 * u}px;color:#6B5536">▢▢▢▢▢</span>`);
+  }
+  const anneau = c.imprimee ? "WUERTDUELL · DÉIEREN ·" : "GAGNÉ À · WUERTPLAZ ·";
+  h += `<svg class="abs" style="${P(40.5, 103, 19, 19)}" viewBox="0 0 40 40" aria-hidden="true">
+    <defs><path id="anneau-${c.id}" d="M20 20 m-14.2 0 a14.2 14.2 0 1 1 28.4 0 a14.2 14.2 0 1 1 -28.4 0"/></defs>
+    <circle cx="20" cy="20" r="19" fill="${met[1]}" stroke="${met[2]}" stroke-width="1.2"/>
+    <circle cx="20" cy="20" r="11" fill="${c.imprimee ? "#2F7D4F" : "#1E6E73"}" stroke="${met[0]}" stroke-width="1.2"/>
+    <text font-family="Roboto" font-weight="700" font-size="4.3" fill="${met[3]}" letter-spacing=".6"><textPath href="#anneau-${c.id}">${anneau}</textPath></text>
+    ${c.imprimee ? `<g fill="#fff"><ellipse cx="20" cy="23" rx="4" ry="3.2"/><circle cx="15.3" cy="18.6" r="1.6"/><circle cx="18.2" cy="16.3" r="1.6"/><circle cx="21.8" cy="16.3" r="1.6"/><circle cx="24.7" cy="18.6" r="1.6"/></g>`
+      : `<g fill="#fff">${[0,1,2].map(i => [0,1,2].map(j => `<rect x="${15.2 + i * 3.4}" y="${15.2 + j * 3.4}" width="2.7" height="2.7" rx=".4"/>`).join("")).join("")}</g>`}
+  </svg>`;
+  /* Le pied de carte */
+  const etoiles = `<span style="color:#B58A1B">${"★".repeat(c.palier + 1)}</span><span style="color:rgba(60,50,38,.28)">${"★".repeat(4 - c.palier)}</span>`;
+  const gauche = on("c6") ? `${c.imprimee ? "Wuertduell · " : ""}<b>${c.num}/${c.total}</b> <span style="color:${met[2]}">${"★".repeat(c.palier + 1)}</span>` : c.serieNum;
+  h += `<div class="txt" style="${P(7, 122.5, 86, 4)};justify-content:space-between;font:700 ${2.55 * u}px Roboto,sans-serif;color:#3D3226">
+     <span>${gauche}</span><span>${PALIERS[c.palier]} <span style="letter-spacing:${.1 * u}px">${etoiles}</span></span></div>`;
+  const credit = on("c5") ? `Décor : ${c.lieu} · Silhouette : ${c.sujet === "chaussure" ? "PhyloPic" : "Jody Taylor, PhyloPic"}` : "";
+  const edition = c.imprimee && on("c7") ? `<span style="font:700 ${2.2 * u}px Roboto,sans-serif;color:#fff;background:#3D3226;border-radius:${.8 * u}px;padding:${.15 * u}px ${.9 * u}px;letter-spacing:${.2 * u}px">WD1 · FR</span>` : "";
+  if (credit || edition) h += `<div class="txt" style="${P(7, 126.8, 86, 4)};justify-content:space-between;font:400 ${2.2 * u}px Roboto,sans-serif;color:#6B5F50"><span>${credit}</span>${edition}</div>`;
+  return h;
+}
+
+const ELEMENTS = {};
+let unite = 3;
+function rendreCartes(){
+  const table = document.getElementById("table-cartes");
+  const dispo = document.getElementById("plateau-cartes").clientWidth - 40;
+  unite = dispo >= 3 * 230 + 60 ? Math.min(3.6, (dispo - 60) / 300) : Math.min(3.4, (dispo - 10) / 100);
+  if (!table.children.length){
+    for (const c of CARTES){
+      const pile = document.createElement("div"); pile.className = "pile";
+      pile.innerHTML = `<div class="carte" data-id="${c.id}" tabindex="0" aria-label="Carte ${c.mot}"></div><div class="legende">${c.legende}</div>`;
+      table.appendChild(pile);
+      const el = pile.querySelector(".carte");
+      ELEMENTS[c.id] = {el, c, doigt:null, pts:{}};
+      brancherDoigt(ELEMENTS[c.id]);
+    }
+  }
+  for (const id in ELEMENTS){
+    const E = ELEMENTS[id], u = unite;
+    E.el.style.width = 100 * u + "px"; E.el.style.height = 139.7 * u + "px";
+    E.el.innerHTML = carteHTML(E.c, u);
+    E.el.querySelectorAll(".ajuste").forEach(ajuster);
+    E.canvas = [...E.el.querySelectorAll("canvas.paillettes")].map(cv => preparerPaillettes(cv, E));
+    E.plans = [...E.el.querySelectorAll(".fenetre .plan")];
+    E.reflet = E.el.querySelector("[data-reflet]");
+    const m = E.el.querySelector(".medaillon-base");
+    if (m){
+      const ouvrir = ev => { ev.stopPropagation(); if (!on("possede")) return; const cible = ELEMENTS[m.dataset.vers].el; cible.classList.remove("appel"); void cible.offsetWidth; cible.classList.add("appel"); cible.scrollIntoView({block:"nearest", behavior:"smooth"}); };
+      m.addEventListener("pointerdown", ev => ev.stopPropagation());
+      m.addEventListener("click", ouvrir);
+      m.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") ouvrir(ev); });
+    }
+  }
+}
+function ajuster(el){
+  const t = el.firstElementChild, place = el.clientWidth * .92;
+  let f = parseFloat(getComputedStyle(el).fontSize);
+  for (let i = 0; i < 12 && t.offsetWidth > place; i++){ f *= .96; el.style.fontSize = f + "px"; }
+}
+addEventListener("resize", () => { clearTimeout(rendreCartes.t); rendreCartes.t = setTimeout(rendreCartes, 150); });
+
+/* L'inclinaison au doigt (décidé : 20° sous le doigt, la carte contre-pivote) */
+function brancherDoigt(E){
+  E.el.addEventListener("pointerdown", e => {
+    E.el.setPointerCapture(e.pointerId); placer(e); E.el.style.cursor = "grabbing";
+  });
+  E.el.addEventListener("pointermove", e => { if (E.doigt) placer(e); });
+  const lacher = () => { E.doigt = null; E.el.style.cursor = ""; };
+  E.el.addEventListener("pointerup", lacher); E.el.addEventListener("pointercancel", lacher);
+  function placer(e){
+    const b = E.el.getBoundingClientRect();
+    E.doigt = {x: borne((e.clientX - b.left) / b.width * 2 - 1, -1, 1), y: borne((e.clientY - b.top) / b.height * 2 - 1, -1, 1)};
+  }
+  E.pose = {rx:0, ry:0};
+}
+
+/* Les paillettes : tirées une fois par carte (graine fixe), allumées par la bande du balayage seulement */
+function preparerPaillettes(cv, E){
+  const r = cv.getBoundingClientRect();
+  const w = cv.offsetWidth || parseFloat(cv.style.width), h = cv.offsetHeight || parseFloat(cv.style.height);
+  cv.width = w * DPR; cv.height = h * DPR;
+  const x = cv.getContext("2d"); x.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const zone = cv.dataset.zone;
+  const rnd = graine(zone === "face" ? 1914 : 1839);
+  const n = Math.round(w * h / (zone === "face" ? 7 : 5));
+  const pts = [];
+  for (let i = 0; i < n; i++) pts.push({x: rnd() * w, y: rnd() * h, a: rnd() * Math.PI * 2, s: .6 + rnd() * 1.1, c: rnd()});
+  /* le grain mat, toujours là, rendu une fois */
+  const [mat, xm] = calque(w, h);
+  for (const p of pts){ xm.fillStyle = `rgba(${zone === "face" ? "255,255,255" : "120,130,140"},${zone === "face" ? .22 : .10})`; xm.fillRect(p.x, p.y, p.s * .8, p.s * .8); }
+  /* position de la zone dans la carte, pour que les deux zones partagent la même bande */
+  const carte = E.el.getBoundingClientRect();
+  return {cv, x, w, h, pts, mat, clair: zone === "panneau", dx:(r.left - carte.left), dy:(r.top - carte.top), W:carte.width, H:carte.height};
+}
+
+function dessinerCartes(t){
+  const {r, p} = S.tilt;
+  for (const id in ELEMENTS){
+    const E = ELEMENTS[id];
+    /* 6° pour la lampe (la pesanteur dans l'appli), 20° sous le doigt */
+    let ry = r * 6, rx = -p * 6;
+    if (E.doigt){ ry = E.doigt.x * 20; rx = -E.doigt.y * 20; }
+    E.pose.rx += (rx - E.pose.rx) * .18; E.pose.ry += (ry - E.pose.ry) * .18;
+    E.el.style.transform = `rotateX(${E.pose.rx.toFixed(2)}deg) rotateY(${E.pose.ry.toFixed(2)}deg)`;
+    const roulis = borne(E.pose.ry / 20, -1, 1), tangage = borne(-E.pose.rx / 20, -1, 1);
+    /* Le balayage du cadre (déjà dans l'appli) : une bande qui suit le roulis */
+    const balai = borne(roulis * 1.1 + tangage * .4, -1, 1);
+    const pos = 50 + balai * 58;
+    if (E.reflet) E.reflet.style.background = `linear-gradient(115deg,rgba(255,255,255,0) ${pos - 14}%,rgba(255,255,255,.75) ${pos}%,rgba(255,255,255,0) ${pos + 14}%)`;
+    /* Le parallaxe du théâtre de papier */
+    for (const g of E.plans){ const k = +g.dataset.k; g.setAttribute("transform", `translate(${(-roulis * 2.6 * k).toFixed(2)} ${(-tangage * 1.2 * k).toFixed(2)})`); }
+    /* Les paillettes (idée C9) */
+    for (const Z of E.canvas || []){
+      const x = Z.x; x.clearRect(0, 0, Z.w, Z.h);
+      x.drawImage(Z.mat, 0, 0, Z.w, Z.h);
+      const s = .5 + balai * .58;    // la même bande que le balayage du cadre
+      const phi = Math.atan2(tangage, roulis + 1e-6) + roulis * 2;
+      const L = .11;
+      for (const q of Z.pts){
+        const gx = (Z.dx + q.x) / Z.W, gy = (Z.dy + q.y) / Z.H;
+        const d = Math.abs((gx * .9 + gy * .42) / 1.32 - s);
+        if (d > L) continue;
+        const o = Math.pow(Math.max(0, Math.cos(q.a - phi)), 2);
+        if (o < .04) continue;
+        const a = (1 - d / L) * o;
+        const z = q.s * (1.2 + 1.6 * a);
+        if (Z.clair){
+          /* sur le papier clair du panneau, une paillette se lit par son bord sombre */
+          x.fillStyle = `rgba(110,128,158,${a * .85})`; x.fillRect(q.x - z / 2, q.y - z / 2, z, z);
+          x.fillStyle = `rgba(255,255,255,${a})`; x.fillRect(q.x - z / 4, q.y - z / 4, z / 2, z / 2);
+        } else {
+          x.fillStyle = q.c > .7 ? `rgba(200,225,255,${a})` : `rgba(255,255,255,${a})`;
+          x.fillRect(q.x - z / 2, q.y - z / 2, z, z);
+        }
+      }
+    }
+  }
+}
+
+/* ================================================================
+   La boucle
+   ================================================================ */
+let derniere = performance.now();
+function image(t){
+  const dt = Math.min(64, t - derniere); derniere = t;
+  avancerLampe(t, dt);
+  froisserInclinaison(dt);
+  dessinerSachet(t);
+  dessinerCartes(t);
+  requestAnimationFrame(image);
+}
+
+listeIdees(document.getElementById("idees-sachet"), IDEES_SACHET, "p");
+listeIdees(document.getElementById("idees-cartes"), IDEES_CARTES, "c");
+synchroniserCases();
+document.fonts.ready.then(() => { construireSachet(); rendreCartes(); requestAnimationFrame(image); });
+</script>
+</body>
+</html>

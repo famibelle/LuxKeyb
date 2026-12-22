@@ -133,7 +133,13 @@ object Pochette {
                 surVue(
                     Dechirure.poser(
                         hote, contenus.size, anime,
-                        contenus.maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN
+                        contenus.maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN,
+                        // Le sachet porte le nom du jeu de la partie gagnée,
+                        // et son pictogramme dans le coin (maquette du
+                        // 2026-12-22).
+                        titre = if (jeu in JeuCarte.JEUX) jeu.nom else Dechirure.TITRE,
+                        jeu = jeu,
+                        nom = Dechirure.NOM_PARTIE
                     ) {
                         if (fragment.isAdded && encoreValide()) cartes() else surFin()
                     }
