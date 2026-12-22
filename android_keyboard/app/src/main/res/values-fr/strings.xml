@@ -972,6 +972,13 @@
     <string name="act_voir_site">Voir le site de l\'INLL</string>
     <string name="act_source">Source : Institut national des langues Luxembourg, inll.lu. Les actualités sont chargées depuis son site quand vous ouvrez cette page.</string>
     <!-- Wierderbuch sur tablette : le panneau de la fiche, vide -->
+    <plurals name="etoiles_region">
+        <item quantity="one">%1$d étoile sur %2$d à %3$s</item>
+        <item quantity="other">%1$d étoiles sur %2$d à %3$s</item>
+    </plurals>
+    <string name="mai_ce_que_vous_jouez">CE QUE VOUS JOUEZ</string>
+    <string name="chemin_niveau_sur">Niveau %1$d sur %2$d</string>
+    <string name="chemin_continuer">Continuer</string>
     <string name="mai_ce_que_vous_ecrivez">CE QUE VOUS ÉCRIVEZ</string>
     <string name="mai_vos_mots">VOS MOTS</string>
     <string name="mai_aucun_mot_encore">Vos mots apparaîtront ici.</string>

@@ -37,12 +37,18 @@ class CheminFragment : Fragment() {
     private var tvObjectif: TextView? = null
     private var tvMeilleur: TextView? = null
     private var bouton: Button? = null
+    private var tvNomJeu: TextView? = null
+    /** Le cadre de la vignette : elle se redessine à chaque niveau choisi. */
+    private var cadreVignette: android.widget.FrameLayout? = null
 
     /** Le niveau dont la fiche est montrée ; par défaut, celui où l'on en est. */
     private var selection = 0
 
     private val vert = Color.parseColor("#00695C")
-    private val orange = Color.parseColor("#E65100")
+    private val orange = Color.parseColor("#AD5600")
+
+    /** Le rouge du drapeau : l'action, ici comme sur le reste de l'appli. */
+    private val rouge = Color.parseColor("#ED2939")
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val ctx = requireContext()
@@ -55,23 +61,36 @@ class CheminFragment : Fragment() {
             setBackgroundColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.FOND))
         }
 
-        // L'en-tête : le titre et le total, comme le compteur d'un jeu.
+        // L'en-tête : le chevron de sortie, le titre sur le carton, et le
+        // total d'étoiles dans sa pastille (74.7.0). Le bandeau vert pris du
+        // compteur d'un jeu faisait une deuxième barre sous celle du retour.
         colonne.addView(LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(vert)
-            setPadding(dp(16f), dp(12f), dp(16f), dp(12f))
+            setPadding(dp(8f), dp(10f), dp(16f), dp(8f))
+            addView(TextView(ctx).apply {
+                text = "\u2039"
+                textSize = 26f
+                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
+                gravity = Gravity.CENTER
+                layoutParams = LinearLayout.LayoutParams(dp(44f), dp(44f))
+                setOnClickListener {
+                    (parentFragment as? SettingsActivity.GamesFragment)?.fermerLeJeu()
+                }
+            })
             addView(TextView(ctx).apply {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                text = "🗺️ " + getString(R.string.chemin_titre)
-                textSize = 19f
+                text = getString(R.string.chemin_titre)
+                textSize = 22f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.WHITE)
+                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
             })
             tvTotal = TextView(ctx).apply {
                 textSize = 16f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.WHITE)
+                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
+                background = com.example.kreyolkeyboard.Matiere.pilule(ctx, com.example.kreyolkeyboard.Matiere.PAPIER, 20f)
+                setPadding(dp(14f), dp(6f), dp(14f), dp(6f))
             }
             addView(tvTotal)
         })
@@ -79,9 +98,18 @@ class CheminFragment : Fragment() {
         vue = VueChemin(ctx).apply {
             surNiveau = { numero -> choisir(numero) }
         }
+        // La route, dans sa carte aux coins ronds : à fleur d'écran, le pays
+        // jaune touchait la barre d'état et la fiche du niveau.
         defilement = ScrollView(ctx).apply {
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+            ).apply { setMargins(dp(12f), 0, dp(12f), dp(12f)) }
             isVerticalScrollBarEnabled = false
+            clipToOutline = true
+            background = GradientDrawable().apply {
+                cornerRadius = 16f * d
+                setColor(Color.parseColor("#FBF3DC"))
+            }
             addView(vue)
         }
         colonne.addView(defilement)
@@ -89,32 +117,52 @@ class CheminFragment : Fragment() {
         // La fiche du niveau, toujours visible sous la route.
         colonne.addView(LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16f), dp(12f), dp(16f), dp(14f))
+            setPadding(dp(14f), dp(12f), dp(14f), dp(14f))
             background = GradientDrawable().apply {
-                setColor(Color.WHITE)
+                setColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.PAPIER))
                 cornerRadii = floatArrayOf(18f * d, 18f * d, 18f * d, 18f * d, 0f, 0f, 0f, 0f)
             }
             elevation = 8f * d
-            tvTitreNiveau = TextView(ctx).apply {
+            // La vignette du jeu du niveau, à gauche : on voit à quoi on va
+            // jouer avant d'appuyer.
+            addView(LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                cadreVignette = android.widget.FrameLayout(ctx).apply {
+                    layoutParams = LinearLayout.LayoutParams(dp(104f), LinearLayout.LayoutParams.WRAP_CONTENT)
+                        .apply { marginEnd = dp(12f) }
+                }
+                addView(cadreVignette)
+                addView(LinearLayout(ctx).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                    tvTitreNiveau = TextView(ctx).apply {
                 textSize = 13f
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(orange)
                 letterSpacing = 0.04f
             }
-            addView(tvTitreNiveau)
-            tvObjectif = TextView(ctx).apply {
-                textSize = 15f
-                setTextColor(Color.parseColor("#333333"))
-                setPadding(0, dp(4f), 0, 0)
-                setLineSpacing(0f, 1.15f)
-            }
-            addView(tvObjectif)
-            tvMeilleur = TextView(ctx).apply {
-                textSize = 13f
-                setTextColor(Color.parseColor("#6D4C41"))
-                setPadding(0, dp(4f), 0, 0)
-            }
-            addView(tvMeilleur)
+                    addView(tvTitreNiveau)
+                    tvNomJeu = TextView(ctx).apply {
+                        textSize = 20f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
+                    }
+                    addView(tvNomJeu)
+                    tvObjectif = TextView(ctx).apply {
+                        textSize = 15f
+                        setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE))
+                        setPadding(0, dp(2f), 0, 0)
+                        setLineSpacing(0f, 1.15f)
+                    }
+                    addView(tvObjectif)
+                })
+                tvMeilleur = TextView(ctx).apply {
+                    textSize = 17f
+                    setTextColor(Color.parseColor("#C8A020"))
+                    setPadding(dp(6f), 0, 0, 0)
+                }
+                addView(tvMeilleur)
+            })
             bouton = Button(ctx).apply {
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
@@ -123,6 +171,7 @@ class CheminFragment : Fragment() {
                 textSize = 15f
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(Color.WHITE)
+                stateListAnimator = null
                 setOnClickListener { jouer() }
             }
             addView(bouton)
@@ -233,8 +282,20 @@ class CheminFragment : Fragment() {
         val niveau = Chemin.niveau(selection) ?: return
         val ouvert = Chemin.ouvert(ctx, niveau.numero)
         val etoiles = Chemin.etoiles(ctx, niveau.numero)
-        tvTitreNiveau?.text = getString(R.string.chemin_niveau, niveau.numero, niveau.jeu.nom).uppercase() +
+        // Le rang en surtitre, le nom du jeu en titre, sa vignette à gauche.
+        tvTitreNiveau?.text = getString(R.string.chemin_niveau_sur, niveau.numero, Chemin.NIVEAUX.size).uppercase() +
             if (niveau.pourSouffler) "  ·  " + getString(R.string.chemin_pour_souffler) else ""
+        tvNomJeu?.text = niveau.jeu.nom
+        cadreVignette?.apply {
+            removeAllViews()
+            val scene = com.example.kreyolkeyboard.VignetteJeu.scenePour(niveau.jeu.nom)
+            val jeu = com.example.kreyolkeyboard.carnet.JeuCarte.JEUX
+                .firstOrNull { it.nom == niveau.jeu.nom }
+            visibility = if (scene == null || jeu == null) View.GONE else View.VISIBLE
+            if (scene != null && jeu != null) {
+                addView(com.example.kreyolkeyboard.VignetteJeu(ctx, niveau.jeu.nom, scene, jeu.couleur))
+            }
+        }
         val titreTheme = niveau.theme?.let { ThemesDuChemin.titre(ctx, it) }
         tvObjectif?.text = when {
             !ouvert -> getString(R.string.chemin_ferme, niveau.numero - 1)
@@ -245,16 +306,15 @@ class CheminFragment : Fragment() {
             niveau.jeu.aDesDifficultes -> getString(R.string.chemin_objectif, getString(libellePalier(niveau.palier)))
             else -> getString(R.string.chemin_objectif_simple)
         }
-        tvMeilleur?.apply {
-            visibility = if (etoiles > 0) View.VISIBLE else View.GONE
-            text = getString(R.string.etoiles_meilleur, Etoiles.texte(etoiles))
-        }
+        // Les trois étoiles du niveau, gagnées ou non : on voit ce qu'il reste
+        // à prendre avant de jouer, comme sur la bande de l'aperçu.
+        tvMeilleur?.text = "★".repeat(etoiles) + "☆".repeat(Chemin.etoilesMax - etoiles)
         bouton?.apply {
             isEnabled = ouvert
             text = getString(if (etoiles > 0) R.string.chemin_rejouer else R.string.chemin_jouer)
             background = GradientDrawable().apply {
                 cornerRadius = 24f * resources.displayMetrics.density
-                setColor(if (ouvert) orange else Color.parseColor("#BDBDBD"))
+                setColor(if (ouvert) rouge else Color.parseColor("#BDBDBD"))
             }
         }
     }

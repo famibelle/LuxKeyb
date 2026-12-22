@@ -1887,11 +1887,20 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     /** Ouvre l'onglet Spiller, et le jeu [nom] dedans s'il est donné. */
-    private fun ouvrirSpiller(nom: String? = null) {
+    private fun ouvrirSpiller(nom: String? = null, retourA: Int? = null) {
         jeuDemande = nom
         revisionDemandee = false
+        ongletDOrigine = retourA
         allerAOnglet(TAB_SPILLER)
     }
+
+    /**
+     * L'onglet qui a ouvert ce qui est dans le cadre, s'il n'est pas Spiller.
+     *
+     * Le voyage s'ouvre depuis « Mäi Lëtzebuergesch » (74.7.0) : sa sortie doit
+     * y ramener, pas déposer le joueur devant la grille des jeux.
+     */
+    internal var ongletDOrigine: Int? = null
 
     /** Ouvre la Boîte de Leitner avec sa séance de révision déjà lancée. */
     private fun lancerRevisionDepuisAccueil() {
@@ -5156,6 +5165,13 @@ class SettingsActivity : AppCompatActivity() {
         // lisait tout ou rien. Il tient maintenant en trois sujets, et les
         // listes attendent derrière leur chevron.
         statsContainer.addView(levelContainer)
+        // Le voyage : il vivait sur Spiller, au-dessus des huit jeux, où il
+        // n'était qu'une bannière de plus. C'est pourtant un parcours
+        // personnel, comme le niveau et les mots : sa place est ici
+        // (propriétaire, 74.7.0). Les parties, elles, s'ouvrent toujours
+        // depuis Spiller.
+        statsContainer.addView(Matiere.surtitre(this, getString(R.string.mai_ce_que_vous_jouez)))
+        statsContainer.addView(carteDuVoyage())
         statsContainer.addView(wordContainer)
         statsContainer.addView(Matiere.surtitre(this, getString(R.string.mai_vos_mots)))
         statsContainer.addView(carteDeVosMots(stats, listOf(
@@ -5168,6 +5184,83 @@ class SettingsActivity : AppCompatActivity() {
         return mainLayout
     }
     
+    /**
+     * Le voyage, en un aperçu : la bande des jalons, le niveau en cours, les
+     * étoiles de sa région, et de quoi reprendre.
+     *
+     * Les étoiles se lisent dans les préférences, pas sur le disque lourd :
+     * c'est assez rapide pour le fil principal.
+     */
+    private fun carteDuVoyage(): View {
+        val c = com.example.kreyolkeyboard.chemin.Chemin
+        val actuel = c.actuel(this)
+        val niveau = c.niveau(actuel) ?: c.niveau(c.NIVEAUX.size)
+        val carte = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = Matiere.papier(this@SettingsActivity, 16f)
+            setPadding(enDp(10), enDp(10), enDp(10), enDp(12))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = enDp(12) }
+            isClickable = true
+            setOnClickListener { ouvrirSpiller(JEU_CHEMIN, TAB_STATS) }
+        }
+        // Cinq jalons autour de celui du jour : deux derrière, deux devant.
+        val debut = (actuel - 2).coerceIn(1, maxOf(1, c.NIVEAUX.size - 4))
+        carte.addView(com.example.kreyolkeyboard.chemin.ApercuChemin(this).apply {
+            jalons = (debut until debut + 5).filter { it <= c.NIVEAUX.size }.map { n ->
+                com.example.kreyolkeyboard.chemin.ApercuChemin.Jalon(
+                    n, c.etoiles(this@SettingsActivity, n),
+                    c.ouvert(this@SettingsActivity, n), n == actuel
+                )
+            }
+            region = niveau?.monde?.nom.orEmpty()
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        })
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(enDp(8), enDp(12), enDp(4), 0)
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+                addView(TextView(this@SettingsActivity).apply {
+                    text = getString(R.string.chemin_niveau_sur, actuel, c.NIVEAUX.size)
+                    textSize = 18f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Matiere.couleur(Matiere.ENCRE))
+                })
+                niveau?.monde?.let { monde ->
+                    val dans = c.totalDuMonde(this@SettingsActivity, monde)
+                    val sur = c.NIVEAUX.count { it.monde == monde } * 3
+                    addView(TextView(this@SettingsActivity).apply {
+                        text = "★  " + resources.getQuantityString(
+                            R.plurals.etoiles_region, dans, dans, sur, monde.nom
+                        )
+                        textSize = 14f
+                        setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                    })
+                }
+            })
+            addView(TextView(this@SettingsActivity).apply {
+                text = getString(R.string.chemin_continuer)
+                textSize = 16f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.WHITE)
+                background = Matiere.pilule(this@SettingsActivity, "#ED2939", 24f)
+                setPadding(enDp(20), enDp(10), enDp(20), enDp(10))
+                setOnClickListener { ouvrirSpiller(JEU_CHEMIN, TAB_STATS) }
+            })
+        })
+        return carte
+    }
+
     /**
      * « Vos mots » : les deux chiffres, puis la première ligne des mots
      * découverts et un chevron qui ouvre les listes entières.
@@ -15655,7 +15748,9 @@ class SettingsActivity : AppCompatActivity() {
                 setPadding((4 * d0).toInt(), 0, (4 * d0).toInt(), (18 * d0).toInt())
             })
 
-            colonne.addView(banniereChemin(activity))
+            // Le voyage a quitté Spiller en 74.7.0 : il est le parcours de
+            // « Mäi Lëtzebuergesch », pas une bannière au-dessus des jeux.
+            // Ses parties s'ouvrent toujours ici, par `ouvrirLeJeu(chemin)`.
             colonne.addView(banniereCarnet(activity))
 
             colonne.addView(Matiere.surtitre(activity, getString(R.string.spiller_les_jeux)).apply {
@@ -15917,7 +16012,9 @@ class SettingsActivity : AppCompatActivity() {
                 val revision = activite.revisionDemandee
                 activite.jeuDemande = null
                 activite.revisionDemandee = false
-                jeux.firstOrNull { it.nom == nom }?.let { jeu ->
+                // `ouvrables` et non `jeux` : le voyage s'ouvre ici depuis
+                // « Mäi Lëtzebuergesch » (74.7.0), et il n'est pas un jeu.
+                ouvrables.firstOrNull { it.nom == nom }?.let { jeu ->
                     if (revision && nom == JEU_LEITNER) ouvrirLeJeu(jeu, BoiteFragment.pourRevision())
                     else ouvrirLeJeu(jeu)
                 }
@@ -16038,10 +16135,11 @@ class SettingsActivity : AppCompatActivity() {
             grilleChoix?.visibility = View.GONE
             conteneur.visibility = View.VISIBLE
             // Les sept jeux portent le chevron de sortie dans leur propre
-            // en-tête (74.4.0) ; la Boîte de Leitner et le chemin, qui n'en
-            // ont pas, gardent la barre au-dessus.
+            // en-tête (74.4.0), et le voyage dans le sien (74.7.0) ; seule la
+            // Boîte de Leitner garde la barre au-dessus.
             barreRetour?.visibility =
-                if (VignetteJeu.scenePour(jeu.nom) != null && jeu.nom != JEU_LEITNER) View.GONE
+                if (jeu.nom == JEU_LEITNER) View.VISIBLE
+                else if (VignetteJeu.scenePour(jeu.nom) != null || jeu.nom == JEU_CHEMIN) View.GONE
                 else View.VISIBLE
             (activity as? SettingsActivity)?.pleinEcranJeu(true)
             retourAuChoix.isEnabled = true
@@ -16077,7 +16175,10 @@ class SettingsActivity : AppCompatActivity() {
             conteneur.visibility = View.GONE
             barreRetour?.visibility = View.GONE
             grilleChoix?.visibility = View.VISIBLE
-            (activity as? SettingsActivity)?.pleinEcranJeu(false)
+            (activity as? SettingsActivity)?.let { a ->
+                a.pleinEcranJeu(false)
+                a.ongletDOrigine?.let { onglet -> a.ongletDOrigine = null; a.allerAOnglet(onglet) }
+            }
             retourAuChoix.isEnabled = false
         }
 
