@@ -15567,7 +15567,13 @@ class SettingsActivity : AppCompatActivity() {
             retourAuChoix.isEnabled = true
         }
 
-        internal fun fermerLeJeu() {
+        /**
+         * Public, et non `internal` : `CaptureCheminTest` l'appelle par
+         * réflexion, et Kotlin décore le nom d'un membre `internal` du nom du
+         * module (`fermerLeJeu$app_debug`), ce que `getDeclaredMethod` ne
+         * trouve pas.
+         */
+        fun fermerLeJeu() {
             val conteneur = conteneurJeu ?: return
             // La fin d'un niveau du chemin : retour au chemin, qui montre ses
             // étoiles, plutôt qu'au choix des jeux.
