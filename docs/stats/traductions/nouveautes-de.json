@@ -1,4 +1,32 @@
 {
+  "74.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Die acht Spiele erkennt man an ihrem Bild",
+            "texte": "Jedes Spiel trägt jetzt sein gemaltes Bild: das Gitter von Wuertriet, die Holzbuchstaben von Wuertmix, den Lückensatz von Wuertlück. Man sieht, worum es geht, bevor man den Namen gelesen hat."
+          },
+          {
+            "titre": "Der Startbildschirm bietet alle acht Spiele an, nicht nur das letzte",
+            "texte": "Ein Band zeigt sie alle, beginnend mit dem, das Ihre Reise heute verlangt."
+          },
+          {
+            "titre": "Spiller lässt sich mit einem Blick erfassen",
+            "texte": "Der Textblock oben wird zu einer Zeile, und das Kartenheft rückt auf Papier unter das Band der Reise."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme. 1. Spiller: das Band „Mäi Carnet“, dann die acht Spiele als gemalte Bilder, jedes mit einer Szene aus dem Spiel und dem Namen auf einem Holzschild. 2. Der Startbildschirm: die zu wiederholenden Karten, dann ein Band „SPIELEN“, in dem dieselben Bilder laufen, Wuertlück zuerst.",
+        "legende": "Man erkennt das Spiel, bevor man seinen Namen gelesen hat."
+      }
+    ]
+  },
   "74.2.0": {
     "intro": "",
     "sections": [

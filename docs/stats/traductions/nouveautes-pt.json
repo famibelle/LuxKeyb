@@ -1,4 +1,32 @@
 {
+  "74.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Os oito jogos reconhecem-se pela imagem",
+            "texte": "Cada jogo passa a ter a sua vinheta pintada: a grelha do Wuertriet, as letras de madeira do Wuertmix, a frase com espaço em branco do Wuertlück. Vê-se o que o jogo pede antes de se ler o nome."
+          },
+          {
+            "titre": "O ecrã inicial propõe os oito jogos, e não apenas o último",
+            "texte": "Uma faixa mostra-os todos, a começar por aquele que a sua viagem pede hoje."
+          },
+          {
+            "titre": "O Spiller lê-se num relance",
+            "texte": "O bloco de texto do topo passa a uma linha, e o caderno passa para papel, por baixo da faixa da viagem."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs. 1. Spiller: a faixa Mäi Carnet e depois os oito jogos em vinhetas pintadas, cada uma com uma cena do jogo e o nome numa placa de madeira. 2. O ecrã inicial: as cartas a rever e depois uma faixa « JOGAR » onde deslizam as mesmas vinhetas, com Wuertlück à frente.",
+        "legende": "Reconhece-se o jogo antes de se ler o nome."
+      }
+    ]
+  },
   "74.2.0": {
     "intro": "",
     "sections": [

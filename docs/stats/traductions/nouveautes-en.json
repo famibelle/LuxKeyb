@@ -1,4 +1,32 @@
 {
+  "74.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The eight games are recognised by their picture",
+            "texte": "Each game now carries its painted thumbnail: the Wuertriet grid, the wooden letters of Wuertmix, the gapped sentence of Wuertlück. You see what the game asks for before you read its name."
+          },
+          {
+            "titre": "The home screen offers all eight games, not just the last one",
+            "texte": "A strip shows them all, starting with the one your journey calls for today."
+          },
+          {
+            "titre": "Spiller takes in at a glance",
+            "texte": "The block of text at the top becomes one line, and the notebook moves onto paper below the journey banner."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two screens. 1. Spiller: the Mäi Carnet banner, then the eight games as painted thumbnails, each showing a scene from the game with its name on a wooden plate. 2. The home screen: the cards to review, then a “PLAY” strip where the same thumbnails scroll, Wuertlück first.",
+        "legende": "You recognise the game before you have read its name."
+      }
+    ]
+  },
   "74.2.0": {
     "intro": "",
     "sections": [

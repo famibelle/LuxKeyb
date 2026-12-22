@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.2.0",
+ "derniere_version": "74.3.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.3.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Die acht Spiele erkennt man an ihrem Bild",
+       "texte": "Jedes Spiel trägt jetzt sein gemaltes Bild: das Gitter von Wuertriet, die Holzbuchstaben von Wuertmix, den Lückensatz von Wuertlück. Man sieht, worum es geht, bevor man den Namen gelesen hat."
+      },
+      {
+       "titre": "Der Startbildschirm bietet alle acht Spiele an, nicht nur das letzte",
+       "texte": "Ein Band zeigt sie alle, beginnend mit dem, das Ihre Reise heute verlangt."
+      },
+      {
+       "titre": "Spiller lässt sich mit einem Blick erfassen",
+       "texte": "Der Textblock oben wird zu einer Zeile, und das Kartenheft rückt auf Papier unter das Band der Reise."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_jeux_7430.png",
+     "alt": "Zwei Bildschirme. 1. Spiller: das Band „Mäi Carnet“, dann die acht Spiele als gemalte Bilder, jedes mit einer Szene aus dem Spiel und dem Namen auf einem Holzschild. 2. Der Startbildschirm: die zu wiederholenden Karten, dann ein Band „SPIELEN“, in dem dieselben Bilder laufen, Wuertlück zuerst.",
+     "legende": "Man erkennt das Spiel, bevor man seinen Namen gelesen hat."
+    }
+   ],
+   "image": "Screenshots/lux_jeux_7430.png",
+   "image_alt": "Zwei Bildschirme. 1. Spiller: das Band „Mäi Carnet“, dann die acht Spiele als gemalte Bilder, jedes mit einer Szene aus dem Spiel und dem Namen auf einem Holzschild. 2. Der Startbildschirm: die zu wiederholenden Karten, dann ein Band „SPIELEN“, in dem dieselben Bilder laufen, Wuertlück zuerst.",
+   "image_legende": "Man erkennt das Spiel, bevor man seinen Namen gelesen hat.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.3.0"
+  },
   {
    "version": "74.2.0",
    "date": "2026-12-22",
@@ -185,36 +223,6 @@
    "image_alt": "Das Ende einer Wuertriet-Partie: in 2 Versuchen gefunden, Affer (Opfer, Opfergabe), und ein Glanz auf der Karte Affer.",
    "image_legende": "Wuertriet nimmt seine Wörter jetzt aus dem LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.5.0"
-  },
-  {
-   "version": "73.4.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertmix mischt Wörter aus dem offiziellen Wörterbuch, nach Niveau geordnet",
-       "texte": "Die Länge macht weiterhin die Schwierigkeit, und das Niveau folgt jetzt der Lernreihenfolge des LOD, wie bei Kräizwuert: „Leicht“ bietet nur Wörter aus den Lehrbüchern A1 und A2, „Normal“ häufige Wörter, „Schwer“ geht bis zu den seltenen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_7340.png",
-     "alt": "Das Ende einer Wuertmix-Runde: 10 von 10 und die Wörter der Runde mit ihrer Übersetzung, Kaddo, Zwerg, méindes, Summer, stramm.",
-     "legende": "Wuertmix nimmt seine Wörter jetzt aus dem LOD, nach Niveau."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_7340.png",
-   "image_alt": "Das Ende einer Wuertmix-Runde: 10 von 10 und die Wörter der Runde mit ihrer Übersetzung, Kaddo, Zwerg, méindes, Summer, stramm.",
-   "image_legende": "Wuertmix nimmt seine Wörter jetzt aus dem LOD, nach Niveau.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.4.0"
   }
  ]
 }

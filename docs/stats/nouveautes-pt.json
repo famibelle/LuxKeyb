@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.2.0",
+ "derniere_version": "74.3.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.3.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Os oito jogos reconhecem-se pela imagem",
+       "texte": "Cada jogo passa a ter a sua vinheta pintada: a grelha do Wuertriet, as letras de madeira do Wuertmix, a frase com espaço em branco do Wuertlück. Vê-se o que o jogo pede antes de se ler o nome."
+      },
+      {
+       "titre": "O ecrã inicial propõe os oito jogos, e não apenas o último",
+       "texte": "Uma faixa mostra-os todos, a começar por aquele que a sua viagem pede hoje."
+      },
+      {
+       "titre": "O Spiller lê-se num relance",
+       "texte": "O bloco de texto do topo passa a uma linha, e o caderno passa para papel, por baixo da faixa da viagem."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_jeux_7430.png",
+     "alt": "Dois ecrãs. 1. Spiller: a faixa Mäi Carnet e depois os oito jogos em vinhetas pintadas, cada uma com uma cena do jogo e o nome numa placa de madeira. 2. O ecrã inicial: as cartas a rever e depois uma faixa « JOGAR » onde deslizam as mesmas vinhetas, com Wuertlück à frente.",
+     "legende": "Reconhece-se o jogo antes de se ler o nome."
+    }
+   ],
+   "image": "Screenshots/lux_jeux_7430.png",
+   "image_alt": "Dois ecrãs. 1. Spiller: a faixa Mäi Carnet e depois os oito jogos em vinhetas pintadas, cada uma com uma cena do jogo e o nome numa placa de madeira. 2. O ecrã inicial: as cartas a rever e depois uma faixa « JOGAR » onde deslizam as mesmas vinhetas, com Wuertlück à frente.",
+   "image_legende": "Reconhece-se o jogo antes de se ler o nome.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.3.0"
+  },
   {
    "version": "74.2.0",
    "date": "2026-12-22",
@@ -185,36 +223,6 @@
    "image_alt": "O fim de uma partida de Wuertriet: encontrada em 2 tentativas, Affer (vítima, oferenda), e um brilho na carta Affer.",
    "image_legende": "O Wuertriet tira agora as suas palavras do LOD.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.5.0"
-  },
-  {
-   "version": "73.4.0",
-   "date": "2026-12-21",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertmix baralha palavras do dicionário oficial, ordenadas por nível",
-       "texte": "O comprimento continua a fazer a dificuldade, e o nível segue agora a ordem de aprendizagem do LOD, como no Kräizwuert: «Fácil» só propõe palavras dos manuais A1 e A2, «Normal» palavras comuns, «Difícil» vai até às raras."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertmix_7340.png",
-     "alt": "O fim de uma partida de Wuertmix: 10 em 10, e as palavras da partida com a sua tradução, Kaddo, Zwerg, méindes, Summer, stramm.",
-     "legende": "O Wuertmix tira agora as suas palavras do LOD, por nível."
-    }
-   ],
-   "image": "Screenshots/lux_wuertmix_7340.png",
-   "image_alt": "O fim de uma partida de Wuertmix: 10 em 10, e as palavras da partida com a sua tradução, Kaddo, Zwerg, méindes, Summer, stramm.",
-   "image_legende": "O Wuertmix tira agora as suas palavras do LOD, por nível.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v73.4.0"
   }
  ]
 }
