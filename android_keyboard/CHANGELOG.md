@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.5.0] - 2026-12-22
+
+### ✨ Nouveautés
+
+- **Le Wierderbuch s'ouvre sur quelque chose à lire.** Le mot du jour y est en grand, avec son sens, sa nature, une phrase du dictionnaire officiel et sa traduction, et deux entrées pour flâner : les mots les plus courants, et les mots gagnés dans les jeux. Le champ de recherche et les fiches ne changent pas.
+
 ## [74.4.0] - 2026-12-22
 
 ### ✨ Nouveautés
