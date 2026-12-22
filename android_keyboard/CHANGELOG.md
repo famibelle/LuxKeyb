@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.0.0] - 2026-12-22
+
+### ✨ Nouveautés
+
+- **Un nouveau sachet pour vos cartes gagnées** : rouge et brillant comme un vrai paquet de cartes, il porte le nom du jeu que vous venez de gagner, son symbole dans le coin et « Gewonnen! » en lettres d'or. Derrière l'éventail de cartes, un château et des collines de papier. Une carte en papier scannée arrive dans un sachet « Gescannt! », le mot du jour dans le sien.
+- **La lumière suit votre main** : penchez le téléphone, le reflet glisse sur le sachet, ses plis et sa soudure brillent au passage, et le décor bouge un peu, comme un sachet tenu sous une lampe. Le soir, la lumière est plus chaude. Avec les animations réduites, elle reste immobile.
+- **Le sachet cède sous le doigt** : posez le doigt dessus, un petit creux se forme.
+
 ## [74.10.0] - 2026-12-22
 
 ### ✨ Améliorations
