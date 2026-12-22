@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.8.0",
+ "derniere_version": "74.9.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.9.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Die Tastatur aussuchen, indem man sie sieht",
+       "texte": "In den Einstellungen werden Aussehen und Belegung jetzt an Tastaturen im Kleinformat ausgewählt, mit ihren echten Buchstaben, statt an einer Liste von Namen. Die gewählte trägt ein Holzschild."
+      },
+      {
+       "titre": "Die vier Schalter auf einer einzigen Karte",
+       "texte": "Französische Vorschläge, Vibration, Tastenton und Kartentöne, je eine Zeile. Die ganze Zeile schaltet um, nicht nur der Schalter, und das blaue Band weicht dem Titel auf dem Karton."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_reglages_7490.png",
+     "alt": "Die Tastatureinstellungen, vorher und nachher. 1. Vorher: ein blaues Band, dann weiße Karten mit blauen Titeln, jede Einstellung als Optionsfelder mit einem Absatz darunter. 2. Nachher: der Titel auf dem Karton, „Aussehen“ mit drei Tastaturen im Kleinformat (wie das Telefon, halb hell halb dunkel; immer hell; immer dunkel), „Belegung“ mit zwei Tastaturen, auf denen das ü rechts vom p zu sehen ist, die gewählte auf einem Holzschild, dann eine Karte mit den vier roten Schaltern.",
+     "legende": "Man sucht seine Tastatur aus, indem man sie sieht, nicht indem man ihren Namen liest."
+    }
+   ],
+   "image": "Screenshots/lux_reglages_7490.png",
+   "image_alt": "Die Tastatureinstellungen, vorher und nachher. 1. Vorher: ein blaues Band, dann weiße Karten mit blauen Titeln, jede Einstellung als Optionsfelder mit einem Absatz darunter. 2. Nachher: der Titel auf dem Karton, „Aussehen“ mit drei Tastaturen im Kleinformat (wie das Telefon, halb hell halb dunkel; immer hell; immer dunkel), „Belegung“ mit zwei Tastaturen, auf denen das ü rechts vom p zu sehen ist, die gewählte auf einem Holzschild, dann eine Karte mit den vier roten Schaltern.",
+   "image_legende": "Man sucht seine Tastatur aus, indem man sie sieht, nicht indem man ihren Namen liest.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.9.0"
+  },
   {
    "version": "74.8.0",
    "date": "2026-12-22",
@@ -169,44 +203,6 @@
    "image_alt": "Zwei laufende Partien, jede auf dem ganzen Bildschirm, ohne Band oben und ohne Leiste unten. 1. Wuertmix: ein Zurück-Pfeil, der Name des Spiels, das Kartenheft, dann der Tisch und die Holzbuchstaben. 2. Wuertlück: derselbe Pfeil, die drei Schwierigkeiten, der Lückensatz und seine vier Antworten.",
    "image_legende": "Die Partie hat den Bildschirm für sich; der Pfeil führt hinaus.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.4.0"
-  },
-  {
-   "version": "74.3.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Die acht Spiele erkennt man an ihrem Bild",
-       "texte": "Jedes Spiel trägt jetzt sein gemaltes Bild: das Gitter von Wuertriet, die Holzbuchstaben von Wuertmix, den Lückensatz von Wuertlück. Man sieht, worum es geht, bevor man den Namen gelesen hat."
-      },
-      {
-       "titre": "Der Startbildschirm bietet alle acht Spiele an, nicht nur das letzte",
-       "texte": "Ein Band zeigt sie alle, beginnend mit dem, das Ihre Reise heute verlangt."
-      },
-      {
-       "titre": "Spiller lässt sich mit einem Blick erfassen",
-       "texte": "Der Textblock oben wird zu einer Zeile, und das Kartenheft rückt auf Papier unter das Band der Reise."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_jeux_7430.png",
-     "alt": "Zwei Bildschirme. 1. Spiller: das Band „Mäi Carnet“, dann die acht Spiele als gemalte Bilder, jedes mit einer Szene aus dem Spiel und dem Namen auf einem Holzschild. 2. Der Startbildschirm: die zu wiederholenden Karten, dann ein Band „SPIELEN“, in dem dieselben Bilder laufen, Wuertlück zuerst.",
-     "legende": "Man erkennt das Spiel, bevor man seinen Namen gelesen hat."
-    }
-   ],
-   "image": "Screenshots/lux_jeux_7430.png",
-   "image_alt": "Zwei Bildschirme. 1. Spiller: das Band „Mäi Carnet“, dann die acht Spiele als gemalte Bilder, jedes mit einer Szene aus dem Spiel und dem Namen auf einem Holzschild. 2. Der Startbildschirm: die zu wiederholenden Karten, dann ein Band „SPIELEN“, in dem dieselben Bilder laufen, Wuertlück zuerst.",
-   "image_legende": "Man erkennt das Spiel, bevor man seinen Namen gelesen hat.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.3.0"
   }
  ]
 }

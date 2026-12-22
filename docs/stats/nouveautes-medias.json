@@ -1565,5 +1565,14 @@
         "legende": "Quatre appels de couleur deviennent une carte, et la collection commence plus haut."
       }
     ]
+  },
+  "74.9.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_reglages_7490.png",
+        "alt": "Les réglages du clavier, avant et après. 1. Avant : un bandeau bleu, puis des cartes blanches à titre bleu, chaque réglage en boutons radio suivi d'un paragraphe. 2. Après : le titre sur le carton, « Apparence » avec trois claviers en miniature (comme le téléphone, moitié claire moitié sombre ; toujours clair ; toujours sombre), « Disposition » avec deux claviers où l'on voit le ü à droite du p, la position choisie sur une plaque de bois, puis une carte qui porte les quatre interrupteurs rouges.",
+        "legende": "On choisit son clavier en le voyant, pas en lisant son nom."
+      }
+    ]
   }
 }

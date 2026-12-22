@@ -3487,5 +3487,29 @@
         "legende": "Quatro apelos coloridos tornam-se uma carta, e a coleção começa mais acima."
       }
     ]
+  },
+  "74.9.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Escolher o teclado vendo-o",
+            "texte": "Nas definições, o aspeto e a disposição escolhem-se agora em teclados em miniatura, com as letras verdadeiras, em vez de uma lista de nomes. O escolhido tem uma placa de madeira."
+          },
+          {
+            "titre": "Os quatro interruptores numa só carta",
+            "texte": "As sugestões em francês, a vibração, o som das teclas e os sons das cartas, uma linha cada um. A linha inteira comuta, não só o interruptor, e a faixa azul dá lugar ao título sobre o cartão."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "As definições do teclado, antes e depois. 1. Antes: uma faixa azul, depois cartas brancas com títulos azuis, cada definição em botões de opção seguida de um parágrafo. 2. Depois: o título sobre o cartão, «Aspeto» com três teclados em miniatura (como o telemóvel, metade claro metade escuro; sempre claro; sempre escuro), «Disposição» com dois teclados onde se vê o ü à direita do p, o escolhido numa placa de madeira, e depois uma carta com os quatro interruptores vermelhos.",
+        "legende": "Escolhe-se o teclado vendo-o, não lendo o seu nome."
+      }
+    ]
   }
 }

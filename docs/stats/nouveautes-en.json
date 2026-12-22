@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.8.0",
+ "derniere_version": "74.9.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.9.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "Choose your keyboard by looking at it",
+       "texte": "In the settings, the appearance and the layout are now chosen on miniature keyboards showing their real letters, instead of a list of names. The chosen one carries a wooden plate."
+      },
+      {
+       "titre": "The four switches on a single card",
+       "texte": "French suggestions, vibration, key sound and card sounds, one line each. The whole line toggles, not just the switch, and the blue banner gives way to the title on the card stock."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_reglages_7490.png",
+     "alt": "The keyboard settings, before and after. 1. Before: a blue banner, then white cards with blue titles, each setting a set of radio buttons followed by a paragraph. 2. After: the title on the card stock, “Appearance” with three miniature keyboards (like the phone, half light half dark; always light; always dark), “Layout” with two keyboards where you can see the ü to the right of the p, the chosen one on a wooden plate, then one card carrying the four red switches.",
+     "legende": "You choose your keyboard by looking at it, not by reading its name."
+    }
+   ],
+   "image": "Screenshots/lux_reglages_7490.png",
+   "image_alt": "The keyboard settings, before and after. 1. Before: a blue banner, then white cards with blue titles, each setting a set of radio buttons followed by a paragraph. 2. After: the title on the card stock, “Appearance” with three miniature keyboards (like the phone, half light half dark; always light; always dark), “Layout” with two keyboards where you can see the ü to the right of the p, the chosen one on a wooden plate, then one card carrying the four red switches.",
+   "image_legende": "You choose your keyboard by looking at it, not by reading its name.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.9.0"
+  },
   {
    "version": "74.8.0",
    "date": "2026-12-22",
@@ -169,44 +203,6 @@
    "image_alt": "Two games in progress, each on the whole screen, with no banner at the top and no bar at the bottom. 1. Wuertmix: a back arrow, the name of the game, the notebook, then the table and the wooden letters. 2. Wuertlück: the same arrow, the three difficulties, the gapped sentence and its four answers.",
    "image_legende": "The game has the screen to itself; the arrow takes you out.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.4.0"
-  },
-  {
-   "version": "74.3.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The eight games are recognised by their picture",
-       "texte": "Each game now carries its painted thumbnail: the Wuertriet grid, the wooden letters of Wuertmix, the gapped sentence of Wuertlück. You see what the game asks for before you read its name."
-      },
-      {
-       "titre": "The home screen offers all eight games, not just the last one",
-       "texte": "A strip shows them all, starting with the one your journey calls for today."
-      },
-      {
-       "titre": "Spiller takes in at a glance",
-       "texte": "The block of text at the top becomes one line, and the notebook moves onto paper below the journey banner."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_jeux_7430.png",
-     "alt": "Two screens. 1. Spiller: the Mäi Carnet banner, then the eight games as painted thumbnails, each showing a scene from the game with its name on a wooden plate. 2. The home screen: the cards to review, then a “PLAY” strip where the same thumbnails scroll, Wuertlück first.",
-     "legende": "You recognise the game before you have read its name."
-    }
-   ],
-   "image": "Screenshots/lux_jeux_7430.png",
-   "image_alt": "Two screens. 1. Spiller: the Mäi Carnet banner, then the eight games as painted thumbnails, each showing a scene from the game with its name on a wooden plate. 2. The home screen: the cards to review, then a “PLAY” strip where the same thumbnails scroll, Wuertlück first.",
-   "image_legende": "You recognise the game before you have read its name.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.3.0"
   }
  ]
 }

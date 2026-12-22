@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.8.0",
+ "derniere_version": "74.9.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.9.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Escolher o teclado vendo-o",
+       "texte": "Nas definições, o aspeto e a disposição escolhem-se agora em teclados em miniatura, com as letras verdadeiras, em vez de uma lista de nomes. O escolhido tem uma placa de madeira."
+      },
+      {
+       "titre": "Os quatro interruptores numa só carta",
+       "texte": "As sugestões em francês, a vibração, o som das teclas e os sons das cartas, uma linha cada um. A linha inteira comuta, não só o interruptor, e a faixa azul dá lugar ao título sobre o cartão."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_reglages_7490.png",
+     "alt": "As definições do teclado, antes e depois. 1. Antes: uma faixa azul, depois cartas brancas com títulos azuis, cada definição em botões de opção seguida de um parágrafo. 2. Depois: o título sobre o cartão, «Aspeto» com três teclados em miniatura (como o telemóvel, metade claro metade escuro; sempre claro; sempre escuro), «Disposição» com dois teclados onde se vê o ü à direita do p, o escolhido numa placa de madeira, e depois uma carta com os quatro interruptores vermelhos.",
+     "legende": "Escolhe-se o teclado vendo-o, não lendo o seu nome."
+    }
+   ],
+   "image": "Screenshots/lux_reglages_7490.png",
+   "image_alt": "As definições do teclado, antes e depois. 1. Antes: uma faixa azul, depois cartas brancas com títulos azuis, cada definição em botões de opção seguida de um parágrafo. 2. Depois: o título sobre o cartão, «Aspeto» com três teclados em miniatura (como o telemóvel, metade claro metade escuro; sempre claro; sempre escuro), «Disposição» com dois teclados onde se vê o ü à direita do p, o escolhido numa placa de madeira, e depois uma carta com os quatro interruptores vermelhos.",
+   "image_legende": "Escolhe-se o teclado vendo-o, não lendo o seu nome.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.9.0"
+  },
   {
    "version": "74.8.0",
    "date": "2026-12-22",
@@ -169,44 +203,6 @@
    "image_alt": "Duas partidas a decorrer, cada uma em todo o ecrã, sem faixa em cima nem barra em baixo. 1. Wuertmix: uma seta de regresso, o nome do jogo, o caderno, depois a mesa e as letras de madeira. 2. Wuertlück: a mesma seta, as três dificuldades, a frase com espaço em branco e as suas quatro respostas.",
    "image_legende": "A partida tem o ecrã só para si; sai-se pela seta.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.4.0"
-  },
-  {
-   "version": "74.3.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Os oito jogos reconhecem-se pela imagem",
-       "texte": "Cada jogo passa a ter a sua vinheta pintada: a grelha do Wuertriet, as letras de madeira do Wuertmix, a frase com espaço em branco do Wuertlück. Vê-se o que o jogo pede antes de se ler o nome."
-      },
-      {
-       "titre": "O ecrã inicial propõe os oito jogos, e não apenas o último",
-       "texte": "Uma faixa mostra-os todos, a começar por aquele que a sua viagem pede hoje."
-      },
-      {
-       "titre": "O Spiller lê-se num relance",
-       "texte": "O bloco de texto do topo passa a uma linha, e o caderno passa para papel, por baixo da faixa da viagem."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_jeux_7430.png",
-     "alt": "Dois ecrãs. 1. Spiller: a faixa Mäi Carnet e depois os oito jogos em vinhetas pintadas, cada uma com uma cena do jogo e o nome numa placa de madeira. 2. O ecrã inicial: as cartas a rever e depois uma faixa « JOGAR » onde deslizam as mesmas vinhetas, com Wuertlück à frente.",
-     "legende": "Reconhece-se o jogo antes de se ler o nome."
-    }
-   ],
-   "image": "Screenshots/lux_jeux_7430.png",
-   "image_alt": "Dois ecrãs. 1. Spiller: a faixa Mäi Carnet e depois os oito jogos em vinhetas pintadas, cada uma com uma cena do jogo e o nome numa placa de madeira. 2. O ecrã inicial: as cartas a rever e depois uma faixa « JOGAR » onde deslizam as mesmas vinhetas, com Wuertlück à frente.",
-   "image_legende": "Reconhece-se o jogo antes de se ler o nome.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.3.0"
   }
  ]
 }

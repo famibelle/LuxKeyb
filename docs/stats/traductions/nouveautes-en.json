@@ -3487,5 +3487,29 @@
         "legende": "Four coloured calls become one card, and the collection starts higher up."
       }
     ]
+  },
+  "74.9.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Choose your keyboard by looking at it",
+            "texte": "In the settings, the appearance and the layout are now chosen on miniature keyboards showing their real letters, instead of a list of names. The chosen one carries a wooden plate."
+          },
+          {
+            "titre": "The four switches on a single card",
+            "texte": "French suggestions, vibration, key sound and card sounds, one line each. The whole line toggles, not just the switch, and the blue banner gives way to the title on the card stock."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The keyboard settings, before and after. 1. Before: a blue banner, then white cards with blue titles, each setting a set of radio buttons followed by a paragraph. 2. After: the title on the card stock, “Appearance” with three miniature keyboards (like the phone, half light half dark; always light; always dark), “Layout” with two keyboards where you can see the ü to the right of the p, the chosen one on a wooden plate, then one card carrying the four red switches.",
+        "legende": "You choose your keyboard by looking at it, not by reading its name."
+      }
+    ]
   }
 }
