@@ -935,6 +935,38 @@ class CaptureNouveautesTest {
         capturer(p, "23d_sachet_doigt.png")
     }
 
+    /**
+     * Les images du GIF de la page Nouveautés (75.0.0) : la lumière qui suit
+     * le téléphone, le doigt posé, la déchirure, l'envol et la carte qui sort.
+     * Écrites dans `gif_sachet/`, assemblées hors du test.
+     */
+    @Test
+    fun sachetAnime() {
+        assumeTrue(actif())
+        val ctx = RuntimeEnvironment.getApplication()
+        val p = Dechirure(
+            ctx, 3, true, Rarete.RARE, JeuCarte.WUERTPLAZ.nom, JeuCarte.WUERTPLAZ, Dechirure.NOM_PARTIE
+        ) {}
+        p.phaseFigee = 2f
+        val rep = File(dossier, "gif_sachet").apply { deleteRecursively(); mkdirs() }
+        var n = 0
+        fun image() { capturer(p, "gif_sachet/%03d.png".format(n++)) }
+        for (i in 0 until 24) {
+            val a = 2 * Math.PI * i / 24
+            p.instantFige = i * 130L
+            p.incliner(0.55f * kotlin.math.sin(a).toFloat(), 0.3f * kotlin.math.sin(a + 1).toFloat())
+            image()
+        }
+        p.incliner(0f, 0f)
+        p.dispatchTouchEvent(android.view.MotionEvent.obtain(0L, 0L, android.view.MotionEvent.ACTION_DOWN, 360f, 760f, 0))
+        repeat(4) { image() }
+        p.dispatchTouchEvent(android.view.MotionEvent.obtain(0L, 0L, android.view.MotionEvent.ACTION_CANCEL, 360f, 760f, 0))
+        for (i in 1..8) { p.figer(i / 8f, 0f); image() }
+        for (i in 1..5) { p.figer(1f, i / 5f); image() }
+        for (i in 1..7) { p.figer(1f, 1f, i / 8f); image() }
+        assertTrue(rep.list()!!.size == n)
+    }
+
     /** Idée 5 : « Wuertduell · n° 027/052 » au pied de la carte imprimée. */
     @Test
     fun numeroImprime() {

@@ -192,7 +192,7 @@ class CarillonTest {
     @Test
     fun laSuiteDuSachet() {
         val d = System.getProperty("planche")?.takeIf { it.isNotBlank() } ?: return
-        val total = 44_100 * 4
+        val total = 44_100 * 52 / 10
         val piste = ShortArray(total)
         fun poser(pcm: ShortArray, departMs: Int) {
             val depart = 44_100 * departMs / 1000
@@ -202,16 +202,19 @@ class CarillonTest {
                 piste[i] = (piste[i] + pcm[k]).coerceIn(-32_767, 32_767).toShort()
             }
         }
-        // Le doigt se pose, puis déchire en un peu plus d'une seconde : une
-        // bouffée de film tous les 165 ms, comme [Dechirure] les relance.
+        // Le doigt se pose, froisse un peu le sachet, puis déchire en un peu
+        // plus d'une seconde : une bouffée de film tous les 165 ms, comme
+        // [Dechirure] les relance.
+        val pas = Carillon.BOUFFEE_MS - 15
         poser(Carillon.coupSourd(5L), 80)
-        for (i in 0 until 7) poser(Carillon.dechirure(i / 6f, 20L + i), 200 + i * (Carillon.BOUFFEE_MS - 15))
-        poser(Carillon.rabat(), 1_380)
-        poser(Carillon.eclats(3L), 1_500)
+        listOf(0.5f, 0.9f, 1f, 0.6f).forEachIndexed { i, v -> poser(Carillon.froissement(v, 40L + i), 260 + i * pas) }
+        for (i in 0 until 7) poser(Carillon.dechirure(i / 6f, 20L + i), 950 + i * pas)
+        poser(Carillon.rabat(), 2_130)
+        poser(Carillon.eclats(3L), 2_250)
         // La carte se retourne : claquement, montée, puis le carillon.
-        poser(Carillon.retournement(), 2_300)
-        poser(Carillon.montee(1_000), 2_300)
-        poser(Carillon.echantillons(Rarete.TRES_RARE), 3_300)
+        poser(Carillon.retournement(), 3_050)
+        poser(Carillon.montee(1_000), 3_050)
+        poser(Carillon.echantillons(Rarete.TRES_RARE), 4_050)
         ecrireWav(File(d, "46_00_suite_du_sachet.wav"), piste)
     }
 
