@@ -12,7 +12,7 @@ sys.path.insert(0, str(ICI.parent))
 from commun import *
 import une
 from une import couverture, sol, ouverture, bas_de_page, CSS_UNE, CSS_PAPIER, PALETTES
-from adultes import regles, decor, bandeau, folio, dechire, promo, pp, DAME
+from adultes import regles, lod, decor, bandeau, folio, dechire, promo, pp, DAME
 GESTE = {3: 'Cherche', 4: 'Apprends', 6: 'Collectionne', 7: 'Observe', 8: 'Joue', 9: 'Découpe', 10: 'Découpe', 11: 'Dessine', 12: 'Joue', 13: 'Joue', 14: 'Joue', 15: 'Cherche', 16: 'Vérifie'}
 LIEUX = {3: 'fouer', 6: 'pafendall', 7: 'veianen', 8: 'veianen', 9: 'ourdall', 10: 'mellerdall', 11: 'conzefenn', 12: 'rout_breck', 13: 'rout_breck', 14: 'nei_breck', 15: 'mellerdall', 16: 'gelle_fra'}
 SUJETS = {3: ('crayon', '#0E5C73', 25), 6: ('casque', '#C41627', 24), 7: ('horloge', '#C41627', 20), 8: ('crayon', '#C41627', 25), 11: ('crayon', '#0E5C73', 25), 14: ('ballons', '#C41627', 26), 15: ('poisson', '#C41627', 28)}
@@ -112,13 +112,15 @@ pages.append('<i data-titre="Les animaux, suite" hidden=""></i>' + '<img src="..
 # 6 la carte
 CIELC = [('soleil', 'de Moien', 'le matin', SOLEIL), ('lune', 'den Owend', 'le soir', NUIT)]      # une carte rare est toujours peinte le soir
 carte_du_numero('Helm', 'casque', 'chassecroise', {2: 1, 3: 1})
-pages.append(tete('La carte du numéro', "Une carte rare de l'application, à scanner ou à gagner en jouant !", VIOLET) + carte_lue('helm', 26, 55, 80, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
- + boite(126, 52, 72, 54, """<div class="gros" style="font-size:27pt">den Helm</div><div class="gsens" style="margin-bottom:2mm">le casque</div>
-<table class="fiche" style="font-size:13.4pt"><tr><td style="width:27mm">Un casque</td><td><b>en Helm</b></td></tr><tr><td>Des casques</td><td><b>Helmen</b></td></tr></table>""")
- + boite(126, 106, 72, 76, lecture([('Le nombre', 'Quatre lettres : H, E, L, M.'), ('La scène', 'Un vrai lieu du Luxembourg.'), ('Le mot', 'Lis-le à voix haute.'), ('Le jeu', 'Celui où tu gagnes la carte.'), ('Les étoiles', 'Trois sur cinq : elle est rare.')]))
- + boite(12, 183, 186, 52, '<h3>Derrière le casque : le Pfaffenthal</h3><p style="margin-bottom:2mm">C\'est un quartier de la ville de Luxembourg. Un grand ascenseur monte jusqu\'à la ville haute. Cherche sa tour sur la carte !</p><p style="margin-bottom:1mm"><b>Sur la carte, le soleil se couche. Quel moment est-ce ?</b></p><div class="ch" style="font-size:15pt;grid-template-columns:1fr 1fr">' + ''.join(f'<div style="flex-direction:row;gap:4mm;justify-content:center">{vign(n, c, st="width:12mm;height:12mm")}<span><b>{w}</b><small style="display:block">{f}</small></span><i style="margin:0"></i></div>' for n, w, f, c in CIELC) + '</div>', 'enc or')
- + boite(12, 239, 116, 40, flashcode('n01', 'Helm') + "<h3>Prends la carte !</h3><p style='margin:0 0 1.4mm'>Dans l'application, ouvre ton carnet, touche <b>Recevoir</b> et vise ce code.</p><p style='margin:0'>Ou gagne-la en jouant à <b>Wuertplaz</b>.</p>", 'enc', 'font-size:12.4pt;line-height:1.25')
- + boite(134, 239, 64, 40, '<h3>Dessine ton casque</h3>', 'cadre'))
+lod('fuert dach mam Lift erop!')
+pages.append('<div class="ouv">' + bandeau(104, pos='0% 20%') + ouverture(GESTE[6], 'La carte du numéro', '') + '</div>' + carte_lue('helm', 134, 40, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
+ + legende(118, [('Le nombre : 4', 'H, E, L, M.'), ('La scène', 'Le Pfaffenthal.'), ('Le mot', 'Lis-le fort !'), ('Le jeu', 'Wuertplaz.'), ('Trois étoiles', 'Elle est rare.')])
+ + boite(12, 134, 120, 68, """<h3>Derrière le casque, un vrai lieu</h3><p style="margin-bottom:2mm">C'est le Pfaffenthal, un quartier de la ville de Luxembourg. Il est tout en bas, au bord de la rivière. Autrefois, l'eau faisait tourner des moulins.</p><p style="margin-bottom:2mm">Pour monter dans la ville haute, il y a un ascenseur géant, avec des vitres. Cherche sa tour sur la carte !</p><p style="margin:0"><b>Fuert dach mam Lift erop!</b> Montez donc en ascenseur !</p>""", 'enc or', 'font-size:13.6pt;line-height:1.3')
+ + boite(138, 134, 60, 68, '<h3>Trois chiffres</h3>' + reperes_lieu([('71 mètres', 'Plus haut que vingt étages !'), ('30 secondes', 'Et tu es en haut.'), ('0 euro', "L'ascenseur est gratuit.")], '#C41627'), 'enc')
+ + boite(12, 207, 120, 31, '<p style="margin-bottom:1mm"><b>Sur la carte, le soleil se couche. Quel moment est-ce ?</b></p><div class="ch" style="font-size:15pt;grid-template-columns:1fr 1fr">' + ''.join(f'<div style="flex-direction:row;gap:4mm;justify-content:center">{vign(n, c, st="width:12mm;height:12mm")}<span><b>{w}</b><small style="display:block">{f}</small></span><i style="margin:0"></i></div>' for n, w, f, c in CIELC) + '</div>')
+ + boite(138, 207, 60, 31, """<div class="gros" style="font-size:22pt">den Helm</div><div class="gsens" style="margin-bottom:1mm;font-size:14pt">le casque</div><p style="margin:0">Des casques : <b>Helmen</b></p>""")
+ + boite(12, 242, 116, 38, flashcode('n01', 'Helm') + "<h3>Prends la carte !</h3><p style='margin:0 0 1.4mm'>Dans l'application, ouvre ton carnet, touche <b>Recevoir</b> et vise ce code.</p><p style='margin:0'>Ou gagne-la en jouant à <b>Wuertplaz</b>.</p>", 'enc', 'font-size:12.2pt;line-height:1.22')
+ + boite(134, 242, 64, 38, '<h3>Dessine ton casque</h3>', 'cadre'))
 
 # 7-8 regarde bien : la scène et ses questions partagent les mêmes données
 def scene():

@@ -107,6 +107,13 @@ def flashcode(numero, mot):
 def lecture(textes):
     """La légende des repères, dans le même ordre."""
     return '<div class="lecture">' + ''.join(f'<p><span class="rep">{i}</span><span><b>{a}</b>{b}</span></p>' for i, (a, b) in enumerate(textes, 1)) + '</div>'
+def legende(y, textes, corps='10.8pt'):
+    """La même légende sur une seule ligne, sous le paysage : la page carte raconte surtout le lieu."""
+    return (f'<div style="position:absolute;left:12mm;top:{y}mm;width:186mm;display:flex;justify-content:space-between;font-size:{corps};line-height:1.2">'
+            + ''.join(f'<div style="display:flex;gap:2mm;align-items:center"><span class="rep" style="position:static;flex:none">{i}</span><span><b style="display:block">{a}</b>{b}</span></div>' for i, (a, b) in enumerate(textes, 1)) + '</div>')
+def reperes_lieu(l, coul):
+    """Trois dates ou trois chiffres sur le lieu, chacun vérifié dans une source officielle (magazine/LIEUX.md)."""
+    return ''.join(f'<div style="margin:0 0 2.2mm;font-size:11.4pt;line-height:1.2"><b style="display:block;font:700 18pt/1.05 Lora;color:{coul}">{a}</b>{b}</div>' for a, b in l)
 # ---------- les mentions légales, les mêmes dans les trois magazines ----------
 # L'identité de l'asbl : skill asbl-administratif, § 0 (l'adresse complète du siège reste privée).
 def mentions(y, h, sources, polices, x=12, w=186, classe='ours'):

@@ -18,7 +18,7 @@ pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'À la boulangerie'), (6, 'La règle du numéro', 'Le n qui disparaît'), (7, 'Quatre verbes pour tout dire', 'Être, avoir, aller, prendre'), (8, 'Les nombres', 'Compter et payer'),
-       (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés et solutions', 'Dix mots du numéro'), (15, 'La carte du numéro', 'Hummer, le marteau'), (16, 'Notre application', 'Le défi du mois')]
+       (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés et solutions', 'Dix mots du numéro'), (15, 'La carte du numéro', 'Hummer, et Belval'), (16, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('stad_haut', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(LEA, 40, 277, 1.2, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, '<div class="moien">Moien !</div><p class="gd">Vous vivez au Luxembourg, vous y travaillez, ou vous aimez quelqu\'un qui y a grandi. Vous connaissez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
  + boite(76, 66, 122, 158, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>commander un café et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une vraie petite histoire</li></ul>", 'clair')
@@ -146,15 +146,15 @@ pages.append(rub('Mots croisés', 'Dix mots du numéro', 'Les accents comptent :
 
 # 15 la carte du numéro
 lod('schlo dech net mam Hummer op den Daum!'); lod('ech wunnen um Belval')
-SCENE = [('Schmelz', "l'usine sidérurgique"), ('Himmel', 'le ciel'), ('Owend', 'le soir')]
 carte_du_numero('Hummer', 'marteau', 'chassecroise', {3: 1})
-pages.append(rub('La carte du numéro', 'Hummer, le marteau', "Une carte rare de notre application, à scanner ou à gagner en jouant.")
- + carte_lue('hummer', 25, 61, 66, ('force', 'scene', 'nom', 'nature', 'jeu', 'etoiles'))
- + boite(110, 61, 88, 98, lecture([('Le nombre : 6', 'Le mot a six lettres.'), ('La scène', 'Un lieu du Luxembourg : ici, Belval.'), ('Le mot', 'Lisez-le à voix haute.'), ('Nom masculin', '<b class="lb" style="display:inline">den Hummer</b>, <b class="lb" style="display:inline">en Hummer</b>.'), ('Le jeu', 'Celui où vous gagnez la carte.'), ('Trois étoiles sur cinq', 'Rare : cadre d\'argent, scène du soir.')]), '', 'display:flex;align-items:center')
- + boite(12, 169, 186, 35, """<h2>La scène : Belval, le soir</h2><p style="margin-bottom:1.6mm">Derrière le marteau, un vrai lieu : <b>Belval</b>, à Esch-sur-Alzette, dans le sud du pays. Ses hauts fourneaux ont fonctionné jusqu'en 1997. Aujourd'hui, l'université est à leurs pieds. Le même lieu, de jour, ouvre cette page.</p><div class="mots">""" + ''.join(f'<span><b class="lb">{article(w)}</b> {f}</span>' for w, f in SCENE) + '</div>', 'clair', 'font-size:11.8pt')
- + boite(12, 212, 78, 46, """<h2>À retenir</h2><p><b class="lb">Schlo dech net mam Hummer op den Daum!</b><br>Ne te tape pas sur le pouce avec le marteau !</p><p style='margin:0'><b class="lb">Ech wunnen um Belval.</b><br>J'habite à Belval.</p>""", 'jaune', 'font-size:11.8pt')
- + boite(96, 212, 102, 46, "<h2>Ajoutez-la à votre carnet</h2>" + flashcode('a1-n01', 'Hummer') + "<p style='margin:0 0 1.6mm'>Dans l'application, ouvrez votre carnet, touchez <b>Recevoir</b> et visez ce code.</p><p style='margin:0'>Ou gagnez-la à <b>Wuertplaz</b>, au niveau Difficile.</p>", 'clair avecqr', 'font-size:11.8pt')
- + boite(12, 266, 186, 15, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Partagez les cartes des pages 9 et 10. Chacun en retourne une et lit son mot. Le plus long l'emporte.</p>", 'jaune'))
+pages.append(rub('La carte du numéro', 'Hummer, et Belval', h=106, pos='50% 40%')
+ + carte_lue('hummer', 136, 42, 50, ('force', 'scene', 'nature', 'jeu', 'etoiles'))
+ + legende(120, [('Le nombre : 6', 'Ses six lettres.'), ('La scène', 'Belval, le soir.'), ('Nom masculin', '<b class="lb">den Hummer</b>'), ('Le jeu', 'Wuertplaz, Difficile.'), ('Trois étoiles', 'Rare.')], '10.6pt')
+ + boite(12, 141, 122, 68, f"""<h2>Derrière la carte, un vrai lieu</h2><p>Belval est à Esch-sur-Alzette, dans le sud du pays. Ici, il y avait une grande usine : <b class="lb">{article('Schmelz')}</b>. On y fabriquait de l'acier.</p><p>En 1997, le dernier haut fourneau s'arrête. Mais deux hauts fourneaux sont restés debout.</p><p style="margin:0">Aujourd'hui, les étudiants passent à leurs pieds : l'université est à Belval. <b>À voir sur place :</b> les tours de métal, comme sur la carte.</p>""", 'clair', 'font-size:12.6pt')
+ + boite(140, 141, 58, 68, '<h2>Trois dates</h2>' + reperes_lieu([('1912', "La grande usine est prête."), ('1997', "Le dernier haut fourneau du pays s'arrête."), ('2014', 'Un haut fourneau ouvre aux visiteurs.')], 'var(--acc)'), 'jaune')
+ + boite(12, 217, 90, 40, """<h2>À retenir</h2><p><b class="lb">Ech wunnen um Belval.</b><br>J'habite à Belval.</p><p style='margin:0'><b class="lb">Schlo dech net mam Hummer op den Daum!</b><br>Ne te tape pas sur le pouce avec le marteau !</p>""", 'jaune', 'font-size:11.4pt;line-height:1.25')
+ + boite(108, 217, 90, 40, "<h2>Ajoutez-la à votre carnet</h2>" + flashcode('a1-n01', 'Hummer') + "<p style='margin:0'>Dans l'application, ouvrez votre carnet, touchez <b>Recevoir</b> et visez ce code.</p>", 'clair avecqr', 'font-size:11.8pt')
+ + boite(12, 265, 186, 16, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Partagez les cartes des pages 9 et 10. Chacun en retourne une et lit son mot. Le plus long l'emporte.</p>", 'jaune'))
 
 # 16 l'application : un défi avec les mots du numéro. 21 touches pour 44 caractères : compté par docs/simulateur.html (à recompter si la phrase change)
 PHRASE = 'Ech hätt gär zwee Croissanten, wannechgelift'; assert len(PHRASE) == 44 and PHRASE in PAN[1][1]
