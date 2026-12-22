@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.7.0",
+ "derniere_version": "74.8.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.8.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "O carnet abre nas suas cartas",
+       "texte": "As novidades do dia (o calendário do Advento, o tema, as cartas a uma revisão de serem adquiridas) e «Receber» ficam agora numa única carta de papel, em vez de três faixas coloridas e um botão no cabeçalho roxo. As linhas que nada têm a dizer desaparecem, e a coleção começa mais acima."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_carnet_7480.png",
+     "alt": "O topo do carnet, antes e depois. 1. Antes: o cabeçalho roxo tem «Receber», depois empilham-se três faixas coloridas, verde-escuro para o Adventskalenner, creme para o tema do dia, verde-claro para as três cartas quase adquiridas. 2. Depois: um sobretítulo «Hoje» e uma única carta de papel com as três novidades e a linha «Receber», depois «As suas cartas» por cima da contagem e da coleção.",
+     "legende": "Quatro apelos coloridos tornam-se uma carta, e a coleção começa mais acima."
+    }
+   ],
+   "image": "Screenshots/lux_carnet_7480.png",
+   "image_alt": "O topo do carnet, antes e depois. 1. Antes: o cabeçalho roxo tem «Receber», depois empilham-se três faixas coloridas, verde-escuro para o Adventskalenner, creme para o tema do dia, verde-claro para as três cartas quase adquiridas. 2. Depois: um sobretítulo «Hoje» e uma única carta de papel com as três novidades e a linha «Receber», depois «As suas cartas» por cima da contagem e da coleção.",
+   "image_legende": "Quatro apelos coloridos tornam-se uma carta, e a coleção começa mais acima.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.8.0"
+  },
   {
    "version": "74.7.0",
    "date": "2026-12-22",
@@ -177,40 +207,6 @@
    "image_alt": "Dois ecrãs. 1. Spiller: a faixa Mäi Carnet e depois os oito jogos em vinhetas pintadas, cada uma com uma cena do jogo e o nome numa placa de madeira. 2. O ecrã inicial: as cartas a rever e depois uma faixa « JOGAR » onde deslizam as mesmas vinhetas, com Wuertlück à frente.",
    "image_legende": "Reconhece-se o jogo antes de se ler o nome.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.3.0"
-  },
-  {
-   "version": "74.2.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "« O seu teclado está a dormir »",
-       "texte": "Quando já não é o teclado luxemburguês que se abre quando escreve, a página deixa de o explicar em três parágrafos: mostra o teclado adormecido, o nome a escolher na lista do Android e um único botão, « Acordá-lo »."
-      },
-      {
-       "titre": "O corretor é mais fácil de seguir",
-       "texte": "Os três toques a dar no ecrã do Android estão numerados um abaixo do outro, em vez de ficarem perdidos num parágrafo em letra pequena."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_reveil_7420.png",
-     "alt": "O ecrã « O seu teclado está a dormir »: o título, três marcas (instalado, a escolher, corretor), uma nota que mostra a linha « De Lëtzebuerger Clavier » a escolher na lista do Android, o botão vermelho « Acordá-lo » e, em baixo, o teclado desenhado a cinzento, adormecido.",
-     "legende": "Quando já não é ele que se abre, o teclado mostra-se adormecido."
-    }
-   ],
-   "image": "Screenshots/lux_reveil_7420.png",
-   "image_alt": "O ecrã « O seu teclado está a dormir »: o título, três marcas (instalado, a escolher, corretor), uma nota que mostra a linha « De Lëtzebuerger Clavier » a escolher na lista do Android, o botão vermelho « Acordá-lo » e, em baixo, o teclado desenhado a cinzento, adormecido.",
-   "image_legende": "Quando já não é ele que se abre, o teclado mostra-se adormecido.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
   }
  ]
 }

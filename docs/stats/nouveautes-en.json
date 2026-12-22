@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.7.0",
+ "derniere_version": "74.8.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.8.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The carnet opens on your cards",
+       "texte": "Today's news (the Advent calendar, the theme, the cards one review from being learnt) and “Receive” now sit on a single sheet of paper instead of three coloured bands and a button in the purple header. Lines with nothing to say disappear, and the collection starts higher up."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_carnet_7480.png",
+     "alt": "The top of the carnet, before and after. 1. Before: the purple header carries “Receive”, then three coloured bands stack up, fir green for the Adventskalenner, cream for the theme of the day, pale green for the three cards almost learnt. 2. After: a “Today” overline and a single sheet of paper carrying the three pieces of news and the “Receive” line, then “Your cards” above the count and the collection.",
+     "legende": "Four coloured calls become one card, and the collection starts higher up."
+    }
+   ],
+   "image": "Screenshots/lux_carnet_7480.png",
+   "image_alt": "The top of the carnet, before and after. 1. Before: the purple header carries “Receive”, then three coloured bands stack up, fir green for the Adventskalenner, cream for the theme of the day, pale green for the three cards almost learnt. 2. After: a “Today” overline and a single sheet of paper carrying the three pieces of news and the “Receive” line, then “Your cards” above the count and the collection.",
+   "image_legende": "Four coloured calls become one card, and the collection starts higher up.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.8.0"
+  },
   {
    "version": "74.7.0",
    "date": "2026-12-22",
@@ -177,40 +207,6 @@
    "image_alt": "Two screens. 1. Spiller: the Mäi Carnet banner, then the eight games as painted thumbnails, each showing a scene from the game with its name on a wooden plate. 2. The home screen: the cards to review, then a “PLAY” strip where the same thumbnails scroll, Wuertlück first.",
    "image_legende": "You recognise the game before you have read its name.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.3.0"
-  },
-  {
-   "version": "74.2.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "“Your keyboard is asleep”",
-       "texte": "When the Luxembourgish keyboard is no longer the one that opens as you write, the page no longer explains it in three paragraphs: it shows the keyboard asleep, the name to choose in the Android list, and a single button, “Wake it up”."
-      },
-      {
-       "titre": "The spell checker is easier to follow",
-       "texte": "The three taps to make on the Android screen are numbered one under the other, instead of being buried in a paragraph of small print."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_reveil_7420.png",
-     "alt": "The “Your keyboard is asleep” screen: the title, three markers (installed, to choose, spell check), a note showing the “De Lëtzebuerger Clavier” line to choose in the Android list, the red “Wake it up” button, and at the bottom the keyboard drawn in grey, asleep.",
-     "legende": "When it is no longer the one that opens, the keyboard shows itself asleep."
-    }
-   ],
-   "image": "Screenshots/lux_reveil_7420.png",
-   "image_alt": "The “Your keyboard is asleep” screen: the title, three markers (installed, to choose, spell check), a note showing the “De Lëtzebuerger Clavier” line to choose in the Android list, the red “Wake it up” button, and at the bottom the keyboard drawn in grey, asleep.",
-   "image_legende": "When it is no longer the one that opens, the keyboard shows itself asleep.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
   }
  ]
 }

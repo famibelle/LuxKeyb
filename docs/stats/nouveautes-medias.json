@@ -1556,5 +1556,14 @@
         "legende": "Le voyage a rejoint votre progression, et sa carte se lit d'un coup d'œil."
       }
     ]
+  },
+  "74.8.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_carnet_7480.png",
+        "alt": "Le haut du carnet, avant et après. 1. Avant : l'en-tête violet porte « Recevoir », puis trois bandeaux de couleur s'empilent, vert sapin pour l'Adventskalenner, crème pour le thème du jour, vert d'eau pour les trois cartes presque acquises. 2. Après : un surtitre « Aujourd'hui » et une seule carte de papier qui porte les trois nouvelles et la ligne « Recevoir », puis « Vos cartes » au-dessus du compte et de la collection.",
+        "legende": "Quatre appels de couleur deviennent une carte, et la collection commence plus haut."
+      }
+    ]
   }
 }

@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.7.0",
+ "derniere_version": "74.8.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.8.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Das Carnet öffnet sich auf Ihre Karten",
+       "texte": "Die Neuigkeiten des Tages (der Adventskalender, das Thema, die Karten, denen eine Wiederholung zum Erwerb fehlt) und „Empfangen“ stehen jetzt auf einer einzigen Papierkarte statt auf drei farbigen Bändern und einer Schaltfläche im violetten Kopf. Zeilen, die nichts zu sagen haben, verschwinden, und die Sammlung beginnt weiter oben."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_carnet_7480.png",
+     "alt": "Der Kopf des Carnets, vorher und nachher. 1. Vorher: der violette Kopf trägt „Empfangen“, darunter stapeln sich drei farbige Bänder, tannengrün für den Adventskalenner, cremefarben für das Thema des Tages, blassgrün für die drei fast erworbenen Karten. 2. Nachher: eine Überschrift „Heute“ und eine einzige Papierkarte mit den drei Neuigkeiten und der Zeile „Empfangen“, dann „Ihre Karten“ über der Zahl und der Sammlung.",
+     "legende": "Vier farbige Rufe werden zu einer Karte, und die Sammlung beginnt weiter oben."
+    }
+   ],
+   "image": "Screenshots/lux_carnet_7480.png",
+   "image_alt": "Der Kopf des Carnets, vorher und nachher. 1. Vorher: der violette Kopf trägt „Empfangen“, darunter stapeln sich drei farbige Bänder, tannengrün für den Adventskalenner, cremefarben für das Thema des Tages, blassgrün für die drei fast erworbenen Karten. 2. Nachher: eine Überschrift „Heute“ und eine einzige Papierkarte mit den drei Neuigkeiten und der Zeile „Empfangen“, dann „Ihre Karten“ über der Zahl und der Sammlung.",
+   "image_legende": "Vier farbige Rufe werden zu einer Karte, und die Sammlung beginnt weiter oben.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.8.0"
+  },
   {
    "version": "74.7.0",
    "date": "2026-12-22",
@@ -177,40 +207,6 @@
    "image_alt": "Zwei Bildschirme. 1. Spiller: das Band „Mäi Carnet“, dann die acht Spiele als gemalte Bilder, jedes mit einer Szene aus dem Spiel und dem Namen auf einem Holzschild. 2. Der Startbildschirm: die zu wiederholenden Karten, dann ein Band „SPIELEN“, in dem dieselben Bilder laufen, Wuertlück zuerst.",
    "image_legende": "Man erkennt das Spiel, bevor man seinen Namen gelesen hat.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.3.0"
-  },
-  {
-   "version": "74.2.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "„Ihre Tastatur schläft“",
-       "texte": "Wenn sich nicht mehr die luxemburgische Tastatur öffnet, sobald Sie schreiben, erklärt die Seite das nicht mehr in drei Absätzen: Sie zeigt die schlafende Tastatur, den Namen, den Sie in der Android-Liste wählen müssen, und eine einzige Schaltfläche, „Aufwecken“."
-      },
-      {
-       "titre": "Die Korrektur lässt sich leichter einrichten",
-       "texte": "Die drei Berührungen auf dem Android-Bildschirm stehen nummeriert untereinander, statt in einem Absatz in Kleinschrift unterzugehen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_reveil_7420.png",
-     "alt": "Der Bildschirm „Ihre Tastatur schläft“: der Titel, drei Markierungen (installiert, auszuwählen, Korrektur), ein Hinweis mit der Zeile „De Lëtzebuerger Clavier“, die in der Android-Liste zu wählen ist, die rote Schaltfläche „Aufwecken“ und unten die grau gezeichnete, schlafende Tastatur.",
-     "legende": "Wenn sie sich nicht mehr öffnet, zeigt sich die Tastatur schlafend."
-    }
-   ],
-   "image": "Screenshots/lux_reveil_7420.png",
-   "image_alt": "Der Bildschirm „Ihre Tastatur schläft“: der Titel, drei Markierungen (installiert, auszuwählen, Korrektur), ein Hinweis mit der Zeile „De Lëtzebuerger Clavier“, die in der Android-Liste zu wählen ist, die rote Schaltfläche „Aufwecken“ und unten die grau gezeichnete, schlafende Tastatur.",
-   "image_legende": "Wenn sie sich nicht mehr öffnet, zeigt sich die Tastatur schlafend.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.2.0"
   }
  ]
 }

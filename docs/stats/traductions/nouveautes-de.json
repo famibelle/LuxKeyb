@@ -3467,5 +3467,25 @@
         "legende": "Die Reise ist zu Ihrem Fortschritt gezogen, und ihre Karte liest sich auf einen Blick."
       }
     ]
+  },
+  "74.8.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Das Carnet öffnet sich auf Ihre Karten",
+            "texte": "Die Neuigkeiten des Tages (der Adventskalender, das Thema, die Karten, denen eine Wiederholung zum Erwerb fehlt) und „Empfangen“ stehen jetzt auf einer einzigen Papierkarte statt auf drei farbigen Bändern und einer Schaltfläche im violetten Kopf. Zeilen, die nichts zu sagen haben, verschwinden, und die Sammlung beginnt weiter oben."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der Kopf des Carnets, vorher und nachher. 1. Vorher: der violette Kopf trägt „Empfangen“, darunter stapeln sich drei farbige Bänder, tannengrün für den Adventskalenner, cremefarben für das Thema des Tages, blassgrün für die drei fast erworbenen Karten. 2. Nachher: eine Überschrift „Heute“ und eine einzige Papierkarte mit den drei Neuigkeiten und der Zeile „Empfangen“, dann „Ihre Karten“ über der Zahl und der Sammlung.",
+        "legende": "Vier farbige Rufe werden zu einer Karte, und die Sammlung beginnt weiter oben."
+      }
+    ]
   }
 }

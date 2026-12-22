@@ -3467,5 +3467,25 @@
         "legende": "A viagem juntou-se ao seu progresso, e o seu mapa lê-se num relance."
       }
     ]
+  },
+  "74.8.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "O carnet abre nas suas cartas",
+            "texte": "As novidades do dia (o calendário do Advento, o tema, as cartas a uma revisão de serem adquiridas) e «Receber» ficam agora numa única carta de papel, em vez de três faixas coloridas e um botão no cabeçalho roxo. As linhas que nada têm a dizer desaparecem, e a coleção começa mais acima."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O topo do carnet, antes e depois. 1. Antes: o cabeçalho roxo tem «Receber», depois empilham-se três faixas coloridas, verde-escuro para o Adventskalenner, creme para o tema do dia, verde-claro para as três cartas quase adquiridas. 2. Depois: um sobretítulo «Hoje» e uma única carta de papel com as três novidades e a linha «Receber», depois «As suas cartas» por cima da contagem e da coleção.",
+        "legende": "Quatro apelos coloridos tornam-se uma carta, e a coleção começa mais acima."
+      }
+    ]
   }
 }

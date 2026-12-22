@@ -3467,5 +3467,25 @@
         "legende": "The journey has joined your progress, and its map reads at a glance."
       }
     ]
+  },
+  "74.8.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The carnet opens on your cards",
+            "texte": "Today's news (the Advent calendar, the theme, the cards one review from being learnt) and “Receive” now sit on a single sheet of paper instead of three coloured bands and a button in the purple header. Lines with nothing to say disappear, and the collection starts higher up."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The top of the carnet, before and after. 1. Before: the purple header carries “Receive”, then three coloured bands stack up, fir green for the Adventskalenner, cream for the theme of the day, pale green for the three cards almost learnt. 2. After: a “Today” overline and a single sheet of paper carrying the three pieces of news and the “Receive” line, then “Your cards” above the count and the collection.",
+        "legende": "Four coloured calls become one card, and the collection starts higher up."
+      }
+    ]
   }
 }
