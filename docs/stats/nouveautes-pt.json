@@ -1,9 +1,60 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.9.0",
+ "derniere_version": "74.10.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.10.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "A ajuda abre em ecrã inteiro",
+       "texte": "O menu « Ajuda » já não é uma caixa cinzenta no meio do ecrã, com o último assunto cortado. É um ecrã da aplicação, com « Toda a visita » no topo e os assuntos arrumados por tema em cartões de papel."
+      },
+      {
+       "titre": "Os filtros do caderno cabem numa só linha",
+       "texte": "Os jogos passam para trás de um botão « Jogos », que abre a sua lista com o número de cartas que cada um lhe deu. As suas cartas começam mais acima."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "O nome de um jogo lê-se melhor no seu botão",
+       "texte": "Sobre o verde do Zuelwuert e o dourado das cartas de presente, o branco era demasiado pálido."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_aide_74100.png",
+     "alt": "O menu « Ajuda », antes e depois. 1. Antes: uma caixa de diálogo cinzenta do sistema, no meio do ecrã escurecido; os assuntos seguem-se sem separação, o último está cortado em baixo, e o único botão diz « CANCELAR » em maiúsculas. 2. Depois: um ecrã inteiro sobre o cartão da aplicação, uma seta de retorno ao lado do título « Aide », um botão vermelho « Toda a visita » seguido de « oito etapas, dois minutos », depois os assuntos arrumados por grupo (O teclado, As cartas, A aplicação) em cartões de papel, uma seta no fim de cada linha, e « Fechar » ao fundo.",
+     "legende": "A ajuda é um ecrã da aplicação, e já não uma caixa do sistema."
+    },
+    {
+     "image": "Screenshots/lux_filtres_74100.png",
+     "alt": "Os filtros do caderno, antes e depois. 1. Antes: sob a pesquisa, duas linhas de botões, os jogos (Todos, Wuertsich, Wuertmix, Wuertriet) e depois as ordenações (Recente, A → Z, Raridade, Prateleira, Séries); a primeira carta começa abaixo das duas. 2. Depois: uma só linha, um botão « Jogos » com a sua seta, um filete, depois as mesmas ordenações; a primeira carta começa 95 pixels mais acima.",
+     "legende": "Uma linha de filtros em vez de duas: as suas cartas começam mais acima."
+    }
+   ],
+   "image": "Screenshots/lux_aide_74100.png",
+   "image_alt": "O menu « Ajuda », antes e depois. 1. Antes: uma caixa de diálogo cinzenta do sistema, no meio do ecrã escurecido; os assuntos seguem-se sem separação, o último está cortado em baixo, e o único botão diz « CANCELAR » em maiúsculas. 2. Depois: um ecrã inteiro sobre o cartão da aplicação, uma seta de retorno ao lado do título « Aide », um botão vermelho « Toda a visita » seguido de « oito etapas, dois minutos », depois os assuntos arrumados por grupo (O teclado, As cartas, A aplicação) em cartões de papel, uma seta no fim de cada linha, e « Fechar » ao fundo.",
+   "image_legende": "A ajuda é um ecrã da aplicação, e já não uma caixa do sistema.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.10.0"
+  },
   {
    "version": "74.9.0",
    "date": "2026-12-22",
@@ -173,36 +224,6 @@
    "image_alt": "Dois ecrãs do dicionário Wierderbuch. 1. A chegada: o campo de pesquisa e depois a palavra do dia «goen» num cartão azul-escuro, com o seu sentido «andar, ir, ir-se embora», a menção «Verbo», uma frase de exemplo e a sua tradução, e a seguir duas linhas: «As palavras mais comuns» e «As palavras dos seus cartões». 2. Uma delas aberta: a lista das palavras mais comuns, cada uma com a sua classe e o seu sentido.",
    "image_legende": "O dicionário abre com uma palavra para ler, não com um campo vazio.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.5.0"
-  },
-  {
-   "version": "74.4.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Uma partida ocupa todo o ecrã",
-       "texte": "A faixa de cima e a barra de baixo afastam-se durante o jogo: a grelha, as letras e os botões recuperam o espaço que elas ocupavam. Volta-se à escolha dos jogos pela seta, no canto superior esquerdo do jogo."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pleinecran_7440.png",
-     "alt": "Duas partidas a decorrer, cada uma em todo o ecrã, sem faixa em cima nem barra em baixo. 1. Wuertmix: uma seta de regresso, o nome do jogo, o caderno, depois a mesa e as letras de madeira. 2. Wuertlück: a mesma seta, as três dificuldades, a frase com espaço em branco e as suas quatro respostas.",
-     "legende": "A partida tem o ecrã só para si; sai-se pela seta."
-    }
-   ],
-   "image": "Screenshots/lux_pleinecran_7440.png",
-   "image_alt": "Duas partidas a decorrer, cada uma em todo o ecrã, sem faixa em cima nem barra em baixo. 1. Wuertmix: uma seta de regresso, o nome do jogo, o caderno, depois a mesa e as letras de madeira. 2. Wuertlück: a mesma seta, as três dificuldades, a frase com espaço em branco e as suas quatro respostas.",
-   "image_legende": "A partida tem o ecrã só para si; sai-se pela seta.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.4.0"
   }
  ]
 }

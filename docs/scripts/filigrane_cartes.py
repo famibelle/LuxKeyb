@@ -25,7 +25,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 TEXTE = "LuxKeyb"
-FONDS = ((245, 245, 245), (255, 251, 242))
+# Depuis la 74.0.0 le carnet est posé sur le carton `Matiere.FOND`, et non
+# plus sur le gris : sans lui, aucun pixel ne passait pour du fond et la
+# capture entière était prise pour une seule carte, d'où un « LuxKeyb »
+# géant en travers de l'écran.
+FONDS = ((245, 245, 245), (255, 251, 242), (237, 230, 218))
 POLICE = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 # Un pixel s'écarte du fond au-delà de cette distance (somme des trois canaux).
 ECART = 24

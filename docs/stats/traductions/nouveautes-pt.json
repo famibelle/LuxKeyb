@@ -3511,5 +3511,42 @@
         "legende": "Escolhe-se o teclado vendo-o, não lendo o seu nome."
       }
     ]
+  },
+  "74.10.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "A ajuda abre em ecrã inteiro",
+            "texte": "O menu « Ajuda » já não é uma caixa cinzenta no meio do ecrã, com o último assunto cortado. É um ecrã da aplicação, com « Toda a visita » no topo e os assuntos arrumados por tema em cartões de papel."
+          },
+          {
+            "titre": "Os filtros do caderno cabem numa só linha",
+            "texte": "Os jogos passam para trás de um botão « Jogos », que abre a sua lista com o número de cartas que cada um lhe deu. As suas cartas começam mais acima."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "O nome de um jogo lê-se melhor no seu botão",
+            "texte": "Sobre o verde do Zuelwuert e o dourado das cartas de presente, o branco era demasiado pálido."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O menu « Ajuda », antes e depois. 1. Antes: uma caixa de diálogo cinzenta do sistema, no meio do ecrã escurecido; os assuntos seguem-se sem separação, o último está cortado em baixo, e o único botão diz « CANCELAR » em maiúsculas. 2. Depois: um ecrã inteiro sobre o cartão da aplicação, uma seta de retorno ao lado do título « Aide », um botão vermelho « Toda a visita » seguido de « oito etapas, dois minutos », depois os assuntos arrumados por grupo (O teclado, As cartas, A aplicação) em cartões de papel, uma seta no fim de cada linha, e « Fechar » ao fundo.",
+        "legende": "A ajuda é um ecrã da aplicação, e já não uma caixa do sistema."
+      },
+      {
+        "alt": "Os filtros do caderno, antes e depois. 1. Antes: sob a pesquisa, duas linhas de botões, os jogos (Todos, Wuertsich, Wuertmix, Wuertriet) e depois as ordenações (Recente, A → Z, Raridade, Prateleira, Séries); a primeira carta começa abaixo das duas. 2. Depois: uma só linha, um botão « Jogos » com a sua seta, um filete, depois as mesmas ordenações; a primeira carta começa 95 pixels mais acima.",
+        "legende": "Uma linha de filtros em vez de duas: as suas cartas começam mais acima."
+      }
+    ]
   }
 }

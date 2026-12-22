@@ -1,9 +1,60 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.9.0",
+ "derniere_version": "74.10.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.10.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "Help now opens full screen",
+       "texte": "The “Help” menu is no longer a grey box sitting in the middle of the screen with its last topic cut off. It is a screen of the app, with “The whole tour” at the top and the topics grouped by theme on paper cards."
+      },
+      {
+       "titre": "The carnet filters fit on one row",
+       "texte": "The games move behind a “Games” chip, which opens their list with the number of cards each one has given you. Your cards start higher up."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "A game's name reads better on its chip",
+       "texte": "On Zuelwuert's green and the gold of gift cards, the white was too pale."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_aide_74100.png",
+     "alt": "The “Help” menu, before and after. 1. Before: a grey system dialog box sitting in the middle of the dimmed screen; the topics follow one another with no separation, the last one is cut off at the bottom, and the only button reads “CANCEL” in capitals. 2. After: a whole screen on the app's card stock, a back chevron beside the title “Aide”, a red “The whole tour” button followed by “eight steps, two minutes”, then the topics grouped (The keyboard, The cards, The app) on paper cards, a chevron at the end of each line, and “Close” at the foot.",
+     "legende": "Help is a screen of the app, no longer a box from the system."
+    },
+    {
+     "image": "Screenshots/lux_filtres_74100.png",
+     "alt": "The carnet filters, before and after. 1. Before: below the search field, two rows of chips, the games (All, Wuertsich, Wuertmix, Wuertriet) then the sorts (Recent, A → Z, Rarity, Shelf, Series); the first card starts below both. 2. After: a single row, a “Games” chip with its chevron, a hairline, then the same sorts; the first card starts 95 pixels higher.",
+     "legende": "One row of filters instead of two: your cards start higher up."
+    }
+   ],
+   "image": "Screenshots/lux_aide_74100.png",
+   "image_alt": "The “Help” menu, before and after. 1. Before: a grey system dialog box sitting in the middle of the dimmed screen; the topics follow one another with no separation, the last one is cut off at the bottom, and the only button reads “CANCEL” in capitals. 2. After: a whole screen on the app's card stock, a back chevron beside the title “Aide”, a red “The whole tour” button followed by “eight steps, two minutes”, then the topics grouped (The keyboard, The cards, The app) on paper cards, a chevron at the end of each line, and “Close” at the foot.",
+   "image_legende": "Help is a screen of the app, no longer a box from the system.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.10.0"
+  },
   {
    "version": "74.9.0",
    "date": "2026-12-22",
@@ -173,36 +224,6 @@
    "image_alt": "Two screens of the Wierderbuch dictionary. 1. The landing: the search field, then the word of the day “goen” on a navy card, with its meaning “to walk, to go, to leave”, the label “Verb”, an example sentence and its translation, then two rows: “The most common words” and “The words on your cards”. 2. One of them opened: the list of the most common words, each with its part of speech and its meaning.",
    "image_legende": "The dictionary opens on a word to read, not on an empty field.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.5.0"
-  },
-  {
-   "version": "74.4.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "A game takes the whole screen",
-       "texte": "The top banner and the bottom bar step aside while you play: the grid, the letters and the buttons get back the room they were taking. You return to the list of games with the arrow at the top left of the game."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pleinecran_7440.png",
-     "alt": "Two games in progress, each on the whole screen, with no banner at the top and no bar at the bottom. 1. Wuertmix: a back arrow, the name of the game, the notebook, then the table and the wooden letters. 2. Wuertlück: the same arrow, the three difficulties, the gapped sentence and its four answers.",
-     "legende": "The game has the screen to itself; the arrow takes you out."
-    }
-   ],
-   "image": "Screenshots/lux_pleinecran_7440.png",
-   "image_alt": "Two games in progress, each on the whole screen, with no banner at the top and no bar at the bottom. 1. Wuertmix: a back arrow, the name of the game, the notebook, then the table and the wooden letters. 2. Wuertlück: the same arrow, the three difficulties, the gapped sentence and its four answers.",
-   "image_legende": "The game has the screen to itself; the arrow takes you out.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.4.0"
   }
  ]
 }

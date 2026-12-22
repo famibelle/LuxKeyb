@@ -1574,5 +1574,19 @@
         "legende": "On choisit son clavier en le voyant, pas en lisant son nom."
       }
     ]
+  },
+  "74.10.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_aide_74100.png",
+        "alt": "Le menu « Aide », avant et après. 1. Avant : une boîte de dialogue grise du système, posée au milieu de l'écran assombri ; les sujets se suivent sans séparation, le dernier est coupé en bas, et le seul bouton dit « ANNULER » en majuscules. 2. Après : un écran entier sur le carton de l'application, un chevron de retour à côté du titre « Aide », un bouton rouge « Toute la visite » suivi de « huit étapes, deux minutes », puis les sujets rangés par groupe (Le clavier, Les cartes, L'application) sur des cartes de papier, un chevron au bout de chaque ligne, et « Fermer » au pied.",
+        "legende": "L'aide est un écran de l'application, et non plus une boîte du système."
+      },
+      {
+        "image": "Screenshots/lux_filtres_74100.png",
+        "alt": "Les filtres du carnet, avant et après. 1. Avant : sous la recherche, deux rangées de puces, les jeux (Tous, Wuertsich, Wuertmix, Wuertriet) puis les tris (Récent, A → Z, Rareté, Étagère, Séries) ; la première carte commence sous les deux. 2. Après : une seule rangée, une puce « Jeux » avec son chevron, un filet, puis les mêmes tris ; la première carte commence 95 pixels plus haut.",
+        "legende": "Une rangée de filtres au lieu de deux : vos cartes commencent plus haut."
+      }
+    ]
   }
 }

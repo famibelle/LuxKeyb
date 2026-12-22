@@ -1,9 +1,60 @@
 {
  "genere_le": "2026-12-22",
- "derniere_version": "74.9.0",
+ "derniere_version": "74.10.0",
  "derniere_date": "2026-12-22",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "74.10.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Die Hilfe öffnet sich im Vollbild",
+       "texte": "Das Menü „Hilfe“ ist kein graues Kästchen mehr mitten auf dem Bildschirm, dessen letztes Thema abgeschnitten war. Es ist ein Bildschirm der App, mit „Die ganze Tour“ oben und den Themen nach Gruppen auf Papierkarten."
+      },
+      {
+       "titre": "Die Filter des Heftes passen in eine Reihe",
+       "texte": "Die Spiele stehen hinter einer Schaltfläche „Spiele“, die ihre Liste öffnet, mit der Anzahl der Karten, die jedes Spiel Ihnen gegeben hat. Ihre Karten beginnen weiter oben."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Der Name eines Spiels liest sich besser auf seiner Schaltfläche",
+       "texte": "Auf dem Grün von Zuelwuert und dem Gold der Geschenkkarten war das Weiß zu blass."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_aide_74100.png",
+     "alt": "Das Menü „Hilfe“, vorher und nachher. 1. Vorher: ein graues Systemdialogfeld mitten auf dem abgedunkelten Bildschirm; die Themen folgen ohne Trennung aufeinander, das letzte ist unten abgeschnitten, und die einzige Schaltfläche heißt „ABBRECHEN“ in Großbuchstaben. 2. Nachher: ein ganzer Bildschirm auf dem Karton der App, ein Zurück-Pfeil neben dem Titel „Aide“, eine rote Schaltfläche „Die ganze Tour“ gefolgt von „acht Schritte, zwei Minuten“, dann die Themen nach Gruppen (Die Tastatur, Die Karten, Die App) auf Papierkarten, ein Pfeil am Ende jeder Zeile und „Schließen“ am Fuß.",
+     "legende": "Die Hilfe ist ein Bildschirm der App und kein Kästchen des Systems mehr."
+    },
+    {
+     "image": "Screenshots/lux_filtres_74100.png",
+     "alt": "Die Filter des Heftes, vorher und nachher. 1. Vorher: unter der Suche zwei Reihen von Schaltflächen, die Spiele (Alle, Wuertsich, Wuertmix, Wuertriet) und dann die Sortierungen (Neu, A → Z, Seltenheit, Regal, Serien); die erste Karte beginnt unter beiden. 2. Nachher: eine einzige Reihe, eine Schaltfläche „Spiele“ mit ihrem Pfeil, eine feine Linie, dann dieselben Sortierungen; die erste Karte beginnt 95 Pixel höher.",
+     "legende": "Eine Reihe Filter statt zwei: Ihre Karten beginnen weiter oben."
+    }
+   ],
+   "image": "Screenshots/lux_aide_74100.png",
+   "image_alt": "Das Menü „Hilfe“, vorher und nachher. 1. Vorher: ein graues Systemdialogfeld mitten auf dem abgedunkelten Bildschirm; die Themen folgen ohne Trennung aufeinander, das letzte ist unten abgeschnitten, und die einzige Schaltfläche heißt „ABBRECHEN“ in Großbuchstaben. 2. Nachher: ein ganzer Bildschirm auf dem Karton der App, ein Zurück-Pfeil neben dem Titel „Aide“, eine rote Schaltfläche „Die ganze Tour“ gefolgt von „acht Schritte, zwei Minuten“, dann die Themen nach Gruppen (Die Tastatur, Die Karten, Die App) auf Papierkarten, ein Pfeil am Ende jeder Zeile und „Schließen“ am Fuß.",
+   "image_legende": "Die Hilfe ist ein Bildschirm der App und kein Kästchen des Systems mehr.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.10.0"
+  },
   {
    "version": "74.9.0",
    "date": "2026-12-22",
@@ -173,36 +224,6 @@
    "image_alt": "Zwei Bildschirme des Wörterbuchs Wierderbuch. 1. Die Startansicht: das Suchfeld, dann das Wort des Tages „goen“ auf einer nachtblauen Karte, mit seiner Bedeutung „gehen, fahren, weggehen“, der Angabe „Verb“, einem Beispielsatz und dessen Übersetzung, danach zwei Zeilen: „Die häufigsten Wörter“ und „Die Wörter Ihrer Karten“. 2. Eine davon geöffnet: die Liste der häufigsten Wörter, jedes mit Wortart und Bedeutung.",
    "image_legende": "Das Wörterbuch öffnet sich mit einem Wort zum Lesen, nicht mit einem leeren Feld.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.5.0"
-  },
-  {
-   "version": "74.4.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Eine Partie nimmt den ganzen Bildschirm ein",
-       "texte": "Das Band oben und die Leiste unten treten während des Spiels zurück: Gitter, Buchstaben und Schaltflächen bekommen den Platz zurück, den jene beanspruchten. Zur Spieleauswahl geht es über den Pfeil links oben im Spiel."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_pleinecran_7440.png",
-     "alt": "Zwei laufende Partien, jede auf dem ganzen Bildschirm, ohne Band oben und ohne Leiste unten. 1. Wuertmix: ein Zurück-Pfeil, der Name des Spiels, das Kartenheft, dann der Tisch und die Holzbuchstaben. 2. Wuertlück: derselbe Pfeil, die drei Schwierigkeiten, der Lückensatz und seine vier Antworten.",
-     "legende": "Die Partie hat den Bildschirm für sich; der Pfeil führt hinaus."
-    }
-   ],
-   "image": "Screenshots/lux_pleinecran_7440.png",
-   "image_alt": "Zwei laufende Partien, jede auf dem ganzen Bildschirm, ohne Band oben und ohne Leiste unten. 1. Wuertmix: ein Zurück-Pfeil, der Name des Spiels, das Kartenheft, dann der Tisch und die Holzbuchstaben. 2. Wuertlück: derselbe Pfeil, die drei Schwierigkeiten, der Lückensatz und seine vier Antworten.",
-   "image_legende": "Die Partie hat den Bildschirm für sich; der Pfeil führt hinaus.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.4.0"
   }
  ]
 }
