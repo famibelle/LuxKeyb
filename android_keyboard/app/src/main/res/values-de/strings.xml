@@ -976,6 +976,8 @@
         <item quantity="one">%1$d von %2$d Stern in %3$s</item>
         <item quantity="other">%1$d von %2$d Sternen in %3$s</item>
     </plurals>
+    <string name="ks_propositions_francais_detail">eine zweite Reihe, in Blau</string>
+    <string name="ks_sons_cartes_detail">wenn Sie eine Karte gewinnen</string>
     <string name="carnet_aujourdhui">HEUTE</string>
     <string name="carnet_vos_cartes">IHRE KARTEN</string>
     <string name="mai_ce_que_vous_jouez">WAS SIE SPIELEN</string>

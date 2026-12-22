@@ -37,6 +37,9 @@ class KeyboardSettingsActivity : AppCompatActivity() {
     companion object {
         private const val TAG = "KeyboardSettings"
         private const val BLEU = "#0080FF"
+
+        /** Le rouge du drapeau : ce qui est allumé, ici comme ailleurs. */
+        private const val ROUGE = "#ED2939"
         private const val ENCRE = "#333333"
         private const val ENCRE_DOUCE = "#666666"
     }
@@ -51,7 +54,7 @@ class KeyboardSettingsActivity : AppCompatActivity() {
 
         val racine = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
         }
         racine.addView(bandeau())
         racine.addView(ScrollView(this).apply {
@@ -72,23 +75,29 @@ class KeyboardSettingsActivity : AppCompatActivity() {
         )
     }
 
-    /** Bandeau bleu avec la flèche de retour, repris de l'écran principal. */
+    /**
+     * Le titre et le chevron de sortie, posés sur le carton (74.9.0).
+     *
+     * Le bandeau bleu venait du clavier créole : il n'est ni le rouge ni le
+     * bleu du drapeau, et il faisait de cette page la seule de l'appli à
+     * porter une barre de couleur.
+     */
     private fun bandeau(): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         )
-        setBackgroundColor(Color.parseColor(BLEU))
+        setBackgroundColor(Matiere.couleur(Matiere.FOND))
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(8), dp(12), dp(16), dp(12))
+        setPadding(dp(8), dp(10), dp(16), dp(8))
 
         addView(TextView(this@KeyboardSettingsActivity).apply {
-            text = "←"
-            textSize = 24f
-            setTextColor(Color.WHITE)
+            text = "\u2039"
+            textSize = 26f
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
             gravity = Gravity.CENTER
-            // Cible confortable : cette flèche est le seul moyen de sortir.
+            // Cible confortable : ce chevron est le seul moyen de sortir.
             minWidth = dp(48)
             minHeight = dp(48)
             contentDescription = getString(R.string.retour)
@@ -99,8 +108,8 @@ class KeyboardSettingsActivity : AppCompatActivity() {
 
         addView(TextView(this@KeyboardSettingsActivity).apply {
             text = getString(R.string.ks_titre)
-            textSize = 20f
-            setTextColor(Color.WHITE)
+            textSize = 22f
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
             setTypeface(null, Typeface.BOLD)
             setPadding(dp(8), 0, 0, 0)
         })
@@ -112,21 +121,28 @@ class KeyboardSettingsActivity : AppCompatActivity() {
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
-        setPadding(dp(16), dp(16), dp(16), dp(24))
+        setBackgroundColor(Matiere.couleur(Matiere.FOND))
+        setPadding(dp(16), dp(8), dp(16), dp(24))
 
-        addView(carte().apply {
-            addView(titreSection(R.string.ks_apparence))
-            addView(explication(R.string.ks_apparence_intro))
-            addView(choixTheme())
-            addView(explication(R.string.ks_apparence_note))
-        })
+        // L'apparence et la disposition se voient : on les choisit en
+        // vignettes plutôt qu'en lisant trois noms (74.9.0). Voir
+        // [VignetteClavier].
+        addView(titreSection(R.string.ks_apparence))
+        addView(explication(R.string.ks_apparence_intro))
+        addView(vignettesTheme())
+        addView(explication(R.string.ks_apparence_note))
         addView(espacement())
 
+        addView(titreSection(R.string.ks_disposition))
+        addView(explication(R.string.ks_disposition_intro))
+        addView(vignettesDisposition())
+        addView(explication(R.string.ks_disposition_note))
+        addView(espacement())
+
+        // Un seul bloc pour tout ce qui se règle par oui ou non : les
+        // propositions, les deux retours de frappe et les sons des cartes
+        // vivaient dans trois cartes à titre, chacune suivie de sa note.
         addView(carte().apply {
-            addView(titreSection(R.string.ks_disposition))
-            addView(explication(R.string.ks_disposition_intro))
-            addView(choixDisposition())
-            addView(explication(R.string.ks_disposition_note))
             // Sur tablette seulement : un téléphone couché n'a pas la largeur
             // d'un clavier coupé en deux.
             if (KeyboardLayoutManager.isTablet(this@KeyboardSettingsActivity)) {
@@ -136,70 +152,54 @@ class KeyboardSettingsActivity : AppCompatActivity() {
                 ) { actif ->
                     KeyboardPreferences.setClavierScinde(this@KeyboardSettingsActivity, actif)
                 })
-                addView(explication(R.string.ks_clavier_scinde_note))
+                addView(filet())
             }
-        })
-        addView(espacement())
-
-        addView(carte().apply {
-            addView(titreSection(R.string.ks_suggestions))
-            addView(explication(R.string.ks_suggestions_intro))
             addView(interrupteur(
                 R.string.ks_propositions_francais,
-                KeyboardPreferences.propositionsFrancais(this@KeyboardSettingsActivity)
+                KeyboardPreferences.propositionsFrancais(this@KeyboardSettingsActivity),
+                R.string.ks_propositions_francais_detail
             ) { actif ->
                 KeyboardPreferences.setPropositionsFrancais(this@KeyboardSettingsActivity, actif)
                 Log.d(TAG, "Propositions en français : $actif")
             })
-            addView(explication(R.string.ks_suggestions_note))
-        })
-        addView(espacement())
-
-        addView(carte().apply {
-            addView(titreSection(R.string.ks_retour_frappe))
-            addView(explication(R.string.ks_retour_frappe_intro))
+            addView(filet())
             addView(interrupteur(
                 R.string.ks_vibration,
                 KeyboardPreferences.hapticEnabled(this@KeyboardSettingsActivity)
             ) { actif ->
                 KeyboardPreferences.setHapticEnabled(this@KeyboardSettingsActivity, actif)
             })
+            addView(filet())
             addView(interrupteur(
                 R.string.ks_son,
                 KeyboardPreferences.soundEnabled(this@KeyboardSettingsActivity)
             ) { actif ->
                 KeyboardPreferences.setSoundEnabled(this@KeyboardSettingsActivity, actif)
             })
-            addView(explication(R.string.ks_retour_frappe_note))
-        })
-        addView(espacement())
-
-        // Les sons du carnet, séparés du son des touches : quelqu'un peut
-        // vouloir taper en silence et entendre quand même ce qu'il gagne.
-        // Voir [com.example.kreyolkeyboard.carnet.Sensations].
-        addView(carte().apply {
-            addView(titreSection(R.string.ks_cartes))
+            addView(filet())
+            // Les sons du carnet, séparés du son des touches : quelqu'un peut
+            // vouloir taper en silence et entendre quand même ce qu'il gagne.
+            // Voir [com.example.kreyolkeyboard.carnet.Sensations].
             addView(interrupteur(
                 R.string.ks_sons_cartes,
-                KeyboardPreferences.sonsCartes(this@KeyboardSettingsActivity)
+                KeyboardPreferences.sonsCartes(this@KeyboardSettingsActivity),
+                R.string.ks_sons_cartes_detail
             ) { actif ->
                 KeyboardPreferences.setSonsCartes(this@KeyboardSettingsActivity, actif)
             })
-            addView(explication(R.string.ks_sons_cartes_note))
         })
         addView(espacement())
 
-        addView(carte().apply {
-            addView(titreSection(R.string.ks_appui_long))
-            addView(explication(R.string.ks_appui_long_intro))
-            addView(choixDelaiAppuiLong())
-            addView(explication(R.string.ks_appui_long_note))
-        })
+        addView(titreSection(R.string.ks_appui_long))
+        addView(explication(R.string.ks_appui_long_intro))
+        addView(carte().apply { addView(choixDelaiAppuiLong()) })
+        addView(explication(R.string.ks_appui_long_note))
         addView(espacement())
 
-        addView(carte().apply {
-            addView(titreSection(R.string.ks_emojis))
-            addView(explication(R.string.ks_emojis_intro))
+        addView(titreSection(R.string.ks_emojis))
+        addView(explication(R.string.ks_emojis_intro))
+        addView(LinearLayout(this@KeyboardSettingsActivity).apply {
+            orientation = LinearLayout.VERTICAL
             addView(boutonSecondaire(R.string.ks_emojis_vider) {
                 EmojiRecents.vider(this@KeyboardSettingsActivity)
                 Toast.makeText(
@@ -211,12 +211,10 @@ class KeyboardSettingsActivity : AppCompatActivity() {
         })
         addView(espacement())
 
-        addView(carte().apply {
-            addView(titreSection(R.string.ks_langue))
-            addView(explication(R.string.ks_langue_intro))
-            addView(choixLangue())
-            addView(explication(R.string.ks_langue_note))
-        })
+        addView(titreSection(R.string.ks_langue))
+        addView(explication(R.string.ks_langue_intro))
+        addView(carte().apply { addView(choixLangue()) })
+        addView(explication(R.string.ks_langue_note))
     }
 
     /**
@@ -230,8 +228,9 @@ class KeyboardSettingsActivity : AppCompatActivity() {
             text = libelle
             textSize = 15f
             isAllCaps = false
-            setTextColor(Color.parseColor(BLEU))
-            setBackgroundColor(Color.parseColor("#F1F5F9"))
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
+            background = Matiere.pilule(this@KeyboardSettingsActivity, Matiere.CREUX, 22f)
+            stateListAnimator = null
             setPadding(dp(16), dp(12), dp(16), dp(12))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -322,7 +321,7 @@ class KeyboardSettingsActivity : AppCompatActivity() {
                 id = View.generateViewId()
                 text = libelle(option)
                 textSize = 16f
-                setTextColor(Color.parseColor(ENCRE))
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
                 isChecked = option == actuel
                 setPadding(dp(8), dp(12), 0, dp(12))
                 buttonTintList = ColorStateList(
@@ -330,7 +329,7 @@ class KeyboardSettingsActivity : AppCompatActivity() {
                         intArrayOf(android.R.attr.state_checked),
                         intArrayOf(-android.R.attr.state_checked)
                     ),
-                    intArrayOf(Color.parseColor(BLEU), Color.parseColor("#757575"))
+                    intArrayOf(Color.parseColor(ROUGE), Color.parseColor("#9A9384"))
                 )
             })
         }
@@ -348,28 +347,137 @@ class KeyboardSettingsActivity : AppCompatActivity() {
 
     private fun carte(): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setBackgroundColor(Color.WHITE)
-        setPadding(dp(16), dp(16), dp(16), dp(16))
+        background = Matiere.papier(this@KeyboardSettingsActivity, 16f)
+        setPadding(dp(16), dp(4), dp(16), dp(4))
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         )
     }
 
-    private fun titreSection(@StringRes texte: Int): TextView = TextView(this).apply {
-        setText(texte)
-        textSize = 17f
-        setTextColor(Color.parseColor(BLEU))
-        setTypeface(null, Typeface.BOLD)
-        setPadding(0, 0, 0, dp(4))
+    /** Le filet entre deux lignes d'une même carte. */
+    private fun filet(): View = View(this).apply {
+        setBackgroundColor(Matiere.couleur(Matiere.FILET))
+        layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(1)
+        )
     }
+
+    private fun titreSection(@StringRes texte: Int): TextView =
+        Matiere.surtitre(this, getString(texte))
 
     private fun explication(@StringRes texte: Int): TextView = TextView(this).apply {
         setText(texte)
-        textSize = 14f
-        setTextColor(Color.parseColor(ENCRE_DOUCE))
+        textSize = 13f
+        setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
         setLineSpacing(0f, 1.3f)
-        setPadding(0, dp(4), 0, dp(4))
+        setPadding(0, dp(6), 0, dp(8))
+    }
+
+    /**
+     * Les trois apparences, en vignettes : la moitié droite de la première
+     * est sombre, puisqu'elle suit le téléphone.
+     */
+    private fun vignettesTheme(): View {
+        val disposition = KeyboardPreferences.disposition(this)
+        return rangeeDeVignettes(
+            KeyboardTheme.Mode.entries,
+            KeyboardPreferences.themeMode(this),
+            vignette = { mode ->
+                VignetteClavier(
+                    this, disposition,
+                    sombre = mode == KeyboardTheme.Mode.SOMBRE,
+                    mixte = mode == KeyboardTheme.Mode.SYSTEME
+                )
+            },
+            libelle = { getString(it.libelle) }
+        ) { mode ->
+            KeyboardPreferences.setThemeMode(this, mode)
+            Log.d(TAG, "Thème du clavier : ${mode.cle}")
+        }
+    }
+
+    /** Les deux dispositions, en vignettes : la différence se voit d'un coup. */
+    private fun vignettesDisposition(): View {
+        val sombre = KeyboardPreferences.themeMode(this) == KeyboardTheme.Mode.SOMBRE
+        return rangeeDeVignettes(
+            DispositionClavier.entries,
+            KeyboardPreferences.disposition(this),
+            vignette = { VignetteClavier(this, it, sombre) },
+            libelle = { getString(it.libelle) }
+        ) { disposition ->
+            KeyboardPreferences.setDisposition(this, disposition)
+            Log.d(TAG, "Disposition du clavier : ${disposition.cle}")
+            // Les vignettes du thème montrent la disposition choisie : l'écran
+            // se refait pour qu'elles suivent.
+            recreate()
+        }
+    }
+
+    /**
+     * Une rangée de vignettes : la choisie prend la plaque de bois, les
+     * autres le papier. Le libellé reste écrit, pour qui ne reconnaît pas
+     * une disposition à ses lettres et pour les lecteurs d'écran.
+     */
+    private fun <T> rangeeDeVignettes(
+        options: List<T>,
+        actuel: T,
+        vignette: (T) -> VignetteClavier,
+        libelle: (T) -> String,
+        onChoix: (T) -> Unit
+    ): View = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        val tuiles = mutableListOf<Pair<T, Pair<VignetteClavier, TextView>>>()
+        options.forEachIndexed { i, option ->
+            val vue = vignette(option)
+            val plaque = TextView(this@KeyboardSettingsActivity).apply {
+                text = libelle(option)
+                textSize = 13f
+                gravity = Gravity.CENTER
+                setPadding(dp(4), dp(7), dp(4), dp(7))
+                maxLines = 2
+            }
+            tuiles += option to (vue to plaque)
+            addView(LinearLayout(this@KeyboardSettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                ).apply { if (i > 0) marginStart = dp(8) }
+                isClickable = true
+                isFocusable = true
+                contentDescription = libelle(option)
+                addView(vue, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ))
+                addView(plaque, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ))
+                setOnClickListener {
+                    tuiles.forEach { (autre, vues) -> habillerTuile(vues, autre == option) }
+                    onChoix(option)
+                }
+            })
+        }
+        tuiles.forEach { (option, vues) -> habillerTuile(vues, option == actuel) }
+    }
+
+    /** La plaque d'une vignette : bois quand elle est choisie, papier sinon. */
+    private fun habillerTuile(vues: Pair<VignetteClavier, TextView>, choisie: Boolean) {
+        val (vignette, plaque) = vues
+        vignette.choisie = choisie
+        plaque.background = Matiere.pilule(
+            this, if (choisie) Matiere.BOIS else Matiere.PAPIER, 10f
+        )
+        plaque.setTextColor(
+            Matiere.couleur(if (choisie) Matiere.ENCRE_BOIS else Matiere.ENCRE_ATTENUEE)
+        )
+        plaque.setTypeface(null, if (choisie) Typeface.BOLD else Typeface.NORMAL)
     }
 
     /**
@@ -382,31 +490,59 @@ class KeyboardSettingsActivity : AppCompatActivity() {
     private fun interrupteur(
         @StringRes libelleRes: Int,
         actifAuDepart: Boolean,
+        @StringRes detailRes: Int? = null,
         onChange: (Boolean) -> Unit
-    ): View = Switch(this).apply {
+    ): View {
         val libelle = getString(libelleRes)
-        text = libelle
-        textSize = 16f
-        setTextColor(Color.parseColor(ENCRE))
-        isChecked = actifAuDepart
-        setPadding(0, dp(14), 0, dp(14))
-        layoutParams = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        )
-        val etats = arrayOf(
-            intArrayOf(android.R.attr.state_checked),
-            intArrayOf(-android.R.attr.state_checked)
-        )
-        thumbTintList = ColorStateList(
-            etats, intArrayOf(Color.parseColor(BLEU), Color.parseColor("#BDBDBD"))
-        )
-        trackTintList = ColorStateList(
-            etats, intArrayOf(Color.parseColor("#90CAF9"), Color.parseColor("#757575"))
-        )
-        setOnCheckedChangeListener { _, coche ->
-            onChange(coche)
-            Log.d(TAG, "Réglage « $libelle » : $coche")
+        val bascule = Switch(this).apply {
+            isChecked = actifAuDepart
+            val etats = arrayOf(
+                intArrayOf(android.R.attr.state_checked),
+                intArrayOf(-android.R.attr.state_checked)
+            )
+            // Le rouge du drapeau pour ce qui est allumé, comme partout
+            // ailleurs dans l'appli ; le bleu venait du clavier créole.
+            thumbTintList = ColorStateList(
+                etats, intArrayOf(Color.parseColor(ROUGE), Color.parseColor("#F0EBE1"))
+            )
+            trackTintList = ColorStateList(
+                etats, intArrayOf(Color.parseColor("#F7A6AC"), Color.parseColor("#BBB4A6"))
+            )
+            setOnCheckedChangeListener { _, coche ->
+                onChange(coche)
+                Log.d(TAG, "Réglage « $libelle » : $coche")
+            }
+        }
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(12), 0, dp(12))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            addView(LinearLayout(this@KeyboardSettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+                addView(TextView(this@KeyboardSettingsActivity).apply {
+                    text = libelle
+                    textSize = 16f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE))
+                })
+                detailRes?.let { detail ->
+                    addView(TextView(this@KeyboardSettingsActivity).apply {
+                        setText(detail)
+                        textSize = 13f
+                        setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                    })
+                }
+            })
+            addView(bascule)
+            // Toute la ligne bascule, pas seulement l'interrupteur.
+            isClickable = true
+            setOnClickListener { bascule.toggle() }
         }
     }
 

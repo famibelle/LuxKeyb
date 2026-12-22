@@ -976,6 +976,8 @@
         <item quantity="one">%1$d Stär vun %2$d zu %3$s</item>
         <item quantity="other">%1$d Stären vun %2$d zu %3$s</item>
     </plurals>
+    <string name="ks_propositions_francais_detail">eng zweet Rei, a bloer Faarf</string>
+    <string name="ks_sons_cartes_detail">wann Dir eng Kaart gewannt</string>
     <string name="carnet_aujourdhui">HAUT</string>
     <string name="carnet_vos_cartes">ÄR KAARTEN</string>
     <string name="mai_ce_que_vous_jouez">WAT DIR SPILLT</string>

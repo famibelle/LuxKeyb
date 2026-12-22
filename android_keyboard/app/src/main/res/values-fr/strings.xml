@@ -976,6 +976,8 @@
         <item quantity="one">%1$d étoile sur %2$d à %3$s</item>
         <item quantity="other">%1$d étoiles sur %2$d à %3$s</item>
     </plurals>
+    <string name="ks_propositions_francais_detail">une seconde rangée, en bleu</string>
+    <string name="ks_sons_cartes_detail">quand vous gagnez une carte</string>
     <string name="carnet_aujourdhui">AUJOURD\'HUI</string>
     <string name="carnet_vos_cartes">VOS CARTES</string>
     <string name="mai_ce_que_vous_jouez">CE QUE VOUS JOUEZ</string>
