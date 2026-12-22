@@ -9,6 +9,17 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [74.1.0] - 2026-12-22
+
+### ✨ Nouveautés
+
+- **L'accueil montre vos cartes du jour au lieu de les compter.** Les trois premières cartes à revoir s'affichent telles qu'elles sont, avec leur paysage et leur mot ; le nombre passe à droite du titre.
+- **Le mot du jour passe en tête.** C'est le geste du jour, il prend deux secondes, et il est maintenant la première chose que l'on voit en ouvrant l'application.
+
+### 🐛 Corrections
+
+- **Plus de carte vide sur l'accueil.** La carte de progression y restait parfois sur ses points de suspension, le temps de lire votre historique : elle laisse la place, elle est déjà dans « Mäi Lëtzebuergesch ».
+
 ## [74.0.0] - 2026-12-22
 
 ### ✨ Nouveautés
