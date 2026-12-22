@@ -93,14 +93,14 @@ def visage(peau, iris='#4A2E1A', levres='#B5483F', sourcil='#3A2214', age=False,
 # ---------- le collier ----------
 # Les deux contours viennent de Natural Earth (domaine public), au 1/10 000 000, dans une boîte de 10 unités.
 PAYS = ('M0.1 -4.3L-0.1 -3.3L0.5 -1.8L0.6 -2.0L1.0 -1.1L1.6 -0.7L1.7 -0.4L2.0 -0.4L2.5 -0.0L3.5 0.2L3.3 0.9L3.4 1.3L2.6 2.1L2.7 2.3L2.1 3.3L2.1 4.8L0.7 4.2L-0.0 4.4L-0.3 4.9L-1.3 5.0L-1.6 4.4L-2.4 4.2L-2.8 3.7L-2.4 3.4L-2.3 3.2L-2.5 3.1L-2.0 2.3L-2.4 1.8L-2.3 1.3L-2.7 1.2L-2.9 0.5L-3.3 0.3L-3.4 -0.2L-3.3 -0.7L-3.1 -0.7L-3.5 -1.0L-3.1 -1.8L-2.6 -2.3L-2.7 -2.6L-2.4 -2.9L-2.1 -3.9L-1.5 -4.4L-1.3 -4.9L-1.0 -5.0L-0.6 -4.6L-0.2 -4.8Z',
-        'M5.0 -2.1L4.0 -1.6L3.8 -1.6L4.4 -2.1ZM2.5 3.2L2.2 3.7L1.5 4.0L1.1 3.9L0.8 3.2L1.6 2.2L2.1 2.5ZM-1.9 -1.4L-1.6 -2.2L-1.3 -2.4L-1.6 -2.8L-1.7 -3.5L-0.8 -4.3L-0.2 -3.8L-0.0 -2.8L0.4 -2.2L0.7 -2.0L1.3 -2.0L2.9 -0.9L2.0 -1.0L-0.8 -0.3L-1.7 -0.7ZM-2.0 -1.4L-1.9 -0.8L-2.3 -0.6L-2.1 1.2L-2.1 1.9L-2.5 2.4L-3.8 3.0L-3.8 2.6L-4.6 1.2L-5.0 -1.7L-4.7 -2.2L-4.3 -2.4L-2.8 -1.7L-2.5 -1.4L-2.7 -1.4L-2.4 -1.2L-2.2 -1.4Z')
+        'M-1.9 -1.4L-1.6 -2.2L-1.3 -2.4L-1.6 -2.8L-1.7 -3.5L-0.8 -4.3L-0.2 -3.8L-0.0 -2.8L0.4 -2.2L0.7 -2.0L1.3 -2.0L2.9 -0.9L2.0 -1.0L-0.8 -0.3L-1.7 -0.7ZM-2.0 -1.4L-1.9 -0.8L-2.3 -0.6L-2.1 1.2L-2.1 1.9L-2.5 2.4L-3.8 3.0L-3.8 2.6L-4.6 1.2L-5.0 -1.7L-4.7 -2.2L-4.3 -2.4L-2.8 -1.7L-2.5 -1.4L-2.7 -1.4L-2.4 -1.2L-2.2 -1.4Z')
 def collier(inv=False):
-    """Une chaîne et deux pendentifs en or. Ils se redressent quand le personnage est en miroir : un pays ne se retourne pas."""
-    or_, bord, ch = '#F6CB55', '#8A5A12', '#E9B53E'
-    o = fil('M-6.1-20.4Q-5.2-12.6-2.9-11.2Q.7-10 4.1-11.2Q6-12.8 6.9-20.4', '#10202A', .8, .35) + fil('M-6.1-20.4Q-5.2-12.6-2.9-11.2Q.7-10 4.1-11.2Q6-12.8 6.9-20.4', ch, .55)
-    for x, y, d, k, fixe in ((-3.9, -5.6, PAYS[1], .96, True), (5, -5.9, PAYS[0], .86, False)) if inv else ((-4.4, -5.9, PAYS[0], .86, False), (4.6, -5.6, PAYS[1], .96, True)):
-        lien = fil('M2.2 3.2L.2-.2M4.6-2L1.6-1.4M-2.2-1.2L-1.4-1', ch, .5) if fixe else ''
-        o += f'<circle cx="{x+(.8 if x<0 else -.7):.1f}" cy="-10.6" r=".62" fill="none" stroke="{ch}" stroke-width=".36"/><g transform="translate({x} {y}) scale({-k if inv else k} {k})"><path d="{d}" transform="translate(.5 .6)" fill="#0A141B" opacity=".5"/>{lien}<path d="{d}" fill="{or_}" stroke="{bord}" stroke-width=".2" stroke-linejoin="round"/></g>'
+    """Une chaîne fine et deux petits pendentifs en or, discrets. Ils se redressent quand le personnage est en miroir : un pays ne se retourne pas."""
+    ch = '#E9B53E'; c = 'M-5.6-20.6Q-4.6-15.2-2-14.1Q.4-13.5 2.8-14.1Q5.4-15.2 6.4-20.6'
+    o = fil(c, '#10202A', .4, .35) + fil(c, ch, .27)
+    for x, pays in ((-1.7, 1 if inv else 0), (2.5, 0 if inv else 1)):
+        k, dx, dy = ((.42, 0, 0), (.46, 1, .6))[pays]
+        o += f'<g transform="translate({x} -11.7) scale({-k if inv else k} {k}) translate({dx} {dy})"><path d="{PAYS[pays]}" fill="#F6CB55" stroke="#F6CB55" stroke-width=".25" stroke-linejoin="round"/></g>' + fil(f'M{x}-14V-13.3', ch, .25)
     return o
 
 # ---------- les quatre personnages ----------
