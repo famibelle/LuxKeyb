@@ -99,4 +99,18 @@ def carte_lue(n, x, y, l, reperes):
 def lecture(textes):
     """La légende des repères, dans le même ordre."""
     return '<div class="lecture">' + ''.join(f'<p><span class="rep">{i}</span><span><b>{a}</b>{b}</span></p>' for i, (a, b) in enumerate(textes, 1)) + '</div>'
-CSS_CARTE = '.cartapp{position:absolute;filter:drop-shadow(0 1mm 1.4mm rgba(0,0,0,.35))}.rep{position:absolute;width:8mm;height:8mm;border-radius:50%;background:#C41627;color:#fff;border:.5mm solid #FFFDF5;font-weight:700;font-size:13pt;line-height:1;display:flex;align-items:center;justify-content:center}.lecture p{display:flex;gap:3mm;margin:0 0 3mm;line-height:1.22}.lecture .rep{position:static;flex:none}.lecture b{display:block}'
+# ---------- les mentions légales, les mêmes dans les trois magazines ----------
+# L'identité de l'asbl : skill asbl-administratif, § 0 (l'adresse complète du siège reste privée).
+def mentions(y, h, sources, polices):
+    L = [('Éditeur', 'LuxKeyb asbl, association sans but lucratif de droit luxembourgeois.'),
+         ('Registre', 'RCS Luxembourg F16068, depuis le 14 décembre 2026.'),
+         ('Siège', 'Rambrouch, Luxembourg.'),
+         ('Statuts', 'à consulter sur lbr.lu, sous le numéro F16068.'),
+         ('Contact', 'famibelle.github.io/LuxKeyb/presse.html'),
+         ('Droits', 'Magazine gratuit. Cartes et visuels : tous droits réservés. Usage scolaire et personnel libre, vente interdite sans accord écrit.'),
+         ('Sources', sources),
+         ('Polices', f'{polices}, licence SIL OFL.'),
+         ('Langue', '<b>Le luxembourgeois est en cours de relecture.</b>')]
+    return boite(12, y, 186, h, '<h2>Mentions légales</h2><div class="leg">' + ''.join(f'<p><b>{a} :</b> {b}</p>' for a, b in L) + '</div>', 'ours')
+CSS_LEGAL = '.ours>h2:first-child{all:unset;display:block;font-family:Lora;font-weight:700;font-size:13pt;color:#FFF0BC;margin:0 0 1.6mm}.leg{columns:2;column-gap:8mm;font-size:8.6pt;line-height:1.27;color:#F1E9D6}.leg p{margin:0 0 .9mm;break-inside:avoid;font-size:inherit;line-height:inherit}.leg p>b:first-child{color:#FFF0BC}'
+CSS_CARTE = CSS_LEGAL + '.cartapp{position:absolute;filter:drop-shadow(0 1mm 1.4mm rgba(0,0,0,.35))}.rep{position:absolute;width:8mm;height:8mm;border-radius:50%;background:#C41627;color:#fff;border:.5mm solid #FFFDF5;font-weight:700;font-size:13pt;line-height:1;display:flex;align-items:center;justify-content:center}.lecture p{display:flex;gap:3mm;margin:0 0 3mm;line-height:1.22}.lecture .rep{position:static;flex:none}.lecture b{display:block}'

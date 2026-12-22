@@ -157,9 +157,9 @@ pages.append(rub('La carte du numéro', 'Hummer, le marteau', "Une carte rare de
 sol = S('Page 5', num_l(f'{b}' for _, b in CMD)) + S('Page 6', ' · '.join(article(w) for w in REG)) + S('Page 7', num_l(t[3] for t in TROU)) + S('Page 8', ' · '.join(f'{w} : {NB.index(w)+1}' for (w,) in DEC) + '<br>' + ' · '.join(f'{n} : {NB[n-1]}' for n in ECR))
 sol += S('Page 11', ' · '.join(heure_lb(*x) for x in FAH)) + S('Page 13', num_l('vrai' if v else 'faux' for _, v in VF))
 pages.append(rub('Les solutions', 'Alors, ce samedi ?') + boite(12, 40, 116, 104, sol, 'sols clair') + boite(132, 40, 66, 104, '<h3>Page 14</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grillex(True), f'width:55mm;height:{min(88, 55*HX/LX):.1f}mm'), 'sols clair')
- + orne('nuit', 'nuit') + boite(14, 160, 182, 76, APPLI, 'bleu')
- + boite(12, 244, 90, 26, "<h2>Pour continuer</h2><p>Le dictionnaire officiel, avec le son de chaque mot : <b>lod.lu</b></p>", 'clair') + boite(108, 244, 90, 26, "<h2>Dans le prochain numéro</h2><p><b class='lb'>Am Restaurant</b> : réserver, choisir, payer.</p>", 'jaune')
- + boite(12, 275, 180, 18, OURS + 'Transports : luxembourg.public.lu. ' + RELU, 'ours'))
+ + orne('nuit', 'nuit', 'top:145mm;height:152mm') + boite(14, 150, 182, 70, APPLI, 'bleu')
+ + boite(12, 223, 90, 20, "<h2>Pour continuer</h2><p>Le dictionnaire officiel, avec le son de chaque mot : <b>lod.lu</b></p>", 'clair') + boite(108, 223, 90, 20, "<h2>Dans le prochain numéro</h2><p><b class='lb'>Am Restaurant</b> : réserver, choisir, payer.</p>", 'jaune')
+ + mentions(248, 42, SOURCES, 'Lora et Source Sans 3'))
 
 SUITE = [('', ''), ('', ''), ('gelle_fra_commun', 'Parler'), ('stad_commun', 'Lire'), ('', 'Commander'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('fouer_commun', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
          ('ourdall_commun', 'Parler'), ('stad_commun', 'Lire'), ('nei_breck_commun', 'Écrire'), ('mellerdall_commun', 'Jouer'), ('belval_commun', 'Découvrir'), ('gelle_fra_commun', '')]

@@ -174,10 +174,10 @@ def phr(t):          # après « gëschter », le verbe précède le pronom : la
     return rep(((('hie' if s == 'Hien' and r[0].lower() not in GARDE else s)), f, r, pt))
 sol = S('Page 5', num_l(LIEUX[x][0] for x in ITI) + f"<br>L'hôtel : {iti(3, 'lénks')}") + S('Page 7', '<br>'.join(f'{i}. {phr(t)}' for i, (_, _, t) in enumerate(TR, 1))) + S('Page 8', num_l(adj(w)[k] for _, w, k, _ in CP)) + S('Page 11', num_l(r[0] for r in REP))
 sol2 = '<h3>Page 14</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:62mm;height:{min(70, 62*HX/LX):.1f}mm;margin-bottom:3mm')
-pages.append(rub('Les solutions', 'Alors, ce week-end ?') + boite(12, 42, 92, 118, sol, 'sols') + boite(108, 42, 90, 118, sol2 + S('Page 13', num_l(b for _, b in QR)) + S('Page 15', '<br>'.join(f'{i}. {z}' for i, (_, _, z) in enumerate(WL, 1))), 'sols')
- + orne('nuit', 'nuit', 'top:163mm;height:134mm') + boite(14, 170, 182, 72, APPLI, 'bleu')
- + boite(12, 248, 90, 24, "<h2>Pour continuer</h2><p>Le dictionnaire officiel, avec le son de chaque mot : <b>lod.lu</b></p>", 'clair') + boite(108, 248, 90, 24, "<h2>Dans le prochain numéro</h2><p><b class='lb'>Beim Dokter</b> : expliquer ce qui ne va pas.</p>", 'jaune')
- + boite(12, 276, 180, 18, OURS + 'Transports : luxembourg.public.lu. ' + RELU, 'ours'))
+pages.append(rub('Les solutions', 'Alors, ce week-end ?') + boite(12, 39, 92, 108, sol, 'sols') + boite(108, 40, 90, 110, sol2 + S('Page 13', num_l(b for _, b in QR)) + S('Page 15', '<br>'.join(f'{i}. {z}' for i, (_, _, z) in enumerate(WL, 1))), 'sols')
+ + orne('nuit', 'nuit', 'top:147mm;height:150mm') + boite(14, 151, 182, 70, APPLI, 'bleu')
+ + boite(12, 224, 90, 20, "<h2>Pour continuer</h2><p>Le dictionnaire officiel, avec le son de chaque mot : <b>lod.lu</b></p>", 'clair') + boite(108, 224, 90, 20, "<h2>Dans le prochain numéro</h2><p><b class='lb'>Beim Dokter</b> : expliquer ce qui ne va pas.</p>", 'jaune')
+ + mentions(249, 42, SOURCES, 'Lora et Source Sans 3'))
 
 SUITE = [('', ''), ('', ''), ('nei_breck_commun', 'Inviter'), ('veianen_commun', 'Lire'), ('', "S'orienter"), ('ourdall_commun', 'Comprendre'), ('mellerdall_commun', 'Écrire'), ('fouer_commun', 'Comparer'), ('', 'Découper'), ('', 'Réviser'),
          ('rout_breck_commun', 'Parler'), ('veianen_peu_commun', 'Lire'), ('ourdall_commun', 'Écrire'), ('felsmillen_commun', 'Jouer'), ('esch_sauer_commun', 'Expliquer'), ('veianen_commun', '')]

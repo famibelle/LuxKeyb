@@ -122,8 +122,7 @@ def definitions(DEF, PX_, num, d): return ''.join(f'<p><b>{n}</b> {DEF[w]} <smal
 S = lambda t, h: f'<div><h3>{t}</h3><p>{h}</p></div>'
 num_l = lambda l: ' · '.join(f'<b>{i}</b> {x}' for i, x in enumerate(l, 1))
 APPLI = '''<h2>Vous le parlez un peu ? Écrivez-le.</h2><p><b>De Lëtzebuerger Clavier</b> est un clavier gratuit pour votre téléphone Android. Tapez « Schueb », il propose « Schueberfouer ». Vous préférez parler ? Dictez, il écrit.</p><p class="pt">Ce que vous tapez ne quitte jamais votre téléphone. Seule la dictée envoie votre voix, au service de l'Université du Luxembourg.</p><img src="../../docs/Screenshots/lux_supports_clavier.png" class="cap"><img src="../../docs/assets/qr-luxkeyb-site.png" class="qr">'''
-OURS = "Éditeur : LuxKeyb asbl, RCS Luxembourg F16068. Mots, conjugaisons et une partie des phrases : Lëtzebuerger Online Dictionnaire, Zenter fir d'Lëtzebuerger Sprooch (CC0). Pictogrammes : domaine public et CC0. "
-RELU = '<b>Le luxembourgeois est en cours de relecture.</b>'
+SOURCES = "Mots, conjugaisons et une partie des phrases : Lëtzebuerger Online Dictionnaire, Zenter fir d'Lëtzebuerger Sprooch (CC0). Pictogrammes : domaine public et CC0. Transports : luxembourg.public.lu."
 CSS = '''@font-face{font-family:SS;font-weight:400;src:url(../polices/source-sans-3-latin-400-normal.woff2)}@font-face{font-family:SS;font-weight:600;src:url(../polices/source-sans-3-latin-600-normal.woff2)}@font-face{font-family:SS;font-weight:700;src:url(../polices/source-sans-3-latin-700-normal.woff2)}
 @font-face{font-family:Lora;src:url(../polices/lora-carnet.ttf)}
 @page{size:210mm 297mm;margin:0}*{box-sizing:border-box}html,body{margin:0}body{font-family:SS;color:#1A1A1A;font-size:13.4pt;line-height:1.36;-webkit-print-color-adjust:exact}.page{position:relative;width:210mm;height:297mm;overflow:hidden;break-after:page;background:#fff}.page:last-child{break-after:auto}svg{display:block}text{font-family:SS}
