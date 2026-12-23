@@ -9,6 +9,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.3.0] - 2026-12-23
+
+### ✨ Améliorations
+
+- **Les pierres de la carte attrapent la lumière** : penchez une carte ouverte et la lumière tourne vraiment autour de la grosse pierre du coin, de la petite pierre du haut et du médaillon, qui avaient l'air plats. Il n'y a plus besoin de poser le doigt dessus.
+
+## [75.2.0] - 2026-12-22
+
+### ✨ Nouveautés
+
+- **Une carte surprise au fond de la pochette** : chaque partie gagnée glisse une carte de plus, sur un mot que le jeu ne vous a pas montré. C'est le plus souvent un voisin de ce que vous venez de gagner : vous trouvez « verurteelen », la pochette vous donne « condamnéieren ». Elle arrive en dernier, après vos cartes, et jamais sur un mot que vous avez déjà.
+
 ## [75.1.0] - 2026-12-22
 
 ### ✨ Nouveautés

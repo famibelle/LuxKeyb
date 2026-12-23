@@ -91,6 +91,15 @@ object Booster {
         contenus: List<ContenuCarte>,
         nouvelles: Set<String>,
         animations: Boolean,
+        /**
+         * La carte de plus, sur un mot que le jeu n'a pas montré : voir
+         * [Surprise]. Elle est **toujours la dernière**, et elle ne compte ni
+         * dans le compteur ni dans la bande tant qu'on ne l'a pas atteinte :
+         * « 1 / 10 » quand on a trouvé neuf mots vendrait la mèche avant le
+         * premier retournement, et c'est le seul moment de tout le paquet où
+         * le joueur ne sait pas ce qui vient.
+         */
+        surprise: ContenuCarte? = null,
         /** Les titres des séries que ces cartes viennent de compléter : voir [Series.aFeter]. */
         seriesCompletees: List<String> = emptyList(),
         /** Le palier de collection que cette pochette franchit : voir [Etapes]. */
@@ -114,16 +123,21 @@ object Booster {
         val d = ctx.resources.displayMetrics.density
         fun dp(v: Float) = (v * d).toInt()
 
+        // La carte de plus est neuve par construction : sans cela le bilan
+        // compterait une carte de moins qu'il n'en montre.
+        val neuves = if (surprise == null) nouvelles else nouvelles + surprise.carte.forme
+
         // Les neuves d'abord : c'est ce qu'on veut voir, et cela évite que la
-        // seule carte inédite d'une grille arrive après six déjà connues.
-        val ordre = contenus.sortedByDescending { it.carte.forme in nouvelles }
+        // seule carte inédite d'une grille arrive après six déjà connues. La
+        // surprise, elle, ferme la marche quoi qu'il arrive.
+        val ordre = contenus.sortedByDescending { it.carte.forme in neuves } + listOfNotNull(surprise)
 
         // La première rare et la première très rare du carnet ont droit à la
         // version longue de leur cérémonie, une seule fois chacune.
         val premieres = if (!animations) emptySet() else premieres(
             ordre.map { it.carte.forme to it.rarete },
-            nouvelles,
-            runCatching { Carnet.paliersPossedes(ctx, nouvelles) }.getOrDefault(Rarete.values().toSet())
+            neuves,
+            runCatching { Carnet.paliersPossedes(ctx, neuves) }.getOrDefault(Rarete.values().toSet())
         )
 
         val voile = FrameLayout(ctx).apply {
@@ -455,6 +469,11 @@ object Booster {
                 val vue = i in vues
                 val montree = i == index
                 val palier = ordre[i].rarete
+                // La case de la surprise n'existe pas tant qu'on ne l'a pas
+                // atteinte : une case de plus en bout de bande compterait les
+                // cartes aussi sûrement que le compteur.
+                case.visibility =
+                    if (surprise != null && i == ordre.lastIndex && !vue) View.GONE else View.VISIBLE
                 case.text = if (vue) palier.symbole else ""
                 case.background = GradientDrawable().apply {
                     cornerRadius = 7f * d
@@ -479,16 +498,20 @@ object Booster {
             annonce.visibility = View.GONE
             legende.animate().cancel()
             legende.visibility = if (legendeAttendue) View.INVISIBLE else View.GONE
-            val neuves = contenus.count { it.carte.forme in nouvelles }
+            val inedites = ordre.count { it.carte.forme in neuves }
             if (index >= ordre.size) {
                 progres.text = if (ordre.size > 1)
                     ctx.getString(R.string.pochette_revoir) else ""
                 val res = ctx.resources
-                titre.text = "🎁 " + res.getQuantityString(R.plurals.cartes, contenus.size, contenus.size) +
-                    (if (neuves > 0) " · " + res.getQuantityString(R.plurals.pochette_nouvelles, neuves, neuves) else "")
+                titre.text = "🎁 " + res.getQuantityString(R.plurals.cartes, ordre.size, ordre.size) +
+                    (if (inedites > 0) " · " + res.getQuantityString(R.plurals.pochette_nouvelles, inedites, inedites) else "")
             } else {
-                progres.text = "${index + 1} / ${ordre.size}" +
-                    (if (ordre.size > 1) "   ·   " + ctx.getString(R.string.pochette_parcourir) else "")
+                // Le compteur ne compte que les cartes gagnées : arrivé à la
+                // surprise, il la nomme au lieu d'annoncer un paquet plus gros.
+                progres.text = if (surprise != null && index == ordre.lastIndex)
+                    ctx.getString(R.string.pochette_surprise)
+                else "${index + 1} / ${contenus.size}" +
+                    (if (contenus.size > 1) "   ·   " + ctx.getString(R.string.pochette_parcourir) else "")
                 titre.text = ctx.getString(R.string.pochette_titre, jeu.libelle(ctx))
             }
             // « Fermer » dès que tout a été vu, où qu'on soit dans le paquet :
@@ -506,7 +529,7 @@ object Booster {
 
         /** Le bilan, une fois la dernière carte vue. */
         fun bilan(page: FrameLayout) {
-            val neuves = contenus.count { it.carte.forme in nouvelles }
+            val inedites = ordre.count { it.carte.forme in neuves }
             val pile = LinearLayout(ctx).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
@@ -518,8 +541,8 @@ object Booster {
             // de `IDEES-A-EXPLORER.md`, reprise de Kyara : la bonne nouvelle
             // se lit avant la mosaïque. Rien quand il n'y en a aucune, la
             // phrase ordinaire le dit déjà.
-            if (neuves > 0) pile.addView(TextView(ctx).apply {
-                text = ctx.resources.getQuantityString(R.plurals.pochette_bilan_titre, neuves, neuves)
+            if (inedites > 0) pile.addView(TextView(ctx).apply {
+                text = ctx.resources.getQuantityString(R.plurals.pochette_bilan_titre, inedites, inedites)
                 textSize = 22f
                 setTypeface(null, Typeface.BOLD)
                 gravity = Gravity.CENTER
@@ -530,7 +553,7 @@ object Booster {
                 seriesCompletees.map { "🏆 " + ctx.getString(R.string.serie_complete, it) }
             pile.addView(TextView(ctx).apply {
                 text = (evenements + ctx.getString(
-                    if (neuves > 0) R.string.pochette_bilan_neuves
+                    if (inedites > 0) R.string.pochette_bilan_neuves
                     else R.string.pochette_bilan_deja
                 )).joinToString("\n\n")
                 textSize = if (evenements.isEmpty()) 14f else 15f
@@ -555,7 +578,7 @@ object Booster {
             val gouttiere = dp(8f)
             val largeurDispo = largeur().toInt() - dp(8f)
             val hauteurDispo = (scene.height.takeIf { it > 0 } ?: (ctx.resources.displayMetrics.heightPixels / 2)) -
-                dp(if (evenements.isEmpty()) 70f else 150f) - (if (neuves > 0) dp(34f) else 0) - (if (surRejouer != null) dp(64f) else 0)
+                dp(if (evenements.isEmpty()) 70f else 150f) - (if (inedites > 0) dp(34f) else 0) - (if (surRejouer != null) dp(64f) else 0)
             val cote = minOf(
                 (largeurDispo - gouttiere * (colonnes - 1)) / colonnes,
                 (hauteurDispo - gouttiere * (rangees - 1)) / rangees.coerceAtLeast(1),
@@ -577,14 +600,14 @@ object Booster {
                         }
                         isClickable = true
                         contentDescription = c.carte.forme +
-                            (if (c.carte.forme in nouvelles) ", " + ctx.getString(R.string.pochette_nouvelle_carte) else "")
+                            (if (c.carte.forme in neuves) ", " + ctx.getString(R.string.pochette_nouvelle_carte) else "")
                         setOnClickListener { revenirA(i) }
                     }
                     case.addView(CarteCarnet.vignette(ctx, c, cote), FrameLayout.LayoutParams(cote, cote))
                     // « Nouvelle » posé en haut de la vignette, comme le
                     // « Nouveau » de Kyara : un mot se lit mieux qu'une
                     // étincelle dans un coin (idée 18).
-                    if (c.carte.forme in nouvelles) case.addView(TextView(ctx).apply {
+                    if (c.carte.forme in neuves) case.addView(TextView(ctx).apply {
                         text = "✨ " + ctx.getString(R.string.pochette_badge_nouvelle)
                         textSize = if (cote < dp(90f)) 9f else 11f
                         setTypeface(null, Typeface.BOLD)
@@ -702,7 +725,7 @@ object Booster {
             }
             val c = ordre[index]
             val rarete = c.rarete
-            val neuve = c.carte.forme in nouvelles
+            val neuve = c.carte.forme in neuves
             val premiere = c.carte.forme in premieres
 
             val carte = CarteCarnet.complete(ctx, c)

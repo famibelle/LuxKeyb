@@ -1,4 +1,38 @@
 {
+  "75.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die Steine der Karte fangen das Licht ein",
+            "texte": "Neigen Sie eine geöffnete Karte, und das Licht wandert wirklich um den großen Stein in der Ecke, den kleinen Stein oben und das Medaillon, die bisher flach wirkten. Sie müssen sie nicht mehr mit dem Finger berühren."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die geöffnete Karte „condamnéieren“, langsam von links nach rechts geneigt, daneben zwei Ausschnitte. 1. Nach links geneigt kommt das Licht von links: der große Stein in der Ecke ist links hell und rechts dunkel, das Medaillon ebenso. 2. Flach kehrt das Licht nach links oben zurück, dorthin, wo es gemalt ist. 3. Nach rechts geneigt wandert das Licht nach rechts oben, am gegenüberliegenden Rand des Steins leuchtet eine helle Sichel auf, und die Fassung des Medaillons wird auf einer Seite hell und auf der anderen dunkel.",
+        "legende": "Neigen Sie die Karte: das Licht wandert um die Steine und das Medaillon."
+      }
+    ]
+  },
+  "75.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Eine Überraschungskarte unten im Päckchen",
+            "texte": "Jede gewonnene Partie legt eine Karte mehr dazu, mit einem Wort, das Ihnen das Spiel nicht gezeigt hat. Meistens ist es ein Nachbar dessen, was Sie gerade gewonnen haben: Sie finden „verurteelen“, das Päckchen gibt Ihnen „condamnéieren“. Sie kommt zuletzt, nach Ihren Karten, und nie mit einem Wort, das Sie schon haben."
+          }
+        ]
+      }
+    ]
+  },
   "75.1.0": {
     "intro": "",
     "sections": [

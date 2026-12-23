@@ -15,6 +15,7 @@ import android.graphics.Path
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.SweepGradient
 import android.graphics.Typeface
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -31,6 +32,7 @@ import android.view.animation.OvershootInterpolator
 import android.widget.TextView
 import com.example.kreyolkeyboard.KeyFeedback
 import kotlin.math.abs
+import kotlin.math.atan2
 import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.exp
@@ -319,8 +321,8 @@ object Ornement {
     const val CREUX_AGRAFE = 3f
 
     /** Le disque du médaillon, l'émail qu'il tient, et le corps de sa légende. */
-    private const val R_MEDAILLON = 23f
-    private const val R_EMAIL = 13f
+    const val R_MEDAILLON = 23f
+    const val R_EMAIL = 13f
     private const val TAILLE_LEGENDE = 5.6f
     private const val INTERLETTRAGE = 0.06f
     /**
@@ -2080,6 +2082,7 @@ object Ornement {
             JeuCarte.PAPIER -> R.string.carte_papier_medaillon
             JeuCarte.AVENT -> R.string.carte_avent_medaillon
             JeuCarte.MOT_DU_JOUR -> R.string.carte_mot_du_jour_medaillon
+            JeuCarte.SURPRISE -> R.string.carte_surprise_medaillon
             else -> R.string.carte_gagne_a_medaillon
         }
         texteSurArc(c, p, context.getString(dessus), cx, cy, R_EMAIL + 2.2f, true)
@@ -2446,6 +2449,25 @@ object Ornement {
                 c.drawRoundRect(cx - 2.5f, cy - 5.5f, cx + 6.5f, cy + 6.5f, 1.5f, 1.5f, p)
                 c.drawCircle(cx + 2f, cy + 0.5f, 1.4f, p)
             }
+            // Une étincelle à quatre branches, aux côtés creusés, et sa
+            // petite sœur en haut à droite : le signe de la carte de plus.
+            JeuCarte.SURPRISE -> {
+                p.strokeWidth = 1.2f
+                fun etincelle(dx: Float, dy: Float, r: Float) {
+                    val creux = r * 0.18f
+                    val e = Path().apply {
+                        moveTo(cx + dx, cy + dy - r)
+                        quadTo(cx + dx + creux, cy + dy - creux, cx + dx + r, cy + dy)
+                        quadTo(cx + dx + creux, cy + dy + creux, cx + dx, cy + dy + r)
+                        quadTo(cx + dx - creux, cy + dy + creux, cx + dx - r, cy + dy)
+                        quadTo(cx + dx - creux, cy + dy - creux, cx + dx, cy + dy - r)
+                        close()
+                    }
+                    c.drawPath(e, p)
+                }
+                etincelle(-1f, 1f, 6.6f)
+                etincelle(5f, -5.5f, 2.6f)
+            }
         }
         p.style = Paint.Style.FILL
     }
@@ -2598,15 +2620,24 @@ object Ornement {
     const val CUITE_X = -0.66f
     const val CUITE_Y = -0.75f
 
+    /** Le chaton d'une gemme de coût : l'épaisseur de métal qui la tient. */
+    const val CREUX_GEMME = 4f
+
     /**
-     * [lumX], [lumY] : d'où vient la lumière sur cette pierre, normalisé. Seul
-     * le point spéculaire la suit ; le dégradé est construit une fois par carte
-     * et ne bouge pas, ce qui suffit à faire tourner la pierre et évite d'en
-     * refaire un par trame.
+     * Le **corps** de la pierre, et lui seul : le dégradé taillé, son filet
+     * interne et le poli du dôme, tous construits une fois par carte.
+     *
+     * Ce qui tourne avec la carte — la frontière d'ombre, le croissant du
+     * limbe, le contre-jour et la facette — est tracé par-dessus, à chaque
+     * trame, par [CarteOrnee.bomber] : c'est la règle « corps cuit, lumière
+     * vivante » que la plaque du mot suit déjà. La pierre portait jusqu'ici
+     * son point vif ici même, donc dans la couche enregistrée : il ne pouvait
+     * bouger que sous le doigt, et une carte simplement penchée restait un
+     * disque peint.
      */
     fun dessinerGemme(
-        c: Canvas, p: Paint, degrade: RadialGradient, r: RectF = GEMME, creux: Float = 4f,
-        intensite: Float = 0.5f, lumX: Float = CUITE_X, lumY: Float = CUITE_Y
+        c: Canvas, p: Paint, degrade: RadialGradient, r: RectF = GEMME, creux: Float = CREUX_GEMME,
+        intensite: Float = 0.5f
     ) {
         val gx = r.centerX()
         val gy = r.centerY()
@@ -2628,22 +2659,25 @@ object Ornement {
         p.color = 0x40000000
         c.drawCircle(gx, gy, gr - 0.6f, p)
 
+        c.restore()
+    }
+
+    /**
+     * Le poli du dôme : la longue tache de lumière qui dit que la pierre est
+     * vernie. Elle suit l'intensité (une pierre rare brille plus) et elle
+     * **tourne avec la lumière**, parce qu'une réflexion ne reste pas en
+     * place quand on tourne l'objet ; la carte à plat la retrouve exactement
+     * où elle était peinte. Tracée par [CarteOrnee.bomber].
+     */
+    fun polirGemme(c: Canvas, p: Paint, r: RectF, creux: Float, intensite: Float) {
+        val gx = r.centerX()
+        val gy = r.centerY()
+        val gr = r.height() / 2f - creux
         p.style = Paint.Style.FILL
-        // Le point de lumière suit l'intensité : une pierre rare brille plus.
         p.color = (lerp(0x58.toFloat(), 0xC0.toFloat(), intensite).toInt() shl 24) or 0xFFFFFF
         c.save()
         c.rotate(-28f, gx - gr * 0.28f, gy - gr * 0.38f)
-        c.drawOval(
-            RectF(
-                gx - gr * 0.74f, gy - gr * 0.66f,
-                gx + gr * 0.18f, gy - gr * 0.10f
-            ), p
-        )
-        c.restore()
-
-        // Le point de lumière : une facette taillée, posée sur le halo.
-        p.color = 0xE6FFFFFF.toInt()
-        c.drawCircle(gx + lumX * gr * 0.64f, gy + lumY * gr * 0.64f, gr * 0.11f, p)
+        c.drawOval(RectF(gx - gr * 0.74f, gy - gr * 0.66f, gx + gr * 0.18f, gy - gr * 0.10f), p)
         c.restore()
     }
 
@@ -4546,12 +4580,100 @@ class CarteOrnee(
     private val sombre = RadialGradient(
         0f, 0f, 1f, 0x66000000, 0x00000000, Shader.TileMode.CLAMP
     )
+    /**
+     * Le croissant du limbe : la lumière qui rase le bord d'un dôme, du côté
+     * **opposé** à la source. C'est le détail qui sépare une sphère d'un
+     * disque dégradé, et il ne coûte qu'un arc : un balayage circulaire blanc
+     * qui ne s'allume qu'autour de sa demi-course, tourné par sa matrice.
+     */
+    private val bordure = SweepGradient(
+        0f, 0f,
+        intArrayOf(0x00FFFFFF, 0x00FFFFFF, 0xFFFFFFFF.toInt(), 0x00FFFFFF, 0x00FFFFFF),
+        floatArrayOf(0f, 0.36f, 0.5f, 0.64f, 1f)
+    )
+
+    /**
+     * Le tore de la lunette : clair d'un bout, sombre de l'autre, en un seul
+     * dégradé. Posé deux fois sur l'anneau de l'émail, une fois à l'endroit
+     * et une fois retourné, il fait un bourrelet : le dedans s'éclaire là où
+     * le dehors s'éteint, et c'est exactement ce que fait un tore.
+     */
+    private val tore = SweepGradient(
+        0f, 0f,
+        intArrayOf(0xFFFFFFFF.toInt(), 0x00808080, 0xFF000000.toInt(), 0x00808080, 0xFFFFFFFF.toInt()),
+        floatArrayOf(0f, 0.25f, 0.5f, 0.75f, 1f)
+    )
+
+    /**
+     * Le contre-jour d'une pierre : la lumière qui la traverse et revient
+     * s'appuyer sur le bord lointain, à la teinte du mot. Sans lui une pierre
+     * éclairée d'un côté a l'autre côté mort, ce qui est vrai d'un caillou et
+     * faux d'une gemme.
+     */
+    private val contreJour = RadialGradient(
+        0f, 0f, 1f,
+        Color.HSVToColor(0x99, floatArrayOf(teinte, 0.26f, 1f)),
+        Color.HSVToColor(0x00, floatArrayOf(teinte, 0.26f, 1f)),
+        Shader.TileMode.CLAMP
+    )
     private val place = Matrix()
+    private val tour = Matrix()
     private val ovale = RectF()
+    private val arc = RectF()
 
     /** La direction calculée par [orienter], sans allouer de paire. */
     private var dirX = Ornement.CUITE_X
     private var dirY = Ornement.CUITE_Y
+
+    /**
+     * D'où vient la lumière quand aucun doigt ne touche : la direction cuite
+     * dans le métal, tournée par l'inclinaison réelle de la carte.
+     *
+     * ## Pourquoi il en fallait une
+     *
+     * Tout ce qui est en relief tournait vers le **doigt** et vers lui seul,
+     * avec une portée de [PORTEE] unités sur une carte qui en fait 300 de
+     * large : un pouce posé au milieu laissait la gemme du coin, l'agrafe et
+     * le médaillon exactement tels qu'ils étaient peints. On pouvait donc
+     * incliner la carte autant qu'on voulait, ces trois pièces rondes
+     * restaient trois disques imprimés, pendant que la tranche, le reflet du
+     * cadre et le paysage en cartons, eux, répondaient.
+     *
+     * ## Pourquoi l'assiette et pas le roulis
+     *
+     * [roulis] dit où tombe la lumière, et le doigt y écrit déjà ; la faire
+     * tourner avec lui compterait le doigt deux fois, puisque [orienter] lui
+     * donne par ailleurs son influence locale. [assiette] est l'orientation
+     * vraie du carton, celle que lit la tranche : le bord qu'on voit
+     * s'épaissir et le côté qui s'allume disent alors la même chose.
+     *
+     * L'azimut tourne, l'élévation ne tombe jamais sous [BRIDE] : c'est le
+     * cratère expliqué dans [orienter].
+     */
+    private var reposX = Ornement.CUITE_X
+    private var reposY = Ornement.CUITE_Y
+
+    /**
+     * De combien la lumière s'est écartée de celle qui est cuite dans le
+     * métal, de 0 à 1 : la force de tout ce que la passe vivante trace
+     * par-dessus. À plat et sans doigt elle vaut zéro, rien n'est tracé, et
+     * la carte posée est exactement celle d'avant.
+     */
+    private var ecartDeLumiere = 0f
+
+    /** À appeler une fois par trame, avant [dessus] et [vivant]. */
+    private fun poserLaLumiere() {
+        val a = ANGLE_CUITE + (assiette * BALANCE_LUMIERE).coerceIn(-1f, 1f)
+        var x = cos(a)
+        var y = min(sin(a), BRIDE)
+        val n = sqrt(x * x + y * y)
+        x /= n
+        y /= n
+        reposX = x
+        reposY = y
+        ecartDeLumiere =
+            ((1f - (x * Ornement.CUITE_X + y * Ornement.CUITE_Y)) / ECART_PLEIN).coerceIn(0f, 1f)
+    }
 
     /**
      * Vers où tourne la lumière d'un point en relief en ([px], [py]), et avec
@@ -4577,8 +4699,8 @@ class CarteOrnee(
         val dy = doigtY - py
         val distance = sqrt(dx * dx + dy * dy)
         val infl = (1f - distance / PORTEE).coerceIn(0f, 1f) * emprise
-        var nx = Ornement.CUITE_X
-        var ny = Ornement.CUITE_Y
+        var nx = reposX
+        var ny = reposY
         if (distance > 0.5f) {
             nx = dx / distance
             ny = min(dy / distance, BRIDE)
@@ -4586,10 +4708,11 @@ class CarteOrnee(
             nx /= n
             ny /= n
         }
-        val mx = Ornement.CUITE_X + (nx - Ornement.CUITE_X) * infl
-        val my = Ornement.CUITE_Y + (ny - Ornement.CUITE_Y) * infl
-        // Les deux vecteurs sont dans l'hémisphère haut : leur mélange ne
-        // s'annule jamais, my reste sous -0,25.
+        val mx = reposX + (nx - reposX) * infl
+        val my = reposY + (ny - reposY) * infl
+        // Les deux vecteurs sont dans l'hémisphère haut, celui du repos
+        // comme celui du doigt : leur mélange ne s'annule jamais, my reste
+        // sous -0,25.
         val m = sqrt(mx * mx + my * my)
         dirX = mx / m
         dirY = my / m
@@ -4645,6 +4768,219 @@ class CarteOrnee(
         }
         p.shader = null
         p.color = Color.BLACK
+    }
+
+    /**
+     * Les trois pièces rondes du cadre prennent du volume : la gemme du
+     * nombre de lettres, l'agrafe de la clef de voûte et le médaillon de
+     * provenance.
+     *
+     * ## Pourquoi celles-là, et pourquoi ici
+     *
+     * Ce sont les trois pièces bombées que le métal ne pouvait pas aider :
+     * les rivets et les griffes ont [pivoterLesBosses] depuis le début, mais
+     * ces trois-là étaient dessinées une fois pour toutes, lumière comprise,
+     * dans la couche enregistrée. Elles sont aussi les plus grosses, donc
+     * celles dont la platitude se voit le plus : une carte inclinée montrait
+     * trois pastilles imprimées au milieu d'un cadre qui, lui, répondait.
+     *
+     * Elles se tracent donc dans la passe vivante, par-dessus leur corps
+     * cuit, et elles lisent [reposX] : elles répondent à l'**inclinaison**
+     * sans qu'aucun doigt soit posé, puis au doigt quand il arrive, par le
+     * même [orienter] que les bosses.
+     *
+     * ## Ce que coûte le volume
+     *
+     * Deux ovales dégradés, un arc et un point par pièce, et rien du tout
+     * quand la carte est à plat et qu'aucun doigt ne la touche
+     * ([ecartDeLumiere] vaut alors zéro). Les vingt bosses du cadre en
+     * paient autant dès qu'on les touche.
+     */
+    private fun bomberLesPierres(c: Canvas, p: Paint) {
+        bomber(c, p, Ornement.GEMME, Ornement.CREUX_GEMME)
+        bomber(c, p, Ornement.GEMME_CENTRE, Ornement.CREUX_AGRAFE)
+        if (jeu != null || ecus != null) bomberLeMedaillon(c, p)
+    }
+
+    /**
+     * Une pierre prend son relief : la frontière d'ombre, le croissant du
+     * limbe, le contre-jour, puis le poli et la facette.
+     *
+     * ## La frontière d'ombre va plein pot, la facette à moitié
+     *
+     * La paire de lobes suit la lumière en entier ([DECALAGE_OMBRE]) ; le
+     * poli et la facette, qui sont des réflexions, suivent la bissectrice,
+     * donc la moitié de l'angle ([poserLaBissectrice]). C'est le même
+     * désaccord que celui des bosses (« 0,30 contre 0,55 » dans
+     * [pivoterLesBosses]) et c'est lui qui fait lire une surface courbe
+     * plutôt qu'une texture qui coulisse. S'y ajoutent les deux choses
+     * qu'une pierre a et qu'un rivet n'a pas : un bord qui s'allume à
+     * contre-jour et une couleur qui la traverse.
+     *
+     * Le poli et la facette se tracent toujours, même à plat : ils ont
+     * remplacé ce que [Ornement.dessinerGemme] peignait dans le corps, et la
+     * carte posée les retrouve exactement là où ils étaient.
+     */
+    private fun bomber(c: Canvas, p: Paint, r: RectF, creux: Float) {
+        val cx = r.centerX()
+        val cy = r.centerY()
+        val gr = r.height() / 2f - creux
+        // La pierre est un cercle sous une mise à l'échelle : la même que
+        // celle de [Ornement.dessinerGemme], pour que l'ovale de l'agrafe
+        // reçoive sa lumière d'ovale et non de cercle.
+        c.save()
+        c.scale(r.width() / r.height(), 1f, cx, cy)
+        val force = max(ecartDeLumiere, orienter(cx, cy))
+        if (force >= 0.01f) {
+            val alpha = (force * 255f).toInt()
+            // L'ovale sert de masque à tout ce qui suit : les dégradés sont
+            // placés par leur matrice, mais c'est lui qui est rempli, donc
+            // rien ne déborde de la pierre.
+            ovale.set(cx - gr, cy - gr, cx + gr, cy + gr)
+            p.style = Paint.Style.FILL
+            val ox = dirX * gr * DECALAGE_OMBRE
+            val oy = dirY * gr * DECALAGE_OMBRE
+            eclairer(c, p, eclat, cx + ox, cy + oy, gr, gr, (alpha * 0.5f).toInt())
+            eclairer(c, p, sombre, cx - ox, cy - oy, gr, gr, alpha)
+            eclairer(
+                c, p, contreJour, cx - dirX * gr * 0.66f, cy - dirY * gr * 0.66f,
+                gr * 0.55f, gr * 0.55f, alpha
+            )
+            croissant(c, p, cx, cy, gr * 0.93f, gr * 0.12f, (alpha * 0.8f).toInt())
+        }
+        // Le poli et la facette sont des réflexions : ils suivent la
+        // bissectrice, donc la moitié du chemin.
+        poserLaBissectrice()
+        c.rotate(Math.toDegrees(atan2(bisY, bisX).toDouble()).toFloat() - DEGRES_CUITE, cx, cy)
+        Ornement.polirGemme(c, p, r, creux, intensite)
+        p.style = Paint.Style.FILL
+        p.color = 0xE6FFFFFF.toInt()
+        c.drawCircle(cx + Ornement.CUITE_X * gr * 0.64f, cy + Ornement.CUITE_Y * gr * 0.64f, gr * 0.11f, p)
+        p.color = Color.BLACK
+        c.restore()
+    }
+
+    /**
+     * La bissectrice de la lumière cuite et de la lumière du moment.
+     *
+     * Sur une surface vernie, le point brillant ne suit pas la lumière : il
+     * suit le vecteur à mi-chemin entre elle et l'œil, et se déplace donc
+     * deux fois moins vite que la frontière d'ombre. C'est ce décalage qui
+     * fait lire une surface courbe plutôt qu'une texture qui coulisse (voir
+     * [pivoterLesBosses], « 0,30 contre 0,55 »).
+     *
+     * Les bosses l'obtiennent en rapprochant le point du centre ; une pierre
+     * ne le peut pas, elle porte le nombre de lettres écrit en blanc et le
+     * point lui tomberait dessus. Elle garde donc son point là où il a
+     * toujours été, sur le cercle de 0,64, et c'est la pierre entière qui
+     * tourne de la moitié de l'angle.
+     */
+    private var bisX = Ornement.CUITE_X
+    private var bisY = Ornement.CUITE_Y
+
+    private fun poserLaBissectrice() {
+        val x = Ornement.CUITE_X + dirX
+        val y = Ornement.CUITE_Y + dirY
+        val n = sqrt(x * x + y * y)
+        if (n < 0.01f) return
+        bisX = x / n
+        bisY = y / n
+    }
+
+    /**
+     * Le médaillon de provenance : le disque bombe, sa lunette devient un
+     * tore, l'émail prend son dôme et sa lueur.
+     *
+     * Le disque reçoit une paire de lobes **retenue** : la légende en arc est
+     * gravée dessus, et un lobe à pleine force la mangerait. Ce qui porte le
+     * volume ici, c'est la lunette : un bourrelet de métal se reconnaît à ce
+     * que son dedans s'éclaire quand son dehors s'éteint, et l'œil le lit
+     * bien avant de lire un dégradé.
+     */
+    private fun bomberLeMedaillon(c: Canvas, p: Paint) {
+        val cx = Ornement.PROVENANCE.centerX()
+        val cy = Ornement.PROVENANCE.centerY()
+        val force = max(ecartDeLumiere, orienter(cx, cy))
+        if (force < 0.01f) return
+        val alpha = (force * 255f).toInt()
+        val rd = Ornement.R_MEDAILLON
+        val re = Ornement.R_EMAIL
+        p.style = Paint.Style.FILL
+        ovale.set(cx - rd, cy - rd, cx + rd, cy + rd)
+        eclairer(
+            c, p, eclat, cx + dirX * rd * DECALAGE_OMBRE, cy + dirY * rd * DECALAGE_OMBRE,
+            rd, rd, (alpha * 0.46f).toInt()
+        )
+        eclairer(
+            c, p, sombre, cx - dirX * rd * DECALAGE_OMBRE, cy - dirY * rd * DECALAGE_OMBRE,
+            rd, rd, (alpha * 0.56f).toInt()
+        )
+        // La lunette en tore, et le bord du disque qui s'allume du côté de la
+        // lumière : trois anneaux, pas un dégradé de plus.
+        anneau(c, p, cx, cy, re + 0.4f, 0.9f, 0f, (alpha * 0.95f).toInt())
+        anneau(c, p, cx, cy, re + 1.3f, 0.9f, 180f, (alpha * 0.75f).toInt())
+        anneau(c, p, cx, cy, rd - 0.7f, 1.4f, 0f, (alpha * 0.6f).toInt())
+        // L'émail bombé : le même dôme que les pierres, en plus doux, pour
+        // que l'emblème du jeu reste lisible.
+        ovale.set(cx - re, cy - re, cx + re, cy + re)
+        eclairer(
+            c, p, eclat, cx + dirX * re * DECALAGE_OMBRE, cy + dirY * re * DECALAGE_OMBRE,
+            re, re, (alpha * 0.5f).toInt()
+        )
+        eclairer(
+            c, p, sombre, cx - dirX * re * DECALAGE_OMBRE, cy - dirY * re * DECALAGE_OMBRE,
+            re, re, (alpha * 0.5f).toInt()
+        )
+        croissant(c, p, cx, cy, re * 0.93f, re * 0.12f, (alpha * 0.6f).toInt())
+        // Le reflet de l'émail est une lueur, pas un point : l'emblème du jeu
+        // est dessous, et un point blanc dur s'y lit comme une poussière.
+        poserLaBissectrice()
+        eclairer(c, p, eclat, cx + bisX * re * 0.5f, cy + bisY * re * 0.5f, re * 0.34f, re * 0.34f, alpha)
+        p.color = Color.BLACK
+    }
+
+    /** Le croissant du limbe, posé sur le bord opposé à la lumière : voir [bordure]. */
+    private fun croissant(
+        c: Canvas, p: Paint, cx: Float, cy: Float, rayon: Float, epaisseur: Float, alpha: Int
+    ) {
+        val degres = Math.toDegrees(atan2(-dirY, -dirX).toDouble()).toFloat()
+        tour.setRotate(degres - 180f)
+        tour.postTranslate(cx, cy)
+        bordure.setLocalMatrix(tour)
+        arc.set(cx - rayon, cy - rayon, cx + rayon, cy + rayon)
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = epaisseur
+        p.strokeCap = Paint.Cap.BUTT
+        p.shader = bordure
+        p.color = Color.BLACK
+        p.alpha = alpha
+        c.drawArc(arc, degres - 55f, 110f, false, p)
+        p.shader = null
+        p.alpha = 255
+        p.style = Paint.Style.FILL
+    }
+
+    /**
+     * Un anneau de métal éclairé : clair du côté de la lumière, sombre en
+     * face, ou l'inverse avec [demiTour] à 180. Voir [tore].
+     */
+    private fun anneau(
+        c: Canvas, p: Paint, cx: Float, cy: Float, rayon: Float, epaisseur: Float,
+        demiTour: Float, alpha: Int
+    ) {
+        val degres = Math.toDegrees(atan2(dirY, dirX).toDouble()).toFloat()
+        tour.setRotate(degres + demiTour)
+        tour.postTranslate(cx, cy)
+        tore.setLocalMatrix(tour)
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = epaisseur
+        p.shader = tore
+        p.color = Color.BLACK
+        p.alpha = alpha
+        c.drawCircle(cx, cy, rayon, p)
+        p.shader = null
+        p.alpha = 255
+        p.style = Paint.Style.FILL
     }
 
     private fun eclairer(
@@ -4800,6 +5136,7 @@ class CarteOrnee(
         if (!matierePrete) return
         val u = width / Ornement.LARGEUR
         if (u <= 0f) return
+        poserLaLumiere()
         if (couches(canvas, u)) {
             vivant(canvas, u)
             return
@@ -4980,16 +5317,12 @@ class CarteOrnee(
         if (vignette) {
             Ornement.dessinerBoite(canvas, pinceau, boite)
         } else {
-            val gemme = Ornement.GEMME
-            orienter(gemme.centerX(), gemme.centerY())
+            // Les corps seuls : leur lumière vit dans [bomberLesPierres],
+            // qui se trace à chaque trame par-dessus cette couche.
+            Ornement.dessinerGemme(canvas, pinceau, degradeGemme, intensite = intensite)
             Ornement.dessinerGemme(
-                canvas, pinceau, degradeGemme, intensite = intensite, lumX = dirX, lumY = dirY
-            )
-            val agrafe = Ornement.GEMME_CENTRE
-            orienter(agrafe.centerX(), agrafe.centerY())
-            Ornement.dessinerGemme(
-                canvas, pinceau, degradeAgrafe, agrafe, Ornement.CREUX_AGRAFE,
-                intensite, dirX, dirY
+                canvas, pinceau, degradeAgrafe, Ornement.GEMME_CENTRE,
+                Ornement.CREUX_AGRAFE, intensite
             )
             jeu?.let { Ornement.dessinerMedaillon(context, canvas, pinceau, it, Ornement.metal(rarete)) }
             if (jeu == null && ecus != null) {
@@ -5021,6 +5354,9 @@ class CarteOrnee(
         Ornement.dessinerReflet(canvas, pinceau, rarete, roulis, vignette)
         if (brillant) Ornement.dessinerBrillant(canvas, pinceau, roulis, vignette)
         canvas.restore()
+        // Le volume des pièces rondes d'abord, l'éclat du balayage ensuite :
+        // la bande du cadre passe sur un dôme éclairé, pas l'inverse.
+        if (!vignette) bomberLesPierres(canvas, pinceau)
         if (!vignette) Ornement.dessinerEclatsDesPieces(canvas, pinceau, rarete, roulis)
         canvas.restore()
     }
@@ -5166,6 +5502,32 @@ class CarteOrnee(
 
         /** Le rayon de l'ombre sous la pulpe, en unités de carte (~5 mm). */
         const val RAYON_OMBRE = 26f
+
+        /** L'azimut de la lumière cuite dans le métal : voir [Ornement.CUITE_X]. */
+        val ANGLE_CUITE = atan2(Ornement.CUITE_Y, Ornement.CUITE_X)
+
+        /**
+         * De combien la lumière tourne, en radians, pour une unité
+         * d'assiette.
+         *
+         * Une unité, c'est le téléphone sur la tranche, et le poignet n'en
+         * donne jamais qu'un tiers : c'est la même raison qui vaut
+         * [GAIN_REGARD] = 3 au glissement des plans. Un tiers d'unité fait
+         * ici quarante degrés, de quoi voir la lumière traverser une pierre
+         * sans que la carte ait à se coucher.
+         */
+        const val BALANCE_LUMIERE = 1.8f
+
+        /** [ANGLE_CUITE] en degrés, pour les rotations de canevas. */
+        val DEGRES_CUITE = Math.toDegrees(ANGLE_CUITE.toDouble()).toFloat()
+
+        /**
+         * L'écart à la lumière cuite qui vaut pleine force, mesuré en
+         * `1 - cos`. 0,25 met le plein à une quarantaine de degrés, et fait
+         * entrer le relief en douceur : un téléphone posé frémit toujours un
+         * peu, et il ne doit pas s'allumer pour autant.
+         */
+        const val ECART_PLEIN = 0.25f
 
         /** Jusqu'où un point en relief sent le doigt, en unités de carte. */
         const val PORTEE = 70f

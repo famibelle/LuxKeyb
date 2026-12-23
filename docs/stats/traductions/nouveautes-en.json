@@ -1,4 +1,38 @@
 {
+  "75.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The stones on the card catch the light",
+            "texte": "Tilt an open card and the light really does travel around the big stone in the corner, the small stone at the top and the medallion, which used to look flat. You no longer need to put a finger on them."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The open “condamnéieren” card, tilting slowly from left to right, with two close-ups beside it. 1. Tilted left, the light comes from the left: the big stone in the corner is bright on its left and dark on its right, and the medallion with it. 2. Flat, the light returns to the top left, where it is painted. 3. Tilted right, the light moves to the top right, a bright crescent lights up on the far edge of the stone, and the medallion’s bezel brightens on one side and darkens on the other.",
+        "legende": "Tilt the card: the light travels around the stones and the medallion."
+      }
+    ]
+  },
+  "75.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "A surprise card at the bottom of the pack",
+            "texte": "Every game you win slips in one more card, on a word the game never showed you. Most often it is a neighbour of what you have just won: you find “verurteelen”, the pack gives you “condamnéieren”. It comes last, after your own cards, and never on a word you already have."
+          }
+        ]
+      }
+    ]
+  },
   "75.1.0": {
     "intro": "",
     "sections": [

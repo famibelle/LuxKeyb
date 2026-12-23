@@ -54,7 +54,18 @@ enum class JeuCarte(
      * [com.example.kreyolkeyboard.gamification.MotDuJour]. Sa couleur est
      * l'orange que le mot du jour porte déjà sur l'accueil.
      */
-    MOT_DU_JOUR("mj", "Mot du jour", "🌅", 0xFFAD5600.toInt());
+    MOT_DU_JOUR("mj", "Mot du jour", "🌅", 0xFFAD5600.toInt()),
+
+    /**
+     * Pas un jeu : la carte de plus glissée au fond de la pochette d'une
+     * partie, sur un mot que le jeu n'a pas montré. Voir [Surprise].
+     *
+     * Elle a sa provenance à elle, et non celle du jeu, parce que la fiche
+     * d'un jeu compte les mots qu'il peut faire gagner : y verser un mot
+     * venu d'ailleurs rendrait ce compte faux. L'indigo n'est porté par
+     * aucun autre jeu ni par le carnet, et le blanc s'y lit à 8,98:1.
+     */
+    SURPRISE("sp", "Surprise", "✨", 0xFF303F9F.toInt());
 
     /**
      * Le nom affiché. Les sept jeux gardent leur nom luxembourgeois dans toutes
@@ -66,6 +77,7 @@ enum class JeuCarte(
         CADEAU -> context.getString(R.string.jeu_cadeau)
         PAPIER -> context.getString(R.string.jeu_papier)
         MOT_DU_JOUR -> context.getString(R.string.jeu_mot_du_jour)
+        SURPRISE -> context.getString(R.string.jeu_surprise)
         else -> nom
     }
 
@@ -87,7 +99,7 @@ enum class JeuCarte(
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
         /** Les sept vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
-        val JEUX: List<JeuCarte> = values().filter { it !in setOf(ACCUEIL, CADEAU, PAPIER, AVENT, MOT_DU_JOUR) }
+        val JEUX: List<JeuCarte> = values().filter { it !in setOf(ACCUEIL, CADEAU, PAPIER, AVENT, MOT_DU_JOUR, SURPRISE) }
     }
 }
 

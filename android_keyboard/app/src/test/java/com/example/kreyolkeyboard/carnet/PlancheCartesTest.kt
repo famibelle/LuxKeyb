@@ -225,6 +225,56 @@ class PlancheCartesTest {
         Paysages.horlogeEssai = null
     }
 
+    /**
+     * Les trois pièces rondes de la carte ouverte, à trois inclinaisons : la
+     * perle du nombre de lettres, l'agrafe de la clef de voûte et le
+     * médaillon de provenance. C'est la planche de contrôle du volume : une
+     * sphère éclairée doit changer de visage quand la carte penche, et ces
+     * trois-là restaient plates. Ne tourne qu'avec `-PplancheVolume`.
+     */
+    @Test
+    fun volume() {
+        assumeTrue(dossier != null && System.getProperty("planche.volume") != null)
+        val ctx = RuntimeEnvironment.getApplication()
+        dossier!!.mkdirs()
+        val carte = CarteMot("condamnéieren", date(Calendar.DECEMBER), 1, 65, setOf(JeuCarte.SURPRISE))
+        val contenu = ContenuCarte(
+            carte = carte, rarete = Rarete.COMMUN, rang = 2901, glose = "condamner",
+            autresFormes = emptyList(), exemple = "Hie gouf zu enger Geldstrof condamnéiert.",
+            blason = blason(Lieu.values().first())
+        )
+        val vue = CarteCarnet.complete(ctx, contenu)
+        vue.measure(
+            android.view.View.MeasureSpec.makeMeasureSpec(900, android.view.View.MeasureSpec.EXACTLY),
+            android.view.View.MeasureSpec.makeMeasureSpec(0, android.view.View.MeasureSpec.UNSPECIFIED)
+        )
+        vue.layout(0, 0, vue.measuredWidth, vue.measuredHeight)
+        val u = vue.measuredWidth / Ornement.LARGEUR
+        val cote = 72f   // la fenêtre carrée, en unités de carte, autour de chaque pièce
+        val pieces = listOf(
+            "perle" to Ornement.GEMME,
+            "agrafe" to Ornement.GEMME_CENTRE,
+            "médaillon" to Ornement.PROVENANCE
+        )
+        val images = ArrayList<Triple<String, Float, Bitmap>>()
+        for (r in floatArrayOf(-0.5f, 0f, 0.5f)) {
+            (vue as Carton).balancer(r, 0f)
+            val b = Bitmap.createBitmap(vue.measuredWidth, vue.measuredHeight, Bitmap.Config.ARGB_8888)
+            vue.draw(Canvas(b))
+            for ((nom, zone) in pieces) {
+                val x = ((zone.centerX() - cote / 2f) * u).toInt().coerceIn(0, b.width - 1)
+                val y = ((zone.centerY() - cote / 2f) * u).toInt().coerceIn(0, b.height - 1)
+                val c = (cote * u).toInt().coerceAtMost(minOf(b.width - x, b.height - y))
+                images += Triple(nom, r, Bitmap.createBitmap(b, x, y, c, c))
+            }
+        }
+        // Une rangée par pièce, une colonne par inclinaison.
+        val cases = pieces.flatMap { (nom, _) ->
+            images.filter { it.first == nom }.map { "$nom · roulis ${it.second}" to it.third }
+        }
+        planche(cases, 3, File(dossier, "planche_volume.png"), reduire = 1)
+    }
+
     private fun planche(cases: List<Pair<String, Bitmap>>, colonnes: Int, sortie: File, reduire: Int) {
         val l = cases[0].second.width / reduire
         val h = cases[0].second.height / reduire

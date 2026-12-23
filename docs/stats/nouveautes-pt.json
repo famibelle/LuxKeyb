@@ -1,9 +1,59 @@
 {
- "genere_le": "2026-12-22",
- "derniere_version": "75.1.0",
- "derniere_date": "2026-12-22",
+ "genere_le": "2026-12-23",
+ "derniere_version": "75.3.0",
+ "derniere_date": "2026-12-23",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.3.0",
+   "date": "2026-12-23",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "As pedras da carta captam a luz",
+       "texte": "Incline uma carta aberta e a luz gira mesmo à volta da pedra grande do canto, da pedra pequena de cima e do medalhão, que antes pareciam planos. Já não é preciso pousar o dedo em cima."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_cartes_volume.gif",
+     "alt": "A carta « condamnéieren » aberta, inclinada lentamente da esquerda para a direita, com duas ampliações ao lado. 1. Inclinada para a esquerda, a luz vem da esquerda: a pedra grande do canto fica clara à esquerda e escura à direita, e o medalhão também. 2. Na horizontal, a luz volta ao canto superior esquerdo, onde está pintada. 3. Inclinada para a direita, a luz passa para o canto superior direito, acende-se um crescente claro na borda oposta da pedra, e o aro do medalhão ilumina-se de um lado e apaga-se do outro.",
+     "legende": "Incline a carta: a luz gira à volta das pedras e do medalhão."
+    }
+   ],
+   "image": "Screenshots/lux_cartes_volume.gif",
+   "image_alt": "A carta « condamnéieren » aberta, inclinada lentamente da esquerda para a direita, com duas ampliações ao lado. 1. Inclinada para a esquerda, a luz vem da esquerda: a pedra grande do canto fica clara à esquerda e escura à direita, e o medalhão também. 2. Na horizontal, a luz volta ao canto superior esquerdo, onde está pintada. 3. Inclinada para a direita, a luz passa para o canto superior direito, acende-se um crescente claro na borda oposta da pedra, e o aro do medalhão ilumina-se de um lado e apaga-se do outro.",
+   "image_legende": "Incline a carta: a luz gira à volta das pedras e do medalhão.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.3.0"
+  },
+  {
+   "version": "75.2.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Uma carta surpresa no fundo da saqueta",
+       "texte": "Cada partida ganha acrescenta mais uma carta, com uma palavra que o jogo não lhe mostrou. Na maioria das vezes é vizinha do que acabou de ganhar: encontra « verurteelen » e a saqueta dá-lhe « condamnéieren ». Chega em último lugar, depois das suas cartas, e nunca com uma palavra que já tenha."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.2.0"
+  },
   {
    "version": "75.1.0",
    "date": "2026-12-22",
@@ -166,70 +216,6 @@
    "image_alt": "As definições do teclado, antes e depois. 1. Antes: uma faixa azul, depois cartas brancas com títulos azuis, cada definição em botões de opção seguida de um parágrafo. 2. Depois: o título sobre o cartão, «Aspeto» com três teclados em miniatura (como o telemóvel, metade claro metade escuro; sempre claro; sempre escuro), «Disposição» com dois teclados onde se vê o ü à direita do p, o escolhido numa placa de madeira, e depois uma carta com os quatro interruptores vermelhos.",
    "image_legende": "Escolhe-se o teclado vendo-o, não lendo o seu nome.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.9.0"
-  },
-  {
-   "version": "74.8.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "O carnet abre nas suas cartas",
-       "texte": "As novidades do dia (o calendário do Advento, o tema, as cartas a uma revisão de serem adquiridas) e «Receber» ficam agora numa única carta de papel, em vez de três faixas coloridas e um botão no cabeçalho roxo. As linhas que nada têm a dizer desaparecem, e a coleção começa mais acima."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_carnet_7480.png",
-     "alt": "O topo do carnet, antes e depois. 1. Antes: o cabeçalho roxo tem «Receber», depois empilham-se três faixas coloridas, verde-escuro para o Adventskalenner, creme para o tema do dia, verde-claro para as três cartas quase adquiridas. 2. Depois: um sobretítulo «Hoje» e uma única carta de papel com as três novidades e a linha «Receber», depois «As suas cartas» por cima da contagem e da coleção.",
-     "legende": "Quatro apelos coloridos tornam-se uma carta, e a coleção começa mais acima."
-    }
-   ],
-   "image": "Screenshots/lux_carnet_7480.png",
-   "image_alt": "O topo do carnet, antes e depois. 1. Antes: o cabeçalho roxo tem «Receber», depois empilham-se três faixas coloridas, verde-escuro para o Adventskalenner, creme para o tema do dia, verde-claro para as três cartas quase adquiridas. 2. Depois: um sobretítulo «Hoje» e uma única carta de papel com as três novidades e a linha «Receber», depois «As suas cartas» por cima da contagem e da coleção.",
-   "image_legende": "Quatro apelos coloridos tornam-se uma carta, e a coleção começa mais acima.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.8.0"
-  },
-  {
-   "version": "74.7.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "A sua viagem está em Mäi Lëtzebuergesch",
-       "texte": "O mapa dos níveis sai de cima dos jogos e junta-se ao seu nível e às suas palavras, porque é o mesmo percurso. Vê o marco de hoje, os dois anteriores, os dois seguintes, a região por onde caminha, e «Continuar» retoma o jogo onde o deixou."
-      },
-      {
-       "titre": "O mapa da viagem lê-se melhor",
-       "texte": "O país fica num quadro sobre o cartão, o título e o total de estrelas estão em cima sem faixa, e a ficha do nível mostra a miniatura do jogo, o seu nome em grande e as três estrelas a ganhar."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_voyage_7470.png",
-     "alt": "Dois ecrãs. 1. O separador Mäi Lëtzebuergesch: sob o cartão do nível, uma faixa «o que joga» mostra cinco marcos da viagem, o marco 1 em madeira clara com as suas três estrelas vazias, uma placa GUTTLAND por cima, depois «Nível 1 de 36», «0 estrelas em 18 em Guttland» e um botão vermelho «Continuar». 2. O ecrã da viagem: o título «A minha viagem» com o total de estrelas numa pastilha, a estrada amarela no seu quadro, e em baixo a ficha do nível com a miniatura de Wuertlück, «NÍVEL 1 DE 36», o objetivo, três estrelas a ganhar e o botão vermelho «Jogar».",
-     "legende": "A viagem juntou-se ao seu progresso, e o seu mapa lê-se num relance."
-    }
-   ],
-   "image": "Screenshots/lux_voyage_7470.png",
-   "image_alt": "Dois ecrãs. 1. O separador Mäi Lëtzebuergesch: sob o cartão do nível, uma faixa «o que joga» mostra cinco marcos da viagem, o marco 1 em madeira clara com as suas três estrelas vazias, uma placa GUTTLAND por cima, depois «Nível 1 de 36», «0 estrelas em 18 em Guttland» e um botão vermelho «Continuar». 2. O ecrã da viagem: o título «A minha viagem» com o total de estrelas numa pastilha, a estrada amarela no seu quadro, e em baixo a ficha do nível com a miniatura de Wuertlück, «NÍVEL 1 DE 36», o objetivo, três estrelas a ganhar e o botão vermelho «Jogar».",
-   "image_legende": "A viagem juntou-se ao seu progresso, e o seu mapa lê-se num relance.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.7.0"
   }
  ]
 }

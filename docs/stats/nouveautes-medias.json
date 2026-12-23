@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.3.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_cartes_volume.gif",
+        "alt": "La carte « condamnéieren » ouverte, penchée lentement de gauche à droite, avec deux agrandissements à côté. 1. Penchée à gauche, la lumière vient de la gauche : la grosse pierre du coin est claire à gauche et sombre à droite, et le médaillon avec elle. 2. À plat, la lumière revient en haut à gauche, là où elle est peinte. 3. Penchée à droite, la lumière passe en haut à droite, un croissant clair s'allume sur le bord opposé de la pierre, et la lunette du médaillon s'éclaire d'un côté et s'éteint de l'autre.",
+        "legende": "Penchez la carte : la lumière tourne autour des pierres et du médaillon."
+      }
+    ]
+  },
   "75.1.0": {
     "images": [
       {

@@ -72,8 +72,8 @@ android {
         // l'exige, et les Android 5 et 6 ne pèsent plus qu'environ 1 % du parc.
         minSdk = 24
         targetSdk = 36
-        versionCode = 750100
-        versionName "75.1.0"
+        versionCode = 750300
+        versionName "75.3.0"
         
         // Améliorer la compatibilité Samsung ULTRA
         multiDexEnabled true
@@ -183,6 +183,7 @@ android {
             if (project.hasProperty('plancheEchange')) systemProperty 'planche.echange', 'oui'
             if (project.hasProperty('plancheLieux')) systemProperty 'planche.lieux', project.property('plancheLieux')
             if (project.hasProperty('plancheRarete')) systemProperty 'planche.rarete', project.property('plancheRarete')
+            if (project.hasProperty('plancheVolume')) systemProperty 'planche.volume', 'oui'
         }
     }
 

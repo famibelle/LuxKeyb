@@ -1,4 +1,38 @@
 {
+  "75.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "As pedras da carta captam a luz",
+            "texte": "Incline uma carta aberta e a luz gira mesmo à volta da pedra grande do canto, da pedra pequena de cima e do medalhão, que antes pareciam planos. Já não é preciso pousar o dedo em cima."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "A carta « condamnéieren » aberta, inclinada lentamente da esquerda para a direita, com duas ampliações ao lado. 1. Inclinada para a esquerda, a luz vem da esquerda: a pedra grande do canto fica clara à esquerda e escura à direita, e o medalhão também. 2. Na horizontal, a luz volta ao canto superior esquerdo, onde está pintada. 3. Inclinada para a direita, a luz passa para o canto superior direito, acende-se um crescente claro na borda oposta da pedra, e o aro do medalhão ilumina-se de um lado e apaga-se do outro.",
+        "legende": "Incline a carta: a luz gira à volta das pedras e do medalhão."
+      }
+    ]
+  },
+  "75.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Uma carta surpresa no fundo da saqueta",
+            "texte": "Cada partida ganha acrescenta mais uma carta, com uma palavra que o jogo não lhe mostrou. Na maioria das vezes é vizinha do que acabou de ganhar: encontra « verurteelen » e a saqueta dá-lhe « condamnéieren ». Chega em último lugar, depois das suas cartas, e nunca com uma palavra que já tenha."
+          }
+        ]
+      }
+    ]
+  },
   "75.1.0": {
     "intro": "",
     "sections": [

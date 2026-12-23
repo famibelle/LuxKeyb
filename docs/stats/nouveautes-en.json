@@ -1,9 +1,59 @@
 {
- "genere_le": "2026-12-22",
- "derniere_version": "75.1.0",
- "derniere_date": "2026-12-22",
+ "genere_le": "2026-12-23",
+ "derniere_version": "75.3.0",
+ "derniere_date": "2026-12-23",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.3.0",
+   "date": "2026-12-23",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The stones on the card catch the light",
+       "texte": "Tilt an open card and the light really does travel around the big stone in the corner, the small stone at the top and the medallion, which used to look flat. You no longer need to put a finger on them."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_cartes_volume.gif",
+     "alt": "The open “condamnéieren” card, tilting slowly from left to right, with two close-ups beside it. 1. Tilted left, the light comes from the left: the big stone in the corner is bright on its left and dark on its right, and the medallion with it. 2. Flat, the light returns to the top left, where it is painted. 3. Tilted right, the light moves to the top right, a bright crescent lights up on the far edge of the stone, and the medallion’s bezel brightens on one side and darkens on the other.",
+     "legende": "Tilt the card: the light travels around the stones and the medallion."
+    }
+   ],
+   "image": "Screenshots/lux_cartes_volume.gif",
+   "image_alt": "The open “condamnéieren” card, tilting slowly from left to right, with two close-ups beside it. 1. Tilted left, the light comes from the left: the big stone in the corner is bright on its left and dark on its right, and the medallion with it. 2. Flat, the light returns to the top left, where it is painted. 3. Tilted right, the light moves to the top right, a bright crescent lights up on the far edge of the stone, and the medallion’s bezel brightens on one side and darkens on the other.",
+   "image_legende": "Tilt the card: the light travels around the stones and the medallion.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.3.0"
+  },
+  {
+   "version": "75.2.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "A surprise card at the bottom of the pack",
+       "texte": "Every game you win slips in one more card, on a word the game never showed you. Most often it is a neighbour of what you have just won: you find “verurteelen”, the pack gives you “condamnéieren”. It comes last, after your own cards, and never on a word you already have."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.2.0"
+  },
   {
    "version": "75.1.0",
    "date": "2026-12-22",
@@ -166,70 +216,6 @@
    "image_alt": "The keyboard settings, before and after. 1. Before: a blue banner, then white cards with blue titles, each setting a set of radio buttons followed by a paragraph. 2. After: the title on the card stock, “Appearance” with three miniature keyboards (like the phone, half light half dark; always light; always dark), “Layout” with two keyboards where you can see the ü to the right of the p, the chosen one on a wooden plate, then one card carrying the four red switches.",
    "image_legende": "You choose your keyboard by looking at it, not by reading its name.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.9.0"
-  },
-  {
-   "version": "74.8.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The carnet opens on your cards",
-       "texte": "Today's news (the Advent calendar, the theme, the cards one review from being learnt) and “Receive” now sit on a single sheet of paper instead of three coloured bands and a button in the purple header. Lines with nothing to say disappear, and the collection starts higher up."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_carnet_7480.png",
-     "alt": "The top of the carnet, before and after. 1. Before: the purple header carries “Receive”, then three coloured bands stack up, fir green for the Adventskalenner, cream for the theme of the day, pale green for the three cards almost learnt. 2. After: a “Today” overline and a single sheet of paper carrying the three pieces of news and the “Receive” line, then “Your cards” above the count and the collection.",
-     "legende": "Four coloured calls become one card, and the collection starts higher up."
-    }
-   ],
-   "image": "Screenshots/lux_carnet_7480.png",
-   "image_alt": "The top of the carnet, before and after. 1. Before: the purple header carries “Receive”, then three coloured bands stack up, fir green for the Adventskalenner, cream for the theme of the day, pale green for the three cards almost learnt. 2. After: a “Today” overline and a single sheet of paper carrying the three pieces of news and the “Receive” line, then “Your cards” above the count and the collection.",
-   "image_legende": "Four coloured calls become one card, and the collection starts higher up.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.8.0"
-  },
-  {
-   "version": "74.7.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "Your journey now lives in Mäi Lëtzebuergesch",
-       "texte": "The map of levels leaves the top of the games and joins your rank and your words, because it is the same journey. You see today's milestone, the two before, the two after, the region you are walking through, and “Continue” picks the game back up where you left it."
-      },
-      {
-       "titre": "The journey map reads better",
-       "texte": "The country sits in a frame on the card stock, the title and the star count are at the top without a banner, and the level sheet shows the game's thumbnail, its name in large type and the three stars to win."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_voyage_7470.png",
-     "alt": "Two screens. 1. The Mäi Lëtzebuergesch tab: under the level card, a “what you play” strip shows five milestones of the journey, milestone 1 in light wood with its three empty stars, a GUTTLAND sign above it, then “Level 1 of 36”, “0 of 18 stars in Guttland” and a red “Continue” button. 2. The journey screen: the title “My journey” with the star count in a pill, the yellow road in its frame, and at the bottom the level sheet with the Wuertlück thumbnail, “LEVEL 1 OF 36”, the goal, three stars to win and the red “Play” button.",
-     "legende": "The journey has joined your progress, and its map reads at a glance."
-    }
-   ],
-   "image": "Screenshots/lux_voyage_7470.png",
-   "image_alt": "Two screens. 1. The Mäi Lëtzebuergesch tab: under the level card, a “what you play” strip shows five milestones of the journey, milestone 1 in light wood with its three empty stars, a GUTTLAND sign above it, then “Level 1 of 36”, “0 of 18 stars in Guttland” and a red “Continue” button. 2. The journey screen: the title “My journey” with the star count in a pill, the yellow road in its frame, and at the bottom the level sheet with the Wuertlück thumbnail, “LEVEL 1 OF 36”, the goal, three stars to win and the red “Play” button.",
-   "image_legende": "The journey has joined your progress, and its map reads at a glance.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.7.0"
   }
  ]
 }
