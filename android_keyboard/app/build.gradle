@@ -183,6 +183,7 @@ android {
             if (project.hasProperty('plancheEchange')) systemProperty 'planche.echange', 'oui'
             if (project.hasProperty('plancheLieux')) systemProperty 'planche.lieux', project.property('plancheLieux')
             if (project.hasProperty('plancheRarete')) systemProperty 'planche.rarete', project.property('plancheRarete')
+            if (project.hasProperty('plancheVolume')) systemProperty 'planche.volume', 'oui'
         }
     }
 
