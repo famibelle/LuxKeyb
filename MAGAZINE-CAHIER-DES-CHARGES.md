@@ -6,6 +6,10 @@ session (`IDEES-MAGAZINE.md`, `IDEES-CARTES.md`, `IDEES-POCHETTE.md`) et
 tout ce que le dépôt fixe déjà (ton, langues, couleurs, licences, outils,
 asbl). Rien n'est encore fabriqué.*
 
+**Depuis le 2026-12-23, le magazine existe : quatre séries sont parues. Pour
+créer un numéro, suivre la skill `magazine` (`.claude/skills/magazine/`), qui
+l'emporte sur ce document partout où ils diffèrent.**
+
 Ce document est long à dessein : la session qui le reçoit ne connaît rien de
 ce qui a été dit ici. Elle doit pouvoir créer le magazine **sans redemander
 ce qui est écrit**, et ne demander au propriétaire **que les décisions de la

@@ -1,0 +1,145 @@
+---
+name: magazine
+description: Créer, modifier ou publier un numéro de Wuertschatz, le magazine mensuel gratuit pour apprendre le luxembourgeois (16 pages A4 en français, PDF et EPUB), dans ses quatre séries, enfants, adultes A1, A2 et B1. Du thème à la mise en ligne, avec les commandes qui préparent un numéro, cherchent les phrases du LOD et les cartes rares, fabriquent et contrôlent. À utiliser dès que Medhi parle de magazine, de Wuertschatz, d'un nouveau numéro, du numéro du mois, d'une page ou d'une rubrique du magazine, de la couverture, de la carte du numéro, de la page d'écoute, ou de la rubrique « Vos magazines » du site.
+---
+
+# Wuertschatz, le magazine
+
+Quatre séries mensuelles, gratuites, de 16 pages A4 : `n01` (enfants), `a1-n01`, `a2-n01`, `b1-n01` (adultes). Un numéro est un dossier `magazine/<numéro>/` dont `construire.py` écrit toutes les pages. Le n° 1 de chaque série est le modèle : l'ouvrir et regarder son PDF avant d'écrire.
+
+Cette skill l'emporte sur `MAGAZINE-CAHIER-DES-CHARGES.md`, écrit avant le premier numéro. Lire aussi `textesPublics` (ton, interdits, typographie) avant d'écrire, et `direction-artistique` avant de dessiner.
+
+## 1. « Fais-moi un numéro » : la marche à suivre
+
+Medhi veut des numéros faits vite. Ne poser qu'une question, et seulement si la réponse manque : **la série et le thème**. S'il n'a pas de thème, prendre celui que le numéro précédent annonce en page 16 (« Le mois prochain ») : `grep -o "Le mois prochain.\{0,80\}" magazine/*/index.html`. Pour les n° 2 : « Iessen ! » (enfants), « Am Restaurant » (A1), « Beim Dokter » (A2) ; le B1 n'a rien annoncé. S'il en veut un autre, le lui signaler : l'annonce est parue. Chaque numéro annonce à son tour le suivant.
+
+1. **Préparer** : `python3 magazine/nouveau.py a1 "Le marché d'hiver"` (séries `enfants`, `a1`, `a2`, `b1`). Le dossier créé contient encore les textes de l'ancien numéro.
+2. **Chercher la matière** avec `magazine/chercher.py` (§ 3), avant d'écrire une seule phrase luxembourgeoise.
+3. **Écrire le chemin de fer** : 16 lignes, une par page. Garder les rubriques de la série (§ 2), changer le contenu, et varier au moins un jeu.
+4. **Choisir la carte et son lieu** (§ 4).
+5. **Réécrire `construire.py`** page par page, puis `python3 magazine/fabriquer.py a1-n02`. Le script refuse le numéro tant qu'une page ressemble à celle du numéro précédent.
+6. **Regarder les quatre planches** dont il donne le chemin, en entier. Un contrôle réussi ne dit pas que la page est belle.
+7. **Montrer** le PDF à Medhi, avec ce qui est à relire (traductions faites par nous, phrases hors LOD, faits non lus à la source).
+8. **Publier seulement après son accord** (§ 7).
+
+Pour une page nouvelle ou un changement de style, montrer une seule page en maquette avant de la décliner dans les autres séries.
+
+## 2. Ce que contient un numéro
+
+| Page | A1 | A2 | B1 |
+|---|---|---|---|
+| 1 | Couverture | Couverture | Couverture |
+| 2 | Édito, sommaire, mentions légales | idem | idem |
+| 3 à 5 | Premiers mots, une scène en six répliques | Une invitation, une scène | Feuilleton, pour ou contre, répondre |
+| 6 | **La règle du numéro** | **La règle du numéro** | **La règle du numéro** |
+| 7 à 13 | Verbes, compter, l'heure, cartes à découper, lecture | Passé, comparer, météo, cartes, lecture | Relier, demander, lecture, écoute, écrire |
+| 14 | Jeux et solutions | Jeux et solutions | Mots croisés et solutions |
+| 15 | **La carte du numéro et son lieu** | idem | idem |
+| 16 | **Notre application**, le défi du mois | idem | idem |
+
+Enfants : la carte est page 6, l'application page 16, et chaque double page est un jeu qu'on fait seul avec un crayon. La liste exacte est la variable `SOM` de chaque `construire.py`, à tenir à jour avec les titres.
+
+- **La règle du numéro** : une seule règle, avec un moyen de la retenir. Exemple validé par Medhi : page 6 du A1, les lettres groupées en voyelles et consonnes, puis réunies dans la formule UNITED ZOHA. Montrer le groupe **et** la formule : l'un explique l'autre.
+- **Tout exercice a sa solution**, page 14 ou au bas de la page.
+- **Adultes : vouvoiement. Enfants : tutoiement.**
+
+## 3. Le luxembourgeois : prendre les phrases du LOD
+
+C'est l'idée de Medhi, et la meilleure protection contre les fautes : une phrase du dictionnaire officiel est sûre.
+
+```bash
+python3 magazine/chercher.py phrases Schnéi Wanter   # phrases du LOD, avec leur traduction officielle quand elle existe
+python3 magazine/chercher.py sons BUS1               # phrases d'un article du LOD et adresse de leur voix
+```
+
+- **B1 : obligatoire pour tout**, au mot près. On n'ajoute que la majuscule et le point ; `ph()`, `mot()` et `bout()` arrêtent la fabrication sinon.
+- **Enfants, A1, A2 : d'abord le LOD**, par `lod('…')`. Une phrase inventée (dialogue, lecture) est permise mais va dans `magazine/A-RELIRE.md` : `python3 magazine/a_relire.py` refait la liste pour A1 et A2.
+- **Jamais** une phrase du corpus RTL (`luxemburgish_cloze.json`), dont la licence interdit cet usage.
+- Pas d'espace avant « ? » et « ! » en luxembourgeois. `article()` choisit `de` ou `den` ; la règle du *n* vaut aussi pour les verbes.
+- Seule la voix féminine du LOD est sous CC0. Les sons d'un numéro vont dans `sons/<id>.m4a`, et `construire.py` écrit `ecoute.html`. Son sous-titre porte le thème du numéro, à changer à la main.
+
+## 4. La carte du numéro et son lieu
+
+Une carte **rare ou très rare**, qu'on peut vraiment gagner en jouant, dans un **lieu différent** pour chaque série du mois, et différent des numéros précédents.
+
+1. `python3 magazine/chercher.py cartes` : les noms rares présents dans une grille. La ligne se colle telle quelle dans `construire.py`, qui la revérifie. Écarter les mots tristes, vulgaires ou obscurs.
+2. `bash magazine/cartes.sh /dossier Mot:WUERTPLAZ,Autre:KRAIZWUERT` : dessine la carte avec le code de l'application et dit sa rareté et son lieu. Plusieurs minutes : le lancer en arrière-plan, avec plusieurs candidats d'un coup. L'image va dans `cartes/<mot>.webp`, en 600 × 880.
+3. La page consacre la moitié de sa place au lieu : paysage en grand, `carte_lue()` et `legende()` pour lire la carte, l'histoire en deux ou trois petits paragraphes, `reperes_lieu()` pour trois dates ou chiffres, « À voir sur place », une phrase à retenir, `flashcode()`.
+4. **Chaque fait a sa source** dans `magazine/LIEUX.md`, source officielle de préférence (luxembourg.public.lu, gouvernement.lu, unesco.org, la commune, le musée). Une source seulement lue dans un résultat de recherche se marque *(extrait)*. Si deux sources se contredisent, ne pas imprimer le chiffre.
+5. Écrire « un vrai lieu du Luxembourg », pas « emblématique ». Chez les enfants, pas d'épisode de guerre ni de prison.
+
+**Le Flashcode** ajoute la carte au carnet de l'application. Son jeton vient du numéro et du mot : **ne jamais le changer après parution**. Aucun code signé (`LUXKEYB:P:1:`) ni carte réservée (Fierkelsmaart, boîtes) dans un magazine.
+
+## 5. Le dessin
+
+C'est un magazine, pas une planche de cartes : on reprend l'univers des cartes (papier découpé, paysages, couleurs, tranche de kraft), jamais leur cadre autour d'une page.
+
+- **Couverture** (`couverture()`) : un grand sujet en papier découpé, posé dans un paysage des cartes, trois accroches au plus. C'est la page la plus soignée. L'intérieur reprend sa palette (`PALETTES`) et ses feuilles de papier (`ouverture()`).
+- **Objets et bêtes** : `decoupe()`, silhouettes du domaine public. **Jamais d'yeux** sur les animaux. Rien ne flotte : une ombre au sol, une taille cohérente.
+- **Personnages** (`personnages.py`, `pp()`) : Léa, Tom, le vendeur, la dame. Des bras assez longs, jamais de bonshommes bâtons. Garder leurs traits d'un numéro à l'autre, et le petit collier du vendeur, qui doit rester discret.
+- **Paysages** : `magazine/decors/`. S'il en manque un, `DecorsMagazineTest.kt` explique comment le tirer de l'application.
+- **Lisible imprimé** : jamais sous 7,5 pt, contraste d'au moins 4,5:1, et aucune information portée par la couleur seule (une photocopie doit suffire).
+- Pas de tiret long ou demi-long : la fabrication s'arrête s'il y en a un.
+
+## 6. La page de l'application et les mentions
+
+- `promo()` : le même modèle à chaque numéro, avec un défi tiré du thème. Le nombre de touches **se mesure**, il ne s'invente pas :
+
+  ```bash
+  node magazine/clavier.js "Phrase du défi!" "Début déjà" "lettres" /tmp/clavier.png
+  ```
+
+  La commande donne le nombre de touches et photographie le clavier, à convertir en `appli/clavier.webp`. Le texte affiché dans le téléphone doit être celui de l'écran photographié.
+- Dire que la dictée envoie la voix à l'Université du Luxembourg, et que le reste ne quitte pas le téléphone. L'application se nomme « De Lëtzebuerger Clavier », pour Android.
+- `mentions()` est commun aux quatre séries : LuxKeyb asbl, RCS F16068, siège à Rambrouch. **Jamais l'adresse complète du siège.** Citer les sources et les licences du numéro.
+
+## 7. Fabriquer, contrôler, publier
+
+```bash
+pip install segno opencv-python-headless pillow      # une fois par machine
+python3 magazine/fabriquer.py a1-n02                 # fabrique et contrôle ; plusieurs numéros à la fois possibles
+python3 magazine/fabriquer.py --site a1-n02          # la même chose, puis copie dans docs/magazine/ si tout passe
+```
+
+Le script contrôle les débordements, l'EPUB, la lecture des codes, le Flashcode d'un numéro déjà paru et les pages changées par rapport au site. Pour quatre numéros, compter une bonne minute. Le titre et la description de l'EPUB viennent de `numero.json`.
+
+**Il ne contrôle pas** : le sens et l'orthographe des phrases inventées, les faits, la beauté des pages, les solutions des jeux. Les refaire soi-même, en particulier chaque exercice contre sa solution.
+
+**Mettre un nouveau numéro en ligne**, après l'accord de Medhi :
+
+1. `fabriquer.py --site`, qui copie aussi la couverture si elle a changé ; à la main, `carte-<mot>.webp`, et pour le B1 `ecoute.html` renommé `ecoute-b1-nNN.html` avec ses `sons/`.
+2. `docs/magazine.html` : la fiche du numéro (section `#enfants`, `#a1`, `#a2` ou `#b1`), « Les cartes du numéro », et un lien vers le numéro précédent, qui reste en ligne à la même adresse.
+3. L'accueil dans **quatre fichiers** : `docs/index.html`, `de.html`, `en.html`, `pt.html` (couverture, titre, niveau, mention « FR » hors de la page française). Puis la date dans `docs/sitemap.xml`.
+4. Ouvrir ces pages dans Chromium, large et en 390 px : ni débordement, ni image cassée, ni lien mort.
+5. Pousser la branche, puis `main` si Medhi a dit oui, et attendre que le déploiement GitHub soit réussi. Si `main` a avancé, le fusionner dans la branche d'abord, sans jamais forcer.
+
+Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.py` doit annoncer comme différentes les seules pages voulues.
+
+## 8. Ce que Medhi a déjà tranché
+
+| Il a demandé | Donc |
+|---|---|
+| Des pages qui ne ressemblent pas à des cartes | L'univers des cartes, dans une mise en page de magazine |
+| Pas d'yeux sur les animaux | Silhouettes pleines |
+| Des personnages moins « bâtons », aux bras plus longs | Garder ceux de `personnages.py` |
+| Un collier discret | Ne pas le grossir |
+| Trois lieux différents, avec des cartes rares | Un lieu par série, chaque mois |
+| Raconter l'histoire du lieu | La moitié de la page de la carte |
+| Un Flashcode pour recevoir la carte | Un par numéro, jamais modifié |
+| Un magazine mensuel, dans toutes les séries | « Mensuel » sur la couverture |
+| Les phrases du LOD | D'abord chercher, ensuite écrire |
+| Les voyelles et consonnes avec UNITED ZOHA | Expliquer, puis donner la formule |
+
+Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
+
+## 9. Où est quoi
+
+| Fichier de `magazine/` | Rôle |
+|---|---|
+| `commun.py` | Carte du numéro, Flashcode, légendes, mentions légales |
+| `adultes.py` | Données du LOD, grille, styles des adultes, mots croisés, `promo()`, `ecrire()` |
+| `une.py`, `personnages.py`, `orfevrerie.py` | Couverture et papier découpé, personnages, ornements |
+| `nouveau.py`, `chercher.py`, `fabriquer.py` | Préparer, trouver la matière, fabriquer et contrôler |
+| `cartes.sh`, `clavier.js` | Dessiner une carte, mesurer le défi de l'application |
+| `pdf.js`, `epub.js`, `pages.js` | Appelés par `fabriquer.py` |
+| `A-RELIRE.md`, `LIEUX.md` | Phrases à relire, sources des lieux |

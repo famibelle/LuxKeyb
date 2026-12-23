@@ -3,7 +3,7 @@
 Ces phrases ne sont pas dans le dictionnaire officiel. À corriger directement ici, puis dans `construire.py`.
 Fichier produit par `python3 magazine/a_relire.py`.
 
-## A1, « Un samedi en ville »
+## A1, n° 1 : Un samedi en ville
 
 **Page 3**
 
@@ -76,7 +76,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Elle paie sept euros.
 
 
-## A2, « Un week-end au vert »
+## A2, n° 1 : Un week-end au vert
 
 **Page 3**
 

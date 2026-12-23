@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Liste les phrases luxembourgeoises des numéros pour adultes absentes du dictionnaire : magazine/A-RELIRE.md."""
-import re, html
+import re, html, json
 from adultes import RACINE, LOD
 net = lambda t: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).replace(' ', ' ').strip()
 cle = lambda t: re.sub(r'[\s.!?]+$', '', t).lower()
@@ -8,7 +8,8 @@ ref = {cle(p) for p in LOD}
 o = ["# Phrases luxembourgeoises à faire relire", "", "Ces phrases ne sont pas dans le dictionnaire officiel. À corriger directement ici, puis dans `construire.py`.", "Fichier produit par `python3 magazine/a_relire.py`."]
 MOTIFS = r'<div class="bul[^>]*>(.*?)</div>|<p class="[gd]">(.*?)<small|<b class=["\']?lb["\']?[^>]*>(.*?)</b>|<p class=["\'](?:lb|ph2?)["\'][^>]*>(.*?)</p>|class="b fc dos".*?<p>(.*?)</p>|<div class="b lect"[^>]*>(.*?)</div>|<td>([^<]*[.!?])</td>|<h1[^>]*>(.*?)</h1>|<br>\d\. (.*?)(?=<br>|</p>)|<p>1\. (.*?)(?=<br>)'
 FR = re.compile(r"[àèêùçœ]|\b(le|la|les|vous|une?|pour|son|ce|mots|puis|grand|ou)\b", re.I)
-for n, t in (('a1-n01', 'A1, « Un samedi en ville »'), ('a2-n01', 'A2, « Un week-end au vert »')):
+for d in sorted((RACINE / 'magazine').glob('a[12]-n*')):
+    n, t = d.name, json.loads((d / 'numero.json').read_text())['titre'].replace('Wuertschatz ', '')
     o += ['', f'## {t}', '']; vu = set()
     for i, p in enumerate(re.split(r'<section class="page[^>]*>', (RACINE / f'magazine/{n}/index.html').read_text())[1:], 1):
         l = []
