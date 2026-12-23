@@ -56,12 +56,14 @@ paire = [(lod("ech huelen den Zuch fir op d'Aarbecht"), 'den Zuch', 'Z', True), 
          (lod('ech drénken en Aperitif, mee ouni Äis'), 'drénken en', 'A', True), (lod('ech drénke just e Glas Waasser'), 'drénke just e', 'J, G', False)]
 def expl(p, s, l, g): return f'<div class="ex {"oui" if g else "non"}"><p>{(p[0].upper()+p[1:]).replace(s, "<b>"+s+"</b>")}.</p><span>{"Le n reste" if g else "Le n tombe"}, devant {l}</span></div>'
 MEMO = ('UNITED', 'ZOHA'); assert set(''.join(MEMO).lower()) == set(GARDE) - set('äéëöü')      # la formule dit exactement la règle
+def cases(mot, c=9):          # une voyelle sur une case pleine, une consonne sur une case claire : on retrouve les deux groupes dans la formule
+    return '<div style="display:flex;gap:1.4mm">' + ''.join(f'<span style="width:{c}mm;height:{c}mm;line-height:{c-.8}mm;text-align:center;font:700 {c*1.75:.0f}pt/{c-.8}mm Lora;border:.4mm solid var(--acc);' + ('background:var(--acc);color:#fff' if x.lower() in 'aeiou' else 'background:#fff;color:var(--acc)') + f'">{x}</span>' for x in mot) + '</div>'
 REG = ['Tram', 'Kaffi', 'Apel', 'Kéis', 'Hond', 'Maart', 'Dag', 'Vëlo']
 pages.append(rub('La règle du numéro', 'Le n qui disparaît', "Pourquoi dit-on <b class='lb'>den Zuch</b>, mais <b class='lb'>de Bus</b> ? Tout dépend de la lettre qui suit.")
- + boite(12, 62, 186, 52, '<div class="lettres">' + '<em></em>'.join(''.join(f'<span>{x}</span>' for x in w) for w in MEMO) + "</div><p style='margin-bottom:1.6mm'>Pour vous en souvenir : <b>UNITED ZOHA</b>. Devant ces dix lettres, le <b>n</b> à la fin du mot <b>reste</b>. Devant presque toutes les autres, il <b>tombe</b>, à l'oral comme à l'écrit.</p><p style='margin:0'>Les voyelles à accent comptent aussi : é, ë, ä, ö, ü.</p>", 'jaune')
- + boite(12, 120, 186, 70, ''.join(expl(*x) for x in paire), 'exs')
- + boite(12, 198, 120, 82, '<h2><span class="cr">✎</span> <b class="lb">De</b> ou <b class="lb">den</b> ?</h2><div class="reg">' + ''.join(f'<p class="lig"><i></i> <b class="lb">{w}</b></p>' for w in REG) + '</div>', 'exo')
- + boite(138, 198, 60, 82, "<h2>Pas de panique</h2><p>Si vous oubliez la règle, tout le monde vous comprend. Écoutez, répétez : l'oreille s'habitue vite.</p><p class='pt'>Devant un mot féminin ou neutre, c'est encore plus simple : <b class='lb'>d'Kaz</b>, <b class='lb'>d'Haus</b>.</p>", 'clair'))
+ + boite(12, 60, 186, 66, f"<div style='display:flex;gap:8mm;margin-bottom:3mm'><div><p style='margin:0 0 1mm'><b>Les voyelles</b></p>{cases('aeiou')}</div><div><p style='margin:0 0 1mm'><b>Cinq consonnes</b></p>{cases('dtznh')}</div></div><p style='margin-bottom:2.4mm'>Devant ces lettres, le <b>n</b> à la fin du mot <b>reste</b>. Devant presque toutes les autres, il <b>tombe</b>, à l'oral comme à l'écrit. Les voyelles à accent comptent aussi.</p><div style='display:flex;gap:6mm;align-items:center'><p style='margin:0;line-height:1.2'><b>Pour les retenir,</b><br>une formule :</p>{cases(MEMO[0], 11)}{cases(MEMO[1], 11)}</div>", 'jaune')
+ + boite(12, 133, 186, 62, ''.join(expl(*x) for x in paire), 'exs')
+ + boite(12, 204, 120, 76, '<h2><span class="cr">✎</span> <b class="lb">De</b> ou <b class="lb">den</b> ?</h2><div class="reg">' + ''.join(f'<p class="lig"><i></i> <b class="lb">{w}</b></p>' for w in REG) + '</div>', 'exo')
+ + boite(138, 204, 60, 76, "<h2>Pas de panique</h2><p>Si vous oubliez la règle, tout le monde vous comprend. Écoutez, répétez : l'oreille s'habitue vite.</p><p class='pt'>Devant un mot féminin ou neutre, c'est encore plus simple : <b class='lb'>d'Kaz</b>, <b class='lb'>d'Haus</b>.</p>", 'clair'))
 
 # 7 quatre verbes
 PRO = ['ech', 'du', 'hien, si, hatt', 'mir', 'dir', 'si']
