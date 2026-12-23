@@ -1,9 +1,59 @@
 {
- "genere_le": "2026-12-22",
- "derniere_version": "75.1.0",
- "derniere_date": "2026-12-22",
+ "genere_le": "2026-12-23",
+ "derniere_version": "75.3.0",
+ "derniere_date": "2026-12-23",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.3.0",
+   "date": "2026-12-23",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Die Steine der Karte fangen das Licht ein",
+       "texte": "Neigen Sie eine geöffnete Karte, und das Licht wandert wirklich um den großen Stein in der Ecke, den kleinen Stein oben und das Medaillon, die bisher flach wirkten. Sie müssen sie nicht mehr mit dem Finger berühren."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_cartes_volume.gif",
+     "alt": "Die geöffnete Karte „condamnéieren“, langsam von links nach rechts geneigt, daneben zwei Ausschnitte. 1. Nach links geneigt kommt das Licht von links: der große Stein in der Ecke ist links hell und rechts dunkel, das Medaillon ebenso. 2. Flach kehrt das Licht nach links oben zurück, dorthin, wo es gemalt ist. 3. Nach rechts geneigt wandert das Licht nach rechts oben, am gegenüberliegenden Rand des Steins leuchtet eine helle Sichel auf, und die Fassung des Medaillons wird auf einer Seite hell und auf der anderen dunkel.",
+     "legende": "Neigen Sie die Karte: das Licht wandert um die Steine und das Medaillon."
+    }
+   ],
+   "image": "Screenshots/lux_cartes_volume.gif",
+   "image_alt": "Die geöffnete Karte „condamnéieren“, langsam von links nach rechts geneigt, daneben zwei Ausschnitte. 1. Nach links geneigt kommt das Licht von links: der große Stein in der Ecke ist links hell und rechts dunkel, das Medaillon ebenso. 2. Flach kehrt das Licht nach links oben zurück, dorthin, wo es gemalt ist. 3. Nach rechts geneigt wandert das Licht nach rechts oben, am gegenüberliegenden Rand des Steins leuchtet eine helle Sichel auf, und die Fassung des Medaillons wird auf einer Seite hell und auf der anderen dunkel.",
+   "image_legende": "Neigen Sie die Karte: das Licht wandert um die Steine und das Medaillon.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.3.0"
+  },
+  {
+   "version": "75.2.0",
+   "date": "2026-12-22",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Eine Überraschungskarte unten im Päckchen",
+       "texte": "Jede gewonnene Partie legt eine Karte mehr dazu, mit einem Wort, das Ihnen das Spiel nicht gezeigt hat. Meistens ist es ein Nachbar dessen, was Sie gerade gewonnen haben: Sie finden „verurteelen“, das Päckchen gibt Ihnen „condamnéieren“. Sie kommt zuletzt, nach Ihren Karten, und nie mit einem Wort, das Sie schon haben."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.2.0"
+  },
   {
    "version": "75.1.0",
    "date": "2026-12-22",
@@ -166,70 +216,6 @@
    "image_alt": "Die Tastatureinstellungen, vorher und nachher. 1. Vorher: ein blaues Band, dann weiße Karten mit blauen Titeln, jede Einstellung als Optionsfelder mit einem Absatz darunter. 2. Nachher: der Titel auf dem Karton, „Aussehen“ mit drei Tastaturen im Kleinformat (wie das Telefon, halb hell halb dunkel; immer hell; immer dunkel), „Belegung“ mit zwei Tastaturen, auf denen das ü rechts vom p zu sehen ist, die gewählte auf einem Holzschild, dann eine Karte mit den vier roten Schaltern.",
    "image_legende": "Man sucht seine Tastatur aus, indem man sie sieht, nicht indem man ihren Namen liest.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.9.0"
-  },
-  {
-   "version": "74.8.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Das Carnet öffnet sich auf Ihre Karten",
-       "texte": "Die Neuigkeiten des Tages (der Adventskalender, das Thema, die Karten, denen eine Wiederholung zum Erwerb fehlt) und „Empfangen“ stehen jetzt auf einer einzigen Papierkarte statt auf drei farbigen Bändern und einer Schaltfläche im violetten Kopf. Zeilen, die nichts zu sagen haben, verschwinden, und die Sammlung beginnt weiter oben."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_carnet_7480.png",
-     "alt": "Der Kopf des Carnets, vorher und nachher. 1. Vorher: der violette Kopf trägt „Empfangen“, darunter stapeln sich drei farbige Bänder, tannengrün für den Adventskalenner, cremefarben für das Thema des Tages, blassgrün für die drei fast erworbenen Karten. 2. Nachher: eine Überschrift „Heute“ und eine einzige Papierkarte mit den drei Neuigkeiten und der Zeile „Empfangen“, dann „Ihre Karten“ über der Zahl und der Sammlung.",
-     "legende": "Vier farbige Rufe werden zu einer Karte, und die Sammlung beginnt weiter oben."
-    }
-   ],
-   "image": "Screenshots/lux_carnet_7480.png",
-   "image_alt": "Der Kopf des Carnets, vorher und nachher. 1. Vorher: der violette Kopf trägt „Empfangen“, darunter stapeln sich drei farbige Bänder, tannengrün für den Adventskalenner, cremefarben für das Thema des Tages, blassgrün für die drei fast erworbenen Karten. 2. Nachher: eine Überschrift „Heute“ und eine einzige Papierkarte mit den drei Neuigkeiten und der Zeile „Empfangen“, dann „Ihre Karten“ über der Zahl und der Sammlung.",
-   "image_legende": "Vier farbige Rufe werden zu einer Karte, und die Sammlung beginnt weiter oben.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.8.0"
-  },
-  {
-   "version": "74.7.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Ihre Reise steht jetzt in Mäi Lëtzebuergesch",
-       "texte": "Die Karte der Stufen verlässt den Kopf der Spiele und rückt zu Ihrem Rang und Ihren Wörtern, denn es ist derselbe Weg. Sie sehen die Station von heute, die zwei davor, die zwei danach, die Region, durch die Sie gehen, und „Weiter“ nimmt die Partie dort auf, wo sie aufgehört hat."
-      },
-      {
-       "titre": "Die Reisekarte liest sich besser",
-       "texte": "Das Land sitzt in einem Rahmen auf dem Karton, Titel und Sternzahl stehen oben ohne Banner, und das Blatt der Stufe zeigt das Bild des Spiels, seinen Namen groß und die drei Sterne, die zu holen sind."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_voyage_7470.png",
-     "alt": "Zwei Bildschirme. 1. Der Reiter Mäi Lëtzebuergesch: unter der Stufenkarte zeigt ein Streifen „was Sie spielen“ fünf Stationen der Reise, Station 1 in hellem Holz mit ihren drei leeren Sternen, darüber ein Schild GUTTLAND, dann „Stufe 1 von 36“, „0 von 18 Sternen in Guttland“ und eine rote Schaltfläche „Weiter“. 2. Der Reisebildschirm: der Titel „Meine Reise“ mit der Sternzahl in einer Pille, die gelbe Straße in ihrem Rahmen, und unten das Blatt der Stufe mit dem Bild von Wuertlück, „STUFE 1 VON 36“, dem Ziel, drei zu gewinnenden Sternen und der roten Schaltfläche „Spielen“.",
-     "legende": "Die Reise ist zu Ihrem Fortschritt gezogen, und ihre Karte liest sich auf einen Blick."
-    }
-   ],
-   "image": "Screenshots/lux_voyage_7470.png",
-   "image_alt": "Zwei Bildschirme. 1. Der Reiter Mäi Lëtzebuergesch: unter der Stufenkarte zeigt ein Streifen „was Sie spielen“ fünf Stationen der Reise, Station 1 in hellem Holz mit ihren drei leeren Sternen, darüber ein Schild GUTTLAND, dann „Stufe 1 von 36“, „0 von 18 Sternen in Guttland“ und eine rote Schaltfläche „Weiter“. 2. Der Reisebildschirm: der Titel „Meine Reise“ mit der Sternzahl in einer Pille, die gelbe Straße in ihrem Rahmen, und unten das Blatt der Stufe mit dem Bild von Wuertlück, „STUFE 1 VON 36“, dem Ziel, drei zu gewinnenden Sternen und der roten Schaltfläche „Spielen“.",
-   "image_legende": "Die Reise ist zu Ihrem Fortschritt gezogen, und ihre Karte liest sich auf einen Blick.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.7.0"
   }
  ]
 }
