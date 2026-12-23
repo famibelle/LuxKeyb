@@ -7,9 +7,8 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 3**
 
-- [ ] Ech heesche Léa.
-- [ ] Ech heeschen Tom.
-- [ ] Wou wunns du?
+- [ ] Ech heesche Léa. Wéi heeschs du?
+- [ ] Ech heeschen Tom. Wou wunns du?
 - [ ] Ech wunnen zu Esch.
 - [ ] Wéi heescht Dir?
 
@@ -23,7 +22,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 **Page 5**
 
 - [ ] Dat mécht siwen Euro.
-- [ ] E schéine Weekend!
+- [ ] Merci, äddi! E schéine Weekend!
 - [ ] Ech hätt gär…
 
 **Page 7**
@@ -60,6 +59,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 **Page 12**
 
 - [ ] Dem Léa säi Samschdeg
+- [ ] Ech heesche Léa.
 - [ ] Haut ass Samschdeg.
 - [ ] Et ass sonneg.
 - [ ] Ech huelen den Zuch an d'Stad.

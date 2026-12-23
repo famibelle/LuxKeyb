@@ -78,8 +78,8 @@ AVIS = [('ech sinn där selwechter Meenung wéi hien', 'Je suis du même avis qu
 col = lambda x, t, l, cls: boite(x, 118, 90, 90, f'<h2>{t}</h2>' + ''.join(f'<p>{LB(ph(a))}<small>{b}</small></p>' for a, b in l), 'avis ' + cls)
 pages.append(rub('Pour ou contre', 'Une rue sans voitures ?', "Le centre devient piéton, et chacun a son avis sur la question.", h=97, pos='50% 100%',
       corps=pp(LEA, 22, 104, .92) + pp(TOM, 46, 104, .92, geste='salut') + pp(VEND, 160, 104, .92, inv=True) + pp(DAME, 184, 104, .92, inv=True))
- + f'<div class="bul g" style="left:62mm;top:39mm;max-width:66mm">{LB(ph("eisen Haaptgrond fir ze plënnere war de Kaméidi vum Verkéier"))}<small>Nous avons déménagé surtout à cause du bruit des voitures.</small></div>'
- + f'<div class="bul d" style="left:84mm;top:67.5mm;max-width:62mm">{LB(ph("deng Argumenter kënne mech net iwwerzeegen"))}<small>Tes arguments ne me convainquent pas.</small></div>'
+ + bulle(f'{LB(ph("eisen Haaptgrond fir ze plënnere war de Kaméidi vum Verkéier"))}<small>Nous avons déménagé surtout à cause du bruit des voitures.</small>', 'left:60mm;bottom:236mm;width:86mm', 210, 297, (66, 61), (72.5, 61), (56.8, 77.5), (0, -1))
+ + bulle(f'{LB(ph("deng Argumenter kënne mech net iwwerzeegen"))}<small>Tes arguments ne me convainquent pas.</small>', 'right:66mm;top:66mm;max-width:74mm', 210, 297, (144, 71), (144, 77), (150, 75.5), (-1, 0))
  + col(12, 'Pour', POUR, 'pour') + col(108, 'Contre', CONTRE, 'contre')
  + boite(12, 218, 90, 63, '<h2>Pour donner votre avis</h2>' + ''.join(f'<p>{LB(ph(a))}<small>{b}</small></p>' for a, b in AVIS), 'jaune avis')
  + boite(108, 218, 90, 63, '<h2><span class="cr">✎</span> Et vous ?</h2><p>Répondez à une phrase de chaque colonne, à voix haute. Puis écrivez votre avis :</p>' + '<p class="lig"><i></i></p>' * 2 + '<p class="src">Phrases du dictionnaire officiel. Le débat est imaginaire.</p>', 'exo'))

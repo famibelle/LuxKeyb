@@ -30,18 +30,21 @@ SAL = [('Moien', 'bonjour, à toute heure'), ('Äddi', 'au revoir'), ('Merci', '
 pages.append(rub('Premiers mots', 'Six mots de politesse', "Avec ces six mots, vous pouvez déjà entrer dans n'importe quel magasin.")
  + boite(12, 66, 186, 62, ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in SAL), 'six')
  + fenetre(12, 134, 186, 80, 'gelle_fra_commun', pp(LEA, 38, 63, 1.12) + pp(TOM, 148, 63, 1.12, inv=True), '50% 78%')
- + '<div class="bul g" style="left:62mm;top:142mm">Moien! Ech heesche Léa. Wéi heeschs du?</div><div class="bul d" style="right:62mm;top:161mm">Ech heeschen Tom. Wou wunns du?</div><div class="bul g" style="left:62mm;top:180mm">Ech wunnen zu Esch. An du?</div><div class="bul d" style="right:62mm;top:198mm">Ech wunnen zu Miersch.</div>'
+ + bulle('Moien! Ech heesche Léa.<br>Wéi heeschs du?', 'left:65mm;bottom:145mm', 210, 297, (69, 152), (75.5, 152), (61.5, 161.5), (0, -1))
+ + bulle('Ech heeschen Tom.<br>Wou wunns du?', 'right:70mm;top:153.5mm', 210, 297, (140, 158.5), (140, 163.5), (148.6, 161), (-1, 0))
+ + bulle('Ech wunnen zu Esch. An du?', 'left:65mm;top:174.5mm', 210, 297, (69, 174.5), (75.5, 174.5), (61.5, 164.5), (0, 1))
+ + bulle('Ech wunnen zu Miersch.', 'right:66mm;top:191mm', 210, 297, (132, 191), (138.5, 191), (149, 165.5), (0, 1))
  + boite(12, 222, 90, 58, "<h2>Ce qu'ils disent</h2><p>Bonjour ! Je m'appelle Léa. Comment t'appelles-tu ?<br>Je m'appelle Tom. Où habites-tu ?<br>J'habite à Esch. Et toi ?<br>J'habite à Mersch.</p>", 'clair')
  + boite(108, 222, 90, 58, '<h2><span class="cr">✎</span> À vous</h2><p class="lig">Ech heeschen <i></i></p><p class="lig">Ech wunnen zu <i></i></p><p class="pt">Avec une personne que vous vouvoyez, dites : <b class="lb">Wéi heescht Dir?</b></p>', 'clair'))
 
 # 4-5 la scène
 PAN = [("d", "Moien! Wat kritt Dir?", "Bonjour ! Que désirez-vous ?"), ("g", "Moien! Ech hätt gär zwee Croissanten, wannechgelift.", "Bonjour ! Je voudrais deux croissants, s'il vous plaît."),
-       ("d", "Soss nach eppes?", "Et avec ceci ?"), ("g", "Jo, e Kaffi, wannechgelift.", "Oui, un café, s'il vous plaît."), ("d", "Dat mécht siwen Euro.", "Cela fait sept euros."), ("g", "Merci, äddi! E schéine Weekend!", "Merci, au revoir ! Bon week-end !")]
+       ("d", "Soss nach eppes?", "Et avec ceci ?"), ("g", "Jo, e Kaffi, wannechgelift.", "Oui, un café, s'il vous plaît."), ("d", "Dat mécht siwen Euro.", "Cela fait sept euros."), ("g", "Merci, äddi!<br>E schéine Weekend!", "Merci, au revoir ! Bon week-end !")]
 ETAL = {0: [('petit_pain', 48)], 1: [('petit_pain', 45), ('petit_pain', 56)], 2: [('petit_pain', 45), ('petit_pain', 56)], 3: [('cafe', 47)], 4: [('cafe', 44)], 5: []}
 def case(i, l):
-    o = ''.join(f'<path d="M{x} -21H{x+9}V-10Q{x+4.5} -5 {x} -10Z" fill="{ROUGE if k % 2 else "#FFFDF5"}" stroke="{KRAFT}" stroke-width=".6"/>' for k, x in enumerate(range(0, 90, 9)))
+    o = ''.join(f'<path d="M{x} -21H{x+9}V-13.5Q{x+4.5} -8.5 {x} -13.5Z" fill="{ROUGE if k % 2 else "#FFFDF5"}" stroke="{KRAFT}" stroke-width=".6"/>' for k, x in enumerate(range(0, 90, 9)))
     o += pp(VEND, 69, 51, .74, inv=True, geste='servir' if i > 3 else 'bas') + pp(LEA, 24 if i == 5 else 20, 60, .82, geste={1: 'parler', 3: 'parler', 5: 'salut'}.get(i, 'bas')) + bois('M38 56H91V67H38Z') + bois('M36 52.6H91V57H36Z', '#B9773F')
-    return pan(i + 1, *PAN[i], 'stad_commun', o + ''.join(piece(n, x, 48, 11, '#D99A3E' if n != 'cafe' else '#FFFDF5') for n, x in ETAL[i]), '62% 100%')
+    return pan(i + 1, *PAN[i], 'stad_commun', o + ''.join(piece(n, x, 48, 11, '#D99A3E' if n != 'cafe' else '#FFFDF5') for n, x in ETAL[i]), '62% 100%', (34.6, 54) if i == 5 else None)
 pages.append(rub('Une scène, six répliques', 'À la boulangerie', "Lisez d'abord les bulles. La traduction est sous chaque image.", h=52) + boite(12, 74, 186, 206, ''.join(case(i, 0) for i in range(4)), 'pans'))
 NB = 'eent zwee dräi véier fënnef sechs siwen aacht néng zéng eelef zwielef dräizéng véierzéng fofzéng siechzéng siwwenzéng uechtzéng nonzéng zwanzeg'.split()
 for w in NB: assert w in TRAD, w

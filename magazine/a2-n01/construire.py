@@ -38,9 +38,9 @@ pages.append(rub('Une invitation', 'Hues du Loscht?', "Littéralement : « As-tu
 
 # 4-5 demander son chemin
 lod('entschëllegt, Monsieur, kéint Dir mir soen, wéi vill Auer et ass?'); lod('fuer nach e Stéck riichtaus an dann op der nächster Kräizung no riets!')
-PAN = [('g', "Entschëllegt, kéint Dir mir soen, wou d'Schlass ass?", "Excusez-moi, pourriez-vous me dire où est le château ?"), ('d', "Jo, gär. Gitt riichtaus bis bei d'Kräizung.", "Oui, volontiers. Allez tout droit jusqu'au carrefour."),
+PAN = [('g', "Entschëllegt, kéint Dir mir soen, wou d'Schlass ass?", "Excusez-moi, pourriez-vous me dire où est le château ?"), ('d', "Jo, gär. Gitt riichtaus<br>bis bei d'Kräizung.", "Oui, volontiers. Allez tout droit jusqu'au carrefour."),
        ('g', 'An dann?', 'Et ensuite ?'), ('d', "Dann no lénks, laanscht d'Kierch.", "Ensuite à gauche, le long de l'église."), ('g', 'Ass et wäit?', "C'est loin ?"), ('d', 'Nee, zéng Minutten zu Fouss. E\u00a0schéine Weekend!', 'Non, dix minutes à pied. Bon week-end !')]
-case = lambda i: pan(i + 1, *PAN[i], 'veianen_commun', pp(LEA, 20, 58, .86) + pp(DAME, 62 if i in (1, 3) else 70, 58, .84, inv=True, geste='montrer' if i in (1, 3) else 'bas'), '88% 100%')
+case = lambda i: pan(i + 1, *PAN[i], 'veianen_commun', pp(LEA, 20, 58, .86) + pp(DAME, 62 if i in (1, 3) else 70, 58, .84, inv=True, geste='montrer' if i in (1, 3) else 'bas'), '88% 100%', {1: (52.8, 54.5), 3: (52.8, 54.5), 5: (60.8, 54.5)}.get(i))
 pages.append(rub('Une scène, six répliques', 'Demander son chemin', 'Léa est à Vianden, <b class="lb">Veianen</b> en luxembourgeois. Elle cherche le château.', h=52) + boite(12, 74, 186, 206, ''.join(case(i) for i in range(4)), 'pans'))
 # le plan : une rue, trois carrefours, un lieu à chaque bout
 LIEUX = {(1, 'riets'): ("d'Kierch", 'eglise'), (1, 'lénks'): ('de Camping', 'tente'), (2, 'riets'): ('de Restaurant', 'restaurant'), (2, 'lénks'): ("d'Schoul", 'ecole'), (3, 'riets'): ('de Séi', 'lac'), (3, 'lénks'): ('den Hotel', 'lit')}

@@ -77,6 +77,7 @@ C'est un magazine, pas une planche de cartes : on reprend l'univers des cartes (
 - **Couverture** (`couverture()`) : un grand sujet en papier découpé, posé dans un paysage des cartes, trois accroches au plus. C'est la page la plus soignée. L'intérieur reprend sa palette (`PALETTES`) et ses feuilles de papier (`ouverture()`).
 - **Objets et bêtes** : `decoupe()`, silhouettes du domaine public. **Jamais d'yeux** sur les animaux. Rien ne flotte : une ombre au sol, une taille cohérente.
 - **Personnages** (`personnages.py`, `pp()`) : Léa, Tom, le vendeur, la dame. Des bras assez longs, jamais de bonshommes bâtons. Garder leurs traits d'un numéro à l'autre, et le petit collier du vendeur, qui doit rester discret.
+- **Bulles** : toujours `bulle()` (ou `pan()` pour une case), jamais une simple boîte de texte. La bulle est près de la personne qui parle, et sa pointe s'arrête à côté de sa bouche sans toucher le visage. On lit les répliques de haut en bas.
 - **Paysages** : `magazine/decors/`. S'il en manque un, `DecorsMagazineTest.kt` explique comment le tirer de l'application.
 - **Lisible imprimé** : jamais sous 7,5 pt, contraste d'au moins 4,5:1, et aucune information portée par la couleur seule (une photocopie doit suffire).
 - Pas de tiret long ou demi-long : la fabrication s'arrête s'il y en a un.
@@ -122,6 +123,7 @@ Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.
 | Des pages qui ne ressemblent pas à des cartes | L'univers des cartes, dans une mise en page de magazine |
 | Pas d'yeux sur les animaux | Silhouettes pleines |
 | Des personnages moins « bâtons », aux bras plus longs | Garder ceux de `personnages.py` |
+| Des bulles clairement attribuées aux personnages | Bulle blanche au trait noir, pointe vers la bouche |
 | Un collier discret | Ne pas le grossir |
 | Trois lieux différents, avec des cartes rares | Un lieu par série, chaque mois |
 | Raconter l'histoire du lieu | La moitié de la page de la carte |

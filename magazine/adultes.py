@@ -59,8 +59,23 @@ def ciel(nom, c, haut, bas):
     global _id; _id += 1
     return svg('0 0 60 26', f'<defs><linearGradient id="n{_id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{haut}"/><stop offset="1" stop-color="{bas}"/></linearGradient></defs><rect width="60" height="26" fill="url(#n{_id})"/><path d="M0 21.5Q14 17 30 20.5T60 18.5V26H0Z" fill="#5E9A3C" stroke="{KRAFT}" stroke-width=".5"/><path d="M0 24Q20 20.5 38 23.5T60 22V26H0Z" fill="#3E7A2C" stroke="{KRAFT}" stroke-width=".5"/>' + (nuage(23, 13, .62, '#DDE3DF') + nuage(36, 11, .8, c) if nom == 'nuage' else ''.join(f'<path d="M12 {y}H{x}q5 0 4.4 -4q-1.6 -3.4 -5.4 -1.2" fill="none" stroke="{k}" stroke-width="{w}" stroke-linecap="round"/>' for k, w in ((KRAFT, 3), (c, 2)) for y, x in ((9.5, 38), (15, 44))) if nom == 'vent' else piece(nom, 30, 11.5, 19, c)), '').replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ', 1)
 def bois(d, c='#9A5B2E'): return f'<path d="{d}" fill="{c}" stroke="#4A2A12" stroke-width=".7" stroke-linejoin="round"/>'
-def pan(i, cote, bulle, trad, lieu, corps, pos='50% 100%'):
-    return f'<div class="pan"><div class="pbox">{decor(lieu, "position:absolute;inset:0;width:100%;height:100%", pos)}{svg("0 -20 90 86", corps, "position:absolute;inset:0;width:100%;height:100%")}</div><div class="bul {cote}">{bulle}</div><p><b>{i}</b> {trad}</p></div>'
+def bulle(html, place, w, h, a, b, bouche, dedans):
+    """Un phylactère de bande dessinée : la bulle, et sa pointe qui va de la racine [a, b], sur son bord, jusqu'à côté de la bouche.
+
+    Tout est en mm dans un cadre de w × h. [place] cale en CSS le bord d'où part la pointe ; [dedans] est la direction de l'intérieur de la bulle."""
+    (ax, ay), (bx, by), (x, y), (dx, dy) = a, b, bouche, dedans
+    courbe = lambda q: (q[0] + (x - q[0]) * (.25 if dy else .6), q[1] + (y - q[1]) * (.5 if dy else .25))
+    (ux, uy), (vx, vy) = courbe(a), courbe(b); k = .22
+    trait = f'M{ax+dx*k:.2f} {ay+dy*k:.2f}Q{ux:.2f} {uy:.2f} {x} {y}Q{vx:.2f} {vy:.2f} {bx+dx*k:.2f} {by+dy*k:.2f}'
+    return (f'<div class="bul" style="{place}">{html}</div><svg class="pte" viewBox="0 0 {w} {h}" style="width:{w}mm;height:{h}mm">'
+            f'<path d="{trait}L{bx+dx*1.2:.2f} {by+dy*1.2:.2f}L{ax+dx*1.2:.2f} {ay+dy*1.2:.2f}Z" fill="#fff"/><path d="{trait}" fill="none" stroke="#2B2A2E" stroke-width=".45" stroke-linejoin="round"/></svg>')
+BOUCHES = dict(g=(30.4, 54), d=(61.8, 48.5))
+def pan(i, cote, texte, trad, lieu, corps, pos='50% 100%', bouche=None):
+    """Une case. [cote] : g, la personne de gauche parle ; d, celle de droite. [bouche] : où s'arrête la pointe, à côté de la bouche, sans toucher le visage."""
+    x, y = bouche or BOUCHES[cote]; bas = 28; r = x + 3.6 if cote == 'g' else x - 11.8
+    cale = f'right:3mm' if cote == 'd' else 'left:22mm' if len(texte) < 14 else 'left:3mm'
+    b = bulle(texte, f'{cale};bottom:{86-bas}mm;max-width:74mm', 90, 86, (r, bas), (r + 6.5, bas), (x, y), (0, -1))
+    return f'<div class="pan"><div class="cas"><div class="pbox">{decor(lieu, "position:absolute;inset:0;width:100%;height:100%", pos)}{svg("0 -20 90 86", corps, "position:absolute;inset:0;width:100%;height:100%")}</div>{b}</div><p><b>{i}</b> {trad}</p></div>'
 
 def croise(DEF, maxl=13, maxh=11):
     mots = sorted(DEF, key=lambda w: (-len(w), w)); best = None
@@ -109,8 +124,8 @@ CSS = '''@font-face{font-family:SS;font-weight:400;src:url(../polices/source-san
 
 .bande{position:absolute;left:0;top:0;width:70mm;height:297mm;background:#FFE59A}_x .moien{font-family:Lora,SS;font-weight:700;font-size:50pt;line-height:1;color:#C41627;margin-bottom:4mm}.gd{font-size:14pt}.som{display:flex;gap:5mm;border-top:.3mm solid #B9C6D3;padding:2.4mm 0}.som>b{font-family:Lora,SS;font-size:21pt;color:#C41627;width:12mm;line-height:1.1}.som strong{display:block;font-size:14pt;color:#3E2910;line-height:1.15}
 .six{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.six div{background:#3E2910;color:#fff;border-radius:3mm;padding:4mm 5mm;display:flex;flex-direction:column;justify-content:center}.six b{font-family:Lora,SS;font-size:20pt;line-height:1.1}.six span{font-size:12.5pt}
-.bul{position:absolute;background:#fff;border-radius:4mm;padding:2mm 4mm;font-weight:600;font-size:13pt;color:#C41627;line-height:1.2;max-width:84mm}.bul.g{border-bottom-left-radius:0}.bul.d{border-bottom-right-radius:0}.lig{display:flex;align-items:flex-end;gap:2mm;margin:0 0 4.4mm;font-size:13.4pt;min-height:8.4mm}.lig i{flex:1;border-bottom:.35mm solid #4A4234;min-width:11mm}.lig span{width:52mm}
-.pans{display:grid;grid-template-columns:1fr 1fr;gap:5mm 6mm;align-content:start}.pan{position:relative}.pan .bul{top:3mm;max-width:70mm}.pan .bul.g{left:3mm}.pan .bul.d{right:3mm}.pan p{margin:2mm 0 0;font-size:12.5pt;line-height:1.25}.pan p b{color:#fff;background:#3E2910;border-radius:50%;display:inline-block;width:6mm;text-align:center;margin-right:1mm}.ph{font-family:Lora,SS;font-weight:700;font-size:25pt;color:#C41627;margin:0}.ph2{font-family:Lora,SS;font-weight:600;font-size:18pt;color:#C41627;margin:0 0 1mm}
+.bul{position:absolute;background:#fff;border-radius:5mm;padding:2mm 4mm;text-align:center;font-weight:600;font-size:13pt;color:#C41627;line-height:1.2;max-width:84mm}.lig{display:flex;align-items:flex-end;gap:2mm;margin:0 0 4.4mm;font-size:13.4pt;min-height:8.4mm}.lig i{flex:1;border-bottom:.35mm solid #4A4234;min-width:11mm}.lig span{width:52mm}
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:5mm 6mm;align-content:start}.pan{position:relative}.pan p{margin:2mm 0 0;font-size:12.5pt;line-height:1.25}.pan p b{color:#fff;background:#3E2910;border-radius:50%;display:inline-block;width:6mm;text-align:center;margin-right:1mm}.ph{font-family:Lora,SS;font-weight:700;font-size:25pt;color:#C41627;margin:0}.ph2{font-family:Lora,SS;font-weight:600;font-size:18pt;color:#C41627;margin:0 0 1mm}
 .voc{border-collapse:collapse;width:100%}.voc td{border-top:.25mm solid #CDBF9F;padding:1.5mm 0}.voc td:first-child{color:#C41627;font-weight:700}
 .lettres{display:flex;gap:2.4mm;align-items:center;margin:1.5mm 0 4mm}.lettres span{background:#3E2910;color:#fff;font-family:Lora,SS;font-weight:700;font-size:19pt;width:13mm;height:13mm;border-radius:2.4mm;text-align:center;line-height:12mm}.lettres em{font-style:normal;padding:0 1mm}.exs{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.ex{border-left:1.6mm solid;padding:2mm 4mm;background:#F3F7FA}.ex p{font-size:16pt;margin:0 0 1mm}.ex.oui{border-color:#1E8E4E}.ex.non{border-color:#C41627}.ex b{color:#C41627}.ex span{color:#4A4234}.reg{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm}.reg .lb{min-width:16mm}
 .conj{border-collapse:collapse;width:100%;font-size:14.5pt}.conj th{background:#3E2910;color:#fff;font-family:Lora,SS;font-size:16pt;padding:2mm 4mm;text-align:left}.conj th span{display:block;font:400 11.5pt SS}.conj td{padding:2.3mm 4mm;border-bottom:.25mm solid #C9D6E2;font-weight:600}.conj td:first-child{color:#4A4234;font-weight:400}.trous{display:grid;grid-template-columns:1fr 1fr;gap:1mm 9mm}.trous .lig{flex-wrap:wrap;margin:0 0 2.6mm}.trous small{width:100%;font-size:10.5pt;line-height:1}
@@ -183,7 +198,7 @@ CSS += CSS_CARTE + '.lecture{font-size:12.6pt}.gour{display:grid;grid-template-c
 CSS += CSS_UNE + CSS_PAPIER + '''
 .t1,.t2,.t3,.t4{--ton:inherit}.clair,.jaune,.exo,.sms{border:0;outline:0;box-shadow:none;border-radius:0}.clair{background:var(--ton)}.jaune{background:var(--or)}.exo{background:#fff;border:.5mm solid var(--exo)}
 .b>h2:first-child,.exo>h2:first-child,.jaune>h2:first-child{left:5mm;border:0;border-radius:0;box-shadow:none;background:var(--acc);color:#FFF8E6;font-size:12.6pt;padding:1mm 4mm 1.2mm}.exo>h2:first-child{background:var(--exo)}.b>h2:first-child .cr,.exo>h2 .lb,.b>h2:first-child .lb{color:#FFF8E6}
-.fen,.pan .pbox{border:0;outline:0;border-radius:0;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.18)}.bul{border:0;box-shadow:.4mm .7mm 0 rgba(16,32,42,.25)}
+.fen,.pan .pbox{border:0;outline:0;border-radius:0;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.18)}.bul{border:.45mm solid #2B2A2E;z-index:2}.pte{position:absolute;left:0;top:0;z-index:3}.cas{position:relative;height:86mm}
 .moien{color:var(--acc)}.som{border-color:var(--fil)}.som>b{font-size:21pt;color:var(--acc);justify-content:flex-start}.som>b span{text-shadow:none}
 .six div,.nbs div,.nbs .dz,.prix>div,.jours div,.lettres span,.ex,.conj,.met div{border:0;outline:0;box-shadow:none;border-radius:0}.six div,.nbs div,.prix>div,.met div,.ex{background:var(--ton)}.nbs .dz{background:var(--or)}.six b,.nbs b{color:var(--acc)}
 .lettres span{background:#fff;color:var(--acc);line-height:13mm}.conj{background:#fff}.conj th{background:var(--acc);color:#FFF8E6}.conj td{border-color:var(--fil)}.jours div{background:var(--ton);color:#33260F}.jours b{color:var(--acc)}.jours .we{background:var(--exo);color:#fff}.jours .we b{color:#fff}.ex{border-left:1.8mm solid}.met svg{border:0}
