@@ -1,4 +1,28 @@
 {
+  "75.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The word and its forms",
+            "texte": "At the top of every card, a tab tells you whether it is the word itself (“Hond”) or one of its forms (“Hënn”, the plural). Under the name of a form, a line reminds you: “Form of: Hond”."
+          },
+          {
+            "titre": "The word's card in the corner",
+            "texte": "On a form, a small medallion shows the card of its word, with its landscape and its drawing. Tap it to open it, and come back with a gesture. If you don't have it yet, it stays grey: one more card to find."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Three cards of the collection side by side. 1. “Hond”, dog: at the top, next to the red gem with the 4, a grey tab “WORD”. 2. “Hënn”, its plural: the tab says “FORM”, under the name a small line “Form of: Hond”, and in the top right corner a round medallion showing the dog of the “Hond” card in colour. 3. “gefrot”, a form of “froen” (to ask): tab “FORM”, line “Form of: froen”, and a grey medallion with a dashed ring, because the “froen” card is not in the collection yet.",
+        "legende": "A word, its form with the word's card in the corner, and a form whose word is still to be found."
+      }
+    ]
+  },
   "75.3.0": {
     "intro": "",
     "sections": [

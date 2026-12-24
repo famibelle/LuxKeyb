@@ -1,9 +1,43 @@
 {
- "genere_le": "2026-12-23",
- "derniere_version": "75.3.0",
- "derniere_date": "2026-12-23",
+ "genere_le": "2026-12-24",
+ "derniere_version": "75.4.0",
+ "derniere_date": "2026-12-24",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.4.0",
+   "date": "2026-12-24",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A palavra e as suas formas",
+       "texte": "No topo de cada carta, um separador diz se é a própria palavra («Hond») ou uma das suas formas («Hënn», o plural). Por baixo do nome de uma forma, uma linha lembra: «Forma de: Hond»."
+      },
+      {
+       "titre": "A carta da palavra no canto",
+       "texte": "Numa forma, um pequeno medalhão mostra a carta da sua palavra, com a paisagem e o desenho. Toque nele para a abrir e volte com um gesto. Se ainda não a tem, fica cinzento: mais uma carta para encontrar."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_formes_7540.png",
+     "alt": "Três cartas da coleção lado a lado. 1. «Hond», cão: em cima, ao lado da pedra vermelha do 4, um separador cinzento «PALAVRA». 2. «Hënn», o plural: o separador diz «FORMA», por baixo do nome uma pequena linha «Forma de: Hond» e, no canto superior direito, um medalhão redondo que mostra a cores o cão da carta «Hond». 3. «gefrot», uma forma de «froen» (perguntar): separador «FORMA», linha «Forma de: froen» e um medalhão cinzento com um círculo tracejado, porque a carta «froen» ainda não está na coleção.",
+     "legende": "Uma palavra, a sua forma com a carta da palavra no canto, e uma forma cuja palavra ainda está por encontrar."
+    }
+   ],
+   "image": "Screenshots/lux_formes_7540.png",
+   "image_alt": "Três cartas da coleção lado a lado. 1. «Hond», cão: em cima, ao lado da pedra vermelha do 4, um separador cinzento «PALAVRA». 2. «Hënn», o plural: o separador diz «FORMA», por baixo do nome uma pequena linha «Forma de: Hond» e, no canto superior direito, um medalhão redondo que mostra a cores o cão da carta «Hond». 3. «gefrot», uma forma de «froen» (perguntar): separador «FORMA», linha «Forma de: froen» e um medalhão cinzento com um círculo tracejado, porque a carta «froen» ainda não está na coleção.",
+   "image_legende": "Uma palavra, a sua forma com a carta da palavra no canto, e uma forma cuja palavra ainda está por encontrar.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
+  },
   {
    "version": "75.3.0",
    "date": "2026-12-23",
@@ -182,40 +216,6 @@
    "image_alt": "O menu « Ajuda », antes e depois. 1. Antes: uma caixa de diálogo cinzenta do sistema, no meio do ecrã escurecido; os assuntos seguem-se sem separação, o último está cortado em baixo, e o único botão diz « CANCELAR » em maiúsculas. 2. Depois: um ecrã inteiro sobre o cartão da aplicação, uma seta de retorno ao lado do título « Aide », um botão vermelho « Toda a visita » seguido de « oito etapas, dois minutos », depois os assuntos arrumados por grupo (O teclado, As cartas, A aplicação) em cartões de papel, uma seta no fim de cada linha, e « Fechar » ao fundo.",
    "image_legende": "A ajuda é um ecrã da aplicação, e já não uma caixa do sistema.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.10.0"
-  },
-  {
-   "version": "74.9.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Escolher o teclado vendo-o",
-       "texte": "Nas definições, o aspeto e a disposição escolhem-se agora em teclados em miniatura, com as letras verdadeiras, em vez de uma lista de nomes. O escolhido tem uma placa de madeira."
-      },
-      {
-       "titre": "Os quatro interruptores numa só carta",
-       "texte": "As sugestões em francês, a vibração, o som das teclas e os sons das cartas, uma linha cada um. A linha inteira comuta, não só o interruptor, e a faixa azul dá lugar ao título sobre o cartão."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_reglages_7490.png",
-     "alt": "As definições do teclado, antes e depois. 1. Antes: uma faixa azul, depois cartas brancas com títulos azuis, cada definição em botões de opção seguida de um parágrafo. 2. Depois: o título sobre o cartão, «Aspeto» com três teclados em miniatura (como o telemóvel, metade claro metade escuro; sempre claro; sempre escuro), «Disposição» com dois teclados onde se vê o ü à direita do p, o escolhido numa placa de madeira, e depois uma carta com os quatro interruptores vermelhos.",
-     "legende": "Escolhe-se o teclado vendo-o, não lendo o seu nome."
-    }
-   ],
-   "image": "Screenshots/lux_reglages_7490.png",
-   "image_alt": "As definições do teclado, antes e depois. 1. Antes: uma faixa azul, depois cartas brancas com títulos azuis, cada definição em botões de opção seguida de um parágrafo. 2. Depois: o título sobre o cartão, «Aspeto» com três teclados em miniatura (como o telemóvel, metade claro metade escuro; sempre claro; sempre escuro), «Disposição» com dois teclados onde se vê o ü à direita do p, o escolhido numa placa de madeira, e depois uma carta com os quatro interruptores vermelhos.",
-   "image_legende": "Escolhe-se o teclado vendo-o, não lendo o seu nome.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.9.0"
   }
  ]
 }

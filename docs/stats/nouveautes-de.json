@@ -1,9 +1,43 @@
 {
- "genere_le": "2026-12-23",
- "derniere_version": "75.3.0",
- "derniere_date": "2026-12-23",
+ "genere_le": "2026-12-24",
+ "derniere_version": "75.4.0",
+ "derniere_date": "2026-12-24",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.4.0",
+   "date": "2026-12-24",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Wort und seine Formen",
+       "texte": "Oben auf jeder Karte sagt ein Reiter, ob es das Wort selbst ist („Hond“) oder eine seiner Formen („Hënn“, die Mehrzahl). Unter dem Namen einer Form erinnert eine Zeile daran: „Form von: Hond“."
+      },
+      {
+       "titre": "Die Karte des Wortes in der Ecke",
+       "texte": "Auf einer Form zeigt ein kleines Medaillon die Karte ihres Wortes, mit Landschaft und Zeichnung. Tippen Sie darauf, um sie zu öffnen, und kehren Sie mit einer Geste zurück. Haben Sie sie noch nicht, bleibt es grau: eine Karte mehr zu finden."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_formes_7540.png",
+     "alt": "Drei Karten der Sammlung nebeneinander. 1. „Hond“, Hund: oben, neben dem roten Edelstein mit der 4, ein grauer Reiter „WORT“. 2. „Hënn“, die Mehrzahl: der Reiter sagt „FORM“, unter dem Namen eine kleine Zeile „Form von: Hond“, und oben rechts in der Ecke ein rundes Medaillon, das den Hund der Karte „Hond“ in Farbe zeigt. 3. „gefrot“, eine Form von „froen“ (fragen): Reiter „FORM“, Zeile „Form von: froen“, und ein graues Medaillon mit gestricheltem Ring, weil die Karte „froen“ noch nicht in der Sammlung ist.",
+     "legende": "Ein Wort, seine Form mit der Karte des Wortes in der Ecke, und eine Form, deren Wort noch zu finden ist."
+    }
+   ],
+   "image": "Screenshots/lux_formes_7540.png",
+   "image_alt": "Drei Karten der Sammlung nebeneinander. 1. „Hond“, Hund: oben, neben dem roten Edelstein mit der 4, ein grauer Reiter „WORT“. 2. „Hënn“, die Mehrzahl: der Reiter sagt „FORM“, unter dem Namen eine kleine Zeile „Form von: Hond“, und oben rechts in der Ecke ein rundes Medaillon, das den Hund der Karte „Hond“ in Farbe zeigt. 3. „gefrot“, eine Form von „froen“ (fragen): Reiter „FORM“, Zeile „Form von: froen“, und ein graues Medaillon mit gestricheltem Ring, weil die Karte „froen“ noch nicht in der Sammlung ist.",
+   "image_legende": "Ein Wort, seine Form mit der Karte des Wortes in der Ecke, und eine Form, deren Wort noch zu finden ist.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
+  },
   {
    "version": "75.3.0",
    "date": "2026-12-23",
@@ -182,40 +216,6 @@
    "image_alt": "Das Menü „Hilfe“, vorher und nachher. 1. Vorher: ein graues Systemdialogfeld mitten auf dem abgedunkelten Bildschirm; die Themen folgen ohne Trennung aufeinander, das letzte ist unten abgeschnitten, und die einzige Schaltfläche heißt „ABBRECHEN“ in Großbuchstaben. 2. Nachher: ein ganzer Bildschirm auf dem Karton der App, ein Zurück-Pfeil neben dem Titel „Aide“, eine rote Schaltfläche „Die ganze Tour“ gefolgt von „acht Schritte, zwei Minuten“, dann die Themen nach Gruppen (Die Tastatur, Die Karten, Die App) auf Papierkarten, ein Pfeil am Ende jeder Zeile und „Schließen“ am Fuß.",
    "image_legende": "Die Hilfe ist ein Bildschirm der App und kein Kästchen des Systems mehr.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.10.0"
-  },
-  {
-   "version": "74.9.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Die Tastatur aussuchen, indem man sie sieht",
-       "texte": "In den Einstellungen werden Aussehen und Belegung jetzt an Tastaturen im Kleinformat ausgewählt, mit ihren echten Buchstaben, statt an einer Liste von Namen. Die gewählte trägt ein Holzschild."
-      },
-      {
-       "titre": "Die vier Schalter auf einer einzigen Karte",
-       "texte": "Französische Vorschläge, Vibration, Tastenton und Kartentöne, je eine Zeile. Die ganze Zeile schaltet um, nicht nur der Schalter, und das blaue Band weicht dem Titel auf dem Karton."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_reglages_7490.png",
-     "alt": "Die Tastatureinstellungen, vorher und nachher. 1. Vorher: ein blaues Band, dann weiße Karten mit blauen Titeln, jede Einstellung als Optionsfelder mit einem Absatz darunter. 2. Nachher: der Titel auf dem Karton, „Aussehen“ mit drei Tastaturen im Kleinformat (wie das Telefon, halb hell halb dunkel; immer hell; immer dunkel), „Belegung“ mit zwei Tastaturen, auf denen das ü rechts vom p zu sehen ist, die gewählte auf einem Holzschild, dann eine Karte mit den vier roten Schaltern.",
-     "legende": "Man sucht seine Tastatur aus, indem man sie sieht, nicht indem man ihren Namen liest."
-    }
-   ],
-   "image": "Screenshots/lux_reglages_7490.png",
-   "image_alt": "Die Tastatureinstellungen, vorher und nachher. 1. Vorher: ein blaues Band, dann weiße Karten mit blauen Titeln, jede Einstellung als Optionsfelder mit einem Absatz darunter. 2. Nachher: der Titel auf dem Karton, „Aussehen“ mit drei Tastaturen im Kleinformat (wie das Telefon, halb hell halb dunkel; immer hell; immer dunkel), „Belegung“ mit zwei Tastaturen, auf denen das ü rechts vom p zu sehen ist, die gewählte auf einem Holzschild, dann eine Karte mit den vier roten Schaltern.",
-   "image_legende": "Man sucht seine Tastatur aus, indem man sie sieht, nicht indem man ihren Namen liest.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.9.0"
   }
  ]
 }

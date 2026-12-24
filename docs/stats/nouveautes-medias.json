@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.4.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_formes_7540.png",
+        "alt": "Trois cartes du carnet côte à côte. 1. « Hond », chien : en haut, à côté de la gemme rouge du 4, un onglet gris « MOT ». 2. « Hënn », son pluriel : l'onglet dit « FORME », sous le nom une petite ligne « Forme de : Hond », et dans le coin en haut à droite un médaillon rond qui montre en couleur le chien de la carte « Hond ». 3. « gefrot », une forme de « froen » (demander) : onglet « FORME », ligne « Forme de : froen », et un médaillon gris entouré de tirets, parce que la carte « froen » n'est pas encore au carnet.",
+        "legende": "Un mot, sa forme avec la carte du mot dans le coin, et une forme dont le mot reste à trouver."
+      }
+    ]
+  },
   "75.3.0": {
     "images": [
       {

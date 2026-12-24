@@ -1,9 +1,43 @@
 {
- "genere_le": "2026-12-23",
- "derniere_version": "75.3.0",
- "derniere_date": "2026-12-23",
+ "genere_le": "2026-12-24",
+ "derniere_version": "75.4.0",
+ "derniere_date": "2026-12-24",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.4.0",
+   "date": "2026-12-24",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le mot et ses formes",
+       "texte": "En haut de chaque carte, un onglet dit si c'est le mot lui-même (« Hond ») ou une de ses formes (« Hënn », le pluriel). Sous le nom d'une forme, une ligne le rappelle : « Forme de : Hond »."
+      },
+      {
+       "titre": "La carte du mot dans le coin",
+       "texte": "Sur une forme, un petit médaillon montre la carte de son mot, avec son paysage et son dessin. Touchez-le pour l'ouvrir, et revenez d'un geste. Si vous ne l'avez pas encore, il reste gris : une carte de plus à trouver."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_formes_7540.png",
+     "alt": "Trois cartes du carnet côte à côte. 1. « Hond », chien : en haut, à côté de la gemme rouge du 4, un onglet gris « MOT ». 2. « Hënn », son pluriel : l'onglet dit « FORME », sous le nom une petite ligne « Forme de : Hond », et dans le coin en haut à droite un médaillon rond qui montre en couleur le chien de la carte « Hond ». 3. « gefrot », une forme de « froen » (demander) : onglet « FORME », ligne « Forme de : froen », et un médaillon gris entouré de tirets, parce que la carte « froen » n'est pas encore au carnet.",
+     "legende": "Un mot, sa forme avec la carte du mot dans le coin, et une forme dont le mot reste à trouver."
+    }
+   ],
+   "image": "Screenshots/lux_formes_7540.png",
+   "image_alt": "Trois cartes du carnet côte à côte. 1. « Hond », chien : en haut, à côté de la gemme rouge du 4, un onglet gris « MOT ». 2. « Hënn », son pluriel : l'onglet dit « FORME », sous le nom une petite ligne « Forme de : Hond », et dans le coin en haut à droite un médaillon rond qui montre en couleur le chien de la carte « Hond ». 3. « gefrot », une forme de « froen » (demander) : onglet « FORME », ligne « Forme de : froen », et un médaillon gris entouré de tirets, parce que la carte « froen » n'est pas encore au carnet.",
+   "image_legende": "Un mot, sa forme avec la carte du mot dans le coin, et une forme dont le mot reste à trouver.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
+  },
   {
    "version": "75.3.0",
    "date": "2026-12-23",
@@ -182,40 +216,6 @@
    "image_alt": "Le menu « Aide », avant et après. 1. Avant : une boîte de dialogue grise du système, posée au milieu de l'écran assombri ; les sujets se suivent sans séparation, le dernier est coupé en bas, et le seul bouton dit « ANNULER » en majuscules. 2. Après : un écran entier sur le carton de l'application, un chevron de retour à côté du titre « Aide », un bouton rouge « Toute la visite » suivi de « huit étapes, deux minutes », puis les sujets rangés par groupe (Le clavier, Les cartes, L'application) sur des cartes de papier, un chevron au bout de chaque ligne, et « Fermer » au pied.",
    "image_legende": "L'aide est un écran de l'application, et non plus une boîte du système.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.10.0"
-  },
-  {
-   "version": "74.9.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Choisir son clavier en le voyant",
-       "texte": "Dans les réglages, l'apparence et la disposition se choisissent sur des claviers en miniature, avec leurs vraies lettres, au lieu d'une liste de noms. La position choisie porte une plaque de bois."
-      },
-      {
-       "titre": "Les quatre interrupteurs sur une seule carte",
-       "texte": "Les propositions en français, la vibration, le son de frappe et les sons des cartes, une ligne chacun. Toute la ligne bascule, pas seulement l'interrupteur, et le bandeau bleu laisse la place au titre sur le carton."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_reglages_7490.png",
-     "alt": "Les réglages du clavier, avant et après. 1. Avant : un bandeau bleu, puis des cartes blanches à titre bleu, chaque réglage en boutons radio suivi d'un paragraphe. 2. Après : le titre sur le carton, « Apparence » avec trois claviers en miniature (comme le téléphone, moitié claire moitié sombre ; toujours clair ; toujours sombre), « Disposition » avec deux claviers où l'on voit le ü à droite du p, la position choisie sur une plaque de bois, puis une carte qui porte les quatre interrupteurs rouges.",
-     "legende": "On choisit son clavier en le voyant, pas en lisant son nom."
-    }
-   ],
-   "image": "Screenshots/lux_reglages_7490.png",
-   "image_alt": "Les réglages du clavier, avant et après. 1. Avant : un bandeau bleu, puis des cartes blanches à titre bleu, chaque réglage en boutons radio suivi d'un paragraphe. 2. Après : le titre sur le carton, « Apparence » avec trois claviers en miniature (comme le téléphone, moitié claire moitié sombre ; toujours clair ; toujours sombre), « Disposition » avec deux claviers où l'on voit le ü à droite du p, la position choisie sur une plaque de bois, puis une carte qui porte les quatre interrupteurs rouges.",
-   "image_legende": "On choisit son clavier en le voyant, pas en lisant son nom.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.9.0"
   }
  ]
 }

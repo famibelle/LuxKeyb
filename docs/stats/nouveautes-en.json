@@ -1,9 +1,43 @@
 {
- "genere_le": "2026-12-23",
- "derniere_version": "75.3.0",
- "derniere_date": "2026-12-23",
+ "genere_le": "2026-12-24",
+ "derniere_version": "75.4.0",
+ "derniere_date": "2026-12-24",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.4.0",
+   "date": "2026-12-24",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The word and its forms",
+       "texte": "At the top of every card, a tab tells you whether it is the word itself (“Hond”) or one of its forms (“Hënn”, the plural). Under the name of a form, a line reminds you: “Form of: Hond”."
+      },
+      {
+       "titre": "The word's card in the corner",
+       "texte": "On a form, a small medallion shows the card of its word, with its landscape and its drawing. Tap it to open it, and come back with a gesture. If you don't have it yet, it stays grey: one more card to find."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_formes_7540.png",
+     "alt": "Three cards of the collection side by side. 1. “Hond”, dog: at the top, next to the red gem with the 4, a grey tab “WORD”. 2. “Hënn”, its plural: the tab says “FORM”, under the name a small line “Form of: Hond”, and in the top right corner a round medallion showing the dog of the “Hond” card in colour. 3. “gefrot”, a form of “froen” (to ask): tab “FORM”, line “Form of: froen”, and a grey medallion with a dashed ring, because the “froen” card is not in the collection yet.",
+     "legende": "A word, its form with the word's card in the corner, and a form whose word is still to be found."
+    }
+   ],
+   "image": "Screenshots/lux_formes_7540.png",
+   "image_alt": "Three cards of the collection side by side. 1. “Hond”, dog: at the top, next to the red gem with the 4, a grey tab “WORD”. 2. “Hënn”, its plural: the tab says “FORM”, under the name a small line “Form of: Hond”, and in the top right corner a round medallion showing the dog of the “Hond” card in colour. 3. “gefrot”, a form of “froen” (to ask): tab “FORM”, line “Form of: froen”, and a grey medallion with a dashed ring, because the “froen” card is not in the collection yet.",
+   "image_legende": "A word, its form with the word's card in the corner, and a form whose word is still to be found.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
+  },
   {
    "version": "75.3.0",
    "date": "2026-12-23",
@@ -182,40 +216,6 @@
    "image_alt": "The “Help” menu, before and after. 1. Before: a grey system dialog box sitting in the middle of the dimmed screen; the topics follow one another with no separation, the last one is cut off at the bottom, and the only button reads “CANCEL” in capitals. 2. After: a whole screen on the app's card stock, a back chevron beside the title “Aide”, a red “The whole tour” button followed by “eight steps, two minutes”, then the topics grouped (The keyboard, The cards, The app) on paper cards, a chevron at the end of each line, and “Close” at the foot.",
    "image_legende": "Help is a screen of the app, no longer a box from the system.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.10.0"
-  },
-  {
-   "version": "74.9.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "Choose your keyboard by looking at it",
-       "texte": "In the settings, the appearance and the layout are now chosen on miniature keyboards showing their real letters, instead of a list of names. The chosen one carries a wooden plate."
-      },
-      {
-       "titre": "The four switches on a single card",
-       "texte": "French suggestions, vibration, key sound and card sounds, one line each. The whole line toggles, not just the switch, and the blue banner gives way to the title on the card stock."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_reglages_7490.png",
-     "alt": "The keyboard settings, before and after. 1. Before: a blue banner, then white cards with blue titles, each setting a set of radio buttons followed by a paragraph. 2. After: the title on the card stock, “Appearance” with three miniature keyboards (like the phone, half light half dark; always light; always dark), “Layout” with two keyboards where you can see the ü to the right of the p, the chosen one on a wooden plate, then one card carrying the four red switches.",
-     "legende": "You choose your keyboard by looking at it, not by reading its name."
-    }
-   ],
-   "image": "Screenshots/lux_reglages_7490.png",
-   "image_alt": "The keyboard settings, before and after. 1. Before: a blue banner, then white cards with blue titles, each setting a set of radio buttons followed by a paragraph. 2. After: the title on the card stock, “Appearance” with three miniature keyboards (like the phone, half light half dark; always light; always dark), “Layout” with two keyboards where you can see the ü to the right of the p, the chosen one on a wooden plate, then one card carrying the four red switches.",
-   "image_legende": "You choose your keyboard by looking at it, not by reading its name.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.9.0"
   }
  ]
 }

@@ -1,4 +1,28 @@
 {
+  "75.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Wort und seine Formen",
+            "texte": "Oben auf jeder Karte sagt ein Reiter, ob es das Wort selbst ist („Hond“) oder eine seiner Formen („Hënn“, die Mehrzahl). Unter dem Namen einer Form erinnert eine Zeile daran: „Form von: Hond“."
+          },
+          {
+            "titre": "Die Karte des Wortes in der Ecke",
+            "texte": "Auf einer Form zeigt ein kleines Medaillon die Karte ihres Wortes, mit Landschaft und Zeichnung. Tippen Sie darauf, um sie zu öffnen, und kehren Sie mit einer Geste zurück. Haben Sie sie noch nicht, bleibt es grau: eine Karte mehr zu finden."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Karten der Sammlung nebeneinander. 1. „Hond“, Hund: oben, neben dem roten Edelstein mit der 4, ein grauer Reiter „WORT“. 2. „Hënn“, die Mehrzahl: der Reiter sagt „FORM“, unter dem Namen eine kleine Zeile „Form von: Hond“, und oben rechts in der Ecke ein rundes Medaillon, das den Hund der Karte „Hond“ in Farbe zeigt. 3. „gefrot“, eine Form von „froen“ (fragen): Reiter „FORM“, Zeile „Form von: froen“, und ein graues Medaillon mit gestricheltem Ring, weil die Karte „froen“ noch nicht in der Sammlung ist.",
+        "legende": "Ein Wort, seine Form mit der Karte des Wortes in der Ecke, und eine Form, deren Wort noch zu finden ist."
+      }
+    ]
+  },
   "75.3.0": {
     "intro": "",
     "sections": [
