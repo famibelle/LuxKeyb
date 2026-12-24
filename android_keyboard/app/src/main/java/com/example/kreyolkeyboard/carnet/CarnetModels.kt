@@ -317,6 +317,18 @@ object Carnet {
         return forme in parForme
     }
 
+    /**
+     * La carte de [forme], ou `null` si le carnet ne l'a pas. Une autre casse
+     * vaut la même carte : le dictionnaire range « lafen », le jeu a pu donner
+     * « Lafen » en tête de grille.
+     */
+    @Synchronized
+    fun carte(context: Context, forme: String): CarteMot? {
+        charger(context)
+        return parForme[forme]?.let { cartes.getOrNull(it) }
+            ?: cartes.firstOrNull { it.forme.equals(forme, ignoreCase = true) }
+    }
+
     /** Les valeurs des numéraux au carnet : ce que Zuelwuert n'a plus à tirer en priorité. */
     @Synchronized
     fun nombres(context: Context): Set<Int> {

@@ -43,7 +43,16 @@ data class ContenuCarte(
     /** La catégorie du LOD (« Nom féminin », « Verbe »), en ressource, ou `null`. */
     @StringRes val categorie: Int? = null,
     /** Le joueur a écrit ce mot au clavier : la carte porte la plume. */
-    val plume: Boolean = false
+    val plume: Boolean = false,
+    /**
+     * Le mot de base dont la carte est une forme (« Hond » pour « Hënn »,
+     * « froen » pour « gefrot »), ou `null` si elle est elle-même le mot de
+     * base. C'est le représentant de sa famille au dictionnaire, celui qui
+     * lui prête déjà sa glose ; les familles n'y rangent que les formes
+     * fléchies d'un même article, jamais les dérivés ni les composés. Voir
+     * l'idée 1 de `IDEES-CARTES.md` et [CarteCarnet.stade].
+     */
+    val base: String? = null
 )
 
 /**
@@ -187,8 +196,29 @@ object CarteCarnet {
             blason = Armorial.pour(context, fiche.mot, carte.forme),
             traductionExemple = exemple?.traduction,
             categorie = TranslationDictionary.categorie(context, fiche.mot),
-            plume = PreuveDeFrappe.aLaPlume(context, carte.forme)
+            plume = PreuveDeFrappe.aLaPlume(context, carte.forme),
+            // « Lafen » et « lafen » sont le même mot : seule une autre
+            // écriture fait une forme.
+            base = fiche.mot.takeIf { it.isNotEmpty() && !it.equals(carte.forme, ignoreCase = true) }
         )))))
+    }
+
+    /** Ce que dit l'onglet du haut de la carte : voir [stade]. */
+    enum class Stade { MOT, FORME }
+
+    /**
+     * Le mot de base ou une de ses formes : l'onglet du haut de la carte
+     * (idée 1 de `IDEES-CARTES.md`). Les cartes à collectionner le disent par
+     * « Base » et « Niveau 1 », et c'est ce qui fait comprendre sans lire la
+     * règle qu'une autre carte est à trouver : ici, la famille du mot.
+     *
+     * `null` pour un nombre, qui n'a pas de famille au dictionnaire, et pour
+     * la Fierkelsmaart, qui n'est pas un mot du dictionnaire.
+     */
+    fun stade(c: ContenuCarte): Stade? = when {
+        c.carte.nombre != null || CarteFierkelsmaart.est(c.carte.forme) -> null
+        c.base != null -> Stade.FORME
+        else -> Stade.MOT
     }
 
     /**
@@ -310,8 +340,17 @@ object CarteCarnet {
      * Elle garde tout le dessin de l'appli et perd ce qui n'a de sens que dans
      * un carnet : le médaillon de provenance, la saison, le sceau, la plume, le
      * numéro d'entrée. Ses écus disent le coût et le type, qui servent au jeu.
+     * Elle perd aussi l'onglet de stade, la ligne « Forme de » et le médaillon
+     * de la carte de base : ils racontent la collection, pas la partie.
+     *
+     * [surBase] : ouvrir la carte du mot de base quand on touche son
+     * médaillon. `null` là où la carte n'est qu'une image (pochette, partage) :
+     * le médaillon se lit sans s'ouvrir.
      */
-    fun complete(context: Context, c: ContenuCarte, impression: Boolean = false): View {
+    fun complete(
+        context: Context, c: ContenuCarte, impression: Boolean = false,
+        surBase: ((CarteMot) -> Unit)? = null
+    ): View {
         val jeu = c.carte.origine
         val metal = Ornement.metal(c.rarete)
         val souvenir = if (impression) null else Souvenir.de(c.carte.premiereFois)
@@ -336,6 +375,45 @@ object CarteCarnet {
             ligne(context, "${c.carte.forme.length}", taille = 25f, couleur = Color.WHITE, gras = true),
             Ornement.GEMME
         )
+
+        // Le mot de base ou une de ses formes (idée 1 de `IDEES-CARTES.md`).
+        val stade = if (impression) null else stade(c)
+        val base = if (stade == CarteCarnet.Stade.FORME) c.base else null
+        val carteDeBase = base?.let { Carnet.carte(context, it) }
+        carte.avecStade(
+            when (stade) {
+                CarteCarnet.Stade.MOT -> context.getString(R.string.carte_stade_mot)
+                CarteCarnet.Stade.FORME -> context.getString(R.string.carte_stade_forme)
+                null -> null
+            },
+            base?.let { b ->
+                // La vignette du médaillon est celle de la carte de base : son
+                // palier, son lieu et sa saison si le joueur l'a ; sinon celle
+                // qu'elle aurait, en gris.
+                val vue = contenu(context, carteDeBase ?: CarteMot(b, 0L, 0, 0))
+                CarteOrnee.Base(
+                    vue.carte.forme, carteDeBase != null, vue.rarete, vue.blason,
+                    carteDeBase?.let { Souvenir.de(it.premiereFois) }
+                )
+            }
+        )
+        if (base != null) carte.posee(
+            View(context).apply {
+                contentDescription = context.getString(
+                    if (carteDeBase != null) R.string.carte_base_ouvrir else R.string.carte_base_absente,
+                    carteDeBase?.forme ?: base
+                )
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+                if (carteDeBase != null && surBase != null) {
+                    isClickable = true
+                    setOnClickListener {
+                        Sensations.jouer(it, Sensations.Geste.FEUILLETAGE)
+                        surBase(carteDeBase)
+                    }
+                }
+            },
+            Ornement.MEDAILLON_BASE
+        )
         // Le nom prend toute la plaque, sans rattrapage : elle est centrée sur
         // l'axe de la carte, comme la clef de voûte, l'agrafe et le joyau de
         // rareté. C'est le décalage de 19 unités de l'ancienne plaque du haut
@@ -343,12 +421,35 @@ object CarteCarnet {
         // La police monte avec la rareté, comme la matière de la plaque : voir
         // [PolicesCarnet].
         // Gravé dans la plaque, pas imprimé dessus : voir [MotGrave].
+        // Une forme dit de quel mot elle vient, sous son nom, dans la plaque :
+        // le nom remonte de 5 unités et perd 8 % de corps pour lui laisser la
+        // bande du bas, entre les rivets. Les jambages d'un « g » s'arrêtent
+        // ainsi 5 unités au-dessus des capitales de la ligne.
+        val plaque = Ornement.PLAQUE
         carte.posee(
             MotGrave(context, c.carte.forme, Ornement.support(c.rarete)).apply {
                 setTypeface(PolicesCarnet.pour(context, c.rarete), Typeface.NORMAL)
-                tag = floatArrayOf(21f * PolicesCarnet.echelle(c.rarete), 0f)
+                tag = floatArrayOf(21f * PolicesCarnet.echelle(c.rarete) * (if (base != null) 0.92f else 1f), 0f)
             },
-            Ornement.PLAQUE
+            if (base != null) RectF(plaque.left, plaque.top - 2f, plaque.right, plaque.bottom - 10f) else plaque
+        )
+        if (base != null) carte.posee(
+            ligne(context, "", taille = 8f, couleur = ENCRE_DOUCE, gras = false).apply {
+                val texte = context.getString(R.string.carte_forme_de, base)
+                val ou = texte.lastIndexOf(base)
+                text = android.text.SpannableString(texte).apply {
+                    // « Forme de : » en italique, le mot de base droit et gras.
+                    if (ou < 0) setSpan(android.text.style.StyleSpan(Typeface.ITALIC), 0, texte.length, 0)
+                    else {
+                        if (ou > 0) setSpan(android.text.style.StyleSpan(Typeface.ITALIC), 0, ou, 0)
+                        setSpan(android.text.style.StyleSpan(Typeface.BOLD), ou, ou + base.length, 0)
+                        if (ou + base.length < texte.length) {
+                            setSpan(android.text.style.StyleSpan(Typeface.ITALIC), ou + base.length, texte.length, 0)
+                        }
+                    }
+                }
+            },
+            RectF(plaque.left + 30f, plaque.bottom - 13f, plaque.right - 30f, plaque.bottom - 1.5f)
         )
 
         // La catégorie du LOD d'abord : c'est lui qui porte le genre, que le

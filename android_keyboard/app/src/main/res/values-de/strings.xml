@@ -267,6 +267,12 @@
     <string name="carte_sens_inconnu">Bedeutung nicht verzeichnet</string>
     <string name="citation">„%1$s“</string>
     <string name="carte_meme_famille">Gleiche Familie: %1$s</string>
+    <!-- Idée 1 de IDEES-CARTES.md : l'onglet de stade, la ligne sous le nom, le médaillon de la carte de base. -->
+    <string name="carte_stade_mot">WORT</string>
+    <string name="carte_stade_forme">FORM</string>
+    <string name="carte_forme_de">Form von: %1$s</string>
+    <string name="carte_base_ouvrir">Karte „%1$s“ öffnen</string>
+    <string name="carte_base_absente">Karte „%1$s“, noch nicht gefunden</string>
     <string name="eventail_parcourir">Wischen, um die Karten durchzublättern.</string>
     <string name="eventail_preparation">Karten werden vorbereitet…</string>
     <string name="eventail_refermer">Zum Schließen tippen</string>

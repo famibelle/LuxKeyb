@@ -267,6 +267,12 @@
     <string name="carte_sens_inconnu">Bedeitung net verzeechent</string>
     <string name="citation">„%1$s“</string>
     <string name="carte_meme_famille">Selwecht Famill: %1$s</string>
+    <!-- Idée 1 de IDEES-CARTES.md : l'onglet de stade, la ligne sous le nom, le médaillon de la carte de base. -->
+    <string name="carte_stade_mot">WUERT</string>
+    <string name="carte_stade_forme">FORM</string>
+    <string name="carte_forme_de">Form vun: %1$s</string>
+    <string name="carte_base_ouvrir">D\'Kaart „%1$s“ opmaachen</string>
+    <string name="carte_base_absente">Kaart „%1$s“, nach net fonnt</string>
     <string name="eventail_parcourir">Wëscht, fir duerch d\'Kaarten ze bliederen.</string>
     <string name="eventail_preparation">D\'Kaarte ginn op d\'Rei gesat…</string>
     <string name="eventail_refermer">Tippt, fir zouzemaachen</string>

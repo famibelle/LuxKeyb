@@ -6,6 +6,7 @@ import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
@@ -2092,6 +2093,179 @@ object Ornement {
         p.typeface = android.graphics.Typeface.DEFAULT
         p.strokeCap = Paint.Cap.BUTT
         p.strokeJoin = Paint.Join.MITER
+    }
+
+    // ----- Le mot de base et ses formes (idée 1 de IDEES-CARTES.md) -----
+
+    /**
+     * Le médaillon de la carte du mot de base, en haut à droite.
+     *
+     * C'est l'angle qui répond à la gemme de la Force, en diagonale : le haut
+     * à gauche lui appartient (c'est tout ce qu'on voit d'une carte tenue en
+     * éventail), le haut à droite ne portait que de l'ornement. Le disque y
+     * prend la place de la volute (`ferronnerie`), qu'il recouvre en entier :
+     * centré en (259, 41) avec un rayon de 27, il couvre la grande spirale
+     * jusqu'à son bord, épaisseur du trait comprise (25,4 unités au plus
+     * loin), et la crosse d'angle (26,7). La tige qui monte le long du bord
+     * droit reste visible sous lui et semble le tenir ; à Très rare, la
+     * branche de l'arche vient s'y attacher.
+     *
+     * Un rayon de 27, comme la gemme de la Force : deux pièces rondes de même
+     * taille aux deux angles. La gemme reste la plus voyante, par sa couleur
+     * pleine et son chiffre blanc ; le médaillon est une image, à lire de
+     * près.
+     */
+    val MEDAILLON_BASE = RectF(232f, 14f, 286f, 68f)
+
+    /** Le rayon de l'image dans le médaillon, sous sa lunette. */
+    const val R_IMAGE_BASE = 22.5f
+
+    /** Le corps de l'onglet de stade, et où son texte commence. */
+    private const val TAILLE_STADE = 8.5f
+    private const val STADE_TEXTE_X = 70f
+    private const val STADE_HAUT = 16.5f
+    private const val STADE_BAS = 30.5f
+
+    /**
+     * Le gris d'une carte qu'on n'a pas : la silhouette sans couleur, et
+     * moins de contraste, comme les cases vides du carnet. Repris de la
+     * maquette (`grayscale(1) contrast(.55)`, un peu éclairci).
+     */
+    private val GRIS_ABSENTE = android.graphics.ColorMatrixColorFilter(
+        android.graphics.ColorMatrix(
+            floatArrayOf(
+                0.117f, 0.393f, 0.040f, 0f, 82f,
+                0.117f, 0.393f, 0.040f, 0f, 82f,
+                0.117f, 0.393f, 0.040f, 0f, 82f,
+                0f, 0f, 0f, 1f, 0f
+            )
+        )
+    )
+    private val TIRETS_ABSENTE = android.graphics.DashPathEffect(floatArrayOf(2.6f, 1.8f), 0f)
+
+    /**
+     * L'onglet de stade : « MOT » ou « FORME », dans le métal du palier, posé
+     * sur le bord haut de la face entre la gemme de la Force et la pierre du
+     * haut.
+     *
+     * Son bout gauche passe sous la gemme, qu'on peint ensuite : l'onglet en
+     * sort au lieu de flotter à côté. Son bout droit est coupé en biais,
+     * comme dans la maquette, et s'allonge avec le mot (« PALAVRA » en
+     * portugais) sans jamais atteindre la pierre du haut, à 141.
+     *
+     * Le texte est en `trait` sur un dégradé qui s'arrête à mi-chemin de
+     * `mid` : sur l'étain, le plus sombre des métaux, c'est encore 8:1.
+     */
+    fun dessinerOngletStade(c: Canvas, p: Paint, texte: String, m: Metal) {
+        p.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+        p.textSize = TAILLE_STADE
+        p.letterSpacing = 0.12f
+        p.textAlign = Paint.Align.LEFT
+        val droite = max(108f, STADE_TEXTE_X + p.measureText(texte) + 5f)
+        val onglet = Path().apply {
+            moveTo(58f, STADE_HAUT)
+            lineTo(droite, STADE_HAUT)
+            lineTo(droite + 9f, STADE_BAS)
+            lineTo(58f, STADE_BAS)
+            close()
+        }
+        p.style = Paint.Style.FILL
+        p.color = Color.BLACK
+        p.shader = LinearGradient(
+            0f, STADE_HAUT, 0f, STADE_BAS, m.hi, melange(m.hi, m.mid, 0.45f), Shader.TileMode.CLAMP
+        )
+        c.drawPath(onglet, p)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 0.9f
+        p.color = m.trait
+        c.drawPath(onglet, p)
+        // Gravé, comme les libellés des écus : une lèvre claire sous la lettre.
+        p.style = Paint.Style.FILL
+        val ligne = STADE_BAS - 3.9f
+        p.color = m.hi
+        c.drawText(texte, STADE_TEXTE_X, ligne + 0.5f, p)
+        p.color = m.trait
+        c.drawText(texte, STADE_TEXTE_X, ligne, p)
+        p.letterSpacing = 0f
+        p.typeface = Typeface.DEFAULT
+    }
+
+    /**
+     * Le médaillon de la carte du mot de base : un disque du métal du palier,
+     * comme celui de la provenance, qui tient en petit la vignette de cette
+     * carte, son paysage et son dessin ([image], au côté [cote] en pixels).
+     *
+     * Le joueur ne l'a pas encore ([possede] faux) : la vignette en gris,
+     * moins contrastée, et un cercle de tirets à l'intérieur de la lunette.
+     * C'est une case vide du carnet, une invitation à la chercher ; une
+     * vignette absente (paysage en route) laisse le métal nu.
+     */
+    fun dessinerMedaillonBase(
+        c: Canvas, p: Paint, image: android.graphics.BitmapShader?, cote: Int,
+        possede: Boolean, palier: Int, m: Metal
+    ) {
+        val cx = MEDAILLON_BASE.centerX()
+        val cy = MEDAILLON_BASE.centerY()
+        val r = MEDAILLON_BASE.width() / 2f
+        // L'ombre sur la face, comme sous la gemme de la Force.
+        p.style = Paint.Style.FILL
+        p.color = 0x38000000
+        c.drawCircle(cx + 0.8f, cy + 1.4f, r + 0.3f, p)
+        p.color = Color.BLACK
+        p.shader = LinearGradient(0f, cy - r, 0f, cy + r, m.hi, m.lo, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, r, p)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.4f
+        p.color = m.trait
+        c.drawCircle(cx, cy, r, p)
+
+        p.style = Paint.Style.FILL
+        if (image != null && cote > 0) {
+            val place = Matrix()
+            place.setScale(2f * R_IMAGE_BASE / cote, 2f * R_IMAGE_BASE / cote)
+            place.postTranslate(cx - R_IMAGE_BASE, cy - R_IMAGE_BASE)
+            image.setLocalMatrix(place)
+            p.shader = image
+            p.color = Color.BLACK
+            if (!possede) p.colorFilter = GRIS_ABSENTE
+            c.drawCircle(cx, cy, R_IMAGE_BASE, p)
+            p.colorFilter = null
+            p.shader = null
+        } else {
+            p.color = melange(m.mid, m.lo, 0.5f)
+            c.drawCircle(cx, cy, R_IMAGE_BASE, p)
+        }
+
+        // La lunette : un anneau plein, et un creux d'ombre au bord de l'image.
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.6f
+        p.color = m.trait
+        c.drawCircle(cx, cy, R_IMAGE_BASE + 0.8f, p)
+        p.strokeWidth = 1.2f
+        p.color = 0x40000000
+        c.drawCircle(cx, cy, R_IMAGE_BASE - 0.6f, p)
+        if (!possede) {
+            p.strokeWidth = 1.1f
+            p.color = 0xA6404040.toInt()
+            p.pathEffect = TIRETS_ABSENTE
+            c.drawCircle(cx, cy, R_IMAGE_BASE - 3f, p)
+            p.pathEffect = null
+        }
+        if (palier >= 2) {
+            p.strokeWidth = 0.9f
+            p.color = 0x8CFFFFFF.toInt()
+            c.drawCircle(cx, cy, r - 1.7f, p)
+        }
+        if (palier >= 3) {
+            // Le grènetis, comme sur le médaillon de provenance.
+            for (i in 0 until 28) {
+                val a = i / 28f * 2f * Math.PI.toFloat()
+                joyau(c, p, cx + cos(a) * (r - 0.6f), cy + sin(a) * (r - 0.6f), 0.8f, m.hi, 0)
+            }
+        }
+        p.style = Paint.Style.FILL
     }
 
     /** L'émail du médaillon : une couleur bombée, claire en haut à gauche, et son ombre de bord. */
@@ -5200,6 +5374,82 @@ class CarteOrnee(
         return this
     }
 
+    /**
+     * La carte du mot de base, vue du médaillon de ses formes (idée 1 de
+     * `IDEES-CARTES.md`) : de quoi en peindre la vignette, et si le joueur
+     * l'a. Voir [avecStade].
+     */
+    class Base(
+        val mot: String,
+        val possede: Boolean,
+        val rarete: Rarete,
+        val blason: Blasonnement,
+        val souvenir: Souvenir?
+    )
+
+    /** Le carré où se peint la vignette du médaillon : voir [imageDeLaBase]. */
+    private val ZONE_BASE = RectF(0f, 0f, 200f, 200f)
+
+    /** Le texte de l'onglet de stade, ou `null` : pas d'onglet. */
+    private var stade: String? = null
+    private var base: Base? = null
+    private var motifBase: Motif? = null
+    private var imageBase: Bitmap? = null
+    private var peintureBase: BitmapShader? = null
+
+    /**
+     * L'onglet « MOT » ou « FORME » ([texteStade]) et, pour une forme, le
+     * médaillon de la carte de son mot de base ([base]). À poser avant le
+     * premier dessin. La vignette du médaillon est rendue à la taille de la
+     * carte au premier dessin, son paysage en arrière-plan comme celui des
+     * vignettes de la grille ; elle se repeint quand il arrive.
+     */
+    fun avecStade(texteStade: String?, base: Base?): CarteOrnee {
+        if (vignette) return this
+        stade = texteStade
+        this.base = base
+        motifBase = base?.let { b ->
+            Motif(b.mot, b.rarete, ZONE_BASE, b.blason, b.souvenir) {
+                imageBase = null
+                oublierLesCouches()
+                invalidate()
+            }
+        }
+        return this
+    }
+
+    /**
+     * La vignette de la carte de base, en disque de [Ornement.R_IMAGE_BASE]
+     * unités de rayon, au côté [cote] pixels. Le lieu et le dessin sont
+     * rendus dans un carré ([ZONE_BASE]) et non dans la fenêtre de la
+     * grille, plus large que haute : le cadrage du paysage se fait au carré,
+     * et le cercle n'en perd que les coins. Taillé dans la vignette de la
+     * grille, il coupait la tête du chien de « Hond ». Sur un canevas
+     * logiciel (partage, captures), le paysage est rendu tout de suite : une
+     * image figée n'a pas de seconde chance.
+     */
+    private fun imageDeLaBase(u: Float, logiciel: Boolean): Int {
+        val m = motifBase ?: return 0
+        val cote = ceil(2f * Ornement.R_IMAGE_BASE * u).toInt().coerceAtLeast(8)
+        if (imageBase?.takeIf { it.width == cote && !it.isRecycled } != null) return cote
+        val zone = ZONE_BASE
+        val echelle = u * Ornement.R_IMAGE_BASE / (zone.height() * 0.5f)
+        if (logiciel) m.rendreLieu(echelle)
+        val image = try {
+            Bitmap.createBitmap(cote, cote, Bitmap.Config.ARGB_8888)
+        } catch (e: OutOfMemoryError) {
+            return 0
+        }
+        val toile = Canvas(image)
+        toile.translate(cote / 2f, cote / 2f)
+        toile.scale(echelle, echelle)
+        toile.translate(-zone.centerX(), -zone.centerY())
+        m.peindre(toile, Paint(Paint.ANTI_ALIAS_FLAG), 0f, Path().apply { addRect(zone, Path.Direction.CW) }, echelle, avecIris = false)
+        imageBase = image
+        peintureBase = BitmapShader(image, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+        return cote
+    }
+
     fun avecAmbiance(): CarteOrnee {
         if (vignette || Pochette.animationsReduites(context)) return this
         motif.profondeur = true
@@ -5317,6 +5567,8 @@ class CarteOrnee(
         if (vignette) {
             Ornement.dessinerBoite(canvas, pinceau, boite)
         } else {
+            // L'onglet d'abord : son bout gauche passe sous la gemme.
+            stade?.let { Ornement.dessinerOngletStade(canvas, pinceau, it, Ornement.metal(rarete)) }
             // Les corps seuls : leur lumière vit dans [bomberLesPierres],
             // qui se trace à chaque trame par-dessus cette couche.
             Ornement.dessinerGemme(canvas, pinceau, degradeGemme, intensite = intensite)
@@ -5325,6 +5577,13 @@ class CarteOrnee(
                 Ornement.CREUX_AGRAFE, intensite
             )
             jeu?.let { Ornement.dessinerMedaillon(context, canvas, pinceau, it, Ornement.metal(rarete)) }
+            base?.let { b ->
+                val cote = imageDeLaBase(u, !canvas.isHardwareAccelerated)
+                Ornement.dessinerMedaillonBase(
+                    canvas, pinceau, peintureBase.takeIf { cote > 0 }, cote, b.possede,
+                    rarete.ordinal, Ornement.metal(rarete)
+                )
+            }
             if (jeu == null && ecus != null) {
                 Ornement.dessinerMedaillonImprime(canvas, pinceau, paquetImprime, rarete, Ornement.metal(rarete))
             }

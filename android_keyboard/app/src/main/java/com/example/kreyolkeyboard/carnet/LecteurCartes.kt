@@ -338,7 +338,7 @@ internal class LecteurCartes(
         p.translationY = 0f
         voile?.background?.alpha = 255
 
-        val carte = CarteCarnet.complete(ctx, c)
+        val carte = CarteCarnet.complete(ctx, c, surBase = { ouvrirBase(it) })
         carteMontree = carte
         posee = false
         (carte as? Carton)?.ajusteALaHauteur = true
@@ -592,7 +592,26 @@ internal class LecteurCartes(
     }
 
     /** [sensX] ou [sensY] non nul : la carte a été chassée d'un glissé, elle sort par ce côté. */
+    /**
+     * La carte du mot de base, ouverte depuis le médaillon d'une de ses
+     * formes : un second lecteur, posé par-dessus, qui ne montre qu'elle. Le
+     * refermer ramène à la forme, d'où l'on venait. Elle n'entre pas dans
+     * [cartes] : la liste est celle de l'écran d'en dessous (le carnet trié,
+     * la boîte de révision), et l'éventail de la boîte suit ses rangs.
+     */
+    private var lecteurBase: LecteurCartes? = null
+
+    private fun ouvrirBase(carte: CarteMot) {
+        if (lecteurBase?.ouvert == true) return
+        lecteurBase = LecteurCartes(hote, listOf(CarteCarnet.contenu(ctx, carte)), 0).also { it.ouvrir() }
+    }
+
     fun fermer(sensX: Int = 0, sensY: Int = 0) {
+        // Retour depuis la carte de base : on revient d'abord à la forme.
+        lecteurBase?.takeIf { it.ouvert }?.let {
+            it.fermer(sensX, sensY)
+            return
+        }
         val v = voile ?: return
         voile = null
         demiTour?.cancel()

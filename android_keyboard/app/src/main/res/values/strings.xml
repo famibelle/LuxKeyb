@@ -271,6 +271,12 @@
     <string name="carte_sens_inconnu">meaning not listed</string>
     <string name="citation">“%1$s”</string>
     <string name="carte_meme_famille">Same family: %1$s</string>
+    <!-- Idée 1 de IDEES-CARTES.md : l'onglet de stade, la ligne sous le nom, le médaillon de la carte de base. -->
+    <string name="carte_stade_mot">WORD</string>
+    <string name="carte_stade_forme">FORM</string>
+    <string name="carte_forme_de">Form of: %1$s</string>
+    <string name="carte_base_ouvrir">Open the card “%1$s”</string>
+    <string name="carte_base_absente">Card “%1$s”, not found yet</string>
     <string name="eventail_parcourir">Swipe to browse the cards.</string>
     <string name="eventail_preparation">Preparing the cards…</string>
     <string name="eventail_refermer">Tap to close</string>

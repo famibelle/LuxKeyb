@@ -267,6 +267,12 @@
     <string name="carte_sens_inconnu">sentido não registado</string>
     <string name="citation">«%1$s»</string>
     <string name="carte_meme_famille">Mesma família: %1$s</string>
+    <!-- Idée 1 de IDEES-CARTES.md : l'onglet de stade, la ligne sous le nom, le médaillon de la carte de base. -->
+    <string name="carte_stade_mot">PALAVRA</string>
+    <string name="carte_stade_forme">FORMA</string>
+    <string name="carte_forme_de">Forma de: %1$s</string>
+    <string name="carte_base_ouvrir">Abrir a carta «%1$s»</string>
+    <string name="carte_base_absente">Carta «%1$s», ainda não encontrada</string>
     <string name="eventail_parcourir">Deslize para percorrer as cartas.</string>
     <string name="eventail_preparation">A preparar as cartas…</string>
     <string name="eventail_refermer">Toque para fechar</string>

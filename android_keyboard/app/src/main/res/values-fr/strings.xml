@@ -267,6 +267,12 @@
     <string name="carte_sens_inconnu">sens non répertorié</string>
     <string name="citation">« %1$s »</string>
     <string name="carte_meme_famille">Même famille : %1$s</string>
+    <!-- Idée 1 de IDEES-CARTES.md : l'onglet de stade, la ligne sous le nom, le médaillon de la carte de base. -->
+    <string name="carte_stade_mot">MOT</string>
+    <string name="carte_stade_forme">FORME</string>
+    <string name="carte_forme_de">Forme de : %1$s</string>
+    <string name="carte_base_ouvrir">Ouvrir la carte « %1$s »</string>
+    <string name="carte_base_absente">Carte « %1$s », pas encore trouvée</string>
     <string name="eventail_parcourir">Glissez pour parcourir les cartes.</string>
     <string name="eventail_preparation">Préparation des cartes…</string>
     <string name="eventail_refermer">Touchez pour refermer</string>

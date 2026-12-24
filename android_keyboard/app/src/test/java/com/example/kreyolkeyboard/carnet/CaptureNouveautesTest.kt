@@ -967,6 +967,33 @@ class CaptureNouveautesTest {
         assertTrue(rep.list()!!.size == n)
     }
 
+    /**
+     * Idée 1 de `IDEES-CARTES.md` : le mot de base et ses formes. « Hond »
+     * (MOT), « Hënn » avec la carte de « Hond » au carnet, « gefrot » sans
+     * celle de « froen » (médaillon en creux).
+     */
+    @Test
+    fun motDeBaseEtFormes() {
+        assumeTrue(actif())
+        val ctx = RuntimeEnvironment.getApplication()
+        Carnet.vider(ctx)
+        listOf("Hond", "Hënn", "gefrot").forEach { Carnet.ajouter(ctx, it, JeuCarte.WUERTPLAZ) }
+        val formes = listOf("Hond", "Hënn", "gefrot")
+        val l = 480
+        val h = 704
+        val b = Bitmap.createBitmap(formes.size * (l + 16), h, Bitmap.Config.ARGB_8888)
+        val toile = Canvas(b)
+        toile.drawColor(0xFFEDE6D8.toInt())
+        formes.forEachIndexed { i, f ->
+            val v = CarteCarnet.complete(ctx, CarteCarnet.contenu(ctx, Carnet.carte(ctx, f)!!))
+            v.measure(View.MeasureSpec.makeMeasureSpec(l, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+            v.layout(0, 0, l, h)
+            toile.save(); toile.translate(i * (l + 16f), 0f); v.draw(toile); toile.restore()
+        }
+        dossier!!.mkdirs()
+        File(dossier, "c1_mot_de_base.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
     /** Idée 5 : « Wuertduell · n° 027/052 » au pied de la carte imprimée. */
     @Test
     fun numeroImprime() {

@@ -136,6 +136,8 @@ connue du carnet.
 
 ### 1. Le mot de base et ses formes, comme des stades
 
+✅ Fait le 2026-12-24 dans `carnet/CarteCarnet.kt` (`stade`, `ContenuCarte.base`), `carnet/CadreOrne.kt` (`Ornement.dessinerOngletStade`, `dessinerMedaillonBase`, `CarteOrnee.avecStade`) et `carnet/LecteurCartes.kt`, d'après la maquette ; pas encore publié. L'onglet dit « MOT » ou « FORME » dans la langue de l'interface (« WUERT » et « FORM » en luxembourgeois), comme les écus. « Forme de : Hond » est dans le bas de la plaque, le nom remonté de 5 unités. Le médaillon est en haut à droite, à la place de la volute, qu'il recouvre (rayon 27, comme la gemme) ; sa vignette est rendue au carré pour que le dessin y tienne entier. Toucher le médaillon ouvre la carte du mot de base dans un second lecteur, et Retour ramène à la forme. Rien de tout cela sur la carte imprimée, comme proposé. Les familles du dictionnaire ne rangent que les formes fléchies (Hond → Hënn, froen → gefrot) : pas de chaînes à plusieurs stades. Pas fait : « 2 Formen / 5 » dans la fiche du mot de base.
+
 **Ce qu'on voit.** La rare porte « Niveau 1 » dans un onglet, « Évolution
 de : … » sous son nom, et dans le coin un médaillon qui montre en petit la
 créature dont elle vient. Les communes portent « Base ». On comprend sans
