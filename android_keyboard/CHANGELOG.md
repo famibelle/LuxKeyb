@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.5.0] - 2026-12-24
+
+### ✨ Nouveautés
+
+- **Le numéro sur le total** : au pied de chaque carte, « n° 005/213 » dit qu'elle est la 5 e carte trouvée sur les 213 de votre carnet.
+- **D'où vient l'image** : la fiche complète d'une carte se termine par le lieu de son décor, et par le nom de la personne qui a dessiné sa silhouette, avec le site où elle l'a partagée : « Décor : Veianen · Silhouette : Jody Taylor, PhyloPic ».
+
 ## [75.4.0] - 2026-12-24
 
 ### ✨ Nouveautés
