@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.4.0] - 2026-12-24
+
+### ✨ Nouveautés
+
+- **Le mot et ses formes** : en haut de chaque carte, un onglet dit si c'est le mot lui-même (« Hond ») ou une de ses formes (« Hënn », le pluriel). Sous le nom d'une forme, une ligne le rappelle : « Forme de : Hond ».
+- **La carte du mot dans le coin** : sur une forme, un petit médaillon montre la carte de son mot, avec son paysage et son dessin. Touchez-le pour l'ouvrir, et revenez d'un geste. Si vous ne l'avez pas encore, il reste gris : une carte de plus à trouver.
+
 ## [75.3.0] - 2026-12-23
 
 ### ✨ Améliorations
