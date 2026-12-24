@@ -1,4 +1,28 @@
 {
+  "75.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O número sobre o total",
+            "texte": "No fundo de cada carta, «n.º 005/213» diz que é a 5.ª carta encontrada das 213 da sua coleção."
+          },
+          {
+            "titre": "De onde vem a imagem",
+            "texte": "A página completa de uma carta termina agora com o lugar do seu cenário e o nome da pessoa que desenhou a sua silhueta, com o site onde a partilhou: «Cenário: Veianen · Silhueta: Jody Taylor, PhyloPic»."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. À esquerda, a carta «Hënn» inteira. 2. Em cima à direita, o fundo da carta ampliado: à esquerda «n.º 002/003», seguido do pequeno carimbo da estação, e à direita «Comum · 227ª» com uma estrela. 3. Em baixo à direita, o fim da página completa de «Hond»: por baixo da fonte das traduções, a linha «Cenário: Kallektuffquell · Silhueta: Jody Taylor, PhyloPic».",
+        "legende": "O número da carta sobre o total da coleção, e o crédito da sua imagem no fundo da página."
+      }
+    ]
+  },
   "75.4.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-24",
- "derniere_version": "75.4.0",
+ "derniere_version": "75.5.0",
  "derniere_date": "2026-12-24",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.5.0",
+   "date": "2026-12-24",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O número sobre o total",
+       "texte": "No fundo de cada carta, «n.º 005/213» diz que é a 5.ª carta encontrada das 213 da sua coleção."
+      },
+      {
+       "titre": "De onde vem a imagem",
+       "texte": "A página completa de uma carta termina agora com o lugar do seu cenário e o nome da pessoa que desenhou a sua silhueta, com o site onde a partilhou: «Cenário: Veianen · Silhueta: Jody Taylor, PhyloPic»."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_numero_credit_7550.png",
+     "alt": "1. À esquerda, a carta «Hënn» inteira. 2. Em cima à direita, o fundo da carta ampliado: à esquerda «n.º 002/003», seguido do pequeno carimbo da estação, e à direita «Comum · 227ª» com uma estrela. 3. Em baixo à direita, o fim da página completa de «Hond»: por baixo da fonte das traduções, a linha «Cenário: Kallektuffquell · Silhueta: Jody Taylor, PhyloPic».",
+     "legende": "O número da carta sobre o total da coleção, e o crédito da sua imagem no fundo da página."
+    }
+   ],
+   "image": "Screenshots/lux_numero_credit_7550.png",
+   "image_alt": "1. À esquerda, a carta «Hënn» inteira. 2. Em cima à direita, o fundo da carta ampliado: à esquerda «n.º 002/003», seguido do pequeno carimbo da estação, e à direita «Comum · 227ª» com uma estrela. 3. Em baixo à direita, o fim da página completa de «Hond»: por baixo da fonte das traduções, a linha «Cenário: Kallektuffquell · Silhueta: Jody Taylor, PhyloPic».",
+   "image_legende": "O número da carta sobre o total da coleção, e o crédito da sua imagem no fundo da página.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.5.0"
+  },
   {
    "version": "75.4.0",
    "date": "2026-12-24",
@@ -165,57 +199,6 @@
    "image_alt": "A saqueta de uma partida de Wuertplaz ganha, sobre fundo escuro. 1. A saqueta vermelha e brilhante, fechada: em cima «Wuertplaz» e «Kaarte fir ze sammelen», ao meio um leque de três cartas à frente de um castelo azul e de colinas, em baixo «Gewonnen!» em letras douradas e «3 Kaarten». O telemóvel inclina-se para um lado e depois para o outro, e o reflexo desliza pelo plástico. 2. Um dedo pousa ao meio: o plástico afunda um pouco. 3. A tira prateada de cima rasga-se ao longo do picotado. 4. A aba voa em estilhaços vermelhos. 5. Uma carta sai da saqueta e mostra o verso, em grande.",
    "image_legende": "A saqueta inclina-se com o telemóvel, cede debaixo do dedo e rasga-se.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.0.0"
-  },
-  {
-   "version": "74.10.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "A ajuda abre em ecrã inteiro",
-       "texte": "O menu « Ajuda » já não é uma caixa cinzenta no meio do ecrã, com o último assunto cortado. É um ecrã da aplicação, com « Toda a visita » no topo e os assuntos arrumados por tema em cartões de papel."
-      },
-      {
-       "titre": "Os filtros do caderno cabem numa só linha",
-       "texte": "Os jogos passam para trás de um botão « Jogos », que abre a sua lista com o número de cartas que cada um lhe deu. As suas cartas começam mais acima."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "O nome de um jogo lê-se melhor no seu botão",
-       "texte": "Sobre o verde do Zuelwuert e o dourado das cartas de presente, o branco era demasiado pálido."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_aide_74100.png",
-     "alt": "O menu « Ajuda », antes e depois. 1. Antes: uma caixa de diálogo cinzenta do sistema, no meio do ecrã escurecido; os assuntos seguem-se sem separação, o último está cortado em baixo, e o único botão diz « CANCELAR » em maiúsculas. 2. Depois: um ecrã inteiro sobre o cartão da aplicação, uma seta de retorno ao lado do título « Aide », um botão vermelho « Toda a visita » seguido de « oito etapas, dois minutos », depois os assuntos arrumados por grupo (O teclado, As cartas, A aplicação) em cartões de papel, uma seta no fim de cada linha, e « Fechar » ao fundo.",
-     "legende": "A ajuda é um ecrã da aplicação, e já não uma caixa do sistema."
-    },
-    {
-     "image": "Screenshots/lux_filtres_74100.png",
-     "alt": "Os filtros do caderno, antes e depois. 1. Antes: sob a pesquisa, duas linhas de botões, os jogos (Todos, Wuertsich, Wuertmix, Wuertriet) e depois as ordenações (Recente, A → Z, Raridade, Prateleira, Séries); a primeira carta começa abaixo das duas. 2. Depois: uma só linha, um botão « Jogos » com a sua seta, um filete, depois as mesmas ordenações; a primeira carta começa 95 pixels mais acima.",
-     "legende": "Uma linha de filtros em vez de duas: as suas cartas começam mais acima."
-    }
-   ],
-   "image": "Screenshots/lux_aide_74100.png",
-   "image_alt": "O menu « Ajuda », antes e depois. 1. Antes: uma caixa de diálogo cinzenta do sistema, no meio do ecrã escurecido; os assuntos seguem-se sem separação, o último está cortado em baixo, e o único botão diz « CANCELAR » em maiúsculas. 2. Depois: um ecrã inteiro sobre o cartão da aplicação, uma seta de retorno ao lado do título « Aide », um botão vermelho « Toda a visita » seguido de « oito etapas, dois minutos », depois os assuntos arrumados por grupo (O teclado, As cartas, A aplicação) em cartões de papel, uma seta no fim de cada linha, e « Fechar » ao fundo.",
-   "image_legende": "A ajuda é um ecrã da aplicação, e já não uma caixa do sistema.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.10.0"
   }
  ]
 }

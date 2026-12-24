@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.5.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_numero_credit_7550.png",
+        "alt": "1. À gauche, la carte « Hënn » entière. 2. En haut à droite, son pied agrandi : à gauche « n° 002/003 », suivi du petit poinçon de la saison, et à droite « Commun · 227e » avec une étoile. 3. En bas à droite, la fin de la fiche complète de « Hond » : sous la source des traductions, la ligne « Décor : Kallektuffquell · Silhouette : Jody Taylor, PhyloPic ».",
+        "legende": "Le numéro de la carte sur le total du carnet, et le crédit de son image au bas de la fiche."
+      }
+    ]
+  },
   "75.4.0": {
     "images": [
       {

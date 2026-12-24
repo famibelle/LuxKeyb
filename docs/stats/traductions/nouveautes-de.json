@@ -1,4 +1,28 @@
 {
+  "75.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Die Nummer von der Gesamtzahl",
+            "texte": "Unten auf jeder Karte sagt „Nr. 005/213“, dass sie die 5. gefundene Karte von den 213 Ihrer Sammlung ist."
+          },
+          {
+            "titre": "Woher das Bild kommt",
+            "texte": "Die ausführliche Seite einer Karte endet jetzt mit dem Ort ihrer Landschaft und dem Namen der Person, die ihre Silhouette gezeichnet hat, mit der Seite, auf der sie sie geteilt hat: „Schauplatz: Veianen · Silhouette: Jody Taylor, PhyloPic“."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. Links die ganze Karte „Hënn“. 2. Oben rechts ihr Fuß vergrößert: links „Nr. 002/003“, gefolgt vom kleinen Stempel der Jahreszeit, und rechts „Häufig · 227.“ mit einem Stern. 3. Unten rechts das Ende der ausführlichen Seite von „Hond“: unter der Quelle der Übersetzungen die Zeile „Schauplatz: Kallektuffquell · Silhouette: Jody Taylor, PhyloPic“.",
+        "legende": "Die Nummer der Karte von der Gesamtzahl der Sammlung, und die Herkunft ihres Bildes unten auf ihrer Seite."
+      }
+    ]
+  },
   "75.4.0": {
     "intro": "",
     "sections": [

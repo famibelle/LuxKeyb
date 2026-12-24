@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-24",
- "derniere_version": "75.4.0",
+ "derniere_version": "75.5.0",
  "derniere_date": "2026-12-24",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.5.0",
+   "date": "2026-12-24",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Die Nummer von der Gesamtzahl",
+       "texte": "Unten auf jeder Karte sagt „Nr. 005/213“, dass sie die 5. gefundene Karte von den 213 Ihrer Sammlung ist."
+      },
+      {
+       "titre": "Woher das Bild kommt",
+       "texte": "Die ausführliche Seite einer Karte endet jetzt mit dem Ort ihrer Landschaft und dem Namen der Person, die ihre Silhouette gezeichnet hat, mit der Seite, auf der sie sie geteilt hat: „Schauplatz: Veianen · Silhouette: Jody Taylor, PhyloPic“."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_numero_credit_7550.png",
+     "alt": "1. Links die ganze Karte „Hënn“. 2. Oben rechts ihr Fuß vergrößert: links „Nr. 002/003“, gefolgt vom kleinen Stempel der Jahreszeit, und rechts „Häufig · 227.“ mit einem Stern. 3. Unten rechts das Ende der ausführlichen Seite von „Hond“: unter der Quelle der Übersetzungen die Zeile „Schauplatz: Kallektuffquell · Silhouette: Jody Taylor, PhyloPic“.",
+     "legende": "Die Nummer der Karte von der Gesamtzahl der Sammlung, und die Herkunft ihres Bildes unten auf ihrer Seite."
+    }
+   ],
+   "image": "Screenshots/lux_numero_credit_7550.png",
+   "image_alt": "1. Links die ganze Karte „Hënn“. 2. Oben rechts ihr Fuß vergrößert: links „Nr. 002/003“, gefolgt vom kleinen Stempel der Jahreszeit, und rechts „Häufig · 227.“ mit einem Stern. 3. Unten rechts das Ende der ausführlichen Seite von „Hond“: unter der Quelle der Übersetzungen die Zeile „Schauplatz: Kallektuffquell · Silhouette: Jody Taylor, PhyloPic“.",
+   "image_legende": "Die Nummer der Karte von der Gesamtzahl der Sammlung, und die Herkunft ihres Bildes unten auf ihrer Seite.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.5.0"
+  },
   {
    "version": "75.4.0",
    "date": "2026-12-24",
@@ -165,57 +199,6 @@
    "image_alt": "Das Päckchen einer gewonnenen Wuertplaz-Partie, auf dunklem Grund. 1. Das rote, glänzende Päckchen, geschlossen: oben „Wuertplaz“ und „Kaarte fir ze sammelen“, in der Mitte ein Fächer aus drei Karten vor einer blauen Burg und Hügeln, unten „Gewonnen!“ in goldenen Buchstaben und „3 Kaarten“. Das Telefon neigt sich nach einer Seite, dann nach der anderen, und der Glanz gleitet über die Folie. 2. Ein Finger legt sich in die Mitte: die Folie gibt ein wenig nach. 3. Der silberne Streifen oben reißt entlang der gepunkteten Linie. 4. Die Lasche fliegt in roten Splittern davon. 5. Eine Karte kommt aus dem Päckchen und zeigt groß ihre Rückseite.",
    "image_legende": "Das Päckchen neigt sich mit dem Telefon, gibt unter dem Finger nach und reißt auf.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.0.0"
-  },
-  {
-   "version": "74.10.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Die Hilfe öffnet sich im Vollbild",
-       "texte": "Das Menü „Hilfe“ ist kein graues Kästchen mehr mitten auf dem Bildschirm, dessen letztes Thema abgeschnitten war. Es ist ein Bildschirm der App, mit „Die ganze Tour“ oben und den Themen nach Gruppen auf Papierkarten."
-      },
-      {
-       "titre": "Die Filter des Heftes passen in eine Reihe",
-       "texte": "Die Spiele stehen hinter einer Schaltfläche „Spiele“, die ihre Liste öffnet, mit der Anzahl der Karten, die jedes Spiel Ihnen gegeben hat. Ihre Karten beginnen weiter oben."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Der Name eines Spiels liest sich besser auf seiner Schaltfläche",
-       "texte": "Auf dem Grün von Zuelwuert und dem Gold der Geschenkkarten war das Weiß zu blass."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_aide_74100.png",
-     "alt": "Das Menü „Hilfe“, vorher und nachher. 1. Vorher: ein graues Systemdialogfeld mitten auf dem abgedunkelten Bildschirm; die Themen folgen ohne Trennung aufeinander, das letzte ist unten abgeschnitten, und die einzige Schaltfläche heißt „ABBRECHEN“ in Großbuchstaben. 2. Nachher: ein ganzer Bildschirm auf dem Karton der App, ein Zurück-Pfeil neben dem Titel „Aide“, eine rote Schaltfläche „Die ganze Tour“ gefolgt von „acht Schritte, zwei Minuten“, dann die Themen nach Gruppen (Die Tastatur, Die Karten, Die App) auf Papierkarten, ein Pfeil am Ende jeder Zeile und „Schließen“ am Fuß.",
-     "legende": "Die Hilfe ist ein Bildschirm der App und kein Kästchen des Systems mehr."
-    },
-    {
-     "image": "Screenshots/lux_filtres_74100.png",
-     "alt": "Die Filter des Heftes, vorher und nachher. 1. Vorher: unter der Suche zwei Reihen von Schaltflächen, die Spiele (Alle, Wuertsich, Wuertmix, Wuertriet) und dann die Sortierungen (Neu, A → Z, Seltenheit, Regal, Serien); die erste Karte beginnt unter beiden. 2. Nachher: eine einzige Reihe, eine Schaltfläche „Spiele“ mit ihrem Pfeil, eine feine Linie, dann dieselben Sortierungen; die erste Karte beginnt 95 Pixel höher.",
-     "legende": "Eine Reihe Filter statt zwei: Ihre Karten beginnen weiter oben."
-    }
-   ],
-   "image": "Screenshots/lux_aide_74100.png",
-   "image_alt": "Das Menü „Hilfe“, vorher und nachher. 1. Vorher: ein graues Systemdialogfeld mitten auf dem abgedunkelten Bildschirm; die Themen folgen ohne Trennung aufeinander, das letzte ist unten abgeschnitten, und die einzige Schaltfläche heißt „ABBRECHEN“ in Großbuchstaben. 2. Nachher: ein ganzer Bildschirm auf dem Karton der App, ein Zurück-Pfeil neben dem Titel „Aide“, eine rote Schaltfläche „Die ganze Tour“ gefolgt von „acht Schritte, zwei Minuten“, dann die Themen nach Gruppen (Die Tastatur, Die Karten, Die App) auf Papierkarten, ein Pfeil am Ende jeder Zeile und „Schließen“ am Fuß.",
-   "image_legende": "Die Hilfe ist ein Bildschirm der App und kein Kästchen des Systems mehr.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v74.10.0"
   }
  ]
 }

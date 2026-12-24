@@ -1,4 +1,28 @@
 {
+  "75.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The number out of the total",
+            "texte": "At the foot of every card, “No. 005/213” tells you it is the 5th card found out of the 213 in your collection."
+          },
+          {
+            "titre": "Where the picture comes from",
+            "texte": "A card's full page now ends with the place of its scenery, and the name of the person who drew its silhouette, with the site where they shared it: “Setting: Veianen · Silhouette: Jody Taylor, PhyloPic”."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. On the left, the whole “Hënn” card. 2. Top right, its foot enlarged: on the left “No. 002/003”, followed by the small season stamp, and on the right “Common · #227” with one star. 3. Bottom right, the end of the full page of “Hond”: under the source of the translations, the line “Setting: Kallektuffquell · Silhouette: Jody Taylor, PhyloPic”.",
+        "legende": "The card's number out of the collection total, and the credit for its picture at the bottom of its page."
+      }
+    ]
+  },
   "75.4.0": {
     "intro": "",
     "sections": [
