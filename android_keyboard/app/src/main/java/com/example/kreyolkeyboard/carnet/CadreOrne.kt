@@ -3476,9 +3476,9 @@ object Ornement {
      * compte est la saison. La fête du jour, elle, ne se voit que dans le
      * paysage. Voir [Souvenir].
      */
-    fun dessinerSaison(c: Canvas, p: Paint, s: Souvenir, rarete: Rarete, vignette: Boolean) {
+    fun dessinerSaison(c: Canvas, p: Paint, s: Souvenir, rarete: Rarete, vignette: Boolean, x: Float = POINCON_X) {
         val metal = metal(rarete)
-        val cx = POINCON_X
+        val cx = x
         val cy = milieuBordureBasse(rarete, vignette)
         val e = if (vignette) POINCON_VIGNETTE_ECHELLE else 1f
         p.shader = null
@@ -3515,7 +3515,7 @@ object Ornement {
      * 2026-10-11). 7 de haut, plus le trait et la lèvre, laissent 0,7 de
      * métal au-dessus et au-dessous ; l'emblème suit, à 2,7 de rayon.
      */
-    private const val POINCON_X = 64f
+    const val POINCON_X = 64f
     private const val POINCON_L = 10f
     private const val POINCON_H = 7f
     private const val POINCON_TRAIT = 0.7f
@@ -3523,10 +3523,20 @@ object Ornement {
     private const val POINCON_VIGNETTE_ECHELLE = 0.85f
 
     /** La zone du poinçon sur la carte ouverte, pour les lecteurs d'écran. */
-    fun saison(rarete: Rarete): RectF {
+    fun saison(rarete: Rarete, x: Float = POINCON_X): RectF {
         val cy = milieuBordureBasse(rarete, false)
-        return RectF(POINCON_X - POINCON_L / 2f, cy - POINCON_H / 2f, POINCON_X + POINCON_L / 2f, cy + POINCON_H / 2f)
+        return RectF(x - POINCON_L / 2f, cy - POINCON_H / 2f, x + POINCON_L / 2f, cy + POINCON_H / 2f)
     }
+
+    /**
+     * Le centre du poinçon quand le numéro finit à [finTexte] : à sa place
+     * d'avant si le numéro y tient, juste après lui sinon. Depuis que le
+     * numéro porte le total du carnet (« n° 005/213 », idée 6 de
+     * `IDEES-CARTES.md`), il passe 54 et mordait sur le cartouche. Jamais
+     * plus loin que 136 : la plume tient le milieu de la marge (145 à 155).
+     */
+    fun poinconApres(finTexte: Float): Float =
+        (finTexte + 2.5f + POINCON_L / 2f).coerceIn(POINCON_X, 136f)
 
     /** L'emblème d'une saison, dans un rayon de 7,5 unités, repris de la maquette. */
     private fun emblemeDeSaison(c: Canvas, p: Paint, saison: Saison, encre: Int, clair: Int) {
@@ -5390,6 +5400,14 @@ class CarteOrnee(
     /** Le carré où se peint la vignette du médaillon : voir [imageDeLaBase]. */
     private val ZONE_BASE = RectF(0f, 0f, 200f, 200f)
 
+    /**
+     * Le centre du poinçon de saison sur la carte ouverte : il suit le numéro
+     * de série ([Ornement.poinconApres]). La vignette n'a pas de numéro et
+     * garde sa place.
+     */
+    var poinconX: Float = Ornement.POINCON_X
+        set(v) { if (field != v) { field = v; oublierLesCouches(); invalidate() } }
+
     /** Le texte de l'onglet de stade, ou `null` : pas d'onglet. */
     private var stade: String? = null
     private var base: Base? = null
@@ -5591,7 +5609,7 @@ class CarteOrnee(
         }
         if (boite >= Widderhuelen.BOITE_ACQUISE) Ornement.dessinerSceau(canvas, pinceau, vignette)
         if (plume) Ornement.dessinerPlume(canvas, pinceau, vignette, rarete)
-        souvenir?.let { Ornement.dessinerSaison(canvas, pinceau, it, rarete, vignette) }
+        souvenir?.let { Ornement.dessinerSaison(canvas, pinceau, it, rarete, vignette, if (vignette) Ornement.POINCON_X else poinconX) }
         Ornement.dessinerSemis(canvas, pinceau, mot, rarete, vignette, imprime = ecus != null)
         canvas.restore()
     }

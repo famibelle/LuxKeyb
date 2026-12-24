@@ -646,6 +646,9 @@
     <string name="sa_tapez_un_mot_luxembourgeois_ou">Escreva uma palavra luxemburguesa ou portuguesa: a pesquisa funciona nos dois sentidos.\nToque numa palavra para abrir a sua ficha: sentido, exemplos e outras formas; toque longo para a copiar.</string>
     <string name="sa_haus_maison_kaz_chat">Haus, casa, Kaz, gato…</string>
     <string name="sa_traductions_et_exemples_issus_du">Traduções e exemplos do Lëtzebuerger Online Dictionnaire (lod.lu), Zenter fir d\'Lëtzebuerger Sprooch, CC0. Traduções dos exemplos do corpus de tradução do mesmo Zenter, CC0.</string>
+    <!-- Le crédit du décor, en bas de la fiche complète (idée 5 de IDEES-CARTES.md) : le lieu du paysage, puis l'auteur de la silhouette et sa banque d'images. -->
+    <string name="fiche_credit_decor">Cenário: %1$s</string>
+    <string name="fiche_credit_silhouette">Silhueta: %1$s, %2$s</string>
     <string name="sa_entrez_au_moins_deux_lettres">Escreva pelo menos duas letras.</string>
     <string name="sa_aucun_resultat_pour_les_noms">Nenhum resultado para «%1$s».\nOs nomes próprios e os nomes de lugares não têm tradução no dicionário oficial.</string>
     <string name="wb_nombre_secrit">%1$s escreve-se «%2$s».</string>

@@ -152,7 +152,7 @@ object FicheDuMot {
             })
             addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
             addView(TextView(context).apply {
-                text = context.getString(R.string.carte_serie, "%03d".format(java.util.Locale.ROOT, c.carte.numero))
+                text = context.getString(R.string.carte_serie, CarteCarnet.numero(context, c.carte))
                 textSize = 13f
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(DOUX)

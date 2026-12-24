@@ -276,6 +276,8 @@ mieux qu'un piège inventé. Jamais sur la carte imprimée, qui sert à jouer.
 
 ### 5. Le crédit du décor
 
+✅ Fait le 2026-12-24, dans la fiche complète (choix du propriétaire) : la carte n'a pas bougé. La dernière ligne de la fiche dit « Décor : Kallektuffquell · Silhouette : Jody Taylor, PhyloPic », sous la source des traductions (`CarteCarnet.creditDecor`). Le lieu est celui que la fenêtre montre ; l'auteur et la banque d'images viennent de `MeublesDomaine.AUTEURS`, que `scripts/meubles_domaine.py` écrit maintenant à côté des tracés. Pas d'auteur pour les chiffres d'un nombre, le porcelet, les huit meubles dessinés dans l'appli ni le tracé d'un mot sans meuble : ils sont de l'appli. Pas encore publié.
+
 **Ce qu'on voit.** « Illus. … » en bas à gauche : chaque carte nomme qui l'a
 dessinée. Les trois cartes ont trois illustrateurs et trois styles, et le
 nom donne de la valeur au dessin.
@@ -300,6 +302,8 @@ déjà chargé (numéro, palier, rang, étoiles) ; la fiche a de la place.
 ## B. Ce que la carte dit de la collection
 
 ### 6. Le numéro sur le total, et le symbole de rareté à côté
+
+✅ Fait le 2026-12-24. La carte imprimée l'avait déjà (« Wuertduell · n° 008/052 »). Dans l'appli, le total est celui du carnet (choix du propriétaire) : « n° 005/213 », au pied de la carte et au dos (`CarteCarnet.numero`). Il grandit avec le carnet, puisque l'appli n'a pas d'édition fermée ; une carte qui n'est pas au carnet garde son numéro seul. Le poinçon de saison suit maintenant la fin du numéro (`Ornement.poinconApres`) au lieu de rester à x = 64, où « 005/213 » le touchait. Les étoiles restent à droite. Pas encore publié.
 
 **Ce qu'on voit.** « 019/103 ★ » : on sait où on en est dans l'édition, et
 la rareté est collée au numéro.

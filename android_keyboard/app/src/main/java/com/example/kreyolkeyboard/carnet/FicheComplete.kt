@@ -784,6 +784,15 @@ object FicheComplete {
             setTextColor(DOUX)
             setPadding(0, dp(14f), 0, 0)
         })
+        // D'où vient l'image : le lieu du décor, et qui a dessiné la
+        // silhouette. Idée 5 de `IDEES-CARTES.md`, le « Illus. » des jeux de
+        // cartes, à côté de la source des sens et des phrases.
+        colonne.addView(TextView(ctx).apply {
+            text = CarteCarnet.creditDecor(ctx, c)
+            textSize = 12f
+            setTextColor(DOUX)
+            setPadding(0, dp(6f), 0, 0)
+        })
     }
 
     /**

@@ -1035,6 +1035,23 @@ class CaptureNouveautesTest {
         capturerLongue(tous(page).filterIsInstance<android.widget.ScrollView>().first().getChildAt(0), "29_courbe_revisions.png")
     }
 
+    /**
+     * Idées 5 et 6 de `IDEES-CARTES.md` : le bas de la fiche complète de
+     * « Hond », avec le crédit du décor, et sa carte, avec « n° …/… ».
+     */
+    @Test
+    fun creditEtTotal() {
+        assumeTrue(actif())
+        remplir()
+        val ctx = RuntimeEnvironment.getApplication()
+        Carnet.ajouter(ctx, "Hond", JeuCarte.WUERTPLAZ)
+        val f = ouvrir()
+        val hote = f.dialog!!.window!!.decorView.findViewById<android.widget.FrameLayout>(android.R.id.content)
+        val page = FicheComplete.ouvrir(hote, CarteCarnet.contenu(ctx, Carnet.carte(ctx, "Hond")!!))
+        attendre()
+        capturerLongue(tous(page).filterIsInstance<android.widget.ScrollView>().first().getChildAt(0), "c5_fiche_credit.png")
+    }
+
     // ---------------------------------------------------------------- GIF
     // Les images des GIF animés de la page Nouveautés (43.0.0) : chaque
     // instant est figé puis capturé, docs/scripts/gif_nouveautes_43.py les

@@ -321,13 +321,24 @@ def chemin(f, tolerance=TOLERANCE, miettes=0):
     return ''.join(morceaux)
 
 
+def banque(source):
+    """La banque d'images, sans l'agrégateur qui la sert : « Pinhead Map Icons
+    (Iconify) » devient « Pinhead Map Icons »."""
+    return source.split(' (')[0]
+
+
 def kotlin(chemins, S):
+    """Le fichier Kotlin. Ne dépend que des chemins et des sources : il se
+    refait sans rien télécharger à partir de `scripts/meubles.json`, quand
+    seule la forme de la table change (voir le test des crédits)."""
     lignes = []
+    auteurs = []
     for nom, d in chemins.items():
         s = S[nom]
         lic = 'CC0' if 'zero' in s['licence'] else 'domaine public'
         lignes.append(f'        // {s["source"]}, {s["auteur"]}, {lic} : {s["page"]}')
         lignes.append(f'        "{nom}" to "{d}",')
+        auteurs.append(f'        "{nom}" to ("{s["auteur"]}" to "{banque(s["source"])}"),')
     return f'''package com.example.kreyolkeyboard.carnet
 
 // Généré par scripts/meubles_domaine.py : ne pas modifier à la main.
@@ -342,6 +353,16 @@ internal object MeublesDomaine {{
 
     val TRACES: Map<String, String> = mapOf(
 {chr(10).join(lignes)}
+    )
+
+    /**
+     * L'auteur de chaque silhouette et la banque d'images où il l'a publiée,
+     * pour le crédit du décor de la fiche (idée 5 de `IDEES-CARTES.md`). La
+     * licence ne l'exige pas ; c'est la politesse du « Illus. » des jeux de
+     * cartes.
+     */
+    val AUTEURS: Map<String, Pair<String, String>> = mapOf(
+{chr(10).join(auteurs)}
     )
 }}
 '''

@@ -646,6 +646,9 @@
     <string name="sa_tapez_un_mot_luxembourgeois_ou">Tippt e lëtzebuergescht oder e franséischt Wuert: D\'Sich funktionéiert an déi zwou Richtungen.\nTippt op e Wuert, fir seng Fiche opzemaachen: Bedeitung, Beispiller an aner Formen; laang drécken, fir et ze kopéieren.</string>
     <string name="sa_haus_maison_kaz_chat">Haus, maison, Kaz, chat…</string>
     <string name="sa_traductions_et_exemples_issus_du">Iwwersetzungen a Beispiller aus dem Lëtzebuerger Online Dictionnaire (lod.lu), Zenter fir d\'Lëtzebuerger Sprooch, CC0. Iwwersetzunge vun de Beispiller aus dem Iwwersetzungskorpus vum selwechten Zenter, CC0.</string>
+    <!-- Le crédit du décor, en bas de la fiche complète (idée 5 de IDEES-CARTES.md) : le lieu du paysage, puis l'auteur de la silhouette et sa banque d'images. -->
+    <string name="fiche_credit_decor">Dekor: %1$s</string>
+    <string name="fiche_credit_silhouette">Silhouette: %1$s, %2$s</string>
     <string name="sa_entrez_au_moins_deux_lettres">Gitt mindestens zwee Buschtawen an.</string>
     <string name="sa_aucun_resultat_pour_les_noms">Keng Resultater fir „%1$s“.\nEegennimm an Uertschaftsnimm hunn am offiziellen Dictionnaire keng Iwwersetzung.</string>
     <string name="wb_nombre_secrit">%1$s gëtt „%2$s“ geschriwwen.</string>

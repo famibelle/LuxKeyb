@@ -646,6 +646,9 @@
     <string name="sa_tapez_un_mot_luxembourgeois_ou">Geben Sie ein luxemburgisches oder deutsches Wort ein: Die Suche funktioniert in beide Richtungen.\nTippen Sie auf ein Wort, um seinen Eintrag zu öffnen: Bedeutung, Beispiele und andere Formen; lange drücken zum Kopieren.</string>
     <string name="sa_haus_maison_kaz_chat">Kaz, Katze, Schoul, Schule…</string>
     <string name="sa_traductions_et_exemples_issus_du">Übersetzungen und Beispiele aus dem Lëtzebuerger Online Dictionnaire (lod.lu), Zenter fir d\'Lëtzebuerger Sprooch, CC0. Übersetzungen der Beispiele aus dem Übersetzungskorpus desselben Zenter, CC0.</string>
+    <!-- Le crédit du décor, en bas de la fiche complète (idée 5 de IDEES-CARTES.md) : le lieu du paysage, puis l'auteur de la silhouette et sa banque d'images. -->
+    <string name="fiche_credit_decor">Schauplatz: %1$s</string>
+    <string name="fiche_credit_silhouette">Silhouette: %1$s, %2$s</string>
     <string name="sa_entrez_au_moins_deux_lettres">Geben Sie mindestens zwei Buchstaben ein.</string>
     <string name="sa_aucun_resultat_pour_les_noms">Keine Ergebnisse für „%1$s“.\nEigennamen und Ortsnamen haben im offiziellen Wörterbuch keine Übersetzung.</string>
     <string name="wb_nombre_secrit">%1$s schreibt man „%2$s“.</string>

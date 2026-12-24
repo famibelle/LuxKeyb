@@ -650,6 +650,9 @@
     <string name="sa_tapez_un_mot_luxembourgeois_ou">Type a Luxembourgish or English word: the search works both ways.\nTap a word to open its entry: meaning, examples and other forms; long press to copy it.</string>
     <string name="sa_haus_maison_kaz_chat">Haus, house, Kaz, cat…</string>
     <string name="sa_traductions_et_exemples_issus_du">Translations and examples from the Lëtzebuerger Online Dictionnaire (lod.lu), Zenter fir d\'Lëtzebuerger Sprooch, CC0. Example translations from the translation corpus of the same Zenter, CC0.</string>
+    <!-- Le crédit du décor, en bas de la fiche complète (idée 5 de IDEES-CARTES.md) : le lieu du paysage, puis l'auteur de la silhouette et sa banque d'images. -->
+    <string name="fiche_credit_decor">Setting: %1$s</string>
+    <string name="fiche_credit_silhouette">Silhouette: %1$s, %2$s</string>
     <string name="sa_entrez_au_moins_deux_lettres">Enter at least two letters.</string>
     <string name="sa_aucun_resultat_pour_les_noms">No results for “%1$s”.\nProper names and place names have no translation in the official dictionary.</string>
     <string name="wb_nombre_secrit">%1$s is written “%2$s”.</string>

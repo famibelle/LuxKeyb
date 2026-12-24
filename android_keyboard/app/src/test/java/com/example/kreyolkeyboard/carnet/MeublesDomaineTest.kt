@@ -30,6 +30,15 @@ class MeublesDomaineTest {
     }
 
     @Test
+    fun `chaque silhouette a son auteur`() {
+        assertEquals(MeublesDomaine.TRACES.keys, MeublesDomaine.AUTEURS.keys)
+        for ((nom, a) in MeublesDomaine.AUTEURS) {
+            assertTrue("« $nom » sans auteur", a.first.isNotBlank())
+            assertTrue("« $nom » : la banque garde son agrégateur", a.second.isNotBlank() && '(' !in a.second)
+        }
+    }
+
+    @Test
     fun `chaque silhouette tient dans le carre`() {
         val bord = Meubles.COTE / 2 + 1f
         for ((nom, svg) in MeublesDomaine.TRACES) {

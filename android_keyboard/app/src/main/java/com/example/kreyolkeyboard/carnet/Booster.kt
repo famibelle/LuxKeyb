@@ -1294,7 +1294,7 @@ object Booster {
     private fun frapperPoincon(page: FrameLayout, face: View, carte: View, rarete: Rarete) {
         val boite = cadre(face, carte)
         val u = boite.width() / Ornement.LARGEUR
-        val z = Ornement.saison(rarete)
+        val z = Ornement.saison(rarete, (carte as? CarteOrnee)?.poinconX ?: Ornement.POINCON_X)
         val poincon = RectF(
             boite.left + z.left * u, boite.top + z.top * u,
             boite.left + z.right * u, boite.top + z.bottom * u

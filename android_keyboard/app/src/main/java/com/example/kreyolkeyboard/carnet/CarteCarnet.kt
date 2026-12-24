@@ -204,6 +204,45 @@ object CarteCarnet {
     }
 
     /** Ce que dit l'onglet du haut de la carte : voir [stade]. */
+    /**
+     * Le numéro de la carte sur le total du carnet, « 005/213 » : idée 6 de
+     * `IDEES-CARTES.md`, le « 019/103 » des jeux de cartes. Le carnet n'a pas
+     * d'édition fermée, le total est donc celui des cartes trouvées et grandit
+     * avec elles (propriétaire, 2026-12-24). La carte imprimée a le sien, le
+     * total de sa boîte ([ImpressionCarte.numeroEdition]). Une carte qui n'est
+     * pas au carnet (un aperçu, une carte de base pas encore trouvée) garde
+     * son numéro seul.
+     */
+    private fun serie(context: Context, c: ContenuCarte, impression: Boolean): String = if (impression) {
+        ImpressionCarte.numeroEdition(c.carte.forme, c.carte.nombre, CartesPapier.ensembles(context))
+            ?.let { "${ImpressionCarte.JEU} · " + context.getString(R.string.carte_serie, ImpressionCarte.numeroImprime(it)) }
+            ?: ImpressionCarte.JEU
+    } else context.getString(R.string.carte_serie, numero(context, c.carte))
+
+    fun numero(context: Context, carte: CarteMot): String {
+        val n = "%03d".format(Locale.ROOT, carte.numero)
+        val total = Carnet.taille(context)
+        return if (carte.numero in 1..total) "$n/" + "%03d".format(Locale.ROOT, total) else n
+    }
+
+    /**
+     * Le crédit du décor, idée 5 de `IDEES-CARTES.md` : le lieu du paysage
+     * (« Veianen »), et l'auteur de la silhouette quand elle vient d'une
+     * banque d'images ([MeublesDomaine.AUTEURS]). Rien pour l'auteur des
+     * chiffres d'un nombre, du porcelet du Fierkelsmaart, des huit meubles
+     * dessinés ici, ni du tracé du mot quand il n'a pas de meuble : ils sont
+     * de l'appli. Dans la fiche, pas sur la carte, dont le pied est plein
+     * (propriétaire, 2026-12-24).
+     */
+    fun creditDecor(context: Context, c: ContenuCarte): String {
+        val decor = context.getString(R.string.fiche_credit_decor, Lieu.de(c.blason).nom)
+        val auteur = c.blason.meuble
+            ?.takeIf { c.blason.chiffres == null && !CarteFierkelsmaart.est(c.carte.forme) }
+            ?.let { MeublesDomaine.AUTEURS[it] }
+            ?: return decor
+        return decor + " · " + context.getString(R.string.fiche_credit_silhouette, auteur.first, auteur.second)
+    }
+
     enum class Stade { MOT, FORME }
 
     /**
@@ -487,14 +526,24 @@ object CarteCarnet {
             },
             Ornement.GEMME
         )
-        // Le poinçon de saison est gravé, lui aussi : une vue vide le dit.
+        // Le poinçon de saison est gravé, lui aussi : une vue vide le dit. Il
+        // suit le numéro de série, posé plus bas : voir [Ornement.poinconApres].
+        val serie = serie(context, c, impression)
+        carte.poinconX = Ornement.poinconApres(
+            // Mesuré à cent et ramené à 7,5 : à sept pixels et demi, la
+            // police arrondit ses avances et la mesure sort trop courte.
+            Ornement.serieG(c.rarete).left + Paint().apply {
+                textSize = 100f
+                typeface = Typeface.DEFAULT_BOLD
+            }.measureText(serie) * 0.075f
+        )
         souvenir?.let {
             carte.posee(
                 View(context).apply {
                     contentDescription = context.getString(R.string.carte_saison, it.nom)
                     importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
                 },
-                Ornement.saison(c.rarete)
+                Ornement.saison(c.rarete, carte.poinconX)
             )
         }
 
@@ -564,14 +613,6 @@ object CarteCarnet {
         // total de la boîte ([ImpressionCarte.numeroEdition]) :
         // « Wuertduell · n° 008/052 ». Une carte hors collection ne porte que
         // le nom du jeu.
-        val serie = if (impression) {
-            ImpressionCarte.numeroEdition(c.carte.forme, c.carte.nombre, CartesPapier.ensembles(context))
-                ?.let { "${ImpressionCarte.JEU} · " + context.getString(R.string.carte_serie, ImpressionCarte.numeroImprime(it)) }
-                ?: ImpressionCarte.JEU
-        } else context.getString(
-            R.string.carte_serie,
-            "%03d".format(Locale.ROOT, c.carte.numero)
-        )
         carte.posee(
             ligne(context, serie, taille = 7.5f, couleur = metal.trait, gras = true, ou = Gravity.START),
             Ornement.serieG(c.rarete)
