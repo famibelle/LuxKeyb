@@ -116,6 +116,8 @@ Le script contrôle les débordements, l'EPUB, la lecture des codes, le Flashcod
 
 Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.py` doit annoncer comme différentes les seules pages voulues.
 
+**L'édition imprimée** : `python3 magazine/imprimeur.py a1-n02 3 /dossier` met le prix sous le niveau, sur la couverture, et ajoute 3 mm de fond perdu. Ce fichier va à l'imprimeur ou à Medhi, jamais dans `docs/` : la version du site reste gratuite et sans prix. Avant de vendre, faire relire le luxembourgeois et voir `asbl-administratif` et `business-modele`.
+
 ## 8. Ce que Medhi a déjà tranché
 
 | Il a demandé | Donc |
