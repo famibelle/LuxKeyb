@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.7.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_magazine_gestes.gif",
+        "alt": "1. La couverture du numéro A1 « Un samedi en ville », en plein écran. 2. La page « Six mots de politesse » : le texte occupe toute la largeur de l'écran. 3. La page des mots croisés : la grille sur toute la largeur. 4. Le téléphone couché : les pages 14 et 15 côte à côte comme sur le papier, et en bas « Un samedi en ville · Pages 14 et 15 sur 16 ».",
+        "legende": "Debout, on tourne les pages du doigt ; couché, le magazine s'ouvre en double page."
+      }
+    ]
+  },
   "75.6.0": {
     "images": [
       {

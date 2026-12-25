@@ -1,4 +1,28 @@
 {
+  "75.7.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Folhear a revista com o dedo",
+            "texte": "Um deslize passa à página seguinte, um deslize para trás regressa, e um gesto de pinça amplia."
+          },
+          {
+            "titre": "Telemóvel deitado, página dupla",
+            "texte": "Vire o telemóvel e o número abre-se em duas páginas lado a lado, como no papel. Ao alto, a página continua refeita à largura do seu ecrã."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 2. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã. 3. A página das palavras cruzadas: a grelha em toda a largura. 4. O telemóvel deitado: as páginas 14 e 15 lado a lado como no papel, e em baixo «Un samedi en ville · Pages 14 et 15 sur 16».",
+        "legende": "Ao alto folheia-se com o dedo; deitado, a revista abre-se em página dupla."
+      }
+    ]
+  },
   "75.6.0": {
     "intro": "",
     "sections": [

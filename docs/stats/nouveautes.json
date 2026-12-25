@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.6.0",
+ "derniere_version": "75.7.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.7.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le magazine se tourne au doigt",
+       "texte": "Un glissement passe à la page suivante, un glissement en arrière revient, et le pincement agrandit la page."
+      },
+      {
+       "titre": "Téléphone couché, la double page",
+       "texte": "Tournez le téléphone et le numéro s'ouvre sur deux pages en vis-à-vis, comme sur le papier. Debout, la page reste refaite à la largeur de l'écran."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_gestes.gif",
+     "alt": "1. La couverture du numéro A1 « Un samedi en ville », en plein écran. 2. La page « Six mots de politesse » : le texte occupe toute la largeur de l'écran. 3. La page des mots croisés : la grille sur toute la largeur. 4. Le téléphone couché : les pages 14 et 15 côte à côte comme sur le papier, et en bas « Un samedi en ville · Pages 14 et 15 sur 16 ».",
+     "legende": "Debout, on tourne les pages du doigt ; couché, le magazine s'ouvre en double page."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_gestes.gif",
+   "image_alt": "1. La couverture du numéro A1 « Un samedi en ville », en plein écran. 2. La page « Six mots de politesse » : le texte occupe toute la largeur de l'écran. 3. La page des mots croisés : la grille sur toute la largeur. 4. Le téléphone couché : les pages 14 et 15 côte à côte comme sur le papier, et en bas « Un samedi en ville · Pages 14 et 15 sur 16 ».",
+   "image_legende": "Debout, on tourne les pages du doigt ; couché, le magazine s'ouvre en double page.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.7.0"
+  },
   {
    "version": "75.6.0",
    "date": "2026-12-25",
@@ -155,46 +189,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.2.0"
-  },
-  {
-   "version": "75.1.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le sachet s'entend",
-       "texte": "Le doigt posé dessus fait un petit bruit sourd, et s'il bouge, le plastique se froisse, d'autant plus que le geste est rapide. Le bruit s'arrête avec le doigt."
-      },
-      {
-       "titre": "Une déchirure qui suit le doigt",
-       "texte": "Le plastique crépite tout le long du geste et se tend à mesure qu'il s'ouvre, au lieu de cinq petits bruits. Les éclats qui retombent font le même bruit de plastique."
-      },
-      {
-       "titre": "Vos réglages sont respectés",
-       "texte": "Ces sons suivent le réglage « Sons des cartes » et se taisent quand le téléphone est en silencieux ou en vibreur."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_7500.gif",
-     "alt": "Le même sachet de Wuertplaz que pour la 75.0.0. 1. Le sachet fermé, dont le reflet glisse quand le téléphone penche. 2. Un doigt se pose au milieu. 3. La bande du haut se déchire. 4. Le rabat s'envole en éclats. 5. La carte sort.",
-     "legende": "Le même geste, maintenant avec ce qu'on entend.",
-     "son": "sons/lux_sachet_7510.mp3",
-     "son_legende": "Écoutez le sachet : le doigt qui se pose, le plastique froissé, la déchirure qui crépite et se tend, le rabat, les éclats, puis la carte qui se retourne et le carillon d'une carte très rare."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_7500.gif",
-   "image_alt": "Le même sachet de Wuertplaz que pour la 75.0.0. 1. Le sachet fermé, dont le reflet glisse quand le téléphone penche. 2. Un doigt se pose au milieu. 3. La bande du haut se déchire. 4. Le rabat s'envole en éclats. 5. La carte sort.",
-   "image_legende": "Le même geste, maintenant avec ce qu'on entend.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.1.0"
   }
  ]
 }

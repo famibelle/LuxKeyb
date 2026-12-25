@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.6.0",
+ "derniere_version": "75.7.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.7.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Magazin mit dem Finger blättern",
+       "texte": "Ein Wischen geht zur nächsten Seite, ein Wischen zurück kommt zurück, und ein Zoomgriff vergrößert."
+      },
+      {
+       "titre": "Handy quer, Doppelseite",
+       "texte": "Drehen Sie das Handy, und die Ausgabe öffnet sich auf zwei gegenüberliegenden Seiten, wie auf Papier. Hochkant wird die Seite weiterhin auf die Breite Ihres Bildschirms neu gesetzt."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_gestes.gif",
+     "alt": "1. Die Titelseite der A1-Ausgabe „Un samedi en ville“, bildschirmfüllend. 2. Die Seite „Six mots de politesse“: der Text nimmt die ganze Breite ein. 3. Die Kreuzworträtselseite: das Gitter über die ganze Breite. 4. Das Handy quer: die Seiten 14 und 15 nebeneinander wie auf Papier, unten „Un samedi en ville · Pages 14 et 15 sur 16“.",
+     "legende": "Hochkant blättert der Finger; quer öffnet sich das Magazin als Doppelseite."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_gestes.gif",
+   "image_alt": "1. Die Titelseite der A1-Ausgabe „Un samedi en ville“, bildschirmfüllend. 2. Die Seite „Six mots de politesse“: der Text nimmt die ganze Breite ein. 3. Die Kreuzworträtselseite: das Gitter über die ganze Breite. 4. Das Handy quer: die Seiten 14 und 15 nebeneinander wie auf Papier, unten „Un samedi en ville · Pages 14 et 15 sur 16“.",
+   "image_legende": "Hochkant blättert der Finger; quer öffnet sich das Magazin als Doppelseite.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.7.0"
+  },
   {
    "version": "75.6.0",
    "date": "2026-12-25",
@@ -155,46 +189,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.2.0"
-  },
-  {
-   "version": "75.1.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Man hört das Päckchen",
-       "texte": "Ein aufgelegter Finger macht ein leises, dumpfes Geräusch, und wenn er sich bewegt, knistert die Folie, umso mehr, je schneller die Geste ist. Das Geräusch hört mit dem Finger auf."
-      },
-      {
-       "titre": "Ein Riss, der dem Finger folgt",
-       "texte": "Die Folie knistert die ganze Geste entlang und spannt sich, je weiter sie aufgeht, statt fünf kleiner Geräusche. Die zurückfallenden Splitter machen dasselbe Foliengeräusch."
-      },
-      {
-       "titre": "Ihre Einstellungen werden beachtet",
-       "texte": "Diese Töne folgen der Einstellung „Kartenklänge“ und schweigen, wenn das Telefon lautlos oder auf Vibration gestellt ist."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_7500.gif",
-     "alt": "Dasselbe Wuertplaz-Päckchen wie in 75.0.0. 1. Das geschlossene Päckchen, dessen Glanz gleitet, wenn sich das Telefon neigt. 2. Ein Finger legt sich in die Mitte. 3. Der obere Streifen reißt. 4. Die Lasche fliegt in Splittern davon. 5. Die Karte kommt heraus.",
-     "legende": "Dieselbe Geste, jetzt mit dem, was man hört.",
-     "son": "sons/lux_sachet_7510.mp3",
-     "son_legende": "Hören Sie das Päckchen: der Finger, der sich auflegt, die knisternde Folie, der Riss, der knistert und sich spannt, die Lasche, die Splitter, dann die Karte, die sich umdreht, und das Glockenspiel einer sehr seltenen Karte."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_7500.gif",
-   "image_alt": "Dasselbe Wuertplaz-Päckchen wie in 75.0.0. 1. Das geschlossene Päckchen, dessen Glanz gleitet, wenn sich das Telefon neigt. 2. Ein Finger legt sich in die Mitte. 3. Der obere Streifen reißt. 4. Die Lasche fliegt in Splittern davon. 5. Die Karte kommt heraus.",
-   "image_legende": "Dieselbe Geste, jetzt mit dem, was man hört.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.1.0"
   }
  ]
 }

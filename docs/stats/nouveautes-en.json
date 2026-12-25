@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.6.0",
+ "derniere_version": "75.7.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.7.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Turn the magazine with your finger",
+       "texte": "A swipe goes to the next page, a swipe back returns, and a pinch zooms in."
+      },
+      {
+       "titre": "Turn the phone, open the spread",
+       "texte": "Hold the phone sideways and the issue opens on two facing pages, as on paper. Upright, the page is still rebuilt to the width of your screen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_gestes.gif",
+     "alt": "1. The cover of the A1 issue “Un samedi en ville”, full screen. 2. The page “Six mots de politesse”: the text fills the width of the screen. 3. The crossword page: the grid across the full width. 4. The phone held sideways: pages 14 and 15 side by side as on paper, with “Un samedi en ville · Pages 14 et 15 sur 16” at the bottom.",
+     "legende": "Upright you turn the pages with your finger; sideways the magazine opens as a spread."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_gestes.gif",
+   "image_alt": "1. The cover of the A1 issue “Un samedi en ville”, full screen. 2. The page “Six mots de politesse”: the text fills the width of the screen. 3. The crossword page: the grid across the full width. 4. The phone held sideways: pages 14 and 15 side by side as on paper, with “Un samedi en ville · Pages 14 et 15 sur 16” at the bottom.",
+   "image_legende": "Upright you turn the pages with your finger; sideways the magazine opens as a spread.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.7.0"
+  },
   {
    "version": "75.6.0",
    "date": "2026-12-25",
@@ -155,46 +189,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.2.0"
-  },
-  {
-   "version": "75.1.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "You can hear the pack",
-       "texte": "A finger resting on it makes a soft thud, and if it moves, the plastic crinkles, more so the faster the gesture. The sound stops with the finger."
-      },
-      {
-       "titre": "A tear that follows your finger",
-       "texte": "The plastic crackles all along the gesture and tightens as it opens, instead of five little sounds. The shards falling back make the same plastic sound."
-      },
-      {
-       "titre": "Your settings are respected",
-       "texte": "These sounds follow the “Card sounds” setting and go quiet when the phone is on silent or vibrate."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_7500.gif",
-     "alt": "The same Wuertplaz pack as in 75.0.0. 1. The closed pack, its reflection sliding as the phone tilts. 2. A finger rests in the middle. 3. The top strip tears. 4. The flap flies off in shards. 5. The card comes out.",
-     "legende": "The same gesture, now with what you hear.",
-     "son": "sons/lux_sachet_7510.mp3",
-     "son_legende": "Listen to the pack: the finger resting, the crinkled plastic, the tear crackling and tightening, the flap, the shards, then the card turning over and the chime of a very rare card."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_7500.gif",
-   "image_alt": "The same Wuertplaz pack as in 75.0.0. 1. The closed pack, its reflection sliding as the phone tilts. 2. A finger rests in the middle. 3. The top strip tears. 4. The flap flies off in shards. 5. The card comes out.",
-   "image_legende": "The same gesture, now with what you hear.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.1.0"
   }
  ]
 }

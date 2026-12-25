@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.6.0",
+ "derniere_version": "75.7.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.7.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Folhear a revista com o dedo",
+       "texte": "Um deslize passa à página seguinte, um deslize para trás regressa, e um gesto de pinça amplia."
+      },
+      {
+       "titre": "Telemóvel deitado, página dupla",
+       "texte": "Vire o telemóvel e o número abre-se em duas páginas lado a lado, como no papel. Ao alto, a página continua refeita à largura do seu ecrã."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_gestes.gif",
+     "alt": "1. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 2. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã. 3. A página das palavras cruzadas: a grelha em toda a largura. 4. O telemóvel deitado: as páginas 14 e 15 lado a lado como no papel, e em baixo «Un samedi en ville · Pages 14 et 15 sur 16».",
+     "legende": "Ao alto folheia-se com o dedo; deitado, a revista abre-se em página dupla."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_gestes.gif",
+   "image_alt": "1. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 2. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã. 3. A página das palavras cruzadas: a grelha em toda a largura. 4. O telemóvel deitado: as páginas 14 e 15 lado a lado como no papel, e em baixo «Un samedi en ville · Pages 14 et 15 sur 16».",
+   "image_legende": "Ao alto folheia-se com o dedo; deitado, a revista abre-se em página dupla.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.7.0"
+  },
   {
    "version": "75.6.0",
    "date": "2026-12-25",
@@ -155,46 +189,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.2.0"
-  },
-  {
-   "version": "75.1.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A saqueta ouve-se",
-       "texte": "Um dedo pousado nela faz um pequeno som abafado e, se se mexer, o plástico amarrota-se, tanto mais quanto mais rápido for o gesto. O som para com o dedo."
-      },
-      {
-       "titre": "Um rasgão que segue o dedo",
-       "texte": "O plástico crepita ao longo de todo o gesto e estica-se à medida que abre, em vez de cinco pequenos sons. Os estilhaços que caem fazem o mesmo som de plástico."
-      },
-      {
-       "titre": "As suas definições são respeitadas",
-       "texte": "Estes sons seguem a definição «Sons das cartas» e calam-se quando o telemóvel está em silêncio ou em vibração."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_7500.gif",
-     "alt": "A mesma saqueta de Wuertplaz da 75.0.0. 1. A saqueta fechada, cujo reflexo desliza quando o telemóvel se inclina. 2. Um dedo pousa ao meio. 3. A tira de cima rasga-se. 4. A aba voa em estilhaços. 5. A carta sai.",
-     "legende": "O mesmo gesto, agora com o que se ouve.",
-     "son": "sons/lux_sachet_7510.mp3",
-     "son_legende": "Ouça a saqueta: o dedo que pousa, o plástico amarrotado, o rasgão que crepita e se estica, a aba, os estilhaços, depois a carta que se vira e o carrilhão de uma carta muito rara."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_7500.gif",
-   "image_alt": "A mesma saqueta de Wuertplaz da 75.0.0. 1. A saqueta fechada, cujo reflexo desliza quando o telemóvel se inclina. 2. Um dedo pousa ao meio. 3. A tira de cima rasga-se. 4. A aba voa em estilhaços. 5. A carta sai.",
-   "image_legende": "O mesmo gesto, agora com o que se ouve.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.1.0"
   }
  ]
 }

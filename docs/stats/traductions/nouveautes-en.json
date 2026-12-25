@@ -1,4 +1,28 @@
 {
+  "75.7.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Turn the magazine with your finger",
+            "texte": "A swipe goes to the next page, a swipe back returns, and a pinch zooms in."
+          },
+          {
+            "titre": "Turn the phone, open the spread",
+            "texte": "Hold the phone sideways and the issue opens on two facing pages, as on paper. Upright, the page is still rebuilt to the width of your screen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. The cover of the A1 issue “Un samedi en ville”, full screen. 2. The page “Six mots de politesse”: the text fills the width of the screen. 3. The crossword page: the grid across the full width. 4. The phone held sideways: pages 14 and 15 side by side as on paper, with “Un samedi en ville · Pages 14 et 15 sur 16” at the bottom.",
+        "legende": "Upright you turn the pages with your finger; sideways the magazine opens as a spread."
+      }
+    ]
+  },
   "75.6.0": {
     "intro": "",
     "sections": [
