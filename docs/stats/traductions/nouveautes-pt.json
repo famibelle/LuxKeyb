@@ -1,4 +1,24 @@
 {
+  "75.12.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Vê-se que números já estão no telemóvel",
+            "texte": "Uma pequena nuvem na capa, no ecrã inicial, enquanto o número ainda tem de vir do site. Desaparece assim que o número é transferido."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O cartão «A revista» do ecrã inicial: a capa do número A1 «Un samedi en ville» tem, no canto inferior direito, um emblema escuro com uma nuvem e uma seta para baixo; à direita, as etiquetas «A1» e «Novo», o título, «n.º 1 · 16 páginas · gratuito» e o botão «Ler».",
+        "legende": "A nuvem diz que o número ainda está no site; desaparece assim que o número está no telemóvel."
+      }
+    ]
+  },
   "75.11.0": {
     "intro": "",
     "sections": [

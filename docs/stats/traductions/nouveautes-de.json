@@ -1,4 +1,24 @@
 {
+  "75.12.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Man sieht, welche Ausgaben schon auf dem Telefon sind",
+            "texte": "Eine kleine Wolke auf dem Titelbild auf dem Startbildschirm, solange die Ausgabe noch von der Website geholt werden muss. Sie verschwindet, sobald die Ausgabe geladen ist."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Karte „Das Magazin“ auf dem Startbildschirm: Das Titelbild der A1-Ausgabe „Un samedi en ville“ trägt unten rechts ein dunkles Abzeichen mit einer Wolke und einem Pfeil nach unten; rechts die Plaketten „A1“ und „Neu“, der Titel, „Nr. 1 · 16 Seiten · gratis“ und die Schaltfläche „Lesen“.",
+        "legende": "Die Wolke sagt, dass die Ausgabe noch auf der Website liegt; sie verschwindet, sobald die Ausgabe auf dem Telefon ist."
+      }
+    ]
+  },
   "75.11.0": {
     "intro": "",
     "sections": [

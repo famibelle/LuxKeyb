@@ -1,4 +1,24 @@
 {
+  "75.12.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "You can see which issues are already on your phone",
+            "texte": "A small cloud on the cover, on the home screen, while the issue still has to come from the website. It disappears once the issue is downloaded."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The home screen's “The magazine” card: the cover of A1 issue “Un samedi en ville” carries, in its bottom right corner, a dark badge with a cloud and a downward arrow; on the right, the “A1” and “New” pills, the title, “no. 1 · 16 pages · free” and the “Read” button.",
+        "legende": "The cloud says the issue is still on the website; it disappears once the issue is on the phone."
+      }
+    ]
+  },
   "75.11.0": {
     "intro": "",
     "sections": [

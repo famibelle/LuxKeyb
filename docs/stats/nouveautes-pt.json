@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.11.0",
+ "derniere_version": "75.12.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.12.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Vê-se que números já estão no telemóvel",
+       "texte": "Uma pequena nuvem na capa, no ecrã inicial, enquanto o número ainda tem de vir do site. Desaparece assim que o número é transferido."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_nuage.png",
+     "alt": "O cartão «A revista» do ecrã inicial: a capa do número A1 «Un samedi en ville» tem, no canto inferior direito, um emblema escuro com uma nuvem e uma seta para baixo; à direita, as etiquetas «A1» e «Novo», o título, «n.º 1 · 16 páginas · gratuito» e o botão «Ler».",
+     "legende": "A nuvem diz que o número ainda está no site; desaparece assim que o número está no telemóvel."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_nuage.png",
+   "image_alt": "O cartão «A revista» do ecrã inicial: a capa do número A1 «Un samedi en ville» tem, no canto inferior direito, um emblema escuro com uma nuvem e uma seta para baixo; à direita, as etiquetas «A1» e «Novo», o título, «n.º 1 · 16 páginas · gratuito» e o botão «Ler».",
+   "image_legende": "A nuvem diz que o número ainda está no site; desaparece assim que o número está no telemóvel.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
+  },
   {
    "version": "75.11.0",
    "date": "2026-12-25",
@@ -169,40 +199,6 @@
    "image_alt": "1. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 2. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã. 3. A página das palavras cruzadas: a grelha em toda a largura. 4. O telemóvel deitado: as páginas 14 e 15 lado a lado como no papel, e em baixo «Un samedi en ville · Pages 14 et 15 sur 16».",
    "image_legende": "Ao alto folheia-se com o dedo; deitado, a revista abre-se em página dupla.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.7.0"
-  },
-  {
-   "version": "75.6.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A revista Wuertschatz na aplicação",
-       "texte": "Os quatro números abrem-se a partir do ecrã inicial, chegam com um toque e leem-se depois sem ligação. O tamanho é indicado antes de transferir."
-      },
-      {
-       "titre": "Páginas feitas para o telemóvel",
-       "texte": "A revista é escrita em páginas A4, mas cada uma é refeita à largura do seu ecrã. O texto lê-se sem ampliar, e as cenas desenhadas e as grelhas ficam nítidas."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine.gif",
-     "alt": "1. A lista dos números: quatro capas, cada uma com o seu nível, o seu título e «n.º 1 · 16 páginas · 4,4 MB». 2. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 3. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã, cada palavra na sua faixa azul com a tradução. 4. A página das palavras cruzadas: a grelha em toda a largura, as definições por baixo.",
-     "legende": "A revista refeita à largura do telemóvel: lê-se sem ampliar."
-    }
-   ],
-   "image": "Screenshots/lux_magazine.gif",
-   "image_alt": "1. A lista dos números: quatro capas, cada uma com o seu nível, o seu título e «n.º 1 · 16 páginas · 4,4 MB». 2. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 3. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã, cada palavra na sua faixa azul com a tradução. 4. A página das palavras cruzadas: a grelha em toda a largura, as definições por baixo.",
-   "image_legende": "A revista refeita à largura do telemóvel: lê-se sem ampliar.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.6.0"
   }
  ]
 }

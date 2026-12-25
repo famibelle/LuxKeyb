@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.11.0",
+ "derniere_version": "75.12.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.12.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Man sieht, welche Ausgaben schon auf dem Telefon sind",
+       "texte": "Eine kleine Wolke auf dem Titelbild auf dem Startbildschirm, solange die Ausgabe noch von der Website geholt werden muss. Sie verschwindet, sobald die Ausgabe geladen ist."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_nuage.png",
+     "alt": "Die Karte „Das Magazin“ auf dem Startbildschirm: Das Titelbild der A1-Ausgabe „Un samedi en ville“ trägt unten rechts ein dunkles Abzeichen mit einer Wolke und einem Pfeil nach unten; rechts die Plaketten „A1“ und „Neu“, der Titel, „Nr. 1 · 16 Seiten · gratis“ und die Schaltfläche „Lesen“.",
+     "legende": "Die Wolke sagt, dass die Ausgabe noch auf der Website liegt; sie verschwindet, sobald die Ausgabe auf dem Telefon ist."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_nuage.png",
+   "image_alt": "Die Karte „Das Magazin“ auf dem Startbildschirm: Das Titelbild der A1-Ausgabe „Un samedi en ville“ trägt unten rechts ein dunkles Abzeichen mit einer Wolke und einem Pfeil nach unten; rechts die Plaketten „A1“ und „Neu“, der Titel, „Nr. 1 · 16 Seiten · gratis“ und die Schaltfläche „Lesen“.",
+   "image_legende": "Die Wolke sagt, dass die Ausgabe noch auf der Website liegt; sie verschwindet, sobald die Ausgabe auf dem Telefon ist.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
+  },
   {
    "version": "75.11.0",
    "date": "2026-12-25",
@@ -169,40 +199,6 @@
    "image_alt": "1. Die Titelseite der A1-Ausgabe „Un samedi en ville“, bildschirmfüllend. 2. Die Seite „Six mots de politesse“: der Text nimmt die ganze Breite ein. 3. Die Kreuzworträtselseite: das Gitter über die ganze Breite. 4. Das Handy quer: die Seiten 14 und 15 nebeneinander wie auf Papier, unten „Un samedi en ville · Pages 14 et 15 sur 16“.",
    "image_legende": "Hochkant blättert der Finger; quer öffnet sich das Magazin als Doppelseite.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.7.0"
-  },
-  {
-   "version": "75.6.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Das Magazin Wuertschatz in der App",
-       "texte": "Die vier Ausgaben öffnen sich vom Startbildschirm aus, kommen mit einem Tippen an und lassen sich danach ohne Netz lesen. Die Größe steht vor dem Herunterladen da."
-      },
-      {
-       "titre": "Seiten für das Handy gemacht",
-       "texte": "Das Magazin ist auf A4-Seiten geschrieben, doch jede wird auf die Breite Ihres Bildschirms neu gesetzt. Der Text liest sich ohne Zoomen, gezeichnete Szenen und Gitter bleiben scharf."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine.gif",
-     "alt": "1. Die Liste der Ausgaben: vier Titelseiten, jede mit ihrem Niveau, ihrem Titel und „Nr. 1 · 16 Seiten · 4,4 MB“. 2. Die Titelseite der A1-Ausgabe „Un samedi en ville“, bildschirmfüllend. 3. Die Seite „Six mots de politesse“: der Text nimmt die ganze Breite ein, jedes Wort auf seinem blauen Band mit seiner Übersetzung. 4. Die Kreuzworträtselseite: das Gitter über die ganze Breite, die Fragen darunter.",
-     "legende": "Das Magazin auf Handybreite neu gesetzt: man liest ohne zu zoomen."
-    }
-   ],
-   "image": "Screenshots/lux_magazine.gif",
-   "image_alt": "1. Die Liste der Ausgaben: vier Titelseiten, jede mit ihrem Niveau, ihrem Titel und „Nr. 1 · 16 Seiten · 4,4 MB“. 2. Die Titelseite der A1-Ausgabe „Un samedi en ville“, bildschirmfüllend. 3. Die Seite „Six mots de politesse“: der Text nimmt die ganze Breite ein, jedes Wort auf seinem blauen Band mit seiner Übersetzung. 4. Die Kreuzworträtselseite: das Gitter über die ganze Breite, die Fragen darunter.",
-   "image_legende": "Das Magazin auf Handybreite neu gesetzt: man liest ohne zu zoomen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.6.0"
   }
  ]
 }

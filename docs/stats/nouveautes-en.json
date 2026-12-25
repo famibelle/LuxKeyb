@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.11.0",
+ "derniere_version": "75.12.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.12.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "You can see which issues are already on your phone",
+       "texte": "A small cloud on the cover, on the home screen, while the issue still has to come from the website. It disappears once the issue is downloaded."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_nuage.png",
+     "alt": "The home screen's “The magazine” card: the cover of A1 issue “Un samedi en ville” carries, in its bottom right corner, a dark badge with a cloud and a downward arrow; on the right, the “A1” and “New” pills, the title, “no. 1 · 16 pages · free” and the “Read” button.",
+     "legende": "The cloud says the issue is still on the website; it disappears once the issue is on the phone."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_nuage.png",
+   "image_alt": "The home screen's “The magazine” card: the cover of A1 issue “Un samedi en ville” carries, in its bottom right corner, a dark badge with a cloud and a downward arrow; on the right, the “A1” and “New” pills, the title, “no. 1 · 16 pages · free” and the “Read” button.",
+   "image_legende": "The cloud says the issue is still on the website; it disappears once the issue is on the phone.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
+  },
   {
    "version": "75.11.0",
    "date": "2026-12-25",
@@ -169,40 +199,6 @@
    "image_alt": "1. The cover of the A1 issue “Un samedi en ville”, full screen. 2. The page “Six mots de politesse”: the text fills the width of the screen. 3. The crossword page: the grid across the full width. 4. The phone held sideways: pages 14 and 15 side by side as on paper, with “Un samedi en ville · Pages 14 et 15 sur 16” at the bottom.",
    "image_legende": "Upright you turn the pages with your finger; sideways the magazine opens as a spread.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.7.0"
-  },
-  {
-   "version": "75.6.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The Wuertschatz magazine inside the app",
-       "texte": "The four issues open from the home screen, arrive with one tap and then read without a connection. The size is shown before you download."
-      },
-      {
-       "titre": "Pages made for a phone",
-       "texte": "The magazine is written on A4 pages, but each one is rebuilt to the width of your screen. The text reads without zooming, and the drawn scenes and grids stay sharp."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine.gif",
-     "alt": "1. The list of issues: four covers, each with its level, its title and “no. 1 · 16 pages · 4.4 MB”. 2. The cover of the A1 issue “Un samedi en ville”, full screen. 3. The page “Six mots de politesse”: the text fills the width of the screen, each word on its blue band with its translation. 4. The crossword page: the grid across the full width, the clues below.",
-     "legende": "The magazine rebuilt to the width of a phone: you read without zooming."
-    }
-   ],
-   "image": "Screenshots/lux_magazine.gif",
-   "image_alt": "1. The list of issues: four covers, each with its level, its title and “no. 1 · 16 pages · 4.4 MB”. 2. The cover of the A1 issue “Un samedi en ville”, full screen. 3. The page “Six mots de politesse”: the text fills the width of the screen, each word on its blue band with its translation. 4. The crossword page: the grid across the full width, the clues below.",
-   "image_legende": "The magazine rebuilt to the width of a phone: you read without zooming.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.6.0"
   }
  ]
 }

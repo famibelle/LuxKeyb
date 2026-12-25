@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.12.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_magazine_nuage.png",
+        "alt": "La carte « Le magazine » de l'accueil : la couverture du numéro A1 « Un samedi en ville » porte, dans son coin en bas à droite, une pastille sombre avec un nuage et une flèche vers le bas ; à droite, les pastilles « A1 » et « Nouveau », le titre, « n° 1 · 16 pages · gratuit » et le bouton « Lire ».",
+        "legende": "Le nuage dit que le numéro est encore sur le site ; il disparaît une fois le numéro sur le téléphone."
+      }
+    ]
+  },
   "75.11.0": {
     "images": [
       {
