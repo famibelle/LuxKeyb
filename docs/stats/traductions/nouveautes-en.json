@@ -1,4 +1,28 @@
 {
+  "75.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The Wuertschatz magazine inside the app",
+            "texte": "The four issues open from the home screen, arrive with one tap and then read without a connection. The size is shown before you download."
+          },
+          {
+            "titre": "Pages made for a phone",
+            "texte": "The magazine is written on A4 pages, but each one is rebuilt to the width of your screen. The text reads without zooming, and the drawn scenes and grids stay sharp."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. The list of issues: four covers, each with its level, its title and “no. 1 · 16 pages · 4.4 MB”. 2. The cover of the A1 issue “Un samedi en ville”, full screen. 3. The page “Six mots de politesse”: the text fills the width of the screen, each word on its blue band with its translation. 4. The crossword page: the grid across the full width, the clues below.",
+        "legende": "The magazine rebuilt to the width of a phone: you read without zooming."
+      }
+    ]
+  },
   "75.5.0": {
     "intro": "",
     "sections": [

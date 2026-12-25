@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.6.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_magazine.gif",
+        "alt": "1. La liste des numéros : quatre couvertures, chacune avec son niveau, son titre et « n° 1 · 16 pages · 4,4 Mo ». 2. La couverture du numéro A1 « Un samedi en ville », en plein écran. 3. La page « Six mots de politesse » : le texte occupe toute la largeur de l'écran, chaque mot sur sa bande bleue avec sa traduction. 4. La page des mots croisés : la grille sur toute la largeur, les définitions dessous.",
+        "legende": "Le magazine refait à la largeur du téléphone : on lit sans zoomer."
+      }
+    ]
+  },
   "75.5.0": {
     "images": [
       {

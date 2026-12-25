@@ -1,4 +1,28 @@
 {
+  "75.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A revista Wuertschatz na aplicação",
+            "texte": "Os quatro números abrem-se a partir do ecrã inicial, chegam com um toque e leem-se depois sem ligação. O tamanho é indicado antes de transferir."
+          },
+          {
+            "titre": "Páginas feitas para o telemóvel",
+            "texte": "A revista é escrita em páginas A4, mas cada uma é refeita à largura do seu ecrã. O texto lê-se sem ampliar, e as cenas desenhadas e as grelhas ficam nítidas."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. A lista dos números: quatro capas, cada uma com o seu nível, o seu título e «n.º 1 · 16 páginas · 4,4 MB». 2. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 3. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã, cada palavra na sua faixa azul com a tradução. 4. A página das palavras cruzadas: a grelha em toda a largura, as definições por baixo.",
+        "legende": "A revista refeita à largura do telemóvel: lê-se sem ampliar."
+      }
+    ]
+  },
   "75.5.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,43 @@
 {
- "genere_le": "2026-12-24",
- "derniere_version": "75.5.0",
- "derniere_date": "2026-12-24",
+ "genere_le": "2026-12-25",
+ "derniere_version": "75.6.0",
+ "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.6.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A revista Wuertschatz na aplicação",
+       "texte": "Os quatro números abrem-se a partir do ecrã inicial, chegam com um toque e leem-se depois sem ligação. O tamanho é indicado antes de transferir."
+      },
+      {
+       "titre": "Páginas feitas para o telemóvel",
+       "texte": "A revista é escrita em páginas A4, mas cada uma é refeita à largura do seu ecrã. O texto lê-se sem ampliar, e as cenas desenhadas e as grelhas ficam nítidas."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine.gif",
+     "alt": "1. A lista dos números: quatro capas, cada uma com o seu nível, o seu título e «n.º 1 · 16 páginas · 4,4 MB». 2. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 3. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã, cada palavra na sua faixa azul com a tradução. 4. A página das palavras cruzadas: a grelha em toda a largura, as definições por baixo.",
+     "legende": "A revista refeita à largura do telemóvel: lê-se sem ampliar."
+    }
+   ],
+   "image": "Screenshots/lux_magazine.gif",
+   "image_alt": "1. A lista dos números: quatro capas, cada uma com o seu nível, o seu título e «n.º 1 · 16 páginas · 4,4 MB». 2. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 3. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã, cada palavra na sua faixa azul com a tradução. 4. A página das palavras cruzadas: a grelha em toda a largura, as definições por baixo.",
+   "image_legende": "A revista refeita à largura do telemóvel: lê-se sem ampliar.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.6.0"
+  },
   {
    "version": "75.5.0",
    "date": "2026-12-24",
@@ -161,44 +195,6 @@
    "image_alt": "A mesma saqueta de Wuertplaz da 75.0.0. 1. A saqueta fechada, cujo reflexo desliza quando o telemóvel se inclina. 2. Um dedo pousa ao meio. 3. A tira de cima rasga-se. 4. A aba voa em estilhaços. 5. A carta sai.",
    "image_legende": "O mesmo gesto, agora com o que se ouve.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.1.0"
-  },
-  {
-   "version": "75.0.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Uma saqueta nova para as cartas que ganha",
-       "texte": "Vermelha e brilhante como um verdadeiro pacote de cartas, traz o nome do jogo que acabou de ganhar, o seu símbolo no canto e «Gewonnen!» em letras douradas. Atrás do leque de cartas, um castelo e colinas de papel. Uma carta de papel digitalizada chega numa saqueta «Gescannt!», a palavra do dia na sua."
-      },
-      {
-       "titre": "A luz segue a sua mão",
-       "texte": "Incline o telemóvel: o reflexo desliza pela saqueta, as dobras e a solda brilham à passagem, e o cenário mexe-se um pouco, como uma saqueta segurada debaixo de um candeeiro. À noite, a luz é mais quente. Com as animações reduzidas, fica parada."
-      },
-      {
-       "titre": "A saqueta cede debaixo do dedo",
-       "texte": "Pouse o dedo nela e forma-se uma pequena cova."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_7500.gif",
-     "alt": "A saqueta de uma partida de Wuertplaz ganha, sobre fundo escuro. 1. A saqueta vermelha e brilhante, fechada: em cima «Wuertplaz» e «Kaarte fir ze sammelen», ao meio um leque de três cartas à frente de um castelo azul e de colinas, em baixo «Gewonnen!» em letras douradas e «3 Kaarten». O telemóvel inclina-se para um lado e depois para o outro, e o reflexo desliza pelo plástico. 2. Um dedo pousa ao meio: o plástico afunda um pouco. 3. A tira prateada de cima rasga-se ao longo do picotado. 4. A aba voa em estilhaços vermelhos. 5. Uma carta sai da saqueta e mostra o verso, em grande.",
-     "legende": "A saqueta inclina-se com o telemóvel, cede debaixo do dedo e rasga-se."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_7500.gif",
-   "image_alt": "A saqueta de uma partida de Wuertplaz ganha, sobre fundo escuro. 1. A saqueta vermelha e brilhante, fechada: em cima «Wuertplaz» e «Kaarte fir ze sammelen», ao meio um leque de três cartas à frente de um castelo azul e de colinas, em baixo «Gewonnen!» em letras douradas e «3 Kaarten». O telemóvel inclina-se para um lado e depois para o outro, e o reflexo desliza pelo plástico. 2. Um dedo pousa ao meio: o plástico afunda um pouco. 3. A tira prateada de cima rasga-se ao longo do picotado. 4. A aba voa em estilhaços vermelhos. 5. Uma carta sai da saqueta e mostra o verso, em grande.",
-   "image_legende": "A saqueta inclina-se com o telemóvel, cede debaixo do dedo e rasga-se.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.0.0"
   }
  ]
 }

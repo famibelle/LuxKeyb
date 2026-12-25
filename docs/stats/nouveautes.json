@@ -1,9 +1,43 @@
 {
- "genere_le": "2026-12-24",
- "derniere_version": "75.5.0",
- "derniere_date": "2026-12-24",
+ "genere_le": "2026-12-25",
+ "derniere_version": "75.6.0",
+ "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.6.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le magazine Wuertschatz dans l'application",
+       "texte": "Les quatre numéros s'ouvrent depuis l'accueil, arrivent en un toucher et se lisent ensuite sans réseau. Le poids est annoncé avant le téléchargement."
+      },
+      {
+       "titre": "Des pages faites pour le téléphone",
+       "texte": "Le magazine est écrit sur des pages A4, mais chacune est refaite à la largeur de l'écran. Le texte se lit sans zoomer, les scènes dessinées et les grilles restent nettes."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine.gif",
+     "alt": "1. La liste des numéros : quatre couvertures, chacune avec son niveau, son titre et « n° 1 · 16 pages · 4,4 Mo ». 2. La couverture du numéro A1 « Un samedi en ville », en plein écran. 3. La page « Six mots de politesse » : le texte occupe toute la largeur de l'écran, chaque mot sur sa bande bleue avec sa traduction. 4. La page des mots croisés : la grille sur toute la largeur, les définitions dessous.",
+     "legende": "Le magazine refait à la largeur du téléphone : on lit sans zoomer."
+    }
+   ],
+   "image": "Screenshots/lux_magazine.gif",
+   "image_alt": "1. La liste des numéros : quatre couvertures, chacune avec son niveau, son titre et « n° 1 · 16 pages · 4,4 Mo ». 2. La couverture du numéro A1 « Un samedi en ville », en plein écran. 3. La page « Six mots de politesse » : le texte occupe toute la largeur de l'écran, chaque mot sur sa bande bleue avec sa traduction. 4. La page des mots croisés : la grille sur toute la largeur, les définitions dessous.",
+   "image_legende": "Le magazine refait à la largeur du téléphone : on lit sans zoomer.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.6.0"
+  },
   {
    "version": "75.5.0",
    "date": "2026-12-24",
@@ -161,44 +195,6 @@
    "image_alt": "Le même sachet de Wuertplaz que pour la 75.0.0. 1. Le sachet fermé, dont le reflet glisse quand le téléphone penche. 2. Un doigt se pose au milieu. 3. La bande du haut se déchire. 4. Le rabat s'envole en éclats. 5. La carte sort.",
    "image_legende": "Le même geste, maintenant avec ce qu'on entend.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.1.0"
-  },
-  {
-   "version": "75.0.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Un nouveau sachet pour vos cartes gagnées",
-       "texte": "Rouge et brillant comme un vrai paquet de cartes, il porte le nom du jeu que vous venez de gagner, son symbole dans le coin et « Gewonnen! » en lettres d'or. Derrière l'éventail de cartes, un château et des collines de papier. Une carte en papier scannée arrive dans un sachet « Gescannt! », le mot du jour dans le sien."
-      },
-      {
-       "titre": "La lumière suit votre main",
-       "texte": "Penchez le téléphone, le reflet glisse sur le sachet, ses plis et sa soudure brillent au passage, et le décor bouge un peu, comme un sachet tenu sous une lampe. Le soir, la lumière est plus chaude. Avec les animations réduites, elle reste immobile."
-      },
-      {
-       "titre": "Le sachet cède sous le doigt",
-       "texte": "Posez le doigt dessus, un petit creux se forme."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_7500.gif",
-     "alt": "Le sachet d'une partie de Wuertplaz gagnée, sur fond sombre. 1. Le sachet rouge et brillant, fermé : en haut « Wuertplaz » et « Kaarte fir ze sammelen », au milieu un éventail de trois cartes devant un château bleu et des collines, en bas « Gewonnen! » en lettres d'or et « 3 Kaarten ». Le téléphone penche d'un côté puis de l'autre, et le reflet glisse sur le plastique. 2. Un doigt se pose au milieu : le plastique se creuse un peu. 3. La bande argentée du haut se déchire le long des pointillés. 4. Le rabat s'envole en éclats rouges. 5. Une carte sort du sachet et se montre de dos, en grand.",
-     "legende": "Le sachet se penche avec le téléphone, cède sous le doigt et se déchire."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_7500.gif",
-   "image_alt": "Le sachet d'une partie de Wuertplaz gagnée, sur fond sombre. 1. Le sachet rouge et brillant, fermé : en haut « Wuertplaz » et « Kaarte fir ze sammelen », au milieu un éventail de trois cartes devant un château bleu et des collines, en bas « Gewonnen! » en lettres d'or et « 3 Kaarten ». Le téléphone penche d'un côté puis de l'autre, et le reflet glisse sur le plastique. 2. Un doigt se pose au milieu : le plastique se creuse un peu. 3. La bande argentée du haut se déchire le long des pointillés. 4. Le rabat s'envole en éclats rouges. 5. Une carte sort du sachet et se montre de dos, en grand.",
-   "image_legende": "Le sachet se penche avec le téléphone, cède sous le doigt et se déchire.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.0.0"
   }
  ]
 }

@@ -1,4 +1,28 @@
 {
+  "75.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Magazin Wuertschatz in der App",
+            "texte": "Die vier Ausgaben öffnen sich vom Startbildschirm aus, kommen mit einem Tippen an und lassen sich danach ohne Netz lesen. Die Größe steht vor dem Herunterladen da."
+          },
+          {
+            "titre": "Seiten für das Handy gemacht",
+            "texte": "Das Magazin ist auf A4-Seiten geschrieben, doch jede wird auf die Breite Ihres Bildschirms neu gesetzt. Der Text liest sich ohne Zoomen, gezeichnete Szenen und Gitter bleiben scharf."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. Die Liste der Ausgaben: vier Titelseiten, jede mit ihrem Niveau, ihrem Titel und „Nr. 1 · 16 Seiten · 4,4 MB“. 2. Die Titelseite der A1-Ausgabe „Un samedi en ville“, bildschirmfüllend. 3. Die Seite „Six mots de politesse“: der Text nimmt die ganze Breite ein, jedes Wort auf seinem blauen Band mit seiner Übersetzung. 4. Die Kreuzworträtselseite: das Gitter über die ganze Breite, die Fragen darunter.",
+        "legende": "Das Magazin auf Handybreite neu gesetzt: man liest ohne zu zoomen."
+      }
+    ]
+  },
   "75.5.0": {
     "intro": "",
     "sections": [

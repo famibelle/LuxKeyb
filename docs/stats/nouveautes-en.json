@@ -1,9 +1,43 @@
 {
- "genere_le": "2026-12-24",
- "derniere_version": "75.5.0",
- "derniere_date": "2026-12-24",
+ "genere_le": "2026-12-25",
+ "derniere_version": "75.6.0",
+ "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.6.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The Wuertschatz magazine inside the app",
+       "texte": "The four issues open from the home screen, arrive with one tap and then read without a connection. The size is shown before you download."
+      },
+      {
+       "titre": "Pages made for a phone",
+       "texte": "The magazine is written on A4 pages, but each one is rebuilt to the width of your screen. The text reads without zooming, and the drawn scenes and grids stay sharp."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine.gif",
+     "alt": "1. The list of issues: four covers, each with its level, its title and “no. 1 · 16 pages · 4.4 MB”. 2. The cover of the A1 issue “Un samedi en ville”, full screen. 3. The page “Six mots de politesse”: the text fills the width of the screen, each word on its blue band with its translation. 4. The crossword page: the grid across the full width, the clues below.",
+     "legende": "The magazine rebuilt to the width of a phone: you read without zooming."
+    }
+   ],
+   "image": "Screenshots/lux_magazine.gif",
+   "image_alt": "1. The list of issues: four covers, each with its level, its title and “no. 1 · 16 pages · 4.4 MB”. 2. The cover of the A1 issue “Un samedi en ville”, full screen. 3. The page “Six mots de politesse”: the text fills the width of the screen, each word on its blue band with its translation. 4. The crossword page: the grid across the full width, the clues below.",
+   "image_legende": "The magazine rebuilt to the width of a phone: you read without zooming.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.6.0"
+  },
   {
    "version": "75.5.0",
    "date": "2026-12-24",
@@ -161,44 +195,6 @@
    "image_alt": "The same Wuertplaz pack as in 75.0.0. 1. The closed pack, its reflection sliding as the phone tilts. 2. A finger rests in the middle. 3. The top strip tears. 4. The flap flies off in shards. 5. The card comes out.",
    "image_legende": "The same gesture, now with what you hear.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.1.0"
-  },
-  {
-   "version": "75.0.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "A new pack for the cards you win",
-       "texte": "Red and shiny like a real pack of cards, it carries the name of the game you have just won, its symbol in the corner and “Gewonnen!” in gold letters. Behind the fan of cards, a castle and paper hills. A scanned paper card arrives in a “Gescannt!” pack, the word of the day in its own."
-      },
-      {
-       "titre": "The light follows your hand",
-       "texte": "Tilt the phone and the reflection slides over the pack, its folds and its seal shine as it passes, and the scenery moves a little, like a pack held under a lamp. In the evening, the light is warmer. With reduced animations, it stays still."
-      },
-      {
-       "titre": "The pack gives under your finger",
-       "texte": "Put your finger on it and a small dent forms."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_7500.gif",
-     "alt": "The pack of a won Wuertplaz game, on a dark background. 1. The red, shiny pack, closed: at the top “Wuertplaz” and “Kaarte fir ze sammelen”, in the middle a fan of three cards in front of a blue castle and hills, at the bottom “Gewonnen!” in gold letters and “3 Kaarten”. The phone tilts one way then the other, and the reflection slides over the plastic. 2. A finger rests in the middle: the plastic dips a little. 3. The silver strip at the top tears along the dotted line. 4. The flap flies off in red shards. 5. A card comes out of the pack and shows its back, large.",
-     "legende": "The pack tilts with the phone, gives under the finger and tears open."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_7500.gif",
-   "image_alt": "The pack of a won Wuertplaz game, on a dark background. 1. The red, shiny pack, closed: at the top “Wuertplaz” and “Kaarte fir ze sammelen”, in the middle a fan of three cards in front of a blue castle and hills, at the bottom “Gewonnen!” in gold letters and “3 Kaarten”. The phone tilts one way then the other, and the reflection slides over the plastic. 2. A finger rests in the middle: the plastic dips a little. 3. The silver strip at the top tears along the dotted line. 4. The flap flies off in red shards. 5. A card comes out of the pack and shows its back, large.",
-   "image_legende": "The pack tilts with the phone, gives under the finger and tears open.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.0.0"
   }
  ]
 }
