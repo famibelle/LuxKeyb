@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.11.0] - 2026-12-25
+
+### ✨ Nouveautés
+
+- **Le mot du jour montre sa pochette** : au lieu d'un bandeau qui l'annonçait, la carte pose le sachet scellé, celui-là même qu'on déchire après une partie, avec les cartes qu'il contient.
+
 ## [75.10.0] - 2026-12-25
 
 ### ✨ Nouveautés
