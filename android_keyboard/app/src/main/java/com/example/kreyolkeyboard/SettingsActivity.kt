@@ -103,6 +103,7 @@ import com.example.kreyolkeyboard.carnet.Series
 import com.example.kreyolkeyboard.carnet.Etapes
 import com.example.kreyolkeyboard.carnet.Dechirure
 import com.example.kreyolkeyboard.carnet.VignetteSachet
+import com.example.kreyolkeyboard.carnet.LecteurCartes
 import com.example.kreyolkeyboard.zuelen.ZuelenData
 import com.example.kreyolkeyboard.zuelen.ZuelenDifficulty
 import com.example.kreyolkeyboard.zuelen.ZuelenQuestion
@@ -145,6 +146,17 @@ class SettingsActivity : AppCompatActivity() {
     private var visiteSujet: VisiteGuidee.Sujet? = null
     private val retourVisite = object : androidx.activity.OnBackPressedCallback(false) {
         override fun handleOnBackPressed() { visite?.passer() }
+    }
+
+    /**
+     * Le retour referme la carte du mot du jour avant de quitter l'écran.
+     *
+     * Le lecteur est une vue posée sur le contenu de l'activité, pas une
+     * destination : sans ce rappel, le retour sort de l'application avec la
+     * carte à l'écran, comme il le faisait au premier essai.
+     */
+    private val retourCarteDuJour = object : androidx.activity.OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() { lecteurMotDuJour?.fermer() }
     }
 
     /**
@@ -484,6 +496,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         onBackPressedDispatcher.addCallback(this, retourVisite)
+        onBackPressedDispatcher.addCallback(this, retourCarteDuJour)
         // Une tablette tournée pendant la visite la reprend à la même étape.
         savedInstanceState?.getInt("visiteEtape", -1)?.takeIf { it >= 0 }?.let { etape ->
             val sujet = savedInstanceState.getString("visiteSujet")
@@ -968,11 +981,6 @@ class SettingsActivity : AppCompatActivity() {
         }, 100)
     }
     
-    // Bandeau d'installation ancré en bas, superposé au contenu de l'onboarding
-    // (indépendant du scroll) : rappel visuel permanent tant que le clavier
-    // n'est ni activé ni sélectionné. S'ajoute au CTA déjà présent dans la
-    // carte de démo (createDemoKeyboardCard) sans le remplacer — même style
-    // et même action pour rester cohérent.
     /**
      * Sur une tablette couchée, les onglets passent dans un rail à gauche.
      *
@@ -2370,11 +2378,26 @@ class SettingsActivity : AppCompatActivity() {
                     })
                 }
             }
-            carte.addView(texteAccueil(getString(R.string.sa_voir_dans_le_wierderbuch), 14f, Color.parseColor("#1976D2")).apply {
+            // Le mot du jour entre au carnet au moment où la pochette se
+            // déchire, et sa carte est déjà là, en vignette, sur cette
+            // carte-ci : la toucher ouvre donc la carte, et non plus le
+            // Wierderbuch. C'est ce que la vignette promet, et le dos de la
+            // carte porte de toute façon le sens, la phrase et le lien vers
+            // le dictionnaire officiel. Tant que la carte n'a pas pu être
+            // préparée (asset absent, forme inconnue du carnet), le lien vers
+            // le Wierderbuch reste : mieux vaut le dictionnaire que rien.
+            val contenu = contenuMotDuJour
+            carte.addView(texteAccueil(
+                if (contenu != null) getString(R.string.carte_base_ouvrir, contenu.carte.forme)
+                else getString(R.string.sa_voir_dans_le_wierderbuch),
+                14f, Color.parseColor("#1976D2")
+            ).apply {
                 setPadding(0, enDp(8), 0, 0)
                 minHeight = enDp(44)
             })
-            motDuJourForme?.let { forme ->
+            if (contenu != null) {
+                carte.setOnClickListener { ouvrirLaCarteDuMotDuJour(contenu) }
+            } else motDuJourForme?.let { forme ->
                 carte.setOnClickListener {
                     rechercheDemandee = forme
                     allerAOnglet(TAB_WIERDERBUCH)
@@ -2436,6 +2459,26 @@ class SettingsActivity : AppCompatActivity() {
      * Une seule par jour, et [MotDuJour.marquerOuverte] est posé avant toute
      * autre chose : un double toucher ne doit pas ouvrir deux pochettes.
      */
+    /**
+     * La carte du mot du jour, en grand, depuis l'accueil.
+     *
+     * Le lecteur du carnet, posé sur le contenu de l'activité comme la
+     * pochette l'est : une seule carte, donc pas de feuilletage, et
+     * [FigerOrientation] s'occupe de lui tout seul puisqu'il bloque
+     * l'orientation tant que la vue est attachée.
+     */
+    private fun ouvrirLaCarteDuMotDuJour(contenu: ContenuCarte) {
+        if (isFinishing || isDestroyed) return
+        if (lecteurMotDuJour?.ouvert == true) return
+        val hote = findViewById<FrameLayout>(android.R.id.content) ?: return
+        lecteurMotDuJour = LecteurCartes(hote, listOf(contenu), 0,
+            surFermeture = {
+                lecteurMotDuJour = null
+                retourCarteDuJour.isEnabled = false
+            }).also { it.ouvrir() }
+        retourCarteDuJour.isEnabled = true
+    }
+
     private fun ouvrirPochetteDuMotDuJour(apres: () -> Unit) {
         // Déjà déchirée ailleurs (l'accueil ou « Mäi Lëtzebuergesch ») : on
         // ne la rouvre pas, on montre le mot.
@@ -6112,6 +6155,9 @@ class SettingsActivity : AppCompatActivity() {
 
     /** Le mot du jour une fois lu, pour la pochette et le lien vers le Wierderbuch. */
     internal var motDuJourForme: String? = null
+
+    /** La carte du mot du jour quand elle est ouverte depuis l'accueil. */
+    private var lecteurMotDuJour: LecteurCartes? = null
 
     /**
      * Ce qui montre le mot du jour ailleurs que là où sa pochette s'ouvre :

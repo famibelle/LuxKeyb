@@ -1,4 +1,24 @@
 {
+  "75.14.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "A palavra do dia abre a sua carta",
+            "texte": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia mostra a carta ganha em grande, inclinável como no carnet, em vez de abrir o dicionário. O sentido, a frase e a ligação para o dicionário oficial estão no verso."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs lado a lado. 1. O ecrã inicial: o cartão «PALAVRA DO DIA» mostra a miniatura da carta ganha, a palavra «uleeën», o seu sentido «aménager, établir, placer», a frase do dicionário e a ligação «Abrir a carta «uleeën»». 2. O mesmo ecrã depois de lhe tocar: a carta está aberta em grande, com a sua paisagem, a palavra gravada numa placa, o seu sentido, «ENCONTRADA NA PALAVRA DO DIA» e um botão «Partilhar».",
+        "legende": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia abre a própria carta ganha."
+      }
+    ]
+  },
   "75.13.0": {
     "intro": "",
     "sections": [

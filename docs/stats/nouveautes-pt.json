@@ -1,9 +1,39 @@
 {
- "genere_le": "2026-12-25",
- "derniere_version": "75.13.0",
- "derniere_date": "2026-12-25",
+ "genere_le": "2026-12-26",
+ "derniere_version": "75.14.0",
+ "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.14.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "A palavra do dia abre a sua carta",
+       "texte": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia mostra a carta ganha em grande, inclinável como no carnet, em vez de abrir o dicionário. O sentido, a frase e a ligação para o dicionário oficial estão no verso."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_mot_du_jour_carte.png",
+     "alt": "Dois ecrãs lado a lado. 1. O ecrã inicial: o cartão «PALAVRA DO DIA» mostra a miniatura da carta ganha, a palavra «uleeën», o seu sentido «aménager, établir, placer», a frase do dicionário e a ligação «Abrir a carta «uleeën»». 2. O mesmo ecrã depois de lhe tocar: a carta está aberta em grande, com a sua paisagem, a palavra gravada numa placa, o seu sentido, «ENCONTRADA NA PALAVRA DO DIA» e um botão «Partilhar».",
+     "legende": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia abre a própria carta ganha."
+    }
+   ],
+   "image": "Screenshots/lux_mot_du_jour_carte.png",
+   "image_alt": "Dois ecrãs lado a lado. 1. O ecrã inicial: o cartão «PALAVRA DO DIA» mostra a miniatura da carta ganha, a palavra «uleeën», o seu sentido «aménager, établir, placer», a frase do dicionário e a ligação «Abrir a carta «uleeën»». 2. O mesmo ecrã depois de lhe tocar: a carta está aberta em grande, com a sua paisagem, a palavra gravada numa placa, o seu sentido, «ENCONTRADA NA PALAVRA DO DIA» e um botão «Partilhar».",
+   "image_legende": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia abre a própria carta ganha.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
+  },
   {
    "version": "75.13.0",
    "date": "2026-12-25",
@@ -161,40 +191,6 @@
    "image_alt": "1. A saqueta fechada da palavra do dia no ecrã inicial: «Uma palavra espera por si», depois «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir». 2. A saqueta rasgada revela a carta «uleeën», verbo: «arranjar, estabelecer, colocar». 3. De volta ao ecrã inicial, a palavra do dia guarda a miniatura da carta, o sentido e uma frase do dicionário oficial.",
    "image_legende": "A saqueta diz o que esconde sem a revelar, e a palavra aberta fica no ecrã inicial com a sua carta e uma frase.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
-  },
-  {
-   "version": "75.9.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A revista está no ecrã inicial",
-       "texte": "Com a capa, o título e o nível, e um botão para a ler. Era uma linha no fundo do ecrã; agora mostra-se como os cartões a rever e os jogos."
-      },
-      {
-       "titre": "Um número começado retoma onde o deixou",
-       "texte": "O cartão indica a página, mostra-a numa barra, e « Continuer » reabre o número nesse ponto."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_accueil.gif",
-     "alt": "1. O ecrã inicial da aplicação: o cartão « Le magazine » mostra a capa do número A1 « Un samedi en ville », um selo « Nouveau » e o botão « Lire ». 2. O número abre na capa, « Page 1 sur 16 ». 3. Duas páginas depois, « Six mots de politesse ». 4. De volta ao ecrã inicial, o cartão propõe « Reprendre Un samedi en ville », página 3 de 16, com uma barra de progresso e o botão « Continuer ».",
-     "legende": "A revista vê-se no ecrã inicial, e um número começado retoma onde o deixou."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_accueil.gif",
-   "image_alt": "1. O ecrã inicial da aplicação: o cartão « Le magazine » mostra a capa do número A1 « Un samedi en ville », um selo « Nouveau » e o botão « Lire ». 2. O número abre na capa, « Page 1 sur 16 ». 3. Duas páginas depois, « Six mots de politesse ». 4. De volta ao ecrã inicial, o cartão propõe « Reprendre Un samedi en ville », página 3 de 16, com uma barra de progresso e o botão « Continuer ».",
-   "image_legende": "A revista vê-se no ecrã inicial, e um número começado retoma onde o deixou.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.9.0"
   }
  ]
 }
