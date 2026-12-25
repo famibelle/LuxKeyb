@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.6.0] - 2026-12-25
+
+### ✨ Nouveautés
+
+- **Le magazine Wuertschatz dans l'application** : les quatre numéros s'ouvrent depuis l'accueil, arrivent en un toucher et se lisent ensuite sans réseau. Le poids est annoncé avant le téléchargement.
+- **Des pages faites pour le téléphone** : le magazine est écrit sur des pages A4, mais chacune est refaite à la largeur de l'écran. Le texte se lit sans zoomer, les scènes dessinées et les grilles restent nettes.
+
 ## [75.5.0] - 2026-12-24
 
 ### ✨ Nouveautés
