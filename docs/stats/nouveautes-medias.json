@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.11.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_sachet_mot_du_jour.png",
+        "alt": "La carte « Mot du jour » de l'accueil : à gauche, le sachet rouge scellé, sa soudure métallique, sa fente de suspension, sa ligne de déchirure en pointillés, le titre « Dageswuert » et trois dos de cartes bleu nuit ; à droite, « Un mot vous attend », « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ».",
+        "legende": "Le sachet qu'on déchire après une partie est maintenant posé sur la carte du mot du jour."
+      }
+    ]
+  },
   "75.10.0": {
     "images": [
       {

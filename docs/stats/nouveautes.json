@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.10.0",
+ "derniere_version": "75.11.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.11.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le mot du jour montre sa pochette",
+       "texte": "Au lieu d'un bandeau qui l'annonçait, la carte pose le sachet scellé, celui-là même qu'on déchire après une partie, avec les cartes qu'il contient."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_mot_du_jour.png",
+     "alt": "La carte « Mot du jour » de l'accueil : à gauche, le sachet rouge scellé, sa soudure métallique, sa fente de suspension, sa ligne de déchirure en pointillés, le titre « Dageswuert » et trois dos de cartes bleu nuit ; à droite, « Un mot vous attend », « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ».",
+     "legende": "Le sachet qu'on déchire après une partie est maintenant posé sur la carte du mot du jour."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_mot_du_jour.png",
+   "image_alt": "La carte « Mot du jour » de l'accueil : à gauche, le sachet rouge scellé, sa soudure métallique, sa fente de suspension, sa ligne de déchirure en pointillés, le titre « Dageswuert » et trois dos de cartes bleu nuit ; à droite, « Un mot vous attend », « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ».",
+   "image_legende": "Le sachet qu'on déchire après une partie est maintenant posé sur la carte du mot du jour.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
+  },
   {
    "version": "75.10.0",
    "date": "2026-12-25",
@@ -173,40 +203,6 @@
    "image_alt": "1. La liste des numéros : quatre couvertures, chacune avec son niveau, son titre et « n° 1 · 16 pages · 4,4 Mo ». 2. La couverture du numéro A1 « Un samedi en ville », en plein écran. 3. La page « Six mots de politesse » : le texte occupe toute la largeur de l'écran, chaque mot sur sa bande bleue avec sa traduction. 4. La page des mots croisés : la grille sur toute la largeur, les définitions dessous.",
    "image_legende": "Le magazine refait à la largeur du téléphone : on lit sans zoomer.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.6.0"
-  },
-  {
-   "version": "75.5.0",
-   "date": "2026-12-24",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le numéro sur le total",
-       "texte": "Au pied de chaque carte, « n° 005/213 » dit qu'elle est la 5 e carte trouvée sur les 213 de votre carnet."
-      },
-      {
-       "titre": "D'où vient l'image",
-       "texte": "La fiche complète d'une carte se termine par le lieu de son décor, et par le nom de la personne qui a dessiné sa silhouette, avec le site où elle l'a partagée : « Décor : Veianen · Silhouette : Jody Taylor, PhyloPic »."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_numero_credit_7550.png",
-     "alt": "1. À gauche, la carte « Hënn » entière. 2. En haut à droite, son pied agrandi : à gauche « n° 002/003 », suivi du petit poinçon de la saison, et à droite « Commun · 227e » avec une étoile. 3. En bas à droite, la fin de la fiche complète de « Hond » : sous la source des traductions, la ligne « Décor : Kallektuffquell · Silhouette : Jody Taylor, PhyloPic ».",
-     "legende": "Le numéro de la carte sur le total du carnet, et le crédit de son image au bas de la fiche."
-    }
-   ],
-   "image": "Screenshots/lux_numero_credit_7550.png",
-   "image_alt": "1. À gauche, la carte « Hënn » entière. 2. En haut à droite, son pied agrandi : à gauche « n° 002/003 », suivi du petit poinçon de la saison, et à droite « Commun · 227e » avec une étoile. 3. En bas à droite, la fin de la fiche complète de « Hond » : sous la source des traductions, la ligne « Décor : Kallektuffquell · Silhouette : Jody Taylor, PhyloPic ».",
-   "image_legende": "Le numéro de la carte sur le total du carnet, et le crédit de son image au bas de la fiche.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.5.0"
   }
  ]
 }

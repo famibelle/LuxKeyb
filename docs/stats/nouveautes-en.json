@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.10.0",
+ "derniere_version": "75.11.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.11.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The word of the day shows its pack",
+       "texte": "Instead of a banner announcing it, the card now carries the sealed pack, the very one you tear open after a game, with the cards inside it."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_mot_du_jour.png",
+     "alt": "The home screen's “Word of the day” card: on the left the sealed red pack, its metal seal, its hanging slot, its dotted tear line, the title “Dageswuert” and three navy card backs; on the right “A word is waiting for you”, “Common, 6 letters, and you have never written it.” and the “Open” button.",
+     "legende": "The pack you tear open after a game now sits on the word of the day's card."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_mot_du_jour.png",
+   "image_alt": "The home screen's “Word of the day” card: on the left the sealed red pack, its metal seal, its hanging slot, its dotted tear line, the title “Dageswuert” and three navy card backs; on the right “A word is waiting for you”, “Common, 6 letters, and you have never written it.” and the “Open” button.",
+   "image_legende": "The pack you tear open after a game now sits on the word of the day's card.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
+  },
   {
    "version": "75.10.0",
    "date": "2026-12-25",
@@ -173,40 +203,6 @@
    "image_alt": "1. The list of issues: four covers, each with its level, its title and “no. 1 · 16 pages · 4.4 MB”. 2. The cover of the A1 issue “Un samedi en ville”, full screen. 3. The page “Six mots de politesse”: the text fills the width of the screen, each word on its blue band with its translation. 4. The crossword page: the grid across the full width, the clues below.",
    "image_legende": "The magazine rebuilt to the width of a phone: you read without zooming.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.6.0"
-  },
-  {
-   "version": "75.5.0",
-   "date": "2026-12-24",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The number out of the total",
-       "texte": "At the foot of every card, “No. 005/213” tells you it is the 5th card found out of the 213 in your collection."
-      },
-      {
-       "titre": "Where the picture comes from",
-       "texte": "A card's full page now ends with the place of its scenery, and the name of the person who drew its silhouette, with the site where they shared it: “Setting: Veianen · Silhouette: Jody Taylor, PhyloPic”."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_numero_credit_7550.png",
-     "alt": "1. On the left, the whole “Hënn” card. 2. Top right, its foot enlarged: on the left “No. 002/003”, followed by the small season stamp, and on the right “Common · #227” with one star. 3. Bottom right, the end of the full page of “Hond”: under the source of the translations, the line “Setting: Kallektuffquell · Silhouette: Jody Taylor, PhyloPic”.",
-     "legende": "The card's number out of the collection total, and the credit for its picture at the bottom of its page."
-    }
-   ],
-   "image": "Screenshots/lux_numero_credit_7550.png",
-   "image_alt": "1. On the left, the whole “Hënn” card. 2. Top right, its foot enlarged: on the left “No. 002/003”, followed by the small season stamp, and on the right “Common · #227” with one star. 3. Bottom right, the end of the full page of “Hond”: under the source of the translations, the line “Setting: Kallektuffquell · Silhouette: Jody Taylor, PhyloPic”.",
-   "image_legende": "The card's number out of the collection total, and the credit for its picture at the bottom of its page.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.5.0"
   }
  ]
 }

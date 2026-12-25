@@ -1,4 +1,24 @@
 {
+  "75.11.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The word of the day shows its pack",
+            "texte": "Instead of a banner announcing it, the card now carries the sealed pack, the very one you tear open after a game, with the cards inside it."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The home screen's “Word of the day” card: on the left the sealed red pack, its metal seal, its hanging slot, its dotted tear line, the title “Dageswuert” and three navy card backs; on the right “A word is waiting for you”, “Common, 6 letters, and you have never written it.” and the “Open” button.",
+        "legende": "The pack you tear open after a game now sits on the word of the day's card."
+      }
+    ]
+  },
   "75.10.0": {
     "intro": "",
     "sections": [

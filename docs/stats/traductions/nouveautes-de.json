@@ -1,4 +1,24 @@
 {
+  "75.11.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Wort des Tages zeigt sein Päckchen",
+            "texte": "Statt eines Banners, das es ankündigte, trägt die Karte jetzt das verschlossene Päckchen, genau das, welches Sie nach einer Partie aufreißen, mit den Karten darin."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Die Karte „Wort des Tages“ auf dem Startbildschirm: links das verschlossene rote Päckchen mit Metallnaht, Aufhängeschlitz, gestrichelter Aufreißlinie, dem Titel „Dageswuert“ und drei dunkelblauen Kartenrückseiten; rechts „Ein Wort wartet auf Sie“, „Häufig, 6 Buchstaben, und Sie haben es noch nie geschrieben.“ und die Schaltfläche „Öffnen“.",
+        "legende": "Das Päckchen, das Sie nach einer Partie aufreißen, liegt jetzt auf der Karte des Worts des Tages."
+      }
+    ]
+  },
   "75.10.0": {
     "intro": "",
     "sections": [

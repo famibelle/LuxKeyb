@@ -1,4 +1,24 @@
 {
+  "75.11.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A palavra do dia mostra a sua saqueta",
+            "texte": "Em vez de uma faixa que a anunciava, o cartão passa a trazer a saqueta fechada, a mesma que se rasga depois de um jogo, com as cartas lá dentro."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O cartão «Palavra do dia» do ecrã inicial: à esquerda a saqueta vermelha fechada, a sua soldadura metálica, o furo de suspensão, a linha de rasgar a tracejado, o título «Dageswuert» e três versos de cartas azul-escuros; à direita «Uma palavra espera por si», «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir».",
+        "legende": "A saqueta que se rasga depois de um jogo está agora no cartão da palavra do dia."
+      }
+    ]
+  },
   "75.10.0": {
     "intro": "",
     "sections": [

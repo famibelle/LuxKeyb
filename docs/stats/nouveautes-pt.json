@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.10.0",
+ "derniere_version": "75.11.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.11.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A palavra do dia mostra a sua saqueta",
+       "texte": "Em vez de uma faixa que a anunciava, o cartão passa a trazer a saqueta fechada, a mesma que se rasga depois de um jogo, com as cartas lá dentro."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sachet_mot_du_jour.png",
+     "alt": "O cartão «Palavra do dia» do ecrã inicial: à esquerda a saqueta vermelha fechada, a sua soldadura metálica, o furo de suspensão, a linha de rasgar a tracejado, o título «Dageswuert» e três versos de cartas azul-escuros; à direita «Uma palavra espera por si», «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir».",
+     "legende": "A saqueta que se rasga depois de um jogo está agora no cartão da palavra do dia."
+    }
+   ],
+   "image": "Screenshots/lux_sachet_mot_du_jour.png",
+   "image_alt": "O cartão «Palavra do dia» do ecrã inicial: à esquerda a saqueta vermelha fechada, a sua soldadura metálica, o furo de suspensão, a linha de rasgar a tracejado, o título «Dageswuert» e três versos de cartas azul-escuros; à direita «Uma palavra espera por si», «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir».",
+   "image_legende": "A saqueta que se rasga depois de um jogo está agora no cartão da palavra do dia.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
+  },
   {
    "version": "75.10.0",
    "date": "2026-12-25",
@@ -173,40 +203,6 @@
    "image_alt": "1. A lista dos números: quatro capas, cada uma com o seu nível, o seu título e «n.º 1 · 16 páginas · 4,4 MB». 2. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 3. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã, cada palavra na sua faixa azul com a tradução. 4. A página das palavras cruzadas: a grelha em toda a largura, as definições por baixo.",
    "image_legende": "A revista refeita à largura do telemóvel: lê-se sem ampliar.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.6.0"
-  },
-  {
-   "version": "75.5.0",
-   "date": "2026-12-24",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O número sobre o total",
-       "texte": "No fundo de cada carta, «n.º 005/213» diz que é a 5.ª carta encontrada das 213 da sua coleção."
-      },
-      {
-       "titre": "De onde vem a imagem",
-       "texte": "A página completa de uma carta termina agora com o lugar do seu cenário e o nome da pessoa que desenhou a sua silhueta, com o site onde a partilhou: «Cenário: Veianen · Silhueta: Jody Taylor, PhyloPic»."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_numero_credit_7550.png",
-     "alt": "1. À esquerda, a carta «Hënn» inteira. 2. Em cima à direita, o fundo da carta ampliado: à esquerda «n.º 002/003», seguido do pequeno carimbo da estação, e à direita «Comum · 227ª» com uma estrela. 3. Em baixo à direita, o fim da página completa de «Hond»: por baixo da fonte das traduções, a linha «Cenário: Kallektuffquell · Silhueta: Jody Taylor, PhyloPic».",
-     "legende": "O número da carta sobre o total da coleção, e o crédito da sua imagem no fundo da página."
-    }
-   ],
-   "image": "Screenshots/lux_numero_credit_7550.png",
-   "image_alt": "1. À esquerda, a carta «Hënn» inteira. 2. Em cima à direita, o fundo da carta ampliado: à esquerda «n.º 002/003», seguido do pequeno carimbo da estação, e à direita «Comum · 227ª» com uma estrela. 3. Em baixo à direita, o fim da página completa de «Hond»: por baixo da fonte das traduções, a linha «Cenário: Kallektuffquell · Silhueta: Jody Taylor, PhyloPic».",
-   "image_legende": "O número da carta sobre o total da coleção, e o crédito da sua imagem no fundo da página.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.5.0"
   }
  ]
 }
