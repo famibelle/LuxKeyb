@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.13.0] - 2026-12-25
+
+### ✨ Améliorations
+
+- **L'application s'ouvre en entier dès l'installation** : le mot du jour, les cartes à revoir, les jeux, le dictionnaire et le magazine n'apparaissaient qu'une fois le clavier activé et choisi. Ils sont là dès le premier lancement, et la barre du bas aussi.
+- **Une seule chose à faire pour réveiller le clavier** : tant que ce n'est pas lui qui s'ouvre quand vous écrivez, la carte « Votre clavier dort » est en tête de l'accueil, avec le bouton qui mène au bon écran d'Android et la ligne à toucher, dessinée.
+
 ## [75.12.1] - 2026-12-25
 
 ### 🐛 Corrections
