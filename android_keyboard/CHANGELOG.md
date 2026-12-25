@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.7.0] - 2026-12-25
+
+### ✨ Nouveautés
+
+- **Le magazine se tourne au doigt** : un glissement passe à la page suivante, un glissement en arrière revient, et le pincement agrandit la page.
+- **Téléphone couché, la double page** : tournez le téléphone et le numéro s'ouvre sur deux pages en vis-à-vis, comme sur le papier. Debout, la page reste refaite à la largeur de l'écran.
+
 ## [75.6.0] - 2026-12-25
 
 ### ✨ Nouveautés
