@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.8.0",
+ "derniere_version": "75.9.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.9.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The magazine is on the home screen",
+       "texte": "Its cover, title and level, with a button to read it. It used to be a line at the foot of the screen; it now shows itself like the cards to review and the games."
+      },
+      {
+       "titre": "An issue you started picks up where you left it",
+       "texte": "The card gives the page, shows it on a bar, and “Continue” reopens the issue right there."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_accueil.gif",
+     "alt": "1. The app home screen: the “Le magazine” card shows the cover of the A1 issue “Un samedi en ville”, a “Nouveau” badge and the “Lire” button. 2. The issue opens on its cover, “Page 1 sur 16”. 3. Two pages later, “Six mots de politesse”. 4. Back on the home screen, the card offers “Reprendre Un samedi en ville”, page 3 of 16, with a progress bar and the “Continuer” button.",
+     "legende": "The magazine shows on the home screen, and a started issue picks up where you left it."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_accueil.gif",
+   "image_alt": "1. The app home screen: the “Le magazine” card shows the cover of the A1 issue “Un samedi en ville”, a “Nouveau” badge and the “Lire” button. 2. The issue opens on its cover, “Page 1 sur 16”. 3. Two pages later, “Six mots de politesse”. 4. Back on the home screen, the card offers “Reprendre Un samedi en ville”, page 3 of 16, with a progress bar and the “Continuer” button.",
+   "image_legende": "The magazine shows on the home screen, and a started issue picks up where you left it.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.9.0"
+  },
   {
    "version": "75.8.0",
    "date": "2026-12-25",
@@ -173,36 +207,6 @@
    "image_alt": "Three cards of the collection side by side. 1. “Hond”, dog: at the top, next to the red gem with the 4, a grey tab “WORD”. 2. “Hënn”, its plural: the tab says “FORM”, under the name a small line “Form of: Hond”, and in the top right corner a round medallion showing the dog of the “Hond” card in colour. 3. “gefrot”, a form of “froen” (to ask): tab “FORM”, line “Form of: froen”, and a grey medallion with a dashed ring, because the “froen” card is not in the collection yet.",
    "image_legende": "A word, its form with the word's card in the corner, and a form whose word is still to be found.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
-  },
-  {
-   "version": "75.3.0",
-   "date": "2026-12-23",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The stones on the card catch the light",
-       "texte": "Tilt an open card and the light really does travel around the big stone in the corner, the small stone at the top and the medallion, which used to look flat. You no longer need to put a finger on them."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_volume.gif",
-     "alt": "The open “condamnéieren” card, tilting slowly from left to right, with two close-ups beside it. 1. Tilted left, the light comes from the left: the big stone in the corner is bright on its left and dark on its right, and the medallion with it. 2. Flat, the light returns to the top left, where it is painted. 3. Tilted right, the light moves to the top right, a bright crescent lights up on the far edge of the stone, and the medallion’s bezel brightens on one side and darkens on the other.",
-     "legende": "Tilt the card: the light travels around the stones and the medallion."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_volume.gif",
-   "image_alt": "The open “condamnéieren” card, tilting slowly from left to right, with two close-ups beside it. 1. Tilted left, the light comes from the left: the big stone in the corner is bright on its left and dark on its right, and the medallion with it. 2. Flat, the light returns to the top left, where it is painted. 3. Tilted right, the light moves to the top right, a bright crescent lights up on the far edge of the stone, and the medallion’s bezel brightens on one side and darkens on the other.",
-   "image_legende": "Tilt the card: the light travels around the stones and the medallion.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.3.0"
   }
  ]
 }

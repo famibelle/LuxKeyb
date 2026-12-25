@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.8.0",
+ "derniere_version": "75.9.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.9.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Magazin steht auf dem Startbildschirm",
+       "texte": "Mit Titelbild, Titel und Niveau und einer Schaltfläche zum Lesen. Früher war es eine Zeile am unteren Rand; jetzt zeigt es sich wie die Karten zum Wiederholen und die Spiele."
+      },
+      {
+       "titre": "Eine begonnene Ausgabe geht dort weiter, wo Sie aufgehört haben",
+       "texte": "Die Karte nennt die Seite, zeigt sie auf einem Balken, und „Continuer“ öffnet die Ausgabe genau dort wieder."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_accueil.gif",
+     "alt": "1. Der Startbildschirm der App: Die Karte „Le magazine“ zeigt das Titelbild der A1-Ausgabe „Un samedi en ville“, ein Abzeichen „Nouveau“ und die Schaltfläche „Lire“. 2. Die Ausgabe öffnet sich auf dem Titelbild, „Page 1 sur 16“. 3. Zwei Seiten weiter „Six mots de politesse“. 4. Zurück auf dem Startbildschirm bietet die Karte „Reprendre Un samedi en ville“ an, Seite 3 von 16, mit einem Fortschrittsbalken und der Schaltfläche „Continuer“.",
+     "legende": "Das Magazin steht auf dem Startbildschirm, und eine begonnene Ausgabe geht dort weiter, wo Sie aufgehört haben."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_accueil.gif",
+   "image_alt": "1. Der Startbildschirm der App: Die Karte „Le magazine“ zeigt das Titelbild der A1-Ausgabe „Un samedi en ville“, ein Abzeichen „Nouveau“ und die Schaltfläche „Lire“. 2. Die Ausgabe öffnet sich auf dem Titelbild, „Page 1 sur 16“. 3. Zwei Seiten weiter „Six mots de politesse“. 4. Zurück auf dem Startbildschirm bietet die Karte „Reprendre Un samedi en ville“ an, Seite 3 von 16, mit einem Fortschrittsbalken und der Schaltfläche „Continuer“.",
+   "image_legende": "Das Magazin steht auf dem Startbildschirm, und eine begonnene Ausgabe geht dort weiter, wo Sie aufgehört haben.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.9.0"
+  },
   {
    "version": "75.8.0",
    "date": "2026-12-25",
@@ -173,36 +207,6 @@
    "image_alt": "Drei Karten der Sammlung nebeneinander. 1. „Hond“, Hund: oben, neben dem roten Edelstein mit der 4, ein grauer Reiter „WORT“. 2. „Hënn“, die Mehrzahl: der Reiter sagt „FORM“, unter dem Namen eine kleine Zeile „Form von: Hond“, und oben rechts in der Ecke ein rundes Medaillon, das den Hund der Karte „Hond“ in Farbe zeigt. 3. „gefrot“, eine Form von „froen“ (fragen): Reiter „FORM“, Zeile „Form von: froen“, und ein graues Medaillon mit gestricheltem Ring, weil die Karte „froen“ noch nicht in der Sammlung ist.",
    "image_legende": "Ein Wort, seine Form mit der Karte des Wortes in der Ecke, und eine Form, deren Wort noch zu finden ist.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
-  },
-  {
-   "version": "75.3.0",
-   "date": "2026-12-23",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Die Steine der Karte fangen das Licht ein",
-       "texte": "Neigen Sie eine geöffnete Karte, und das Licht wandert wirklich um den großen Stein in der Ecke, den kleinen Stein oben und das Medaillon, die bisher flach wirkten. Sie müssen sie nicht mehr mit dem Finger berühren."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_volume.gif",
-     "alt": "Die geöffnete Karte „condamnéieren“, langsam von links nach rechts geneigt, daneben zwei Ausschnitte. 1. Nach links geneigt kommt das Licht von links: der große Stein in der Ecke ist links hell und rechts dunkel, das Medaillon ebenso. 2. Flach kehrt das Licht nach links oben zurück, dorthin, wo es gemalt ist. 3. Nach rechts geneigt wandert das Licht nach rechts oben, am gegenüberliegenden Rand des Steins leuchtet eine helle Sichel auf, und die Fassung des Medaillons wird auf einer Seite hell und auf der anderen dunkel.",
-     "legende": "Neigen Sie die Karte: das Licht wandert um die Steine und das Medaillon."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_volume.gif",
-   "image_alt": "Die geöffnete Karte „condamnéieren“, langsam von links nach rechts geneigt, daneben zwei Ausschnitte. 1. Nach links geneigt kommt das Licht von links: der große Stein in der Ecke ist links hell und rechts dunkel, das Medaillon ebenso. 2. Flach kehrt das Licht nach links oben zurück, dorthin, wo es gemalt ist. 3. Nach rechts geneigt wandert das Licht nach rechts oben, am gegenüberliegenden Rand des Steins leuchtet eine helle Sichel auf, und die Fassung des Medaillons wird auf einer Seite hell und auf der anderen dunkel.",
-   "image_legende": "Neigen Sie die Karte: das Licht wandert um die Steine und das Medaillon.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.3.0"
   }
  ]
 }

@@ -1,4 +1,28 @@
 {
+  "75.9.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Magazin steht auf dem Startbildschirm",
+            "texte": "Mit Titelbild, Titel und Niveau und einer Schaltfläche zum Lesen. Früher war es eine Zeile am unteren Rand; jetzt zeigt es sich wie die Karten zum Wiederholen und die Spiele."
+          },
+          {
+            "titre": "Eine begonnene Ausgabe geht dort weiter, wo Sie aufgehört haben",
+            "texte": "Die Karte nennt die Seite, zeigt sie auf einem Balken, und „Continuer“ öffnet die Ausgabe genau dort wieder."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. Der Startbildschirm der App: Die Karte „Le magazine“ zeigt das Titelbild der A1-Ausgabe „Un samedi en ville“, ein Abzeichen „Nouveau“ und die Schaltfläche „Lire“. 2. Die Ausgabe öffnet sich auf dem Titelbild, „Page 1 sur 16“. 3. Zwei Seiten weiter „Six mots de politesse“. 4. Zurück auf dem Startbildschirm bietet die Karte „Reprendre Un samedi en ville“ an, Seite 3 von 16, mit einem Fortschrittsbalken und der Schaltfläche „Continuer“.",
+        "legende": "Das Magazin steht auf dem Startbildschirm, und eine begonnene Ausgabe geht dort weiter, wo Sie aufgehört haben."
+      }
+    ]
+  },
   "75.8.0": {
     "intro": "",
     "sections": [

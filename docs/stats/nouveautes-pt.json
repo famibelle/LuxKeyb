@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.8.0",
+ "derniere_version": "75.9.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.9.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A revista está no ecrã inicial",
+       "texte": "Com a capa, o título e o nível, e um botão para a ler. Era uma linha no fundo do ecrã; agora mostra-se como os cartões a rever e os jogos."
+      },
+      {
+       "titre": "Um número começado retoma onde o deixou",
+       "texte": "O cartão indica a página, mostra-a numa barra, e « Continuer » reabre o número nesse ponto."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_accueil.gif",
+     "alt": "1. O ecrã inicial da aplicação: o cartão « Le magazine » mostra a capa do número A1 « Un samedi en ville », um selo « Nouveau » e o botão « Lire ». 2. O número abre na capa, « Page 1 sur 16 ». 3. Duas páginas depois, « Six mots de politesse ». 4. De volta ao ecrã inicial, o cartão propõe « Reprendre Un samedi en ville », página 3 de 16, com uma barra de progresso e o botão « Continuer ».",
+     "legende": "A revista vê-se no ecrã inicial, e um número começado retoma onde o deixou."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_accueil.gif",
+   "image_alt": "1. O ecrã inicial da aplicação: o cartão « Le magazine » mostra a capa do número A1 « Un samedi en ville », um selo « Nouveau » e o botão « Lire ». 2. O número abre na capa, « Page 1 sur 16 ». 3. Duas páginas depois, « Six mots de politesse ». 4. De volta ao ecrã inicial, o cartão propõe « Reprendre Un samedi en ville », página 3 de 16, com uma barra de progresso e o botão « Continuer ».",
+   "image_legende": "A revista vê-se no ecrã inicial, e um número começado retoma onde o deixou.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.9.0"
+  },
   {
    "version": "75.8.0",
    "date": "2026-12-25",
@@ -173,36 +207,6 @@
    "image_alt": "Três cartas da coleção lado a lado. 1. «Hond», cão: em cima, ao lado da pedra vermelha do 4, um separador cinzento «PALAVRA». 2. «Hënn», o plural: o separador diz «FORMA», por baixo do nome uma pequena linha «Forma de: Hond» e, no canto superior direito, um medalhão redondo que mostra a cores o cão da carta «Hond». 3. «gefrot», uma forma de «froen» (perguntar): separador «FORMA», linha «Forma de: froen» e um medalhão cinzento com um círculo tracejado, porque a carta «froen» ainda não está na coleção.",
    "image_legende": "Uma palavra, a sua forma com a carta da palavra no canto, e uma forma cuja palavra ainda está por encontrar.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
-  },
-  {
-   "version": "75.3.0",
-   "date": "2026-12-23",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "As pedras da carta captam a luz",
-       "texte": "Incline uma carta aberta e a luz gira mesmo à volta da pedra grande do canto, da pedra pequena de cima e do medalhão, que antes pareciam planos. Já não é preciso pousar o dedo em cima."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_volume.gif",
-     "alt": "A carta « condamnéieren » aberta, inclinada lentamente da esquerda para a direita, com duas ampliações ao lado. 1. Inclinada para a esquerda, a luz vem da esquerda: a pedra grande do canto fica clara à esquerda e escura à direita, e o medalhão também. 2. Na horizontal, a luz volta ao canto superior esquerdo, onde está pintada. 3. Inclinada para a direita, a luz passa para o canto superior direito, acende-se um crescente claro na borda oposta da pedra, e o aro do medalhão ilumina-se de um lado e apaga-se do outro.",
-     "legende": "Incline a carta: a luz gira à volta das pedras e do medalhão."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_volume.gif",
-   "image_alt": "A carta « condamnéieren » aberta, inclinada lentamente da esquerda para a direita, com duas ampliações ao lado. 1. Inclinada para a esquerda, a luz vem da esquerda: a pedra grande do canto fica clara à esquerda e escura à direita, e o medalhão também. 2. Na horizontal, a luz volta ao canto superior esquerdo, onde está pintada. 3. Inclinada para a direita, a luz passa para o canto superior direito, acende-se um crescente claro na borda oposta da pedra, e o aro do medalhão ilumina-se de um lado e apaga-se do outro.",
-   "image_legende": "Incline a carta: a luz gira à volta das pedras e do medalhão.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.3.0"
   }
  ]
 }

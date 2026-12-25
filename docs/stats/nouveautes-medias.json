@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.9.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_magazine_accueil.gif",
+        "alt": "1. L'accueil de l'application : la carte « Le magazine » montre la couverture du numéro A1 « Un samedi en ville », une pastille « Nouveau » et le bouton « Lire ». 2. Le numéro s'ouvre sur sa couverture, « Page 1 sur 16 ». 3. Deux pages plus loin, « Six mots de politesse ». 4. De retour sur l'accueil, la carte propose « Reprendre Un samedi en ville », page 3 sur 16, avec une barre d'avancement et le bouton « Continuer ».",
+        "legende": "Le magazine se voit sur l'accueil, et le numéro commencé se reprend où on l'a laissé."
+      }
+    ]
+  },
   "75.8.0": {
     "images": [
       {

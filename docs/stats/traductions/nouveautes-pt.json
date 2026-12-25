@@ -1,4 +1,28 @@
 {
+  "75.9.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A revista está no ecrã inicial",
+            "texte": "Com a capa, o título e o nível, e um botão para a ler. Era uma linha no fundo do ecrã; agora mostra-se como os cartões a rever e os jogos."
+          },
+          {
+            "titre": "Um número começado retoma onde o deixou",
+            "texte": "O cartão indica a página, mostra-a numa barra, e « Continuer » reabre o número nesse ponto."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. O ecrã inicial da aplicação: o cartão « Le magazine » mostra a capa do número A1 « Un samedi en ville », um selo « Nouveau » e o botão « Lire ». 2. O número abre na capa, « Page 1 sur 16 ». 3. Duas páginas depois, « Six mots de politesse ». 4. De volta ao ecrã inicial, o cartão propõe « Reprendre Un samedi en ville », página 3 de 16, com uma barra de progresso e o botão « Continuer ».",
+        "legende": "A revista vê-se no ecrã inicial, e um número começado retoma onde o deixou."
+      }
+    ]
+  },
   "75.8.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.8.0",
+ "derniere_version": "75.9.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.9.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le magazine est sur l'accueil",
+       "texte": "Sa couverture, son titre et son niveau, avec un bouton pour le lire. Il était annoncé par une ligne en bas de l'écran ; il se voit maintenant comme les cartes à revoir et les jeux."
+      },
+      {
+       "titre": "Un numéro commencé se reprend où vous l'avez laissé",
+       "texte": "La carte dit la page, la montre sur une barre, et « Continuer » rouvre le numéro à cet endroit."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_accueil.gif",
+     "alt": "1. L'accueil de l'application : la carte « Le magazine » montre la couverture du numéro A1 « Un samedi en ville », une pastille « Nouveau » et le bouton « Lire ». 2. Le numéro s'ouvre sur sa couverture, « Page 1 sur 16 ». 3. Deux pages plus loin, « Six mots de politesse ». 4. De retour sur l'accueil, la carte propose « Reprendre Un samedi en ville », page 3 sur 16, avec une barre d'avancement et le bouton « Continuer ».",
+     "legende": "Le magazine se voit sur l'accueil, et le numéro commencé se reprend où on l'a laissé."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_accueil.gif",
+   "image_alt": "1. L'accueil de l'application : la carte « Le magazine » montre la couverture du numéro A1 « Un samedi en ville », une pastille « Nouveau » et le bouton « Lire ». 2. Le numéro s'ouvre sur sa couverture, « Page 1 sur 16 ». 3. Deux pages plus loin, « Six mots de politesse ». 4. De retour sur l'accueil, la carte propose « Reprendre Un samedi en ville », page 3 sur 16, avec une barre d'avancement et le bouton « Continuer ».",
+   "image_legende": "Le magazine se voit sur l'accueil, et le numéro commencé se reprend où on l'a laissé.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.9.0"
+  },
   {
    "version": "75.8.0",
    "date": "2026-12-25",
@@ -173,36 +207,6 @@
    "image_alt": "Trois cartes du carnet côte à côte. 1. « Hond », chien : en haut, à côté de la gemme rouge du 4, un onglet gris « MOT ». 2. « Hënn », son pluriel : l'onglet dit « FORME », sous le nom une petite ligne « Forme de : Hond », et dans le coin en haut à droite un médaillon rond qui montre en couleur le chien de la carte « Hond ». 3. « gefrot », une forme de « froen » (demander) : onglet « FORME », ligne « Forme de : froen », et un médaillon gris entouré de tirets, parce que la carte « froen » n'est pas encore au carnet.",
    "image_legende": "Un mot, sa forme avec la carte du mot dans le coin, et une forme dont le mot reste à trouver.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
-  },
-  {
-   "version": "75.3.0",
-   "date": "2026-12-23",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Les pierres de la carte attrapent la lumière",
-       "texte": "Penchez une carte ouverte et la lumière tourne vraiment autour de la grosse pierre du coin, de la petite pierre du haut et du médaillon, qui avaient l'air plats. Il n'y a plus besoin de poser le doigt dessus."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_volume.gif",
-     "alt": "La carte « condamnéieren » ouverte, penchée lentement de gauche à droite, avec deux agrandissements à côté. 1. Penchée à gauche, la lumière vient de la gauche : la grosse pierre du coin est claire à gauche et sombre à droite, et le médaillon avec elle. 2. À plat, la lumière revient en haut à gauche, là où elle est peinte. 3. Penchée à droite, la lumière passe en haut à droite, un croissant clair s'allume sur le bord opposé de la pierre, et la lunette du médaillon s'éclaire d'un côté et s'éteint de l'autre.",
-     "legende": "Penchez la carte : la lumière tourne autour des pierres et du médaillon."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_volume.gif",
-   "image_alt": "La carte « condamnéieren » ouverte, penchée lentement de gauche à droite, avec deux agrandissements à côté. 1. Penchée à gauche, la lumière vient de la gauche : la grosse pierre du coin est claire à gauche et sombre à droite, et le médaillon avec elle. 2. À plat, la lumière revient en haut à gauche, là où elle est peinte. 3. Penchée à droite, la lumière passe en haut à droite, un croissant clair s'allume sur le bord opposé de la pierre, et la lunette du médaillon s'éclaire d'un côté et s'éteint de l'autre.",
-   "image_legende": "Penchez la carte : la lumière tourne autour des pierres et du médaillon.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.3.0"
   }
  ]
 }
