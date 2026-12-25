@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.12.0] - 2026-12-25
+
+### ✨ Améliorations
+
+- **On voit quels numéros sont déjà sur le téléphone** : un petit nuage sur la couverture, sur l'accueil, tant que le numéro reste à faire venir du site. Il disparaît une fois le numéro téléchargé.
+
 ## [75.11.0] - 2026-12-25
 
 ### ✨ Nouveautés
