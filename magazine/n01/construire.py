@@ -32,7 +32,7 @@ PAR = {w: (n, art(a, w), f) for n, a, w, f in ANIMAUX}
 pages = []
 
 # 1 couverture
-pages.append(couverture(('#FFC72E', '#C41627', '#3A1A08'), 'Enfants', 'Le magazine pour jouer en luxembourgeois', 'N° 1 · Mensuel · Gratuit', 'Les animaux !', ['Un théâtre à découper', 'Quel animal es-tu ?', 'Dessine un chien'], 'conzefenn_haut', 0,
+pages.append(couverture(('#FFC72E', '#C41627', '#3A1A08'), 'Enfants', 'Le magazine pour jouer en luxembourgeois', 'N° 1 · Décembre 2026 · Mensuel · Gratuit', 'Les animaux !', ['Un théâtre à découper', 'Quel animal es-tu ?', 'Dessine un chien'], 'conzefenn_haut', 0,
     sol(94, 266, 62, 4) + une.cheval(92, 196, 150) + sol(172, 275, 27) + une.chien(168, 246, 62) + sol(39, 284, 23) + une.chat(38, 262, 50) + sol(112, 288, 15) + une.lapin(112, 268, 42) + une.hirondelle(180, 98, 30)))
 
 # 2 bienvenue et sommaire

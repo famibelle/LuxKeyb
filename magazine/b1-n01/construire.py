@@ -39,7 +39,7 @@ R = lambda x, r: f'M{x-r} 30.1a{r} {r} 0 1 0 {2*r} 0a{r} {r} 0 1 0 {-2*r} 0Z'
 # les pneus se posent sur la silhouette, sans être coupés par son contour
 PNEUS = ''.join(f'<path d="{R(x, 18.5)}{R(x, 14.3)}" transform="translate({a} {b})" fill="{c}" fill-rule="evenodd"/>' for x in (-31.1, 30.6) for a, b, c in ((.3, .5, papier.TRANCHE), (0, 0, '#4B4A50'), (.3, .3, '#2B2A2E')))
 VELO = decoupe('velo', 105, 210, 168, '#D7263D') + f'<g transform="translate(105 210) scale(1.68)">{PNEUS}</g>'
-une = couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le magazine pour discuter en luxembourgeois', 'N° 1 · Mensuel · Gratuit', 'Une rue sans voitures', ['Pour ou contre ?', 'Le verbe attend la fin', 'Six phrases à écouter'], 'pafendall_commun', 96,
+une = couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le magazine pour discuter en luxembourgeois', 'N° 1 · Décembre 2026 · Mensuel · Gratuit', 'Une rue sans voitures', ['Pour ou contre ?', 'Le verbe attend la fin', 'Six phrases à écouter'], 'pafendall_commun', 96,
     sol(106, 285, 92, 4) + VELO)
 pages.append(une.replace('height:297mm;object-fit:cover">', 'height:201mm;object-fit:cover;object-position:12% 100%">', 1))
 

@@ -13,7 +13,7 @@ sys.path.insert(0, str(ICI.parent))
 from adultes import *
 pages = []
 # 1 couverture
-pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le magazine pour débuter en luxembourgeois', 'N° 1 · Mensuel · Gratuit', 'Un samedi en ville', ['À la boulangerie', 'Le n qui disparaît', 'Douze cartes à découper'], 'stad_haut', 0,
+pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le magazine pour débuter en luxembourgeois', 'N° 1 · Décembre 2026 · Mensuel · Gratuit', 'Un samedi en ville', ['À la boulangerie', 'Le n qui disparaît', 'Douze cartes à découper'], 'stad_haut', 0,
     sol(98, 286, 70) + tram(98, 220, 142)))
 
 # 2 édito et sommaire

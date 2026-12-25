@@ -129,6 +129,7 @@ Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.
 | Raconter l'histoire du lieu | La moitié de la page de la carte |
 | Un Flashcode pour recevoir la carte | Un par numéro, jamais modifié |
 | Un magazine mensuel, dans toutes les séries | « Mensuel » sur la couverture |
+| Le mois sur chaque magazine | « N° 2 · Janvier 2027 · Mensuel · Gratuit » en haut de la couverture ; hors-série : « Hors-série · Janvier 2027 · Gratuit ». Les n° 1 sont de décembre 2026 |
 | Uniquement des phrases issues de lod.lu | Aucune phrase luxembourgeoise inventée, au mot près |
 | Les voyelles et consonnes avec UNITED ZOHA | Expliquer, puis donner la formule |
 

@@ -29,7 +29,7 @@ def an(x, y, pt, l):
             + t('fill="#FFE9A6"') + '<g transform="translate(.5 .6)">' + t('fill="#F5B92E"') + '</g>' + t('fill="url(#ugrain)" opacity=".13" style="mix-blend-mode:multiply"'))
 NEIGE = 'M-4 284C20 280 44 285 72 283S120 281 146 284S190 280 214 283V301H-4Z'
 lod("mir wënschen Iech e gudde Rutsch an d'neit Joer!")
-pages.append(couverture(('#0E5C73', '#FFD76A', '#FFF6E0'), 'Niveau A1', 'Le magazine pour débuter en luxembourgeois', f'Hors-série {AN} · Gratuit', 'E gudde Rutsch!', ['Souhaiter la bonne année', 'Dire la date en luxembourgeois', f'Le calendrier {AN} à détacher'], 'stad_nouvelan_haut', 0,
+pages.append(couverture(('#0E5C73', '#FFD76A', '#FFF6E0'), 'Niveau A1', 'Le magazine pour débuter en luxembourgeois', f'Hors-série · Janvier {AN} · Gratuit', 'E gudde Rutsch!', ['Souhaiter la bonne année', 'Dire la date en luxembourgeois', f'Le calendrier {AN} à détacher'], 'stad_nouvelan_haut', 0,
     en_hiver(LEA, 68, 247, 1.42, '#F2B632', geste='salut') + en_hiver(TOM, 144, 247, 1.42, '#C41627', True, 'salut') + an(105, 284, 62, 172)
     + f'<path d="{NEIGE}" transform="translate(0 -1.6)" fill="#0A1020" opacity=".25"/><path d="{NEIGE}" fill="#F4F7FF"/>'))
 

@@ -35,3 +35,10 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 - Les coutumes du 1er janvier : luxembourg.public.lu, « New Year's Celebrations ».
 - Le petit cadeau du Nouvel An, Liichtmëssdag, Buergsonndeg (premier dimanche de carême), Bretzelsonndeg (quatrième) : « À propos des fêtes et traditions au Luxembourg », Service information et presse.
 - Fête des mères, deuxième dimanche de juin ; procession dansante, mardi de Pentecôte : phrases du LOD.
+
+## Le Breedewee (enfants, hors-série 2027)
+- Nom français « rue Large », ville haute : notice Wikidata de la rue Large, et l'adresse de la Maison Breedewee, 9 rue Large *(extrait)*.
+- 1632, la porte de la montée du Grund (« Porte espagnole ») remplace une porte médiévale : Institut national pour le patrimoine architectural, inpa.public.lu, « Porte espagnole » *(extrait)*. Aucune source lue ne dit que c'est la porte du Breedewee : date pas imprimée.
+- La ruelle sous une porte de pierre : photos de `references/paysages/` (« breedewee-ruelle-porte », « breedewee-porte-rue-large »).
+- 1994, vieux quartiers et fortifications : luxembourg.public.lu, « Patrimoine Unesco ».
+- Wee, « chemin » : dictionnaire du LOD.

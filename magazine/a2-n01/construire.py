@@ -14,7 +14,7 @@ from adultes import *
 pages = []
 
 # 1 couverture
-pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le magazine pour avancer en luxembourgeois', 'N° 1 · Mensuel · Gratuit', 'Un week-end au vert', ['Raconter hier', 'Demander son chemin', 'Douze cartes à découper'], 'veianen_haut', 96,
+pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le magazine pour avancer en luxembourgeois', 'N° 1 · Décembre 2026 · Mensuel · Gratuit', 'Un week-end au vert', ['Raconter hier', 'Demander son chemin', 'Douze cartes à découper'], 'veianen_haut', 96,
     route(261) + sol(92, 278, 70) + bus(90, 218, 134)))
 
 # 2 édito et sommaire
