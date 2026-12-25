@@ -2221,15 +2221,49 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     /** La couverture d'un numéro, ou sa place creusée le temps qu'elle vienne. */
-    private fun couvertureMagazine(image: Bitmap?, largeur: Int, hauteur: Int) =
-        ImageView(this).apply {
+    /**
+     * La couverture du numéro, et le nuage quand il n'est pas encore sur le
+     * téléphone (75.12.0, demande du propriétaire).
+     *
+     * Un numéro ne part du site que lorsqu'on le demande, et la carte ne le
+     * disait pas : « Lire » promettait une lecture immédiate là où il y a
+     * 7 Mo à faire venir. Le nuage à la flèche le dit sans un mot, comme
+     * toutes les bibliothèques le font, et il disparaît une fois le numéro
+     * posé sur le téléphone.
+     */
+    private fun couvertureMagazine(
+        image: Bitmap?, largeur: Int, hauteur: Int, aTelecharger: Boolean = false
+    ): View {
+        val couverture = ImageView(this).apply {
             scaleType = ImageView.ScaleType.FIT_CENTER
             if (image != null) setImageBitmap(image)
             else background = Matiere.creux(this@SettingsActivity, 3f)
-            layoutParams = LinearLayout.LayoutParams(enDp(largeur), enDp(hauteur)).apply {
-                rightMargin = enDp(14)
-            }
         }
+        val dehors = LinearLayout.LayoutParams(enDp(largeur), enDp(hauteur)).apply {
+            rightMargin = enDp(14)
+        }
+        if (!aTelecharger) return couverture.apply { layoutParams = dehors }
+        // La pastille suit la couverture : la même part de l'image, qu'elle
+        // soit montrée en 72 ou en 96 dp.
+        val pastille = (largeur / 3.4f).toInt().coerceIn(22, 30)
+        return FrameLayout(this).apply {
+            layoutParams = dehors
+            addView(couverture, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+            addView(ImageView(this@SettingsActivity).apply {
+                setImageResource(R.drawable.ic_nuage_telecharger)
+                val marge = enDp(5)
+                setPadding(marge, marge, marge, marge)
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(0xCC1A1A1A.toInt())
+                }
+                contentDescription = getString(R.string.mag_telecharger)
+            }, FrameLayout.LayoutParams(
+                enDp(pastille), enDp(pastille), Gravity.BOTTOM or Gravity.END
+            ).apply { bottomMargin = enDp(6); rightMargin = enDp(6) })
+        }
+    }
 
     /**
      * La carte du magazine sur l'accueil (75.9.0, l'idée vient de KreyolKeyb
@@ -2308,12 +2342,14 @@ class SettingsActivity : AppCompatActivity() {
             val reprise = Magazine.derniereLecture(this)?.takeIf { !it.finie() }
             val aDecouvrir = if (reprise == null) Magazine.misEnAvant(this) else null
             val neuf = aDecouvrir != null && !Magazine.estOuvert(this, aDecouvrir)
-            val couverture = Magazine.couverture(this, (reprise?.numero ?: aDecouvrir) ?: return@Thread)
+            val montre = (reprise?.numero ?: aDecouvrir) ?: return@Thread
+            val couverture = Magazine.couverture(this, montre)
+            val aTelecharger = !Magazine.estTelecharge(this, montre)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 carte.removeView(esquisse)
-                if (reprise != null) remplirReprise(carte, reprise, couverture)
-                else remplirADecouvrir(carte, aDecouvrir!!, couverture, neuf)
+                if (reprise != null) remplirReprise(carte, reprise, couverture, aTelecharger)
+                else remplirADecouvrir(carte, aDecouvrir!!, couverture, neuf, aTelecharger)
                 carte.addView(texteAccueil(
                     getString(R.string.mag_accueil_tous, tous.size), 14f,
                     Color.parseColor("#1976D2")
@@ -2328,14 +2364,14 @@ class SettingsActivity : AppCompatActivity() {
 
     /** Un numéro commencé : où l'on s'est arrêté, et de quoi continuer. */
     private fun remplirReprise(
-        carte: LinearLayout, lecture: Magazine.Lecture, couverture: Bitmap?
+        carte: LinearLayout, lecture: Magazine.Lecture, couverture: Bitmap?, aTelecharger: Boolean
     ) {
         val n = lecture.numero
         val encre = Matiere.couleur(Matiere.ENCRE)
         val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
         carte.addView(LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            addView(couvertureMagazine(couverture, 72, 102))
+            addView(couvertureMagazine(couverture, 72, 102, aTelecharger))
             addView(LinearLayout(this@SettingsActivity).apply {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(
@@ -2375,13 +2411,14 @@ class SettingsActivity : AppCompatActivity() {
 
     /** Un numéro à découvrir : la couverture en grand, le niveau, « Lire ». */
     private fun remplirADecouvrir(
-        carte: LinearLayout, n: Magazine.Numero, couverture: Bitmap?, neuf: Boolean
+        carte: LinearLayout, n: Magazine.Numero, couverture: Bitmap?, neuf: Boolean,
+        aTelecharger: Boolean
     ) {
         val encre = Matiere.couleur(Matiere.ENCRE)
         val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
         carte.addView(LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            addView(couvertureMagazine(couverture, 96, 136))
+            addView(couvertureMagazine(couverture, 96, 136, aTelecharger))
             addView(LinearLayout(this@SettingsActivity).apply {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(
