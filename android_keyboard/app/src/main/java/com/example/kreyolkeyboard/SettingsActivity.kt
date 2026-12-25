@@ -1758,13 +1758,18 @@ class SettingsActivity : AppCompatActivity() {
         }
         // Le magazine : seize pages par mois, qu'on lit une fois et qu'on
         // garde. Une porte en pied d'accueil comme le guide, et non un onglet,
-        // qui est une destination quotidienne.
-        mainLayout.addView(createReferenceLink(
-            "📖", getString(R.string.mag_lien_titre),
-            getString(R.string.mag_lien_resume),
-            SheetFragment.PAGE_MAGAZINE
-        ))
-        mainLayout.addView(createSpacing(8))
+        // qui est une destination quotidienne. En mode « Aujourd'hui », la
+        // carte du magazine dit déjà tout ce que cette ligne disait, et mieux
+        // (le numéro en cours, sa couverture, « Tous les numéros ») : garder
+        // les deux, c'est annoncer le magazine deux fois sur le même écran.
+        if (!modeAujourdhui) {
+            mainLayout.addView(createReferenceLink(
+                "📖", getString(R.string.mag_lien_titre),
+                getString(R.string.mag_lien_resume),
+                SheetFragment.PAGE_MAGAZINE
+            ))
+            mainLayout.addView(createSpacing(8))
+        }
         // Une seule porte pour l'aide : le guide à lire et la visite guidée
         // étaient deux lignes voisines, et le guide ne parle ni de la dictée
         // ni des cartes. Les deux vivent dans [ouvrirSommaireVisite].

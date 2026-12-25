@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.12.1] - 2026-12-25
+
+### 🐛 Corrections
+
+- **Le magazine n'est plus annoncé deux fois sur l'accueil** : la ligne « Wuertschatz, le magazine » en bas d'écran faisait doublon avec la carte du magazine, qui montre déjà la couverture, le numéro en cours et tous les numéros.
+
 ## [75.12.0] - 2026-12-25
 
 ### ✨ Améliorations

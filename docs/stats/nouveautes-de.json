@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.12.0",
+ "derniere_version": "75.12.1",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.12.1",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Das Magazin wird auf dem Startbildschirm nicht mehr zweimal angekündigt",
+       "texte": "Die Zeile „Wuertschatz, das Magazin“ am unteren Rand doppelte die Magazinkarte, die schon das Titelbild, die begonnene Ausgabe und alle Ausgaben zeigt."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_une_fois.png",
+     "alt": "Der untere Teil des Startbildschirms, vorher und nachher. Links „Vorher“: unter dem Kasten „Tipp der Woche“ folgen drei Zeilen, „Wuertschatz, das Magazin“, „Hilfe“ und „Über“. Rechts „Nachher“: die Magazinzeile ist weg, es bleiben nur „Hilfe“ und „Über“.",
+     "legende": "Die Magazinkarte weiter oben auf dem Startbildschirm sagt bereits alles, was diese Zeile sagte."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_une_fois.png",
+   "image_alt": "Der untere Teil des Startbildschirms, vorher und nachher. Links „Vorher“: unter dem Kasten „Tipp der Woche“ folgen drei Zeilen, „Wuertschatz, das Magazin“, „Hilfe“ und „Über“. Rechts „Nachher“: die Magazinzeile ist weg, es bleiben nur „Hilfe“ und „Über“.",
+   "image_legende": "Die Magazinkarte weiter oben auf dem Startbildschirm sagt bereits alles, was diese Zeile sagte.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
+  },
   {
    "version": "75.12.0",
    "date": "2026-12-25",
@@ -165,40 +195,6 @@
    "image_alt": "1. Ein quer gehaltenes Tablet, das Magazin auf zwei Seiten nebeneinander geöffnet: links das Kreuzworträtsel, rechts die Kartenseite, Text in normaler Größe. 2. Dieselben Seiten nach zweimal A+: der Text ist deutlich größer, und die Leiste darunter sagt „Taille du texte 130 %“. 3. Nach „Ganze Seite“: beide Seiten vollständig, genau wie gedruckt, mit Gittern und Kästen, und die Schriftgröße ist ausgegraut, weil sie nicht mehr wirkt.",
    "image_legende": "Die Schrift lässt sich einstellen, und die gedruckte Seite bleibt eine Schaltfläche entfernt.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.8.0"
-  },
-  {
-   "version": "75.7.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Das Magazin mit dem Finger blättern",
-       "texte": "Ein Wischen geht zur nächsten Seite, ein Wischen zurück kommt zurück, und ein Zoomgriff vergrößert."
-      },
-      {
-       "titre": "Handy quer, Doppelseite",
-       "texte": "Drehen Sie das Handy, und die Ausgabe öffnet sich auf zwei gegenüberliegenden Seiten, wie auf Papier. Hochkant wird die Seite weiterhin auf die Breite Ihres Bildschirms neu gesetzt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_gestes.gif",
-     "alt": "1. Die Titelseite der A1-Ausgabe „Un samedi en ville“, bildschirmfüllend. 2. Die Seite „Six mots de politesse“: der Text nimmt die ganze Breite ein. 3. Die Kreuzworträtselseite: das Gitter über die ganze Breite. 4. Das Handy quer: die Seiten 14 und 15 nebeneinander wie auf Papier, unten „Un samedi en ville · Pages 14 et 15 sur 16“.",
-     "legende": "Hochkant blättert der Finger; quer öffnet sich das Magazin als Doppelseite."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_gestes.gif",
-   "image_alt": "1. Die Titelseite der A1-Ausgabe „Un samedi en ville“, bildschirmfüllend. 2. Die Seite „Six mots de politesse“: der Text nimmt die ganze Breite ein. 3. Die Kreuzworträtselseite: das Gitter über die ganze Breite. 4. Das Handy quer: die Seiten 14 und 15 nebeneinander wie auf Papier, unten „Un samedi en ville · Pages 14 et 15 sur 16“.",
-   "image_legende": "Hochkant blättert der Finger; quer öffnet sich das Magazin als Doppelseite.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.7.0"
   }
  ]
 }

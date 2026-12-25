@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.12.1": {
+    "images": [
+      {
+        "image": "Screenshots/lux_magazine_une_fois.png",
+        "alt": "Le bas de l'accueil, avant et après. À gauche, « Avant » : sous l'encart « Astuce de la semaine » viennent trois lignes, « Wuertschatz, le magazine », « Aide » et « À propos ». À droite, « Après » : la ligne du magazine a disparu, il ne reste que « Aide » et « À propos ».",
+        "legende": "La carte du magazine, plus haut sur l'accueil, dit déjà tout ce que disait cette ligne."
+      }
+    ]
+  },
   "75.12.0": {
     "images": [
       {
