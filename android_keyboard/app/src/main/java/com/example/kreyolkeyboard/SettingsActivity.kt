@@ -102,6 +102,7 @@ import com.example.kreyolkeyboard.carnet.Pochette
 import com.example.kreyolkeyboard.carnet.Series
 import com.example.kreyolkeyboard.carnet.Etapes
 import com.example.kreyolkeyboard.carnet.Dechirure
+import com.example.kreyolkeyboard.carnet.VignetteSachet
 import com.example.kreyolkeyboard.zuelen.ZuelenData
 import com.example.kreyolkeyboard.zuelen.ZuelenDifficulty
 import com.example.kreyolkeyboard.zuelen.ZuelenQuestion
@@ -2506,29 +2507,42 @@ class SettingsActivity : AppCompatActivity() {
             }
             return
         }
-        val kraft = JeuCarte.PAPIER.couleur
-        (carte.background as? GradientDrawable)?.colors =
-            intArrayOf(KRAFT_CLAIR, kraft, KRAFT_SOMBRE)
-        carte.addView(etiquette(OR_POCHETTE))
-        carte.addView(View(this).apply {
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, enDp(3))
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.LINE
-                // Le pas des pointillés de la vraie pochette : 7 et 6.
-                setStroke(enDp(2), 0xCCFFFFFF.toInt(), enDp(7).toFloat(), enDp(6).toFloat())
-            }
-        })
-        carte.addView(texteAccueil(getString(R.string.sa_un_mot_vous_attend), 20f, Color.WHITE, gras = true).apply {
-            setPadding(0, enDp(12), 0, 0)
-        })
-        // Trois indices plutôt qu'une consigne : la rareté du mot, sa longueur
-        // et le fait qu'on ne l'a jamais écrit disent assez pour donner envie
-        // de déchirer, sans rien livrer du mot. Tant que le fil n'a pas lu le
-        // tirage, la carte garde la consigne.
-        carte.addView(texteAccueil(
-            indicesPochette ?: getString(R.string.sa_dechirez_la_pochette), 14f, 0xFFE9DCD6.toInt()))
-        carte.addView(boutonAccueil(getString(R.string.sa_ouvrir_la_pochette), Color.WHITE, kraft) {
-            ouvrirPochetteDuMotDuJour { garnirCarteDuMotDuJour(carte, tvMot, tvGlose) }
+        // Le sachet se montre au lieu de se dire (75.11.0, idée reprise de
+        // l'accueil de KreyolKeyb) : la carte annonçait sa pochette sur un
+        // aplat brun à pointillés, alors que l'objet qu'on va déchirer est
+        // déjà dessiné dans l'application. La carte redevient donc du papier
+        // blanc, comme les autres, et porte le sachet.
+        (carte.background as? GradientDrawable)?.let { fond ->
+            fond.colors = null
+            fond.setColor(Color.WHITE)
+        }
+        carte.addView(etiquette(Color.parseColor(Encres.ORANGE)))
+        val largeurSachet = enDp(96)
+        val hauteurSachet = (largeurSachet * 1.42f).toInt()
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(VignetteSachet(this@SettingsActivity, MotDuJour.TITRE_POCHETTE),
+                LinearLayout.LayoutParams(largeurSachet, hauteurSachet).apply { rightMargin = enDp(14) })
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_VERTICAL
+                addView(texteAccueil(getString(R.string.sa_un_mot_vous_attend), 19f,
+                    Matiere.couleur(Matiere.ENCRE), gras = true))
+                // Trois indices plutôt qu'une consigne : la rareté du mot, sa
+                // longueur et le fait qu'on ne l'a jamais écrit disent assez
+                // pour donner envie de déchirer, sans rien livrer du mot.
+                // Tant que le fil n'a pas lu le tirage, la carte garde la
+                // consigne.
+                addView(texteAccueil(
+                    indicesPochette ?: getString(R.string.sa_dechirez_la_pochette), 14f,
+                    Matiere.couleur(Matiere.ENCRE_ATTENUEE)).apply {
+                    setPadding(0, enDp(4), 0, 0)
+                })
+                addView(boutonAccueil(getString(R.string.sa_ouvrir_la_pochette),
+                    Dechirure.SACHET, Color.WHITE) {
+                    ouvrirPochetteDuMotDuJour { garnirCarteDuMotDuJour(carte, tvMot, tvGlose) }
+                })
+            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         })
         carte.setOnClickListener {
             ouvrirPochetteDuMotDuJour { garnirCarteDuMotDuJour(carte, tvMot, tvGlose) }

@@ -1229,7 +1229,7 @@ class Dechirure(
          * (`#ED2939`, celui des puces de suggestion), et non le vert d'un
          * sachet du commerce. On reprend la matière, pas la marque.
          */
-        private const val SACHET = 0xFFED2939.toInt()
+        internal const val SACHET = 0xFFED2939.toInt()
 
         /**
          * Le nom du jeu sur le sachet d'une carte en papier : la marque du jeu
