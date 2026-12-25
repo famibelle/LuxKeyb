@@ -1,4 +1,24 @@
 {
+  "75.12.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Das Magazin wird auf dem Startbildschirm nicht mehr zweimal angekündigt",
+            "texte": "Die Zeile „Wuertschatz, das Magazin“ am unteren Rand doppelte die Magazinkarte, die schon das Titelbild, die begonnene Ausgabe und alle Ausgaben zeigt."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Der untere Teil des Startbildschirms, vorher und nachher. Links „Vorher“: unter dem Kasten „Tipp der Woche“ folgen drei Zeilen, „Wuertschatz, das Magazin“, „Hilfe“ und „Über“. Rechts „Nachher“: die Magazinzeile ist weg, es bleiben nur „Hilfe“ und „Über“.",
+        "legende": "Die Magazinkarte weiter oben auf dem Startbildschirm sagt bereits alles, was diese Zeile sagte."
+      }
+    ]
+  },
   "75.12.0": {
     "intro": "",
     "sections": [

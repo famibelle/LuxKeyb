@@ -1,9 +1,39 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.12.0",
+ "derniere_version": "75.12.1",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.12.1",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "A revista já não é anunciada duas vezes no ecrã inicial",
+       "texte": "A linha «Wuertschatz, a revista» no fundo do ecrã repetia o cartão da revista, que já mostra a capa, o número começado e todos os números."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_une_fois.png",
+     "alt": "A parte de baixo do ecrã inicial, antes e depois. À esquerda, «Antes»: por baixo da caixa «Dica da semana» vêm três linhas, «Wuertschatz, a revista», «Ajuda» e «Sobre». À direita, «Depois»: a linha da revista desapareceu, ficam só «Ajuda» e «Sobre».",
+     "legende": "O cartão da revista, mais acima no ecrã inicial, já diz tudo o que essa linha dizia."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_une_fois.png",
+   "image_alt": "A parte de baixo do ecrã inicial, antes e depois. À esquerda, «Antes»: por baixo da caixa «Dica da semana» vêm três linhas, «Wuertschatz, a revista», «Ajuda» e «Sobre». À direita, «Depois»: a linha da revista desapareceu, ficam só «Ajuda» e «Sobre».",
+   "image_legende": "O cartão da revista, mais acima no ecrã inicial, já diz tudo o que essa linha dizia.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
+  },
   {
    "version": "75.12.0",
    "date": "2026-12-25",
@@ -165,40 +195,6 @@
    "image_alt": "1. Um tablet deitado, a revista aberta em duas páginas lado a lado: à esquerda as palavras cruzadas, à direita a página da carta, o texto no tamanho normal. 2. As mesmas páginas após dois toques em A+: o texto está bem maior, e a barra em baixo indica «Taille du texte 130 %». 3. Depois de «Página inteira»: as duas páginas completas tal como são impressas, grelhas e caixas incluídas, com o tamanho do texto esbatido porque já não atua.",
    "image_legende": "O texto regula-se, e a página impressa fica a um botão de distância.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.8.0"
-  },
-  {
-   "version": "75.7.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Folhear a revista com o dedo",
-       "texte": "Um deslize passa à página seguinte, um deslize para trás regressa, e um gesto de pinça amplia."
-      },
-      {
-       "titre": "Telemóvel deitado, página dupla",
-       "texte": "Vire o telemóvel e o número abre-se em duas páginas lado a lado, como no papel. Ao alto, a página continua refeita à largura do seu ecrã."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_gestes.gif",
-     "alt": "1. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 2. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã. 3. A página das palavras cruzadas: a grelha em toda a largura. 4. O telemóvel deitado: as páginas 14 e 15 lado a lado como no papel, e em baixo «Un samedi en ville · Pages 14 et 15 sur 16».",
-     "legende": "Ao alto folheia-se com o dedo; deitado, a revista abre-se em página dupla."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_gestes.gif",
-   "image_alt": "1. A capa do número A1 «Un samedi en ville», em ecrã inteiro. 2. A página «Six mots de politesse»: o texto ocupa toda a largura do ecrã. 3. A página das palavras cruzadas: a grelha em toda a largura. 4. O telemóvel deitado: as páginas 14 e 15 lado a lado como no papel, e em baixo «Un samedi en ville · Pages 14 et 15 sur 16».",
-   "image_legende": "Ao alto folheia-se com o dedo; deitado, a revista abre-se em página dupla.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.7.0"
   }
  ]
 }

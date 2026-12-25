@@ -1,4 +1,24 @@
 {
+  "75.12.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The magazine is no longer announced twice on the home screen",
+            "texte": "The “Wuertschatz, the magazine” line at the bottom of the screen duplicated the magazine card, which already shows the cover, the issue you are reading and every issue."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The bottom of the home screen, before and after. On the left, “Before”: below the “Tip of the week” box come three lines, “Wuertschatz, the magazine”, “Help” and “About”. On the right, “After”: the magazine line is gone, only “Help” and “About” remain.",
+        "legende": "The magazine card, higher up on the home screen, already says everything that line said."
+      }
+    ]
+  },
   "75.12.0": {
     "intro": "",
     "sections": [
