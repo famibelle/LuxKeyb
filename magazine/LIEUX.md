@@ -23,3 +23,15 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 - La muraille, « vers 1400 » : la porte est attestée en 1395 (neimënster), l'UNESCO dit XVe siècle (évaluation 699).
 - 1994 : luxembourg.public.lu, « Patrimoine Unesco ».
 - 2004 : rapport d'activité 2021 de neimënster, gouvernement.lu.
+
+## Le Dumontshaff (A1, hors-série 2027)
+- Zone naturelle à Schifflange, sentier nature, cigogne blanche parmi les espèces rares : portail de l'environnement, environnement.public.lu, « Le sentier nature et forêt Dumontshaff » *(extrait)*.
+- 2005, l'Alzette renaturée ; débordements dans les prés : projet de règlement grand-ducal de 2022, conseil-etat.public.lu *(extrait)*.
+- 24 étapes sur le sentier, tour d'observation, Natura 2000 : Visit Luxembourg *(extrait)*.
+- La longueur du sentier diffère selon les sources (4,4 ou 4,83 km) : pas imprimée. Le statut de réserve naturelle n'est pas confirmé (« future réserve » en 2021) : on écrit « zone naturelle ».
+
+## Les fêtes de l'année (A1, hors-série 2027)
+- Les onze jours fériés de 2027 : luxembourg.public.lu, « Jours fériés légaux ».
+- « Alles Guddes am neie Joer », « Vill Gléck am neie Joer », le vœu rimé, les visites du 1er janvier : luxembourg.public.lu, « New Year's Celebrations ».
+- Le « neit Jäerchen », Liichtmëssdag, Buergsonndeg (premier dimanche de carême), Bretzelsonndeg (quatrième) : « À propos des fêtes et traditions au Luxembourg », Service information et presse.
+- Fête des mères, deuxième dimanche de juin ; procession dansante, mardi de Pentecôte : phrases du LOD.

@@ -192,3 +192,15 @@ def dame(geste='bas'):
 QUI = dict(lea=lea, tom=tom, vendeur=vendeur, dame=dame)
 def perso(qui, x, y, k=1, inv=False, geste='bas'):
     return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{QUI[qui](geste, inv) if qui == 'vendeur' else QUI[qui](geste)}</g>'
+
+# ---------- la tenue d'hiver ----------
+def echarpe(c):
+    f = eclaircir(c, -.22)
+    return pose('M4-15L10-13L11.5 8L5 9Z', f) + fil('M5.4 5.5L11.2 4.6M5.2 1.5L11 .8', eclaircir(c, .55), .9) + pose('M-9-21Q0-15 9.6-21Q12-17 10-12.4Q0-6-10-12.4Q-12-17-9-21Z', c) + fil('M-9.4-16.6Q0-10.6 10-16.6', f, .6)
+def bonnet(c):
+    f = eclaircir(c, -.22)
+    return ('<g transform="translate(0 1.4)">' + pose('M-10.2-45C-11.6-58 -5-63 .4-63C6.6-63 12-57 10.8-45Z', c) + fil('M-5.4-47Q-6.4-56-2.4-62M.3-47V-62.4M6-47Q7-56 3.2-62', f, .6)
+            + pose('M-11.4-48.6Q0-51.4 11.8-48.6L11.4-43Q0-45.8-11-43Z', '#FFF3DC') + pose('M-3.6-63.6A4 4 0 1 1 4.4-63.6A4 4 0 1 1-3.6-63.6Z', '#FFFBF2') + '</g>')
+def en_hiver(qui, x, y, k=1, c='#F2B632', inv=False, geste='bas', tete_nue=False):
+    """Un personnage avec son écharpe, et son bonnet s'il est dehors."""
+    return perso(qui, x, y, k, inv, geste) + f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{echarpe(c)}{"" if tete_nue else bonnet(c)}</g>'

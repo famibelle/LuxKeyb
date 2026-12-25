@@ -61,7 +61,8 @@ def numero(nom):
     if len(lu) != voulus: ko.append(f'{len(lu)} codes lus sur {voulus}')
     flash = {c for c in lu if c.startswith('LUXKEYB:')}
     if any(not c.startswith('LUXKEYB:C:') for c in flash): ko.append('code réservé : ne jamais le publier')
-    serie, n = re.fullmatch(r'((?:[a-z]\d-)?n)(\d\d)', nom).groups(); paru = SITE / pdf.name; avant = SITE / f'wuertschatz-{serie}{int(n)-1:02}.pdf'
+    # un hors-série (a1-hs2027) se compare au premier numéro de sa série, dont il reprend la mise en page
+    serie, sorte, n = re.fullmatch(r'((?:[a-z]\d-)?)(n|hs)(\d+)', nom).groups(); paru = SITE / pdf.name; avant = SITE / f'wuertschatz-{serie}n{int(n)-1 if sorte == "n" else 1:02}.pdf'
     if paru.exists():
         old = rendu(paru, tmp / 'avant', 110)
         dit.append('pages différentes du site : ' + (', '.join(str(i) for i, (x, y) in enumerate(zip(im, old), 1) if ecart(x, y) > .0002) or 'aucune'))

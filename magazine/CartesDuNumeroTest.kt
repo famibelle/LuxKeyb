@@ -29,7 +29,9 @@ class CartesDuNumeroTest {
         assumeTrue(dossier != null)
         val ctx = RuntimeEnvironment.getApplication()
         Carnet.vider(ctx); Carnet.basculeDesLieux(ctx); Carnet.basculeDeLaGrille(ctx)
-        val jour = Calendar.getInstance().apply { set(2027, Calendar.APRIL, 10, 12, 0, 0) }.timeInMillis
+        // Le jour où la carte est gagnée : il donne sa saison. MAGAZINE_JOUR=2027-01-10 pour une carte d'hiver.
+        val (an, mois, j) = (System.getenv("MAGAZINE_JOUR") ?: "2027-04-10").split('-').map { it.toInt() }
+        val jour = Calendar.getInstance().apply { set(an, mois - 1, j, 12, 0, 0) }.timeInMillis
         // Les rangs, donc la rareté, ne sont lus que pour les cartes du carnet : on les gagne d'abord.
         System.getenv("MAGAZINE_MOTS")!!.split(',').forEach { m -> m.split(':').let { Carnet.ajouter(ctx, it[0], JeuCarte.valueOf(it[1])) } }
         Carnet.preparer(ctx)
