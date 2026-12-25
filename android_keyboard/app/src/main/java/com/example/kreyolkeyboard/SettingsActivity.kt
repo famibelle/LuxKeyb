@@ -1752,6 +1752,15 @@ class SettingsActivity : AppCompatActivity() {
             ))
             mainLayout.addView(createSpacing(8))
         }
+        // Le magazine : seize pages par mois, qu'on lit une fois et qu'on
+        // garde. Une porte en pied d'accueil comme le guide, et non un onglet,
+        // qui est une destination quotidienne.
+        mainLayout.addView(createReferenceLink(
+            "📖", getString(R.string.mag_lien_titre),
+            getString(R.string.mag_lien_resume),
+            SheetFragment.PAGE_MAGAZINE
+        ))
+        mainLayout.addView(createSpacing(8))
         // Une seule porte pour l'aide : le guide à lire et la visite guidée
         // étaient deux lignes voisines, et le guide ne parle ni de la dictée
         // ni des cartes. Les deux vivent dans [ouvrirSommaireVisite].
@@ -16360,11 +16369,16 @@ class SettingsActivity : AppCompatActivity() {
             const val PAGE_GUIDE = "guide"
             const val PAGE_A_PROPOS = "a_propos"
             const val PAGE_ACTUALITES = "actualites"
+            const val PAGE_MAGAZINE = "magazine"
 
             fun pour(page: String) = SheetFragment().apply {
                 arguments = android.os.Bundle().apply { putString(ARG_PAGE, page) }
             }
         }
+
+        /** Le bandeau de la feuille, qu'une page prenant tout l'écran peut effacer. */
+        var entete: View? = null
+            private set
 
         override fun onCreate(savedInstanceState: android.os.Bundle?) {
             super.onCreate(savedInstanceState)
@@ -16393,6 +16407,7 @@ class SettingsActivity : AppCompatActivity() {
                     text = when (page) {
                         PAGE_GUIDE -> getString(R.string.sa_guide)
                         PAGE_ACTUALITES -> getString(R.string.act_titre_page)
+                        PAGE_MAGAZINE -> getString(R.string.mag_titre_page)
                         else -> getString(R.string.sa_propos)
                     }
                     textSize = 18f
@@ -16411,6 +16426,10 @@ class SettingsActivity : AppCompatActivity() {
                     setOnClickListener { dismiss() }
                 })
             })
+
+            // Une page qui prend tout l'écran, comme le lecteur du magazine,
+            // remplace ce bandeau plutôt que de poser le sien dessous.
+            entete = colonne.getChildAt(0)
 
             val hote = FrameLayout(activity).apply {
                 id = View.generateViewId()
@@ -16436,6 +16455,7 @@ class SettingsActivity : AppCompatActivity() {
                         when (page) {
                             PAGE_GUIDE -> GuideFragment()
                             PAGE_ACTUALITES -> com.example.kreyolkeyboard.actualites.ActualitesFragment()
+                            PAGE_MAGAZINE -> com.example.kreyolkeyboard.magazine.EcranMagazine()
                             else -> AboutFragment()
                         }
                     )

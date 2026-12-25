@@ -11,6 +11,34 @@
 // général est en tête de telephone.js.
 
 window.Telephone = {
+
+  /**
+   * La largeur de l'écran en millimètres CSS, mesurée et non calculée.
+   * Le rapport entre `mm` et pixel CSS vaut 96/25,4 sur un navigateur de
+   * bureau, mais une WebView peut le prendre ailleurs : on pose donc une
+   * règle de 100 mm et on la lit.
+   *
+   * Elle remet aussi la fenêtre d'affichage à la largeur de l'écran : une
+   * page d'EPUB en pages fixes annonce `<meta viewport width=794>`, et la
+   * page serait alors bâtie à la largeur d'un A4, donc montrée au tiers,
+   * coupée sur la droite.
+   */
+  largeurEcranMM() {
+    var m = document.querySelector('meta[name=viewport]');
+    if (m) m.setAttribute('content', 'width=device-width, initial-scale=1');
+    else {
+      m = document.createElement('meta'); m.name = 'viewport';
+      m.content = 'width=device-width, initial-scale=1';
+      document.head.appendChild(m);
+    }
+    var regle = document.createElement('div');
+    regle.style.cssText = 'width:100mm;height:0;position:absolute;left:-200mm;visibility:hidden';
+    document.body.appendChild(regle);
+    var parMM = regle.getBoundingClientRect().width / 100;
+    regle.remove();
+    return document.documentElement.clientWidth / (parMM || 3.7795);
+  },
+
   mettreEnPage(n, LARG) {
     const FIXES = ['cx', 'fc', 'tel', 'pans', 'une', 'colonne', 'cartapp'];  // ne se replient pas
     const SAUTE = ['folio'];

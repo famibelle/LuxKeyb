@@ -978,6 +978,19 @@
     <string name="act_titre_page">Sprachnachrichten</string>
     <string name="act_lien_titre">Neuigkeiten des INLL</string>
     <string name="act_lien_resume">Kurse, Sproochentest und Veranstaltungen des Institut national des langues</string>
+
+    <!-- Wuertschatz, le magazine -->
+    <string name="mag_titre_page">Wuertschatz</string>
+    <string name="mag_lien_titre">Wuertschatz, das Magazin</string>
+    <string name="mag_lien_resume">Sechzehn Seiten pro Ausgabe, zum Lesen auf dem Handy</string>
+    <string name="mag_intro">Das Magazin zum Luxemburgischlernen, sechzehn Seiten pro Ausgabe. Eine Ausgabe verlässt die Website erst, wenn Sie sie anfordern; danach bleibt sie auf dem Handy und lässt sich ohne Netz lesen.</string>
+    <string name="mag_telecharger">Herunterladen</string>
+    <string name="mag_lire">Lesen</string>
+    <string name="mag_en_cours">Wird heruntergeladen… %1$d %%</string>
+    <string name="mag_echec">Herunterladen nicht möglich</string>
+    <string name="mag_page_sur">Seite %1$d von %2$d</string>
+    <string name="mag_illisible">Diese Ausgabe konnte nicht geöffnet werden.</string>
+    <string name="mag_sur_le_site">Alle Ausgaben auf der Website, auch als PDF</string>
     <string name="act_intro">Die neuesten Nachrichten des Institut national des langues Luxembourg (INLL): Kurse, Sproochentest, Veranstaltungen. Tippen Sie auf eine Meldung, um sie auf der Website des INLL zu lesen.</string>
     <string name="act_chargement">Wird geladen…</string>
     <string name="act_hors_ligne">Keine Verbindung: Hier sind die zuletzt empfangenen Neuigkeiten.</string>

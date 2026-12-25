@@ -1,0 +1,50 @@
+{
+ "version": "1.0",
+ "site": "https://famibelle.github.io/LuxKeyb/",
+ "numeros": [
+  {
+   "id": "n01",
+   "serie": "n",
+   "niveau": "Enfants",
+   "ordre": 0,
+   "titre": "les animaux",
+   "numero": "n° 1",
+   "resume": "Le magazine mensuel pour jouer en luxembourgeois, pour les enfants. Numéro 1.",
+   "pages": 16,
+   "octets": 5696938
+  },
+  {
+   "id": "a1-n01",
+   "serie": "a1",
+   "niveau": "A1",
+   "ordre": 1,
+   "titre": "Un samedi en ville",
+   "numero": "n° 1",
+   "resume": "Le magazine mensuel pour débuter en luxembourgeois. Adultes, niveau A1.",
+   "pages": 16,
+   "octets": 4650556
+  },
+  {
+   "id": "a2-n01",
+   "serie": "a2",
+   "niveau": "A2",
+   "ordre": 2,
+   "titre": "Un week-end au vert",
+   "numero": "n° 1",
+   "resume": "Le magazine mensuel pour avancer en luxembourgeois. Adultes, niveau A2.",
+   "pages": 16,
+   "octets": 4860318
+  },
+  {
+   "id": "b1-n01",
+   "serie": "b1",
+   "niveau": "B1",
+   "ordre": 3,
+   "titre": "Une rue sans voitures",
+   "numero": "n° 1",
+   "resume": "Magazine gratuit pour discuter en luxembourgeois, niveau B1.",
+   "pages": 16,
+   "octets": 3517099
+  }
+ ]
+}

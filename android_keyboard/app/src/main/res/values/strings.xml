@@ -987,6 +987,19 @@
     <string name="act_titre_page">Language news</string>
     <string name="act_lien_titre">INLL news</string>
     <string name="act_lien_resume">Courses, Sproochentest and events of the National Institute of Languages</string>
+
+    <!-- Wuertschatz, le magazine -->
+    <string name="mag_titre_page">Wuertschatz</string>
+    <string name="mag_lien_titre">Wuertschatz, the magazine</string>
+    <string name="mag_lien_resume">Sixteen pages an issue, to read on your phone</string>
+    <string name="mag_intro">The magazine for learning Luxembourgish, sixteen pages an issue. An issue only leaves the website when you ask for it; it then stays on the phone and reads without a connection.</string>
+    <string name="mag_telecharger">Download</string>
+    <string name="mag_lire">Read</string>
+    <string name="mag_en_cours">Downloading… %1$d %%</string>
+    <string name="mag_echec">Download failed</string>
+    <string name="mag_page_sur">Page %1$d of %2$d</string>
+    <string name="mag_illisible">This issue could not be opened.</string>
+    <string name="mag_sur_le_site">Every issue on the website, as a PDF too</string>
     <string name="act_intro">The latest news from the National Institute of Languages Luxembourg (INLL): courses, Sproochentest, events. Tap a news item to read it on the INLL website.</string>
     <string name="act_chargement">Loading…</string>
     <string name="act_hors_ligne">No connection: here are the last news items received.</string>

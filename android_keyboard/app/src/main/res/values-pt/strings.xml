@@ -978,6 +978,19 @@
     <string name="act_titre_page">Notícias da língua</string>
     <string name="act_lien_titre">Notícias do INLL</string>
     <string name="act_lien_resume">Cursos, Sproochentest e eventos do Institut national des langues</string>
+
+    <!-- Wuertschatz, le magazine -->
+    <string name="mag_titre_page">Wuertschatz</string>
+    <string name="mag_lien_titre">Wuertschatz, a revista</string>
+    <string name="mag_lien_resume">Dezasseis páginas por número, para ler no telemóvel</string>
+    <string name="mag_intro">A revista para aprender luxemburguês, dezasseis páginas por número. Um número só sai do site quando o pedir; depois fica no telemóvel e lê-se sem ligação.</string>
+    <string name="mag_telecharger">Transferir</string>
+    <string name="mag_lire">Ler</string>
+    <string name="mag_en_cours">A transferir… %1$d %%</string>
+    <string name="mag_echec">Não foi possível transferir</string>
+    <string name="mag_page_sur">Página %1$d de %2$d</string>
+    <string name="mag_illisible">Não foi possível abrir este número.</string>
+    <string name="mag_sur_le_site">Todos os números no site, também em PDF</string>
     <string name="act_intro">As últimas notícias do Institut national des langues Luxembourg (INLL), em francês: cursos, Sproochentest, eventos. Toque numa notícia para a ler no site do INLL.</string>
     <string name="act_chargement">A carregar…</string>
     <string name="act_hors_ligne">Sem ligação: eis as últimas notícias recebidas.</string>

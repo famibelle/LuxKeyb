@@ -978,6 +978,19 @@
     <string name="act_titre_page">Neiegkeeten iwwer d\'Sprooch</string>
     <string name="act_lien_titre">Neiegkeeten vum INLL</string>
     <string name="act_lien_resume">Coursen, Sproochentest an Evenementer vum Institut national des langues</string>
+
+    <!-- Wuertschatz, le magazine -->
+    <string name="mag_titre_page">Wuertschatz</string>
+    <string name="mag_lien_titre">Wuertschatz, d\'Magazin</string>
+    <string name="mag_lien_resume">Siechzéng Säiten pro Nummer, fir um Telefon ze liesen</string>
+    <string name="mag_intro">D\'Magazin fir Lëtzebuergesch ze léieren, siechzéng Säiten pro Nummer. Eng Nummer kënnt eréischt vun der Websäit, wann Dir se ufrot; duerno bleift se um Telefon a léisst sech ouni Netz liesen.</string>
+    <string name="mag_telecharger">Eroflueden</string>
+    <string name="mag_lire">Liesen</string>
+    <string name="mag_en_cours">Gëtt erofgelueden… %1$d %%</string>
+    <string name="mag_echec">Eroflueden net méiglech</string>
+    <string name="mag_page_sur">Säit %1$d vu(n) %2$d</string>
+    <string name="mag_illisible">Dës Nummer konnt net opgemaach ginn.</string>
+    <string name="mag_sur_le_site">All Nummeren op der Websäit, och als PDF</string>
     <string name="act_intro">Déi lescht Neiegkeeten vum Institut national des langues Luxembourg (INLL): Coursen, Sproochentest, Evenementer. Tippt op eng Neiegkeet, fir se um Site vum INLL ze liesen.</string>
     <string name="act_chargement">Gëtt gelueden…</string>
     <string name="act_hors_ligne">Keng Verbindung: hei sinn déi lescht Neiegkeeten, déi ukomm sinn.</string>
