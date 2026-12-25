@@ -489,6 +489,8 @@
     <string name="sa_mot_du_jour">PALAVRA DO DIA</string>
     <string name="sa_un_mot_vous_attend">Uma palavra espera por si</string>
     <string name="sa_dechirez_la_pochette">Rasgue o pacote para a descobrir</string>
+    <string name="sa_pochette_indices_neuf">%1$s, %2$d letras, e nunca a escreveu.</string>
+    <string name="sa_pochette_indices_connu">%1$s, %2$d letras, e já a escreveu.</string>
     <string name="sa_ouvrir_la_pochette">Abrir</string>
     <string name="sa_en_francais_2">"em português: "</string>
     <string name="sa_nouveau_mot_decouvrir">nova palavra para descobrir</string>

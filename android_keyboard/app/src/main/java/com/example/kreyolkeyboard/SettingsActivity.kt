@@ -96,6 +96,8 @@ import com.example.kreyolkeyboard.carnet.CarnetFragment
 import com.example.kreyolkeyboard.carnet.Sensations
 import com.example.kreyolkeyboard.carnet.BoiteFragment
 import com.example.kreyolkeyboard.carnet.JeuCarte
+import com.example.kreyolkeyboard.carnet.Rarete
+import com.example.kreyolkeyboard.carnet.ContenuCarte
 import com.example.kreyolkeyboard.carnet.Pochette
 import com.example.kreyolkeyboard.carnet.Series
 import com.example.kreyolkeyboard.carnet.Etapes
@@ -1943,9 +1945,10 @@ class SettingsActivity : AppCompatActivity() {
         // ses points de suspension, le temps que le fichier d'usage soit lu.
 
         Thread {
-            val (mot, _) = getWordOfTheDay()
+            val (mot, usage) = getWordOfTheDay()
             val forme = formeAffichee(mot)
             val glose = TranslationDictionary.traduire(this, mot)
+            val ouverte = MotDuJour.estOuverte(this)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 motDuJourForme = forme
@@ -1963,6 +1966,38 @@ class SettingsActivity : AppCompatActivity() {
                 // déjà ouverte, et montrait le nouveau mot sans pochette. Le
                 // tirage vient de sceller la sienne (72.0.1).
                 garnirCarteDuMotDuJour(carteMot, tvMot, tvGlose)
+            }
+            // Le reste coûte un actif ou deux, et la carte n'a pas à attendre
+            // pour dire le mot : elle se complète ensuite, pochette fermée
+            // comme ouverte.
+            if (ouverte) {
+                // La carte du mot. Elle n'existe au carnet qu'une fois la
+                // pochette déchirée, et la préparer coûte les gloses, les
+                // exemples et le paysage du lieu.
+                val contenu = contenuDuMotDuJour(forme)
+                runOnUiThread {
+                    if (isFinishing || isDestroyed || contenu == null) return@runOnUiThread
+                    contenuMotDuJour = contenu
+                    garnirCarteDuMotDuJour(carteMot, tvMot, tvGlose)
+                }
+            } else {
+                // Ce que la pochette a le droit de dire du mot sans le dire :
+                // sa rareté, sa longueur, et qu'on ne l'a jamais écrit. Le
+                // tirage écarte justement les mots déjà écrits, mais il
+                // retombe sur son dernier choix quand toutes les bandes sont
+                // épuisées : d'où la seconde phrase.
+                val indices = runCatching {
+                    getString(
+                        if (usage > 0) R.string.sa_pochette_indices_connu
+                        else R.string.sa_pochette_indices_neuf,
+                        getString(Rarete.pourRang(rangDeLaForme(forme)).libelle), forme.length
+                    )
+                }.getOrNull()
+                runOnUiThread {
+                    if (isFinishing || isDestroyed || indices == null) return@runOnUiThread
+                    indicesPochette = indices
+                    if (!MotDuJour.estOuverte(this)) garnirCarteDuMotDuJour(carteMot, tvMot, tvGlose)
+                }
             }
         }.start()
 
@@ -2223,6 +2258,12 @@ class SettingsActivity : AppCompatActivity() {
      * creusée et deux lignes) est posée d'emblée, sinon l'accueil montre un
      * trou le temps d'un démarrage à froid.
      */
+    /** Ce que la pochette du jour dit du mot sans le dire. Voir [garnirCarteDuMotDuJour]. */
+    private var indicesPochette: String? = null
+
+    /** La carte du mot du jour, une fois la pochette ouverte. */
+    private var contenuMotDuJour: ContenuCarte? = null
+
     /** De quoi refaire la carte du magazine quand sa feuille se referme. */
     private var magazineARafraichir: (() -> Unit)? = null
 
@@ -2374,6 +2415,29 @@ class SettingsActivity : AppCompatActivity() {
             .show(supportFragmentManager, "sheet_magazine")
     }
 
+    /**
+     * Le rang de fréquence de [forme], d'où se lit sa rareté. Le carnet ne
+     * connaît le rang que des formes qu'il possède, et le mot du jour n'y
+     * entre qu'une fois la pochette ouverte : sans la seconde lecture, tout
+     * mot du jour serait annoncé « très rare », qui est le palier des formes
+     * sans rang. À appeler sur un fil, elle lit un actif.
+     */
+    private fun rangDeLaForme(forme: String): Int? =
+        Carnet.rang(this, forme) ?: Carnet.rangsDe(this, setOf(forme))[forme]
+
+    /**
+     * La carte du carnet qui porte [forme], prête à être dessinée, ou `null`
+     * si le carnet ne l'a pas encore. À appeler sur un fil : elle lit les
+     * gloses, les exemples et le paysage du lieu.
+     */
+    private fun contenuDuMotDuJour(forme: String): ContenuCarte? = runCatching {
+        val ctx = applicatifDansLaLangue()
+        TranslationDictionary.charger(ctx)
+        TranslationDictionary.chargerExemples(ctx)
+        Carnet.preparer(ctx)
+        Carnet.cartes(ctx).firstOrNull { it.forme == forme }?.let { CarteCarnet.contenu(ctx, it) }
+    }.getOrNull()
+
     private fun garnirCarteDuMotDuJour(carte: LinearLayout, tvMot: TextView, tvGlose: TextView) {
         carte.removeAllViews()
         val etiquette = { encreEtiquette: Int ->
@@ -2387,10 +2451,52 @@ class SettingsActivity : AppCompatActivity() {
             carte.addView(etiquette(Color.parseColor(Encres.ORANGE)))
             (tvMot.parent as? ViewGroup)?.removeView(tvMot)
             (tvGlose.parent as? ViewGroup)?.removeView(tvGlose)
-            carte.addView(tvMot)
-            carte.addView(tvGlose)
+            val c = contenuMotDuJour
+            if (c == null) {
+                carte.addView(tvMot)
+                carte.addView(tvGlose)
+            } else {
+                // La carte gagnée, à côté du mot : c'est elle qu'on vient de
+                // sortir de la pochette, et l'accueil était le seul endroit
+                // qui ne la montrait pas. Le mot descend de 30 à 24 sp, la
+                // place qu'il reste à droite d'une vignette de 88 dp.
+                val cote = enDp(88)
+                tvMot.textSize = 24f
+                carte.addView(LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    addView(CarteCarnet.vignette(this@SettingsActivity, c, cote),
+                        LinearLayout.LayoutParams(cote, cote).apply { rightMargin = enDp(14) })
+                    addView(LinearLayout(this@SettingsActivity).apply {
+                        orientation = LinearLayout.VERTICAL
+                        gravity = Gravity.CENTER_VERTICAL
+                        addView(tvMot)
+                        addView(tvGlose)
+                    }, LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+                })
+            }
+            // La phrase du LOD, et la traduction officielle du ZLS quand elle
+            // existe : un mot se retient dans une phrase, pas seul.
+            c?.exemple?.let { phrase ->
+                carte.addView(texteAccueil(getString(R.string.citation, phrase), 15f,
+                    Matiere.couleur(Matiere.ENCRE)).apply {
+                    setTypeface(null, Typeface.ITALIC)
+                    maxLines = 3
+                    ellipsize = android.text.TextUtils.TruncateAt.END
+                    setPadding(0, enDp(10), 0, 0)
+                })
+                c.traductionExemple?.let { traduction ->
+                    carte.addView(texteAccueil(traduction, 13f,
+                        Matiere.couleur(Matiere.ENCRE_ATTENUEE)).apply {
+                        maxLines = 3
+                        ellipsize = android.text.TextUtils.TruncateAt.END
+                        setPadding(0, enDp(2), 0, 0)
+                    })
+                }
+            }
             carte.addView(texteAccueil(getString(R.string.sa_voir_dans_le_wierderbuch), 14f, Color.parseColor("#1976D2")).apply {
                 setPadding(0, enDp(8), 0, 0)
+                minHeight = enDp(44)
             })
             motDuJourForme?.let { forme ->
                 carte.setOnClickListener {
@@ -2415,7 +2521,12 @@ class SettingsActivity : AppCompatActivity() {
         carte.addView(texteAccueil(getString(R.string.sa_un_mot_vous_attend), 20f, Color.WHITE, gras = true).apply {
             setPadding(0, enDp(12), 0, 0)
         })
-        carte.addView(texteAccueil(getString(R.string.sa_dechirez_la_pochette), 14f, 0xFFE9DCD6.toInt()))
+        // Trois indices plutôt qu'une consigne : la rareté du mot, sa longueur
+        // et le fait qu'on ne l'a jamais écrit disent assez pour donner envie
+        // de déchirer, sans rien livrer du mot. Tant que le fil n'a pas lu le
+        // tirage, la carte garde la consigne.
+        carte.addView(texteAccueil(
+            indicesPochette ?: getString(R.string.sa_dechirez_la_pochette), 14f, 0xFFE9DCD6.toInt()))
         carte.addView(boutonAccueil(getString(R.string.sa_ouvrir_la_pochette), Color.WHITE, kraft) {
             ouvrirPochetteDuMotDuJour { garnirCarteDuMotDuJour(carte, tvMot, tvGlose) }
         })
@@ -2459,6 +2570,9 @@ class SettingsActivity : AppCompatActivity() {
             Carnet.preparer(ctx)
             val carte = Carnet.cartes(ctx).firstOrNull { it.forme == forme }
             val contenu = carte?.let { CarteCarnet.contenu(ctx, it) }
+            // La même carte servira sur l'accueil, sous le mot : inutile de
+            // la préparer une seconde fois au prochain affichage.
+            runOnUiThread { contenuMotDuJour = contenu }
             val avancees = if (neuve && carte != null)
                 runCatching { Series.avanceesPar(ctx, listOf(carte)) }.getOrDefault(emptyMap())
             else emptyMap()

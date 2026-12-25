@@ -489,6 +489,8 @@
     <string name="sa_mot_du_jour">WUERT VUM DAG</string>
     <string name="sa_un_mot_vous_attend">E Wuert waart op Iech</string>
     <string name="sa_dechirez_la_pochette">Maacht de Kaartepak op, fir d\'Wuert z\'entdecken</string>
+    <string name="sa_pochette_indices_neuf">%1$s, %2$d Buschtawen, an Dir hutt et nach ni geschriwwen.</string>
+    <string name="sa_pochette_indices_connu">%1$s, %2$d Buschtawen, an Dir hutt et scho geschriwwen.</string>
     <string name="sa_ouvrir_la_pochette">Opmaachen</string>
     <string name="sa_en_francais_2">"op Franséisch: "</string>
     <string name="sa_nouveau_mot_decouvrir">neit Wuert fir z\'entdecken</string>
