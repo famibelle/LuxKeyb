@@ -32,6 +32,6 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 
 ## Les fêtes de l'année (A1, hors-série 2027)
 - Les onze jours fériés de 2027 : luxembourg.public.lu, « Jours fériés légaux ».
-- « Alles Guddes am neie Joer », « Vill Gléck am neie Joer », le vœu rimé, les visites du 1er janvier : luxembourg.public.lu, « New Year's Celebrations ».
-- Le « neit Jäerchen », Liichtmëssdag, Buergsonndeg (premier dimanche de carême), Bretzelsonndeg (quatrième) : « À propos des fêtes et traditions au Luxembourg », Service information et presse.
+- Les coutumes du 1er janvier : luxembourg.public.lu, « New Year's Celebrations ».
+- Le petit cadeau du Nouvel An, Liichtmëssdag, Buergsonndeg (premier dimanche de carême), Bretzelsonndeg (quatrième) : « À propos des fêtes et traditions au Luxembourg », Service information et presse.
 - Fête des mères, deuxième dimanche de juin ; procession dansante, mardi de Pentecôte : phrases du LOD.

@@ -52,8 +52,8 @@ python3 magazine/chercher.py phrases Schnéi Wanter   # phrases du LOD, avec leu
 python3 magazine/chercher.py sons BUS1               # phrases d'un article du LOD et adresse de leur voix
 ```
 
-- **B1 : obligatoire pour tout**, au mot près. On n'ajoute que la majuscule et le point ; `ph()`, `mot()` et `bout()` arrêtent la fabrication sinon.
-- **Enfants, A1, A2 : d'abord le LOD**, par `lod('…')`. Une phrase inventée (dialogue, lecture) est permise mais va dans `magazine/A-RELIRE.md` : `python3 magazine/a_relire.py` refait la liste pour A1 et A2.
+- **Obligatoire pour tout, dans toutes les séries** (décision de Medhi du 25 décembre 2026), au mot près : bulles, lecture, exercices, défi de l'application. Le garde-fou à la fin de `a1-hs2027/construire.py` arrête la fabrication sinon : le reprendre dans chaque nouveau numéro. On n'ajoute que la majuscule et le point ; `ph()`, `mot()` et `bout()` arrêtent la fabrication sinon.
+- **Une histoire se compose avec des phrases du LOD** : chercher large, puis bâtir la scène autour de ce qui existe. On ne change ni un nom ni un mot. Les n° 1 parus gardent leurs phrases inventées, listées dans `A-RELIRE.md`.
 - **Jamais** une phrase du corpus RTL (`luxemburgish_cloze.json`), dont la licence interdit cet usage.
 - Pas d'espace avant « ? » et « ! » en luxembourgeois. `article()` choisit `de` ou `den` ; la règle du *n* vaut aussi pour les verbes.
 - Seule la voix féminine du LOD est sous CC0. Les sons d'un numéro vont dans `sons/<id>.m4a`, et `construire.py` écrit `ecoute.html`. Son sous-titre porte le thème du numéro, à changer à la main.
@@ -129,7 +129,7 @@ Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.
 | Raconter l'histoire du lieu | La moitié de la page de la carte |
 | Un Flashcode pour recevoir la carte | Un par numéro, jamais modifié |
 | Un magazine mensuel, dans toutes les séries | « Mensuel » sur la couverture |
-| Les phrases du LOD | D'abord chercher, ensuite écrire |
+| Uniquement des phrases issues de lod.lu | Aucune phrase luxembourgeoise inventée, au mot près |
 | Les voyelles et consonnes avec UNITED ZOHA | Expliquer, puis donner la formule |
 
 Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
