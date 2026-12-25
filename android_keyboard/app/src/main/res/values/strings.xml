@@ -999,6 +999,10 @@
     <string name="mag_echec">Download failed</string>
     <string name="mag_page_sur">Page %1$d of %2$d</string>
     <string name="mag_pages_sur">Pages %1$d and %2$d of %3$d</string>
+    <string name="mag_confort">Reading comfort</string>
+    <string name="mag_taille_texte">Text size %1$d %%</string>
+    <string name="mag_page_entiere">Whole page</string>
+    <string name="mag_texte_adapte">Fitted text</string>
     <string name="mag_illisible">This issue could not be opened.</string>
     <string name="mag_sur_le_site">Every issue on the website, as a PDF too</string>
     <string name="act_intro">The latest news from the National Institute of Languages Luxembourg (INLL): courses, Sproochentest, events. Tap a news item to read it on the INLL website.</string>

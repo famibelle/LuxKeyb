@@ -3,7 +3,7 @@
 // site) que dans la WebView d'un téléphone, sur la page du site comme sur la
 // page XHTML d'un EPUB, qui sont le même HTML.
 //
-//   Telephone.mettreEnPage(n, largeurMM)   refait la page n à cette largeur
+//   Telephone.mettreEnPage(n, largeurMM, échelle)  refait la page n à cette largeur
 //   Telephone.repli()                      remet en vue ce qui n'a pas pu se replier
 //   Telephone.pageEntiere(largeur, hauteur, côté)  la page telle quelle, dans la fenêtre
 //   Telephone.alertes()                    ce qui reste à regarder à l'œil
@@ -40,7 +40,7 @@ window.Telephone = {
     return document.documentElement.clientWidth / (parMM || 3.7795);
   },
 
-  mettreEnPage(n, LARG) {
+  mettreEnPage(n, LARG, echelle) {
     const FIXES = ['cx', 'fc', 'tel', 'pans', 'une', 'colonne', 'cartapp'];  // ne se replient pas
     const SAUTE = ['folio'];
     const pg = document.querySelectorAll('.page')[n - 1];
@@ -153,6 +153,23 @@ window.Telephone = {
       #tel > *:not(.vue) .lig i{flex:1 1 auto!important;min-width:10mm!important}
       #tel > *:not(.vue) img,#tel > *:not(.vue) svg{max-width:100%!important}`;
     document.head.appendChild(s);
+
+    // La taille du texte, quand le lecteur l'a demandée plus grande ou que le
+    // téléphone est réglé sur une grande police. Les tailles se lisent toutes
+    // avant d'en écrire une seule : poser celle d'un parent change la taille
+    // calculée de ses enfants, et une page entière doublerait de proche en
+    // proche. Les vues ne sont pas touchées : ce sont des morceaux de la page
+    // à l'échelle, leur texte est un dessin.
+    if (echelle > 0 && Math.abs(echelle - 1) > 0.01) {
+      const cibles = [];
+      for (const b of hote.children) {
+        if (b.classList.contains('vue')) continue;
+        for (const e of [b, ...b.querySelectorAll('*')])
+          cibles.push([e, parseFloat(getComputedStyle(e).fontSize)]);
+      }
+      for (const [e, px] of cibles)
+        if (px > 0) e.style.fontSize = (px * echelle).toFixed(2) + 'px';
+    }
   },
   repli() {
     const hote = document.getElementById('tel'), faits = [];

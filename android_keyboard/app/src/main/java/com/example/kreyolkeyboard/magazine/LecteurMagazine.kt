@@ -137,6 +137,9 @@ class LecteurMagazine(
     private val corps = LinearLayout(contexte)
     private val titrePage = TextView(contexte)
     private val croixBasse = TextView(contexte)
+    private val reglages = LinearLayout(contexte)
+    private val mesureTexte = TextView(contexte)
+    private val basculePage = TextView(contexte)
     private val vues = ArrayList<WebView>(2)
     /** Le côté de chaque vue dans la double page : « gauche », « droite », « seule ». */
     private val cotes = ArrayList<String>(2)
@@ -146,6 +149,10 @@ class LecteurMagazine(
     private var page = 0
     private var double = false
     private var modeDesVues: Boolean? = null
+    /** Vrai : la page telle qu'elle est imprimée. Faux : le texte refait pour l'écran. */
+    private var pleinePage = false
+    /** Le facteur que le lecteur a choisi, par-dessus la police du téléphone. */
+    private var facteurTexte = 1f
     /** Vrai dès qu'une page est agrandie : le glissement ne tourne plus rien. */
     private var zoome = false
 
@@ -173,6 +180,7 @@ class LecteurMagazine(
         addView(construireBarreDuHaut())
         corps.orientation = HORIZONTAL
         addView(corps, LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f))
+        addView(construirePanneau())
         val barreBas = construireBarreDuBas()
         addView(barreBas)
         // Le lecteur remplace le bandeau de la feuille : c'est lui, désormais,
@@ -185,12 +193,21 @@ class LecteurMagazine(
             this, barreHaut, barreBas, lateraux = { emptyList() }
         )
         LibererOrientation.tantQue(this)
+        lireLeConfort()
+        direLeConfort()
         ouvrirLeNumero()
     }
 
     // ------------------------------------------------------------------ vues
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    /**
+     * La taille du texte : celle du téléphone, multipliée par le choix du
+     * lecteur. Un magazine qui ignore le réglage de police d'Android ne sert
+     * pas celui qui l'a agrandi, et c'est lui qui en a besoin.
+     */
+    private fun echelleTexte() = resources.configuration.fontScale * facteurTexte
 
     /** Couché, les deux barres se font discrètes : la hauteur est comptée. */
     private fun serrees() = double
@@ -238,6 +255,21 @@ class LecteurMagazine(
             layoutParams = LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f)
         })
         addView(fleche("›") { tourner(1) })
+        addView(TextView(context).apply {
+            text = "Aa"
+            textSize = 16f
+            setTypeface(null, Typeface.BOLD)
+            gravity = Gravity.CENTER
+            minWidth = dp(56)
+            minHeight = dp(44)
+            setTextColor(Color.parseColor("#003876"))
+            contentDescription = context.getString(R.string.mag_confort)
+            isClickable = true
+            setOnClickListener {
+                reglages.visibility =
+                    if (reglages.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+            }
+        })
         addView(croixBasse.apply {
             text = "✕"
             textSize = 20f
@@ -248,6 +280,76 @@ class LecteurMagazine(
             isClickable = true
             setOnClickListener { quandOnFerme() }
         })
+    }
+
+    /**
+     * Le confort de lecture, en deux réglages et rien de plus : la taille du
+     * texte, et le choix entre la page refaite pour l'écran et la page telle
+     * qu'elle est imprimée. Replié par défaut : on vient lire, pas régler.
+     */
+    private fun construirePanneau() = reglages.apply {
+        orientation = HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        visibility = View.GONE
+        setBackgroundColor(Color.parseColor("#F6F1E8"))
+        setPadding(dp(12), dp(6), dp(12), dp(6))
+        addView(bouton("A−") { changerLaTaille(-1) })
+        addView(mesureTexte.apply {
+            textSize = 13f
+            gravity = Gravity.CENTER
+            setTextColor(Color.parseColor("#1C1C1C"))
+            layoutParams = LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f)
+        })
+        addView(bouton("A+") { changerLaTaille(1) })
+        addView(basculePage.apply {
+            textSize = 13f
+            setTypeface(null, Typeface.BOLD)
+            gravity = Gravity.CENTER
+            minHeight = dp(44)
+            setPadding(dp(10), 0, dp(4), 0)
+            setTextColor(Color.parseColor("#003876"))
+            isClickable = true
+            setOnClickListener {
+                pleinePage = !pleinePage
+                retenirLeConfort()
+                direLeConfort()
+                allerA(page)
+            }
+        })
+    }
+
+    private fun bouton(signe: String, action: () -> Unit) = TextView(context).apply {
+        text = signe
+        textSize = 18f
+        setTypeface(null, Typeface.BOLD)
+        gravity = Gravity.CENTER
+        minWidth = dp(48)
+        minHeight = dp(44)
+        setTextColor(Color.parseColor("#003876"))
+        isClickable = true
+        setOnClickListener { action() }
+    }
+
+    /** Cinq crans, du plus serré au plus grand : au-delà, la page n'est plus qu'un mot. */
+    private fun changerLaTaille(sens: Int) {
+        val crans = listOf(0.85f, 1f, 1.15f, 1.3f, 1.5f)
+        val i = crans.indexOfFirst { it >= facteurTexte - 0.01f }.coerceAtLeast(0)
+        val neuf = crans[(i + sens).coerceIn(0, crans.size - 1)]
+        if (neuf == facteurTexte) return
+        facteurTexte = neuf
+        retenirLeConfort()
+        direLeConfort()
+        if (!pleinePage) allerA(page)
+    }
+
+    private fun direLeConfort() {
+        mesureTexte.text = context.getString(
+            R.string.mag_taille_texte, Math.round(facteurTexte * 100)
+        )
+        basculePage.text = context.getString(
+            if (pleinePage) R.string.mag_texte_adapte else R.string.mag_page_entiere
+        )
+        mesureTexte.alpha = if (pleinePage) 0.4f else 1f
     }
 
     private fun fleche(signe: String, action: () -> Unit) = TextView(context).apply {
@@ -309,7 +411,7 @@ class LecteurMagazine(
                 // La page arrive en A4 : on la met en place avant de la
                 // montrer, sinon on voit le magazine en tout petit pendant un
                 // éclair.
-                val pose = if (double) {
+                val pose = if (pleinePage) {
                     // La fenêtre est donnée en pixels CSS : la mesurer depuis
                     // la page donnerait l'ancien viewport, pas le nouveau.
                     val d = v.resources.displayMetrics.density
@@ -317,7 +419,8 @@ class LecteurMagazine(
                     "Telephone.pageEntiere(${(v.width / d).toInt()}," +
                         "${(v.height / d).toInt()},'$cote');"
                 } else {
-                    "Telephone.mettreEnPage(1,Telephone.largeurEcranMM());Telephone.repli();"
+                    "Telephone.mettreEnPage(1,Telephone.largeurEcranMM()," +
+                        "${echelleTexte()});Telephone.repli();"
                 }
                 v.evaluateJavascript(
                     miseEnPage + "\n;(function(){try{" + pose +
@@ -392,6 +495,17 @@ class LecteurMagazine(
         .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         .getInt("page_${numero.id}", 0)
         .coerceIn(0, pages.size - 1)
+
+    private fun lireLeConfort() {
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        pleinePage = p.getBoolean("page_entiere", false)
+        facteurTexte = p.getFloat("taille_texte", 1f).coerceIn(0.85f, 1.5f)
+    }
+
+    private fun retenirLeConfort() = context
+        .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .edit().putBoolean("page_entiere", pleinePage)
+        .putFloat("taille_texte", facteurTexte).apply()
 
     private fun retenirLaPage() = context
         .getSharedPreferences(PREFS, Context.MODE_PRIVATE)

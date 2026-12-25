@@ -990,6 +990,10 @@
     <string name="mag_echec">Não foi possível transferir</string>
     <string name="mag_page_sur">Página %1$d de %2$d</string>
     <string name="mag_pages_sur">Páginas %1$d e %2$d de %3$d</string>
+    <string name="mag_confort">Conforto de leitura</string>
+    <string name="mag_taille_texte">Tamanho do texto %1$d %%</string>
+    <string name="mag_page_entiere">Página inteira</string>
+    <string name="mag_texte_adapte">Texto adaptado</string>
     <string name="mag_illisible">Não foi possível abrir este número.</string>
     <string name="mag_sur_le_site">Todos os números no site, também em PDF</string>
     <string name="act_intro">As últimas notícias do Institut national des langues Luxembourg (INLL), em francês: cursos, Sproochentest, eventos. Toque numa notícia para a ler no site do INLL.</string>
