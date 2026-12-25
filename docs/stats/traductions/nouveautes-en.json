@@ -1,4 +1,28 @@
 {
+  "75.10.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The sealed pack now hints at the word",
+            "texte": "Before you tear it open, it tells you the word's rarity, how many letters it has, and whether you have already written it."
+          },
+          {
+            "titre": "The word of the day shows its card",
+            "texte": "Once the pack is open, the home screen keeps the thumbnail of the card you won, the meaning of the word, and a sentence from the official dictionary that uses it."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. The word of the day's sealed pack on the home screen: “A word is waiting for you”, then “Common, 6 letters, and you have never written it.” and the “Open” button. 2. The torn pack reveals the card “uleeën”, a verb meaning “to arrange, to set up, to place”. 3. Back on the home screen, the word of the day keeps its card thumbnail, its meaning and a sentence from the official dictionary.",
+        "legende": "The pack hints at what it hides without giving it away, and the opened word stays on the home screen with its card and a sentence."
+      }
+    ]
+  },
   "75.9.0": {
     "intro": "",
     "sections": [

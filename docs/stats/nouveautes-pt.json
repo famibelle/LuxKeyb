@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.9.0",
+ "derniere_version": "75.10.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.10.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A saqueta diz algo sobre a palavra",
+       "texte": "Antes de a rasgar, indica a raridade da palavra, o seu número de letras e se já a escreveu."
+      },
+      {
+       "titre": "A palavra do dia mostra a sua carta",
+       "texte": "Depois de aberta a saqueta, o ecrã inicial guarda a miniatura da carta ganha, o sentido da palavra e uma frase do dicionário oficial que a emprega."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_mot_du_jour_indices.gif",
+     "alt": "1. A saqueta fechada da palavra do dia no ecrã inicial: «Uma palavra espera por si», depois «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir». 2. A saqueta rasgada revela a carta «uleeën», verbo: «arranjar, estabelecer, colocar». 3. De volta ao ecrã inicial, a palavra do dia guarda a miniatura da carta, o sentido e uma frase do dicionário oficial.",
+     "legende": "A saqueta diz o que esconde sem a revelar, e a palavra aberta fica no ecrã inicial com a sua carta e uma frase."
+    }
+   ],
+   "image": "Screenshots/lux_mot_du_jour_indices.gif",
+   "image_alt": "1. A saqueta fechada da palavra do dia no ecrã inicial: «Uma palavra espera por si», depois «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir». 2. A saqueta rasgada revela a carta «uleeën», verbo: «arranjar, estabelecer, colocar». 3. De volta ao ecrã inicial, a palavra do dia guarda a miniatura da carta, o sentido e uma frase do dicionário oficial.",
+   "image_legende": "A saqueta diz o que esconde sem a revelar, e a palavra aberta fica no ecrã inicial com a sua carta e uma frase.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
+  },
   {
    "version": "75.9.0",
    "date": "2026-12-25",
@@ -173,40 +207,6 @@
    "image_alt": "1. À esquerda, a carta «Hënn» inteira. 2. Em cima à direita, o fundo da carta ampliado: à esquerda «n.º 002/003», seguido do pequeno carimbo da estação, e à direita «Comum · 227ª» com uma estrela. 3. Em baixo à direita, o fim da página completa de «Hond»: por baixo da fonte das traduções, a linha «Cenário: Kallektuffquell · Silhueta: Jody Taylor, PhyloPic».",
    "image_legende": "O número da carta sobre o total da coleção, e o crédito da sua imagem no fundo da página.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.5.0"
-  },
-  {
-   "version": "75.4.0",
-   "date": "2026-12-24",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A palavra e as suas formas",
-       "texte": "No topo de cada carta, um separador diz se é a própria palavra («Hond») ou uma das suas formas («Hënn», o plural). Por baixo do nome de uma forma, uma linha lembra: «Forma de: Hond»."
-      },
-      {
-       "titre": "A carta da palavra no canto",
-       "texte": "Numa forma, um pequeno medalhão mostra a carta da sua palavra, com a paisagem e o desenho. Toque nele para a abrir e volte com um gesto. Se ainda não a tem, fica cinzento: mais uma carta para encontrar."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_formes_7540.png",
-     "alt": "Três cartas da coleção lado a lado. 1. «Hond», cão: em cima, ao lado da pedra vermelha do 4, um separador cinzento «PALAVRA». 2. «Hënn», o plural: o separador diz «FORMA», por baixo do nome uma pequena linha «Forma de: Hond» e, no canto superior direito, um medalhão redondo que mostra a cores o cão da carta «Hond». 3. «gefrot», uma forma de «froen» (perguntar): separador «FORMA», linha «Forma de: froen» e um medalhão cinzento com um círculo tracejado, porque a carta «froen» ainda não está na coleção.",
-     "legende": "Uma palavra, a sua forma com a carta da palavra no canto, e uma forma cuja palavra ainda está por encontrar."
-    }
-   ],
-   "image": "Screenshots/lux_formes_7540.png",
-   "image_alt": "Três cartas da coleção lado a lado. 1. «Hond», cão: em cima, ao lado da pedra vermelha do 4, um separador cinzento «PALAVRA». 2. «Hënn», o plural: o separador diz «FORMA», por baixo do nome uma pequena linha «Forma de: Hond» e, no canto superior direito, um medalhão redondo que mostra a cores o cão da carta «Hond». 3. «gefrot», uma forma de «froen» (perguntar): separador «FORMA», linha «Forma de: froen» e um medalhão cinzento com um círculo tracejado, porque a carta «froen» ainda não está na coleção.",
-   "image_legende": "Uma palavra, a sua forma com a carta da palavra no canto, e uma forma cuja palavra ainda está por encontrar.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
   }
  ]
 }

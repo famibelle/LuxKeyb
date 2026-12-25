@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.10.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_mot_du_jour_indices.gif",
+        "alt": "1. La pochette fermée du mot du jour, sur l'accueil : « Un mot vous attend », puis « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ». 2. La pochette déchirée livre la carte « uleeën », verbe, « aménager, établir, placer ». 3. De retour sur l'accueil, la carte du mot du jour garde la vignette, le sens et une phrase du dictionnaire officiel : « mir hunn eis e Bongert a Form vun Terrassen ugeluecht ».",
+        "legende": "La pochette dit ce qu'elle cache sans le dire, et le mot ouvert reste sur l'accueil avec sa carte et une phrase."
+      }
+    ]
+  },
   "75.9.0": {
     "images": [
       {

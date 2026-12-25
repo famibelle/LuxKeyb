@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.9.0",
+ "derniere_version": "75.10.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.10.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Päckchen verrät etwas über das Wort",
+       "texte": "Bevor Sie es aufreißen, nennt es die Seltenheit des Wortes, seine Buchstabenzahl und ob Sie es schon geschrieben haben."
+      },
+      {
+       "titre": "Das Wort des Tages zeigt seine Karte",
+       "texte": "Ist das Päckchen offen, behält der Startbildschirm das Bild der gewonnenen Karte, die Bedeutung des Wortes und einen Satz aus dem offiziellen Wörterbuch, der es verwendet."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_mot_du_jour_indices.gif",
+     "alt": "1. Das verschlossene Päckchen des Worts des Tages auf dem Startbildschirm: „Ein Wort wartet auf Sie“, dann „Häufig, 6 Buchstaben, und Sie haben es noch nie geschrieben.“ und die Schaltfläche „Öffnen“. 2. Das aufgerissene Päckchen gibt die Karte “uleeën“ frei, ein Verb: „einrichten, anlegen, setzen“. 3. Zurück auf dem Startbildschirm behält das Wort des Tages sein Kartenbild, seine Bedeutung und einen Satz aus dem offiziellen Wörterbuch.",
+     "legende": "Das Päckchen verrät etwas, ohne das Wort zu verraten, und das geöffnete Wort bleibt mit seiner Karte und einem Satz auf dem Startbildschirm."
+    }
+   ],
+   "image": "Screenshots/lux_mot_du_jour_indices.gif",
+   "image_alt": "1. Das verschlossene Päckchen des Worts des Tages auf dem Startbildschirm: „Ein Wort wartet auf Sie“, dann „Häufig, 6 Buchstaben, und Sie haben es noch nie geschrieben.“ und die Schaltfläche „Öffnen“. 2. Das aufgerissene Päckchen gibt die Karte “uleeën“ frei, ein Verb: „einrichten, anlegen, setzen“. 3. Zurück auf dem Startbildschirm behält das Wort des Tages sein Kartenbild, seine Bedeutung und einen Satz aus dem offiziellen Wörterbuch.",
+   "image_legende": "Das Päckchen verrät etwas, ohne das Wort zu verraten, und das geöffnete Wort bleibt mit seiner Karte und einem Satz auf dem Startbildschirm.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
+  },
   {
    "version": "75.9.0",
    "date": "2026-12-25",
@@ -173,40 +207,6 @@
    "image_alt": "1. Links die ganze Karte „Hënn“. 2. Oben rechts ihr Fuß vergrößert: links „Nr. 002/003“, gefolgt vom kleinen Stempel der Jahreszeit, und rechts „Häufig · 227.“ mit einem Stern. 3. Unten rechts das Ende der ausführlichen Seite von „Hond“: unter der Quelle der Übersetzungen die Zeile „Schauplatz: Kallektuffquell · Silhouette: Jody Taylor, PhyloPic“.",
    "image_legende": "Die Nummer der Karte von der Gesamtzahl der Sammlung, und die Herkunft ihres Bildes unten auf ihrer Seite.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.5.0"
-  },
-  {
-   "version": "75.4.0",
-   "date": "2026-12-24",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Das Wort und seine Formen",
-       "texte": "Oben auf jeder Karte sagt ein Reiter, ob es das Wort selbst ist („Hond“) oder eine seiner Formen („Hënn“, die Mehrzahl). Unter dem Namen einer Form erinnert eine Zeile daran: „Form von: Hond“."
-      },
-      {
-       "titre": "Die Karte des Wortes in der Ecke",
-       "texte": "Auf einer Form zeigt ein kleines Medaillon die Karte ihres Wortes, mit Landschaft und Zeichnung. Tippen Sie darauf, um sie zu öffnen, und kehren Sie mit einer Geste zurück. Haben Sie sie noch nicht, bleibt es grau: eine Karte mehr zu finden."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_formes_7540.png",
-     "alt": "Drei Karten der Sammlung nebeneinander. 1. „Hond“, Hund: oben, neben dem roten Edelstein mit der 4, ein grauer Reiter „WORT“. 2. „Hënn“, die Mehrzahl: der Reiter sagt „FORM“, unter dem Namen eine kleine Zeile „Form von: Hond“, und oben rechts in der Ecke ein rundes Medaillon, das den Hund der Karte „Hond“ in Farbe zeigt. 3. „gefrot“, eine Form von „froen“ (fragen): Reiter „FORM“, Zeile „Form von: froen“, und ein graues Medaillon mit gestricheltem Ring, weil die Karte „froen“ noch nicht in der Sammlung ist.",
-     "legende": "Ein Wort, seine Form mit der Karte des Wortes in der Ecke, und eine Form, deren Wort noch zu finden ist."
-    }
-   ],
-   "image": "Screenshots/lux_formes_7540.png",
-   "image_alt": "Drei Karten der Sammlung nebeneinander. 1. „Hond“, Hund: oben, neben dem roten Edelstein mit der 4, ein grauer Reiter „WORT“. 2. „Hënn“, die Mehrzahl: der Reiter sagt „FORM“, unter dem Namen eine kleine Zeile „Form von: Hond“, und oben rechts in der Ecke ein rundes Medaillon, das den Hund der Karte „Hond“ in Farbe zeigt. 3. „gefrot“, eine Form von „froen“ (fragen): Reiter „FORM“, Zeile „Form von: froen“, und ein graues Medaillon mit gestricheltem Ring, weil die Karte „froen“ noch nicht in der Sammlung ist.",
-   "image_legende": "Ein Wort, seine Form mit der Karte des Wortes in der Ecke, und eine Form, deren Wort noch zu finden ist.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
   }
  ]
 }

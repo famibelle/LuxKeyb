@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.9.0",
+ "derniere_version": "75.10.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.10.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The sealed pack now hints at the word",
+       "texte": "Before you tear it open, it tells you the word's rarity, how many letters it has, and whether you have already written it."
+      },
+      {
+       "titre": "The word of the day shows its card",
+       "texte": "Once the pack is open, the home screen keeps the thumbnail of the card you won, the meaning of the word, and a sentence from the official dictionary that uses it."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_mot_du_jour_indices.gif",
+     "alt": "1. The word of the day's sealed pack on the home screen: “A word is waiting for you”, then “Common, 6 letters, and you have never written it.” and the “Open” button. 2. The torn pack reveals the card “uleeën”, a verb meaning “to arrange, to set up, to place”. 3. Back on the home screen, the word of the day keeps its card thumbnail, its meaning and a sentence from the official dictionary.",
+     "legende": "The pack hints at what it hides without giving it away, and the opened word stays on the home screen with its card and a sentence."
+    }
+   ],
+   "image": "Screenshots/lux_mot_du_jour_indices.gif",
+   "image_alt": "1. The word of the day's sealed pack on the home screen: “A word is waiting for you”, then “Common, 6 letters, and you have never written it.” and the “Open” button. 2. The torn pack reveals the card “uleeën”, a verb meaning “to arrange, to set up, to place”. 3. Back on the home screen, the word of the day keeps its card thumbnail, its meaning and a sentence from the official dictionary.",
+   "image_legende": "The pack hints at what it hides without giving it away, and the opened word stays on the home screen with its card and a sentence.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
+  },
   {
    "version": "75.9.0",
    "date": "2026-12-25",
@@ -173,40 +207,6 @@
    "image_alt": "1. On the left, the whole “Hënn” card. 2. Top right, its foot enlarged: on the left “No. 002/003”, followed by the small season stamp, and on the right “Common · #227” with one star. 3. Bottom right, the end of the full page of “Hond”: under the source of the translations, the line “Setting: Kallektuffquell · Silhouette: Jody Taylor, PhyloPic”.",
    "image_legende": "The card's number out of the collection total, and the credit for its picture at the bottom of its page.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.5.0"
-  },
-  {
-   "version": "75.4.0",
-   "date": "2026-12-24",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The word and its forms",
-       "texte": "At the top of every card, a tab tells you whether it is the word itself (“Hond”) or one of its forms (“Hënn”, the plural). Under the name of a form, a line reminds you: “Form of: Hond”."
-      },
-      {
-       "titre": "The word's card in the corner",
-       "texte": "On a form, a small medallion shows the card of its word, with its landscape and its drawing. Tap it to open it, and come back with a gesture. If you don't have it yet, it stays grey: one more card to find."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_formes_7540.png",
-     "alt": "Three cards of the collection side by side. 1. “Hond”, dog: at the top, next to the red gem with the 4, a grey tab “WORD”. 2. “Hënn”, its plural: the tab says “FORM”, under the name a small line “Form of: Hond”, and in the top right corner a round medallion showing the dog of the “Hond” card in colour. 3. “gefrot”, a form of “froen” (to ask): tab “FORM”, line “Form of: froen”, and a grey medallion with a dashed ring, because the “froen” card is not in the collection yet.",
-     "legende": "A word, its form with the word's card in the corner, and a form whose word is still to be found."
-    }
-   ],
-   "image": "Screenshots/lux_formes_7540.png",
-   "image_alt": "Three cards of the collection side by side. 1. “Hond”, dog: at the top, next to the red gem with the 4, a grey tab “WORD”. 2. “Hënn”, its plural: the tab says “FORM”, under the name a small line “Form of: Hond”, and in the top right corner a round medallion showing the dog of the “Hond” card in colour. 3. “gefrot”, a form of “froen” (to ask): tab “FORM”, line “Form of: froen”, and a grey medallion with a dashed ring, because the “froen” card is not in the collection yet.",
-   "image_legende": "A word, its form with the word's card in the corner, and a form whose word is still to be found.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
   }
  ]
 }

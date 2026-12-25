@@ -1,4 +1,28 @@
 {
+  "75.10.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Das Päckchen verrät etwas über das Wort",
+            "texte": "Bevor Sie es aufreißen, nennt es die Seltenheit des Wortes, seine Buchstabenzahl und ob Sie es schon geschrieben haben."
+          },
+          {
+            "titre": "Das Wort des Tages zeigt seine Karte",
+            "texte": "Ist das Päckchen offen, behält der Startbildschirm das Bild der gewonnenen Karte, die Bedeutung des Wortes und einen Satz aus dem offiziellen Wörterbuch, der es verwendet."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. Das verschlossene Päckchen des Worts des Tages auf dem Startbildschirm: „Ein Wort wartet auf Sie“, dann „Häufig, 6 Buchstaben, und Sie haben es noch nie geschrieben.“ und die Schaltfläche „Öffnen“. 2. Das aufgerissene Päckchen gibt die Karte “uleeën“ frei, ein Verb: „einrichten, anlegen, setzen“. 3. Zurück auf dem Startbildschirm behält das Wort des Tages sein Kartenbild, seine Bedeutung und einen Satz aus dem offiziellen Wörterbuch.",
+        "legende": "Das Päckchen verrät etwas, ohne das Wort zu verraten, und das geöffnete Wort bleibt mit seiner Karte und einem Satz auf dem Startbildschirm."
+      }
+    ]
+  },
   "75.9.0": {
     "intro": "",
     "sections": [

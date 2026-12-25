@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.9.0",
+ "derniere_version": "75.10.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.10.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "La pochette du mot du jour en dit un peu",
+       "texte": "Avant de la déchirer, elle annonce la rareté du mot, son nombre de lettres et si vous l'avez déjà écrit."
+      },
+      {
+       "titre": "Le mot du jour montre sa carte",
+       "texte": "Une fois la pochette ouverte, l'accueil garde la vignette de la carte gagnée, le sens du mot et une phrase du dictionnaire officiel qui l'emploie."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_mot_du_jour_indices.gif",
+     "alt": "1. La pochette fermée du mot du jour, sur l'accueil : « Un mot vous attend », puis « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ». 2. La pochette déchirée livre la carte « uleeën », verbe, « aménager, établir, placer ». 3. De retour sur l'accueil, la carte du mot du jour garde la vignette, le sens et une phrase du dictionnaire officiel : « mir hunn eis e Bongert a Form vun Terrassen ugeluecht ».",
+     "legende": "La pochette dit ce qu'elle cache sans le dire, et le mot ouvert reste sur l'accueil avec sa carte et une phrase."
+    }
+   ],
+   "image": "Screenshots/lux_mot_du_jour_indices.gif",
+   "image_alt": "1. La pochette fermée du mot du jour, sur l'accueil : « Un mot vous attend », puis « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ». 2. La pochette déchirée livre la carte « uleeën », verbe, « aménager, établir, placer ». 3. De retour sur l'accueil, la carte du mot du jour garde la vignette, le sens et une phrase du dictionnaire officiel : « mir hunn eis e Bongert a Form vun Terrassen ugeluecht ».",
+   "image_legende": "La pochette dit ce qu'elle cache sans le dire, et le mot ouvert reste sur l'accueil avec sa carte et une phrase.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
+  },
   {
    "version": "75.9.0",
    "date": "2026-12-25",
@@ -173,40 +207,6 @@
    "image_alt": "1. À gauche, la carte « Hënn » entière. 2. En haut à droite, son pied agrandi : à gauche « n° 002/003 », suivi du petit poinçon de la saison, et à droite « Commun · 227e » avec une étoile. 3. En bas à droite, la fin de la fiche complète de « Hond » : sous la source des traductions, la ligne « Décor : Kallektuffquell · Silhouette : Jody Taylor, PhyloPic ».",
    "image_legende": "Le numéro de la carte sur le total du carnet, et le crédit de son image au bas de la fiche.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.5.0"
-  },
-  {
-   "version": "75.4.0",
-   "date": "2026-12-24",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le mot et ses formes",
-       "texte": "En haut de chaque carte, un onglet dit si c'est le mot lui-même (« Hond ») ou une de ses formes (« Hënn », le pluriel). Sous le nom d'une forme, une ligne le rappelle : « Forme de : Hond »."
-      },
-      {
-       "titre": "La carte du mot dans le coin",
-       "texte": "Sur une forme, un petit médaillon montre la carte de son mot, avec son paysage et son dessin. Touchez-le pour l'ouvrir, et revenez d'un geste. Si vous ne l'avez pas encore, il reste gris : une carte de plus à trouver."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_formes_7540.png",
-     "alt": "Trois cartes du carnet côte à côte. 1. « Hond », chien : en haut, à côté de la gemme rouge du 4, un onglet gris « MOT ». 2. « Hënn », son pluriel : l'onglet dit « FORME », sous le nom une petite ligne « Forme de : Hond », et dans le coin en haut à droite un médaillon rond qui montre en couleur le chien de la carte « Hond ». 3. « gefrot », une forme de « froen » (demander) : onglet « FORME », ligne « Forme de : froen », et un médaillon gris entouré de tirets, parce que la carte « froen » n'est pas encore au carnet.",
-     "legende": "Un mot, sa forme avec la carte du mot dans le coin, et une forme dont le mot reste à trouver."
-    }
-   ],
-   "image": "Screenshots/lux_formes_7540.png",
-   "image_alt": "Trois cartes du carnet côte à côte. 1. « Hond », chien : en haut, à côté de la gemme rouge du 4, un onglet gris « MOT ». 2. « Hënn », son pluriel : l'onglet dit « FORME », sous le nom une petite ligne « Forme de : Hond », et dans le coin en haut à droite un médaillon rond qui montre en couleur le chien de la carte « Hond ». 3. « gefrot », une forme de « froen » (demander) : onglet « FORME », ligne « Forme de : froen », et un médaillon gris entouré de tirets, parce que la carte « froen » n'est pas encore au carnet.",
-   "image_legende": "Un mot, sa forme avec la carte du mot dans le coin, et une forme dont le mot reste à trouver.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.4.0"
   }
  ]
 }
