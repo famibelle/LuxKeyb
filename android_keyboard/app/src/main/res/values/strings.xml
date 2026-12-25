@@ -1238,4 +1238,11 @@
     <string name="reveil_action">Wake it up</string>
     <string name="reveil_rassurance">Your other keyboards stay installed.</string>
     <string name="reveil_attente">It has been ready since you installed it. It is waiting.</string>
+    <string name="reveil_sous_titre_activer">it is not switched on in Android yet</string>
+    <string name="reveil_jalon_a_activer">to switch on</string>
+    <string name="reveil_jalon_puis_choisir">then to choose</string>
+    <string name="reveil_note_activer">In the screen that opens, switch on:</string>
+    <string name="reveil_note_bas_activer">Android then shows a warning: it is the same for every keyboard.</string>
+    <string name="reveil_action_activer">Switch it on</string>
+    <string name="sa_configuration_du_clavier">Keyboard setup</string>
 </resources>

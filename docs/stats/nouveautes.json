@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.12.1",
+ "derniere_version": "75.13.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.13.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "L'application s'ouvre en entier dès l'installation",
+       "texte": "Le mot du jour, les cartes à revoir, les jeux, le dictionnaire et le magazine n'apparaissaient qu'une fois le clavier activé et choisi. Ils sont là dès le premier lancement, et la barre du bas aussi."
+      },
+      {
+       "titre": "Une seule chose à faire pour réveiller le clavier",
+       "texte": "Tant que ce n'est pas lui qui s'ouvre quand vous écrivez, la carte « Votre clavier dort » est en tête de l'accueil, avec le bouton qui mène au bon écran d'Android et la ligne à toucher, dessinée."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_accueil_complet.png",
+     "alt": "Deux écrans d'accueil côte à côte. 1. Avant : l'écran n'a ni en-tête ni barre de navigation en bas, seulement la carte « Configuration rapide » 0/3 avec ses trois étapes, un champ d'essai, et un bandeau bleu « Ça vous plaît ? Installez-le ». 2. Maintenant : l'en-tête « De Lëtzebuerger Clavier » avec l'aide et les réglages, la carte « Votre clavier dort » et son bouton rouge « L'activer », puis le mot du jour, les cartes à revoir et la barre des quatre destinations.",
+     "legende": "À gauche l'accueil avant l'activation du clavier, à droite le même écran aujourd'hui : tout est là, et la carte « Votre clavier dort » dit la seule chose à faire."
+    }
+   ],
+   "image": "Screenshots/lux_accueil_complet.png",
+   "image_alt": "Deux écrans d'accueil côte à côte. 1. Avant : l'écran n'a ni en-tête ni barre de navigation en bas, seulement la carte « Configuration rapide » 0/3 avec ses trois étapes, un champ d'essai, et un bandeau bleu « Ça vous plaît ? Installez-le ». 2. Maintenant : l'en-tête « De Lëtzebuerger Clavier » avec l'aide et les réglages, la carte « Votre clavier dort » et son bouton rouge « L'activer », puis le mot du jour, les cartes à revoir et la barre des quatre destinations.",
+   "image_legende": "À gauche l'accueil avant l'activation du clavier, à droite le même écran aujourd'hui : tout est là, et la carte « Votre clavier dort » dit la seule chose à faire.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.13.0"
+  },
   {
    "version": "75.12.1",
    "date": "2026-12-25",
@@ -161,40 +195,6 @@
    "image_alt": "1. L'accueil de l'application : la carte « Le magazine » montre la couverture du numéro A1 « Un samedi en ville », une pastille « Nouveau » et le bouton « Lire ». 2. Le numéro s'ouvre sur sa couverture, « Page 1 sur 16 ». 3. Deux pages plus loin, « Six mots de politesse ». 4. De retour sur l'accueil, la carte propose « Reprendre Un samedi en ville », page 3 sur 16, avec une barre d'avancement et le bouton « Continuer ».",
    "image_legende": "Le magazine se voit sur l'accueil, et le numéro commencé se reprend où on l'a laissé.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.9.0"
-  },
-  {
-   "version": "75.8.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "La taille du texte du magazine se règle",
-       "texte": "Et elle suit maintenant la police choisie dans les réglages du téléphone. Le bouton « Aa », en bas du lecteur, l'agrandit ou la réduit."
-      },
-      {
-       "titre": "Téléphone ou tablette couchés, deux pages côte à côte, en texte lisible",
-       "texte": "Les pages sont refaites à la largeur de leur colonne au lieu d'être réduites. Le bouton « Page entière » montre la page telle qu'elle est imprimée, pour voir une grille ou une carte en entier."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_lecture.gif",
-     "alt": "1. Une tablette couchée, le magazine ouvert sur deux pages côte à côte : à gauche les mots croisés, à droite la page de la carte, le texte à sa taille normale. 2. Les mêmes pages après deux appuis sur A+ : le texte est nettement plus grand, et la barre du bas indique « Taille du texte 130 % ». 3. Après « Page entière » : les deux pages entières telles qu'elles sont imprimées, grilles et encadrés compris, et la taille du texte est grisée puisqu'elle n'agit plus.",
-     "legende": "Le texte se règle, et la page imprimée reste à un bouton."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_lecture.gif",
-   "image_alt": "1. Une tablette couchée, le magazine ouvert sur deux pages côte à côte : à gauche les mots croisés, à droite la page de la carte, le texte à sa taille normale. 2. Les mêmes pages après deux appuis sur A+ : le texte est nettement plus grand, et la barre du bas indique « Taille du texte 130 % ». 3. Après « Page entière » : les deux pages entières telles qu'elles sont imprimées, grilles et encadrés compris, et la taille du texte est grisée puisqu'elle n'agit plus.",
-   "image_legende": "Le texte se règle, et la page imprimée reste à un bouton.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.8.0"
   }
  ]
 }

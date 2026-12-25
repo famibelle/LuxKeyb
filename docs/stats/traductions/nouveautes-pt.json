@@ -1,4 +1,28 @@
 {
+  "75.13.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "A aplicação abre-se por inteiro desde a instalação",
+            "texte": "A palavra do dia, as cartas a rever, os jogos, o dicionário e a revista só apareciam depois de o teclado estar ativado e escolhido. Estão lá desde o primeiro arranque, e a barra de baixo também."
+          },
+          {
+            "titre": "Uma só coisa a fazer para acordar o teclado",
+            "texte": "Enquanto não for ele a abrir-se quando escreve, o cartão «O seu teclado dorme» fica no topo do ecrã inicial, com o botão que abre o ecrã certo do Android e a linha a tocar, desenhada."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs iniciais lado a lado. 1. Antes: sem cabeçalho nem barra de navegação em baixo, apenas o cartão «Configuração rápida» a 0/3 com os seus três passos, um campo de experiência e uma faixa azul «Gosta? Instale-o». 2. Agora: o cabeçalho «De Lëtzebuerger Clavier» com a ajuda e as definições, o cartão «O seu teclado dorme» e o seu botão vermelho «Ativar», depois a palavra do dia, as cartas a rever e a barra dos quatro destinos.",
+        "legende": "À esquerda o ecrã inicial antes da ativação do teclado, à direita o mesmo ecrã hoje: está tudo lá, e o cartão «O seu teclado dorme» diz a única coisa a fazer."
+      }
+    ]
+  },
   "75.12.1": {
     "intro": "",
     "sections": [

@@ -1,4 +1,28 @@
 {
+  "75.13.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The whole app opens from the day you install it",
+            "texte": "The word of the day, the cards to review, the games, the dictionary and the magazine only appeared once the keyboard was switched on and chosen. They are there from the first launch, and so is the bottom bar."
+          },
+          {
+            "titre": "One thing to do to wake the keyboard",
+            "texte": "While it is not the keyboard that opens when you write, the card “Your keyboard is asleep” sits at the top of the home screen, with the button that opens the right Android screen and a drawing of the line to tap."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two home screens side by side. 1. Before: no header and no bottom navigation bar, only the “Quick setup” card at 0/3 with its three steps, a try-it field, and a blue banner “Like it? Install it”. 2. Now: the header “De Lëtzebuerger Clavier” with help and settings, the card “Your keyboard is asleep” and its red button “Switch it on”, then the word of the day, the cards to review and the bar of four destinations.",
+        "legende": "On the left the home screen before the keyboard is switched on, on the right the same screen today: everything is there, and the card “Your keyboard is asleep” says the one thing to do."
+      }
+    ]
+  },
   "75.12.1": {
     "intro": "",
     "sections": [

@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.13.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_accueil_complet.png",
+        "alt": "Deux écrans d'accueil côte à côte. 1. Avant : l'écran n'a ni en-tête ni barre de navigation en bas, seulement la carte « Configuration rapide » 0/3 avec ses trois étapes, un champ d'essai, et un bandeau bleu « Ça vous plaît ? Installez-le ». 2. Maintenant : l'en-tête « De Lëtzebuerger Clavier » avec l'aide et les réglages, la carte « Votre clavier dort » et son bouton rouge « L'activer », puis le mot du jour, les cartes à revoir et la barre des quatre destinations.",
+        "legende": "À gauche l'accueil avant l'activation du clavier, à droite le même écran aujourd'hui : tout est là, et la carte « Votre clavier dort » dit la seule chose à faire."
+      }
+    ]
+  },
   "75.12.1": {
     "images": [
       {

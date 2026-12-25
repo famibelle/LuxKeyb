@@ -1229,4 +1229,11 @@
     <string name="reveil_action">Acordá-lo</string>
     <string name="reveil_rassurance">Os seus outros teclados continuam instalados.</string>
     <string name="reveil_attente">Está pronto desde a instalação. Está à espera.</string>
+    <string name="reveil_sous_titre_activer">ainda não está ativado no Android</string>
+    <string name="reveil_jalon_a_activer">a ativar</string>
+    <string name="reveil_jalon_puis_choisir">depois a escolher</string>
+    <string name="reveil_note_activer">No ecrã que se abre, ative:</string>
+    <string name="reveil_note_bas_activer">O Android mostra então um aviso: é o mesmo para todos os teclados.</string>
+    <string name="reveil_action_activer">Ativar</string>
+    <string name="sa_configuration_du_clavier">Configuração do teclado</string>
 </resources>
