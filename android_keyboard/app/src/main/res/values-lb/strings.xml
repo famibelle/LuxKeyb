@@ -989,6 +989,7 @@
     <string name="mag_en_cours">Gëtt erofgelueden… %1$d %%</string>
     <string name="mag_echec">Eroflueden net méiglech</string>
     <string name="mag_page_sur">Säit %1$d vu(n) %2$d</string>
+    <string name="mag_pages_sur">Säiten %1$d an %2$d vu(n) %3$d</string>
     <string name="mag_illisible">Dës Nummer konnt net opgemaach ginn.</string>
     <string name="mag_sur_le_site">All Nummeren op der Websäit, och als PDF</string>
     <string name="act_intro">Déi lescht Neiegkeeten vum Institut national des langues Luxembourg (INLL): Coursen, Sproochentest, Evenementer. Tippt op eng Neiegkeet, fir se um Site vum INLL ze liesen.</string>

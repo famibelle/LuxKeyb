@@ -221,12 +221,8 @@ class EcranMagazine : Fragment() {
         lecteur = vue
         // Le lecteur porte déjà le titre du numéro et sa croix : deux bandeaux
         // l'un sur l'autre diraient deux fois la même chose et mangeraient le
-        // haut d'une page. Il reprend l'écart que le bandeau gardait pour la
-        // barre d'état.
-        entete()?.let { bandeau ->
-            vue.ecarterDuHaut(bandeau.paddingTop)
-            bandeau.visibility = View.GONE
-        }
+        // haut d'une page. C'est lui qui s'écarte alors des barres système.
+        entete()?.visibility = View.GONE
         liste.visibility = View.GONE
         hote.addView(vue, FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT

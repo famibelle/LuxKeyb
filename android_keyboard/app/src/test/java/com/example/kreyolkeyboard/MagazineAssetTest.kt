@@ -75,7 +75,7 @@ class MagazineAssetTest {
             "telephone-page.js ne définit plus window.Telephone",
             source.contains("window.Telephone")
         )
-        for (fonction in listOf("mettreEnPage", "repli")) {
+        for (fonction in listOf("mettreEnPage", "repli", "largeurEcranMM", "pageEntiere")) {
             assertTrue(
                 "telephone-page.js n'expose plus $fonction, que le lecteur appelle",
                 source.contains("$fonction(")

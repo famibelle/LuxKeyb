@@ -31,10 +31,18 @@ internal object FigerOrientation {
      * écrans retirent aussi ces vues eux-mêmes (nouvelle partie, écran quitté),
      * et l'appli resterait figée.
      */
-    fun tantQue(vue: View) {
+    fun tantQue(vue: View) = pendant(vue, ActivityInfo.SCREEN_ORIENTATION_LOCKED)
+
+    /**
+     * Demande [orientation] tant que [vue] est dans la fenêtre, et rend la
+     * main au détachement. Figer et libérer sont le même mécanisme : seule
+     * l'orientation demandée change, et les deux comptent dans le même
+     * registre, pour que la dernière vue refermée rende le verrou.
+     */
+    fun pendant(vue: View, orientation: Int) {
         val activite = activiteDe(vue.context) ?: return
         val avant = activite.requestedOrientation
-        activite.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LOCKED
+        activite.requestedOrientation = orientation
         vue.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(v: View) {}
             override fun onViewDetachedFromWindow(v: View) {

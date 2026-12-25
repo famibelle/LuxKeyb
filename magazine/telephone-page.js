@@ -5,6 +5,7 @@
 //
 //   Telephone.mettreEnPage(n, largeurMM)   refait la page n à cette largeur
 //   Telephone.repli()                      remet en vue ce qui n'a pas pu se replier
+//   Telephone.pageEntiere(largeur, hauteur, côté)  la page telle quelle, dans la fenêtre
 //   Telephone.alertes()                    ce qui reste à regarder à l'œil
 //
 // Les règles et leurs raisons sont commentées dans le corps, et le mode d'emploi
@@ -165,6 +166,41 @@ window.Telephone = {
       faits.push((e.innerText || '').trim().split('\n')[0].slice(0, 30));
     }
     return faits;
+  },
+  /**
+   * La page entière, telle qu'elle est dessinée, ramenée dans la fenêtre :
+   * c'est la double page du mode paysage. On ne refait rien, on met à
+   * l'échelle, et le pincement sert à entrer dans la page.
+   *
+   * Le viewport des pages fixes de l'EPUB (width=794, height=1123) donne la
+   * taille du papier : on la lit avant de le remplacer, sinon il faudrait
+   * deviner un format.
+   */
+  pageEntiere(largeur, hauteur, cote) {
+    const m = document.querySelector('meta[name=viewport]');
+    let L = 794, H = 1123;
+    if (m) {
+      const cl = /width=(\d+)/.exec(m.content), ch = /height=(\d+)/.exec(m.content);
+      if (cl) L = +cl[1];
+      if (ch) H = +ch[1];
+    }
+    // La fenêtre est donnée, jamais mesurée : changer le viewport ne se voit
+    // pas dans innerWidth tout de suite, et on calculait l'échelle d'après
+    // l'ancienne page, d'où une double page coupée en bas et à droite.
+    if (!(largeur > 0) || !(hauteur > 0)) { largeur = window.innerWidth; hauteur = window.innerHeight; }
+    if (m) m.setAttribute('content', 'width=' + Math.round(largeur) + ', initial-scale=1');
+    const k = Math.min(largeur / L, hauteur / H);
+    // Une double page se touche au milieu : la page de gauche se range à
+    // droite de sa moitié d'écran, celle de droite à gauche de la sienne.
+    const reste = Math.max(0, largeur - L * k);
+    const marge = cote === 'gauche' ? reste : cote === 'droite' ? 0 : reste / 2;
+    document.body.style.cssText =
+      `margin:0;width:${L}px;height:${H}px;overflow:hidden;` +
+      `transform:scale(${k});transform-origin:0 0`;
+    document.documentElement.style.cssText =
+      `margin:0 0 0 ${marge}px;width:${L * k}px;height:${H * k}px;` +
+      'overflow:hidden;background:#fff';
+    return k;
   },
   alertes() {
     const a = [];

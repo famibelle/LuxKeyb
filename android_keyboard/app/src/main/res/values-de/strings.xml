@@ -989,6 +989,7 @@
     <string name="mag_en_cours">Wird heruntergeladen… %1$d %%</string>
     <string name="mag_echec">Herunterladen nicht möglich</string>
     <string name="mag_page_sur">Seite %1$d von %2$d</string>
+    <string name="mag_pages_sur">Seiten %1$d und %2$d von %3$d</string>
     <string name="mag_illisible">Diese Ausgabe konnte nicht geöffnet werden.</string>
     <string name="mag_sur_le_site">Alle Ausgaben auf der Website, auch als PDF</string>
     <string name="act_intro">Die neuesten Nachrichten des Institut national des langues Luxembourg (INLL): Kurse, Sproochentest, Veranstaltungen. Tippen Sie auf eine Meldung, um sie auf der Website des INLL zu lesen.</string>
