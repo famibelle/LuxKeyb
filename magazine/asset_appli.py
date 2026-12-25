@@ -21,13 +21,12 @@ ADRESSE = 'https://famibelle.github.io/LuxKeyb/'
 SERIES = {'n': ('Enfants', 0), 'a1': ('A1', 1), 'a2': ('A2', 2), 'b1': ('B1', 3)}
 
 def numero_de(identifiant):
-    """`a1-n01` donne la série `a1`, `n01` donne la série `n` (les enfants)."""
-    serie, _, _ = identifiant.rpartition('-n')
-    return serie or 'n'
+    """`a1-n01` donne la série `a1`, `n01` donne la série `n` (les enfants), `a1-hs2027` la série `a1`."""
+    return re.fullmatch(r'(?:([a-z]\d)-)?(?:n|hs)\d+', identifiant)[1] or 'n'
 
 def titre_et_rang(titre_complet):
     """« Wuertschatz A1, n° 1 : Un samedi en ville » donne « n° 1 » et le titre."""
-    m = re.search(r'(n° ?\d+)\s*:\s*(.+)$', titre_complet)
+    m = re.search(r'(n° ?\d+|hors-série \d+)\s*:\s*(.+)$', titre_complet)
     return (m.group(1), m.group(2).strip()) if m else ('', titre_complet)
 
 def pages_de(epub):
@@ -59,7 +58,8 @@ def main():
             'titre': titre, 'numero': rang, 'resume': fiche['description'],
             'pages': pages_de(epub), 'octets': epub.stat().st_size,
         })
-    numeros.sort(key=lambda n: (n['ordre'], n['id']))
+    # Un hors-série vient après les numéros de sa série : le premier A1 de la liste est celui qu'on propose aux débutants.
+    numeros.sort(key=lambda n: (n['ordre'], '-hs' in n['id'], n['id']))
     (ASSETS / 'magazine.json').write_text(json.dumps(
         {'version': '1.0', 'site': ADRESSE, 'numeros': numeros},
         ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
