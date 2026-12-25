@@ -99,7 +99,7 @@ def une_du_site(nom):
     cv2.imwrite(str(SITE / f'wuertschatz-{nom}-640.webp'), cv2.resize(j, (640, round(j.shape[0] * 640 / j.shape[1])), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
 if __name__ == '__main__':
     site = '--site' in sys.argv; noms = [a for a in sys.argv[1:] if a != '--site'] or sys.exit(__doc__)
-    epubcheck(); rate = False
+    epubcheck(); rate = False; publie = False
     with ThreadPoolExecutor(2) as ex:
         for nom, dit, ko, tmp in ex.map(numero, noms):
             print(f'\n== {nom} : ' + ('À CORRIGER' if ko else 'tout passe')); print('\n'.join(['  ' + x for x in dit] + ['  ERREUR ' + x for x in ko] + [f'  planches : {tmp}/planche1.jpg à planche4.jpg']))
@@ -109,4 +109,12 @@ if __name__ == '__main__':
                 une_du_site(nom)
                 print('\n'.join('  ' + x for x in pages_du_site(nom, tmp)))
                 print('  copié dans docs/magazine/')
+                publie = True
+    # La liste que lit l'application se refait d'après ce qui est publié : tenue
+    # à la main, elle vieillirait au premier numéro suivant.
+    if publie:
+        code, t = lance('python3', M / 'asset_appli.py')
+        print('\n== liste de l\'application : ' + ('À CORRIGER' if code else 'à jour'))
+        print('\n'.join('  ' + l for l in t.splitlines()))
+        rate |= bool(code)
     sys.exit(rate)
