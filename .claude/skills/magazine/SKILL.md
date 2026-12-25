@@ -108,7 +108,7 @@ Le script contrôle les débordements, l'EPUB, la lecture des codes, le Flashcod
 
 **Mettre un nouveau numéro en ligne**, après l'accord de Medhi :
 
-1. `fabriquer.py --site`, qui copie aussi la couverture si elle a changé ; à la main, `carte-<mot>.webp`, et pour le B1 `ecoute.html` renommé `ecoute-b1-nNN.html` avec ses `sons/`.
+1. `fabriquer.py --site`, qui copie aussi la couverture si elle a changé, et écrit les deux jeux de pages que liront le site et l'application : `docs/magazine/pages/<numéro>/NN.webp` (la page A4 à 250 ppp, pour les tablettes et le pincement) et `docs/magazine/tel/<numéro>/NN.webp` (les blocs refaits à la largeur d'un téléphone, voir `telephone.js`). Compter 85 s et 7,7 Mo de plus par numéro. Il imprime alors deux choses à regarder : les vues plus larges que 120 mm, où le détail devient petit, et les blocs qui n'ont pas pu se replier et restent tels qu'ils sont dessinés. À la main, `carte-<mot>.webp`, et pour le B1 `ecoute.html` renommé `ecoute-b1-nNN.html` avec ses `sons/`.
 2. `docs/magazine.html` : la fiche du numéro (section `#enfants`, `#a1`, `#a2` ou `#b1`), « Les cartes du numéro », et un lien vers le numéro précédent, qui reste en ligne à la même adresse.
 3. L'accueil dans **quatre fichiers** : `docs/index.html`, `de.html`, `en.html`, `pt.html` (couverture, titre, niveau, mention « FR » hors de la page française). Puis la date dans `docs/sitemap.xml`.
 4. Ouvrir ces pages dans Chromium, large et en 390 px : ni débordement, ni image cassée, ni lien mort.
@@ -144,4 +144,5 @@ Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
 | `nouveau.py`, `chercher.py`, `fabriquer.py` | Préparer, trouver la matière, fabriquer et contrôler |
 | `cartes.sh`, `clavier.js` | Dessiner une carte, mesurer le défi de l'application |
 | `pdf.js`, `epub.js`, `pages.js` | Appelés par `fabriquer.py` |
+| `telephone.js` | La même page refaite à la largeur d'un téléphone, bloc par bloc |
 | `A-RELIRE.md`, `LIEUX.md` | Phrases à relire, sources des lieux |

@@ -3,6 +3,8 @@
 
     python3 magazine/fabriquer.py a1-n01 b1-n01        # index.html, PDF, EPUB, contrôles et planches à regarder
     python3 magazine/fabriquer.py --site a1-n01        # la même chose, puis copie dans docs/magazine/ si tout passe
+                                                      # (PDF, EPUB, couverture, et les deux jeux de pages : A4 pour les
+                                                      #  tablettes, blocs refaits pour les téléphones, voir telephone.js)
 
 Contrôles : textes qui débordent, EPUB (epubcheck, images et polices de chaque page), codes à scanner lisibles,
 Flashcode inchangé si le numéro est paru, pages différentes de la version publiée, ou, pour un numéro neuf,
@@ -70,6 +72,25 @@ def numero(nom):
     # quatre planches de quatre pages, à regarder une par une
     for k in range(0, len(im), 4): cv2.imwrite(str(tmp / f'planche{k//4+1}.jpg'), np.hstack(im[k:k+4]), [cv2.IMWRITE_JPEG_QUALITY, 88])
     return nom, dit, ko, tmp
+def pages_du_site(nom, tmp):
+    """Les deux jeux de pages que liront le site et l'application : la page A4 pour les tablettes et le pincement,
+    les blocs refaits à la largeur de l'écran pour les téléphones (voir telephone.js). Rend les alertes à regarder."""
+    pdf = M / nom / f'sortie/wuertschatz-{nom}.pdf'
+    a4, tel = SITE / 'pages' / nom, SITE / 'tel' / nom
+    for d in (a4, tel): d.mkdir(parents=True, exist_ok=True)
+    for i, im in enumerate(rendu(pdf, tmp / 'site250', 250), 1):   # 250 ppp : net sur une tablette de 10 pouces, et il reste de quoi pincer
+        cv2.imwrite(str(a4 / f'{i:02}.webp'), im, [cv2.IMWRITE_WEBP_QUALITY, 82])
+    code, t = lance('node', M / 'telephone.js', M / nom / 'index.html', 'tout', tmp / 'tel')
+    if code: return ['ERREUR pages téléphone : ' + t[-500:]]
+    for f in sorted((tmp / 'tel').glob('*.png')):
+        cv2.imwrite(str(tel / (f.stem + '.webp')), cv2.imread(str(f)), [cv2.IMWRITE_WEBP_QUALITY, 84])
+    poids = lambda d: sum(f.stat().st_size for f in d.glob('*.webp')) / 1048576
+    dit = [f'pages du site : {poids(a4):.1f} Mo en A4, {poids(tel):.1f} Mo en téléphone']
+    for page in json.loads(t):
+        for a in page['alertes']: dit.append(f"page {page['page']} : {a}")
+        for r in page['replies']: dit.append(f"page {page['page']} : « {r} » ne rentre pas en texte, laissé tel qu'il est dessiné")
+    return dit
+
 def une_du_site(nom):
     """La couverture, en deux tailles, seulement si elle a changé."""
     j = cv2.imread(str(M / nom / f'sortie/wuertschatz-{nom}.jpg')); v = SITE / f'wuertschatz-{nom}.jpg'
@@ -85,5 +106,7 @@ if __name__ == '__main__':
             rate |= bool(ko)
             if site and not ko:
                 for x in ('pdf', 'epub'): shutil.copy(M / nom / f'sortie/wuertschatz-{nom}.{x}', SITE)
-                une_du_site(nom); print('  copié dans docs/magazine/')
+                une_du_site(nom)
+                print('\n'.join('  ' + x for x in pages_du_site(nom, tmp)))
+                print('  copié dans docs/magazine/')
     sys.exit(rate)
