@@ -122,6 +122,7 @@ import java.io.FileOutputStream
 import android.widget.Toast
 import android.widget.GridView
 import android.widget.ScrollView
+import com.example.kreyolkeyboard.magazine.Magazine
 
 class SettingsActivity : AppCompatActivity() {
     /**
@@ -1932,6 +1933,11 @@ class SettingsActivity : AppCompatActivity() {
         // tête celui que le voyage demande aujourd'hui.
         colonne.addView(bandeDesJeux())
 
+        // 4. Le magazine. Il était une ligne en pied d'accueil, « Wuertschatz,
+        // le magazine » : elle disait qu'un magazine existe, jamais ce qu'il y
+        // a dedans. Voir [carteMagazine].
+        colonne.addView(carteMagazine())
+
         // La progression a quitté l'accueil en 74.1.0 : elle est le sujet
         // entier de « Mäi Lëtzebuergesch », et sa carte restait souvent sur
         // ses points de suspension, le temps que le fichier d'usage soit lu.
@@ -2156,6 +2162,218 @@ class SettingsActivity : AppCompatActivity() {
      * Elle n'essaie pas d'en être une miniature fidèle : le vrai sachet, avec
      * son emblème, son serti et sa déchirure, arrive plein écran au toucher.
      */
+    /** Une pastille de carte d'accueil : un mot court sur une pilule. */
+    private fun pastilleAccueil(texte: String, fond: String, encre: Int) =
+        TextView(this).apply {
+            text = texte
+            textSize = 11f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(encre)
+            background = Matiere.pilule(this@SettingsActivity, fond, 10f)
+            setPadding(enDp(8), enDp(2), enDp(8), enDp(3))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { rightMargin = enDp(6) }
+        }
+
+    /** Le filet qui sépare deux lignes d'une même carte. */
+    private fun filetAccueil() = View(this).apply {
+        setBackgroundColor(Matiere.couleur(Matiere.FILET))
+        layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, enDp(1)
+        ).apply { topMargin = enDp(13); bottomMargin = enDp(11) }
+    }
+
+    /** La couverture d'un numéro, ou sa place creusée le temps qu'elle vienne. */
+    private fun couvertureMagazine(image: Bitmap?, largeur: Int, hauteur: Int) =
+        ImageView(this).apply {
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            if (image != null) setImageBitmap(image)
+            else background = Matiere.creux(this@SettingsActivity, 3f)
+            layoutParams = LinearLayout.LayoutParams(enDp(largeur), enDp(hauteur)).apply {
+                rightMargin = enDp(14)
+            }
+        }
+
+    /**
+     * La carte du magazine sur l'accueil (75.9.0, l'idée vient de KreyolKeyb
+     * 27.20.0, réécrite ici pour nos quatre séries).
+     *
+     * Le magazine est entré dans l'application en 75.6.0 et l'accueil n'en
+     * disait rien : une ligne en pied d'écran, un emoji, un titre. Une ligne
+     * annonce qu'un magazine existe ; elle ne donne pas envie de l'ouvrir, et
+     * elle ne dit pas qu'on en avait commencé un.
+     *
+     * **Deux états, et le premier parle de vous** :
+     *
+     * - un numéro commencé et pas fini ([Magazine.derniereLecture]) : la
+     *   carte propose de le reprendre, avec la page où l'on s'est arrêté et
+     *   une barre qui la montre. Lu jusqu'au bout, il ne se reprend plus et
+     *   la carte revient à l'état suivant ;
+     * - sinon un numéro à découvrir ([Magazine.misEnAvant]) : sa couverture
+     *   en grand, son niveau, son titre, et une pastille « Nouveau » **tant
+     *   qu'il n'a pas été ouvert**. Une pastille qui reste allumée après coup
+     *   apprend à ne plus la croire.
+     *
+     * Dans les deux cas, une ligne mène à la liste complète : c'est elle qui
+     * rattrape le choix de niveau que la carte a fait à notre place.
+     *
+     * Tout ce qui lit les actifs et les préférences se fait sur un fil, comme
+     * le mot du jour et les cartes à revoir. L'esquisse (la couverture
+     * creusée et deux lignes) est posée d'emblée, sinon l'accueil montre un
+     * trou le temps d'un démarrage à froid.
+     */
+    /** De quoi refaire la carte du magazine quand sa feuille se referme. */
+    private var magazineARafraichir: (() -> Unit)? = null
+
+    /** Appelé par [SheetFragment] à la fermeture du magazine. */
+    internal fun rafraichirLeMagazine() = magazineARafraichir?.invoke()
+
+    private fun carteMagazine(): View {
+        val carte = carteAccueil(Color.WHITE)
+        garnirCarteMagazine(carte)
+        // Lire un numéro change ce que la carte doit dire, et l'accueil ne se
+        // reconstruit pas derrière une feuille : c'est elle qui le rappelle
+        // en se refermant.
+        magazineARafraichir = { garnirCarteMagazine(carte) }
+        return carte
+    }
+
+    /** Remplit (ou refait) la carte du magazine. Voir [carteMagazine]. */
+    private fun garnirCarteMagazine(carte: LinearLayout) {
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        carte.removeAllViews()
+        carte.addView(Matiere.surtitre(this, getString(R.string.mag_accueil_surtitre)).apply {
+            (layoutParams as? LinearLayout.LayoutParams)?.bottomMargin = enDp(8)
+        })
+        val esquisse = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(couvertureMagazine(null, 96, 136))
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(texteAccueil(getString(R.string.mag_lien_titre), 19f, encre, gras = true))
+                addView(texteAccueil(getString(R.string.mag_lien_resume), 13f, gris))
+            })
+        }
+        carte.addView(esquisse)
+        carte.setOnClickListener { ouvrirLeMagazine(null) }
+
+        Thread {
+            val tous = Magazine.numeros(this)
+            val reprise = Magazine.derniereLecture(this)?.takeIf { !it.finie() }
+            val aDecouvrir = if (reprise == null) Magazine.misEnAvant(this) else null
+            val neuf = aDecouvrir != null && !Magazine.estOuvert(this, aDecouvrir)
+            val couverture = Magazine.couverture(this, (reprise?.numero ?: aDecouvrir) ?: return@Thread)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                carte.removeView(esquisse)
+                if (reprise != null) remplirReprise(carte, reprise, couverture)
+                else remplirADecouvrir(carte, aDecouvrir!!, couverture, neuf)
+                carte.addView(texteAccueil(
+                    getString(R.string.mag_accueil_tous, tous.size), 14f,
+                    Color.parseColor("#1976D2")
+                ).apply {
+                    setPadding(0, enDp(10), 0, 0)
+                    minHeight = enDp(44)
+                    setOnClickListener { ouvrirLeMagazine(null) }
+                })
+            }
+        }.start()
+    }
+
+    /** Un numéro commencé : où l'on s'est arrêté, et de quoi continuer. */
+    private fun remplirReprise(
+        carte: LinearLayout, lecture: Magazine.Lecture, couverture: Bitmap?
+    ) {
+        val n = lecture.numero
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(couvertureMagazine(couverture, 72, 102))
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(texteAccueil(
+                    getString(R.string.mag_accueil_reprendre, n.titre), 19f, encre, gras = true))
+                addView(texteAccueil(getString(
+                    R.string.mag_accueil_ou_on_en_est, lecture.pageLue(), n.pages, n.niveau, n.numero
+                ), 13f, gris).apply { setPadding(0, enDp(4), 0, 0) })
+                // La barre est un dessin, pas un texte : la ligne au-dessus
+                // dit déjà la page, et c'est elle que lit TalkBack.
+                addView(LinearLayout(this@SettingsActivity).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    background = Matiere.creux(this@SettingsActivity, 4f)
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, enDp(7)
+                    ).apply { topMargin = enDp(9) }
+                    addView(View(this@SettingsActivity).apply {
+                        background = GradientDrawable().apply {
+                            cornerRadius = enDp(4).toFloat()
+                            setColor(Color.parseColor(Encres.VERT))
+                        }
+                        layoutParams = LinearLayout.LayoutParams(
+                            0, LinearLayout.LayoutParams.MATCH_PARENT, lecture.avance())
+                    })
+                    addView(View(this@SettingsActivity), LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.MATCH_PARENT, 1f - lecture.avance()))
+                })
+                addView(boutonAccueil(getString(R.string.mag_accueil_continuer),
+                    Color.parseColor(Encres.VERT), Color.WHITE) { ouvrirLeMagazine(n) })
+            })
+        })
+        carte.setOnClickListener { ouvrirLeMagazine(n) }
+        carte.contentDescription = getString(
+            R.string.mag_accueil_annonce_reprise, n.titre, lecture.pageLue(), n.pages)
+    }
+
+    /** Un numéro à découvrir : la couverture en grand, le niveau, « Lire ». */
+    private fun remplirADecouvrir(
+        carte: LinearLayout, n: Magazine.Numero, couverture: Bitmap?, neuf: Boolean
+    ) {
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(couvertureMagazine(couverture, 96, 136))
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(LinearLayout(this@SettingsActivity).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    addView(pastilleAccueil(n.niveau, Matiere.PAPIER, Color.parseColor("#5D4037")))
+                    if (neuf) addView(pastilleAccueil(
+                        getString(R.string.mag_accueil_nouveau), Encres.VERT, Color.WHITE))
+                })
+                addView(texteAccueil(n.titre, 19f, encre, gras = true).apply {
+                    setPadding(0, enDp(6), 0, 0)
+                })
+                addView(texteAccueil(
+                    getString(R.string.mag_accueil_details, n.numero, n.pages), 13f, gris))
+                addView(boutonAccueil(getString(R.string.mag_lire),
+                    Color.parseColor(Encres.VERT), Color.WHITE) { ouvrirLeMagazine(n) })
+            })
+        })
+        carte.setOnClickListener { ouvrirLeMagazine(n) }
+        carte.contentDescription = getString(R.string.mag_accueil_surtitre) + ". " + n.annonce()
+    }
+
+    /**
+     * Ouvre le magazine : sur un numéro quand la carte en désigne un, sinon
+     * sur la liste. L'écran se charge du reste, y compris de faire venir le
+     * numéro s'il n'est pas encore sur le téléphone, et le lecteur reprend
+     * tout seul à la page retenue.
+     */
+    private fun ouvrirLeMagazine(n: Magazine.Numero?) {
+        SheetFragment.pour(SheetFragment.PAGE_MAGAZINE, n?.id)
+            .show(supportFragmentManager, "sheet_magazine")
+    }
+
     private fun garnirCarteDuMotDuJour(carte: LinearLayout, tvMot: TextView, tvGlose: TextView) {
         carte.removeAllViews()
         val etiquette = { encreEtiquette: Int ->
@@ -16366,13 +16584,18 @@ class SettingsActivity : AppCompatActivity() {
 
         companion object {
             private const val ARG_PAGE = "page"
+            private const val ARG_NUMERO = "numero"
             const val PAGE_GUIDE = "guide"
             const val PAGE_A_PROPOS = "a_propos"
             const val PAGE_ACTUALITES = "actualites"
             const val PAGE_MAGAZINE = "magazine"
 
-            fun pour(page: String) = SheetFragment().apply {
-                arguments = android.os.Bundle().apply { putString(ARG_PAGE, page) }
+            /** [numero] n'a de sens que pour [PAGE_MAGAZINE] : le numéro à ouvrir. */
+            fun pour(page: String, numero: String? = null) = SheetFragment().apply {
+                arguments = android.os.Bundle().apply {
+                    putString(ARG_PAGE, page)
+                    if (numero != null) putString(ARG_NUMERO, numero)
+                }
             }
         }
 
@@ -16455,7 +16678,9 @@ class SettingsActivity : AppCompatActivity() {
                         when (page) {
                             PAGE_GUIDE -> GuideFragment()
                             PAGE_ACTUALITES -> com.example.kreyolkeyboard.actualites.ActualitesFragment()
-                            PAGE_MAGAZINE -> com.example.kreyolkeyboard.magazine.EcranMagazine()
+                            PAGE_MAGAZINE -> arguments?.getString(ARG_NUMERO)
+                                ?.let { com.example.kreyolkeyboard.magazine.EcranMagazine.pour(it) }
+                                ?: com.example.kreyolkeyboard.magazine.EcranMagazine()
                             else -> AboutFragment()
                         }
                     )
@@ -16463,6 +16688,14 @@ class SettingsActivity : AppCompatActivity() {
             }
 
             return colonne
+        }
+
+        override fun onDismiss(dialogue: android.content.DialogInterface) {
+            super.onDismiss(dialogue)
+            // On revient d'un numéro : la carte de l'accueil doit maintenant
+            // proposer de le reprendre, à la page où on l'a laissé.
+            if (arguments?.getString(ARG_PAGE) == PAGE_MAGAZINE)
+                (activity as? SettingsActivity)?.rafraichirLeMagazine()
         }
 
         override fun onStart() {

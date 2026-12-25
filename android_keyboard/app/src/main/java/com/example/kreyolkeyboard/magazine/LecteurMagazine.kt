@@ -491,10 +491,8 @@ class LecteurMagazine(
         allerA(derniereLue())
     }
 
-    private fun derniereLue(): Int = context
-        .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        .getInt("page_${numero.id}", 0)
-        .coerceIn(0, pages.size - 1)
+    private fun derniereLue(): Int =
+        Magazine.pageRetenue(context, numero).coerceIn(0, pages.size - 1)
 
     private fun lireLeConfort() {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -507,9 +505,11 @@ class LecteurMagazine(
         .edit().putBoolean("page_entiere", pleinePage)
         .putFloat("taille_texte", facteurTexte).apply()
 
-    private fun retenirLaPage() = context
-        .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        .edit().putInt("page_${numero.id}", page).apply()
+    /**
+     * Retient la page, et ce numéro comme celui qu'on est en train de lire :
+     * c'est lui que l'accueil propose de reprendre.
+     */
+    private fun retenirLaPage() = Magazine.noterLecture(context, numero, page)
 
     /** Les pages montrées en ce moment : une debout, une ou deux couché. */
     private fun montrees(): List<Int> =

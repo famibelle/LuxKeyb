@@ -34,10 +34,27 @@ import com.example.kreyolkeyboard.R
  */
 class EcranMagazine : Fragment() {
 
+    companion object {
+        private const val ARG_NUMERO = "numero"
+
+        /**
+         * L'écran ouvert droit sur un numéro, comme le demande la carte de
+         * l'accueil. La liste reste dessous : refermer le lecteur y ramène,
+         * et c'est elle qui sait télécharger le numéro s'il n'est pas encore
+         * sur le téléphone.
+         */
+        fun pour(id: String) = EcranMagazine().apply {
+            arguments = Bundle().apply { putString(ARG_NUMERO, id) }
+        }
+    }
+
     private lateinit var hote: FrameLayout
     private lateinit var liste: View
     private var lecteur: LecteurMagazine? = null
     private var retour: OnBackPressedCallback? = null
+
+    /** L'action de chaque numéro de la liste : « Lire » ou « Télécharger ». */
+    private val actions = HashMap<String, TextView>()
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
@@ -55,6 +72,12 @@ class EcranMagazine : Fragment() {
             }
         }.also {
             requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, it)
+        }
+        // Le numéro demandé par l'accueil : on fait ce que ferait le doigt
+        // sur sa ligne, une fois la vue en place. Téléchargé, il s'ouvre ;
+        // sinon la carte montre l'avancée du téléchargement puis l'ouvre.
+        if (etat == null) arguments?.getString(ARG_NUMERO)?.let { id ->
+            hote.post { if (isAdded) actions[id]?.performClick() }
         }
         return hote
     }
@@ -174,6 +197,7 @@ class EcranMagazine : Fragment() {
         })
         ligne.addView(texte)
         rafraichir(action, n)
+        actions[n.id] = action
         return ligne
     }
 

@@ -996,6 +996,14 @@
     <string name="mag_texte_adapte">Ugepassten Text</string>
     <string name="mag_illisible">Dës Nummer konnt net opgemaach ginn.</string>
     <string name="mag_sur_le_site">All Nummeren op der Websäit, och als PDF</string>
+    <string name="mag_accueil_surtitre">De Magazin</string>
+    <string name="mag_accueil_reprendre">%1$s weiderliesen</string>
+    <string name="mag_accueil_ou_on_en_est">Säit %1$d vu(n) %2$d · %3$s · %4$s</string>
+    <string name="mag_accueil_continuer">Weiderliesen</string>
+    <string name="mag_accueil_details">%1$s · %2$d Säiten · gratis</string>
+    <string name="mag_accueil_nouveau">Nei</string>
+    <string name="mag_accueil_tous">All Nummeren (%1$d) ›</string>
+    <string name="mag_accueil_annonce_reprise">%1$s weiderliesen, Säit %2$d vu(n) %3$d</string>
     <string name="act_intro">Déi lescht Neiegkeeten vum Institut national des langues Luxembourg (INLL): Coursen, Sproochentest, Evenementer. Tippt op eng Neiegkeet, fir se um Site vum INLL ze liesen.</string>
     <string name="act_chargement">Gëtt gelueden…</string>
     <string name="act_hors_ligne">Keng Verbindung: hei sinn déi lescht Neiegkeeten, déi ukomm sinn.</string>

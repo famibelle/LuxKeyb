@@ -184,6 +184,91 @@ object Magazine {
         }
     }
 
+    // ------------------------------------------------------------- lecture
+
+    /**
+     * Les mêmes préférences que celles du lecteur ([LecteurMagazine]), qui y
+     * écrit la page où l'on s'arrête. Elles restent sur le téléphone : c'est
+     * une trace de lecture, et les règles de sauvegarde n'emportent au nuage
+     * que les réglages du clavier.
+     */
+    private fun prefs(ctx: Context) =
+        ctx.getSharedPreferences("magazine_prefs", Context.MODE_PRIVATE)
+
+    /** Un numéro commencé, et l'index de la page où on s'est arrêté. */
+    data class Lecture(val numero: Numero, val page: Int) {
+        /** La page telle qu'on la compte en lisant : la première est la 1. */
+        fun pageLue(): Int = page + 1
+
+        /** Lu jusqu'au bout : il n'y a plus rien à reprendre. */
+        fun finie(): Boolean = page >= numero.pages - 1
+
+        /** De 0 à 1, pour la barre de l'accueil. */
+        fun avance(): Float =
+            if (numero.pages <= 1) 1f else (page.toFloat() / (numero.pages - 1)).coerceIn(0f, 1f)
+    }
+
+    /** L'index de la page retenue, 0 pour un numéro jamais ouvert. */
+    fun pageRetenue(ctx: Context, n: Numero): Int =
+        prefs(ctx).getInt("page_${n.id}", 0).coerceIn(0, maxOf(0, n.pages - 1))
+
+    /** Un numéro déjà ouvert au moins une fois. */
+    fun estOuvert(ctx: Context, n: Numero): Boolean = prefs(ctx).contains("page_${n.id}")
+
+    /**
+     * Le dernier numéro ouvert et où on en est, ou `null` si l'on n'a encore
+     * rien lu. À appeler hors du fil principal : [numeros] lit un actif.
+     */
+    fun derniereLecture(ctx: Context): Lecture? {
+        val id = prefs(ctx).getString(DERNIER, null) ?: return null
+        val n = numeros(ctx).firstOrNull { it.id == id } ?: return null
+        return Lecture(n, pageRetenue(ctx, n))
+    }
+
+    /** Retient la page, et le numéro comme étant celui qu'on lit en ce moment. */
+    fun noterLecture(ctx: Context, n: Numero, page: Int) {
+        prefs(ctx).edit().putInt("page_${n.id}", page).putString(DERNIER, n.id).apply()
+    }
+
+    private const val DERNIER = "dernier_numero"
+
+    /** Le niveau par lequel un adulte commence, faute de mieux savoir. */
+    const val NIVEAU_DEPART = "A1"
+
+    /**
+     * Le numéro que l'accueil met en avant quand aucune lecture n'est en
+     * cours. Pure, pour être jugée sans téléphone (`MagazineAccueilTest`).
+     *
+     * Nous publions quatre séries en parallèle (enfants, A1, A2, B1), là où
+     * un magazine ordinaire sort un numéro par mois : « le dernier paru » ne
+     * veut donc rien dire ici, et il faut choisir un niveau. La règle :
+     *
+     * - quelqu'un qui a déjà lu reste dans sa série, sur le premier numéro
+     *   qu'il n'a pas ouvert, sinon sur le sien ;
+     * - personne n'ayant rien lu se voit proposer le [NIVEAU_DEPART], le
+     *   niveau d'entrée des adultes, l'application visant les seize ans et
+     *   plus. La ligne « Tous les numéros » dessous rattrape en un toucher
+     *   celui qui lit avec un enfant ou qui vise plus haut.
+     */
+    internal fun misEnAvant(tous: List<Numero>, dernierLu: String?, ouverts: Set<String>): Numero? {
+        if (tous.isEmpty()) return null
+        val lu = dernierLu?.let { id -> tous.firstOrNull { it.id == id } }
+        if (lu != null) {
+            return tous.firstOrNull { it.niveau == lu.niveau && it.id !in ouverts } ?: lu
+        }
+        return tous.firstOrNull { it.niveau == NIVEAU_DEPART } ?: tous.first()
+    }
+
+    /** [misEnAvant], avec ce que le téléphone sait. */
+    fun misEnAvant(ctx: Context): Numero? {
+        val tous = numeros(ctx)
+        return misEnAvant(
+            tous,
+            prefs(ctx).getString(DERNIER, null),
+            tous.filter { estOuvert(ctx, it) }.map { it.id }.toSet()
+        )
+    }
+
     /**
      * Ouvre une adresse dans le navigateur. `NEW_TASK` parce que l'écran est
      * un dialogue : sans lui, la page s'ouvrirait dans la pile de

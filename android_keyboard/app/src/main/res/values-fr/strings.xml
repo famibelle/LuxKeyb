@@ -996,6 +996,14 @@
     <string name="mag_texte_adapte">Texte adapté</string>
     <string name="mag_illisible">Ce numéro n\'a pas pu être ouvert.</string>
     <string name="mag_sur_le_site">Tous les numéros sur le site, aussi en PDF</string>
+    <string name="mag_accueil_surtitre">Le magazine</string>
+    <string name="mag_accueil_reprendre">Reprendre %1$s</string>
+    <string name="mag_accueil_ou_on_en_est">Page %1$d sur %2$d · %3$s · %4$s</string>
+    <string name="mag_accueil_continuer">Continuer</string>
+    <string name="mag_accueil_details">%1$s · %2$d pages · gratuit</string>
+    <string name="mag_accueil_nouveau">Nouveau</string>
+    <string name="mag_accueil_tous">Tous les numéros (%1$d) ›</string>
+    <string name="mag_accueil_annonce_reprise">Reprendre %1$s, page %2$d sur %3$d</string>
     <string name="act_intro">Les dernières nouvelles de l\'Institut national des langues Luxembourg (INLL) : cours, Sproochentest, événements. Touchez une actualité pour la lire sur le site de l\'INLL.</string>
     <string name="act_chargement">Chargement…</string>
     <string name="act_hors_ligne">Pas de connexion : voici les dernières actualités reçues.</string>

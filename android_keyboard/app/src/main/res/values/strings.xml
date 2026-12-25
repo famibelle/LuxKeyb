@@ -1005,6 +1005,14 @@
     <string name="mag_texte_adapte">Fitted text</string>
     <string name="mag_illisible">This issue could not be opened.</string>
     <string name="mag_sur_le_site">Every issue on the website, as a PDF too</string>
+    <string name="mag_accueil_surtitre">The magazine</string>
+    <string name="mag_accueil_reprendre">Continue %1$s</string>
+    <string name="mag_accueil_ou_on_en_est">Page %1$d of %2$d · %3$s · %4$s</string>
+    <string name="mag_accueil_continuer">Continue</string>
+    <string name="mag_accueil_details">%1$s · %2$d pages · free</string>
+    <string name="mag_accueil_nouveau">New</string>
+    <string name="mag_accueil_tous">All issues (%1$d) ›</string>
+    <string name="mag_accueil_annonce_reprise">Continue %1$s, page %2$d of %3$d</string>
     <string name="act_intro">The latest news from the National Institute of Languages Luxembourg (INLL): courses, Sproochentest, events. Tap a news item to read it on the INLL website.</string>
     <string name="act_chargement">Loading…</string>
     <string name="act_hors_ligne">No connection: here are the last news items received.</string>
