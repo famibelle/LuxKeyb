@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.8.0] - 2026-12-25
+
+### ✨ Nouveautés
+
+- **La taille du texte du magazine se règle**, et elle suit maintenant la police choisie dans les réglages du téléphone. Le bouton « Aa », en bas du lecteur, l'agrandit ou la réduit.
+- **Téléphone ou tablette couchés, deux pages côte à côte, en texte lisible** : les pages sont refaites à la largeur de leur colonne au lieu d'être réduites. Le bouton « Page entière » montre la page telle qu'elle est imprimée, pour voir une grille ou une carte en entier.
+
 ## [75.7.0] - 2026-12-25
 
 ### ✨ Nouveautés
