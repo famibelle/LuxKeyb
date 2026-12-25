@@ -1229,4 +1229,11 @@
     <string name="reveil_action">Le réveiller</string>
     <string name="reveil_rassurance">Vos autres claviers restent installés.</string>
     <string name="reveil_attente">Il est prêt depuis l’installation. Il attend.</string>
+    <string name="reveil_sous_titre_activer">il n\'est pas encore activé dans Android</string>
+    <string name="reveil_jalon_a_activer">à activer</string>
+    <string name="reveil_jalon_puis_choisir">puis à choisir</string>
+    <string name="reveil_note_activer">Dans l\'écran qui s\'ouvre, activez :</string>
+    <string name="reveil_note_bas_activer">Android affiche alors un avertissement : il est le même pour tous les claviers.</string>
+    <string name="reveil_action_activer">L\'activer</string>
+    <string name="sa_configuration_du_clavier">Configuration du clavier</string>
 </resources>

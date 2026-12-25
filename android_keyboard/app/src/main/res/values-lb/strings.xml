@@ -1229,4 +1229,11 @@
     <string name="reveil_action">Opwecken</string>
     <string name="reveil_rassurance">Är aner Tastature bleiwen installéiert.</string>
     <string name="reveil_attente">Si ass zënter der Installatioun prett. Si waart.</string>
+    <string name="reveil_sous_titre_activer">si ass am Android nach net aktivéiert</string>
+    <string name="reveil_jalon_a_activer">z\'aktivéieren</string>
+    <string name="reveil_jalon_puis_choisir">duerno auszewielen</string>
+    <string name="reveil_note_activer">Am Écran deen opgeet, aktivéiert:</string>
+    <string name="reveil_note_bas_activer">Den Android weist dann eng Warnung: si ass fir all Tastatur d\'selwecht.</string>
+    <string name="reveil_action_activer">Aktivéieren</string>
+    <string name="sa_configuration_du_clavier">Tastatur ariichten</string>
 </resources>

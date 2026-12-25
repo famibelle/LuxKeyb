@@ -1229,4 +1229,11 @@
     <string name="reveil_action">Aufwecken</string>
     <string name="reveil_rassurance">Ihre anderen Tastaturen bleiben installiert.</string>
     <string name="reveil_attente">Sie ist seit der Installation bereit. Sie wartet.</string>
+    <string name="reveil_sous_titre_activer">sie ist in Android noch nicht aktiviert</string>
+    <string name="reveil_jalon_a_activer">zu aktivieren</string>
+    <string name="reveil_jalon_puis_choisir">dann auszuwählen</string>
+    <string name="reveil_note_activer">Aktivieren Sie im Bildschirm, der sich öffnet:</string>
+    <string name="reveil_note_bas_activer">Android zeigt dann eine Warnung: Sie ist für alle Tastaturen gleich.</string>
+    <string name="reveil_action_activer">Aktivieren</string>
+    <string name="sa_configuration_du_clavier">Tastatur einrichten</string>
 </resources>
