@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.14.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_mot_du_jour_carte.png",
+        "alt": "Deux écrans côte à côte. 1. L'accueil : la carte « MOT DU JOUR » montre la vignette de la carte gagnée, le mot « uleeën », son sens « aménager, établir, placer », la phrase du dictionnaire et le lien « Ouvrir la carte « uleeën » ». 2. Le même écran après l'avoir touchée : la carte est ouverte en grand par-dessus, avec son paysage, son mot gravé sur une plaque, son sens, « TROUVÉE AU MOT DU JOUR » et un bouton « Partager ».",
+        "legende": "Une fois la pochette déchirée, toucher la carte du mot du jour ouvre la carte gagnée elle-même."
+      }
+    ]
+  },
   "75.13.0": {
     "images": [
       {

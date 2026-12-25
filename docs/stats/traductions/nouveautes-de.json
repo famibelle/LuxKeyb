@@ -1,4 +1,24 @@
 {
+  "75.14.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Das Wort des Tages öffnet seine Karte",
+            "texte": "Ist die Tüte aufgerissen, zeigt ein Tippen auf die Karte des Tageswortes die gewonnene Karte in groß, neigbar wie im Kartenheft, statt das Wörterbuch zu öffnen. Bedeutung, Beispielsatz und der Link zum offiziellen Wörterbuch stehen auf der Rückseite."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme nebeneinander. 1. Der Startbildschirm: die Karte „WORT DES TAGES“ zeigt das Miniaturbild der gewonnenen Karte, das Wort „uleeën“, seine Bedeutung „aménager, établir, placer“, den Beispielsatz und den Link „Karte „uleeën“ öffnen“. 2. Derselbe Bildschirm nach dem Antippen: die Karte ist groß geöffnet, mit ihrer Landschaft, dem Wort auf einem Schild, ihrer Bedeutung, „IM WORT DES TAGES GEFUNDEN“ und einer Schaltfläche „Teilen“.",
+        "legende": "Ist die Tüte aufgerissen, öffnet ein Tippen auf die Karte des Tageswortes die gewonnene Karte selbst."
+      }
+    ]
+  },
   "75.13.0": {
     "intro": "",
     "sections": [

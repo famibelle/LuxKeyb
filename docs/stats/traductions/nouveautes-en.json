@@ -1,4 +1,24 @@
 {
+  "75.14.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The word of the day opens its card",
+            "texte": "Once the pack is torn open, tapping the word-of-the-day card shows the card you won, full size and tiltable as in the carnet, instead of opening the dictionary. The meaning, the sentence and the link to the official dictionary are on the back."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two screens side by side. 1. The home screen: the “WORD OF THE DAY” card shows the thumbnail of the card won, the word “uleeën”, its meaning “aménager, établir, placer”, the dictionary sentence and the link “Open the card “uleeën””. 2. The same screen after tapping it: the card is open, full size, with its landscape, its word engraved on a plaque, its meaning, “FOUND IN THE WORD OF THE DAY” and a “Share” button.",
+        "legende": "Once the pack is torn open, tapping the word-of-the-day card opens the won card itself."
+      }
+    ]
+  },
   "75.13.0": {
     "intro": "",
     "sections": [

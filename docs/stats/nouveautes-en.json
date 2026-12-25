@@ -1,9 +1,39 @@
 {
- "genere_le": "2026-12-25",
- "derniere_version": "75.13.0",
- "derniere_date": "2026-12-25",
+ "genere_le": "2026-12-26",
+ "derniere_version": "75.14.0",
+ "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.14.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The word of the day opens its card",
+       "texte": "Once the pack is torn open, tapping the word-of-the-day card shows the card you won, full size and tiltable as in the carnet, instead of opening the dictionary. The meaning, the sentence and the link to the official dictionary are on the back."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_mot_du_jour_carte.png",
+     "alt": "Two screens side by side. 1. The home screen: the “WORD OF THE DAY” card shows the thumbnail of the card won, the word “uleeën”, its meaning “aménager, établir, placer”, the dictionary sentence and the link “Open the card “uleeën””. 2. The same screen after tapping it: the card is open, full size, with its landscape, its word engraved on a plaque, its meaning, “FOUND IN THE WORD OF THE DAY” and a “Share” button.",
+     "legende": "Once the pack is torn open, tapping the word-of-the-day card opens the won card itself."
+    }
+   ],
+   "image": "Screenshots/lux_mot_du_jour_carte.png",
+   "image_alt": "Two screens side by side. 1. The home screen: the “WORD OF THE DAY” card shows the thumbnail of the card won, the word “uleeën”, its meaning “aménager, établir, placer”, the dictionary sentence and the link “Open the card “uleeën””. 2. The same screen after tapping it: the card is open, full size, with its landscape, its word engraved on a plaque, its meaning, “FOUND IN THE WORD OF THE DAY” and a “Share” button.",
+   "image_legende": "Once the pack is torn open, tapping the word-of-the-day card opens the won card itself.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
+  },
   {
    "version": "75.13.0",
    "date": "2026-12-25",
@@ -161,40 +191,6 @@
    "image_alt": "1. The word of the day's sealed pack on the home screen: “A word is waiting for you”, then “Common, 6 letters, and you have never written it.” and the “Open” button. 2. The torn pack reveals the card “uleeën”, a verb meaning “to arrange, to set up, to place”. 3. Back on the home screen, the word of the day keeps its card thumbnail, its meaning and a sentence from the official dictionary.",
    "image_legende": "The pack hints at what it hides without giving it away, and the opened word stays on the home screen with its card and a sentence.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
-  },
-  {
-   "version": "75.9.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The magazine is on the home screen",
-       "texte": "Its cover, title and level, with a button to read it. It used to be a line at the foot of the screen; it now shows itself like the cards to review and the games."
-      },
-      {
-       "titre": "An issue you started picks up where you left it",
-       "texte": "The card gives the page, shows it on a bar, and “Continue” reopens the issue right there."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_accueil.gif",
-     "alt": "1. The app home screen: the “Le magazine” card shows the cover of the A1 issue “Un samedi en ville”, a “Nouveau” badge and the “Lire” button. 2. The issue opens on its cover, “Page 1 sur 16”. 3. Two pages later, “Six mots de politesse”. 4. Back on the home screen, the card offers “Reprendre Un samedi en ville”, page 3 of 16, with a progress bar and the “Continuer” button.",
-     "legende": "The magazine shows on the home screen, and a started issue picks up where you left it."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_accueil.gif",
-   "image_alt": "1. The app home screen: the “Le magazine” card shows the cover of the A1 issue “Un samedi en ville”, a “Nouveau” badge and the “Lire” button. 2. The issue opens on its cover, “Page 1 sur 16”. 3. Two pages later, “Six mots de politesse”. 4. Back on the home screen, the card offers “Reprendre Un samedi en ville”, page 3 of 16, with a progress bar and the “Continuer” button.",
-   "image_legende": "The magazine shows on the home screen, and a started issue picks up where you left it.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.9.0"
   }
  ]
 }
