@@ -1,4 +1,28 @@
 {
+  "75.13.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die ganze App steht ab der Installation offen",
+            "texte": "Das Wort des Tages, die Karten zum Wiederholen, die Spiele, das Wörterbuch und das Magazin erschienen erst, wenn die Tastatur aktiviert und ausgewählt war. Sie sind vom ersten Start an da, und die Leiste unten auch."
+          },
+          {
+            "titre": "Nur eines zu tun, um die Tastatur zu wecken",
+            "texte": "Solange nicht sie sich öffnet, wenn Sie schreiben, steht die Karte „Ihre Tastatur schläft“ ganz oben auf dem Startbildschirm, mit der Schaltfläche zum richtigen Android-Bildschirm und der Zeile zum Antippen, gezeichnet."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Startbildschirme nebeneinander. 1. Vorher: weder Kopfzeile noch Navigationsleiste unten, nur die Karte „Schnelleinrichtung“ mit 0/3 und ihren drei Schritten, ein Probierfeld und ein blaues Band „Gefällt es Ihnen? Installieren Sie es“. 2. Jetzt: die Kopfzeile „De Lëtzebuerger Clavier“ mit Hilfe und Einstellungen, die Karte „Ihre Tastatur schläft“ mit der roten Schaltfläche „Aktivieren“, dann das Wort des Tages, die Karten zum Wiederholen und die Leiste mit vier Zielen.",
+        "legende": "Links der Startbildschirm vor der Aktivierung der Tastatur, rechts derselbe Bildschirm heute: alles ist da, und die Karte „Ihre Tastatur schläft“ nennt das Einzige, was zu tun ist."
+      }
+    ]
+  },
   "75.12.1": {
     "intro": "",
     "sections": [
