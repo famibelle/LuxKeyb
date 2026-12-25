@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.10.0] - 2026-12-25
+
+### ✨ Nouveautés
+
+- **La pochette du mot du jour en dit un peu** : avant de la déchirer, elle annonce la rareté du mot, son nombre de lettres et si vous l'avez déjà écrit.
+- **Le mot du jour montre sa carte** : une fois la pochette ouverte, l'accueil garde la vignette de la carte gagnée, le sens du mot et une phrase du dictionnaire officiel qui l'emploie.
+
 ## [75.9.0] - 2026-12-25
 
 ### ✨ Nouveautés
