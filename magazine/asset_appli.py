@@ -59,7 +59,7 @@ def main():
             'pages': pages_de(epub), 'octets': epub.stat().st_size,
         })
     # Un hors-série vient après les numéros de sa série : le premier A1 de la liste est celui qu'on propose aux débutants.
-    numeros.sort(key=lambda n: (n['ordre'], '-hs' in n['id'], n['id']))
+    numeros.sort(key=lambda n: (n['ordre'], 'hs' in n['id'], n['id']))
     (ASSETS / 'magazine.json').write_text(json.dumps(
         {'version': '1.0', 'site': ADRESSE, 'numeros': numeros},
         ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
