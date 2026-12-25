@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.7.0",
+ "derniere_version": "75.8.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.8.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "La taille du texte du magazine se règle",
+       "texte": "Et elle suit maintenant la police choisie dans les réglages du téléphone. Le bouton « Aa », en bas du lecteur, l'agrandit ou la réduit."
+      },
+      {
+       "titre": "Téléphone ou tablette couchés, deux pages côte à côte, en texte lisible",
+       "texte": "Les pages sont refaites à la largeur de leur colonne au lieu d'être réduites. Le bouton « Page entière » montre la page telle qu'elle est imprimée, pour voir une grille ou une carte en entier."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_lecture.gif",
+     "alt": "1. Une tablette couchée, le magazine ouvert sur deux pages côte à côte : à gauche les mots croisés, à droite la page de la carte, le texte à sa taille normale. 2. Les mêmes pages après deux appuis sur A+ : le texte est nettement plus grand, et la barre du bas indique « Taille du texte 130 % ». 3. Après « Page entière » : les deux pages entières telles qu'elles sont imprimées, grilles et encadrés compris, et la taille du texte est grisée puisqu'elle n'agit plus.",
+     "legende": "Le texte se règle, et la page imprimée reste à un bouton."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_lecture.gif",
+   "image_alt": "1. Une tablette couchée, le magazine ouvert sur deux pages côte à côte : à gauche les mots croisés, à droite la page de la carte, le texte à sa taille normale. 2. Les mêmes pages après deux appuis sur A+ : le texte est nettement plus grand, et la barre du bas indique « Taille du texte 130 % ». 3. Après « Page entière » : les deux pages entières telles qu'elles sont imprimées, grilles et encadrés compris, et la taille du texte est grisée puisqu'elle n'agit plus.",
+   "image_legende": "Le texte se règle, et la page imprimée reste à un bouton.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.8.0"
+  },
   {
    "version": "75.7.0",
    "date": "2026-12-25",
@@ -169,26 +203,6 @@
    "image_alt": "La carte « condamnéieren » ouverte, penchée lentement de gauche à droite, avec deux agrandissements à côté. 1. Penchée à gauche, la lumière vient de la gauche : la grosse pierre du coin est claire à gauche et sombre à droite, et le médaillon avec elle. 2. À plat, la lumière revient en haut à gauche, là où elle est peinte. 3. Penchée à droite, la lumière passe en haut à droite, un croissant clair s'allume sur le bord opposé de la pierre, et la lunette du médaillon s'éclaire d'un côté et s'éteint de l'autre.",
    "image_legende": "Penchez la carte : la lumière tourne autour des pierres et du médaillon.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.3.0"
-  },
-  {
-   "version": "75.2.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Une carte surprise au fond de la pochette",
-       "texte": "Chaque partie gagnée glisse une carte de plus, sur un mot que le jeu ne vous a pas montré. C'est le plus souvent un voisin de ce que vous venez de gagner : vous trouvez « verurteelen », la pochette vous donne « condamnéieren ». Elle arrive en dernier, après vos cartes, et jamais sur un mot que vous avez déjà."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.2.0"
   }
  ]
 }

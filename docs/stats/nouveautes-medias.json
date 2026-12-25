@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.8.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_magazine_lecture.gif",
+        "alt": "1. Une tablette couchée, le magazine ouvert sur deux pages côte à côte : à gauche les mots croisés, à droite la page de la carte, le texte à sa taille normale. 2. Les mêmes pages après deux appuis sur A+ : le texte est nettement plus grand, et la barre du bas indique « Taille du texte 130 % ». 3. Après « Page entière » : les deux pages entières telles qu'elles sont imprimées, grilles et encadrés compris, et la taille du texte est grisée puisqu'elle n'agit plus.",
+        "legende": "Le texte se règle, et la page imprimée reste à un bouton."
+      }
+    ]
+  },
   "75.7.0": {
     "images": [
       {

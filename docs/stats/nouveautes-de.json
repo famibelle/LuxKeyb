@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.7.0",
+ "derniere_version": "75.8.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.8.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Die Schriftgröße des Magazins lässt sich einstellen",
+       "texte": "Sie folgt jetzt der in den Handy-Einstellungen gewählten Schrift, und die Schaltfläche „Aa“ unten im Leser macht sie größer oder kleiner."
+      },
+      {
+       "titre": "Quer gehalten, zwei lesbare Seiten",
+       "texte": "Ob Handy oder Tablet: zwei Seiten stehen nebeneinander, ihr Text auf die Breite der jeweiligen Spalte neu gesetzt statt verkleinert. Die Schaltfläche „Ganze Seite“ zeigt die Seite genau so, wie sie gedruckt ist, um ein Gitter oder eine Karte ganz zu sehen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_lecture.gif",
+     "alt": "1. Ein quer gehaltenes Tablet, das Magazin auf zwei Seiten nebeneinander geöffnet: links das Kreuzworträtsel, rechts die Kartenseite, Text in normaler Größe. 2. Dieselben Seiten nach zweimal A+: der Text ist deutlich größer, und die Leiste darunter sagt „Taille du texte 130 %“. 3. Nach „Ganze Seite“: beide Seiten vollständig, genau wie gedruckt, mit Gittern und Kästen, und die Schriftgröße ist ausgegraut, weil sie nicht mehr wirkt.",
+     "legende": "Die Schrift lässt sich einstellen, und die gedruckte Seite bleibt eine Schaltfläche entfernt."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_lecture.gif",
+   "image_alt": "1. Ein quer gehaltenes Tablet, das Magazin auf zwei Seiten nebeneinander geöffnet: links das Kreuzworträtsel, rechts die Kartenseite, Text in normaler Größe. 2. Dieselben Seiten nach zweimal A+: der Text ist deutlich größer, und die Leiste darunter sagt „Taille du texte 130 %“. 3. Nach „Ganze Seite“: beide Seiten vollständig, genau wie gedruckt, mit Gittern und Kästen, und die Schriftgröße ist ausgegraut, weil sie nicht mehr wirkt.",
+   "image_legende": "Die Schrift lässt sich einstellen, und die gedruckte Seite bleibt eine Schaltfläche entfernt.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.8.0"
+  },
   {
    "version": "75.7.0",
    "date": "2026-12-25",
@@ -169,26 +203,6 @@
    "image_alt": "Die geöffnete Karte „condamnéieren“, langsam von links nach rechts geneigt, daneben zwei Ausschnitte. 1. Nach links geneigt kommt das Licht von links: der große Stein in der Ecke ist links hell und rechts dunkel, das Medaillon ebenso. 2. Flach kehrt das Licht nach links oben zurück, dorthin, wo es gemalt ist. 3. Nach rechts geneigt wandert das Licht nach rechts oben, am gegenüberliegenden Rand des Steins leuchtet eine helle Sichel auf, und die Fassung des Medaillons wird auf einer Seite hell und auf der anderen dunkel.",
    "image_legende": "Neigen Sie die Karte: das Licht wandert um die Steine und das Medaillon.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.3.0"
-  },
-  {
-   "version": "75.2.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Eine Überraschungskarte unten im Päckchen",
-       "texte": "Jede gewonnene Partie legt eine Karte mehr dazu, mit einem Wort, das Ihnen das Spiel nicht gezeigt hat. Meistens ist es ein Nachbar dessen, was Sie gerade gewonnen haben: Sie finden „verurteelen“, das Päckchen gibt Ihnen „condamnéieren“. Sie kommt zuletzt, nach Ihren Karten, und nie mit einem Wort, das Sie schon haben."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.2.0"
   }
  ]
 }

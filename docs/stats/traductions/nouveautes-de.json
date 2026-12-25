@@ -1,4 +1,28 @@
 {
+  "75.8.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Die Schriftgröße des Magazins lässt sich einstellen",
+            "texte": "Sie folgt jetzt der in den Handy-Einstellungen gewählten Schrift, und die Schaltfläche „Aa“ unten im Leser macht sie größer oder kleiner."
+          },
+          {
+            "titre": "Quer gehalten, zwei lesbare Seiten",
+            "texte": "Ob Handy oder Tablet: zwei Seiten stehen nebeneinander, ihr Text auf die Breite der jeweiligen Spalte neu gesetzt statt verkleinert. Die Schaltfläche „Ganze Seite“ zeigt die Seite genau so, wie sie gedruckt ist, um ein Gitter oder eine Karte ganz zu sehen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. Ein quer gehaltenes Tablet, das Magazin auf zwei Seiten nebeneinander geöffnet: links das Kreuzworträtsel, rechts die Kartenseite, Text in normaler Größe. 2. Dieselben Seiten nach zweimal A+: der Text ist deutlich größer, und die Leiste darunter sagt „Taille du texte 130 %“. 3. Nach „Ganze Seite“: beide Seiten vollständig, genau wie gedruckt, mit Gittern und Kästen, und die Schriftgröße ist ausgegraut, weil sie nicht mehr wirkt.",
+        "legende": "Die Schrift lässt sich einstellen, und die gedruckte Seite bleibt eine Schaltfläche entfernt."
+      }
+    ]
+  },
   "75.7.0": {
     "intro": "",
     "sections": [

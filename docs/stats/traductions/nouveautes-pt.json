@@ -1,4 +1,28 @@
 {
+  "75.8.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O tamanho do texto da revista regula-se",
+            "texte": "Segue agora o tamanho de letra escolhido nas definições do telemóvel, e o botão «Aa», em baixo no leitor, aumenta-o ou reduz-o."
+          },
+          {
+            "titre": "Deitado, duas páginas legíveis",
+            "texte": "No telemóvel ou no tablet, duas páginas ficam lado a lado, com o texto refeito à largura de cada coluna em vez de ser reduzido. O botão «Página inteira» mostra a página tal como é impressa, para ver uma grelha ou uma carta por completo."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. Um tablet deitado, a revista aberta em duas páginas lado a lado: à esquerda as palavras cruzadas, à direita a página da carta, o texto no tamanho normal. 2. As mesmas páginas após dois toques em A+: o texto está bem maior, e a barra em baixo indica «Taille du texte 130 %». 3. Depois de «Página inteira»: as duas páginas completas tal como são impressas, grelhas e caixas incluídas, com o tamanho do texto esbatido porque já não atua.",
+        "legende": "O texto regula-se, e a página impressa fica a um botão de distância."
+      }
+    ]
+  },
   "75.7.0": {
     "intro": "",
     "sections": [

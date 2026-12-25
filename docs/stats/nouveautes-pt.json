@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-25",
- "derniere_version": "75.7.0",
+ "derniere_version": "75.8.0",
  "derniere_date": "2026-12-25",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.8.0",
+   "date": "2026-12-25",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O tamanho do texto da revista regula-se",
+       "texte": "Segue agora o tamanho de letra escolhido nas definições do telemóvel, e o botão «Aa», em baixo no leitor, aumenta-o ou reduz-o."
+      },
+      {
+       "titre": "Deitado, duas páginas legíveis",
+       "texte": "No telemóvel ou no tablet, duas páginas ficam lado a lado, com o texto refeito à largura de cada coluna em vez de ser reduzido. O botão «Página inteira» mostra a página tal como é impressa, para ver uma grelha ou uma carta por completo."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_magazine_lecture.gif",
+     "alt": "1. Um tablet deitado, a revista aberta em duas páginas lado a lado: à esquerda as palavras cruzadas, à direita a página da carta, o texto no tamanho normal. 2. As mesmas páginas após dois toques em A+: o texto está bem maior, e a barra em baixo indica «Taille du texte 130 %». 3. Depois de «Página inteira»: as duas páginas completas tal como são impressas, grelhas e caixas incluídas, com o tamanho do texto esbatido porque já não atua.",
+     "legende": "O texto regula-se, e a página impressa fica a um botão de distância."
+    }
+   ],
+   "image": "Screenshots/lux_magazine_lecture.gif",
+   "image_alt": "1. Um tablet deitado, a revista aberta em duas páginas lado a lado: à esquerda as palavras cruzadas, à direita a página da carta, o texto no tamanho normal. 2. As mesmas páginas após dois toques em A+: o texto está bem maior, e a barra em baixo indica «Taille du texte 130 %». 3. Depois de «Página inteira»: as duas páginas completas tal como são impressas, grelhas e caixas incluídas, com o tamanho do texto esbatido porque já não atua.",
+   "image_legende": "O texto regula-se, e a página impressa fica a um botão de distância.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.8.0"
+  },
   {
    "version": "75.7.0",
    "date": "2026-12-25",
@@ -169,26 +203,6 @@
    "image_alt": "A carta « condamnéieren » aberta, inclinada lentamente da esquerda para a direita, com duas ampliações ao lado. 1. Inclinada para a esquerda, a luz vem da esquerda: a pedra grande do canto fica clara à esquerda e escura à direita, e o medalhão também. 2. Na horizontal, a luz volta ao canto superior esquerdo, onde está pintada. 3. Inclinada para a direita, a luz passa para o canto superior direito, acende-se um crescente claro na borda oposta da pedra, e o aro do medalhão ilumina-se de um lado e apaga-se do outro.",
    "image_legende": "Incline a carta: a luz gira à volta das pedras e do medalhão.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.3.0"
-  },
-  {
-   "version": "75.2.0",
-   "date": "2026-12-22",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Uma carta surpresa no fundo da saqueta",
-       "texte": "Cada partida ganha acrescenta mais uma carta, com uma palavra que o jogo não lhe mostrou. Na maioria das vezes é vizinha do que acabou de ganhar: encontra « verurteelen » e a saqueta dá-lhe « condamnéieren ». Chega em último lugar, depois das suas cartas, e nunca com uma palavra que já tenha."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.2.0"
   }
  ]
 }

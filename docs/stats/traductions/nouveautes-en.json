@@ -1,4 +1,28 @@
 {
+  "75.8.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The magazine text size is yours to set",
+            "texte": "It now follows the font size chosen in your phone settings, and the “Aa” button at the bottom of the reader makes it larger or smaller."
+          },
+          {
+            "titre": "Held sideways, two readable pages",
+            "texte": "Phone or tablet, two pages sit side by side with their text rebuilt to the width of each column instead of being shrunk. The “Whole page” button shows the page exactly as it is printed, to see a grid or a card in full."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "1. A tablet held sideways, the magazine open on two pages side by side: the crossword on the left, the card page on the right, text at its normal size. 2. The same pages after two taps on A+: the text is clearly larger, and the bar below reads “Taille du texte 130 %”. 3. After “Whole page”: both pages complete, exactly as printed, grids and boxes included, with the text size greyed out since it no longer applies.",
+        "legende": "The text is yours to set, and the printed page stays one button away."
+      }
+    ]
+  },
   "75.7.0": {
     "intro": "",
     "sections": [
