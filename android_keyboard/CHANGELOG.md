@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.9.0] - 2026-12-25
+
+### ✨ Nouveautés
+
+- **Le magazine est sur l'accueil** : sa couverture, son titre et son niveau, avec un bouton pour le lire. Il était annoncé par une ligne en bas de l'écran ; il se voit maintenant comme les cartes à revoir et les jeux.
+- **Un numéro commencé se reprend où vous l'avez laissé** : la carte dit la page, la montre sur une barre, et « Continuer » rouvre le numéro à cet endroit.
+
 ## [75.8.0] - 2026-12-25
 
 ### ✨ Nouveautés
