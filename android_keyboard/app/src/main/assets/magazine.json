@@ -11,7 +11,7 @@
    "numero": "n° 1",
    "resume": "Le magazine mensuel pour jouer en luxembourgeois, pour les enfants. Numéro 1.",
    "pages": 16,
-   "octets": 5696938
+   "octets": 5699959
   },
   {
    "id": "hs2027",
@@ -33,7 +33,7 @@
    "numero": "n° 1",
    "resume": "Le magazine mensuel pour débuter en luxembourgeois. Adultes, niveau A1.",
    "pages": 16,
-   "octets": 4650556
+   "octets": 4653479
   },
   {
    "id": "a1-hs2027",
@@ -44,7 +44,7 @@
    "numero": "hors-série 2027",
    "resume": "Le numéro spécial du Nouvel An, pour débuter en luxembourgeois. Adultes, niveau A1.",
    "pages": 16,
-   "octets": 5219911
+   "octets": 5221466
   },
   {
    "id": "a2-n01",
@@ -55,7 +55,7 @@
    "numero": "n° 1",
    "resume": "Le magazine mensuel pour avancer en luxembourgeois. Adultes, niveau A2.",
    "pages": 16,
-   "octets": 4860318
+   "octets": 4862643
   },
   {
    "id": "b1-n01",
@@ -66,7 +66,7 @@
    "numero": "n° 1",
    "resume": "Magazine gratuit pour discuter en luxembourgeois, niveau B1.",
    "pages": 16,
-   "octets": 3517099
+   "octets": 3519799
   }
  ]
 }
