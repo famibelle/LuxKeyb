@@ -1191,6 +1191,8 @@
     <string name="wuertriet_indice_donne">💡 Le mot commence par %1$s.</string>
     <string name="wuertriet_indice_regle">L\'indice : un par partie. Il donne la première lettre du mot, en vert parmi les lettres jouées, et l\'écrit en tête de la rangée en cours.</string>
     <string name="chemin_titre">Mon voyage</string>
+    <string name="chemin_etape_region">Étape %1$d · %2$s</string>
+    <string name="chemin_sous_titre">Votre voyage à travers le Luxembourg</string>
     <string name="chemin_progres">Niveau %1$d sur %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Des niveaux à travers le pays, une région par monde.</string>
     <string name="chemin_retour">‹  Mon voyage</string>

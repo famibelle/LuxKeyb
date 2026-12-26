@@ -33,6 +33,28 @@ object Chemin {
     }
 
     /**
+     * Les six jalons de chaque région, dans l'ordre où on les traverse.
+     *
+     * Ce sont de vrais lieux du pays, nommés en luxembourgeois comme les
+     * paysages du carnet, dont la moitié vient telle quelle ([Lieu] dans
+     * `carnet/Paysages.kt`) : la carte du voyage et la fenêtre des cartes
+     * parlent alors du même pays. Les autres sont des villes et des sites que
+     * le carnet ne peint pas encore ; ils ne sont écrits qu'ici, et restent à
+     * faire relire par quelqu'un qui parle la langue, comme ceux du carnet.
+     *
+     * Un jalon porte un nom, rien de plus : rien n'est promis sur place, et
+     * aucun lieu n'a besoin d'être peint pour être traversé.
+     */
+    private val LIEUX: List<List<String>> = listOf(
+        listOf("Miersch", "Huelmes", "Ansebuerg", "Useldeng", "Mamer", "Nouspelt"),
+        listOf("Iechternach", "Bäerdref", "Hohllay", "Kallektuffquell", "Wollefsschlucht", "Schéissendëmpel"),
+        listOf("Veianen", "Klierf", "Esch-Sauer", "Stauséi", "Ourdall", "Conzefenn"),
+        listOf("Réimech", "Haff Réimech", "Gréiwemaacher", "Wuermeldeng", "Éinen", "Schengen"),
+        listOf("Belval", "Esch-Uelzecht", "Déifferdeng", "Diddeleng", "Rëmeleng", "Ellergronn"),
+        listOf("Rout Bréck", "Péitrusdall", "Breedewee", "Neimënster", "Pafendall", "Gëlle Fra")
+    )
+
+    /**
      * Un jeu du chemin : son nom (celui du hub) et le début de sa clé
      * d'étoiles. Wuertriet et Wuertsich n'y sont pas : le premier compte ses
      * étoiles au mot, le second n'en donne pas.
@@ -52,6 +74,8 @@ object Chemin {
         /** De 1 au dernier, dans l'ordre du chemin. */
         val numero: Int,
         val monde: Monde,
+        /** Le lieu du pays où le jalon se pose, écrit sous son jeton. */
+        val lieu: String,
         val jeu: JeuDuChemin,
         val palier: Palier,
         /** Le niveau facile qui suit le plus difficile de son monde. */
@@ -111,6 +135,7 @@ object Chemin {
             Niveau(
                 numero = i + 1,
                 monde = monde,
+                lieu = LIEUX[m][rang],
                 // Les jeux tournent ; le décalage par monde évite qu'un monde
                 // commence toujours par le même.
                 jeu = JeuDuChemin.values()[(i + m) % JeuDuChemin.values().size],

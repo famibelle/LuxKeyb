@@ -1191,6 +1191,8 @@
     <string name="wuertriet_indice_donne">💡 Das Wort beginnt mit %1$s.</string>
     <string name="wuertriet_indice_regle">Der Tipp: einer pro Runde. Er verrät den ersten Buchstaben des Wortes, grün bei den gespielten Buchstaben, und schreibt ihn an den Anfang der aktuellen Reihe.</string>
     <string name="chemin_titre">Meine Reise</string>
+    <string name="chemin_etape_region">Etappe %1$d · %2$s</string>
+    <string name="chemin_sous_titre">Ihre Reise durch Luxemburg</string>
     <string name="chemin_progres">Level %1$d von %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Level quer durchs Land, eine Region pro Welt.</string>
     <string name="chemin_retour">‹  Meine Reise</string>

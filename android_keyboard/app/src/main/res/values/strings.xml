@@ -1200,6 +1200,8 @@
     <string name="wuertriet_indice_donne">💡 The word starts with %1$s.</string>
     <string name="wuertriet_indice_regle">The hint: one per game. It gives the first letter of the word, in green among the letters played, and writes it at the start of the current row.</string>
     <string name="chemin_titre">My journey</string>
+    <string name="chemin_etape_region">Stage %1$d · %2$s</string>
+    <string name="chemin_sous_titre">Your journey across Luxembourg</string>
     <string name="chemin_progres">Level %1$d of %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Levels across the country, one region per world.</string>
     <string name="chemin_retour">‹  My journey</string>

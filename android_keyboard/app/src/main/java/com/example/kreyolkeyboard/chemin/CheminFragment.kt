@@ -78,12 +78,22 @@ class CheminFragment : Fragment() {
                     (parentFragment as? SettingsActivity.GamesFragment)?.fermerLeJeu()
                 }
             })
-            addView(TextView(ctx).apply {
+            addView(LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                text = getString(R.string.chemin_titre)
-                textSize = 22f
-                setTypeface(null, Typeface.BOLD)
-                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
+                addView(TextView(ctx).apply {
+                    text = getString(R.string.chemin_titre)
+                    textSize = 22f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
+                })
+                // Ce que la carte raconte, sous son titre : un pays traversé,
+                // et non une liste de niveaux.
+                addView(TextView(ctx).apply {
+                    text = getString(R.string.chemin_sous_titre)
+                    textSize = 13f
+                    setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE))
+                })
             })
             tvTotal = TextView(ctx).apply {
                 textSize = 16f
@@ -108,7 +118,7 @@ class CheminFragment : Fragment() {
             clipToOutline = true
             background = GradientDrawable().apply {
                 cornerRadius = 16f * d
-                setColor(Color.parseColor("#FBF3DC"))
+                setColor(Color.parseColor("#E9EFE3"))
             }
             addView(vue)
         }
@@ -143,7 +153,14 @@ class CheminFragment : Fragment() {
             }
                     addView(tvTitreNiveau)
                     tvNomJeu = TextView(ctx).apply {
-                        textSize = 20f
+                        textSize = 21f
+                        // Un nom de lieu ne se coupe pas en deux :
+                        // « Schéissendëmpel » tient en se rapetissant.
+                        maxLines = 1
+                        androidx.core.widget.TextViewCompat
+                            .setAutoSizeTextTypeUniformWithConfiguration(
+                                this, 15, 21, 1, android.util.TypedValue.COMPLEX_UNIT_SP
+                            )
                         setTypeface(null, Typeface.BOLD)
                         setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
                     }
@@ -246,8 +263,7 @@ class CheminFragment : Fragment() {
     private fun centrerSur(numero: Int) {
         val v = vue ?: return
         val s = defilement ?: return
-        val y = v.centreY(numero - 1)
-        s.scrollTo(0, (y - s.height / 2f).toInt().coerceAtLeast(0))
+        s.scrollTo(0, v.defilementVers(numero, s.height))
     }
 
     private fun choisir(numero: Int) {
@@ -271,8 +287,7 @@ class CheminFragment : Fragment() {
                 if (Chemin.mondeOuvert(ctx, monde)) getString(
                     R.string.chemin_monde, nom, Chemin.totalDuMonde(ctx, monde), Chemin.PAR_MONDE * Chemin.etoilesMax
                 ) else getString(R.string.chemin_monde_ferme, nom, monde.ordinal * Chemin.PAR_MONDE)
-            },
-            pourSouffler = getString(R.string.chemin_pour_souffler)
+            }
         )
         majFiche()
     }
@@ -283,9 +298,11 @@ class CheminFragment : Fragment() {
         val ouvert = Chemin.ouvert(ctx, niveau.numero)
         val etoiles = Chemin.etoiles(ctx, niveau.numero)
         // Le rang en surtitre, le nom du jeu en titre, sa vignette à gauche.
-        tvTitreNiveau?.text = getString(R.string.chemin_niveau_sur, niveau.numero, Chemin.NIVEAUX.size).uppercase() +
+        tvTitreNiveau?.text = getString(
+            R.string.chemin_etape_region, niveau.numero, niveau.monde.nom
+        ).uppercase() +
             if (niveau.pourSouffler) "  ·  " + getString(R.string.chemin_pour_souffler) else ""
-        tvNomJeu?.text = niveau.jeu.nom
+        tvNomJeu?.text = niveau.lieu
         cadreVignette?.apply {
             removeAllViews()
             val scene = com.example.kreyolkeyboard.VignetteJeu.scenePour(niveau.jeu.nom)
@@ -297,7 +314,8 @@ class CheminFragment : Fragment() {
             }
         }
         val titreTheme = niveau.theme?.let { ThemesDuChemin.titre(ctx, it) }
-        tvObjectif?.text = when {
+        // Le jeu ouvre la ligne de l'objectif : le titre, lui, est le lieu.
+        val objectif = when {
             !ouvert -> getString(R.string.chemin_ferme, niveau.numero - 1)
             titreTheme != null && niveau.jeu.aDesDifficultes -> getString(
                 R.string.chemin_objectif_theme, Chemin.OBJECTIF, titreTheme, getString(libellePalier(niveau.palier))
@@ -306,6 +324,7 @@ class CheminFragment : Fragment() {
             niveau.jeu.aDesDifficultes -> getString(R.string.chemin_objectif, getString(libellePalier(niveau.palier)))
             else -> getString(R.string.chemin_objectif_simple)
         }
+        tvObjectif?.text = if (ouvert) niveau.jeu.nom + "  ·  " + objectif else objectif
         // Les trois étoiles du niveau, gagnées ou non : on voit ce qu'il reste
         // à prendre avant de jouer, comme sur la bande de l'aperçu.
         tvMeilleur?.text = "★".repeat(etoiles) + "☆".repeat(Chemin.etoilesMax - etoiles)

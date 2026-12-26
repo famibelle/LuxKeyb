@@ -1191,6 +1191,8 @@
     <string name="wuertriet_indice_donne">💡 A palavra começa por %1$s.</string>
     <string name="wuertriet_indice_regle">A pista: uma por partida. Dá a primeira letra da palavra, a verde entre as letras jogadas, e escreve-a no início da fila em curso.</string>
     <string name="chemin_titre">A minha viagem</string>
+    <string name="chemin_etape_region">Etapa %1$d · %2$s</string>
+    <string name="chemin_sous_titre">A sua viagem através do Luxemburgo</string>
     <string name="chemin_progres">Nível %1$d de %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Níveis através do país, uma região por mundo.</string>
     <string name="chemin_retour">‹  A minha viagem</string>

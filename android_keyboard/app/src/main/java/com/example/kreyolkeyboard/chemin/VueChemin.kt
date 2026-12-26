@@ -4,25 +4,38 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PathMeasure
 import android.graphics.RectF
-import android.graphics.Shader
 import android.graphics.Typeface
+import android.text.TextPaint
+import android.text.TextUtils
 import android.view.MotionEvent
 import android.view.View
+import com.example.kreyolkeyboard.Encres
+import com.example.kreyolkeyboard.Matiere
 import kotlin.math.hypot
 import kotlin.math.sin
 
 /**
- * Le chemin dessiné : une route en pointillés qui serpente de bas en haut,
- * un rond par niveau, une bande de couleur et un panneau par monde.
+ * La carte du voyage : un sentier de terre qui monte à travers la forêt, vue
+ * d'en haut, un jeton par niveau, le nom de son lieu dessous, et un panneau
+ * de bois à l'entrée de chaque région.
  *
- * Tout se lit dans [etat] : la vue ne touche pas aux préférences. Le premier
- * niveau est en bas, comme une route qu'on monte ; le fragment fait défiler
- * jusqu'au niveau en cours.
+ * Le sentier a remplacé les pointillés sur un fond pastel (propriétaire,
+ * 2026-12-26) : une carte de pays se regarde, un diagramme ne se regarde pas.
+ * L'idée vient de KreyolKeyb, qui l'avait tirée de cette vue-ci et lui a
+ * rendu une forêt (leur `0e7fcd58`, « un sentier dans la forêt », 27.28.0) ;
+ * tout est réécrit ici pour nos six régions, nos trois étoiles et nos lieux.
+ *
+ * C'est une carte, donc la forêt se voit **d'en haut**, en houppiers ronds :
+ * la règle de la forêt peinte de l'intérieur vaut pour la fenêtre des cartes,
+ * qui regarde droit devant. Rien de pointu ni de conique.
+ *
+ * Le premier niveau est en bas, comme une route qu'on monte ; le fragment
+ * fait défiler jusqu'au niveau en cours. La vue ne lit **rien** dans les
+ * préférences : tout lui est posé dans [etat].
  */
 class VueChemin(context: Context) : View(context) {
 
@@ -32,9 +45,8 @@ class VueChemin(context: Context) : View(context) {
         val ouverts: BooleanArray,
         val actuel: Int,
         val selection: Int,
-        /** Le panneau de chaque monde, déjà rédigé (« GUTTLAND · ★ 9 / 18 »). */
-        val panneaux: List<String>,
-        val pourSouffler: String
+        /** Le panneau de chaque région, déjà rédigé (« GUTTLAND · ★ 9 / 18 »). */
+        val panneaux: List<String>
     )
 
     var etat: Etat? = null
@@ -45,20 +57,113 @@ class VueChemin(context: Context) : View(context) {
 
     private val d = resources.displayMetrics.density
     private val sp = resources.displayMetrics.scaledDensity
-    private val pas = 118f * d
-    private val margeHaut = 72f * d
-    private val margeBas = 64f * d
-    private val rayon = 24f * d
+    private val pas = 134f * d
+    private val margeHaut = 76f * d
+    // De quoi loger, sous le premier niveau, ses étoiles, le nom de son lieu
+    // puis le panneau de la première région, qui sans cela le couvrait.
+    private val margeBas = 124f * d
+    private val rayon = 23f * d
+    /** La largeur de la terre battue. */
+    private val sentier = 15f * d
 
     private val niveaux = Chemin.NIVEAUX
 
+    /**
+     * Le papier de chaque région. Six teintes claires et voisines : la région
+     * se voit sans que la route change de monde, parce que c'est un seul pays
+     * qu'on traverse. Du blé du Guttland au gris-violet de la ville.
+     */
+    private val papiers = listOf(
+        "#F2ECDA", "#E9EFE3", "#E4EDE7", "#ECEFDF", "#F3E4D8", "#EBE8EF"
+    ).map { Color.parseColor(it) }
+
+    private val vert = Color.parseColor(Encres.VERT)
+    private val encre = Matiere.couleur(Matiere.ENCRE)
+    private val encreAttenuee = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+    private val papier = Matiere.couleur(Matiere.PAPIER)
+    private val bois = Matiere.couleur(Matiere.BOIS)
+    private val boisBord = Matiere.couleur(Matiere.BOIS_BORD)
+    private val encreBois = Matiere.couleur(Matiere.ENCRE_BOIS)
+    private val creux = Matiere.couleur(Matiere.CREUX)
+
+    /**
+     * La terre du sentier : chaude là où l'on est passé, pâlie et reprise par
+     * l'herbe là où l'on n'a pas encore marché.
+     */
+    private val terre = Color.parseColor("#C9A273")
+    private val terreBord = Color.parseColor("#A8824F")
+    private val terreClaire = Color.parseColor("#DCBE94")
+    private val terreEndormie = Color.parseColor("#D7CDBA")
+    private val terreEndormieBord = Color.parseColor("#BFB49E")
+
+    /**
+     * Ce qui pousse de part et d'autre du sentier, région par région. Une
+     * carte du pays ne peut pas planter la même forêt partout : la Moselle
+     * est en vignes et la ville en toits, et c'est à cela qu'on reconnaît
+     * l'endroit avant même d'en lire le nom.
+     */
+    private enum class Couvert { FORET, VIGNE, VILLE }
+
+    private fun couvert(monde: Chemin.Monde) = when (monde) {
+        Chemin.Monde.MUSEL -> Couvert.VIGNE
+        Chemin.Monde.STAD -> Couvert.VILLE
+        else -> Couvert.FORET
+    }
+
+    /**
+     * Trois verts par région, du plus clair (loin du sentier) au plus sombre :
+     * le hêtre clair du Guttland, le sombre des gorges du Mëllerdall, le vert
+     * bleuté des sapins de l'Éislek, la vigne, la friche rousse du Minett et
+     * les arbres de la ville.
+     */
+    private val feuillagesParRegion = listOf(
+        intArrayOf(0xFFCBDDB4.toInt(), 0xFFAECB93.toInt(), 0xFF8FB375.toInt()),
+        intArrayOf(0xFFB8D2A4.toInt(), 0xFF96BB81.toInt(), 0xFF6E9A60.toInt()),
+        intArrayOf(0xFFBBD4C0.toInt(), 0xFF93B79C.toInt(), 0xFF6F9A7C.toInt()),
+        intArrayOf(0xFFCBD98E.toInt(), 0xFFAFC271.toInt(), 0xFF8EA355.toInt()),
+        intArrayOf(0xFFC6D5A8.toInt(), 0xFFA6BE7F.toInt(), 0xFF86A05E.toInt()),
+        intArrayOf(0xFFC3D5B2.toInt(), 0xFFA6BE95.toInt(), 0xFF86A179.toInt())
+    )
+
+    /** L'eau : son lit, sa rive et le fil clair du courant. */
+    private val eau = Color.parseColor("#9BC3D9")
+    private val eauClaire = Color.parseColor("#CFE4EF")
+    private val eauBord = Color.parseColor("#75A0B8")
+
+    /** Le béton d'un barrage : sa masse, sa crête au soleil, ses contreforts. */
+    private val beton = Color.parseColor("#D5D2CA")
+    private val betonClair = Color.parseColor("#EDEAE3")
+    private val betonOmbre = Color.parseColor("#B3AFA5")
+
+    /** Les toits de la ville, et la terre cuite qui s'y glisse. */
+    private val toits = intArrayOf(
+        0xFFDCD2C6.toInt(), 0xFFC8BCAC.toInt(), 0xFFB3A390.toInt(), 0xFFC17B5A.toInt()
+    )
+
+    /** Le couvert du niveau d'indice [i] et ses trois teintes. */
+    private fun feuillages(i: Int): IntArray =
+        feuillagesParRegion[(i / Chemin.PAR_MONDE).coerceIn(0, feuillagesParRegion.size - 1)]
+
+    /** Le vert sombre du bord du sentier, celui des fougères. */
+    private fun vertDuBord(i: Int): Int = feuillages(i)[2]
+    private val ombreFeuillage = Color.parseColor("#1A3F2E14")
+
     private val fond = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val point = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val rond = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val voie = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+    }
+    private val bosquet = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val jeton = Paint(Paint.ANTI_ALIAS_FLAG)
     private val trait = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val texte = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
         typeface = Typeface.DEFAULT_BOLD
+    }
+    private val nom = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+        textAlign = Paint.Align.CENTER
+        textSize = 11f * sp
     }
     private val etiquette = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
@@ -68,59 +173,682 @@ class VueChemin(context: Context) : View(context) {
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val largeur = MeasureSpec.getSize(widthMeasureSpec)
-        val hauteur = (margeHaut + margeBas + (niveaux.size - 1) * pas).toInt()
-        setMeasuredDimension(largeur, hauteur)
+        setMeasuredDimension(
+            MeasureSpec.getSize(widthMeasureSpec),
+            (margeHaut + margeBas + (niveaux.size - 1) * pas).toInt()
+        )
     }
 
     /** Le centre du niveau d'indice [i] (0 pour le premier, tout en bas). */
     fun centreY(i: Int): Float = height - margeBas - i * pas
-    fun centreX(i: Int): Float = width / 2f + width * 0.27f * sin(i * 1.05f)
+    fun centreX(i: Int): Float = width / 2f + width * 0.24f * sin(i * 1.05f)
 
     override fun onDraw(canvas: Canvas) {
         val e = etat ?: return
-        dessinerMondes(canvas, e)
-        dessinerRoute(canvas, e)
+        dessinerRegions(canvas)
+        dessinerEaux(canvas)
+        dessinerForet(canvas)
+        dessinerSentier(canvas, e)
+        dessinerPonts(canvas, e)
         niveaux.indices.forEach { dessinerNiveau(canvas, e, it) }
         dessinerPanneaux(canvas, e)
     }
 
-    /** Une bande par monde, du bas de son premier niveau au haut de son dernier. */
-    private fun dessinerMondes(canvas: Canvas, e: Etat) {
-        Chemin.Monde.values().forEach { monde ->
-            val premier = monde.ordinal * Chemin.PAR_MONDE
-            val bas = if (monde.ordinal == 0) height.toFloat() else centreY(premier) + pas / 2
-            val haut = if (monde.ordinal == Chemin.Monde.values().size - 1) 0f
-                else centreY(premier + Chemin.PAR_MONDE - 1) - pas / 2
-            fond.shader = LinearGradient(0f, haut, 0f, bas,
-                monde.couleurHaut.toInt(), monde.couleurBas.toInt(), Shader.TileMode.CLAMP)
-            canvas.drawRect(0f, haut, width.toFloat(), bas, fond)
-        }
-        fond.shader = null
+    /** Le haut et le bas de la bande d'une région, dans l'ordre (haut, bas). */
+    private fun bande(ordinal: Int): Pair<Float, Float> {
+        val premier = ordinal * Chemin.PAR_MONDE
+        val dernier = premier + Chemin.PAR_MONDE - 1
+        val bas = if (ordinal == 0) height.toFloat() else centreY(premier) + pas / 2
+        val haut = if (ordinal == Chemin.Monde.values().size - 1) 0f else centreY(dernier) - pas / 2
+        return haut to bas
     }
 
-    /** Les pointillés d'un niveau au suivant, plus foncés là où l'on est déjà passé. */
-    private fun dessinerRoute(canvas: Canvas, e: Etat) {
-        val chemin = Path()
-        val mesure = PathMeasure()
-        val pos = FloatArray(2)
-        for (i in 0 until niveaux.size - 1) {
-            val x0 = centreX(i); val y0 = centreY(i)
-            val x1 = centreX(i + 1); val y1 = centreY(i + 1)
-            chemin.reset()
-            chemin.moveTo(x0, y0)
-            chemin.cubicTo(x0, (y0 + y1) / 2, x1, (y0 + y1) / 2, x1, y1)
-            mesure.setPath(chemin, false)
-            point.color = if (e.etoiles[i] > 0) Color.parseColor("#A1887F") else Color.parseColor("#D7CCC8")
-            var s = rayon + 8f * d
-            // La route arrive par en dessous : elle s'arrête avant les étoiles du niveau.
-            val fin = mesure.length - rayon - (if (e.etoiles[i + 1] > 0 && e.ouverts[i + 1]) 30f else 6f) * d
-            while (s < fin) {
-                mesure.getPosTan(s, pos, null)
-                canvas.drawCircle(pos[0], pos[1], 4.5f * d, point)
-                s += 14f * d
+    /** Une bande de papier par région, du bas de son premier niveau au haut de son dernier. */
+    private fun dessinerRegions(canvas: Canvas) {
+        Chemin.Monde.values().forEach { monde ->
+            val (haut, bas) = bande(monde.ordinal)
+            fond.color = papiers[monde.ordinal % papiers.size]
+            canvas.drawRect(0f, haut, width.toFloat(), bas, fond)
+        }
+    }
+
+    /**
+     * Les eaux du pays, région par région, et les ponts qui les franchissent.
+     *
+     * Une rivière descend sa région en serpentant, indépendante du sentier :
+     * c'est l'eau qui était là d'abord. Là où les deux se croisent, un pont
+     * de bois est posé, et il l'est **par le croisement**, non par une liste
+     * d'étapes : la route et la rivière peuvent bouger, le pont suivra.
+     *
+     * Les deux bouts de chaque rivière sortent par le côté de la carte : une
+     * rivière qui commence et s'arrête net dans un pré ne se lit pas comme de
+     * l'eau. Le Minett n'en a pas, il a son étang de mine ; le Guttland a
+     * l'Eisch, le Mëllerdall son Ernz, l'Éislek la Sûre et son lac, la Musel
+     * son fleuve et les étangs du Haff Réimech, la ville son Alzette.
+     */
+    private class Riviere(
+        /** Où l'eau coule, en largeurs d'écran, et de combien elle serpente. */
+        val base: Float,
+        val amplitude: Float,
+        /** La longueur d'une boucle, en niveaux. */
+        val periode: Float,
+        val largeur: Float,
+        val phase: Float = 0f
+    )
+
+    private val rivieres = mapOf(
+        0 to Riviere(0.76f, 0.11f, 2.3f, 7f, 0.4f),
+        1 to Riviere(0.26f, 0.13f, 2.7f, 8f, 1.9f),
+        2 to Riviere(0.64f, 0.17f, 3.1f, 14f, 0.8f),
+        3 to Riviere(0.84f, 0.07f, 5.0f, 22f, 2.6f),
+        5 to Riviere(0.44f, 0.17f, 2.1f, 11f, 1.2f)
+    )
+
+    /** Un plan d'eau posé près d'un jalon : son indice, son rayon, son écart. */
+    private class Lac(
+        val niveau: Int, val rayon: Float, val ecart: Float,
+        /** De quel côté du sentier : 0 celui qu'il laisse libre, sinon -1 ou 1. */
+        val cote: Int = 0
+    )
+
+    private val lacs = listOf(
+        Lac(17, 26f, 0.30f),   // la tourbière du Conzefenn
+        // Les étangs du Haff Réimech, entre le sentier et le fleuve : à la
+        // hauteur de Réimech, c'est là que la vallée leur laisse la place.
+        Lac(18, 26f, 0.21f, 1),
+        Lac(18, 16f, 0.12f, 1),
+        Lac(29, 28f, 0.31f)    // l'étang de l'Ellergronn
+    )
+
+    /**
+     * Un barrage du pays : le mur en travers de la rivière, et l'eau qui
+     * s'accumule derrière lui.
+     *
+     * Ce sont les deux que tout le monde connaît : le barrage d'Esch-sur-Sûre,
+     * qui fait le Stauséi, et celui de l'Our à Veianen. Le lac n'est pas posé
+     * à côté du sentier comme une mare : il est tenu par son mur, qu'on voit
+     * fermer la vallée, parce que c'est ainsi qu'on les reconnaît d'en haut.
+     */
+    private class Barrage(val niveau: Int, val retenue: Float, val longueur: Float)
+
+    private val barrages = listOf(
+        Barrage(15, 54f, 2.1f),   // Esch-sur-Sûre, le Stauséi
+        Barrage(12, 30f, 1.2f)    // l'Our à Veianen
+    )
+
+    /** Où passe la rivière de la région [r] à la hauteur [y]. */
+    private fun xDeLEau(y: Float, e: Riviere, haut: Float, bas: Float): Float {
+        val t = (bas - y) / pas
+        var x = width * (e.base + e.amplitude * sin(t / e.periode * 6.2832f + e.phase))
+        // Les deux bouts s'en vont par le côté le plus proche.
+        val marge = 0.9f * pas
+        val d = minOf((bas - y) / marge, (y - haut) / marge).coerceIn(0f, 1f)
+        if (d < 1f) {
+            val sortie = if (x < width / 2f) -0.22f * width else 1.22f * width
+            val k = (1f - d) * (1f - d)
+            x += (sortie - x) * k
+        }
+        return x
+    }
+
+    /** La rivière de la région d'indice [r], ou `null`. */
+    private fun riviereDe(r: Int): Riviere? = rivieres[r]
+
+    /** Le centre d'un lac, une fois connu de quel côté le sentier le laisse. */
+    private fun centreDuLac(lac: Lac): Pair<Float, Float> {
+        val x = centreX(lac.niveau)
+        val cote = if (lac.cote != 0) lac.cote.toFloat() else if (x < width / 2f) 1f else -1f
+        return (x + cote * width * lac.ecart) to (centreY(lac.niveau) - pas * 0.18f)
+    }
+
+    private fun dessinerEaux(canvas: Canvas) {
+        val vue = canvas.clipBounds
+        Chemin.Monde.values().forEach { monde ->
+            val e = riviereDe(monde.ordinal) ?: return@forEach
+            val (haut, bas) = bande(monde.ordinal)
+            if (bas < vue.top - pas || haut > vue.bottom + pas) return@forEach
+            val chemin = Path()
+            val depart = minOf(bas, vue.bottom + 2f * pas)
+            val arrivee = maxOf(haut, vue.top - 2f * pas)
+            var y = depart
+            chemin.moveTo(xDeLEau(y, e, haut, bas), y)
+            while (y > arrivee) {
+                y = maxOf(y - 6f * d, arrivee)
+                chemin.lineTo(xDeLEau(y, e, haut, bas), y)
+            }
+            canvas.save()
+            canvas.clipRect(0f, haut, width.toFloat(), bas)
+            peindreEau(canvas, chemin, e.largeur * d)
+            canvas.restore()
+        }
+        barrages.forEach { b ->
+            val ordinal = (b.niveau / Chemin.PAR_MONDE).coerceIn(0, Chemin.Monde.values().size - 1)
+            val riviere = riviereDe(ordinal) ?: return@forEach
+            val (haut, bas) = bande(ordinal)
+            val yMur = centreY(b.niveau) + pas * 0.08f
+            if (yMur < vue.top - pas * 3 || yMur > vue.bottom + pas * 3) return@forEach
+            canvas.save()
+            canvas.clipRect(0f, haut, width.toFloat(), bas)
+            retenue(canvas, b, riviere, haut, bas, yMur)
+            canvas.restore()
+            mur(canvas, b, riviere, haut, bas, yMur)
+        }
+        lacs.forEach { lac ->
+            val (cx, cy) = centreDuLac(lac)
+            if (cy < vue.top - pas * 2 || cy > vue.bottom + pas * 2) return@forEach
+            val r = lac.rayon * d
+            val rive = Path()
+            for (j in 0..28) {
+                val a = j / 28f * 6.2832f
+                val rr = r * (1f + 0.17f * sin(3f * a + lac.niveau) + 0.09f * sin(5f * a + 1.3f))
+                val px = cx + kotlin.math.cos(a) * rr
+                val py = cy + sin(a) * rr * 0.72f
+                if (j == 0) rive.moveTo(px, py) else rive.lineTo(px, py)
+            }
+            rive.close()
+            bosquet.color = eauBord
+            bosquet.alpha = 90
+            canvas.drawPath(rive, bosquet)
+            bosquet.alpha = 255
+            canvas.save()
+            canvas.translate(0f, 2.5f * d)
+            canvas.scale(0.965f, 0.9f, cx, cy)
+            bosquet.color = eau
+            canvas.drawPath(rive, bosquet)
+            canvas.restore()
+            // Le miroir du ciel, en haut du plan d'eau.
+            bosquet.color = eauClaire
+            bosquet.alpha = 130
+            canvas.save()
+            canvas.scale(0.6f, 0.3f, cx, cy - r * 0.26f)
+            canvas.translate(0f, -r * 0.1f)
+            canvas.drawPath(rive, bosquet)
+            canvas.restore()
+            bosquet.alpha = 255
+        }
+    }
+
+    /**
+     * L'eau retenue derrière un barrage : la rivière élargie, qui suit ses
+     * méandres et se referme en amont. Un ovale posé là aurait été un étang.
+     */
+    private fun retenue(
+        canvas: Canvas, b: Barrage, e: Riviere, haut: Float, bas: Float, yMur: Float
+    ) {
+        val longueur = b.longueur * pas
+        val r = b.retenue * d
+        val n = 24
+        val gauche = Path()
+        val droite = ArrayList<Pair<Float, Float>>(n + 1)
+        for (j in 0..n) {
+            val t = j / n.toFloat()
+            val y = yMur - t * longueur
+            // Large au pied du mur, fine là où la vallée se referme.
+            val demi = r * kotlin.math.sqrt((1f - t).coerceAtLeast(0f)) *
+                (0.55f + 0.45f * sin((1f - t) * 3.14f))
+            val x = xDeLEau(y, e, haut, bas)
+            if (j == 0) gauche.moveTo(x - demi, y) else gauche.lineTo(x - demi, y)
+            droite.add((x + demi) to y)
+        }
+        for (j in droite.indices.reversed()) gauche.lineTo(droite[j].first, droite[j].second)
+        gauche.close()
+        bosquet.color = eauBord
+        bosquet.alpha = 100
+        canvas.drawPath(gauche, bosquet)
+        bosquet.alpha = 255
+        canvas.save()
+        canvas.translate(0f, 2f * d)
+        canvas.scale(0.95f, 0.99f, xDeLEau(yMur - longueur / 2, e, haut, bas), yMur - longueur / 2)
+        bosquet.color = eau
+        canvas.drawPath(gauche, bosquet)
+        canvas.restore()
+    }
+
+    /**
+     * Le mur du barrage, en travers de la vallée : son ombre portée dans
+     * l'eau, le béton, la crête claire et les contreforts.
+     */
+    private fun mur(
+        canvas: Canvas, b: Barrage, e: Riviere, haut: Float, bas: Float, yMur: Float
+    ) {
+        val x = xDeLEau(yMur, e, haut, bas)
+        val dx = xDeLEau(yMur - 8f * d, e, haut, bas) - xDeLEau(yMur + 8f * d, e, haut, bas)
+        val angle = Math.toDegrees(kotlin.math.atan2(dx.toDouble(), 16.0 * d)).toFloat()
+        val demiLarge = b.retenue * d * 0.78f + 6f * d
+        val epaisseur = 7f * d
+        canvas.save()
+        canvas.translate(x, yMur)
+        canvas.rotate(-angle)
+        jeton.color = ombreFeuillage
+        canvas.drawRoundRect(
+            RectF(-demiLarge, -epaisseur + 2.5f * d, demiLarge, epaisseur + 2.5f * d),
+            2f * d, 2f * d, jeton
+        )
+        jeton.color = beton
+        canvas.drawRoundRect(
+            RectF(-demiLarge, -epaisseur, demiLarge, epaisseur), 2f * d, 2f * d, jeton
+        )
+        // La crête, éclairée, et les contreforts du côté aval.
+        jeton.color = betonClair
+        canvas.drawRect(-demiLarge, -epaisseur, demiLarge, -epaisseur + 2.2f * d, jeton)
+        jeton.color = betonOmbre
+        var p = -demiLarge + 5f * d
+        while (p < demiLarge - 3f * d) {
+            canvas.drawRect(p, epaisseur - 3f * d, p + 2f * d, epaisseur + 3.5f * d, jeton)
+            p += 9f * d
+        }
+        canvas.restore()
+    }
+
+    /** Une eau courante : sa rive, son lit, et le fil clair du courant. */
+    private fun peindreEau(canvas: Canvas, chemin: Path, largeur: Float) {
+        voie.color = eauBord
+        voie.alpha = 110
+        voie.strokeWidth = largeur + 5f * d
+        canvas.drawPath(chemin, voie)
+        voie.alpha = 255
+        voie.color = eau
+        voie.strokeWidth = largeur
+        canvas.drawPath(chemin, voie)
+        voie.color = eauClaire
+        voie.alpha = 110
+        voie.strokeWidth = largeur * 0.22f
+        canvas.drawPath(chemin, voie)
+        voie.alpha = 255
+    }
+
+    /**
+     * Les ponts : partout où une rivière et le sentier se croisent, un tablier
+     * de bois posé en travers de l'eau, avec ses planches et ses deux
+     * garde-corps.
+     */
+    private fun dessinerPonts(canvas: Canvas, e: Etat) {
+        val vue = canvas.clipBounds
+        Chemin.Monde.values().forEach { monde ->
+            val riviere = riviereDe(monde.ordinal) ?: return@forEach
+            val (haut, bas) = bande(monde.ordinal)
+            if (bas < vue.top - pas || haut > vue.bottom + pas) return@forEach
+            // Tous les croisements d'abord, puis les ponts : là où la route
+            // et l'eau se recoupent deux fois de suite, c'est un seul ouvrage
+            // qui les franchit, et non deux passerelles collées l'une à l'autre.
+            val croisements = ArrayList<Float>()
+            val arrivee = maxOf(haut, vue.top - 2f * pas)
+            var y = minOf(bas, vue.bottom + 2f * pas)
+            var avant = xDeLEau(y, riviere, haut, bas) - xDuSentier(y)
+            while (y > arrivee) {
+                y -= 4f * d
+                val ecart = xDeLEau(y, riviere, haut, bas) - xDuSentier(y)
+                if ((avant > 0f) != (ecart > 0f)) croisements.add(y)
+                avant = ecart
+            }
+            var j = 0
+            while (j < croisements.size) {
+                var k = j
+                while (k + 1 < croisements.size &&
+                    croisements[k] - croisements[k + 1] < pas * 0.5f
+                ) k++
+                val debut = croisements[j]
+                val fin = croisements[k]
+                pont(
+                    canvas, (debut + fin) / 2f, riviere.largeur * d,
+                    (debut - fin) / 2f, passe(e, (debut + fin) / 2f)
+                )
+                j = k + 1
             }
         }
+    }
+
+    /** Le sentier est-il déjà parcouru à la hauteur [y] ? */
+    private fun passe(e: Etat, y: Float): Boolean {
+        val i = ((height - margeBas - y) / pas).toInt().coerceIn(0, niveaux.size - 1)
+        return e.etoiles[i] > 0
+    }
+
+    private fun pont(canvas: Canvas, y: Float, largeurEau: Float, portee: Float, passe: Boolean) {
+        val x = xDuSentier(y)
+        // L'inclinaison du sentier à cet endroit : le tablier se pose en
+        // travers de la route, pas en travers de l'écran.
+        val dx = xDuSentier(y - 10f * d) - xDuSentier(y + 10f * d)
+        val angle = Math.toDegrees(kotlin.math.atan2(dx.toDouble(), 20.0 * d)).toFloat()
+        val demiLarge = sentier / 2 + 5f * d
+        // Un pont qui tombe sous un jeton dépasse de part et d'autre, sinon
+        // le jalon le cache en entier : c'est le cas de la Rout Bréck.
+        val proche = niveaux.indices.minOf { kotlin.math.abs(y - centreY(it)) }
+        // La portée est mesurée à la verticale, le tablier se pose le long de
+        // la route : en biais, il lui faut d'autant plus de longueur.
+        val deBiais = portee / kotlin.math.cos(Math.toRadians(angle.toDouble()))
+            .toFloat().coerceAtLeast(0.4f)
+        val demiLong = maxOf(
+            largeurEau / 2 + 11f * d,
+            deBiais + 10f * d,
+            if (proche < rayon * 1.6f) rayon + 15f * d else 0f
+        )
+        canvas.save()
+        canvas.translate(x, y)
+        canvas.rotate(-angle)
+        jeton.color = ombreFeuillage
+        canvas.drawRoundRect(
+            RectF(-demiLarge, -demiLong + 3f * d, demiLarge, demiLong + 3f * d), 3f * d, 3f * d, jeton
+        )
+        jeton.color = if (passe) bois else creux
+        canvas.drawRoundRect(RectF(-demiLarge, -demiLong, demiLarge, demiLong), 3f * d, 3f * d, jeton)
+        // Les planches.
+        trait.color = boisBord
+        trait.alpha = 120
+        trait.strokeWidth = 1.2f * d
+        var p = -demiLong + 5f * d
+        while (p < demiLong - 2f * d) {
+            canvas.drawLine(-demiLarge, p, demiLarge, p, trait)
+            p += 6f * d
+        }
+        trait.alpha = 255
+        // Les deux garde-corps.
+        jeton.color = boisBord
+        canvas.drawRoundRect(
+            RectF(-demiLarge - 1.5f * d, -demiLong, -demiLarge + 2f * d, demiLong), 2f * d, 2f * d, jeton
+        )
+        canvas.drawRoundRect(
+            RectF(demiLarge - 2f * d, -demiLong, demiLarge + 1.5f * d, demiLong), 2f * d, 2f * d, jeton
+        )
+        canvas.restore()
+    }
+
+    /**
+     * Le sentier d'un niveau au suivant : une bande de terre battue, son bord
+     * d'ombre, et la trace claire du milieu, là où les pieds passent.
+     *
+     * Il est tracé morceau par morceau, comme les pointillés avant lui : un
+     * seul chemin pour les trente-six niveaux ne permettrait pas de changer
+     * de terre à l'endroit exact où le voyage s'arrête.
+     */
+    private fun dessinerSentier(canvas: Canvas, e: Etat) {
+        val vue = canvas.clipBounds
+        for (i in 0 until niveaux.size - 1) {
+            val y0 = centreY(i); val y1 = centreY(i + 1)
+            if (maxOf(y0, y1) < vue.top - pas || minOf(y0, y1) > vue.bottom + pas) continue
+            val chemin = troncon(i)
+            val passe = e.etoiles[i] > 0
+            // L'ombre du sentier, du côté du bas : la terre est creusée.
+            voie.color = ombreFeuillage
+            voie.strokeWidth = sentier + 5f * d
+            canvas.save(); canvas.translate(0f, 2.5f * d)
+            canvas.drawPath(chemin, voie)
+            canvas.restore()
+            voie.color = if (passe) terreBord else terreEndormieBord
+            voie.strokeWidth = sentier + 3f * d
+            canvas.drawPath(chemin, voie)
+            voie.color = if (passe) terre else terreEndormie
+            voie.strokeWidth = sentier
+            canvas.drawPath(chemin, voie)
+            val mesure = PathMeasure(chemin, false)
+            val pos = FloatArray(2)
+            val tan = FloatArray(2)
+            // La trace du milieu, interrompue : une terre battue n'est pas une
+            // route peinte. Elle ne paraît que là où l'on a déjà marché.
+            if (passe) {
+                voie.color = terreClaire
+                voie.strokeWidth = sentier * 0.34f
+                var s = 10f * d
+                var k = 0
+                while (s < mesure.length - 10f * d) {
+                    val long = (16f + alea(i, 70 + k) * 18f) * d
+                    mesure.getPosTan(s, pos, tan)
+                    val x0 = pos[0]; val yA = pos[1]
+                    mesure.getPosTan(minOf(s + long, mesure.length), pos, tan)
+                    canvas.drawLine(x0, yA, pos[0], pos[1], voie)
+                    s += long + (12f + alea(i, 90 + k) * 10f) * d
+                    k++
+                }
+            }
+            // Des cailloux au bord, posés à droite ou à gauche selon le pas.
+            bosquet.color = if (passe) terreBord else terreEndormieBord
+            bosquet.alpha = 150
+            for (k in 0 until 5) {
+                val s = mesure.length * (0.12f + 0.19f * k + alea(i, 40 + k) * 0.06f)
+                mesure.getPosTan(s, pos, tan)
+                val cote = if (alea(i, 50 + k) > 0.5f) 1f else -1f
+                val ecart = sentier * 0.5f + (2f + alea(i, 60 + k) * 4f) * d
+                canvas.drawCircle(
+                    pos[0] + tan[1] * ecart * cote, pos[1] - tan[0] * ecart * cote,
+                    (1.6f + alea(i, 80 + k) * 1.8f) * d, bosquet
+                )
+            }
+            bosquet.alpha = 255
+            // Les fougères du bord : la forêt vient jusqu'à la terre, sinon le
+            // sentier se lit comme une route posée sur une pelouse.
+            bosquet.color = vertDuBord(i)
+            for (k in 0 until 7) {
+                val s2 = mesure.length * (0.06f + 0.135f * k + alea(i, 160 + k) * 0.05f)
+                mesure.getPosTan(s2, pos, tan)
+                val cote = if (k % 2 == 0) 1f else -1f
+                val ecart = sentier * 0.5f + (5f + alea(i, 170 + k) * 5f) * d
+                val fx = pos[0] + tan[1] * ecart * cote
+                val fy = pos[1] - tan[0] * ecart * cote
+                val rf = (4f + alea(i, 180 + k) * 3.5f) * d
+                canvas.drawCircle(fx, fy, rf, bosquet)
+                canvas.drawCircle(fx + rf * 0.8f * cote, fy - rf * 0.5f, rf * 0.7f, bosquet)
+                canvas.drawCircle(fx - rf * 0.3f * cote, fy + rf * 0.8f, rf * 0.6f, bosquet)
+            }
+        }
+    }
+
+    /** La courbe d'un niveau au suivant, celle que suivait le pointillé. */
+    private fun troncon(i: Int): Path {
+        val x0 = centreX(i); val y0 = centreY(i)
+        val x1 = centreX(i + 1); val y1 = centreY(i + 1)
+        return Path().apply {
+            moveTo(x0, y0)
+            cubicTo(x0, (y0 + y1) / 2, x1, (y0 + y1) / 2, x1, y1)
+        }
+    }
+
+    /**
+     * La forêt autour du sentier : des houppiers ronds vus d'en haut, serrés
+     * aux deux bords de l'écran et clairsemés dans les boucles que laisse le
+     * chemin. Elle ne monte jamais jusqu'au sentier lui-même, sinon le nom des
+     * lieux se lirait sur des feuilles.
+     *
+     * Chaque touffe est tirée d'une empreinte du numéro du niveau : elle est
+     * donc la même à chaque trame et à chaque ouverture, et rien n'est gardé
+     * en mémoire pour une route de plus de quatre mille points de haut. Hors
+     * de la fenêtre, rien n'est dessiné.
+     */
+    private fun dessinerForet(canvas: Canvas) {
+        val vue = canvas.clipBounds
+        for (i in niveaux.indices) {
+            val y = centreY(i)
+            if (y < vue.top - pas * 1.5f || y > vue.bottom + pas * 1.5f) continue
+            val x = centreX(i)
+            for (k in 0 until 12) {
+                // Huit touffes serrées aux deux bords, en deux rangs qui se
+                // recouvrent pour que la forêt s'y ferme, six au large.
+                val bord = k < 8
+                val gauche = if (bord) k % 2 == 0 else x > width / 2f
+                val cx: Float
+                val r: Float
+                if (bord) {
+                    // Le rang du dehors déborde de l'écran : une forêt qui
+                    // s'arrête net sur une touffe entière se lit comme un
+                    // bosquet posé là.
+                    val dehors = k < 4
+                    val marge = if (dehors) width * (-0.04f + alea(i, k) * 0.06f)
+                        else width * (0.09f + alea(i, k) * 0.07f)
+                    cx = if (gauche) marge else width - marge
+                    r = (if (dehors) 22f + alea(i, 30 + k) * 14f else 14f + alea(i, 30 + k) * 11f) * d
+                } else {
+                    // Du côté où le sentier s'éloigne du bord, il reste une
+                    // clairière : c'est là que la forêt revient vers le mot.
+                    val ecart = width * (0.22f + alea(i, 20 + k) * 0.16f)
+                    cx = if (gauche) x - ecart else x + ecart
+                    r = (12f + alea(i, 30 + k) * 14f) * d
+                }
+                val cy = y - pas * (0.5f - alea(i, 10 + k))
+                if (cx < -width * 0.15f || cx > width * 1.15f) continue
+                // Le couloir du sentier reste dégagé : un houppier qui tombe
+                // dessus efface la route et le nom du lieu avec elle.
+                if (kotlin.math.abs(cx - xDuSentier(cy)) < r + sentier / 2 + 30f * d) continue
+                if (dansLEau(cx, cy, r)) continue
+                when (couvert(niveaux[i].monde)) {
+                    Couvert.FORET -> touffe(canvas, cx, cy, r, i, k)
+                    // Un arbre sur quatre reste, dans la vigne comme en ville :
+                    // ni l'une ni l'autre n'est rase.
+                    Couvert.VIGNE ->
+                        if (k % 4 == 0) touffe(canvas, cx, cy, r * 0.8f, i, k)
+                        else rangDeVigne(canvas, cx, cy, r, i, k)
+                    Couvert.VILLE ->
+                        if (k % 4 == 0) touffe(canvas, cx, cy, r * 0.7f, i, k)
+                        else maison(canvas, cx, cy, r, i, k)
+                }
+            }
+        }
+    }
+
+    /**
+     * Où passe le sentier à la hauteur [y], sur la courbe même qui est
+     * dessinée.
+     *
+     * La droite entre deux jetons avait suffi tant qu'il s'agissait d'écarter
+     * les arbres ; dès qu'un pont s'est posé sur un croisement, elle n'a plus
+     * suffi : dans un virage, la courbe s'écarte de sa corde de plusieurs
+     * dizaines de points, et le pont se posait à côté de l'eau.
+     *
+     * La hauteur suit `g(t) = t³ - 1,5t² + 1,5t`, strictement croissante, que
+     * trois pas de Newton inversent largement assez.
+     */
+    private fun xDuSentier(y: Float): Float {
+        val rang = (height - margeBas - y) / pas
+        val i = rang.toInt().coerceIn(0, niveaux.size - 1)
+        val j = (i + 1).coerceAtMost(niveaux.size - 1)
+        if (i == j) return centreX(i)
+        val u = (rang - i).coerceIn(0f, 1f)
+        var t = u
+        repeat(3) {
+            val g = t * t * t - 1.5f * t * t + 1.5f * t
+            val pente = 3f * t * t - 3f * t + 1.5f
+            t -= (g - u) / pente
+        }
+        t = t.coerceIn(0f, 1f)
+        val m = 1f - t
+        return centreX(i) * (m * m * m + 3f * m * m * t) +
+            centreX(j) * (3f * m * t * t + t * t * t)
+    }
+
+    /**
+     * Un rang de vigne : des ceps alignés sur la pente, tous les rangs d'un
+     * même coteau dans le même sens, comme on les voit d'en haut.
+     */
+    private fun rangDeVigne(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
+        val teintes = feuillages(i)
+        // Tous les rangs d'un coteau suivent la même pente : c'est le parallèle
+        // qui fait lire une vigne, pas le cep. Un rang isolé n'est qu'un buisson.
+        val pente = 0.38f
+        val ecart = r * 0.40f
+        val ceps = 6 + (alea(i, 210 + k) * 4f).toInt()
+        val demi = (ceps - 1) / 2f
+        val x0 = cx - demi * ecart
+        val y0 = cy - demi * ecart * pente
+        val x1 = cx + demi * ecart
+        val y1 = cy + demi * ecart * pente
+        // Le fil de palissage, sous les ceps.
+        voie.color = teintes[2]
+        voie.alpha = 70
+        voie.strokeWidth = 1.4f * d
+        canvas.drawLine(x0, y0, x1, y1, voie)
+        voie.alpha = 255
+        for (j in 0 until ceps) {
+            val x = x0 + j * ecart
+            val y = y0 + j * ecart * pente
+            val rc = r * (0.17f + alea(i, 220 + k * 10 + j) * 0.06f)
+            bosquet.color = ombreFeuillage
+            canvas.drawCircle(x + 0.8f * d, y + 1.8f * d, rc, bosquet)
+            bosquet.color = teintes[((alea(i, 230 + k * 10 + j) * 3f).toInt()).coerceIn(0, 2)]
+            canvas.drawCircle(x, y, rc, bosquet)
+        }
+    }
+
+    /**
+     * Un toit de la ville, vu d'en haut : un rectangle arrondi et son ombre.
+     * Une maison sur cinq est en terre cuite, pour que la ville ne soit pas
+     * grise d'un bout à l'autre.
+     */
+    private fun maison(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
+        val l = r * (0.5f + alea(i, 240 + k) * 0.5f)
+        val h = r * (0.4f + alea(i, 250 + k) * 0.45f)
+        val boite = RectF(cx - l, cy - h, cx + l, cy + h)
+        bosquet.color = ombreFeuillage
+        canvas.drawRoundRect(
+            RectF(boite.left + 1.5f * d, boite.top + 3f * d, boite.right + 1.5f * d, boite.bottom + 3f * d),
+            3f * d, 3f * d, bosquet
+        )
+        // La terre cuite est rare : une ville entière en tuiles rouges se
+        // lirait comme un toit unique.
+        val t = alea(i, 260 + k)
+        bosquet.color = toits[if (t > 0.88f) 3 else (t * 3f).toInt().coerceIn(0, 2)]
+        canvas.drawRoundRect(boite, 3f * d, 3f * d, bosquet)
+        // Le faîtage, une ligne claire au milieu du toit.
+        bosquet.color = 0x22FFFFFF
+        canvas.drawRect(boite.left, cy - 0.9f * d, boite.right, cy + 0.9f * d, bosquet)
+    }
+
+    /** Un arbre ne pousse pas dans la rivière ni au milieu d'un lac. */
+    private fun dansLEau(cx: Float, cy: Float, r: Float): Boolean {
+        val ordinal = (((height - margeBas - cy) / pas).toInt() / Chemin.PAR_MONDE)
+            .coerceIn(0, Chemin.Monde.values().size - 1)
+        riviereDe(ordinal)?.let { riviere ->
+            val (haut, bas) = bande(ordinal)
+            if (kotlin.math.abs(cx - xDeLEau(cy, riviere, haut, bas)) < r * 0.7f + riviere.largeur * d / 2)
+                return true
+        }
+        barrages.forEach { b ->
+            val ordinal = (b.niveau / Chemin.PAR_MONDE).coerceIn(0, Chemin.Monde.values().size - 1)
+            val riviere = riviereDe(ordinal) ?: return@forEach
+            val (haut, bas) = bande(ordinal)
+            val yMur = centreY(b.niveau) + pas * 0.08f
+            val t = (yMur - cy) / (b.longueur * pas)
+            if (t in 0f..1f) {
+                val demi = b.retenue * d * kotlin.math.sqrt(1f - t) *
+                    (0.55f + 0.45f * sin((1f - t) * 3.14f))
+                if (kotlin.math.abs(cx - xDeLEau(cy, riviere, haut, bas)) < demi + r * 0.6f) return true
+            }
+        }
+        lacs.forEach { lac ->
+            val (lx, ly) = centreDuLac(lac)
+            val dx = (cx - lx) / (lac.rayon * d)
+            val dy = (cy - ly) / (lac.rayon * d * 0.72f)
+            if (dx * dx + dy * dy < 1f + r / (lac.rayon * d) * 0.6f) return true
+        }
+        return false
+    }
+
+    /** Un houppier : quelques disques en grappe, son ombre portée dessous. */
+    private fun touffe(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
+        bosquet.color = ombreFeuillage
+        canvas.drawCircle(cx + 1.5f * d, cy + 3f * d, r, bosquet)
+        bosquet.color = feuillages(i)[((alea(i, 100 + k) * 3f).toInt()).coerceIn(0, 2)]
+        // Un houppier n'est pas un rond : légèrement ovale, et chacun dans son
+        // sens, sinon la forêt se lit comme une rangée de pois.
+        val large = 1f + (alea(i, 190 + k) - 0.5f) * 0.5f
+        canvas.drawOval(cx - r * large, cy - r / large, cx + r * large, cy + r / large, bosquet)
+        for (j in 0 until 4) {
+            val a = alea(i, 110 + k * 4 + j) * 6.2832f
+            val d2 = r * (0.5f + alea(i, 130 + k * 4 + j) * 0.5f)
+            canvas.drawCircle(
+                cx + kotlin.math.cos(a) * d2, cy + kotlin.math.sin(a) * d2,
+                r * (0.45f + alea(i, 150 + k * 4 + j) * 0.3f), bosquet
+            )
+        }
+    }
+
+    /**
+     * Un nombre entre 0 et 1, toujours le même pour un couple ([i], [k]) : la
+     * forêt ne bouge pas d'une trame à l'autre, et aucun tirage n'est gardé.
+     */
+    private fun alea(i: Int, k: Int): Float {
+        var h = (i * 73856093) xor (k * 19349663)
+        h = h xor (h ushr 13)
+        h *= 1274126177
+        h = h xor (h ushr 16)
+        return (h and 0xFFFF) / 65535f
     }
 
     private fun dessinerNiveau(canvas: Canvas, e: Etat, i: Int) {
@@ -128,84 +856,119 @@ class VueChemin(context: Context) : View(context) {
         val x = centreX(i); val y = centreY(i)
         val ouvert = e.ouverts[i]
         val etoiles = e.etoiles[i]
-        val actuel = niveau.numero == e.actuel && ouvert
-        val r = if (actuel) rayon * 1.18f else rayon
+        val ici = niveau.numero == e.actuel && ouvert
+        val r = if (ici) rayon * 1.18f else rayon
 
         if (niveau.numero == e.selection) {
-            rond.color = Color.parseColor("#55FFB74D")
-            canvas.drawCircle(x, y, r + 10f * d, rond)
+            jeton.color = Color.parseColor("#55B8894A")
+            canvas.drawCircle(x, y, r + 9f * d, jeton)
         }
 
-        // Le rond : gris fermé, blanc cerclé d'orange pour le niveau où l'on
-        // en est, plein une fois gagné (vert tendre pour souffler).
-        rond.color = when {
-            !ouvert -> Color.parseColor("#BDBDBD")
-            actuel -> Color.WHITE
-            niveau.pourSouffler -> Color.parseColor("#7CB342")
-            else -> Color.parseColor("#00695C")
+        // L'épaisseur du jeton, comme une pièce de bois posée sur la carte.
+        jeton.color = boisBord
+        jeton.alpha = if (ouvert) 150 else 70
+        canvas.drawCircle(x, y + 2.5f * d, r, jeton)
+        jeton.alpha = 255
+
+        jeton.color = when {
+            !ouvert -> creux
+            etoiles > 0 -> vert
+            else -> papier
         }
-        canvas.drawCircle(x, y, r, rond)
-        trait.strokeWidth = (if (actuel) 4f else 3f) * d
-        trait.color = when {
-            actuel -> Color.parseColor("#E65100")
-            !ouvert -> Color.parseColor("#9E9E9E")
-            else -> Color.parseColor("#1B5E20")
-        }
-        trait.alpha = if (actuel || !ouvert) 255 else 90
+        canvas.drawCircle(x, y, r, jeton)
+        trait.strokeWidth = (if (ici) 3.5f else 2f) * d
+        trait.color = if (ici) vert else boisBord
+        trait.alpha = if (ici) 255 else 110
         canvas.drawCircle(x, y, r, trait)
         trait.alpha = 255
 
-        texte.textSize = (if (actuel) 20f else 17f) * sp
-        texte.color = when {
-            actuel -> Color.parseColor("#E65100")
-            else -> Color.WHITE
+        if (ouvert) {
+            texte.textSize = (if (ici) 18f else 16f) * sp
+            texte.color = if (etoiles > 0) Color.WHITE else encre
+            canvas.drawText(
+                niveau.numero.toString(), x, y - (texte.descent() + texte.ascent()) / 2, texte
+            )
+        } else {
+            // Un cadenas dessiné, et non l'emoji : chaque téléphone donne à
+            // l'emoji la forme et la couleur de sa propre police, et celle-ci
+            // n'est jamais celle du papier.
+            dessinerCadenas(canvas, x, y, 9f * d)
         }
-        val libelle = if (ouvert) niveau.numero.toString() else "🔒"
-        canvas.drawText(libelle, x, y - (texte.descent() + texte.ascent()) / 2, texte)
 
+        // Les trois étoiles, juste sous le jeton : on voit d'un coup d'œil ce
+        // qu'il reste à prendre sur la route déjà faite.
+        var basEtoiles = y + r
         if (ouvert && etoiles > 0) {
-            texte.textSize = 13f * sp
+            texte.textSize = 12f * sp
             val plein = "★".repeat(etoiles)
             val vide = "☆".repeat(Chemin.etoilesMax - etoiles)
             val largeur = texte.measureText(plein + vide)
             val gauche = x - largeur / 2
-            val base = y + r + 16f * d
+            val base = y + r + 13f * d
             texte.textAlign = Paint.Align.LEFT
-            texte.color = Color.parseColor("#FFB300")
+            texte.color = Color.parseColor("#C8A020")
             canvas.drawText(plein, gauche, base, texte)
-            texte.color = Color.parseColor("#BDBDBD")
+            texte.color = Color.parseColor("#8D8577")
             canvas.drawText(vide, gauche + texte.measureText(plein), base, texte)
             texte.textAlign = Paint.Align.CENTER
+            basEtoiles = base
         }
 
-        if (niveau.pourSouffler && ouvert) {
-            // L'étiquette du côté où il y a de la place.
-            val aDroite = x < width / 2f
-            etiquette.textSize = 12f * sp
-            val l = etiquette.measureText(e.pourSouffler) + 18f * d
-            val cx = if (aDroite) x + r + 10f * d + l / 2 else x - r - 10f * d - l / 2
-            val boite = RectF(cx - l / 2, y - 13f * d, cx + l / 2, y + 13f * d)
-            rond.color = Color.parseColor("#E8F5E9")
-            canvas.drawRoundRect(boite, 13f * d, 13f * d, rond)
-            etiquette.color = Color.parseColor("#33691E")
-            canvas.drawText(e.pourSouffler, cx, y - (etiquette.descent() + etiquette.ascent()) / 2, etiquette)
-        }
+        // Le nom du lieu sous le jeton : c'est lui qu'on vient voir, le numéro
+        // ne dit que l'ordre. Sur son papier, car il tombe sur de la terre ou
+        // sur des feuilles ; un halo laisserait le vert passer entre les lettres.
+        nom.color = if (ouvert) encre else encreAttenuee
+        nom.typeface = if (ici) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+        val coupe = TextUtils.ellipsize(niveau.lieu, nom, width * 0.44f, TextUtils.TruncateAt.END)
+        val base = basEtoiles + 18f * d
+        val l = nom.measureText(coupe, 0, coupe.length)
+        val boite = RectF(
+            x - l / 2 - 7f * d, base + nom.ascent() - 3f * d,
+            x + l / 2 + 7f * d, base + nom.descent() + 3f * d
+        )
+        jeton.color = ombreFeuillage
+        canvas.drawRoundRect(
+            RectF(boite.left, boite.top + 2f * d, boite.right, boite.bottom + 2f * d),
+            6f * d, 6f * d, jeton
+        )
+        jeton.color = papier
+        jeton.alpha = if (ouvert) 245 else 215
+        canvas.drawRoundRect(boite, 6f * d, 6f * d, jeton)
+        jeton.alpha = 255
+        canvas.drawText(coupe, 0, coupe.length, x, base, nom)
     }
 
-    /** Le panneau de chaque monde, posé sur la route juste avant son premier niveau. */
+    /** Le cadenas d'un niveau fermé, dessiné pour ne dépendre d'aucune police. */
+    private fun dessinerCadenas(canvas: Canvas, x: Float, y: Float, taille: Float) {
+        jeton.color = boisBord
+        trait.color = boisBord
+        trait.strokeWidth = taille * 0.26f
+        val anse = RectF(x - taille * 0.52f, y - taille * 1.15f, x + taille * 0.52f, y + taille * 0.65f)
+        canvas.drawArc(anse, 180f, 180f, false, trait)
+        val corps = RectF(x - taille * 0.78f, y - taille * 0.3f, x + taille * 0.78f, y + taille * 0.9f)
+        canvas.drawRoundRect(corps, taille * 0.22f, taille * 0.22f, jeton)
+    }
+
+    /** Le panneau de bois de chaque région, planté à l'entrée de sa bande. */
     private fun dessinerPanneaux(canvas: Canvas, e: Etat) {
         Chemin.Monde.values().forEach { monde ->
             val premier = monde.ordinal * Chemin.PAR_MONDE
-            val y = if (monde.ordinal == 0) height - margeBas / 2 + 6f * d else centreY(premier) + pas / 2
+            // Le panneau se plante entre deux niveaux, assez bas pour ne pas
+            // toucher le nom du premier lieu de sa région, assez haut pour ne
+            // pas mordre le jeton du dernier de la précédente.
+            val y = if (monde.ordinal == 0) height - 26f * d else centreY(premier) + pas * 0.62f
             val ouvert = e.ouverts[premier]
-            val texteP = e.panneaux[monde.ordinal]
-            etiquette.textSize = 12f * sp
-            val l = etiquette.measureText(texteP) + 28f * d
-            val boite = RectF(width / 2f - l / 2, y - 14f * d, width / 2f + l / 2, y + 14f * d)
-            rond.color = if (ouvert) Color.parseColor("#5D4037") else Color.parseColor("#9E9E9E")
-            canvas.drawRoundRect(boite, 6f * d, 6f * d, rond)
-            etiquette.color = Color.WHITE
-            canvas.drawText(texteP, width / 2f, y - (etiquette.descent() + etiquette.ascent()) / 2, etiquette)
+            val libelle = e.panneaux[monde.ordinal]
+            val l = etiquette.measureText(libelle) + 28f * d
+            val boite = RectF(width / 2f - l / 2, y - 15f * d, width / 2f + l / 2, y + 15f * d)
+            jeton.color = bois
+            jeton.alpha = if (ouvert) 255 else 185
+            canvas.drawRoundRect(boite, 7f * d, 7f * d, jeton)
+            jeton.alpha = 255
+            etiquette.color = encreBois
+            canvas.drawText(
+                libelle, width / 2f, y - (etiquette.descent() + etiquette.ascent()) / 2, etiquette
+            )
         }
     }
 
@@ -217,7 +980,7 @@ class VueChemin(context: Context) : View(context) {
                 val touche = niveaux.indices.minByOrNull {
                     hypot(event.x - centreX(it), event.y - centreY(it))
                 } ?: return false
-                if (hypot(event.x - centreX(touche), event.y - centreY(touche)) <= rayon * 1.6f) {
+                if (hypot(event.x - centreX(touche), event.y - centreY(touche)) <= rayon * 1.7f) {
                     surNiveau?.invoke(niveaux[touche].numero)
                     performClick()
                     return true
@@ -228,4 +991,15 @@ class VueChemin(context: Context) : View(context) {
     }
 
     override fun performClick(): Boolean = super.performClick()
+
+    /**
+     * Où faire défiler pour que le niveau [numero] se pose dans le tiers bas
+     * de la fenêtre, la route déjà parcourue dessous.
+     *
+     * [hauteurVisible] est celle de la fenêtre, pas celle de la vue : la route
+     * fait plus de quatre mille points de haut, et s'en servir poserait le
+     * premier niveau au milieu du voyage.
+     */
+    fun defilementVers(numero: Int, hauteurVisible: Int): Int =
+        (centreY(numero - 1) - hauteurVisible * 0.68f).toInt().coerceAtLeast(0)
 }
