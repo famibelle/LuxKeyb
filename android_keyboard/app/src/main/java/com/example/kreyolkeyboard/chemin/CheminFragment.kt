@@ -31,6 +31,7 @@ import com.example.kreyolkeyboard.recompense.Etoiles
 class CheminFragment : Fragment() {
 
     private var vue: VueChemin? = null
+    private var vie: VieDuChemin? = null
     private var defilement: ScrollView? = null
     private var tvTotal: TextView? = null
     private var tvTitreNiveau: TextView? = null
@@ -109,20 +110,40 @@ class CheminFragment : Fragment() {
             surNiveau = { numero -> choisir(numero) }
         }
         // La route, dans sa carte aux coins ronds : à fleur d'écran, le pays
-        // jaune touchait la barre d'état et la fiche du niveau.
+        // touchait la barre d'état et la fiche du niveau.
         defilement = ScrollView(ctx).apply {
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+            )
+            isVerticalScrollBarEnabled = false
+            addView(vue)
+        }
+        // Ce qui bouge est posé par-dessus, dans la même fenêtre : la carte
+        // elle-même ne se redessine pas pour faire avancer une péniche.
+        vie = VieDuChemin(ctx).apply {
+            carte = vue
+            defilement = { this@CheminFragment.defilement?.scrollY ?: 0 }
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        }
+        // Animations coupées, la couche ne se redessine pas d'elle-même : il
+        // faut la prévenir quand la carte glisse sous elle.
+        defilement?.viewTreeObserver?.addOnScrollChangedListener { vie?.invalidate() }
+        colonne.addView(android.widget.FrameLayout(ctx).apply {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
             ).apply { setMargins(dp(12f), 0, dp(12f), dp(12f)) }
-            isVerticalScrollBarEnabled = false
             clipToOutline = true
             background = GradientDrawable().apply {
                 cornerRadius = 16f * d
                 setColor(Color.parseColor("#E9EFE3"))
             }
-            addView(vue)
-        }
-        colonne.addView(defilement)
+            addView(defilement)
+            addView(vie)
+        })
 
         // La fiche du niveau, toujours visible sous la route.
         colonne.addView(LinearLayout(ctx).apply {
@@ -357,6 +378,7 @@ class CheminFragment : Fragment() {
         Fanfare.retirer(pastille)
         pastille = null
         vue = null
+        vie = null
         defilement = null
         tvTotal = null
         tvTitreNiveau = null

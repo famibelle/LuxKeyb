@@ -972,6 +972,44 @@ class VueChemin(context: Context) : View(context) {
         }
     }
 
+    // ---- Ce que la couche animée ([VieDuChemin]) a besoin de savoir.
+    //
+    // Elle est posée par-dessus la carte et ne redessine qu'elle-même : il
+    // lui faut donc demander ici où passent la route et l'eau, au lieu de
+    // refaire les calculs pour son compte, qui dériveraient le jour où l'un
+    // d'eux changera.
+
+    /** La distance entre deux jetons. */
+    val hauteurDuPas: Float get() = pas
+
+    val rayonDuJeton: Float get() = rayon
+
+    /** La région à laquelle appartient la hauteur [y]. */
+    fun regionDe(y: Float): Int =
+        (((height - margeBas - y) / pas).toInt() / Chemin.PAR_MONDE)
+            .coerceIn(0, Chemin.Monde.values().size - 1)
+
+    /** Le haut et le bas de la bande de la région [ordinal]. */
+    fun bornesDeLaRegion(ordinal: Int): Pair<Float, Float> = bande(ordinal)
+
+    /** Où passe le sentier à la hauteur [y]. */
+    fun xDuChemin(y: Float): Float = xDuSentier(y)
+
+    /** Où passe la rivière de la région [ordinal] à la hauteur [y], ou `null`. */
+    fun xDeLaRiviere(ordinal: Int, y: Float): Float? {
+        val e = riviereDe(ordinal) ?: return null
+        val (haut, bas) = bande(ordinal)
+        return xDeLEau(y, e, haut, bas)
+    }
+
+    /** La largeur de cette rivière, en pixels, ou 0. */
+    fun largeurDeLaRiviere(ordinal: Int): Float = (riviereDe(ordinal)?.largeur ?: 0f) * d
+
+    /** La hauteur du mur du barrage de la région et la longueur de sa retenue. */
+    fun barrageDeLaRegion(ordinal: Int): Pair<Float, Float>? =
+        barrages.firstOrNull { it.niveau / Chemin.PAR_MONDE == ordinal }
+            ?.let { (centreY(it.niveau) + pas * 0.08f) to (it.longueur * pas) }
+
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         when (event.actionMasked) {
