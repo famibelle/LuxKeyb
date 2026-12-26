@@ -1,4 +1,32 @@
 {
+  "75.15.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die Reise führt durch ein echtes Land",
+            "texte": "Der Weg in Mäi Lëtzebuergesch ist keine Reihe von Kreisen auf pastellfarbenem Grund mehr, sondern eine Karte. Ein Erdpfad steigt durch den Wald, jede Etappe trägt den Namen eines Ortes in Luxemburg, und jede Region hat ihre eigene Landschaft: die Buchen des Guttlands, die Schluchten des Mëllerdalls, die Tannen des Éisleks, die Rebzeilen an der Mosel, die rote Erde des Minett und die Dächer der Stadt."
+          },
+          {
+            "titre": "Flüsse, Brücken und Talsperren",
+            "texte": "Eisch, Ernz, Sauer, Mosel und Alzette fließen über die Karte, und überall, wo der Weg sie kreuzt, liegt eine Holzbrücke. Den Stauséi hält seine Talsperre wie in Esch-Sauer, die Our die von Vianden."
+          },
+          {
+            "titre": "Der Ort vor der Nummer",
+            "texte": "Unter der Karte steht jetzt „Etappe 12 · Mëllerdall“, dann der Name des Ortes, dann das Spiel. Auch die Übersichtskarte in Mäi Lëtzebuergesch nennt den Ort."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bilder. 1. „Vorher“: der Bildschirm „Meine Reise“, graue und grüne Kreise, durch Punkte verbunden, auf blassgrünem Grund, ohne Ortsnamen, und die Karte darunter mit „STUFE 12 VON 36“ und dem Spiel Zuelwuert. 2. „Jetzt“: derselbe Bildschirm als Landkarte, ein Erdpfad steigt durch den Wald, ein Spielstein je Etappe mit dem Namen seines Ortes darunter (Klierf, Veianen, Schéissendëmpel), ein Fluss, eine Holzbrücke, das Holzschild „ÉISLEK“, und die Karte mit „ETAPPE 12 · MËLLERDALL“ und dem Ort „Schéissendëmpel“. 3. „Die Sauer und ihre Talsperre“: ein Ausschnitt der Karte im Éislek, der Fluss von zwei Brücken überquert, der Stauséi von seiner Staumauer gehalten, und die Etappen Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall und Conzefenn.",
+        "legende": "Der Weg in Mäi Lëtzebuergesch ist zu einer Karte Luxemburgs geworden, mit seinen Orten, Wäldern, Weinbergen, Flüssen und Talsperren."
+      }
+    ]
+  },
   "75.14.0": {
     "intro": "",
     "sections": [

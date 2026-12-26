@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.14.0",
+ "derniere_version": "75.15.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.15.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "A viagem atravessa um país a sério",
+       "texte": "O caminho de Mäi Lëtzebuergesch já não é uma fila de círculos sobre um fundo pastel, é um mapa. Um trilho de terra sobe através da floresta, cada etapa tem o nome de um lugar do Luxemburgo, e cada região tem a sua paisagem: as faias do Guttland, as gargantas do Mëllerdall, os abetos do Éislek, as vinhas do Musel, a terra vermelha do Minett e os telhados da cidade."
+      },
+      {
+       "titre": "Os rios, as pontes e as barragens",
+       "texte": "O Eisch, o Ernz, o Sûre, o Mosela e o Alzette correm no mapa, e por todo o lado onde o caminho os atravessa há uma ponte de madeira. O Stauséi é retido pela sua barragem, como em Esch-sur-Sûre, e o Our pela de Vianden."
+      },
+      {
+       "titre": "O lugar antes do número",
+       "texte": "Por baixo do mapa, a ficha anuncia « Etapa 12 · Mëllerdall », depois o nome do lugar, depois o jogo. O cartão de pré-visualização de Mäi Lëtzebuergesch também diz onde está."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_carte.png",
+     "alt": "Três imagens. 1. « Antes »: o ecrã « A minha viagem », círculos cinzentos e verdes ligados por pontos sobre um fundo verde pálido, sem nomes de lugares, e a ficha de baixo a anunciar « NÍVEL 12 DE 36 » e o jogo Zuelwuert. 2. « Agora »: o mesmo ecrã transformado num mapa do país, um trilho de terra que sobe pela floresta, uma peça por etapa com o nome do seu lugar por baixo (Klierf, Veianen, Schéissendëmpel), um rio, uma ponte de madeira, a placa de madeira « ÉISLEK », e a ficha a anunciar « ETAPA 12 · MËLLERDALL » e o lugar « Schéissendëmpel ». 3. « O Sûre e a sua barragem »: um pedaço do mapa no Éislek, o rio atravessado por duas pontes, o lago do Stauséi retido pelo muro da barragem, e as etapas Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall e Conzefenn.",
+     "legende": "O caminho de Mäi Lëtzebuergesch tornou-se um mapa do Luxemburgo, com os seus lugares, florestas, vinhas, rios e barragens."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_carte.png",
+   "image_alt": "Três imagens. 1. « Antes »: o ecrã « A minha viagem », círculos cinzentos e verdes ligados por pontos sobre um fundo verde pálido, sem nomes de lugares, e a ficha de baixo a anunciar « NÍVEL 12 DE 36 » e o jogo Zuelwuert. 2. « Agora »: o mesmo ecrã transformado num mapa do país, um trilho de terra que sobe pela floresta, uma peça por etapa com o nome do seu lugar por baixo (Klierf, Veianen, Schéissendëmpel), um rio, uma ponte de madeira, a placa de madeira « ÉISLEK », e a ficha a anunciar « ETAPA 12 · MËLLERDALL » e o lugar « Schéissendëmpel ». 3. « O Sûre e a sua barragem »: um pedaço do mapa no Éislek, o rio atravessado por duas pontes, o lago do Stauséi retido pelo muro da barragem, e as etapas Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall e Conzefenn.",
+   "image_legende": "O caminho de Mäi Lëtzebuergesch tornou-se um mapa do Luxemburgo, com os seus lugares, florestas, vinhas, rios e barragens.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
+  },
   {
    "version": "75.14.0",
    "date": "2026-12-26",
@@ -157,40 +195,6 @@
    "image_alt": "O cartão «Palavra do dia» do ecrã inicial: à esquerda a saqueta vermelha fechada, a sua soldadura metálica, o furo de suspensão, a linha de rasgar a tracejado, o título «Dageswuert» e três versos de cartas azul-escuros; à direita «Uma palavra espera por si», «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir».",
    "image_legende": "A saqueta que se rasga depois de um jogo está agora no cartão da palavra do dia.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
-  },
-  {
-   "version": "75.10.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A saqueta diz algo sobre a palavra",
-       "texte": "Antes de a rasgar, indica a raridade da palavra, o seu número de letras e se já a escreveu."
-      },
-      {
-       "titre": "A palavra do dia mostra a sua carta",
-       "texte": "Depois de aberta a saqueta, o ecrã inicial guarda a miniatura da carta ganha, o sentido da palavra e uma frase do dicionário oficial que a emprega."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_indices.gif",
-     "alt": "1. A saqueta fechada da palavra do dia no ecrã inicial: «Uma palavra espera por si», depois «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir». 2. A saqueta rasgada revela a carta «uleeën», verbo: «arranjar, estabelecer, colocar». 3. De volta ao ecrã inicial, a palavra do dia guarda a miniatura da carta, o sentido e uma frase do dicionário oficial.",
-     "legende": "A saqueta diz o que esconde sem a revelar, e a palavra aberta fica no ecrã inicial com a sua carta e uma frase."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_indices.gif",
-   "image_alt": "1. A saqueta fechada da palavra do dia no ecrã inicial: «Uma palavra espera por si», depois «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir». 2. A saqueta rasgada revela a carta «uleeën», verbo: «arranjar, estabelecer, colocar». 3. De volta ao ecrã inicial, a palavra do dia guarda a miniatura da carta, o sentido e uma frase do dicionário oficial.",
-   "image_legende": "A saqueta diz o que esconde sem a revelar, e a palavra aberta fica no ecrã inicial com a sua carta e uma frase.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
   }
  ]
 }

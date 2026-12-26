@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.14.0",
+ "derniere_version": "75.15.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.15.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Le voyage traverse un vrai pays",
+       "texte": "Le chemin de Mäi Lëtzebuergesch n'est plus une suite de ronds sur un fond pastel, c'est une carte. Un sentier de terre monte à travers la forêt, chaque étape porte le nom d'un lieu du Luxembourg, et chaque région a son paysage : les hêtres du Guttland, les gorges du Mëllerdall, les sapins de l'Éislek, les rangs de vigne de la Musel, la terre rouge du Minett et les toits de la ville."
+      },
+      {
+       "titre": "Les rivières, les ponts et les barrages",
+       "texte": "L'Eisch, l'Ernz, la Sûre, la Moselle et l'Alzette coulent sur la carte, et partout où le chemin les croise, un pont de bois est posé. Le Stauséi est tenu par son barrage, comme à Esch-sur-Sûre, et l'Our par celui de Veianen."
+      },
+      {
+       "titre": "Le lieu avant le numéro",
+       "texte": "Sous le chemin, la fiche annonce « Étape 12 · Mëllerdall », puis le nom du lieu, puis le jeu à jouer. La carte d'aperçu de Mäi Lëtzebuergesch dit elle aussi où vous en êtes."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_carte.png",
+     "alt": "Trois images. 1. « Avant » : l'écran « Mon voyage », des ronds gris et verts reliés par des pointillés sur un fond vert pâle, sans nom de lieu, et la fiche du bas qui annonce « NIVEAU 12 SUR 36 » puis le jeu Zuelwuert. 2. « Maintenant » : le même écran devenu une carte du pays, un sentier de terre qui monte à travers la forêt, un jeton par étape avec le nom de son lieu dessous (Klierf, Veianen, Schéissendëmpel), une rivière, un pont de bois, le panneau de bois « ÉISLEK », et la fiche qui annonce « ÉTAPE 12 · MËLLERDALL » puis le lieu « Schéissendëmpel ». 3. « La Sûre et son barrage » : un morceau de carte en Éislek, la rivière franchie par deux ponts, le lac du Stauséi retenu par le mur de son barrage, et les étapes Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall et Conzefenn.",
+     "legende": "Le chemin de Mäi Lëtzebuergesch est devenu une carte du Luxembourg, avec ses lieux, ses forêts, ses vignes, ses rivières et ses barrages."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_carte.png",
+   "image_alt": "Trois images. 1. « Avant » : l'écran « Mon voyage », des ronds gris et verts reliés par des pointillés sur un fond vert pâle, sans nom de lieu, et la fiche du bas qui annonce « NIVEAU 12 SUR 36 » puis le jeu Zuelwuert. 2. « Maintenant » : le même écran devenu une carte du pays, un sentier de terre qui monte à travers la forêt, un jeton par étape avec le nom de son lieu dessous (Klierf, Veianen, Schéissendëmpel), une rivière, un pont de bois, le panneau de bois « ÉISLEK », et la fiche qui annonce « ÉTAPE 12 · MËLLERDALL » puis le lieu « Schéissendëmpel ». 3. « La Sûre et son barrage » : un morceau de carte en Éislek, la rivière franchie par deux ponts, le lac du Stauséi retenu par le mur de son barrage, et les étapes Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall et Conzefenn.",
+   "image_legende": "Le chemin de Mäi Lëtzebuergesch est devenu une carte du Luxembourg, avec ses lieux, ses forêts, ses vignes, ses rivières et ses barrages.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
+  },
   {
    "version": "75.14.0",
    "date": "2026-12-26",
@@ -157,40 +195,6 @@
    "image_alt": "La carte « Mot du jour » de l'accueil : à gauche, le sachet rouge scellé, sa soudure métallique, sa fente de suspension, sa ligne de déchirure en pointillés, le titre « Dageswuert » et trois dos de cartes bleu nuit ; à droite, « Un mot vous attend », « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ».",
    "image_legende": "Le sachet qu'on déchire après une partie est maintenant posé sur la carte du mot du jour.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
-  },
-  {
-   "version": "75.10.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "La pochette du mot du jour en dit un peu",
-       "texte": "Avant de la déchirer, elle annonce la rareté du mot, son nombre de lettres et si vous l'avez déjà écrit."
-      },
-      {
-       "titre": "Le mot du jour montre sa carte",
-       "texte": "Une fois la pochette ouverte, l'accueil garde la vignette de la carte gagnée, le sens du mot et une phrase du dictionnaire officiel qui l'emploie."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_indices.gif",
-     "alt": "1. La pochette fermée du mot du jour, sur l'accueil : « Un mot vous attend », puis « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ». 2. La pochette déchirée livre la carte « uleeën », verbe, « aménager, établir, placer ». 3. De retour sur l'accueil, la carte du mot du jour garde la vignette, le sens et une phrase du dictionnaire officiel : « mir hunn eis e Bongert a Form vun Terrassen ugeluecht ».",
-     "legende": "La pochette dit ce qu'elle cache sans le dire, et le mot ouvert reste sur l'accueil avec sa carte et une phrase."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_indices.gif",
-   "image_alt": "1. La pochette fermée du mot du jour, sur l'accueil : « Un mot vous attend », puis « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ». 2. La pochette déchirée livre la carte « uleeën », verbe, « aménager, établir, placer ». 3. De retour sur l'accueil, la carte du mot du jour garde la vignette, le sens et une phrase du dictionnaire officiel : « mir hunn eis e Bongert a Form vun Terrassen ugeluecht ».",
-   "image_legende": "La pochette dit ce qu'elle cache sans le dire, et le mot ouvert reste sur l'accueil avec sa carte et une phrase.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
   }
  ]
 }

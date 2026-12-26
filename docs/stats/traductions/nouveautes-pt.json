@@ -1,4 +1,32 @@
 {
+  "75.15.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "A viagem atravessa um país a sério",
+            "texte": "O caminho de Mäi Lëtzebuergesch já não é uma fila de círculos sobre um fundo pastel, é um mapa. Um trilho de terra sobe através da floresta, cada etapa tem o nome de um lugar do Luxemburgo, e cada região tem a sua paisagem: as faias do Guttland, as gargantas do Mëllerdall, os abetos do Éislek, as vinhas do Musel, a terra vermelha do Minett e os telhados da cidade."
+          },
+          {
+            "titre": "Os rios, as pontes e as barragens",
+            "texte": "O Eisch, o Ernz, o Sûre, o Mosela e o Alzette correm no mapa, e por todo o lado onde o caminho os atravessa há uma ponte de madeira. O Stauséi é retido pela sua barragem, como em Esch-sur-Sûre, e o Our pela de Vianden."
+          },
+          {
+            "titre": "O lugar antes do número",
+            "texte": "Por baixo do mapa, a ficha anuncia « Etapa 12 · Mëllerdall », depois o nome do lugar, depois o jogo. O cartão de pré-visualização de Mäi Lëtzebuergesch também diz onde está."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três imagens. 1. « Antes »: o ecrã « A minha viagem », círculos cinzentos e verdes ligados por pontos sobre um fundo verde pálido, sem nomes de lugares, e a ficha de baixo a anunciar « NÍVEL 12 DE 36 » e o jogo Zuelwuert. 2. « Agora »: o mesmo ecrã transformado num mapa do país, um trilho de terra que sobe pela floresta, uma peça por etapa com o nome do seu lugar por baixo (Klierf, Veianen, Schéissendëmpel), um rio, uma ponte de madeira, a placa de madeira « ÉISLEK », e a ficha a anunciar « ETAPA 12 · MËLLERDALL » e o lugar « Schéissendëmpel ». 3. « O Sûre e a sua barragem »: um pedaço do mapa no Éislek, o rio atravessado por duas pontes, o lago do Stauséi retido pelo muro da barragem, e as etapas Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall e Conzefenn.",
+        "legende": "O caminho de Mäi Lëtzebuergesch tornou-se um mapa do Luxemburgo, com os seus lugares, florestas, vinhas, rios e barragens."
+      }
+    ]
+  },
   "75.14.0": {
     "intro": "",
     "sections": [

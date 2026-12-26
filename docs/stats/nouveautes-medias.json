@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.15.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_carte.png",
+        "alt": "Trois images. 1. « Avant » : l'écran « Mon voyage », des ronds gris et verts reliés par des pointillés sur un fond vert pâle, sans nom de lieu, et la fiche du bas qui annonce « NIVEAU 12 SUR 36 » puis le jeu Zuelwuert. 2. « Maintenant » : le même écran devenu une carte du pays, un sentier de terre qui monte à travers la forêt, un jeton par étape avec le nom de son lieu dessous (Klierf, Veianen, Schéissendëmpel), une rivière, un pont de bois, le panneau de bois « ÉISLEK », et la fiche qui annonce « ÉTAPE 12 · MËLLERDALL » puis le lieu « Schéissendëmpel ». 3. « La Sûre et son barrage » : un morceau de carte en Éislek, la rivière franchie par deux ponts, le lac du Stauséi retenu par le mur de son barrage, et les étapes Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall et Conzefenn.",
+        "legende": "Le chemin de Mäi Lëtzebuergesch est devenu une carte du Luxembourg, avec ses lieux, ses forêts, ses vignes, ses rivières et ses barrages."
+      }
+    ]
+  },
   "75.14.0": {
     "images": [
       {

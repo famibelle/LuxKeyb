@@ -1,4 +1,32 @@
 {
+  "75.15.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The journey crosses a real country",
+            "texte": "The path in Mäi Lëtzebuergesch is no longer a row of circles on a pastel background, it is a map. An earth trail climbs through the forest, every stage carries the name of a place in Luxembourg, and every region has its own landscape: the beeches of the Guttland, the gorges of the Mëllerdall, the firs of the Éislek, the vine rows of the Musel, the red earth of the Minett and the roofs of the city."
+          },
+          {
+            "titre": "Rivers, bridges and dams",
+            "texte": "The Eisch, the Ernz, the Sûre, the Moselle and the Alzette flow across the map, and wherever the path meets them a wooden bridge is laid. The Stauséi is held by its dam, as at Esch-sur-Sûre, and the Our by the one at Vianden."
+          },
+          {
+            "titre": "The place before the number",
+            "texte": "Under the map, the card now reads “Stage 12 · Mëllerdall”, then the name of the place, then the game to play. The preview card in Mäi Lëtzebuergesch tells you where you are too."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Three pictures. 1. “Before”: the “My journey” screen, grey and green circles joined by dots on a pale green background, with no place names, and the card below reading “LEVEL 12 OF 36” then the game Zuelwuert. 2. “Now”: the same screen turned into a map of the country, an earth trail climbing through the forest, one token per stage with the name of its place underneath (Klierf, Veianen, Schéissendëmpel), a river, a wooden bridge, the wooden sign “ÉISLEK”, and the card reading “STAGE 12 · MËLLERDALL” then the place “Schéissendëmpel”. 3. “The Sûre and its dam”: a piece of the map in the Éislek, the river crossed by two bridges, the Stauséi lake held by its dam wall, and the stages Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall and Conzefenn.",
+        "legende": "The path in Mäi Lëtzebuergesch has become a map of Luxembourg, with its places, forests, vineyards, rivers and dams."
+      }
+    ]
+  },
   "75.14.0": {
     "intro": "",
     "sections": [

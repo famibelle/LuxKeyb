@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.14.0",
+ "derniere_version": "75.15.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.15.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The journey crosses a real country",
+       "texte": "The path in Mäi Lëtzebuergesch is no longer a row of circles on a pastel background, it is a map. An earth trail climbs through the forest, every stage carries the name of a place in Luxembourg, and every region has its own landscape: the beeches of the Guttland, the gorges of the Mëllerdall, the firs of the Éislek, the vine rows of the Musel, the red earth of the Minett and the roofs of the city."
+      },
+      {
+       "titre": "Rivers, bridges and dams",
+       "texte": "The Eisch, the Ernz, the Sûre, the Moselle and the Alzette flow across the map, and wherever the path meets them a wooden bridge is laid. The Stauséi is held by its dam, as at Esch-sur-Sûre, and the Our by the one at Vianden."
+      },
+      {
+       "titre": "The place before the number",
+       "texte": "Under the map, the card now reads “Stage 12 · Mëllerdall”, then the name of the place, then the game to play. The preview card in Mäi Lëtzebuergesch tells you where you are too."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_carte.png",
+     "alt": "Three pictures. 1. “Before”: the “My journey” screen, grey and green circles joined by dots on a pale green background, with no place names, and the card below reading “LEVEL 12 OF 36” then the game Zuelwuert. 2. “Now”: the same screen turned into a map of the country, an earth trail climbing through the forest, one token per stage with the name of its place underneath (Klierf, Veianen, Schéissendëmpel), a river, a wooden bridge, the wooden sign “ÉISLEK”, and the card reading “STAGE 12 · MËLLERDALL” then the place “Schéissendëmpel”. 3. “The Sûre and its dam”: a piece of the map in the Éislek, the river crossed by two bridges, the Stauséi lake held by its dam wall, and the stages Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall and Conzefenn.",
+     "legende": "The path in Mäi Lëtzebuergesch has become a map of Luxembourg, with its places, forests, vineyards, rivers and dams."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_carte.png",
+   "image_alt": "Three pictures. 1. “Before”: the “My journey” screen, grey and green circles joined by dots on a pale green background, with no place names, and the card below reading “LEVEL 12 OF 36” then the game Zuelwuert. 2. “Now”: the same screen turned into a map of the country, an earth trail climbing through the forest, one token per stage with the name of its place underneath (Klierf, Veianen, Schéissendëmpel), a river, a wooden bridge, the wooden sign “ÉISLEK”, and the card reading “STAGE 12 · MËLLERDALL” then the place “Schéissendëmpel”. 3. “The Sûre and its dam”: a piece of the map in the Éislek, the river crossed by two bridges, the Stauséi lake held by its dam wall, and the stages Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall and Conzefenn.",
+   "image_legende": "The path in Mäi Lëtzebuergesch has become a map of Luxembourg, with its places, forests, vineyards, rivers and dams.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
+  },
   {
    "version": "75.14.0",
    "date": "2026-12-26",
@@ -157,40 +195,6 @@
    "image_alt": "The home screen's “Word of the day” card: on the left the sealed red pack, its metal seal, its hanging slot, its dotted tear line, the title “Dageswuert” and three navy card backs; on the right “A word is waiting for you”, “Common, 6 letters, and you have never written it.” and the “Open” button.",
    "image_legende": "The pack you tear open after a game now sits on the word of the day's card.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
-  },
-  {
-   "version": "75.10.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The sealed pack now hints at the word",
-       "texte": "Before you tear it open, it tells you the word's rarity, how many letters it has, and whether you have already written it."
-      },
-      {
-       "titre": "The word of the day shows its card",
-       "texte": "Once the pack is open, the home screen keeps the thumbnail of the card you won, the meaning of the word, and a sentence from the official dictionary that uses it."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_indices.gif",
-     "alt": "1. The word of the day's sealed pack on the home screen: “A word is waiting for you”, then “Common, 6 letters, and you have never written it.” and the “Open” button. 2. The torn pack reveals the card “uleeën”, a verb meaning “to arrange, to set up, to place”. 3. Back on the home screen, the word of the day keeps its card thumbnail, its meaning and a sentence from the official dictionary.",
-     "legende": "The pack hints at what it hides without giving it away, and the opened word stays on the home screen with its card and a sentence."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_indices.gif",
-   "image_alt": "1. The word of the day's sealed pack on the home screen: “A word is waiting for you”, then “Common, 6 letters, and you have never written it.” and the “Open” button. 2. The torn pack reveals the card “uleeën”, a verb meaning “to arrange, to set up, to place”. 3. Back on the home screen, the word of the day keeps its card thumbnail, its meaning and a sentence from the official dictionary.",
-   "image_legende": "The pack hints at what it hides without giving it away, and the opened word stays on the home screen with its card and a sentence.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
   }
  ]
 }

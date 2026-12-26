@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.14.0",
+ "derniere_version": "75.15.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.15.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Die Reise führt durch ein echtes Land",
+       "texte": "Der Weg in Mäi Lëtzebuergesch ist keine Reihe von Kreisen auf pastellfarbenem Grund mehr, sondern eine Karte. Ein Erdpfad steigt durch den Wald, jede Etappe trägt den Namen eines Ortes in Luxemburg, und jede Region hat ihre eigene Landschaft: die Buchen des Guttlands, die Schluchten des Mëllerdalls, die Tannen des Éisleks, die Rebzeilen an der Mosel, die rote Erde des Minett und die Dächer der Stadt."
+      },
+      {
+       "titre": "Flüsse, Brücken und Talsperren",
+       "texte": "Eisch, Ernz, Sauer, Mosel und Alzette fließen über die Karte, und überall, wo der Weg sie kreuzt, liegt eine Holzbrücke. Den Stauséi hält seine Talsperre wie in Esch-Sauer, die Our die von Vianden."
+      },
+      {
+       "titre": "Der Ort vor der Nummer",
+       "texte": "Unter der Karte steht jetzt „Etappe 12 · Mëllerdall“, dann der Name des Ortes, dann das Spiel. Auch die Übersichtskarte in Mäi Lëtzebuergesch nennt den Ort."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_carte.png",
+     "alt": "Drei Bilder. 1. „Vorher“: der Bildschirm „Meine Reise“, graue und grüne Kreise, durch Punkte verbunden, auf blassgrünem Grund, ohne Ortsnamen, und die Karte darunter mit „STUFE 12 VON 36“ und dem Spiel Zuelwuert. 2. „Jetzt“: derselbe Bildschirm als Landkarte, ein Erdpfad steigt durch den Wald, ein Spielstein je Etappe mit dem Namen seines Ortes darunter (Klierf, Veianen, Schéissendëmpel), ein Fluss, eine Holzbrücke, das Holzschild „ÉISLEK“, und die Karte mit „ETAPPE 12 · MËLLERDALL“ und dem Ort „Schéissendëmpel“. 3. „Die Sauer und ihre Talsperre“: ein Ausschnitt der Karte im Éislek, der Fluss von zwei Brücken überquert, der Stauséi von seiner Staumauer gehalten, und die Etappen Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall und Conzefenn.",
+     "legende": "Der Weg in Mäi Lëtzebuergesch ist zu einer Karte Luxemburgs geworden, mit seinen Orten, Wäldern, Weinbergen, Flüssen und Talsperren."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_carte.png",
+   "image_alt": "Drei Bilder. 1. „Vorher“: der Bildschirm „Meine Reise“, graue und grüne Kreise, durch Punkte verbunden, auf blassgrünem Grund, ohne Ortsnamen, und die Karte darunter mit „STUFE 12 VON 36“ und dem Spiel Zuelwuert. 2. „Jetzt“: derselbe Bildschirm als Landkarte, ein Erdpfad steigt durch den Wald, ein Spielstein je Etappe mit dem Namen seines Ortes darunter (Klierf, Veianen, Schéissendëmpel), ein Fluss, eine Holzbrücke, das Holzschild „ÉISLEK“, und die Karte mit „ETAPPE 12 · MËLLERDALL“ und dem Ort „Schéissendëmpel“. 3. „Die Sauer und ihre Talsperre“: ein Ausschnitt der Karte im Éislek, der Fluss von zwei Brücken überquert, der Stauséi von seiner Staumauer gehalten, und die Etappen Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall und Conzefenn.",
+   "image_legende": "Der Weg in Mäi Lëtzebuergesch ist zu einer Karte Luxemburgs geworden, mit seinen Orten, Wäldern, Weinbergen, Flüssen und Talsperren.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
+  },
   {
    "version": "75.14.0",
    "date": "2026-12-26",
@@ -157,40 +195,6 @@
    "image_alt": "Die Karte „Wort des Tages“ auf dem Startbildschirm: links das verschlossene rote Päckchen mit Metallnaht, Aufhängeschlitz, gestrichelter Aufreißlinie, dem Titel „Dageswuert“ und drei dunkelblauen Kartenrückseiten; rechts „Ein Wort wartet auf Sie“, „Häufig, 6 Buchstaben, und Sie haben es noch nie geschrieben.“ und die Schaltfläche „Öffnen“.",
    "image_legende": "Das Päckchen, das Sie nach einer Partie aufreißen, liegt jetzt auf der Karte des Worts des Tages.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
-  },
-  {
-   "version": "75.10.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Das Päckchen verrät etwas über das Wort",
-       "texte": "Bevor Sie es aufreißen, nennt es die Seltenheit des Wortes, seine Buchstabenzahl und ob Sie es schon geschrieben haben."
-      },
-      {
-       "titre": "Das Wort des Tages zeigt seine Karte",
-       "texte": "Ist das Päckchen offen, behält der Startbildschirm das Bild der gewonnenen Karte, die Bedeutung des Wortes und einen Satz aus dem offiziellen Wörterbuch, der es verwendet."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_indices.gif",
-     "alt": "1. Das verschlossene Päckchen des Worts des Tages auf dem Startbildschirm: „Ein Wort wartet auf Sie“, dann „Häufig, 6 Buchstaben, und Sie haben es noch nie geschrieben.“ und die Schaltfläche „Öffnen“. 2. Das aufgerissene Päckchen gibt die Karte “uleeën“ frei, ein Verb: „einrichten, anlegen, setzen“. 3. Zurück auf dem Startbildschirm behält das Wort des Tages sein Kartenbild, seine Bedeutung und einen Satz aus dem offiziellen Wörterbuch.",
-     "legende": "Das Päckchen verrät etwas, ohne das Wort zu verraten, und das geöffnete Wort bleibt mit seiner Karte und einem Satz auf dem Startbildschirm."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_indices.gif",
-   "image_alt": "1. Das verschlossene Päckchen des Worts des Tages auf dem Startbildschirm: „Ein Wort wartet auf Sie“, dann „Häufig, 6 Buchstaben, und Sie haben es noch nie geschrieben.“ und die Schaltfläche „Öffnen“. 2. Das aufgerissene Päckchen gibt die Karte “uleeën“ frei, ein Verb: „einrichten, anlegen, setzen“. 3. Zurück auf dem Startbildschirm behält das Wort des Tages sein Kartenbild, seine Bedeutung und einen Satz aus dem offiziellen Wörterbuch.",
-   "image_legende": "Das Päckchen verrät etwas, ohne das Wort zu verraten, und das geöffnete Wort bleibt mit seiner Karte und einem Satz auf dem Startbildschirm.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
   }
  ]
 }
