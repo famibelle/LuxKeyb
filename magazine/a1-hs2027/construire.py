@@ -121,8 +121,8 @@ MOIS = 'Januar Februar Mäerz Abrëll Mee Juni Juli August September Oktober Nov
 MOISF = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 FERIE = {(1, 1): 'Neijoerschdag', mob(1): 'Ouschterméindeg', (5, 1): '<i>fête du Travail</i>', mob(39): '<i>Ascension</i>', (5, 9): 'Europadag', mob(50): 'Päischtméindeg', (6, 23): 'Nationalfeierdag', (8, 15): 'Léiffrawëschdag', (11, 1): 'Allerhellegen', (12, 25): 'Chrëschtdag', (12, 26): 'Stiefesdag'}
 assert set(FERIE) == {(1, 1), (3, 29), (5, 1), (5, 9), (5, 6), (5, 17), (6, 23), (8, 15), (11, 1), (12, 25), (12, 26)}      # la liste officielle pour 2027
-FETE = {(1, 6): 'Dräikinneksdag', (2, 2): 'Liichtmëssdag', mob(-42): 'Buergsonndeg', mob(-21): 'Bretzelsonndeg', mob(0): 'Ouschteren', mob(51): 'Sprangpressessioun', (6, 13): 'Mammendag', (12, 6): 'Kleeserchersdag', (12, 31): 'Silvester'}
-assert all(dt.date(AN, *k).weekday() == 6 for k in (mob(-42), mob(-21), (6, 13)))
+FETE = {(1, 6): 'Dräikinneksdag', (2, 2): 'Liichtmëssdag', mob(-42): 'Buergsonndeg', mob(-21): 'Bretzelsonndeg', mob(0): 'Ouschteren', (4, 4): 'Fierkelsmaart, Rambrouch', mob(51): 'Sprangpressessioun', (6, 13): 'Mammendag', (12, 6): 'Kleeserchersdag', (12, 31): 'Silvester'}
+assert all(dt.date(AN, *k).weekday() == 6 for k in (mob(-42), mob(-21), (4, 4), (6, 13)))
 def mois(m):
     o = ''.join(f'<i>{j}</i>' for j in ('Mé', 'Dë', 'Më', 'Do', 'Fr', 'Sa', 'So')) + '<u></u>' * dt.date(AN, m, 1).weekday()
     for n in range(1, calendar.monthrange(AN, m)[1] + 1): o += f'<span class="{"f" if (m, n) in FERIE else "t" if (m, n) in FETE else ""}">{n}</span>'

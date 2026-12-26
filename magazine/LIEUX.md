@@ -34,6 +34,7 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 - Les onze jours fériés de 2027 : luxembourg.public.lu, « Jours fériés légaux ».
 - Les coutumes du 1er janvier : luxembourg.public.lu, « New Year's Celebrations ».
 - Le petit cadeau du Nouvel An, Liichtmëssdag, Buergsonndeg (premier dimanche de carême), Bretzelsonndeg (quatrième) : « À propos des fêtes et traditions au Luxembourg », Service information et presse.
+- Fierkelsmaart de Rambrouch, dimanche 4 avril 2027 : date donnée par Medhi (22 octobre 2026), pas encore vue sur le site de la commune.
 - Fête des mères, deuxième dimanche de juin ; procession dansante, mardi de Pentecôte : phrases du LOD.
 
 ## Le Breedewee (enfants, hors-série 2027)
