@@ -821,6 +821,9 @@
     <string name="jeu_surprise">Surprise</string>
     <string name="carte_surprise_medaillon">GLISSÉE EN</string>
     <string name="carte_provenance_surprise">Glissée en surprise le %1$s</string>
+    <string name="jeu_voyage">Voyage</string>
+    <string name="carte_provenance_voyage">Cachée sur la carte du voyage, trouvée le %1$s</string>
+    <string name="carte_voyage_medaillon">CACHÉE DANS LE</string>
     <string name="pochette_surprise">✨ Carte surprise</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner : %1$d cases ouvertes sur 24</string>
     <string name="avent_explication">Une case par jour, du 1er au 24 décembre. Une case oubliée vous attend jusqu\'au 6 janvier.</string>

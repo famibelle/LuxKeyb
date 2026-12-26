@@ -821,6 +821,9 @@
     <string name="jeu_surprise">Surpresa</string>
     <string name="carte_surprise_medaillon">POR</string>
     <string name="carte_provenance_surprise">Colocada por surpresa em %1$s</string>
+    <string name="jeu_voyage">Viagem</string>
+    <string name="carte_provenance_voyage">Escondida no mapa da viagem, encontrada a %1$s</string>
+    <string name="carte_voyage_medaillon">ESCONDIDA NA</string>
     <string name="pochette_surprise">✨ Carta surpresa</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d de 24 janelas abertas</string>
     <string name="avent_explication">Uma janela por dia, de 1 a 24 de dezembro. Uma janela esquecida espera por si até 6 de janeiro.</string>

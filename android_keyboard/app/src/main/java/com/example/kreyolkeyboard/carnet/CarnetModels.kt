@@ -65,7 +65,18 @@ enum class JeuCarte(
      * venu d'ailleurs rendrait ce compte faux. L'indigo n'est porté par
      * aucun autre jeu ni par le carnet, et le blanc s'y lit à 8,98:1.
      */
-    SURPRISE("sp", "Surprise", "✨", 0xFF303F9F.toInt());
+    SURPRISE("sp", "Surprise", "✨", 0xFF303F9F.toInt()),
+
+    /**
+     * Pas un jeu : une carte cachée sur la carte du voyage, que personne
+     * n'annonce. Voir [com.example.kreyolkeyboard.chemin.Trouvailles].
+     *
+     * Elle a sa provenance à elle pour la même raison que [SURPRISE] : la
+     * fiche d'un jeu compte les mots qu'il peut faire gagner, et six mots
+     * ramassés ailleurs y seraient faux. Le vert mousse n'est porté par
+     * aucun autre jeu, et le blanc s'y lit à 5,84:1.
+     */
+    VOYAGE("vy", "Voyage", "🗺️", 0xFF4E6E2E.toInt());
 
     /**
      * Le nom affiché. Les sept jeux gardent leur nom luxembourgeois dans toutes
@@ -78,6 +89,7 @@ enum class JeuCarte(
         PAPIER -> context.getString(R.string.jeu_papier)
         MOT_DU_JOUR -> context.getString(R.string.jeu_mot_du_jour)
         SURPRISE -> context.getString(R.string.jeu_surprise)
+        VOYAGE -> context.getString(R.string.jeu_voyage)
         else -> nom
     }
 
@@ -99,7 +111,7 @@ enum class JeuCarte(
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
         /** Les sept vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
-        val JEUX: List<JeuCarte> = values().filter { it !in setOf(ACCUEIL, CADEAU, PAPIER, AVENT, MOT_DU_JOUR, SURPRISE) }
+        val JEUX: List<JeuCarte> = values().filter { it !in setOf(ACCUEIL, CADEAU, PAPIER, AVENT, MOT_DU_JOUR, SURPRISE, VOYAGE) }
     }
 }
 

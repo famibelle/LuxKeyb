@@ -15,7 +15,17 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.example.kreyolkeyboard.R
 import com.example.kreyolkeyboard.SettingsActivity
+import com.example.kreyolkeyboard.carnet.Booster
+import com.example.kreyolkeyboard.carnet.Carnet
+import com.example.kreyolkeyboard.carnet.CarnetFragment
+import com.example.kreyolkeyboard.carnet.CarteCarnet
+import com.example.kreyolkeyboard.carnet.Dechirure
+import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.carnet.Pochette
+import com.example.kreyolkeyboard.carnet.Series
+import com.example.kreyolkeyboard.TranslationDictionary
+import com.example.kreyolkeyboard.carnet.Etapes
+import com.example.kreyolkeyboard.applicatifDansLaLangue
 import com.example.kreyolkeyboard.carnet.Sensations
 import com.example.kreyolkeyboard.crossword.Fanfare
 import com.example.kreyolkeyboard.recompense.BonusSurprise
@@ -123,6 +133,8 @@ class CheminFragment : Fragment() {
         // elle-même ne se redessine pas pour faire avancer une péniche.
         vie = VieDuChemin(ctx).apply {
             carte = vue
+            trouvailles = Trouvailles.trouvees(ctx)
+            surTrouvaille = { cachette -> ramasser(cachette) }
             defilement = { this@CheminFragment.defilement?.scrollY ?: 0 }
             layoutParams = android.widget.FrameLayout.LayoutParams(
                 android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
@@ -235,8 +247,61 @@ class CheminFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        context?.let { vie?.trouvailles = Trouvailles.trouvees(it) }
         majTout()
         feter()
+    }
+
+    /**
+     * Une cachette vient d'être touchée : la carte est versée au carnet et
+     * sort d'un sachet, comme toute carte gagnée ailleurs.
+     *
+     * La cachette est marquée **avant** la cérémonie, et l'éclat s'éteint
+     * tout de suite : la trouvaille est à usage unique (propriétaire,
+     * 2026-12-26), et un second doigt pendant que le sachet s'ouvre ne doit
+     * pas pouvoir la rendre deux fois.
+     */
+    private fun ramasser(cachette: Trouvailles.Cachette) {
+        val ctx = context?.applicationContext ?: return
+        if (!Trouvailles.marquer(ctx, cachette.id)) return
+        vie?.trouvailles = Trouvailles.trouvees(ctx)
+        vue?.let { Sensations.jouer(it, Sensations.Geste.GRAND_MOMENT) }
+        val langue = ctx.applicatifDansLaLangue()
+        Thread {
+            val neuve = Carnet.ajouter(langue, cachette.mot, JeuCarte.VOYAGE)
+            TranslationDictionary.charger(langue)
+            TranslationDictionary.chargerExemples(langue)
+            Carnet.preparer(langue)
+            val carte = Carnet.cartes(langue).firstOrNull { it.forme == cachette.mot }
+            val contenu = carte?.let { CarteCarnet.contenu(langue, it) }
+            val avancees = if (neuve && carte != null)
+                runCatching { Series.avanceesPar(langue, listOf(carte)) }.getOrDefault(emptyMap())
+            else emptyMap()
+            val completees = if (neuve && carte != null) Series.aFeter(langue, listOf(carte)) else emptyList()
+            val etape = if (neuve) Etapes.aFeter(langue, Carnet.cartes(langue).size) else null
+            val suite = Runnable {
+                if (!isAdded || contenu == null) return@Runnable
+                val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return@Runnable
+                val anime = !Pochette.animationsReduites(langue)
+                Dechirure.poser(hote, 1, anime, contenu.rarete, TITRE_SACHET, JeuCarte.VOYAGE) {
+                    Booster.ouvrir(
+                        hote = hote,
+                        jeu = JeuCarte.VOYAGE,
+                        contenus = listOf(contenu),
+                        nouvelles = if (neuve) setOf(cachette.mot) else emptySet(),
+                        animations = anime,
+                        seriesCompletees = completees,
+                        seriesAvancees = avancees,
+                        etape = etape,
+                        surCarnet = {
+                            activity?.let { CarnetFragment().show(it.supportFragmentManager, "carnet") }
+                        },
+                        surFin = {}
+                    )
+                }
+            }
+            activity?.runOnUiThread(suite)
+        }.start()
     }
 
     /**
@@ -389,5 +454,12 @@ class CheminFragment : Fragment() {
 
     private companion object {
         const val SELECTION = "selection"
+
+        /**
+         * Le titre du sachet d'une trouvaille : « Schatz », trésor, attesté
+         * au LOD. Les titres de sachet restent en luxembourgeois dans toutes
+         * les langues, comme « Dageswuert » et « Wuertduell ».
+         */
+        const val TITRE_SACHET = "Schatz"
     }
 }

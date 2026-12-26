@@ -65,6 +65,13 @@ internal class VieDuChemin(context: Context) : View(context) {
     /** Ce qui reste de la dernière secousse, de 1 à 0. */
     private var elan = 0f
 
+    /** Les cachettes déjà vidées : elles ne brillent plus. */
+    var trouvailles: Set<String> = emptySet()
+        set(valeur) { field = valeur; invalidate() }
+
+    /** Appelé quand le doigt tombe sur une cachette encore pleine. */
+    var surTrouvaille: ((Trouvailles.Cachette) -> Unit)? = null
+
     private val reduites = Pochette.animationsReduites(context)
 
     private val pinceau = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -128,6 +135,7 @@ internal class VieDuChemin(context: Context) : View(context) {
                 5 -> tram(canvas, carte)
             }
         }
+        cachettes(canvas, carte, haut, bas)
         feuilles.forEach { dessinerFeuille(canvas, it) }
         canvas.restore()
 
@@ -496,6 +504,80 @@ internal class VieDuChemin(context: Context) : View(context) {
         return false
     }
 
+    // ---- Les cachettes
+
+    private val or = Color.parseColor("#F2D479")
+    private val orVif = Color.parseColor("#FFF6DC")
+    private val posees = HashMap<String, android.graphics.PointF>()
+    private var poseesMesureesEn = 0
+
+    /**
+     * Où tombe une cachette. Calculé une fois pour toutes tant que la carte
+     * garde sa taille : la géométrie n'en dépend que d'elle.
+     *
+     * Une cachette qui tomberait sur un jalon, ou hors de l'écran là où une
+     * rivière sort par le côté, n'est pas posée du tout : mieux vaut cinq
+     * cartes trouvables que six dont une invisible.
+     */
+    private fun poser(carte: VueChemin) {
+        if (poseesMesureesEn == carte.height && posees.isNotEmpty()) return
+        posees.clear()
+        val pas = carte.hauteurDuPas
+        for (c in Trouvailles.CACHETTES) {
+            val y = carte.centreY(c.niveau) + c.ecart * pas
+            val region = c.niveau / Chemin.PAR_MONDE
+            val x = when (c.pose) {
+                Trouvailles.Pose.EAU -> carte.xDeLaRiviere(region, y) ?: continue
+                Trouvailles.Pose.CHEMIN -> carte.xDuChemin(y) + c.cote * carte.rayonDuJeton * 1.9f
+                Trouvailles.Pose.FORET -> carte.xDuChemin(y) + c.cote * width * 0.26f
+            }
+            if (x < width * 0.09f || x > width * 0.91f) continue
+            if (surUnJeton(carte, region, x, y)) continue
+            posees[c.id] = android.graphics.PointF(x, y)
+        }
+        poseesMesureesEn = carte.height
+    }
+
+    /**
+     * L'éclat d'une cachette : une demi-seconde toutes les huit, décalée d'une
+     * cachette à l'autre. Animations coupées, il reste allumé faiblement,
+     * sinon la carte deviendrait introuvable sur ces appareils-là.
+     */
+    private fun cachettes(canvas: Canvas, carte: VueChemin, haut: Float, bas: Float) {
+        poser(carte)
+        for ((i, c) in Trouvailles.CACHETTES.withIndex()) {
+            if (c.id in trouvailles) continue
+            val p = posees[c.id] ?: continue
+            if (p.y < haut - 40f * d || p.y > bas + 40f * d) continue
+            val force = if (reduites) 0.3f else {
+                val phase = (temps + i * 1.37f) % 8f
+                if (phase > 0.62f) continue
+                sin((phase / 0.62f * Math.PI)).toFloat()
+            }
+            eclat(canvas, p.x, p.y, force)
+        }
+    }
+
+    /** Quatre branches et un halo : un reflet, pas une icône. */
+    private fun eclat(canvas: Canvas, x: Float, y: Float, force: Float) {
+        val r = (4f + 3.5f * force) * d
+        pinceau.color = or
+        pinceau.alpha = (70 * force).toInt().coerceIn(0, 255)
+        canvas.drawCircle(x, y, r * 1.6f, pinceau)
+        pinceau.color = orVif
+        pinceau.alpha = (235 * force).toInt().coerceIn(0, 255)
+        val branche = Path().apply {
+            moveTo(x, y - r)
+            quadTo(x + r * 0.17f, y - r * 0.17f, x + r, y)
+            quadTo(x + r * 0.17f, y + r * 0.17f, x, y + r)
+            quadTo(x - r * 0.17f, y + r * 0.17f, x - r, y)
+            quadTo(x - r * 0.17f, y - r * 0.17f, x, y - r)
+            close()
+        }
+        canvas.drawPath(branche, pinceau)
+        pinceau.alpha = 255
+    }
+
     // ---- La secousse
 
     private fun avancerLesFeuilles(dt: Float) {
@@ -597,8 +679,45 @@ internal class VieDuChemin(context: Context) : View(context) {
         super.onDetachedFromWindow()
     }
 
+    private var viseeEnCours: Trouvailles.Cachette? = null
+    private var viseeDepart = 0f
+
+    /**
+     * Le doigt sur une cachette.
+     *
+     * La couche est posée **par-dessus** le défilement : lui prendre le geste
+     * à chaque contact bloquerait la carte entière. On ne le prend donc que
+     * dans le disque d'une cachette encore pleine, et un glissement l'annule,
+     * pour qu'un départ de défilement malheureux ne donne pas une carte.
+     */
     @SuppressLint("ClickableViewAccessibility")
-    override fun onTouchEvent(event: android.view.MotionEvent): Boolean = false
+    override fun onTouchEvent(event: android.view.MotionEvent): Boolean {
+        val carte = carte ?: return false
+        when (event.actionMasked) {
+            android.view.MotionEvent.ACTION_DOWN -> {
+                val y = event.y + defilement()
+                val portee = 26f * d
+                val visee = Trouvailles.CACHETTES.firstOrNull { c ->
+                    c.id !in trouvailles && posees[c.id]?.let { p ->
+                        abs(p.x - event.x) < portee && abs(p.y - y) < portee
+                    } == true
+                } ?: return false
+                viseeEnCours = visee
+                viseeDepart = event.y
+                return true
+            }
+            android.view.MotionEvent.ACTION_MOVE ->
+                if (abs(event.y - viseeDepart) > 16f * d) viseeEnCours = null
+            android.view.MotionEvent.ACTION_UP -> {
+                val visee = viseeEnCours ?: return false
+                viseeEnCours = null
+                surTrouvaille?.invoke(visee)
+                return true
+            }
+            android.view.MotionEvent.ACTION_CANCEL -> viseeEnCours = null
+        }
+        return viseeEnCours != null
+    }
 
     private companion object {
         /** Le même seuil que la carte ouverte du carnet. */

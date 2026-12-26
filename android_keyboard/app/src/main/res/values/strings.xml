@@ -825,6 +825,9 @@
     <string name="jeu_surprise">Surprise</string>
     <string name="carte_surprise_medaillon">FOUND BY</string>
     <string name="carte_provenance_surprise">Slipped in as a surprise on %1$s</string>
+    <string name="jeu_voyage">Journey</string>
+    <string name="carte_provenance_voyage">Hidden on the journey map, found on %1$s</string>
+    <string name="carte_voyage_medaillon">HIDDEN IN THE</string>
     <string name="pochette_surprise">✨ Surprise card</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d of 24 boxes opened</string>
     <string name="avent_explication">One box a day, from 1 to 24 December. A box you missed waits for you until 6 January.</string>
