@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.16.0] - 2026-12-26
+
+### ✨ Améliorations
+
+- **La carte du voyage prend vie** : les rivières coulent, une péniche descend la Moselle, un bateau traverse le Stauséi, le tram passe sur la Rout Bréck, l'écume bouillonne au Schéissendëmpel et au pied du barrage, le haut fourneau de Belval fume et les buses planent au-dessus du Guttland.
+- **Secouez le téléphone** : les oiseaux montent, l'eau court plus vite et une volée de feuilles traverse le pays.
+
 ## [75.15.0] - 2026-12-26
 
 ### ✨ Améliorations
