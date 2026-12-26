@@ -42,3 +42,9 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 - La ruelle sous une porte de pierre : photos de `references/paysages/` (« breedewee-ruelle-porte », « breedewee-porte-rue-large »).
 - 1994, vieux quartiers et fortifications : luxembourg.public.lu, « Patrimoine Unesco ».
 - Wee, « chemin » : dictionnaire du LOD.
+
+## La Wollefsschlucht (A2, hors-série 2027)
+- Parois de grès, jusqu'à 50 mètres ; route 2 du Mullerthal Trail ; parking Trooskneppchen à 900 mètres : Visit Luxembourg et mullerthal.lu, « Formation rocheuse Wollefsschlucht » *(extrait)*. Un autre site donne 40 à 50 mètres : on écrit « peuvent atteindre ».
+- 1881, le nom donné par un promeneur de Trèves ; avant, « Däiwelsschoart » dans le parler d'Echternach : mêmes pages *(extrait)*. « Brèche du diable » est notre traduction.
+- L'escalier entre les parois : photo de `references/paysages/` (« wollefsschlucht-gorge-escalier »).
+- Longueur et largeur de la gorge : une seule source, non officielle. Pas imprimées.
