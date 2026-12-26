@@ -44,6 +44,16 @@ class CheminFragment : Fragment() {
     private var vie: VieDuChemin? = null
     private var defilement: ScrollView? = null
     private var tvTotal: TextView? = null
+
+    /**
+     * Le compte des trouvailles, à gauche des étoiles.
+     *
+     * Il **n'existe pas tant qu'on n'a rien trouvé** : une ligne « 0 / 6 »
+     * annoncerait les cachettes, et elles ne s'annoncent pas. Après la
+     * première, savoir qu'il y en a six est ce qui donne envie de regarder
+     * les cinq autres régions.
+     */
+    private var tvTrouvailles: TextView? = null
     private var tvTitreNiveau: TextView? = null
     private var tvObjectif: TextView? = null
     private var tvMeilleur: TextView? = null
@@ -106,6 +116,12 @@ class CheminFragment : Fragment() {
                     setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE))
                 })
             })
+            tvTrouvailles = TextView(ctx).apply {
+                textSize = 12f
+                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE))
+                gravity = Gravity.CENTER_HORIZONTAL
+                visibility = View.GONE
+            }
             tvTotal = TextView(ctx).apply {
                 textSize = 16f
                 setTypeface(null, Typeface.BOLD)
@@ -113,7 +129,25 @@ class CheminFragment : Fragment() {
                 background = com.example.kreyolkeyboard.Matiere.pilule(ctx, com.example.kreyolkeyboard.Matiere.PAPIER, 20f)
                 setPadding(dp(14f), dp(6f), dp(14f), dp(6f))
             }
-            addView(tvTotal)
+            // Les étoiles et, dessous, le compte des trouvailles : à côté
+            // d'elles il prenait la largeur qui manque au sous-titre, qui
+            // passait alors sur deux lignes.
+            addView(LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                addView(tvTotal, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ))
+                addView(tvTrouvailles, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = dp(3f) })
+            })
         })
 
         vue = VueChemin(ctx).apply {
@@ -265,6 +299,7 @@ class CheminFragment : Fragment() {
         val ctx = context?.applicationContext ?: return
         if (!Trouvailles.marquer(ctx, cachette.id)) return
         vie?.trouvailles = Trouvailles.trouvees(ctx)
+        majTout()
         vue?.let { Sensations.jouer(it, Sensations.Geste.GRAND_MOMENT) }
         val langue = ctx.applicatifDansLaLangue()
         Thread {
@@ -363,6 +398,12 @@ class CheminFragment : Fragment() {
         val ctx = context ?: return
         val niveaux = Chemin.NIVEAUX
         tvTotal?.text = "★ " + Chemin.total(ctx)
+        val (trouvees, cachees) = Trouvailles.compte(ctx)
+        tvTrouvailles?.apply {
+            visibility = if (trouvees > 0) View.VISIBLE else View.GONE
+            text = "\uD83D\uDDFA\uFE0F $trouvees/$cachees"
+            contentDescription = getString(R.string.chemin_trouvailles, trouvees, cachees)
+        }
         vue?.etat = VueChemin.Etat(
             etoiles = IntArray(niveaux.size) { Chemin.etoiles(ctx, it + 1) },
             ouverts = BooleanArray(niveaux.size) { Chemin.ouvert(ctx, it + 1) },
@@ -446,6 +487,7 @@ class CheminFragment : Fragment() {
         vie = null
         defilement = null
         tvTotal = null
+        tvTrouvailles = null
         tvTitreNiveau = null
         tvObjectif = null
         tvMeilleur = null

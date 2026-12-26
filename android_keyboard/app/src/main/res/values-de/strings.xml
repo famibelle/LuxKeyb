@@ -1196,6 +1196,7 @@
     <string name="chemin_titre">Meine Reise</string>
     <string name="chemin_etape_region">Etappe %1$d · %2$s</string>
     <string name="chemin_sous_titre">Ihre Reise durch Luxemburg</string>
+    <string name="chemin_trouvailles">Versteckte Karten: %1$d von %2$d gefunden</string>
     <string name="chemin_progres">Level %1$d von %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Level quer durchs Land, eine Region pro Welt.</string>
     <string name="chemin_retour">‹  Meine Reise</string>

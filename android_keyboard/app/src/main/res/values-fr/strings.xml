@@ -1196,6 +1196,7 @@
     <string name="chemin_titre">Mon voyage</string>
     <string name="chemin_etape_region">Étape %1$d · %2$s</string>
     <string name="chemin_sous_titre">Votre voyage à travers le Luxembourg</string>
+    <string name="chemin_trouvailles">Cartes cachées : %1$d trouvées sur %2$d</string>
     <string name="chemin_progres">Niveau %1$d sur %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Des niveaux à travers le pays, une région par monde.</string>
     <string name="chemin_retour">‹  Mon voyage</string>

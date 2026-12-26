@@ -1205,6 +1205,7 @@
     <string name="chemin_titre">My journey</string>
     <string name="chemin_etape_region">Stage %1$d · %2$s</string>
     <string name="chemin_sous_titre">Your journey across Luxembourg</string>
+    <string name="chemin_trouvailles">Hidden cards: %1$d found out of %2$d</string>
     <string name="chemin_progres">Level %1$d of %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Levels across the country, one region per world.</string>
     <string name="chemin_retour">‹  My journey</string>

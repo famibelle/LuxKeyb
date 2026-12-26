@@ -1196,6 +1196,7 @@
     <string name="chemin_titre">Meng Rees</string>
     <string name="chemin_etape_region">Etapp %1$d · %2$s</string>
     <string name="chemin_sous_titre">Är Rees duerch Lëtzebuerg</string>
+    <string name="chemin_trouvailles">Verstoppte Kaarten: %1$d vu(n) %2$d fonnt</string>
     <string name="chemin_progres">Niveau %1$d vun %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Niveauen quer duerch d\'Land, eng Regioun pro Welt.</string>
     <string name="chemin_retour">‹  Meng Rees</string>
