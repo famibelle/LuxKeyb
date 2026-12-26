@@ -132,6 +132,7 @@ Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.
 | Le mois sur chaque magazine | « N° 2 · Janvier 2027 · Mensuel · Gratuit » en haut de la couverture ; hors-série : « Hors-série · Janvier 2027 · Gratuit ». Les n° 1 sont de décembre 2026 |
 | Uniquement des phrases issues de lod.lu | Aucune phrase luxembourgeoise inventée, au mot près |
 | Les voyelles et consonnes avec UNITED ZOHA | Expliquer, puis donner la formule |
+| Un petit article sur la Fierkelsmaart de Rambrouch en avril | Texte prêt dans `magazine/AVRIL-2027.md`, à placer dans les quatre numéros d'avril 2027 |
 
 Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
 

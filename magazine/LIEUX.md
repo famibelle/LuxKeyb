@@ -49,3 +49,14 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 - 1881, le nom donné par un promeneur de Trèves ; avant, « Däiwelsschoart » dans le parler d'Echternach : mêmes pages *(extrait)*. « Brèche du diable » est notre traduction.
 - L'escalier entre les parois : photo de `references/paysages/` (« wollefsschlucht-gorge-escalier »).
 - Longueur et largeur de la gorge : une seule source, non officielle. Pas imprimées.
+
+## La Hohllay (B1, hors-série 2027)
+- « Huel Lee », rocher creusé par l'homme ; sur la route 2 du Mullerthal Trail, à Berdorf : Visit Luxembourg, « Formation rocheuse Huel Lee / Hohllay », et mullerthal.lu *(extraits)*.
+- Meules tirées de la roche au Moyen Âge ; amphithéâtre de la Breechkaul en 1979, concerts et théâtre l'été : mullerthal.lu, « Amphitheater Breechkaul » *(extrait)*.
+- Cercles laissés par l'extraction, piliers, voûte : vus sur la photo `references/paysages/hohllay-grotte-meules.png` ; aucune source écrite trouvée.
+- Des Romains y auraient déjà pris leurs pierres : dit d'une façon trop générale, pas imprimé.
+
+## La Fierkelsmaart de Rambrouch (numéros d'avril 2027)
+- Dimanche 4 avril 2027 : date donnée par Medhi. **À vérifier sur rambrouch.lu avant d'imprimer** : le site n'annonçait pas encore 2027 le 26 décembre 2026 (éditions passées : 7 avril 2024, 6 avril 2025, 29 mars 2026).
+- Organisée par la commune ; plus de 100 stands annoncés en 2026, dès 10 h ; ateliers gratuits et animaux pour les enfants : rambrouch.lu et news.kanton-reiden.lu *(extraits)*.
+- Aucune source sur l'année de création ni sur l'origine de la foire : ne rien en dire.
