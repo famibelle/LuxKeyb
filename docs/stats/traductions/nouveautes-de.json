@@ -1,4 +1,28 @@
 {
+  "75.16.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die Reisekarte erwacht",
+            "texte": "Die Flüsse fließen, ein Lastkahn fährt die Mosel hinunter, ein Boot überquert den Stauséi, die Tram fährt über die Rout Bréck, die Gischt schäumt am Schéissendëmpel und am Fuß der Talsperre, der Hochofen von Belval raucht und die Bussarde kreisen über dem Guttland."
+          },
+          {
+            "titre": "Schütteln Sie das Telefon",
+            "texte": "Die Vögel steigen auf, das Wasser fließt schneller, und ein Schwarm Blätter weht über das Land."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei bewegte Ansichten der Reisekarte nebeneinander. 1. Die Mosel: ein Lastkahn fährt den Fluss hinunter, an den Rebzeilen und den Etappen Haff Réimech, Gréiwemaacher und Wuermeldeng vorbei. 2. Die Stadt: die Tram überquert die Rout Bréck, verschwindet hinter dem Etappenstein und kommt auf der anderen Seite wieder heraus. 3. Das Mëllerdall: das Telefon wird geschüttelt, und ein Schwarm Blätter weht über den Wald bei den Etappen Bäerdref, Hohllay und Kallektuffquell.",
+        "legende": "Auf der Reisekarte fährt der Lastkahn die Mosel hinunter, die Tram überquert die Rout Bréck, und ein Schütteln des Telefons wirbelt Blätter auf."
+      }
+    ]
+  },
   "75.15.0": {
     "intro": "",
     "sections": [

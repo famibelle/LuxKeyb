@@ -1,4 +1,28 @@
 {
+  "75.16.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "O mapa da viagem ganha vida",
+            "texte": "Os rios correm, uma barcaça desce o Mosela, um barco atravessa o Stauséi, o elétrico passa na Rout Bréck, a espuma borbulha no Schéissendëmpel e ao pé da barragem, o alto-forno de Belval fumega e os milhafres planam sobre o Guttland."
+          },
+          {
+            "titre": "Abane o telemóvel",
+            "texte": "Os pássaros sobem, a água corre mais depressa e um voo de folhas atravessa o país."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três vistas animadas do mapa da viagem, lado a lado. 1. O Mosela: uma barcaça desce o rio ao longo das vinhas, passando pelas etapas Haff Réimech, Gréiwemaacher e Wuermeldeng. 2. A cidade: o elétrico atravessa a ponte da Rout Bréck, desaparece por trás da peça da etapa e sai do outro lado. 3. O Mëllerdall: o telemóvel é sacudido, e um voo de folhas atravessa a floresta junto às etapas Bäerdref, Hohllay e Kallektuffquell.",
+        "legende": "No mapa da viagem, a barcaça desce o Mosela, o elétrico atravessa a Rout Bréck, e um abanão do telemóvel levanta um voo de folhas."
+      }
+    ]
+  },
   "75.15.0": {
     "intro": "",
     "sections": [

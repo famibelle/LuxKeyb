@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.15.0",
+ "derniere_version": "75.16.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.16.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The journey map comes alive",
+       "texte": "The rivers run, a barge sails down the Moselle, a boat crosses the Stauséi, the tram goes over the Rout Bréck, the foam churns at the Schéissendëmpel and at the foot of the dam, the Belval blast furnace smokes and the buzzards glide above the Guttland."
+      },
+      {
+       "titre": "Shake the phone",
+       "texte": "The birds climb, the water runs faster and a flurry of leaves blows across the country."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_vie.gif",
+     "alt": "Three animated views of the journey map, side by side. 1. The Moselle: a barge sails down the river along the vine rows, past the stages Haff Réimech, Gréiwemaacher and Wuermeldeng. 2. The city: the tram crosses the Rout Bréck bridge, disappears behind the stage token and comes out the other side. 3. The Mëllerdall: the phone is shaken, and a flurry of leaves blows across the forest around the stages Bäerdref, Hohllay and Kallektuffquell.",
+     "legende": "On the journey map the barge sails down the Moselle, the tram crosses the Rout Bréck, and a shake of the phone lifts a flurry of leaves."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_vie.gif",
+   "image_alt": "Three animated views of the journey map, side by side. 1. The Moselle: a barge sails down the river along the vine rows, past the stages Haff Réimech, Gréiwemaacher and Wuermeldeng. 2. The city: the tram crosses the Rout Bréck bridge, disappears behind the stage token and comes out the other side. 3. The Mëllerdall: the phone is shaken, and a flurry of leaves blows across the forest around the stages Bäerdref, Hohllay and Kallektuffquell.",
+   "image_legende": "On the journey map the barge sails down the Moselle, the tram crosses the Rout Bréck, and a shake of the phone lifts a flurry of leaves.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.16.0"
+  },
   {
    "version": "75.15.0",
    "date": "2026-12-26",
@@ -165,36 +199,6 @@
    "image_alt": "The home screen's “The magazine” card: the cover of A1 issue “Un samedi en ville” carries, in its bottom right corner, a dark badge with a cloud and a downward arrow; on the right, the “A1” and “New” pills, the title, “no. 1 · 16 pages · free” and the “Read” button.",
    "image_legende": "The cloud says the issue is still on the website; it disappears once the issue is on the phone.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
-  },
-  {
-   "version": "75.11.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The word of the day shows its pack",
-       "texte": "Instead of a banner announcing it, the card now carries the sealed pack, the very one you tear open after a game, with the cards inside it."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_mot_du_jour.png",
-     "alt": "The home screen's “Word of the day” card: on the left the sealed red pack, its metal seal, its hanging slot, its dotted tear line, the title “Dageswuert” and three navy card backs; on the right “A word is waiting for you”, “Common, 6 letters, and you have never written it.” and the “Open” button.",
-     "legende": "The pack you tear open after a game now sits on the word of the day's card."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_mot_du_jour.png",
-   "image_alt": "The home screen's “Word of the day” card: on the left the sealed red pack, its metal seal, its hanging slot, its dotted tear line, the title “Dageswuert” and three navy card backs; on the right “A word is waiting for you”, “Common, 6 letters, and you have never written it.” and the “Open” button.",
-   "image_legende": "The pack you tear open after a game now sits on the word of the day's card.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
   }
  ]
 }

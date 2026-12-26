@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.15.0",
+ "derniere_version": "75.16.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.16.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "La carte du voyage prend vie",
+       "texte": "Les rivières coulent, une péniche descend la Moselle, un bateau traverse le Stauséi, le tram passe sur la Rout Bréck, l'écume bouillonne au Schéissendëmpel et au pied du barrage, le haut fourneau de Belval fume et les buses planent au-dessus du Guttland."
+      },
+      {
+       "titre": "Secouez le téléphone",
+       "texte": "Les oiseaux montent, l'eau court plus vite et une volée de feuilles traverse le pays."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_vie.gif",
+     "alt": "Trois vues animées de la carte du voyage, côte à côte. 1. La Moselle : une péniche descend le fleuve le long des rangs de vigne, en passant les étapes Haff Réimech, Gréiwemaacher et Wuermeldeng. 2. La ville : le tram traverse le pont de la Rout Bréck, disparaît derrière le jeton de l'étape et ressort de l'autre côté. 3. Le Mëllerdall : le téléphone est secoué, et une volée de feuilles traverse la forêt autour des étapes Bäerdref, Hohllay et Kallektuffquell.",
+     "legende": "Sur la carte du voyage, la péniche descend la Moselle, le tram traverse la Rout Bréck, et une secousse du téléphone lève une volée de feuilles."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_vie.gif",
+   "image_alt": "Trois vues animées de la carte du voyage, côte à côte. 1. La Moselle : une péniche descend le fleuve le long des rangs de vigne, en passant les étapes Haff Réimech, Gréiwemaacher et Wuermeldeng. 2. La ville : le tram traverse le pont de la Rout Bréck, disparaît derrière le jeton de l'étape et ressort de l'autre côté. 3. Le Mëllerdall : le téléphone est secoué, et une volée de feuilles traverse la forêt autour des étapes Bäerdref, Hohllay et Kallektuffquell.",
+   "image_legende": "Sur la carte du voyage, la péniche descend la Moselle, le tram traverse la Rout Bréck, et une secousse du téléphone lève une volée de feuilles.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.16.0"
+  },
   {
    "version": "75.15.0",
    "date": "2026-12-26",
@@ -165,36 +199,6 @@
    "image_alt": "La carte « Le magazine » de l'accueil : la couverture du numéro A1 « Un samedi en ville » porte, dans son coin en bas à droite, une pastille sombre avec un nuage et une flèche vers le bas ; à droite, les pastilles « A1 » et « Nouveau », le titre, « n° 1 · 16 pages · gratuit » et le bouton « Lire ».",
    "image_legende": "Le nuage dit que le numéro est encore sur le site ; il disparaît une fois le numéro sur le téléphone.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
-  },
-  {
-   "version": "75.11.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le mot du jour montre sa pochette",
-       "texte": "Au lieu d'un bandeau qui l'annonçait, la carte pose le sachet scellé, celui-là même qu'on déchire après une partie, avec les cartes qu'il contient."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_mot_du_jour.png",
-     "alt": "La carte « Mot du jour » de l'accueil : à gauche, le sachet rouge scellé, sa soudure métallique, sa fente de suspension, sa ligne de déchirure en pointillés, le titre « Dageswuert » et trois dos de cartes bleu nuit ; à droite, « Un mot vous attend », « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ».",
-     "legende": "Le sachet qu'on déchire après une partie est maintenant posé sur la carte du mot du jour."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_mot_du_jour.png",
-   "image_alt": "La carte « Mot du jour » de l'accueil : à gauche, le sachet rouge scellé, sa soudure métallique, sa fente de suspension, sa ligne de déchirure en pointillés, le titre « Dageswuert » et trois dos de cartes bleu nuit ; à droite, « Un mot vous attend », « Commun, 6 lettres, et vous ne l'avez jamais écrit. » et le bouton « Ouvrir ».",
-   "image_legende": "Le sachet qu'on déchire après une partie est maintenant posé sur la carte du mot du jour.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
   }
  ]
 }

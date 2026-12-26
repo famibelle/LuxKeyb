@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.15.0",
+ "derniere_version": "75.16.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.16.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Die Reisekarte erwacht",
+       "texte": "Die Flüsse fließen, ein Lastkahn fährt die Mosel hinunter, ein Boot überquert den Stauséi, die Tram fährt über die Rout Bréck, die Gischt schäumt am Schéissendëmpel und am Fuß der Talsperre, der Hochofen von Belval raucht und die Bussarde kreisen über dem Guttland."
+      },
+      {
+       "titre": "Schütteln Sie das Telefon",
+       "texte": "Die Vögel steigen auf, das Wasser fließt schneller, und ein Schwarm Blätter weht über das Land."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_vie.gif",
+     "alt": "Drei bewegte Ansichten der Reisekarte nebeneinander. 1. Die Mosel: ein Lastkahn fährt den Fluss hinunter, an den Rebzeilen und den Etappen Haff Réimech, Gréiwemaacher und Wuermeldeng vorbei. 2. Die Stadt: die Tram überquert die Rout Bréck, verschwindet hinter dem Etappenstein und kommt auf der anderen Seite wieder heraus. 3. Das Mëllerdall: das Telefon wird geschüttelt, und ein Schwarm Blätter weht über den Wald bei den Etappen Bäerdref, Hohllay und Kallektuffquell.",
+     "legende": "Auf der Reisekarte fährt der Lastkahn die Mosel hinunter, die Tram überquert die Rout Bréck, und ein Schütteln des Telefons wirbelt Blätter auf."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_vie.gif",
+   "image_alt": "Drei bewegte Ansichten der Reisekarte nebeneinander. 1. Die Mosel: ein Lastkahn fährt den Fluss hinunter, an den Rebzeilen und den Etappen Haff Réimech, Gréiwemaacher und Wuermeldeng vorbei. 2. Die Stadt: die Tram überquert die Rout Bréck, verschwindet hinter dem Etappenstein und kommt auf der anderen Seite wieder heraus. 3. Das Mëllerdall: das Telefon wird geschüttelt, und ein Schwarm Blätter weht über den Wald bei den Etappen Bäerdref, Hohllay und Kallektuffquell.",
+   "image_legende": "Auf der Reisekarte fährt der Lastkahn die Mosel hinunter, die Tram überquert die Rout Bréck, und ein Schütteln des Telefons wirbelt Blätter auf.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.16.0"
+  },
   {
    "version": "75.15.0",
    "date": "2026-12-26",
@@ -165,36 +199,6 @@
    "image_alt": "Die Karte „Das Magazin“ auf dem Startbildschirm: Das Titelbild der A1-Ausgabe „Un samedi en ville“ trägt unten rechts ein dunkles Abzeichen mit einer Wolke und einem Pfeil nach unten; rechts die Plaketten „A1“ und „Neu“, der Titel, „Nr. 1 · 16 Seiten · gratis“ und die Schaltfläche „Lesen“.",
    "image_legende": "Die Wolke sagt, dass die Ausgabe noch auf der Website liegt; sie verschwindet, sobald die Ausgabe auf dem Telefon ist.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
-  },
-  {
-   "version": "75.11.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Das Wort des Tages zeigt sein Päckchen",
-       "texte": "Statt eines Banners, das es ankündigte, trägt die Karte jetzt das verschlossene Päckchen, genau das, welches Sie nach einer Partie aufreißen, mit den Karten darin."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_mot_du_jour.png",
-     "alt": "Die Karte „Wort des Tages“ auf dem Startbildschirm: links das verschlossene rote Päckchen mit Metallnaht, Aufhängeschlitz, gestrichelter Aufreißlinie, dem Titel „Dageswuert“ und drei dunkelblauen Kartenrückseiten; rechts „Ein Wort wartet auf Sie“, „Häufig, 6 Buchstaben, und Sie haben es noch nie geschrieben.“ und die Schaltfläche „Öffnen“.",
-     "legende": "Das Päckchen, das Sie nach einer Partie aufreißen, liegt jetzt auf der Karte des Worts des Tages."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_mot_du_jour.png",
-   "image_alt": "Die Karte „Wort des Tages“ auf dem Startbildschirm: links das verschlossene rote Päckchen mit Metallnaht, Aufhängeschlitz, gestrichelter Aufreißlinie, dem Titel „Dageswuert“ und drei dunkelblauen Kartenrückseiten; rechts „Ein Wort wartet auf Sie“, „Häufig, 6 Buchstaben, und Sie haben es noch nie geschrieben.“ und die Schaltfläche „Öffnen“.",
-   "image_legende": "Das Päckchen, das Sie nach einer Partie aufreißen, liegt jetzt auf der Karte des Worts des Tages.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
   }
  ]
 }

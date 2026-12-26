@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.16.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_vie.gif",
+        "alt": "Trois vues animées de la carte du voyage, côte à côte. 1. La Moselle : une péniche descend le fleuve le long des rangs de vigne, en passant les étapes Haff Réimech, Gréiwemaacher et Wuermeldeng. 2. La ville : le tram traverse le pont de la Rout Bréck, disparaît derrière le jeton de l'étape et ressort de l'autre côté. 3. Le Mëllerdall : le téléphone est secoué, et une volée de feuilles traverse la forêt autour des étapes Bäerdref, Hohllay et Kallektuffquell.",
+        "legende": "Sur la carte du voyage, la péniche descend la Moselle, le tram traverse la Rout Bréck, et une secousse du téléphone lève une volée de feuilles."
+      }
+    ]
+  },
   "75.15.0": {
     "images": [
       {
