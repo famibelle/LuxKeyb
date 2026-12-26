@@ -1,4 +1,18 @@
 {
+  "75.17.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Há algo para encontrar",
+            "texte": "O mapa da viagem não mostra tudo. Esteja atento enquanto o percorre."
+          }
+        ]
+      }
+    ]
+  },
   "75.16.0": {
     "intro": "",
     "sections": [

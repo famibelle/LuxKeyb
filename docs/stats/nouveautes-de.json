@@ -1,9 +1,29 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.16.0",
+ "derniere_version": "75.17.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.17.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Es gibt etwas zu finden",
+       "texte": "Die Reisekarte zeigt nicht alles. Halten Sie die Augen offen, während Sie sie durchqueren."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.17.0"
+  },
   {
    "version": "75.16.0",
    "date": "2026-12-26",
@@ -169,36 +189,6 @@
    "image_alt": "Der untere Teil des Startbildschirms, vorher und nachher. Links „Vorher“: unter dem Kasten „Tipp der Woche“ folgen drei Zeilen, „Wuertschatz, das Magazin“, „Hilfe“ und „Über“. Rechts „Nachher“: die Magazinzeile ist weg, es bleiben nur „Hilfe“ und „Über“.",
    "image_legende": "Die Magazinkarte weiter oben auf dem Startbildschirm sagt bereits alles, was diese Zeile sagte.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
-  },
-  {
-   "version": "75.12.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Man sieht, welche Ausgaben schon auf dem Telefon sind",
-       "texte": "Eine kleine Wolke auf dem Titelbild auf dem Startbildschirm, solange die Ausgabe noch von der Website geholt werden muss. Sie verschwindet, sobald die Ausgabe geladen ist."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_nuage.png",
-     "alt": "Die Karte „Das Magazin“ auf dem Startbildschirm: Das Titelbild der A1-Ausgabe „Un samedi en ville“ trägt unten rechts ein dunkles Abzeichen mit einer Wolke und einem Pfeil nach unten; rechts die Plaketten „A1“ und „Neu“, der Titel, „Nr. 1 · 16 Seiten · gratis“ und die Schaltfläche „Lesen“.",
-     "legende": "Die Wolke sagt, dass die Ausgabe noch auf der Website liegt; sie verschwindet, sobald die Ausgabe auf dem Telefon ist."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_nuage.png",
-   "image_alt": "Die Karte „Das Magazin“ auf dem Startbildschirm: Das Titelbild der A1-Ausgabe „Un samedi en ville“ trägt unten rechts ein dunkles Abzeichen mit einer Wolke und einem Pfeil nach unten; rechts die Plaketten „A1“ und „Neu“, der Titel, „Nr. 1 · 16 Seiten · gratis“ und die Schaltfläche „Lesen“.",
-   "image_legende": "Die Wolke sagt, dass die Ausgabe noch auf der Website liegt; sie verschwindet, sobald die Ausgabe auf dem Telefon ist.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
   }
  ]
 }

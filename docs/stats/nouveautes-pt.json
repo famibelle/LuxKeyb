@@ -1,9 +1,29 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.16.0",
+ "derniere_version": "75.17.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.17.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Há algo para encontrar",
+       "texte": "O mapa da viagem não mostra tudo. Esteja atento enquanto o percorre."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.17.0"
+  },
   {
    "version": "75.16.0",
    "date": "2026-12-26",
@@ -169,36 +189,6 @@
    "image_alt": "A parte de baixo do ecrã inicial, antes e depois. À esquerda, «Antes»: por baixo da caixa «Dica da semana» vêm três linhas, «Wuertschatz, a revista», «Ajuda» e «Sobre». À direita, «Depois»: a linha da revista desapareceu, ficam só «Ajuda» e «Sobre».",
    "image_legende": "O cartão da revista, mais acima no ecrã inicial, já diz tudo o que essa linha dizia.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
-  },
-  {
-   "version": "75.12.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Vê-se que números já estão no telemóvel",
-       "texte": "Uma pequena nuvem na capa, no ecrã inicial, enquanto o número ainda tem de vir do site. Desaparece assim que o número é transferido."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_nuage.png",
-     "alt": "O cartão «A revista» do ecrã inicial: a capa do número A1 «Un samedi en ville» tem, no canto inferior direito, um emblema escuro com uma nuvem e uma seta para baixo; à direita, as etiquetas «A1» e «Novo», o título, «n.º 1 · 16 páginas · gratuito» e o botão «Ler».",
-     "legende": "A nuvem diz que o número ainda está no site; desaparece assim que o número está no telemóvel."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_nuage.png",
-   "image_alt": "O cartão «A revista» do ecrã inicial: a capa do número A1 «Un samedi en ville» tem, no canto inferior direito, um emblema escuro com uma nuvem e uma seta para baixo; à direita, as etiquetas «A1» e «Novo», o título, «n.º 1 · 16 páginas · gratuito» e o botão «Ler».",
-   "image_legende": "A nuvem diz que o número ainda está no site; desaparece assim que o número está no telemóvel.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
   }
  ]
 }

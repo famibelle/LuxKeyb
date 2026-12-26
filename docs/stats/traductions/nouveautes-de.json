@@ -1,4 +1,18 @@
 {
+  "75.17.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Es gibt etwas zu finden",
+            "texte": "Die Reisekarte zeigt nicht alles. Halten Sie die Augen offen, während Sie sie durchqueren."
+          }
+        ]
+      }
+    ]
+  },
   "75.16.0": {
     "intro": "",
     "sections": [

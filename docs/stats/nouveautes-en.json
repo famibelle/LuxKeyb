@@ -1,9 +1,29 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.16.0",
+ "derniere_version": "75.17.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.17.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "There is something to find",
+       "texte": "The journey map does not show everything. Keep your eyes open as you travel it."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.17.0"
+  },
   {
    "version": "75.16.0",
    "date": "2026-12-26",
@@ -169,36 +189,6 @@
    "image_alt": "The bottom of the home screen, before and after. On the left, “Before”: below the “Tip of the week” box come three lines, “Wuertschatz, the magazine”, “Help” and “About”. On the right, “After”: the magazine line is gone, only “Help” and “About” remain.",
    "image_legende": "The magazine card, higher up on the home screen, already says everything that line said.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
-  },
-  {
-   "version": "75.12.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "You can see which issues are already on your phone",
-       "texte": "A small cloud on the cover, on the home screen, while the issue still has to come from the website. It disappears once the issue is downloaded."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_nuage.png",
-     "alt": "The home screen's “The magazine” card: the cover of A1 issue “Un samedi en ville” carries, in its bottom right corner, a dark badge with a cloud and a downward arrow; on the right, the “A1” and “New” pills, the title, “no. 1 · 16 pages · free” and the “Read” button.",
-     "legende": "The cloud says the issue is still on the website; it disappears once the issue is on the phone."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_nuage.png",
-   "image_alt": "The home screen's “The magazine” card: the cover of A1 issue “Un samedi en ville” carries, in its bottom right corner, a dark badge with a cloud and a downward arrow; on the right, the “A1” and “New” pills, the title, “no. 1 · 16 pages · free” and the “Read” button.",
-   "image_legende": "The cloud says the issue is still on the website; it disappears once the issue is on the phone.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
   }
  ]
 }

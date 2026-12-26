@@ -1,9 +1,29 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.16.0",
+ "derniere_version": "75.17.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.17.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Il y a quelque chose à trouver",
+       "texte": "La carte du voyage ne montre pas tout. Ouvrez l'œil en la parcourant."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.17.0"
+  },
   {
    "version": "75.16.0",
    "date": "2026-12-26",
@@ -169,36 +189,6 @@
    "image_alt": "Le bas de l'accueil, avant et après. À gauche, « Avant » : sous l'encart « Astuce de la semaine » viennent trois lignes, « Wuertschatz, le magazine », « Aide » et « À propos ». À droite, « Après » : la ligne du magazine a disparu, il ne reste que « Aide » et « À propos ».",
    "image_legende": "La carte du magazine, plus haut sur l'accueil, dit déjà tout ce que disait cette ligne.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
-  },
-  {
-   "version": "75.12.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "On voit quels numéros sont déjà sur le téléphone",
-       "texte": "Un petit nuage sur la couverture, sur l'accueil, tant que le numéro reste à faire venir du site. Il disparaît une fois le numéro téléchargé."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_nuage.png",
-     "alt": "La carte « Le magazine » de l'accueil : la couverture du numéro A1 « Un samedi en ville » porte, dans son coin en bas à droite, une pastille sombre avec un nuage et une flèche vers le bas ; à droite, les pastilles « A1 » et « Nouveau », le titre, « n° 1 · 16 pages · gratuit » et le bouton « Lire ».",
-     "legende": "Le nuage dit que le numéro est encore sur le site ; il disparaît une fois le numéro sur le téléphone."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_nuage.png",
-   "image_alt": "La carte « Le magazine » de l'accueil : la couverture du numéro A1 « Un samedi en ville » porte, dans son coin en bas à droite, une pastille sombre avec un nuage et une flèche vers le bas ; à droite, les pastilles « A1 » et « Nouveau », le titre, « n° 1 · 16 pages · gratuit » et le bouton « Lire ».",
-   "image_legende": "Le nuage dit que le numéro est encore sur le site ; il disparaît une fois le numéro sur le téléphone.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
   }
  ]
 }
