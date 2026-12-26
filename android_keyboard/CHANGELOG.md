@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.15.0] - 2026-12-26
+
+### ✨ Améliorations
+
+- **Le voyage traverse un vrai pays** : le chemin de Mäi Lëtzebuergesch n'est plus une suite de ronds sur un fond pastel, c'est une carte. Un sentier de terre monte à travers la forêt, chaque étape porte le nom d'un lieu du Luxembourg, et chaque région a son paysage : les hêtres du Guttland, les gorges du Mëllerdall, les sapins de l'Éislek, les rangs de vigne de la Musel, la terre rouge du Minett et les toits de la ville.
+- **Les rivières, les ponts et les barrages** : l'Eisch, l'Ernz, la Sûre, la Moselle et l'Alzette coulent sur la carte, et partout où le chemin les croise, un pont de bois est posé. Le Stauséi est tenu par son barrage, comme à Esch-sur-Sûre, et l'Our par celui de Veianen.
+- **Le lieu avant le numéro** : sous le chemin, la fiche annonce « Étape 12 · Mëllerdall », puis le nom du lieu, puis le jeu à jouer. La carte d'aperçu de Mäi Lëtzebuergesch dit elle aussi où vous en êtes.
+
 ## [75.14.0] - 2026-12-26
 
 ### ✨ Améliorations
