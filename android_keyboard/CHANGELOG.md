@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.17.0] - 2026-12-26
+
+### ✨ Améliorations
+
+- **Il y a quelque chose à trouver** : la carte du voyage ne montre pas tout. Ouvrez l'œil en la parcourant.
+
 ## [75.16.0] - 2026-12-26
 
 ### ✨ Améliorations
