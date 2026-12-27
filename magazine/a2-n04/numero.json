@@ -1,0 +1,11 @@
+{
+ "titre": "Wuertschatz A2 n° 4 : Déi nei Wunneng",
+ "description": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 4, avril 2027 : chercher un logement, déménager, et dire où l'on pose les choses.",
+ "site": {
+  "titre": "Déi nei Wunneng", "mois": "avril 2027",
+  "resume": "Chercher, visiter, porter les cartons : le vocabulaire du logement, et une règle pour savoir où poser l'armoire.",
+  "points": ["une conversation par messages, le jour du déménagement", "« an der » ou « an d' » : où on est, où on va", "le plan d'un appartement, pièce par pièce", "douze cartes à découper pour la maison", "un petit article sur la Fierkelsmaart de Rambrouch", "le calendrier des événements d'avril, commune par commune"],
+  "couverture": "Léa et Tom entre les cartons d'un déménagement, une plante et une lampe",
+  "carte": {"mot": "Zonk", "sens": "la clôture", "lieu": "Esch-sur-Sûre", "alt": "une ligne argentée au bord d'un lac couleur de soir, dans un cadre d'argent", "jeu": "Kräizwuert"}
+ }
+}

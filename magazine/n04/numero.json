@@ -1,0 +1,11 @@
+{
+ "titre": "Wuertschatz n° 4, enfants : Um Bauerenhaff, à la ferme",
+ "description": "Seize pages gratuites pour apprendre des mots luxembourgeois à la ferme : imagier, labyrinthe, memory à découper, beurre à fabriquer et la Fierkelsmaart de Rambrouch. Avril 2027.",
+ "site": {
+  "titre": "Um Bauerenhaff", "mois": "avril 2027",
+  "resume": "Une journée à la ferme : la vache qui s'est échappée, le tracteur, et le marché des petits cochons.",
+  "points": ["un imagier de quinze mots, sur une double page", "un memory de douze cartes à découper", "du beurre à fabriquer soi-même, dans un bocal", "un petit article sur la Fierkelsmaart de Rambrouch", "les sorties d'avril, dans un calendrier"],
+  "couverture": "un cochon, une vache et une poule devant une grange rouge",
+  "carte": {"mot": "Bann", "sens": "le territoire communal", "lieu": "La Conzefenn", "alt": "un pré fleuri et des roseaux", "jeu": "Wuertplaz"}
+ }
+}

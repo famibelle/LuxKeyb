@@ -36,6 +36,17 @@
    "octets": 4114434
   },
   {
+   "id": "n04",
+   "serie": "n",
+   "niveau": "Enfants",
+   "ordre": 0,
+   "titre": "Wuertschatz n° 4, enfants : Um Bauerenhaff, à la ferme",
+   "numero": "",
+   "resume": "Seize pages gratuites pour apprendre des mots luxembourgeois à la ferme : imagier, labyrinthe, memory à découper, beurre à fabriquer et la Fierkelsmaart de Rambrouch. Avril 2027.",
+   "pages": 16,
+   "octets": 3617505
+  },
+  {
    "id": "hs2027",
    "serie": "n",
    "niveau": "Enfants",
@@ -78,6 +89,17 @@
    "resume": "Numéro 3, mars 2027. Présenter ses proches, dire mon, ma, mes, et lire un arbre de famille en luxembourgeois. Adultes, niveau A1.",
    "pages": 16,
    "octets": 5557009
+  },
+  {
+   "id": "a1-n04",
+   "serie": "a1",
+   "niveau": "A1",
+   "ordre": 1,
+   "titre": "Um Maart",
+   "numero": "n° 4",
+   "resume": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 4, avril 2027 : faire ses courses au marché, et le pluriel des noms.",
+   "pages": 16,
+   "octets": 6092888
   },
   {
    "id": "a1-hs2027",
@@ -124,6 +146,17 @@
    "octets": 4226130
   },
   {
+   "id": "a2-n04",
+   "serie": "a2",
+   "niveau": "A2",
+   "ordre": 2,
+   "titre": "Déi nei Wunneng",
+   "numero": "n° 4",
+   "resume": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 4, avril 2027 : chercher un logement, déménager, et dire où l'on pose les choses.",
+   "pages": 16,
+   "octets": 4340137
+  },
+  {
    "id": "a2-hs2027",
    "serie": "a2",
    "niveau": "A2",
@@ -166,6 +199,17 @@
    "resume": "Numéro 3, mars 2027. Parler des écrans, demander de l'aide, ajouter une précision avec qui et que en luxembourgeois. Adultes, niveau B1.",
    "pages": 16,
    "octets": 5358155
+  },
+  {
+   "id": "b1-n04",
+   "serie": "b1",
+   "niveau": "B1",
+   "ordre": 3,
+   "titre": "Eis Natur",
+   "numero": "n° 4",
+   "resume": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 4, avril 2027 : la forêt, les déchets, le vélo, et la voix passive.",
+   "pages": 16,
+   "octets": 5181452
   },
   {
    "id": "b1-hs2027",

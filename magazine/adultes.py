@@ -50,6 +50,7 @@ def minicarte(i, nom, mot, genre, lieu, metal='bronze'):
     return f'<div class="mc">{decor(lieu, "width:100%;height:100%;display:block")}{svg("-75 -64 150 128", objet(nom, metal, 90), "position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:34mm;width:40mm")}</div><div class="mp">{mot}</div><div class="mn">{genre}</div>'
 def genre(w):
     g = trouve(CAT, w); g = g if isinstance(g, str) else json.dumps(g)
+    if re.search(r'\bFN\b', g): return 'féminin ou neutre'
     return next(v for k, v in (('M', 'masculin'), ('F', 'féminin'), ('N', 'neutre')) if re.search(rf'\b{k}\b', g))
 LEA, TOM, VEND, DAME = 'lea', 'tom', 'vendeur', 'dame'
 def pp(qui, x, y, k=1, **q): return perso(qui, x, y, k, **q)

@@ -89,3 +89,9 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 - **Priedegtstull** (B1 n° 5) : « la Chaire », rocher au-dessus de la route de Grundhof, à la sortie de Berdorf ; marches et escaliers de fer en 1919 ; avant, « Tête de Turc » : lu à la source, visitluxembourg.com.
 - **La Gëlle Fra** (A2 n° 6) : 1923, obélisque de 21 mètres, statue de 3,30 mètres, Claus Cito choisi parmi 18 projets, abattue en octobre 1940, exposition de Shanghai en 2010 : lu à la source, luxembourg.public.lu. Remise en place en 1985 : luxembourg-city.com *(extrait)*.
 - **Le pont rouge** (A1 n° 6) : pont Grande-Duchesse Charlotte, 355 mètres, 74 mètres au-dessus de l'Alzette, inauguré le 24 octobre 1966, tram : luxembourg-city.com *(extrait)*.
+
+Compléments d'avril 2027 :
+- **Conzefenn** : environ 136 ha, imprimé « environ 190 terrains de football » *(extrait)*. Le projet de 2025 parle d'une partie A de 40,56 ha : autre périmètre. Sentier et passerelles : visitluxembourg.com.
+- **Wollefsschlucht** : nom donné en 1881 par un promeneur de Trèves, avant « Däiwelsschoart » *(extraits, Atlas Obscura et showcaves)* ; petit pont en haut, 900 m depuis le parking Trooskneppchen *(extrait, visitluxembourg.com)*.
+- **Esch-sur-Sûre** : mort de Gottfried IV en 1292, partage, carrière, à l'État depuis 2006, ruines en accès libre : visitluxembourg.com.
+- **Our** : dernière population de moules perlières du pays *(extrait, environnement.public.lu)*.
