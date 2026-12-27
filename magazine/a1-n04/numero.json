@@ -1,0 +1,11 @@
+{
+ "titre": "Wuertschatz A1 n° 4 : Um Maart",
+ "description": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 4, avril 2027 : faire ses courses au marché, et le pluriel des noms.",
+ "site": {
+  "titre": "Um Maart", "mois": "avril 2027",
+  "resume": "Demander, goûter, payer : le marché du samedi, avec l'essentiel sur le pluriel des noms.",
+  "points": ["une scène de marché en six répliques", "le pluriel des noms, en quatre familles", "un étal avec ses prix, et trois paniers à calculer", "douze cartes à découper, du panier au bouquet", "un petit article sur la Fierkelsmaart de Rambrouch", "le calendrier des événements d'avril, commune par commune"],
+  "couverture": "Léa et Tom devant un étal de légumes à la toile rayée, avec le marchand",
+  "carte": {"mot": "Heederzalot", "sens": "la laitue", "lieu": "la Wollefsschlucht, près d'Echternach", "alt": "une ligne argentée entre deux parois de rocher, dans un cadre d'argent", "jeu": "Kräizwuert"}
+ }
+}

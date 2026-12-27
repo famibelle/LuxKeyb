@@ -26,9 +26,10 @@ def debat(titre, chapo, b1_, b2_, pour, contre, avis, question, src='Phrases du 
      + bulle(f'{P(b2_[0])}<small>{b2_[1]}</small>', 'right:66mm;top:67mm;max-width:74mm', 210, 297, (144, 71), (144, 77), (150, 75.5), (-1, 0))
      + col(12, 'Pour', pour, 'pour') + col(108, 'Contre', contre, 'contre') + boite(12, 218, 90, 63, '<h2>Pour discuter</h2>' + duo(avis), 'jaune avis')
      + boite(108, 218, 90, 63, f'<h2><span class="cr">✎</span> Et vous ?</h2><p>{question}</p>' + '<p class="lig"><i></i></p>' * 2 + f'<p class="src">{src}</p>', 'exo'))
-def neuf(sur, titre, chapo, bandes, questions, cote, consigne='On vous parle… répondez !'):
-    """Trois bandes de trois phrases. [bandes] : (titre, phrases) × 3."""
+def neuf(sur, titre, chapo, bandes, questions, cote, consigne='On vous parle… répondez !', bas=''):
+    """Trois bandes de trois phrases. [bandes] : (titre, phrases) × 3. [bas] : un encadré à la place des questions."""
     o = ''.join(boite(12, y, 186, 38, f'<h2>{t}</h2><div class="tri">' + duo(l) + '</div>', 'avis ' + c) for y, (t, l), c in zip((64, 110, 156), bandes, ('mais', 'pour', 'contre')))
+    if bas: return rub(sur, titre, chapo) + o + bas
     return (rub(sur, titre, chapo) + o + boite(12, 204, 122, 77, f'<h2><span class="cr">✎</span> {consigne}</h2>' + ''.join(f'<p style="margin:0;line-height:1.2">{P(a)}<br><small>{b}</small></p><p class="lig"><i></i></p>' for a, b in questions), 'exo')
      + boite(140, 204, 58, 77, f'<h2>{cote[0]}</h2>{cote[1]}', 'jaune'))
 def marque(p, g):

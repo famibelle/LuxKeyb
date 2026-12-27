@@ -36,6 +36,39 @@
    "octets": 4114434
   },
   {
+   "id": "n04",
+   "serie": "n",
+   "niveau": "Enfants",
+   "ordre": 0,
+   "titre": "Wuertschatz n° 4, enfants : Um Bauerenhaff, à la ferme",
+   "numero": "",
+   "resume": "Seize pages gratuites pour apprendre des mots luxembourgeois à la ferme : imagier, labyrinthe, memory à découper, beurre à fabriquer et la Fierkelsmaart de Rambrouch. Avril 2027.",
+   "pages": 16,
+   "octets": 3617505
+  },
+  {
+   "id": "n05",
+   "serie": "n",
+   "niveau": "Enfants",
+   "ordre": 0,
+   "titre": "Am Bësch",
+   "numero": "n° 5",
+   "resume": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 5, mai 2027 : les bêtes de la forêt, un domino à découper et un tableau de feuilles.",
+   "pages": 16,
+   "octets": 4418403
+  },
+  {
+   "id": "n06",
+   "serie": "n",
+   "niveau": "Enfants",
+   "ordre": 0,
+   "titre": "Um Séi",
+   "numero": "n° 6",
+   "resume": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 6, juin 2027 : les bêtes de l'eau, une cocotte à plier et un bateau qui flotte.",
+   "pages": 16,
+   "octets": 3345984
+  },
+  {
    "id": "hs2027",
    "serie": "n",
    "niveau": "Enfants",
@@ -78,6 +111,39 @@
    "resume": "Numéro 3, mars 2027. Présenter ses proches, dire mon, ma, mes, et lire un arbre de famille en luxembourgeois. Adultes, niveau A1.",
    "pages": 16,
    "octets": 5557009
+  },
+  {
+   "id": "a1-n04",
+   "serie": "a1",
+   "niveau": "A1",
+   "ordre": 1,
+   "titre": "Um Maart",
+   "numero": "n° 4",
+   "resume": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 4, avril 2027 : faire ses courses au marché, et le pluriel des noms.",
+   "pages": 16,
+   "octets": 6092888
+  },
+  {
+   "id": "a1-n05",
+   "serie": "a1",
+   "niveau": "A1",
+   "ordre": 1,
+   "titre": "Doheem",
+   "numero": "n° 5",
+   "resume": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 5, mai 2027 : la maison, les meubles, et les petits mots pour dire où sont les choses.",
+   "pages": 16,
+   "octets": 5065870
+  },
+  {
+   "id": "a1-n06",
+   "serie": "a1",
+   "niveau": "A1",
+   "ordre": 1,
+   "titre": "D'Vakanz",
+   "numero": "n° 6",
+   "resume": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 6, juin 2027 : les vacances, la valise, et la place du verbe dans la phrase.",
+   "pages": 16,
+   "octets": 5086380
   },
   {
    "id": "a1-hs2027",
@@ -124,6 +190,39 @@
    "octets": 4226130
   },
   {
+   "id": "a2-n04",
+   "serie": "a2",
+   "niveau": "A2",
+   "ordre": 2,
+   "titre": "Déi nei Wunneng",
+   "numero": "n° 4",
+   "resume": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 4, avril 2027 : chercher un logement, déménager, et dire où l'on pose les choses.",
+   "pages": 16,
+   "octets": 4340137
+  },
+  {
+   "id": "a2-n05",
+   "serie": "a2",
+   "niveau": "A2",
+   "ordre": 2,
+   "titre": "Sport",
+   "numero": "n° 5",
+   "resume": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 5, mai 2027 : courir, nager, perdre un match, et les verbes qui se coupent en deux.",
+   "pages": 16,
+   "octets": 5239519
+  },
+  {
+   "id": "a2-n06",
+   "serie": "a2",
+   "niveau": "A2",
+   "ordre": 2,
+   "titre": "Eis Fester",
+   "numero": "n° 6",
+   "resume": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 6, juin 2027 : inviter, féliciter, offrir, et dire à qui.",
+   "pages": 16,
+   "octets": 5019149
+  },
+  {
    "id": "a2-hs2027",
    "serie": "a2",
    "niveau": "A2",
@@ -166,6 +265,39 @@
    "resume": "Numéro 3, mars 2027. Parler des écrans, demander de l'aide, ajouter une précision avec qui et que en luxembourgeois. Adultes, niveau B1.",
    "pages": 16,
    "octets": 5358155
+  },
+  {
+   "id": "b1-n04",
+   "serie": "b1",
+   "niveau": "B1",
+   "ordre": 3,
+   "titre": "Eis Natur",
+   "numero": "n° 4",
+   "resume": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 4, avril 2027 : la forêt, les déchets, le vélo, et la voix passive.",
+   "pages": 16,
+   "octets": 5181452
+  },
+  {
+   "id": "b1-n05",
+   "serie": "b1",
+   "niveau": "B1",
+   "ordre": 3,
+   "titre": "Eis Sproochen",
+   "numero": "n° 5",
+   "resume": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 5, mai 2027 : l'école, les cours du soir, et l'art de poser une question dans une autre.",
+   "pages": 16,
+   "octets": 5489380
+  },
+  {
+   "id": "b1-n06",
+   "serie": "b1",
+   "niveau": "B1",
+   "ordre": 3,
+   "titre": "Op der Rees",
+   "numero": "n° 6",
+   "resume": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 6, juin 2027 : le voyage, ses retards, ses réclamations, et le conditionnel pour rêver.",
+   "pages": 16,
+   "octets": 5472809
   },
   {
    "id": "b1-hs2027",

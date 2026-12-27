@@ -1,11 +1,11 @@
 {
  "genere_le": "2026-12-27",
- "derniere_version": "76.0.0",
+ "derniere_version": "77.0.0",
  "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
   {
-   "version": "76.0.0",
+   "version": "77.0.0",
    "date": "2026-12-27",
    "intro": "",
    "sections": [
@@ -36,15 +36,56 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_fuedem_7600.png",
+     "image": "Screenshots/lux_fuedem_7700.png",
      "alt": "Drei Bildschirme des Spiels Fuedem. 1. Das Spielfeld auf der Stufe Leicht: Reihen leerer Felder, die Bedeutung „3 lettres : roue, vélo“ und sechs Holzbuchstaben im Kreis auf einer Schiefertafel. 2. Ein goldener Faden verbindet S, A, N und D, im Band steht SAND. 3. Die Stufe Schwer: sechs gesuchte Wörter und sieben Buchstaben auf der Tafel.",
      "legende": "In Fuedem verbinden Sie die Buchstaben mit dem Finger zu dem Wort, dessen Bedeutung angezeigt wird."
     }
    ],
-   "image": "Screenshots/lux_fuedem_7600.png",
+   "image": "Screenshots/lux_fuedem_7700.png",
    "image_alt": "Drei Bildschirme des Spiels Fuedem. 1. Das Spielfeld auf der Stufe Leicht: Reihen leerer Felder, die Bedeutung „3 lettres : roue, vélo“ und sechs Holzbuchstaben im Kreis auf einer Schiefertafel. 2. Ein goldener Faden verbindet S, A, N und D, im Band steht SAND. 3. Die Stufe Schwer: sechs gesuchte Wörter und sieben Buchstaben auf der Tafel.",
    "image_legende": "In Fuedem verbinden Sie die Buchstaben mit dem Finger zu dem Wort, dessen Bedeutung angezeigt wird.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
+  },
+  {
+   "version": "76.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Das Magazin füllt sich",
+       "texte": "Die vier Wuertschatz-Reihen haben jetzt ihre Nummern 2 bis 5, von Februar bis Mai 2027. Bei den Kindern: Essen, der Garten, der Bauernhof und der Wald. In A1: das Restaurant, die Familie, der Markt und das Zuhause. In A2: der Arzt, die Arbeit, die neue Wohnung und der Sport. In B1: die Fastnacht, das Leben online, die Natur, unsere Sprachen und die guten Vorsätze der Sonderausgabe. Wie bisher wird eine Ausgabe nur heruntergeladen, wenn Sie es verlangen, und lässt sich danach ohne Netz lesen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
+  },
+  {
+   "version": "75.18.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Fuedem",
+       "texte": "Un nouveau jeu."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.18.0",
+   "langue": "fr"
   },
   {
    "version": "75.17.0",
@@ -137,70 +178,6 @@
    "image_alt": "Drei Bilder. 1. „Vorher“: der Bildschirm „Meine Reise“, graue und grüne Kreise, durch Punkte verbunden, auf blassgrünem Grund, ohne Ortsnamen, und die Karte darunter mit „STUFE 12 VON 36“ und dem Spiel Zuelwuert. 2. „Jetzt“: derselbe Bildschirm als Landkarte, ein Erdpfad steigt durch den Wald, ein Spielstein je Etappe mit dem Namen seines Ortes darunter (Klierf, Veianen, Schéissendëmpel), ein Fluss, eine Holzbrücke, das Holzschild „ÉISLEK“, und die Karte mit „ETAPPE 12 · MËLLERDALL“ und dem Ort „Schéissendëmpel“. 3. „Die Sauer und ihre Talsperre“: ein Ausschnitt der Karte im Éislek, der Fluss von zwei Brücken überquert, der Stauséi von seiner Staumauer gehalten, und die Etappen Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall und Conzefenn.",
    "image_legende": "Der Weg in Mäi Lëtzebuergesch ist zu einer Karte Luxemburgs geworden, mit seinen Orten, Wäldern, Weinbergen, Flüssen und Talsperren.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
-  },
-  {
-   "version": "75.14.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Das Wort des Tages öffnet seine Karte",
-       "texte": "Ist die Tüte aufgerissen, zeigt ein Tippen auf die Karte des Tageswortes die gewonnene Karte in groß, neigbar wie im Kartenheft, statt das Wörterbuch zu öffnen. Bedeutung, Beispielsatz und der Link zum offiziellen Wörterbuch stehen auf der Rückseite."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_carte.png",
-     "alt": "Zwei Bildschirme nebeneinander. 1. Der Startbildschirm: die Karte „WORT DES TAGES“ zeigt das Miniaturbild der gewonnenen Karte, das Wort „uleeën“, seine Bedeutung „aménager, établir, placer“, den Beispielsatz und den Link „Karte „uleeën“ öffnen“. 2. Derselbe Bildschirm nach dem Antippen: die Karte ist groß geöffnet, mit ihrer Landschaft, dem Wort auf einem Schild, ihrer Bedeutung, „IM WORT DES TAGES GEFUNDEN“ und einer Schaltfläche „Teilen“.",
-     "legende": "Ist die Tüte aufgerissen, öffnet ein Tippen auf die Karte des Tageswortes die gewonnene Karte selbst."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_carte.png",
-   "image_alt": "Zwei Bildschirme nebeneinander. 1. Der Startbildschirm: die Karte „WORT DES TAGES“ zeigt das Miniaturbild der gewonnenen Karte, das Wort „uleeën“, seine Bedeutung „aménager, établir, placer“, den Beispielsatz und den Link „Karte „uleeën“ öffnen“. 2. Derselbe Bildschirm nach dem Antippen: die Karte ist groß geöffnet, mit ihrer Landschaft, dem Wort auf einem Schild, ihrer Bedeutung, „IM WORT DES TAGES GEFUNDEN“ und einer Schaltfläche „Teilen“.",
-   "image_legende": "Ist die Tüte aufgerissen, öffnet ein Tippen auf die Karte des Tageswortes die gewonnene Karte selbst.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
-  },
-  {
-   "version": "75.13.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Die ganze App steht ab der Installation offen",
-       "texte": "Das Wort des Tages, die Karten zum Wiederholen, die Spiele, das Wörterbuch und das Magazin erschienen erst, wenn die Tastatur aktiviert und ausgewählt war. Sie sind vom ersten Start an da, und die Leiste unten auch."
-      },
-      {
-       "titre": "Nur eines zu tun, um die Tastatur zu wecken",
-       "texte": "Solange nicht sie sich öffnet, wenn Sie schreiben, steht die Karte „Ihre Tastatur schläft“ ganz oben auf dem Startbildschirm, mit der Schaltfläche zum richtigen Android-Bildschirm und der Zeile zum Antippen, gezeichnet."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_accueil_complet.png",
-     "alt": "Zwei Startbildschirme nebeneinander. 1. Vorher: weder Kopfzeile noch Navigationsleiste unten, nur die Karte „Schnelleinrichtung“ mit 0/3 und ihren drei Schritten, ein Probierfeld und ein blaues Band „Gefällt es Ihnen? Installieren Sie es“. 2. Jetzt: die Kopfzeile „De Lëtzebuerger Clavier“ mit Hilfe und Einstellungen, die Karte „Ihre Tastatur schläft“ mit der roten Schaltfläche „Aktivieren“, dann das Wort des Tages, die Karten zum Wiederholen und die Leiste mit vier Zielen.",
-     "legende": "Links der Startbildschirm vor der Aktivierung der Tastatur, rechts derselbe Bildschirm heute: alles ist da, und die Karte „Ihre Tastatur schläft“ nennt das Einzige, was zu tun ist."
-    }
-   ],
-   "image": "Screenshots/lux_accueil_complet.png",
-   "image_alt": "Zwei Startbildschirme nebeneinander. 1. Vorher: weder Kopfzeile noch Navigationsleiste unten, nur die Karte „Schnelleinrichtung“ mit 0/3 und ihren drei Schritten, ein Probierfeld und ein blaues Band „Gefällt es Ihnen? Installieren Sie es“. 2. Jetzt: die Kopfzeile „De Lëtzebuerger Clavier“ mit Hilfe und Einstellungen, die Karte „Ihre Tastatur schläft“ mit der roten Schaltfläche „Aktivieren“, dann das Wort des Tages, die Karten zum Wiederholen und die Leiste mit vier Zielen.",
-   "image_legende": "Links der Startbildschirm vor der Aktivierung der Tastatur, rechts derselbe Bildschirm heute: alles ist da, und die Karte „Ihre Tastatur schläft“ nennt das Einzige, was zu tun ist.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.13.0"
   }
  ]
 }

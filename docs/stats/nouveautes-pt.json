@@ -1,11 +1,11 @@
 {
  "genere_le": "2026-12-27",
- "derniere_version": "76.0.0",
+ "derniere_version": "77.0.0",
  "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
   {
-   "version": "76.0.0",
+   "version": "77.0.0",
    "date": "2026-12-27",
    "intro": "",
    "sections": [
@@ -36,15 +36,56 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_fuedem_7600.png",
+     "image": "Screenshots/lux_fuedem_7700.png",
      "alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
      "legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado."
     }
    ],
-   "image": "Screenshots/lux_fuedem_7600.png",
+   "image": "Screenshots/lux_fuedem_7700.png",
    "image_alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
    "image_legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
+  },
+  {
+   "version": "76.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A revista encheu-se",
+       "texte": "As quatro séries da Wuertschatz têm agora os números 2 a 5, de fevereiro a maio de 2027. Nas crianças: comer, o jardim, a quinta e a floresta. Em A1: o restaurante, a família, o mercado e a casa. Em A2: o médico, o trabalho, a nova casa e o desporto. Em B1: o Carnaval, a vida em linha, a natureza, as nossas línguas e as boas resoluções do número especial. Como antes, um número só é descarregado quando o pedir, e depois lê-se sem rede."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
+  },
+  {
+   "version": "75.18.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Fuedem",
+       "texte": "Un nouveau jeu."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.18.0",
+   "langue": "fr"
   },
   {
    "version": "75.17.0",
@@ -137,70 +178,6 @@
    "image_alt": "Três imagens. 1. « Antes »: o ecrã « A minha viagem », círculos cinzentos e verdes ligados por pontos sobre um fundo verde pálido, sem nomes de lugares, e a ficha de baixo a anunciar « NÍVEL 12 DE 36 » e o jogo Zuelwuert. 2. « Agora »: o mesmo ecrã transformado num mapa do país, um trilho de terra que sobe pela floresta, uma peça por etapa com o nome do seu lugar por baixo (Klierf, Veianen, Schéissendëmpel), um rio, uma ponte de madeira, a placa de madeira « ÉISLEK », e a ficha a anunciar « ETAPA 12 · MËLLERDALL » e o lugar « Schéissendëmpel ». 3. « O Sûre e a sua barragem »: um pedaço do mapa no Éislek, o rio atravessado por duas pontes, o lago do Stauséi retido pelo muro da barragem, e as etapas Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall e Conzefenn.",
    "image_legende": "O caminho de Mäi Lëtzebuergesch tornou-se um mapa do Luxemburgo, com os seus lugares, florestas, vinhas, rios e barragens.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
-  },
-  {
-   "version": "75.14.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "A palavra do dia abre a sua carta",
-       "texte": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia mostra a carta ganha em grande, inclinável como no carnet, em vez de abrir o dicionário. O sentido, a frase e a ligação para o dicionário oficial estão no verso."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_carte.png",
-     "alt": "Dois ecrãs lado a lado. 1. O ecrã inicial: o cartão «PALAVRA DO DIA» mostra a miniatura da carta ganha, a palavra «uleeën», o seu sentido «aménager, établir, placer», a frase do dicionário e a ligação «Abrir a carta «uleeën»». 2. O mesmo ecrã depois de lhe tocar: a carta está aberta em grande, com a sua paisagem, a palavra gravada numa placa, o seu sentido, «ENCONTRADA NA PALAVRA DO DIA» e um botão «Partilhar».",
-     "legende": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia abre a própria carta ganha."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_carte.png",
-   "image_alt": "Dois ecrãs lado a lado. 1. O ecrã inicial: o cartão «PALAVRA DO DIA» mostra a miniatura da carta ganha, a palavra «uleeën», o seu sentido «aménager, établir, placer», a frase do dicionário e a ligação «Abrir a carta «uleeën»». 2. O mesmo ecrã depois de lhe tocar: a carta está aberta em grande, com a sua paisagem, a palavra gravada numa placa, o seu sentido, «ENCONTRADA NA PALAVRA DO DIA» e um botão «Partilhar».",
-   "image_legende": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia abre a própria carta ganha.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
-  },
-  {
-   "version": "75.13.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "A aplicação abre-se por inteiro desde a instalação",
-       "texte": "A palavra do dia, as cartas a rever, os jogos, o dicionário e a revista só apareciam depois de o teclado estar ativado e escolhido. Estão lá desde o primeiro arranque, e a barra de baixo também."
-      },
-      {
-       "titre": "Uma só coisa a fazer para acordar o teclado",
-       "texte": "Enquanto não for ele a abrir-se quando escreve, o cartão «O seu teclado dorme» fica no topo do ecrã inicial, com o botão que abre o ecrã certo do Android e a linha a tocar, desenhada."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_accueil_complet.png",
-     "alt": "Dois ecrãs iniciais lado a lado. 1. Antes: sem cabeçalho nem barra de navegação em baixo, apenas o cartão «Configuração rápida» a 0/3 com os seus três passos, um campo de experiência e uma faixa azul «Gosta? Instale-o». 2. Agora: o cabeçalho «De Lëtzebuerger Clavier» com a ajuda e as definições, o cartão «O seu teclado dorme» e o seu botão vermelho «Ativar», depois a palavra do dia, as cartas a rever e a barra dos quatro destinos.",
-     "legende": "À esquerda o ecrã inicial antes da ativação do teclado, à direita o mesmo ecrã hoje: está tudo lá, e o cartão «O seu teclado dorme» diz a única coisa a fazer."
-    }
-   ],
-   "image": "Screenshots/lux_accueil_complet.png",
-   "image_alt": "Dois ecrãs iniciais lado a lado. 1. Antes: sem cabeçalho nem barra de navegação em baixo, apenas o cartão «Configuração rápida» a 0/3 com os seus três passos, um campo de experiência e uma faixa azul «Gosta? Instale-o». 2. Agora: o cabeçalho «De Lëtzebuerger Clavier» com a ajuda e as definições, o cartão «O seu teclado dorme» e o seu botão vermelho «Ativar», depois a palavra do dia, as cartas a rever e a barra dos quatro destinos.",
-   "image_legende": "À esquerda o ecrã inicial antes da ativação do teclado, à direita o mesmo ecrã hoje: está tudo lá, e o cartão «O seu teclado dorme» diz a única coisa a fazer.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.13.0"
   }
  ]
 }

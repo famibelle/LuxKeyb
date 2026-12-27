@@ -1,11 +1,11 @@
 {
  "genere_le": "2026-12-27",
- "derniere_version": "76.0.0",
+ "derniere_version": "77.0.0",
  "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
   {
-   "version": "76.0.0",
+   "version": "77.0.0",
    "date": "2026-12-27",
    "intro": "",
    "sections": [
@@ -36,15 +36,55 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_fuedem_7600.png",
+     "image": "Screenshots/lux_fuedem_7700.png",
      "alt": "Trois écrans du jeu Fuedem. 1. Le plateau en Facile : des rangées de cases vides, le sens « 3 lettres : roue, vélo », et six lettres de bois en rond sur une ardoise. 2. Un fil doré relie S, A, N et D, et le bandeau affiche SAND. 3. Le niveau Difficile : six mots à trouver et sept lettres sur l'ardoise.",
      "legende": "Dans Fuedem, on relie les lettres du doigt pour écrire le mot dont le sens est affiché."
     }
    ],
-   "image": "Screenshots/lux_fuedem_7600.png",
+   "image": "Screenshots/lux_fuedem_7700.png",
    "image_alt": "Trois écrans du jeu Fuedem. 1. Le plateau en Facile : des rangées de cases vides, le sens « 3 lettres : roue, vélo », et six lettres de bois en rond sur une ardoise. 2. Un fil doré relie S, A, N et D, et le bandeau affiche SAND. 3. Le niveau Difficile : six mots à trouver et sept lettres sur l'ardoise.",
    "image_legende": "Dans Fuedem, on relie les lettres du doigt pour écrire le mot dont le sens est affiché.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
+  },
+  {
+   "version": "76.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le magazine s'est rempli",
+       "texte": "Les quatre séries de Wuertschatz ont maintenant leurs numéros 2 à 5, de février à mai 2027. Chez les enfants : manger, le jardin, la ferme et la forêt. En A1 : le restaurant, la famille, le marché et la maison. En A2 : le médecin, le travail, le nouveau logement et le sport. En B1 : le carnaval, la vie en ligne, la nature, nos langues, et les bonnes résolutions du hors-série. Comme avant, un numéro ne se télécharge que si vous le demandez, puis se lit sans réseau."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
+  },
+  {
+   "version": "75.18.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Fuedem",
+       "texte": "Un nouveau jeu."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.18.0"
   },
   {
    "version": "75.17.0",
@@ -137,70 +177,6 @@
    "image_alt": "Trois images. 1. « Avant » : l'écran « Mon voyage », des ronds gris et verts reliés par des pointillés sur un fond vert pâle, sans nom de lieu, et la fiche du bas qui annonce « NIVEAU 12 SUR 36 » puis le jeu Zuelwuert. 2. « Maintenant » : le même écran devenu une carte du pays, un sentier de terre qui monte à travers la forêt, un jeton par étape avec le nom de son lieu dessous (Klierf, Veianen, Schéissendëmpel), une rivière, un pont de bois, le panneau de bois « ÉISLEK », et la fiche qui annonce « ÉTAPE 12 · MËLLERDALL » puis le lieu « Schéissendëmpel ». 3. « La Sûre et son barrage » : un morceau de carte en Éislek, la rivière franchie par deux ponts, le lac du Stauséi retenu par le mur de son barrage, et les étapes Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall et Conzefenn.",
    "image_legende": "Le chemin de Mäi Lëtzebuergesch est devenu une carte du Luxembourg, avec ses lieux, ses forêts, ses vignes, ses rivières et ses barrages.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
-  },
-  {
-   "version": "75.14.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Le mot du jour ouvre sa carte",
-       "texte": "Une fois la pochette déchirée, toucher la carte du mot du jour montre la carte gagnée en grand, inclinable comme dans le carnet, au lieu d'ouvrir le dictionnaire. Le sens, la phrase et le lien vers le dictionnaire officiel sont au dos."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_carte.png",
-     "alt": "Deux écrans côte à côte. 1. L'accueil : la carte « MOT DU JOUR » montre la vignette de la carte gagnée, le mot « uleeën », son sens « aménager, établir, placer », la phrase du dictionnaire et le lien « Ouvrir la carte « uleeën » ». 2. Le même écran après l'avoir touchée : la carte est ouverte en grand par-dessus, avec son paysage, son mot gravé sur une plaque, son sens, « TROUVÉE AU MOT DU JOUR » et un bouton « Partager ».",
-     "legende": "Une fois la pochette déchirée, toucher la carte du mot du jour ouvre la carte gagnée elle-même."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_carte.png",
-   "image_alt": "Deux écrans côte à côte. 1. L'accueil : la carte « MOT DU JOUR » montre la vignette de la carte gagnée, le mot « uleeën », son sens « aménager, établir, placer », la phrase du dictionnaire et le lien « Ouvrir la carte « uleeën » ». 2. Le même écran après l'avoir touchée : la carte est ouverte en grand par-dessus, avec son paysage, son mot gravé sur une plaque, son sens, « TROUVÉE AU MOT DU JOUR » et un bouton « Partager ».",
-   "image_legende": "Une fois la pochette déchirée, toucher la carte du mot du jour ouvre la carte gagnée elle-même.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
-  },
-  {
-   "version": "75.13.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "L'application s'ouvre en entier dès l'installation",
-       "texte": "Le mot du jour, les cartes à revoir, les jeux, le dictionnaire et le magazine n'apparaissaient qu'une fois le clavier activé et choisi. Ils sont là dès le premier lancement, et la barre du bas aussi."
-      },
-      {
-       "titre": "Une seule chose à faire pour réveiller le clavier",
-       "texte": "Tant que ce n'est pas lui qui s'ouvre quand vous écrivez, la carte « Votre clavier dort » est en tête de l'accueil, avec le bouton qui mène au bon écran d'Android et la ligne à toucher, dessinée."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_accueil_complet.png",
-     "alt": "Deux écrans d'accueil côte à côte. 1. Avant : l'écran n'a ni en-tête ni barre de navigation en bas, seulement la carte « Configuration rapide » 0/3 avec ses trois étapes, un champ d'essai, et un bandeau bleu « Ça vous plaît ? Installez-le ». 2. Maintenant : l'en-tête « De Lëtzebuerger Clavier » avec l'aide et les réglages, la carte « Votre clavier dort » et son bouton rouge « L'activer », puis le mot du jour, les cartes à revoir et la barre des quatre destinations.",
-     "legende": "À gauche l'accueil avant l'activation du clavier, à droite le même écran aujourd'hui : tout est là, et la carte « Votre clavier dort » dit la seule chose à faire."
-    }
-   ],
-   "image": "Screenshots/lux_accueil_complet.png",
-   "image_alt": "Deux écrans d'accueil côte à côte. 1. Avant : l'écran n'a ni en-tête ni barre de navigation en bas, seulement la carte « Configuration rapide » 0/3 avec ses trois étapes, un champ d'essai, et un bandeau bleu « Ça vous plaît ? Installez-le ». 2. Maintenant : l'en-tête « De Lëtzebuerger Clavier » avec l'aide et les réglages, la carte « Votre clavier dort » et son bouton rouge « L'activer », puis le mot du jour, les cartes à revoir et la barre des quatre destinations.",
-   "image_legende": "À gauche l'accueil avant l'activation du clavier, à droite le même écran aujourd'hui : tout est là, et la carte « Votre clavier dort » dit la seule chose à faire.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.13.0"
   }
  ]
 }

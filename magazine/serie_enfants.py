@@ -121,9 +121,9 @@ ico = lambda d, t=5.4: f'<svg viewBox="0 0 22 21" class="ico" style="width:{t}mm
 JOURS = 'Méindeg Dënschdeg Mëttwoch Donneschdeg Freideg Samschdeg Sonndeg'.split()
 def calendrier(mois, sous, sorties, fetes, encadres, releve='27 décembre 2026'):
     """[sorties] : jour → (lieu, quoi, dessin). Chaque date est vérifiée dans le relevé. [fetes] : jour → (mot, dessin). [encadres] : (titre, contenu) × 3."""
-    a, mm = map(int, mois.split('-')); rel = json.loads((Path(__file__).resolve().parent / f'evenements/{mois}.json').read_text())['evenements']
+    a, mm = map(int, mois.split('-')); rel = json.loads((Path(__file__).resolve().parent / f'evenements/{mois}.json').read_text())['evenements'] + json.loads((Path(__file__).resolve().parent / 'evenements/ajouts.json').read_text()).get(mois, [])
     for j, l in sorties.items():
-        for v, t, _ in l: assert any((v in x['commune'] or v in x['titre'] or v in x['lieu']) and x['date'] <= f'{mois}-{j:02}' <= (x['fin'] or x['date']) for x in rel), (j, v)
+        for v, t, _ in l: assert any((v in (x['commune'] or '') or v in (x['titre'] or '') or v in (x['lieu'] or '')) and x['date'] <= f'{mois}-{j:02}' <= (x['fin'] or x['date']) for x in rel), (j, v)
     g = ''.join(f'<b class="jr">{j}</b>' for j in JOURS)
     for sem in calendar.monthcalendar(a, mm):
         for k, j in enumerate(sem):
@@ -268,9 +268,10 @@ def ecrire(ici, titre, nom):
     assert not faux, ('hors du LOD', faux); assert len(vus) > 50, len(vus)
     print('16 pages,', len(vus), 'textes luxembourgeois vérifiés')
 import jardin as J
+import ferme as F
 def a_colorier(d, *a, **k):
     """Le même dessin au trait, à colorier : on change le papier et le fil le temps d'un appel."""
-    mods = (A, J); g = [(mo, n, getattr(mo, n)) for mo in mods for n in ('pose', 'plat', 'fil', 'reflet') if hasattr(mo, n)]
+    mods = (A, J, F); g = [(mo, n, getattr(mo, n)) for mo in mods for n in ('pose', 'plat', 'fil', 'reflet') if hasattr(mo, n)]
     for mo, n, _ in g: setattr(mo, n, {'pose': lambda p, c, l=.3: f'<path d="{p}" fill="#fff" stroke="{ENCRE}" stroke-width="2.2" stroke-linejoin="round"/>', 'plat': lambda p, c, o=1: '' if o != 1 or c == '#fff' else f'<path d="{p}" fill="#fff" stroke="{ENCRE}" stroke-width="1.6"/>',
         'fil': lambda p, c, w, o=1: f'<path d="{p}" fill="none" stroke="{ENCRE}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>', 'reflet': lambda *a, **k: ''}[n])
     try: return d(*a, **k)

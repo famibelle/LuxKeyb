@@ -1,0 +1,11 @@
+{
+ "titre": "Wuertschatz B1 n° 4 : Eis Natur",
+ "description": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 4, avril 2027 : la forêt, les déchets, le vélo, et la voix passive.",
+ "site": {
+  "titre": "Eis Natur", "mois": "avril 2027",
+  "resume": "Un matin de grand nettoyage au bord de l'eau, un débat sur la voiture, et la voix passive pour dire ce qui se fait sans dire qui.",
+  "points": ["un débat : laisser la voiture au garage ?", "la voix passive : gëtt, ginn, gouf", "« à cause de », « grâce à » : wéinst et duerch", "six phrases [ecoute]à écouter en ligne[/ecoute], avec la voix du dictionnaire", "un petit article sur la Fierkelsmaart de Rambrouch", "le calendrier des événements d'avril, commune par commune"],
+  "couverture": "Léa et Tom au bord de l'Our, entre un sac de déchets, un vieux pneu et un nichoir",
+  "carte": {"mot": "Ära", "sens": "l'ère", "lieu": "la vallée de l'Our", "alt": "une ligne argentée au bord d'une rivière rose, sur fond de collines, dans un cadre d'argent", "jeu": "Wuertplaz"}
+ }
+}

@@ -16,9 +16,12 @@ adultes.SUJETS['À ne pas manquer'] = ('calendrier', '#C41627', 23)
 JOURS = 'Méindeg Dënschdeg Mëttwoch Donneschdeg Freideg Samschdeg Sonndeg'.split()
 CSS = """.amn{display:grid;grid-template-columns:repeat(5,23.4mm) repeat(2,34.5mm);grid-template-rows:6.4mm;grid-auto-rows:minmax(min-content,1fr);height:100%;box-sizing:border-box;background:#fff;font-size:8.8pt;line-height:1.13}.amn>i{font:700 9pt/6.4mm SS;background:var(--acc);color:#fff;text-align:center}.amn>div{border:.15mm solid #C9BB9F;padding:.8mm 1.1mm;overflow-wrap:break-word;min-width:0}.amn>div.we{background:#FFF8E4}.amn>div.hors{background:#F1EDE4}.amn .j{font:700 13pt/1 Lora;color:var(--exo);display:block;margin-bottom:.5mm}.amn p{margin:0 0 .75mm;color:#1A1A1A}.amn p b{color:var(--acc)}.amn .gp small{display:block;font-weight:400;font-size:8.2pt;color:#fff}.amn .gp{background:var(--exo);color:#fff;padding:.4mm .8mm;font-weight:700;font-size:8.2pt}.amn .gp b{color:#fff}.nue{padding:0!important;background:none!important;border:0!important;display:block!important}.pti p{font-size:10.4pt;line-height:1.25;margin:0 0 1mm}.gpe{padding-top:6mm!important;padding-bottom:1.5mm!important}.gpe p{font-size:9.6pt;line-height:1.2;margin:0 0 .5mm}.gpe p>b:first-child{color:var(--exo)}"""
 
+def ajouts(mois):
+    """Ce que Medhi annonce lui-même et que les agendas n'ont pas encore (la Fierkelsmaart)."""
+    return json.loads((E / 'ajouts.json').read_text()).get(mois, [])
 def verifie(mois):
     releve = json.loads((E / f'{mois}.json').read_text()); choix = json.loads((E / f'choix-{mois}.json').read_text()); vus = {}
-    for x in releve['evenements']: vus.setdefault(x['commune'], []).append((x['date'], x['fin'] or x['date']))
+    for x in releve['evenements'] + ajouts(mois): vus.setdefault(x['commune'], []).append((x['date'], x['fin'] or x['date']))
     for c, l in choix.items():
         for j, t in l:
             d = f'{mois}-{j or 1:02}'; assert any(a and a <= d <= b for a, b in vus.get(c, [])), f'pas dans le relevé : {c}, le {j}, {t}'

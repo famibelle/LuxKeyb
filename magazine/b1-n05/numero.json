@@ -1,0 +1,11 @@
+{
+ "titre": "Wuertschatz B1 n° 5 : Eis Sproochen",
+ "description": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 5, mai 2027 : l'école, les cours du soir, et l'art de poser une question dans une autre.",
+ "site": {
+  "titre": "Eis Sproochen", "mois": "mai 2027",
+  "resume": "Un premier cours du soir, une dispute sur les notes, un examen qui tourne mal : ce numéro parle de la façon dont on apprend.",
+  "points": ["le premier cours du soir, d'heure en heure", "pour ou contre les notes à l'école", "la question cachée dans une phrase : ob, wéi, wat, firwat", "als, wéi ou wann : trois façons de dire « quand »", "[ecoute]six phrases à écouter[/ecoute], à parler et à se taire", "le calendrier des événements de mai, commune par commune"],
+  "couverture": "Léa et Tom devant un grand tableau, avec une pile de livres",
+  "carte": {"mot": "Datz", "sens": "la note insuffisante", "lieu": "le Priedegtstull, à Berdorf", "alt": "une ligne argentée entre deux falaises, un escalier au soleil couchant, dans un cadre d'argent", "jeu": "Wuertplaz"}
+ }
+}

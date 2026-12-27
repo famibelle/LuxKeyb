@@ -1,0 +1,11 @@
+{
+ "titre": "Wuertschatz n° 5 : Am Bësch",
+ "description": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 5, mai 2027 : les bêtes de la forêt, un domino à découper et un tableau de feuilles.",
+ "site": {
+  "titre": "Am Bësch", "mois": "mai 2027",
+  "resume": "Un écureuil, un renard, un hibou et un domino : une promenade en forêt, crayon en main.",
+  "points": ["un labyrinthe jusqu'au gland de l'écureuil", "quinze mots de la forêt, sur une grande image", "un domino à découper", "dessiner un hérisson en six étapes", "un tableau de feuilles à fabriquer", "les sorties de mai, dans un calendrier"],
+  "couverture": "Un écureuil, un renard et un hérisson au pied de grands sapins, avec un champignon rouge",
+  "carte": {"mot": "Pad", "sens": "le sentier", "lieu": "le Pfaffenthal", "alt": "une ligne argentée devant l'ascenseur du Pfaffenthal, dans un cadre d'argent", "jeu": "Wuertplaz"}
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "titre": "Wuertschatz A1 n° 5 : Doheem",
+ "description": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 5, mai 2027 : la maison, les meubles, et les petits mots pour dire où sont les choses.",
+ "site": {
+  "titre": "Doheem", "mois": "mai 2027",
+  "resume": "Où sont les clés ? Sous le lit, devant la porte, entre les fenêtres : six petits mots pour tout retrouver chez vous.",
+  "points": ["une scène en six répliques : le tour du propriétaire", "devant, derrière, sous, entre : la règle du chat", "une chambre en image, avec six choses à repérer", "douze cartes à découper pour la maison", "une lecture courte et ses mots expliqués", "le calendrier des événements de mai, commune par commune"],
+  "couverture": "Léa et Tom dans leur salon, avec un canapé vert, un chat roux et une lampe",
+  "carte": {"mot": "Pris", "sens": "la prise électrique", "lieu": "le Breedewee", "alt": "une ligne argentée sous une arche de pierre, dans un cadre d'argent", "jeu": "Kräizwuert"}
+ }
+}
