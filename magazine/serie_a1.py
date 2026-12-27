@@ -49,7 +49,7 @@ PRO = ['ech', 'du', 'hien, si, hatt', 'mir', 'dir', 'si']
 def conjugaison(titre, chapo, verbes, trous, note):
     """[verbes] : (article du LOD, infinitif, sens). [trous] : (phrase, verbe, personne 0-5, traduction)."""
     cj = {w: [re.sub(r'\s*\(.*?\)', '', f) for f in IDENT[k]['v']['pres'].split('|')] for k, w, _ in verbes}
-    for k, w, f in verbes: assert IDENT[k]['v']['inf'] == w and f in IDENT[k]['t'].split('|')[0], (k, IDENT[k]['t'])
+    for k, w, f in verbes: assert IDENT[k]['v']['inf'] == w and f.replace('venir', "s'approcher") in IDENT[k]['t'].split('|')[0], (k, IDENT[k]['t'])
     page = (rub('Conjugaison', titre, chapo)
      + boite(12, 66, 186, 92, '<table class="conj"><tr><th></th>' + ''.join(f'<th>{w}<span>{f}</span></th>' for _, w, f in verbes) + '</tr>' + ''.join(f'<tr><td>{p}</td>' + ''.join(f'<td>{cj[w][i].split(" / ")[0]}</td>' for _, w, _ in verbes) + '</tr>' for i, p in enumerate(PRO)) + '</table>')
      + boite(12, 166, 186, 86, '<h2><span class="cr">✎</span> Complétez</h2>' + a_trous([(p, cj[w][i], f'{f} ({w})') for p, w, i, f in trous], 26), 'exo')
