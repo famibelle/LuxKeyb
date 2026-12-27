@@ -43,10 +43,10 @@ c = '<rect x="-1" y="-1" width="422" height="299" fill="#BFE6F7"/>' + ''.join(nu
 c += ''.join(colline(y, a, k, 422, 299, f) for y, a, k, f in ((126, 8, '#B5DC8A', 1), (142, 6, '#8CC56A', 3))) + ''.join(grandsapin(x, y, k) for x, y, k in ((108, 158, .42), (134, 160, .5), (206, 158, .46), (232, 160, .54), (290, 158, .44), (356, 160, .5))) + pose('M-2 162Q100 150 210 160T424 156V300H-2Z', '#5E9A3C')
 c += pose('M196 300Q250 262 236 232Q222 204 300 190Q352 182 424 188V200Q352 194 312 204Q258 218 268 238Q276 268 244 300Z', '#E3C48C')
 c += ombre_(40, 190, 30) + J.arbre_(40, 132, 124) + T.hibou(62, 145, 34) + ombre_(114, 192, 18) + grandsapin(114, 191, .6) + ombre_(170, 186, 26) + T.tente(170, 170, 46)
-c += ombre_(48, 246, 25) + T.renard(48, 222, 54) + ombre_(122, 240, 17) + J.herisson(122, 226, 34) + ombre_(170, 246, 12) + T.champignon(170, 231, 32) + T.gland(26, 274, 19) + T.feuille_(84, 272, 26) + ombre_(146, 281, 14) + J.escargot(146, 272, 26)
+c += ombre_(48, 246, 25) + T.renard(48, 222, 54) + ombre_(122, 240, 17) + J.herisson(122, 226, 34) + ombre_(170, 246, 12) + T.champignon(170, 231, 32) + T.gland(90, 222, 19) + T.feuille_(84, 260, 25) + ombre_(138, 270, 14) + J.escargot(138, 261, 26)
 c += ombre_(262, 188, 19) + T.chevreuil(262, 164, 52) + pose('M334 96H346V196H330Z', '#7A4B2E') + pose(rond(338, 92, 30, 24), '#3F8230') + pose(rond(318, 104, 17), '#4F9A3C') + pose(rond(360, 104, 18), '#4F9A3C') + T.pic(322, 148, 40)
-c += f'<path d="M398 100V150" stroke="#fff" stroke-width=".7"/>' + T.araignee(398, 158, 24) + pose('M364 96Q390 92 424 96V103Q390 100 364 103Z', '#7A4B2E') + ombre_(302, 250, 18) + T.ecureuil(302, 229, 46) + T.noisette(352, 238, 20) + ombre_(396, 274, 18) + T.fougere(396, 256, 44) + J.papillon(362, 216, 20)
-pages += imagier('Dans la forêt', 'Montre un dessin et dis son nom à voix haute.', c, dict(Bam=(36, 194), Eil=(74, 168), Dännebam=(116, 195), Zelt=(172, 190), Fuuss=(48, 250), Kéiseker=(122, 243), Champignon=(172, 250), Eechel=(26, 285), Blat=(84, 285), Schleek=(146, 283), Réi=(262, 192), Spiecht=(332, 198), Spann=(398, 173), Kaweechelchen=(302, 254), Hieselnoss=(352, 251), Far=(394, 278)),
+c += f'<path d="M398 100V150" stroke="#fff" stroke-width=".7"/>' + T.araignee(398, 158, 24) + pose('M364 96Q390 92 424 96V103Q390 100 364 103Z', '#7A4B2E') + ombre_(302, 250, 18) + T.ecureuil(302, 229, 46) + T.noisette(357, 238, 20) + ombre_(398, 262, 17) + T.fougere(398, 244, 42) + J.papillon(362, 216, 20)
+pages += imagier('Dans la forêt', 'Montre un dessin et dis son nom à voix haute.', c, dict(Bam=(36, 194), Eil=(74, 168), Dännebam=(116, 195), Zelt=(172, 190), Fuuss=(48, 250), Kéiseker=(122, 243), Champignon=(172, 250), Eechel=(90, 234), Blat=(84, 274), Schleek=(138, 273), Réi=(262, 192), Spiecht=(332, 198), Spann=(398, 173), Kaweechelchen=(302, 254), Hieselnoss=(357, 251), Far=(398, 266)),
     "<b>À toi !</b> Qui fait « toc, toc, toc » sur le tronc ? Et qui sort seulement la nuit ?", f"{ph('d' + chr(39) + 'Kanner hunn um Bëschwee e Réi erbléckst')}<br>Les enfants ont aperçu un chevreuil sur le chemin.")
 
 # 6 la carte
@@ -59,7 +59,7 @@ pages.append('<div class="ouv">' + bandeau(104, pos='0% 55%') + ouverture(GESTE[
  + boite(12, 206, 120, 33, '<p style="margin-bottom:0"><b>Combien de lettres a le mot Pad ?</b></p><div class="ch lant">' + ''.join(f'<div>{x}<i></i></div>' for x in (nb(2, 'zwee', 'deux'), nb(3, 'dräi', 'trois'), nb(4, 'véier', 'quatre'))) + '</div>')
  + boite(138, 206, 60, 33, f"""<div class="gros" style="font-size:20pt">de Pad</div><div class="gsens" style="margin:0 0 1mm;font-size:12pt;line-height:1.1">le sentier</div><p style="margin:0;font-size:10.4pt;line-height:1.16">{ph("de Pad an eisem Gaart huet d'Form vun engem S")}<br>Dans notre jardin, le sentier a la forme d'un S.</p>""")
  + boite(12, 242, 116, 38, flashcode('n05', 'Pad') + "<h3>Prends la carte !</h3><p style='margin:0 0 1.4mm'>Dans l'application, ouvre ton carnet, touche <b>Recevoir</b> et vise ce code.</p><p style='margin:0'>Ou gagne-la en jouant à <b>Wuertplaz</b>.</p>", 'enc', 'font-size:12.2pt;line-height:1.22')
- + boite(134, 246, 64, 34, '<h3>Dessine un sentier en S</h3>', 'cadre'))
+ + boite(134, 246, 64, 34, '<h3>Dessine un sentier</h3>', 'cadre'))
 
 # 7 les sept différences : le campement
 def camp(v):
@@ -108,7 +108,7 @@ pages.append(calendrier('2027-05', 'Tes sorties de mai. Entoure celles qui te fo
     {1: [('Diekirch', "voitures de sport, jusqu'au 16", '')], 2: [('Roeser', 'on court pour la nature', '')], 5: [('Luxembourg', 'djembé parent-enfant, dès 3 ans', '')], 13: [('Esch', 'spectacle de jonglage', '')], 15: [('Niederanven', 'aquarelle pour enfants', '')], 21: [('Useldange', 'concours de fusées', fus)],
      22: [('Niederanven', 'couture pour enfants', aig), ('Diekirch', "marche, jusqu'au 23", '')], 26: [('Differdange', "sculpteurs au travail, jusqu'au 6 juin", '')], 30: [('Schifflange', 'brocante', '')]},
     {9: ('Europadag', eur)},
-    [(f'{ico(eur, 8)} Le 9 mai', "C'est la <b class='rouge'>journée de l'Europe</b>, et un jour férié au Luxembourg. Combien d'étoiles sur le drapeau ? Compte-les !"), (f'{ico(fus, 8)} Le 21 mai', "Des élèves lancent des fusées à Useldange. Compte à rebours : <b class='mt'>dräi, zwee, eent</b>… Pfiou !"),
+    [(f'{ico(eur, 8)} Le 9 mai', "C'est la <b class='rouge'>journée de l'Europe</b>, et un jour férié au Luxembourg. Combien d'étoiles sur le drapeau ? Compte-les !"), (f'{ico(fus, 8)} Le 21 mai', "Des élèves lancent des fusées à Useldange. Compte à rebours : <b class='mt'>dräi</b>, <b class='mt'>zwee</b>, <b class='mt'>eent</b>… Pfiou !"),
      (f'{ico(aig, 8)} Le 22 mai', "À Niederanven, on apprend à coudre. Demande à tes parents s'il faut s'inscrire.")]))
 
 # 14 jo ou nee
@@ -128,6 +128,6 @@ solutions([('6', '<b>dräi</b> (3) lettres.'), ('7', SOL['diff'] + '.'), ('8', S
 
 # 16 pour les parents : nombre de touches compté par magazine/clavier.js le 2026-12-27 (à recompter si la phrase change)
 photo = '<rect width="60" height="30" fill="#BFE6F7"/><rect y="20" width="60" height="10" fill="#5E9A3C"/>' + T.ecureuil(26, 14, 24) + T.gland(42, 19, 9)
-pages.append(parents('n05', 'mellerdall_haut', 'Marchez, puis écrivez.', "Une chasse au trésor en forêt, un domino, des feuilles à faire sécher. Et pour écrire en luxembourgeois, votre téléphone peut vous aider.", 'Léa', pp(LEA, 0, 0, 1), photo, "@ECRAN@",
-    'Léa a photographié un écureuil. Répondez :', "D'Kaweechelchen huet eng Eechel fonnt.", 0, "Um Waasser, au bord de l'eau", '<b>Et toi ?</b> Une lettre manque ! Trouve-la sur le clavier.', [('Kéiseker', 'é'), ('Dännebam', 'ä'), ('Bësch', 'ë')]))
+pages.append(parents('n05', 'mellerdall_haut', 'Marchez, puis écrivez.', "Une chasse au trésor en forêt, un domino, des feuilles à faire sécher. Et pour écrire en luxembourgeois, votre téléphone peut vous aider.", 'Léa', pp(LEA, 0, 0, 1), photo, "D'Kaweechelchen <u>h</u>",
+    'Léa a photographié un écureuil. Répondez :', "D'Kaweechelchen huet eng Eechel fonnt.", 22, "Um Waasser, au bord de l'eau", '<b>Et toi ?</b> Une lettre manque ! Trouve-la sur le clavier.', [('Kéiseker', 'é'), ('Dännebam', 'ä'), ('Bësch', 'ë')]))
 E.ecrire(ICI, 'Wuertschatz n° 5, Am Bësch', 'Wuertschatz · n° 5')

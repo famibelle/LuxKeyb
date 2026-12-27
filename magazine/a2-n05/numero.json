@@ -1,0 +1,11 @@
+{
+ "titre": "Wuertschatz A2 n° 5 : Sport",
+ "description": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 5, mai 2027 : courir, nager, perdre un match, et les verbes qui se coupent en deux.",
+ "site": {
+  "titre": "Sport", "mois": "mai 2027",
+  "resume": "Courir, nager, crier au bord du terrain : de quoi parler de sport, même sans en faire. Et une règle pour les verbes qui se coupent en deux.",
+  "points": ["une conversation par messages, avant et après l'effort", "les verbes en deux morceaux : un bout devant, un bout à la fin", "un centre sportif à parcourir en six phrases", "douze cartes à découper pour le sport", "le récit d'un match, du coup de sifflet aux pieds froids", "le calendrier des événements de mai, commune par commune"],
+  "couverture": "Léa et Tom en tenue de ville devant une cascade, avec un ballon, une coupe et un chronomètre",
+  "carte": {"mot": "Sprint", "sens": "le sprint", "lieu": "les Felsmillen, près d'Echternach", "alt": "une ligne argentée entre deux rochers couverts de mousse, dans un cadre d'argent", "jeu": "Wuertplaz"}
+ }
+}

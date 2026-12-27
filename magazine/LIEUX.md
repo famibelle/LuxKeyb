@@ -95,3 +95,8 @@ Compléments d'avril 2027 :
 - **Wollefsschlucht** : nom donné en 1881 par un promeneur de Trèves, avant « Däiwelsschoart » *(extraits, Atlas Obscura et showcaves)* ; petit pont en haut, 900 m depuis le parking Trooskneppchen *(extrait, visitluxembourg.com)*.
 - **Esch-sur-Sûre** : mort de Gottfried IV en 1292, partage, carrière, à l'État depuis 2006, ruines en accès libre : visitluxembourg.com.
 - **Our** : dernière population de moules perlières du pays *(extrait, environnement.public.lu)*.
+
+Compléments de mai 2027 :
+- **Pfaffenthal** (enfants n° 5) : mêmes chiffres qu'au n° 1.
+- **Breedewee** (A1 n° 5) : porte du Grund bâtie en 1632, guide de la Ville *(extrait, luxembourg-city.com)* ; pente moyenne d'environ 12,6 %, imprimé « 12 % » *(extrait, climbfinder.com)* ; vieille ville au patrimoine mondial en 1994 : voir plus haut.
+- **Priedegtstull** : sur le sentier local W3 *(extrait, visitluxembourg.com)*.

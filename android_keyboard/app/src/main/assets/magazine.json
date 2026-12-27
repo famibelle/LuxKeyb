@@ -47,6 +47,17 @@
    "octets": 3617505
   },
   {
+   "id": "n05",
+   "serie": "n",
+   "niveau": "Enfants",
+   "ordre": 0,
+   "titre": "Am Bësch",
+   "numero": "n° 5",
+   "resume": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 5, mai 2027 : les bêtes de la forêt, un domino à découper et un tableau de feuilles.",
+   "pages": 16,
+   "octets": 4418405
+  },
+  {
    "id": "hs2027",
    "serie": "n",
    "niveau": "Enfants",
@@ -100,6 +111,17 @@
    "resume": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 4, avril 2027 : faire ses courses au marché, et le pluriel des noms.",
    "pages": 16,
    "octets": 6092888
+  },
+  {
+   "id": "a1-n05",
+   "serie": "a1",
+   "niveau": "A1",
+   "ordre": 1,
+   "titre": "Doheem",
+   "numero": "n° 5",
+   "resume": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 5, mai 2027 : la maison, les meubles, et les petits mots pour dire où sont les choses.",
+   "pages": 16,
+   "octets": 5065870
   },
   {
    "id": "a1-hs2027",
@@ -157,6 +179,17 @@
    "octets": 4340137
   },
   {
+   "id": "a2-n05",
+   "serie": "a2",
+   "niveau": "A2",
+   "ordre": 2,
+   "titre": "Sport",
+   "numero": "n° 5",
+   "resume": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 5, mai 2027 : courir, nager, perdre un match, et les verbes qui se coupent en deux.",
+   "pages": 16,
+   "octets": 5239519
+  },
+  {
    "id": "a2-hs2027",
    "serie": "a2",
    "niveau": "A2",
@@ -210,6 +243,17 @@
    "resume": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 4, avril 2027 : la forêt, les déchets, le vélo, et la voix passive.",
    "pages": 16,
    "octets": 5181452
+  },
+  {
+   "id": "b1-n05",
+   "serie": "b1",
+   "niveau": "B1",
+   "ordre": 3,
+   "titre": "Eis Sproochen",
+   "numero": "n° 5",
+   "resume": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 5, mai 2027 : l'école, les cours du soir, et l'art de poser une question dans une autre.",
+   "pages": 16,
+   "octets": 5489380
   },
   {
    "id": "b1-hs2027",
