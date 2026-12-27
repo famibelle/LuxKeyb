@@ -25,11 +25,12 @@ import java.io.File
 import java.time.Duration
 
 /**
- * Le chemin des niveaux de bout en bout, dans le vrai hub : la bannière, le
- * chemin, « Jouer » qui ouvre le jeu du niveau à sa difficulté, les étoiles
- * de la partie qui vont au niveau, et le retour au chemin. Les captures ne
- * s'écrivent qu'avec `-Pplanche=<dossier> -PplancheCarnet` ; le parcours,
- * lui, est vérifié à chaque fois.
+ * Le voyage de bout en bout : l'onglet « Mäi Lëtzebuergesch » qui le porte
+ * (76.1.0), « Jouer » qui demande le jeu du niveau dans Spiller, le jeu qui
+ * s'y ouvre à la difficulté du palier, les étoiles de la partie qui vont au
+ * niveau, et le retour qui ramène à l'onglet. Les captures ne s'écrivent
+ * qu'avec `-Pplanche=<dossier> -PplancheCarnet` ; le parcours, lui, est
+ * vérifié à chaque fois.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
@@ -66,29 +67,32 @@ class CaptureCheminTest {
         assertEquals(12, Chemin.actuel(ctx))
 
         val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
-        val hub = SettingsActivity.GamesFragment()
+        // Le voyage est la page de « Mäi Lëtzebuergesch », sous la bande du
+        // niveau : c'est cet onglet qui le porte, plus le hub des jeux.
+        val onglet = SettingsActivity.StatsFragment()
         activite.supportFragmentManager.beginTransaction()
-            .add(android.R.id.content, hub, "hub").commitNow()
-        avancer(500)
+            .add(android.R.id.content, onglet, "stats").commitNow()
+        avancer(1_000)
         val decor = activite.window.decorView
-        capturer(decor, "1_hub.png")
+        val vueChemin = onglet.childFragmentManager.fragments
+            .filterIsInstance<CheminFragment>().single()
+        capturer(decor, "1_onglet.png")
 
-        // La bannière ouvre le chemin.
-        val chemin = hub.javaClass.getDeclaredField("chemin").apply { isAccessible = true }.get(hub)
-        hub.javaClass.declaredMethods.first { it.name == "ouvrirLeJeu" && it.parameterCount == 2 }
-            .apply { isAccessible = true }
-            .invoke(hub, chemin, CheminFragment())
-        avancer(800)
-        val vueChemin = hub.childFragmentManager.fragments.single() as CheminFragment
-        capturer(decor, "2_chemin.png")
-
-        // Un niveau de Kräizwuert, lancé depuis le chemin.
+        // Un niveau de Kräizwuert, lancé depuis le voyage : il demande son
+        // jeu dans Spiller, et le retour est fléché vers cet onglet.
         val niveau = Chemin.NIVEAUX.first {
             it.jeu == Chemin.JeuDuChemin.KRAIZWUERT && it.numero <= 12
         }
         vueChemin.javaClass.getDeclaredMethod("choisir", Int::class.java).apply { isAccessible = true }
             .invoke(vueChemin, niveau.numero)
         appeler(vueChemin, "jouer")
+        avancer(300)
+        assertEquals(niveau.jeu.nom, activite.jeuDemande)
+        assertEquals(SettingsActivity.TAB_STATS, activite.ongletDOrigine)
+
+        val hub = SettingsActivity.GamesFragment()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, hub, "hub").commitNow()
         avancer(1_500)
         val jeu = hub.childFragmentManager.fragments.single()
         assertTrue(jeu is SettingsActivity.CrosswordFragment)
@@ -100,15 +104,12 @@ class CaptureCheminTest {
         Etoiles.noter(ctx, niveau.cle, 3)
         assertEquals(3, Chemin.etoiles(ctx, niveau.numero))
 
-        // Le retour ramène au chemin, et le niveau n'est plus en cours.
+        // Le retour clôt le niveau et rend la main à l'onglet d'origine.
         appeler(hub, "fermerLeJeu")
         avancer(800)
-        assertTrue(hub.childFragmentManager.fragments.single() is CheminFragment)
-        assertEquals(null, Chemin.enCours(ctx))
-        // Puis au choix des jeux.
-        appeler(hub, "fermerLeJeu")
-        avancer(300)
         assertTrue(hub.childFragmentManager.fragments.isEmpty())
+        assertEquals(null, Chemin.enCours(ctx))
+        assertNull(activite.ongletDOrigine)
     }
 
     /**
