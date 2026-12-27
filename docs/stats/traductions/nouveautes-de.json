@@ -1,4 +1,22 @@
 {
+  "77.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Ein Satz auf der Rückseite Ihrer Karten",
+            "texte": "Drehen Sie eine Karte um und lesen Sie das Wort in einem luxemburgischen Satz. Gibt es eine Übersetzung, steht sie direkt darunter, in der Sprache der App. Das Wort ist unterstrichen, damit Sie es auf einen Blick finden."
+          },
+          {
+            "titre": "Auch im vollständigen Eintrag",
+            "texte": "Das Wort ist in allen Beispielsätzen unterstrichen."
+          }
+        ]
+      }
+    ]
+  },
   "77.0.0": {
     "intro": "",
     "sections": [

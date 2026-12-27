@@ -1,9 +1,33 @@
 {
  "genere_le": "2026-12-27",
- "derniere_version": "77.0.0",
+ "derniere_version": "77.1.0",
  "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "77.1.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "An example sentence on the back of your cards",
+       "texte": "Turn a card over and read its word in a Luxembourgish sentence. When a translation exists, it appears just below, in the language of the app. The word is underlined so you can spot it at a glance."
+      },
+      {
+       "titre": "The full entry too",
+       "texte": "The word is underlined in all its example sentences."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.1.0"
+  },
   {
    "version": "77.0.0",
    "date": "2026-12-27",
@@ -140,44 +164,6 @@
    "image_alt": "Three animated views of the journey map, side by side. 1. The Moselle: a barge sails down the river along the vine rows, past the stages Haff Réimech, Gréiwemaacher and Wuermeldeng. 2. The city: the tram crosses the Rout Bréck bridge, disappears behind the stage token and comes out the other side. 3. The Mëllerdall: the phone is shaken, and a flurry of leaves blows across the forest around the stages Bäerdref, Hohllay and Kallektuffquell.",
    "image_legende": "On the journey map the barge sails down the Moselle, the tram crosses the Rout Bréck, and a shake of the phone lifts a flurry of leaves.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.16.0"
-  },
-  {
-   "version": "75.15.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The journey crosses a real country",
-       "texte": "The path in Mäi Lëtzebuergesch is no longer a row of circles on a pastel background, it is a map. An earth trail climbs through the forest, every stage carries the name of a place in Luxembourg, and every region has its own landscape: the beeches of the Guttland, the gorges of the Mëllerdall, the firs of the Éislek, the vine rows of the Musel, the red earth of the Minett and the roofs of the city."
-      },
-      {
-       "titre": "Rivers, bridges and dams",
-       "texte": "The Eisch, the Ernz, the Sûre, the Moselle and the Alzette flow across the map, and wherever the path meets them a wooden bridge is laid. The Stauséi is held by its dam, as at Esch-sur-Sûre, and the Our by the one at Vianden."
-      },
-      {
-       "titre": "The place before the number",
-       "texte": "Under the map, the card now reads “Stage 12 · Mëllerdall”, then the name of the place, then the game to play. The preview card in Mäi Lëtzebuergesch tells you where you are too."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_carte.png",
-     "alt": "Three pictures. 1. “Before”: the “My journey” screen, grey and green circles joined by dots on a pale green background, with no place names, and the card below reading “LEVEL 12 OF 36” then the game Zuelwuert. 2. “Now”: the same screen turned into a map of the country, an earth trail climbing through the forest, one token per stage with the name of its place underneath (Klierf, Veianen, Schéissendëmpel), a river, a wooden bridge, the wooden sign “ÉISLEK”, and the card reading “STAGE 12 · MËLLERDALL” then the place “Schéissendëmpel”. 3. “The Sûre and its dam”: a piece of the map in the Éislek, the river crossed by two bridges, the Stauséi lake held by its dam wall, and the stages Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall and Conzefenn.",
-     "legende": "The path in Mäi Lëtzebuergesch has become a map of Luxembourg, with its places, forests, vineyards, rivers and dams."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_carte.png",
-   "image_alt": "Three pictures. 1. “Before”: the “My journey” screen, grey and green circles joined by dots on a pale green background, with no place names, and the card below reading “LEVEL 12 OF 36” then the game Zuelwuert. 2. “Now”: the same screen turned into a map of the country, an earth trail climbing through the forest, one token per stage with the name of its place underneath (Klierf, Veianen, Schéissendëmpel), a river, a wooden bridge, the wooden sign “ÉISLEK”, and the card reading “STAGE 12 · MËLLERDALL” then the place “Schéissendëmpel”. 3. “The Sûre and its dam”: a piece of the map in the Éislek, the river crossed by two bridges, the Stauséi lake held by its dam wall, and the stages Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall and Conzefenn.",
-   "image_legende": "The path in Mäi Lëtzebuergesch has become a map of Luxembourg, with its places, forests, vineyards, rivers and dams.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
   }
  ]
 }

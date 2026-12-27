@@ -1,4 +1,22 @@
 {
+  "77.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Uma frase no verso das suas cartas",
+            "texte": "Vire uma carta e leia a palavra numa frase em luxemburguês. Com a aplicação em francês, alemão ou inglês, a tradução aparece logo por baixo, quando existe. A palavra está sublinhada para a encontrar num relance."
+          },
+          {
+            "titre": "A ficha completa também",
+            "texte": "A palavra está sublinhada em todas as suas frases de exemplo."
+          }
+        ]
+      }
+    ]
+  },
   "77.0.0": {
     "intro": "",
     "sections": [

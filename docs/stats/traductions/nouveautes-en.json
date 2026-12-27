@@ -1,4 +1,22 @@
 {
+  "77.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "An example sentence on the back of your cards",
+            "texte": "Turn a card over and read its word in a Luxembourgish sentence. When a translation exists, it appears just below, in the language of the app. The word is underlined so you can spot it at a glance."
+          },
+          {
+            "titre": "The full entry too",
+            "texte": "The word is underlined in all its example sentences."
+          }
+        ]
+      }
+    ]
+  },
   "77.0.0": {
     "intro": "",
     "sections": [
