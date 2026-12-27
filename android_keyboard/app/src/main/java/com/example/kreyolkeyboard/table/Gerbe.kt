@@ -158,6 +158,50 @@ object Gerbe {
         }
     }
 
+    /** « mot · sens », le mot en gras (à l'[encre] donnée) ; le mot seul si le sens manque. */
+    fun motEtSens(mot: String, sens: String?, encre: Int? = null): CharSequence =
+        android.text.SpannableString(if (sens.isNullOrBlank()) mot else "$mot · $sens").apply {
+            setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, mot.length, 0)
+            if (encre != null) setSpan(android.text.style.ForegroundColorSpan(encre), 0, mot.length, 0)
+        }
+
+    /** La boîte qui contient toutes les [vues], dans la fenêtre. */
+    fun boite(vues: List<View>): RectF? {
+        val o = IntArray(2)
+        return vues.map {
+            it.getLocationInWindow(o)
+            RectF(o[0].toFloat(), o[1].toFloat(), (o[0] + it.width).toFloat(), (o[1] + it.height).toFloat())
+        }.reduceOrNull { a, b -> a.apply { union(b) } }
+    }
+
+    /**
+     * Soulève les cases d'un mot l'une après l'autre, comme une vague. Rien
+     * en animations réduites. Chaque case revient exactement à sa taille :
+     * une rotation au milieu de la vague ne laisse pas de case grossie.
+     */
+    fun vague(cases: List<View>, anime: Boolean) {
+        if (!anime) return
+        cases.forEachIndexed { i, case ->
+            case.animate().cancel()
+            case.scaleX = 1f
+            case.scaleY = 1f
+            case.animate()
+                .setStartDelay(i * 40L)
+                .scaleX(1.28f).scaleY(1.28f)
+                .setDuration(90)
+                // L'animateur d'une vue garde son dernier interpolateur : sans
+                // celui-ci, la montée de la vague suivante rebondirait.
+                .setInterpolator(DecelerateInterpolator())
+                .withEndAction {
+                    case.animate()
+                        .setStartDelay(0)
+                        .scaleX(1f).scaleY(1f)
+                        .setDuration(150)
+                        .setInterpolator(OvershootInterpolator(3f))
+                }
+        }
+    }
+
     /**
      * L'étiquette d'un mot trouvé (Wuertsich, 70.9.0) : une pastille blanche
      * cernée de [bord] qui surgit au point ([x], [y]) de la fenêtre, se tient

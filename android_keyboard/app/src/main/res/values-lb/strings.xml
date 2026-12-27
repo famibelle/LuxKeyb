@@ -171,7 +171,7 @@
     <string name="serie_niveau_a1_theme">Niveau A1 · %1$s</string>
     <string name="serie_niveau_a2">Niveau A2</string>
     <string name="serie_niveau_a2_theme">Niveau A2 · %1$s</string>
-    <string name="serie_jeux">Déi siwe Spiller</string>
+    <string name="serie_jeux">Déi aacht Spiller</string>
     <string name="serie_paysages">D\'Landschaften</string>
     <string name="series_resume">%1$d vun %2$d Plaze besat. Eng Serie ass komplett, wann all Plaz hir Kaart huet.</string>
     <string name="serie_progression">%1$d / %2$d</string>
@@ -222,7 +222,7 @@
     <string name="album_carte_precedente">Kaart virdrun</string>
     <string name="album_carte_suivante">Nächst Kaart</string>
     <string name="carnet_vide">De Carnet ass eidel.</string>
-    <string name="carnet_vide_explication">All Wuert, dat Dir an engem vun de siwe Spiller gewannt, gëtt eng Kaart a kënnt heihinner. E Wuert fannen, eent roden, eent schreiwen: Déi éischt Kaart ass just ee Spill ewech.</string>
+    <string name="carnet_vide_explication">All Wuert, dat Dir an engem vun den aacht Spiller gewannt, gëtt eng Kaart a kënnt heihinner. E Wuert fannen, eent roden, eent schreiwen: Déi éischt Kaart ass just ee Spill ewech.</string>
     <string name="carnet_mots_dans">%1$s an %2$s</string>
     <plurals name="mots">
         <item quantity="one">%d Wuert</item>
@@ -338,7 +338,7 @@
     <string name="sa_rejouer_2">Nach eng Kéier %1$s spillen</string>
     <string name="sa_votre_dernier_jeu">Äert lescht Spill</string>
     <string name="sa_choisir_un_jeu">E Spill wielen</string>
-    <string name="sa_sept_jeux_pour_apprendre_les">Siwe Spiller, fir d\'Wierder ze léieren</string>
+    <string name="sa_sept_jeux_pour_apprendre_les">Aacht Spiller, fir d\'Wierder ze léieren</string>
     <string name="sa_en_francais_3">op Franséisch: %1$s</string>
     <string name="sa_fini_le_trait_rouge_sous">"🔤  Schluss mam roude Stréch ënner Äre Wierder"</string>
     <string name="sa_la_correction_orthographique_est_coupee">D\'Rechtschreifkorrektur ass an Android ausgeschalt. Maacht se erëm un, fir datt Är lëtzebuergesch Wierder iwwerall erkannt ginn.</string>
@@ -456,7 +456,7 @@
     <string name="sa_le_bouton_en_bas_gauche">De Knäppchen „123“ ënne lénks op der Tastatur wiesselt op d\'Zifferen an déi üblech Symboler. Déi wichtegst Zeechesetzung (Komma, Punkt, Apostroph) bleift direkt op der Buschtawetastatur.</string>
     <string name="sa_mode_chiffres_et_symboles">Modus Zifferen a Symboler</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Wuertschatzspiller</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Siwe Spiller am Tab Spiller loossen Iech d\'Lëtzebuergescht op eng lëschteg Manéier trainéieren:\n\n• 🎲 Wuertsich: d\'Wierder fannen, déi an engem Gitter verstoppt sinn.\n• 🔤 Wuertmix: d\'Buschtawe vun engem Wuert an déi richteg Reiefolleg bréngen.\n• 🟩 Wuertriet: e Wuert mat 5 Buschtawen a 6 Versich roden.\n• 📝 Wuertlück: e richtege Saz ergänzen, an deem e Wuert feelt.\n• 🔢 Zuelwuert: d\'Zuelen vun 0 bis 100 a Buschtawe schreiwen.\n• 🧩 Kräizwuert: e Kräizwuerträtsel, mat den Definitiounen op Franséisch.\n• 🔡 Wuertplaz: déi Wierder vun enger Lëscht an en eidelt Gitter setzen, ganz ouni Definitioun.\n\nAll gewonnent Wuert kënnt an Äre Carnet, an d\'📚 Leitner-Këscht léisst Iech et a méi a méi laangen Ofstänn widderhuelen, bis Dir et kënnt.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Aacht Spiller am Tab Spiller loossen Iech d\'Lëtzebuergescht op eng lëschteg Manéier trainéieren:\n\n• 🎲 Wuertsich: d\'Wierder fannen, déi an engem Gitter verstoppt sinn.\n• 🔤 Wuertmix: d\'Buschtawe vun engem Wuert an déi richteg Reiefolleg bréngen.\n• 🟩 Wuertriet: e Wuert mat 5 Buschtawen a 6 Versich roden.\n• 📝 Wuertlück: e richtege Saz ergänzen, an deem e Wuert feelt.\n• 🔢 Zuelwuert: d\'Zuelen vun 0 bis 100 a Buschtawe schreiwen.\n• 🧩 Kräizwuert: e Kräizwuerträtsel, mat den Definitiounen op Franséisch.\n• 🔡 Wuertplaz: déi Wierder vun enger Lëscht an en eidelt Gitter setzen, ganz ouni Definitioun.\n• 🧵 Fuedem: Buschtawen, déi am Krees leien, verbannen, fir déi verstoppte Wierder ze schreiwen.\n\nAll gewonnent Wuert kënnt an Äre Carnet, an d\'📚 Leitner-Këscht léisst Iech et a méi a méi laangen Ofstänn widderhuelen, bis Dir et kënnt.</string>
     <string name="sa_les_cartes_du_carnet">🃏 D\'Kaarte vum Carnet</string>
     <string name="sa_chaque_mot_gagne_dans_un">All Wuert, dat Dir an engem Spill gewannt, gëtt eng Kaart a kënnt an „Mäi Carnet“ (Tab Spiller). Tippt op eng Kaart, fir se grouss opzemaachen; tippt niewendrun oder wëscht se no uewen oder no ënnen ewech, fir se zouzemaachen.\n\nD\'Biller hei ënnendrënner erklären d\'Kaart „Waasser“ Stéck fir Stéck: All Nummer verweist op d\'Erklärung nom Bild.</string>
     <string name="sa_le_haut_de_la_carte_2">Den ieweschten Deel vun der Kaart</string>
@@ -513,7 +513,7 @@
     <string name="titre_serie_complete">Komplett Serie</string>
     <string name="titre_serie_complete_cond">Eng Serie komplett maachen</string>
     <string name="titre_tour_des_jeux">Tour duerch d\'Spiller</string>
-    <string name="titre_tour_des_jeux_cond">Eng Kaart an all de siwe Spiller gewonnen</string>
+    <string name="titre_tour_des_jeux_cond">Eng Kaart an all den aacht Spiller gewonnen</string>
     <string name="titre_cadeau">Kaddo kritt</string>
     <string name="titre_cadeau_cond">Eng Kaart vun engem aneren Handy kréien</string>
     <string name="titre_papier">Pabeierkaart</string>
@@ -670,10 +670,10 @@
     <string name="sa_ecrivez_les_mots_dans_la">Schreift d\'Wierder no hirer Bedeitung an d\'Gitter</string>
     <string name="sa_casez_les_mots_donnes_dans">Setzt déi virginn Wierder an dat eidelt Gitter</string>
     <string name="sa_tous_les_jeux">"‹  All d\'Spiller"</string>
-    <string name="sa_huit_facons_de_travailler_son">Aacht Manéieren, Äert Lëtzebuergesch ze trainéieren. D\'Leitner-Këscht mécht Är geléiert Kaarten op. D\'Wuertschatzspiller ginn déi franséisch Iwwersetzung vun de Wierder, am Moment, wou se d\'Äntwert net verréit; Zuelwuert dréint sech ëm d\'Schreiwe vun Zuelen, Kräizwuert ass dat eenzegt, an deem een d\'Wierder selwer schreift, a Wuertplaz dat eenzegt, dat een ouni d\'Sprooch ze kënne spille kann. All fëllen deeselwechte Carnet.</string>
+    <string name="sa_huit_facons_de_travailler_son">Néng Manéieren, Äert Lëtzebuergesch ze trainéieren. D\'Leitner-Këscht mécht Är geléiert Kaarten op. D\'Wuertschatzspiller ginn déi franséisch Iwwersetzung vun de Wierder, am Moment, wou se d\'Äntwert net verréit; Zuelwuert dréint sech ëm d\'Schreiwe vun Zuelen, Kräizwuert ass dat eenzegt, an deem een d\'Wierder selwer schreift, a Wuertplaz dat eenzegt, dat een ouni d\'Sprooch ze kënne spille kann. All fëllen deeselwechte Carnet.</string>
     <string name="sa_ouvrir">"Opmaachen  ›"</string>
     <string name="sa_les_mots_que_vous_gagnez">D\'Wierder, déi Dir gewannt, gi Kaarten.</string>
-    <string name="sa_les_sept_jeux_versent">All siwe Spiller fëllen en.</string>
+    <string name="sa_les_sept_jeux_versent">All aacht Spiller fëllen en.</string>
     <string name="sa_jeux">"   %1$s/%2$s Spiller"</string>
     <string name="sa_guide">"📖  Ufank"</string>
     <string name="sa_propos">"ℹ️  Iwwer d\'App"</string>
@@ -1074,7 +1074,7 @@
     <string name="visite_reglages_titre">Astellunge vun der Tastatur</string>
     <string name="visite_reglages_texte">Tippt op d\'Zännrad: Toun a Vibratioun vun den Tasten, Design, Disposition vun de Buschtawen, Virschléi. Alles gëtt hei agestallt, net an den Astellunge vum Telefon.</string>
     <string name="visite_jeux_titre">Spiller</string>
-    <string name="visite_jeux_texte">Siwe kleng Spiller, fir lëtzebuergesch Wierder ze léieren: Wierder sichen, Kräizwierder, Sätz mat Lücken, Zuelen… Tippt op e Spill, fir ze spillen.</string>
+    <string name="visite_jeux_texte">Aacht kleng Spiller, fir lëtzebuergesch Wierder ze léieren: Wierder sichen, Kräizwierder, Sätz mat Lücken, Zuelen… Tippt op e Spill, fir ze spillen.</string>
     <string name="visite_carnet_titre">Mäi Carnet, Är Kaarten</string>
     <string name="visite_carnet_texte">All Wuert, dat Dir an engem Spill fannt, gëtt eng Kaart, déi hei gesammelt gëtt. Tippt op „Opmaachen“: do waart e Rondgang duerch d\'Kaarten op Iech.</string>
     <string name="visite_dico_titre">Wierderbuch</string>
@@ -1223,7 +1223,7 @@
     <string name="accueil_jouer">SPILLEN</string>
     <string name="accueil_tous_les_jeux">all 8 Spiller ›</string>
     <string name="spiller_accroche">All gewonne Partie gëtt eng Kaart.</string>
-    <string name="spiller_les_jeux">DÉI AACHT SPILLER</string>
+    <string name="spiller_les_jeux">DÉI NÉNG SPILLER</string>
     <!-- Le clavier endormi (74.2.0) -->
     <string name="reveil_titre">Är Tastatur schléift</string>
     <string name="reveil_sous_titre">si ass et net, déi opgeet, wann Dir schreift</string>
@@ -1242,4 +1242,32 @@
     <string name="reveil_note_bas_activer">Den Android weist dann eng Warnung: si ass fir all Tastatur d\'selwecht.</string>
     <string name="reveil_action_activer">Aktivéieren</string>
     <string name="sa_configuration_du_clavier">Tastatur ariichten</string>
+
+    <!-- Fuedem : des lettres en rond, reliées d'un trait. -->
+    <string name="fuedem_resume">Verbannt d\'Buschtawen, fir déi verstoppte Wierder ze schreiwen</string>
+    <string name="fuedem_regles">All déi verstoppte Wierder gi mat de Buschtawe vun der Schifertafel geschriwwen, all Buschtaf zielt just eemol pro Wuert. Leet de Fanger op e Buschtaf an zitt bis op déi nächst, an der Reiefolleg: D\'Wuert gëllt, wann Dir de Fanger hieft. Gitt zréck, fir de leschte Buschtaf ewechzehuelen.\n\nDir kënnt och op ee Buschtaf nom anere tippen, an dann nach eng Kéier op de leschten.\n\nD\'Band seet, wat dat gesichte Wuert bedeit. Tippt op eng aner Rei, fir hir Bedeitung ze liesen.\n\n„Hiweis“ schreift ee Buschtaf vum gewielte Wuert. „Mëschen“ ännert d\'Reiefolleg vun de Buschtawen. E Feeler kascht näischt.\n\nD\'Tafel weist all d\'Buschtawe grouss: Ëm déi grouss Buschtawe vun den Nimm braucht Dir Iech net ze këmmeren. Awer ä, ë, é, ö an ü sinn eege Buschtawen.\n\nAll Wuert, dat Dir fannt, kënnt an Äre Carnet, och wann et net gefrot war. E Wuert, dat d\'Hiweiser ganz geschriwwen hunn, gëtt keng Kaart.</string>
+    <string name="etoiles_regle_fuedem">Stären: dräi fir e Gitter ouni Hiweis, zwee mat engem oder zwee Hiweiser, ee wann et méi sinn. Äert bescht Resultat steet um Knäppchen vum Schwieregkeetsgrad.</string>
+    <string name="fuedem_melanger">Mëschen</string>
+    <string name="fuedem_sens">%1$d Buschtawen: %2$s</string>
+    <string name="fuedem_en_plus">E Wuert méi!</string>
+    <string name="fuedem_deja">Scho fonnt:</string>
+    <string name="fuedem_inconnu">„%1$s“ ass net am Gitter</string>
+    <string name="fuedem_preparation">D\'Wierder kommen…</string>
+    <string name="fuedem_illisible">D\'Wierder vum Spill konnten net gelies ginn.</string>
+    <string name="fuedem_lettre_reliee">%1$s, verbonnen op der Plaz %2$d</string>
+    <string name="fuedem_mot_cache">Wuert mat %1$d Buschtawen</string>
+    <string name="fuedem_mot_commence">Wuert mat %1$d Buschtawen, fänkt mat %2$s un</string>
+    <string name="fuedem_encore">Gitter fäerdeg</string>
+    <string name="fuedem_bilan_aucun">Dës Kéier kee Wuert verbonnen.</string>
+    <string name="fuedem_bilan_complet">D\'Gitter ass komplett.</string>
+    <string name="fuedem_case_en_plus">Extra Wierder</string>
+    <string name="fuedem_case_neuves">Nei Kaarten</string>
+    <plurals name="fuedem_mots_en_plus">
+        <item quantity="one">%d extra Wuert</item>
+        <item quantity="other">%d extra Wierder</item>
+    </plurals>
+    <plurals name="fuedem_bilan_en_plus">
+        <item quantity="one">D\'Gitter ass komplett, mat %d extra Wuert.</item>
+        <item quantity="other">D\'Gitter ass komplett, mat %d extra Wierder.</item>
+    </plurals>
 </resources>

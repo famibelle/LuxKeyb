@@ -13,7 +13,7 @@ import java.io.BufferedReader
 import java.io.InputStreamReader
 
 /**
- * Les sept jeux, du point de vue du carnet.
+ * Les huit jeux, du point de vue du carnet.
  *
  * Une carte porte **le ou les jeux où elle a été gagnée**, et c'est la seule
  * chose que le carnet sait de sa provenance. L'identifiant court est ce qui
@@ -76,10 +76,18 @@ enum class JeuCarte(
      * ramassés ailleurs y seraient faux. Le vert mousse n'est porté par
      * aucun autre jeu, et le blanc s'y lit à 5,84:1.
      */
-    VOYAGE("vy", "Voyage", "🗺️", 0xFF4E6E2E.toInt());
+    VOYAGE("vy", "Voyage", "🗺️", 0xFF4E6E2E.toInt()),
 
     /**
-     * Le nom affiché. Les sept jeux gardent leur nom luxembourgeois dans toutes
+     * Un vrai jeu, le huitième, rangé en fin de liste parce qu'il est venu
+     * après les provenances ci-dessus : les cartes gagnées stockent les
+     * identifiants, et l'ordre de cette liste est celui des compteurs. Le
+     * blanc se lit à 7,24:1 sur son ardoise.
+     */
+    FUEDEM("fu", "Fuedem", "🧵", 0xFF455A64.toInt());
+
+    /**
+     * Le nom affiché. Les huit jeux gardent leur nom luxembourgeois dans toutes
      * les langues ; la bienvenue et le cadeau, qui ne sont pas des jeux, se
      * traduisent.
      */
@@ -110,7 +118,7 @@ enum class JeuCarte(
         private val PAR_ID = values().associateBy { it.id }
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
-        /** Les sept vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
+        /** Les huit vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
         val JEUX: List<JeuCarte> = values().filter { it !in setOf(ACCUEIL, CADEAU, PAPIER, AVENT, MOT_DU_JOUR, SURPRISE, VOYAGE) }
     }
 }

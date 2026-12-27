@@ -171,7 +171,7 @@
     <string name="serie_niveau_a1_theme">Nível A1 · %1$s</string>
     <string name="serie_niveau_a2">Nível A2</string>
     <string name="serie_niveau_a2_theme">Nível A2 · %1$s</string>
-    <string name="serie_jeux">Os sete jogos</string>
+    <string name="serie_jeux">Os oito jogos</string>
     <string name="serie_paysages">As paisagens</string>
     <string name="series_resume">%1$d de %2$d lugares preenchidos. Uma série fica completa quando cada lugar tem a sua carta.</string>
     <string name="serie_progression">%1$d / %2$d</string>
@@ -222,7 +222,7 @@
     <string name="album_carte_precedente">Carta anterior</string>
     <string name="album_carte_suivante">Carta seguinte</string>
     <string name="carnet_vide">A coleção está vazia.</string>
-    <string name="carnet_vide_explication">Cada palavra ganha num dos sete jogos torna-se uma carta e é acrescentada aqui. Encontre uma palavra, adivinhe uma, escreva uma: a primeira carta está a um jogo de distância.</string>
+    <string name="carnet_vide_explication">Cada palavra ganha num dos oito jogos torna-se uma carta e é acrescentada aqui. Encontre uma palavra, adivinhe uma, escreva uma: a primeira carta está a um jogo de distância.</string>
     <string name="carnet_mots_dans">%1$s em %2$s</string>
     <plurals name="mots">
         <item quantity="one">%d palavra</item>
@@ -338,7 +338,7 @@
     <string name="sa_rejouer_2">Jogar outra vez %1$s</string>
     <string name="sa_votre_dernier_jeu">O seu último jogo</string>
     <string name="sa_choisir_un_jeu">Escolher um jogo</string>
-    <string name="sa_sept_jeux_pour_apprendre_les">Sete jogos para aprender palavras</string>
+    <string name="sa_sept_jeux_pour_apprendre_les">Oito jogos para aprender palavras</string>
     <string name="sa_en_francais_3">em português: %1$s</string>
     <string name="sa_fini_le_trait_rouge_sous">"🔤  Acabou o traço vermelho debaixo das suas palavras"</string>
     <string name="sa_la_correction_orthographique_est_coupee">A correção ortográfica está desligada no Android. Volte a ligá-la para que as suas palavras luxemburguesas sejam reconhecidas em todo o lado.</string>
@@ -456,7 +456,7 @@
     <string name="sa_le_bouton_en_bas_gauche">O botão «123» no canto inferior esquerdo do teclado muda para os números e símbolos habituais. A pontuação básica (vírgula, ponto, apóstrofo) continua acessível diretamente no teclado de letras.</string>
     <string name="sa_mode_chiffres_et_symboles">Modo de números e símbolos</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Jogos de vocabulário</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Sete jogos, reunidos no separador Spiller, põem o luxemburguês a trabalhar de forma divertida:\n\n• 🎲 Wuertsich: encontrar as palavras escondidas numa grelha.\n• 🔤 Wuertmix: pôr por ordem as letras de uma palavra.\n• 🟩 Wuertriet: adivinhar uma palavra de 5 letras em 6 tentativas.\n• 📝 Wuertlück: completar uma frase verdadeira a que falta uma palavra.\n• 🔢 Zuelwuert: escrever por extenso os números de 0 a 100.\n• 🧩 Kräizwuert: palavras cruzadas, com as definições em português.\n• 🔡 Wuertplaz: encaixar numa grelha vazia as palavras dadas numa lista, sem nenhuma definição.\n\nCada palavra ganha entra na sua coleção, e a 📚 Caixa de Leitner fá-lo revê-la a intervalos cada vez mais longos, até ficar aprendida.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Oito jogos, reunidos no separador Spiller, põem o luxemburguês a trabalhar de forma divertida:\n\n• 🎲 Wuertsich: encontrar as palavras escondidas numa grelha.\n• 🔤 Wuertmix: pôr por ordem as letras de uma palavra.\n• 🟩 Wuertriet: adivinhar uma palavra de 5 letras em 6 tentativas.\n• 📝 Wuertlück: completar uma frase verdadeira a que falta uma palavra.\n• 🔢 Zuelwuert: escrever por extenso os números de 0 a 100.\n• 🧩 Kräizwuert: palavras cruzadas, com as definições em português.\n• 🔡 Wuertplaz: encaixar numa grelha vazia as palavras dadas numa lista, sem nenhuma definição.\n• 🧵 Fuedem: ligar com um traço as letras dispostas em círculo para escrever as palavras escondidas.\n\nCada palavra ganha entra na sua coleção, e a 📚 Caixa de Leitner fá-lo revê-la a intervalos cada vez mais longos, até ficar aprendida.</string>
     <string name="sa_les_cartes_du_carnet">🃏 As cartas da coleção</string>
     <string name="sa_chaque_mot_gagne_dans_un">Cada palavra ganha num jogo torna-se uma carta, guardada em «Mäi Carnet» (separador Spiller). Toque numa carta para a abrir em grande; toque ao lado, ou afaste-a deslizando para cima ou para baixo, para a fechar.\n\nAs imagens abaixo explicam a carta «Waasser» (a água) parte a parte: cada número remete para a explicação a seguir à imagem.</string>
     <string name="sa_le_haut_de_la_carte_2">A parte de cima da carta</string>
@@ -513,7 +513,7 @@
     <string name="titre_serie_complete">Série completa</string>
     <string name="titre_serie_complete_cond">Completar uma série</string>
     <string name="titre_tour_des_jeux">Volta aos jogos</string>
-    <string name="titre_tour_des_jeux_cond">Uma carta ganha em cada um dos sete jogos</string>
+    <string name="titre_tour_des_jeux_cond">Uma carta ganha em cada um dos oito jogos</string>
     <string name="titre_cadeau">Presente recebido</string>
     <string name="titre_cadeau_cond">Receber uma carta de outro telemóvel</string>
     <string name="titre_papier">Carta de papel</string>
@@ -670,10 +670,10 @@
     <string name="sa_ecrivez_les_mots_dans_la">Escreva as palavras na grelha, a partir do sentido</string>
     <string name="sa_casez_les_mots_donnes_dans">Encaixe as palavras dadas na grelha vazia</string>
     <string name="sa_tous_les_jeux">"‹  Todos os jogos"</string>
-    <string name="sa_huit_facons_de_travailler_son">Oito maneiras de praticar o seu luxemburguês. A Caixa de Leitner dá acesso às cartas que estudou. Os jogos de vocabulário dão a tradução das palavras, no momento em que ela não revela a resposta; o Zuelwuert trata da escrita dos números, o Kräizwuert é o único em que se escrevem as palavras, e o Wuertplaz o único que se joga sem saber a língua. Todos alimentam a mesma coleção.</string>
+    <string name="sa_huit_facons_de_travailler_son">Nove maneiras de praticar o seu luxemburguês. A Caixa de Leitner dá acesso às cartas que estudou. Os jogos de vocabulário dão a tradução das palavras, no momento em que ela não revela a resposta; o Zuelwuert trata da escrita dos números, o Kräizwuert é o único em que se escrevem as palavras, e o Wuertplaz o único que se joga sem saber a língua. Todos alimentam a mesma coleção.</string>
     <string name="sa_ouvrir">"Abrir  ›"</string>
     <string name="sa_les_mots_que_vous_gagnez">As palavras que ganha tornam-se cartas.</string>
-    <string name="sa_les_sept_jeux_versent">Os sete jogos alimentam-na.</string>
+    <string name="sa_les_sept_jeux_versent">Os oito jogos alimentam-na.</string>
     <string name="sa_jeux">"   %1$s/%2$s jogos"</string>
     <string name="sa_guide">"📖  Guia"</string>
     <string name="sa_propos">"ℹ️  Acerca de"</string>
@@ -1074,7 +1074,7 @@
     <string name="visite_reglages_titre">Definições do teclado</string>
     <string name="visite_reglages_texte">Toque na roda dentada: som e vibração das teclas, tema, disposição das letras, sugestões. Tudo se define aqui, e não nas definições do telemóvel.</string>
     <string name="visite_jeux_titre">Spiller, os jogos</string>
-    <string name="visite_jeux_texte">Sete pequenos jogos para aprender palavras em luxemburguês: sopa de letras, palavras cruzadas, frases com lacunas, números… Toque num jogo para jogar.</string>
+    <string name="visite_jeux_texte">Oito pequenos jogos para aprender palavras em luxemburguês: sopa de letras, palavras cruzadas, frases com lacunas, números… Toque num jogo para jogar.</string>
     <string name="visite_carnet_titre">Mäi Carnet, as suas cartas</string>
     <string name="visite_carnet_texte">Cada palavra encontrada num jogo torna-se uma carta, guardada aqui. Toque em «Abrir»: espera-o lá uma visita às cartas.</string>
     <string name="visite_dico_titre">Wierderbuch, o dicionário</string>
@@ -1223,7 +1223,7 @@
     <string name="accueil_jouer">JOGAR</string>
     <string name="accueil_tous_les_jeux">os 8 jogos ›</string>
     <string name="spiller_accroche">Cada partida ganha dá uma carta.</string>
-    <string name="spiller_les_jeux">OS OITO JOGOS</string>
+    <string name="spiller_les_jeux">OS NOVE JOGOS</string>
     <!-- Le clavier endormi (74.2.0) -->
     <string name="reveil_titre">O seu teclado está a dormir</string>
     <string name="reveil_sous_titre">não é ele que se abre quando escreve</string>
@@ -1242,4 +1242,32 @@
     <string name="reveil_note_bas_activer">O Android mostra então um aviso: é o mesmo para todos os teclados.</string>
     <string name="reveil_action_activer">Ativar</string>
     <string name="sa_configuration_du_clavier">Configuração do teclado</string>
+
+    <!-- Fuedem : des lettres en rond, reliées d'un trait. -->
+    <string name="fuedem_resume">Ligue as letras para escrever as palavras escondidas</string>
+    <string name="fuedem_regles">Todas as palavras escondidas se escrevem com as letras da ardósia, cada uma usada só uma vez por palavra. Pouse o dedo numa letra e deslize até às seguintes, por ordem: a palavra é proposta quando levanta o dedo. Volte atrás para desfazer a última letra.\n\nTambém pode tocar nas letras uma a uma e depois tocar de novo na última.\n\nA faixa dá o sentido da palavra a encontrar. Toque noutra fila de casas para ler o dela.\n\n«Pista» escreve uma letra da palavra escolhida. «Baralhar» muda a ordem das letras. Um erro não custa nada.\n\nA ardósia mostra todas as letras em maiúsculas: não precisa de pensar na maiúscula dos nomes. Já ä, ë, é, ö e ü são letras à parte.\n\nCada palavra encontrada entra na sua coleção, mesmo que não fosse pedida. Uma palavra escrita inteiramente pelas pistas não dá carta.\n\n«Fuedem» quer dizer «fio».</string>
+    <string name="etoiles_regle_fuedem">Estrelas: três para uma grelha terminada sem pistas, duas com uma ou duas pistas, uma para além disso. O seu melhor resultado aparece no botão da dificuldade.</string>
+    <string name="fuedem_melanger">Baralhar</string>
+    <string name="fuedem_sens">%1$d letras: %2$s</string>
+    <string name="fuedem_en_plus">Uma palavra extra!</string>
+    <string name="fuedem_deja">Já encontrada:</string>
+    <string name="fuedem_inconnu">«%1$s» não está na grelha</string>
+    <string name="fuedem_preparation">As palavras estão a chegar…</string>
+    <string name="fuedem_illisible">Não foi possível ler as palavras do jogo.</string>
+    <string name="fuedem_lettre_reliee">%1$s, ligada na posição %2$d</string>
+    <string name="fuedem_mot_cache">Palavra de %1$d letras</string>
+    <string name="fuedem_mot_commence">Palavra de %1$d letras, começa por %2$s</string>
+    <string name="fuedem_encore">Grelha terminada</string>
+    <string name="fuedem_bilan_aucun">Nenhuma palavra ligada desta vez.</string>
+    <string name="fuedem_bilan_complet">A grelha está completa.</string>
+    <string name="fuedem_case_en_plus">Palavras extra</string>
+    <string name="fuedem_case_neuves">Cartas novas</string>
+    <plurals name="fuedem_mots_en_plus">
+        <item quantity="one">%d palavra extra</item>
+        <item quantity="other">%d palavras extra</item>
+    </plurals>
+    <plurals name="fuedem_bilan_en_plus">
+        <item quantity="one">A grelha está completa, com %d palavra extra.</item>
+        <item quantity="other">A grelha está completa, com %d palavras extra.</item>
+    </plurals>
 </resources>

@@ -175,7 +175,7 @@
     <string name="serie_niveau_a1_theme">Level A1 · %1$s</string>
     <string name="serie_niveau_a2">Level A2</string>
     <string name="serie_niveau_a2_theme">Level A2 · %1$s</string>
-    <string name="serie_jeux">The seven games</string>
+    <string name="serie_jeux">The eight games</string>
     <string name="serie_paysages">The landscapes</string>
     <string name="series_resume">%1$d of %2$d places filled. Each series is complete when every place holds a card.</string>
     <string name="serie_progression">%1$d / %2$d</string>
@@ -226,7 +226,7 @@
     <string name="album_carte_precedente">Previous card</string>
     <string name="album_carte_suivante">Next card</string>
     <string name="carnet_vide">The collection is empty.</string>
-    <string name="carnet_vide_explication">Every word you win in one of the seven games becomes a card and is added here. Find a word, guess one, write one: your first card is one game away.</string>
+    <string name="carnet_vide_explication">Every word you win in one of the eight games becomes a card and is added here. Find a word, guess one, write one: your first card is one game away.</string>
     <string name="carnet_mots_dans">%1$s in %2$s</string>
     <plurals name="mots">
         <item quantity="one">%d word</item>
@@ -342,7 +342,7 @@
     <string name="sa_rejouer_2">Play %1$s again</string>
     <string name="sa_votre_dernier_jeu">Your last game</string>
     <string name="sa_choisir_un_jeu">Choose a game</string>
-    <string name="sa_sept_jeux_pour_apprendre_les">Seven games to learn words</string>
+    <string name="sa_sept_jeux_pour_apprendre_les">Eight games to learn words</string>
     <string name="sa_en_francais_3">in English: %1$s</string>
     <string name="sa_fini_le_trait_rouge_sous">"🔤  No more red lines under your words"</string>
     <string name="sa_la_correction_orthographique_est_coupee">Spell checking is turned off in Android. Turn it back on so your Luxembourgish words are recognised everywhere.</string>
@@ -460,7 +460,7 @@
     <string name="sa_le_bouton_en_bas_gauche">The “123” button at the bottom left of the keyboard switches to numbers and common symbols. Basic punctuation (comma, full stop, apostrophe) stays available directly on the letter keyboard.</string>
     <string name="sa_mode_chiffres_et_symboles">Numbers and symbols mode</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Vocabulary games</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Seven games, gathered in the Spiller tab, help you practise Luxembourgish while having fun:\n\n• 🎲 Wuertsich: find the words hidden in a grid.\n• 🔤 Wuertmix: put the letters of a word back in order.\n• 🟩 Wuertriet: guess a 5-letter word in 6 tries.\n• 📝 Wuertlück: complete a real sentence that is missing a word.\n• 🔢 Zuelwuert: write out the numbers from 0 to 100 in words.\n• 🧩 Kräizwuert: a crossword, with clues in English.\n• 🔡 Wuertplaz: fit the listed words into an empty grid, with no clues at all.\n\nEvery word you win goes into your collection, and the 📚 Leitner box has you review it at longer and longer intervals, until it is learnt.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Eight games, gathered in the Spiller tab, help you practise Luxembourgish while having fun:\n\n• 🎲 Wuertsich: find the words hidden in a grid.\n• 🔤 Wuertmix: put the letters of a word back in order.\n• 🟩 Wuertriet: guess a 5-letter word in 6 tries.\n• 📝 Wuertlück: complete a real sentence that is missing a word.\n• 🔢 Zuelwuert: write out the numbers from 0 to 100 in words.\n• 🧩 Kräizwuert: a crossword, with clues in English.\n• 🔡 Wuertplaz: fit the listed words into an empty grid, with no clues at all.\n• 🧵 Fuedem: join the letters set in a circle to write the hidden words.\n\nEvery word you win goes into your collection, and the 📚 Leitner box has you review it at longer and longer intervals, until it is learnt.</string>
     <string name="sa_les_cartes_du_carnet">🃏 The collection cards</string>
     <string name="sa_chaque_mot_gagne_dans_un">Every word won in a game becomes a card, kept in “Mäi Carnet” (Spiller tab). Tap a card to open it full size; tap beside it, or flick it up or down, to close it.\n\nThe images below go through the “Waasser” (water) card part by part: each number points to the explanation after the image.</string>
     <string name="sa_le_haut_de_la_carte_2">The top of the card</string>
@@ -517,7 +517,7 @@
     <string name="titre_serie_complete">Complete series</string>
     <string name="titre_serie_complete_cond">Complete a series</string>
     <string name="titre_tour_des_jeux">Round of the games</string>
-    <string name="titre_tour_des_jeux_cond">A card won in each of the seven games</string>
+    <string name="titre_tour_des_jeux_cond">A card won in each of the eight games</string>
     <string name="titre_cadeau">Gift received</string>
     <string name="titre_cadeau_cond">Receive a card from another phone</string>
     <string name="titre_papier">Paper card</string>
@@ -674,10 +674,10 @@
     <string name="sa_ecrivez_les_mots_dans_la">Write the words in the grid, from their meaning</string>
     <string name="sa_casez_les_mots_donnes_dans">Fit the given words into the empty grid</string>
     <string name="sa_tous_les_jeux">"‹  All games"</string>
-    <string name="sa_huit_facons_de_travailler_son">Eight ways to practise your Luxembourgish. The Leitner box gives you access to the cards you\'ve studied. The vocabulary games give you the translation of the words, at a moment when it doesn\'t give the answer away; Zuelwuert is about spelling numbers, Kräizwuert is the only one where you write the words yourself, and Wuertplaz the only one you can play without knowing the language. They all feed the same collection.</string>
+    <string name="sa_huit_facons_de_travailler_son">Nine ways to practise your Luxembourgish. The Leitner box gives you access to the cards you\'ve studied. The vocabulary games give you the translation of the words, at a moment when it doesn\'t give the answer away; Zuelwuert is about spelling numbers, Kräizwuert is the only one where you write the words yourself, and Wuertplaz the only one you can play without knowing the language. They all feed the same collection.</string>
     <string name="sa_ouvrir">"Open  ›"</string>
     <string name="sa_les_mots_que_vous_gagnez">The words you win become cards.</string>
-    <string name="sa_les_sept_jeux_versent">All seven games feed into it.</string>
+    <string name="sa_les_sept_jeux_versent">All eight games feed into it.</string>
     <string name="sa_jeux">"   %1$s/%2$s games"</string>
     <string name="sa_guide">"📖  Guide"</string>
     <string name="sa_propos">"ℹ️  About"</string>
@@ -1083,7 +1083,7 @@
     <string name="visite_reglages_titre">Keyboard settings</string>
     <string name="visite_reglages_texte">Tap the gear: key sound and vibration, theme, letter layout, suggestions. Everything is set here, not in the phone settings.</string>
     <string name="visite_jeux_titre">Spiller, the games</string>
-    <string name="visite_jeux_texte">Seven little games to learn Luxembourgish words: word search, crosswords, fill-in-the-blank sentences, numbers… Tap a game to play it.</string>
+    <string name="visite_jeux_texte">Eight little games to learn Luxembourgish words: word search, crosswords, fill-in-the-blank sentences, numbers… Tap a game to play it.</string>
     <string name="visite_carnet_titre">Mäi Carnet, your cards</string>
     <string name="visite_carnet_texte">Every word you find in a game becomes a card, kept here. Tap “Open”: a tour of the cards is waiting for you there.</string>
     <string name="visite_dico_titre">Wierderbuch, the dictionary</string>
@@ -1232,7 +1232,7 @@
     <string name="accueil_jouer">PLAY</string>
     <string name="accueil_tous_les_jeux">all 8 games ›</string>
     <string name="spiller_accroche">Every game you win gives a card.</string>
-    <string name="spiller_les_jeux">THE EIGHT GAMES</string>
+    <string name="spiller_les_jeux">THE NINE GAMES</string>
     <!-- Le clavier endormi (74.2.0) -->
     <string name="reveil_titre">Your keyboard is asleep</string>
     <string name="reveil_sous_titre">it is not the one that opens when you write</string>
@@ -1251,4 +1251,32 @@
     <string name="reveil_note_bas_activer">Android then shows a warning: it is the same for every keyboard.</string>
     <string name="reveil_action_activer">Switch it on</string>
     <string name="sa_configuration_du_clavier">Keyboard setup</string>
+
+    <!-- Fuedem : des lettres en rond, reliées d'un trait. -->
+    <string name="fuedem_resume">Join the letters to write the hidden words</string>
+    <string name="fuedem_regles">All the hidden words are written with the letters on the slate, each used only once per word. Put your finger on a letter and slide to the next ones, in order: the word is submitted when you lift your finger. Go back to undo the last letter.\n\nYou can also tap the letters one by one, then tap the last one again.\n\nThe banner gives the meaning of the word to find. Tap another row of boxes to read its meaning.\n\n“Hint” writes one letter of the chosen word. “Shuffle” changes the order of the letters. A mistake costs nothing.\n\nThe slate shows all its letters in capitals, so you need not think about the capital letter of nouns. However, ä, ë, é, ö and ü are letters of their own.\n\nEvery word you find joins your collection, even if it was not asked for. A word written entirely by hints gives no card.\n\n“Fuedem” means “thread”.</string>
+    <string name="etoiles_regle_fuedem">Stars: three for a grid finished without a hint, two with one or two hints, one beyond that. Your best result shows on the difficulty button.</string>
+    <string name="fuedem_melanger">Shuffle</string>
+    <string name="fuedem_sens">%1$d letters: %2$s</string>
+    <string name="fuedem_en_plus">An extra word!</string>
+    <string name="fuedem_deja">Already done:</string>
+    <string name="fuedem_inconnu">“%1$s” is not in the grid</string>
+    <string name="fuedem_preparation">The words are on their way…</string>
+    <string name="fuedem_illisible">The words of this game could not be read.</string>
+    <string name="fuedem_lettre_reliee">%1$s, joined in position %2$d</string>
+    <string name="fuedem_mot_cache">%1$d-letter word</string>
+    <string name="fuedem_mot_commence">%1$d-letter word, starts with %2$s</string>
+    <string name="fuedem_encore">Grid finished</string>
+    <string name="fuedem_bilan_aucun">No word joined this time.</string>
+    <string name="fuedem_bilan_complet">The grid is complete.</string>
+    <string name="fuedem_case_en_plus">Extra words</string>
+    <string name="fuedem_case_neuves">New cards</string>
+    <plurals name="fuedem_mots_en_plus">
+        <item quantity="one">%d extra word</item>
+        <item quantity="other">%d extra words</item>
+    </plurals>
+    <plurals name="fuedem_bilan_en_plus">
+        <item quantity="one">The grid is complete, with %d extra word.</item>
+        <item quantity="other">The grid is complete, with %d extra words.</item>
+    </plurals>
 </resources>
