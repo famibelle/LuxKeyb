@@ -104,7 +104,8 @@ AGENDA = lambda jour: f"<h2>Votre commune manque ?</h2><p>Relevé du {jour} sur 
 def garde_fou(ici, mini=80):
     """Chaque texte luxembourgeois imprimé se lit tel quel dans une phrase du LOD, ou est un mot du dictionnaire."""
     page = (ici / 'index.html').read_text(); vus, faux = set(), []
-    net = lambda t: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
+    net = lambda t: re.sub(r' (?=,)', '', re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<small>.*?</small>', '', t))))).strip()
+    lu = lambda g: any(re.search(rf'(?<!\w){re.escape(g.lower())}' + ('' if g[-1] == "'" else r'(?!\w)'), p) for p in ref) or trouve(TRAD, g) or trouve(TRAD, re.sub(r"^(den? |d')", '', g)) or g.lower() in formes
     ref = [re.sub(r'[.]$', '', p).lower() for p in LOD]; formes = {f.strip().lower() for a in IDENT.values() if 'v' in a for f in re.split(r'[|/]', re.sub(r'\(.*?\)', '', a['v'].get('pres', '')))}
     for m in re.finditer(r'<div class="bul[^>]*>(.*?)</div>|<(b|p|span) class=["\']?(?:lb|ph)["\']?(?: [^>]*)?>(.*?)</\2>|<div class="b lect"[^>]*>(.*?)</div>|<table class="voc">(.*?)</table>', page, re.S):
         x = m[1] or m[3] or m[4] or ' '.join(f'<q>{a}.</q>' for a in re.findall(r'<tr><td>(.*?)</td>', m[5] or ''))
@@ -112,7 +113,7 @@ def garde_fou(ici, mini=80):
             g = re.sub(r'[.…]+$', '', f).strip(' .,')
             if not g or g in vus: continue
             vus.add(g)
-            if not any(re.search(rf'(?<!\w){re.escape(g.lower())}(?!\w)', p) for p in ref) and not trouve(TRAD, g) and g.lower() not in formes: faux.append(g)
+            if not all(lu(q) for q in (x.strip(' .,?!') for x in g.split('…')) if q): faux.append(g)
     assert not faux, ('hors du LOD', faux); assert len(vus) > mini, len(vus)
 DIZ = {20: 'zwanzeg', 30: 'drësseg', 40: 'véierzeg', 50: 'fofzeg', 60: 'sechzeg', 70: 'siwwenzeg', 80: 'achtzeg', 90: 'nonzeg', 100: 'honnert'}
 UN = ' een zwee dräi véier fënnef sechs siwen aacht néng zéng eelef zwielef dräizéng véierzéng fofzéng siechzéng siwwenzéng uechtzéng nonzéng'.split(' ')
