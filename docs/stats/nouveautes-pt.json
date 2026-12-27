@@ -1,9 +1,50 @@
 {
- "genere_le": "2026-12-26",
- "derniere_version": "75.17.0",
- "derniere_date": "2026-12-26",
+ "genere_le": "2026-12-27",
+ "derniere_version": "76.0.0",
+ "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "76.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A revista encheu-se",
+       "texte": "As quatro séries da Wuertschatz têm agora os números 2 a 5, de fevereiro a maio de 2027. Nas crianças: comer, o jardim, a quinta e a floresta. Em A1: o restaurante, a família, o mercado e a casa. Em A2: o médico, o trabalho, a nova casa e o desporto. Em B1: o Carnaval, a vida em linha, a natureza, as nossas línguas e as boas resoluções do número especial. Como antes, um número só é descarregado quando o pedir, e depois lê-se sem rede."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
+  },
+  {
+   "version": "75.18.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Fuedem",
+       "texte": "Un nouveau jeu."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.18.0",
+   "langue": "fr"
+  },
   {
    "version": "75.17.0",
    "date": "2026-12-26",
@@ -125,70 +166,6 @@
    "image_alt": "Dois ecrãs lado a lado. 1. O ecrã inicial: o cartão «PALAVRA DO DIA» mostra a miniatura da carta ganha, a palavra «uleeën», o seu sentido «aménager, établir, placer», a frase do dicionário e a ligação «Abrir a carta «uleeën»». 2. O mesmo ecrã depois de lhe tocar: a carta está aberta em grande, com a sua paisagem, a palavra gravada numa placa, o seu sentido, «ENCONTRADA NA PALAVRA DO DIA» e um botão «Partilhar».",
    "image_legende": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia abre a própria carta ganha.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
-  },
-  {
-   "version": "75.13.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "A aplicação abre-se por inteiro desde a instalação",
-       "texte": "A palavra do dia, as cartas a rever, os jogos, o dicionário e a revista só apareciam depois de o teclado estar ativado e escolhido. Estão lá desde o primeiro arranque, e a barra de baixo também."
-      },
-      {
-       "titre": "Uma só coisa a fazer para acordar o teclado",
-       "texte": "Enquanto não for ele a abrir-se quando escreve, o cartão «O seu teclado dorme» fica no topo do ecrã inicial, com o botão que abre o ecrã certo do Android e a linha a tocar, desenhada."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_accueil_complet.png",
-     "alt": "Dois ecrãs iniciais lado a lado. 1. Antes: sem cabeçalho nem barra de navegação em baixo, apenas o cartão «Configuração rápida» a 0/3 com os seus três passos, um campo de experiência e uma faixa azul «Gosta? Instale-o». 2. Agora: o cabeçalho «De Lëtzebuerger Clavier» com a ajuda e as definições, o cartão «O seu teclado dorme» e o seu botão vermelho «Ativar», depois a palavra do dia, as cartas a rever e a barra dos quatro destinos.",
-     "legende": "À esquerda o ecrã inicial antes da ativação do teclado, à direita o mesmo ecrã hoje: está tudo lá, e o cartão «O seu teclado dorme» diz a única coisa a fazer."
-    }
-   ],
-   "image": "Screenshots/lux_accueil_complet.png",
-   "image_alt": "Dois ecrãs iniciais lado a lado. 1. Antes: sem cabeçalho nem barra de navegação em baixo, apenas o cartão «Configuração rápida» a 0/3 com os seus três passos, um campo de experiência e uma faixa azul «Gosta? Instale-o». 2. Agora: o cabeçalho «De Lëtzebuerger Clavier» com a ajuda e as definições, o cartão «O seu teclado dorme» e o seu botão vermelho «Ativar», depois a palavra do dia, as cartas a rever e a barra dos quatro destinos.",
-   "image_legende": "À esquerda o ecrã inicial antes da ativação do teclado, à direita o mesmo ecrã hoje: está tudo lá, e o cartão «O seu teclado dorme» diz a única coisa a fazer.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.13.0"
-  },
-  {
-   "version": "75.12.1",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "A revista já não é anunciada duas vezes no ecrã inicial",
-       "texte": "A linha «Wuertschatz, a revista» no fundo do ecrã repetia o cartão da revista, que já mostra a capa, o número começado e todos os números."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_une_fois.png",
-     "alt": "A parte de baixo do ecrã inicial, antes e depois. À esquerda, «Antes»: por baixo da caixa «Dica da semana» vêm três linhas, «Wuertschatz, a revista», «Ajuda» e «Sobre». À direita, «Depois»: a linha da revista desapareceu, ficam só «Ajuda» e «Sobre».",
-     "legende": "O cartão da revista, mais acima no ecrã inicial, já diz tudo o que essa linha dizia."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_une_fois.png",
-   "image_alt": "A parte de baixo do ecrã inicial, antes e depois. À esquerda, «Antes»: por baixo da caixa «Dica da semana» vêm três linhas, «Wuertschatz, a revista», «Ajuda» e «Sobre». À direita, «Depois»: a linha da revista desapareceu, ficam só «Ajuda» e «Sobre».",
-   "image_legende": "O cartão da revista, mais acima no ecrã inicial, já diz tudo o que essa linha dizia.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
   }
  ]
 }

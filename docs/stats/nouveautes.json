@@ -1,9 +1,49 @@
 {
- "genere_le": "2026-12-26",
- "derniere_version": "75.17.0",
- "derniere_date": "2026-12-26",
+ "genere_le": "2026-12-27",
+ "derniere_version": "76.0.0",
+ "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "76.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le magazine s'est rempli",
+       "texte": "Les quatre séries de Wuertschatz ont maintenant leurs numéros 2 à 5, de février à mai 2027. Chez les enfants : manger, le jardin, la ferme et la forêt. En A1 : le restaurant, la famille, le marché et la maison. En A2 : le médecin, le travail, le nouveau logement et le sport. En B1 : le carnaval, la vie en ligne, la nature, nos langues, et les bonnes résolutions du hors-série. Comme avant, un numéro ne se télécharge que si vous le demandez, puis se lit sans réseau."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
+  },
+  {
+   "version": "75.18.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Fuedem",
+       "texte": "Un nouveau jeu."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.18.0"
+  },
   {
    "version": "75.17.0",
    "date": "2026-12-26",
@@ -125,70 +165,6 @@
    "image_alt": "Deux écrans côte à côte. 1. L'accueil : la carte « MOT DU JOUR » montre la vignette de la carte gagnée, le mot « uleeën », son sens « aménager, établir, placer », la phrase du dictionnaire et le lien « Ouvrir la carte « uleeën » ». 2. Le même écran après l'avoir touchée : la carte est ouverte en grand par-dessus, avec son paysage, son mot gravé sur une plaque, son sens, « TROUVÉE AU MOT DU JOUR » et un bouton « Partager ».",
    "image_legende": "Une fois la pochette déchirée, toucher la carte du mot du jour ouvre la carte gagnée elle-même.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
-  },
-  {
-   "version": "75.13.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "L'application s'ouvre en entier dès l'installation",
-       "texte": "Le mot du jour, les cartes à revoir, les jeux, le dictionnaire et le magazine n'apparaissaient qu'une fois le clavier activé et choisi. Ils sont là dès le premier lancement, et la barre du bas aussi."
-      },
-      {
-       "titre": "Une seule chose à faire pour réveiller le clavier",
-       "texte": "Tant que ce n'est pas lui qui s'ouvre quand vous écrivez, la carte « Votre clavier dort » est en tête de l'accueil, avec le bouton qui mène au bon écran d'Android et la ligne à toucher, dessinée."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_accueil_complet.png",
-     "alt": "Deux écrans d'accueil côte à côte. 1. Avant : l'écran n'a ni en-tête ni barre de navigation en bas, seulement la carte « Configuration rapide » 0/3 avec ses trois étapes, un champ d'essai, et un bandeau bleu « Ça vous plaît ? Installez-le ». 2. Maintenant : l'en-tête « De Lëtzebuerger Clavier » avec l'aide et les réglages, la carte « Votre clavier dort » et son bouton rouge « L'activer », puis le mot du jour, les cartes à revoir et la barre des quatre destinations.",
-     "legende": "À gauche l'accueil avant l'activation du clavier, à droite le même écran aujourd'hui : tout est là, et la carte « Votre clavier dort » dit la seule chose à faire."
-    }
-   ],
-   "image": "Screenshots/lux_accueil_complet.png",
-   "image_alt": "Deux écrans d'accueil côte à côte. 1. Avant : l'écran n'a ni en-tête ni barre de navigation en bas, seulement la carte « Configuration rapide » 0/3 avec ses trois étapes, un champ d'essai, et un bandeau bleu « Ça vous plaît ? Installez-le ». 2. Maintenant : l'en-tête « De Lëtzebuerger Clavier » avec l'aide et les réglages, la carte « Votre clavier dort » et son bouton rouge « L'activer », puis le mot du jour, les cartes à revoir et la barre des quatre destinations.",
-   "image_legende": "À gauche l'accueil avant l'activation du clavier, à droite le même écran aujourd'hui : tout est là, et la carte « Votre clavier dort » dit la seule chose à faire.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.13.0"
-  },
-  {
-   "version": "75.12.1",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Le magazine n'est plus annoncé deux fois sur l'accueil",
-       "texte": "La ligne « Wuertschatz, le magazine » en bas d'écran faisait doublon avec la carte du magazine, qui montre déjà la couverture, le numéro en cours et tous les numéros."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_une_fois.png",
-     "alt": "Le bas de l'accueil, avant et après. À gauche, « Avant » : sous l'encart « Astuce de la semaine » viennent trois lignes, « Wuertschatz, le magazine », « Aide » et « À propos ». À droite, « Après » : la ligne du magazine a disparu, il ne reste que « Aide » et « À propos ».",
-     "legende": "La carte du magazine, plus haut sur l'accueil, dit déjà tout ce que disait cette ligne."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_une_fois.png",
-   "image_alt": "Le bas de l'accueil, avant et après. À gauche, « Avant » : sous l'encart « Astuce de la semaine » viennent trois lignes, « Wuertschatz, le magazine », « Aide » et « À propos ». À droite, « Après » : la ligne du magazine a disparu, il ne reste que « Aide » et « À propos ».",
-   "image_legende": "La carte du magazine, plus haut sur l'accueil, dit déjà tout ce que disait cette ligne.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
   }
  ]
 }

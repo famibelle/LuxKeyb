@@ -1,4 +1,18 @@
 {
+  "76.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A revista encheu-se",
+            "texte": "As quatro séries da Wuertschatz têm agora os números 2 a 5, de fevereiro a maio de 2027. Nas crianças: comer, o jardim, a quinta e a floresta. Em A1: o restaurante, a família, o mercado e a casa. Em A2: o médico, o trabalho, a nova casa e o desporto. Em B1: o Carnaval, a vida em linha, a natureza, as nossas línguas e as boas resoluções do número especial. Como antes, um número só é descarregado quando o pedir, e depois lê-se sem rede."
+          }
+        ]
+      }
+    ]
+  },
   "75.17.0": {
     "intro": "",
     "sections": [
