@@ -3,9 +3,10 @@
 
     python3 magazine/fabriquer.py a1-n01 b1-n01        # index.html, PDF, EPUB, contrôles et planches à regarder
     python3 magazine/fabriquer.py --site a1-n01        # la même chose, puis copie dans docs/magazine/ si tout passe
-                                                      # (PDF, EPUB, couverture, et les deux jeux de pages : A4 pour les
-                                                      #  tablettes, blocs refaits pour les téléphones, voir telephone.js ;
-                                                      #  --sans-ecrans les laisse de côté tant que le site ne les lit pas)
+                                                      # (PDF, EPUB, couverture, et les pages en images de
+                                                      #  docs/feuilleter.html, voir feuilleter.py ; --tel ajoute les
+                                                      #  blocs refaits pour les téléphones, voir telephone.js, que le
+                                                      #  site ne lit pas encore)
 
 Contrôles : textes qui débordent, EPUB (epubcheck, images et polices de chaque page), codes à scanner lisibles,
 Flashcode inchangé si le numéro est paru, pages différentes de la version publiée, ou, pour un numéro neuf,
@@ -14,6 +15,7 @@ import json, re, shutil, subprocess, sys, tempfile, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import cv2, numpy as np
+import feuilleter
 M = Path(__file__).resolve().parent; SITE = M.parent / 'docs/magazine'
 VERSION = '5.2.1'; CACHE = Path.home() / '.cache/epubcheck'; JAR = CACHE / f'epubcheck-{VERSION}/epubcheck.jar'
 def lance(*c):
@@ -74,20 +76,14 @@ def numero(nom):
     # quatre planches de quatre pages, à regarder une par une
     for k in range(0, len(im), 4): cv2.imwrite(str(tmp / f'planche{k//4+1}.jpg'), np.hstack(im[k:k+4]), [cv2.IMWRITE_JPEG_QUALITY, 88])
     return nom, dit, ko, tmp
-def pages_du_site(nom, tmp):
-    """Les deux jeux de pages que liront le site et l'application : la page A4 pour les tablettes et le pincement,
-    les blocs refaits à la largeur de l'écran pour les téléphones (voir telephone.js). Rend les alertes à regarder."""
-    pdf = M / nom / f'sortie/wuertschatz-{nom}.pdf'
-    a4, tel = SITE / 'pages' / nom, SITE / 'tel' / nom
-    for d in (a4, tel): d.mkdir(parents=True, exist_ok=True)
-    for i, im in enumerate(rendu(pdf, tmp / 'site250', 250), 1):   # 250 ppp : net sur une tablette de 10 pouces, et il reste de quoi pincer
-        cv2.imwrite(str(a4 / f'{i:02}.webp'), im, [cv2.IMWRITE_WEBP_QUALITY, 82])
+def pages_telephone(nom, tmp):
+    """Les blocs refaits à la largeur de l'écran pour les téléphones (voir telephone.js). Rend les alertes à regarder."""
+    tel = SITE / 'tel' / nom; tel.mkdir(parents=True, exist_ok=True)
     code, t = lance('node', M / 'telephone.js', M / nom / 'index.html', 'tout', tmp / 'tel')
     if code: return ['ERREUR pages téléphone : ' + t[-500:]]
     for f in sorted((tmp / 'tel').glob('*.png')):
         cv2.imwrite(str(tel / (f.stem + '.webp')), cv2.imread(str(f)), [cv2.IMWRITE_WEBP_QUALITY, 84])
-    poids = lambda d: sum(f.stat().st_size for f in d.glob('*.webp')) / 1048576
-    dit = [f'pages du site : {poids(a4):.1f} Mo en A4, {poids(tel):.1f} Mo en téléphone']
+    dit = [f"pages téléphone : {sum(f.stat().st_size for f in tel.glob('*.webp')) / 1048576:.1f} Mo"]
     for page in json.loads(t):
         for a in page['alertes']: dit.append(f"page {page['page']} : {a}")
         for r in page['replies']: dit.append(f"page {page['page']} : « {r} » ne rentre pas en texte, laissé tel qu'il est dessiné")
@@ -100,7 +96,7 @@ def une_du_site(nom):
     shutil.copy(M / nom / f'sortie/wuertschatz-{nom}.jpg', v)
     cv2.imwrite(str(SITE / f'wuertschatz-{nom}-640.webp'), cv2.resize(j, (640, round(j.shape[0] * 640 / j.shape[1])), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
 if __name__ == '__main__':
-    site = '--site' in sys.argv; ecrans = '--sans-ecrans' not in sys.argv; noms = [a for a in sys.argv[1:] if not a.startswith('--')] or sys.exit(__doc__)
+    site = '--site' in sys.argv; tel = '--tel' in sys.argv; noms = [a for a in sys.argv[1:] if not a.startswith('--')] or sys.exit(__doc__)
     epubcheck(); rate = False; publie = False
     with ThreadPoolExecutor(2) as ex:
         for nom, dit, ko, tmp in ex.map(numero, noms):
@@ -109,12 +105,14 @@ if __name__ == '__main__':
             if site and not ko:
                 for x in ('pdf', 'epub'): shutil.copy(M / nom / f'sortie/wuertschatz-{nom}.{x}', SITE)
                 une_du_site(nom)
-                if ecrans: print('\n'.join('  ' + x for x in pages_du_site(nom, tmp)))
+                print('  ' + feuilleter.pages(nom))
+                if tel: print('\n'.join('  ' + x for x in pages_telephone(nom, tmp)))
                 print('  copié dans docs/magazine/')
                 publie = True
     # La liste que lit l'application se refait d'après ce qui est publié : tenue
     # à la main, elle vieillirait au premier numéro suivant.
     if publie:
+        feuilleter.liste()
         code, t = lance('python3', M / 'asset_appli.py')
         print('\n== liste de l\'application : ' + ('À CORRIGER' if code else 'à jour'))
         print('\n'.join('  ' + l for l in t.splitlines()))

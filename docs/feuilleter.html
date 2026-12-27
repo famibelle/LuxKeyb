@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feuilleter Wuertschatz, le magazine pour apprendre le luxembourgeois</title>
+<meta name="description" content="Feuilletez les magazines Wuertschatz page après page, directement sur le site : rien à installer, rien à télécharger.">
+<link rel="canonical" href="https://famibelle.github.io/LuxKeyb/feuilleter.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="De Lëtzebuerger Clavier">
+<meta property="og:title" content="Feuilleter Wuertschatz">
+<meta property="og:description" content="Seize pages pour lire, écrire et jouer en luxembourgeois, à feuilleter sur le site.">
+<meta property="og:url" content="https://famibelle.github.io/LuxKeyb/feuilleter.html">
+<meta property="og:image" content="https://famibelle.github.io/LuxKeyb/magazine/wuertschatz-n01.jpg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){try{var t=localStorage.getItem('kreyol-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<!-- Adresse : feuilleter.html#a1-n03, ou feuilleter.html#a1-n03-5 pour ouvrir à la page 5. Ces liens s'envoient : ne pas changer leur forme.
+     Les images de magazine/pages/ et la liste NUMEROS viennent de magazine/feuilleter.py, que fabriquer.py --site appelle. -->
+<style>
+:root{color-scheme:light;--fond:#DCE6F0;--barre:#fff;--encre:#1C2624;--lien:#003876;--bouton:#E6EEF7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--fond:#0B121A;--barre:#18232D;--encre:#E8EEF2;--lien:#7FD0F0;--bouton:#22313F}}
+:root[data-theme="dark"]{color-scheme:dark;--fond:#0B121A;--barre:#18232D;--encre:#E8EEF2;--lien:#7FD0F0;--bouton:#22313F}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;height:100dvh;background:var(--fond);color:var(--encre);font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:18px;-webkit-text-size-adjust:100%}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #00A1DE;outline-offset:2px}
+.haut{display:flex;align-items:center;gap:8px;padding:max(2px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) 2px max(6px,env(safe-area-inset-left));background:var(--barre)}
+.haut h1{flex:1;min-width:0;font-size:15px;line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.haut a,.haut button{display:flex;align-items:center;min-height:44px;padding:0 8px;border-radius:10px;border:0;background:none;font-size:15px;font-weight:600;color:var(--lien);text-decoration:none;white-space:nowrap;cursor:pointer}
+.pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:0}
+.pages::-webkit-scrollbar{display:none}
+.vue{flex:0 0 100%;height:100%;display:flex;justify-content:center;align-items:center;padding:10px;scroll-snap-align:center;scroll-snap-stop:always}
+.vue img{display:block;height:auto;width:auto;max-width:100%;max-height:100%;aspect-ratio:210/297;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.28);cursor:zoom-in}
+.vue.double img{max-width:50%}
+.bas{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:5px max(10px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:var(--barre)}
+.bas button{display:flex;align-items:center;justify-content:center;gap:7px;justify-self:start;min-height:44px;border:0;border-radius:10px;background:var(--bouton);color:var(--lien);font-size:15px;font-weight:600;line-height:1.1;cursor:pointer;padding:0 12px}
+.bas #apres{justify-self:end}
+.bas svg{flex:none;width:9px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bas button:disabled{visibility:hidden}
+.bas output{text-align:center;font-weight:700;font-size:15px;white-space:nowrap}
+.bas output small{font-weight:400;font-size:inherit}
+.loupe{position:fixed;inset:0;z-index:5;overflow:auto;background:var(--fond);overscroll-behavior:contain}
+.loupe img{display:block;margin:0 auto;max-width:none;background:#fff;cursor:zoom-out}
+.fermer{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));min-height:60px;padding:0 28px;border:3px solid #fff;border-radius:99px;background:#C41627;color:#fff;font-size:19px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+[hidden]{display:none!important}
+@media (max-width:430px){.bas button{padding:0 8px;gap:6px;font-size:14px}}
+@media (max-width:380px){.haut{gap:6px}.haut h1{font-size:14px}.haut a,.haut button{padding:0 5px;font-size:14px}.bas button{padding:0 9px;width:112px}}
+@media (max-height:480px){.haut,.bas{padding-block:0}.vue{padding:4px}}
+</style>
+</head>
+<body>
+<header class="haut">
+  <a id="retour" href="magazine.html">Tous les numéros</a>
+  <h1 id="titre">Wuertschatz</h1>
+  <button type="button" id="agrandir">Agrandir</button>
+</header>
+<main class="pages" id="pages" tabindex="-1"><noscript><p style="margin:auto;padding:24px"><a href="magazine.html">Voir les magazines en PDF</a></p></noscript></main>
+<nav class="bas" aria-label="Pages">
+  <button type="button" id="avant"><svg viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5l-6 6 6 6"/></svg>Page précédente</button>
+  <output id="ou" aria-live="polite"></output>
+  <button type="button" id="apres">Page suivante<svg viewBox="0 0 9 15" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></button>
+</nav>
+<div class="loupe" id="loupe" hidden><img id="grande" alt=""></div>
+<button type="button" class="fermer" id="reduire" hidden>Revenir à la page</button>
+<script>
+(function () {
+  var NUMEROS = {        // titre, langue du titre, nombre de pages, section de magazine.html : écrit par magazine/feuilleter.py
+    /*numeros*/
+    "a1-hs2027": ["E gudde Rutsch!", "lb", 16, "nouvel-an"],
+    "a1-n01": ["Un samedi en ville", "fr", 16, "a1"],
+    "a1-n02": ["Am Restaurant", "lb", 16, "a1"],
+    "a1-n03": ["Meng Famill", "lb", 16, "a1"],
+    "a2-hs2027": ["E gudden Appetit!", "lb", 16, "nouvel-an-a2"],
+    "a2-n01": ["Un week-end au vert", "fr", 16, "a2"],
+    "a2-n02": ["Beim Dokter", "lb", 16, "a2"],
+    "b1-hs2027": ["Gutt Virsätz", "lb", 16, "nouvel-an-b1"],
+    "b1-n01": ["Une rue sans voitures", "fr", 16, "b1"],
+    "b1-n02": ["D'Fuesent", "lb", 16, "b1"],
+    "hs2027": ["D'Freedefeier", "lb", 16, "nouvel-an-enfants"],
+    "n01": ["Les animaux", "fr", 16, "enfants"],
+    "n02": ["Iessen!", "lb", 16, "enfants"]
+    /*fin*/
+  };
+  var $ = function (i) { return document.getElementById(i); }, pages = $('pages'), loupe = $('loupe'), grande = $('grande');
+  var num, page, N, vues = [], v = 0, attente, double, tourne = 0;
+  function src(p) { return 'magazine/pages/' + num + '/' + (p < 10 ? '0' : '') + p + '.webp'; }
+  function large() { return innerWidth > innerHeight && innerWidth >= 900; }        // deux pages côte à côte, comme un vrai magazine ouvert
+  function charger() {                                                              // la page, puis ses voisines
+    [v, v + 1, v - 1, v + 2].forEach(function (i) {
+      if (vues[i]) vues[i].el.querySelectorAll('img[data-src]').forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+    });
+  }
+  function dire() {
+    var q = vues[v].p;
+    $('ou').innerHTML = q.join(' et ') + '<small> sur ' + N + '</small>'; $('ou').setAttribute('aria-label', 'Page ' + q.join(' et ') + ' sur ' + N);
+    $('avant').disabled = v === 0; $('apres').disabled = v === vues.length - 1;
+    history.replaceState(null, '', '#' + num + (q[0] > 1 ? '-' + q[0] : ''));
+  }
+  function monter() {
+    double = large(); vues = []; pages.textContent = '';
+    for (var p = 1; p <= N;) { var q = double && p > 1 && p < N ? [p, p + 1] : [p]; vues.push({ p: q }); p += q.length; }
+    vues.forEach(function (o) {
+      o.el = document.createElement('div'); o.el.className = 'vue' + (o.p.length > 1 ? ' double' : '');
+      o.p.forEach(function (n) { var im = new Image(2067, 2923); im.alt = 'Page ' + n; im.dataset.src = src(n); im.dataset.p = n; o.el.appendChild(im); });
+      pages.appendChild(o.el);
+    });
+    v = vues.findIndex(function (o) { return o.p.indexOf(page) >= 0; });
+    charger(); pages.scrollLeft = v * pages.clientWidth; dire();
+  }
+  function aller(i) {
+    if (!vues[i]) return;
+    v = i; page = vues[v].p[0]; charger(); dire(); tourne = Date.now();
+    pages.scrollTo({ left: v * pages.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function ouvrir() {
+    var m = /^#((?:[a-z]\d-)?(?:n\d\d|hs\d{4}))(?:-(\d+))?$/.exec(location.hash), f = m && NUMEROS[m[1]];
+    if (!f) { location.replace('magazine.html'); return; }                          // pas de numéro dans l'adresse : on choisit d'abord
+    num = m[1]; N = f[2]; page = Math.min(N, Math.max(1, +m[2] || 1));
+    $('titre').textContent = f[0]; $('titre').lang = f[1]; document.title = f[0] + ' : feuilleter Wuertschatz'; $('retour').href = 'magazine.html#' + f[3];
+    reduire(); monter();
+  }
+  function fond(inerte) { document.querySelectorAll('.haut,.pages,.bas').forEach(function (e) { e.inert = inerte; }); }
+  function agrandir(n, fx, fy) {                                                    // fx, fy : l'endroit touché, qu'on garde sous le doigt
+    var w = Math.max(pages.clientWidth * (large() ? .95 : 2.1), 800), h = w * 297 / 210;
+    grande.src = src(n); grande.alt = 'Page ' + n + ', agrandie'; grande.style.width = w + 'px'; grande.style.height = h + 'px';
+    loupe.hidden = $('reduire').hidden = false; fond(true);
+    loupe.scrollLeft = fx * w - innerWidth / 2; loupe.scrollTop = fy * h - innerHeight / 2; $('reduire').focus({ preventScroll: true });
+  }
+  function reduire() { loupe.hidden = $('reduire').hidden = true; fond(false); }
+  function revenir() { reduire(); $('agrandir').focus({ preventScroll: true }); }
+  $('avant').onclick = function () { aller(v - 1); }; $('apres').onclick = function () { aller(v + 1); };
+  $('agrandir').onclick = function () { agrandir(page, 0, 0); };
+  $('reduire').onclick = grande.onclick = revenir;
+  pages.onclick = function (e) { if (!e.target.dataset.p) return; var r = e.target.getBoundingClientRect(); agrandir(+e.target.dataset.p, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); };
+  pages.addEventListener('scroll', function () {       // le doigt a tourné la page
+    clearTimeout(attente); attente = setTimeout(function () {
+      var i = Math.round(pages.scrollLeft / pages.clientWidth); if (i !== v && vues[i]) { v = i; page = vues[v].p[0]; charger(); dire(); }
+    }, Date.now() - tourne < 700 ? 400 : 90);
+  }, { passive: true });
+  addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;    // Alt + flèche reste le retour du navigateur
+    if (!loupe.hidden) { if (e.key === 'Escape') revenir(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); aller(v + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); aller(v - 1); }
+  });
+  addEventListener('resize', function () { if (!num) return; if (large() !== double) monter(); else pages.scrollLeft = v * pages.clientWidth; });
+  addEventListener('hashchange', ouvrir);
+  ouvrir();
+})();
+</script>
+</body>
+</html>

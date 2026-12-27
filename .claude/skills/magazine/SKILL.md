@@ -119,13 +119,15 @@ Le script contrôle les débordements, l'EPUB, la lecture des codes, le Flashcod
 
 **Mettre un nouveau numéro en ligne**, après l'accord de Medhi :
 
-1. `fabriquer.py --site`, qui copie aussi la couverture si elle a changé, et écrit les deux jeux de pages que liront le site et l'application : `docs/magazine/pages/<numéro>/NN.webp` (la page A4 à 250 ppp, pour les tablettes et le pincement) et `docs/magazine/tel/<numéro>/NN.webp` (les blocs refaits à la largeur d'un téléphone, voir `telephone.js`). Compter 85 s et 7,7 Mo de plus par numéro. Il imprime alors deux choses à regarder : les vues plus larges que 120 mm, où le détail devient petit, et les blocs qui n'ont pas pu se replier et restent tels qu'ils sont dessinés. À la main, `carte-<mot>.webp`, et pour le B1 `ecoute.html` renommé `ecoute-b1-nNN.html` avec ses `sons/`.
-2. `docs/magazine.html` : la fiche du numéro (section `#enfants`, `#a1`, `#a2` ou `#b1`), « Les cartes du numéro », et un lien vers le numéro précédent, qui reste en ligne à la même adresse.
+1. `fabriquer.py --site`, qui copie aussi la couverture si elle a changé, puis appelle `feuilleter.py` : les seize pages en images dans `docs/magazine/pages/<numéro>/NN.webp` (A4 à 250 ppp, 3 à 5 Mo par numéro), et la liste `NUMEROS` de `docs/feuilleter.html`. Rien à écrire à la main dans cette page. L'option `--tel` ajoute `docs/magazine/tel/` (les blocs refaits à la largeur d'un téléphone, voir `telephone.js`), que le site ne lit pas encore. À la main, `carte-<mot>.webp`, et pour le B1 `ecoute.html` renommé `ecoute-b1-nNN.html` avec ses `sons/`.
+2. `docs/magazine.html`, par `python3 magazine/publier.py <numéro>` : « Feuilleter » est le bouton principal, « Imprimer le PDF » et « Télécharger l'EPUB » viennent après. La fiche du numéro (section `#enfants`, `#a1`, `#a2` ou `#b1`), « Les cartes du numéro », et un lien vers le numéro précédent, qui reste en ligne à la même adresse.
 3. L'accueil dans **quatre fichiers** : `docs/index.html`, `de.html`, `en.html`, `pt.html` (couverture, titre, niveau, mention « FR » hors de la page française). Puis la date dans `docs/sitemap.xml`.
-4. Ouvrir ces pages dans Chromium, large et en 390 px : ni débordement, ni image cassée, ni lien mort.
+4. Ouvrir ces pages dans Chromium, large et en 390 px : ni débordement, ni image cassée, ni lien mort. Dans `feuilleter.html#<numéro>`, essayer les deux boutons, le glissé du doigt, l'agrandissement et le retour.
 5. Pousser la branche, puis `main` si Medhi a dit oui, et attendre que le déploiement GitHub soit réussi. Si `main` a avancé, le fusionner dans la branche d'abord, sans jamais forcer.
 
 Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.py` doit annoncer comme différentes les seules pages voulues.
+
+**La page à feuilleter**, `docs/feuilleter.html`, est faite pour quelqu'un de peu à l'aise avec un téléphone : un lien, et la couverture s'affiche. La garder simple : deux boutons qui disent où ils mènent, un toucher pour agrandir, un bouton pour revenir. Ni menu, ni compte, ni réglage. `#a1-n03-5` ouvre à la page 5 : ces liens s'envoient, ne pas changer leur forme. En paysage à partir de 900 px, deux pages côte à côte.
 
 ## 8. Ce que Medhi a déjà tranché
 
@@ -146,6 +148,7 @@ Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.
 | Chaque mois, le calendrier des événements de chaque commune, rubrique « À ne pas manquer » | En **vue calendaire** : la grille du mois, pas une liste par commune. Une page par numéro mensuel, par `manquer.page('AAAA-MM', …)` : voir ci-dessous |
 | Un petit article sur la Fierkelsmaart de Rambrouch en avril | Texte prêt dans `magazine/AVRIL-2027.md`, à placer dans les quatre numéros d'avril 2027 |
 | « Tu peux aller jusqu'au numéro de juin » (27 décembre 2026) | Numéros de février à juin 2027, les quatre séries : écrire et mettre en ligne sans redemander. Après juin, demander de nouveau |
+| Feuilleter le magazine en ligne (27 décembre 2026) | « Feuilleter » en premier sur chaque fiche, sans téléchargement |
 | Uniquement des phrases du LOD | Dans les quatre séries, enfants compris, au mot près |
 
 Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
@@ -161,5 +164,6 @@ Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
 | `nouveau.py`, `chercher.py`, `fabriquer.py` | Préparer, trouver la matière, fabriquer et contrôler |
 | `cartes.sh`, `clavier.js` | Dessiner une carte, mesurer le défi de l'application |
 | `pdf.js`, `epub.js`, `pages.js` | Appelés par `fabriquer.py` |
+| `feuilleter.py` | Les pages en images et la liste que lit `docs/feuilleter.html` |
 | `telephone.js` | La même page refaite à la largeur d'un téléphone, bloc par bloc |
 | `A-RELIRE.md`, `LIEUX.md` | Phrases à relire, sources des lieux |
