@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [76.0.0] - 2026-12-27
+
+### ✨ Nouveautés
+
+- **Le magazine s'est rempli** : les quatre séries de Wuertschatz ont maintenant leurs numéros 2 à 5, de février à mai 2027. Chez les enfants : manger, le jardin, la ferme et la forêt. En A1 : le restaurant, la famille, le marché et la maison. En A2 : le médecin, le travail, le nouveau logement et le sport. En B1 : le carnaval, la vie en ligne, la nature, nos langues, et les bonnes résolutions du hors-série. Comme avant, un numéro ne se télécharge que si vous le demandez, puis se lit sans réseau.
+
 ## [75.18.0] - 2026-12-27
 
 ### ✨ Améliorations
