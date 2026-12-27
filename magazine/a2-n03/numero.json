@@ -1,0 +1,24 @@
+{
+ "titre": "Wuertschatz A2, n° 3 : Op der Aarbecht",
+ "description": "Numéro 3, mars 2027. Prévenir de son retard, expliquer pourquoi, parler de son métier en luxembourgeois. Adultes, niveau A2.",
+ "site": {
+  "titre": "Op der Aarbecht",
+  "mois": "mars 2027",
+  "resume": "Les mots du bureau et des métiers, du réveil à la fin de la journée. Toutes les phrases viennent du dictionnaire officiel, le LOD.",
+  "points": [
+   "une matinée au bureau en six répliques",
+   "la règle pour relier deux idées : <span class=\"mot\">well</span>, <span class=\"mot\">wann</span>, <span class=\"mot\">datt</span>, <span class=\"mot\">ob</span>",
+   "six métiers à reconnaître à leur outil",
+   "le calendrier de mars, commune par commune",
+   "douze cartes à découper, une lecture et des mots croisés"
+  ],
+  "couverture": "Léa et son collègue derrière un bureau, avec un ordinateur portable, des dossiers, une tasse et un téléphone, devant les étangs du Haff Réimech",
+  "carte": {
+   "mot": "Audit",
+   "sens": "l'audit",
+   "lieu": "Le Haff Réimech, près de Remerschen",
+   "alt": "une ligne argentée devant un étang bordé de roseaux, dans un cadre d'argent",
+   "jeu": "Wuertplaz"
+  }
+ }
+}

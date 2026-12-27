@@ -25,6 +25,17 @@
    "octets": 4796513
   },
   {
+   "id": "n03",
+   "serie": "n",
+   "niveau": "Enfants",
+   "ordre": 0,
+   "titre": "Am Gaart",
+   "numero": "n° 3",
+   "resume": "Le magazine mensuel pour jouer en luxembourgeois, pour les enfants. Numéro 3, mars 2027 : les mots du jardin.",
+   "pages": 16,
+   "octets": 4114434
+  },
+  {
    "id": "hs2027",
    "serie": "n",
    "niveau": "Enfants",
@@ -102,6 +113,17 @@
    "octets": 4528124
   },
   {
+   "id": "a2-n03",
+   "serie": "a2",
+   "niveau": "A2",
+   "ordre": 2,
+   "titre": "Op der Aarbecht",
+   "numero": "n° 3",
+   "resume": "Numéro 3, mars 2027. Prévenir de son retard, expliquer pourquoi, parler de son métier en luxembourgeois. Adultes, niveau A2.",
+   "pages": 16,
+   "octets": 4226130
+  },
+  {
    "id": "a2-hs2027",
    "serie": "a2",
    "niveau": "A2",
@@ -133,6 +155,17 @@
    "resume": "Numéro 2, février 2027. Raconter le carnaval et les traditions, discuter de leur avenir, dire bien que et même si en luxembourgeois. Adultes, niveau B1.",
    "pages": 16,
    "octets": 5246915
+  },
+  {
+   "id": "b1-n03",
+   "serie": "b1",
+   "niveau": "B1",
+   "ordre": 3,
+   "titre": "Ëmmer online",
+   "numero": "n° 3",
+   "resume": "Numéro 3, mars 2027. Parler des écrans, demander de l'aide, ajouter une précision avec qui et que en luxembourgeois. Adultes, niveau B1.",
+   "pages": 16,
+   "octets": 5358155
   },
   {
    "id": "b1-hs2027",

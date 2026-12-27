@@ -1,0 +1,24 @@
+{
+ "titre": "Wuertschatz B1, n° 3 : Ëmmer online",
+ "description": "Numéro 3, mars 2027. Parler des écrans, demander de l'aide, ajouter une précision avec qui et que en luxembourgeois. Adultes, niveau B1.",
+ "site": {
+  "titre": "Ëmmer online",
+  "mois": "mars 2027",
+  "resume": "Le téléphone, Internet, et la vie sans eux. Chaque phrase vient du dictionnaire officiel, le LOD.",
+  "points": [
+   "la journée de Tom et de son téléphone, en six moments",
+   "un débat pour ou contre le portable à l'école",
+   "la règle pour dire « qui », « que » et « ce que »",
+   "[ecoute]six phrases à écouter[/ecoute], dites par une voix du dictionnaire",
+   "le calendrier de mars, commune par commune, et une lecture sans écran"
+  ],
+  "couverture": "un téléphone géant rempli de messages entre Léa, qui salue, et Tom, avec des cœurs et des pouces levés, devant l'abbaye de neimënster",
+  "carte": {
+   "mot": "Hit",
+   "sens": "le succès",
+   "lieu": "neimënster, dans le Grund, à Luxembourg",
+   "alt": "une ligne argentée devant l'abbaye de neimënster, dans un cadre d'argent",
+   "jeu": "Wuertplaz"
+  }
+ }
+}
