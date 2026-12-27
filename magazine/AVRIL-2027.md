@@ -2,7 +2,7 @@
 
 Demande de Medhi, le 26 décembre 2026 : un petit article sur la Fierkelsmaart de Rambrouch dans les magazines d'avril, donc dans les quatre séries. Un tiers ou une demi-page, à placer près de la scène du numéro.
 
-**Avant d'imprimer** : confirmer la date sur rambrouch.lu ; confirmer avec Medhi le stand de l'application et son emplacement. Pas de logo de la foire, pas de carte Fierkelsmaart ni de code signé (carte réservée au stand). Sources : `LIEUX.md`.
+**Avant d'imprimer** : confirmer la date sur rambrouch.lu (rien pour 2027 au 27 décembre 2026) et la mettre aussi dans « À ne pas manquer » ; confirmer avec Medhi le stand de l'application et son emplacement. Pas de logo de la foire, pas de carte Fierkelsmaart ni de code signé (carte réservée au stand). Sources : `LIEUX.md`.
 
 Les phrases luxembourgeoises viennent du LOD, au mot près. « Fierkelsmaart » est le nom de la foire : le mot n'est pas dans le LOD, mais *Fierkel* et *Maart* y sont.
 
