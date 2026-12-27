@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pitch deck · de Lëtzebuerger Clavier</title>
-<meta name="description" content="Onze pages : le problème, le marché, ce qui manque, les ressources publiques sur lesquelles il repose, le produit, l'équipe et la demande. Le clavier luxembourgeois pour téléphone, publié, mesuré, et qui dicte.">
+<meta name="description" content="Douze pages : le problème, le marché, ce qui manque, les ressources publiques sur lesquelles il repose, le produit, ce qui l'entoure, l'association et la demande. Le clavier luxembourgeois pour téléphone, publié, mesuré, et qui dicte.">
 <meta property="og:title" content="Pitch deck · de Lëtzebuerger Clavier">
-<meta property="og:description" content="Un clavier luxembourgeois publié, mesuré sur un corpus de contrôle indépendant, construit sur les données du ZLS et les ressources de l'Université du Luxembourg. Onze pages.">
+<meta property="og:description" content="Un clavier luxembourgeois publié, mesuré sur un corpus de contrôle indépendant, construit sur les données du ZLS et les ressources de l'Université du Luxembourg, porté par LuxKeyb asbl. Douze pages.">
 <meta property="og:type" content="article">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="stylesheet" href="assets/theme.css">
@@ -56,6 +56,7 @@ a{color:var(--sea);}
 .card h3{margin:0 0 8px;font-size:16.5px;font-weight:750;letter-spacing:-0.01em;}
 .card p{margin:0;font-size:14.5px;color:var(--ink-soft);}
 .card p + p{margin-top:9px;}
+.card .vue{display:block;width:100%;height:190px;object-fit:contain;border-radius:9px;margin:0 0 14px;background:var(--stripe);}
 
 ul{margin:16px 0 0;padding-left:20px;}
 li{margin-bottom:12px;font-size:clamp(15px,1.75vw,17px);color:var(--ink-soft);}
@@ -90,7 +91,7 @@ tbody tr:last-child td{border-bottom:0;}
 
 /* Habillage d'écran : numéro de page, barre d'outils, points de
    navigation. Tout disparaît à l'impression. */
-.num{position:absolute;top:22px;right:24px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);letter-spacing:.08em;}
+.slide > .num{position:absolute;top:22px;right:64px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);letter-spacing:.08em;}
 .deck-ui{position:fixed;top:14px;left:16px;z-index:9;display:flex;gap:8px;align-items:center;}
 .deck-ui a,.deck-ui button{
   font:inherit;font-size:12.5px;line-height:1;padding:8px 12px;border-radius:999px;
@@ -104,7 +105,7 @@ tbody tr:last-child td{border-bottom:0;}
 @media (max-width:720px){.dots{display:none;} .deck-ui{top:auto;bottom:12px;} .slide{padding:56px 18px 72px;}}
 
 @media print{
-  .deck-ui,.dots,.num{display:none;}
+  .deck-ui,.dots,.slide > .num{display:none;}
   .slide{min-height:0;page-break-after:always;border:0;padding:0 0 22px;display:block;}
   .slide:last-child{page-break-after:auto;}
   body{background:#fff;color:#000;}
@@ -129,22 +130,23 @@ tbody tr:last-child td{border-bottom:0;}
 <!-- 1 ............................................................. -->
 <section class="slide" id="p1">
   <div class="in">
-    <p class="eyebrow">Pitch deck · octobre 2026 · version 33.0.1</p>
+    <p class="eyebrow">Pitch deck · décembre 2026 · version 76.0.0</p>
     <h1>De Lëtzebuerger Clavier</h1>
     <p class="lead">
       Le clavier qui permet d'écrire le luxembourgeois sur son téléphone
       aussi facilement que le français ou l'allemand. Il est construit sur
       les ressources que l'État et l'Université du Luxembourg ont rendues
-      publiques. Il propose les mots pendant la frappe et écrit ce qu'on
-      lui dicte.
+      publiques. Il propose les mots pendant la frappe, écrit ce qu'on
+      lui dicte, et donne envie d'apprendre : des jeux, un carnet de cartes
+      et un magazine gratuit.
     </p>
     <div class="tiles">
-      <div class="tile hi"><span class="n">123 297</span><span class="k">formes luxembourgeoises reconnues, adossées au dictionnaire officiel de la langue</span></div>
+      <div class="tile hi"><span class="n">123 962</span><span class="k">formes luxembourgeoises reconnues, adossées au dictionnaire officiel de la langue</span></div>
       <div class="tile"><span class="n">3 + 3</span><span class="k">jeux de données du ZLS et ressources de l'Université du Luxembourg au cœur du clavier</span></div>
       <div class="tile"><span class="n">28 sept. 2026</span><span class="k">ouverture publique sur Google Play, validée par Google avant la date prévue</span></div>
     </div>
     <p class="small" style="margin-top:24px">
-      Médhi Famibelle · medhi.famibelle@gmail.com ·
+      LuxKeyb asbl · Médhi Famibelle · medhi.famibelle@gmail.com ·
       <a href="simulateur.html">essayer le clavier dans le navigateur</a>
     </p>
   </div>
@@ -253,11 +255,11 @@ tbody tr:last-child td{border-bottom:0;}
     <table>
       <thead><tr><th>Ressource publique</th><th>Ce que le clavier en fait</th></tr></thead>
       <tbody>
-        <tr><td><strong>LOD, Linguistesch Daten</strong><br><span class="small">ZLS · CC0 · data.public.lu</span></td><td>le sens de chaque mot, ses autres formes et ses phrases d'exemple, dans le dictionnaire embarqué et dans les jeux</td></tr>
-        <tr><td><strong>LOD, Index vun der Sich-Funktioun</strong><br><span class="small">ZLS · CC0 · data.public.lu</span></td><td>les 123 297 formes reconnues et le correcteur qui ne souligne plus le luxembourgeois correct</td></tr>
-        <tr><td><strong>Méisproochegen Iwwersetzungskorpus</strong><br><span class="small">ZLS · CC0 · data.public.lu</span></td><td>des traductions officielles sous 3 677 phrases d'exemple, en français, allemand et anglais, et le banc d'essai qui mesure la qualité</td></tr>
+        <tr><td><strong>LOD, Linguistesch Daten</strong><br><span class="small">ZLS · CC0 · data.public.lu</span></td><td>le sens de chaque mot en quatre langues, ses autres formes et ses phrases d'exemple, dans le dictionnaire embarqué, les jeux et le magazine</td></tr>
+        <tr><td><strong>LOD, Index vun der Sich-Funktioun</strong><br><span class="small">ZLS · CC0 · data.public.lu</span></td><td>81 830 des 123 962 formes reconnues, et le correcteur qui ne souligne plus le luxembourgeois correct</td></tr>
+        <tr><td><strong>Méisproochegen Iwwersetzungskorpus</strong><br><span class="small">ZLS · CC0 · data.public.lu</span></td><td>des traductions officielles sous les exemples de 3 673 mots, en français, allemand et anglais, et le banc d'essai qui mesure la qualité</td></tr>
         <tr><td><strong>LuxASR</strong><br><span class="small">Université du Luxembourg</span></td><td>la dictée en luxembourgeois</td></tr>
-        <tr><td><strong>LuxAlign et LETZ</strong><br><span class="small">Université du Luxembourg</span></td><td>les fréquences et la prédiction du mot suivant</td></tr>
+        <tr><td><strong>LuxAlign et LETZ</strong><br><span class="small">Université du Luxembourg</span></td><td>les fréquences et la prédiction du mot suivant, avec les phrases d'exemple du LOD</td></tr>
       </tbody>
     </table>
     </div>
@@ -274,7 +276,7 @@ tbody tr:last-child td{border-bottom:0;}
         <h3>Une disposition dessinée pour la langue</h3>
         <p>QWERTZ luxembourgeois, et <strong>é, ä, ë et l'apostrophe d'élision
         ont leur propre touche</strong> au lieu d'être cachés sous un appui
-        long. Les quatre pèsent plus de 620 000 occurrences dans le corpus.</p>
+        long. Les quatre pèsent plus de 700 000 occurrences dans le corpus.</p>
       </div>
       <div class="card">
         <h3>Deux langues sur un interrupteur</h3>
@@ -289,19 +291,59 @@ tbody tr:last-child td{border-bottom:0;}
       </div>
       <div class="card">
         <h3>Le dictionnaire officiel embarqué</h3>
-        <p>Recherche dans les deux sens, sens français, familles de formes et
-        phrases d'exemple du LOD, hors ligne.</p>
+        <p>Recherche dans les deux sens, en français, allemand, anglais et
+        portugais. 26 352 mots illustrés par une phrase du LOD. Tout se lit
+        hors ligne ; seul l'enregistrement d'un mot ou d'une phrase vient de
+        lod.lu, quand on le demande.</p>
       </div>
       <div class="card">
-        <h3>Sept jeux et huit niveaux</h3>
-        <p>Le vocabulaire s'acquiert pendant qu'on écrit, et l'orthographe se
-        produit au lieu d'être lue. Aucun équivalent chez les autres.</p>
+        <h3>Sept jeux et un voyage</h3>
+        <p>Trente-six étapes à travers le Luxembourg, avec des mots choisis
+        dans le LOD, des plus simples aux plus rares. Chaque mot gagné devient
+        une carte, qui revient à intervalles croissants jusqu'à ce qu'il soit
+        acquis.</p>
       </div>
       <div class="card">
         <h3>La frappe hors ligne, la dictée en plus</h3>
         <p>La frappe fonctionne en mode avion, sans publicité, sans compte et
-        sans collecte. La dictée luxembourgeoise passe par LuxASR, le service
+        sans collecte : ce que l'on tape ne quitte jamais le téléphone. La dictée luxembourgeoise passe par LuxASR, le service
         de l'Université du Luxembourg.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Autour du clavier .............................................. -->
+<section class="slide" id="p5b">
+  <div class="in">
+    <p class="eyebrow">Autour du clavier</p>
+    <h2>La langue sort aussi du téléphone</h2>
+    <p class="lead">
+      Le clavier aide à écrire. Pour ceux qui apprennent, le même dictionnaire
+      officiel nourrit un magazine, un jeu de cartes et des animations.
+    </p>
+    <div class="cols">
+      <div class="card">
+        <a href="magazine.html"><img class="vue" src="magazine/wuertschatz-a1-hs2027-640.webp" loading="lazy" alt="Couverture de Wuertschatz, hors-série du Nouvel An 2027, niveau A1"></a>
+        <h3>Wuertschatz, le magazine</h3>
+        <p><strong>Gratuit, seize pages, quatre séries</strong> : adultes A1,
+        A2 et B1, et enfants. 28 numéros sont prêts, jusqu'à juin 2027. On les
+        feuillette en ligne, on les imprime, ou on les lit dans
+        l'application.</p>
+      </div>
+      <div class="card">
+        <a href="precommande.html"><img class="vue" src="assets/accueil/eventail-boite.webp" loading="lazy" alt="Maquette de la boîte de départ du Wuertduell, ses cartes en éventail"></a>
+        <h3>Le Wuertduell, le jeu de cartes</h3>
+        <p>Quatre boîtes de 54 cartes, à jouer à deux. <strong>Les
+        réservations sont ouvertes</strong>, sans paiement, à 9,90 € la boîte.
+        L'impression part dès que 350 boîtes sont réservées.</p>
+      </div>
+      <div class="card">
+        <a href="association.html"><img class="vue" src="assets/accueil/cartes-eventail.png" loading="lazy" alt="Trois cartes du carnet : Hond (chien), Kuch (gâteau) et Kaz (chat)"></a>
+        <h3>Des animations sur place</h3>
+        <p>Ateliers et stands pour les communes, les bibliothèques et les
+        fêtes locales. C'est la mission de l'association : la langue comme
+        outil d'inclusion et de vivre-ensemble.</p>
       </div>
     </div>
   </div>
@@ -311,21 +353,22 @@ tbody tr:last-child td{border-bottom:0;}
 <section class="slide" id="p6">
   <div class="in">
     <p class="eyebrow">Où nous en sommes</p>
-    <h2>Publié, daté, et mesuré sur un corpus jamais vu</h2>
+    <h2>Publié, et mesuré sur des phrases jamais vues</h2>
     <div class="tiles">
-      <div class="tile hi"><span class="n">33.0.1</span><span class="k">sur Google Play depuis le 28 septembre 2026</span></div>
+      <div class="tile hi"><span class="n">76.0.0</span><span class="k">la version du 27 décembre 2026 ; ouverture publique sur Google Play le 28 septembre 2026</span></div>
       <div class="tile"><span class="n">1 an</span><span class="k">de développement, sur temps libre, par une seule personne</span></div>
-      <div class="tile"><span class="n">93,6 %</span><span class="k">de couverture lexicale, et 18,1 % de frappes remplaçables par un appui sur une suggestion</span></div>
+      <div class="tile"><span class="n">94,8 %</span><span class="k">des mots d'un texte sont connus du clavier, et une fois sur cinq (19,6 %) le mot suivant est proposé avant la première lettre</span></div>
       <div class="tile warn"><span class="n">Aucune</span><span class="k">télémétrie, donc aucune statistique d'usage : c'est un choix, et une limite assumée</span></div>
     </div>
     <p class="note">
-      Les mesures portent sur <strong>135 343 événements de frappe</strong> du
-      corpus de traduction du ZLS, dont le recouvrement avec l'entraînement
-      n'est que de 6,84 %. Le script d'évaluation lit les fichiers embarqués
-      dans l'application livrée, pas une version de travail : le chiffre
-      publié est celui que les utilisateurs obtiennent. Plus de 270 tests
-      automatisés tournent à chaque livraison, et l'intégration continue
-      refuse de construire l'application si une donnée est dégradée.
+      Les mesures portent sur <strong>115 750 mots à deviner</strong>, dans
+      7 786 segments du corpus de traduction du ZLS. Les segments déjà
+      présents dans les textes d'entraînement en ont été retirés. Le script
+      d'évaluation lit les fichiers embarqués dans l'application livrée, pas
+      une version de travail : le chiffre publié est celui que les
+      utilisateurs obtiennent. Plus de 850 tests automatisés accompagnent
+      le code, et l'intégration continue refuse de construire l'application si
+      une donnée est dégradée.
     </p>
   </div>
 </section>
@@ -339,18 +382,23 @@ tbody tr:last-child td{border-bottom:0;}
       Le luxembourgeois est pris en charge par le clavier Samsung, et
       <strong>sur la prédiction pure les deux claviers font jeu égal</strong> :
       mesuré côte à côte sur le même Galaxy, l'écart n'est pas
-      statistiquement significatif. Gboard reste le clavier le plus complet
+      statistiquement significatif (septembre 2026). Gboard reste le clavier le plus complet
       du marché. Ce n'est pas sur ce terrain que se joue la différence.
     </p>
     <div class="table-scroll">
     <table>
-      <thead><tr><th>Mesuré sur le même appareil</th><th class="num">De Lëtzebuerger Clavier</th><th class="num">Clavier Samsung</th></tr></thead>
+      <thead><tr><th>Mesuré sur le même Galaxy, septembre 2026, notre version 26.0.3</th><th class="num">De Lëtzebuerger Clavier</th><th class="num">Clavier Samsung</th></tr></thead>
       <tbody>
         <tr><td>Mémoire vive, clavier ouvert</td><td class="num">124 Mo</td><td class="num">131 Mo</td></tr>
         <tr><td>Taille installée</td><td class="num win">9,4 Mo</td><td class="num">110,1 Mo</td></tr>
       </tbody>
     </table>
     </div>
+    <p class="small" style="margin-top:12px">
+      Depuis, les cartes, les traductions en quatre langues et le magazine ont
+      alourdi l'application : la version 76.0.0 se télécharge en 18,6 Mo depuis
+      GitHub. Sa taille installée et sa mémoire n'ont pas été remesurées.
+    </p>
     <ul>
       <li><span class="t">Un dictionnaire que l'on peut ouvrir.</span> Corpus
       public, script de fabrication dans le dépôt, fichier livré lisible, taux
@@ -363,8 +411,8 @@ tbody tr:last-child td{border-bottom:0;}
       la disposition, les accents et la majuscule des substantifs sont
       dessinés pour lui.</li>
       <li><span class="t">Souveraineté.</span> Frappe sans réseau, dictée
-      confiée à l'Université du Luxembourg, aucune télémétrie, code ouvert sous licence MIT, et 8,6 Mo de données
-      publiques luxembourgeoises embarquées. La ressource linguistique reste
+      confiée à l'Université du Luxembourg, aucune télémétrie, code ouvert sous licence MIT, et 27 Mo de données issues
+      des jeux ouverts du ZLS, embarquées dans l'application. La ressource linguistique reste
       sur le territoire et dans la poche de son utilisateur.</li>
     </ul>
     <p class="note">
@@ -380,8 +428,16 @@ tbody tr:last-child td{border-bottom:0;}
 <section class="slide" id="p8">
   <div class="in">
     <p class="eyebrow">L'équipe</p>
-    <h2>Quatre personnes, un développeur, rien de formalisé</h2>
+    <h2>Une association, un développeur, des bénévoles</h2>
     <div class="cols">
+      <div class="card">
+        <h3>LuxKeyb asbl</h3>
+        <p>Association sans but lucratif, inscrite au Registre de commerce et
+        des sociétés sous le numéro F16068 depuis le 14 décembre 2026, avec
+        son siège à Rambrouch et deux administrateurs bénévoles.</p>
+        <p>Elle promeut la langue et la culture luxembourgeoises. Personne ne
+        touche de part des bénéfices : tout reste dans le projet.</p>
+      </div>
       <div class="card">
         <h3>Médhi Famibelle · fondateur</h3>
         <p>Ingénieur de formation, spécialisé en intelligence artificielle.
@@ -396,8 +452,6 @@ tbody tr:last-child td{border-bottom:0;}
         <p>Retours d'usage, tests et relecture, à temps partiel. L'une de ces
         personnes prend en charge les relations avec les entités et le
         contact institutionnel.</p>
-        <p>Il n'y a ni rôles formalisés, ni contrats, ni répartition du
-        capital, pour la raison simple qu'il n'y a pas de capital.</p>
       </div>
     </div>
     <p class="note">
@@ -405,7 +459,8 @@ tbody tr:last-child td{border-bottom:0;}
       <strong>aucune compétence business constituée</strong> et
       <strong>aucun linguiste</strong>. La validation de la langue par des
       locuteurs natifs et par le Zenter fir d'Lëtzebuerger Sprooch est un
-      chantier identifié, pas un acquis.
+      chantier identifié, pas un acquis. Le luxembourgeois du magazine est
+      lui aussi en cours de relecture.
     </p>
   </div>
 </section>
@@ -414,42 +469,43 @@ tbody tr:last-child td{border-bottom:0;}
 <section class="slide" id="p9">
   <div class="in">
     <p class="eyebrow">Modèle économique</p>
-    <h2>Aucun revenu à ce jour, et aucun verrou sur la suite</h2>
+    <h2>L'application reste gratuite, l'association finance la suite</h2>
     <p class="lead">
-      Gratuit, open source, sans publicité ni collecte. Le projet n'a reçu
-      aucun financement, public ou privé. La question du modèle est ouverte,
-      et rien dans les données ne l'entrave : <strong>la source de référence
-      de l'application est le dictionnaire officiel, en CC0</strong>.
+      Sans publicité ni collecte, et en code ouvert. Le projet n'a reçu aucun
+      financement, public ou privé, et n'a pas encore de revenu. LuxKeyb asbl
+      peut désormais vendre des jeux et des supports pédagogiques, facturer
+      des animations et recevoir des subventions. <strong>Toutes les recettes
+      vont au projet.</strong>
     </p>
     <div class="cols">
       <div class="card">
-        <h3>Le socle : le LOD et le ZLS, en CC0</h3>
-        <p><strong>8,6 Mo des 16,6 de données embarquées</strong>, avant
-        compression, 111 279 des formes
-        reconnues, et la totalité des sens, des familles de formes, des
-        phrases d'exemple et du correcteur orthographique. Licence CC0 :
-        aucune obligation, aucune restriction d'usage commercial.</p>
+        <h3>Le Wuertduell</h3>
+        <p>9,90 € la boîte, 34,90 € les quatre. <strong>Le tirage ne part
+        qu'à 350 boîtes réservées</strong> : la demande est connue avant la
+        dépense. Ce qu'il rapporte paie d'abord le tirage suivant, puis des
+        prix plus bas et l'application.</p>
       </div>
       <div class="card">
-        <h3>La couche statistique, expérimentale</h3>
-        <p>Deux corpus universitaires fournissent les fréquences et les
-        27 746 contextes de prédiction. L'un porte une clause non
-        commerciale : <strong>c'est le seul composant restreint</strong>, il
-        classe et prédit, il ne définit pas la langue.</p>
+        <h3>Les animations</h3>
+        <p>Ateliers et stands pour les communes, les bibliothèques, les
+        structures d'accueil et les entreprises. Ni stock ni avance
+        importante, et un effet direct sur le vivre-ensemble.</p>
       </div>
       <div class="card">
-        <h3>La sortie est déjà construite</h3>
-        <p>Variante entièrement CC0, mesurée : 14,0 % au lieu de 18,1 % de
-        mot juste dans les trois premières suggestions. <strong>La
-        reconnaissance des mots et le correcteur ne bougent pas</strong>,
-        puisqu'ils reposent déjà entièrement sur le LOD.</p>
+        <h3>Les données ne bloquent rien</h3>
+        <p>27 des 36 Mo de données embarquées viennent du ZLS, en
+        <strong>CC0</strong>, sans restriction d'usage. Un seul composant porte
+        une clause non commerciale : un corpus universitaire qui sert à
+        classer et à prédire. Une variante entièrement CC0 a déjà été
+        construite : 14,0 % de mots justes dans les trois suggestions, contre
+        18,1 % pour la version livrée à l'époque.</p>
       </div>
     </div>
     <ul>
       <li><span class="t">Outil de politique linguistique publique</span> :
       l'hypothèse principale, le clavier complétant les cinq outils déjà
       financés, à l'endroit précis où le pays n'a aucune prise.</li>
-      <li><span class="t">Portage iOS et adaptation sous licence</span> pour
+      <li><span class="t">Portage iOS et adaptation</span> pour
       des organisations ayant besoin d'une saisie luxembourgeoise souveraine
       et hors ligne, sur la base de la variante CC0.</li>
       <li><span class="t">Réplication de la méthode</span> pour d'autres
@@ -466,7 +522,8 @@ tbody tr:last-child td{border-bottom:0;}
     <h2>Ce qu'une petite association ne peut pas se donner seule</h2>
     <div class="ask">
       <p class="t">En une phrase</p>
-      <p>L'application existe et elle fonctionne. Ce qui lui manque est
+      <p>L'application existe, elle fonctionne, et une association la porte.
+      Ce qui lui manque est
       d'être <strong>connue de ceux à qui elle sert</strong>,
       <strong>validée par des linguistes</strong>, et
       <strong>maintenue dans la durée</strong>.</p>
@@ -478,6 +535,8 @@ tbody tr:last-child td{border-bottom:0;}
       <li><span class="t">Orientation vers un financement public RDI</span>,
       pour ce qui ne peut pas être fait sur du temps libre : validation
       linguistique, portage iOS, dictée luxembourgeoise sans connexion.</li>
+      <li><span class="t">Des communes et des partenaires</span> pour accueillir
+      des animations, présenter le Wuertduell et diffuser le magazine.</li>
     </ul>
     <p class="note" style="margin-top:26px">
       <strong>Médhi Famibelle</strong>, fondateur de <strong>LuxKeyb asbl</strong>,
