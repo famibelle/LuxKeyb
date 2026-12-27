@@ -21,6 +21,19 @@ QUI.update(
     brudder=variante(tom, {'#B4702A': '#5C2F1C', '#1B4A73': '#C4711F', '#8A5520': '#4A2614', '#FBEBCB': '#FFF6E4'}, barbe=False),
     tatta=variante(dame, {'#CDD1D7': '#A8452A', '#A4AAB4': '#84331D', '#9EA5B0': '#6E2814', '#8E939C': '#7A3A20', '#6B4A9E': '#2F6F5B', "'#FFFFFF', .42": "'#D07A52', .42"}, sans_lunettes=True),
     monni=variante(tom, {'#B4702A': '#2B211C', '#1B4A73': '#6A2C48', '#C98A48': '#3A2C24', '#8A5520': '#221813', '#FBEBCB': '#E9DCC4'}))
+QUI.update(doktesch=variante(lea, {'#CF2030': '#F1F5F6', '#5C2F1C': '#2B211C', '#17404F': '#2F7F8C', '#5A3A1E': '#3A2C24'}))
+def stetho(x, y, k=1):
+    """Le stéthoscope, posé sur un personnage dessiné en [x, y] à l'échelle [k]."""
+    return f'<g transform="translate({x} {y}) scale({k})">' + fil('M-6.6-19C-9-8-6 2 0 5C6 2 8.6-8 6.4-19M0 5C0 12 6 13 7.4 18', '#1D3A46', 1.5) + pose('M4.4 20.4a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z', '#B9C4CB') + '</g>'
+# ---------- de quoi se soigner ----------
+def sirop(x, y, t):
+    k = t / 50; return f'<g transform="translate({x} {y}) scale({k:.3f})">' + pose('M-13 0V-28Q-13-34-6-36V-42H6V-36Q13-34 13-28V0Z', '#8A4B2A') + pose('M-8-42V-50H8V-42Z', '#F5F1E6') + pose('M-13-25H13V-7H-13Z', '#FFF6E0') + plat('M-3-22H3V-19H6V-13H3V-10H-3V-13H-6V-19H-3Z', '#C41627') + fil('M-10-28V-31', '#D9A47A', 1.6) + '</g>'
+def pilules(x, y, t):
+    k = t / 40; return f'<g transform="translate({x} {y}) scale({k:.3f})">' + pose('M-26 0V-22H26V0Z', '#2F7F8C') + pose('M-26-22L-20-29H32L26-22Z', '#4FA3AF') + pose('M26 0V-22L32-29V-7Z', '#1F5F69') + plat('M-21-17H-1V-5H-21Z', '#FFF6E0') + plat('M-18-13H-4V-11H-18ZM-18-9H-8V-7H-18Z', '#2F7F8C') + ''.join(f'<ellipse cx="{a}" cy="-11" rx="4.6" ry="4.6" fill="#fff" stroke="#1F5F69" stroke-width=".6"/><path d="M{a-3}-11H{a+3}" stroke="#9FB4BC" stroke-width=".8"/>' for a in (6, 18)) + '</g>'
+def tisane(x, y, t, vap=True):
+    k = t / 40; return f'<g transform="translate({x} {y}) scale({k:.3f})">' + fil('M13-20C24-22 24-6 11-7', '#B31224', 3) + pose('M-15-26H15L12-3Q11 0 8 0H-8Q-11 0-12-3Z', '#C41627') + plat('M-13.4-26H13.4V-23.6Q0-21-13.4-23.6Z', '#7A4A16') + pose('M-13.6-15.5H13.6L13-10H-13Z', '#FFF6E0') + (fil('M-5-31Q-9-35-5-39T-5-46M5-31Q1-35 5-39T5-46', '#FFFFFF', 2, .8) if vap else '') + '</g>'
+def thermo(x, y, t, r=0):
+    k = t / 60; return f'<g transform="translate({x} {y}) rotate({r}) scale({k:.3f})">' + pose('M-3.4-56Q0-61 3.4-56V-14Q7-11 7-6Q7 0 0 0Q-7 0-7-6Q-7-11-3.4-14Z', '#F5F1E6') + '<circle cy="-6" r="4.6" fill="#C41627"/>' + fil('M0-7V-42', '#C41627', 2.2) + fil('M3.2-46H.8M3.2-40H.8M3.2-34H.8M3.2-28H.8M3.2-22H.8', '#4A5A6A', .8) + '</g>'
 def bebe(x, y, t):
     """Un nourrisson emmailloté, les yeux fermés ; [t] : hauteur en mm, [x, y] : milieu du bas."""
     p = '#F0C6A6'; c = '#8FC3D6'; f = eclaircir(c, -.2)

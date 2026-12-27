@@ -1,0 +1,24 @@
+{
+ "titre": "Wuertschatz A2, n° 2 : Beim Dokter",
+ "description": "Numéro 2, février 2027. Dire où on a mal, comprendre une ordonnance et les verbes devoir et pouvoir en luxembourgeois. Adultes, niveau A2.",
+ "site": {
+  "titre": "Beim Dokter",
+  "mois": "février 2027",
+  "resume": "Dire où on a mal et comprendre le médecin. Toutes les phrases viennent du dictionnaire officiel, le LOD.",
+  "points": [
+   "une consultation en six répliques",
+   "la règle de l'ordonnance : <span class=\"mot\">muss</span>, <span class=\"mot\">soll</span>, <span class=\"mot\">kann</span>, <span class=\"mot\">däerf</span>",
+   "de la tête aux doigts, dire ce qui fait mal",
+   "le calendrier de février, commune par commune",
+   "douze cartes à découper, une lecture et des mots croisés"
+  ],
+  "couverture": "une médecin en blouse blanche et Tom, une écharpe au cou, derrière une table avec du sirop, des comprimés et une tisane, devant la cascade du Mullerthal",
+  "carte": {
+   "mot": "Nerv",
+   "sens": "le nerf",
+   "lieu": "Le Schiessentümpel, dans le Mullerthal",
+   "alt": "une ligne argentée devant la cascade du Mullerthal, le soir, dans un cadre d'argent",
+   "jeu": "Kräizwuert"
+  }
+ }
+}

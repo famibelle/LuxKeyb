@@ -1,0 +1,24 @@
+{
+ "titre": "Wuertschatz A1, n° 3 : Meng Famill",
+ "description": "Numéro 3, mars 2027. Présenter ses proches, dire mon, ma, mes, et lire un arbre de famille en luxembourgeois. Adultes, niveau A1.",
+ "site": {
+  "titre": "Meng Famill",
+  "mois": "mars 2027",
+  "resume": "Présenter ses proches et poser des questions sur ceux des autres. Toutes les phrases viennent du dictionnaire officiel, le LOD.",
+  "points": [
+   "Léa et Tom parlent de leurs familles, en six répliques",
+   "la règle pour dire mon, ma, mes",
+   "un arbre de famille à lire, avec les âges",
+   "le calendrier de mars, commune par commune",
+   "douze portraits à découper, une lecture et des mots croisés"
+  ],
+  "couverture": "Léa, ses parents, son frère et sa sœur autour d'un gâteau, devant un lac ; ses grands-parents dans deux cadres",
+  "carte": {
+   "mot": "Dänzer",
+   "sens": "le danseur",
+   "lieu": "Le Grund, à Luxembourg",
+   "alt": "une ligne argentée devant les maisons du Grund, le soir, dans un cadre d'argent",
+   "jeu": "Kräizwuert"
+  }
+ }
+}

@@ -5,7 +5,7 @@
 
 Tout vient de la clé « site » de numero.json : resume, points (cinq), couverture (texte de remplacement), titre, langue, mois,
 et carte {mot, sens, lieu, alt, jeu}. La fiche de la série montre le numéro le plus récent, et les autres en petites couvertures."""
-import datetime, json, re, shutil, sys
+import datetime, json, re, shutil, sys, unicodedata
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; D = ICI.parent / 'docs'
 nb = '&nbsp;'
@@ -44,7 +44,7 @@ def fiche(p, serie):
     p, k = re.subn(rf'<section id="{ancre}" .*?</section>', lambda _: corps, p, flags=re.S); assert k == 1
     return p, num, t
 def carte(p, num):
-    serie = re.match(r'(a1-|a2-|b1-)?', num)[0]; s = infos(num)['site']; c = s['carte']; f = re.sub(r'\W', '', c['mot'].lower()); _, _, court, page = SERIES[serie]
+    serie = re.match(r'(a1-|a2-|b1-)?', num)[0]; s = infos(num)['site']; c = s['carte']; f = unicodedata.normalize('NFD', c['mot'].lower()).encode('ascii', 'ignore').decode(); _, _, court, page = SERIES[serie]
     shutil.copy(ICI / num / 'cartes' / f'{f}.webp', D / 'magazine' / f'carte-{f}.webp')
     if f'carte-{f}.webp' in p: return p
     li = f'''      <li><img src="magazine/carte-{f}.webp" alt="Carte {c['mot']}, {c['sens']} : {c['alt']}" width="600" height="880" loading="lazy"><b class="nom">{c['mot']}, {c['sens']}</b><span>{c['lieu']}</span><a href="magazine/wuertschatz-{num}.pdf">{s['titre']}</a><span>{court} n°{nb}{int(num[-2:])}, page{nb}{page}</span></li>\n'''

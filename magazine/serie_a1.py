@@ -16,7 +16,7 @@ def trou(p, w):
 lbl = lambda x: f'<b class="lb">{x}</b>' if x else ''
 def a_trous(l, large=30, pt=12.6):
     """[(phrase, mot à retrouver, traduction)] : des phrases à compléter, l'une sous l'autre."""
-    return ''.join('<p style="margin:0 0 {}mm;font-size:{}pt;line-height:1.25">{} <i style="display:inline-block;width:{}mm;border-bottom:.35mm solid #4A4234"></i> {}<br><small style="font-size:{}pt;line-height:1.15;color:#4A4234">{}</small></p>'.format(1.4 if pt > 12 else 1, pt, lbl(a), large, lbl(b), 10.4 if pt > 12 else 9.8, f) for p, w, f in l for a, b in (trou(p, w),))
+    return ''.join('<p style="margin:0 0 {}mm;font-size:{}pt;line-height:1.25">{} <i style="display:inline-block;width:{}mm;border-bottom:.35mm solid #4A4234"></i> {}<br><small style="font-size:{}pt;line-height:1.15;color:#4A4234">{}</small></p>'.format(1.4 if pt > 12 else 1, pt, lbl(a), large, lbl(b) if re.search(r'\w', b) else b, 10.4 if pt > 12 else 9.8, f) for p, w, f in l for a, b in (trou(p, w),))
 adultes.CSS += '.lect p{font-size:17pt;line-height:1.4;margin-bottom:3.8mm}.voc td{font-size:11.2pt;line-height:1.2}.voc td:first-child{padding-right:2.4mm}.mc .pap{position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:36mm;width:40mm}.menu{font-size:12.6pt}.menu h3{font-size:14.4pt;color:var(--acc);margin:1.6mm 0 .4mm}.menu p{display:flex;gap:2mm;margin:0;line-height:1.4}.menu p i{flex:1;border-bottom:.35mm dotted #8C7B63;height:4.6mm}.menu .lb{white-space:nowrap}.qr2 td{font-size:12pt;padding:1.4mm 1mm}'
 
 def une(mois, no, titre, accroches, lieu, corps, haut=0, encre='#FFD76A'):
@@ -86,10 +86,12 @@ def croises(titre, defs_, solutions):
      + boite(12, 62, 100, 106, svg(f'-.5 -.5 {lx*10+1} {hx*10+1}', g(), f'width:{lx*ec:.1f}mm;height:{hx*ec:.1f}mm;margin:0 auto'), 'cx')
      + boite(118, 64, 80, 49, '<h2>Horizontalement</h2>' + d('h'), 'clair df dfp') + boite(118, 121, 80, 47, '<h2>Verticalement</h2>' + d('v'), 'clair df dfp')
      + boite(12, 180, 186, 100, '<h2>Les solutions</h2><div class="solp"><div>' + solutions + '</div><div><h3>Page 14, à l\'envers</h3>' + svg(f'-.5 -.5 {lx*10+1} {hx*10+1}', g(True), f'width:52mm;height:{52*hx/lx:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+import unicodedata
+fichier = lambda mot: unicodedata.normalize('NFD', mot.lower()).encode('ascii', 'ignore').decode()
 def la_carte(numero, mot, titre, lieu, genre_, sens, jeu, etoiles, histoire, reperes, retenir, pause, pos='50% 60%', force=None):
     n = len(mot)
     return (rub('La carte du numéro', titre, h=106, pos=pos)
-     + carte_lue(re.sub(r'\W', '', mot.lower()), 136, 42, 50, ('force', 'scene', 'nature', 'jeu', 'etoiles'))
+     + carte_lue(fichier(mot), 136, 42, 50, ('force', 'scene', 'nature', 'jeu', 'etoiles'))
      + legende(120, [(f'Le nombre : {n}', f'Ses {["", "", "", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"][n]} lettres.'), ('La scène', lieu), (genre_, sens), ('Le jeu', jeu + '.'), etoiles], '10.6pt')
      + boite(12, 141, 122, 68, '<h2>Derrière la carte, un vrai lieu</h2>' + histoire, 'clair', 'font-size:12.6pt')
      + boite(140, 141, 58, 68, '<h2>Trois repères</h2>' + reperes_lieu(reperes, 'var(--acc)'), 'jaune')
@@ -106,7 +108,7 @@ def garde_fou(ici, mini=80):
     ref = [re.sub(r'[.]$', '', p).lower() for p in LOD]; formes = {f.strip().lower() for a in IDENT.values() if 'v' in a for f in re.split(r'[|/]', re.sub(r'\(.*?\)', '', a['v'].get('pres', '')))}
     for m in re.finditer(r'<div class="bul[^>]*>(.*?)</div>|<(b|p|span) class=["\']?(?:lb|ph)["\']?(?: [^>]*)?>(.*?)</\2>|<div class="b lect"[^>]*>(.*?)</div>|<table class="voc">(.*?)</table>', page, re.S):
         x = m[1] or m[3] or m[4] or ' '.join(f'<q>{a}.</q>' for a in re.findall(r'<tr><td>(.*?)</td>', m[5] or ''))
-        for f in re.split(r'(?<=[.!?…]) (?=[A-ZÉ„]|[a-zé])', net(x)) if m[4] or m[5] else [net(x)]:
+        for f in re.split(r'(?<=[.!?…]) (?=[A-ZÉËÄÖ„a-zéëäö])', net(x)) if m[4] or m[5] else [net(x)]:
             g = re.sub(r'[.…]+$', '', f).strip(' .,')
             if not g or g in vus: continue
             vus.add(g)

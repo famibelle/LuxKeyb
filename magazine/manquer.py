@@ -10,7 +10,7 @@ import adultes
 from commun import boite
 MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 JOURSF = 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split()
-COMMUNS = 'Bal Grande Marché Marche Carnaval Soirée Exposition Musique Gravures Cavalcade Jeux Course Spectacle Atelier Réouverture Chasse Petits Portes Cirque Concert Brocante Contes Foire Festival Fête Fado Départ Voitures Caves Concours Départ Semi-marathon Marathon Artisans Veille Symposium Clowns Caricatures Marches Sculptures Ateliers Concerts Trail Jazz'.split()   # noms communs : minuscule après la commune
+COMMUNS = 'Patinage Chœur Départ Courses Bal Grande Marché Marche Carnaval Soirée Exposition Musique Gravures Cavalcade Jeux Course Spectacle Atelier Réouverture Chasse Petits Portes Cirque Concert Brocante Contes Foire Festival Fête Fado Départ Voitures Caves Concours Départ Semi-marathon Marathon Artisans Veille Symposium Clowns Caricatures Marches Sculptures Ateliers Concerts Trail Jazz'.split()   # noms communs : minuscule après la commune
 E = Path(__file__).resolve().parent / 'evenements'
 adultes.SUJETS['À ne pas manquer'] = ('calendrier', '#C41627', 23)
 JOURS = 'Méindeg Dënschdeg Mëttwoch Donneschdeg Freideg Samschdeg Sonndeg'.split()
@@ -35,7 +35,7 @@ def page(mois, chapo, gauche, droite, groupe=None):
             nom = c.replace('/', '-sur-')
             if not j: long.append(f'{nom} ({t[0].lower() + t[1:]})')
             elif groupe and t.split(',')[0] == groupe: gp.setdefault(j, []).append((nom, t.partition(', ')[2]))
-            else: jours.setdefault(j, []).append(f'<p><b>{nom}</b> {t[0].lower() + t[1:] if t.split()[0] in COMMUNS else t}</p>')
+            else: jours.setdefault(j, []).append(f'<p><b>{nom}</b> {t[0].lower() + t[1:] if t.split()[0].strip(',') in COMMUNS else t}</p>')
     o = ''.join(f'<i>{j}</i>' for j in JOURS)
     for sem in calendar.monthcalendar(a, m):
         for k, j in enumerate(sem):
