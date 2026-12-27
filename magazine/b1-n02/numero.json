@@ -1,0 +1,24 @@
+{
+ "titre": "Wuertschatz B1, n° 2 : D'Fuesent",
+ "description": "Numéro 2, février 2027. Raconter le carnaval et les traditions, discuter de leur avenir, dire bien que et même si en luxembourgeois. Adultes, niveau B1.",
+ "site": {
+  "titre": "D'Fuesent",
+  "mois": "février 2027",
+  "resume": "Raconter les traditions de l'hiver, et en discuter. Chaque phrase vient du dictionnaire officiel, le LOD.",
+  "points": [
+   "de la Chandeleur à Pâques, deux mois de fêtes en six dates",
+   "un débat pour ou contre les vieilles traditions",
+   "la règle pour dire « bien que » et « même si »",
+   "[ecoute]six phrases à écouter[/ecoute], dites par une voix du dictionnaire",
+   "le calendrier de février, commune par commune, et une page pour raconter votre fête"
+  ],
+  "couverture": "Léa derrière un masque violet, la voisine en chapeau pointu et Tom en pirate, sous les confettis, devant une fête foraine",
+  "carte": {
+   "mot": "Klassiker",
+   "sens": "le classique",
+   "lieu": "La Schueberfouer, à Luxembourg",
+   "alt": "une ligne argentée devant la Schueberfouer, le soir, dans un cadre d'argent",
+   "jeu": "Kräizwuert"
+  }
+ }
+}
