@@ -4,7 +4,8 @@
     python3 magazine/fabriquer.py a1-n01 b1-n01        # index.html, PDF, EPUB, contrôles et planches à regarder
     python3 magazine/fabriquer.py --site a1-n01        # la même chose, puis copie dans docs/magazine/ si tout passe
                                                       # (PDF, EPUB, couverture, et les deux jeux de pages : A4 pour les
-                                                      #  tablettes, blocs refaits pour les téléphones, voir telephone.js)
+                                                      #  tablettes, blocs refaits pour les téléphones, voir telephone.js ;
+                                                      #  --sans-ecrans les laisse de côté tant que le site ne les lit pas)
 
 Contrôles : textes qui débordent, EPUB (epubcheck, images et polices de chaque page), codes à scanner lisibles,
 Flashcode inchangé si le numéro est paru, pages différentes de la version publiée, ou, pour un numéro neuf,
@@ -99,7 +100,7 @@ def une_du_site(nom):
     shutil.copy(M / nom / f'sortie/wuertschatz-{nom}.jpg', v)
     cv2.imwrite(str(SITE / f'wuertschatz-{nom}-640.webp'), cv2.resize(j, (640, round(j.shape[0] * 640 / j.shape[1])), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 82])
 if __name__ == '__main__':
-    site = '--site' in sys.argv; noms = [a for a in sys.argv[1:] if a != '--site'] or sys.exit(__doc__)
+    site = '--site' in sys.argv; ecrans = '--sans-ecrans' not in sys.argv; noms = [a for a in sys.argv[1:] if not a.startswith('--')] or sys.exit(__doc__)
     epubcheck(); rate = False; publie = False
     with ThreadPoolExecutor(2) as ex:
         for nom, dit, ko, tmp in ex.map(numero, noms):
@@ -108,7 +109,7 @@ if __name__ == '__main__':
             if site and not ko:
                 for x in ('pdf', 'epub'): shutil.copy(M / nom / f'sortie/wuertschatz-{nom}.{x}', SITE)
                 une_du_site(nom)
-                print('\n'.join('  ' + x for x in pages_du_site(nom, tmp)))
+                if ecrans: print('\n'.join('  ' + x for x in pages_du_site(nom, tmp)))
                 print('  copié dans docs/magazine/')
                 publie = True
     # La liste que lit l'application se refait d'après ce qui est publié : tenue

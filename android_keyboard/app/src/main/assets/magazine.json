@@ -47,6 +47,28 @@
    "octets": 4653479
   },
   {
+   "id": "a1-n02",
+   "serie": "a1",
+   "niveau": "A1",
+   "ordre": 1,
+   "titre": "Am Restaurant",
+   "numero": "n° 2",
+   "resume": "Numéro 2, février 2027. Réserver sa place, commander, dire non et payer l'addition en luxembourgeois. Adultes, niveau A1.",
+   "pages": 16,
+   "octets": 5388621
+  },
+  {
+   "id": "a1-n03",
+   "serie": "a1",
+   "niveau": "A1",
+   "ordre": 1,
+   "titre": "Meng Famill",
+   "numero": "n° 3",
+   "resume": "Numéro 3, mars 2027. Présenter ses proches, dire mon, ma, mes, et lire un arbre de famille en luxembourgeois. Adultes, niveau A1.",
+   "pages": 16,
+   "octets": 5557009
+  },
+  {
    "id": "a1-hs2027",
    "serie": "a1",
    "niveau": "A1",
@@ -69,6 +91,17 @@
    "octets": 4862643
   },
   {
+   "id": "a2-n02",
+   "serie": "a2",
+   "niveau": "A2",
+   "ordre": 2,
+   "titre": "Beim Dokter",
+   "numero": "n° 2",
+   "resume": "Numéro 2, février 2027. Dire où on a mal, comprendre une ordonnance et les verbes devoir et pouvoir en luxembourgeois. Adultes, niveau A2.",
+   "pages": 16,
+   "octets": 4528124
+  },
+  {
    "id": "a2-hs2027",
    "serie": "a2",
    "niveau": "A2",
@@ -89,6 +122,17 @@
    "resume": "Magazine gratuit pour discuter en luxembourgeois, niveau B1.",
    "pages": 16,
    "octets": 3519799
+  },
+  {
+   "id": "b1-n02",
+   "serie": "b1",
+   "niveau": "B1",
+   "ordre": 3,
+   "titre": "D'Fuesent",
+   "numero": "n° 2",
+   "resume": "Numéro 2, février 2027. Raconter le carnaval et les traditions, discuter de leur avenir, dire bien que et même si en luxembourgeois. Adultes, niveau B1.",
+   "pages": 16,
+   "octets": 5246915
   },
   {
    "id": "b1-hs2027",

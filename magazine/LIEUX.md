@@ -70,3 +70,22 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 - Dimanche 4 avril 2027 : date donnée par Medhi. **À vérifier sur rambrouch.lu avant d'imprimer** : le site n'annonçait pas encore 2027 le 26 décembre 2026 (éditions passées : 7 avril 2024, 6 avril 2025, 29 mars 2026).
 - Organisée par la commune ; plus de 100 stands annoncés en 2026, dès 10 h ; ateliers gratuits et animaux pour les enfants : rambrouch.lu et news.kanton-reiden.lu *(extraits)*.
 - Aucune source sur l'année de création ni sur l'origine de la foire : ne rien en dire.
+
+## Napoleonsgaart (A1 n° 2, page 15)
+
+- Une colline de la commune de Rambrouch, au nord-est de Schwiedelbrouch ; des arbres plantés en 1811 pour fêter la naissance du fils de Napoléon ; un château d'eau au sommet, de 1928 ; crue la plus haute du pays jusqu'en 1952 : https://en.wikipedia.org/wiki/Napol%C3%A9onsgaard *(extrait)*.
+- L'altitude (547 ou 554 m selon les sources) n'est pas imprimée. Rien trouvé sur rambrouch.lu ni visitluxembourg.com : la page dit « on raconte que ».
+
+## Lieux des numéros de février à juin 2027 (relevés le 27 décembre 2026)
+- **Le Mëllerdall, cascade du Schiessentümpel** (A2 n° 2) : pont de grès bâti en quatre mois, du 20 mars au 27 juillet 1879, par le maçon Jean-Pierre Prommenschenkel de Christnach ; l'Ernz noire sépare Waldbillig et Consdorf ; « terre des loups » : lu à la source, visitluxembourg.com, « Cascade Schiessentümpel ». Naturpark Mëllerdall écrit « fin des années 1970 », une coquille évidente.
+- **La Schueberfouer** (B1 n° 2) : 1340, environ deux millions de visiteurs, 200 attractions, trois semaines de fin août à début septembre, Hämmelsmarsch, Fouerfësch : lu à la source, luxembourg.public.lu, « Schueberfouer ». Fondée par Jean l'Aveugle ; au Glacis depuis 1893 : vdl.lu et luxembourg-city.com *(extraits)*.
+- **La Kallektuffquell** (enfants n° 3) : eau calcaire très claire, petit bassin, mousses ; sentier W7 (10,2 km) ou route 3 du Mullerthal Trail : lu à la source, visitluxembourg.com, « Source de tuffeau ».
+- **Haff Réimech** (A2 n° 3) : Biodiversum sur une île artificielle, architecture futuriste, expositions : lu à la source, visitluxembourg.com. Anciennes gravières, 300 hectares, 260 espèces d'oiseaux vues sur 330 : birdingplaces.eu *(extrait)*.
+- **Neimënster** (B1 n° 3) : ancienne abbaye bénédictine, puis prison ; ouverte au public comme centre culturel le 28 mai 2004 : gouvernement.lu *(extrait)* ; nommée neimënster depuis 2014 : luxembourg-city.com *(extrait)*.
+- **La Conzefenn** (enfants n° 4) : zone humide entre Troisvierges et Weiswampach, réserve naturelle par règlement du 31 mars 2008, environ 136 hectares, forêt de bouleaux sur tourbière : conseil-etat.public.lu et environnement.public.lu *(extraits)*. Les moutons viennent de notre photo de référence ; aucun texte lu ne les confirme.
+- **Esch-sur-Sûre** (A2 n° 4) : voir visitluxembourg.com, « Château d'Esch-sur-Sûre ». Les sources ne s'accordent pas toutes sur 927 : on écrit « vers 927 ».
+- **L'Ourdall** (B1 n° 4) : Our, 78 km ; Naturpark Our créé en 2005, 420 km², huit communes, environ 24 000 habitants ; frontière naturelle avec l'Allemagne : lu à la source, luxembourg.public.lu. Promenade Vianden-Stolzembourg, passerelles de bois au bord du rocher : lu à la source, visitluxembourg.com.
+- **Felsmillen** (A2 n° 5) : gorge près d'Echternach, d'après `references/paysages/README.md` ; aucune page trouvée sous ce nom. La page parle donc des rochers d'Echternach : ville fondée en 698 par Willibrord, meules taillées du Moyen Âge au XIXe siècle : lu à la source, visitluxembourg.com, « Sentier local E1 ».
+- **Priedegtstull** (B1 n° 5) : « la Chaire », rocher au-dessus de la route de Grundhof, à la sortie de Berdorf ; marches et escaliers de fer en 1919 ; avant, « Tête de Turc » : lu à la source, visitluxembourg.com.
+- **La Gëlle Fra** (A2 n° 6) : 1923, obélisque de 21 mètres, statue de 3,30 mètres, Claus Cito choisi parmi 18 projets, abattue en octobre 1940, exposition de Shanghai en 2010 : lu à la source, luxembourg.public.lu. Remise en place en 1985 : luxembourg-city.com *(extrait)*.
+- **Le pont rouge** (A1 n° 6) : pont Grande-Duchesse Charlotte, 355 mètres, 74 mètres au-dessus de l'Alzette, inauguré le 24 octobre 1966, tram : luxembourg-city.com *(extrait)*.
