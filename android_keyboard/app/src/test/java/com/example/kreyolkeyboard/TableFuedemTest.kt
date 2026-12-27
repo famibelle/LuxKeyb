@@ -30,6 +30,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowChoreographer
@@ -49,7 +50,8 @@ class TableFuedemTest {
     private val dossier: File? = System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { File(it, "fuedem") }
     private val looper = shadowOf(Looper.getMainLooper())
     private val ctx: Context get() = RuntimeEnvironment.getApplication()
-    private lateinit var activite: SettingsActivity
+    private lateinit var controleur: ActivityController<SettingsActivity>
+    private val activite: SettingsActivity get() = controleur.get()
     private lateinit var fragment: FuedemFragment
     private val decor: View get() = activite.window.decorView
 
@@ -68,7 +70,7 @@ class TableFuedemTest {
         ctx.getSharedPreferences("etoiles", Context.MODE_PRIVATE).edit().clear().commit()
         KeyboardPreferences.setSonsCartes(ctx, false)
         Carnet.vider(ctx)
-        activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        controleur = Robolectric.buildActivity(SettingsActivity::class.java).setup()
         fragment = FuedemFragment()
         activite.supportFragmentManager.beginTransaction()
             .add(android.R.id.content, fragment, "fuedem").commitNow()
@@ -76,7 +78,13 @@ class TableFuedemTest {
     }
 
     @After
-    fun fin() { Sensations.journal = null }
+    fun fin() {
+        Sensations.journal = null
+        // Une activité laissée ouverte garde ses dictionnaires, 90 Mo : à une
+        // douzaine de tests, la suite entière manquait de mémoire en CI.
+        controleur.pause().stop().destroy()
+        attendre(100)
+    }
 
     /** La roue se prépare sur un autre fil : on lui laisse le temps, le vrai. */
     private fun attendreLaRoue() {
