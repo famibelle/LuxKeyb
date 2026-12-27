@@ -55,7 +55,18 @@
    "numero": "n° 5",
    "resume": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 5, mai 2027 : les bêtes de la forêt, un domino à découper et un tableau de feuilles.",
    "pages": 16,
-   "octets": 4418405
+   "octets": 4418403
+  },
+  {
+   "id": "n06",
+   "serie": "n",
+   "niveau": "Enfants",
+   "ordre": 0,
+   "titre": "Um Séi",
+   "numero": "n° 6",
+   "resume": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 6, juin 2027 : les bêtes de l'eau, une cocotte à plier et un bateau qui flotte.",
+   "pages": 16,
+   "octets": 3345984
   },
   {
    "id": "hs2027",
@@ -124,6 +135,17 @@
    "octets": 5065870
   },
   {
+   "id": "a1-n06",
+   "serie": "a1",
+   "niveau": "A1",
+   "ordre": 1,
+   "titre": "D'Vakanz",
+   "numero": "n° 6",
+   "resume": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 6, juin 2027 : les vacances, la valise, et la place du verbe dans la phrase.",
+   "pages": 16,
+   "octets": 5086380
+  },
+  {
    "id": "a1-hs2027",
    "serie": "a1",
    "niveau": "A1",
@@ -190,6 +212,17 @@
    "octets": 5239519
   },
   {
+   "id": "a2-n06",
+   "serie": "a2",
+   "niveau": "A2",
+   "ordre": 2,
+   "titre": "Eis Fester",
+   "numero": "n° 6",
+   "resume": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 6, juin 2027 : inviter, féliciter, offrir, et dire à qui.",
+   "pages": 16,
+   "octets": 5019149
+  },
+  {
    "id": "a2-hs2027",
    "serie": "a2",
    "niveau": "A2",
@@ -254,6 +287,17 @@
    "resume": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 5, mai 2027 : l'école, les cours du soir, et l'art de poser une question dans une autre.",
    "pages": 16,
    "octets": 5489380
+  },
+  {
+   "id": "b1-n06",
+   "serie": "b1",
+   "niveau": "B1",
+   "ordre": 3,
+   "titre": "Op der Rees",
+   "numero": "n° 6",
+   "resume": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 6, juin 2027 : le voyage, ses retards, ses réclamations, et le conditionnel pour rêver.",
+   "pages": 16,
+   "octets": 5472809
   },
   {
    "id": "b1-hs2027",

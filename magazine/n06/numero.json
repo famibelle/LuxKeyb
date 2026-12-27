@@ -1,0 +1,11 @@
+{
+ "titre": "Wuertschatz n° 6 : Um Séi",
+ "description": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 6, juin 2027 : les bêtes de l'eau, une cocotte à plier et un bateau qui flotte.",
+ "site": {
+  "titre": "Um Séi", "mois": "juin 2027",
+  "resume": "Un canard, une grenouille, une tortue et une cocotte en papier : une journée au bord du lac, crayon en main.",
+  "points": ["un labyrinthe jusqu'aux coquillages", "seize mots du bord de l'eau, sur une grande image", "une cocotte à plier, avec huit défis", "dessiner un poisson en six étapes", "un bateau à fabriquer avec trois bouchons", "les sorties de juin, dans un calendrier"],
+  "couverture": "Un bateau à voile, un canard et une grenouille sur un nénuphar, au milieu d'un lac",
+  "carte": {"mot": "Pull", "sens": "la flaque", "lieu": "la ville de Luxembourg", "alt": "une ligne argentée devant les maisons du Grund au couchant, dans un cadre d'argent", "jeu": "Wuertplaz"}
+ }
+}

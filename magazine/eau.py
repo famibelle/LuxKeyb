@@ -49,3 +49,11 @@ def creme(c='#F2B632'): return pose('M-20-16H20V40H-20Z', c) + pose('M-12-32H12V
 def carte_postale(): return pose('M-46-30H46V30H-46Z', '#FFF8EA') + plat('M-42-26H0V26H-42Z', '#9BDCF5') + plat('M-42 6Q-22-2 0 8V26H-42Z', '#F3D9A0') + plat(rond(-12, -14, 6), '#F2B632') + pose('M26-24H40V-8H26Z', '#C41627') + fil('M8 0H40M8 9H40M8 18H30', '#9A8660', 2)
 @objet
 def passeport(c='#8E1020'): return pose('M-30-42H30V42H-30Z', c) + fil(rond(0, -4, 15), '#F2B632', 2.4) + fil('M-15-4H15M0-19Q-10-4 0 11M0-19Q10-4 0 11', '#F2B632', 1.8) + fil('M-16 24H16M-10 31H10M-14-32H14', '#F2B632', 2.4)
+@objet
+def hotel_(c='#F2D7A8'): return pose('M-32-34H32V44H-32Z', c) + pose('M-37-40H37V-32H-37Z', '#C41627') + ''.join(pose(f'M{x} {y}H{x+11}V{y+13}H{x}Z', '#5FB7DB', .1) for x in (-25, -5.5, 14) for y in (-24, -4)) + pose('M-8 20H8V44H-8Z', '#7A4B2E') + pose('M-15 15H15V21H-15Z', '#1F5F8B')
+@objet
+def maillot_(c='#1F7FA6'): return pose('M-34-26H34L40 26H6L0 0L-6 26H-40Z', c) + plat('M-34-26H34L35-16H-35Z', '#F2B632') + ''.join(plat(rond(x, y, 3.4), '#FFF8EA') for x, y in ((-24, 2), (-14, 14), (20, -2), (26, 14), (-6, -8)))
+@objet
+def glace_(): return pose('M-19-4H19L0 46Z', '#D9A05B') + fil('M-13 8L8 26M-7 24L4 34M13 8L-8 26', '#A9713A', 1.8) + pose(rond(-11, -14, 14), '#F2A0C0') + pose(rond(12, -14, 14), '#FFF3C4') + pose(rond(0, -30, 14), '#8A5433')
+@objet
+def plage_(): return plat(rond(0, 0, 46, 40), '#9BDCF5') + plat('M-46 4Q-20-2 0 4T46 4Q44 22 36 26H-36Q-44 20-46 4Z', '#3F9DC9') + plat('M-40 20Q-10 8 42 16Q32 40 0 40Q-28 38-40 20Z', '#F3D9A0') + parasol(6, 4, 52) + crabe(-16, 27, 18)

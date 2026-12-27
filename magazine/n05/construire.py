@@ -129,5 +129,5 @@ solutions([('6', '<b>dräi</b> (3) lettres.'), ('7', SOL['diff'] + '.'), ('8', S
 # 16 pour les parents : nombre de touches compté par magazine/clavier.js le 2026-12-27 (à recompter si la phrase change)
 photo = '<rect width="60" height="30" fill="#BFE6F7"/><rect y="20" width="60" height="10" fill="#5E9A3C"/>' + T.ecureuil(26, 14, 24) + T.gland(42, 19, 9)
 pages.append(parents('n05', 'mellerdall_haut', 'Marchez, puis écrivez.', "Une chasse au trésor en forêt, un domino, des feuilles à faire sécher. Et pour écrire en luxembourgeois, votre téléphone peut vous aider.", 'Léa', pp(LEA, 0, 0, 1), photo, "D'Kaweechelchen <u>h</u>",
-    'Léa a photographié un écureuil. Répondez :', "D'Kaweechelchen huet eng Eechel fonnt.", 22, "Um Waasser, au bord de l'eau", '<b>Et toi ?</b> Une lettre manque ! Trouve-la sur le clavier.', [('Kéiseker', 'é'), ('Dännebam', 'ä'), ('Bësch', 'ë')]))
+    'Léa a photographié un écureuil. Répondez :', "D'Kaweechelchen huet eng Eechel fonnt.", 22, "Um Séi, au bord du lac", '<b>Et toi ?</b> Une lettre manque ! Trouve-la sur le clavier.', [('Kéiseker', 'é'), ('Dännebam', 'ä'), ('Bësch', 'ë')]))
 E.ecrire(ICI, 'Wuertschatz n° 5, Am Bësch', 'Wuertschatz · n° 5')

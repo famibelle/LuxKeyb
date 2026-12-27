@@ -1,0 +1,11 @@
+{
+ "titre": "Wuertschatz B1 n° 6 : Op der Rees",
+ "description": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 6, juin 2027 : le voyage, ses retards, ses réclamations, et le conditionnel pour rêver.",
+ "site": {
+  "titre": "Op der Rees", "mois": "juin 2027",
+  "resume": "Un taxi, un avion, une chambre pas prête et un château hanté : de quoi réclamer poliment, et rêver au conditionnel.",
+  "points": ["un départ en vacances, d'heure en heure", "pour ou contre les voyages lointains", "avec des si : géif, hätt, wier, kéint", "à l'accueil et au guichet : demander, réserver, réclamer", "[ecoute]six phrases à écouter[/ecoute], entre la gare et l'hôtel", "le calendrier des événements de juin, commune par commune"],
+  "couverture": "Léa et Tom au fond d'une gorge de grès, avec trois valises",
+  "carte": {"mot": "Checkin", "sens": "l'enregistrement", "lieu": "la Wollefsschlucht, près d'Echternach", "alt": "une ligne argentée entre les parois d'une gorge, dans un cadre d'argent", "jeu": "Kräizwuert"}
+ }
+}

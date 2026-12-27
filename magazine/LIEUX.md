@@ -100,3 +100,7 @@ Compléments de mai 2027 :
 - **Pfaffenthal** (enfants n° 5) : mêmes chiffres qu'au n° 1.
 - **Breedewee** (A1 n° 5) : porte du Grund bâtie en 1632, guide de la Ville *(extrait, luxembourg-city.com)* ; pente moyenne d'environ 12,6 %, imprimé « 12 % » *(extrait, climbfinder.com)* ; vieille ville au patrimoine mondial en 1994 : voir plus haut.
 - **Priedegtstull** : sur le sentier local W3 *(extrait, visitluxembourg.com)*.
+
+Compléments de juin 2027 :
+- **Stad** (enfants n° 6) : le Grund, au bord de l'Alzette, parmi les plus anciens quartiers de la ville : luxembourg-city.com *(extrait)*. Vieux quartiers et fortifications au patrimoine mondial depuis 1994 : voir whc.unesco.org.
+- **Wollefsschlucht** (B1 n° 6) : nom de 1881, petit pont en haut, 900 m depuis le parking Trooskneppchen : voir les compléments d'avril. Parois « jusqu'à 50 mètres » : visitluxembourg.com, « Wollefsschlucht » *(extrait)*.
