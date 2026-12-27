@@ -279,10 +279,11 @@ p{margin:0}
 @media (max-width:760px){
   .barre-actions{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(0,30,60,.94);backdrop-filter:blur(6px);transform:translateY(110%);transition:transform .25s ease}
   .barre-actions.visible{transform:none}
-  .barre-actions a{flex:1;text-align:center;font-weight:700;font-size:15px;text-decoration:none;border-radius:10px;padding:12px 8px;color:#fff}
+  .barre-actions a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:15px;line-height:1.25;text-decoration:none;border-radius:10px;padding:8px 6px;color:#fff}
   .barre-actions .ba-installer{background:#17773F}
+  .barre-actions .ba-magazines{background:#0B6FA8}
   .barre-actions .ba-cartes{background:#ED2939}
-  body{padding-bottom:72px}
+  body{padding-bottom:76px}
 }
 @media (prefers-reduced-motion:reduce){.vers-jeu,.barre-actions{transition:none}.vers-jeu:hover{transform:none}}
 .langue-fr{font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid var(--filet);border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:1px;color:var(--encre-douce)}
@@ -569,6 +570,7 @@ p{margin:0}
 </footer>
 <nav class="barre-actions" aria-label="Atalhos">
   <a class="ba-installer" href="https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard&amp;hl=pt&amp;referrer=utm_source%3Dsite%26utm_medium%3Daccueil-pt%26utm_campaign%3Dbarre">Instalar a app</a>
+  <a class="ba-magazines" href="magazine.html" hreflang="fr">Ler as revistas</a>
   <a class="ba-cartes" href="precommande-pt.html">Reservar as cartas</a>
 </nav>
 <script>
