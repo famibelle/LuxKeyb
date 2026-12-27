@@ -61,7 +61,7 @@ python3 magazine/chercher.py sons BUS1               # phrases d'un article du L
 ## 3 bis. « À ne pas manquer », le mois commune par commune
 
 1. `python3 magazine/evenements.py AAAA-MM`, trois à cinq semaines avant le mois : plus tôt, beaucoup de communes n'ont rien publié. Il relève visitluxembourg.com et sitraka.lu (15 s) et range chaque date dans l'une des 100 communes.
-2. Écrire `magazine/evenements/choix-AAAA-MM.json`, `{commune: [[jour, texte court]]}` : fêtes de village, marchés, spectacles, marches. Une à quatre dates par commune, sur une ligne. Écarter les cours hebdomadaires, les salons d'affaires, ce qui est reporté ; chez les enfants, ce qui n'est pas pour eux.
+2. Écrire `magazine/evenements/choix-AAAA-MM.json`, `{commune: [[jour, texte court]]}` : fêtes de village, marchés, spectacles, marches. Une à quatre dates par commune, en trois ou quatre mots : la case est petite. Le jour 0 sert à ce qui dure tout le mois, nommé sous la grille. Une fête commune à tout le pays (Buergbrennen) se passe en `groupe` : comptée dans sa case, ses communes sous la grille. Écarter les cours hebdomadaires, les salons d'affaires, ce qui est reporté ; chez les enfants, ce qui n'est pas pour eux.
 3. `manquer.page()` fait la page, et s'arrête si une date n'est pas dans le relevé. Garder les deux encadrés : une phrase du LOD sur la fête du mois, et « Votre commune manque ? » avec la date du relevé et les deux sources (sitraka.lu est sous CC BY : la citer est obligatoire).
 4. Refaire le relevé juste avant la mise en ligne, puis `--garder` pour n'enregistrer que ce qui est imprimé.
 
@@ -141,7 +141,7 @@ Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.
 | Le mois sur chaque magazine | « N° 2 · Janvier 2027 · Mensuel · Gratuit » en haut de la couverture ; hors-série : « Hors-série · Janvier 2027 · Gratuit ». Les n° 1 sont de décembre 2026 |
 | Uniquement des phrases issues de lod.lu | Aucune phrase luxembourgeoise inventée, au mot près |
 | Les voyelles et consonnes avec UNITED ZOHA | Expliquer, puis donner la formule |
-| Chaque mois, le calendrier des événements de chaque commune, rubrique « À ne pas manquer » | Une page par numéro mensuel, par `manquer.page('AAAA-MM', …)` : voir ci-dessous |
+| Chaque mois, le calendrier des événements de chaque commune, rubrique « À ne pas manquer » | En **vue calendaire** : la grille du mois, pas une liste par commune. Une page par numéro mensuel, par `manquer.page('AAAA-MM', …)` : voir ci-dessous |
 | Un petit article sur la Fierkelsmaart de Rambrouch en avril | Texte prêt dans `magazine/AVRIL-2027.md`, à placer dans les quatre numéros d'avril 2027 |
 
 Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
