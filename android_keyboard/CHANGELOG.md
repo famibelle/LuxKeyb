@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [75.18.0] - 2026-12-27
+
+### ✨ Améliorations
+
+- **Fuedem** : Un nouveau jeu.
+
+
 ## [75.17.0] - 2026-12-26
 
 ### ✨ Améliorations
