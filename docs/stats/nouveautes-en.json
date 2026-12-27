@@ -1,9 +1,51 @@
 {
- "genere_le": "2026-12-26",
- "derniere_version": "75.17.0",
- "derniere_date": "2026-12-26",
+ "genere_le": "2026-12-27",
+ "derniere_version": "76.0.0",
+ "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "76.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "A new game, Fuedem",
+       "texte": "Letters are set in a circle on a slate. Slide your finger from one to the next to write the hidden words: their meaning is always shown, and it is up to you to find the Luxembourgish word."
+      },
+      {
+       "titre": "Three levels",
+       "texte": "Four words with five letters to begin with, five words with six letters, then six words with seven letters. The longest one uses every letter."
+      },
+      {
+       "titre": "Play at your own pace",
+       "texte": "A mistake costs nothing. “Hint” writes a letter and “Shuffle” changes the order, as often as you like. Without a hint, you win three stars."
+      },
+      {
+       "titre": "Extra cards",
+       "texte": "Every word you find joins your collection, even if it was not asked for."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_7600.png",
+     "alt": "Three screens of the game Fuedem. 1. The board on Easy: rows of empty boxes, the meaning “3 lettres : roue, vélo”, and six wooden letters in a circle on a slate. 2. A golden thread joins S, A, N and D, and the band shows SAND. 3. The Hard level: six words to find and seven letters on the slate.",
+     "legende": "In Fuedem, you join the letters with your finger to write the word whose meaning is shown."
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_7600.png",
+   "image_alt": "Three screens of the game Fuedem. 1. The board on Easy: rows of empty boxes, the meaning “3 lettres : roue, vélo”, and six wooden letters in a circle on a slate. 2. A golden thread joins S, A, N and D, and the band shows SAND. 3. The Hard level: six words to find and seven letters on the slate.",
+   "image_legende": "In Fuedem, you join the letters with your finger to write the word whose meaning is shown.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
+  },
   {
    "version": "75.17.0",
    "date": "2026-12-26",
@@ -159,36 +201,6 @@
    "image_alt": "Two home screens side by side. 1. Before: no header and no bottom navigation bar, only the “Quick setup” card at 0/3 with its three steps, a try-it field, and a blue banner “Like it? Install it”. 2. Now: the header “De Lëtzebuerger Clavier” with help and settings, the card “Your keyboard is asleep” and its red button “Switch it on”, then the word of the day, the cards to review and the bar of four destinations.",
    "image_legende": "On the left the home screen before the keyboard is switched on, on the right the same screen today: everything is there, and the card “Your keyboard is asleep” says the one thing to do.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.13.0"
-  },
-  {
-   "version": "75.12.1",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The magazine is no longer announced twice on the home screen",
-       "texte": "The “Wuertschatz, the magazine” line at the bottom of the screen duplicated the magazine card, which already shows the cover, the issue you are reading and every issue."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_une_fois.png",
-     "alt": "The bottom of the home screen, before and after. On the left, “Before”: below the “Tip of the week” box come three lines, “Wuertschatz, the magazine”, “Help” and “About”. On the right, “After”: the magazine line is gone, only “Help” and “About” remain.",
-     "legende": "The magazine card, higher up on the home screen, already says everything that line said."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_une_fois.png",
-   "image_alt": "The bottom of the home screen, before and after. On the left, “Before”: below the “Tip of the week” box come three lines, “Wuertschatz, the magazine”, “Help” and “About”. On the right, “After”: the magazine line is gone, only “Help” and “About” remain.",
-   "image_legende": "The magazine card, higher up on the home screen, already says everything that line said.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
   }
  ]
 }

@@ -1,4 +1,36 @@
 {
+  "76.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "A new game, Fuedem",
+            "texte": "Letters are set in a circle on a slate. Slide your finger from one to the next to write the hidden words: their meaning is always shown, and it is up to you to find the Luxembourgish word."
+          },
+          {
+            "titre": "Three levels",
+            "texte": "Four words with five letters to begin with, five words with six letters, then six words with seven letters. The longest one uses every letter."
+          },
+          {
+            "titre": "Play at your own pace",
+            "texte": "A mistake costs nothing. “Hint” writes a letter and “Shuffle” changes the order, as often as you like. Without a hint, you win three stars."
+          },
+          {
+            "titre": "Extra cards",
+            "texte": "Every word you find joins your collection, even if it was not asked for."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Three screens of the game Fuedem. 1. The board on Easy: rows of empty boxes, the meaning “3 lettres : roue, vélo”, and six wooden letters in a circle on a slate. 2. A golden thread joins S, A, N and D, and the band shows SAND. 3. The Hard level: six words to find and seven letters on the slate.",
+        "legende": "In Fuedem, you join the letters with your finger to write the word whose meaning is shown."
+      }
+    ]
+  },
   "75.17.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,51 @@
 {
- "genere_le": "2026-12-26",
- "derniere_version": "75.17.0",
- "derniere_date": "2026-12-26",
+ "genere_le": "2026-12-27",
+ "derniere_version": "76.0.0",
+ "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "76.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Un nouveau jeu, Fuedem",
+       "texte": "Des lettres sont posées en rond sur une ardoise. Glissez le doigt de l'une à l'autre pour écrire les mots cachés : leur sens est toujours affiché, à vous de retrouver le mot luxembourgeois."
+      },
+      {
+       "titre": "Trois niveaux",
+       "texte": "Quatre mots avec cinq lettres pour commencer, cinq mots avec six lettres, puis six mots avec sept lettres. Le plus long utilise toutes les lettres."
+      },
+      {
+       "titre": "Jouez à votre rythme",
+       "texte": "Une erreur ne coûte rien. « Indice » écrit une lettre, « Mélanger » change l'ordre, aussi souvent que vous voulez. Sans indice, vous gagnez trois étoiles."
+      },
+      {
+       "titre": "Des cartes en plus",
+       "texte": "Chaque mot trouvé rejoint votre carnet, même s'il n'était pas demandé."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_7600.png",
+     "alt": "Trois écrans du jeu Fuedem. 1. Le plateau en Facile : des rangées de cases vides, le sens « 3 lettres : roue, vélo », et six lettres de bois en rond sur une ardoise. 2. Un fil doré relie S, A, N et D, et le bandeau affiche SAND. 3. Le niveau Difficile : six mots à trouver et sept lettres sur l'ardoise.",
+     "legende": "Dans Fuedem, on relie les lettres du doigt pour écrire le mot dont le sens est affiché."
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_7600.png",
+   "image_alt": "Trois écrans du jeu Fuedem. 1. Le plateau en Facile : des rangées de cases vides, le sens « 3 lettres : roue, vélo », et six lettres de bois en rond sur une ardoise. 2. Un fil doré relie S, A, N et D, et le bandeau affiche SAND. 3. Le niveau Difficile : six mots à trouver et sept lettres sur l'ardoise.",
+   "image_legende": "Dans Fuedem, on relie les lettres du doigt pour écrire le mot dont le sens est affiché.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
+  },
   {
    "version": "75.17.0",
    "date": "2026-12-26",
@@ -159,36 +201,6 @@
    "image_alt": "Deux écrans d'accueil côte à côte. 1. Avant : l'écran n'a ni en-tête ni barre de navigation en bas, seulement la carte « Configuration rapide » 0/3 avec ses trois étapes, un champ d'essai, et un bandeau bleu « Ça vous plaît ? Installez-le ». 2. Maintenant : l'en-tête « De Lëtzebuerger Clavier » avec l'aide et les réglages, la carte « Votre clavier dort » et son bouton rouge « L'activer », puis le mot du jour, les cartes à revoir et la barre des quatre destinations.",
    "image_legende": "À gauche l'accueil avant l'activation du clavier, à droite le même écran aujourd'hui : tout est là, et la carte « Votre clavier dort » dit la seule chose à faire.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.13.0"
-  },
-  {
-   "version": "75.12.1",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Le magazine n'est plus annoncé deux fois sur l'accueil",
-       "texte": "La ligne « Wuertschatz, le magazine » en bas d'écran faisait doublon avec la carte du magazine, qui montre déjà la couverture, le numéro en cours et tous les numéros."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_une_fois.png",
-     "alt": "Le bas de l'accueil, avant et après. À gauche, « Avant » : sous l'encart « Astuce de la semaine » viennent trois lignes, « Wuertschatz, le magazine », « Aide » et « À propos ». À droite, « Après » : la ligne du magazine a disparu, il ne reste que « Aide » et « À propos ».",
-     "legende": "La carte du magazine, plus haut sur l'accueil, dit déjà tout ce que disait cette ligne."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_une_fois.png",
-   "image_alt": "Le bas de l'accueil, avant et après. À gauche, « Avant » : sous l'encart « Astuce de la semaine » viennent trois lignes, « Wuertschatz, le magazine », « Aide » et « À propos ». À droite, « Après » : la ligne du magazine a disparu, il ne reste que « Aide » et « À propos ».",
-   "image_legende": "La carte du magazine, plus haut sur l'accueil, dit déjà tout ce que disait cette ligne.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
   }
  ]
 }

@@ -1,4 +1,36 @@
 {
+  "76.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Ein neues Spiel, Fuedem",
+            "texte": "Buchstaben liegen im Kreis auf einer Schiefertafel. Ziehen Sie den Finger von einem zum anderen, um die versteckten Wörter zu schreiben: Ihre Bedeutung steht immer da, das luxemburgische Wort finden Sie."
+          },
+          {
+            "titre": "Drei Stufen",
+            "texte": "Vier Wörter mit fünf Buchstaben zum Einstieg, fünf Wörter mit sechs Buchstaben, dann sechs Wörter mit sieben Buchstaben. Das längste braucht alle Buchstaben."
+          },
+          {
+            "titre": "Spielen Sie in Ihrem Tempo",
+            "texte": "Ein Fehler kostet nichts. „Hinweis“ schreibt einen Buchstaben, „Mischen“ ändert die Reihenfolge, so oft Sie möchten. Ohne Hinweis gewinnen Sie drei Sterne."
+          },
+          {
+            "titre": "Zusätzliche Karten",
+            "texte": "Jedes gefundene Wort kommt in Ihre Sammlung, auch wenn es nicht gesucht war."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme des Spiels Fuedem. 1. Das Spielfeld auf der Stufe Leicht: Reihen leerer Felder, die Bedeutung „3 lettres : roue, vélo“ und sechs Holzbuchstaben im Kreis auf einer Schiefertafel. 2. Ein goldener Faden verbindet S, A, N und D, im Band steht SAND. 3. Die Stufe Schwer: sechs gesuchte Wörter und sieben Buchstaben auf der Tafel.",
+        "legende": "In Fuedem verbinden Sie die Buchstaben mit dem Finger zu dem Wort, dessen Bedeutung angezeigt wird."
+      }
+    ]
+  },
   "75.17.0": {
     "intro": "",
     "sections": [

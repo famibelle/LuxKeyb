@@ -1,9 +1,51 @@
 {
- "genere_le": "2026-12-26",
- "derniere_version": "75.17.0",
- "derniere_date": "2026-12-26",
+ "genere_le": "2026-12-27",
+ "derniere_version": "76.0.0",
+ "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "76.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Um novo jogo, Fuedem",
+       "texte": "Há letras dispostas em círculo numa ardósia. Deslize o dedo de uma para a outra para escrever as palavras escondidas: o sentido está sempre à vista, cabe-lhe encontrar a palavra luxemburguesa."
+      },
+      {
+       "titre": "Três níveis",
+       "texte": "Quatro palavras com cinco letras para começar, cinco palavras com seis letras, depois seis palavras com sete letras. A mais longa usa todas as letras."
+      },
+      {
+       "titre": "Jogue ao seu ritmo",
+       "texte": "Um erro não custa nada. «Pista» escreve uma letra, «Baralhar» muda a ordem, tantas vezes quantas quiser. Sem pistas, ganha três estrelas."
+      },
+      {
+       "titre": "Cartas extra",
+       "texte": "Cada palavra encontrada entra na sua coleção, mesmo que não fosse pedida."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_7600.png",
+     "alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
+     "legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado."
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_7600.png",
+   "image_alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
+   "image_legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
+  },
   {
    "version": "75.17.0",
    "date": "2026-12-26",
@@ -159,36 +201,6 @@
    "image_alt": "Dois ecrãs iniciais lado a lado. 1. Antes: sem cabeçalho nem barra de navegação em baixo, apenas o cartão «Configuração rápida» a 0/3 com os seus três passos, um campo de experiência e uma faixa azul «Gosta? Instale-o». 2. Agora: o cabeçalho «De Lëtzebuerger Clavier» com a ajuda e as definições, o cartão «O seu teclado dorme» e o seu botão vermelho «Ativar», depois a palavra do dia, as cartas a rever e a barra dos quatro destinos.",
    "image_legende": "À esquerda o ecrã inicial antes da ativação do teclado, à direita o mesmo ecrã hoje: está tudo lá, e o cartão «O seu teclado dorme» diz a única coisa a fazer.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.13.0"
-  },
-  {
-   "version": "75.12.1",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "A revista já não é anunciada duas vezes no ecrã inicial",
-       "texte": "A linha «Wuertschatz, a revista» no fundo do ecrã repetia o cartão da revista, que já mostra a capa, o número começado e todos os números."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_une_fois.png",
-     "alt": "A parte de baixo do ecrã inicial, antes e depois. À esquerda, «Antes»: por baixo da caixa «Dica da semana» vêm três linhas, «Wuertschatz, a revista», «Ajuda» e «Sobre». À direita, «Depois»: a linha da revista desapareceu, ficam só «Ajuda» e «Sobre».",
-     "legende": "O cartão da revista, mais acima no ecrã inicial, já diz tudo o que essa linha dizia."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_une_fois.png",
-   "image_alt": "A parte de baixo do ecrã inicial, antes e depois. À esquerda, «Antes»: por baixo da caixa «Dica da semana» vêm três linhas, «Wuertschatz, a revista», «Ajuda» e «Sobre». À direita, «Depois»: a linha da revista desapareceu, ficam só «Ajuda» e «Sobre».",
-   "image_legende": "O cartão da revista, mais acima no ecrã inicial, já diz tudo o que essa linha dizia.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
   }
  ]
 }

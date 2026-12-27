@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "76.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_fuedem_7600.png",
+        "alt": "Trois écrans du jeu Fuedem. 1. Le plateau en Facile : des rangées de cases vides, le sens « 3 lettres : roue, vélo », et six lettres de bois en rond sur une ardoise. 2. Un fil doré relie S, A, N et D, et le bandeau affiche SAND. 3. Le niveau Difficile : six mots à trouver et sept lettres sur l'ardoise.",
+        "legende": "Dans Fuedem, on relie les lettres du doigt pour écrire le mot dont le sens est affiché."
+      }
+    ]
+  },
   "75.16.0": {
     "images": [
       {

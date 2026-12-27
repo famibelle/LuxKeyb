@@ -1,4 +1,36 @@
 {
+  "76.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Um novo jogo, Fuedem",
+            "texte": "Há letras dispostas em círculo numa ardósia. Deslize o dedo de uma para a outra para escrever as palavras escondidas: o sentido está sempre à vista, cabe-lhe encontrar a palavra luxemburguesa."
+          },
+          {
+            "titre": "Três níveis",
+            "texte": "Quatro palavras com cinco letras para começar, cinco palavras com seis letras, depois seis palavras com sete letras. A mais longa usa todas as letras."
+          },
+          {
+            "titre": "Jogue ao seu ritmo",
+            "texte": "Um erro não custa nada. «Pista» escreve uma letra, «Baralhar» muda a ordem, tantas vezes quantas quiser. Sem pistas, ganha três estrelas."
+          },
+          {
+            "titre": "Cartas extra",
+            "texte": "Cada palavra encontrada entra na sua coleção, mesmo que não fosse pedida."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
+        "legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado."
+      }
+    ]
+  },
   "75.17.0": {
     "intro": "",
     "sections": [

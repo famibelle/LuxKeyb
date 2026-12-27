@@ -1,9 +1,51 @@
 {
- "genere_le": "2026-12-26",
- "derniere_version": "75.17.0",
- "derniere_date": "2026-12-26",
+ "genere_le": "2026-12-27",
+ "derniere_version": "76.0.0",
+ "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "76.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Ein neues Spiel, Fuedem",
+       "texte": "Buchstaben liegen im Kreis auf einer Schiefertafel. Ziehen Sie den Finger von einem zum anderen, um die versteckten Wörter zu schreiben: Ihre Bedeutung steht immer da, das luxemburgische Wort finden Sie."
+      },
+      {
+       "titre": "Drei Stufen",
+       "texte": "Vier Wörter mit fünf Buchstaben zum Einstieg, fünf Wörter mit sechs Buchstaben, dann sechs Wörter mit sieben Buchstaben. Das längste braucht alle Buchstaben."
+      },
+      {
+       "titre": "Spielen Sie in Ihrem Tempo",
+       "texte": "Ein Fehler kostet nichts. „Hinweis“ schreibt einen Buchstaben, „Mischen“ ändert die Reihenfolge, so oft Sie möchten. Ohne Hinweis gewinnen Sie drei Sterne."
+      },
+      {
+       "titre": "Zusätzliche Karten",
+       "texte": "Jedes gefundene Wort kommt in Ihre Sammlung, auch wenn es nicht gesucht war."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_7600.png",
+     "alt": "Drei Bildschirme des Spiels Fuedem. 1. Das Spielfeld auf der Stufe Leicht: Reihen leerer Felder, die Bedeutung „3 lettres : roue, vélo“ und sechs Holzbuchstaben im Kreis auf einer Schiefertafel. 2. Ein goldener Faden verbindet S, A, N und D, im Band steht SAND. 3. Die Stufe Schwer: sechs gesuchte Wörter und sieben Buchstaben auf der Tafel.",
+     "legende": "In Fuedem verbinden Sie die Buchstaben mit dem Finger zu dem Wort, dessen Bedeutung angezeigt wird."
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_7600.png",
+   "image_alt": "Drei Bildschirme des Spiels Fuedem. 1. Das Spielfeld auf der Stufe Leicht: Reihen leerer Felder, die Bedeutung „3 lettres : roue, vélo“ und sechs Holzbuchstaben im Kreis auf einer Schiefertafel. 2. Ein goldener Faden verbindet S, A, N und D, im Band steht SAND. 3. Die Stufe Schwer: sechs gesuchte Wörter und sieben Buchstaben auf der Tafel.",
+   "image_legende": "In Fuedem verbinden Sie die Buchstaben mit dem Finger zu dem Wort, dessen Bedeutung angezeigt wird.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
+  },
   {
    "version": "75.17.0",
    "date": "2026-12-26",
@@ -159,36 +201,6 @@
    "image_alt": "Zwei Startbildschirme nebeneinander. 1. Vorher: weder Kopfzeile noch Navigationsleiste unten, nur die Karte „Schnelleinrichtung“ mit 0/3 und ihren drei Schritten, ein Probierfeld und ein blaues Band „Gefällt es Ihnen? Installieren Sie es“. 2. Jetzt: die Kopfzeile „De Lëtzebuerger Clavier“ mit Hilfe und Einstellungen, die Karte „Ihre Tastatur schläft“ mit der roten Schaltfläche „Aktivieren“, dann das Wort des Tages, die Karten zum Wiederholen und die Leiste mit vier Zielen.",
    "image_legende": "Links der Startbildschirm vor der Aktivierung der Tastatur, rechts derselbe Bildschirm heute: alles ist da, und die Karte „Ihre Tastatur schläft“ nennt das Einzige, was zu tun ist.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.13.0"
-  },
-  {
-   "version": "75.12.1",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Das Magazin wird auf dem Startbildschirm nicht mehr zweimal angekündigt",
-       "texte": "Die Zeile „Wuertschatz, das Magazin“ am unteren Rand doppelte die Magazinkarte, die schon das Titelbild, die begonnene Ausgabe und alle Ausgaben zeigt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_une_fois.png",
-     "alt": "Der untere Teil des Startbildschirms, vorher und nachher. Links „Vorher“: unter dem Kasten „Tipp der Woche“ folgen drei Zeilen, „Wuertschatz, das Magazin“, „Hilfe“ und „Über“. Rechts „Nachher“: die Magazinzeile ist weg, es bleiben nur „Hilfe“ und „Über“.",
-     "legende": "Die Magazinkarte weiter oben auf dem Startbildschirm sagt bereits alles, was diese Zeile sagte."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_une_fois.png",
-   "image_alt": "Der untere Teil des Startbildschirms, vorher und nachher. Links „Vorher“: unter dem Kasten „Tipp der Woche“ folgen drei Zeilen, „Wuertschatz, das Magazin“, „Hilfe“ und „Über“. Rechts „Nachher“: die Magazinzeile ist weg, es bleiben nur „Hilfe“ und „Über“.",
-   "image_legende": "Die Magazinkarte weiter oben auf dem Startbildschirm sagt bereits alles, was diese Zeile sagte.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
   }
  ]
 }
