@@ -12,6 +12,7 @@ from serie_a1 import *
 import manquer
 from une import sol
 SUJETS.update({'Cinq phrases à table': ('cafe', '#C41627', 25), 'Dire non : keen et keng': '', 'Lire la carte, payer': ('livre', '#FFC72E', 24), 'Au restaurant': '', 'Dix mots du restaurant': ('crayon', '#E8A02E', 25)})
+import jeux as G
 pages = []
 
 # 1 couverture
@@ -21,7 +22,7 @@ pages.append(une('Février', 2, 'Am Restaurant', ['Commander un repas', 'Dire no
 
 # 2 édito
 SOM = [(3, 'Premiers mots', 'Cinq phrases à table'), (4, 'Une scène, six répliques', 'Au restaurant'), (6, 'La règle du numéro', 'Dire non : keen et keng'), (7, 'Quatre verbes à table', 'Manger, boire, recevoir, payer'), (8, 'À ne pas manquer', 'Le mois dans votre commune'),
-       (9, 'Douze cartes à découper', 'Les plats et le couvert'), (11, 'Lire la carte, payer', 'Entrée, plat, dessert, addition'), (12, 'Lecture', 'Un nouveau restaurant'), (14, 'Mots croisés et solutions', 'Dix mots du restaurant'), (15, 'La carte du numéro', 'Event, et le Napoleonsgaart'), (16, 'Notre application', 'Le défi du mois')]
+       (9, 'La grande image', 'La table du restaurant'), (11, 'Lire la carte, payer', 'Entrée, plat, dessert, addition'), (12, 'Lecture', 'Un nouveau restaurant'), (14, 'Mots croisés et solutions', 'Dix mots du restaurant'), (15, 'La carte du numéro', 'Event, et le Napoleonsgaart'), (16, 'Notre application', 'Le défi du mois')]
 pages.append(edito("On apprend une langue plus vite autour d'une table. Ce numéro vous emmène au restaurant : trouver une place, commander, refuser poliment et payer. Lisez les bulles à voix haute, puis essayez-les pour de vrai.",
     SOM, ['demander si une place est libre', 'commander un plat', 'dire que vous ne voulez pas de dessert', "lire une carte", "régler l'addition"], 'stad_commun', pp(VEND, 34, 293, 1.1, geste='parler')))
 
@@ -74,8 +75,8 @@ pages.append(p7)
 # 8 le mois
 pages.append(manquer.page('2027-02', "Carnaval, bals et feux : le mois de février, jour par jour.", "<h2>Le mot du mois</h2><p><b class='lb'>" + ph("ech hu fir d'Fuesent Nonnefäscht gebak") + "</b> J'ai fait des beignets pour le carnaval. <b class='lb'>D'Fuesent</b>, c'est le carnaval.</p>", AGENDA('27 décembre 2026'), 'Buergbrennen'))
 
-# 9-10 douze cartes
-poisson = lambda x, y, t: decoupe('poisson', x, y + 34, t * .8, '#E5832F', True)
+# 9-10
+poisson = lambda x, y, t: decoupe('poisson', x, y + t * .34, t * .8, '#E5832F', True)
 SENS_VUS |= {'eau minérale'}
 CARTES = [('Zopp', 'soupe', A.soupe, "d'Zopp ass fad, maach nach e bësse Salz dran!", 'La soupe est fade, ajoute un peu de sel !'), ('Zalot', 'salade', A.salade, 'ech iessen nëmmen Zalot aus eisem Gaart', 'Je ne mange que de la salade de notre jardin.'), ('Fësch', 'poisson', A.poisson if hasattr(A, 'poisson') else poisson, 'mir ginn all Joer op de Mäertchen e Fësch iessen', 'Chaque année, nous allons manger un poisson à la foire.'),
           ('Pizza', 'pizza', A.pizza, "d'Pizza kënnt aus dem Bakuewen op den Dësch", 'La pizza passe du four à la table.'), ('Gromper', 'pomme de terre', A.pommedeterre, "hëllefs de mer d'Grompere schielen?", "Tu m'aides à éplucher les pommes de terre ?"), ('Glace', 'crème glacée', A.glace, 'als Dessert gouf et eng Glace', 'En dessert, il y avait une glace.'),
@@ -83,7 +84,7 @@ CARTES = [('Zopp', 'soupe', A.soupe, "d'Zopp ass fad, maach nach e bësse Salz d
           ('Messer', 'couteau', A.couteau, 'pass op, dat Messer ass schaarf!', 'Attention, ce couteau est tranchant !'), ('Läffel', 'cuillère', A.cuillere, 'kanns de mer wannechgelift de Läffel ginn?', "Peux-tu me donner la cuillère, s'il te plaît ?"), ('Kuch', 'gâteau', A.crepes, 'seng Mamm baakt all Samschdeg e Kuch', 'Sa mère fait un gâteau tous les samedis.')]
 from fete import gateau
 CARTES[-1] = CARTES[-1][:2] + (gateau,) + CARTES[-1][3:]
-pages += douze('les plats et le couvert', CARTES, 'musel haff_reimech stad gelle_fra'.split())
+pages += G.grande('la table du restaurant', 'Douze mots attendent sur la nappe. Dites-les à voix haute, puis trouvez leur numéro.', CARTES, G.s_resto(), 'a1-n02', "L'un ferme les yeux, l'autre cache un objet avec la main. Qu'est-ce qui manque sur la table ?")
 
 # 11 la carte et l'addition
 MENU = [('Entrée', [('eng Zalot', 'une salade', 8), ('eng Fëschzopp', 'une soupe de poisson', 9)]), ('Haaptplat', [('Poulet mat Räis', 'poulet et riz', 18), ('Nuddele mat Tomatenzooss', 'pâtes à la sauce tomate', 14), ('eng Entrecôte mat Fritten an Zalot', 'entrecôte, frites et salade', 26)]),
@@ -122,7 +123,7 @@ pages.append(la_carte('a1-n02', 'Event', 'Event, et le Napoleonsgaart', 'Napoleo
     "<p>Le Napoleonsgaart est une colline de la commune de Rambrouch, dans l'ouest du pays, près de Schwiedelbrouch.</p><p>Son nom veut dire « jardin de Napoléon ». On raconte que des arbres y ont été plantés en 1811, sur ordre de l'empereur, pour fêter la naissance de son fils.</p><p style='margin:0'><b>À voir sur place :</b> la tour de pierre du sommet. C'est un château d'eau. Longtemps, on a cru que cette colline était la plus haute du pays.</p>",
     [('1811', 'La naissance du fils de Napoléon.'), ('1928', "Le château d'eau est construit."), ('1952', "La colline perd son titre de point le plus haut du pays.")],
     f"<p><b class='lb'>{ph('den Owend ass de Restaurant fir e privaten Event reservéiert')}</b><br>Ce soir, le restaurant est réservé pour un événement privé.</p><p style='margin:0'>C'est la phrase inscrite sur la carte.</p>",
-    "Posez les six cartes de plats de la page 9. L'un commande, l'autre sert la bonne carte. Puis changez de rôle.", pos='50% 0%'))
+    "Ouvrez la page 9. L'un commande un plat, l'autre pose le doigt dessus. Puis changez de rôle.", pos='50% 0%'))
 
 # 16 l'application. 28 touches pour 42 caractères : compté par magazine/clavier.js le 2026-12-27 (à recompter si la phrase change)
 PHRASE = 'Wat fir e Menü géift Dir mer suggeréieren?'; assert len(PHRASE) == 42; lod('wat fir e Menü géift Dir mer suggeréieren?')
@@ -131,7 +132,7 @@ pages.append(promo('a1-n02', 'neimenster_haut', 'Demandez<br>le menu.', 'Un clav
     '<p>Écrivez au restaurant :</p><p><b class="lb">' + PHRASE + '</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 28, PHRASE,
     '<p><b>Le mois prochain :</b> Meng Famill</p><p>famibelle.github.io/LuxKeyb</p>'))
 
-SUITE = [('', ''), ('', ''), ('stad_commun', 'Parler'), ('musel_commun', 'Lire'), ('', 'Commander'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('gelle_fra_commun', 'Sortir'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('stad_commun', 'Parler'), ('musel_commun', 'Lire'), ('', 'Commander'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('gelle_fra_commun', 'Sortir'), ('', 'Chercher'), ('', 'Réviser'),
          ('neimenster_commun', 'Compter'), ('conzefenn_commun', 'Lire'), ('esch_sauer_commun', 'Écrire'), ('mellerdall_commun', 'Jouer'), ('napoleonsgaart_commun', 'Découvrir'), ('neimenster_haut', '')]
 ecrire(ICI, pages, 'Wuertschatz A1, n° 2', SUITE)
 garde_fou(ICI)

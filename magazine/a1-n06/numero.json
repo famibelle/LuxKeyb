@@ -4,7 +4,7 @@
  "site": {
   "titre": "D'Vakanz", "mois": "juin 2027",
   "resume": "La valise de Tom, une carte postale à écrire et une règle en wagons : le verbe est toujours dans le deuxième.",
-  "points": ["une scène en six répliques : la valise de Tom", "le verbe en deuxième place, avec un petit train", "goen, fueren, fléien : trois façons de partir", "douze cartes à découper pour les vacances", "une carte postale à composer, phrase par phrase", "le calendrier des événements de juin, commune par commune"],
+  "points": ["une scène en six répliques : la valise de Tom", "le verbe en deuxième place, avec un petit train", "goen, fueren, fléien : trois façons de partir", "une grande image où trouver douze mots", "une carte postale à composer, phrase par phrase", "le calendrier des événements de juin, commune par commune"],
   "couverture": "Léa et Tom sur une plage, avec une caravane, un parasol, une valise et un crabe",
   "carte": {"mot": "Heemrees", "sens": "le retour", "lieu": "le pont rouge", "alt": "une ligne dorée devant le pont rouge, la nuit, dans un cadre d'or", "jeu": "Wuertplaz"}
  }

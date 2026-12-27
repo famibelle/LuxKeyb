@@ -13,6 +13,7 @@ import manquer
 from famille import cadre, portrait, bebe, maison
 from fete import gateau
 adultes.SUJETS.update({'Présenter sa famille': ('coeur', '#C41627', 24), 'Mon, ma, mes': '', "L'arbre de famille": '', 'Chez Léa': '', 'Onze mots de famille': ('crayon', '#E8A02E', 25)})
+import jeux as G
 pages = []
 
 # 1 couverture
@@ -22,7 +23,7 @@ pages.append(une('Mars', 3, 'Meng Famill', ['Présenter ses proches', 'Mon, ma, 
 
 # 2 édito
 SOM = [(3, 'Premiers mots', 'Présenter sa famille'), (4, 'Une scène, six répliques', 'Chez Léa'), (6, 'La règle du numéro', 'Mon, ma, mes'), (7, 'Quatre verbes réguliers', "S'appeler, habiter, travailler, jouer"), (8, 'À ne pas manquer', 'Le mois dans votre commune'),
-       (9, 'Douze cartes à découper', 'La famille'), (11, "L'arbre de famille", 'Qui est qui, et quel âge ?'), (12, 'Lecture', 'La famille de Léa'), (14, 'Mots croisés et solutions', 'Onze mots de famille'), (15, 'La carte du numéro', 'Dänzer, et le Grund'), (16, 'Notre application', 'Le défi du mois')]
+       (9, 'La grande image', 'Le mur de photos'), (11, "L'arbre de famille", 'Qui est qui, et quel âge ?'), (12, 'Lecture', 'La famille de Léa'), (14, 'Mots croisés et solutions', 'Onze mots de famille'), (15, 'La carte du numéro', 'Dänzer, et le Grund'), (16, 'Notre application', 'Le défi du mois')]
 pages.append(edito("« Et vous, vous avez des frères et sœurs ? » La question arrive vite, au travail comme chez les voisins. Ce numéro vous donne de quoi répondre. Léa vous présente les siens : à vous de présenter les vôtres.",
     SOM, ['demander un prénom', 'présenter vos proches', 'dire mon, ma, mes', 'dire un âge', 'inviter quelqu\'un'], 'felsmillen_commun', pp('bomi', 34, 293, 1.1)))
 
@@ -76,13 +77,13 @@ pages.append(p7)
 # 8 le mois
 pages.append(manquer.page('2027-03', "Cavalcades, chasse aux œufs et Éimaischen : le mois de mars, jour par jour.", "<h2>Le mot du mois</h2><p><b class='lb'>" + ph("als Kand krut ech all Joer e Péckvillchen op der Eemaischen") + "</b> Enfant, je recevais chaque année un sifflet d'argile en forme d'oiseau à la foire du lundi de Pâques.</p>", AGENDA('27 décembre 2026')))
 
-# 9-10 douze cartes
+# 9-10
 qui = lambda q: lambda x, y, t: portrait(q, x, y, t)
 CARTES = [('Mamm', 'mère', qui('mamm'), 'meng Mamm huet sech e beigë Reemantel kaaft', "Ma mère s'est acheté un imperméable beige."), ('Papp', 'père', qui('papp'), 'mäi Papp ësst keng Schmier ouni Botter', 'Mon père ne mange pas de tartine sans beurre.'), ('Hond', 'chien', 'chien', 'den Hond läit ënner der Kusch ze schlofen', 'Le chien est couché sous le canapé et dort.'),
           ('Schwëster', 'sœur', qui('lea'), 'meng Schwëster ka mat dräi Bäll jongléieren', 'Ma sœur est capable de jongler avec trois balles.'), ('Brudder', 'frère', qui('brudder'), 'mäi Brudder léiert am Conservatoire Uergel spillen', "Mon frère apprend à jouer de l'orgue au conservatoire."), ('Puppelchen', 'nourrisson', lambda x, y, t: bebe(x, y + 50, t), 'de Puppelchen huet hellblo Aen', 'Le nourrisson a les yeux bleu clair.'),
           ('Bomi', 'mamie', qui('bomi'), "d'Bomi deet hire gëllene Bracelet nëmme sonndes un", 'Mamie ne met son bracelet en or que le dimanche.'), ('Bopi', 'papi', qui('bopi'), 'mäi Bopi huet zwou Bänke viru sengem Gaardenhaische stoen', 'Mon papi a deux bancs devant son abri de jardin.'), ('Haus', 'maison', lambda x, y, t: maison(x, y + 45, t * .86), 'eist Haus steet op engem Terrain vu sechs Ar', 'Notre maison se trouve sur un terrain de six ares.'),
           ('Tatta', 'tante', qui('tatta'), "meng Tatta huet eis op d'Nuechtiessen invitéiert", 'Ma tante nous a invités à dîner.'), ('Monni', 'oncle', qui('monni'), 'mäi Monni schneit d\'Zoossiss ëmmer a ganz déck Rondelen', 'Mon oncle coupe toujours le saucisson en tranches très épaisses.'), ('Kaz', 'chat', 'chat', "d'Kaz huet e schéinen, glate Pelz", 'Le chat a une belle fourrure lisse.')]
-pages += douze('la famille', CARTES, 'haff_reimech stad musel gelle_fra'.split())
+pages += G.grande('le mur de photos', 'Toute la famille est accrochée au mur. Trouvez le numéro de chacun.', CARTES, G.s_famille(CARTES), 'a1-n03', "L'un montre une photo, l'autre dit qui c'est. Puis chacun présente deux personnes de sa vraie famille.")
 
 # 11 l'arbre
 AGES = [('bopi', 'Bopi', 74), ('bomi', 'Bomi', 71), ('monni', 'Monni', 45), ('tatta', 'Tatta', 43), ('papp', 'Papp', 52), ('mamm', 'Mamm', 49), ('brudder', 'Brudder', 27), ('lea', 'Léa', 25), ('schwester', 'Schwëster', 22)]
@@ -127,7 +128,7 @@ pages.append(la_carte('a1-n03', 'Dänzer', 'Dänzer, et le Grund', 'Le Grund, le
     "<p>Le Grund est un quartier de la capitale, au fond de la vallée de l'Alzette. Artisans et tanneurs y travaillaient au bord de l'eau.</p><p>Avec les vieux quartiers et les fortifications de Luxembourg, il est inscrit au patrimoine mondial de l'UNESCO.</p><p style='margin:0'><b>À voir sur place :</b> les maisons serrées au bord de la rivière, l'ancienne abbaye de Neumünster, et la Corniche au-dessus.</p>",
     [('1606', "L'abbaye est rebâtie dans le Grund."), ('1994', "La vieille ville entre au patrimoine mondial."), ('2004', "L'abbaye devient un centre culturel.")],
     f"<p><b class='lb'>{ph('fir säin Alter ass mäi Bop nach ëmmer e gudden Dänzer')}</b><br>Pour son âge, mon papi est encore un bon danseur.</p><p style='margin:0'>Changez le proche : <b class='lb'>mäi Papp</b>, <b class='lb'>mäi Monni</b>.</p>",
-    "Prenez les douze cartes de la page 9. L'un en tire une et la décrit sans dire le mot. L'autre devine, avec mäi ou meng."))
+    "Ouvrez la page 9. L'un choisit une photo et la décrit sans dire le mot. L'autre devine, avec mäi ou meng."))
 
 # 16 l'application. 22 touches pour 29 caractères : compté par magazine/clavier.js le 2026-12-27 (à recompter si la phrase change)
 PHRASE = 'Kommt eis dach emol besichen!'; assert len(PHRASE) == 29; lod('kommt eis dach emol besichen!')
@@ -135,7 +136,7 @@ pages.append(promo('a1-n03', 'haff_reimech_haut', 'Invitez<br>la famille.', 'Un 
     'Bomi', svg('-16.5 -64 34 34', pp('bomi', 0, 0, 1)), '<p class="lb">E Sonndeg ass um Nopeschduerf Kiermes.</p>', 'Kommt eis dach <u>em</u>',
     '<p>Écrivez à vos proches :</p><p><b class="lb">' + PHRASE + '</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 22, PHRASE,
     '<p><b>Le mois prochain :</b> Um Maart</p><p>famibelle.github.io/LuxKeyb</p>'))
-SUITE = [('', ''), ('', ''), ('stad_commun', 'Parler'), ('musel_commun', 'Lire'), ('', 'Inviter'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('gelle_fra_commun', 'Sortir'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('stad_commun', 'Parler'), ('musel_commun', 'Lire'), ('', 'Inviter'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('gelle_fra_commun', 'Sortir'), ('', 'Chercher'), ('', 'Réviser'),
          ('conzefenn_commun', 'Compter'), ('haff_reimech_commun', 'Lire'), ('mellerdall_commun', 'Raconter'), ('stad_commun', 'Jouer'), (LIEU, 'Découvrir'), ('haff_reimech_commun', '')]
 ecrire(ICI, pages, 'Wuertschatz A1, n° 3', SUITE)
 garde_fou(ICI)

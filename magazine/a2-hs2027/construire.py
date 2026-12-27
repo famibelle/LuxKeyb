@@ -25,6 +25,7 @@ def lignes_a_trous(l, larg, aide=lambda x: '', st=''):
     return '<div class="trous" style="grid-template-columns:1fr">' + ''.join(f'<p class="lig" style="{st}">' + '{} <i style="flex:0 0 {}mm"></i> {}<small>{}{}</small></p>'.format(f'<b class="lb">{a}</b>' if a else '', larg, f'<b class="lb">{b}</b>' if re.search(r'\w', b) else b, x[2], aide(x)) for x in l for a, b in [trou(x[0], x[1])]) + '</div>'
 SUJETS.update({'Kommt eis dach emol besichen!': ('telephone', '#0E5C73', 22), 'À table': '', 'Donner une consigne': ('casserole', '#0E5C73', 25), 'On met la table': ('restaurant', '#0E5C73', 27), 'Gär, léiwer, am léifsten': ('fromage', '#F2B632', 25), 'Le menu': ('soupe', '#C9582E', 26), 'Onze mots de la table': ('crayon', '#E8A02E', 25)})
 adultes.CSS += '.mn3{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}.mn3 div{background:#fff;border-top:2mm solid var(--acc);padding:3mm 4mm;text-align:center;color:#33260F}.mn3 h3{font:700 17pt/1 Lora;color:var(--acc);margin:0 0 1mm}.mn3 svg{display:block;margin:0 auto 1mm}.mn3 p{margin:0;font-size:11.4pt;line-height:1.22}.mn3 .lb{display:block;font:700 13pt/1.2 Lora;margin-bottom:1mm}'
+import jeux as G
 pages = []
 
 # ---------- la salle à manger, en papier ----------
@@ -78,7 +79,7 @@ k_ = une_.index('<svg'); pages.append(une_[:k_] + svg('0 0 210 297', salle(-2, 2
 
 # 2 édito et sommaire
 SOM = [(3, 'Une invitation', 'Proposer, accepter, refuser'), (4, 'Une scène, six répliques', 'À table'), (6, 'La règle du numéro', 'Donner une consigne'), (7, 'On met la table', "La consigne, en s'exerçant"), (8, 'Dire ses goûts', "J'aime, je préfère"),
-       (9, 'Douze cartes à découper', 'Le vocabulaire de la table'), (11, 'Le menu', "De l'entrée au dessert"), (12, 'Lecture', 'La soirée de Léa et Tom'), (14, 'Mots croisés et solutions', 'Onze mots de la table'), (15, 'La carte du numéro', 'Forschett, et la gorge du Loup'), (16, 'Notre application', 'Le défi du numéro')]
+       (9, "Le jeu de l'oie", "De l'entrée au dessert"), (11, 'Le menu', "De l'entrée au dessert"), (12, 'Lecture', 'La soirée de Léa et Tom'), (14, 'Mots croisés et solutions', 'Onze mots de la table'), (15, 'La carte du numéro', 'Forschett, et la gorge du Loup'), (16, 'Notre application', 'Le défi du numéro')]
 pages.append('<div class="colonne">' + decor('veianen_nouvelan', 'width:100%;height:100%;display:block', '78% 100%') + svg('0 0 70 297', en_hiver(LEA, 32, 293, 1.1, '#F2B632', geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 62, '<div class="moien">Moien !</div><p class="gd">Le 31 décembre, tout se passe autour d\'une table. On invite, on place ses invités, on fait passer le sel, on propose la dernière part de tarte. Ce hors-série vous donne les phrases pour recevoir, et pour être un invité qu\'on réinvite.</p>')
  + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>inviter chez vous</li><li>proposer à boire et à manger</li><li>demander le sel</li><li>donner une consigne</li><li>dire ce que vous préférez</li><li>présenter un menu</li></ul>", 'clair')
@@ -163,21 +164,13 @@ pages.append(rub('Dire ses goûts', 'Gär, léiwer, am léifsten', "Trois marche
  + boite(12, 200, 186, 81, '<h2><span class="cr">✎</span> Quelle marche ?</h2>' + lignes_a_trous(GOUT, 28, st='margin:0;font-size:12pt;line-height:1.15;min-height:0'), 'exo'))
 adultes.CSS += '.voc td:first-child{padding-right:2.4mm}.trois{grid-template-columns:repeat(3,1fr)!important}.trois .ex p{font-size:12.4pt}'
 
-# 9-10 douze cartes
+# 9-10
 OBJETS.update(table='#8A4B2A', chaise='#B8561C', restaurant='#2F6B3C', verre='#1F7FA6', couteau='#4A5A6A', casserole='#B31224', soupe='#C9582E', pain='#B9773F', poisson='#1F7FA6', legumes='#D9702B', gateau='#B31224')
 CARTES = [('table', 'Dësch', 'la table', 'hëllef mer, den Dësch ofdecken!', 'Aide-moi à débarrasser la table !'), ('chaise', 'Stull', 'la chaise', 'sorry, ass dee Stull nach fräi?', 'Pardon, cette chaise est encore libre ?'), ('restaurant', 'Teller', "l'assiette", 'setz nach zwee Telleren op den Dësch!', 'Mets encore deux assiettes sur la table !'),
           ('verre', 'Glas', 'le verre', "hëllef mer d'Glieser ofdréchnen!", 'Aide-moi à essuyer les verres !'), ('couteau', 'Messer', 'le couteau', 'pass op, dat Messer ass schaarf!', 'Attention, ce couteau est tranchant !'), ('casserole', 'Dëppen', 'la marmite', 'de Fong vum Dëppen ass aus Metall', 'Le fond de la marmite est en métal.'),
           ('soupe', 'Zopp', 'la soupe', "d'Zopp ass fad, maach nach e bësse Salz dran!", 'La soupe est fade, ajoute un peu de sel !'), ('pain', 'Brout', 'le pain', 'ech toaste mer nach eng Tranche Brout', 'Je me fais encore griller une tranche de pain.'), ('poisson', 'Fësch', 'le poisson', 'mir ginn all Joer op de Mäertchen e Fësch iessen', 'Chaque année, nous allons à la fête foraine manger un poisson.'),
           ('legumes', 'Geméis', 'les légumes', 'beim Brot zerwéieren ech Bounen als Geméis', 'Avec le rôti, je sers des haricots comme légumes.'), ('fromage', 'Kéis', 'le fromage', 'fir den Owend hunn ech Kéis matbruecht', "Pour ce soir, j'ai apporté du fromage."), ('gateau', 'Kuch', 'le gâteau', 'seng Mamm baakt all Samschdeg e Kuch', 'Sa mère fait un gâteau tous les samedis.')]
-PAYS = 'pafendall ansebuerg gelle_fra haff_reimech'.split()
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p, t) in enumerate(CARTES):
-        assert trouve(TRAD, w); col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        o += boite(x, y, 62, 64, f'<b>{f}</b><p>{ph(p)}</p><p style="color:#33260F;font-weight:400;font-size:11pt;margin-top:1.4mm">{t}</p>' if dos else minicarte(i, n, article(w), genre(w), 'mini_' + PAYS[li]), 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes pour mettre la table</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+pages += G.oie("de l'entrée au dessert", [(w, re.sub(r"^(?:l'|les |le |la )", '', f), d, p, t) for d, w, f, p, t in CARTES], [(b, c) for _, b, c in SMS], ['Le fromage est offert !', 'La soupe déborde.', 'On vous garde une part.', 'Vous débarrassez la table.'], 'pafendall_commun')
 
 # 11 le menu
 MENU = [('Entrée', 'soupe', '#C9582E', 'als Entrée gouf et eng pikant Zopp', 'En entrée, il y avait une soupe épicée.'), ('Haaptplat', 'poisson', '#1F7FA6', 'als Haaptplat gouf et gegrillten Zander mat Mangold', 'Le plat principal était du sandre grillé, avec des blettes.'), ('Dessert', 'gateau', '#B31224', 'als Dessert gëtt et e Stéck Taart', 'En dessert, il y a une part de tarte.')]
@@ -186,7 +179,7 @@ pages.append(rub("De l'entrée au dessert", 'Le menu', "Trois mots suffisent pou
  + boite(12, 60, 186, 72, ''.join(f'<div><h3>{w}</h3>{svg("-13 -12 26 18", tarte(0, 4, 1.05), "width:29mm;height:20mm;margin-bottom:4mm") if w == "Dessert" else svg("-52 -46 104 92", decoupe(n, 0, 0, 78, c, True), "width:26mm;height:23mm")}<p><span class="lb">{ph(p)}</span>{f}</p></div>' for w, n, c, p, f in MENU), 'mn3')
  + boite(12, 138, 186, 80, '<h2><span class="cr">✎</span> <b class="lb">Entrée</b>, <b class="lb">Haaptplat</b> ou <b class="lb">Dessert</b> ?</h2>' + lignes_a_trous(PLATS, 28, st='margin:0 0 .8mm;font-size:12.6pt;min-height:0'), 'exo')
  + boite(12, 226, 66, 55, "<h2>Il y a, il y avait</h2><p style='margin:0 0 1.6mm'><b class='lb'>gëtt et</b> : il y a, on sert.</p><p style='margin:0 0 1.6mm'><b class='lb'>gouf et</b> : il y avait, on a servi.</p><p style='margin:0'>« En dessert » se dit <b class='lb'>als Dessert</b> ou <b class='lb'>fir Dessert</b>.</p>", 'jaune')
- + boite(84, 226, 114, 55, "<h2><span class='cr'>✎</span> Votre menu de fête</h2>" + ''.join(f"<p class='lig' style='margin:0 0 1mm'><b class='lb' style='flex:0 0 27mm'>{w}</b> <i></i></p>" for w in ('Entrée', 'Haaptplat', 'Dessert')) + "<p style='margin:1mm 0 0;font-size:11.4pt'>Piochez dans les cartes des pages 9 et 10.</p>", 'exo'))
+ + boite(84, 226, 114, 55, "<h2><span class='cr'>✎</span> Votre menu de fête</h2>" + ''.join(f"<p class='lig' style='margin:0 0 1mm'><b class='lb' style='flex:0 0 27mm'>{w}</b> <i></i></p>" for w in ('Entrée', 'Haaptplat', 'Dessert')) + "<p style='margin:1mm 0 0;font-size:11.4pt'>Piochez dans les images des pages 9 et 10.</p>", 'exo'))
 
 # 12-13 lecture
 TXT = [['mir erwaarde fir den Owend léiwe Besuch', 'ech muss nach e puer Saachen akafe goen, fir den Owend ze kachen'], ['mir hunn um Maart Porretten, Ënnen an e Kürbis kaaft', 'ech hunn eis als Dessert eng gutt Mirabellentaart gebak'], ['den Invité huet der Damm vum Haus e Bouquet iwwerreecht'],
@@ -248,7 +241,7 @@ pages.append(promo('a2-hs2027', 'veianen_nouvelan_haut', 'À table !<br>Dites-le
     '<p>Votre voisine prépare une soupe aux haricots pour ses invités. Répondez-lui :</p><p><b class="lb">' + PHRASE + '!</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 20, PHRASE,
     '<p><b>Le prochain numéro :</b> Beim Dokter</p><p>famibelle.github.io/LuxKeyb</p>').replace('Le défi du mois', 'Le défi du numéro'))
 
-SUITE = [('', ''), ('', ''), ('gelle_fra_hiver_nuit', 'Inviter'), ('veianen_nouvelan', 'Lire'), ('', 'Proposer'), ('veianen_hiver_nuit', 'Comprendre'), ('pafendall_hiver', 'Écrire'), ('fouer_hiver_nuit', 'Comparer'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('gelle_fra_hiver_nuit', 'Inviter'), ('veianen_nouvelan', 'Lire'), ('', 'Proposer'), ('veianen_hiver_nuit', 'Comprendre'), ('pafendall_hiver', 'Écrire'), ('fouer_hiver_nuit', 'Comparer'), ('', 'Jouer'), ('', 'Réviser'),
          ('stad_hiver', 'Annoncer'), ('veianen_nouvelan', 'Lire'), ('veianen_hiver', 'Raconter'), ('breedewee_hiver', 'Jouer'), ('wollefsschlucht_rare_hiver', 'Découvrir'), ('veianen_nouvelan_haut', '')]
 ecrire(ICI, pages, f'Wuertschatz A2, hors-série {AN}', SUITE, 'a2')
 

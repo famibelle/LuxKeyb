@@ -13,6 +13,7 @@ import manquer, cadeaux as K, logement as L
 from personnages import pose, plat, fil
 from fete import gerbe
 adultes.SUJETS.update({'Tu viens samedi ?': ('cadeau', '#B31224', 24), 'Un gâteau pour deux': '', 'À qui ?': ('cadeau', '#B31224', 25), 'Quatre verbes pour faire plaisir': '', 'La table des cadeaux': '', 'Onze mots pour la fête': ('crayon', '#E8A02E', 25)})
+import jeux as G
 pages = []
 
 # 1 couverture : la table de la fête
@@ -21,7 +22,7 @@ pages.append(une('Juin', 6, 'Eis Fester', ['À qui offrir quoi', 'Un gâteau pou
 
 # 2 édito
 SOM = [(3, 'Quelques messages', 'Tu viens samedi ?'), (4, 'Une scène, six répliques', 'Un gâteau pour deux'), (6, 'La règle du numéro', 'À qui ?'), (7, 'Quatre verbes pour faire plaisir', 'Offrir, recevoir, aider, fêter'), (8, 'À ne pas manquer', 'Le mois dans votre commune'),
-       (9, 'Douze cartes à découper', 'La fête'), (11, 'La table des cadeaux', 'Six paquets, six phrases'), (12, 'Lecture', 'Nationalfeierdag'), (14, 'Mots croisés et solutions', 'Onze mots pour la fête'), (15, 'La carte du numéro', 'Eed, et la Gëlle Fra'), (16, 'Notre application', 'Le défi du mois')]
+       (9, "Le jeu de l'oie", "Des invitations au feu d'artifice"), (11, 'La table des cadeaux', 'Six paquets, six phrases'), (12, 'Lecture', 'Nationalfeierdag'), (14, 'Mots croisés et solutions', 'Onze mots pour la fête'), (15, 'La carte du numéro', 'Eed, et la Gëlle Fra'), (16, 'Notre application', 'Le défi du mois')]
 pages.append(edito("Un anniversaire, un mariage, une fête nationale : en juin, l'agenda déborde et la cravate ressort. Ce numéro vous apprend à inviter, à féliciter, et à offrir un tambour aux enfants des autres.",
     SOM, ['inviter et répondre', 'féliciter', "dire à qui l'on offre", 'parler d\'un cadeau', 'raconter la fête nationale'], 'gelle_fra_commun', pp(LEA, 34, 293, 1.1)))
 
@@ -69,13 +70,13 @@ pages.append(p7)
 # 8 le mois
 pages.append(manquer.page('2027-06', "Fête nationale, fêtes de la musique et festivals : le mois de juin, jour par jour.", "<h2>Le mot du mois</h2><p><b class='lb'>" + ph("fir Nationalfeierdag ginn op der Maartplaz Tribünen opgeriicht") + "</b> Pour la fête nationale, on installe des tribunes sur la place du marché.</p>", AGENDA('27 décembre 2026')))
 
-# 9-10 douze cartes
+# 9-10
 CARTES = [('Kuch', 'gâteau', K.gateau_, 'seng Mamm baakt all Samschdeg e Kuch', 'Sa mère fait un gâteau tous les samedis.'), ('Kaddo', 'cadeau', K.cadeau_, 'ech loosse mer d\'Vas als Kaddo apaken', "Je fais emballer le vase pour l'offrir."), ('Invitatioun', 'invitation', K.invitation, 'si sinn ouni Invitatioun um Fest opgetaucht', 'Ils ont débarqué à la fête sans invitation.'),
           ('Fändel', 'drapeau', K.drapeau_lu, 'op Nationalfeierdag hänke vill Leit de Fändel eraus', 'Le jour de la fête nationale, beaucoup de gens sortent le drapeau.'), ('Freedefeier', "feu d'artifice", K.feu, 'fir den Ofschloss vum Fest gouf et e grousst Freedefeier', "La fête s'est terminée par un grand feu d'artifice."), ('Loftballon', 'ballon', K.ballon_, 'all Kand krut e schéine roude Loftballon geschenkt', 'Chaque enfant a reçu un beau ballon rouge.'),
           ('Trompett', 'trompette', K.trompette, 'meng Schwëster spillt Trompett an ech Trombonn', 'Ma sœur joue de la trompette et moi du trombone.'), ('Tromm', 'tambour', K.tambour, "wann s de d'Eltere wëlls nerven, da schenk hire Kanner eng blechen Tromm", 'Pour énerver les parents, offre à leurs enfants un tambour !'), ('Bouquet', 'bouquet', K.bouquet_, "d'Pianistin krut nom Concert e Bouquet Tulpen iwwerreecht", 'La pianiste a reçu un bouquet de tulipes après le concert.'),
           ('Grill', 'barbecue', K.barbecue, 'riicht de Grill op, et gëtt gutt Wieder!', 'Installe le barbecue, il va faire beau !'), ('Krawatt', 'cravate', K.cravate, 'deng Krawatt gefält mer nawell gutt!', 'Ta cravate me plaît bien !'), ('Kleed', 'robe', K.robe_, "fir d'Hochzäit hunn ech mer en turquoiset Kleed kaaft", 'Pour le mariage, je me suis acheté une robe turquoise.')]
 import serie_a1; serie_a1.SENS_VUS |= {'ballon', 'robe', 'barbecue'}  # deuxième sens au LOD, vérifié
-pages += douze('la fête', CARTES, 'stad gelle_fra veianen musel'.split())
+pages += G.oie("des invitations au feu d'artifice", CARTES, [(b, c) for _, b, c in SMS], ['Tout le monde a dit oui !', 'Le gâteau est tombé.', 'On vous offre un ballon.', 'Vous cherchez un nœud de cravate.'], 'gelle_fra_commun')
 
 # 11 la table des cadeaux
 CAD = [('mir hu mengem Papp Brëtelle fir de Gebuertsdag geschenkt', 'À mon père, pour son anniversaire.'), ('de Bouf huet e schéine bloe Vëlo geschenkt kritt', 'Le garçon a reçu un beau cadeau.'), ('ech hu menger Fra fir den Hochzäitsdag e Bouquet Rouse geschenkt', 'À ma femme, pour nos noces.'),
@@ -128,7 +129,7 @@ pages.append(promo('a2-n06', 'gelle_fra_haut', 'Souhaitez-le<br>en luxembourgeoi
     "<p>C'est l'anniversaire de Léa. Écrivez-lui :</p><p><b class=\"lb\">" + PHRASE + '</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 26, PHRASE,
     '<p><b>Le mois prochain :</b> Meng Kleeder</p><p>famibelle.github.io/LuxKeyb</p>'))
 D = lambda x: x and x + '_commun'
-SUITE = [(D(a), b) for a, b in [('', ''), ('', ''), ('mellerdall', 'Écrire'), ('nei_breck', 'Lire'), ('', 'Fêter'), ('belval', 'Comprendre'), ('stausei', 'Conjuguer'), ('musel', 'Sortir'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [(D(a), b) for a, b in [('', ''), ('', ''), ('mellerdall', 'Écrire'), ('nei_breck', 'Lire'), ('', 'Fêter'), ('belval', 'Comprendre'), ('stausei', 'Conjuguer'), ('musel', 'Sortir'), ('', 'Jouer'), ('', 'Réviser'),
          ('conzefenn', 'Associer'), ('stad', 'Lire'), ('haff_reimech', 'Raconter'), ('veianen', 'Jouer'), ('gelle_fra', 'Découvrir'), ('gelle_fra', '')]]
 ecrire(ICI, pages, 'Wuertschatz A2, n° 6', SUITE, 'a2')
 garde_fou(ICI)

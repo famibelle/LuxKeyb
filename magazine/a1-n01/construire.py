@@ -11,14 +11,15 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
+import jeux as G
 pages = []
 # 1 couverture
-pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le magazine pour débuter en luxembourgeois', 'N° 1 · Décembre 2026 · Mensuel · Gratuit', 'Un samedi en ville', ['À la boulangerie', 'Le n qui disparaît', 'Douze cartes à découper'], 'stad_haut', 0,
+pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le magazine pour débuter en luxembourgeois', 'N° 1 · Décembre 2026 · Mensuel · Gratuit', 'Un samedi en ville', ['À la boulangerie', 'Le n qui disparaît', 'Douze mots à trouver'], 'stad_haut', 0,
     sol(98, 286, 70) + tram(98, 220, 142)))
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'À la boulangerie'), (6, 'La règle du numéro', 'Le n qui disparaît'), (7, 'Quatre verbes pour tout dire', 'Être, avoir, aller, prendre'), (8, 'Les nombres', 'Compter et payer'),
-       (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés et solutions', 'Dix mots du numéro'), (15, 'La carte du numéro', 'Hummer, et Belval'), (16, 'Notre application', 'Le défi du mois')]
+       (9, 'La grande image', 'Un samedi en ville'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Léa'), (14, 'Mots croisés et solutions', 'Dix mots du numéro'), (15, 'La carte du numéro', 'Hummer, et Belval'), (16, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('stad_haut', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(LEA, 40, 277, 1.2, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, '<div class="moien">Moien !</div><p class="gd">Vous vivez au Luxembourg, vous y travaillez, ou vous aimez quelqu\'un qui y a grandi. Vous connaissez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
  + boite(76, 66, 122, 158, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>commander un café et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une vraie petite histoire</li></ul>", 'clair')
@@ -94,19 +95,13 @@ pages.append(rub('Les nombres', 'Compter et payer', 'De treize à dix-neuf, tout
  + boite(12, 224, 90, 56, '<h2><span class="cr">✎</span> En chiffres</h2><div class="reg">' + ''.join(f'<p class="lig"><b class="lb">{w}</b> <i></i></p>' for (w,) in DEC) + '</div>', 'exo')
  + boite(108, 224, 90, 56, '<h2><span class="cr">✎</span> En lettres</h2><div class="reg">' + ''.join(f'<p class="lig"><b>{n}</b> <i></i></p>' for n in ECR) + '</div>', 'exo'))
 
-# 9-10 douze cartes, sens au dos (colonnes retournées)
+# 9-10
 CARTES = [('cafe', 'Kaffi', 'le café'), ('petit_pain', 'Brout', 'le pain'), ('fromage', 'Kéis', 'le fromage'), ('eau', 'Waasser', "l'eau"), ('pomme', 'Apel', 'la pomme'), ('horloge', 'Auer', "l'heure, la montre"),
           ('train', 'Zuch', 'le train'), ('tram', 'Tram', 'le tram'), ('bus', 'Bus', 'le bus'), ('boutique', 'Buttek', 'le magasin'), ('maison', 'Haus', 'la maison'), ('livre', 'Buch', 'le livre')]
 PHR = ['Ech drénken e Kaffi.', 'Ech kafen e Brout.', 'Ech iesse gär Kéis.', 'E Glas Waasser, wannechgelift.', 'Ech kafen en Apel.', 'Wéi vill Auer ass et?', 'Ech huelen den Zuch.', 'Ech huelen den Tram.', 'Ech huelen de Bus.', 'De Buttek ass kleng.', "D'Haus ass grouss.", "D'Buch ass gutt."]
-LIEUX = 'stad gelle_fra pafendall nei_breck'.split()
-def grille(dos):
-    o = ''
-    for i, (n, w, f) in enumerate(CARTES):
-        col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        o += boite(x, y, 62, 64, f'<b>{f}</b><p>{PHR[i]}</p>' if dos else minicarte(i, n, article(w), genre(w), 'mini_' + LIEUX[li]), 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+PHR = [('wëlls de e klenge Biscuit bei däi Kaffi?', 'Tu veux un petit biscuit avec ton café ?'), ('ech hunn de Muere frëscht Brout kaaft', "J'ai acheté du pain frais ce matin."), ('fir den Owend hunn ech Kéis matbruecht', "Pour ce soir, j'ai apporté du fromage."), ('ech drénke just e Glas Waasser', "Je bois juste un verre d'eau."), ('wëlls de e Stéck vu mengem Apel?', 'Tu veux un morceau de ma pomme ?'), ('meng Auer ass futti, ech hu se bei den Auermécher gedroen', "Ma montre est cassée, je l'ai apportée chez l'horloger."), ('den Depart vum Zuch ass ëm aacht Auer', 'Le départ du train est à huit heures.'), ('den Tram hält virun der BNL', "Le tram s'arrête devant la BNL."), ("ech huelen de Bus fir op d'Gare", 'Je prends le bus pour aller à la gare.'), ('bréng nach e Liter Mëllech aus dem Buttek mat!', 'Rapporte encore un litre de lait du magasin !'), ('dat Haus ass eenzeg a senger Aart', 'Cette maison est unique en son genre.'), ('ech liese grad e spannend Buch', 'Je suis en train de lire un livre captivant.')]
+IMAGES = dict(Waasser=G.A.verre)
+pages += G.grande('un samedi en ville', 'Douze mots se cachent dans cette image. Dites-les à voix haute, puis trouvez leur numéro.', [(w, re.sub(r"^(?:l'|le |la )", '', f).replace(', la ', ', '), IMAGES.get(w, d), *PHR[i]) for i, (d, w, f) in enumerate(CARTES)], G.s_ville(), 'a1-n01', "L'un donne un numéro, l'autre dit le mot. Au bout de six, on échange.")
 
 # 11 l'heure
 def horloge(h, mn=0):
@@ -160,7 +155,7 @@ pages.append(rub('La carte du numéro', 'Hummer, et Belval', h=106, pos='50% 40%
  + boite(140, 141, 58, 68, '<h2>Trois dates</h2>' + reperes_lieu([('1912', "La grande usine est prête."), ('1997', "Le dernier haut fourneau du pays s'arrête."), ('2014', 'Un haut fourneau ouvre aux visiteurs.')], 'var(--acc)'), 'jaune')
  + boite(12, 217, 90, 40, """<h2>À retenir</h2><p><b class="lb">Ech wunnen um Belval.</b><br>J'habite à Belval.</p><p style='margin:0'><b class="lb">Schlo dech net mam Hummer op den Daum!</b><br>Ne te tape pas sur le pouce avec le marteau !</p>""", 'jaune', 'font-size:11.4pt;line-height:1.25')
  + boite(108, 217, 90, 40, "<h2>Ajoutez-la à votre carnet</h2>" + flashcode('a1-n01', 'Hummer') + "<p style='margin:0'>Dans l'application, ouvrez votre carnet, touchez <b>Recevoir</b> et visez ce code.</p>", 'clair avecqr', 'font-size:11.8pt')
- + boite(12, 265, 186, 16, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Partagez les cartes des pages 9 et 10. Chacun en retourne une et lit son mot. Le plus long l'emporte.</p>", 'jaune'))
+ + boite(12, 265, 186, 16, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Chacun choisit en secret un mot de la page 9, puis le dit à voix haute. Le plus long l'emporte.</p>", 'jaune'))
 
 # 16 l'application : un défi avec les mots du numéro. 21 touches pour 44 caractères : compté par docs/simulateur.html (à recompter si la phrase change)
 PHRASE = 'Ech hätt gär zwee Croissanten, wannechgelift'; assert len(PHRASE) == 44 and PHRASE in PAN[1][1]
@@ -169,6 +164,6 @@ pages.append(promo('a1-n01', 'stad_haut', 'Vous le parlez un peu ?<br>Écrivez-l
     '<p>Commandez vos croissants par message :</p><p><b class="lb">' + PHRASE + '.</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 21, PHRASE,
     '<p><b>Le mois prochain :</b> Am Restaurant</p><p>famibelle.github.io/LuxKeyb</p>'))
 
-SUITE = [('', ''), ('', ''), ('gelle_fra_commun', 'Parler'), ('stad_commun', 'Lire'), ('', 'Commander'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('fouer_commun', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('gelle_fra_commun', 'Parler'), ('stad_commun', 'Lire'), ('', 'Commander'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('fouer_commun', 'Compter'), ('', 'Chercher'), ('', 'Réviser'),
          ('ourdall_commun', 'Parler'), ('stad_commun', 'Lire'), ('nei_breck_commun', 'Écrire'), ('mellerdall_commun', 'Jouer'), ('belval_commun', 'Découvrir'), ('gelle_fra_commun', '')]
 ecrire(ICI, pages, 'Wuertschatz A1, n° 1', SUITE)

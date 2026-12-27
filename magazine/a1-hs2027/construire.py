@@ -20,6 +20,7 @@ def trou(p, w):
     """La phrase [p] du LOD, coupée au mot [w] à retrouver."""
     a, b = re.split(rf"(?<!\w){re.escape(w)}(?!\w)", ph(p), maxsplit=1); return a.strip(), b.strip()
 SUJETS.update({'Cinq phrases à offrir': ('cadeau', '#C41627', 25), 'Dire la date': ('calendrier', '#C41627', 24), 'Quatre verbes pour souhaiter': '', 'Ech hunn haut Gebuertsdag': ('gateau', '#C41627', 25), 'Dix mots de janvier': ('crayon', '#E8A02E', 25), 'Chez la voisine': ('maison', '#C41627', 25)})
+import jeux as G
 pages = []
 
 # 1 couverture
@@ -35,7 +36,7 @@ pages.append(couverture(('#0E5C73', '#FFD76A', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Cinq phrases à offrir'), (4, 'Une scène, six répliques', 'Chez la voisine'), (6, 'La règle du numéro', 'Dire la date'), (7, 'Quatre verbes pour souhaiter', 'Souhaiter, fêter, venir, dire'), (8, f'Le calendrier {AN}', 'À détacher, avec les fêtes du pays'),
-       (9, 'Douze cartes à découper', "Les mois de l'année"), (11, 'Les âges et les anniversaires', "Compter jusqu'à cent"), (12, 'Lecture', "Le jour de l'An, raconté par Léa"), (14, 'Mots croisés et solutions', 'Dix mots de janvier'), (15, 'La carte du numéro', 'Merci, et le Dumontshaff'), (16, 'Notre application', 'Le défi du numéro')]
+       (9, 'La grande image', "L'année"), (11, 'Les âges et les anniversaires', "Compter jusqu'à cent"), (12, 'Lecture', "Le jour de l'An, raconté par Léa"), (14, 'Mots croisés et solutions', 'Dix mots de janvier'), (15, 'La carte du numéro', 'Merci, et le Dumontshaff'), (16, 'Notre application', 'Le défi du numéro')]
 pages.append('<div class="colonne">' + decor('stad_hiver_nuit', 'width:100%;height:100%;display:block', '36% 100%') + svg('0 0 70 297', en_hiver(TOM, 34, 293, 1.1, '#C41627', geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, '<div class="moien">Moien !</div><p class="gd">Le 1er janvier, il suffit de quelques mots pour faire plaisir : au voisin, à une collègue, à la boulangère. Ce numéro spécial vous les donne. Et parce qu\'une année commence, il vous apprend aussi à en nommer chaque jour.</p>')
  + boite(76, 66, 122, 158, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>souhaiter la bonne année</li><li>répondre à un vœu</li><li>dire la date</li><li>parler d'un anniversaire</li><li>compter jusqu'à cent</li></ul>", 'clair')
@@ -131,21 +132,13 @@ def mois(m):
 import adultes; adultes.CSS += '.voc td{font-size:11.2pt;line-height:1.2}.voc td:first-child{padding-right:2.4mm}.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm 5mm;grid-auto-rows:56.4mm;overflow:hidden}.ms{border-top:.6mm solid var(--acc);padding-top:.8mm}.ms h3{font:700 14pt/1.1 Lora;color:var(--acc);margin:0 0 .8mm}.ms small{font:400 10pt SS;color:#4A4234}.gr{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.4pt;line-height:5.15mm}.gr i{font-style:normal;font-weight:700;font-size:9pt;color:#4A4234}.gr span{height:5.15mm;margin:0 .9mm;box-sizing:border-box}.gr .f{background:var(--exo);color:#fff;font-weight:700}.gr .t{border:.35mm solid var(--exo);line-height:4.45mm;font-weight:700}.ms p{margin:1mm 0 0;font-size:9.2pt;line-height:1.16;color:#33260F}.ms p b{color:var(--exo)}.ms p span{margin-right:1.4mm;white-space:nowrap}.ms:nth-child(5) p{font-size:8.6pt;line-height:1.12;margin-top:.4mm}.ms:nth-child(5) p span{margin-right:1mm}'
 pages.append(rub('À détacher ou à photocopier', f'Kalenner {AN}') + boite(12, 42, 186, 7, '<p style="font-size:11pt;margin:0"><b style="background:var(--exo);color:#fff;padding:0 1.4mm">1</b> jour férié légal &nbsp; <b style="border:.35mm solid var(--exo);padding:0 1.2mm">2</b> fête ou tradition. De <b class="lb">Méindeg</b>, lundi, à <b class="lb">Sonndeg</b>, dimanche. <i>En italique</i> : nom français.</p>') + boite(12, 50, 186, 233, ''.join(mois(m) for m in range(1, 13)), 'cal'))
 
-# 9-10 les douze mois à découper, sens au dos (colonnes retournées)
+# 9-10
 OBJETS.update(lampe='#F2A81D', oeuf_paques='#C41627', coquelicot='#C41627', drapeau='#C41627', parasol='#E08A1E', cartable='#8E4A2A', automne='#B8561C', soupe='#B8472F', cadeau='#C41627')
 IMG = 'flocon lampe oeuf_paques pluie coquelicot drapeau soleil parasol cartable automne soupe cadeau'.split()
 PHR = [('de 6. Januar ass Dräikinneksdag', "Le 6 janvier, c'est l'Épiphanie."), ('de Februar ass dee kierzte Mount am Joer', "Février est le mois le plus court de l'année."), ("ech sinn am Mäerz op d'Welt komm", 'Je suis né au mois de mars.'), ("am Abrëll ass d'Wieder dacks onberechenbar", 'En avril, le temps est souvent imprévisible.'),
        ('am Mee feiere mer mengem Papp seng 60 Joer', 'En mai, nous fêtons les 60 ans de mon père.'), ("de Summer fänkt Enn Juni un", "L'été commence fin juin."), ("mir fuere meeschtens am Juli an d'Vakanz", 'Nous partons le plus souvent en vacances en juillet.'), ('Léiffrawëschdag ass de 15. August', "L'Assomption, c'est le 15 août."),
        ("d'Rentrée ass de 15. September", 'La rentrée est le 15 septembre.'), ("d'Äispist ass vun Oktober bis Abrëll op", "La patinoire est ouverte d'octobre à avril."), ("am November falen d'Temperaturen dacks ënner de Gefréierpunkt", 'En novembre, il fait souvent moins de zéro.'), ("d'Nopere fueren am Dezember an de Wantersport", 'Les voisins partent au ski en décembre.')]
-LIEUX = 'musel conzefenn ansebuerg veianen'.split()
-def grille(dos):
-    o = ''
-    for i, w in enumerate(MOIS):
-        col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        o += boite(x, y, 62, 64, f'<b>{MOISF[i]}</b><p>{maj(lod(PHR[i][0]))}</p><p style="color:#33260F;font-weight:400;font-size:11pt;margin-top:1.4mm">{PHR[i][1]}</p>' if dos else minicarte(i, IMG[i], ('den ' if w[0].lower() in GARDE else 'de ') + w, 'masculin', 'mini_' + LIEUX[li]), 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append("<div class=\"rub seul\">À découper : les douze mois de l'année</div>" + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+pages += G.grande("l'année", 'Douze images, douze mois. Dites chaque mois à voix haute, puis trouvez son numéro.', [(w, MOISF[i], IMG[i], *PHR[i]) for i, w in enumerate(MOIS)], G.s_annee(), 'a1-hs2027', "L'un donne un numéro, l'autre dit le mois. Puis récitez l'année à tour de rôle, un mois chacun, sans regarder.")
 
 # 11 les âges et les anniversaires
 DIZ = {20: 'zwanzeg', 30: 'drësseg', 40: 'véierzeg', 50: 'fofzeg', 60: 'sechzeg', 70: 'siwwenzeg', 80: 'achtzeg', 90: 'nonzeg', 100: 'honnert', 1000: 'dausend'}
@@ -205,7 +198,7 @@ pages.append(rub('La carte du numéro', 'Merci, et le Dumontshaff', h=106, pos='
  + boite(140, 141, 58, 68, '<h2>Trois repères</h2>' + reperes_lieu([('2005', "L'Alzette est renaturée."), ('24', 'étapes sur le sentier nature.'), ('Natura 2000', "Le réseau européen qui protège ce lieu et ses oiseaux.")], 'var(--acc)'), 'jaune')
  + boite(12, 217, 90, 40, """<h2>À retenir</h2><p><b class="lb">Iech soen ech besonnesch Merci!</b><br>À vous, je dis tout spécialement merci !</p><p style='margin:0'><b class="lb">Villmools Merci, du bass en Engel!</b><br>Merci mille fois, tu es un ange !</p>""", 'jaune', 'font-size:11.8pt;line-height:1.25')
  + boite(108, 217, 90, 40, "<h2>Ajoutez-la à votre carnet</h2>" + flashcode('a1-hs2027', 'Merci') + "<p style='margin:0'>Dans l'application, ouvrez votre carnet, touchez <b>Recevoir</b> et visez ce code.</p>", 'clair avecqr', 'font-size:11.8pt')
- + boite(12, 265, 186, 16, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Mélangez les douze mois des pages 9 et 10. Qui les remet le plus vite dans l'ordre, à voix haute ?</p>", 'jaune'))
+ + boite(12, 265, 186, 16, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>L'un dit un mois, l'autre dit le suivant. On remonte ensuite l'année à l'envers, et là, on ralentit.</p>", 'jaune'))
 
 # 16 l'application. 17 touches pour 33 caractères : compté par magazine/clavier.js le 2026-12-25 (à recompter si la phrase change)
 PHRASE = 'Schéi Feierdeeg an e gudde Rutsch'; assert len(PHRASE) == 33; lod('schéi Feierdeeg an e gudde Rutsch!')
@@ -214,7 +207,7 @@ pages.append(promo('a1-hs2027', 'stad_nouvelan_haut', 'Vos vœux ?<br>Écrivez-l
     '<p>Envoyez vos vœux par message :</p><p><b class="lb">' + PHRASE + '!</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 17, PHRASE,
     '<p><b>Le prochain numéro :</b> Am Restaurant</p><p>famibelle.github.io/LuxKeyb</p>').replace('Le défi du mois', 'Le défi du numéro'))
 
-SUITE = [('', ''), ('', ''), ('fouer_hiver_nuit', 'Parler'), ('stad_hiver', 'Lire'), ('', 'Souhaiter'), ('rout_breck_hiver_nuit', 'Comprendre'), ('nei_breck_hiver_nuit', 'Conjuguer'), ('gelle_fra_hiver_nuit', 'Détacher'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('fouer_hiver_nuit', 'Parler'), ('stad_hiver', 'Lire'), ('', 'Souhaiter'), ('rout_breck_hiver_nuit', 'Comprendre'), ('nei_breck_hiver_nuit', 'Conjuguer'), ('gelle_fra_hiver_nuit', 'Détacher'), ('', 'Chercher'), ('', 'Réviser'),
          ('veianen_hiver_nuit', 'Parler'), ('veianen_hiver', 'Lire'), ('dumongshaff_hiver_nuit', 'Écrire'), ('pafendall_hiver', 'Jouer'), ('dumongshaff_hiver', 'Découvrir'), ('stad_nouvelan_haut', '')]
 ecrire(ICI, pages, f'Wuertschatz A1, hors-série {AN}', SUITE)
 

@@ -55,21 +55,6 @@ def conjugaison(titre, chapo, verbes, trous, note):
      + boite(12, 166, 186, 86, '<h2><span class="cr">✎</span> Complétez</h2>' + a_trous([(p, cj[w][i], f'{f} ({w})') for p, w, i, f in trous], 26), 'exo')
      + boite(12, 258, 186, 22, f'<p>{note}</p>', 'clair'))
     return page, num_l(cj[w][i] for _, w, i, _ in trous)
-def douze(titre, cartes_, lieux):
-    """[(mot du LOD, sens, dessin ou pictogramme, phrase du LOD, traduction)] × 12, recto puis verso retourné."""
-    assert len(cartes_) == 12
-    def grille(dos):
-        o = ''
-        for i, (w, sens, dess, p, f) in enumerate(cartes_):
-            col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-            assert sens in (trouve(TRAD, w) or sens + '?').replace('œ', 'œ') or sens in SENS_VUS, (w, trouve(TRAD, w))
-            if dos: o += boite(x, y, 62, 64, f'<b>{sens}</b><p>{ph(p)}</p><p style="color:#33260F;font-weight:400;font-size:11pt;margin-top:1.4mm">{f}</p>', 'fc dos')
-            else:
-                g = genre(w)
-                r = minicarte(i, dess, article(w), g, 'mini_' + lieux[li]) if isinstance(dess, str) else f'<div class="mc">{decor("mini_" + lieux[li], "width:100%;height:100%;display:block")}{svg("-60 -60 120 120", dess(0, 0, 100), "").replace("<svg ", chr(60) + "svg class=pap ", 1)}</div><div class="mp">{article(w)}</div><div class="mn">{g}</div>'
-                o += boite(x, y, 62, 64, r, 'fc rec')
-        return o
-    return [f'<div class="rub seul">À découper : {titre}</div>' + grille(False), '<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True)]
 SENS_VUS = set()
 def lecture_(titre, textes, gloses, corps, pos='50% 60%'):
     """[textes] : une liste de paragraphes, chacun une liste de phrases du LOD."""

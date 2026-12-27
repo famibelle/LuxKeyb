@@ -11,6 +11,7 @@ sys.path.insert(0, str(ICI.parent))
 from serie_a2 import *
 import manquer, bureau as B
 adultes.SUJETS.update({'Léa est en retard': ('horloge', '#B31224', 21), 'Une matinée au bureau': '', 'Well, wann, datt, ob': ('journal', '#B31224', 24), 'Quatre verbes de bureau': '', 'Qui fait quoi ?': '', 'Onze mots pour travailler': ('crayon', '#E8A02E', 25)})
+import jeux as G
 pages = []
 
 # 1 couverture
@@ -19,7 +20,7 @@ pages.append(une('Mars', 3, 'Op der Aarbecht', ['Prévenir de son retard', 'Well
 
 # 2 édito
 SOM = [(3, 'Quelques messages', 'Léa est en retard'), (4, 'Une scène, six répliques', 'Une matinée au bureau'), (6, 'La règle du numéro', 'Well, wann, datt, ob'), (7, 'Quatre verbes de bureau', 'Venir, recevoir, prendre, écrire'), (8, 'À ne pas manquer', 'Le mois dans votre commune'),
-       (9, 'Douze cartes à découper', 'Le travail et ses outils'), (11, 'Qui fait quoi ?', 'Six métiers à reconnaître'), (12, 'Lecture', 'Une journée de travail'), (14, 'Mots croisés et solutions', 'Onze mots pour travailler'), (15, 'La carte du numéro', 'Audit, et le Haff Réimech'), (16, 'Notre application', 'Le défi du mois')]
+       (9, "Le jeu de l'oie", 'Une journée de travail'), (11, 'Qui fait quoi ?', 'Six métiers à reconnaître'), (12, 'Lecture', 'Une journée de travail'), (14, 'Mots croisés et solutions', 'Onze mots pour travailler'), (15, 'La carte du numéro', 'Audit, et le Haff Réimech'), (16, 'Notre application', 'Le défi du mois')]
 pages.append(edito("Le réveil n'a pas sonné, l'autoroute est bouchée et la machine à café vient de rendre l'âme. Une journée ordinaire. Ce numéro vous donne les mots pour prévenir, expliquer, demander un stylo et rentrer à l'heure.",
     SOM, ['prévenir de votre retard', 'donner une raison', 'parler de votre métier', 'demander un petit service', 'dire que la journée est finie'], 'haff_reimech_commun', pp(LEA, 34, 293, 1.1)))
 
@@ -68,13 +69,13 @@ pages.append(p7)
 # 8 le mois
 pages.append(manquer.page('2027-03', "Un marché, un concert, Pâques au bout : le mois de mars, jour par jour.", "<h2>Le mot du mois</h2><p><b class='lb'>" + ph("Ouschterméindeg gi vill Leit op d'Eemaischen e Péckvillche kafen") + "</b> Le lundi de Pâques, on achète un oiseau siffleur.</p>", AGENDA('27 décembre 2026')))
 
-# 9-10 douze cartes
+# 9-10
 CARTES = [('Büro', 'bureau', 'bureau', 'de Mëtteg rangéieren ech mäi Büro', "Cet après-midi, je range mon bureau."), ('Computer', 'ordinateur', 'ordinateur', 'ech ka mäi Computer net méi entbieren', "Je ne peux plus me passer de mon ordinateur."), ('Telefon', 'téléphone', 'telephone', 'mir kënne villes iwwer Telefon arrangéieren', 'Nous pouvons régler beaucoup de choses par téléphone.'),
           ('Bréif', 'lettre', 'lettre', 'ech hunn e Bréif vun der Märei kritt', "J'ai reçu une lettre de la mairie."), ('Dossier', 'dossier', 'dossier', 'ech muss deen Dossier haut nach beaarbechten', "Je dois encore traiter ce dossier aujourd'hui."), ('Vertrag', 'contrat', 'document', 'mir hunn de Vertrag mat der Botzfirma gekënnegt', 'Nous avons résilié le contrat avec la société de nettoyage.'),
           ('Schlëssel', 'clé', 'cle', "maach d'Dier nëmme bäi, ech hu kee Schlëssel", "Ne ferme pas complètement la porte, je n'ai pas de clé."), ('Kaffi', 'café', 'cafe', 'ech drénken ni méi ewéi eng Taass Kaffi', "Je ne bois jamais plus d'une tasse de café."), ('Wecker', 'réveil', 'horloge', 'ech brauch zwou nei Batterië fir a mäi Wecker', "J'ai besoin de deux piles neuves pour mon réveil."),
           ('Hummer', 'marteau', 'marteau', 'schlo den Nol mam Hummer an d\'Briet!', 'Plante le clou dans la planche avec le marteau !'), ('Kran', 'grue', 'grue', 'de Kran hält déi grouss Belaaschtung net aus', 'La grue ne supporte pas cette lourde charge.'), ('Camion', 'camion', 'camion', 'de Camion gëtt muer eréischt gelueden', 'Le camion ne sera chargé que demain.')]
 adultes.OBJETS.update(bureau='#8A5433', ordinateur='#2F7F8C', telephone='#33424C', lettre='#C9853A', dossier='#D99A1E', document='#4A5A6A', cle='#C98A1B', cafe='#B31224', horloge='#0E5C73', marteau='#7A4B2E', grue='#C9582E', camion='#2F7F4C')
-pages += douze('le travail', CARTES, 'stad veianen pafendall haff_reimech'.split())
+pages += G.oie('une journée de travail', CARTES, [(b, c) for _, b, c in SMS], ['La réunion est annulée !', "L'ordinateur redémarre.", 'Un collègue apporte le café.', 'Vous êtes dans les bouchons.'], 'stad_commun')
 
 # 11 qui fait quoi ?
 QUI = [('marteau', '#7A4B2E', 'le menuisier', 'de Schräiner huet eis eng nei Trap gezammert', 'Il nous a fabriqué un nouvel escalier.'), ('petit_pain', '#C9853A', 'le boulanger', 'de Bäcker huet fir e Client fofzeg Baguettë gebak', 'Il a cuit cinquante baguettes pour un client.'), ('casserole', '#4A5A6A', 'le cuisinier', "de Kach dréchent sech d'Hänn um Schiertech of", "Il s'essuie les mains à son tablier."),
@@ -120,7 +121,7 @@ pages.append(promo('a2-n03', 'haff_reimech_haut', 'Un message<br>du bureau ?', '
     '<p>Tom veut que vous rangiez vos papiers. Il est tard. Répondez-lui :</p><p><b class="lb">' + PHRASE + '</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 21, PHRASE,
     '<p><b>Le mois prochain :</b> Déi nei Wunneng</p><p>famibelle.github.io/LuxKeyb</p>'))
 D = lambda x: x and x + '_commun'
-SUITE = [(D(a), b) for a, b in [('', ''), ('', ''), ('pafendall', 'Écrire'), ('haff_reimech', 'Lire'), ('', 'Lire'), ('nei_breck', 'Comprendre'), ('stad', 'Conjuguer'), ('ansebuerg', 'Sortir'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [(D(a), b) for a, b in [('', ''), ('', ''), ('pafendall', 'Écrire'), ('haff_reimech', 'Lire'), ('', 'Lire'), ('nei_breck', 'Comprendre'), ('stad', 'Conjuguer'), ('ansebuerg', 'Sortir'), ('', 'Jouer'), ('', 'Réviser'),
          ('belval', 'Associer'), ('haff_reimech', 'Lire'), ('musel', 'Raconter'), ('stad', 'Jouer'), ('haff_reimech', 'Découvrir'), ('haff_reimech', '')]]
 ecrire(ICI, pages, 'Wuertschatz A2, n° 3', SUITE, 'a2')
 garde_fou(ICI)

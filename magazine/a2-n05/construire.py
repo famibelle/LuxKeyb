@@ -12,6 +12,7 @@ from serie_a2 import *
 import manquer, sport as X, logement as L
 from personnages import pose, plat, fil
 adultes.SUJETS.update({'On va courir ?': ('chaussure', '#B31224', 24), 'À bout de souffle': '', 'Les verbes en deux morceaux': ('fleches', '#B31224', 25), 'Quatre verbes pour bouger': '', 'Où sont-ils ?': '', 'Onze mots pour le sport': ('crayon', '#E8A02E', 25)})
+import jeux as G
 pages = []
 
 # 1 couverture
@@ -20,7 +21,7 @@ pages.append(une('Mai', 5, 'Sport', ['On va courir ?', 'Les verbes en deux morce
 
 # 2 édito
 SOM = [(3, 'Quelques messages', 'On va courir ?'), (4, 'Une scène, six répliques', 'À bout de souffle'), (6, 'La règle du numéro', 'Les verbes en deux morceaux'), (7, 'Quatre verbes pour bouger', "Courir, nager, sauter, s'entraîner"), (8, 'À ne pas manquer', 'Le mois dans votre commune'),
-       (9, 'Douze cartes à découper', 'Le sport'), (11, 'Où sont-ils ?', 'Le plan du centre sportif'), (12, 'Lecture', 'Eis Ekipp'), (14, 'Mots croisés et solutions', 'Onze mots pour le sport'), (15, 'La carte du numéro', "Sprint, et les rochers d'Echternach"), (16, 'Notre application', 'Le défi du mois')]
+       (9, "Le jeu de l'oie", "De l'échauffement à la coupe"), (11, 'Où sont-ils ?', 'Le plan du centre sportif'), (12, 'Lecture', 'Eis Ekipp'), (14, 'Mots croisés et solutions', 'Onze mots pour le sport'), (15, 'La carte du numéro', "Sprint, et les rochers d'Echternach"), (16, 'Notre application', 'Le défi du mois')]
 pages.append(edito("Il y a ceux qui courent, ceux qui regardent courir, et ceux qui apportent les oranges. Ce numéro est pour les trois. Vous pourrez parler d'un match, d'un genou douloureux ou d'une bonne excuse.",
     SOM, ['proposer une sortie', 'raconter un match', 'dire où vous avez mal', 'dire tous les combien', 'vous inscrire'], 'felsmillen_commun', pp(LEA, 34, 293, 1.1)))
 
@@ -68,7 +69,7 @@ pages.append(p7)
 # 8 le mois
 pages.append(manquer.page('2027-05', "Semi-marathon, course dans les vignes, marathon de nuit : le mois de mai, jour par jour.", "<h2>Le mot du mois</h2><p><b class='lb'>" + ph("d'Coupefinall gëtt haut den Owend am Nationalstadion gespillt") + "</b> La finale de la coupe se joue ce soir au stade national.</p>", AGENDA('27 décembre 2026')))
 
-# 9-10 douze cartes
+# 9-10
 CARTES = [('Ball', 'ballon', X.ballon, "de Stiermer huet de Ball widder d'Lat geschoss", "L'attaquant a envoyé le ballon sur la barre."), ('Gol', 'but', X.but, 'de Gol zielt net, well de Ball net hanner der Linn war', "Le but ne compte pas, le ballon n'a pas passé la ligne."), ('Match', 'match', X.score, 'den Trainer wollt nom Match keen Interview ginn', "L'entraîneur n'a pas voulu d'interview après le match."),
           ('Schwämm', 'piscine', 'nageur', 'an der neier Schwämm ass eng Rutschban vu 25 Meter', 'La nouvelle piscine a un toboggan de 25 mètres.'), ('Schwammkap', 'bonnet de bain', X.bonnet, '', ''), ('Vëlo', 'vélo', 'velo', 'wat hues du en nicë Vëlo!', 'Quel joli vélo tu as !'),
           ('Helm', 'casque', X.casque, 'ass et erlaabt, ouni Helm mam Quad ze fueren?', 'A-t-on le droit de conduire un quad sans casque ?'), ('Arbitter', 'arbitre', X.sifflet, 'dem Arbitter seng Entscheedung war falsch', "La décision de l'arbitre était mauvaise."), ('Dëschtennis', 'tennis de table', X.raquette, 'hie spillt a senger Fräizäit Dëschtennis', 'Il joue au tennis de table pendant son temps libre.'),
@@ -76,7 +77,7 @@ CARTES = [('Ball', 'ballon', X.ballon, "de Stiermer huet de Ball widder d'Lat ge
 CARTES[4] = ('Schwammkap', 'bonnet de bain', X.bonnet, 'an dëser Schwämm ass et obligatoresch, eng Schwammkap unzehunn', 'Dans cette piscine, le bonnet de bain est obligatoire.')
 adultes.OBJETS.update(nageur='#1F7FA6', velo='#B31224')
 import serie_a1; serie_a1.SENS_VUS |= {'ballon'}  # le LOD dit « balle » pour le mot, « ballon » dans ses phrases traduites
-pages += douze('le sport', CARTES, 'stad haff_reimech felsmillen musel'.split())
+pages += G.oie("de l'échauffement à la coupe", CARTES, [(b, c) for _, b, c in SMS], ['Le vent est dans votre dos !', 'Faux départ.', 'Le public crie votre nom.', "Une crampe : on s'étire."], 'musel_commun')
 
 # 11 le plan
 LIEUX = [('la piste', 'hien ass en Tour vu fënnef Kilometer gelaf', 'Il a fait un tour de cinq kilomètres.'), ('le terrain', "d'Stiermerin huet de Ball no engem Corner eragekäppt", "L'attaquante a marqué de la tête après un corner."), ('la tribune', 'am Stadion hunn d\'Supportere mat Trotere fir Stëmmung gesuergt', "Les supporters ont mis l'ambiance avec leurs trompettes."),
@@ -126,7 +127,7 @@ pages.append(promo('a2-n05', 'felsmillen_haut', 'Musclez<br>vos messages.', 'Un 
     "<p>Léa vous croit rouillé. Rassurez-la :</p><p><b class=\"lb\">" + PHRASE + '</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 28, PHRASE,
     '<p><b>Le mois prochain :</b> Eis Fester</p><p>famibelle.github.io/LuxKeyb</p>'))
 D = lambda x: x and x + '_commun'
-SUITE = [(D(a), b) for a, b in [('', ''), ('', ''), ('mellerdall', 'Écrire'), ('nei_breck', 'Lire'), ('', 'Bouger'), ('belval', 'Comprendre'), ('stausei', 'Conjuguer'), ('musel', 'Sortir'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [(D(a), b) for a, b in [('', ''), ('', ''), ('mellerdall', 'Écrire'), ('nei_breck', 'Lire'), ('', 'Bouger'), ('belval', 'Comprendre'), ('stausei', 'Conjuguer'), ('musel', 'Sortir'), ('', 'Jouer'), ('', 'Réviser'),
          ('conzefenn', 'Associer'), ('stad', 'Lire'), ('haff_reimech', 'Raconter'), ('veianen', 'Jouer'), ('felsmillen', 'Découvrir'), ('felsmillen', '')]]
 ecrire(ICI, pages, 'Wuertschatz A2, n° 5', SUITE, 'a2')
 garde_fou(ICI)

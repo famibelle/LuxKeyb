@@ -13,6 +13,7 @@ import manquer, logement as L
 from personnages import pose, plat, fil
 from fete import rond
 adultes.SUJETS.update({'Entrez, entrez !': ('porte', '#C41627', 25), 'Le tour du propriétaire': '', 'La règle du chat': ('chat', '#C41627', 25), 'La chambre en désordre': '', 'Douze mots de la maison': ('crayon', '#E8A02E', 25)})
+import jeux as G
 pages = []
 sol = lambda x, y, r: plat(rond(x, y, r, r * .1), '#3A1A08', .22)
 
@@ -23,7 +24,7 @@ pages.append(une('Mai', 5, 'Doheem', ['Devant, derrière, entre', 'Le tour du pr
 
 # 2 édito
 SOM = [(3, 'Premiers mots', 'Entrez, entrez !'), (4, 'Une scène, six répliques', 'Le tour du propriétaire'), (6, 'La règle du numéro', 'La règle du chat'), (7, 'Quatre verbes pour la maison', 'Être assis, être couché, être debout'), (8, 'À ne pas manquer', 'Le mois dans votre commune'),
-       (9, 'Douze cartes à découper', 'La maison'), (11, 'La chambre en désordre', 'Six choses à repérer'), (12, 'Lecture', 'Doheem'), (14, 'Mots croisés et solutions', 'Douze mots de la maison'), (15, 'La carte du numéro', 'Pris, et le Breedewee'), (16, 'Notre application', 'Le défi du mois')]
+       (9, 'La grande image', 'Une pièce bien remplie'), (11, 'La chambre en désordre', 'Six choses à repérer'), (12, 'Lecture', 'Doheem'), (14, 'Mots croisés et solutions', 'Douze mots de la maison'), (15, 'La carte du numéro', 'Pris, et le Breedewee'), (16, 'Notre application', 'Le défi du mois')]
 pages.append(edito("Le mot le plus doux du numéro est son titre : Doheem, à la maison. On y perd ses clés, on y cherche ses lunettes, et le chat dort toujours au mauvais endroit. Voici de quoi le dire, pièce par pièce.",
     SOM, ['recevoir quelqu\'un', 'nommer les pièces', 'dire où sont les choses', 'demander où est un objet', 'donner votre étage'], 'breedewee_commun', L.chat(35, 270, 46)))
 
@@ -77,13 +78,13 @@ pages.append(p7)
 # 8 le mois
 pages.append(manquer.page('2027-05', "Marathon de nuit, fusées et brocantes : le mois de mai, jour par jour.", "<h2>Le mot du mois</h2><p><b class='lb'>" + ph("mir hunn doheem eng Millen, fir de Kaffi ze muelen") + "</b> À la maison, nous avons un moulin à café.</p>", AGENDA('27 décembre 2026')))
 
-# 9-10 douze cartes
+# 9-10
 CARTES = [('Haus', 'maison', 'maison', 'dat Haus ass eenzeg a senger Aart', 'Cette maison est unique en son genre.'), ('Dier', 'porte', 'porte', 'eis Dier ass dräifach geséchert', 'Notre porte est sécurisée trois fois.'), ('Fënster', 'fenêtre', L.fenetre_, "eis Nopesch läit de ganzen Dag an der Fënster", 'Notre voisine est toute la journée à la fenêtre.'),
           ('Dësch', 'table', L.table_, 'setz nach zwee Telleren op den Dësch!', 'Mets encore deux assiettes sur la table !'), ('Stull', 'chaise', L.chaise, 'ech hätt gär en anere Stull, deen heite wackelt', 'Je voudrais une autre chaise, celle-ci est bancale.'), ('Kusch', 'canapé', L.canape, 'mir hunn eis an de Solden eng gréng Kusch kaaft', 'Nous nous sommes acheté un canapé vert pendant les soldes.'),
           ('Bett', 'lit', L.lit_, "elo geet et hopp an d'Bett!", 'Et maintenant, hop, au lit !'), ('Schaf', 'armoire', L.armoire_, 'meng Tatta huet e Schaf voller Hitt', 'Ma tante a une armoire remplie de chapeaux.'), ('Teppech', 'tapis', L.tapis, "d'Nopesch klappt den Teppech am Gaart aus", 'La voisine bat le tapis dans le jardin.'),
           ('Luucht', 'lampe', L.lampadaire, 'bei den Noperen ass nach Luucht', 'Il y a encore de la lumière chez les voisins.'), ('Schlëssel', 'clé', L.cle_, 'zut, elo ass de Schlëssel mer an de Gulli gefall!', "Zut, la clé vient de tomber dans l'égout !"), ('Kaz', 'chat', L.chat, "d'Kaz sëtzt virun der Fënster ze miauen", 'Le chat miaule devant la fenêtre.')]
 adultes.OBJETS.update(maison='#B31224', porte='#8A5433')
-pages += douze('la maison', CARTES, 'veianen stad conzefenn pafendall'.split())
+pages += G.grande('une pièce bien remplie', 'Douze mots se cachent dans cette pièce. Dites-les à voix haute, puis trouvez leur numéro.', CARTES, G.s_maison(), 'a1-n05', "L'un pense à un objet, l'autre pose des questions. On répond seulement par <b class='lb'>jo</b> ou <b class='lb'>nee</b>.")
 
 # 11 la chambre en désordre
 def chambre():
@@ -133,7 +134,7 @@ pages.append(promo('a1-n05', 'breedewee_haut', 'Faites visiter<br>par message.',
     'Léa', svg('-16.5 -64 34 34', pp(LEA, 0, 0, 1)), '<p class="lb">' + ph('kommt eis dach emol besichen!') + '</p>', 'Eis Schlofkummer ass um <u>éis</u>',
     '<p>Dites où se trouve votre chambre :</p><p><b class="lb">' + PHRASE + '</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 21, PHRASE,
     "<p><b>Le mois prochain :</b> D'Vakanz</p><p>famibelle.github.io/LuxKeyb</p>"))
-SUITE = [('', ''), ('', ''), ('haff_reimech_commun', 'Parler'), ('nei_breck_commun', 'Lire'), ('', 'Compléter'), ('stad_commun', 'Comprendre'), ('neimenster_commun', 'Conjuguer'), ('musel_commun', 'Sortir'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('haff_reimech_commun', 'Parler'), ('nei_breck_commun', 'Lire'), ('', 'Compléter'), ('stad_commun', 'Comprendre'), ('neimenster_commun', 'Conjuguer'), ('musel_commun', 'Sortir'), ('', 'Chercher'), ('', 'Réviser'),
          ('gelle_fra_commun', 'Repérer'), ('ansebuerg_commun', 'Lire'), ('esch_sauer_commun', 'Raconter'), ('pafendall_commun', 'Jouer'), (LIEU, 'Découvrir'), ('haff_reimech_commun', '')]
 ecrire(ICI, pages, 'Wuertschatz A1, n° 5', SUITE)
 garde_fou(ICI)

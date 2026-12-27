@@ -4,7 +4,7 @@
  "site": {
   "titre": "Déi nei Wunneng", "mois": "avril 2027",
   "resume": "Chercher, visiter, porter les cartons : le vocabulaire du logement, et une règle pour savoir où poser l'armoire.",
-  "points": ["une conversation par messages, le jour du déménagement", "« an der » ou « an d' » : où on est, où on va", "le plan d'un appartement, pièce par pièce", "douze cartes à découper pour la maison", "un petit article sur la Fierkelsmaart de Rambrouch", "le calendrier des événements d'avril, commune par commune"],
+  "points": ["une conversation par messages, le jour du déménagement", "« an der » ou « an d' » : où on est, où on va", "le plan d'un appartement, pièce par pièce", "un jeu de l'oie de vingt-quatre cases", "un petit article sur la Fierkelsmaart de Rambrouch", "le calendrier des événements d'avril, commune par commune"],
   "couverture": "Léa et Tom entre les cartons d'un déménagement, une plante et une lampe",
   "carte": {"mot": "Zonk", "sens": "la clôture", "lieu": "Esch-sur-Sûre", "alt": "une ligne argentée au bord d'un lac couleur de soir, dans un cadre d'argent", "jeu": "Kräizwuert"}
  }

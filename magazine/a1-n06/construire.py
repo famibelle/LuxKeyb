@@ -13,6 +13,7 @@ import manquer, logement as L, eau as W, foret as T
 from personnages import pose, plat, fil
 from fete import rond
 adultes.SUJETS.update({'Bientôt le départ': ('valise', '#C41627', 25), 'La valise de Tom': '', 'Le deuxième wagon': ('train', '#C41627', 25), 'La carte postale': '', 'Douze mots de vacances': ('crayon', '#E8A02E', 25)})
+import jeux as G
 pages = []
 sol = lambda x, y, r: plat(rond(x, y, r, r * .1), '#3A1A08', .22)
 
@@ -23,7 +24,7 @@ pages.append(une('Juin', 6, "D'Vakanz", ['Le verbe en deuxième place', 'La vali
 
 # 2 édito
 SOM = [(3, 'Premiers mots', 'Bientôt le départ'), (4, 'Une scène, six répliques', 'La valise de Tom'), (6, 'La règle du numéro', 'Le deuxième wagon'), (7, 'Quatre verbes pour partir', 'En voiture, en avion, à pied'), (8, 'À ne pas manquer', 'Le mois dans votre commune'),
-       (9, 'Douze cartes à découper', 'Les vacances'), (11, 'La carte postale', 'Une phrase par ligne'), (12, 'Lecture', "D'Vakanz"), (14, 'Mots croisés et solutions', 'Douze mots de vacances'), (15, 'La carte du numéro', 'Heemrees, et le pont rouge'), (16, 'Notre application', 'Le défi du mois')]
+       (9, 'La grande image', 'Tout le monde à la plage'), (11, 'La carte postale', 'Une phrase par ligne'), (12, 'Lecture', "D'Vakanz"), (14, 'Mots croisés et solutions', 'Douze mots de vacances'), (15, 'La carte du numéro', 'Heemrees, et le pont rouge'), (16, 'Notre application', 'Le défi du mois')]
 pages.append(edito("La valise est ouverte, et elle est déjà trop petite. Dans ce numéro, on la remplit, on choisit entre la mer et le camping, et on écrit une carte postale. Le retour est prévu page 15.",
     SOM, ['raconter vos projets de vacances', 'préparer une valise', 'commencer une phrase par « demain » ou « en été »', 'commander une glace', 'écrire une carte postale'], 'haff_reimech_commun', W.valise(35, 268, 44)))
 
@@ -80,12 +81,12 @@ pages.append(p7)
 # 8 le mois
 pages.append(manquer.page('2027-06', "Fête nationale, trails et musique : le mois de juin, jour par jour.", "<h2>Le mot du mois</h2><p><b class='lb'>" + ph("Groussherzogsgebuertsdag gëtt den 23. Juni gefeiert") + "</b> L'anniversaire du grand-duc se fête le 23 juin. C'est la fête nationale.</p>", AGENDA('27 décembre 2026')))
 
-# 9-10 douze cartes
+# 9-10
 CARTES = [('Wallis', 'valise', W.valise, 'hues de deng Wallis scho gepaakt?', 'As-tu déjà fait ta valise ?'), ('Pass', 'passeport', W.passeport, 'mäi Pass ass nach zwee Joer gülteg', 'Mon passeport est encore valable deux ans.'), ('Fliger', 'avion', W.avion, 'de Fliger ass pénktlech gelant', "L'avion a atterri à l'heure."),
           ('Hotel', 'hôtel', W.hotel_, 'et ass en Hotel mat Confort', "C'est un hôtel avec un certain confort."), ('Rulott', 'caravane', W.caravane, 'eis Rulott huet e Platten', 'Notre caravane a un pneu crevé.'), ('Zelt', 'tente', T.tente, 'mir schlofen hënt am Zelt op enger Loftmatrass', 'Cette nuit, nous dormons sous la tente, sur un matelas gonflable.'),
           ('Plage', 'plage', W.plage_, "d'Touristen hunn hir Bueddicher op der Plage ausgebreet", 'Les touristes ont étalé leurs serviettes sur la plage.'), ('Schwammbox', 'maillot', W.maillot_, 'hien huet seng Schwammbox an der Kabinn leie gelooss', 'Il a oublié son maillot dans la cabine.'), ('Sonnebrëll', 'lunettes de soleil', W.lunettes_, 'ech hu mer e Sonnebrëll mat polariséierte Glieser kaaft', 'Je me suis acheté des lunettes de soleil à verres polarisés.'),
           ('Sonnecrème', 'crème solaire', W.creme, "vergiess d'Sonnecrème net fir op d'Plage!", "N'oublie pas la crème solaire pour la plage !"), ('Glace', 'crème glacée', W.glace_, 'ech hätt gär eng Bull Glace, wannechgelift!', "J'aimerais une boule de glace, s'il vous plaît !"), ('Postkaart', 'carte', W.carte_postale, "ech hunn d'Postkaart de Muere fortgeschéckt", "J'ai envoyé la carte postale ce matin.")]
-pages += douze('les vacances', CARTES, 'veianen stad conzefenn haff_reimech'.split())
+pages += G.grande('tout le monde à la plage', 'Douze mots de vacances sur la même plage. Dites-les à voix haute, puis trouvez leur numéro.', CARTES, G.s_plage(), 'a1-n06', "L'un choisit trois numéros pour sa valise, l'autre dit ce qu'elle contient. La caravane ne rentre pas.")
 
 # 11 la carte postale : une phrase au choix par ligne
 CHOIX = [('Où ?', ("mir maachen dëst Joer Vakanz um Mier", 'à la mer'), ("mir sinn an der Vakanz mat Frënn campe gaangen", 'au camping, avec des amis')), ('La nuit', ('et ass en Hotel mat Confort', 'un hôtel confortable'), ('mir schlofen hënt am Zelt op enger Loftmatrass', 'la tente et le matelas')),
@@ -130,7 +131,7 @@ pages.append(promo('a1-n06', 'haff_reimech_haut', 'Donnez des nouvelles<br>de la
     'Tom', svg('-16.5 -64 34 34', pp(TOM, 0, 0, 1)), '<p class="lb">' + ph('hues de deng Wallis scho gepaakt?') + '</p>', 'Mir <u>maa</u>',
     '<p>Dites où vous partez cette année :</p><p><b class="lb">' + PHRASE + '</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 21, PHRASE,
     "<p><b>Le mois prochain :</b> D'Wieder</p><p>famibelle.github.io/LuxKeyb</p>"))
-SUITE = [('', ''), ('', ''), ('haff_reimech_commun', 'Parler'), ('nei_breck_commun', 'Lire'), ('', 'Compléter'), ('stad_commun', 'Comprendre'), ('neimenster_commun', 'Conjuguer'), ('musel_commun', 'Sortir'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('haff_reimech_commun', 'Parler'), ('nei_breck_commun', 'Lire'), ('', 'Compléter'), ('stad_commun', 'Comprendre'), ('neimenster_commun', 'Conjuguer'), ('musel_commun', 'Sortir'), ('', 'Chercher'), ('', 'Réviser'),
          ('gelle_fra_commun', 'Écrire'), ('ansebuerg_commun', 'Lire'), ('esch_sauer_commun', 'Raconter'), ('pafendall_commun', 'Jouer'), (LIEU, 'Découvrir'), ('haff_reimech_commun', '')]
 ecrire(ICI, pages, 'Wuertschatz A1, n° 6', SUITE)
 garde_fou(ICI)

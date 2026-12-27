@@ -11,15 +11,16 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
+import jeux as G
 pages = []
 
 # 1 couverture
-pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le magazine pour avancer en luxembourgeois', 'N° 1 · Décembre 2026 · Mensuel · Gratuit', 'Un week-end au vert', ['Raconter hier', 'Demander son chemin', 'Douze cartes à découper'], 'veianen_haut', 96,
+pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le magazine pour avancer en luxembourgeois', 'N° 1 · Décembre 2026 · Mensuel · Gratuit', 'Un week-end au vert', ['Raconter hier', 'Demander son chemin', "Un jeu de l'oie"], 'veianen_haut', 96,
     route(261) + sol(92, 278, 70) + bus(90, 218, 134)))
 
 # 2 édito et sommaire
 SOM = [(3, 'Une invitation', 'Proposer, accepter, refuser'), (4, 'Une scène, six répliques', 'Demander son chemin'), (6, 'La règle du numéro', 'Hunn ou sinn, pour parler du passé'), (7, 'À vous de raconter', "Le passé, en s'exerçant"), (8, 'Comparer', 'Plus grand, moins cher, le meilleur'),
-       (9, 'Douze cartes à découper', 'Le vocabulaire du week-end'), (11, 'La météo', "Et ce qu'on fait quand il pleut"), (12, 'Lecture', 'Un week-end dans le Nord'), (14, 'Mots croisés et solutions', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Safe, et le lac'), (16, 'Notre application', 'Le défi du mois')]
+       (9, "Le jeu de l'oie", 'Un week-end au vert'), (11, 'La météo', "Et ce qu'on fait quand il pleut"), (12, 'Lecture', 'Un week-end dans le Nord'), (14, 'Mots croisés et solutions', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Safe, et le lac'), (16, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('veianen_haut', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(TOM, 32, 293, 1.1, inv=True, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 66, '<div class="moien">Moien !</div><p class="gd">Vous savez commander un café et dire l\'heure. Mais le lundi, on vous demande : « Et ce week-end ? » Ce numéro vous donne de quoi répondre. Léa et Tom partent deux jours dans le nord du pays. Partez avec eux.</p>')
  + boite(76, 69, 122, 155, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 108, "<h2>Vous saurez</h2><ul><li>inviter quelqu'un, et répondre</li><li>demander votre chemin</li><li>raconter ce que vous avez fait</li><li>comparer deux choses</li><li>parler de la météo</li><li>dire pourquoi</li></ul>", 'clair')
@@ -102,18 +103,11 @@ pages.append(rub('Comparer', 'Plus grand, moins cher', 'Une seule recette : <b c
  + boite(12, 214, 70, 66, '<h2>À vous de voir</h2><table class="voc">' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in [('Wee 1', '5 km'), ('Wee 2', '9 km'), ('Wee 3', '14 km'), ('Hotel', '120 € la nuit'), ('Camping', '30 € la nuit')]) + '</table>', 'clair')
  + boite(88, 214, 110, 66, '<h2><span class="cr">✎</span> Complétez</h2>' + ''.join(f'<p class="lig"><b class="lb">{a}</b> <i></i>{f" <b class=lb>{z}</b>" if z else ""} <small>({w})</small></p>' for a, w, _, z in CP), 'exo'))
 
-# 9-10 douze cartes
+# 9-10
 CARTES = [('foret', 'Bësch', 'la forêt', 'Mir sinn an de Bësch gaangen.'), ('lac', 'Séi', 'le lac', 'Mir sinn ëm de Séi gaangen.'), ('chevreuil', 'Réi', 'le chevreuil', 'Ech hunn e Réi gesinn.'), ('soleil', 'Sonn', 'le soleil', "Haut schéngt d'Sonn."), ('pluie', 'Reen', 'la pluie', 'Et huet de ganzen Dag gereent.'), ('flocon', 'Schnéi', 'la neige', 'An der Nuecht huet et geschneit.'),
           ('valise', 'Wallis', 'la valise', 'Ech hu meng Wallis gepak.'), ('cle', 'Schlëssel', 'la clé', 'Ech hunn de Schlëssel fonnt.'), ('chaussure', 'Schong', 'la chaussure', 'Ech hunn nei Schong kaaft.'), ('eglise', 'Kierch', "l'église", 'Mir treffen eis virun der Kierch.'), ('telephone', 'Handy', 'le portable', 'Ech hu mäin Handy vergiess.'), ('photo', 'Foto', 'la photo', 'Ech hunn eng Foto gemaach.')]
-PAYS = 'felsmillen ourdall veianen conzefenn'.split()
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p) in enumerate(CARTES):
-        assert trouve(TRAD, w); col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        o += boite(x, y, 62, 64, f'<b>{f}</b><p>{p}</p>' if dos else minicarte(i, n, article(w), genre(w), 'mini_' + PAYS[li]), 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+PHR = [('solle mer an de Bësch fuere fir ze joggen?', 'On va en forêt faire un jogging ?'), ('de Séi läit ënner enger dënner Schicht Äis', 'Le lac est sous une fine couche de glace.'), ("d'Kanner hunn um Bëschwee e Réi erbléckst", 'Les enfants ont aperçu un chevreuil sur le chemin forestier.'), ("zéi de Store e bëssen erof, d'Sonn blent mech!", "Baisse un peu le store, le soleil m'éblouit !"), ("nom ville Reen ass d'Baach ellen dréif", 'Après toute cette pluie, le ruisseau est bien trouble.'), ('do deng Händschen un, fir am Schnéi ze spillen!', 'Mets tes gants pour jouer dans la neige !'), ('hues de deng Wallis scho gepaakt?', 'As-tu déjà fait ta valise ?'), ("maach d'Dier nëmme bäi, ech hu kee Schlëssel", "Ferme juste la porte sans claquer, je n'ai pas de clé."), ('looss deng knaschteg Schong am Gank stoen!', 'Laisse tes chaussures sales dans le couloir !'), ('hanner der Kierch stinn dräi grouss Bichen', "Trois grands hêtres se trouvent derrière l'église."), ('mäin Handy vibréiert, ier e schellt', 'Mon portable vibre avant de sonner.'), ("pass op, datt s de d'Foto net knécks!", 'Attention à ne pas plier la photo !')]
+pages += G.oie('un week-end au vert', [(w, re.sub(r"^(?:l'|les |le |la )", '', f), d, *PHR[i]) for i, (d, w, f, _) in enumerate(CARTES)], [('mir huele muer um 10 Auer de Bus, averstanen?', 'Nous prendrons le bus demain à dix heures, d\'accord ?'), ('wéi soll d\'Wieder Enn der Woch ginn?', 'Quel temps va-t-il faire en fin de semaine ?'), ('et reent, déi däi Blouson mat der Kaputz un!', 'Il pleut, mets ton blouson à capuche !'), ('géi méi séier, soss verpass de den Zuch!', 'Marche plus vite, sinon tu vas rater le train !'), ('mir hunn de Weekend bei Frënn verbruecht', 'Nous avons passé le week-end chez des amis.'), ('d\'Kanner sinn an engem Paddelboot eraus op de Séi gefuer', 'Les enfants sont sortis sur le lac en canoë.')], ['Un raccourci dans les bois !', 'Le GPS vous fait tourner en rond.', "Quelqu'un vous prend en voiture.", 'Il pleut : on attend sous un arbre.'], 'mellerdall_commun')
 
 # 11 la météo
 def ic(k, t='22mm'):
@@ -181,6 +175,6 @@ pages.append(promo('a2-n01', 'veianen_haut', 'Vous savez le dire ?<br>Écrivez-l
     '<p>Léa vous invite. Répondez-lui :</p><p><b class="lb">' + PHRASE + '.</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre réponse.</li></ol>', 35, PHRASE,
     '<p><b>Le mois prochain :</b> Beim Dokter</p><p>famibelle.github.io/LuxKeyb</p>'))
 
-SUITE = [('', ''), ('', ''), ('nei_breck_commun', 'Inviter'), ('veianen_commun', 'Lire'), ('', "S'orienter"), ('ourdall_commun', 'Comprendre'), ('mellerdall_commun', 'Écrire'), ('fouer_commun', 'Comparer'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('nei_breck_commun', 'Inviter'), ('veianen_commun', 'Lire'), ('', "S'orienter"), ('ourdall_commun', 'Comprendre'), ('mellerdall_commun', 'Écrire'), ('fouer_commun', 'Comparer'), ('', 'Jouer'), ('', 'Réviser'),
          ('rout_breck_commun', 'Parler'), ('veianen_peu_commun', 'Lire'), ('ourdall_commun', 'Écrire'), ('felsmillen_commun', 'Jouer'), ('esch_sauer_commun', 'Expliquer'), ('veianen_commun', '')]
 ecrire(ICI, pages, 'Wuertschatz A2, n° 1', SUITE, 'a2')
