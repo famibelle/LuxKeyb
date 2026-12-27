@@ -15,7 +15,17 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.example.kreyolkeyboard.R
 import com.example.kreyolkeyboard.SettingsActivity
+import com.example.kreyolkeyboard.carnet.Booster
+import com.example.kreyolkeyboard.carnet.Carnet
+import com.example.kreyolkeyboard.carnet.CarnetFragment
+import com.example.kreyolkeyboard.carnet.CarteCarnet
+import com.example.kreyolkeyboard.carnet.Dechirure
+import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.carnet.Pochette
+import com.example.kreyolkeyboard.carnet.Series
+import com.example.kreyolkeyboard.TranslationDictionary
+import com.example.kreyolkeyboard.carnet.Etapes
+import com.example.kreyolkeyboard.applicatifDansLaLangue
 import com.example.kreyolkeyboard.carnet.Sensations
 import com.example.kreyolkeyboard.crossword.Fanfare
 import com.example.kreyolkeyboard.recompense.BonusSurprise
@@ -31,8 +41,19 @@ import com.example.kreyolkeyboard.recompense.Etoiles
 class CheminFragment : Fragment() {
 
     private var vue: VueChemin? = null
+    private var vie: VieDuChemin? = null
     private var defilement: ScrollView? = null
     private var tvTotal: TextView? = null
+
+    /**
+     * Le compte des trouvailles, à gauche des étoiles.
+     *
+     * Il **n'existe pas tant qu'on n'a rien trouvé** : une ligne « 0 / 6 »
+     * annoncerait les cachettes, et elles ne s'annoncent pas. Après la
+     * première, savoir qu'il y en a six est ce qui donne envie de regarder
+     * les cinq autres régions.
+     */
+    private var tvTrouvailles: TextView? = null
     private var tvTitreNiveau: TextView? = null
     private var tvObjectif: TextView? = null
     private var tvMeilleur: TextView? = null
@@ -78,13 +99,29 @@ class CheminFragment : Fragment() {
                     (parentFragment as? SettingsActivity.GamesFragment)?.fermerLeJeu()
                 }
             })
-            addView(TextView(ctx).apply {
+            addView(LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                text = getString(R.string.chemin_titre)
-                textSize = 22f
-                setTypeface(null, Typeface.BOLD)
-                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
+                addView(TextView(ctx).apply {
+                    text = getString(R.string.chemin_titre)
+                    textSize = 22f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
+                })
+                // Ce que la carte raconte, sous son titre : un pays traversé,
+                // et non une liste de niveaux.
+                addView(TextView(ctx).apply {
+                    text = getString(R.string.chemin_sous_titre)
+                    textSize = 13f
+                    setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE))
+                })
             })
+            tvTrouvailles = TextView(ctx).apply {
+                textSize = 12f
+                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE))
+                gravity = Gravity.CENTER_HORIZONTAL
+                visibility = View.GONE
+            }
             tvTotal = TextView(ctx).apply {
                 textSize = 16f
                 setTypeface(null, Typeface.BOLD)
@@ -92,27 +129,67 @@ class CheminFragment : Fragment() {
                 background = com.example.kreyolkeyboard.Matiere.pilule(ctx, com.example.kreyolkeyboard.Matiere.PAPIER, 20f)
                 setPadding(dp(14f), dp(6f), dp(14f), dp(6f))
             }
-            addView(tvTotal)
+            // Les étoiles et, dessous, le compte des trouvailles : à côté
+            // d'elles il prenait la largeur qui manque au sous-titre, qui
+            // passait alors sur deux lignes.
+            addView(LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                addView(tvTotal, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ))
+                addView(tvTrouvailles, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = dp(3f) })
+            })
         })
 
         vue = VueChemin(ctx).apply {
             surNiveau = { numero -> choisir(numero) }
         }
         // La route, dans sa carte aux coins ronds : à fleur d'écran, le pays
-        // jaune touchait la barre d'état et la fiche du niveau.
+        // touchait la barre d'état et la fiche du niveau.
         defilement = ScrollView(ctx).apply {
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+            )
+            isVerticalScrollBarEnabled = false
+            addView(vue)
+        }
+        // Ce qui bouge est posé par-dessus, dans la même fenêtre : la carte
+        // elle-même ne se redessine pas pour faire avancer une péniche.
+        vie = VieDuChemin(ctx).apply {
+            carte = vue
+            trouvailles = Trouvailles.trouvees(ctx)
+            surTrouvaille = { cachette -> ramasser(cachette) }
+            defilement = { this@CheminFragment.defilement?.scrollY ?: 0 }
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        }
+        // Animations coupées, la couche ne se redessine pas d'elle-même : il
+        // faut la prévenir quand la carte glisse sous elle.
+        defilement?.viewTreeObserver?.addOnScrollChangedListener { vie?.invalidate() }
+        colonne.addView(android.widget.FrameLayout(ctx).apply {
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
             ).apply { setMargins(dp(12f), 0, dp(12f), dp(12f)) }
-            isVerticalScrollBarEnabled = false
             clipToOutline = true
             background = GradientDrawable().apply {
                 cornerRadius = 16f * d
-                setColor(Color.parseColor("#FBF3DC"))
+                setColor(Color.parseColor("#E9EFE3"))
             }
-            addView(vue)
-        }
-        colonne.addView(defilement)
+            addView(defilement)
+            addView(vie)
+        })
 
         // La fiche du niveau, toujours visible sous la route.
         colonne.addView(LinearLayout(ctx).apply {
@@ -143,7 +220,14 @@ class CheminFragment : Fragment() {
             }
                     addView(tvTitreNiveau)
                     tvNomJeu = TextView(ctx).apply {
-                        textSize = 20f
+                        textSize = 21f
+                        // Un nom de lieu ne se coupe pas en deux :
+                        // « Schéissendëmpel » tient en se rapetissant.
+                        maxLines = 1
+                        androidx.core.widget.TextViewCompat
+                            .setAutoSizeTextTypeUniformWithConfiguration(
+                                this, 15, 21, 1, android.util.TypedValue.COMPLEX_UNIT_SP
+                            )
                         setTypeface(null, Typeface.BOLD)
                         setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
                     }
@@ -197,8 +281,62 @@ class CheminFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        context?.let { vie?.trouvailles = Trouvailles.trouvees(it) }
         majTout()
         feter()
+    }
+
+    /**
+     * Une cachette vient d'être touchée : la carte est versée au carnet et
+     * sort d'un sachet, comme toute carte gagnée ailleurs.
+     *
+     * La cachette est marquée **avant** la cérémonie, et l'éclat s'éteint
+     * tout de suite : la trouvaille est à usage unique (propriétaire,
+     * 2026-12-26), et un second doigt pendant que le sachet s'ouvre ne doit
+     * pas pouvoir la rendre deux fois.
+     */
+    private fun ramasser(cachette: Trouvailles.Cachette) {
+        val ctx = context?.applicationContext ?: return
+        if (!Trouvailles.marquer(ctx, cachette.id)) return
+        vie?.trouvailles = Trouvailles.trouvees(ctx)
+        majTout()
+        vue?.let { Sensations.jouer(it, Sensations.Geste.GRAND_MOMENT) }
+        val langue = ctx.applicatifDansLaLangue()
+        Thread {
+            val neuve = Carnet.ajouter(langue, cachette.mot, JeuCarte.VOYAGE)
+            TranslationDictionary.charger(langue)
+            TranslationDictionary.chargerExemples(langue)
+            Carnet.preparer(langue)
+            val carte = Carnet.cartes(langue).firstOrNull { it.forme == cachette.mot }
+            val contenu = carte?.let { CarteCarnet.contenu(langue, it) }
+            val avancees = if (neuve && carte != null)
+                runCatching { Series.avanceesPar(langue, listOf(carte)) }.getOrDefault(emptyMap())
+            else emptyMap()
+            val completees = if (neuve && carte != null) Series.aFeter(langue, listOf(carte)) else emptyList()
+            val etape = if (neuve) Etapes.aFeter(langue, Carnet.cartes(langue).size) else null
+            val suite = Runnable {
+                if (!isAdded || contenu == null) return@Runnable
+                val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return@Runnable
+                val anime = !Pochette.animationsReduites(langue)
+                Dechirure.poser(hote, 1, anime, contenu.rarete, TITRE_SACHET, JeuCarte.VOYAGE) {
+                    Booster.ouvrir(
+                        hote = hote,
+                        jeu = JeuCarte.VOYAGE,
+                        contenus = listOf(contenu),
+                        nouvelles = if (neuve) setOf(cachette.mot) else emptySet(),
+                        animations = anime,
+                        seriesCompletees = completees,
+                        seriesAvancees = avancees,
+                        etape = etape,
+                        surCarnet = {
+                            activity?.let { CarnetFragment().show(it.supportFragmentManager, "carnet") }
+                        },
+                        surFin = {}
+                    )
+                }
+            }
+            activity?.runOnUiThread(suite)
+        }.start()
     }
 
     /**
@@ -246,8 +384,7 @@ class CheminFragment : Fragment() {
     private fun centrerSur(numero: Int) {
         val v = vue ?: return
         val s = defilement ?: return
-        val y = v.centreY(numero - 1)
-        s.scrollTo(0, (y - s.height / 2f).toInt().coerceAtLeast(0))
+        s.scrollTo(0, v.defilementVers(numero, s.height))
     }
 
     private fun choisir(numero: Int) {
@@ -261,6 +398,12 @@ class CheminFragment : Fragment() {
         val ctx = context ?: return
         val niveaux = Chemin.NIVEAUX
         tvTotal?.text = "★ " + Chemin.total(ctx)
+        val (trouvees, cachees) = Trouvailles.compte(ctx)
+        tvTrouvailles?.apply {
+            visibility = if (trouvees > 0) View.VISIBLE else View.GONE
+            text = "\uD83D\uDDFA\uFE0F $trouvees/$cachees"
+            contentDescription = getString(R.string.chemin_trouvailles, trouvees, cachees)
+        }
         vue?.etat = VueChemin.Etat(
             etoiles = IntArray(niveaux.size) { Chemin.etoiles(ctx, it + 1) },
             ouverts = BooleanArray(niveaux.size) { Chemin.ouvert(ctx, it + 1) },
@@ -271,8 +414,7 @@ class CheminFragment : Fragment() {
                 if (Chemin.mondeOuvert(ctx, monde)) getString(
                     R.string.chemin_monde, nom, Chemin.totalDuMonde(ctx, monde), Chemin.PAR_MONDE * Chemin.etoilesMax
                 ) else getString(R.string.chemin_monde_ferme, nom, monde.ordinal * Chemin.PAR_MONDE)
-            },
-            pourSouffler = getString(R.string.chemin_pour_souffler)
+            }
         )
         majFiche()
     }
@@ -283,9 +425,11 @@ class CheminFragment : Fragment() {
         val ouvert = Chemin.ouvert(ctx, niveau.numero)
         val etoiles = Chemin.etoiles(ctx, niveau.numero)
         // Le rang en surtitre, le nom du jeu en titre, sa vignette à gauche.
-        tvTitreNiveau?.text = getString(R.string.chemin_niveau_sur, niveau.numero, Chemin.NIVEAUX.size).uppercase() +
+        tvTitreNiveau?.text = getString(
+            R.string.chemin_etape_region, niveau.numero, niveau.monde.nom
+        ).uppercase() +
             if (niveau.pourSouffler) "  ·  " + getString(R.string.chemin_pour_souffler) else ""
-        tvNomJeu?.text = niveau.jeu.nom
+        tvNomJeu?.text = niveau.lieu
         cadreVignette?.apply {
             removeAllViews()
             val scene = com.example.kreyolkeyboard.VignetteJeu.scenePour(niveau.jeu.nom)
@@ -297,7 +441,8 @@ class CheminFragment : Fragment() {
             }
         }
         val titreTheme = niveau.theme?.let { ThemesDuChemin.titre(ctx, it) }
-        tvObjectif?.text = when {
+        // Le jeu ouvre la ligne de l'objectif : le titre, lui, est le lieu.
+        val objectif = when {
             !ouvert -> getString(R.string.chemin_ferme, niveau.numero - 1)
             titreTheme != null && niveau.jeu.aDesDifficultes -> getString(
                 R.string.chemin_objectif_theme, Chemin.OBJECTIF, titreTheme, getString(libellePalier(niveau.palier))
@@ -306,6 +451,7 @@ class CheminFragment : Fragment() {
             niveau.jeu.aDesDifficultes -> getString(R.string.chemin_objectif, getString(libellePalier(niveau.palier)))
             else -> getString(R.string.chemin_objectif_simple)
         }
+        tvObjectif?.text = if (ouvert) niveau.jeu.nom + "  ·  " + objectif else objectif
         // Les trois étoiles du niveau, gagnées ou non : on voit ce qu'il reste
         // à prendre avant de jouer, comme sur la bande de l'aperçu.
         tvMeilleur?.text = "★".repeat(etoiles) + "☆".repeat(Chemin.etoilesMax - etoiles)
@@ -338,8 +484,10 @@ class CheminFragment : Fragment() {
         Fanfare.retirer(pastille)
         pastille = null
         vue = null
+        vie = null
         defilement = null
         tvTotal = null
+        tvTrouvailles = null
         tvTitreNiveau = null
         tvObjectif = null
         tvMeilleur = null
@@ -348,5 +496,12 @@ class CheminFragment : Fragment() {
 
     private companion object {
         const val SELECTION = "selection"
+
+        /**
+         * Le titre du sachet d'une trouvaille : « Schatz », trésor, attesté
+         * au LOD. Les titres de sachet restent en luxembourgeois dans toutes
+         * les langues, comme « Dageswuert » et « Wuertduell ».
+         */
+        const val TITRE_SACHET = "Schatz"
     }
 }

@@ -5453,11 +5453,18 @@ class SettingsActivity : AppCompatActivity() {
                 layoutParams = LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
                 )
+                // Le lieu d'abord, comme sur la carte du voyage : c'est lui
+                // qu'on reconnaît, le numéro ne dit que l'ordre.
                 addView(TextView(this@SettingsActivity).apply {
-                    text = getString(R.string.chemin_niveau_sur, actuel, c.NIVEAUX.size)
+                    text = niveau?.lieu.orEmpty()
                     textSize = 18f
                     setTypeface(null, Typeface.BOLD)
                     setTextColor(Matiere.couleur(Matiere.ENCRE))
+                })
+                addView(TextView(this@SettingsActivity).apply {
+                    text = getString(R.string.chemin_niveau_sur, actuel, c.NIVEAUX.size)
+                    textSize = 14f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                 })
                 niveau?.monde?.let { monde ->
                     val dans = c.totalDuMonde(this@SettingsActivity, monde)

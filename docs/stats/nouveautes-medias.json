@@ -1,5 +1,23 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "75.16.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_vie.gif",
+        "alt": "Trois vues animées de la carte du voyage, côte à côte. 1. La Moselle : une péniche descend le fleuve le long des rangs de vigne, en passant les étapes Haff Réimech, Gréiwemaacher et Wuermeldeng. 2. La ville : le tram traverse le pont de la Rout Bréck, disparaît derrière le jeton de l'étape et ressort de l'autre côté. 3. Le Mëllerdall : le téléphone est secoué, et une volée de feuilles traverse la forêt autour des étapes Bäerdref, Hohllay et Kallektuffquell.",
+        "legende": "Sur la carte du voyage, la péniche descend la Moselle, le tram traverse la Rout Bréck, et une secousse du téléphone lève une volée de feuilles."
+      }
+    ]
+  },
+  "75.15.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_carte.png",
+        "alt": "Trois images. 1. « Avant » : l'écran « Mon voyage », des ronds gris et verts reliés par des pointillés sur un fond vert pâle, sans nom de lieu, et la fiche du bas qui annonce « NIVEAU 12 SUR 36 » puis le jeu Zuelwuert. 2. « Maintenant » : le même écran devenu une carte du pays, un sentier de terre qui monte à travers la forêt, un jeton par étape avec le nom de son lieu dessous (Klierf, Veianen, Schéissendëmpel), une rivière, un pont de bois, le panneau de bois « ÉISLEK », et la fiche qui annonce « ÉTAPE 12 · MËLLERDALL » puis le lieu « Schéissendëmpel ». 3. « La Sûre et son barrage » : un morceau de carte en Éislek, la rivière franchie par deux ponts, le lac du Stauséi retenu par le mur de son barrage, et les étapes Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall et Conzefenn.",
+        "legende": "Le chemin de Mäi Lëtzebuergesch est devenu une carte du Luxembourg, avec ses lieux, ses forêts, ses vignes, ses rivières et ses barrages."
+      }
+    ]
+  },
   "75.14.0": {
     "images": [
       {

@@ -2084,6 +2084,7 @@ object Ornement {
             JeuCarte.AVENT -> R.string.carte_avent_medaillon
             JeuCarte.MOT_DU_JOUR -> R.string.carte_mot_du_jour_medaillon
             JeuCarte.SURPRISE -> R.string.carte_surprise_medaillon
+            JeuCarte.VOYAGE -> R.string.carte_voyage_medaillon
             else -> R.string.carte_gagne_a_medaillon
         }
         texteSurArc(c, p, context.getString(dessus), cx, cy, R_EMAIL + 2.2f, true)
@@ -2641,6 +2642,28 @@ object Ornement {
                 }
                 etincelle(-1f, 1f, 6.6f)
                 etincelle(5f, -5.5f, 2.6f)
+            }
+            // Une carte dépliée : ses deux plis, et le chemin qui la traverse.
+            JeuCarte.VOYAGE -> {
+                p.strokeWidth = 1.2f
+                val carte = Path().apply {
+                    moveTo(cx - 7.5f, cy - 4.5f)
+                    lineTo(cx - 2.5f, cy - 6f); lineTo(cx + 2.5f, cy - 4.5f)
+                    lineTo(cx + 7.5f, cy - 6f); lineTo(cx + 7.5f, cy + 4.5f)
+                    lineTo(cx + 2.5f, cy + 6f); lineTo(cx - 2.5f, cy + 4.5f)
+                    lineTo(cx - 7.5f, cy + 6f)
+                    close()
+                }
+                c.drawPath(carte, p)
+                trait(-2.5f, -6f, -2.5f, 4.5f)
+                trait(2.5f, -4.5f, 2.5f, 6f)
+                p.strokeWidth = 1f
+                val route = Path().apply {
+                    moveTo(cx - 5.5f, cy + 3.5f)
+                    quadTo(cx - 1f, cy + 1f, cx - 0.5f, cy - 1.5f)
+                    quadTo(cx, cy - 4f, cx + 5f, cy - 3.5f)
+                }
+                c.drawPath(route, p)
             }
         }
         p.style = Paint.Style.FILL

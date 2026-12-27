@@ -821,6 +821,9 @@
     <string name="jeu_surprise">Surpresa</string>
     <string name="carte_surprise_medaillon">POR</string>
     <string name="carte_provenance_surprise">Colocada por surpresa em %1$s</string>
+    <string name="jeu_voyage">Viagem</string>
+    <string name="carte_provenance_voyage">Escondida no mapa da viagem, encontrada a %1$s</string>
+    <string name="carte_voyage_medaillon">ESCONDIDA NA</string>
     <string name="pochette_surprise">✨ Carta surpresa</string>
     <string name="avent_bandeau_tout">🎄 Adventskalenner: %1$d de 24 janelas abertas</string>
     <string name="avent_explication">Uma janela por dia, de 1 a 24 de dezembro. Uma janela esquecida espera por si até 6 de janeiro.</string>
@@ -1191,6 +1194,9 @@
     <string name="wuertriet_indice_donne">💡 A palavra começa por %1$s.</string>
     <string name="wuertriet_indice_regle">A pista: uma por partida. Dá a primeira letra da palavra, a verde entre as letras jogadas, e escreve-a no início da fila em curso.</string>
     <string name="chemin_titre">A minha viagem</string>
+    <string name="chemin_etape_region">Etapa %1$d · %2$s</string>
+    <string name="chemin_sous_titre">A sua viagem através do Luxemburgo</string>
+    <string name="chemin_trouvailles">Cartas escondidas: %1$d encontradas de %2$d</string>
     <string name="chemin_progres">Nível %1$d de %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Níveis através do país, uma região por mundo.</string>
     <string name="chemin_retour">‹  A minha viagem</string>

@@ -1,9 +1,101 @@
 {
  "genere_le": "2026-12-26",
- "derniere_version": "75.14.0",
+ "derniere_version": "75.17.0",
  "derniere_date": "2026-12-26",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "75.17.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Há algo para encontrar",
+       "texte": "O mapa da viagem não mostra tudo. Esteja atento enquanto o percorre."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.17.0"
+  },
+  {
+   "version": "75.16.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "O mapa da viagem ganha vida",
+       "texte": "Os rios correm, uma barcaça desce o Mosela, um barco atravessa o Stauséi, o elétrico passa na Rout Bréck, a espuma borbulha no Schéissendëmpel e ao pé da barragem, o alto-forno de Belval fumega e os milhafres planam sobre o Guttland."
+      },
+      {
+       "titre": "Abane o telemóvel",
+       "texte": "Os pássaros sobem, a água corre mais depressa e um voo de folhas atravessa o país."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_vie.gif",
+     "alt": "Três vistas animadas do mapa da viagem, lado a lado. 1. O Mosela: uma barcaça desce o rio ao longo das vinhas, passando pelas etapas Haff Réimech, Gréiwemaacher e Wuermeldeng. 2. A cidade: o elétrico atravessa a ponte da Rout Bréck, desaparece por trás da peça da etapa e sai do outro lado. 3. O Mëllerdall: o telemóvel é sacudido, e um voo de folhas atravessa a floresta junto às etapas Bäerdref, Hohllay e Kallektuffquell.",
+     "legende": "No mapa da viagem, a barcaça desce o Mosela, o elétrico atravessa a Rout Bréck, e um abanão do telemóvel levanta um voo de folhas."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_vie.gif",
+   "image_alt": "Três vistas animadas do mapa da viagem, lado a lado. 1. O Mosela: uma barcaça desce o rio ao longo das vinhas, passando pelas etapas Haff Réimech, Gréiwemaacher e Wuermeldeng. 2. A cidade: o elétrico atravessa a ponte da Rout Bréck, desaparece por trás da peça da etapa e sai do outro lado. 3. O Mëllerdall: o telemóvel é sacudido, e um voo de folhas atravessa a floresta junto às etapas Bäerdref, Hohllay e Kallektuffquell.",
+   "image_legende": "No mapa da viagem, a barcaça desce o Mosela, o elétrico atravessa a Rout Bréck, e um abanão do telemóvel levanta um voo de folhas.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.16.0"
+  },
+  {
+   "version": "75.15.0",
+   "date": "2026-12-26",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "A viagem atravessa um país a sério",
+       "texte": "O caminho de Mäi Lëtzebuergesch já não é uma fila de círculos sobre um fundo pastel, é um mapa. Um trilho de terra sobe através da floresta, cada etapa tem o nome de um lugar do Luxemburgo, e cada região tem a sua paisagem: as faias do Guttland, as gargantas do Mëllerdall, os abetos do Éislek, as vinhas do Musel, a terra vermelha do Minett e os telhados da cidade."
+      },
+      {
+       "titre": "Os rios, as pontes e as barragens",
+       "texte": "O Eisch, o Ernz, o Sûre, o Mosela e o Alzette correm no mapa, e por todo o lado onde o caminho os atravessa há uma ponte de madeira. O Stauséi é retido pela sua barragem, como em Esch-sur-Sûre, e o Our pela de Vianden."
+      },
+      {
+       "titre": "O lugar antes do número",
+       "texte": "Por baixo do mapa, a ficha anuncia « Etapa 12 · Mëllerdall », depois o nome do lugar, depois o jogo. O cartão de pré-visualização de Mäi Lëtzebuergesch também diz onde está."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_carte.png",
+     "alt": "Três imagens. 1. « Antes »: o ecrã « A minha viagem », círculos cinzentos e verdes ligados por pontos sobre um fundo verde pálido, sem nomes de lugares, e a ficha de baixo a anunciar « NÍVEL 12 DE 36 » e o jogo Zuelwuert. 2. « Agora »: o mesmo ecrã transformado num mapa do país, um trilho de terra que sobe pela floresta, uma peça por etapa com o nome do seu lugar por baixo (Klierf, Veianen, Schéissendëmpel), um rio, uma ponte de madeira, a placa de madeira « ÉISLEK », e a ficha a anunciar « ETAPA 12 · MËLLERDALL » e o lugar « Schéissendëmpel ». 3. « O Sûre e a sua barragem »: um pedaço do mapa no Éislek, o rio atravessado por duas pontes, o lago do Stauséi retido pelo muro da barragem, e as etapas Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall e Conzefenn.",
+     "legende": "O caminho de Mäi Lëtzebuergesch tornou-se um mapa do Luxemburgo, com os seus lugares, florestas, vinhas, rios e barragens."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_carte.png",
+   "image_alt": "Três imagens. 1. « Antes »: o ecrã « A minha viagem », círculos cinzentos e verdes ligados por pontos sobre um fundo verde pálido, sem nomes de lugares, e a ficha de baixo a anunciar « NÍVEL 12 DE 36 » e o jogo Zuelwuert. 2. « Agora »: o mesmo ecrã transformado num mapa do país, um trilho de terra que sobe pela floresta, uma peça por etapa com o nome do seu lugar por baixo (Klierf, Veianen, Schéissendëmpel), um rio, uma ponte de madeira, a placa de madeira « ÉISLEK », e a ficha a anunciar « ETAPA 12 · MËLLERDALL » e o lugar « Schéissendëmpel ». 3. « O Sûre e a sua barragem »: um pedaço do mapa no Éislek, o rio atravessado por duas pontes, o lago do Stauséi retido pelo muro da barragem, e as etapas Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall e Conzefenn.",
+   "image_legende": "O caminho de Mäi Lëtzebuergesch tornou-se um mapa do Luxemburgo, com os seus lugares, florestas, vinhas, rios e barragens.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
+  },
   {
    "version": "75.14.0",
    "date": "2026-12-26",
@@ -97,100 +189,6 @@
    "image_alt": "A parte de baixo do ecrã inicial, antes e depois. À esquerda, «Antes»: por baixo da caixa «Dica da semana» vêm três linhas, «Wuertschatz, a revista», «Ajuda» e «Sobre». À direita, «Depois»: a linha da revista desapareceu, ficam só «Ajuda» e «Sobre».",
    "image_legende": "O cartão da revista, mais acima no ecrã inicial, já diz tudo o que essa linha dizia.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.1"
-  },
-  {
-   "version": "75.12.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Vê-se que números já estão no telemóvel",
-       "texte": "Uma pequena nuvem na capa, no ecrã inicial, enquanto o número ainda tem de vir do site. Desaparece assim que o número é transferido."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_magazine_nuage.png",
-     "alt": "O cartão «A revista» do ecrã inicial: a capa do número A1 «Un samedi en ville» tem, no canto inferior direito, um emblema escuro com uma nuvem e uma seta para baixo; à direita, as etiquetas «A1» e «Novo», o título, «n.º 1 · 16 páginas · gratuito» e o botão «Ler».",
-     "legende": "A nuvem diz que o número ainda está no site; desaparece assim que o número está no telemóvel."
-    }
-   ],
-   "image": "Screenshots/lux_magazine_nuage.png",
-   "image_alt": "O cartão «A revista» do ecrã inicial: a capa do número A1 «Un samedi en ville» tem, no canto inferior direito, um emblema escuro com uma nuvem e uma seta para baixo; à direita, as etiquetas «A1» e «Novo», o título, «n.º 1 · 16 páginas · gratuito» e o botão «Ler».",
-   "image_legende": "A nuvem diz que o número ainda está no site; desaparece assim que o número está no telemóvel.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.12.0"
-  },
-  {
-   "version": "75.11.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A palavra do dia mostra a sua saqueta",
-       "texte": "Em vez de uma faixa que a anunciava, o cartão passa a trazer a saqueta fechada, a mesma que se rasga depois de um jogo, com as cartas lá dentro."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sachet_mot_du_jour.png",
-     "alt": "O cartão «Palavra do dia» do ecrã inicial: à esquerda a saqueta vermelha fechada, a sua soldadura metálica, o furo de suspensão, a linha de rasgar a tracejado, o título «Dageswuert» e três versos de cartas azul-escuros; à direita «Uma palavra espera por si», «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir».",
-     "legende": "A saqueta que se rasga depois de um jogo está agora no cartão da palavra do dia."
-    }
-   ],
-   "image": "Screenshots/lux_sachet_mot_du_jour.png",
-   "image_alt": "O cartão «Palavra do dia» do ecrã inicial: à esquerda a saqueta vermelha fechada, a sua soldadura metálica, o furo de suspensão, a linha de rasgar a tracejado, o título «Dageswuert» e três versos de cartas azul-escuros; à direita «Uma palavra espera por si», «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir».",
-   "image_legende": "A saqueta que se rasga depois de um jogo está agora no cartão da palavra do dia.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.11.0"
-  },
-  {
-   "version": "75.10.0",
-   "date": "2026-12-25",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A saqueta diz algo sobre a palavra",
-       "texte": "Antes de a rasgar, indica a raridade da palavra, o seu número de letras e se já a escreveu."
-      },
-      {
-       "titre": "A palavra do dia mostra a sua carta",
-       "texte": "Depois de aberta a saqueta, o ecrã inicial guarda a miniatura da carta ganha, o sentido da palavra e uma frase do dicionário oficial que a emprega."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_indices.gif",
-     "alt": "1. A saqueta fechada da palavra do dia no ecrã inicial: «Uma palavra espera por si», depois «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir». 2. A saqueta rasgada revela a carta «uleeën», verbo: «arranjar, estabelecer, colocar». 3. De volta ao ecrã inicial, a palavra do dia guarda a miniatura da carta, o sentido e uma frase do dicionário oficial.",
-     "legende": "A saqueta diz o que esconde sem a revelar, e a palavra aberta fica no ecrã inicial com a sua carta e uma frase."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_indices.gif",
-   "image_alt": "1. A saqueta fechada da palavra do dia no ecrã inicial: «Uma palavra espera por si», depois «Comum, 6 letras, e nunca a escreveu.» e o botão «Abrir». 2. A saqueta rasgada revela a carta «uleeën», verbo: «arranjar, estabelecer, colocar». 3. De volta ao ecrã inicial, a palavra do dia guarda a miniatura da carta, o sentido e uma frase do dicionário oficial.",
-   "image_legende": "A saqueta diz o que esconde sem a revelar, e a palavra aberta fica no ecrã inicial com a sua carta e uma frase.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.10.0"
   }
  ]
 }
