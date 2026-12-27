@@ -83,3 +83,9 @@ def chocolat(): return pose('M-32-46H32V46H-32Z', '#6B3A1E') + ''.join(plat(f'M{
 @objet
 def toque(): return pose('M-26 40V8Q-48 4-46-16Q-44-34-24-34Q-14-48 4-46Q20-46 26-34Q46-34 46-14Q46 4 26 8V40Z', BLANC) + fil('M-12 6V20M0 4V20M12 6V20', '#C9D6E2', 2.6) + pose('M-28 26H28V44H-28Z', '#EEF3F7')
 TOUT = {k: v for k, v in globals().items() if hasattr(v, '__wrapped__')}
+def nappe(x0, x1, y0, y1, c='#C41627', bois='#A56B3C'):
+    """Une table et sa nappe à carreaux, vue de face. y0 : le dessus de la table."""
+    n = max(3, int((x1 - x0) / 9)); p = (x1 - x0) / n; o = pose(f'M{x0} {y0}H{x1}V{y1-5}' + f'q-{p/2:.2f} {p:.1f}-{p:.2f} 0' * n + 'Z', '#FFFDF5')
+    o += ''.join(f'<path d="M{x0+p*(i+.5):.2f} {y0}V{y1-2.5}" stroke="{c}" stroke-width="{p*.42:.2f}" opacity=".5"/>' for i in range(n))
+    o += ''.join(f'<path d="M{x0} {y}H{x1}" stroke="{c}" stroke-width="{p*.42:.2f}" opacity=".5"/>' for y in [y0 + p * (k + .65) for k in range(max(1, int((y1 - y0 - 5) / p)))])
+    return o + pose(f'M{x0-3} {y0-2.4}H{x1+3}V{y0+1.5}H{x0-3}Z', bois)

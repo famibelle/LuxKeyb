@@ -10,7 +10,7 @@ import adultes
 from commun import boite
 MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 JOURSF = 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split()
-COMMUNS = 'Bal Grande Marché Marche Carnaval Soirée Exposition Musique Gravures Cavalcade Jeux Course Spectacle Atelier'.split()   # noms communs : minuscule après la commune
+COMMUNS = 'Bal Grande Marché Marche Carnaval Soirée Exposition Musique Gravures Cavalcade Jeux Course Spectacle Atelier Réouverture Chasse Petits Portes Cirque Concert Brocante Contes Foire Festival Fête Fado Départ Voitures Caves Concours Départ Semi-marathon Marathon Artisans Veille Symposium Clowns Caricatures Marches Sculptures Ateliers Concerts Trail Jazz'.split()   # noms communs : minuscule après la commune
 E = Path(__file__).resolve().parent / 'evenements'
 adultes.SUJETS['À ne pas manquer'] = ('calendrier', '#C41627', 23)
 JOURS = 'Méindeg Dënschdeg Mëttwoch Donneschdeg Freideg Samschdeg Sonndeg'.split()

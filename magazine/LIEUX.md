@@ -70,3 +70,8 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 - Dimanche 4 avril 2027 : date donnée par Medhi. **À vérifier sur rambrouch.lu avant d'imprimer** : le site n'annonçait pas encore 2027 le 26 décembre 2026 (éditions passées : 7 avril 2024, 6 avril 2025, 29 mars 2026).
 - Organisée par la commune ; plus de 100 stands annoncés en 2026, dès 10 h ; ateliers gratuits et animaux pour les enfants : rambrouch.lu et news.kanton-reiden.lu *(extraits)*.
 - Aucune source sur l'année de création ni sur l'origine de la foire : ne rien en dire.
+
+## Napoleonsgaart (A1 n° 2, page 15)
+
+- Une colline de la commune de Rambrouch, au nord-est de Schwiedelbrouch ; des arbres plantés en 1811 pour fêter la naissance du fils de Napoléon ; un château d'eau au sommet, de 1928 ; crue la plus haute du pays jusqu'en 1952 : https://en.wikipedia.org/wiki/Napol%C3%A9onsgaard *(extrait)*.
+- L'altitude (547 ou 554 m selon les sources) n'est pas imprimée. Rien trouvé sur rambrouch.lu ni visitluxembourg.com : la page dit « on raconte que ».

@@ -145,6 +145,8 @@ Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.
 | Les voyelles et consonnes avec UNITED ZOHA | Expliquer, puis donner la formule |
 | Chaque mois, le calendrier des événements de chaque commune, rubrique « À ne pas manquer » | En **vue calendaire** : la grille du mois, pas une liste par commune. Une page par numéro mensuel, par `manquer.page('AAAA-MM', …)` : voir ci-dessous |
 | Un petit article sur la Fierkelsmaart de Rambrouch en avril | Texte prêt dans `magazine/AVRIL-2027.md`, à placer dans les quatre numéros d'avril 2027 |
+| « Tu peux aller jusqu'au numéro de juin » (27 décembre 2026) | Numéros de février à juin 2027, les quatre séries : écrire et mettre en ligne sans redemander. Après juin, demander de nouveau |
+| Uniquement des phrases du LOD | Dans les quatre séries, enfants compris, au mot près |
 
 Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
 
