@@ -67,6 +67,7 @@ import com.example.kreyolkeyboard.wuertriet.LetterState
 import com.example.kreyolkeyboard.wuertriet.color
 import com.example.kreyolkeyboard.wuertriet.encre
 import com.example.kreyolkeyboard.wuertriet.marque
+import com.example.kreyolkeyboard.table.PauseTraduction
 import com.example.kreyolkeyboard.table.TableDeJeu
 import com.example.kreyolkeyboard.cloze.ClozeData
 import com.example.kreyolkeyboard.cloze.ClozeDifficulty
@@ -9258,6 +9259,22 @@ class SettingsActivity : AppCompatActivity() {
         /** Le mot retrouvé et son sens, sous la phrase, une fois la question réussie. */
         private lateinit var tvGlose: TextView
 
+        /**
+         * La pause d'après la bonne réponse (77.1.0) : la phrase traduite
+         * sous la phrase, la pile des phrases lues et le décompte.
+         */
+        private lateinit var panneauTraduction: LinearLayout
+        private lateinit var tvLangueTraduction: TextView
+        private lateinit var tvTraduction: TextView
+        private lateinit var tvAideMots: TextView
+        private lateinit var rangPile: LinearLayout
+        private lateinit var pile: com.example.kreyolkeyboard.table.PileDePhrases
+        private lateinit var tvPile: TextView
+        private lateinit var tvDecompte: TextView
+        private var motsTouchables: List<PauseTraduction.MotTouchable> = emptyList()
+        /** Où l'écran était défilé avant la pause, pour y revenir. */
+        private var defilementAvantPause: Int? = null
+
         /** Le trou de la phrase en cours, et sa place dans le texte. */
         private var trou: com.example.kreyolkeyboard.table.Trou? = null
         private var debutTrou = 0
@@ -9314,6 +9331,10 @@ class SettingsActivity : AppCompatActivity() {
             val perles = mutableListOf<com.example.kreyolkeyboard.table.Perles.Etat>()
             /** La plus longue série de la manche, pour le bilan (70.7.0). */
             var serieMax = 0
+            /** Le joueur a touché la phrase pendant la pause : le décompte ne repart pas. */
+            var tempsArrete = false
+            /** Le mot touché pendant la pause (rang dans les mots touchables), -1 : la réponse. */
+            var motTouche = -1
             /** Les tuiles posées qui ne sont pas entrées, pour la précision du bilan (70.7.0). */
             var ratees = 0
         }
@@ -9468,8 +9489,8 @@ class SettingsActivity : AppCompatActivity() {
                         // Une tuile qui vole vers le trou sort de sa grille : rien ne la rogne.
                         clipChildren = false
                         clipToPadding = false
-                        // Après une bonne réponse, toucher la table fait venir la phrase suivante.
-                        setOnClickListener { passer() }
+                        // Pendant la pause, toucher la table arrête le décompte.
+                        setOnClickListener { arreterLeTemps() }
 
                         val sentenceCard = LinearLayout(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
@@ -9503,9 +9524,38 @@ class SettingsActivity : AppCompatActivity() {
                                 setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
                             }
                             addView(tvSource)
+
+                            // La phrase miroir (77.1.0) : la traduction entière
+                            // sous la phrase, sur le bleu pâle de l'autre langue.
+                            tvLangueTraduction = TextView(activity).apply {
+                                textSize = 12f
+                                letterSpacing = 0.1f
+                                isAllCaps = true
+                                setTypeface(null, Typeface.BOLD)
+                                setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                            }
+                            tvTraduction = TextView(activity).apply {
+                                textSize = 20f
+                                setLineSpacing(0f, 1.15f)
+                                setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                                setPadding(0, dp(4f), 0, 0)
+                            }
+                            panneauTraduction = LinearLayout(activity).apply {
+                                orientation = LinearLayout.VERTICAL
+                                layoutParams = LinearLayout.LayoutParams(
+                                    LinearLayout.LayoutParams.MATCH_PARENT,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT
+                                ).apply { topMargin = dp(10f); bottomMargin = dp(4f) }
+                                setPadding(dp(12f), dp(10f), dp(12f), dp(12f))
+                                background = PauseTraduction.fondDeLaTraduction(activity)
+                                visibility = View.GONE
+                                addView(tvLangueTraduction)
+                                addView(tvTraduction)
+                            }
+                            addView(panneauTraduction)
                         }
                         carteDePhrase = sentenceCard
-                        sentenceCard.setOnClickListener { passer() }
+                        sentenceCard.setOnClickListener { arreterLeTemps() }
                         addView(sentenceCard)
 
                         // Le mot retrouvé et son sens : la récompense est la leçon.
@@ -9526,6 +9576,34 @@ class SettingsActivity : AppCompatActivity() {
                             visibility = View.INVISIBLE
                         }
                         addView(tvGlose)
+
+                        tvAideMots = TextView(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { bottomMargin = dp(12f) }
+                            setText(R.string.pause_toucher_mot)
+                            textSize = 14f
+                            gravity = Gravity.CENTER
+                            setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                            visibility = View.GONE
+                        }
+                        addView(tvAideMots)
+
+                        // La pile des phrases lues, à la place des tuiles.
+                        pile = com.example.kreyolkeyboard.table.PileDePhrases(activity)
+                        tvPile = TextView(activity).apply {
+                            textSize = 14f
+                            setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                        }
+                        rangPile = LinearLayout(activity).apply {
+                            orientation = LinearLayout.HORIZONTAL
+                            gravity = Gravity.CENTER
+                            visibility = View.GONE
+                            addView(pile, LinearLayout.LayoutParams(dp(44f), dp(44f)).apply { marginEnd = dp(10f) })
+                            addView(tvPile)
+                        }
+                        addView(rangPile)
 
                         // Les quatre tuiles de bois, deux par deux, sous le pouce.
                         // Elles se dessinent au-dessus de la carte de la phrase,
@@ -9610,9 +9688,21 @@ class SettingsActivity : AppCompatActivity() {
                         activity, getString(R.string.sa_question_suivante), couleurJeu
                     ).apply {
                         visibility = View.INVISIBLE
+                        background = PauseTraduction.fondDuBouton(activity, couleurJeu)
                         setOnClickListener { goToNextQuestion() }
                     }
                     addView(btnNext)
+
+                    tvDecompte = TextView(activity).apply {
+                        textSize = 14f
+                        gravity = Gravity.CENTER
+                        setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                        setPadding(0, dp(6f), 0, 0)
+                        visibility = View.GONE
+                        // Il change chaque seconde : un lecteur d'écran n'a pas à le suivre.
+                        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    }
+                    addView(tvDecompte)
                 }
 
                 addView(mainLayout)
@@ -9682,6 +9772,8 @@ class SettingsActivity : AppCompatActivity() {
             val annonces = memoire.annonces
             val retirees = memoire.retirees
             val essais = memoire.essais.toList()
+            val tempsArrete = memoire.tempsArrete
+            val motTouche = memoire.motTouche
             highlightDifficulty()
             when (memoire.etape) {
                 EncoreUnCoup.Etape.OFFRE -> {
@@ -9714,6 +9806,8 @@ class SettingsActivity : AppCompatActivity() {
                 memoire.annonces = annonces
                 jaugeCombo.montrer(combo, anime = false, annonces = annonces)
                 montrerVerdict(choisi)
+                memoire.tempsArrete = tempsArrete
+                if (motTouche in motsTouchables.indices) { memoire.motTouche = motTouche; peindreLaPause() }
                 programmerAvance()
             }
         }
@@ -9766,6 +9860,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             grilleTuiles.visibility = View.GONE
             tvGlose.visibility = View.GONE
+            fermerLaPause()
         }
 
         private fun renderQuestion() {
@@ -9777,13 +9872,13 @@ class SettingsActivity : AppCompatActivity() {
 
             memoire.essais.clear()
             annulerAvance()
+            fermerLaPause()
 
             tvProgress.text = getString(R.string.sa_question, questionIndex + 1, round.size)
             tvSource.text = getString(R.string.sa_phrase_du_corpus, question.source)
             tvSentence.text = sentenceWithBlank(question)
             tvFeedback.visibility = View.GONE
-            // Plus de bouton « Suivant » pendant la manche : la phrase
-            // suivante vient seule après une bonne réponse (70.5.0).
+            // Pas de bouton tant qu'on cherche : il vient avec la pause.
             btnNext.visibility = View.GONE
             tvGlose.visibility = View.INVISIBLE
             optionsContainer.visibility = View.GONE
@@ -9862,21 +9957,44 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        /** Après une bonne réponse, la phrase suivante vient seule ; un toucher l'appelle plus tôt. */
+        /**
+         * Après une bonne réponse, le décompte vers la phrase suivante
+         * (77.1.0). Il dure le temps de lire la phrase et sa traduction, se
+         * voit sur le bouton, et s'arrête pour de bon dès qu'on touche la
+         * phrase. Avec un lecteur d'écran, seul le bouton fait avancer.
+         */
         private fun programmerAvance() {
-            if (memoire.etape != EncoreUnCoup.Etape.MANCHE) return
+            if (memoire.etape != EncoreUnCoup.Etape.MANCHE || !answered) return
             annulerAvance()
             val vue = view ?: return
-            // Plus longtemps quand la jauge annonce un gain ou qu'une pastille
-            // passe : on a le temps de les lire.
-            val delai = when {
-                memoire.annonces.isNotEmpty() -> 2_800L
-                pastilleCri?.parent != null -> 1_900L
-                else -> 1_500L
+            val ctx = context ?: return
+            val question = round.getOrNull(questionIndex) ?: return
+            val lecteur = (ctx.getSystemService(android.content.Context.ACCESSIBILITY_SERVICE) as? android.view.accessibility.AccessibilityManager)
+                ?.isTouchExplorationEnabled == true
+            if (lecteur || memoire.tempsArrete) {
+                btnNext.background.level = 0
+                tvDecompte.visibility = if (lecteur) View.GONE else View.VISIBLE
+                tvDecompte.setText(R.string.pause_temps_arrete)
+                return
             }
-            val r = Runnable { avance = null; if (isAdded && answered) goToNextQuestion() }
+            val duree = PauseTraduction.duree(question.completed, traductionDe(question)?.second, memoire.annonces.isNotEmpty())
+            val fin = android.os.SystemClock.uptimeMillis() + duree
+            // Animations coupées : le bouton se vide seconde par seconde.
+            val pas = if (Pochette.animationsReduites(ctx)) 1_000L else 50L
+            tvDecompte.visibility = View.VISIBLE
+            val r = object : Runnable {
+                override fun run() {
+                    if (!isAdded || !answered) { avance = null; return }
+                    val reste = fin - android.os.SystemClock.uptimeMillis()
+                    if (reste <= 0) { avance = null; goToNextQuestion(); return }
+                    btnNext.background.level = (reste * 10_000 / duree).toInt()
+                    val texte = getString(R.string.pause_decompte, ((reste + 999) / 1_000).toInt())
+                    if (tvDecompte.text.toString() != texte) tvDecompte.text = texte
+                    vue.postDelayed(this, minOf(pas, reste))
+                }
+            }
             avance = r
-            vue.postDelayed(r, delai)
+            r.run()
         }
 
         private fun annulerAvance() {
@@ -9884,9 +10002,157 @@ class SettingsActivity : AppCompatActivity() {
             avance = null
         }
 
-        /** Un toucher sur la table après une bonne réponse : la suite tout de suite. */
-        private fun passer() {
-            if (memoire.etape == EncoreUnCoup.Etape.MANCHE && answered && !enTransition) goToNextQuestion()
+        /** Un toucher sur la phrase ou la table pendant la pause : on prend son temps. */
+        private fun arreterLeTemps() {
+            if (memoire.etape != EncoreUnCoup.Etape.MANCHE || !answered || enTransition || memoire.tempsArrete) return
+            memoire.tempsArrete = true
+            programmerAvance()
+        }
+
+        // L'appli passe derrière une autre : la phrase attend, et le décompte
+        // repart du début au retour.
+        override fun onPause() {
+            super.onPause()
+            annulerAvance()
+        }
+
+        override fun onResume() {
+            super.onResume()
+            if (rootView != null && round.isNotEmpty() && answered && !enTransition && btnNext.visibility == View.VISIBLE) programmerAvance()
+        }
+
+        /** La langue et le texte de la traduction de [question], dans la langue de l'interface si elle existe. */
+        private fun traductionDe(question: ClozeQuestion): Pair<String, String>? {
+            val langue = question.langueDeTraduction(getString(R.string.langue_traductions)) ?: return null
+            return langue to question.traductions.getValue(langue)
+        }
+
+        /** Ouvre la pause : la traduction, la pile et le bouton prennent la place des tuiles. */
+        private fun ouvrirLaPause(question: ClozeQuestion) {
+            val ctx = requireContext()
+            memoire.tempsArrete = false
+            memoire.motTouche = -1
+            grilleTuiles.visibility = View.GONE
+            btnJoker.visibility = View.GONE
+            val traduction = traductionDe(question)
+            // Les gloses et la traduction doivent parler la même langue pour se
+            // répondre : en portugais, la phrase se montre en français.
+            val memeLangue = traduction?.first == getString(R.string.langue_traductions)
+            val reponse = question.before.length until question.before.length + question.answer.length
+            motsTouchables = if (traduction == null || !memeLangue) emptyList() else
+                PauseTraduction.motsTouchables(question.completed, reponse, traduction.second) {
+                    TranslationDictionary.traduire(ctx, it)
+                }
+            panneauTraduction.visibility = if (traduction == null) View.GONE else View.VISIBLE
+            if (traduction != null) tvLangueTraduction.setText(when (traduction.first) {
+                "de" -> R.string.pause_en_allemand
+                "en" -> R.string.pause_en_anglais
+                else -> R.string.pause_en_francais
+            })
+            tvAideMots.visibility = if (motsTouchables.isEmpty()) View.GONE else View.VISIBLE
+            val lues = questionIndex + 1
+            pile.phrases = lues
+            tvPile.text = resources.getQuantityString(R.plurals.pause_phrases_lues, lues, lues)
+            rangPile.visibility = View.VISIBLE
+            peindreLaPause()
+            btnNext.visibility = View.VISIBLE
+            btnNext.text = if (questionIndex + 1 >= round.size) TableDeJeu.sansEmoji(getString(R.string.sa_voir_le_resultat))
+                else getString(R.string.pause_phrase_suivante)
+            if (!Pochette.animationsReduites(ctx)) panneauTraduction.apply {
+                alpha = 0f
+                translationY = -TableDeJeu.dp(ctx, 12f).toFloat()
+                animate().alpha(1f).translationY(0f).setStartDelay(200).setDuration(350)
+                    .withEndAction { animate().setStartDelay(0) }.start()
+            }
+            // Le bouton et son décompte remontent dans la vue, mais jamais au
+            // prix de la phrase : sur un petit écran, c'est elle qu'on garde.
+            val defilement = rootView ?: return
+            defilementAvantPause = defilement.scrollY
+            // Après la mise en page : la traduction vient d'apparaître, rien n'a encore sa place.
+            tvDecompte.postDelayed({
+                if (!isAdded || !answered) return@postDelayed
+                val marge = TableDeJeu.dp(ctx, 8f)
+                val pourLeBouton = tvDecompte.bottom + marge - defilement.height
+                val pourLaPhrase = tapis.top + carteDePhrase.top - marge
+                val cible = minOf(pourLeBouton, pourLaPhrase)
+                if (cible > defilement.scrollY) defilement.smoothScrollTo(0, cible)
+            }, 150L)
+        }
+
+        /** Range tout ce que la pause avait sorti. */
+        private fun fermerLaPause() {
+            motsTouchables = emptyList()
+            memoire.tempsArrete = false
+            memoire.motTouche = -1
+            tvSentence.movementMethod = null
+            listOf(panneauTraduction, tvAideMots, rangPile, tvDecompte).forEach { it.visibility = View.GONE }
+            btnNext.background.level = 0
+            defilementAvantPause?.let { rootView?.smoothScrollTo(0, it) }
+            defilementAvantPause = null
+        }
+
+        /**
+         * Écrit la phrase, sa traduction et la bulle du sens, selon le mot
+         * touché : lui et ce qui le traduit se surlignent, la bulle le dit.
+         */
+        private fun peindreLaPause() {
+            val ctx = context ?: return
+            val question = round.getOrNull(questionIndex) ?: return
+            val touche = motsTouchables.getOrNull(memoire.motTouche)
+            val surligne = Color.parseColor(PauseTraduction.SURLIGNE)
+            val exclusif = Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+
+            // Dans la phrase affichée, la réponse n'est qu'un caractère : le trou rempli.
+            val decalage = question.answer.length - 1
+            tvSentence.text = SpannableString(question.before + "\uFFFC" + question.after).apply {
+                trou?.let { setSpan(it, debutTrou, debutTrou + 1, exclusif) }
+                motsTouchables.forEachIndexed { i, mot ->
+                    val debut = mot.place.first - if (mot.place.first > debutTrou) decalage else 0
+                    val fin = debut + mot.texte.length
+                    setSpan(object : android.text.style.ClickableSpan() {
+                        override fun onClick(vue: View) = toucherUnMot(i)
+                        // Souligné, dans l'encre de la phrase : ce n'est pas un lien.
+                        override fun updateDrawState(ds: android.text.TextPaint) { ds.isUnderlineText = true }
+                    }, debut, fin, exclusif)
+                    if (mot === touche) setSpan(android.text.style.BackgroundColorSpan(surligne), debut, fin, exclusif)
+                }
+            }
+            tvSentence.highlightColor = Color.TRANSPARENT
+            tvSentence.movementMethod = if (motsTouchables.isEmpty()) null else android.text.method.LinkMovementMethod.getInstance()
+            // Avec un lecteur d'écran, le texte ne doit pas dire le caractère du trou.
+            tvSentence.contentDescription = question.completed
+
+            val glose = TranslationDictionary.traduire(ctx, question.answer)
+            traductionDe(question)?.let { (langue, texte) ->
+                tvTraduction.text = SpannableString(texte).apply {
+                    if (langue == getString(R.string.langue_traductions)) {
+                        TranslationDictionary.placesDeLaGlose(texte, glose).forEach {
+                            setSpan(StyleSpan(Typeface.BOLD), it.first, it.last + 1, exclusif)
+                            setSpan(android.text.style.UnderlineSpan(), it.first, it.last + 1, exclusif)
+                            setSpan(ForegroundColorSpan(Color.parseColor(PauseTraduction.VERT)), it.first, it.last + 1, exclusif)
+                        }
+                    }
+                    touche?.dansLaTraduction?.forEach {
+                        setSpan(android.text.style.BackgroundColorSpan(surligne), it.first, it.last + 1, exclusif)
+                    }
+                }
+            }
+
+            val mot = touche?.texte ?: question.answer
+            val sens = touche?.sens ?: glose
+            tvGlose.text = SpannableString(mot + (sens?.let { " · $it" } ?: "")).apply {
+                setSpan(StyleSpan(Typeface.BOLD), 0, mot.length, exclusif)
+                setSpan(ForegroundColorSpan(couleurJuste), 0, mot.length, exclusif)
+            }
+        }
+
+        /** Un mot souligné : son sens dans la bulle, et le temps s'arrête. */
+        private fun toucherUnMot(rang: Int) {
+            if (!answered || enTransition || rang !in motsTouchables.indices) return
+            memoire.motTouche = if (memoire.motTouche == rang) -1 else rang
+            peindreLaPause()
+            arreterLeTemps()
+            tvGlose.announceForAccessibility(tvGlose.text)
         }
 
         /** Le bouton du joker, selon qu'on le tient, qu'il a servi ou qu'il reste à gagner. */
@@ -9895,7 +10161,8 @@ class SettingsActivity : AppCompatActivity() {
                 btnJoker.visibility = View.GONE
                 return
             }
-            btnJoker.visibility = View.VISIBLE
+            // Pendant la pause, la place est à la traduction.
+            btnJoker.visibility = if (answered) View.GONE else View.VISIBLE
             val tenu = memoire.joker && memoire.retirees.isEmpty()
             btnJoker.text = when {
                 memoire.retirees.isNotEmpty() -> getString(R.string.joker_utilise)
@@ -10092,8 +10359,13 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         /** Ce que les pastilles visent : les tuiles pendant la manche, les boutons après. */
-        private fun ancre(): View =
-            if (grilleTuiles.visibility == View.VISIBLE) grilleTuiles else optionsContainer
+        private fun ancre(): View = when {
+            // Dès la bonne réponse, la traduction prend la place des tuiles :
+            // le cri se pose en haut, sur le choix du niveau, sans la couvrir.
+            memoire.etape == EncoreUnCoup.Etape.MANCHE && answered -> difficultyRow
+            grilleTuiles.visibility == View.VISIBLE -> grilleTuiles
+            else -> optionsContainer
+        }
 
         /**
          * Fait avancer le combo après une réponse : la jauge, le cri quand
@@ -10206,7 +10478,7 @@ class SettingsActivity : AppCompatActivity() {
             val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
             val question = round.getOrNull(questionIndex)
             val juste = question?.options?.indexOf(question.answer) ?: -1
-            val hauteur = if (juste >= 0 && juste < optionButtons.size / 2) 0.75f else 0.25f
+            val hauteur = if (ancre() === difficultyRow) 0.5f else if (juste >= 0 && juste < optionButtons.size / 2) 0.75f else 0.25f
             Fanfare.retirer(pastilleCri)
             pastilleCri = afficher(hote, hauteur)
         }
@@ -10277,7 +10549,7 @@ class SettingsActivity : AppCompatActivity() {
 
         /**
          * La bonne tuile est entrée (70.5.0) : elle devient le mot vert dans
-         * le trou, les autres se figent, et le sens du mot s'affiche dessous.
+         * le trou, et la pause montre la phrase entière traduite (77.1.0).
          */
         private fun montrerTrouRempli(question: ClozeQuestion, position: Int) {
             val ctx = requireContext()
@@ -10297,15 +10569,12 @@ class SettingsActivity : AppCompatActivity() {
                     }
                 }
             }
-            tvSentence.contentDescription = question.completed
             val glose = TranslationDictionary.traduire(ctx, question.answer)
-            tvGlose.text = SpannableString(question.answer + (glose?.let { " · $it" } ?: "")).apply {
-                setSpan(StyleSpan(Typeface.BOLD), 0, question.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                setSpan(ForegroundColorSpan(couleurJuste), 0, question.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            }
+            ouvrirLaPause(question)
             tvGlose.visibility = View.VISIBLE
             if (!Pochette.animationsReduites(ctx)) faireSortirLaBulle()
-            tvSentence.announceForAccessibility(getString(R.string.sa_richteg, glose?.let { " (${question.answer} : $it)" } ?: ""))
+            tvSentence.announceForAccessibility(getString(R.string.sa_richteg, glose?.let { " (${question.answer} : $it)" } ?: "") +
+                traductionDe(question)?.let { " " + it.second }.orEmpty())
             majPerles()
         }
 
@@ -10363,8 +10632,8 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         /**
-         * La phrase suivante (70.5.0) : la carte part à gauche, la nouvelle
-         * arrive de droite et les tuiles se redistribuent une à une. L'état
+         * La phrase suivante (70.5.0) : la carte lue rejoint la pile (77.1.0),
+         * la nouvelle arrive de droite et les tuiles se redistribuent une à une. L'état
          * change tout de suite ; seule l'image prend son temps.
          */
         private fun enchainer() {
@@ -10379,8 +10648,20 @@ class SettingsActivity : AppCompatActivity() {
             val largeur = carteDePhrase.width.toFloat()
             tvGlose.animate().alpha(0f).setDuration(150).start()
             grilleTuiles.animate().alpha(0f).translationY(TableDeJeu.dp(ctx, 30f).toFloat()).setDuration(200).start()
-            carteDePhrase.animate().translationX(-largeur * 1.1f).rotation(-4f).alpha(0f)
-                .setDuration(230).setInterpolator(android.view.animation.AccelerateInterpolator())
+            tvAideMots.visibility = View.INVISIBLE
+            val versLaPile = if (rangPile.visibility == View.VISIBLE && pile.width > 0) {
+                val p = IntArray(2).also { pile.getLocationInWindow(it) }
+                val c = IntArray(2).also { carteDePhrase.getLocationInWindow(it) }
+                floatArrayOf(
+                    p[0] + pile.width / 2f - (c[0] + largeur / 2f),
+                    p[1] + pile.height / 2f - (c[1] + carteDePhrase.height / 2f)
+                )
+            } else null
+            carteDePhrase.animate()
+                .translationX(versLaPile?.get(0) ?: (-largeur * 1.1f)).translationY(versLaPile?.get(1) ?: 0f)
+                .scaleX(if (versLaPile == null) 1f else 0.1f).scaleY(if (versLaPile == null) 1f else 0.1f)
+                .rotation(-4f).alpha(0f)
+                .setDuration(if (versLaPile == null) 230 else 340).setInterpolator(android.view.animation.AccelerateInterpolator())
                 .withEndAction {
                     if (!isAdded) return@withEndAction
                     questionIndex++
@@ -10389,6 +10670,9 @@ class SettingsActivity : AppCompatActivity() {
                     grilleTuiles.alpha = 1f
                     grilleTuiles.translationY = 0f
                     carteDePhrase.translationX = largeur * 1.1f
+                    carteDePhrase.translationY = 0f
+                    carteDePhrase.scaleX = 1f
+                    carteDePhrase.scaleY = 1f
                     carteDePhrase.rotation = 4f
                     carteDePhrase.animate().translationX(0f).rotation(0f).alpha(1f).setDuration(380)
                         .setInterpolator(android.view.animation.OvershootInterpolator(1.1f)).start()
@@ -10434,6 +10718,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun remplirBoutons(textes: List<String>, couleur: Int = couleurNeutre) {
             // « Encore un coup » garde ses boutons, une ligne chacun : les sens
             // proposés sont des phrases françaises, pas des tuiles.
+            fermerLaPause()
             grilleTuiles.visibility = View.GONE
             tvGlose.visibility = View.GONE
             optionsContainer.visibility = View.VISIBLE
@@ -10677,7 +10962,8 @@ class SettingsActivity : AppCompatActivity() {
 
         /**
          * « Relire les phrases » (70.7.0) : les phrases de la manche,
-         * complétées, le mot en vert et son sens dessous. Ce que la partie
+         * complétées, le mot en vert, la phrase traduite (77.1.0) et le sens
+         * du mot dessous. Ce que la partie
          * a fait lire, à relire sans enjeu : ni point ni chrono.
          */
         private fun relireLesPhrases(manche: List<ClozeQuestion>) {
@@ -10712,6 +10998,15 @@ class SettingsActivity : AppCompatActivity() {
                     setLineSpacing(0f, 1.15f)
                     setPadding(0, if (i == 0) 0 else (12 * d).toInt(), 0, 0)
                 })
+                traductionDe(q)?.let { (_, traduite) ->
+                    colonne.addView(TextView(dc).apply {
+                        text = traduite
+                        textSize = 16f
+                        setTextColor(encreAttenuee)
+                        setLineSpacing(0f, 1.15f)
+                        setPadding((18 * d).toInt(), (2 * d).toInt(), 0, 0)
+                    })
+                }
                 if (glose != null) colonne.addView(TextView(dc).apply {
                     text = SpannableString(q.answer + " · " + glose).apply {
                         setSpan(StyleSpan(Typeface.BOLD), 0, q.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)

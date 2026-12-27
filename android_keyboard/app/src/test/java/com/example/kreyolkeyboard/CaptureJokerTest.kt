@@ -89,6 +89,7 @@ class CaptureJokerTest {
             looper.idleFor(Duration.ofMillis(2_000))
             if (memoire.joker) break
             suivante.invoke(fragment); i++
+            looper.idleFor(Duration.ofMillis(1_000))
         }
         val sv = activite.window.decorView.findViewById<View>(android.R.id.content)
         capturer(activite, "1_joker_gagne.png")

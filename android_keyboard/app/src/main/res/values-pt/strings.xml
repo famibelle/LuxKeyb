@@ -581,7 +581,18 @@
     <string name="sa_domaj">😔 Domaj!</string>
     <string name="sa_le_mot_etait">A palavra era: %1$s</string>
     <string name="sa_chaque_phrase_est_une_phrase">Cada frase é um exemplo do Lëtzebuerger Online Dictionnaire, escrito pelos lexicógrafos do Zenter fir d\'Lëtzebuerger Sprooch, a que falta uma palavra. Das quatro propostas, só uma está certa: as outras três são palavras da mesma classe, e do mesmo género no caso de um nome, por isso só a leitura da frase inteira as distingue.\n\nA dificuldade depende da palavra em falta e da frase: «Fácil» pede palavras dos manuais A1 e A2 em frases simples, «Normal» palavras comuns, «Difícil» vai até às raras.</string>
-    <string name="wuertlueck_tuiles_regle">As peças: arraste uma peça para o espaço da frase, ou toque-lhe, e ela encaixa. Se não couber, fica cinzenta e tenta outra vez; uma palavra encontrada depois de um erro completa a frase, mas não dá ponto nem carta. Depois de uma resposta certa, a frase seguinte chega sozinha: toque na mesa para a chamar mais cedo.</string>
+    <string name="wuertlueck_tuiles_regle">As peças: arraste uma peça para o espaço da frase, ou toque-lhe, e ela encaixa. Se não couber, fica cinzenta e tenta outra vez; uma palavra encontrada depois de um erro completa a frase, mas não dá ponto nem carta. Depois de uma resposta certa, a frase inteira aparece com a tradução em francês. A frase seguinte chega sozinha ao fim de alguns segundos, ou logo com «Frase seguinte». Toque na frase para parar o tempo.</string>
+    <string name="pause_phrase_suivante">Frase seguinte</string>
+    <string name="pause_decompte">Avança sozinho em %1$d s</string>
+    <string name="pause_temps_arrete">O tempo parou, demore o que precisar</string>
+    <string name="pause_toucher_mot">Toque numa palavra sublinhada para ver o seu sentido</string>
+    <string name="pause_en_francais">Em francês</string>
+    <string name="pause_en_allemand">Em alemão</string>
+    <string name="pause_en_anglais">Em inglês</string>
+    <plurals name="pause_phrases_lues">
+        <item quantity="one">%d frase lida\npara reler no fim da ronda</item>
+        <item quantity="other">%d frases lidas\npara reler no fim da ronda</item>
+    </plurals>
     <string name="sa_phrases_extraites_des_corpus">Fonte das frases:\n</string>
     <string name="sa_les_phrases_du_wuertluck_ont">Não foi possível carregar as frases do Wuertlück.</string>
     <string name="sa_phrase_du_corpus">Exemplo do %1$s</string>

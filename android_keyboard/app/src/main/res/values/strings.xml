@@ -585,7 +585,18 @@
     <string name="sa_domaj">😔 Domaj!</string>
     <string name="sa_le_mot_etait">The word was: %1$s</string>
     <string name="sa_chaque_phrase_est_une_phrase">Every sentence is an example from the Lëtzebuerger Online Dictionnaire, written by the lexicographers of the Zenter fir d\'Lëtzebuerger Sprooch, with one word missing. Of the four options, only one is right: the other three are words of the same kind, and of the same gender for a noun, so only reading the whole sentence tells them apart.\n\nThe difficulty depends on the missing word and on the sentence: “Easy” asks for words from the A1 and A2 textbooks in simple sentences, “Normal” for common words, “Hard” goes up to rare ones.</string>
-    <string name="wuertlueck_tuiles_regle">Tiles: drag a tile into the gap in the sentence, or tap it, and it drops in. If it does not fit, it greys out and you try again; a word found after a miss completes the sentence but earns neither a point nor a card. After a right answer, the next sentence comes by itself: tap the table to bring it sooner.</string>
+    <string name="wuertlueck_tuiles_regle">Tiles: drag a tile into the gap in the sentence, or tap it, and it drops in. If it does not fit, it greys out and you try again; a word found after a miss completes the sentence but earns neither a point nor a card. After a right answer, the whole sentence appears with its translation: tap an underlined word to see its meaning. The next sentence comes by itself after a few seconds, or at once with “Next sentence”. Tap the sentence to stop the clock.</string>
+    <string name="pause_phrase_suivante">Next sentence</string>
+    <string name="pause_decompte">Moves on by itself in %1$d s</string>
+    <string name="pause_temps_arrete">The clock has stopped, take your time</string>
+    <string name="pause_toucher_mot">Tap an underlined word to see its meaning</string>
+    <string name="pause_en_francais">In French</string>
+    <string name="pause_en_allemand">In German</string>
+    <string name="pause_en_anglais">In English</string>
+    <plurals name="pause_phrases_lues">
+        <item quantity="one">%d sentence read\nto reread at the end of the round</item>
+        <item quantity="other">%d sentences read\nto reread at the end of the round</item>
+    </plurals>
     <string name="sa_phrases_extraites_des_corpus">Source of the sentences:\n</string>
     <string name="sa_les_phrases_du_wuertluck_ont">The Wuertlück sentences could not be loaded.</string>
     <string name="sa_phrase_du_corpus">Example from the %1$s</string>

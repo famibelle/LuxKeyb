@@ -151,7 +151,8 @@ class RecompenseWuertlueckTest {
             assertEquals(0f, glose.translationY, 0.5f)
             if (i == 2) capturer(decor, "3_bulle.png")
             assertTrue("rien ne reste des points", textes(hote).none { it.startsWith("+") })
-            looper.idleFor(Duration.ofMillis(3_000))
+            // La pause se lit (77.1.0), puis la suite vient seule.
+            looper.idleFor(Duration.ofSeconds(18))
         }
         assertEquals("tout ce qui s'est posé est reparti", avant, hote.childCount)
 

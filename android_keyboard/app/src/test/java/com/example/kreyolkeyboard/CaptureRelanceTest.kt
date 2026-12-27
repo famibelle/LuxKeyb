@@ -116,7 +116,7 @@ class CaptureRelanceTest {
                 assertTrue("la pastille dorée du bonus", champ.get(fragment) != null)
                 capturer(decor, "1_bonus_dore.png")
                 Fanfare.retirer(champ.get(fragment) as? View)
-                assertEquals(com.example.kreyolkeyboard.table.TableDeJeu.sansEmoji(ctx.getString(R.string.sa_question_suivante)), boutonSuivant.text.toString())
+                assertEquals(ctx.getString(R.string.pause_phrase_suivante), boutonSuivant.text.toString())
             }
             Fanfare.retirer(champ.get(fragment) as? View)
             looper.idleFor(Duration.ofMillis(3_000))

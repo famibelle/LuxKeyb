@@ -134,7 +134,7 @@ class GlisserTuileTest {
         capturer(decor, "3_pose.png")
 
         // La phrase suivante vient seule.
-        looper.idleFor(Duration.ofMillis(3_000))
+        looper.idleFor(Duration.ofSeconds(18))
         assertEquals(1, index())
         assertFalse(repondu())
         capturer(decor, "4_suivante.png")
@@ -145,7 +145,7 @@ class GlisserTuileTest {
         looper.idleFor(Duration.ofMillis(500))
         assertTrue(repondu())
         assertTrue("trouvée du premier coup, la carte est au carnet", Carnet.contient(ctx, q2.answer))
-        classe.getDeclaredMethod("passer").apply { isAccessible = true }.invoke(fragment)
+        (classe.getDeclaredField("btnNext").apply { isAccessible = true }.get(fragment) as Button).performClick()
         looper.idleFor(Duration.ofMillis(1_000))
         assertEquals(2, index())
         // Retrouvée après un essai, la première n'a pas donné de carte.
