@@ -51,8 +51,9 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 - Longueur et largeur de la gorge : une seule source, non officielle. Pas imprimées.
 
 ## La Hohllay (B1, hors-série 2027)
-- « Huel Lee », rocher creusé par l'homme ; sur la route 2 du Mullerthal Trail, à Berdorf : Visit Luxembourg, « Formation rocheuse Huel Lee / Hohllay », et mullerthal.lu *(extraits)*.
-- Meules tirées de la roche au Moyen Âge ; amphithéâtre de la Breechkaul en 1979, concerts et théâtre l'été : mullerthal.lu, « Amphitheater Breechkaul » *(extrait)*.
+- Lu à la source le 27 décembre 2026, visitluxembourg.com : « Huel Lee (rocher creux) », grotte formée par l'extraction de meules, exploitée au Moyen Âge, en face de l'amphithéâtre, à cinquante mètres (« Formation rocheuse Huel Lee/Hohllay »).
+- Breechkaul aménagée en 1979 dans une carrière de meules du Moyen Âge, concerts et pièces de théâtre l'été : visitluxembourg.com, « Amphitheater Breechkaul », pages française et anglaise.
+- La route 2 du Mullerthal Trail : lue en extrait seulement, retirée de la page.
 - Cercles laissés par l'extraction, piliers, voûte : vus sur la photo `references/paysages/hohllay-grotte-meules.png` ; aucune source écrite trouvée.
 - Des Romains y auraient déjà pris leurs pierres : dit d'une façon trop générale, pas imprimé.
 

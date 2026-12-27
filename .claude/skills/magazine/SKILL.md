@@ -65,6 +65,8 @@ python3 magazine/chercher.py sons BUS1               # phrases d'un article du L
 3. `manquer.page()` fait la page, et s'arrête si une date n'est pas dans le relevé. Garder les deux encadrés : une phrase du LOD sur la fête du mois, et « Votre commune manque ? » avec la date du relevé et les deux sources (sitraka.lu est sous CC BY : la citer est obligatoire).
 4. Refaire le relevé juste avant la mise en ligne, puis `--garder` pour n'enregistrer que ce qui est imprimé.
 
+Medhi l'a validée le 27 décembre 2026 pour **tous les numéros mensuels** : en A1, A2 et B1 elle prend la place d'une page d'exercices (toujours 16 pages) ; chez les enfants, une version plus simple, avec les seules sorties pour eux. La ligne se met au sommaire.
+
 Ne jamais compléter une commune de mémoire. L'agenda le plus complet serait l'API d'echo.lu, qui demande une clé.
 
 ## 4. La carte du numéro et son lieu

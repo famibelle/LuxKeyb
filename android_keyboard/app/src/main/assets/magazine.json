@@ -44,7 +44,7 @@
    "numero": "hors-série 2027",
    "resume": "Le numéro spécial du Nouvel An, pour débuter en luxembourgeois. Adultes, niveau A1.",
    "pages": 16,
-   "octets": 5221466
+   "octets": 5221491
   },
   {
    "id": "a2-n01",
@@ -78,6 +78,17 @@
    "resume": "Magazine gratuit pour discuter en luxembourgeois, niveau B1.",
    "pages": 16,
    "octets": 3519799
+  },
+  {
+   "id": "b1-hs2027",
+   "serie": "b1",
+   "niveau": "B1",
+   "ordre": 3,
+   "titre": "Gutt Virsätz",
+   "numero": "hors-série 2027",
+   "resume": "Hors-série du Nouvel An 2027. Les bonnes résolutions : promettre, conseiller, encourager en luxembourgeois. Adultes, niveau B1.",
+   "pages": 16,
+   "octets": 5415954
   }
  ]
 }

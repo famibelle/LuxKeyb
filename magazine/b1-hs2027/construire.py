@@ -239,11 +239,11 @@ pages.append(rub('Mots croisés', 'Douze phrases à trou', "Trouvez le mot qui m
 carte_du_numero('Literatur', 'littérature', 'crossword', {3: 1})
 assert article('Literatur') == "d'Literatur"; SURS.add("d'Literatur")
 LEG = [('Le nombre : 9', 'Ses neuf lettres.'), ('La scène', 'La Hohllay, le soir.'), ('Nom féminin', LB("d'Literatur")), ('Le jeu', 'Kräizwuert, Difficile.'), ('Trois étoiles', 'Rare.')]
-DATES = [('Moyen Âge', 'On y taille des meules.'), ('1979', "La Breechkaul, juste à côté, devient un théâtre en plein air."), ('Route 2', 'Le Mullerthal Trail passe devant.')]
+DATES = [('Moyen Âge', 'On y taille des meules.'), ('1979', "La Breechkaul, l'autre carrière, devient un théâtre."), ('50 mètres', 'séparent les deux carrières.')]
 pages.append(rub('La carte du numéro', 'Literatur, et la Hohllay', h=112, pos='50% 40%')
  + carte_lue('literatur', 136, 46, 50, ('force', 'scene', 'nature', 'jeu', 'etoiles'))
  + legende(123, LEG)
- + boite(12, 144, 122, 72, "<h2>Derrière la carte, un vrai lieu</h2><p>À Berdorf, dans le Mullerthal, une grotte s'ouvre dans la roche. Son nom veut dire « roche creuse ». Ce n'est pas l'eau qui l'a creusée : ce sont des hommes. Ils y détachaient des pierres rondes, les meules des moulins.</p><p style='margin:0'>Regardez les parois : les cercles laissés par les outils y sont encore. À quelques pas, une autre carrière, la Breechkaul, accueille aujourd'hui des concerts et des pièces de théâtre. On y taillait la pierre, on y écoute des histoires.</p>", 'jaune', 'font-size:12.6pt')
+ + boite(12, 144, 122, 72, "<h2>Derrière la carte, un vrai lieu</h2><p>À Berdorf, dans le Mullerthal, une grotte s'ouvre dans la roche. Son nom veut dire « rocher creux ». Ce n'est pas l'eau qui l'a creusée : ce sont des hommes. Ils y détachaient des pierres rondes, les meules des moulins.</p><p style='margin:0'>Regardez les parois : les cercles laissés par les outils y sont encore. Juste en face, une autre carrière, la Breechkaul, accueille aujourd'hui des concerts et des pièces de théâtre. On y taillait la pierre, on y écoute des histoires.</p>", 'jaune', 'font-size:12.6pt')
  + boite(140, 144, 58, 72, '<h2>Trois repères</h2>' + reperes_lieu(DATES, 'var(--acc)'), 'clair')
  + boite(12, 223, 90, 28, "<h2>À voir sur place</h2><p style='margin:0'>Les gros piliers de pierre, la voûte basse et les ronds gravés dans la roche : tout est sur la carte.</p>", 'clair', 'font-size:12pt')
  + boite(108, 223, 90, 28, "<h2>Ajoutez-la</h2>" + flashcode('b1-hs2027', 'Literatur') + "<p style='margin:0'>Dans l'application, ouvrez votre carnet, touchez <b>Recevoir</b> et visez ce code.</p>", 'clair avecqr bas', 'font-size:12pt')
