@@ -72,8 +72,8 @@ android {
         // l'exige, et les Android 5 et 6 ne pèsent plus qu'environ 1 % du parc.
         minSdk = 24
         targetSdk = 36
-        versionCode = 760000
-        versionName "76.0.0"
+        versionCode = 770000
+        versionName "77.0.0"
         
         // Améliorer la compatibilité Samsung ULTRA
         multiDexEnabled true
@@ -171,8 +171,9 @@ android {
         unitTests.all {
             // Les tests qui jouent des parties entières (ReponsesDuTelephoneTest,
             // les captures) ouvrent beaucoup d'activités Robolectric dans le même
-            // JVM : les 512 Mo par défaut ont manqué en CI au tag 61.0.0.
-            maxHeapSize = '2g'
+            // JVM : les 512 Mo par défaut ont manqué en CI au tag 61.0.0, et
+            // 2 Go à la 77.0.0.
+            maxHeapSize = '3g'
             if (project.hasProperty('planche')) systemProperty 'planche', project.property('planche')
             if (project.hasProperty('plancheCartes')) systemProperty 'planche.cartes', 'oui'
             if (project.hasProperty('plancheSaisons')) systemProperty 'planche.saisons', 'oui'

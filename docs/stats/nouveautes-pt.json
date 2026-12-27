@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-27",
- "derniere_version": "76.0.0",
+ "derniere_version": "77.0.0",
  "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "77.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Um novo jogo, Fuedem",
+       "texte": "Há letras dispostas em círculo numa ardósia. Deslize o dedo de uma para a outra para escrever as palavras escondidas: o sentido está sempre à vista, cabe-lhe encontrar a palavra luxemburguesa."
+      },
+      {
+       "titre": "Três níveis",
+       "texte": "Quatro palavras com cinco letras para começar, cinco palavras com seis letras, depois seis palavras com sete letras. A mais longa usa todas as letras."
+      },
+      {
+       "titre": "Jogue ao seu ritmo",
+       "texte": "Um erro não custa nada. «Pista» escreve uma letra, «Baralhar» muda a ordem, tantas vezes quantas quiser. Sem pistas, ganha três estrelas."
+      },
+      {
+       "titre": "Cartas extra",
+       "texte": "Cada palavra encontrada entra na sua coleção, mesmo que não fosse pedida."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_7700.png",
+     "alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
+     "legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado."
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_7700.png",
+   "image_alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
+   "image_legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
+  },
   {
    "version": "76.0.0",
    "date": "2026-12-27",
@@ -136,36 +178,6 @@
    "image_alt": "Três imagens. 1. « Antes »: o ecrã « A minha viagem », círculos cinzentos e verdes ligados por pontos sobre um fundo verde pálido, sem nomes de lugares, e a ficha de baixo a anunciar « NÍVEL 12 DE 36 » e o jogo Zuelwuert. 2. « Agora »: o mesmo ecrã transformado num mapa do país, um trilho de terra que sobe pela floresta, uma peça por etapa com o nome do seu lugar por baixo (Klierf, Veianen, Schéissendëmpel), um rio, uma ponte de madeira, a placa de madeira « ÉISLEK », e a ficha a anunciar « ETAPA 12 · MËLLERDALL » e o lugar « Schéissendëmpel ». 3. « O Sûre e a sua barragem »: um pedaço do mapa no Éislek, o rio atravessado por duas pontes, o lago do Stauséi retido pelo muro da barragem, e as etapas Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall e Conzefenn.",
    "image_legende": "O caminho de Mäi Lëtzebuergesch tornou-se um mapa do Luxemburgo, com os seus lugares, florestas, vinhas, rios e barragens.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
-  },
-  {
-   "version": "75.14.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "A palavra do dia abre a sua carta",
-       "texte": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia mostra a carta ganha em grande, inclinável como no carnet, em vez de abrir o dicionário. O sentido, a frase e a ligação para o dicionário oficial estão no verso."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_carte.png",
-     "alt": "Dois ecrãs lado a lado. 1. O ecrã inicial: o cartão «PALAVRA DO DIA» mostra a miniatura da carta ganha, a palavra «uleeën», o seu sentido «aménager, établir, placer», a frase do dicionário e a ligação «Abrir a carta «uleeën»». 2. O mesmo ecrã depois de lhe tocar: a carta está aberta em grande, com a sua paisagem, a palavra gravada numa placa, o seu sentido, «ENCONTRADA NA PALAVRA DO DIA» e um botão «Partilhar».",
-     "legende": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia abre a própria carta ganha."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_carte.png",
-   "image_alt": "Dois ecrãs lado a lado. 1. O ecrã inicial: o cartão «PALAVRA DO DIA» mostra a miniatura da carta ganha, a palavra «uleeën», o seu sentido «aménager, établir, placer», a frase do dicionário e a ligação «Abrir a carta «uleeën»». 2. O mesmo ecrã depois de lhe tocar: a carta está aberta em grande, com a sua paisagem, a palavra gravada numa placa, o seu sentido, «ENCONTRADA NA PALAVRA DO DIA» e um botão «Partilhar».",
-   "image_legende": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia abre a própria carta ganha.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
   }
  ]
 }

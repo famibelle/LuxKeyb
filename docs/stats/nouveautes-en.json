@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-27",
- "derniere_version": "76.0.0",
+ "derniere_version": "77.0.0",
  "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "77.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "A new game, Fuedem",
+       "texte": "Letters are set in a circle on a slate. Slide your finger from one to the next to write the hidden words: their meaning is always shown, and it is up to you to find the Luxembourgish word."
+      },
+      {
+       "titre": "Three levels",
+       "texte": "Four words with five letters to begin with, five words with six letters, then six words with seven letters. The longest one uses every letter."
+      },
+      {
+       "titre": "Play at your own pace",
+       "texte": "A mistake costs nothing. “Hint” writes a letter and “Shuffle” changes the order, as often as you like. Without a hint, you win three stars."
+      },
+      {
+       "titre": "Extra cards",
+       "texte": "Every word you find joins your collection, even if it was not asked for."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_7700.png",
+     "alt": "Three screens of the game Fuedem. 1. The board on Easy: rows of empty boxes, the meaning “3 lettres : roue, vélo”, and six wooden letters in a circle on a slate. 2. A golden thread joins S, A, N and D, and the band shows SAND. 3. The Hard level: six words to find and seven letters on the slate.",
+     "legende": "In Fuedem, you join the letters with your finger to write the word whose meaning is shown."
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_7700.png",
+   "image_alt": "Three screens of the game Fuedem. 1. The board on Easy: rows of empty boxes, the meaning “3 lettres : roue, vélo”, and six wooden letters in a circle on a slate. 2. A golden thread joins S, A, N and D, and the band shows SAND. 3. The Hard level: six words to find and seven letters on the slate.",
+   "image_legende": "In Fuedem, you join the letters with your finger to write the word whose meaning is shown.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
+  },
   {
    "version": "76.0.0",
    "date": "2026-12-27",
@@ -136,36 +178,6 @@
    "image_alt": "Three pictures. 1. “Before”: the “My journey” screen, grey and green circles joined by dots on a pale green background, with no place names, and the card below reading “LEVEL 12 OF 36” then the game Zuelwuert. 2. “Now”: the same screen turned into a map of the country, an earth trail climbing through the forest, one token per stage with the name of its place underneath (Klierf, Veianen, Schéissendëmpel), a river, a wooden bridge, the wooden sign “ÉISLEK”, and the card reading “STAGE 12 · MËLLERDALL” then the place “Schéissendëmpel”. 3. “The Sûre and its dam”: a piece of the map in the Éislek, the river crossed by two bridges, the Stauséi lake held by its dam wall, and the stages Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall and Conzefenn.",
    "image_legende": "The path in Mäi Lëtzebuergesch has become a map of Luxembourg, with its places, forests, vineyards, rivers and dams.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
-  },
-  {
-   "version": "75.14.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The word of the day opens its card",
-       "texte": "Once the pack is torn open, tapping the word-of-the-day card shows the card you won, full size and tiltable as in the carnet, instead of opening the dictionary. The meaning, the sentence and the link to the official dictionary are on the back."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_carte.png",
-     "alt": "Two screens side by side. 1. The home screen: the “WORD OF THE DAY” card shows the thumbnail of the card won, the word “uleeën”, its meaning “aménager, établir, placer”, the dictionary sentence and the link “Open the card “uleeën””. 2. The same screen after tapping it: the card is open, full size, with its landscape, its word engraved on a plaque, its meaning, “FOUND IN THE WORD OF THE DAY” and a “Share” button.",
-     "legende": "Once the pack is torn open, tapping the word-of-the-day card opens the won card itself."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_carte.png",
-   "image_alt": "Two screens side by side. 1. The home screen: the “WORD OF THE DAY” card shows the thumbnail of the card won, the word “uleeën”, its meaning “aménager, établir, placer”, the dictionary sentence and the link “Open the card “uleeën””. 2. The same screen after tapping it: the card is open, full size, with its landscape, its word engraved on a plaque, its meaning, “FOUND IN THE WORD OF THE DAY” and a “Share” button.",
-   "image_legende": "Once the pack is torn open, tapping the word-of-the-day card opens the won card itself.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
   }
  ]
 }
