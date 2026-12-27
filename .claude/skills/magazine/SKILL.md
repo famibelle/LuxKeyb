@@ -11,7 +11,7 @@ Cette skill l'emporte sur `MAGAZINE-CAHIER-DES-CHARGES.md`, écrit avant le prem
 
 ## 1. « Fais-moi un numéro » : la marche à suivre
 
-Medhi veut des numéros faits vite. Ne poser qu'une question, et seulement si la réponse manque : **la série et le thème**. S'il n'a pas de thème, prendre celui que le numéro précédent annonce en page 16 (« Le mois prochain ») : `grep -o "Le mois prochain.\{0,80\}" magazine/*/index.html`. Pour les n° 2 : « Iessen ! » (enfants), « Am Restaurant » (A1), « Beim Dokter » (A2) ; le B1 n'a rien annoncé. S'il en veut un autre, le lui signaler : l'annonce est parue. Chaque numéro annonce à son tour le suivant.
+Medhi veut des numéros faits vite. Ne poser qu'une question, et seulement si la réponse manque : **la série et le thème**. S'il n'a pas de thème, prendre celui que le numéro précédent annonce en page 16 (« Le mois prochain ») : `grep -o "Le mois prochain.\{0,80\}" magazine/*/index.html`. Pour le n° 3 des enfants : « Am Gaart ». Pour les n° 2 : « Am Restaurant » (A1), « Beim Dokter » (A2) ; le B1 n'a rien annoncé. S'il en veut un autre, le lui signaler : l'annonce est parue. Chaque numéro annonce à son tour le suivant.
 
 1. **Préparer** : `python3 magazine/nouveau.py a1 "Le marché d'hiver"` (séries `enfants`, `a1`, `a2`, `b1`). Le dossier créé contient encore les textes de l'ancien numéro.
 2. **Chercher la matière** avec `magazine/chercher.py` (§ 3), avant d'écrire une seule phrase luxembourgeoise.
@@ -154,6 +154,7 @@ Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
 |---|---|
 | `commun.py` | Carte du numéro, Flashcode, légendes, mentions légales |
 | `adultes.py` | Données du LOD, grille, styles des adultes, mots croisés, `promo()`, `ecrire()` |
+| `manger.py`, `fete.py` | Aliments, vaisselle, neige et feux d'artifice en papier découpé |
 | `une.py`, `personnages.py`, `orfevrerie.py` | Couverture et papier découpé, personnages, ornements |
 | `nouveau.py`, `chercher.py`, `fabriquer.py` | Préparer, trouver la matière, fabriquer et contrôler |
 | `cartes.sh`, `clavier.js` | Dessiner une carte, mesurer le défi de l'application |

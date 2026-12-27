@@ -14,6 +14,17 @@
    "octets": 5699959
   },
   {
+   "id": "n02",
+   "serie": "n",
+   "niveau": "Enfants",
+   "ordre": 0,
+   "titre": "Iessen!",
+   "numero": "n° 2",
+   "resume": "Le magazine mensuel pour jouer en luxembourgeois, pour les enfants. Numéro 2, février 2027 : les mots de la cuisine.",
+   "pages": 16,
+   "octets": 4796513
+  },
+  {
    "id": "hs2027",
    "serie": "n",
    "niveau": "Enfants",

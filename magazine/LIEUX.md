@@ -57,6 +57,15 @@ Mention *(extrait)* : lu dans un résultat de recherche, la page elle-même n'a 
 - Cercles laissés par l'extraction, piliers, voûte : vus sur la photo `references/paysages/hohllay-grotte-meules.png` ; aucune source écrite trouvée.
 - Des Romains y auraient déjà pris leurs pierres : dit d'une façon trop générale, pas imprimé.
 
+## Berdorf (enfants, n° 2)
+- Bäerdref est le nom luxembourgeois de Berdorf ; la scène de la carte est l'abri sous roche de `references/paysages/baerdref-abri-sous-roche.png`.
+- Rocher creusé au Moyen Âge pour en tirer des meules, amphithéâtre aménagé en 1979, concerts en été : lu à la source le 27 décembre 2026, visitluxembourg.com, « Amphithéâtre Breechkaul », pages française et anglaise.
+- Bal des enfants le 27 février 2027 : relevé `evenements/2027-02.json` (sitraka.lu, d'après berdorf.lu).
+- Une meule écrase le grain : connaissance générale. Aucune source ne dit à quel usage allaient celles de Berdorf : le texte reste général.
+
+## Liichtmëssdag (enfants, n° 2)
+- 2 février, les enfants vont de porte en porte avec des lampions, en chantant : lu à la source le 27 décembre 2026, luxembourg.public.lu, « Liichtmëssdag ».
+
 ## La Fierkelsmaart de Rambrouch (numéros d'avril 2027)
 - Dimanche 4 avril 2027 : date donnée par Medhi. **À vérifier sur rambrouch.lu avant d'imprimer** : le site n'annonçait pas encore 2027 le 26 décembre 2026 (éditions passées : 7 avril 2024, 6 avril 2025, 29 mars 2026).
 - Organisée par la commune ; plus de 100 stands annoncés en 2026, dès 10 h ; ateliers gratuits et animaux pour les enfants : rambrouch.lu et news.kanton-reiden.lu *(extraits)*.
