@@ -55,6 +55,15 @@ class VueChemin(context: Context) : View(context) {
     /** Appelé avec le numéro du niveau touché. */
     var surNiveau: ((Int) -> Unit)? = null
 
+    /**
+     * La nuit : les pinceaux du paysage passent sous le clair de lune de
+     * [Nuit.filtre], et ce qui éclaire (les lampes des maisons, les lanternes
+     * du chemin déjà fait, le jalon en cours) se peint avec [feu], qui n'est
+     * jamais filtré.
+     */
+    internal var nuit = false
+        set(valeur) { if (field != valeur) { field = valeur; invalidate() } }
+
     private val d = resources.displayMetrics.density
     private val sp = resources.displayMetrics.scaledDensity
     private val pas = 134f * d
@@ -155,6 +164,8 @@ class VueChemin(context: Context) : View(context) {
         strokeJoin = Paint.Join.ROUND
     }
     private val bosquet = Paint(Paint.ANTI_ALIAS_FLAG)
+    /** Ce qui éclaire, et ce dont la nuit choisit elle-même la couleur. */
+    private val feu = Paint(Paint.ANTI_ALIAS_FLAG)
     private val jeton = Paint(Paint.ANTI_ALIAS_FLAG)
     private val trait = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val texte = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -185,13 +196,59 @@ class VueChemin(context: Context) : View(context) {
 
     override fun onDraw(canvas: Canvas) {
         val e = etat ?: return
+        clairDeLune(nuit)
         dessinerRegions(canvas)
         dessinerEaux(canvas)
         dessinerForet(canvas)
         dessinerSentier(canvas, e)
         dessinerPonts(canvas, e)
+        if (nuit) dessinerLanternes(canvas, e)
         niveaux.indices.forEach { dessinerNiveau(canvas, e, it) }
         dessinerPanneaux(canvas, e)
+        clairDeLune(false)
+    }
+
+    /** Pose ou retire le clair de lune sur les pinceaux de la carte. */
+    private fun clairDeLune(pose: Boolean) {
+        val f = if (pose) Nuit.filtre else null
+        for (pinceau in arrayOf(fond, voie, bosquet, jeton, trait)) pinceau.colorFilter = f
+    }
+
+    /** Une petite lumière chaude et son halo, hors du filtre de nuit. */
+    private fun lumiere(canvas: Canvas, x: Float, y: Float, r: Float) {
+        feu.color = Nuit.lampe
+        feu.alpha = 26
+        canvas.drawCircle(x, y, r * 4.6f, feu)
+        feu.alpha = 54
+        canvas.drawCircle(x, y, r * 2.6f, feu)
+        feu.alpha = 255
+        canvas.drawCircle(x, y, r, feu)
+    }
+
+    /**
+     * Les lanternes du chemin déjà fait.
+     *
+     * Le jour, ce chemin se reconnaît à sa terre chaude et à sa trace ; la
+     * nuit éteint cet écart, et la terre endormie, plus pâle, se verrait même
+     * davantage. Les lanternes le disent mieux que la terre : c'est éclairé
+     * jusqu'où l'on est allé.
+     */
+    private fun dessinerLanternes(canvas: Canvas, e: Etat) {
+        val vue = canvas.clipBounds
+        val pos = FloatArray(2)
+        val tan = FloatArray(2)
+        for (i in 0 until niveaux.size - 1) {
+            if (e.etoiles[i] <= 0) continue
+            if (centreY(i) < vue.top - pas || centreY(i + 1) > vue.bottom + pas) continue
+            val mesure = PathMeasure(troncon(i), false)
+            for (k in 0 until 3) {
+                // Entre deux jalons, et jamais sous l'étiquette du suivant.
+                mesure.getPosTan(mesure.length * (0.27f + k * 0.14f), pos, tan)
+                val cote = if (k % 2 == 0) 1f else -1f
+                val ecart = (sentier * 0.5f + 4f * d) * cote
+                lumiere(canvas, pos[0] + tan[1] * ecart, pos[1] - tan[0] * ecart, 1.9f * d)
+            }
+        }
     }
 
     /** Le haut et le bas de la bande d'une région, dans l'ordre (haut, bas). */
@@ -788,6 +845,12 @@ class VueChemin(context: Context) : View(context) {
         // Le faîtage, une ligne claire au milieu du toit.
         bosquet.color = 0x22FFFFFF
         canvas.drawRect(boite.left, cy - 0.9f * d, boite.right, cy + 0.9f * d, bosquet)
+        // La nuit, deux maisons sur trois ont une lampe au bord du toit : vue
+        // d'en haut, une fenêtre ne se voit pas, la lumière qu'elle jette sur
+        // la rue, oui.
+        if (nuit && alea(i, 270 + k) > 0.33f) {
+            lumiere(canvas, cx + (alea(i, 280 + k) - 0.5f) * l, boite.bottom + 1.2f * d, 1.7f * d)
+        }
     }
 
     /** Un arbre ne pousse pas dans la rivière ni au milieu d'un lac. */
@@ -859,6 +922,17 @@ class VueChemin(context: Context) : View(context) {
         val ici = niveau.numero == e.actuel && ouvert
         val r = if (ici) rayon * 1.18f else rayon
 
+        // La nuit, le jalon en cours est une lampe : c'est lui qu'on cherche
+        // en ouvrant la carte.
+        if (nuit && ici) {
+            feu.color = Nuit.lampe
+            for (k in 0 until 4) {
+                feu.alpha = 22 + k * 10
+                canvas.drawCircle(x, y, r + (34f - k * 8f) * d, feu)
+            }
+            feu.alpha = 255
+        }
+
         if (niveau.numero == e.selection) {
             jeton.color = Color.parseColor("#55B8894A")
             canvas.drawCircle(x, y, r + 9f * d, jeton)
@@ -871,7 +945,7 @@ class VueChemin(context: Context) : View(context) {
         jeton.alpha = 255
 
         jeton.color = when {
-            !ouvert -> creux
+            !ouvert -> if (nuit) Nuit.creux else creux
             etoiles > 0 -> vert
             else -> papier
         }
@@ -884,7 +958,13 @@ class VueChemin(context: Context) : View(context) {
 
         if (ouvert) {
             texte.textSize = (if (ici) 18f else 16f) * sp
-            texte.color = if (etoiles > 0) Color.WHITE else encre
+            // Sur le jeton de papier, l'encre du jour disparaîtrait : la nuit
+            // l'a éteint avec le reste de la carte.
+            texte.color = when {
+                etoiles > 0 -> Color.WHITE
+                nuit -> Nuit.encre
+                else -> encre
+            }
             canvas.drawText(
                 niveau.numero.toString(), x, y - (texte.descent() + texte.ascent()) / 2, texte
             )
@@ -908,7 +988,7 @@ class VueChemin(context: Context) : View(context) {
             texte.textAlign = Paint.Align.LEFT
             texte.color = Color.parseColor("#C8A020")
             canvas.drawText(plein, gauche, base, texte)
-            texte.color = Color.parseColor("#8D8577")
+            texte.color = if (nuit) Nuit.etoileVide else Color.parseColor("#8D8577")
             canvas.drawText(vide, gauche + texte.measureText(plein), base, texte)
             texte.textAlign = Paint.Align.CENTER
             basEtoiles = base
@@ -917,7 +997,10 @@ class VueChemin(context: Context) : View(context) {
         // Le nom du lieu sous le jeton : c'est lui qu'on vient voir, le numéro
         // ne dit que l'ordre. Sur son papier, car il tombe sur de la terre ou
         // sur des feuilles ; un halo laisserait le vert passer entre les lettres.
-        nom.color = if (ouvert) encre else encreAttenuee
+        nom.color = when {
+            nuit -> if (ouvert) Nuit.encre else Nuit.encreAttenuee
+            else -> if (ouvert) encre else encreAttenuee
+        }
         nom.typeface = if (ici) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         val coupe = TextUtils.ellipsize(niveau.lieu, nom, width * 0.44f, TextUtils.TruncateAt.END)
         val base = basEtoiles + 18f * d
@@ -931,32 +1014,49 @@ class VueChemin(context: Context) : View(context) {
             RectF(boite.left, boite.top + 2f * d, boite.right, boite.bottom + 2f * d),
             6f * d, 6f * d, jeton
         )
-        jeton.color = papier
-        jeton.alpha = if (ouvert) 245 else 215
-        canvas.drawRoundRect(boite, 6f * d, 6f * d, jeton)
-        jeton.alpha = 255
+        // Le papier de l'étiquette : la nuit choisit sa couleur plutôt que de
+        // la subir, parce que c'est elle qui tient le contraste du nom.
+        val feuille = if (nuit) feu else jeton
+        feuille.color = if (nuit) Nuit.papier else papier
+        feuille.alpha = if (ouvert) 245 else 215
+        canvas.drawRoundRect(boite, 6f * d, 6f * d, feuille)
+        feuille.alpha = 255
         canvas.drawText(coupe, 0, coupe.length, x, base, nom)
     }
 
     /** Le cadenas d'un niveau fermé, dessiné pour ne dépendre d'aucune police. */
     private fun dessinerCadenas(canvas: Canvas, x: Float, y: Float, taille: Float) {
-        jeton.color = boisBord
-        trait.color = boisBord
+        // La nuit, le bois du cadenas et le jeton éteint se rejoignent : il
+        // prend alors l'encre atténuée, qui s'y lit encore.
+        if (nuit) {
+            jeton.colorFilter = null
+            trait.colorFilter = null
+        }
+        jeton.color = if (nuit) Nuit.encreAttenuee else boisBord
+        trait.color = if (nuit) Nuit.encreAttenuee else boisBord
         trait.strokeWidth = taille * 0.26f
         val anse = RectF(x - taille * 0.52f, y - taille * 1.15f, x + taille * 0.52f, y + taille * 0.65f)
         canvas.drawArc(anse, 180f, 180f, false, trait)
         val corps = RectF(x - taille * 0.78f, y - taille * 0.3f, x + taille * 0.78f, y + taille * 0.9f)
         canvas.drawRoundRect(corps, taille * 0.22f, taille * 0.22f, jeton)
+        if (nuit) clairDeLune(true)
+    }
+
+    /**
+     * Où se plante le panneau de la région [ordinal] : entre deux niveaux,
+     * assez bas pour ne pas toucher le nom du premier lieu de sa région,
+     * assez haut pour ne pas mordre le jeton du dernier de la précédente.
+     */
+    private fun yDuPanneau(ordinal: Int): Float {
+        val premier = ordinal * Chemin.PAR_MONDE
+        return if (ordinal == 0) height - 26f * d else centreY(premier) + pas * 0.62f
     }
 
     /** Le panneau de bois de chaque région, planté à l'entrée de sa bande. */
     private fun dessinerPanneaux(canvas: Canvas, e: Etat) {
         Chemin.Monde.values().forEach { monde ->
             val premier = monde.ordinal * Chemin.PAR_MONDE
-            // Le panneau se plante entre deux niveaux, assez bas pour ne pas
-            // toucher le nom du premier lieu de sa région, assez haut pour ne
-            // pas mordre le jeton du dernier de la précédente.
-            val y = if (monde.ordinal == 0) height - 26f * d else centreY(premier) + pas * 0.62f
+            val y = yDuPanneau(monde.ordinal)
             val ouvert = e.ouverts[premier]
             val libelle = e.panneaux[monde.ordinal]
             val l = etiquette.measureText(libelle) + 28f * d
@@ -965,7 +1065,7 @@ class VueChemin(context: Context) : View(context) {
             jeton.alpha = if (ouvert) 255 else 185
             canvas.drawRoundRect(boite, 7f * d, 7f * d, jeton)
             jeton.alpha = 255
-            etiquette.color = encreBois
+            etiquette.color = if (nuit) Nuit.encre else encreBois
             canvas.drawText(
                 libelle, width / 2f, y - (etiquette.descent() + etiquette.ascent()) / 2, etiquette
             )
@@ -991,6 +1091,34 @@ class VueChemin(context: Context) : View(context) {
 
     /** Le haut et le bas de la bande de la région [ordinal]. */
     fun bornesDeLaRegion(ordinal: Int): Pair<Float, Float> = bande(ordinal)
+
+    /**
+     * Y a-t-il quelque chose de posé sur la carte en ([x], [y]) : un jalon,
+     * le nom de son lieu, le panneau d'une région ?
+     *
+     * Rien n'y vole et rien n'y ondule. Une bête qui passe sur un nom de
+     * lieu le rend illisible une seconde sur deux, et une eau qui scintille
+     * sous un panneau donne l'impression que le panneau tremble.
+     */
+    fun poseSurLaCarte(x: Float, y: Float): Boolean {
+        val i = ((height - margeBas - y) / pas).toInt()
+        for (k in (i - 1)..(i + 1)) {
+            if (k < 0 || k >= niveaux.size) continue
+            val cy = centreY(k)
+            val dx = x - centreX(k)
+            // Le jeton, puis l'étiquette du nom, large d'un quart d'écran.
+            if (dx * dx + (y - cy) * (y - cy) < (rayon * 1.2f) * (rayon * 1.2f)) return true
+            if (y > cy + rayon && y < cy + rayon + 46f * d &&
+                kotlin.math.abs(dx) < width * 0.26f
+            ) return true
+        }
+        for (ordinal in Chemin.Monde.values().indices) {
+            if (kotlin.math.abs(y - yDuPanneau(ordinal)) < 20f * d &&
+                kotlin.math.abs(x - width / 2f) < width * 0.42f
+            ) return true
+        }
+        return false
+    }
 
     /** Où passe le sentier à la hauteur [y]. */
     fun xDuChemin(y: Float): Float = xDuSentier(y)
