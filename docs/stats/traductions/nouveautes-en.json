@@ -1,5 +1,42 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "78.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The card's landscape continues behind the text",
+            "texte": "Open a card in Mäi Carnet and its corner of Luxembourg appears around the translation, in the card's own colour. The text keeps its light panel and is as easy to read as before."
+          },
+          {
+            "titre": "The rarer the card, the richer the drawing",
+            "texte": "Very pale on a common card, painted on an uncommon one, finely engraved on a rare one, outlined in gold on a very rare one."
+          },
+          {
+            "titre": "The cards you have already won get it too",
+            "texte": "Nothing to do, just open them. The picture you share shows the same scenery."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The top of the card is clearer",
+            "texte": "The “WORD” label is gone, because the type of word is already written under its name. The “FORM” label stays, and the stone showing the number of letters is now fully visible."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Four open cards side by side. 1. “Auto”, common, pewter frame: the Pafendall lift, repeated very pale around the text. 2. “Camion”, uncommon, bronze frame: the red bridge, painted in light brown. 3. “Mound”, rare, silver frame: a meadow and its sheep, in green, with engraved outlines. 4. “Ameis”, very rare, gold frame: the rooftops of the city, in purple, with golden outlines.",
+        "legende": "Four cards, from common to very rare: the landscape continues behind the text."
+      }
+    ]
+  },
   "78.3.0": {
     "intro": "",
     "sections": [

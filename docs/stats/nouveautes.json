@@ -1,9 +1,59 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.3.0",
+ "derniere_version": "78.4.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.4.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Le paysage de la carte continue derrière le texte",
+       "texte": "Ouvrez une carte de Mäi Carnet, son coin du Luxembourg se retrouve autour de la traduction, dans la couleur de la carte. Le texte garde son cadre clair et se lit aussi bien qu'avant."
+      },
+      {
+       "titre": "Plus la carte est rare, plus le dessin est riche",
+       "texte": "Très pâle sur une carte commune, peint sur une peu commune, finement gravé sur une rare, souligné d'or sur une très rare."
+      },
+      {
+       "titre": "Vos cartes déjà gagnées en profitent aussi",
+       "texte": "Il n'y a rien à faire, ouvrez-les. L'image que vous partagez montre le même décor."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Le haut de la carte est plus clair",
+       "texte": "L'étiquette « MOT » a disparu, car la nature du mot est déjà écrite sous son nom. L'étiquette « FORME » reste, et la pierre qui indique le nombre de lettres se voit en entier."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_carte_decor_7840.webp",
+     "alt": "Quatre cartes ouvertes côte à côte. 1. « Auto », commune, cadre d'étain : l'ascenseur du Pafendall, repris très pâle autour du texte. 2. « Camion », peu commune, cadre de bronze : le pont rouge, peint en brun clair. 3. « Mound », rare, cadre d'argent : un pré et ses moutons, en vert, aux contours gravés. 4. « Ameis », très rare, cadre d'or : les toits de la ville, en violet, aux contours dorés.",
+     "legende": "Quatre cartes, de la commune à la très rare : le paysage se prolonge derrière le texte."
+    }
+   ],
+   "image": "Screenshots/lux_carte_decor_7840.webp",
+   "image_alt": "Quatre cartes ouvertes côte à côte. 1. « Auto », commune, cadre d'étain : l'ascenseur du Pafendall, repris très pâle autour du texte. 2. « Camion », peu commune, cadre de bronze : le pont rouge, peint en brun clair. 3. « Mound », rare, cadre d'argent : un pré et ses moutons, en vert, aux contours gravés. 4. « Ameis », très rare, cadre d'or : les toits de la ville, en violet, aux contours dorés.",
+   "image_legende": "Quatre cartes, de la commune à la très rare : le paysage se prolonge derrière le texte.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.4.0"
+  },
   {
    "version": "78.3.0",
    "date": "2026-12-28",
@@ -43,8 +93,7 @@
    ],
    "image": "Screenshots/lux_chemin_saisons_7830.webp",
    "image_alt": "Quatre fois le même morceau de carte, les étapes 15 à 18 de l'Éislek le long de la Sûre. En haut à gauche le printemps, en jeunes verts clairs ; en haut à droite l'été, en verts pleins ; en bas à gauche l'automne, où les arbres virent à l'or, au cuivre et à la rouille tandis que d'autres restent verts ; en bas à droite l'hiver, en bruns gris coiffés de neige, avec quelques résineux restés sombres.",
-   "image_legende": "Le même chemin, au printemps, en été, en automne et en hiver.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.3.0"
+   "image_legende": "Le même chemin, au printemps, en été, en automne et en hiver."
   },
   {
    "version": "78.2.0",
@@ -203,56 +252,6 @@
    "image_alt": "Trois écrans du jeu Wuertlück. 1. Une phrase luxembourgeoise avec un trou, et quatre mots à choisir en dessous. 2. Le mot « Mammendag » est trouvé : il est posé en vert dans la phrase, et la traduction française s'affiche en dessous, avec « fête des Mères » en vert. Le bouton « Phrase suivante » se vide peu à peu. 3. Le mot « Sonndeg » est touché : il s'éclaire en orange, ainsi que « dimanche » dans la traduction, et le temps est arrêté.",
    "image_legende": "La phrase, sa traduction, puis le sens d'un mot touché.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.0.0"
-  },
-  {
-   "version": "77.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Votre voyage prend toute la page",
-       "texte": "La carte des étapes s'ouvre maintenant dans « Mäi Lëtzebuergesch », votre niveau du moment sur une bande au-dessus d'elle. Vos chiffres, le mot du jour et vos listes de mots restent à portée, derrière la bande."
-      },
-      {
-       "titre": "La carte passe à la nuit en même temps que vous",
-       "texte": "À la tombée du jour, le paysage s'éteint, les buses vont dormir et des vers luisants s'allument au bord du sentier. Le chemin déjà parcouru s'éclaire de petites lanternes, l'étape du moment brille comme une lampe, la ville allume ses fenêtres et la lune court sur l'eau. L'heure suit celle du pays : la nuit tombe vers 17 h 15 à la mi-décembre et vers 21 h 30 à la mi-juin."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Un niveau lancé depuis la carte garde sa difficulté",
-       "texte": "Ouvert depuis le voyage, le jeu partait parfois sans son objectif et ne rendait pas ses étoiles."
-      },
-      {
-       "titre": "Ce qui bouge sur la carte est à sa place",
-       "texte": "Les buses, les bateaux et les reflets de l'eau étaient dessinés un peu trop haut par rapport au paysage."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_nuit_7720.webp",
-     "alt": "La même carte du voyage deux fois, de jour à gauche et de nuit à droite. 1. De jour : un sentier clair serpente entre les arbres verts, les étapes 8 à 12 portent leurs étoiles, le panneau de la région ÉISLEK est planté en haut. 2. De nuit : le paysage est bleu sombre, de petites lanternes jalonnent le chemin déjà parcouru, l'étape du moment brille comme une lampe, des points verts s'allument dans l'herbe, et la fiche du bas est passée au papier sombre.",
-     "legende": "La même carte à midi et après la tombée du jour."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_nuit_7720.webp",
-   "image_alt": "La même carte du voyage deux fois, de jour à gauche et de nuit à droite. 1. De jour : un sentier clair serpente entre les arbres verts, les étapes 8 à 12 portent leurs étoiles, le panneau de la région ÉISLEK est planté en haut. 2. De nuit : le paysage est bleu sombre, de petites lanternes jalonnent le chemin déjà parcouru, l'étape du moment brille comme une lampe, des points verts s'allument dans l'herbe, et la fiche du bas est passée au papier sombre.",
-   "image_legende": "La même carte à midi et après la tombée du jour.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.2.0"
   }
  ]
 }

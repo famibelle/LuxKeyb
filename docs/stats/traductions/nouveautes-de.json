@@ -1,5 +1,42 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "78.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Die Landschaft der Karte geht hinter dem Text weiter",
+            "texte": "Öffnen Sie eine Karte in Mäi Carnet, und ihr Stück Luxemburg erscheint rund um die Übersetzung, in der Farbe der Karte. Der Text behält sein helles Feld und ist so gut lesbar wie zuvor."
+          },
+          {
+            "titre": "Je seltener die Karte, desto reicher die Zeichnung",
+            "texte": "Sehr blass auf einer häufigen Karte, gemalt auf einer ungewöhnlichen, fein graviert auf einer seltenen, goldumrandet auf einer sehr seltenen."
+          },
+          {
+            "titre": "Auch Ihre bereits gewonnenen Karten sind dabei",
+            "texte": "Sie müssen nichts tun, nur die Karten öffnen. Das Bild, das Sie teilen, zeigt dieselbe Landschaft."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Der obere Teil der Karte ist übersichtlicher",
+            "texte": "Das Etikett „WORT“ ist weg, denn die Wortart steht schon unter dem Namen. Das Etikett „FORM“ bleibt, und der Stein mit der Zahl der Buchstaben ist ganz zu sehen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Vier geöffnete Karten nebeneinander. 1. „Auto“, häufig, Zinnrahmen: der Aufzug im Pafendall, sehr blass rund um den Text wiederholt. 2. „Camion“, ungewöhnlich, Bronzerahmen: die rote Brücke, in hellem Braun gemalt. 3. „Mound“, selten, Silberrahmen: eine Wiese mit Schafen, in Grün, mit gravierten Umrissen. 4. „Ameis“, sehr selten, Goldrahmen: die Dächer der Stadt, in Violett, mit goldenen Umrissen.",
+        "legende": "Vier Karten, von häufig bis sehr selten: Die Landschaft geht hinter dem Text weiter."
+      }
+    ]
+  },
   "78.3.0": {
     "intro": "",
     "sections": [
