@@ -13,9 +13,10 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### ✨ Améliorations
 
-- **« Facile » est vraiment facile** : dans Kräizwuert et Wuertplaz, huit mots sur dix environ sont ceux qu'on apprend en premier.
-- **Chaque niveau prépare au suivant** : « Normal » ajoute les mots de tous les jours, « Difficile » garde quelques mots simples et en glisse de plus rares.
-- **Les cartes rares se gagnent en « Difficile »** : c'est là qu'elles se cachent désormais dans ces deux jeux.
+- **Kräizwuert et Wuertplaz : « Facile » est vraiment facile** : huit mots sur dix environ sont ceux qu'on apprend en premier.
+- **Dans ces deux jeux, chaque niveau prépare au suivant** : « Normal » ajoute les mots de tous les jours, « Difficile » garde quelques mots simples et en glisse de plus rares.
+- **Leurs cartes rares se gagnent en « Difficile »** : c'est là qu'elles se cachent désormais.
+- **Les autres jeux ne changent pas** : vous y retrouvez les mêmes mots qu'avant.
 
 ## [78.6.0] - 2026-12-28
 

@@ -7,16 +7,20 @@
         "titre": "Improvements",
         "points": [
           {
-            "titre": "“Easy” really is easy",
-            "texte": "In Kräizwuert and Wuertplaz, about eight words out of ten are the ones you learn first."
+            "titre": "Kräizwuert and Wuertplaz: “Easy” really is easy",
+            "texte": "About eight words out of ten are the ones you learn first."
           },
           {
-            "titre": "Each level prepares you for the next",
+            "titre": "In these two games, each level prepares you for the next",
             "texte": "“Normal” adds everyday words, “Hard” keeps a few simple words and slips in some rarer ones."
           },
           {
-            "titre": "Rare cards are won on “Hard”",
-            "texte": "That is where they now hide in these two games."
+            "titre": "Their rare cards are won on “Hard”",
+            "texte": "That is where they now hide."
+          },
+          {
+            "titre": "The other games stay the same",
+            "texte": "You will find the same words in them as before."
           }
         ]
       }

@@ -14,16 +14,20 @@
      "titre": "Améliorations",
      "points": [
       {
-       "titre": "« Facile » est vraiment facile",
-       "texte": "Dans Kräizwuert et Wuertplaz, huit mots sur dix environ sont ceux qu'on apprend en premier."
+       "titre": "Kräizwuert et Wuertplaz : « Facile » est vraiment facile",
+       "texte": "Huit mots sur dix environ sont ceux qu'on apprend en premier."
       },
       {
-       "titre": "Chaque niveau prépare au suivant",
+       "titre": "Dans ces deux jeux, chaque niveau prépare au suivant",
        "texte": "« Normal » ajoute les mots de tous les jours, « Difficile » garde quelques mots simples et en glisse de plus rares."
       },
       {
-       "titre": "Les cartes rares se gagnent en « Difficile »",
-       "texte": "C'est là qu'elles se cachent désormais dans ces deux jeux."
+       "titre": "Leurs cartes rares se gagnent en « Difficile »",
+       "texte": "C'est là qu'elles se cachent désormais."
+      },
+      {
+       "titre": "Les autres jeux ne changent pas",
+       "texte": "Vous y retrouvez les mêmes mots qu'avant."
       }
      ],
      "texte": "",

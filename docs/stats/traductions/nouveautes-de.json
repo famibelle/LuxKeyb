@@ -7,16 +7,20 @@
         "titre": "Verbesserungen",
         "points": [
           {
-            "titre": "„Leicht“ ist wirklich leicht",
-            "texte": "In Kräizwuert und Wuertplaz gehören etwa acht von zehn Wörtern zu denen, die man zuerst lernt."
+            "titre": "Kräizwuert und Wuertplaz: „Leicht“ ist wirklich leicht",
+            "texte": "Etwa acht von zehn Wörtern gehören zu denen, die man zuerst lernt."
           },
           {
-            "titre": "Jede Stufe bereitet auf die nächste vor",
+            "titre": "In diesen beiden Spielen bereitet jede Stufe auf die nächste vor",
             "texte": "„Normal“ bringt Wörter aus dem Alltag dazu, „Schwer“ behält ein paar einfache Wörter und mischt seltenere darunter."
           },
           {
-            "titre": "Seltene Karten gewinnt man auf „Schwer“",
-            "texte": "Dort verstecken sie sich jetzt in diesen beiden Spielen."
+            "titre": "Ihre seltenen Karten gewinnt man auf „Schwer“",
+            "texte": "Dort verstecken sie sich jetzt."
+          },
+          {
+            "titre": "Die anderen Spiele bleiben, wie sie sind",
+            "texte": "Sie finden dort dieselben Wörter wie bisher."
           }
         ]
       }
