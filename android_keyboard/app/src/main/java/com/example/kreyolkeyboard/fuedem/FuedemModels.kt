@@ -6,6 +6,7 @@ import com.example.kreyolkeyboard.AccentTolerantMatcher
 import com.example.kreyolkeyboard.MotsEcartes
 import com.example.kreyolkeyboard.R
 import com.example.kreyolkeyboard.TranslationDictionary
+import com.example.kreyolkeyboard.carnet.Rarete
 import com.example.kreyolkeyboard.carnet.Vivier
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import org.json.JSONArray
@@ -24,8 +25,27 @@ import kotlin.random.Random
  * les tracés sont en minuscules : la majuscule des noms ne se trace pas.
  */
 
-/** Un mot jouable et sa fréquence dans le corpus. */
-data class MotJouable(val forme: String, val frequence: Int)
+/**
+ * À qui un mot s'adresse, du plus élémentaire au plus rare. [A1] et [A2] sont
+ * les mots des manuels tels que le LOD les marque ; les autres se rangent par
+ * leur rang, aux bornes de Kräizwuert et de Wuertplaz.
+ */
+enum class Tranche {
+    A1, A2, COURANT, RARE, TRES_RARE;
+
+    companion object {
+        fun de(mot: Vivier.Mot): Tranche = when {
+            mot.niveau == 0 -> A1
+            mot.niveau == 1 -> A2
+            mot.rang < Rarete.SEUIL_COMMUN -> COURANT
+            mot.rang < Rarete.SEUIL_RARE -> RARE
+            else -> TRES_RARE
+        }
+    }
+}
+
+/** Un mot jouable, sa fréquence dans le corpus et sa [tranche]. */
+data class MotJouable(val forme: String, val frequence: Int, val tranche: Tranche = Tranche.COURANT)
 
 /**
  * Une roue : ses [lettres] en minuscules (celles de [mot], le plus long), les
@@ -48,18 +68,29 @@ object FuedemData {
 
     /**
      * Ce que change la difficulté : la taille de la roue, le nombre de mots,
-     * et la [marge] de tirage. À 0 on demande les mots les plus fréquents que
-     * les lettres permettent ; plus elle monte, plus un mot rare peut sortir.
+     * et leur [Tranche] (80.0.0). Jusque-là c'était la fréquence du corpus qui
+     * choisissait, et 44 % des mots demandés en Facile étaient rares ou très
+     * rares : un mot peut être fréquent dans la presse et inconnu d'un débutant.
      *
-     * [frequenceMin] est le seuil du mot de tête, mesuré sur les actifs livrés
-     * (`FuedemTest.lesRouesDuDictionnaireLivre` redonne les comptes) : assez
-     * haut pour un mot qu'on a des chances de connaître, assez bas pour plus
-     * d'une centaine de roues.
+     * [tete] est la tranche la plus rare admise pour le mot de tête. [ordre]
+     * dit dans quel ordre les autres mots sont pris, un groupe après l'autre,
+     * au hasard dans un groupe ; une tranche absente n'est jamais demandée.
+     * Les mots écartés restent acceptés, en plus.
+     *
+     * Pas de pourcentages comme dans Kräizwuert : tous les mots doivent
+     * s'écrire avec les mêmes lettres. Facile admet six lettres parce que cinq
+     * ne donnaient que 28 roues (`FuedemTest` redonne les comptes).
      */
-    enum class Reglage(val lettres: Int, val mots: Int, val marge: Int, val frequenceMin: Int) {
-        FACILE(5, 4, 0, 10),
-        NORMALE(6, 5, 2, 5),
-        DIFFICILE(7, 6, Int.MAX_VALUE, 3);
+    enum class Reglage(val lettres: IntRange, val mots: Int, val tete: Tranche, val ordre: List<Set<Tranche>>) {
+        FACILE(5..6, 4, Tranche.A2, listOf(setOf(Tranche.A1), setOf(Tranche.A2), setOf(Tranche.COURANT))),
+        NORMALE(6..7, 5, Tranche.COURANT, listOf(setOf(Tranche.A2, Tranche.COURANT), setOf(Tranche.A1))),
+        DIFFICILE(7..7, 6, Tranche.RARE, listOf(setOf(Tranche.A1, Tranche.A2, Tranche.COURANT, Tranche.RARE)));
+
+        /** Le mot peut-il être le mot de tête de ce niveau ? */
+        fun admetEnTete(mot: MotJouable) = mot.forme.length in lettres && mot.tranche <= tete
+
+        /** Le groupe de [ordre] où tombe [mot], ou -1 s'il ne se demande pas. */
+        fun groupe(mot: MotJouable) = ordre.indexOfFirst { mot.tranche in it }
 
         companion object {
             fun pour(d: CrosswordDifficulty): Reglage = values()[d.ordinal]
@@ -90,7 +121,8 @@ object FuedemData {
      * glose, dans la langue de l'écran, apprend quelque chose.
      *
      * De deux formes que la seule majuscule sépare (« Iessen » et « iessen »),
-     * la plus fréquente reste : un même tracé ne peut pas valoir deux mots.
+     * la plus élémentaire reste, puis la plus fréquente : un même tracé ne peut
+     * pas valoir deux mots.
      *
      * Lit deux actifs et la table des gloses : **hors du fil principal**.
      */
@@ -104,16 +136,17 @@ object FuedemData {
             val table = JSONArray(brut)
             val frequences = HashMap<String, Int>(table.length() * 2)
             for (i in 0 until table.length()) table.getJSONArray(i).let { frequences[it.getString(0)] = it.getInt(1) }
-            Vivier.formes(context).asSequence()
-                .filter { it.length in LONGUEUR_MIN..LONGUEUR_MAX && it.all(Char::isLetter) }
+            Vivier.mots(context).asSequence()
+                .mapNotNull { m -> frequences[m.forme]?.let { MotJouable(m.forme, it, Tranche.de(m)) } }
+                .filter { it.forme.length in LONGUEUR_MIN..LONGUEUR_MAX && it.forme.all(Char::isLetter) }
                 // Un sigle (« ADS ») ne s'écrit pas lettre à lettre.
-                .filter { forme -> forme.drop(1).none(Char::isUpperCase) }
-                .filter { it.lowercase() !in GLOSES_GROSSIERES && !MotsEcartes.estGrossier(it) }
-                .mapNotNull { forme -> frequences[forme]?.let { MotJouable(forme, it) } }
+                .filter { it.forme.drop(1).none(Char::isUpperCase) }
+                .filter { it.forme.lowercase() !in GLOSES_GROSSIERES && !MotsEcartes.estGrossier(it.forme) }
                 .filter { TranslationDictionary.estProposable(context, it.forme) }
                 .filter { !TranslationDictionary.traduire(context, it.forme).isNullOrBlank() }
-                .sortedByDescending { it.frequence }
+                .sortedWith(compareBy<MotJouable> { it.tranche }.thenByDescending { it.frequence })
                 .distinctBy { it.forme.lowercase() }
+                .sortedByDescending { it.frequence }
                 .toList()
                 .also { reserveCache = it; langueCache = langue }
         } catch (e: Exception) {
@@ -139,13 +172,13 @@ object FuedemData {
     fun composer(reserve: List<MotJouable>, mot: String, reglage: Reglage, hasard: Random): Roue? {
         val possibles = reserve.filter { !it.forme.equals(mot, ignoreCase = true) && sEcritAvec(it.forme, mot) }
         val vus = hashSetOf(AccentTolerantMatcher.normalize(mot))
-        val distincts = possibles.sortedByDescending { it.frequence }
+        val demandables = possibles.filter { reglage.groupe(it) >= 0 }
+            .sortedWith(compareBy<MotJouable> { reglage.groupe(it) }.thenByDescending { it.frequence })
             .filter { vus.add(AccentTolerantMatcher.normalize(it.forme)) }
         val voulus = reglage.mots - 1
-        if (distincts.size < voulus) return null
-        val choisis = distincts
-            .take(if (reglage.marge > distincts.size) distincts.size else voulus + reglage.marge)
-            .shuffled(hasard).take(voulus).map { it.forme }
+        if (demandables.size < voulus) return null
+        // Mélangés puis rangés par groupe : le tri garde l'ordre du hasard.
+        val choisis = demandables.shuffled(hasard).sortedBy { reglage.groupe(it) }.take(voulus).map { it.forme }
         val cibles = (choisis + mot).sortedWith(compareBy({ it.length }, { it.lowercase() }))
         val prises = cibles.mapTo(HashSet()) { it.lowercase() }
         return Roue(
@@ -162,7 +195,7 @@ object FuedemData {
         val reglage = Reglage.pour(difficulte)
         val reserve = reserve(context)
         val roue = reserve
-            .filter { it.forme.length == reglage.lettres && it.frequence >= reglage.frequenceMin && it.forme !in recentes }
+            .filter { reglage.admetEnTete(it) && it.forme !in recentes }
             .shuffled(hasard).asSequence()
             .mapNotNull { composer(reserve, it.forme, reglage, hasard) }.firstOrNull() ?: return null
         recentes.addLast(roue.mot)
