@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.5.0",
+ "derniere_version": "78.6.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.6.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Todo o espaço para o mapa",
+       "texte": "Em « A minha viagem », a faixa verde no topo desapareceu e o mapa do Luxemburgo ocupa a página inteira."
+      },
+      {
+       "titre": "Uma ficha de etapa com metade do tamanho",
+       "texte": "O lugar, as suas estrelas, o jogo e a dificuldade cabem numa só linha, com o botão « Jogar » mesmo ao lado."
+      },
+      {
+       "titre": "O seu progresso continua à mão",
+       "texte": "O botão redondo, à direita das suas estrelas, abre o seu nível, a palavra do dia e as suas listas de palavras."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_fiche_7860.webp",
+     "alt": "Duas vezes o ecrã « A minha viagem », sem faixa por cima do mapa. À esquerda, a etapa 2, Huelmes: uma ficha de uma só linha mostra a imagem de Kräizwuert, três estrelas por ganhar, a dificuldade Fácil e o botão vermelho « Jogar ». À direita, a etapa 12, Schéissendëmpel, com Zuelwuert: as estrelas passaram para baixo do nome. No canto superior direito de cada ecrã, um botão redondo com três barras segue a contagem das estrelas.",
+     "legende": "O mapa ocupa todo o espaço, a ficha cabe numa linha."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_fiche_7860.webp",
+   "image_alt": "Duas vezes o ecrã « A minha viagem », sem faixa por cima do mapa. À esquerda, a etapa 2, Huelmes: uma ficha de uma só linha mostra a imagem de Kräizwuert, três estrelas por ganhar, a dificuldade Fácil e o botão vermelho « Jogar ». À direita, a etapa 12, Schéissendëmpel, com Zuelwuert: as estrelas passaram para baixo do nome. No canto superior direito de cada ecrã, um botão redondo com três barras segue a contagem das estrelas.",
+   "image_legende": "O mapa ocupa todo o espaço, a ficha cabe numa linha.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.6.0"
+  },
   {
    "version": "78.5.0",
    "date": "2026-12-28",
@@ -206,40 +244,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
-  },
-  {
-   "version": "78.1.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Cinco animais do país no mapa da viagem",
-       "texte": "Um por região, cada um em sua casa. O bútio voa em círculos sobre os campos do Guttland, o guarda-rios rasa o rio do Mëllerdall e depois vai pousar, a libelinha mantém o seu lugar no ar à beira do Stauséi, a cauda-de-andorinha sobe e desce sobre as encostas do Mosela, a andorinha corta o ar por cima do Minett e dos telhados da cidade. De noite, dormem."
-      },
-      {
-       "titre": "A floresta é finalmente uma floresta",
-       "texte": "Densa, de copas fechadas, como as daqui. O caminho, a água e os nomes dos lugares mantêm o seu espaço livre."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_faune_7810.webp",
-     "alt": "À esquerda, o mapa da viagem numa floresta densa: o caminho claro serpenteia entre árvores cujas copas se tocam, as etapas 2 a 6 têm as suas estrelas, um rio desce à direita, e um bútio plana perto da etapa 3. À direita, cinco grandes planos: um bútio de asas bem abertas, um guarda-rios azul de bico comprido, uma libelinha verde de asas azuladas junto a uma ponte, uma cauda-de-andorinha amarela orlada de preto, uma andorinha azul-escura de cauda bifurcada.",
-     "legende": "Cada região tem o seu animal, e a floresta fechou-se."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_faune_7810.webp",
-   "image_alt": "À esquerda, o mapa da viagem numa floresta densa: o caminho claro serpenteia entre árvores cujas copas se tocam, as etapas 2 a 6 têm as suas estrelas, um rio desce à direita, e um bútio plana perto da etapa 3. À direita, cinco grandes planos: um bútio de asas bem abertas, um guarda-rios azul de bico comprido, uma libelinha verde de asas azuladas junto a uma ponte, uma cauda-de-andorinha amarela orlada de preto, uma andorinha azul-escura de cauda bifurcada.",
-   "image_legende": "Cada região tem o seu animal, e a floresta fechou-se.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.0"
   }
  ]
 }

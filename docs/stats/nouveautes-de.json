@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.5.0",
+ "derniere_version": "78.6.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.6.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Der ganze Platz für die Karte",
+       "texte": "In „Meine Reise“ ist der grüne Streifen oben verschwunden, und die Karte von Luxemburg füllt die Seite."
+      },
+      {
+       "titre": "Eine nur halb so große Etappenkarte",
+       "texte": "Der Ort, Ihre Sterne, das Spiel und sein Schwierigkeitsgrad passen in eine einzige Reihe, der Knopf „Spielen“ steht gleich daneben."
+      },
+      {
+       "titre": "Ihr Fortschritt bleibt griffbereit",
+       "texte": "Der runde Knopf rechts neben Ihren Sternen öffnet Ihr Niveau, das Wort des Tages und Ihre Wortlisten."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_fiche_7860.webp",
+     "alt": "Zweimal der Bildschirm „Meine Reise“, ohne Streifen über der Karte. Links Etappe 2, Huelmes: Eine einzeilige Karte zeigt das Bild von Kräizwuert, drei Sterne zum Gewinnen, die Stufe Leicht und den roten Knopf „Spielen“. Rechts Etappe 12, Schéissendëmpel, mit Zuelwuert: Die Sterne stehen unter dem Namen. Oben rechts folgt auf jedem Bildschirm ein runder Knopf mit drei Balken auf die Zahl der Sterne.",
+     "legende": "Die Karte bekommt den ganzen Platz, die Etappe passt in eine Reihe."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_fiche_7860.webp",
+   "image_alt": "Zweimal der Bildschirm „Meine Reise“, ohne Streifen über der Karte. Links Etappe 2, Huelmes: Eine einzeilige Karte zeigt das Bild von Kräizwuert, drei Sterne zum Gewinnen, die Stufe Leicht und den roten Knopf „Spielen“. Rechts Etappe 12, Schéissendëmpel, mit Zuelwuert: Die Sterne stehen unter dem Namen. Oben rechts folgt auf jedem Bildschirm ein runder Knopf mit drei Balken auf die Zahl der Sterne.",
+   "image_legende": "Die Karte bekommt den ganzen Platz, die Etappe passt in eine Reihe.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.6.0"
+  },
   {
    "version": "78.5.0",
    "date": "2026-12-28",
@@ -206,40 +244,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
-  },
-  {
-   "version": "78.1.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Fünf Tiere des Landes auf der Reisekarte",
-       "texte": "Eines je Region, jedes bei sich zu Hause. Der Bussard kreist über den Feldern des Guttlands, der Eisvogel fliegt dicht über den Fluss des Mëllerdall und setzt sich dann, die Prachtlibelle hält ihren Platz in der Luft am Stausee, der Schwalbenschwanz steigt und sinkt über den Hängen der Mosel, die Schwalbe schneidet die Luft über dem Minett und den Dächern der Stadt. Nachts schlafen sie."
-      },
-      {
-       "titre": "Der Wald ist endlich ein Wald",
-       "texte": "Dicht, mit geschlossenem Kronendach, wie die Wälder hier. Der Weg, das Wasser und die Ortsnamen behalten ihren freien Platz."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_faune_7810.webp",
-     "alt": "Links die Reisekarte in einem dichten Wald: der helle Weg windet sich zwischen Bäumen, deren Kronen sich berühren, die Etappen 2 bis 6 tragen ihre Sterne, rechts fließt ein Fluss hinab, und ein Bussard gleitet nahe der Etappe 3. Rechts fünf Nahaufnahmen: ein Bussard mit weit offenen Flügeln, ein blauer Eisvogel mit langem Schnabel, eine grüne Prachtlibelle mit bläulichen Flügeln neben einer Brücke, ein gelber Schwalbenschwanz mit schwarzem Rand, eine nachtblaue Schwalbe mit gegabeltem Schwanz.",
-     "legende": "Jede Region hat ihr Tier, und der Wald hat sich geschlossen."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_faune_7810.webp",
-   "image_alt": "Links die Reisekarte in einem dichten Wald: der helle Weg windet sich zwischen Bäumen, deren Kronen sich berühren, die Etappen 2 bis 6 tragen ihre Sterne, rechts fließt ein Fluss hinab, und ein Bussard gleitet nahe der Etappe 3. Rechts fünf Nahaufnahmen: ein Bussard mit weit offenen Flügeln, ein blauer Eisvogel mit langem Schnabel, eine grüne Prachtlibelle mit bläulichen Flügeln neben einer Brücke, ein gelber Schwalbenschwanz mit schwarzem Rand, eine nachtblaue Schwalbe mit gegabeltem Schwanz.",
-   "image_legende": "Jede Region hat ihr Tier, und der Wald hat sich geschlossen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.0"
   }
  ]
 }

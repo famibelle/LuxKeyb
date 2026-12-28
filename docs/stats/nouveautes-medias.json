@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "78.6.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_fiche_7860.webp",
+        "alt": "Deux fois l'écran « Mon voyage », sans bande au-dessus de la carte. À gauche, l'étape 2, Huelmes : une fiche d'une seule rangée montre la vignette de Kräizwuert, trois étoiles à gagner, la difficulté Facile et le bouton rouge « Jouer ». À droite, l'étape 12, Schéissendëmpel, avec Zuelwuert : les étoiles sont passées sous le nom. En haut à droite de chaque écran, un bouton rond à trois barres suit le compte des étoiles.",
+        "legende": "La carte prend toute la place, la fiche tient sur une rangée."
+      }
+    ]
+  },
   "78.5.0": {
     "images": [
       {

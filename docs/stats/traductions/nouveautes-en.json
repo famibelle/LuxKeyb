@@ -1,5 +1,33 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "78.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "All the room for the map",
+            "texte": "In “My journey”, the green strip at the top is gone and the map of Luxembourg fills the page."
+          },
+          {
+            "titre": "A stage card half the size",
+            "texte": "The place, your stars, the game and its difficulty fit on a single row, with the “Play” button right beside them."
+          },
+          {
+            "titre": "Your progress stays within reach",
+            "texte": "The round button, to the right of your stars, opens your level, the word of the day and your word lists."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The “My journey” screen twice, with no strip above the map. On the left, stage 2, Huelmes: a single-row card shows the Kräizwuert picture, three stars to win, the Easy difficulty and the red Play button. On the right, stage 12, Schéissendëmpel, with Zuelwuert: the stars have moved below the name. At the top right of each screen, a round button with three bars follows the star count.",
+        "legende": "The map takes all the room, the card fits on one row."
+      }
+    ]
+  },
   "78.5.0": {
     "intro": "",
     "sections": [
