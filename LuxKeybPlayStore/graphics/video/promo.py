@@ -70,11 +70,15 @@ TRAIT = [tuple(map(int, l.split()[1:])) for l in (ECRANS / "fuedem.txt").read_te
 
 # ----------------------------------------------------------------- les scènes
 
-def titre_entier(scène, titre):
-    """Redessine le titre avec de la marge : `Écran` coupe les jambages."""
+def titre_entier(scène, titre, noires=1):
+    """Redessine le titre avec de la marge (`Écran` coupe les jambages), en
+    deux couleurs : les `noires` premières lignes en noir, la suite en bleu."""
     (_, y), = scène.textes
     c = Image.new("RGBA", (W, 400))
-    bas = bloc_texte(ImageDraw.Draw(c), 0, titre, police(76, True), ENCRE, 82)
+    d, l = ImageDraw.Draw(c), titre.split("\n")
+    bas = bloc_texte(d, 0, "\n".join(l[:noires]), police(76, True), ENCRE, 82)
+    if l[noires:]:
+        bas = bloc_texte(d, bas, "\n".join(l[noires:]), police(76, True), BLEU, 82)
     scène.textes = [(c.crop((0, 0, W, bas + 24)), y)]
     return scène
 
@@ -82,10 +86,10 @@ def titre_entier(scène, titre):
 class Animé(reel.Écran):
     """Un écran dont l'image est calculée : `f(t)` rend (clé, fabrique)."""
 
-    def __init__(self, titre, f, durée, hauteur=1180, cadre=téléphone):
+    def __init__(self, titre, f, durée, hauteur=1180, cadre=téléphone, noires=1):
         self.f, self.memo = f, {}
         super().__init__("", titre, "", [(lambda: f(0)[1](), durée)], hauteur, cadre=cadre)
-        titre_entier(self, titre)
+        titre_entier(self, titre, noires)
 
     def image(self, t):
         clé, fabrique = self.f(t)
@@ -185,10 +189,10 @@ class Ouverture(Animé):
         super().__init__("Il vous souffle\nles mots", f_frappe, durée)
         self.titre, = self.textes
         self.slogan = []
-        for i, l in enumerate(("Vous le parlez.", "Maintenant, vous l'écrivez.")):
+        for i, l in enumerate(("Le luxembourgeois", "Vous le parlez.", "Maintenant, vous l'écrivez.")):
             c = Image.new("RGBA", (W, 110))
-            ImageDraw.Draw(c).text((80, 0), l, font=police(80, True), fill=(ENCRE, BLEU)[i])
-            self.slogan.append((c, self.titre[1] - 8 + 88 * i))
+            ImageDraw.Draw(c).text((80, 0), l, font=police(80, True), fill=(ENCRE, ENCRE, BLEU)[i])
+            self.slogan.append((c, self.titre[1] - 96 + 88 * i))
 
     def rendu(self, t):
         # rien n'apparaît en fondu au départ : la première image sert de vignette
@@ -196,7 +200,7 @@ class Ouverture(Animé):
         im = super().rendu(t).convert("RGBA")
         part = ease(mélange(t, BASCULE, BASCULE + 0.3))
         for i, (c, y) in enumerate(self.slogan):
-            a, dy = (1, 0) if i == 0 else entrée(c, t, 0.7)
+            a, dy = (1, 0) if i < 2 else entrée(c, t, 0.7)
             poser(im, c, (0, y + dy - round(40 * part)), a * (1 - part))
         a, dy = entrée(self.titre[0], t, BASCULE + 0.2)
         poser(im, self.titre[0], (0, self.titre[1] + dy), a)
@@ -296,8 +300,8 @@ def f_pochette(t):
 class SansTéléphone(Animé):
     """Une scène posée sur le fond : seul le titre vient d'`Écran`."""
 
-    def __init__(self, titre, durée):
-        super().__init__(titre, lambda t: (0, lambda: Image.new("RGB", (900, 1180))), durée)
+    def __init__(self, titre, durée, noires=1):
+        super().__init__(titre, lambda t: (0, lambda: Image.new("RGB", (900, 1180))), durée, noires=noires)
 
     def base(self, t):
         im = fond().convert("RGBA")
@@ -475,19 +479,22 @@ class Fin:
         return im.convert("RGB")
 
 
+MOTS_DICTÉE = 2.6           # mots écrits par seconde
+
+
 @functools.lru_cache(None)
 def scènes():
     titre = "Parlez, il écrit\nen luxembourgeois"
     dictée = titre_entier(reel.ÉcranDictée("", titre, "", 5), titre)
-    dictée.MOTS_PAR_S = 2.6
+    dictée.MOTS_PAR_S = MOTS_DICTÉE
     return [Ouverture(7.3),
             dictée,
             Animé(f"Un mot vous échappe{NB}?\nIl le traduit", f_wierderbuch, 5),
             Animé("Apprendre en jouant,\nà tout âge", f_jeux, 6.2),
             Animé("Chaque mot gagné\ndevient une carte", f_pochette, 6.5),
             Wuertduell("Et on y joue aussi\nautour d'une table", 6.8),
-            Voyage("Le luxembourgeois\nest un voyage", VOYAGE),
-            Magazine(f"Chaque mois,\ndeux magazines gratuits{NB}:\nun pour les enfants,\nun pour les débutants", 7),
+            Voyage("Le luxembourgeois\nest un voyage", VOYAGE, noires=2),
+            Magazine(f"Chaque mois,\ndeux magazines gratuits{NB}:\nun pour les enfants,\nun pour les débutants", 7, noires=2),
             Fin(5)]
 
 
@@ -507,7 +514,14 @@ def sons():
     ts = temps_frappe()
     out = [(s0[O] + t, "tic", 1.8) for t in ts[1:]]
     out.append((s0[O] + ts[-1], "mot_trouve", 0.8))
-    out.append((s0[D] + 0.35, "tic", 1.8))
+    # la dictée : le micro s'allume, il souffle à chaque pulsation de ses halos
+    # (1,2 s) tant qu'il écoute, un tic par mot écrit, la note à la fin
+    mots = [0.35 + (i + 1) / MOTS_DICTÉE for i in range(len(reel.ÉcranDictée.PHRASE.split(" ")))]
+    out.append((s0[D] + 0.15, "tic", 1.8))
+    out += [(s0[D] + 1.2 * k + 0.2 + 0.1 * i, "souffle", g)
+            for k in range(math.ceil((mots[-1] - 0.6) / 1.2)) for i, g in enumerate((0.3, 0.5, 0.6, 0.5, 0.3))]
+    out += [(s0[D] + t, "tic", 1.8) for t in mots]
+    out.append((s0[D] + mots[-1] + 0.15, "mot_trouve", 0.8))
     out += [(s0[WI] + 0.4 + 0.1 * (i + 1), "tic", 1.8) for i in range(len(MOT))]
     out.append((s0[WI] + TOUCHE, "tic", 1.8))
     out.append((s0[WI] + FICHE, "souffle", 1))
