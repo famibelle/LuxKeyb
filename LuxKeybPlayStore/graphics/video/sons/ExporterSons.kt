@@ -15,6 +15,18 @@ private fun ecrire(d: File, nom: String, pcm: ShortArray) {
     File(d, "$nom.wav").writeBytes(b.array())
 }
 
+/**
+ * Le do du dessus, qui conclut do, mi, sol. L'application n'a que trois
+ * étoiles, donc pas cette note : c'est la même clochette, un peu plus longue.
+ * `synthetiser` et `Note` sont privés, d'où la réflexion.
+ */
+private fun doAigu(): ShortArray {
+    val m = Carillon::class.java.declaredMethods.first { it.name == "synthetiser" }.apply { isAccessible = true }
+    val note = Class.forName("com.example.kreyolkeyboard.carnet.Carillon\$Note").declaredConstructors
+        .first { it.parameterTypes.size == 4 }.apply { isAccessible = true }.newInstance(2093.0f, 0, 1f, null)
+    return m.invoke(Carillon, listOf(note), 700, 0.13f, 5f) as ShortArray
+}
+
 fun main(args: Array<String>) {
     val d = File(args[0])
     val c = Carillon
@@ -32,6 +44,7 @@ fun main(args: Array<String>) {
     ecrire(d, "coup_sourd", c.coupSourd(5L))
     ecrire(d, "carillon", c.echantillons(Rarete.TRES_RARE))
     for (i in 0..2) ecrire(d, "etoile_$i", c.etoile(i))
+    ecrire(d, "etoile_3", doAigu())
     for (i in 0..3) ecrire(d, "froissement_$i", c.froissement(listOf(0.5f, 0.9f, 1f, 0.6f)[i], 40L + i))
     for (i in 0..6) ecrire(d, "dechirure_$i", c.dechirure(i / 6f, 20L + i))
 }

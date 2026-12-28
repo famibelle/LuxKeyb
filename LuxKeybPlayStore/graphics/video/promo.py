@@ -6,7 +6,7 @@ l'application, version 78.3.0 (tests `CapturePromo*`, voir README.md) ; seuls
 le disque bleu du doigt et le motif de la dictée sont ajoutés ici.
 
 La bande-son ne porte que les sons de l'application, rendus par son code
-(`sons/`, voir `sons/exporter.sh`), sans musique : chacun ajoute la sienne au
+(`sons/`, voir `sons/exporter.sh` ; `etoile_3` y est ajoutée), sans musique : chacun ajoute la sienne au
 moment de publier.
 
     python3 promo.py           ->  Letzebuergesch_Clavier_promo_fr.mp4
@@ -238,6 +238,10 @@ def f_pochette(t):
     return k, dessine
 
 
+# Une note de clochette par saison : do, mi, sol, do.
+SAISONS = (0.35, 1.25, 2.15, 3.05)
+
+
 # 8. Le voyage : quatre saisons fondues, pendant qu'on remonte le sentier.
 @functools.lru_cache(None)
 def saisons():
@@ -249,11 +253,11 @@ def f_voyage(t):
         s = saisons()
         im = s[0]
         for i in (1, 2, 3):
-            a = mélange(t, i - 0.35, i + 0.1)
+            a = mélange(t, SAISONS[i], SAISONS[i] + 0.45)
             if a > 0:
                 im = Image.blend(im, s[i], a)
         # au pixel près d'une image agrandie, pour que la montée ne saute pas
-        y = (im.height - 1427) * (1 - mélange(t, 0, 3.5))
+        y = (im.height - 1427) * (1 - mélange(t, 0, 4))
         return im.transform((1233, 1427), Image.AFFINE, (1, 0, 0, 0, 1, y), Image.BILINEAR)
     return round(t, 3), dessine
 
@@ -455,13 +459,13 @@ def scènes():
     titre = "Parlez, il écrit\nen luxembourgeois"
     dictée = titre_entier(reel.ÉcranDictée("", titre, "", 5), titre)
     dictée.MOTS_PAR_S = 2.6
-    return [Ouverture(7.8),
+    return [Ouverture(7.3),
             dictée,
             Animé(f"Un mot vous échappe{NB}?\nIl le traduit", f_wierderbuch, 5),
             Animé("Apprendre en jouant,\nà tout âge", f_jeux, 6.2),
             Animé("Chaque mot gagné\ndevient une carte", f_pochette, 6.5),
             Wuertduell("Et on y joue aussi\nautour d'une table", 4),
-            Animé("Votre voyage\nà travers le Luxembourg", f_voyage, 3.5),
+            Animé("Votre voyage\nà travers le Luxembourg", f_voyage, 4),
             Magazine(f"Chaque mois,\ndeux magazines gratuits{NB}:\nun pour les enfants,\nun pour les débutants", 7),
             Fin(5)]
 
@@ -498,7 +502,7 @@ def sons():
     out += [(s0[DU] + 0.05, "retournement", 2), (s0[DU] + 0.3, "eventail", 2.4)]
     out += [(s0[DU] + DUEL - 0.1, "coup_sourd", 2), (s0[DU] + DUEL + 0.7, "coup_sourd", 2),
             (s0[DU] + DUEL + 1.0, "mot_trouve", 1)]
-    out += [(s0[VO] + 0.65 + i, f"etoile_{i}", 1) for i in range(3)] + [(s0[VO] + 3.1, "palier", 0.7)]
+    out += [(s0[VO] + q, f"etoile_{i}", 1) for i, q in enumerate(SAISONS)]
     out += [(s0[M] + 0.1, "souffle", 1.6), (s0[M] + 0.35, "souffle", 1.6)]
     out += [(s0[M] + q, "tic", 1.8) for q in FOCUS]
     out += [(s0[M] + q + OUVRE + 0.1, "eventail", 2.4) for q in FOCUS]

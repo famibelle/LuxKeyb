@@ -115,6 +115,8 @@ minute environ ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle
 **Sons de l'application, sans musique** : celles et ceux qui publient ajoutent
 la leur. Les WAV de `sons/` sont rendus par le code de l'appli
 (`carnet/Carillon.kt`) ; `sons/exporter.sh` les régénère si elle change.
+Une exception, `etoile_3` : le do aigu qui conclut le voyage aux quatre saisons.
+L'appli s'arrête à trois étoiles ; c'est sa clochette, sur la note suivante.
 
 Tous les écrans sont ceux de la 78.3.0, rendus par le code de l'application
 sans téléphone ni émulateur, depuis `android_keyboard/` :
