@@ -108,7 +108,8 @@ Instagram pose la légende et les boutons.
 ## Vidéo de promotion (maquette)
 
 `Letzebuergesch_Clavier_promo_maquette_fr.mp4` : 50 s, 1080 × 1920, 30 i/s.
-Scénario et textes validés le 2026-12-28. `python3 promo.py` la refait en moins
+Scénario et textes validés le 2026-12-28. Mot de la fin choisi par Medhi : « Écrivez-le. Parlez-le. Jouez avec. »
+ `python3 promo.py` la refait en moins
 d'une minute ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle.
 
 **Sons de l'application, sans musique** : celles et ceux qui publient ajoutent

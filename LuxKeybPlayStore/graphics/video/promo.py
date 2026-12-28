@@ -344,6 +344,9 @@ class Magazine(Animé):
 
 
 # 9. La fin.
+GESTES, NOM = (0.25, 0.8, 1.35), 2.0
+
+
 class Fin:
     def __init__(self, durée):
         self.duree = durée
@@ -352,17 +355,20 @@ class Fin:
         def bloc(texte, f, coul, il, l=940):
             c = Image.new("RGBA", (W, 500))
             return c.crop((0, 0, W, bloc_texte(ImageDraw.Draw(c), 0, texte, f, coul, il, centre=True, largeur=l)))
+        # (calque, espace dessous, instant d'arrivée) : les trois gestes un par
+        # un, chacun sur sa note, puis le nom et le badge.
+        gestes = [bloc(g, police(112, True), ENCRE, 132) for g in ("Écrivez-le.", "Parlez-le.", "Jouez avec.")]
         self.calques = [
-            (icone(240), 40), (bloc("De Lëtzebuerger Clavier", police(76, True), ENCRE, 84), 60),
-            (bloc("Gratuit sur Google" + NB + "Play", police(60, True), BLEU, 70), 34), (badge, 90),
-            (bloc("Ce que vous tapez ne quitte jamais votre téléphone.\nSeule la dictée envoie votre voix.",
-                  police(38), GRIS, 50), 0)]
+            *((c, 0 if i < 2 else 80, GESTES[i]) for i, c in enumerate(gestes)),
+            (icone(170), 30, NOM), (bloc("De Lëtzebuerger Clavier", police(66, True), ENCRE, 76), 44, NOM + 0.1),
+            (bloc("Gratuit sur Google" + NB + "Play", police(56, True), BLEU, 66), 30, NOM + 0.2),
+            (badge, 0, NOM + 0.3)]
 
     def rendu(self, t):
         im = fond().convert("RGBA")
-        y = 150 + (reel.BAS - 150 - sum(c.height + g for c, g in self.calques)) // 2
-        for i, (c, g) in enumerate(self.calques):
-            a, dy = entrée(c, t, 0.12 * i)
+        y = 150 + (reel.BAS - 150 - sum(c.height + g for c, g, _ in self.calques)) // 2
+        for c, g, quand in self.calques:
+            a, dy = entrée(c, t, quand)
             poser(im, c, ((W - c.width) // 2, y + dy), a)
             y += c.height + g
         return im.convert("RGB")
@@ -421,7 +427,8 @@ def sons():
             (p + 2.75, "montee", 1), (p + DEMI_TOUR + 0.35, "carillon", 1)]
     out += [(s0[6] + 0.65 + i, f"etoile_{i}", 1) for i in range(3)] + [(s0[6] + 3.35, "palier", 0.8)]
     out += [(s0[7] + 0.3, "eventail", 1.4), (s0[7] + OUVRE, "tic", 1.8), (s0[7] + TOURNE, "souffle", 1.6)]
-    out.append((s0[8] + 0.35, "grand_moment", 0.9))
+    out += [(s0[8] + g, f"etoile_{i}", 1) for i, g in enumerate(GESTES)]
+    out.append((s0[8] + NOM, "grand_moment", 0.9))
     return out
 
 
