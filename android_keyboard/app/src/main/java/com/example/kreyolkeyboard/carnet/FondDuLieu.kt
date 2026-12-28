@@ -99,8 +99,8 @@ object FondDuLieu {
      */
     fun image(lieu: Lieu, champ: Champ?, rarete: Rarete, teinte: Float, largeurPx: Int): Bitmap? {
         if (largeurPx <= 0) return null
-        val cle = "${lieu.ordinal}_${champ?.ordinal}_${rarete.ordinal}_${teinte}_$largeurPx"
-        CACHE.get(cle)?.let { return it }
+        enCache(lieu, champ, rarete, teinte, largeurPx)?.let { return it }
+        val cle = cle(lieu, champ, rarete, teinte, largeurPx)
         return try {
             rendre(lieu, champ, rarete, teinte, min(largeurPx / Ornement.LARGEUR, ECHELLE_MAX))
                 ?.also { CACHE.put(cle, it) }
@@ -108,6 +108,21 @@ object FondDuLieu {
             null
         }
     }
+
+    /** Le fond s'il est déjà prêt, sans rien calculer. */
+    fun enCache(lieu: Lieu, champ: Champ?, rarete: Rarete, teinte: Float, largeurPx: Int): Bitmap? =
+        CACHE.get(cle(lieu, champ, rarete, teinte, largeurPx))
+
+    private fun cle(lieu: Lieu, champ: Champ?, rarete: Rarete, teinte: Float, largeurPx: Int) =
+        "${lieu.ordinal}_${champ?.ordinal}_${rarete.ordinal}_${teinte}_$largeurPx"
+
+    /** La force du fond [ms] après son arrivée sur une carte déjà ouverte. */
+    fun opacite(ms: Long): Float {
+        val t = (ms / FONDU_MS).coerceIn(0f, 1f)
+        return t * t * (3f - 2f * t)
+    }
+
+    private const val FONDU_MS = 350f
 
     private fun rendre(lieu: Lieu, champ: Champ?, rarete: Rarete, teinte: Float, u: Float): Bitmap? {
         val palier = rarete.ordinal

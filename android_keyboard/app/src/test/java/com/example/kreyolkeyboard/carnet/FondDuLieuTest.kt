@@ -2,6 +2,7 @@ package com.example.kreyolkeyboard.carnet
 
 import android.app.Application
 import android.graphics.Color
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -32,5 +33,12 @@ class FondDuLieuTest {
             assertTrue("${lieu.name} : bord franc en haut", Color.alpha(image!!.getPixel(image.width / 2, 0)) < 20)
             assertTrue("${lieu.name} vide au pied", Color.alpha(image.getPixel(image.width / 2, image.height * 9 / 10)) > 150)
         }
+    }
+
+    @Test
+    fun `un fond en retard monte en fondu`() {
+        assertEquals(0f, FondDuLieu.opacite(0L), 0f)
+        assertEquals(0.5f, FondDuLieu.opacite(175L), 0.01f)
+        assertEquals(1f, FondDuLieu.opacite(5_000L), 0f)
     }
 }

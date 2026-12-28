@@ -361,12 +361,13 @@ object CarteCarnet {
         if (largeurPx <= 0) return
         Ornement.metal(context, c.rarete, largeurPx, vignette = false)
         Ornement.rayons(c.rarete, largeurPx, vignette = false)
-        FondDuLieu.image(
-            Lieu.de(c.blason), c.blason.champ, c.rarete, Ornement.teinteDe(c.carte.forme, c.blason.champ), largeurPx
-        )
         Motif(c.carte.forme, c.rarete, Ornement.FENETRE, c.blason, Souvenir.de(c.carte.premiereFois))
             .apply { profondeur = !Pochette.animationsReduites(context) }
             .rendreIci(largeurPx / Ornement.LARGEUR)
+        // En dernier : la carte s'ouvre sans lui s'il le faut.
+        FondDuLieu.image(
+            Lieu.de(c.blason), c.blason.champ, c.rarete, Ornement.teinteDe(c.carte.forme, c.blason.champ), largeurPx
+        )
     }
 
     /**

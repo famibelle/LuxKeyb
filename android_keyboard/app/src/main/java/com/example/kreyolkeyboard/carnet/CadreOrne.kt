@@ -5313,7 +5313,7 @@ class CarteOrnee(
         if (matierePrete || w <= 0 || w == largeurPreparee) return
         largeurPreparee = w
         val principal = android.os.Handler(android.os.Looper.getMainLooper())
-        var restants = if (fondPorte) 3 else 2
+        var restants = 2
         val fini: () -> Unit = {
             restants--
             if (restants == 0 && largeurPreparee == w) {
@@ -5335,15 +5335,9 @@ class CarteOrnee(
             }
             principal.post(fini)
         }, "metal").start()
-        if (fondPorte) Thread({
-            try {
-                fondDuLieu(w)
-            } catch (e: Throwable) {
-                android.util.Log.w("CarteOrnee", "Fond non préparé : ${e.message}")
-            }
-            principal.post(fini)
-        }, "fond").start()
         motif.preparer(w / Ornement.LARGEUR, principal, fini)
+        // Lancé d'ici, mais jamais attendu : voir [peindreFond].
+        demanderFond(w)
     }
 
     /**
@@ -5371,6 +5365,7 @@ class CarteOrnee(
         // carte, quelques flocons dessus en brouillaient la lecture.
         val anime = ambiance != null && canvas.isHardwareAccelerated
         dessous(canvas, u, avecIris = !anime, avecSujet = !anime, regard = canvas.isHardwareAccelerated)
+        peindreFond(canvas, u)
         if (anime) {
             animer(canvas, u)
             canvas.save()
@@ -5591,10 +5586,75 @@ class CarteOrnee(
     /** Le lieu en fond de la face : carte ouverte, partagée ou imprimée, voir [FondDuLieu]. */
     private val fondPorte: Boolean get() = !vignette
 
-    private fun fondDuLieu(largeurPx: Int): Bitmap? =
-        FondDuLieu.image(Lieu.de(blason), blason.champ, rarete, teinte, largeurPx)
+    private var fond: Bitmap? = null
+    private var largeurDuFond = 0
+    /** Vrai si la carte s'est montrée sans son fond : il arrive alors en fondu. */
+    private var fondManque = false
+    private var fondNe = 0L
 
-    /** La face, les rayons, le lieu en fond et le motif : tout ce que le métal recouvre. */
+    private fun demanderFond(largeurPx: Int) {
+        if (!fondPorte || largeurPx <= 0 || largeurPx == largeurDuFond) return
+        largeurDuFond = largeurPx
+        val lieu = Lieu.de(blason)
+        fond = FondDuLieu.enCache(lieu, blason.champ, rarete, teinte, largeurPx)
+        if (fond != null) return
+        Thread({
+            // Derrière le métal et le paysage, que la carte attend, eux.
+            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+            val image = try {
+                FondDuLieu.image(lieu, blason.champ, rarete, teinte, largeurPx)
+            } catch (e: Throwable) {
+                android.util.Log.w("CarteOrnee", "Fond non préparé : ${e.message}")
+                null
+            }
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                if (image != null && largeurDuFond == largeurPx) {
+                    fond = image
+                    invalidate()
+                }
+            }
+        }, "fond").start()
+    }
+
+    /**
+     * Pose le lieu en fond, par-dessus la face et sous le métal.
+     *
+     * La carte ne l'attend jamais : sur un petit téléphone, elle s'ouvre avec
+     * sa face unie et le lieu y monte en fondu quand il est prêt, une fois la
+     * carte arrivée ([enPause] : la repeindre pendant qu'elle se retourne
+     * coûterait des images). Prêt avant elle, il est là d'emblée. Il reste hors
+     * des [couches], sinon chaque image du fondu les réenregistrerait.
+     *
+     * Une image figée (partage, impression) l'attend, elle : elle n'aura pas
+     * de seconde chance.
+     */
+    private fun peindreFond(canvas: Canvas, u: Float) {
+        if (!fondPorte) return
+        var opacite = 1f
+        val image = if (!canvas.isHardwareAccelerated) {
+            FondDuLieu.image(Lieu.de(blason), blason.champ, rarete, teinte, width)
+        } else {
+            demanderFond(width)
+            if (fond == null) fondManque = true
+            else if (fondManque) {
+                if (fondNe == 0L) {
+                    if (enPause) return
+                    fondNe = android.os.SystemClock.uptimeMillis()
+                }
+                opacite = if (Pochette.animationsReduites(context)) 1f
+                else FondDuLieu.opacite(android.os.SystemClock.uptimeMillis() - fondNe)
+                if (opacite < 1f) relancer() else fondManque = false
+            }
+            fond
+        } ?: return
+        pinceauFond.alpha = (255 * opacite).toInt()
+        canvas.save()
+        canvas.scale(u, u)
+        canvas.drawBitmap(image, null, FondDuLieu.ZONE, pinceauFond)
+        canvas.restore()
+    }
+
+    /** La face, les rayons et le motif : tout ce que le métal recouvre, avec [peindreFond]. */
     private fun dessous(
         canvas: Canvas, u: Float, avecIris: Boolean, avecSujet: Boolean = true,
         avecLieu: Boolean = true, regard: Boolean = false
@@ -5608,7 +5668,6 @@ class CarteOrnee(
 
         canvas.save()
         canvas.scale(u, u)
-        if (fondPorte) fondDuLieu(width)?.let { canvas.drawBitmap(it, null, FondDuLieu.ZONE, pinceauFond) }
         // Le partage dessine la carte au repos : une image figée n'a pas à
         // garder l'angle de l'instant.
         motif.peindre(
@@ -5767,6 +5826,7 @@ class CarteOrnee(
             profondDesCouches = profond
         }
         canvas.drawRenderNode(bas)
+        peindreFond(canvas, u)
         if (profond) {
             canvas.save()
             canvas.scale(u, u)
