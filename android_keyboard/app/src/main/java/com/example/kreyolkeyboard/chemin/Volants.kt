@@ -494,6 +494,88 @@ internal class Volants(private val d: Float) {
      * C'est pourquoi les nôtres se tiennent bas et bougent à peine, là où les
      * lucioles des Antilles traversent la clairière.
      */
+    // -------------------------------------------------- la grue cendrée
+
+    private val grueCorps = Color.parseColor("#A7B0B8")
+    private val grueRemiges = Color.parseColor("#4C555E")
+    private val grueBec = Color.parseColor("#2F3338")
+
+    /**
+     * Une aile longue, étroite et **en flèche vers l'arrière** : c'est elle
+     * qui sépare l'oiseau de l'avion. Ailes perpendiculaires au corps, cou
+     * droit devant et pattes droites derrière font une croix, et une croix
+     * dans le ciel ne se lit pas comme une bête.
+     *
+     * L'épaule à l'origine, le bout vers +Y.
+     */
+    private val grueAile = Path().apply {
+        moveTo(3.4f, 2f)
+        cubicTo(2.2f, 10f, 0.6f, 19f, -1.4f, 27.4f)
+        lineTo(-5.4f, 26.2f)
+        cubicTo(-4.4f, 18f, -3.2f, 9f, -2.8f, 2.2f)
+        close()
+    }
+
+    /** Le corps, de la queue pointue à l'épaule. Le cou se dessine après. */
+    private val grueCorps2 = Path().apply {
+        moveTo(6.5f, 0f)
+        cubicTo(6.5f, -1.9f, 3.5f, -2.3f, 0f, -2.1f)
+        lineTo(-11f, -0.9f)
+        lineTo(-11f, 0.9f)
+        lineTo(0f, 2.1f)
+        cubicTo(3.5f, 2.3f, 6.5f, 1.9f, 6.5f, 0f)
+        close()
+    }
+
+    /**
+     * Une grue cendrée vue d'en haut, le corps en ([x], [y]), la tête vers
+     * [angle], le battement décalé par [phase] : dans une volée, le coup
+     * d'aile court d'un oiseau à l'autre, il ne part pas ensemble.
+     *
+     * Ce qui la fait reconnaître n'est ni sa taille ni sa couleur, qu'on ne
+     * voit pas à cette hauteur : c'est la croix très allongée qu'elle fait,
+     * cou tendu devant et pattes droites derrière, sur des ailes longues et
+     * étroites. Une buse est deux fois plus large que longue ; une grue, non.
+     */
+    fun grue(canvas: Canvas, x: Float, y: Float, angle: Float, t: Float, phase: Float) {
+        canvas.save()
+        canvas.translate(x, y)
+        canvas.rotate(angle)
+        canvas.scale(d * KRANECH, d * KRANECH)
+        // Le coup d'aile d'une grue est ample et lent, remonté sec.
+        val battue = sin((t * 4.6f + phase).toDouble()).toFloat() * 15f
+        // Une grue qui passe est une silhouette, pas un oiseau : à cette
+        // hauteur on ne voit ni son gris, ni son cou rayé, ni le bout noir de
+        // ses ailes. Peinte en détail, elle devient un modèle réduit d'avion,
+        // et c'est exactement ce qu'elle était avant d'être aplatie.
+        p.color = grueRemiges
+        p.alpha = 222
+        // Les pattes, tendues loin derrière et serrées au point de n'en
+        // faire qu'une : deux traits parallèles, à cette taille, font une
+        // poutre d'avion.
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.5f
+        canvas.drawLine(-9f, 0f, -22f, 0f, p)
+        for (cote in floatArrayOf(1f, -1f)) {
+            canvas.save()
+            canvas.scale(1f, cote)
+            canvas.rotate(battue)
+            p.style = Paint.Style.FILL
+            canvas.drawPath(grueAile, p)
+            canvas.restore()
+        }
+        p.style = Paint.Style.FILL
+        canvas.drawPath(grueCorps2, p)
+        // Le cou tendu, puis le bec : le tiers de la longueur de la bête.
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.9f
+        canvas.drawLine(5f, 0f, 16.4f, 0f, p)
+        p.strokeWidth = 1f
+        canvas.drawLine(16f, 0f, 21f, 0f, p)
+        p.alpha = 255
+        canvas.restore()
+    }
+
     fun verLuisant(canvas: Canvas, x: Float, y: Float, eclat: Float) {
         if (eclat <= 0.02f) return
         p.style = Paint.Style.FILL
@@ -515,6 +597,8 @@ internal class Volants(private val d: Float) {
         const val SCHMUEWEL = 0.92f
         const val JOFFER = 0.82f
         const val PAIPERLEK = 0.92f
+        /** La grue vole haut : elle est dessinée plus petite qu'elle n'est. */
+        const val KRANECH = 0.54f
 
         /** L'angle, en degrés, de ([dx], [dy]) sur l'écran. */
         fun angle(dx: Float, dy: Float): Float =
@@ -524,12 +608,13 @@ internal class Volants(private val d: Float) {
          * La rotation à donner à une bête pour qu'elle aille vers
          * ([dx], [dy]).
          *
-         * Toutes sont dessinées la tête en haut, c'est-à-dire vers les y
-         * négatifs ; le quart de tour est ce qui sépare cet axe-là de celui
-         * de [angle], qui part vers la droite. Sans lui, elles volent de
-         * travers, ce qui ne se voit qu'une fois posées sur la carte.
+         * Toutes sont dessinées **la tête vers les x croissants**, l'axe que
+         * mesure [angle] : il n'y a donc pas de quart de tour à ajouter, et
+         * une bête qui en reçoit un vole de travers. `CapDesVolantsTest` le
+         * vérifie sur le bec du martin-pêcheur ; une bête nouvelle se dessine
+         * dans le même sens, sans quoi ce test la refuse.
          */
-        fun cap(dx: Float, dy: Float): Float = angle(dx, dy) + 90f
+        fun cap(dx: Float, dy: Float): Float = angle(dx, dy)
 
         /** De [a] vers [b] par le plus court chemin. */
         fun tourner(a: Float, b: Float, u: Float): Float {
