@@ -52,7 +52,7 @@ pages += imagier('À la ferme', 'Montre un dessin et dis son nom à voix haute.'
     "<b>À toi !</b> Comment s'appelle le bébé du cochon ? Et celui du mouton ?", f"{ph('kuck emol deen Trakter, wat ass dat e Badetti!')}<br>Regarde ce tracteur, quel engin !")
 
 # 6 la carte
-carte_du_numero('Bann', 'territoire communal', 'chassecroise', {1: 1, 3: 2})
+carte_du_numero('Bann', 'territoire communal', 'chassecroise', {3: 1})
 def nb(n, w, f): return f'<span class="chif">{n}</span><b class="mt">{w}</b><small>{f}</small>'
 assert 'bann'.count('n') == 2
 pages.append('<div class="ouv">' + bandeau(104, pos='0% 55%') + ouverture(GESTE[6], 'La carte du numéro', '') + '</div>' + carte_lue('bann', 134, 40, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))

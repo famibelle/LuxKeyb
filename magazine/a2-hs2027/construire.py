@@ -214,7 +214,7 @@ pages.append(rub('Mots croisés', 'Onze mots de la table', 'Sans article, et ave
  + boite(12, 170, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol + '</div><div><h3>Page 14, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grillex(True), f'width:56mm;height:{56*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
 # 15 la carte du numéro
-carte_du_numero('Forschett', 'fourchette', 'crossword', {3: 2})
+carte_du_numero('Forschett', 'fourchette', 'crossword', {3: 1})
 def couvert():
     """Le couvert vu de dessus : fourchette à gauche, couteau et cuillère à droite, verre en haut."""
     g = '#8496A8'; b = '#4A5A6A'

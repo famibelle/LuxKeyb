@@ -116,7 +116,7 @@ pages.append(croises('Onze mots pour se soigner', DEF, sol14))
 
 # 15 la carte
 LIEU = 'mellerdall_commun'
-carte_du_numero('Nerv', 'nerf', 'crossword', {3: 2})
+carte_du_numero('Nerv', 'nerf', 'crossword', {3: 1})
 pages.append(la_carte('a2-n02', 'Nerv', 'Nerv, et le Mullerthal', 'La cascade, le soir.', 'Nom masculin', 'Un nerf.', 'Kräizwuert', TROIS,
     "<p>Dans la vallée de l'Ernz noire, un pont de grès enjambe trois petites chutes d'eau : le Schiessentümpel. Un maçon de Christnach, Jean-Pierre Prommenschenkel, l'a bâti en quatre mois.</p><p>La rivière sert de limite : une rive est à Waldbillig, l'autre à Consdorf.</p><p style='margin:0'><b>À voir sur place :</b> le pont depuis le sentier d'en bas, la balustrade en bois, les rochers couverts de mousse.</p>",
     [('3', "chutes d'eau sous le pont."), ('1879', 'Le pont est bâti, de mars à juillet.'), ('1881', 'La route de la vallée est achevée.')],

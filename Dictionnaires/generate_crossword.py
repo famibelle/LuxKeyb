@@ -183,24 +183,57 @@ ACCEPTIONS_MAX = 3
 # un nombre de mots visé. La difficulté porte sur la rareté du vocabulaire, pas
 # sur la taille de la grille — celle-ci suit seulement le nombre de mots.
 #
-# Depuis la 73.2.0 la rareté est le rang du LOD, celui des cartes du carnet :
-# « Facile » ne demande que les mots des manuels A1 et A2, « Normal » les mots
-# communs (les 3 000 premiers), « Difficile » va jusqu'aux rares (9 000). Les
-# très rares n'entrent dans aucune grille : un mot qu'on ne connaît pas ne se
-# devine pas à sa définition. Les bornes sont cumulatives, comme l'étaient les
-# planchers de fréquence.
+# Depuis la 73.2.0 la rareté est le rang du LOD, celui des cartes du carnet.
+# Depuis la 79.0.0 chaque grille suit en plus une **répartition** par tranche de
+# vocabulaire (propriétaire, 2026-12-28), la même dans Kräizwuert et Wuertplaz :
+#
+#                 A1     A2   courants  rares
+#   Facile        80 %   20 %     –       –
+#   Normal        20 %   50 %    30 %     –
+#   Difficile     10 %   20 %    40 %    30 %
+#
+# A1 et A2 sont les mots des manuels de l'INLL tels que le LOD les marque. Le
+# LOD ne marque aucun B1 : « courants » (hors manuels, dans les 3 000 premiers)
+# en tient lieu, et rien à l'écran ne doit l'appeler B1. Les très rares
+# n'entrent pas dans Kräizwuert : un mot qu'on ne connaît pas ne se devine pas
+# à sa définition.
+#
+# `tranches` donne le nombre de mots de chaque tranche pour une grille pleine.
+# C'est un plafond pendant la construction ; [bien_repartie] vérifie ensuite
+# la grille telle qu'elle est sortie.
+RANG_COURANT = 3000
+RANG_RARE = 9000
+PARTS = {
+    1: {"A1": 0.80, "A2": 0.20},
+    2: {"A1": 0.20, "A2": 0.50, "courant": 0.30},
+    3: {"A1": 0.10, "A2": 0.20, "courant": 0.40, "rare": 0.30},
+}
 NIVEAUX = {
-    1: {"nom": "Facile", "niveau_lod_max": 1, "taille": 9, "mots": 8},
-    2: {"nom": "Normal", "rang_max": 3000, "taille": 10, "mots": 10},
-    3: {"nom": "Difficile", "rang_max": 9000, "taille": 11, "mots": 12},
+    1: {"nom": "Facile", "taille": 9, "mots": 8,
+        "tranches": {"A1": 6, "A2": 2}},
+    2: {"nom": "Normal", "taille": 10, "mots": 10,
+        "tranches": {"A1": 2, "A2": 5, "courant": 3}},
+    3: {"nom": "Difficile", "taille": 11, "mots": 12,
+        "tranches": {"A1": 1, "A2": 2, "courant": 5, "rare": 4}},
 }
 
 
-def admis(entree, reglage):
-    """Le mot du vivier [entree] entre-t-il au niveau [reglage] ?"""
-    if "niveau_lod_max" in reglage:
-        return entree["niv"] <= reglage["niveau_lod_max"]
-    return entree["rang"] <= reglage["rang_max"]
+def tranche(rang, niv, rang_max=RANG_RARE):
+    """La tranche de vocabulaire d'un mot du vivier, None au-delà de [rang_max]."""
+    if niv <= 1:
+        return ("A1", "A2")[niv]
+    if rang < RANG_COURANT:
+        return "courant"
+    return "rare" if rang < rang_max else None
+
+
+def bien_repartie(poses, niveau):
+    """La grille suit-elle la répartition de son niveau, à un mot près par tranche ?"""
+    compte = Counter(m["t"] for m in poses)
+    parts = PARTS[niveau]
+    return set(compte) <= set(parts) and all(
+        abs(compte[t] - part * len(poses)) <= 1 for t, part in parts.items())
+
 
 # Grilles livrées par niveau. Une partie en consomme une : cent grilles font
 # cent parties avant de revoir la première.
@@ -467,8 +500,7 @@ def construire_vivier(dico, table):
             "m": majuscule,
             "f": mot,
             "g": definition,
-            "rang": rang,
-            "niv": niv,
+            "t": tranche(rang, niv),
         })
 
     for motif, nombre in rejets.most_common():
@@ -476,11 +508,11 @@ def construire_vivier(dico, table):
 
     par_niveau = {}
     for niveau, reglage in NIVEAUX.items():
-        mots = [e for e in vivier if admis(e, reglage)]
+        mots = [e for e in vivier if e["t"] in reglage["tranches"]]
         par_niveau[niveau] = mots
-        borne = ("manuels A1-A2" if "niveau_lod_max" in reglage
-                 else f"rang ≤ {reglage['rang_max']}")
-        print(f"   ✅ {reglage['nom']:<10} {len(mots):>6} mots ({borne})")
+        compte = Counter(e["t"] for e in mots)
+        detail = ", ".join(f"{t} {compte[t]}" for t in reglage["tranches"])
+        print(f"   ✅ {reglage['nom']:<10} {len(mots):>6} mots ({detail})")
     return par_niveau
 
 
@@ -535,13 +567,19 @@ def _placement_valide(grille, sens, mot, ligne, colonne, horizontal, taille):
     return croisements
 
 
-def _construire_une_grille(vivier, usages, rng, reglage):
+def _construire_une_grille(vivier, usages, rng, reglage, impose=None):
     """Pose des mots un à un, chacun croisant un mot déjà posé.
 
     Le premier mot est posé au milieu, horizontalement. Les suivants sont tirés
     au sort et essayés à tous leurs croisements possibles, dans un ordre
     lui-même mélangé : sans cela, la grille se déploie toujours dans le même
     coin et les cent grilles d'un niveau se ressemblent.
+
+    Chaque mot est tiré d'abord par sa tranche, au prorata des places qui lui
+    restent, puis dans la tranche : tirer dans tout le vivier rendrait la
+    répartition au nombre de mots de chaque tranche, donc aux plus rares.
+
+    [impose] est une entrée qui doit figurer dans la grille : elle l'amorce.
     """
     taille = reglage["taille"]
     cible = reglage["mots"]
@@ -555,7 +593,19 @@ def _construire_une_grille(vivier, usages, rng, reglage):
     longs = [e for e in disponibles if len(e["m"]) >= min(7, LONGUEUR_MAX)]
     if not longs:
         return None
-    amorce = rng.choice(longs)
+    restent = dict(reglage["tranches"])
+    par_tranche = {t: [e for e in disponibles if e["t"] == t] for t in restent}
+
+    def tirer(listes):
+        ouvertes = [t for t in restent if restent[t] and listes[t]]
+        if not ouvertes:
+            return None
+        choisie = rng.choices(ouvertes, [restent[t] for t in ouvertes])[0]
+        return rng.choice(listes[choisie])
+
+    amorce = impose or tirer({t: [e for e in longs if e["t"] == t] for t in restent})
+    if amorce is None:
+        return None
 
     grille = {}
     # Sens des mots qui passent par chaque case : une case ne peut porter qu'un
@@ -573,7 +623,9 @@ def _construire_une_grille(vivier, usages, rng, reglage):
             "r": ligne, "c": colonne,
             "d": "H" if horizontal else "V",
             "m": entree["m"], "f": entree["f"], "g": entree["g"],
+            "t": entree["t"],
         })
+        restent[entree["t"]] -= 1
 
     depart = (taille - len(amorce["m"])) // 2
     poser(amorce, taille // 2, depart, True)
@@ -584,7 +636,9 @@ def _construire_une_grille(vivier, usages, rng, reglage):
     for _ in range(TENTATIVES_PAR_MOT):
         if len(poses) >= cible:
             break
-        entree = rng.choice(disponibles)
+        entree = tirer(par_tranche)
+        if entree is None:
+            break
         mot = entree["m"]
         if mot in utilises:
             continue
@@ -615,7 +669,7 @@ def _construire_une_grille(vivier, usages, rng, reglage):
                 prefixes.add(prefixe)
                 break
 
-    if len(poses) < MOTS_MIN_LIVRABLE:
+    if len(poses) < MOTS_MIN_LIVRABLE or not bien_repartie(poses, reglage["niveau"]):
         return None
 
     # Recadrage sur les cases réellement écrites : une grille posée au milieu
@@ -686,6 +740,62 @@ def construire_grilles(par_niveau, rng):
               f"{len(usages)} formes distinctes employées")
 
     return grilles
+
+
+def mots_du_magazine(jeu):
+    """Les cartes que Wuertschatz annonce « à gagner dans » [jeu], en français.
+
+    Lues là où chaque numéro les déclare (`carte_du_numero` de son
+    construire.py) : un numéro paru ne se corrige plus, ses mots doivent donc
+    rester dans les grilles. Le jeu porte ici le nom de son actif.
+    """
+    if LANGUE != "fr":
+        return []
+    dossier = Path(__file__).resolve().parent.parent / "magazine"
+    motif = re.compile(
+        r"""^carte_du_numero\('([^']+)', (?:'[^']*'|"[^"]*"), '(\w+)'""", re.M)
+    return sorted({mot for f in dossier.glob("*/construire.py")
+                   for mot, j in motif.findall(f.read_text(encoding="utf-8")) if j == jeu})
+
+
+def contient(grille, mots):
+    return any(m["f"] in mots for m in grille["mots"])
+
+
+def garantir_mots(grilles, vivier, promis, rng, niveaux, plafond, acceptable):
+    """Remplace des grilles jusqu'à ce que chaque mot [promis] figure dans l'une.
+
+    Chaque mot manquant amorce une grille neuve, au niveau le plus facile qui
+    admet sa tranche ; elle en remplace une tirée au sort qui ne porte aucun
+    mot promis. [acceptable] dit si la candidate vaut celle qu'elle remplace.
+    """
+    par_forme = {e["f"]: e for e in vivier}
+    for mot in promis:
+        if any(contient(g, {mot}) for g in grilles):
+            continue
+        entree = par_forme.get(mot)
+        niveau = entree and min((n for n, r in niveaux.items()
+                                 if entree["t"] in r["tranches"]), default=None)
+        if not niveau:
+            print(f"   ❌ mot du magazine « {mot} » : absent du vivier")
+            return grilles, False
+        libres = [i for i, g in enumerate(grilles)
+                  if g["l"] == niveau and not contient(g, promis)]
+        i = rng.choice(libres)
+        usages = Counter(m["m"] for j, g in enumerate(grilles)
+                         if j != i and g["l"] == niveau for m in g["mots"])
+        disponibles = [e for e in vivier if usages[e["m"]] < plafond]
+        for _ in range(600):
+            candidate = _construire_une_grille(
+                disponibles, usages, rng, dict(niveaux[niveau], niveau=niveau), entree)
+            if candidate and acceptable(candidate):
+                grilles[i] = candidate
+                print(f"   📰 mot du magazine « {mot} » : grille {i} remplacée")
+                break
+        else:
+            print(f"   ❌ mot du magazine « {mot} » : aucune grille en 600 essais")
+            return grilles, False
+    return grilles, True
 
 
 def _suites(grille):
@@ -800,6 +910,21 @@ def _dun_seul_tenant(mots):
     return len(atteints) == len(mots)
 
 
+def sans_tranches(grilles):
+    """Les grilles au format de l'application : la tranche ne sert qu'ici."""
+    return [dict(g, mots=[{c: v for c, v in m.items() if c != "t"} for m in g["mots"]])
+            for g in grilles]
+
+
+def imprimer_repartition(grilles):
+    """La part de chaque tranche, niveau par niveau, telle qu'elle est livrée."""
+    for niveau, reglage in NIVEAUX.items():
+        compte = Counter(m["t"] for g in grilles if g["l"] == niveau for m in g["mots"])
+        total = sum(compte.values()) or 1
+        detail = " · ".join(f"{t} {compte[t] / total:.0%}" for t in PARTS[niveau])
+        print(f"   📊 {reglage['nom']:<10} {detail}")
+
+
 def sauvegarder(grilles, attribution_lod):
     """Écrit l'actif, après copie horodatée de la version précédente."""
     print("\n💾 ÉCRITURE DE L'ACTIF")
@@ -818,7 +943,7 @@ def sauvegarder(grilles, attribution_lod):
         # Les crédits voyagent dans l'actif, comme pour les autres jeux : les
         # mots, leur rang et les définitions sont ceux du LOD (73.2.0).
         "attribution": list(attribution_lod),
-        "grilles": grilles,
+        "grilles": sans_tranches(grilles),
     }
     with open(CHEMIN_GRILLES, "w", encoding="utf-8") as f:
         json.dump(charge, f, ensure_ascii=False, separators=(",", ":"))
@@ -859,6 +984,14 @@ def main():
         print("\n❌ Aucune grille produite, rien n'est écrit.")
         return 1
 
+    grilles, promesses = garantir_mots(
+        grilles, par_niveau[3], mots_du_magazine("crossword"), rng, NIVEAUX,
+        MAX_GRILLES_PAR_MOT, lambda g: len(g["mots"]) == NIVEAUX[g["l"]]["mots"])
+    if strict and not promesses:
+        print("\n❌ Mode strict : un mot annoncé par le magazine n'est dans aucune grille.")
+        return 1
+
+    imprimer_repartition(grilles)
     if not valider(grilles):
         print("\n❌ Validation échouée, rien n'est écrit.")
         return 1

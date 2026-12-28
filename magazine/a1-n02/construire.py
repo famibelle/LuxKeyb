@@ -118,7 +118,7 @@ sol14 = (S('Page 3', 'Sorry, ass dee Stull nach fräi? · Ech wënschen Iech e g
 pages.append(croises('Dix mots du restaurant', DEF, sol14))
 
 # 15 la carte
-carte_du_numero('Event', 'événement', 'chassecroise', {2: 1, 3: 1})
+carte_du_numero('Event', 'événement', 'chassecroise', {3: 1})
 pages.append(la_carte('a1-n02', 'Event', 'Event, et le Napoleonsgaart', 'Napoleonsgaart, le soir.', 'Nom masculin ou neutre', 'Un événement.', 'Wuertplaz', TROIS,
     "<p>Le Napoleonsgaart est une colline de la commune de Rambrouch, dans l'ouest du pays, près de Schwiedelbrouch.</p><p>Son nom veut dire « jardin de Napoléon ». On raconte que des arbres y ont été plantés en 1811, sur ordre de l'empereur, pour fêter la naissance de son fils.</p><p style='margin:0'><b>À voir sur place :</b> la tour de pierre du sommet. C'est un château d'eau. Longtemps, on a cru que cette colline était la plus haute du pays.</p>",
     [('1811', 'La naissance du fils de Napoléon.'), ('1928', "Le château d'eau est construit."), ('1952', "La colline perd son titre de point le plus haut du pays.")],

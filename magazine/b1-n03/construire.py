@@ -115,7 +115,7 @@ pages.append(croises_b1(CLUE, S('Page 3', f'{FEUIL[3][0]} (plus de chargeur) et 
 
 # 15 la carte
 LIEU = 'neimenster_commun'
-carte_du_numero('Hit', 'succès (commercial)', 'chassecroise', {1: 1, 2: 1})
+carte_du_numero('Hit', 'succès (commercial)', 'chassecroise', {3: 2})
 pages.append(la_carte('b1-n03', 'Hit', 'Hit, et neimënster', 'Neimënster, au Grund.', 'Nom masculin', 'Un succès.', 'Wuertplaz', TROIS,
     "<p>Au fond de la vallée, dans le quartier du Grund, des moines bénédictins ont bâti leur abbaye. Plus tard, l'endroit a servi de prison, et pour longtemps.</p><p>Depuis 2004, on y entre pour le plaisir : c'est un centre culturel, avec des concerts, des débats et des expositions gratuites.</p><p style='margin:0'><b>À voir sur place :</b> l'ancienne abbaye, et la vieille ville tout en haut du rocher.</p>",
     [('2004', "L'ancienne prison devient un centre culturel."), ('0 €', 'le prix de ses expositions.'), ('3', 'lettres : difficile de faire plus court.')],

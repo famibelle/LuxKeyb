@@ -113,7 +113,7 @@ pages.append(croises('Onze mots pour le sport', DEF, sol14))
 
 # 15 la carte
 LIEU = 'felsmillen_commun'
-carte_du_numero('Sprint', 'sprint', 'chassecroise', {2: 2})
+carte_du_numero('Sprint', 'sprint', 'chassecroise', {3: 1})
 pages.append(la_carte('a2-n05', 'Sprint', "Sprint, et les rochers d'Echternach", 'Une gorge, un soir de mai.', 'Nom masculin', 'Le sprint.', 'Wuertplaz', TROIS,
     "<p>La carte montre les Felsmillen, une gorge près d'Echternach. Dans leur nom tournent des moulins.</p><p>Dans les rochers des environs, on a taillé des meules pendant des siècles, du Moyen Âge au XIXe. La pierre, elle, n'a jamais été pressée.</p><p style='margin:0'><b>À voir sur place :</b> les parois couvertes de mousse, depuis le sentier E1. On y marche. Le sprint attendra un sol plus plat.</p>",
     [('698', 'Willibrord fonde Echternach.'), ('XIXe', 'le siècle des dernières meules.'), ('E1', 'le sentier des rochers.')],

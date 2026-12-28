@@ -158,7 +158,7 @@ pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Sans article, et avec
 # 15 dire pourquoi
 VE = lambda p, v, f: (lod(p), f'<p style="font-size:16pt;margin:0"><b>{(p[0].upper()+p[1:])[:-len(v)]}<span class="vb">{v}</span></b></p><p style="color:#33475C;margin-bottom:3.4mm">{f}</p>')[1]
 lod("d'Waasser am Séi ass kristallkloer")
-carte_du_numero('Safe', 'coffre-fort', 'crossword', {3: 2})
+carte_du_numero('Safe', 'coffre-fort', 'crossword', {3: 1})
 pages.append(rub('La carte du numéro', 'Safe, et le lac', h=96, pos='50% 30%')
  + carte_lue('safe', 138, 36, 46, ('force', 'scene', 'nature', 'jeu', 'etoiles'))
  + legende(107, [('Le nombre : 4', 'Ses quatre lettres.'), ('La scène', 'Le lac, le soir.'), ('Nom masculin', '<b class="lb">de Safe</b>'), ('Le jeu', 'Kräizwuert, Difficile.'), ('Trois étoiles', 'Rare.')], '10.4pt')

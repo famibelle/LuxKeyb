@@ -215,7 +215,7 @@ pages.append(rub('Mots croisés', 'Douze phrases à trou', "Trouvez le mot qui m
  + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol + '</div><div>' + sol2 + '<h3>Page 14, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(62, 44*LX/HX):.1f}mm;height:{min(62, 44*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
 
 # 15 la carte du numéro
-carte_du_numero('Braderie', 'braderie', 'chassecroise', {1: 1})
+carte_du_numero('Braderie', 'braderie', 'chassecroise', {3: 1})
 assert article('Braderie') == "d'Braderie"; SURS.add("d'Braderie"); SURS.add('Well'); mot('well')
 LEG = [('Le nombre : 8', 'Ses huit lettres.'), ('La scène', 'Le Grund, la nuit.'), ('Nom féminin', LB("d'Braderie")), ('Le jeu', 'Wuertplaz, Facile.'), ('Quatre étoiles', 'Très rare.')]
 DATES = [('1606', "Les moines commencent leur nouvelle abbaye."), ('1994', "L'UNESCO inscrit les vieux quartiers et les fortifications au patrimoine mondial."), ('2004', "L'abbaye rouvre : c'est un centre culturel.")]

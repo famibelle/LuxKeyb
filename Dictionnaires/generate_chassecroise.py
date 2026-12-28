@@ -38,13 +38,14 @@ Quatre choix qui décident de la qualité des grilles :
    contrainte n'est pas chère — mais elle n'est pas gratuite, et surtout elle
    ne se voit pas à l'œil sur un JSON valide.
 
-2. **La difficulté porte sur la géométrie, pas sur la rareté du vocabulaire.**
-   Les mots étant affichés, leur rareté n'a plus rien à voir avec la
-   difficulté du jeu : ce qui la fait, c'est le nombre de mots de même longueur
-   (une longueur unique désigne son emplacement toute seule) et la taille de la
-   grille. Une seule borne de rang, donc, à `RANG_MAX` pour les trois niveaux,
-   sur le vivier du LOD (73.3.0 ; jusque-là, un plancher de fréquence du
-   corpus).
+2. **La difficulté porte sur la géométrie, le vocabulaire suit le niveau.**
+   Les mots étant affichés, leur rareté ne rend pas la grille plus dure : ce
+   qui la rend dure, c'est le nombre de mots de même longueur (une longueur
+   unique désigne son emplacement toute seule) et la taille de la grille.
+   Mais ce sont les mots que le joueur apprend et gagne : depuis la 79.0.0
+   chaque niveau suit la répartition de Kräizwuert (`PARTS`), pour que
+   « Facile » donne vraiment des mots de débutant. Jusque-là, 78 % des mots de
+   chaque niveau étaient hors des manuels A1 et A2.
 
 3. **La glose est la récompense, pas l'indice.** Elle n'est pas affichée avant
    le placement, seulement quand le mot est verrouillé — donc deux filtres de
@@ -96,6 +97,12 @@ from generate_crossword import (
     charger_vivier_lod,
     sans_noms_propres,
     est_nom_propre_lod,
+    contient,
+    garantir_mots,
+    imprimer_repartition,
+    mots_du_magazine,
+    sans_tranches,
+    tranche,
 )
 
 if sys.platform.startswith('win'):
@@ -112,16 +119,12 @@ DOSSIER_BACKUPS = Path(__file__).resolve().parent / "backups"
 # exécutions sur les mêmes actifs doivent produire le même fichier.
 GRAINE = 20260907
 
-# Borne de rang unique sur le vivier du LOD. Voir le point 2 de l'en-tête : la
-# difficulté ne passe pas par la rareté, donc rien ne justifie trois bornes.
-# Elle dépasse celle de Kräizwuert (9 000) d'une tranche de très rares : la
-# nuit de l'album des paysages ne s'atteint que par eux, et Wuertplaz est le
-# jeu qui la remplit (`garantir_cases`). Mesuré à la 73.3.0, la tranche
-# 9 000–10 500 en donne environ un mot sur six, comme le corpus le faisait
-# (19 %).
+# La tranche « rare » de Wuertplaz va plus loin que celle de Kräizwuert (9 000),
+# d'une tranche de très rares : la nuit de l'album des paysages ne s'atteint
+# que par eux, et Wuertplaz est le jeu qui la remplit (`garantir_cases`).
 RANG_MAX = 10500
 
-# Les trois niveaux, gradués sur la seule géométrie.
+# Les trois niveaux, gradués sur la géométrie, avec leur répartition de mots.
 #
 # `collisions` est la part visée de mots qui partagent leur longueur avec un
 # autre mot de la même grille. C'est *la* mesure de difficulté d'un
@@ -131,9 +134,12 @@ RANG_MAX = 10500
 # qui passent l'unicité, on garde la plus proche. Une borne dure aurait fait
 # échouer des niveaux entiers sans rien apporter.
 NIVEAUX = {
-    1: {"nom": "Facile", "taille": 9, "mots": 7, "collisions": 0.25},
-    2: {"nom": "Normal", "taille": 10, "mots": 10, "collisions": 0.55},
-    3: {"nom": "Difficile", "taille": 11, "mots": 13, "collisions": 0.85},
+    1: {"nom": "Facile", "taille": 9, "mots": 7, "collisions": 0.25,
+        "tranches": {"A1": 6, "A2": 1}},
+    2: {"nom": "Normal", "taille": 10, "mots": 10, "collisions": 0.55,
+        "tranches": {"A1": 2, "A2": 5, "courant": 3}},
+    3: {"nom": "Difficile", "taille": 11, "mots": 13, "collisions": 0.85,
+        "tranches": {"A1": 1, "A2": 3, "courant": 5, "rare": 4}},
 }
 
 GRILLES_PAR_NIVEAU = 100
@@ -152,12 +158,10 @@ MAX_GRILLES_PAR_MOT = 3
 # autre graine ne faisait que déplacer le manque vers d'autres langues.
 # `garantir_cases` répare donc après coup, grille par grille.
 PLANCHER_CASES = 3
-REPARATIONS_MAX = 40
+# 40 jusqu'à la 78 ; avec 30 % de rares au seul niveau Difficile (79.0.0), le
+# tirage laisse plus de cases à compléter.
+REPARATIONS_MAX = 150
 ESSAIS_PAR_REPARATION = 600
-# Combien de fois les mots de la case en manque sont recopiés dans le vivier
-# d'une grille de remplacement : sans ce poids, une grille de dix mots n'en
-# tire un qu'une fois sur trente.
-POIDS_CASE_EN_MANQUE = 25
 
 # Nombre de solutions au-delà duquel on cesse de chercher : deux suffisent à
 # rejeter la grille, et énumérer les suivantes ne dirait rien de plus.
@@ -213,7 +217,7 @@ def construire_vivier(dico, table):
     rejets = Counter()
     vivier = []
 
-    for mot, (rang, _niv) in dico.items():
+    for mot, (rang, niv) in dico.items():
         if rang > RANG_MAX:
             rejets["trop rare"] += 1
             continue
@@ -257,7 +261,7 @@ def construire_vivier(dico, table):
             "m": majuscule,
             "f": mot,
             "g": recompense,
-            "rang": rang,
+            "t": tranche(rang, niv, RANG_MAX + 1),
         })
 
     for motif, nombre in rejets.most_common():
@@ -371,6 +375,7 @@ def construire_grilles(vivier, rng):
     grilles = []
     for niveau, base in NIVEAUX.items():
         reglage = dict(base, niveau=niveau)
+        du_niveau = [e for e in vivier if e["t"] in base["tranches"]]
         usages = Counter()
         produites = 0
         rejets_unicite = 0
@@ -379,9 +384,11 @@ def construire_grilles(vivier, rng):
         for _ in range(GRILLES_PAR_NIVEAU):
             meilleure = None
             meilleur_score = None
+            # Les usages ne bougent qu'une fois la grille choisie.
+            disponibles = _disponibles(du_niveau, usages)
             for _ in range(ESSAIS_PAR_GRILLE):
                 candidate = _construire_une_grille(
-                    _disponibles(vivier, usages), usages, rng, reglage)
+                    disponibles, usages, rng, reglage)
                 if candidate is None:
                     continue
                 if not solution_unique(candidate):
@@ -482,40 +489,75 @@ def champs_prevus(vivier):
     return champ
 
 
-def garantir_cases(grilles, vivier, rng):
+def traduits_partout():
+    """Les formes glosées dans les quatre langues.
+
+    Les blasons ne se calculent que sur les grilles françaises : une case que le
+    français remplit d'un mot sans glose portugaise reste vide en portugais.
+    """
+    tables = []
+    for suffixe in ("", "_de", "_en", "_pt"):
+        chemin = generate_crossword.RACINE_ASSETS / f"luxemburgish_translations{suffixe}.json"
+        tables.append(json.loads(chemin.read_text(encoding="utf-8"))["translations"])
+    return set.intersection(*(set(t) for t in tables))
+
+
+def equilibrer(vivier, cases, case_de, comptent):
+    """Le vivier où chaque case de l'album pèse le même poids chez les rares.
+
+    Une grille Difficile ne prend que quatre rares (79.0.0). Tirés au hasard,
+    ils iraient surtout aux lieux de la ville, qui ont dix fois plus de mots,
+    et laisseraient des dizaines de cases vides. Chaque mot rare est donc
+    recopié en raison inverse du nombre de mots de sa case. Les autres
+    tranches ne changent pas.
+    """
+    par_case = defaultdict(list)
+    for e in vivier:
+        if e["t"] == "rare" and comptent(e["f"]) and case_de(e["f"]) in cases:
+            par_case[case_de(e["f"])].append(e)
+    if not par_case:
+        return vivier
+    cible = max(len(l) for l in par_case.values())
+    copies = []
+    for liste in par_case.values():
+        copies += liste * (cible // len(liste) - 1)
+    return vivier + copies
+
+
+def _ecart(grille):
+    """La distance de la grille au taux de collision visé par son niveau."""
+    return abs(taux_de_collision(grille) - NIVEAUX[grille["l"]]["collisions"])
+
+
+def garantir_cases(grilles, vivier, rng, cases, case_de, comptent, promis=()):
     """Remplace des grilles jusqu'à ce que chaque case de l'album tienne son plancher.
 
     Rend (grilles, vrai si toutes les cases le tiennent). Une case se calcule
     comme dans l'application : `scripts/sel_des_lieux.tirage_des_cases`.
 
     Pour une case en manque, on reconstruit une grille tirée au sort, au même
-    niveau, en pesant sur les mots de cette case. Le remplacement n'est gardé
+    niveau, à partir d'un mot de cette case. Le remplacement n'est gardé
     que si : sa solution est unique ; il apporte à la case un mot qu'aucune
     grille ne donnait ; aucune case ne repasse sous le plancher ; et son taux de
     collision n'est pas plus loin de la cible que la pire grille de son niveau,
-    pour que la réparation ne dégrade pas la difficulté.
+    pour que la réparation ne dégrade pas la difficulté. Une grille qui porte
+    un mot [promis] par le magazine n'est jamais remplacée. Seuls les mots que
+    [comptent] accepte remplissent une case.
     """
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-    import sel_des_lieux
-    cases, case_de = sel_des_lieux.tirage_des_cases(champ_de_tete=champs_prevus(vivier))
-
     def compter(liste):
         vus, n = set(), Counter()
         for g in liste:
             for m in g["mots"]:
-                if m["f"] not in vus:
+                if m["f"] not in vus and comptent(m["f"]):
                     vus.add(m["f"])
                     n[case_de(m["f"])] += 1
         return n
-
-    def ecart(g):
-        return abs(taux_de_collision(g) - NIVEAUX[g["l"]]["collisions"])
 
     print("\n🗺️  CASES DE L'ALBUM DES PAYSAGES")
     print("-" * 45)
     pire_ecart = {}
     for g in grilles:
-        pire_ecart[g["l"]] = max(pire_ecart.get(g["l"], 0), ecart(g))
+        pire_ecart[g["l"]] = max(pire_ecart.get(g["l"], 0), _ecart(g))
 
     for _ in range(REPARATIONS_MAX):
         n = compter(grilles)
@@ -527,26 +569,30 @@ def garantir_cases(grilles, vivier, rng):
         compte, case = manques[0]
         formes = {m["f"] for g in grilles for m in g["mots"]}
         cibles = [e for e in vivier
-                  if case_de(e["f"]) == case and e["f"] not in formes]
+                  if case_de(e["f"]) == case and comptent(e["f"])
+                  and e["f"] not in formes]
         if not cibles:
             print(f"   ❌ case {case[0]}:{case[1]} : {compte} mots, "
                   "et aucun autre mot du vivier n'y mène")
             return grilles, False
-        biaise = vivier + cibles * POIDS_CASE_EN_MANQUE
+        # La grille neuve part d'un mot de la case (79.0.0). Jusque-là il était
+        # seulement favorisé au tirage, ce qui échouait quand deux ou trois
+        # mots seulement mènent à la case.
         remplacee = None
         for _ in range(ESSAIS_PAR_REPARATION):
-            i = rng.randrange(len(grilles))
+            entree = rng.choice(cibles)
+            i = rng.choice([i for i, g in enumerate(grilles)
+                            if entree["t"] in NIVEAUX[g["l"]]["tranches"]
+                            and not contient(g, promis)])
             niveau = grilles[i]["l"]
             usages = Counter(m["m"] for j, g in enumerate(grilles)
                              if j != i and g["l"] == niveau for m in g["mots"])
             candidate = _construire_une_grille(
-                _disponibles(biaise, usages), usages, rng,
-                dict(NIVEAUX[niveau], niveau=niveau))
-            if candidate is None or not any(
-                    case_de(m["f"]) == case and m["f"] not in formes
-                    for m in candidate["mots"]):
+                _disponibles(vivier, usages), usages, rng,
+                dict(NIVEAUX[niveau], niveau=niveau), entree)
+            if candidate is None:
                 continue
-            if ecart(candidate) > pire_ecart[niveau]:
+            if _ecart(candidate) > pire_ecart[niveau]:
                 continue
             if not solution_unique(candidate):
                 continue
@@ -669,7 +715,7 @@ def sauvegarder(grilles, attribution_lod):
         # Les crédits voyagent dans l'actif, comme pour les autres jeux : les
         # mots, leur rang et les gloses sont ceux du LOD (73.3.0).
         "attribution": list(attribution_lod),
-        "grilles": grilles,
+        "grilles": sans_tranches(grilles),
     }
     with open(CHEMIN_GRILLES, "w", encoding="utf-8") as f:
         json.dump(charge, f, ensure_ascii=False, separators=(",", ":"))
@@ -712,17 +758,35 @@ def main():
         print("\n❌ Vivier trop maigre pour construire des grilles.")
         return 1
 
-    grilles = construire_grilles(vivier, rng)
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    import sel_des_lieux
+    cases, case_de = sel_des_lieux.tirage_des_cases(champ_de_tete=champs_prevus(vivier))
+    partout = traduits_partout() if langue == "fr" else None
+
+    def comptent(mot):
+        return partout is None or mot in partout or mot.lower() in partout
+
+    grilles = construire_grilles(equilibrer(vivier, set(cases), case_de, comptent), rng)
     if not grilles:
         print("\n❌ Aucune grille produite, rien n'est écrit.")
         return 1
 
-    grilles, cases_tenues = garantir_cases(grilles, vivier, rng)
+    promis = mots_du_magazine("chassecroise")
+    pire = {n: max(_ecart(g) for g in grilles if g["l"] == n) for n in NIVEAUX}
+    grilles, promesses = garantir_mots(
+        grilles, vivier, promis, rng, NIVEAUX, MAX_GRILLES_PAR_MOT,
+        lambda g: _ecart(g) <= pire[g["l"]] and solution_unique(g))
+    if strict and not promesses:
+        print("\n❌ Mode strict : un mot annoncé par le magazine n'est dans aucune grille.")
+        return 1
+
+    grilles, cases_tenues = garantir_cases(grilles, vivier, rng, cases, case_de, comptent, promis)
     if strict and not cases_tenues:
         print("\n❌ Mode strict : une case de l'album des paysages reste "
               "sous son plancher, rien n'est écrit.")
         return 1
 
+    imprimer_repartition(grilles)
     if not valider(grilles):
         print("\n❌ Validation échouée, rien n'est écrit.")
         return 1

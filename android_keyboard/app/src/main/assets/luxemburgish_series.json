@@ -60,6 +60,7 @@
   "cigarette",
   "cle",
   "coeur",
+  "coffre",
   "colle",
   "coucher_soleil",
   "couple",
@@ -143,7 +144,6 @@
   "oeuf",
   "oeuf_paques",
   "oignon",
-  "or",
   "ordinateur",
   "oreille",
   "pain",
@@ -223,9 +223,9 @@
  "exclus": {
   "aspirateur": {
    "Staubsauger": [
-    "fr",
     "de",
-    "en"
+    "en",
+    "pt"
    ]
   },
   "balance": {
@@ -236,12 +236,6 @@
   "calcul": {
    "Calcul": [
     "fr"
-   ]
-  },
-  "coffre": {
-   "Safe": [
-    "de",
-    "en"
    ]
   },
   "coquelicot": {
@@ -296,13 +290,19 @@
     "de"
    ]
   },
+  "or": {
+   "Gold": [
+    "de",
+    "en"
+   ]
+  },
   "orage": {
    "Donner": [
     "de"
    ]
   }
  },
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "langues": [
   "fr",
   "de",

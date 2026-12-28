@@ -49,7 +49,7 @@ pages += imagier('Au bord du lac', 'Montre un dessin et dis son nom à voix haut
     "<b>À toi !</b> Qui fait « coin-coin » ? Et qui porte sa maison sur le dos ?", f"{ph('beim Weier quaken d' + chr(39) + 'Inten och')}<br>Près de l'étang, les canards cancanent aussi.")
 
 # 6 la carte
-carte_du_numero('Pull', "flaque (d'eau)", 'chassecroise', {3: 3})
+carte_du_numero('Pull', "flaque (d'eau)", 'chassecroise', {3: 1})
 def nb(n, w, f): return f'<span class="chif">{n}</span><b class="mt">{w}</b><small>{f}</small>'
 pages.append('<div class="ouv">' + bandeau(104, pos='0% 55%') + ouverture(GESTE[6], 'La carte du numéro', '') + '</div>' + carte_lue('pull', 134, 40, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
  + legende(118, [('Le nombre : 4', 'P, U, L, L.'), ('La scène', "Un soir près de l'eau."), ('Le mot', 'Lis-le fort !'), ('Le jeu', 'Wuertplaz.'), ('Trois étoiles', 'Elle est rare.')])

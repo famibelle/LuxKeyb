@@ -105,7 +105,7 @@ pages.append(croises_b1(CLUE, S('Page 3', f'{FEUIL[0][0]} (le pic) et {FEUIL[2][
 
 # 15 la carte
 LIEU = 'ourdall_commun'
-carte_du_numero('Ära', 'ère', 'chassecroise', {1: 2})
+carte_du_numero('Ära', 'ère', 'chassecroise', {3: 3})
 pages.append(la_carte('b1-n04', 'Ära', "Ära, et la vallée de l'Our", "La vallée de l'Our.", 'Nom féminin', "L'ère.", 'Wuertplaz', TROIS,
     "<p>L'Our dessine la frontière avec l'Allemagne, au fond d'une vallée étroite et boisée. Elle finit sa course dans la Sûre.</p><p>Une moule d'eau douce y vit encore : la moule perlière. C'est la dernière population du pays, et elle ne supporte que l'eau propre.</p><p style='margin:0'><b>À voir sur place :</b> la promenade de Vianden à Stolzembourg, avec ses passerelles de bois au bord du rocher.</p>",
     [('78 km', "la longueur de l'Our."), ('2005', 'création du Naturpark Our.'), ('420 km²', 'pour huit communes.')],

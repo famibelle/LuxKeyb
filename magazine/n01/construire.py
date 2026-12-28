@@ -111,7 +111,7 @@ pages.append('<i data-titre="Les animaux, suite" hidden=""></i>' + '<img src="..
 
 # 6 la carte
 CIELC = [('soleil', 'de Moien', 'le matin', SOLEIL), ('lune', 'den Owend', 'le soir', NUIT)]      # une carte rare est toujours peinte le soir
-carte_du_numero('Helm', 'casque', 'chassecroise', {2: 1, 3: 1})
+carte_du_numero('Helm', 'casque', 'chassecroise', {3: 2})
 lod('fuert dach mam Lift erop!')
 pages.append('<div class="ouv">' + bandeau(104, pos='0% 20%') + ouverture(GESTE[6], 'La carte du numéro', '') + '</div>' + carte_lue('helm', 134, 40, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
  + legende(118, [('Le nombre : 4', 'H, E, L, M.'), ('La scène', 'Le Pfaffenthal.'), ('Le mot', 'Lis-le fort !'), ('Le jeu', 'Wuertplaz.'), ('Trois étoiles', 'Elle est rare.')])

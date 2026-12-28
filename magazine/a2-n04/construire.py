@@ -108,7 +108,7 @@ pages.append(croises('Onze mots de la maison', DEF, sol14))
 
 # 15 la carte
 LIEU = 'esch_sauer_commun'
-carte_du_numero('Zonk', 'clôture', 'crossword', {3: 3})
+carte_du_numero('Zonk', 'clôture', 'crossword', {3: 1})
 pages.append(la_carte('a2-n04', 'Zonk', 'Zonk, et Esch-sur-Sûre', 'Le bord de la Sûre.', 'Nom masculin', 'La clôture.', 'Kräizwuert', TROIS,
     "<p>À Esch, la rivière fait presque le tour du village : elle lui sert de clôture. Sur le rocher du milieu, des seigneurs ont bâti leur château vers 927.</p><p>Quand la famille s'éteint, on partage l'héritage. Les pierres du château finissent, elles aussi, par déménager : on vient s'y servir comme dans une carrière.</p><p style='margin:0'><b>À voir sur place :</b> les ruines, en accès libre, par les escaliers. Le souffle est à votre charge.</p>",
     [('927', 'environ : le premier château.'), ('1292', "Mort du dernier seigneur, Gottfried IV."), ('2006', "Les ruines passent à l'État.")],

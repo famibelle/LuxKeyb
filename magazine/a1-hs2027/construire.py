@@ -189,7 +189,7 @@ pages.append(rub('Mots croisés', 'Dix mots de janvier', 'Les accents comptent :
  + boite(12, 180, 186, 100, '<h2>Les solutions</h2><div class="solp"><div>' + sol + '</div><div><h3>Page 14, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grillex(True), f'width:52mm;height:{52*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
 # 15 la carte du numéro
-carte_du_numero('Merci', 'remerciement', 'chassecroise', {1: 1, 3: 1})
+carte_du_numero('Merci', 'remerciement', 'chassecroise', {3: 1})
 lod('villmools Merci, du bass en Engel!')
 pages.append(rub('La carte du numéro', 'Merci, et le Dumontshaff', h=106, pos='50% 60%')
  + carte_lue('merci', 136, 42, 50, ('force', 'scene', 'nature', 'jeu', 'etoiles'))

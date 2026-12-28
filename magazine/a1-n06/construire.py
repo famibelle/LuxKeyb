@@ -118,7 +118,7 @@ pages.append(croises('Douze mots de vacances', DEF, sol14))
 
 # 15 la carte
 LIEU = 'rout_breck_commun'
-carte_du_numero('Heemrees', 'retour', 'chassecroise', {1: 1, 3: 1})
+carte_du_numero('Heemrees', 'retour', 'chassecroise', {3: 1})
 pages.append(la_carte('a1-n06', 'Heemrees', 'Heemrees, et le pont rouge', 'Le pont, la nuit.', 'Nom féminin', 'Le retour.', 'Wuertplaz', ('Quatre étoiles', 'Elle est très rare.'),
     "<p>Tout le monde dit <b>Rout Bréck</b>, le pont rouge. Son nom officiel est plus long : le pont Grande-Duchesse Charlotte.</p><p>À Luxembourg, il relie le centre et le plateau du Kirchberg. En dessous, il y a le Pfaffenthal et l'Alzette.</p><p style='margin:0'><b>À voir sur place :</b> depuis la vallée, levez la tête. Au retour des vacances, on le traverse, et on se sent déjà un peu à la maison.</p>",
     [('1966', "Le pont est inauguré le 24 octobre."), ('355 m', 'Sa longueur.'), ('74 m', "La hauteur au-dessus de l'Alzette.")],

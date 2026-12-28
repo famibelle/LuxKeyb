@@ -107,7 +107,7 @@ pages.append(croises('Onze mots pour travailler', DEF, sol14))
 
 # 15 la carte
 LIEU = 'haff_reimech_commun'
-carte_du_numero('Audit', 'audit', 'chassecroise', {2: 1, 3: 1})
+carte_du_numero('Audit', 'audit', 'chassecroise', {3: 1})
 pages.append(la_carte('a2-n03', 'Audit', 'Audit, et le Haff Réimech', "L'étang et ses rives.", 'Nom masculin', 'Un audit.', 'Wuertplaz', TROIS,
     "<p>Près de Remerschen, au bord de la Moselle, on creusait du gravier. Les trous se sont remplis d'eau, et les oiseaux sont venus voir : plus de deux cents espèces y sont passées.</p><p>Sur une île artificielle se pose un bâtiment à l'allure futuriste, le Biodiversum. Ses expositions racontent la nature.</p><p style='margin:0'><b>À voir sur place :</b> le Biodiversum, et les oiseaux, si vous savez vous taire.</p>",
     [('300', "hectares d'étangs et de rives, environ."), ('1', 'île, faite par des hommes.'), ('5', 'lettres, et une carte rare.')],

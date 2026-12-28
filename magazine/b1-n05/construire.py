@@ -106,7 +106,7 @@ pages.append(croises_b1(CLUE, S('Page 3', f'{FEUIL[1][0]} (la règle) et {FEUIL[
 
 # 15 la carte
 LIEU = 'priedegtstull_commun'
-carte_du_numero('Datz', 'note insuffisante', 'chassecroise', {2: 1, 3: 1})
+carte_du_numero('Datz', 'note insuffisante', 'chassecroise', {3: 1})
 pages.append(la_carte('b1-n05', 'Datz', 'Datz, et le Priedegtstull', 'Un escalier, le soir.', 'Nom féminin', 'La mauvaise note.', 'Wuertplaz', TROIS,
     "<p>Le Priedegtstull, la chaire du prédicateur, est un grand rocher à la sortie de Berdorf. Il se dresse au-dessus de la route de Grundhof.</p><p>Il a changé de nom : on l'appelait autrefois la Tête de Turc. En 1919, on l'équipe de marches et d'escaliers de fer.</p><p style='margin:0'><b>À voir sur place :</b> la montée entre les parois, puis la vue. Là-haut, tout le monde parle fort. Le nom du rocher y est peut-être pour quelque chose.</p>",
     [('1919', 'les marches et les escaliers de fer.'), ('W3', 'le sentier local qui y passe.'), ('2 noms', 'pour un seul rocher.')],

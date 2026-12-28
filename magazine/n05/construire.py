@@ -50,7 +50,7 @@ pages += imagier('Dans la forêt', 'Montre un dessin et dis son nom à voix haut
     "<b>À toi !</b> Qui fait « toc, toc, toc » sur le tronc ? Et qui sort seulement la nuit ?", f"{ph('d' + chr(39) + 'Kanner hunn um Bëschwee e Réi erbléckst')}<br>Les enfants ont aperçu un chevreuil sur le chemin.")
 
 # 6 la carte
-carte_du_numero('Pad', 'sentier', 'chassecroise', {1: 1, 2: 1})
+carte_du_numero('Pad', 'sentier', 'chassecroise', {3: 1})
 def nb(n, w, f): return f'<span class="chif">{n}</span><b class="mt">{w}</b><small>{f}</small>'
 pages.append('<div class="ouv">' + bandeau(104, pos='0% 55%') + ouverture(GESTE[6], 'La carte du numéro', '') + '</div>' + carte_lue('pad', 134, 40, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
  + legende(118, [('Le nombre : 3', 'P, A, D.'), ('La scène', 'Un soir en bas.'), ('Le mot', 'Lis-le fort !'), ('Le jeu', 'Wuertplaz.'), ('Trois étoiles', 'Elle est rare.')])
