@@ -1,0 +1,16 @@
+0 -1 -1 touche
+1 291 2199 touche E
+2 506 2511 touche Ec
+3 251 2034 puce Ech
+4 184 2355 touche Ech s
+5 251 2034 puce Ech sinn
+6 939 2199 touche Ech sinn o
+7 251 2034 puce Ech sinn op
+8 198 2034 puce Ech sinn op der
+9 184 2355 touche Ech sinn op der s
+10 506 2511 touche Ech sinn op der sc
+11 615 2355 touche Ech sinn op der sch
+12 723 2199 touche Ech sinn op der schu
+13 291 2199 touche Ech sinn op der schue
+14 726 2511 touche Ech sinn op der schueb
+15 339 2034 puce Ech sinn op der Schueberfouer

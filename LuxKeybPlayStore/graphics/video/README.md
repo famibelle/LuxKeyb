@@ -104,3 +104,52 @@ sa bulle, 3,6 s).
 l'écran du téléphone dans la vidéo longue : il prend directement les captures
 des dossiers ci-dessus, pleine résolution. Rien n'est placé sous y = 1640, où
 Instagram pose la légende et les boutons.
+
+## Vidéo de promotion
+
+`Letzebuergesch_Clavier_promo_fr.mp4` : 58 s, 1080 × 1920, 30 i/s.
+Scénario et textes validés le 2026-12-28, mot de la fin choisi par Medhi :
+sous « Le luxembourgeois », « Écrivez-le. Parlez-le. Jouez avec. » Tous les
+titres sont en deux couleurs, noir puis bleu (`noires` : le nombre de lignes
+noires). `python3 promo.py` la refait en une minute environ ;
+`python3 promo.py 12.5 31` écrit des images fixes de contrôle.
+
+Le site en a une copie, à refaire après chaque rendu :
+`docs/assets/video-promotion-letzebuergesch-clavier-fr.mp4` et son aperçu
+`docs/assets/supports-video-promotion-1.jpg`.
+
+**Sons de l'application, sans musique** : celles et ceux qui publient ajoutent
+la leur. Les WAV de `sons/` sont rendus par le code de l'appli
+(`carnet/Carillon.kt`) ; `sons/exporter.sh` les régénère si elle change.
+
+Tous les écrans sont ceux de la 78.3.0, rendus par le code de l'application
+sans téléphone ni émulateur, depuis `android_keyboard/` :
+
+```bash
+./gradlew :app:testDebugUnitTest --tests '*CapturePromo*' -Pplanche=<dossier> -PplancheCarnet
+```
+
+- `promo_wierderbuch/` : recherches recadrées à 1233 × 1500, fiches entières ;
+- `promo_wuertmix/` : recadré à 1233 × 1700. « Famill », sur une rangée ;
+- `promo_ecrans/` : le clavier (`clavier_NN.webp`, une image par geste,
+  recadrée à partir de y = 1410, et `clavier.txt`, la place de chaque geste ;
+  un mot est touché dès que le clavier le propose),
+  et trois films à 30 i/s : `fuedem.mp4`
+  (1232 × 1960), `sachet.mp4` et `carte.mp4` (822 × 1460, à partir de l'image
+  80 pour la carte).
+
+`promo.py` n'ajoute que le doigt bleu (avec sa traînée sur le clavier) et le motif de la dictée. Deux
+choses ne sont pas de l'application : la conversation au-dessus du clavier et
+la coupe dans la cérémonie de la carte très rare.
+
+`promo_wuertduell/` : deux cartes de `cartes-imprimables/boite/rectos_52.pdf` et
+le dos, sans leur fond perdu. `promo_table/` les pose sur une table en trois
+dimensions, avec la boîte de départ de la boutique ; `rendre.js` (mode d'emploi
+en tête) refait `promo_ecrans/table.mp4`.
+
+`promo_voyage/rendre.py` refait `promo_ecrans/voyage.mp4` à partir de la carte
+entière du voyage, capturée dans `<dossier>/voyage`. Le voyageur, ses bulles et
+le tracé sur le côté ne sont pas de l'application : ils disent que la carte est
+une image des progrès en luxembourgeois.
+
+Les magazines viennent de `docs/magazine/`.
