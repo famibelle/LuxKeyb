@@ -5420,103 +5420,6 @@ class SettingsActivity : AppCompatActivity() {
      * trois écrans sur une page où l'on vient voir sa progression. Elles sont
      * gardées telles quelles, derrière la ligne qui les annonce.
      */
-    /**
-     * La bande du niveau, en tête de « Mäi Lëtzebuergesch » (76.1.0).
-     *
-     * L'onglet montre maintenant la carte du voyage, pleine page : le niveau,
-     * les mots découverts et la marche jusqu'au palier suivant tiennent sur
-     * cette bande, et tout le reste (la carte de niveau à partager, le mot du
-     * jour, les listes de mots) se lit d'une touche, derrière le chevron.
-     *
-     * Elle lit le fichier d'usage sur le fil principal, comme le faisait la
-     * page entière : c'est le même coût, pour beaucoup moins de vues.
-     */
-    internal fun bandeauNiveau(): View {
-        val stats = loadVocabularyStats()
-        val mots = stats.wordsDiscovered
-        val palier = getCurrentLevel(mots).split(" ")
-        val emoji = palier.firstOrNull() ?: ""
-        val nom = if (palier.size > 1) palier.drop(1).joinToString(" ") else ""
-        val (suivant, restants) = getNextLevelInfo(mots)
-        val auSommet = getCurrentLevelIndex(mots) == LuxLevels.MAX_INDEX
-
-        return LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setBackgroundColor(Color.parseColor(SARCELLE))
-            setPadding(enDp(14), enDp(8), enDp(10), enDp(8))
-            isClickable = true
-            // Le nom de l'onglet reste en luxembourgeois dans toutes les
-            // langues, comme sur la barre.
-            contentDescription = "Mäi Lëtzebuergesch"
-            setOnClickListener {
-                SheetFragment.pour(SheetFragment.PAGE_CHIFFRES)
-                    .show(supportFragmentManager, "chiffres")
-            }
-            addView(TextView(this@SettingsActivity).apply {
-                text = emoji
-                textSize = 26f
-                setPadding(0, 0, enDp(10), 0)
-            })
-            addView(LinearLayout(this@SettingsActivity).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                )
-                addView(LinearLayout(this@SettingsActivity).apply {
-                    orientation = LinearLayout.HORIZONTAL
-                    gravity = Gravity.CENTER_VERTICAL
-                    addView(TextView(this@SettingsActivity).apply {
-                        text = "Mäi Lëtzebuergesch"
-                        textSize = 17f
-                        setTypeface(null, Typeface.BOLD)
-                        setTextColor(Color.WHITE)
-                        maxLines = 1
-                        ellipsize = android.text.TextUtils.TruncateAt.END
-                        layoutParams = LinearLayout.LayoutParams(
-                            0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                        )
-                    })
-                    addView(TextView(this@SettingsActivity).apply {
-                        text = resources.getQuantityString(
-                            R.plurals.mots, mots, mots
-                        )
-                        textSize = 15f
-                        setTextColor(Color.WHITE)
-                        setPadding(enDp(8), 0, 0, 0)
-                    })
-                })
-                creerBarreNiveau(mots)?.let { barre ->
-                    // Sur la sarcelle, la piste grise et le remplissage
-                    // sarcelle disparaissaient l'un dans l'autre.
-                    (barre as? android.widget.ProgressBar)?.apply {
-                        progressTintList = android.content.res.ColorStateList
-                            .valueOf(Color.parseColor(Matiere.BOIS))
-                        progressBackgroundTintList =
-                            android.content.res.ColorStateList.valueOf(0x33000000)
-                    }
-                    addView(FrameLayout(this@SettingsActivity).apply { addView(barre) })
-                }
-                addView(TextView(this@SettingsActivity).apply {
-                    text = if (auSommet) getString(R.string.sa_vous_avez_atteint_le_plus)
-                    else nom + "  ·  " + resources.getQuantityString(
-                        R.plurals.encore_mots_avant, restants, nombre(restants), suivant
-                    )
-                    textSize = 14f
-                    setTextColor(SARCELLE_PALE)
-                    maxLines = 1
-                    ellipsize = android.text.TextUtils.TruncateAt.END
-                })
-            })
-            addView(TextView(this@SettingsActivity).apply {
-                text = "\u203A"
-                textSize = 24f
-                setTextColor(Color.WHITE)
-                setPadding(enDp(8), 0, enDp(6), 0)
-            })
-        }
-    }
-
     private fun carteDeVosMots(stats: VocabularyStats, listes: List<View>): View {
         val carte = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -6462,44 +6365,22 @@ class SettingsActivity : AppCompatActivity() {
 
     // Fragment pour les statistiques
     /**
-     * « Mäi Lëtzebuergesch » : la bande du niveau, puis la carte du voyage.
+     * « Mäi Lëtzebuergesch » : la carte du voyage, pleine page.
      *
-     * L'onglet empilait un titre, la carte de niveau, un aperçu du voyage, le
-     * mot du jour et deux listes de mots ; la vraie carte, elle, vivait dans
-     * le hub des jeux, où elle n'avait que la moitié de l'écran. Depuis la
-     * 76.1.0 c'est l'inverse : la carte est la page, et les chiffres se
-     * lisent d'une touche sur la bande.
+     * Une bande du niveau la surmontait depuis la 76.1.0. Elle est partie
+     * (propriétaire, 2026-12-28) : ses chiffres se lisent toujours d'une
+     * touche, par le bouton posé à côté des étoiles ([ChiffresFragment]).
      */
     class StatsFragment : Fragment() {
-        private var bande: ViewGroup? = null
-
         override fun onCreateView(
             inflater: android.view.LayoutInflater,
             container: android.view.ViewGroup?,
             savedInstanceState: android.os.Bundle?
         ): View {
-            val activity = requireActivity() as SettingsActivity
-            val colonne = LinearLayout(activity).apply {
-                orientation = LinearLayout.VERTICAL
+            val hote = FrameLayout(requireContext()).apply {
+                id = View.generateViewId()
                 setBackgroundColor(Matiere.couleur(Matiere.FOND))
             }
-            val cadreBande = FrameLayout(activity).apply {
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-                addView(activity.bandeauNiveau())
-            }
-            bande = cadreBande
-            colonne.addView(cadreBande)
-
-            val hote = FrameLayout(activity).apply {
-                id = View.generateViewId()
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
-                )
-            }
-            colonne.addView(hote)
             // Le voyage est un fragment, comme dans le hub : il garde son
             // état (le niveau choisi) à travers une rotation.
             if (childFragmentManager.findFragmentById(hote.id) == null) {
@@ -6507,27 +6388,12 @@ class SettingsActivity : AppCompatActivity() {
                     .replace(hote.id, com.example.kreyolkeyboard.chemin.CheminFragment())
                     .commit()
             }
-            return colonne
-        }
-
-        override fun onResume() {
-            super.onResume()
-            // Une partie qui vient de finir a changé les mots découverts : la
-            // bande se refait, comme la page entière le faisait avant elle.
-            val activity = activity as? SettingsActivity ?: return
-            val cadre = bande ?: return
-            cadre.removeAllViews()
-            cadre.addView(activity.bandeauNiveau())
-        }
-
-        override fun onDestroyView() {
-            super.onDestroyView()
-            bande = null
+            return hote
         }
     }
 
     /**
-     * La page des chiffres, derrière le chevron de la bande : tout ce que
+     * La page des chiffres, derrière le bouton posé sur la carte : tout ce que
      * l'onglet montrait avant la 76.1.0, à l'aperçu du voyage près.
      */
     class ChiffresFragment : Fragment() {

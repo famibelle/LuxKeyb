@@ -67,7 +67,7 @@ class PochetteMotDuJourTest {
         }
         val lusAccueil = textes(decor)
         // Puis la page des chiffres, qui montrait le mot en clair. Elle
-        // s'ouvre depuis la bande de niveau de « Mäi Lëtzebuergesch », dont le
+        // s'ouvre depuis le bouton posé sur la carte de « Mäi Lëtzebuergesch », dont le
         // voyage occupe désormais toute la page (76.1.0).
         SettingsActivity::class.java.getDeclaredMethod("allerAOnglet", Int::class.javaPrimitiveType)
             .apply { isAccessible = true }.invoke(activite, 3)
