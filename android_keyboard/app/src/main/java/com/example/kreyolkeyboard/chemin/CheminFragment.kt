@@ -69,6 +69,13 @@ class CheminFragment : Fragment() {
     private var etiquette: View? = null
     private var tvTitre: TextView? = null
     private var cadreCarte: View? = null
+    /** « Tout le voyage » : la route entière en une bande, au bord droit. */
+    private var mini: MiniCarte? = null
+    /** Le nom de la région que le doigt parcourt sur la bande. */
+    private var tvRegion: TextView? = null
+    /** Le bas des étoiles et des trouvailles : la bande commence dessous. */
+    private var colonneDroite: View? = null
+    private var glissement: android.animation.ValueAnimator? = null
     private var tvTitreNiveau: TextView? = null
     private var tvObjectif: TextView? = null
     private var tvMeilleur: TextView? = null
@@ -138,6 +145,7 @@ class CheminFragment : Fragment() {
         // Animations coupées, la couche ne se redessine pas d'elle-même : il
         // faut la prévenir quand la carte glisse sous elle.
         defilement?.viewTreeObserver?.addOnScrollChangedListener { vie?.invalidate() }
+        defilement?.setOnScrollChangeListener { _, _, _, _, _ -> majFenetreDeLaMini() }
         cadreCarte = android.widget.FrameLayout(ctx).apply {
             layoutParams = android.widget.FrameLayout.LayoutParams(
                 android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
@@ -206,7 +214,7 @@ class CheminFragment : Fragment() {
             gravity = Gravity.CENTER_HORIZONTAL
             visibility = View.GONE
         }
-        cadre.addView(LinearLayout(ctx).apply {
+        colonneDroite = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.END
             layoutParams = android.widget.FrameLayout.LayoutParams(
@@ -222,14 +230,135 @@ class CheminFragment : Fragment() {
             addView(tvTrouvailles, LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { topMargin = dp(4f) })
-        })
+        }
+        cadre.addView(colonneDroite)
 
         cadre.addView(ficheEtape(ctx, d, ::dp))
+        poserLaMini(cadre, d)
 
         majTout()
         // Le niveau choisi au-dessus de la feuille, une fois la route mesurée.
         defilement?.post { centrerSur(selection) }
         return cadre
+    }
+
+    /**
+     * Pose la bande [MiniCarte] entre les étoiles et la fiche, et le nom de
+     * région qui la suit sous le doigt.
+     */
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    private fun poserLaMini(cadre: android.widget.FrameLayout, d: Float) {
+        val ctx = cadre.context
+        val carte = vue ?: return
+        val bande = MiniCarte(ctx, carte).apply {
+            surAller = { y, glisser -> allerA(y, glisser) }
+            surIci = { glisserVers(defilementDe(Chemin.actuel(ctx))) }
+            surRegion = { nom, y ->
+                tvRegion?.apply {
+                    visibility = if (nom == null) View.INVISIBLE else View.VISIBLE
+                    if (nom != null) {
+                        text = nom
+                        mini?.let { translationY = it.y + y - height / 2f }
+                    }
+                }
+            }
+            visibility = View.INVISIBLE
+            layoutParams = android.widget.FrameLayout.LayoutParams((56f * d).toInt(), 0).apply {
+                gravity = Gravity.TOP or Gravity.END
+            }
+        }
+        mini = bande
+        cadre.addView(bande)
+        tvRegion = TextView(ctx).apply {
+            textSize = 18f
+            setTypeface(null, Typeface.BOLD)
+            maxLines = 1
+            setPadding((14f * d).toInt(), (7f * d).toInt(), (14f * d).toInt(), (7f * d).toInt())
+            background = com.example.kreyolkeyboard.Matiere.pilule(
+                ctx, com.example.kreyolkeyboard.Matiere.PAPIER, 14f
+            )
+            elevation = 6f * d
+            // La bande dit déjà la région à qui se la fait lire.
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            visibility = View.INVISIBLE
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = Gravity.TOP or Gravity.END
+                marginEnd = (54f * d).toInt()
+            }
+        }
+        cadre.addView(tvRegion)
+        // Un doigt sur la carte reprend la main sur un glissement en cours.
+        defilement?.setOnTouchListener { _, _ -> glissement?.cancel(); false }
+
+        var hauteurDuCadre = 0
+        var bas = 0
+        val placer = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val haut = colonneDroite?.bottom ?: return@OnLayoutChangeListener
+            val sousLaFiche = fiche?.top ?: return@OnLayoutChangeListener
+            if (cadre.height == 0 || sousLaFiche == 0) return@OnLayoutChangeListener
+            // La fiche grandit d'une ligne d'une étape à l'autre : la bande
+            // garde la plus courte de ses hauteurs plutôt que de sautiller.
+            bas = if (cadre.height != hauteurDuCadre) sousLaFiche else minOf(bas, sousLaFiche)
+            hauteurDuCadre = cadre.height
+            val marge = (8f * d).toInt()
+            val place = bas - haut - 2 * marge
+            // Couché, un téléphone n'a pas la place : pas de bande plutôt
+            // qu'une bande où l'on ne peut rien viser.
+            val etat = if (place >= 160f * d) View.VISIBLE else View.GONE
+            val p = bande.layoutParams as android.widget.FrameLayout.LayoutParams
+            if (p.topMargin != haut + marge || p.height != place || bande.visibility != etat) bande.post {
+                bande.visibility = etat
+                p.topMargin = haut + marge
+                p.height = place.coerceAtLeast(0)
+                bande.layoutParams = p
+                majFenetreDeLaMini()
+            }
+        }
+        cadre.addOnLayoutChangeListener(placer)
+        fiche?.addOnLayoutChangeListener(placer)
+        colonneDroite?.addOnLayoutChangeListener(placer)
+    }
+
+    /** La hauteur de route que la fiche laisse voir. */
+    private fun hauteurLibre(): Int = fiche?.top?.takeIf { it > 0 } ?: defilement?.height ?: 0
+
+    /** Dit à la bande quel morceau de la carte est à l'écran. */
+    private fun majFenetreDeLaMini() {
+        val s = defilement ?: return
+        if (s.height == 0) return
+        val haut = (s.scrollY - s.paddingTop).toFloat()
+        mini?.montrerFenetre(haut, haut + hauteurLibre())
+    }
+
+    /** Amène la hauteur [y] de la carte au milieu de ce qu'on en voit. */
+    private fun allerA(y: Float, glisser: Boolean) {
+        val s = defilement ?: return
+        val cible = (y + s.paddingTop - hauteurLibre() / 2f).toInt()
+        if (glisser) glisserVers(cible) else {
+            glissement?.cancel()
+            s.scrollTo(0, cible)
+        }
+    }
+
+    /**
+     * Glisse jusqu'à [cible], d'autant de temps pour un pas que pour tout le
+     * pays : c'est un trajet, pas une course. Animations coupées, on y est.
+     */
+    private fun glisserVers(cible: Int) {
+        val s = defilement ?: return
+        glissement?.cancel()
+        // Un défilement lancé au doigt tirerait de son côté.
+        s.fling(0)
+        if (Pochette.animationsReduites(s.context)) { s.scrollTo(0, cible); return }
+        glissement = android.animation.ValueAnimator.ofInt(s.scrollY, cible).apply {
+            duration = 700L
+            interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+            addUpdateListener { s.scrollTo(0, it.animatedValue as Int) }
+            start()
+        }
     }
 
     /**
@@ -346,6 +475,7 @@ class CheminFragment : Fragment() {
         val nuit = Nuit.ilFaitNuit()
         vue?.nuit = nuit
         vie?.nuit = nuit
+        mini?.nuit = nuit
         // Le pré se voit aux deux bouts de la route : du vert tendre au bout
         // d'une carte de nuit ferait un écran allumé.
         cadreCarte?.setBackgroundColor(if (nuit) Nuit.fond else Color.parseColor(preDuJour))
@@ -357,10 +487,10 @@ class CheminFragment : Fragment() {
             com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE)
         val attenuee = if (nuit) Nuit.encreAttenuee else
             com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE)
-        for (feuille in listOf(etiquette, fiche, tvTotal, tvTrouvailles)) {
+        for (feuille in listOf(etiquette, fiche, tvTotal, tvTrouvailles, tvRegion)) {
             (feuille?.background as? GradientDrawable)?.setColor(papier)
         }
-        for (t in listOf(tvTitre, tvTotal, tvTrouvailles, tvNomJeu)) t?.setTextColor(encre)
+        for (t in listOf(tvTitre, tvTotal, tvTrouvailles, tvNomJeu, tvRegion)) t?.setTextColor(encre)
         for (t in listOf(tvEtapes, tvObjectif)) t?.setTextColor(attenuee)
         tvTitreNiveau?.setTextColor(if (nuit) orangeDeNuit else orange)
         defilement?.removeCallbacks(bascule)
@@ -435,6 +565,7 @@ class CheminFragment : Fragment() {
         selection = Chemin.actuel(ctx)
         majTout()
         defilement?.post { centrerSur(gain.numero) }
+        if (gain.franchi) mini?.avancerDepuis(gain.numero)
         var t = 250L
         for (rang in gain.avant until gain.apres) {
             Sensations.jouer(v, Sensations.Geste.ETOILE, rang.toFloat(), delai = t)
@@ -470,12 +601,18 @@ class CheminFragment : Fragment() {
      * jalon. Sans cela le niveau du jour se cale derrière la fiche.
      */
     private fun centrerSur(numero: Int) {
-        val v = vue ?: return
-        val s = defilement ?: return
+        glissement?.cancel()
+        defilement?.scrollTo(0, defilementDe(numero))
+    }
+
+    /** Le défilement qui montre [numero] au-dessus de la fiche. */
+    private fun defilementDe(numero: Int): Int {
+        val v = vue ?: return 0
+        val s = defilement ?: return 0
         val marge = (24f * resources.displayMetrics.density).toInt()
         val libre = (s.height - (fiche?.height ?: 0) - marge)
             .coerceAtLeast((200f * resources.displayMetrics.density).toInt())
-        s.scrollTo(0, v.defilementVers(numero, libre))
+        return v.defilementVers(numero, libre)
     }
 
     private fun choisir(numero: Int) {
@@ -497,6 +634,7 @@ class CheminFragment : Fragment() {
             text = "\uD83D\uDDFA\uFE0F $trouvees/$cachees"
             contentDescription = getString(R.string.chemin_trouvailles, trouvees, cachees)
         }
+        mini?.poserEtape(Chemin.actuel(ctx))
         vue?.etat = VueChemin.Etat(
             etoiles = IntArray(niveaux.size) { Chemin.etoiles(ctx, it + 1) },
             ouverts = BooleanArray(niveaux.size) { Chemin.ouvert(ctx, it + 1) },
@@ -579,6 +717,11 @@ class CheminFragment : Fragment() {
         Fanfare.retirer(pastille)
         pastille = null
         defilement?.removeCallbacks(bascule)
+        glissement?.cancel()
+        glissement = null
+        mini = null
+        tvRegion = null
+        colonneDroite = null
         vue = null
         vie = null
         defilement = null
