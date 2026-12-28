@@ -91,12 +91,18 @@ class SecousseDuCheminTest {
             .add(android.R.id.content, CheminFragment(), "chemin").commitNow()
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1_200))
         val fragment = activite.supportFragmentManager.findFragmentByTag("chemin")!!
+        aller(niveau)
+        return Scene(fragment.requireView(), trouver(fragment.requireView())!!)
+    }
+
+    /** Amène l'écran ouvert sur [niveau]. */
+    private fun aller(niveau: Int) {
+        val fragment = ouvert!!.get().supportFragmentManager.findFragmentByTag("chemin")!!
         for (nom in listOf("choisir", "centrerSur")) {
             fragment.javaClass.getDeclaredMethod(nom, Int::class.java)
                 .apply { isAccessible = true }.invoke(fragment, niveau)
         }
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1_500))
-        return Scene(fragment.requireView(), trouver(fragment.requireView())!!)
     }
 
     @Test
@@ -160,10 +166,13 @@ class SecousseDuCheminTest {
     /** Partout, en toute saison, sous une grêle de coups. */
     @Test
     fun rienNeSePoseSurUnNomEtToutSeCalme() {
+        // Un seul écran pour les douze cas : la suite entière tourne dans une
+        // JVM déjà presque pleine.
+        val c = scene()
         for (mois in intArrayOf(1, 4, 7, 10)) {
             leJour(mois)
             for (niveau in intArrayOf(9, 21, 33)) {
-                val c = scene(niveau)
+                aller(niveau)
                 repeat(12) { c.vie.secouer(1f); c.passer(0.3f) }
                 val total = Genre.values().sumOf { c.s.nombre(it) }
                 assertTrue("mois $mois, niveau $niveau : $total envols", total in 1..Secousse.PLAFOND)
