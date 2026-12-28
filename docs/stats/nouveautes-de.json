@@ -61,19 +61,18 @@
    "sections": [
     {
      "emoji": "🐛",
-     "titre": "Corrections",
+     "titre": "Korrekturen",
      "points": [
       {
-       "titre": "Les sources des jeux sont à jour",
-       "texte": "Les mots et les définitions de Kräizwuert et de Wuertplaz, comme les phrases de Wuertlück, viennent de lod.lu, le dictionnaire officiel du luxembourgeois. Le dossier des licences, sur le site, citait encore d'autres sources. Rien ne change dans les jeux."
+       "titre": "Die Quellen der Spiele sind auf dem neuesten Stand",
+       "texte": "Die Wörter und Definitionen von Kräizwuert und Wuertplaz stammen, wie die Sätze von Wuertlück, aus lod.lu, dem offiziellen Wörterbuch des Luxemburgischen. Die Lizenzübersicht auf der Website nannte noch andere Quellen. An den Spielen ändert sich nichts."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1",
-   "langue": "fr"
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
   },
   {
    "version": "78.1.0",

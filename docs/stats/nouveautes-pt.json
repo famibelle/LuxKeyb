@@ -61,19 +61,18 @@
    "sections": [
     {
      "emoji": "🐛",
-     "titre": "Corrections",
+     "titre": "Correções",
      "points": [
       {
-       "titre": "Les sources des jeux sont à jour",
-       "texte": "Les mots et les définitions de Kräizwuert et de Wuertplaz, comme les phrases de Wuertlück, viennent de lod.lu, le dictionnaire officiel du luxembourgeois. Le dossier des licences, sur le site, citait encore d'autres sources. Rien ne change dans les jeux."
+       "titre": "As fontes dos jogos estão atualizadas",
+       "texte": "As palavras e as definições do Kräizwuert e do Wuertplaz, tal como as frases do Wuertlück, vêm de lod.lu, o dicionário oficial do luxemburguês. O dossiê das licenças, no site, ainda citava outras fontes. Nada muda nos jogos."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1",
-   "langue": "fr"
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
   },
   {
    "version": "78.1.0",

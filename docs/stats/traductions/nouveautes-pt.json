@@ -37,6 +37,20 @@
       }
     ]
   },
+  "78.1.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "As fontes dos jogos estão atualizadas",
+            "texte": "As palavras e as definições do Kräizwuert e do Wuertplaz, tal como as frases do Wuertlück, vêm de lod.lu, o dicionário oficial do luxemburguês. O dossiê das licenças, no site, ainda citava outras fontes. Nada muda nos jogos."
+          }
+        ]
+      }
+    ]
+  },
   "78.1.0": {
     "intro": "",
     "sections": [
