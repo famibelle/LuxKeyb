@@ -58,7 +58,7 @@ class CapturePromoWierderbuchTest {
         // Les visites guidées poseraient leur bulle par-dessus l'écran.
         ctx.getSharedPreferences(VisiteGuidee.PREFS, android.content.Context.MODE_PRIVATE).edit()
             .putBoolean(VisiteGuidee.VISITE_CARNET, true)
-            .putBoolean("visite_application_faite", true).commit()
+            .putBoolean(VisiteGuidee.VISITE_APPLICATION, true).commit()
         val cm = ctx.getSystemService(android.net.ConnectivityManager::class.java)
         cm.activeNetwork?.let { reseau ->
             val capacites = org.robolectric.shadows.ShadowNetworkCapabilities.newInstance()

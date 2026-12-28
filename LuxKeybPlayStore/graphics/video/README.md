@@ -116,16 +116,20 @@ d'une minute ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle.
 la leur. Les WAV de `sons/` sont rendus par le code de l'appli
 (`carnet/Carillon.kt`) ; `sons/exporter.sh` les régénère si elle change.
 
-C'est une maquette, d'où la mention à l'écran. Avant la version publiable, à
-refilmer sous la version courante : Fuedem (trait et mot posé redessinés), Wuertmix (GIF de la 71.4, les mots
-tiennent depuis sur une rangée), la pochette et la carte inclinée (la
-perspective est simulée), le voyage, le magazine dans l'application.
+C'est une maquette, d'où la mention à l'écran. Restent à refilmer ou à
+refaire sous la version courante : le clavier (images de la 42.1.1), Fuedem
+(trait et mot posé redessinés), la pochette et la carte inclinée (la
+perspective est simulée), le voyage.
 
-Le Wierderbuch est, lui, à jour (78.3.0) : `promo_wierderbuch/` vient du code de
-l'application, sans téléphone ni émulateur. Pour le refaire après un
-changement, depuis `android_keyboard/`, puis recadrer les recherches à
-1233 × 1500 et tout convertir en WebP :
+Sont à jour (78.3.0), rendus par le code de l'application sans téléphone ni
+émulateur, depuis `android_keyboard/` :
 
 ```bash
 ./gradlew :app:testDebugUnitTest --tests '*CapturePromo*' -Pplanche=<dossier> -PplancheCarnet
 ```
+
+- `promo_wierderbuch/` : recherches recadrées à 1233 × 1500, fiches entières ;
+- `promo_wuertmix/` : recadré à 1233 × 1700. « Famill », sur une rangée.
+
+`promo_wuertduell/` : sept cartes de `cartes-imprimables/boite/rectos_52.pdf` et
+le dos, sans leur fond perdu. Les magazines viennent de `docs/magazine/`.

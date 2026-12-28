@@ -1,7 +1,7 @@
 """Maquette animée de la vidéo de promotion : 50 s, 1080x1920, 30 i/s.
 
 Scénario validé le 2026-12-28 : clavier, dictée, Wierderbuch, jeux, pochette,
-voyage, magazine. Elle sert à juger du rythme avant de filmer : ses images
+Wuertduell, voyage, magazines. Elle sert à juger du rythme avant de filmer : ses images
 sont celles du dépôt (vidéo de présentation, captures de la page Nouveautés),
 et deux gestes sont redessinés (le trait de Fuedem, l'inclinaison de la carte). D'où la mention « MAQUETTE ».
 
@@ -27,7 +27,6 @@ SHOTS = RACINE / "docs" / "Screenshots"
 MAG = RACINE / "docs" / "magazine"
 SORTIE = V / "Letzebuergesch_Clavier_promo_maquette_fr.mp4"
 NB = "\u00a0"
-SLOGAN = "Vous le parlez.<br>Maintenant, vous l'écrivez."
 
 
 def mélange(t, a, b):
@@ -101,20 +100,48 @@ class Animé(reel.Écran):
         return self.memo.setdefault(clé, fabrique), t
 
 
-# 2. Les suggestions. Une touche toutes les 0,17 s, puis on laisse lire.
+# 1 et 2. L'accroche et les suggestions, d'un seul tenant : on tape dès la
+# première image, le slogan par-dessus, puis le titre change sans que la
+# frappe s'arrête.
+BASCULE = 3.0
+
+
 def temps_frappe():
     n = len(frappe())
-    ts, t = [0.0], 0.6
+    ts, t = [0.0], 0.12
     for i in range(1, n):
         ts.append(t)
         # n-3 : « schueb » écrit et « Schueberfouer » proposé ; n-2 : choisi
-        t += {n - 3: 1.2, n - 2: 1.3}.get(i, 0.17)
+        t += {n - 3: 1.2, n - 2: 1.3}.get(i, 0.18)
     return ts
 
 
 def f_frappe(t):
     i = int(np.searchsorted(temps_frappe(), t, side="right")) - 1
     return i, lambda: frappe()[i]
+
+
+class Ouverture(Animé):
+    def __init__(self, durée):
+        super().__init__("Il vous souffle\nles mots", f_frappe, durée)
+        self.titre, = self.textes
+        self.slogan = []
+        for i, l in enumerate(("Vous le parlez.", "Maintenant, vous l'écrivez.")):
+            c = Image.new("RGBA", (W, 110))
+            ImageDraw.Draw(c).text((80, 0), l, font=police(80, True), fill=(ENCRE, BLEU)[i])
+            self.slogan.append((c, self.titre[1] - 8 + 88 * i))
+
+    def rendu(self, t):
+        # rien n'apparaît en fondu au départ : la première image sert de vignette
+        self.apparition, self.textes = False, []
+        im = super().rendu(t).convert("RGBA")
+        part = ease(mélange(t, BASCULE, BASCULE + 0.3))
+        for i, (c, y) in enumerate(self.slogan):
+            a, dy = (1, 0) if i == 0 else entrée(c, t, 0.7)
+            poser(im, c, (0, y + dy - round(40 * part)), a * (1 - part))
+        a, dy = entrée(self.titre[0], t, BASCULE + 0.2)
+        poser(im, self.titre[0], (0, self.titre[1] + dy), a)
+        return im.convert("RGB")
 
 
 # 4. Le Wierderbuch : les écrans de l'application, dessinés par son propre code
@@ -159,21 +186,16 @@ NŒUDS = [(367, 627), (160, 747), (264, 806), (367, 747)]        # S, A, N, D
 CASES = [173, 220, 266, 313]
 PAS_FUEDEM = [0.7, 1.15, 1.6, 2.05]
 POSÉ = 2.6
+PAS_MIX = [0.6, 0.95, 1.3, 1.65]
 
 
 def f_jeux(t):
     if t >= 4:
-        # « Büroen » : les lettres se posent, puis le combo passe à ×2
+        # « Famill » : les lettres se posent, puis la gerbe au rythme du jeu
         u = t - 4
-        ms = 4180 + 860 * mélange(u, 0.2, 1.7) if u < 1.7 else 5040 + (u - 1.7) * 600
-        i = rang_gif("lux_wuertmix_7140.gif", ms)
-
-        def dessine():
-            src = gif("lux_wuertmix_7140.gif")[0][i]
-            im = Image.new("RGB", (360, 642), src.getpixel((2, 568)))
-            im.paste(src, (0, 24))
-            return im
-        return ("mix", i), dessine
+        k = sum(u >= p for p in PAS_MIX)
+        nom = f"mix_{k}" if k < 4 else f"mix_fin_{min(27, int((u - PAS_MIX[3]) / 0.05)):02d}"
+        return nom, lambda: Image.open(V / "promo_wuertmix" / f"{nom}.webp").convert("RGB")
 
     k = sum(t >= p for p in PAS_FUEDEM)
     trait = mélange(t, PAS_FUEDEM[k - 1], PAS_FUEDEM[k]) if 0 < k < 4 else 0
@@ -273,7 +295,7 @@ def f_pochette(t):
     return ("carte", round(u, 3)), dessine
 
 
-# 7. Le voyage : quatre saisons fondues, pendant qu'on remonte le sentier.
+# 8. Le voyage : quatre saisons fondues, pendant qu'on remonte le sentier.
 def f_voyage(t):
     @functools.lru_cache(None)
     def saisons():
@@ -287,70 +309,173 @@ def f_voyage(t):
             a = mélange(t, i - 0.35, i + 0.1)
             if a > 0:
                 im = Image.blend(im, s[i], a)
-        y = 120 * (1 - mélange(t, 0, 4))
+        y = 120 * (1 - mélange(t, 0, 3.5))
         return im.resize((968, 1360), Image.LANCZOS).crop((0, round(2 * y), 968, round(2 * y) + 1120))
     return round(t, 3), dessine
 
 
-# 8. Le magazine : les quatre couvertures, puis une page qui se tourne.
-OUVRE, TOURNE = 2.1, 3.0
+# 7. Le Wuertduell : les cartes imprimées, en éventail puis en duel. La règle de
+# la Bataille des mots : le mot le plus long gagne.
+ÉVENTAIL = ("kuch", "elefant", "paerd", "krokodil", "paangech")
+DUEL = 2.0
 
 
-class Magazine(Animé):
-    def __init__(self, durée):
-        super().__init__("Chaque mois,\nun magazine gratuit, pour\nles petits et les grands",
-                         lambda t: (0, lambda: Image.new("RGB", (800, 1130))), durée)
-        self.couv = {}
+class SansTéléphone(Animé):
+    """Une scène posée sur le fond : seul le titre vient d'`Écran`."""
 
-    @staticmethod
-    def feuille(im, largeur):
-        im = im.convert("RGB").resize((largeur, round(im.height * largeur / im.width)), Image.LANCZOS)
-        out = Image.new("RGBA", (im.width + 40, im.height + 40), (0, 0, 0, 0))
-        d = ImageDraw.Draw(out)
-        for k in range(10):
-            d.rounded_rectangle((20 - k, 24 - k, 20 + im.width + k, 26 + im.height + k), 8 + k, outline=(*ENCRE, 40 - 4 * k))
-        out.paste(im, (20, 20))
-        return out
+    def __init__(self, titre, durée):
+        super().__init__(titre, lambda t: (0, lambda: Image.new("RGB", (900, 1180))), durée)
 
-    def rendu(self, t):
+    def base(self, t):
         im = fond().convert("RGBA")
         poser(im, reel.calque_entete(), (0, 0), 1)
-        for i, (c, y) in enumerate(self.textes):
-            a, dy = entrée(c, t, 0.08 * i)
-            poser(im, c, (0, y + dy), a)
-        if not self.couv:
-            for n in ("b1-n01", "a2-n01", "a1-n01", "n01"):
-                self.couv[n] = self.feuille(Image.open(MAG / f"wuertschatz-{n}.jpg"), 500)
-            self.une = self.feuille(Image.open(MAG / "wuertschatz-n01.jpg"), 760)
-            self.page = self.feuille(Image.open(MAG / "pages" / "n01" / "03.webp"), 760)
+        (c, y), = self.textes
+        a, dy = entrée(c, t)
+        poser(im, c, (0, y + dy), a)
+        return im
+
+
+@functools.lru_cache(None)
+def carte_wd(nom, largeur):
+    c = Image.open(V / "promo_wuertduell" / f"{nom}.webp").convert("RGBA")
+    c = c.resize((largeur, round(largeur * 880 / 630)), Image.LANCZOS)
+    out = Image.new("RGBA", (c.width + 80, c.height + 80))
+    m = Image.new("L", out.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((40, 52, 40 + c.width, 52 + c.height), 24, fill=110)
+    out.paste(ENCRE, (0, 0, *out.size), m.filter(reel.ImageFilter.GaussianBlur(14)))
+    out.alpha_composite(c, (40, 40))
+    return out
+
+
+def centrer(im, c, x, y):
+    im.alpha_composite(c, (round(x - c.width / 2), round(y - c.height / 2)))
+
+
+class Wuertduell(SansTéléphone):
+    def rendu(self, t):
+        im = self.base(t)
         cy = (self.y_tel + reel.BAS) // 2
-        o = ease(mélange(t, OUVRE, OUVRE + 0.5))
-        # les trois autres séries, en éventail derrière celle des enfants
-        for i, (n, angle, dx, y) in enumerate((("b1-n01", 12, -190, 10), ("a2-n01", -12, 190, 10),
-                                              ("a1-n01", 5, -75, -25), ("n01", -3, 40, 45))):
-            a = ease((t - 0.25 - 0.18 * i) / 0.45)
-            if a <= 0 or (n == "n01" and o > 0):
+        sort = ease(mélange(t, DUEL - 0.35, DUEL))
+        if sort < 1:
+            ouvre = ease(mélange(t, 0.3, 0.95))
+            for i, nom in enumerate(ÉVENTAIL):
+                r = (i - 2) * ouvre
+                # la carte du dessus se retourne, puis l'éventail s'ouvre
+                tour = mélange(t, 0.0, 0.3)
+                c = carte_wd("dos" if tour < 0.5 else nom, 430)
+                if tour < 1:
+                    c = c.resize((max(4, round(c.width * abs(math.cos(math.pi * tour)))), c.height), Image.BILINEAR)
+                c = c.rotate(-11 * r, Image.BICUBIC, expand=True)
+                centrer(im, c, W / 2 + 108 * r, cy + 22 * r * r - 20 + 1500 * sort)
+        for i, (nom, x, angle, quand) in enumerate((("kaz", 292, 4, DUEL - 0.3), ("kanengchen", 788, -4, DUEL + 0.5))):
+            a = ease(mélange(t, quand, quand + 0.3))
+            if a <= 0:
                 continue
-            c = self.couv[n].rotate(angle * a, Image.BICUBIC, expand=True)
-            poser(im, c, (round(W / 2 + dx * a - c.width / 2), round(cy + y + (1 - a) * 120 - c.height / 2)), a * (1 - o))
-        if o > 0:
-            k = 540 / 800 + (1 - 540 / 800) * o
-            x0, y0 = W / 2 + 40 * (1 - o), cy + 45 * (1 - o)
-            tour = mélange(t, TOURNE, TOURNE + 0.6)
-            if tour > 0:
-                p = self.page
-                im.alpha_composite(p, (round(x0 - p.width / 2), round(y0 - p.height / 2)))
-            if tour < 1:
-                c = self.une.resize((round(self.une.width * k), round(self.une.height * k)), Image.LANCZOS)
-                c = c.rotate(-3 * (1 - o), Image.BICUBIC, expand=True)
-                g, h = round(x0 - c.width / 2), round(y0 - c.height / 2)
-                if tour:       # la couverture pivote sur sa reliure, à gauche
-                    c = c.resize((max(2, round(c.width * math.cos(tour * math.pi / 2))), c.height), Image.BILINEAR)
-                im.alpha_composite(c, (g, h))
+            # la carte tombe sur la table ; la gagnante grandit un peu
+            gagne = ease(mélange(t, DUEL + 1.0, DUEL + 1.25)) if i else 0
+            c = carte_wd(nom, round((440 + 36 * gagne) * (1 + 0.35 * (1 - a))))
+            c = c.rotate(angle * a, Image.BICUBIC, expand=True)
+            if a < 1:
+                c.putalpha(c.getchannel("A").point(lambda v: int(v * a)))
+            centrer(im, c, x, cy - 10 * gagne)
+        a, dy = entrée(None, t, DUEL + 1.0)
+        if a > 0:
+            f = police(54, True)
+            l = f.getlength("Wuertduell")
+            c = Image.new("RGBA", (round(l) + 80, 92))
+            d = ImageDraw.Draw(c)
+            d.rounded_rectangle((0, 0, c.width - 1, 91), 46, fill=(22, 32, 74))
+            d.text((40, 13), "Wuertduell", font=f, fill=(240, 205, 110))
+            poser(im, c, ((W - c.width) // 2, cy + 375 + dy), a)
         return im.convert("RGB")
 
 
-# 9. La fin.
+# 9. Les magazines : les deux couvertures côte à côte, puis chacune à son tour
+# vient au centre et s'ouvre en grand sur ses pages 4 et 5.
+FOCUS = (1.5, 4.3)          # l'instant où chaque magazine prend la scène
+OUVRE = 0.45                # après le focus, la couverture se tourne
+MAGS = (("n01", "Pour les enfants", (214, 40, 40), 285), ("a1-n01", "Pour les débutants", (14, 92, 112), 795))
+LP, HP = 500, 708           # une page ouverte ; deux font presque l'écran
+
+
+@functools.lru_cache(None)
+def page(chemin):
+    return Image.open(MAG / chemin).convert("RGB").resize((LP, HP), Image.LANCZOS).convert("RGBA")
+
+
+@functools.lru_cache(None)
+def pastille(public, couleur):
+    f = police(50, True)
+    c = Image.new("RGBA", (round(f.getlength(public)) + 64, 84))
+    d = ImageDraw.Draw(c)
+    d.rounded_rectangle((0, 0, c.width - 1, 83), 42, fill=couleur)
+    d.text((32, 12), public, font=f, fill="white")
+    return c
+
+
+def ombre(im, boite, alpha=1.0):
+    m = Image.new("L", im.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((boite[0], boite[1] + 10, boite[2], boite[3] + 14), 8, fill=round(95 * alpha))
+    im.paste(ENCRE, (0, 0, *im.size), m.filter(reel.ImageFilter.GaussianBlur(14)))
+
+
+def ouvert(n, tour):
+    """Le magazine sur un calque de deux pages : `tour` va de 0 (fermé, la
+    couverture à droite de la reliure) à 1 (pages 4 et 5 à plat)."""
+    c = Image.new("RGBA", (2 * LP, HP))
+    c.paste(page(f"pages/{n}/05.webp" if tour else f"wuertschatz-{n}.jpg"), (LP, 0))
+    if 0 < tour:
+        l = max(2, round(LP * abs(math.cos(math.pi * tour))))
+        if tour < 0.5:
+            c.paste(page(f"wuertschatz-{n}.jpg").resize((l, HP), Image.BILINEAR), (LP, 0))
+        else:
+            c.paste(page(f"pages/{n}/04.webp").resize((l, HP), Image.BILINEAR), (LP - l, 0))
+        # le creux de la reliure
+        pli = Image.new("RGBA", c.size)
+        d = ImageDraw.Draw(pli)
+        for k in range(26):
+            d.line((LP + k, 0, LP + k, HP), fill=(0, 0, 0, 52 - 2 * k))
+            if tour == 1:
+                d.line((LP - 1 - k, 0, LP - 1 - k, HP), fill=(0, 0, 0, 52 - 2 * k))
+        c.alpha_composite(pli)
+    return c
+
+
+class Magazine(SansTéléphone):
+    def rendu(self, t):
+        im = self.base(t)
+        cy = (self.y_tel + reel.BAS) // 2 + 20
+        for i, (n, public, couleur, x) in enumerate(MAGS):
+            a, dy = entrée(None, t, (0.1, 0.35)[i], dy=140)
+            f = ease(mélange(t, FOCUS[i], FOCUS[i] + 0.4))
+            if i == 0:      # il laisse la place au second
+                a *= 1 - ease(mélange(t, FOCUS[1], FOCUS[1] + 0.3))
+            else:           # il s'efface pendant qu'on lit le premier
+                a *= 1 - ease(mélange(t, FOCUS[0], FOCUS[0] + 0.3)) * (1 - f)
+            if a <= 0:
+                continue
+            u = mélange(t, FOCUS[i] + OUVRE, FOCUS[i] + OUVRE + 0.65)
+            tour = u * u * (3 - 2 * u)
+            k = 0.88 + 0.12 * f
+            c = ouvert(n, tour)
+            if k < 1:
+                c = c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS)
+            # la reliure : à gauche de la couverture fermée, au milieu ensuite
+            fermé = x + (W / 2 - x) * f - LP * k / 2
+            reliure = round(fermé + (W / 2 - fermé) * tour)
+            g, h = reliure - c.width // 2, cy - c.height // 2 + dy
+            gauche = reliure - (round(LP * abs(math.cos(math.pi * tour))) if tour > 0.5 else 0)
+            calque = Image.new("RGBA", im.size)
+            ombre(calque, (gauche, h, reliure + round(LP * k), h + c.height))
+            calque.alpha_composite(c, (g, h))
+            p = pastille(public, couleur)
+            milieu = x + (W / 2 - x) * f
+            calque.alpha_composite(p, (round(milieu - p.width / 2), h - 108))
+            poser(im, calque, (0, 0), a)
+        return im.convert("RGB")
+
+
+# 10. La fin.
 GESTES, NOM = (0.25, 0.8, 1.35), 2.0
 
 
@@ -383,23 +508,22 @@ class Fin:
 
 @functools.lru_cache(None)
 def scènes():
-    états = frappe()
-    reel.TEXTES = {"fr": {"slogan": SLOGAN, "nom": ""}}
-    with tempfile.NamedTemporaryFile(suffix=".png") as tmp:
-        états[-3].save(tmp.name)
-        reel.image_accroche, reel.CLAVIER = (lambda: tmp.name), (0, 0, *états[0].size)
-        accroche = reel.Accroche(3, "fr")
     titre = "Parlez, il écrit\nen luxembourgeois"
-    dictée = titre_entier(reel.ÉcranDictée("", titre, "", 6), titre)
+    dictée = titre_entier(reel.ÉcranDictée("", titre, "", 5), titre)
     dictée.MOTS_PAR_S = 2.6
-    return [accroche,
-            Animé("Il vous souffle les mots", f_frappe, 8),
+    return [Ouverture(7.8),
             dictée,
             Animé(f"Un mot vous échappe{NB}?\nIl le traduit", f_wierderbuch, 5),
-            Animé("Apprendre en jouant,\nà tout âge", f_jeux, 8),
-            Animé("Chaque mot gagné\ndevient une carte", f_pochette, 6),
-            Animé("Votre voyage\nà travers le Luxembourg", f_voyage, 4),
-            Magazine(5), Fin(5)]
+            Animé("Apprendre en jouant,\nà tout âge", f_jeux, 7.2),
+            Animé("Chaque mot gagné\ndevient une carte", f_pochette, 5.5),
+            Wuertduell("Et on y joue aussi\nautour d'une table", 4),
+            Animé("Votre voyage\nà travers le Luxembourg", f_voyage, 3.5),
+            Magazine(f"Chaque mois,\ndeux magazines gratuits{NB}:\nun pour les enfants,\nun pour les débutants", 7),
+            Fin(5)]
+
+
+# le rang des scènes, pour la bande-son
+O, D, WI, J, P, DU, VO, M, F = range(9)
 
 
 # -------------------------------------------------------------- la bande-son
@@ -412,31 +536,29 @@ def sons():
     d = [s.duree for s in scènes()]
     s0 = [sum(d[:i]) for i in range(len(d))]
     ts, n = temps_frappe(), len(frappe())
-    out = [(s0[1] + t, "tic", 1.8) for t in ts[1:]]
-    out.append((s0[1] + ts[n - 2], "mot_trouve", 0.8))
-    out.append((s0[2] + 0.35, "tic", 1.8))
-    out += [(s0[3] + 0.4 + 0.1 * (i + 1), "tic", 1.8) for i in range(len(MOT))]
-    out.append((s0[3] + TOUCHE, "tic", 1.8))
-    out.append((s0[3] + FICHE, "souffle", 1))
-    out += [(s0[4] + p, "tic", 1.8) for p in PAS_FUEDEM] + [(s0[4] + POSÉ, "mot_trouve", 1)]
-    # Wuertmix : une lettre par image du GIF, puis le combo ×2, un palier
-    vu = None
-    for k in range(int(1.7 * FPS)):
-        i = f_jeux(4 + k / FPS)[0][1]
-        if vu is not None and i != vu:
-            out.append((s0[4] + 4 + k / FPS, "tic", 1.8))
-        vu = i
-    out.append((s0[4] + 5.7, "palier", 1))
-    p = s0[5]
+    out = [(s0[O] + t, "tic", 1.8) for t in ts[1:]]
+    out.append((s0[O] + ts[n - 2], "mot_trouve", 0.8))
+    out.append((s0[D] + 0.35, "tic", 1.8))
+    out += [(s0[WI] + 0.4 + 0.1 * (i + 1), "tic", 1.8) for i in range(len(MOT))]
+    out.append((s0[WI] + TOUCHE, "tic", 1.8))
+    out.append((s0[WI] + FICHE, "souffle", 1))
+    out += [(s0[J] + p, "tic", 1.8) for p in PAS_FUEDEM] + [(s0[J] + POSÉ, "mot_trouve", 1)]
+    out += [(s0[J] + 4 + p, "tic", 1.8) for p in PAS_MIX[:3]] + [(s0[J] + 4 + PAS_MIX[3], "mot_trouve", 1)]
+    p = s0[P]
     out += [(p + 0.9, "coup_sourd", 1.8)]
     out += [(p + 0.15 + 0.2 * i, f"froissement_{i}", 2.4) for i in range(4)]
     out += [(p + 1.2 + 0.165 * i, f"dechirure_{i}", 2.8) for i in range(7)]
     out += [(p + 2.3, "rabat", 1.6), (p + 2.4, "eclats", 2), (p + DEMI_TOUR, "retournement", 1),
             (p + 2.75, "montee", 1), (p + DEMI_TOUR + 0.35, "carillon", 1)]
-    out += [(s0[6] + 0.65 + i, f"etoile_{i}", 1) for i in range(3)] + [(s0[6] + 3.35, "palier", 0.8)]
-    out += [(s0[7] + 0.3, "eventail", 1.4), (s0[7] + OUVRE, "tic", 1.8), (s0[7] + TOURNE, "souffle", 1.6)]
-    out += [(s0[8] + g, f"etoile_{i}", 1) for i, g in enumerate(GESTES)]
-    out.append((s0[8] + NOM, "grand_moment", 0.9))
+    out += [(s0[DU] + 0.05, "retournement", 2), (s0[DU] + 0.3, "eventail", 2.4)]
+    out += [(s0[DU] + DUEL - 0.1, "coup_sourd", 2), (s0[DU] + DUEL + 0.7, "coup_sourd", 2),
+            (s0[DU] + DUEL + 1.0, "mot_trouve", 1)]
+    out += [(s0[VO] + 0.65 + i, f"etoile_{i}", 1) for i in range(3)] + [(s0[VO] + 3.1, "palier", 0.7)]
+    out += [(s0[M] + 0.1, "souffle", 1.6), (s0[M] + 0.35, "souffle", 1.6)]
+    out += [(s0[M] + q, "tic", 1.8) for q in FOCUS]
+    out += [(s0[M] + q + OUVRE + 0.1, "eventail", 2.4) for q in FOCUS]
+    out += [(s0[F] + g, f"etoile_{i}", 1) for i, g in enumerate(GESTES)]
+    out.append((s0[F] + NOM, "grand_moment", 0.9))
     return out
 
 
