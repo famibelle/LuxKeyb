@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorFilter
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -38,8 +39,8 @@ import kotlin.math.sqrt
  * lieu, ce qui bouge le dit encore.
  *
  * **La secousse** (geste de la boule à neige, le même que sur la carte
- * ouverte du carnet) lève les oiseaux, emporte une volée de feuilles et fait
- * courir l'eau un instant plus vite.
+ * ouverte du carnet) lève les oiseaux, fait courir l'eau un instant plus vite,
+ * et fait tomber des arbres ce que la saison y a mis ([Secousse]).
  *
  * Rien ne bouge si les animations du système sont coupées : la couche se
  * dessine alors une fois, à l'arrêt, et ne redemande pas d'image.
@@ -99,21 +100,18 @@ internal class VieDuChemin(context: Context) : View(context) {
     private val rouge = Color.parseColor("#ED2939")
     private val fumee = Color.parseColor("#B9B2A8")
     private val acier = Color.parseColor("#7A6A5C")
-    private val feuille = intArrayOf(
-        Color.parseColor("#C8A24B"), Color.parseColor("#B2793A"), Color.parseColor("#8FA85E")
-    )
 
-    /** Une feuille emportée par la secousse. */
-    private class Feuille(
-        var x: Float, var y: Float, var vx: Float, var vy: Float,
-        val tour: Float, val taille: Float, val teinte: Int
-    ) {
-        var vie = 1f
-    }
-
-    private val feuilles = ArrayList<Feuille>()
+    /** Ce que la secousse fait tomber des arbres, selon la saison. */
+    internal val secousse = Secousse(d, volants)
 
     // ---- Le temps qui passe
+
+    /** Fait passer [dt] secondes. Les planches et les tests l'appellent aussi. */
+    internal fun avancer(dt: Float) {
+        temps += dt
+        elan = (elan - dt * 0.9f).coerceAtLeast(0f)
+        carte?.let { secousse.avancer(dt, it) }
+    }
 
     override fun onDraw(canvas: Canvas) {
         val carte = carte ?: return
@@ -123,9 +121,7 @@ internal class VieDuChemin(context: Context) : View(context) {
             val dt = if (instantPrecedent == 0L) 0f
                 else ((maintenant - instantPrecedent) / 1e9f).coerceAtMost(0.05f)
             instantPrecedent = maintenant
-            temps += dt
-            elan = (elan - dt * 0.9f).coerceAtLeast(0f)
-            avancerLesFeuilles(dt)
+            avancer(dt)
         } else instantPrecedent = 0L
 
         val haut = defilement().toFloat() - cale
@@ -133,6 +129,7 @@ internal class VieDuChemin(context: Context) : View(context) {
         canvas.save()
         canvas.translate(0f, -haut)
         clairDeLune(nuit)
+        secousse.dessinerAuSol(canvas, pinceau, trait)
         for (ordinal in 0 until 6) {
             val (hautRegion, basRegion) = carte.bornesDeLaRegion(ordinal)
             if (basRegion < haut || hautRegion > bas) continue
@@ -154,7 +151,8 @@ internal class VieDuChemin(context: Context) : View(context) {
                 versLuisants(canvas, carte, ordinal, haut, bas)
             }
         }
-        feuilles.forEach { dessinerFeuille(canvas, it) }
+        clairDeLune(nuit, Nuit.filtreDuCiel)
+        secousse.dessinerEnLAir(canvas, pinceau, trait, carte)
         clairDeLune(false)
         // Les cachettes brillent de leur propre lumière, à toute heure.
         cachettes(canvas, carte, haut, bas)
@@ -190,8 +188,8 @@ internal class VieDuChemin(context: Context) : View(context) {
     private val cale: Float get() = (carte?.top ?: 0).toFloat()
 
     /** Pose ou retire le clair de lune sur les pinceaux de la couche. */
-    private fun clairDeLune(pose: Boolean) {
-        val f = if (pose) Nuit.filtre else null
+    private fun clairDeLune(pose: Boolean, filtre: ColorFilter = Nuit.filtre) {
+        val f = if (pose) filtre else null
         pinceau.colorFilter = f
         trait.colorFilter = f
     }
@@ -202,7 +200,9 @@ internal class VieDuChemin(context: Context) : View(context) {
      * Chez nous, c'est la femelle qui brille, et elle ne vole pas : elle
      * allume son dernier anneau au pied d'un talus et attend, une heure ou
      * deux. Les nôtres ne traversent donc pas la clairière, ils respirent sur
-     * place. La secousse les allume tous d'un coup.
+     * place. La secousse les allume sans les faire bouger : la lumière court
+     * de l'un à l'autre en remontant le sentier, et ceux qu'on ne voyait pas
+     * se montrent un instant.
      */
     private fun versLuisants(
         canvas: Canvas, carte: VueChemin, ordinal: Int, haut: Float, bas: Float
@@ -212,10 +212,10 @@ internal class VieDuChemin(context: Context) : View(context) {
             if (i >= Chemin.NIVEAUX.size) break
             val cy = carte.centreY(i)
             if (cy < haut - pas || cy > bas + pas) continue
-            for (k in 0 until 5) {
+            for (k in 0 until if (secousse.vagueEnCours) 11 else 5) {
                 val graine = alea(i, 1920 + k)
                 val y = cy - pas * (0.12f + 0.72f * alea(i, 1930 + k)) +
-                    Volants.errance(temps * 0.5f, graine + 0.37f) * 6f * d - elan * 16f * d
+                    Volants.errance(temps * 0.5f, graine + 0.37f) * 6f * d
                 val cote = if (k % 2 == 0) 1f else -1f
                 val x = carte.xDuChemin(y) + cote * (26f + 46f * alea(i, 1940 + k)) * d +
                     Volants.errance(temps * 0.6f, graine) * 8f * d
@@ -230,9 +230,9 @@ internal class VieDuChemin(context: Context) : View(context) {
                 // Une lueur qui monte, tient longtemps, puis s'éteint : une
                 // quinzaine de secondes, et chacun à son heure.
                 val periode = 11f + 6f * alea(i, 1950 + k)
-                val eclat = Volants.pulsation(((temps / periode) + graine) % 1f) *
+                val repos = if (k >= 5) 0f else Volants.pulsation(((temps / periode) + graine) % 1f) *
                     (0.78f + 0.22f * sin((temps * 0.9f + graine * 6.28f).toDouble()).toFloat())
-                volants.verLuisant(canvas, x, y, maxOf(eclat, elan))
+                volants.verLuisant(canvas, x, y, maxOf(repos, secousse.vague((bas - y) / (bas - haut))))
             }
         }
     }
@@ -905,58 +905,16 @@ internal class VieDuChemin(context: Context) : View(context) {
 
     // ---- La secousse
 
-    private fun avancerLesFeuilles(dt: Float) {
-        if (feuilles.isEmpty()) return
-        val it = feuilles.iterator()
-        while (it.hasNext()) {
-            val f = it.next()
-            f.x += f.vx * dt
-            f.y += f.vy * dt
-            f.vx *= (1f - dt * 1.1f)
-            f.vy = f.vy * (1f - dt * 1.1f) + 26f * d * dt
-            f.vie -= dt * 0.45f
-            if (f.vie <= 0f) it.remove()
-        }
-    }
-
-    private fun dessinerFeuille(canvas: Canvas, f: Feuille) {
-        pinceau.color = f.teinte
-        pinceau.alpha = (f.vie.coerceIn(0f, 1f) * 220).toInt()
-        canvas.save()
-        canvas.translate(f.x, f.y)
-        canvas.rotate((f.tour + temps * 220f) % 360f)
-        canvas.drawOval(
-            RectF(-f.taille, -f.taille * 0.45f, f.taille, f.taille * 0.45f), pinceau
-        )
-        canvas.restore()
-        pinceau.alpha = 255
-    }
-
     /**
-     * Un coup sec sur le téléphone : les oiseaux montent, l'eau court, et une
-     * volée de feuilles traverse ce qu'on a sous les yeux.
+     * Un coup sec sur le téléphone : les oiseaux montent, l'eau court, et les
+     * arbres qu'on a sous les yeux lâchent ce que la saison y a mis.
      */
     fun secouer(force: Float) {
         if (reduites) return
+        val carte = carte ?: return
         elan = maxOf(elan, force)
         val haut = defilement().toFloat() - cale
-        val n = (14 + force * 14).toInt()
-        repeat(n) { k ->
-            val a = alea(k, feuilles.size)
-            val b = alea(k + 31, feuilles.size)
-            feuilles.add(
-                Feuille(
-                    x = a * width,
-                    y = haut + b * height,
-                    vx = (alea(k + 7, feuilles.size) - 0.5f) * 420f * d * force,
-                    vy = -(60f + alea(k + 13, feuilles.size) * 220f) * d * force,
-                    tour = alea(k + 19, feuilles.size) * 360f,
-                    taille = (4f + alea(k + 23, feuilles.size) * 4f) * d,
-                    teinte = feuille[k % feuille.size]
-                )
-            )
-        }
-        if (feuilles.size > 64) feuilles.subList(0, feuilles.size - 64).clear()
+        secousse.secouer(force, carte, haut, haut + height, nuit, temps)
         invalidate()
     }
 

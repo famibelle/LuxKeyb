@@ -721,40 +721,11 @@ class VueChemin(context: Context) : View(context) {
         for (i in niveaux.indices) {
             val y = centreY(i)
             if (y < vue.top - pas * 1.5f || y > vue.bottom + pas * 1.5f) continue
-            val x = centreX(i)
             if (couvert(niveaux[i].monde) == Couvert.FORET) {
                 foretDense(canvas, i, y)
                 continue
             }
-            for (k in 0 until 12) {
-                // Huit touffes serrées aux deux bords, en deux rangs qui se
-                // recouvrent pour que la forêt s'y ferme, six au large.
-                val bord = k < 8
-                val gauche = if (bord) k % 2 == 0 else x > width / 2f
-                val cx: Float
-                val r: Float
-                if (bord) {
-                    // Le rang du dehors déborde de l'écran : une forêt qui
-                    // s'arrête net sur une touffe entière se lit comme un
-                    // bosquet posé là.
-                    val dehors = k < 4
-                    val marge = if (dehors) width * (-0.04f + alea(i, k) * 0.06f)
-                        else width * (0.09f + alea(i, k) * 0.07f)
-                    cx = if (gauche) marge else width - marge
-                    r = (if (dehors) 22f + alea(i, 30 + k) * 14f else 14f + alea(i, 30 + k) * 11f) * d
-                } else {
-                    // Du côté où le sentier s'éloigne du bord, il reste une
-                    // clairière : c'est là que la forêt revient vers le mot.
-                    val ecart = width * (0.22f + alea(i, 20 + k) * 0.16f)
-                    cx = if (gauche) x - ecart else x + ecart
-                    r = (12f + alea(i, 30 + k) * 14f) * d
-                }
-                val cy = y - pas * (0.5f - alea(i, 10 + k))
-                if (cx < -width * 0.15f || cx > width * 1.15f) continue
-                // Le couloir du sentier reste dégagé : un houppier qui tombe
-                // dessus efface la route et le nom du lieu avec elle.
-                if (kotlin.math.abs(cx - xDuSentier(cy)) < r + sentier / 2 + 30f * d) continue
-                if (dansLEau(cx, cy, r)) continue
+            lisiere(i, y) { cx, cy, r, k ->
                 when (couvert(niveaux[i].monde)) {
                     Couvert.FORET -> Unit
                     // Un arbre sur quatre reste, dans la vigne comme en ville :
@@ -767,6 +738,46 @@ class VueChemin(context: Context) : View(context) {
                         else maison(canvas, cx, cy, r, i, k)
                 }
             }
+        }
+    }
+
+    /**
+     * Les places de ce qui borde le sentier hors des forêts denses : arbres,
+     * rangs de vigne ou maisons. Le dessin et la secousse ([houppiers]) y
+     * passent tous les deux, pour ne jamais se contredire.
+     */
+    private inline fun lisiere(i: Int, y: Float, pose: (Float, Float, Float, Int) -> Unit) {
+        val x = centreX(i)
+        for (k in 0 until 12) {
+            // Huit touffes serrées aux deux bords, en deux rangs qui se
+            // recouvrent pour que la forêt s'y ferme, six au large.
+            val bord = k < 8
+            val gauche = if (bord) k % 2 == 0 else x > width / 2f
+            val cx: Float
+            val r: Float
+            if (bord) {
+                // Le rang du dehors déborde de l'écran : une forêt qui
+                // s'arrête net sur une touffe entière se lit comme un
+                // bosquet posé là.
+                val dehors = k < 4
+                val marge = if (dehors) width * (-0.04f + alea(i, k) * 0.06f)
+                    else width * (0.09f + alea(i, k) * 0.07f)
+                cx = if (gauche) marge else width - marge
+                r = (if (dehors) 22f + alea(i, 30 + k) * 14f else 14f + alea(i, 30 + k) * 11f) * d
+            } else {
+                // Du côté où le sentier s'éloigne du bord, il reste une
+                // clairière : c'est là que la forêt revient vers le mot.
+                val ecart = width * (0.22f + alea(i, 20 + k) * 0.16f)
+                cx = if (gauche) x - ecart else x + ecart
+                r = (12f + alea(i, 30 + k) * 14f) * d
+            }
+            val cy = y - pas * (0.5f - alea(i, 10 + k))
+            if (cx < -width * 0.15f || cx > width * 1.15f) continue
+            // Le couloir du sentier reste dégagé : un houppier qui tombe
+            // dessus efface la route et le nom du lieu avec elle.
+            if (kotlin.math.abs(cx - xDuSentier(cy)) < r + sentier / 2 + 30f * d) continue
+            if (dansLEau(cx, cy, r)) continue
+            pose(cx, cy, r, k)
         }
     }
 
@@ -912,8 +923,8 @@ class VueChemin(context: Context) : View(context) {
      * l'eau, et ce que la couche du dessus doit pouvoir montrer.
      */
     private fun foretDense(canvas: Canvas, i: Int, y: Float) {
-        val colonnes = 9
-        val rangs = 4
+        val colonnes = COLONNES
+        val rangs = RANGS
         // Le sous-bois d'abord : sans lui, le sol clair se voit entre les
         // houppiers et la forêt redevient un verger. Une touffe sur deux
         // suffit, large, puisqu'il ne s'agit que de teindre le dessous.
@@ -929,14 +940,19 @@ class VueChemin(context: Context) : View(context) {
                 canvas.drawCircle(cx, cy, r * 1.9f, bosquet)
             }
         }
-        for (c in 0 until colonnes) {
-            for (rang in 0 until rangs) {
-                val k = c * rangs + rang
-                val cx = foretX(i, c, colonnes, k)
-                val cy = foretY(i, y, rang, rangs, k)
+        cimes(i, y) { cx, cy, r, k -> touffe(canvas, cx, cy, r, i, k) }
+    }
+
+    /** Les places des houppiers d'une forêt dense, dans l'ordre du dessin. */
+    private inline fun cimes(i: Int, y: Float, pose: (Float, Float, Float, Int) -> Unit) {
+        for (c in 0 until COLONNES) {
+            for (rang in 0 until RANGS) {
+                val k = c * RANGS + rang
+                val cx = foretX(i, c, COLONNES, k)
+                val cy = foretY(i, y, rang, RANGS, k)
                 val r = (15f + alea(i, 600 + k) * 13f) * d
                 if (degage(cx, cy, r)) continue
-                touffe(canvas, cx, cy, r, i, k)
+                pose(cx, cy, r, k)
             }
         }
     }
@@ -968,12 +984,7 @@ class VueChemin(context: Context) : View(context) {
     private fun touffe(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
         bosquet.color = ombreFeuillage
         canvas.drawCircle(cx + 1.5f * d, cy + 3f * d, r, bosquet)
-        // La saison tient dans ce seul tirage : c'est lui qui décide si ce
-        // houppier-ci vire à l'or quand son voisin résiste encore.
-        val graine = alea(i, 170 + k)
-        bosquet.color = Saisons.feuillage(
-            feuillages(i)[((alea(i, 100 + k) * 3f).toInt()).coerceIn(0, 2)], graine
-        )
+        bosquet.color = teinteDuHouppier(i, k)
         // Un houppier n'est pas un rond : légèrement ovale, et chacun dans son
         // sens, sinon la forêt se lit comme une rangée de pois.
         val large = 1f + (alea(i, 190 + k) - 0.5f) * 0.5f
@@ -990,15 +1001,108 @@ class VueChemin(context: Context) : View(context) {
     }
 
     /**
+     * La couleur du jour du houppier [k] du niveau [i].
+     *
+     * La saison tient dans un seul tirage : c'est lui qui décide si ce
+     * houppier-ci vire à l'or quand son voisin résiste encore.
+     */
+    private fun teinteDuHouppier(i: Int, k: Int): Int {
+        val couleur = Saisons.feuillage(
+            feuillages(i)[((alea(i, 100 + k) * 3f).toInt()).coerceIn(0, 2)], alea(i, 170 + k)
+        )
+        return if (enFleur(i, k)) Saisons.floraison(couleur, alea(i, 740 + k)) else couleur
+    }
+
+    /**
+     * Un arbre sur sept fleurit au printemps, et jamais un résineux : ce sont
+     * eux, et eux seuls, qui lâchent des pétales à la secousse.
+     */
+    private fun enFleur(i: Int, k: Int): Boolean =
+        alea(i, 170 + k) >= 0.22f && alea(i, 700 + k) < 0.18f && Saisons.printemps() > 0.12f
+
+    // ---- Ce que la secousse demande à la forêt
+
+    /** Un houppier tel qu'il est dessiné : sa place, sa couleur, ce qu'il porte. */
+    internal class Houppier(
+        val x: Float, val y: Float, val r: Float, val teinte: Int,
+        val enFleur: Boolean, val enneige: Boolean, val cle: Int
+    )
+
+    /**
+     * Les arbres dont le pied est entre [haut] et [bas]. La vigne compte pour
+     * ses feuilles, les toits pour rien.
+     */
+    internal fun houppiers(haut: Float, bas: Float): List<Houppier> {
+        Saisons.rafraichir()
+        val vus = ArrayList<Houppier>()
+        for (i in niveaux.indices) {
+            val y = centreY(i)
+            if (y < haut - pas || y > bas + pas * 1.5f) continue
+            val sol = couvert(niveaux[i].monde)
+            fun noter(cx: Float, cy: Float, r: Float, k: Int, arbre: Boolean) {
+                if (cy < haut || cy > bas) return
+                vus.add(
+                    Houppier(
+                        cx, cy, r, teinteDuHouppier(i, k), arbre && enFleur(i, k),
+                        arbre && Saisons.neige(i / Chemin.PAR_MONDE) >= NEIGE_VISIBLE, i * CLE + k
+                    )
+                )
+            }
+            if (sol == Couvert.FORET) cimes(i, y) { cx, cy, r, k -> noter(cx, cy, r, k, true) }
+            else lisiere(i, y) { cx, cy, r, k ->
+                if (k % 4 == 0) noter(cx, cy, r * 0.75f, k, true)
+                else if (sol == Couvert.VIGNE) noter(cx, cy, r * 0.6f, k, false)
+            }
+        }
+        return vus
+    }
+
+    /** Les houppiers dont la secousse a fait tomber la neige. */
+    private val deneiges = HashSet<Int>()
+
+    /** Ce que la neige a repris sur eux, de 0 (nus) à 1 (comme avant). */
+    private var repriseDeNeige = 1f
+
+    /** Sont-ils plus de moitié nus ? Alors il n'y a plus rien à en faire tomber. */
+    internal fun estDeneige(cle: Int): Boolean = repriseDeNeige < 0.5f && cle in deneiges
+
+    internal val nombreDeDeneiges: Int get() = deneiges.size
+
+    /** Fait tomber la neige de ces houppiers-là : la carte se redessine une fois. */
+    internal fun deneiger(cles: Collection<Int>) {
+        if (cles.isEmpty()) return
+        if (repriseDeNeige >= 0.5f) deneiges.clear()
+        deneiges.addAll(cles)
+        repriseDeNeige = 0f
+        invalidate()
+    }
+
+    /**
+     * La neige qui revient. **Par paliers**, et c'est voulu : chaque palier
+     * redessine la carte entière, qu'on ne peut pas se permettre à chaque
+     * trame.
+     */
+    internal fun reneiger(part: Float) {
+        if (deneiges.isEmpty()) return
+        val palier = (part.coerceIn(0f, 1f) * PALIERS_DE_NEIGE).toInt() / PALIERS_DE_NEIGE.toFloat()
+        if (palier == repriseDeNeige) return
+        repriseDeNeige = palier
+        if (palier >= 1f) deneiges.clear()
+        invalidate()
+    }
+
+    /**
      * La neige posée sur le dessus d'un houppier : une calotte, pas un
      * repeint. Elle ne couvre que la moitié haute, parce que la neige tombe
      * d'en haut et que c'est ce décalage qui la distingue d'un arbre blanc.
      */
     private fun neigeSur(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
         val neige = Saisons.neige(i / Chemin.PAR_MONDE)
-        if (neige < 0.08f) return
+        if (neige < NEIGE_VISIBLE) return
+        val part = if (i * CLE + k in deneiges) repriseDeNeige else 1f
+        if (part <= 0f) return
         bosquet.color = blancDeNeige
-        bosquet.alpha = (neige * 205f * (0.72f + alea(i, 310 + k) * 0.28f)).toInt().coerceIn(0, 255)
+        bosquet.alpha = (part * neige * 205f * (0.72f + alea(i, 310 + k) * 0.28f)).toInt().coerceIn(0, 255)
         val large = 1f + (alea(i, 190 + k) - 0.5f) * 0.5f
         canvas.drawOval(
             cx - r * large * 0.86f, cy - r / large,
@@ -1277,4 +1381,18 @@ class VueChemin(context: Context) : View(context) {
      */
     fun defilementVers(numero: Int, hauteurVisible: Int): Int =
         (centreY(numero - 1) - hauteurVisible * 0.68f).toInt().coerceAtLeast(0)
+
+    private companion object {
+        /** La grille de la forêt dense, par niveau. */
+        const val COLONNES = 9
+        const val RANGS = 4
+
+        /** Un houppier se nomme par son niveau et son rang : jamais plus de 36. */
+        const val CLE = 64
+
+        /** En dessous, la neige d'une région ne se dessine pas. */
+        const val NEIGE_VISIBLE = 0.08f
+
+        const val PALIERS_DE_NEIGE = 6
+    }
 }
