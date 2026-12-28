@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.0.0",
+ "derniere_version": "78.1.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.1.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Cinq bêtes du pays sur la carte du voyage",
+       "texte": "Une par région, chacune chez elle. La buse tourne au-dessus des champs du Guttland, le martin-pêcheur file au ras de la rivière du Mëllerdall puis va se poser, la demoiselle tient sa place en l'air au bord du Stauséi, le machaon monte et descend sur les coteaux de la Moselle, l'hirondelle sabre l'air au-dessus du Minett et des toits de la ville. La nuit, elles dorment."
+      },
+      {
+       "titre": "La forêt est enfin une forêt",
+       "texte": "Dense, la canopée fermée, comme celles d'ici. Le sentier, l'eau et les noms de lieux gardent leur place au clair."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_faune_7810.webp",
+     "alt": "À gauche, la carte du voyage dans une forêt dense : le sentier clair serpente entre des arbres dont les houppiers se touchent, les étapes 2 à 6 portent leurs étoiles, une rivière descend à droite, et une buse plane près de l'étape 3. À droite, cinq gros plans : une buse aux ailes largement ouvertes, un martin-pêcheur bleu au long bec, une demoiselle verte aux ailes bleutées près d'un pont, un machaon jaune bordé de noir, une hirondelle bleu nuit à la queue fourchue.",
+     "legende": "Chaque région a sa bête, et la forêt s'est refermée."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_faune_7810.webp",
+   "image_alt": "À gauche, la carte du voyage dans une forêt dense : le sentier clair serpente entre des arbres dont les houppiers se touchent, les étapes 2 à 6 portent leurs étoiles, une rivière descend à droite, et une buse plane près de l'étape 3. À droite, cinq gros plans : une buse aux ailes largement ouvertes, un martin-pêcheur bleu au long bec, une demoiselle verte aux ailes bleutées près d'un pont, un machaon jaune bordé de noir, une hirondelle bleu nuit à la queue fourchue.",
+   "image_legende": "Chaque région a sa bête, et la forêt s'est refermée.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.0"
+  },
   {
    "version": "78.0.0",
    "date": "2026-12-28",
@@ -193,26 +227,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
-  },
-  {
-   "version": "75.18.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Fuedem",
-       "texte": "Un nouveau jeu."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.18.0"
   }
  ]
 }

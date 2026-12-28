@@ -1,9 +1,43 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.0.0",
+ "derniere_version": "78.1.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.1.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Cinco animais do país no mapa da viagem",
+       "texte": "Um por região, cada um em sua casa. O bútio voa em círculos sobre os campos do Guttland, o guarda-rios rasa o rio do Mëllerdall e depois vai pousar, a libelinha mantém o seu lugar no ar à beira do Stauséi, a cauda-de-andorinha sobe e desce sobre as encostas do Mosela, a andorinha corta o ar por cima do Minett e dos telhados da cidade. De noite, dormem."
+      },
+      {
+       "titre": "A floresta é finalmente uma floresta",
+       "texte": "Densa, de copas fechadas, como as daqui. O caminho, a água e os nomes dos lugares mantêm o seu espaço livre."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_faune_7810.webp",
+     "alt": "À esquerda, o mapa da viagem numa floresta densa: o caminho claro serpenteia entre árvores cujas copas se tocam, as etapas 2 a 6 têm as suas estrelas, um rio desce à direita, e um bútio plana perto da etapa 3. À direita, cinco grandes planos: um bútio de asas bem abertas, um guarda-rios azul de bico comprido, uma libelinha verde de asas azuladas junto a uma ponte, uma cauda-de-andorinha amarela orlada de preto, uma andorinha azul-escura de cauda bifurcada.",
+     "legende": "Cada região tem o seu animal, e a floresta fechou-se."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_faune_7810.webp",
+   "image_alt": "À esquerda, o mapa da viagem numa floresta densa: o caminho claro serpenteia entre árvores cujas copas se tocam, as etapas 2 a 6 têm as suas estrelas, um rio desce à direita, e um bútio plana perto da etapa 3. À direita, cinco grandes planos: um bútio de asas bem abertas, um guarda-rios azul de bico comprido, uma libelinha verde de asas azuladas junto a uma ponte, uma cauda-de-andorinha amarela orlada de preto, uma andorinha azul-escura de cauda bifurcada.",
+   "image_legende": "Cada região tem o seu animal, e a floresta fechou-se.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.0"
+  },
   {
    "version": "78.0.0",
    "date": "2026-12-28",
@@ -193,27 +227,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
-  },
-  {
-   "version": "75.18.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Fuedem",
-       "texte": "Un nouveau jeu."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.18.0",
-   "langue": "fr"
   }
  ]
 }
