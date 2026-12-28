@@ -9,6 +9,19 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [78.0.0] - 2026-12-28
+
+### ✨ Nouveautés
+
+- **Wuertlück prend le temps de la traduction** : quand vous trouvez le bon mot, la phrase entière reste à l'écran avec sa traduction juste en dessous, et le mot trouvé ressort en vert. La traduction s'affiche en français, en allemand ou en anglais, selon la langue de l'application.
+- **À vous de donner le rythme** : touchez « Phrase suivante » quand vous avez fini de lire. Si vous ne faites rien, la suite arrive seule au bout de quelques secondes. Touchez la phrase pour arrêter le temps.
+- **Touchez un mot souligné** : son sens s'affiche, et le mot s'éclaire dans les deux phrases.
+- **Une pile de phrases lues** : chaque phrase trouvée rejoint la pile. À la fin de la manche, « Relire les phrases » les rouvre toutes avec leur traduction.
+
+### ✨ Améliorations
+
+- **Des phrases renouvelées** : les 1 600 phrases du jeu ont maintenant toutes leur traduction.
+
 ## [77.2.0] - 2026-12-28
 
 ### ✨ Nouveautés

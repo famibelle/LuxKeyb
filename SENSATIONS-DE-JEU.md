@@ -139,6 +139,16 @@ pochette, étoiles).
   mot. **Pas de « série de jours »** : la maquette en montrait une, elle est
   écartée (`GAMIFICATION-CARNET.md`, rien ne sanctionne l'absence).
 
+- **78.0.0, la pause** (`table/PauseTraduction.kt`, `table/PileDePhrases.kt`) :
+  la phrase suivante n'arrive plus en 1,5 s. La phrase entière et sa
+  traduction officielle restent l'une sous l'autre, de 7 à 15 s selon leur
+  longueur (4 s + 0,3 s par mot), et le bouton « Phrase suivante » se vide
+  avec le temps. Toucher la phrase arrête le décompte pour de bon ; un mot
+  souligné dit son sens et s'éclaire dans les deux phrases, seulement si ce
+  sens se lit dans la traduction. La carte lue rejoint une pile, que
+  « Relire les phrases » rouvre avec les traductions. Avec un lecteur
+  d'écran, seul le bouton fait avancer.
+
 ## 6. Wuertsich, le jeu de la vidéo (70.8.0 à 70.10.0)
 
 Wuertsich est un jeu de mots cachés, comme la vidéo : il en reprend le plus.

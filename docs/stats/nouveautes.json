@@ -1,9 +1,63 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "77.2.0",
+ "derniere_version": "78.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Wuertlück prend le temps de la traduction",
+       "texte": "Quand vous trouvez le bon mot, la phrase entière reste à l'écran avec sa traduction juste en dessous, et le mot trouvé ressort en vert. La traduction s'affiche en français, en allemand ou en anglais, selon la langue de l'application."
+      },
+      {
+       "titre": "À vous de donner le rythme",
+       "texte": "Touchez « Phrase suivante » quand vous avez fini de lire. Si vous ne faites rien, la suite arrive seule au bout de quelques secondes. Touchez la phrase pour arrêter le temps."
+      },
+      {
+       "titre": "Touchez un mot souligné",
+       "texte": "Son sens s'affiche, et le mot s'éclaire dans les deux phrases."
+      },
+      {
+       "titre": "Une pile de phrases lues",
+       "texte": "Chaque phrase trouvée rejoint la pile. À la fin de la manche, « Relire les phrases » les rouvre toutes avec leur traduction."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Des phrases renouvelées",
+       "texte": "Les 1 600 phrases du jeu ont maintenant toutes leur traduction."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
+     "alt": "Trois écrans du jeu Wuertlück. 1. Une phrase luxembourgeoise avec un trou, et quatre mots à choisir en dessous. 2. Le mot « Mammendag » est trouvé : il est posé en vert dans la phrase, et la traduction française s'affiche en dessous, avec « fête des Mères » en vert. Le bouton « Phrase suivante » se vide peu à peu. 3. Le mot « Sonndeg » est touché : il s'éclaire en orange, ainsi que « dimanche » dans la traduction, et le temps est arrêté.",
+     "legende": "La phrase, sa traduction, puis le sens d'un mot touché."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
+   "image_alt": "Trois écrans du jeu Wuertlück. 1. Une phrase luxembourgeoise avec un trou, et quatre mots à choisir en dessous. 2. Le mot « Mammendag » est trouvé : il est posé en vert dans la phrase, et la traduction française s'affiche en dessous, avec « fête des Mères » en vert. Le bouton « Phrase suivante » se vide peu à peu. 3. Le mot « Sonndeg » est touché : il s'éclaire en orange, ainsi que « dimanche » dans la traduction, et le temps est arrêté.",
+   "image_legende": "La phrase, sa traduction, puis le sens d'un mot touché.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.0.0"
+  },
   {
    "version": "77.2.0",
    "date": "2026-12-28",
@@ -159,26 +213,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.18.0"
-  },
-  {
-   "version": "75.17.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Il y a quelque chose à trouver",
-       "texte": "La carte du voyage ne montre pas tout. Ouvrez l'œil en la parcourant."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.17.0"
   }
  ]
 }

@@ -20,12 +20,19 @@ Commons, et les leurres du modèle n-grammes du clavier.
 
 Quatre choix qui décident de la qualité du jeu :
 
-1. **Le mot manquant est le mot de l'article, tel quel.** Chaque exemple du
-   LOD balise le mot qu'il illustre (`<inflectedHeadword>`). On ne garde que
-   les exemples où ce mot est écrit exactement comme le lemme : « Haus » et
-   pas « Haiser », « weisen » et pas « gewisen ». La réponse est alors le mot
-   de la carte gagnée, et les leurres, d'autres lemmes, sont de la même forme
-   grammaticale qu'elle.
+0. **Chaque phrase a sa traduction officielle** (78.0.0). Le jeu marque une
+   pause après la bonne réponse et montre la phrase entière dans la langue du
+   joueur. Seuls restent donc les exemples que le Zenter fir d'Lëtzebuerger
+   Sprooch a traduits (corpus du ZLS, CC0, en français, allemand et anglais).
+   Aucune traduction machine.
+
+1. **Le mot manquant est écrit comme son lemme** : « Haus » et pas « Haiser »,
+   « weisen » et pas « gewisen ». La réponse est alors le mot de la carte
+   gagnée, et les leurres, d'autres lemmes, sont de la même forme grammaticale
+   qu'elle. C'est le mot que l'article illustre (`<inflectedHeadword>`), ou un
+   autre nom ou verbe de la phrase, à condition que son sens se lise tel quel
+   dans la traduction française : on est sûr alors de l'acception employée.
+   Sans ce second cas, il ne resterait que 76 phrases faciles.
 
 2. **Les leurres sont des mots du vivier de même nature, et pour un nom du
    même genre.** Sur « eng ___ », un nom masculin se trahirait par l'article.
@@ -47,7 +54,7 @@ Quatre choix qui décident de la qualité du jeu :
    (la famille, la météo…) n'auraient rien en Normal ni en Difficile : leurs
    mots sont presque tous élémentaires.
 
-Attribution : le LOD est sous licence CC0 1.0 ; l'actif cite sa source, et le
+Attribution : le LOD et le corpus du ZLS sont sous licence CC0 1.0 ; l'actif cite sa source, et le
 jeu l'affiche sous chaque phrase.
 
 Fait avec ❤️ pour préserver le Luxembourgeois
@@ -59,6 +66,7 @@ import os
 import random
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -67,6 +75,8 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lod_source import ATTRIBUTION, _recoller, telecharger_source
 from generate_vivier_lod import mots_ecartes, plier
+import zls_source
+from zls_source import cle_de_comparaison
 
 if sys.platform.startswith('win'):
     import codecs
@@ -121,8 +131,9 @@ MARQUES_ECARTEES = {"VULG", "PEJ", "VEREELZT", "EGS"}
 # Bornes de rang LOD (celui du vivier), les mêmes que Kräizwuert et Wuertmix.
 RANG_COMMUN = 3000
 RANG_MAX = 9000
-# Une phrase « facile » ne porte aucun mot au-delà de ce rang.
-RANG_PHRASE_FACILE = 3000
+# Une phrase « facile » ne porte aucun mot au-delà de ce rang. 3 000 jusqu'à la
+# 77.0.0 ; les phrases traduites sont moins nombreuses, et leur sens s'affiche.
+RANG_PHRASE_FACILE = 5000
 # Et pas plus de mots : une longue phrase se lit moins vite qu'elle ne se comprend.
 MOTS_FACILE_MAX = 12
 # Au-delà, la phrase rend la question difficile quel que soit le mot manquant.
@@ -140,6 +151,15 @@ FENETRE_RANG = 150
 
 # Combien de questions au plus partagent la même réponse.
 MAX_PAR_REPONSE = 3
+
+# Les langues de la traduction montrée. Le corpus du ZLS n'a pas de portugais :
+# l'application montre alors le français.
+LANGUES = ("fr", "de", "en")
+
+# Dans ces thèmes, un sens voisin est une faute (le corpus rend une fois
+# « Päischtméindeg » par « lundi de Pâques ») : la traduction doit porter le
+# sens exact du mot, même quand il est la vedette de l'article.
+THEMES_EXACTS = {"jours", "mois", "calendrier", "fetes", "nombres", "couleurs"}
 
 # Les listes de thèmes que lit le chemin des niveaux, et combien de questions
 # chaque thème reçoit au moins à chaque difficulté (le chemin en demande 6).
@@ -187,13 +207,71 @@ def charger_gloses():
     }
 
 
-def lire_lod(xml, mots):
-    """Les articles du vivier : genre, synonymes, règle de l'n et exemples."""
+def charger_acceptions():
+    """La glose française brute de chaque forme, pour la chercher dans une traduction."""
+    return json.loads(CHEMIN_TRADUCTIONS.read_text(encoding="utf-8"))["translations"]
+
+
+def charger_phrases_traduites(hors_ligne):
+    """Les traductions du ZLS par phrase luxembourgeoise, les trois langues ou rien."""
+    table = {}
+    for segment in zls_source.segments(hors_ligne):
+        traductions = {l: (segment.get(l) or "").strip() for l in LANGUES}
+        if segment.get("lb") and all(traductions.values()):
+            table.setdefault(cle_de_comparaison(segment["lb"]), traductions)
+    return table
+
+
+def _jetons(texte):
+    """Les mots de [texte] pliés, casse et accents ignorés."""
+    plat = unicodedata.normalize("NFD", texte.lower().replace("œ", "oe").replace("æ", "ae"))
+    return _MOT.findall("".join(c for c in plat if not unicodedata.combining(c)))
+
+
+def sens_dans_la_traduction(glose, traduction):
+    """Vrai si une seule acception de [glose] se lit entière dans [traduction].
+
+    Même règle que `TranslationDictionary.placesDeLaGlose`, qui pose le gras à
+    l'écran : pluriel accepté, et deux acceptions trouvées valent un doute.
+    """
+    def meme(a, b):
+        return a == b or (len(b) >= 4 and a == b + "s") or (len(a) >= 4 and b == a + "s")
+
+    phrase, trouvees = _jetons(traduction), 0
+    for acception in glose.split(","):
+        cible = _jetons(re.sub(r"\([^)]*\)", " ", acception))
+        if cible and any(all(meme(phrase[i + j], c) for j, c in enumerate(cible))
+                         for i in range(len(phrase) - len(cible) + 1)):
+            trouvees += 1
+    return trouvees == 1
+
+
+def lire_lod(xml, mots, traduites):
+    """Les articles du vivier : genre, synonymes, règle de l'n et exemples traduits.
+
+    Un exemple est rendu avec sa vedette, puis une fois par autre mot du vivier
+    qu'il porte ; `vedette` dit lequel des deux cas c'est.
+    """
     genres, synonymes, avec_regle_n = {}, defaultdict(set), set()
-    exemples = []
+    exemples, phrases, douteuses = [], {}, set()
     for _, entree in ET.iterparse(io.BytesIO(xml), events=("end",)):
         if entree.tag != "entry":
             continue
+        for sens in entree.iter("meaning"):
+            locution = sens.find("secondaryHeadword") is not None
+            for ex in sens.iter("example"):
+                texte = ex.find("text")
+                if texte is None:
+                    continue
+                phrase, _ = _recoller(texte)
+                cle = cle_de_comparaison(phrase)
+                if cle not in traduites:
+                    continue
+                marques = {(a.text or "").strip() for a in ex.iter("attribute")}
+                if locution or marques & MARQUES_ECARTEES:
+                    douteuses.add(cle)
+                else:
+                    phrases.setdefault(cle, phrase)
         lemme_el = entree.find("lemma")
         lemme = (lemme_el.text or "").strip() if lemme_el is not None else ""
         nature = entree.find("microStructure/partOfSpeech")
@@ -222,14 +300,28 @@ def lire_lod(xml, mots):
                 if marques & MARQUES_ECARTEES:
                     continue
                 phrase, vedettes = _recoller(texte)
-                exemples.append((lemme, phrase, vedettes))
+                if cle_de_comparaison(phrase) in traduites:
+                    exemples.append((lemme, phrase, vedettes, True))
         entree.clear()
+    # Une phrase figurée ou grossière dans un article l'est dans tous.
+    exemples = [e for e in exemples if cle_de_comparaison(e[1]) not in douteuses]
+    deja = {(lemme, cle_de_comparaison(phrase)) for lemme, phrase, _, _ in exemples}
+    for cle, phrase in phrases.items():
+        if cle in douteuses:
+            continue
+        places = defaultdict(list)
+        for m in _MOT.finditer(phrase):
+            places[m.group()].append((m.start(), m.end()))
+        for mot, ou in places.items():
+            if mot in mots and mots[mot]["nature"] in {"n", "v"} and (mot, cle) not in deja:
+                exemples.append((mot, phrase, ou, False))
     return genres, synonymes, avec_regle_n, exemples
 
 
 def afficher(phrase):
     """La phrase telle que le jeu la montre : majuscule et point final."""
-    phrase = phrase.strip()
+    # L'espace d'avant « ! » et « ? » ne doit pas laisser le signe seul à la ligne.
+    phrase = re.sub(r"[ \u202f\u00a0]+([!?:;»])", "\u00a0\\1", phrase.strip())
     phrase = phrase[0].upper() + phrase[1:]
     if phrase[-1] not in ".!?…":
         phrase += "."
@@ -245,12 +337,12 @@ def difficulte(info, rang_phrase, nb_mots):
     return DIFFICULTE_DIFFICILE
 
 
-def construire_questions(exemples, mots, rangs, genres, ecartes):
+def construire_questions(exemples, mots, rangs, genres, ecartes, traduites, acceptions, exacts):
     """Une question candidate par exemple éligible, sans leurres encore."""
     print("\n✂️  DÉCOUPAGE DES PHRASES À TROUS")
     print("-" * 45)
     questions, rejets = [], Counter()
-    for lemme, phrase, vedettes in exemples:
+    for lemme, phrase, vedettes, vedette in exemples:
         info = mots[lemme]
         if info["nature"] not in NATURES or len(lemme) < LONGUEUR_MIN[info["nature"]] \
                 or lemme in VERBES_OUTILS:
@@ -280,6 +372,11 @@ def construire_questions(exemples, mots, rangs, genres, ecartes):
         if any(c in CARACTERES_INTERDITS for c in phrase):
             rejets["chiffres ou incises"] += 1
             continue
+        traductions = traduites[cle_de_comparaison(phrase)]
+        clair = sens_dans_la_traduction(acceptions.get(lemme, ""), traductions["fr"])
+        if (not vedette or lemme.lower() in exacts) and not clair:
+            rejets["sens absent de la traduction"] += 1
+            continue
         tokens = _MOT.findall(phrase)
         # « d' » et « s » élidés ne comptent pas pour un mot.
         if not (MOTS_MIN <= sum(len(t) >= 2 for t in tokens) <= MOTS_MAX):
@@ -298,6 +395,9 @@ def construire_questions(exemples, mots, rangs, genres, ecartes):
         apres = phrase[fin:].lstrip()
         questions.append({
             "lemme": lemme,
+            "vedette": vedette,
+            "clair": clair,
+            "traductions": traductions,
             "phrase": phrase,
             "debut": debut,
             "fin": fin,
@@ -388,6 +488,10 @@ def selectionner(questions, rng):
     print("\n⚖️  SÉLECTION DE LA LIVRAISON")
     print("-" * 45)
     rng.shuffle(questions)
+    # Les faciles d'abord, qui sont les plus rares ; puis les phrases dont la
+    # traduction porte le sens du mot (l'écran l'y souligne) ; puis les
+    # vedettes, pour qui le LOD a écrit la phrase.
+    questions.sort(key=lambda q: (q["l"], not q["clair"], not q["vedette"]))
     quotas = {n: round(CIBLE_TOTAL * p) for n, p in REPARTITION.items()}
     par_reponse, comptes, phrases, retenues = Counter(), Counter(), set(), []
 
@@ -396,10 +500,11 @@ def selectionner(questions, rng):
             return False
         if len(retenues) >= CIBLE_TOTAL or par_reponse[q["a"]] >= MAX_PAR_REPONSE:
             return False
-        if q["s"] in phrases:
+        # Une phrase ne sert qu'une fois, quel que soit le mot qu'elle cache.
+        if q["cle"] in phrases:
             return False
         par_reponse[q["a"]] += 1
-        phrases.add(q["s"])
+        phrases.add(q["cle"])
         comptes[q["l"]] += 1
         retenues.append(q)
         return True
@@ -412,13 +517,14 @@ def selectionner(questions, rng):
                     break
                 if q["l"] == niveau and q["a"].lower() in mots_du_theme and tenter(q, avec_quota=False):
                     pris += 1
-    restantes = [q for q in questions if q["s"] not in phrases and not tenter(q)]
+    restantes = [q for q in questions if not tenter(q)]
     for q in restantes:
         tenter(q, avec_quota=False)
     retenues.sort(key=lambda q: (q["l"], q["a"], q["s"]))
     libelles = {1: "facile", 2: "normal", 3: "difficile"}
     for n in sorted(quotas):
         print(f"   📗 {libelles[n]:<9} {comptes[n]:>5} / {quotas[n]}")
+    print(f"   🔗 sens lisible dans la traduction : {sum(q['clair'] for q in retenues)} / {len(retenues)}")
     return retenues
 
 
@@ -431,6 +537,8 @@ def valider(questions, mots):
             erreurs.append(f"#{i} : {MARQUEUR} absent ou répété")
         if len(set(q["d"]) | {q["a"]}) != NB_PROPOSITIONS:
             erreurs.append(f"#{i} : propositions en doublon")
+        if any(not q["t"].get(l) for l in LANGUES):
+            erreurs.append(f"#{i} : traduction manquante")
         for mot in [q["a"]] + q["d"]:
             if mot not in mots:
                 erreurs.append(f"#{i} : « {mot} » hors du vivier")
@@ -448,11 +556,11 @@ def sauvegarder(questions):
         horodatage = datetime.now().strftime("%Y%m%d_%H%M%S")
         (DOSSIER_BACKUPS / f"luxemburgish_cloze_{horodatage}.json").write_bytes(CHEMIN_CLOZE.read_bytes())
     charge = {
-        "version": 2,
+        "version": 3,
         "generated": datetime.now().strftime("%Y-%m-%d"),
         # Recopiée dans l'actif pour que l'attribution voyage avec les phrases.
-        "sources": ATTRIBUTION,
-        "items": questions,
+        "sources": ATTRIBUTION + [zls_source.ATTRIBUTION],
+        "items": [{c: q[c] for c in ("s", "a", "d", "l", "src", "t")} for q in questions],
     }
     texte = json.dumps(charge, ensure_ascii=False, separators=(",", ":"))
     # Une question par ligne : un diff se lit.
@@ -475,10 +583,14 @@ def main():
     if xml is None:
         print("❌ LOD introuvable")
         return 1
-    genres, synonymes, avec_regle_n, exemples = lire_lod(xml, mots)
-    print(f"   📖 {len(exemples)} exemples des mots du vivier")
+    traduites = charger_phrases_traduites("--hors-ligne" in sys.argv)
+    print(f"   🌍 {len(traduites)} phrases traduites par le ZLS")
+    genres, synonymes, avec_regle_n, exemples = lire_lod(xml, mots, traduites)
+    print(f"   📖 {len(exemples)} mots à cacher dans des exemples traduits")
 
-    candidates = construire_questions(exemples, mots, rangs, genres, ecartes)
+    exacts = set().union(*(m for t, m in themes_du_chemin().items() if t in THEMES_EXACTS))
+    candidates = construire_questions(
+        exemples, mots, rangs, genres, ecartes, traduites, charger_acceptions(), exacts)
     index = indexer_leurres(mots, genres)
     questions, sans_leurres = [], 0
     for q in candidates:
@@ -493,6 +605,10 @@ def main():
             "d": leurres,
             "l": q["l"],
             "src": SOURCE,
+            "t": {l: afficher(q["traductions"][l]) for l in LANGUES},
+            "cle": cle_de_comparaison(phrase),
+            "vedette": q["vedette"],
+            "clair": q["clair"],
         })
     print(f"   ↩️  {sans_leurres:>6} questions sans trois leurres sûrs")
 

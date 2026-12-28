@@ -3,13 +3,13 @@
   "abeille",
   "aeroport",
   "alliances",
+  "alphabet",
   "ambulance",
   "antenne",
   "arbre",
   "armoire",
   "arret_bus",
   "arrosoir",
-  "aspirateur",
   "automne",
   "autoroute",
   "avion",
@@ -221,8 +221,8 @@
   "voiture"
  ],
  "exclus": {
-  "alphabet": {
-   "Alphabet": [
+  "aspirateur": {
+   "Staubsauger": [
     "fr",
     "de",
     "en"
@@ -302,7 +302,7 @@
    ]
   }
  },
- "generated": "2026-12-21",
+ "generated": "2026-12-27",
  "langues": [
   "fr",
   "de",

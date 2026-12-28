@@ -153,4 +153,27 @@ class ClozeAssetTest {
             phrases.toSet().size
         )
     }
+
+    @Test
+    fun `chaque phrase a sa traduction dans les trois langues du ZLS`() {
+        val racine = charger()
+        val sources = racine.getJSONArray("sources").let { t -> (0 until t.length()).joinToString(" ") { t.getString(it) } }
+        assertTrue("corpus du ZLS non cité", sources.contains("Iwwersetzungskorpus"))
+        val items = racine.getJSONArray("items")
+        for (i in 0 until items.length()) {
+            val t = items.getJSONObject(i).getJSONObject("t")
+            for (langue in listOf("fr", "de", "en")) {
+                val texte = t.getString(langue)
+                assertTrue("question #$i en $langue : « $texte »", texte.length > 4 && texte.last() in ".!?…»\"”“)")
+            }
+        }
+    }
+
+    @Test
+    fun `une phrase ne sert qu'une fois quel que soit le mot cache`() {
+        val items = charger().getJSONArray("items")
+        val entieres = (0 until items.length()).map { items.getJSONObject(it) }
+            .map { it.getString("s").replace(marqueur, it.getString("a")) }
+        assertEquals(entieres.size, entieres.toSet().size)
+    }
 }

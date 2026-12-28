@@ -1,9 +1,63 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "77.2.0",
+ "derniere_version": "78.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O Wuertlück dá tempo à tradução",
+       "texte": "Quando encontra a palavra certa, a frase inteira fica no ecrã com a tradução logo abaixo, e a palavra encontrada destaca-se a verde. Com a aplicação em português, a frase aparece traduzida em francês."
+      },
+      {
+       "titre": "O ritmo é seu",
+       "texte": "Toque em « Frase seguinte » quando acabar de ler. Se não fizer nada, a seguinte chega sozinha ao fim de alguns segundos. Toque na frase para parar o tempo."
+      },
+      {
+       "titre": "Toque numa palavra sublinhada",
+       "texte": "O seu significado aparece e, quando possível, a palavra ilumina-se nas duas frases."
+      },
+      {
+       "titre": "Uma pilha de frases lidas",
+       "texte": "Cada frase encontrada junta-se à pilha. No fim da ronda, « Reler as frases » volta a abri-las todas com a tradução."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Frases renovadas",
+       "texte": "As 1600 frases do jogo têm agora todas a sua tradução."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
+     "alt": "Três ecrãs do jogo Wuertlück. 1. Uma frase luxemburguesa com uma lacuna e quatro palavras à escolha por baixo. 2. A palavra « Mammendag » foi encontrada: está a verde na frase, e a tradução francesa aparece por baixo, com « fête des Mères » a verde. O botão « Frase seguinte » esvazia-se pouco a pouco. 3. A palavra « Sonndeg » foi tocada: ilumina-se a laranja, tal como « dimanche » na tradução, e o tempo está parado.",
+     "legende": "A frase, a sua tradução e depois o significado de uma palavra tocada."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
+   "image_alt": "Três ecrãs do jogo Wuertlück. 1. Uma frase luxemburguesa com uma lacuna e quatro palavras à escolha por baixo. 2. A palavra « Mammendag » foi encontrada: está a verde na frase, e a tradução francesa aparece por baixo, com « fête des Mères » a verde. O botão « Frase seguinte » esvazia-se pouco a pouco. 3. A palavra « Sonndeg » foi tocada: ilumina-se a laranja, tal como « dimanche » na tradução, e o tempo está parado.",
+   "image_legende": "A frase, a sua tradução e depois o significado de uma palavra tocada.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.0.0"
+  },
   {
    "version": "77.2.0",
    "date": "2026-12-28",
@@ -160,26 +214,6 @@
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.18.0",
    "langue": "fr"
-  },
-  {
-   "version": "75.17.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Há algo para encontrar",
-       "texte": "O mapa da viagem não mostra tudo. Esteja atento enquanto o percorre."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.17.0"
   }
  ]
 }

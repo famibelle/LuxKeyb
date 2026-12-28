@@ -40,7 +40,9 @@ data class ClozeQuestion(
     val answer: String,
     val options: List<String>,
     val difficulty: ClozeDifficulty,
-    val source: String
+    val source: String,
+    /** La phrase entière traduite par le ZLS, par langue (« fr », « de », « en »). */
+    val traductions: Map<String, String> = emptyMap()
 ) {
     /** Texte avant le trou, tel qu'il doit être affiché. */
     val before: String get() = sentence.substringBefore(ClozeData.MARKER)
@@ -50,6 +52,10 @@ data class ClozeQuestion(
 
     /** La phrase telle que son auteur l'a écrite, trou comblé. */
     val completed: String get() = sentence.replace(ClozeData.MARKER, answer)
+
+    /** La langue où la phrase se montre traduite : [voulue], sinon le français, ou `null`. */
+    fun langueDeTraduction(voulue: String): String? =
+        listOf(voulue, "fr").firstOrNull { !traductions[it].isNullOrBlank() }
 }
 
 object ClozeData {
@@ -117,7 +123,10 @@ object ClozeData {
                         answer = reponse,
                         options = propositions,
                         difficulty = ClozeDifficulty.fromLevel(item.optInt("l", 2)),
-                        source = item.optString("src", "")
+                        source = item.optString("src", ""),
+                        traductions = item.optJSONObject("t")?.let { t ->
+                            t.keys().asSequence().associateWith { t.getString(it) }
+                        }.orEmpty()
                     )
                 )
             }
@@ -172,9 +181,9 @@ object ClozeData {
     /**
      * Crédits des corpus, tels qu'ils voyagent dans l'actif lui-même.
      *
-     * LuxAlign est en CC BY-NC 4.0 et LETZ en CC BY 4.0 : la citation des
-     * auteurs est une obligation de licence, pas une politesse. Le jeu affiche
-     * ce texte ; ne pas le retirer de l'écran.
+     * Les phrases sont des exemples du LOD, leurs traductions viennent du
+     * corpus du ZLS (CC0 tous les deux). Le jeu affiche ce texte ; ne pas le
+     * retirer de l'écran.
      */
     fun attribution(context: Context): String {
         loadQuestions(context)

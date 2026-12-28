@@ -218,6 +218,13 @@ jobs:
           exit 1
         fi
 
+        # Après chaque bonne réponse, le jeu montre la phrase traduite (78.0.0).
+        CLOZE_SANS_TRADUCTION=$(jq '[.items[] | select((.t.fr // "") == "" or (.t.de // "") == "" or (.t.en // "") == "")] | length' "$A/luxemburgish_cloze.json")
+        if [ "$CLOZE_SANS_TRADUCTION" -ne 0 ]; then
+          echo "::error::$CLOZE_SANS_TRADUCTION phrases à trous sans traduction : la pause de Wuertlück n'aurait rien à montrer."
+          exit 1
+        fi
+
         # L'attribution voyage dans l'actif lui-même, et le jeu l'affiche :
         # les phrases sont des exemples du LOD (CC0), cités comme tels.
         if ! jq -e '.sources | length >= 1 and (join(" ") | test("LOD"))' "$A/luxemburgish_cloze.json" > /dev/null; then

@@ -20,12 +20,12 @@ manque n'est pas technique :
 - **Douze testeurs pendant quatorze jours consécutifs.** Exigence de Google,
   pas un choix. État : **9 sur 12** (`docs/stats/testeurs.json`, tenu à la main,
   il n'existe pas d'API publique). Le délai ne dépend de personne d'autre.
-- **Un courriel à <ai@rtl.lu> avant la publication ouverte.**
-  `luxemburgish_cloze.json` redistribue 1 600 phrases entières de RTL.lu, mot
-  pour mot : ce n'est plus une statistique agrégée mais de la republication.
-  CC BY-NC l'autorise pour un usage non commercial avec attribution visible —
-  les deux conditions sont remplies — mais c'est le seul point où un tiers peut
-  dire non, et les auteurs indiquent eux-mêmes ce contact. Voir
+- **Un courriel à <ai@rtl.lu> reste utile, mais il ne porte plus sur
+  Wuertlück.** Depuis la 73.6.0, les 1 600 phrases de `luxemburgish_cloze.json`
+  viennent toutes du LOD (et leurs traductions du ZLS), sous licence CC0 :
+  l'application ne republie plus de phrases de RTL.lu. Restent le dictionnaire
+  et les n-grammes du clavier, des statistiques tirées de LuxAlign
+  (CC BY-NC : usage non commercial, avec attribution). Voir
   [`NOTICE.md`](NOTICE.md).
 
 Tout le reste de la fiche est prêt : licence explicite, description à jour,
