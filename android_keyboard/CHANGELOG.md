@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [78.1.1] - 2026-12-28
+
+### 🐛 Corrections
+
+- **Les sources des jeux sont à jour** : les mots et les définitions de Kräizwuert et de Wuertplaz, comme les phrases de Wuertlück, viennent de lod.lu, le dictionnaire officiel du luxembourgeois. Le dossier des licences, sur le site, citait encore d'autres sources. Rien ne change dans les jeux.
+
 ## [78.1.0] - 2026-12-28
 
 ### ✨ Nouveautés

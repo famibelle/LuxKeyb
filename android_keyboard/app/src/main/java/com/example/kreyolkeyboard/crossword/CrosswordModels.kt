@@ -424,10 +424,8 @@ object CrosswordData {
     /**
      * Crédits, tels qu'ils voyagent dans l'actif.
      *
-     * Les définitions sont celles du LOD (CC0, le ZLS est cité par courtoisie),
-     * les mots et leurs fréquences viennent de LuxAlign (CC BY-NC) et de LETZ
-     * (CC BY), dont la citation est une obligation de licence. Le jeu affiche
-     * ce texte ; ne pas le retirer de l'écran.
+     * Les mots et leurs définitions viennent du seul LOD (CC0) : aucune citation
+     * n'est exigée, le ZLS est cité par courtoisie. Le jeu affiche ce texte.
      */
     fun attribution(context: Context): String {
         loadGrids(context)

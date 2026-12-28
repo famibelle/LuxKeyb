@@ -49,9 +49,9 @@ Platform.
   écrite n'emploie jamais.
 - Depuis le 2026-11-20, les phrases d'exemple du LOD sont versées au corpus
   directement (voir plus bas). LETZ n'en était qu'une sélection : 94,8 % de ses
-  phrases s'y retrouvent. Il reste chargé tel quel, parce qu'il alimente aussi
-  le jeu « Wuertlück », qui cite LETZ sous chacune de ses phrases ; le LOD
-  n'y ajoute que les phrases que LETZ n'a pas.
+  phrases s'y retrouvent. Il reste chargé tel quel, et le LOD n'y ajoute que
+  les phrases que LETZ n'a pas. Le jeu « Wuertlück » ne s'en sert plus depuis
+  la 73.6.0.
 
 ```bibtex
 @inproceedings{philippy-etal-2024-forget,
@@ -106,14 +106,17 @@ même licence**, et c'est délibéré :
 - les **assets de dictionnaire** (`luxemburgish_dict.json`,
   `luxemburgish_ngrams.json`) sont des œuvres dérivées de LuxAlign et héritent
   donc de sa clause **NonCommercial** ;
-- l'actif du jeu « Wuertlück » (`luxemburgish_cloze.json`) va plus loin : il ne
-  contient pas des fréquences mais **1 600 phrases entières reprises telles
-  quelles** des deux corpus, un mot masqué près. C'est une redistribution
-  d'extraits, pas une statistique agrégée. Elle est couverte par les mêmes
-  licences — CC BY-NC pour LuxAlign, CC BY pour LETZ — **à condition que
-  l'attribution soit visible**. Elle l'est à trois endroits : la clé `sources`
-  du fichier lui-même, la carte « Règles du jeu » sous le plateau, et la
-  mention de la source sous chaque phrase. Ne pas retirer ces trois affichages.
+- les **actifs des jeux** Wuertlück (`luxemburgish_cloze.json`), Kräizwuert
+  (`luxemburgish_crossword*.json`) et Wuertplaz
+  (`luxemburgish_chassecroise*.json`) ne doivent plus rien à LuxAlign ni à
+  LETZ. Leurs mots et leurs définitions viennent du LOD (depuis la 73.2.0 pour
+  Kräizwuert, la 73.3.0 pour Wuertplaz), comme les 1 600 phrases entières de
+  Wuertlück (depuis la 73.6.0), traduites par le ZLS (depuis la 78.0.0). Tout
+  est en CC0 : la citation est une courtoisie, affichée quand même dans les
+  jeux ;
+- les **blasons** (`luxemburgish_blasons.json`) classent des mots du LOD et
+  quelques expressions de la liste des essentiels ; le classement est fait pour
+  l'application, d'après les gloses du LOD.
 
 « Open source » ne lève pas la clause NC : les licences approuvées par l'OSI
 autorisent explicitement l'usage commercial, ce que CC BY-NC interdit. Une
