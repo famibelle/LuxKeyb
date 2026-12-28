@@ -9,6 +9,16 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [81.1.0] - 2026-12-28
+
+### ✨ Nouveautés
+
+- **« Facile », « Normal », « Difficile » dans tous les jeux** : Wuertsich, Wuertmix et Wuertriet ont maintenant la même barre que les autres jeux. Vous choisissez votre niveau en haut de l'écran.
+- **Des mots à votre portée** : dans ces trois jeux, « Facile » garde les mots qu'on apprend en premier, « Normal » ajoute ceux de tous les jours, et « Difficile » en glisse de plus rares.
+- **Wuertsich grandit avec vous** : quatre mots dans une petite grille en « Facile », sept dans une grande en « Difficile », où certains se lisent à l'envers.
+- **Wuertmix, du mot court au mot long** : des mots de cinq lettres ou moins en « Facile », jusqu'à dix en « Difficile ». Dans « Mon voyage », ses étapes ont maintenant leur niveau, elles aussi.
+- **Vos étoiles sur chaque bouton** : Wuertmix et Wuertriet y affichent votre meilleur résultat. Celui que vous aviez dans Wuertmix est gardé, en « Normal ».
+
 ## [81.0.0] - 2026-12-28
 
 ### ✨ Nouveautés
