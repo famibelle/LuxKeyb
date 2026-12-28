@@ -1,9 +1,55 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "81.0.0",
+ "derniere_version": "81.1.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "81.1.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "“Easy”, “Normal”, “Hard” in every game",
+       "texte": "Wuertsich, Wuertmix and Wuertriet now have the same bar as the other games. You choose your level at the top of the screen."
+      },
+      {
+       "titre": "Words within your reach",
+       "texte": "In these three games, “Easy” keeps the words you learn first, “Normal” adds everyday ones, and “Hard” brings in rarer ones."
+      },
+      {
+       "titre": "Wuertsich grows with you",
+       "texte": "Four words in a small grid on “Easy”, seven in a large one on “Hard”, where some read backwards."
+      },
+      {
+       "titre": "Wuertmix, from short words to long ones",
+       "texte": "Words of five letters or fewer on “Easy”, up to ten on “Hard”. In “My journey”, its stages now have their level too."
+      },
+      {
+       "titre": "Your stars on every button",
+       "texte": "Wuertmix and Wuertriet show your best result there. The one you had in Wuertmix is kept, under “Normal”."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
+     "alt": "Three screens side by side, with the same “Easy, Normal, Hard” bar at the top. 1. Wuertsich on Easy: a small grid and four words to find. 2. Wuertmix on Easy: a short word to put back in order. 3. Wuertriet on Hard, with three stars already won on the Easy button.",
+     "legende": "The same level bar at the top of every game."
+    }
+   ],
+   "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
+   "image_alt": "Three screens side by side, with the same “Easy, Normal, Hard” bar at the top. 1. Wuertsich on Easy: a small grid and four words to find. 2. Wuertmix on Easy: a short word to put back in order. 3. Wuertriet on Hard, with three stars already won on the Easy button.",
+   "image_legende": "The same level bar at the top of every game.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
+  },
   {
    "version": "81.0.0",
    "date": "2026-12-28",
@@ -209,56 +255,6 @@
    "image_alt": "The “My journey” screen twice. On the left, at rest: at stage 16, a thin line runs along the right edge of the map, red up to the red dot, then grey up to the flag. On the right, after scrolling the map: the line has widened into a strip showing the winding route, small marks between the regions and a frame around the place being looked at.",
    "image_legende": "At rest, a thin line; as soon as the map scrolls, the whole route.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.5.0"
-  },
-  {
-   "version": "78.4.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The card's landscape continues behind the text",
-       "texte": "Open a card in Mäi Carnet and its corner of Luxembourg appears around the translation, in the card's own colour. The text keeps its light panel and is as easy to read as before."
-      },
-      {
-       "titre": "The rarer the card, the richer the drawing",
-       "texte": "Very pale on a common card, painted on an uncommon one, finely engraved on a rare one, outlined in gold on a very rare one."
-      },
-      {
-       "titre": "The cards you have already won get it too",
-       "texte": "Nothing to do, just open them. The picture you share shows the same scenery."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The top of the card is clearer",
-       "texte": "The “WORD” label is gone, because the type of word is already written under its name. The “FORM” label stays, and the stone showing the number of letters is now fully visible."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_carte_decor_7840.webp",
-     "alt": "Four open cards side by side. 1. “Auto”, common, pewter frame: the Pafendall lift, repeated very pale around the text. 2. “Camion”, uncommon, bronze frame: the red bridge, painted in light brown. 3. “Mound”, rare, silver frame: a meadow and its sheep, in green, with engraved outlines. 4. “Ameis”, very rare, gold frame: the rooftops of the city, in purple, with golden outlines.",
-     "legende": "Four cards, from common to very rare: the landscape continues behind the text."
-    }
-   ],
-   "image": "Screenshots/lux_carte_decor_7840.webp",
-   "image_alt": "Four open cards side by side. 1. “Auto”, common, pewter frame: the Pafendall lift, repeated very pale around the text. 2. “Camion”, uncommon, bronze frame: the red bridge, painted in light brown. 3. “Mound”, rare, silver frame: a meadow and its sheep, in green, with engraved outlines. 4. “Ameis”, very rare, gold frame: the rooftops of the city, in purple, with golden outlines.",
-   "image_legende": "Four cards, from common to very rare: the landscape continues behind the text.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.4.0"
   }
  ]
 }

@@ -1,9 +1,55 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "81.0.0",
+ "derniere_version": "81.1.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "81.1.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "„Leicht“, „Normal“, „Schwer“ in allen Spielen",
+       "texte": "Wuertsich, Wuertmix und Wuertriet haben jetzt dieselbe Leiste wie die anderen Spiele. Sie wählen Ihre Stufe oben auf dem Bildschirm."
+      },
+      {
+       "titre": "Wörter, die zu Ihnen passen",
+       "texte": "In diesen drei Spielen behält „Leicht“ die Wörter, die man zuerst lernt, „Normal“ fügt Alltagswörter hinzu, und „Schwer“ mischt seltenere darunter."
+      },
+      {
+       "titre": "Wuertsich wächst mit Ihnen",
+       "texte": "Vier Wörter in einem kleinen Raster auf „Leicht“, sieben in einem großen auf „Schwer“, wo manche rückwärts stehen."
+      },
+      {
+       "titre": "Wuertmix, vom kurzen zum langen Wort",
+       "texte": "Wörter mit höchstens fünf Buchstaben auf „Leicht“, bis zu zehn auf „Schwer“. In „Meine Reise“ haben seine Etappen jetzt auch ihre Stufe."
+      },
+      {
+       "titre": "Ihre Sterne auf jeder Taste",
+       "texte": "Wuertmix und Wuertriet zeigen dort Ihr bestes Ergebnis. Das aus Wuertmix bleibt erhalten, unter „Normal“."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
+     "alt": "Drei Bildschirme nebeneinander, oben jeweils dieselbe Leiste „Leicht, Normal, Schwer“. 1. Wuertsich auf Leicht: ein kleines Raster und vier Wörter. 2. Wuertmix auf Leicht: ein kurzes Wort zum Ordnen. 3. Wuertriet auf Schwer, mit drei schon gewonnenen Sternen auf der Taste Leicht.",
+     "legende": "Dieselbe Stufenleiste oben in allen Spielen."
+    }
+   ],
+   "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
+   "image_alt": "Drei Bildschirme nebeneinander, oben jeweils dieselbe Leiste „Leicht, Normal, Schwer“. 1. Wuertsich auf Leicht: ein kleines Raster und vier Wörter. 2. Wuertmix auf Leicht: ein kurzes Wort zum Ordnen. 3. Wuertriet auf Schwer, mit drei schon gewonnenen Sternen auf der Taste Leicht.",
+   "image_legende": "Dieselbe Stufenleiste oben in allen Spielen.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
+  },
   {
    "version": "81.0.0",
    "date": "2026-12-28",
@@ -209,56 +255,6 @@
    "image_alt": "Zweimal der Bildschirm „Meine Reise“. Links, in Ruhe: Bei Etappe 16 läuft eine feine Linie am rechten Rand der Karte entlang, rot bis zum roten Punkt, danach grau bis zur Fahne. Rechts, nach dem Scrollen der Karte: Die Linie ist zu einem Streifen geworden, der die gewundene Strecke zeigt, kleine Striche zwischen den Regionen und einen Rahmen um die betrachtete Stelle.",
    "image_legende": "In Ruhe eine feine Linie; sobald die Karte scrollt, die ganze Strecke.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.5.0"
-  },
-  {
-   "version": "78.4.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Die Landschaft der Karte geht hinter dem Text weiter",
-       "texte": "Öffnen Sie eine Karte in Mäi Carnet, und ihr Stück Luxemburg erscheint rund um die Übersetzung, in der Farbe der Karte. Der Text behält sein helles Feld und ist so gut lesbar wie zuvor."
-      },
-      {
-       "titre": "Je seltener die Karte, desto reicher die Zeichnung",
-       "texte": "Sehr blass auf einer häufigen Karte, gemalt auf einer ungewöhnlichen, fein graviert auf einer seltenen, goldumrandet auf einer sehr seltenen."
-      },
-      {
-       "titre": "Auch Ihre bereits gewonnenen Karten sind dabei",
-       "texte": "Sie müssen nichts tun, nur die Karten öffnen. Das Bild, das Sie teilen, zeigt dieselbe Landschaft."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Der obere Teil der Karte ist übersichtlicher",
-       "texte": "Das Etikett „WORT“ ist weg, denn die Wortart steht schon unter dem Namen. Das Etikett „FORM“ bleibt, und der Stein mit der Zahl der Buchstaben ist ganz zu sehen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_carte_decor_7840.webp",
-     "alt": "Vier geöffnete Karten nebeneinander. 1. „Auto“, häufig, Zinnrahmen: der Aufzug im Pafendall, sehr blass rund um den Text wiederholt. 2. „Camion“, ungewöhnlich, Bronzerahmen: die rote Brücke, in hellem Braun gemalt. 3. „Mound“, selten, Silberrahmen: eine Wiese mit Schafen, in Grün, mit gravierten Umrissen. 4. „Ameis“, sehr selten, Goldrahmen: die Dächer der Stadt, in Violett, mit goldenen Umrissen.",
-     "legende": "Vier Karten, von häufig bis sehr selten: Die Landschaft geht hinter dem Text weiter."
-    }
-   ],
-   "image": "Screenshots/lux_carte_decor_7840.webp",
-   "image_alt": "Vier geöffnete Karten nebeneinander. 1. „Auto“, häufig, Zinnrahmen: der Aufzug im Pafendall, sehr blass rund um den Text wiederholt. 2. „Camion“, ungewöhnlich, Bronzerahmen: die rote Brücke, in hellem Braun gemalt. 3. „Mound“, selten, Silberrahmen: eine Wiese mit Schafen, in Grün, mit gravierten Umrissen. 4. „Ameis“, sehr selten, Goldrahmen: die Dächer der Stadt, in Violett, mit goldenen Umrissen.",
-   "image_legende": "Vier Karten, von häufig bis sehr selten: Die Landschaft geht hinter dem Text weiter.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.4.0"
   }
  ]
 }

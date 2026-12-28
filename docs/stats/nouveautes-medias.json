@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "81.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
+        "alt": "Trois écrans côte à côte, avec la même barre « Facile, Normal, Difficile » en haut. 1. Wuertsich en Facile : une petite grille et quatre mots à trouver. 2. Wuertmix en Facile : un mot court à remettre dans l'ordre. 3. Wuertriet en Difficile, avec trois étoiles déjà gagnées sur le bouton Facile.",
+        "legende": "La même barre de niveaux en haut de tous les jeux."
+      }
+    ]
+  },
   "81.0.0": {
     "images": [
       {

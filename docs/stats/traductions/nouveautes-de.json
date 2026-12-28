@@ -1,5 +1,41 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "81.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "„Leicht“, „Normal“, „Schwer“ in allen Spielen",
+            "texte": "Wuertsich, Wuertmix und Wuertriet haben jetzt dieselbe Leiste wie die anderen Spiele. Sie wählen Ihre Stufe oben auf dem Bildschirm."
+          },
+          {
+            "titre": "Wörter, die zu Ihnen passen",
+            "texte": "In diesen drei Spielen behält „Leicht“ die Wörter, die man zuerst lernt, „Normal“ fügt Alltagswörter hinzu, und „Schwer“ mischt seltenere darunter."
+          },
+          {
+            "titre": "Wuertsich wächst mit Ihnen",
+            "texte": "Vier Wörter in einem kleinen Raster auf „Leicht“, sieben in einem großen auf „Schwer“, wo manche rückwärts stehen."
+          },
+          {
+            "titre": "Wuertmix, vom kurzen zum langen Wort",
+            "texte": "Wörter mit höchstens fünf Buchstaben auf „Leicht“, bis zu zehn auf „Schwer“. In „Meine Reise“ haben seine Etappen jetzt auch ihre Stufe."
+          },
+          {
+            "titre": "Ihre Sterne auf jeder Taste",
+            "texte": "Wuertmix und Wuertriet zeigen dort Ihr bestes Ergebnis. Das aus Wuertmix bleibt erhalten, unter „Normal“."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme nebeneinander, oben jeweils dieselbe Leiste „Leicht, Normal, Schwer“. 1. Wuertsich auf Leicht: ein kleines Raster und vier Wörter. 2. Wuertmix auf Leicht: ein kurzes Wort zum Ordnen. 3. Wuertriet auf Schwer, mit drei schon gewonnenen Sternen auf der Taste Leicht.",
+        "legende": "Dieselbe Stufenleiste oben in allen Spielen."
+      }
+    ]
+  },
   "81.0.0": {
     "intro": "",
     "sections": [

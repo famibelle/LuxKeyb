@@ -1,9 +1,55 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "81.0.0",
+ "derniere_version": "81.1.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "81.1.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "« Fácil », « Normal », « Difícil » em todos os jogos",
+       "texte": "Wuertsich, Wuertmix e Wuertriet têm agora a mesma barra que os outros jogos. Escolhe o seu nível no topo do ecrã."
+      },
+      {
+       "titre": "Palavras ao seu alcance",
+       "texte": "Nestes três jogos, « Fácil » fica com as palavras que se aprendem primeiro, « Normal » junta as do dia a dia e « Difícil » traz algumas mais raras."
+      },
+      {
+       "titre": "O Wuertsich cresce consigo",
+       "texte": "Quatro palavras numa grelha pequena em « Fácil », sete numa grande em « Difícil », onde algumas se leem ao contrário."
+      },
+      {
+       "titre": "Wuertmix, da palavra curta à longa",
+       "texte": "Palavras de cinco letras ou menos em « Fácil », até dez em « Difícil ». Em « A minha viagem », as suas etapas também têm agora o seu nível."
+      },
+      {
+       "titre": "As suas estrelas em cada botão",
+       "texte": "Wuertmix e Wuertriet mostram aí o seu melhor resultado. O que tinha no Wuertmix fica guardado, em « Normal »."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
+     "alt": "Três ecrãs lado a lado, com a mesma barra « Fácil, Normal, Difícil » no topo. 1. Wuertsich em Fácil: uma grelha pequena e quatro palavras para encontrar. 2. Wuertmix em Fácil: uma palavra curta para pôr por ordem. 3. Wuertriet em Difícil, com três estrelas já ganhas no botão Fácil.",
+     "legende": "A mesma barra de níveis no topo de todos os jogos."
+    }
+   ],
+   "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
+   "image_alt": "Três ecrãs lado a lado, com a mesma barra « Fácil, Normal, Difícil » no topo. 1. Wuertsich em Fácil: uma grelha pequena e quatro palavras para encontrar. 2. Wuertmix em Fácil: uma palavra curta para pôr por ordem. 3. Wuertriet em Difícil, com três estrelas já ganhas no botão Fácil.",
+   "image_legende": "A mesma barra de níveis no topo de todos os jogos.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
+  },
   {
    "version": "81.0.0",
    "date": "2026-12-28",
@@ -209,56 +255,6 @@
    "image_alt": "Duas vezes o ecrã « A minha viagem ». À esquerda, em repouso: na etapa 16, uma linha fina acompanha a margem direita do mapa, vermelha até ao ponto vermelho, depois cinzenta até à bandeira. À direita, depois de deslizar o mapa: a linha alargou-se numa faixa que mostra o percurso sinuoso, pequenos traços entre as regiões e uma moldura à volta do lugar observado.",
    "image_legende": "Em repouso, uma linha fina; assim que o mapa desliza, todo o percurso.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.5.0"
-  },
-  {
-   "version": "78.4.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A paisagem da carta continua por trás do texto",
-       "texte": "Abra uma carta em Mäi Carnet e o seu recanto do Luxemburgo aparece à volta da tradução, na cor da carta. O texto mantém o seu quadro claro e lê-se tão bem como antes."
-      },
-      {
-       "titre": "Quanto mais rara é a carta, mais rico é o desenho",
-       "texte": "Muito pálido numa carta comum, pintado numa pouco comum, finamente gravado numa rara, contornado a ouro numa muito rara."
-      },
-      {
-       "titre": "As cartas que já ganhou também mudam",
-       "texte": "Não precisa de fazer nada, basta abri-las. A imagem que partilha mostra a mesma paisagem."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "O topo da carta está mais claro",
-       "texte": "A etiqueta « PALAVRA » desapareceu, porque o tipo de palavra já está escrito por baixo do nome. A etiqueta « FORMA » mantém-se, e a pedra que indica o número de letras vê-se por inteiro."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_carte_decor_7840.webp",
-     "alt": "Quatro cartas abertas lado a lado. 1. « Auto », comum, moldura de estanho: o elevador do Pafendall, repetido muito pálido à volta do texto. 2. « Camion », pouco comum, moldura de bronze: a ponte vermelha, pintada em castanho claro. 3. « Mound », rara, moldura de prata: um prado com ovelhas, em verde, de contornos gravados. 4. « Ameis », muito rara, moldura de ouro: os telhados da cidade, em violeta, de contornos dourados.",
-     "legende": "Quatro cartas, da comum à muito rara: a paisagem continua por trás do texto."
-    }
-   ],
-   "image": "Screenshots/lux_carte_decor_7840.webp",
-   "image_alt": "Quatro cartas abertas lado a lado. 1. « Auto », comum, moldura de estanho: o elevador do Pafendall, repetido muito pálido à volta do texto. 2. « Camion », pouco comum, moldura de bronze: a ponte vermelha, pintada em castanho claro. 3. « Mound », rara, moldura de prata: um prado com ovelhas, em verde, de contornos gravados. 4. « Ameis », muito rara, moldura de ouro: os telhados da cidade, em violeta, de contornos dourados.",
-   "image_legende": "Quatro cartas, da comum à muito rara: a paisagem continua por trás do texto.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.4.0"
   }
  ]
 }
