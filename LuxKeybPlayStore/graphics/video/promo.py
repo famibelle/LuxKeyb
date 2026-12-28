@@ -3,7 +3,7 @@
 Scénario validé le 2026-12-28 : clavier, dictée, Wierderbuch, jeux, pochette,
 Wuertduell, voyage, magazines. Tous les écrans sont dessinés par le code de
 l'application, version 78.3.0 (tests `CapturePromo*`, voir README.md) ; seuls
-le disque bleu du doigt et le motif de la dictée sont ajoutés ici.
+le doigt bleu, sa traînée et le motif de la dictée sont ajoutés ici.
 
 La bande-son ne porte que les sons de l'application, rendus par son code
 (`sons/`, voir `sons/exporter.sh` ; `etoile_3` y est ajoutée), sans musique : chacun ajoute la sienne au
@@ -111,22 +111,73 @@ def temps_frappe():
     return ts
 
 
+TRAÎNÉE = 0.42              # la traînée du doigt s'efface en moins d'une demi-seconde
+
+
+@functools.lru_cache(None)
+def poses():
+    """Où le doigt se pose : (arrivée, départ, x, y). Il s'arrête juste sous le
+    mot proposé, pour qu'on le lise."""
+    ts = temps_frappe()
+    return [(-1, 0.0, 430, 1010)] + [
+        (q - 0.3, q + 0.04, x, y + 58) if puce else (q - 0.05, q + 0.07, x, y)
+        for q, (x, y, puce) in zip(ts[1:], TOUCHES[1:])] + [(ts[-1] + 0.75, 99, 820, 1120)]
+
+
+def place_doigt(t):
+    """D'une pose à l'autre, un petit arc vers le haut."""
+    for (_, d0, x0, y0), (a1, _, x1, y1) in zip(poses(), poses()[1:]):
+        if t <= d0:
+            return x0, y0
+        if t < a1:
+            u = (t - d0) / (a1 - d0)
+            u = u * u * (3 - 2 * u)
+            dx, dy, arc = x1 - x0, y1 - y0, 0.16 * math.sin(math.pi * u)
+            if dx < 0:
+                arc = -arc
+            return x0 + dx * u + dy * arc, y0 + dy * u - dx * arc
+    return poses()[-1][2:]
+
+
 def f_frappe(t):
     ts = temps_frappe()
     i = int(np.searchsorted(ts, t, side="right")) - 1
-    # le doigt arrive un peu avant que la proposition soit prise
-    prend = i + 1 < len(ts) and TOUCHES[i + 1][2] and t >= ts[i + 1] - 0.3
-    pose = prend or (i > 0 and not TOUCHES[i][2] and t < ts[i] + 0.13)
 
     def dessine():
         im = Image.open(ECRANS / f"clavier_{i:02d}.webp").convert("RGB")
-        if not pose:
+        vie = 1 - mélange(t, ts[-1] + 0.45, ts[-1] + 0.8)
+        if vie <= 0:
             return im
-        x, y, _ = TOUCHES[i + prend]
-        if prend:       # sur le rouge d'une proposition, le bleu seul se perd
-            ImageDraw.Draw(im).ellipse((x - 68, y - 68, x + 68, y + 68), outline="white", width=11)
-        return doigt(im, x, y, 58)
-    return (i, pose, prend), dessine
+        # la traînée bleue, bordée de blanc pour se voir sur toutes les touches
+        blanc, bleu = Image.new("L", im.size), Image.new("L", im.size)
+        db, dm = ImageDraw.Draw(blanc), ImageDraw.Draw(bleu)
+        for k in range(140):
+            u = k / 139
+            q = t - TRAÎNÉE * (1 - u)
+            if q < 0:
+                continue
+            (x, y), r = place_doigt(q), 8 + 38 * u
+            db.ellipse((x - r - 7, y - r - 7, x + r + 7, y + r + 7), fill=round(215 * u ** 1.3 * vie))
+            dm.ellipse((x - r, y - r, x + r, y + r), fill=round(170 * u ** 1.3 * vie))
+        x, y = place_doigt(t)
+        for d in (db, dm):      # la lettre se lit sous le doigt
+            d.ellipse((x - 46, y - 46, x + 46, y + 46), fill=0)
+        im.paste("white", (0, 0, *im.size), blanc.filter(reel.ImageFilter.GaussianBlur(3)))
+        im.paste(BLEU, (0, 0, *im.size), bleu.filter(reel.ImageFilter.GaussianBlur(2)))
+        im = im.convert("RGBA")
+        c = Image.new("RGBA", im.size)
+        d = ImageDraw.Draw(c)
+        a = mélange(t, ts[i], ts[i] + 0.25)
+        if i and a < 1:         # l'appui : un cercle qui s'ouvre
+            r, (X, Y) = 50 + 55 * a, poses()[i][2:]
+            d.ellipse((X - r, Y - r, X + r, Y + r), outline=(*BLEU, round(230 * (1 - a))), width=8)
+        d.ellipse((x - 58, y - 58, x + 58, y + 58), outline=(255, 255, 255, round(255 * vie)), width=9)
+        im = Image.alpha_composite(im, c)
+        c = Image.new("RGBA", im.size)
+        ImageDraw.Draw(c).ellipse((x - 50, y - 50, x + 50, y + 50), fill=(*BLEU, round(125 * vie)),
+                                  outline=(*BLEU, round(255 * vie)), width=6)
+        return Image.alpha_composite(im, c).convert("RGB")
+    return round(t, 3), dessine
 
 
 class Ouverture(Animé):

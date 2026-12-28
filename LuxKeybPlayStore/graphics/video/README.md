@@ -134,7 +134,7 @@ sans téléphone ni émulateur, depuis `android_keyboard/` :
   (1232 × 1960), `sachet.mp4` et `carte.mp4` (822 × 1460, à partir de l'image
   80 pour la carte).
 
-`promo.py` n'ajoute que le disque bleu du doigt et le motif de la dictée. Deux
+`promo.py` n'ajoute que le doigt bleu (avec sa traînée sur le clavier) et le motif de la dictée. Deux
 choses ne sont pas de l'application : la conversation au-dessus du clavier et
 la coupe dans la cérémonie de la carte très rare.
 
