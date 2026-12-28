@@ -105,31 +105,35 @@ l'écran du téléphone dans la vidéo longue : il prend directement les capture
 des dossiers ci-dessus, pleine résolution. Rien n'est placé sous y = 1640, où
 Instagram pose la légende et les boutons.
 
-## Vidéo de promotion (maquette)
+## Vidéo de promotion
 
-`Letzebuergesch_Clavier_promo_maquette_fr.mp4` : 50 s, 1080 × 1920, 30 i/s.
+`Letzebuergesch_Clavier_promo_fr.mp4` : 50 s, 1080 × 1920, 30 i/s.
 Scénario et textes validés le 2026-12-28, mot de la fin choisi par Medhi :
-« Écrivez-le. Parlez-le. Jouez avec. » `python3 promo.py` la refait en moins
-d'une minute ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle.
+« Écrivez-le. Parlez-le. Jouez avec. » `python3 promo.py` la refait en une
+minute environ ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle.
 
 **Sons de l'application, sans musique** : celles et ceux qui publient ajoutent
 la leur. Les WAV de `sons/` sont rendus par le code de l'appli
 (`carnet/Carillon.kt`) ; `sons/exporter.sh` les régénère si elle change.
 
-C'est une maquette, d'où la mention à l'écran. Restent à refilmer ou à
-refaire sous la version courante : le clavier (images de la 42.1.1), Fuedem
-(trait et mot posé redessinés), la pochette et la carte inclinée (la
-perspective est simulée), le voyage.
-
-Sont à jour (78.3.0), rendus par le code de l'application sans téléphone ni
-émulateur, depuis `android_keyboard/` :
+Tous les écrans sont ceux de la 78.3.0, rendus par le code de l'application
+sans téléphone ni émulateur, depuis `android_keyboard/` :
 
 ```bash
 ./gradlew :app:testDebugUnitTest --tests '*CapturePromo*' -Pplanche=<dossier> -PplancheCarnet
 ```
 
 - `promo_wierderbuch/` : recherches recadrées à 1233 × 1500, fiches entières ;
-- `promo_wuertmix/` : recadré à 1233 × 1700. « Famill », sur une rangée.
+- `promo_wuertmix/` : recadré à 1233 × 1700. « Famill », sur une rangée ;
+- `promo_ecrans/` : le clavier (`clavier_NN.webp`, une image par touche,
+  recadrée à partir de y = 1410, et `clavier.txt`, la place de chaque touche),
+  le voyage (y de 330 à 2173), et trois films à 30 i/s : `fuedem.mp4`
+  (1232 × 1960), `sachet.mp4` et `carte.mp4` (822 × 1460, à partir de l'image
+  80 pour la carte).
+
+`promo.py` n'ajoute que le disque bleu du doigt et le motif de la dictée. Deux
+choses ne sont pas de l'application : la conversation au-dessus du clavier et
+la coupe dans la cérémonie de la carte très rare.
 
 `promo_wuertduell/` : sept cartes de `cartes-imprimables/boite/rectos_52.pdf` et
 le dos, sans leur fond perdu. Les magazines viennent de `docs/magazine/`.

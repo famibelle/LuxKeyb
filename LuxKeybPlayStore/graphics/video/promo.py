@@ -1,15 +1,15 @@
-"""Maquette animée de la vidéo de promotion : 50 s, 1080x1920, 30 i/s.
+"""La vidéo de promotion : 50 s, 1080x1920, 30 i/s.
 
 Scénario validé le 2026-12-28 : clavier, dictée, Wierderbuch, jeux, pochette,
-Wuertduell, voyage, magazines. Elle sert à juger du rythme avant de filmer : ses images
-sont celles du dépôt (vidéo de présentation, captures de la page Nouveautés),
-et deux gestes sont redessinés (le trait de Fuedem, l'inclinaison de la carte). D'où la mention « MAQUETTE ».
+Wuertduell, voyage, magazines. Tous les écrans sont dessinés par le code de
+l'application, version 78.3.0 (tests `CapturePromo*`, voir README.md) ; seuls
+le disque bleu du doigt et le motif de la dictée sont ajoutés ici.
 
 La bande-son ne porte que les sons de l'application, rendus par son code
 (`sons/`, voir `sons/exporter.sh`), sans musique : chacun ajoute la sienne au
 moment de publier.
 
-    python3 promo.py           ->  Letzebuergesch_Clavier_promo_maquette_fr.mp4
+    python3 promo.py           ->  Letzebuergesch_Clavier_promo_fr.mp4
     python3 promo.py 12.5 31   ->  des images fixes, à côté, pour contrôler
 """
 import functools, math, os, pathlib, subprocess, sys, tempfile, wave
@@ -19,13 +19,13 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import reel
-from reel import (BLEU, ENCRE, FPS, GRIS, H, V, W, bloc_texte, ease, entrée,
+from reel import (BLEU, ENCRE, FPS, H, V, W, bloc_texte, ease, entrée,
                   fond, icone, police, poser, téléphone)
 
 RACINE = V.parents[2]
-SHOTS = RACINE / "docs" / "Screenshots"
+ECRANS = V / "promo_ecrans"
 MAG = RACINE / "docs" / "magazine"
-SORTIE = V / "Letzebuergesch_Clavier_promo_maquette_fr.mp4"
+SORTIE = V / "Letzebuergesch_Clavier_promo_fr.mp4"
 NB = "\u00a0"
 
 
@@ -37,43 +37,39 @@ def mélange(t, a, b):
 # ---------------------------------------------------------------- les sources
 
 @functools.lru_cache(None)
-def gif(nom):
-    im = Image.open(SHOTS / nom)
-    images, temps, t = [], [], 0
-    for k in range(im.n_frames):
-        im.seek(k)
-        images.append(im.convert("RGB"))
-        temps.append(t)
-        t += im.info.get("duration", 0)
-    return images, temps
+def film(nom):
+    """Un film de `promo_ecrans/`, détaillé en images dans un dossier de passage."""
+    d = tempfile.TemporaryDirectory()
+    subprocess.run(["ffmpeg", "-v", "error", "-i", str(ECRANS / f"{nom}.mp4"), "-fps_mode", "passthrough",
+                    "-q:v", "1", f"{d.name}/%03d.jpg"], check=True)
+    return d, len(os.listdir(d.name))
 
 
-def rang_gif(nom, ms):
-    return max(0, int(np.searchsorted(gif(nom)[1], ms, side="right")) - 1)
+def vue(nom, i):
+    d, n = film(nom)
+    return Image.open(f"{d.name}/{max(0, min(n - 1, i)) + 1:03d}.jpg").convert("RGB")
 
 
-@functools.lru_cache(None)
-def frappe():
-    """Les états successifs du clavier, tirés de la vidéo de présentation."""
-    x, y, w, h = 994, 92, 768, 896
-    brut = subprocess.run(
-        ["ffmpeg", "-v", "error", "-ss", "4.4", "-i",
-         str(V / "Letzebuergesch_Clavier_presentation_fr.mp4"), "-t", "5.4",
-         "-vf", f"crop={w}:{h}:{x}:{y}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-        capture_output=True, check=True).stdout
-    f = np.frombuffer(brut, np.uint8).reshape(-1, h, w, 3)
-    états, avant = [f[0]], f[0]
-    for im in f[1:]:
-        if np.abs(im.astype(int) - avant).mean() > 0.35:
-            états.append(im)
-        elif len(états):
-            états[-1] = im      # la dernière image de l'état, la plus nette
-        avant = im
-    # Entre « Schueberfouer » choisi et le mot suivant, deux états ne montrent
-    # que le disque bleu qui s'éteint : on ne garde que ce qui se lit.
-    assert len(états) == 27, f"{len(états)} états : la vidéo source a changé"
-    del états[24:26]
-    return [Image.fromarray(e) for e in états]
+def doigt(im, x, y, r=60, a=1.0):
+    """Le disque bleu qui montre où se pose le doigt."""
+    c = Image.new("RGBA", im.size)
+    ImageDraw.Draw(c).ellipse((x - r, y - r, x + r, y + r), fill=(*BLEU, round(100 * a)),
+                              outline=(*BLEU, round(230 * a)), width=5)
+    return Image.alpha_composite(im.convert("RGBA"), c).convert("RGB")
+
+
+# Le clavier : une image par touche, et l'endroit de chaque touche.
+HAUT_CLAVIER = 1410
+TOUCHES, PUCE = [], None
+for _l in (ECRANS / "clavier.txt").read_text().splitlines():
+    _m = _l.split()
+    if _m[0] == "puce":
+        PUCE = int(_m[1]), int(_m[2]) - HAUT_CLAVIER
+    else:
+        TOUCHES.append((int(_m[1]), int(_m[2]) - HAUT_CLAVIER))
+TOUCHES[-1] = PUCE
+# Fuedem : où est le doigt, image par image.
+TRAIT = [tuple(map(int, l.split()[1:])) for l in (ECRANS / "fuedem.txt").read_text().splitlines()]
 
 
 # ----------------------------------------------------------------- les scènes
@@ -106,19 +102,28 @@ class Animé(reel.Écran):
 BASCULE = 3.0
 
 
+@functools.lru_cache(None)
 def temps_frappe():
-    n = len(frappe())
+    n = len(TOUCHES)
     ts, t = [0.0], 0.12
     for i in range(1, n):
         ts.append(t)
-        # n-3 : « schueb » écrit et « Schueberfouer » proposé ; n-2 : choisi
-        t += {n - 3: 1.2, n - 2: 1.3}.get(i, 0.18)
+        # n-2 : « schueb » écrit et « Schueberfouer » proposé ; n-1 : choisi
+        t += 1.3 if i == n - 2 else 0.21
     return ts
 
 
 def f_frappe(t):
-    i = int(np.searchsorted(temps_frappe(), t, side="right")) - 1
-    return i, lambda: frappe()[i]
+    ts = temps_frappe()
+    i = int(np.searchsorted(ts, t, side="right")) - 1
+    # le doigt arrive un peu avant que la proposition soit prise
+    prend = ts[-1] - 0.18 <= t < ts[-1]
+    pose = prend or (0 < i < len(ts) - 1 and t < ts[i] + 0.13)
+
+    def dessine():
+        im = Image.open(ECRANS / f"clavier_{i:02d}.webp").convert("RGB")
+        return doigt(im, *(PUCE if prend else TOUCHES[i]), 58) if pose else im
+    return (i, pose, prend), dessine
 
 
 class Ouverture(Animé):
@@ -182,126 +187,64 @@ def f_wierderbuch(t):
 
 
 # 5. Les jeux : Fuedem, puis Wuertmix.
-NŒUDS = [(367, 627), (160, 747), (264, 806), (367, 747)]        # S, A, N, D
-CASES = [173, 220, 266, 313]
-PAS_FUEDEM = [0.7, 1.15, 1.6, 2.05]
-POSÉ = 2.6
+MIX = 3.0            # l'instant où Wuertmix prend la suite
 PAS_MIX = [0.6, 0.95, 1.3, 1.65]
 
 
 def f_jeux(t):
-    if t >= 4:
+    if t >= MIX:
         # « Famill » : les lettres se posent, puis la gerbe au rythme du jeu
-        u = t - 4
+        u = t - MIX
         k = sum(u >= p for p in PAS_MIX)
         nom = f"mix_{k}" if k < 4 else f"mix_fin_{min(27, int((u - PAS_MIX[3]) / 0.05)):02d}"
         return nom, lambda: Image.open(V / "promo_wuertmix" / f"{nom}.webp").convert("RGB")
 
-    k = sum(t >= p for p in PAS_FUEDEM)
-    trait = mélange(t, PAS_FUEDEM[k - 1], PAS_FUEDEM[k]) if 0 < k < 4 else 0
-    posé = t >= POSÉ
-
-    def dessine():
-        src = Image.open(SHOTS / "lux_fuedem_7700.png").convert("RGB")
-        vide, plein = src.crop((0, 0, 504, 1048)), src.crop((504, 0, 1008, 1048))
-        im = vide.copy()
-        if not posé and k:
-            m = Image.new("L", im.size, 0)
-            d = ImageDraw.Draw(m)
-            for x, y in NŒUDS[:k]:
-                d.ellipse((x - 38, y - 38, x + 38, y + 38), fill=255)
-            pts = list(NŒUDS[:k])
-            if trait:
-                (x0, y0), (x1, y1) = NŒUDS[k - 1], NŒUDS[k]
-                pts.append((x0 + (x1 - x0) * trait, y0 + (y1 - y0) * trait))
-            if len(pts) > 1:
-                d.line(pts, fill=255, width=26)
-            im.paste(plein, (0, 0), m)
-            if k == 4:
-                im.paste(plein.crop((140, 430, 390, 500)), (140, 430))
-            else:
-                d = ImageDraw.Draw(im)
-                d.rectangle((140, 436, 390, 496), fill=im.getpixel((60, 466)))
-                f = police(34, True)
-                l = f.getlength("SAND"[:k])
-                d.rounded_rectangle((264 - l / 2 - 20, 439, 264 + l / 2 + 20, 493), 22, fill=(69, 90, 100))
-                d.text((264 - l / 2, 446), "SAND"[:k], font=f, fill="white")
-        if posé:
-            d = ImageDraw.Draw(im)
-            for x, lettre in zip(CASES, "SAND"):
-                d.rounded_rectangle((x, 303, x + 42, 353), 7, fill=(125, 160, 128))
-                d.rounded_rectangle((x, 303, x + 42, 349), 7, fill=(200, 230, 201))
-                f = police(34, True)
-                d.text((x + 21 - f.getlength(lettre) / 2, 308), lettre, font=f, fill=ENCRE)
-        return im.crop((24, 24, 504, 880))
-    return ("fuedem", k, round(trait, 2), posé), dessine
+    i = min(len(TRAIT) - 1, round(t * FPS))
+    x, y, pose = TRAIT[i]
+    return ("fuedem", i), lambda: doigt(vue("fuedem", i), x, y, 62, 0.8) if pose else vue("fuedem", i)
 
 
-# 6. La pochette : (instant de la scène, instant du GIF), le GIF est resserré.
-SACHET = "lux_sachet_7500.gif"
-RYTHME = [(0, 0), (0.9, 2160), (1.2, 2760), (2.3, 3320), (2.7, 3560), (3.2, 4100)]
-DEMI_TOUR = 3.4
-NUIT = (16, 20, 20)
-
-
-def incline(im, ax, ay):
-    """Une carte penchée : perspective légère, ax et ay de -1 à 1."""
-    w, h = im.size
-    kx, ky = 0.045 * ax, 0.03 * ay
-    dst = [(w * max(0, ky), h * max(0, kx)), (w * (1 - max(0, ky)), h * max(0, -kx)),
-           (w * (1 - max(0, -ky)), h * (1 - max(0, -kx))), (w * max(0, -ky), h * (1 - max(0, kx)))]
-    src = [(0, 0), (w, 0), (w, h), (0, h)]
-    A, B = [], []
-    for (x, y), (u, v) in zip(dst, src):
-        A += [[x, y, 1, 0, 0, 0, -u * x, -u * y], [0, 0, 0, x, y, 1, -v * x, -v * y]]
-        B += [u, v]
-    c = np.linalg.solve(np.array(A, float), np.array(B, float))
-    return im.transform((w, h), Image.PERSPECTIVE, c, Image.BICUBIC, fillcolor=NUIT)
+# 6. La pochette (images de `sachet.mp4`, à vitesse réelle), puis la carte :
+# elle se retourne, puis penche sous le doigt. Entre les deux, la cérémonie
+# complète est coupée d'un fondu.
+DECHIRE, ENVOL, SORT = 30 / FPS, 57 / FPS, 73 / FPS
+CARTE = 101 / FPS
+PENCHE = CARTE + 1.75
 
 
 def f_pochette(t):
-    if t < DEMI_TOUR:
-        ms = np.interp(t, *zip(*RYTHME))
-        i = rang_gif(SACHET, ms)
+    k = round(t * FPS)
 
-        def dessine():
-            im = Image.new("RGB", (360, 640), NUIT)
-            im.paste(gif(SACHET)[0][i], (0, 20))
-            return im.resize((720, 1280), Image.LANCZOS)
-        return ("sachet", i), dessine
-
-    u = t - DEMI_TOUR
+    def carte(k):
+        if k < round(PENCHE * FPS):
+            return vue("carte", 4 + k - round(CARTE * FPS))
+        j = k - round(PENCHE * FPS)
+        x = 411 + 270 * math.sin(2 * math.pi * (j + 1) / 75)
+        return doigt(vue("carte", 130 + j), x, 923, 42, 0.7)
 
     def dessine():
-        im = Image.new("RGB", (720, 1280), NUIT)
-        tour = mélange(u, 0, 0.5)
-        if tour < 0.5:
-            c = gif(SACHET)[0][-1].crop((78, 32, 292, 350)).resize((428, 636), Image.LANCZOS)
-        else:
-            images, _ = gif("lux_premiere_tres_rare.gif")
-            i = min(48 + int(max(0, u - 0.5) * 12), len(images) - 1)
-            c = images[i].crop((20, 158, 400, 680)).resize((640, 879), Image.LANCZOS)
-        # le dos grandit pendant le demi-tour pour finir à la taille de la face
-        if tour < 0.5:
-            k = 1 + 0.5 * tour * 2
-            c = c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS)
-        else:
-            v = max(0, u - 0.6)
-            c = incline(c, math.sin(v * 3.0) * ease(v / 0.6), math.sin(v * 2.1 + 0.4) * ease(v / 0.6))
-        sx = max(0.03, abs(math.cos(math.pi * ease(tour)) if tour < 1 else 1))
-        c = c.resize((max(4, round(c.width * sx)), c.height), Image.BILINEAR)
-        im.paste(c, ((720 - c.width) // 2, 230 + (879 - c.height) // 2 if tour >= 0.5 else 230))
-        return im
-    return ("carte", round(u, 3)), dessine
+        d, p = round(CARTE * FPS), round(PENCHE * FPS)
+        if k < d:
+            im = vue("sachet", k)
+            if DECHIRE * FPS - 5 <= k < ENVOL * FPS:
+                # le long des pointillés
+                u = max(0, (k - DECHIRE * FPS) / (ENVOL * FPS - DECHIRE * FPS))
+                im = doigt(im, 156 + 510 * u, 592, 42, 0.8)
+            return im
+        for début, avant in ((d, lambda: vue("sachet", 102)), (p, lambda: vue("carte", 4 + p - d))):
+            if début <= k < début + 6:
+                return Image.blend(avant(), carte(k), (k - début + 1) / 7)
+        return carte(k)
+    return k, dessine
 
 
 # 8. Le voyage : quatre saisons fondues, pendant qu'on remonte le sentier.
-def f_voyage(t):
-    @functools.lru_cache(None)
-    def saisons():
-        s = Image.open(SHOTS / "lux_chemin_saisons_7830.webp").convert("RGB")
-        return [s.crop((x, y, x + 484, y + 680)) for y in (4, 692) for x in (4, 492)]
+@functools.lru_cache(None)
+def saisons():
+    return [Image.open(ECRANS / f"voyage_{i}.webp").convert("RGB") for i in range(4)]
 
+
+def f_voyage(t):
     def dessine():
         s = saisons()
         im = s[0]
@@ -309,8 +252,9 @@ def f_voyage(t):
             a = mélange(t, i - 0.35, i + 0.1)
             if a > 0:
                 im = Image.blend(im, s[i], a)
-        y = 120 * (1 - mélange(t, 0, 3.5))
-        return im.resize((968, 1360), Image.LANCZOS).crop((0, round(2 * y), 968, round(2 * y) + 1120))
+        # au pixel près d'une image agrandie, pour que la montée ne saute pas
+        y = (im.height - 1427) * (1 - mélange(t, 0, 3.5))
+        return im.transform((1233, 1427), Image.AFFINE, (1, 0, 0, 0, 1, y), Image.BILINEAR)
     return round(t, 3), dessine
 
 
@@ -514,8 +458,8 @@ def scènes():
     return [Ouverture(7.8),
             dictée,
             Animé(f"Un mot vous échappe{NB}?\nIl le traduit", f_wierderbuch, 5),
-            Animé("Apprendre en jouant,\nà tout âge", f_jeux, 7.2),
-            Animé("Chaque mot gagné\ndevient une carte", f_pochette, 5.5),
+            Animé("Apprendre en jouant,\nà tout âge", f_jeux, 6.2),
+            Animé("Chaque mot gagné\ndevient une carte", f_pochette, 6.5),
             Wuertduell("Et on y joue aussi\nautour d'une table", 4),
             Animé("Votre voyage\nà travers le Luxembourg", f_voyage, 3.5),
             Magazine(f"Chaque mois,\ndeux magazines gratuits{NB}:\nun pour les enfants,\nun pour les débutants", 7),
@@ -535,21 +479,22 @@ def sons():
     clic appartient à Android."""
     d = [s.duree for s in scènes()]
     s0 = [sum(d[:i]) for i in range(len(d))]
-    ts, n = temps_frappe(), len(frappe())
+    ts = temps_frappe()
     out = [(s0[O] + t, "tic", 1.8) for t in ts[1:]]
-    out.append((s0[O] + ts[n - 2], "mot_trouve", 0.8))
+    out.append((s0[O] + ts[-1], "mot_trouve", 0.8))
     out.append((s0[D] + 0.35, "tic", 1.8))
     out += [(s0[WI] + 0.4 + 0.1 * (i + 1), "tic", 1.8) for i in range(len(MOT))]
     out.append((s0[WI] + TOUCHE, "tic", 1.8))
     out.append((s0[WI] + FICHE, "souffle", 1))
-    out += [(s0[J] + p, "tic", 1.8) for p in PAS_FUEDEM] + [(s0[J] + POSÉ, "mot_trouve", 1)]
-    out += [(s0[J] + 4 + p, "tic", 1.8) for p in PAS_MIX[:3]] + [(s0[J] + 4 + PAS_MIX[3], "mot_trouve", 1)]
+    # le doigt atteint une lettre toutes les douze images, à partir de la sixième
+    out += [(s0[J] + i / FPS, "tic", 1.8) for i in (6, 22, 34, 46)] + [(s0[J] + 47 / FPS, "mot_trouve", 1)]
+    out += [(s0[J] + MIX + p, "tic", 1.8) for p in PAS_MIX[:3]] + [(s0[J] + MIX + PAS_MIX[3], "mot_trouve", 1)]
     p = s0[P]
-    out += [(p + 0.9, "coup_sourd", 1.8)]
+    out += [(p + DECHIRE - 0.15, "coup_sourd", 1.8)]
     out += [(p + 0.15 + 0.2 * i, f"froissement_{i}", 2.4) for i in range(4)]
-    out += [(p + 1.2 + 0.165 * i, f"dechirure_{i}", 2.8) for i in range(7)]
-    out += [(p + 2.3, "rabat", 1.6), (p + 2.4, "eclats", 2), (p + DEMI_TOUR, "retournement", 1),
-            (p + 2.75, "montee", 1), (p + DEMI_TOUR + 0.35, "carillon", 1)]
+    out += [(p + DECHIRE + 0.12 * i, f"dechirure_{i}", 2.8) for i in range(7)]
+    out += [(p + ENVOL, "rabat", 1.6), (p + ENVOL + 0.1, "eclats", 2), (p + SORT, "montee", 1),
+            (p + CARTE + 0.15, "retournement", 1), (p + CARTE + 0.45, "carillon", 1)]
     out += [(s0[DU] + 0.05, "retournement", 2), (s0[DU] + 0.3, "eventail", 2.4)]
     out += [(s0[DU] + DUEL - 0.1, "coup_sourd", 2), (s0[DU] + DUEL + 0.7, "coup_sourd", 2),
             (s0[DU] + DUEL + 1.0, "mot_trouve", 1)]
@@ -590,11 +535,6 @@ def image(k):
     i = round(t * FPS)
     if avant and i < nf:
         im = Image.blend(avant.rendu(avant.duree - 1 / FPS), im, (i + 1) / (nf + 1))
-    d = ImageDraw.Draw(im)
-    f = police(30, True)
-    l = f.getlength("MAQUETTE")
-    d.rounded_rectangle((W - 80 - l - 36, 62, W - 80, 110), 24, outline=GRIS, width=2)
-    d.text((W - 80 - l - 18, 69), "MAQUETTE", font=f, fill=GRIS)
     return im
 
 
@@ -602,7 +542,7 @@ def tranche(arg):
     a, b, sortie = arg
     ff = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-         "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-threads", "1", "-preset", "medium", "-crf", "20",
+         "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-threads", "1", "-preset", "medium", "-crf", "18",
          "-pix_fmt", "yuv420p", "-profile:v", "high", sortie], stdin=subprocess.PIPE)
     for k in range(a, b):
         ff.stdin.write(image(k).tobytes())
@@ -619,6 +559,8 @@ def main():
         return
     durée = sum(s.duree for s in scènes())
     n = round(durée * FPS)
+    for nom in ("fuedem", "sachet", "carte"):
+        film(nom)       # une fois pour tous les processus
     with tempfile.TemporaryDirectory() as d:
         pas = 50
         lots = [(a, min(a + pas, n), f"{d}/{a:05d}.mp4") for a in range(0, n, pas)]
