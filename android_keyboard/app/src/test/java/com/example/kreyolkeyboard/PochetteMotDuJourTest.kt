@@ -66,9 +66,13 @@ class PochetteMotDuJourTest {
             looper.idle()
         }
         val lusAccueil = textes(decor)
-        // Puis l'onglet « Mäi Lëtzebuergesch », qui montrait le mot en clair.
+        // Puis la page des chiffres, qui montrait le mot en clair. Elle
+        // s'ouvre depuis la bande de niveau de « Mäi Lëtzebuergesch », dont le
+        // voyage occupe désormais toute la page (76.1.0).
         SettingsActivity::class.java.getDeclaredMethod("allerAOnglet", Int::class.javaPrimitiveType)
             .apply { isAccessible = true }.invoke(activite, 3)
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, SettingsActivity.ChiffresFragment(), "chiffres").commitNow()
         repeat(40) { Thread.sleep(50); looper.idle() }
         val lusStats = textes(decor)
         System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { dossier ->

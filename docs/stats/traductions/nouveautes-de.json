@@ -1,4 +1,60 @@
 {
+  "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "77.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Ihre Reise nimmt die ganze Seite ein",
+            "texte": "Die Karte der Etappen öffnet sich jetzt in „Mäi Lëtzebuergesch“, mit Ihrer aktuellen Stufe auf einem Band darüber. Ihre Zahlen, das Wort des Tages und Ihre Wortlisten bleiben in Reichweite, hinter dem Band."
+          },
+          {
+            "titre": "Die Karte wird Nacht, wenn es bei Ihnen Nacht wird",
+            "texte": "Wenn der Tag zu Ende geht, verdunkelt sich die Landschaft, die Bussarde schlafen ein und Glühwürmchen leuchten am Wegrand auf. Der bereits zurückgelegte Weg ist von kleinen Laternen gesäumt, die Etappe, auf der Sie stehen, leuchtet wie eine Lampe, die Stadt macht ihre Fenster an und der Mond läuft über das Wasser. Die Uhrzeit folgt der des Landes: Mitte Dezember wird es gegen 17.15 Uhr Nacht, Mitte Juni gegen 21.30 Uhr."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Eine von der Karte aus gestartete Stufe behält ihren Schwierigkeitsgrad",
+            "texte": "Von der Reise aus geöffnet, startete das Spiel manchmal ohne sein Ziel und gab keine Sterne zurück."
+          },
+          {
+            "titre": "Was sich auf der Karte bewegt, ist am richtigen Platz",
+            "texte": "Die Bussarde, die Schiffe und die Lichter auf dem Wasser wurden etwas zu hoch über der Landschaft gezeichnet."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dieselbe Reisekarte zweimal, links am Tag und rechts in der Nacht. 1. Am Tag: ein heller Pfad windet sich zwischen grünen Bäumen, die Etappen 8 bis 12 tragen ihre Sterne, oben steht das Schild der Region ÉISLEK. 2. In der Nacht: die Landschaft ist dunkelblau, kleine Laternen säumen den schon gegangenen Weg, die aktuelle Etappe leuchtet wie eine Lampe, grüne Punkte gehen im Gras an, und die Karte unten ist auf dunkles Papier gewechselt.",
+        "legende": "Dieselbe Karte mittags und nach Einbruch der Dunkelheit."
+      }
+    ]
+  },
+  "77.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Ein Satz auf der Rückseite Ihrer Karten",
+            "texte": "Drehen Sie eine Karte um und lesen Sie das Wort in einem luxemburgischen Satz. Gibt es eine Übersetzung, steht sie direkt darunter, in der Sprache der App. Das Wort ist unterstrichen, damit Sie es auf einen Blick finden."
+          },
+          {
+            "titre": "Auch im vollständigen Eintrag",
+            "texte": "Das Wort ist in allen Beispielsätzen unterstrichen."
+          }
+        ]
+      }
+    ]
+  },
   "77.0.0": {
     "intro": "",
     "sections": [
@@ -1938,7 +1994,6 @@
       }
     ]
   },
-  "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
   "46.2.1": {
     "intro": "",
     "sections": [

@@ -1,4 +1,60 @@
 {
+  "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "77.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Your journey takes the whole page",
+            "texte": "The map of the stages now opens inside “Mäi Lëtzebuergesch”, with your current level on a band above it. Your figures, the word of the day and your word lists stay within reach, behind the band."
+          },
+          {
+            "titre": "The map turns to night when you do",
+            "texte": "As the day ends, the landscape dims, the buzzards go to sleep and glow-worms light up along the path. The way already walked is lined with small lanterns, the stage you are on shines like a lamp, the town lights its windows and the moon runs on the water. The hour follows the country's own: night falls around 5.15 p.m. in mid-December and around 9.30 p.m. in mid-June."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "A level started from the map keeps its difficulty",
+            "texte": "Opened from the journey, the game sometimes started without its goal and gave back no stars."
+          },
+          {
+            "titre": "What moves on the map is in its place",
+            "texte": "The buzzards, the boats and the glints on the water were drawn slightly too high against the landscape."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The same journey map twice, by day on the left and by night on the right. 1. By day: a pale path winds between green trees, stages 8 to 12 carry their stars, the ÉISLEK region sign stands at the top. 2. By night: the landscape is deep blue, small lanterns line the way already walked, the current stage shines like a lamp, green dots light up in the grass, and the panel at the bottom has turned to dark paper.",
+        "legende": "The same map at noon and after nightfall."
+      }
+    ]
+  },
+  "77.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "An example sentence on the back of your cards",
+            "texte": "Turn a card over and read its word in a Luxembourgish sentence. When a translation exists, it appears just below, in the language of the app. The word is underlined so you can spot it at a glance."
+          },
+          {
+            "titre": "The full entry too",
+            "texte": "The word is underlined in all its example sentences."
+          }
+        ]
+      }
+    ]
+  },
   "77.0.0": {
     "intro": "",
     "sections": [
@@ -1938,7 +1994,6 @@
       }
     ]
   },
-  "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
   "46.2.1": {
     "intro": "",
     "sections": [

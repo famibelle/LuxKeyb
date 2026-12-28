@@ -1,9 +1,83 @@
 {
- "genere_le": "2026-12-27",
- "derniere_version": "77.0.0",
- "derniere_date": "2026-12-27",
+ "genere_le": "2026-12-28",
+ "derniere_version": "77.2.0",
+ "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "77.2.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Ihre Reise nimmt die ganze Seite ein",
+       "texte": "Die Karte der Etappen öffnet sich jetzt in „Mäi Lëtzebuergesch“, mit Ihrer aktuellen Stufe auf einem Band darüber. Ihre Zahlen, das Wort des Tages und Ihre Wortlisten bleiben in Reichweite, hinter dem Band."
+      },
+      {
+       "titre": "Die Karte wird Nacht, wenn es bei Ihnen Nacht wird",
+       "texte": "Wenn der Tag zu Ende geht, verdunkelt sich die Landschaft, die Bussarde schlafen ein und Glühwürmchen leuchten am Wegrand auf. Der bereits zurückgelegte Weg ist von kleinen Laternen gesäumt, die Etappe, auf der Sie stehen, leuchtet wie eine Lampe, die Stadt macht ihre Fenster an und der Mond läuft über das Wasser. Die Uhrzeit folgt der des Landes: Mitte Dezember wird es gegen 17.15 Uhr Nacht, Mitte Juni gegen 21.30 Uhr."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Eine von der Karte aus gestartete Stufe behält ihren Schwierigkeitsgrad",
+       "texte": "Von der Reise aus geöffnet, startete das Spiel manchmal ohne sein Ziel und gab keine Sterne zurück."
+      },
+      {
+       "titre": "Was sich auf der Karte bewegt, ist am richtigen Platz",
+       "texte": "Die Bussarde, die Schiffe und die Lichter auf dem Wasser wurden etwas zu hoch über der Landschaft gezeichnet."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_nuit_7720.webp",
+     "alt": "Dieselbe Reisekarte zweimal, links am Tag und rechts in der Nacht. 1. Am Tag: ein heller Pfad windet sich zwischen grünen Bäumen, die Etappen 8 bis 12 tragen ihre Sterne, oben steht das Schild der Region ÉISLEK. 2. In der Nacht: die Landschaft ist dunkelblau, kleine Laternen säumen den schon gegangenen Weg, die aktuelle Etappe leuchtet wie eine Lampe, grüne Punkte gehen im Gras an, und die Karte unten ist auf dunkles Papier gewechselt.",
+     "legende": "Dieselbe Karte mittags und nach Einbruch der Dunkelheit."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_nuit_7720.webp",
+   "image_alt": "Dieselbe Reisekarte zweimal, links am Tag und rechts in der Nacht. 1. Am Tag: ein heller Pfad windet sich zwischen grünen Bäumen, die Etappen 8 bis 12 tragen ihre Sterne, oben steht das Schild der Region ÉISLEK. 2. In der Nacht: die Landschaft ist dunkelblau, kleine Laternen säumen den schon gegangenen Weg, die aktuelle Etappe leuchtet wie eine Lampe, grüne Punkte gehen im Gras an, und die Karte unten ist auf dunkles Papier gewechselt.",
+   "image_legende": "Dieselbe Karte mittags und nach Einbruch der Dunkelheit.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.2.0"
+  },
+  {
+   "version": "77.1.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Ein Satz auf der Rückseite Ihrer Karten",
+       "texte": "Drehen Sie eine Karte um und lesen Sie das Wort in einem luxemburgischen Satz. Gibt es eine Übersetzung, steht sie direkt darunter, in der Sprache der App. Das Wort ist unterstrichen, damit Sie es auf einen Blick finden."
+      },
+      {
+       "titre": "Auch im vollständigen Eintrag",
+       "texte": "Das Wort ist in allen Beispielsätzen unterstrichen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.1.0"
+  },
   {
    "version": "77.0.0",
    "date": "2026-12-27",
@@ -106,78 +180,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.17.0"
-  },
-  {
-   "version": "75.16.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Die Reisekarte erwacht",
-       "texte": "Die Flüsse fließen, ein Lastkahn fährt die Mosel hinunter, ein Boot überquert den Stauséi, die Tram fährt über die Rout Bréck, die Gischt schäumt am Schéissendëmpel und am Fuß der Talsperre, der Hochofen von Belval raucht und die Bussarde kreisen über dem Guttland."
-      },
-      {
-       "titre": "Schütteln Sie das Telefon",
-       "texte": "Die Vögel steigen auf, das Wasser fließt schneller, und ein Schwarm Blätter weht über das Land."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_vie.gif",
-     "alt": "Drei bewegte Ansichten der Reisekarte nebeneinander. 1. Die Mosel: ein Lastkahn fährt den Fluss hinunter, an den Rebzeilen und den Etappen Haff Réimech, Gréiwemaacher und Wuermeldeng vorbei. 2. Die Stadt: die Tram überquert die Rout Bréck, verschwindet hinter dem Etappenstein und kommt auf der anderen Seite wieder heraus. 3. Das Mëllerdall: das Telefon wird geschüttelt, und ein Schwarm Blätter weht über den Wald bei den Etappen Bäerdref, Hohllay und Kallektuffquell.",
-     "legende": "Auf der Reisekarte fährt der Lastkahn die Mosel hinunter, die Tram überquert die Rout Bréck, und ein Schütteln des Telefons wirbelt Blätter auf."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_vie.gif",
-   "image_alt": "Drei bewegte Ansichten der Reisekarte nebeneinander. 1. Die Mosel: ein Lastkahn fährt den Fluss hinunter, an den Rebzeilen und den Etappen Haff Réimech, Gréiwemaacher und Wuermeldeng vorbei. 2. Die Stadt: die Tram überquert die Rout Bréck, verschwindet hinter dem Etappenstein und kommt auf der anderen Seite wieder heraus. 3. Das Mëllerdall: das Telefon wird geschüttelt, und ein Schwarm Blätter weht über den Wald bei den Etappen Bäerdref, Hohllay und Kallektuffquell.",
-   "image_legende": "Auf der Reisekarte fährt der Lastkahn die Mosel hinunter, die Tram überquert die Rout Bréck, und ein Schütteln des Telefons wirbelt Blätter auf.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.16.0"
-  },
-  {
-   "version": "75.15.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Die Reise führt durch ein echtes Land",
-       "texte": "Der Weg in Mäi Lëtzebuergesch ist keine Reihe von Kreisen auf pastellfarbenem Grund mehr, sondern eine Karte. Ein Erdpfad steigt durch den Wald, jede Etappe trägt den Namen eines Ortes in Luxemburg, und jede Region hat ihre eigene Landschaft: die Buchen des Guttlands, die Schluchten des Mëllerdalls, die Tannen des Éisleks, die Rebzeilen an der Mosel, die rote Erde des Minett und die Dächer der Stadt."
-      },
-      {
-       "titre": "Flüsse, Brücken und Talsperren",
-       "texte": "Eisch, Ernz, Sauer, Mosel und Alzette fließen über die Karte, und überall, wo der Weg sie kreuzt, liegt eine Holzbrücke. Den Stauséi hält seine Talsperre wie in Esch-Sauer, die Our die von Vianden."
-      },
-      {
-       "titre": "Der Ort vor der Nummer",
-       "texte": "Unter der Karte steht jetzt „Etappe 12 · Mëllerdall“, dann der Name des Ortes, dann das Spiel. Auch die Übersichtskarte in Mäi Lëtzebuergesch nennt den Ort."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_carte.png",
-     "alt": "Drei Bilder. 1. „Vorher“: der Bildschirm „Meine Reise“, graue und grüne Kreise, durch Punkte verbunden, auf blassgrünem Grund, ohne Ortsnamen, und die Karte darunter mit „STUFE 12 VON 36“ und dem Spiel Zuelwuert. 2. „Jetzt“: derselbe Bildschirm als Landkarte, ein Erdpfad steigt durch den Wald, ein Spielstein je Etappe mit dem Namen seines Ortes darunter (Klierf, Veianen, Schéissendëmpel), ein Fluss, eine Holzbrücke, das Holzschild „ÉISLEK“, und die Karte mit „ETAPPE 12 · MËLLERDALL“ und dem Ort „Schéissendëmpel“. 3. „Die Sauer und ihre Talsperre“: ein Ausschnitt der Karte im Éislek, der Fluss von zwei Brücken überquert, der Stauséi von seiner Staumauer gehalten, und die Etappen Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall und Conzefenn.",
-     "legende": "Der Weg in Mäi Lëtzebuergesch ist zu einer Karte Luxemburgs geworden, mit seinen Orten, Wäldern, Weinbergen, Flüssen und Talsperren."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_carte.png",
-   "image_alt": "Drei Bilder. 1. „Vorher“: der Bildschirm „Meine Reise“, graue und grüne Kreise, durch Punkte verbunden, auf blassgrünem Grund, ohne Ortsnamen, und die Karte darunter mit „STUFE 12 VON 36“ und dem Spiel Zuelwuert. 2. „Jetzt“: derselbe Bildschirm als Landkarte, ein Erdpfad steigt durch den Wald, ein Spielstein je Etappe mit dem Namen seines Ortes darunter (Klierf, Veianen, Schéissendëmpel), ein Fluss, eine Holzbrücke, das Holzschild „ÉISLEK“, und die Karte mit „ETAPPE 12 · MËLLERDALL“ und dem Ort „Schéissendëmpel“. 3. „Die Sauer und ihre Talsperre“: ein Ausschnitt der Karte im Éislek, der Fluss von zwei Brücken überquert, der Stauséi von seiner Staumauer gehalten, und die Etappen Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall und Conzefenn.",
-   "image_legende": "Der Weg in Mäi Lëtzebuergesch ist zu einer Karte Luxemburgs geworden, mit seinen Orten, Wäldern, Weinbergen, Flüssen und Talsperren.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
   }
  ]
 }

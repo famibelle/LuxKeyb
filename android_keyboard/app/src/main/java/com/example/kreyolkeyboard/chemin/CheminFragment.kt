@@ -32,11 +32,18 @@ import com.example.kreyolkeyboard.recompense.BonusSurprise
 import com.example.kreyolkeyboard.recompense.Etoiles
 
 /**
- * « Mon voyage » : le chemin des niveaux, ouvert depuis le hub des jeux.
+ * « Mon voyage » : le chemin des niveaux, la page de l'onglet « Mäi
+ * Lëtzebuergesch » (76.1.0).
  *
- * En haut le total d'étoiles, au milieu la route qui défile, en bas la fiche
- * du niveau choisi avec son objectif et « Jouer ». « Jouer » lance le jeu du
- * niveau à sa difficulté ; au retour, le hub rouvre le chemin.
+ * La route prend tout le cadre, d'un bord à l'autre. Ce qu'on lisait avant
+ * elle est posé dessus : le titre et l'avancement sur une étiquette de papier
+ * en haut à gauche, les étoiles en haut à droite, la fiche du niveau sur une
+ * feuille en bas. Elle y a gagné la moitié de sa surface : dans le hub des
+ * jeux, prise entre deux en-têtes et une fiche de quatre lignes, elle n'avait
+ * que 434 dp sur 923.
+ *
+ * « Jouer » lance le jeu du niveau à sa difficulté, dans l'onglet Spiller ;
+ * la fin de la partie ramène ici, par [SettingsActivity.ongletDOrigine].
  */
 class CheminFragment : Fragment() {
 
@@ -54,6 +61,14 @@ class CheminFragment : Fragment() {
      * les cinq autres régions.
      */
     private var tvTrouvailles: TextView? = null
+    /** « 11 / 36 », sur l'étiquette du titre. */
+    private var tvEtapes: TextView? = null
+    /** La feuille du bas : sa hauteur dit jusqu'où la route peut défiler. */
+    private var fiche: View? = null
+    /** L'étiquette du titre et le cadre de la carte, que la nuit assombrit. */
+    private var etiquette: View? = null
+    private var tvTitre: TextView? = null
+    private var cadreCarte: View? = null
     private var tvTitreNiveau: TextView? = null
     private var tvObjectif: TextView? = null
     private var tvMeilleur: TextView? = null
@@ -71,96 +86,41 @@ class CheminFragment : Fragment() {
     /** Le rouge du drapeau : l'action, ici comme sur le reste de l'appli. */
     private val rouge = Color.parseColor("#ED2939")
 
+    /** Le pré que la carte laisse voir à ses deux bouts, de jour. */
+    private val preDuJour = "#E9EFE3"
+    /** L'orange du surtitre, éclairci pour la nuit : 8,6:1 sur son papier. */
+    private val orangeDeNuit = Color.parseColor("#FFB870")
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val ctx = requireContext()
         val d = resources.displayMetrics.density
         fun dp(v: Float) = (v * d).toInt()
         selection = savedInstanceState?.getInt(SELECTION) ?: Chemin.actuel(ctx)
 
-        val colonne = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
+        val cadre = android.widget.FrameLayout(ctx).apply {
             setBackgroundColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.FOND))
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
+            )
         }
-
-        // L'en-tête : le chevron de sortie, le titre sur le carton, et le
-        // total d'étoiles dans sa pastille (74.7.0). Le bandeau vert pris du
-        // compteur d'un jeu faisait une deuxième barre sous celle du retour.
-        colonne.addView(LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(8f), dp(10f), dp(16f), dp(8f))
-            addView(TextView(ctx).apply {
-                text = "\u2039"
-                textSize = 26f
-                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
-                gravity = Gravity.CENTER
-                layoutParams = LinearLayout.LayoutParams(dp(44f), dp(44f))
-                setOnClickListener {
-                    (parentFragment as? SettingsActivity.GamesFragment)?.fermerLeJeu()
-                }
-            })
-            addView(LinearLayout(ctx).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                addView(TextView(ctx).apply {
-                    text = getString(R.string.chemin_titre)
-                    textSize = 22f
-                    setTypeface(null, Typeface.BOLD)
-                    setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
-                })
-                // Ce que la carte raconte, sous son titre : un pays traversé,
-                // et non une liste de niveaux.
-                addView(TextView(ctx).apply {
-                    text = getString(R.string.chemin_sous_titre)
-                    textSize = 13f
-                    setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE))
-                })
-            })
-            tvTrouvailles = TextView(ctx).apply {
-                textSize = 12f
-                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE))
-                gravity = Gravity.CENTER_HORIZONTAL
-                visibility = View.GONE
-            }
-            tvTotal = TextView(ctx).apply {
-                textSize = 16f
-                setTypeface(null, Typeface.BOLD)
-                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
-                background = com.example.kreyolkeyboard.Matiere.pilule(ctx, com.example.kreyolkeyboard.Matiere.PAPIER, 20f)
-                setPadding(dp(14f), dp(6f), dp(14f), dp(6f))
-            }
-            // Les étoiles et, dessous, le compte des trouvailles : à côté
-            // d'elles il prenait la largeur qui manque au sous-titre, qui
-            // passait alors sur deux lignes.
-            addView(LinearLayout(ctx).apply {
-                orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER_HORIZONTAL
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-                addView(tvTotal, LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                ))
-                addView(tvTrouvailles, LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { topMargin = dp(3f) })
-            })
-        })
 
         vue = VueChemin(ctx).apply {
             surNiveau = { numero -> choisir(numero) }
         }
-        // La route, dans sa carte aux coins ronds : à fleur d'écran, le pays
-        // touchait la barre d'état et la fiche du niveau.
+        // La route tient le cadre entier, d'un bord à l'autre, et court
+        // jusque sous la feuille de l'étape : c'est ce qui dit qu'elle
+        // continue. Ce qui est posé dessus ne doit enfermer aucun de ses deux
+        // bouts, d'où les marges intérieures et `clipToPadding` : sans elles,
+        // le jalon du jour, tout en bas des trente-six, reste à moitié caché
+        // par la fiche.
         defilement = ScrollView(ctx).apply {
             layoutParams = android.widget.FrameLayout.LayoutParams(
                 android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
                 android.widget.FrameLayout.LayoutParams.MATCH_PARENT
             )
             isVerticalScrollBarEnabled = false
+            clipToPadding = false
+            setPadding(0, dp(58f), 0, dp(200f))
             addView(vue)
         }
         // Ce qui bouge est posé par-dessus, dans la même fenêtre : la carte
@@ -178,34 +138,131 @@ class CheminFragment : Fragment() {
         // Animations coupées, la couche ne se redessine pas d'elle-même : il
         // faut la prévenir quand la carte glisse sous elle.
         defilement?.viewTreeObserver?.addOnScrollChangedListener { vie?.invalidate() }
-        colonne.addView(android.widget.FrameLayout(ctx).apply {
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
-            ).apply { setMargins(dp(12f), 0, dp(12f), dp(12f)) }
-            clipToOutline = true
-            background = GradientDrawable().apply {
-                cornerRadius = 16f * d
-                setColor(Color.parseColor("#E9EFE3"))
-            }
+        cadreCarte = android.widget.FrameLayout(ctx).apply {
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+            )
+            setBackgroundColor(Color.parseColor(preDuJour))
             addView(defilement)
             addView(vie)
+        }
+        cadre.addView(cadreCarte)
+
+        // L'étiquette du titre, posée en haut à gauche et non au milieu : au
+        // milieu elle couvrirait le panneau de région que la route peint
+        // elle-même.
+        etiquette = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
+            background = com.example.kreyolkeyboard.Matiere.pilule(
+                ctx, com.example.kreyolkeyboard.Matiere.PAPIER, 14f
+            )
+            elevation = 6f * d
+            // Le sous-titre a quitté l'écran : il reste ici, pour qui se le
+            // fait lire.
+            contentDescription = getString(R.string.chemin_titre) + ". " +
+                getString(R.string.chemin_sous_titre)
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = Gravity.TOP or Gravity.START
+                setMargins(dp(12f), dp(12f), dp(12f), 0)
+            }
+            tvTitre = TextView(ctx).apply {
+                text = getString(R.string.chemin_titre)
+                textSize = 20f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
+            }
+            addView(tvTitre)
+            tvEtapes = TextView(ctx).apply {
+                textSize = 15f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE))
+                setPadding(dp(12f), 0, 0, 0)
+            }
+            addView(tvEtapes)
+        }
+        cadre.addView(etiquette)
+
+        // Les étoiles en haut à droite et, dessous, le compte des trouvailles.
+        tvTotal = TextView(ctx).apply {
+            textSize = 16f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
+            background = com.example.kreyolkeyboard.Matiere.pilule(ctx, com.example.kreyolkeyboard.Matiere.PAPIER, 20f)
+            setPadding(dp(14f), dp(6f), dp(14f), dp(6f))
+            elevation = 6f * d
+        }
+        tvTrouvailles = TextView(ctx).apply {
+            textSize = 12f
+            setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
+            background = com.example.kreyolkeyboard.Matiere.pilule(ctx, com.example.kreyolkeyboard.Matiere.PAPIER, 14f)
+            setPadding(dp(8f), dp(3f), dp(8f), dp(3f))
+            elevation = 6f * d
+            gravity = Gravity.CENTER_HORIZONTAL
+            visibility = View.GONE
+        }
+        cadre.addView(LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.END
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = Gravity.TOP or Gravity.END
+                setMargins(0, dp(14f), dp(12f), 0)
+            }
+            addView(tvTotal, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ))
+            addView(tvTrouvailles, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(4f) })
         })
 
-        // La fiche du niveau, toujours visible sous la route.
-        colonne.addView(LinearLayout(ctx).apply {
+        cadre.addView(ficheEtape(ctx, d, ::dp))
+
+        majTout()
+        // Le niveau choisi au-dessus de la feuille, une fois la route mesurée.
+        defilement?.post { centrerSur(selection) }
+        return cadre
+    }
+
+    /**
+     * La fiche de l'étape, posée sur le bas de la route.
+     *
+     * Elle tient en trois lignes et son bouton est court, à droite : le
+     * paragraphe qui expliquait la règle du voyage prenait quatre lignes
+     * sous un bouton pleine largeur, et la carte n'avait plus que la moitié
+     * de l'écran. Ce qu'il disait se lit dans le guide.
+     */
+    private fun ficheEtape(ctx: android.content.Context, d: Float, dp: (Float) -> Int): View =
+        LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(14f), dp(12f), dp(14f), dp(14f))
+            setPadding(dp(12f), dp(10f), dp(12f), dp(10f))
             background = GradientDrawable().apply {
                 setColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.PAPIER))
-                cornerRadii = floatArrayOf(18f * d, 18f * d, 18f * d, 18f * d, 0f, 0f, 0f, 0f)
+                cornerRadius = 16f * d
             }
-            elevation = 8f * d
+            elevation = 10f * d
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = Gravity.BOTTOM
+                setMargins(dp(12f), 0, dp(12f), dp(12f))
+            }
+            fiche = this
             // La vignette du jeu du niveau, à gauche : on voit à quoi on va
             // jouer avant d'appuyer.
             addView(LinearLayout(ctx).apply {
                 orientation = LinearLayout.HORIZONTAL
                 cadreVignette = android.widget.FrameLayout(ctx).apply {
-                    layoutParams = LinearLayout.LayoutParams(dp(104f), LinearLayout.LayoutParams.WRAP_CONTENT)
+                    layoutParams = LinearLayout.LayoutParams(dp(72f), LinearLayout.LayoutParams.WRAP_CONTENT)
                         .apply { marginEnd = dp(12f) }
                 }
                 addView(cadreVignette)
@@ -213,11 +270,11 @@ class CheminFragment : Fragment() {
                     orientation = LinearLayout.VERTICAL
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
                     tvTitreNiveau = TextView(ctx).apply {
-                textSize = 13f
-                setTypeface(null, Typeface.BOLD)
-                setTextColor(orange)
-                letterSpacing = 0.04f
-            }
+                        textSize = 13f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(orange)
+                        letterSpacing = 0.04f
+                    }
                     addView(tvTitreNiveau)
                     tvNomJeu = TextView(ctx).apply {
                         textSize = 21f
@@ -249,8 +306,8 @@ class CheminFragment : Fragment() {
             })
             bouton = Button(ctx).apply {
                 layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { topMargin = dp(10f) }
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { gravity = Gravity.END; topMargin = dp(6f) }
                 isAllCaps = false
                 textSize = 15f
                 setTypeface(null, Typeface.BOLD)
@@ -259,20 +316,7 @@ class CheminFragment : Fragment() {
                 setOnClickListener { jouer() }
             }
             addView(bouton)
-            addView(TextView(ctx).apply {
-                text = getString(R.string.chemin_regle) + " " + getString(R.string.chemin_regle_theme)
-                textSize = 11f
-                setTextColor(Color.parseColor("#757575"))
-                setPadding(0, dp(8f), 0, 0)
-                setLineSpacing(0f, 1.15f)
-            })
-        })
-
-        majTout()
-        // Le niveau choisi au milieu de l'écran, une fois la route mesurée.
-        defilement?.post { centrerSur(selection) }
-        return colonne
-    }
+        }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
@@ -283,8 +327,47 @@ class CheminFragment : Fragment() {
         super.onResume()
         context?.let { vie?.trouvailles = Trouvailles.trouvees(it) }
         majTout()
+        poserLHeure()
         feter()
     }
+
+    /** Rien ne veille quand l'écran n'est plus là. */
+    override fun onPause() {
+        super.onPause()
+        defilement?.removeCallbacks(bascule)
+    }
+
+    /**
+     * Le jour ou la nuit, à l'heure du téléphone ([Nuit]), et le rendez-vous
+     * suivant : la carte s'assombrit sous les yeux de qui la regarde à la
+     * tombée du jour, sans attendre qu'il revienne.
+     */
+    private fun poserLHeure() {
+        val nuit = Nuit.ilFaitNuit()
+        vue?.nuit = nuit
+        vie?.nuit = nuit
+        // Le pré se voit aux deux bouts de la route : du vert tendre au bout
+        // d'une carte de nuit ferait un écran allumé.
+        cadreCarte?.setBackgroundColor(if (nuit) Nuit.fond else Color.parseColor(preDuJour))
+        // L'étiquette et la fiche suivent la carte : en papier clair, elles
+        // feraient deux lampes sur la nuit.
+        val papier = if (nuit) Nuit.papier else
+            com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.PAPIER)
+        val encre = if (nuit) Nuit.encre else
+            com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE)
+        val attenuee = if (nuit) Nuit.encreAttenuee else
+            com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE)
+        for (feuille in listOf(etiquette, fiche, tvTotal, tvTrouvailles)) {
+            (feuille?.background as? GradientDrawable)?.setColor(papier)
+        }
+        for (t in listOf(tvTitre, tvTotal, tvTrouvailles, tvNomJeu)) t?.setTextColor(encre)
+        for (t in listOf(tvEtapes, tvObjectif)) t?.setTextColor(attenuee)
+        tvTitreNiveau?.setTextColor(if (nuit) orangeDeNuit else orange)
+        defilement?.removeCallbacks(bascule)
+        defilement?.postDelayed(bascule, Nuit.avantLaBascule() + 500L)
+    }
+
+    private val bascule = Runnable { if (isAdded) poserLHeure() }
 
     /**
      * Une cachette vient d'être touchée : la carte est versée au carnet et
@@ -381,10 +464,18 @@ class CheminFragment : Fragment() {
     /** La pastille du dernier gain, à retirer si l'écran s'en va avant elle. */
     private var pastille: View? = null
 
+    /**
+     * Amène [numero] dans la partie de la route que la feuille ne couvre pas :
+     * c'est la hauteur libre, et non celle de la fenêtre, qui dit où poser le
+     * jalon. Sans cela le niveau du jour se cale derrière la fiche.
+     */
     private fun centrerSur(numero: Int) {
         val v = vue ?: return
         val s = defilement ?: return
-        s.scrollTo(0, v.defilementVers(numero, s.height))
+        val marge = (24f * resources.displayMetrics.density).toInt()
+        val libre = (s.height - (fiche?.height ?: 0) - marge)
+            .coerceAtLeast((200f * resources.displayMetrics.density).toInt())
+        s.scrollTo(0, v.defilementVers(numero, libre))
     }
 
     private fun choisir(numero: Int) {
@@ -398,6 +489,8 @@ class CheminFragment : Fragment() {
         val ctx = context ?: return
         val niveaux = Chemin.NIVEAUX
         tvTotal?.text = "★ " + Chemin.total(ctx)
+        tvEtapes?.text = "" + (Chemin.actuel(ctx) - 1).coerceIn(0, niveaux.size) +
+            " / " + niveaux.size
         val (trouvees, cachees) = Trouvailles.compte(ctx)
         tvTrouvailles?.apply {
             visibility = if (trouvees > 0) View.VISIBLE else View.GONE
@@ -476,18 +569,26 @@ class CheminFragment : Fragment() {
         val niveau = Chemin.niveau(selection) ?: return
         if (!Chemin.ouvert(ctx, niveau.numero)) return
         Chemin.lancer(ctx, niveau.numero)
-        (parentFragment as? SettingsActivity.GamesFragment)?.jouerDepuisLeChemin(niveau.jeu.nom)
+        // Le voyage n'est plus dans le hub : le jeu s'ouvre dans Spiller, et
+        // sa sortie revient ici (`ongletDOrigine`).
+        (activity as? SettingsActivity)?.jouerUnNiveauDuChemin(niveau.jeu.nom)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         Fanfare.retirer(pastille)
         pastille = null
+        defilement?.removeCallbacks(bascule)
         vue = null
         vie = null
         defilement = null
+        etiquette = null
+        tvTitre = null
+        cadreCarte = null
         tvTotal = null
         tvTrouvailles = null
+        tvEtapes = null
+        fiche = null
         tvTitreNiveau = null
         tvObjectif = null
         tvMeilleur = null

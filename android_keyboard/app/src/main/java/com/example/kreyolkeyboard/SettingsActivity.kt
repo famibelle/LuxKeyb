@@ -1681,6 +1681,14 @@ class SettingsActivity : AppCompatActivity() {
      */
     internal var ongletDOrigine: Int? = null
 
+    /**
+     * Un niveau du voyage : son jeu s'ouvre dans Spiller, et la fin de la
+     * partie ramène sur « Mäi Lëtzebuergesch », c'est-à-dire sur la carte.
+     */
+    internal fun jouerUnNiveauDuChemin(nomDuJeu: String) {
+        ouvrirSpiller(nomDuJeu, TAB_STATS)
+    }
+
     /** Ouvre la Boîte de Leitner avec sa séance de révision déjà lancée. */
     private fun lancerRevisionDepuisAccueil() {
         jeuDemande = JEU_LEITNER
@@ -5389,13 +5397,9 @@ class SettingsActivity : AppCompatActivity() {
         // lisait tout ou rien. Il tient maintenant en trois sujets, et les
         // listes attendent derrière leur chevron.
         statsContainer.addView(levelContainer)
-        // Le voyage : il vivait sur Spiller, au-dessus des huit jeux, où il
-        // n'était qu'une bannière de plus. C'est pourtant un parcours
-        // personnel, comme le niveau et les mots : sa place est ici
-        // (propriétaire, 74.7.0). Les parties, elles, s'ouvrent toujours
-        // depuis Spiller.
-        statsContainer.addView(Matiere.surtitre(this, getString(R.string.mai_ce_que_vous_jouez)))
-        statsContainer.addView(carteDuVoyage())
+        // L'aperçu du voyage a quitté cette page en 76.1.0 : le voyage *est*
+        // l'onglet, et cette page est ce qu'on lit en repliant sa bande. Un
+        // aperçu de la carte qui se trouve juste derrière n'apprendrait rien.
         statsContainer.addView(wordContainer)
         statsContainer.addView(Matiere.surtitre(this, getString(R.string.mai_vos_mots)))
         statsContainer.addView(carteDeVosMots(stats, listOf(
@@ -5409,90 +5413,6 @@ class SettingsActivity : AppCompatActivity() {
     }
     
     /**
-     * Le voyage, en un aperçu : la bande des jalons, le niveau en cours, les
-     * étoiles de sa région, et de quoi reprendre.
-     *
-     * Les étoiles se lisent dans les préférences, pas sur le disque lourd :
-     * c'est assez rapide pour le fil principal.
-     */
-    private fun carteDuVoyage(): View {
-        val c = com.example.kreyolkeyboard.chemin.Chemin
-        val actuel = c.actuel(this)
-        val niveau = c.niveau(actuel) ?: c.niveau(c.NIVEAUX.size)
-        val carte = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            background = Matiere.papier(this@SettingsActivity, 16f)
-            setPadding(enDp(10), enDp(10), enDp(10), enDp(12))
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { bottomMargin = enDp(12) }
-            isClickable = true
-            setOnClickListener { ouvrirSpiller(JEU_CHEMIN, TAB_STATS) }
-        }
-        // Cinq jalons autour de celui du jour : deux derrière, deux devant.
-        val debut = (actuel - 2).coerceIn(1, maxOf(1, c.NIVEAUX.size - 4))
-        carte.addView(com.example.kreyolkeyboard.chemin.ApercuChemin(this).apply {
-            jalons = (debut until debut + 5).filter { it <= c.NIVEAUX.size }.map { n ->
-                com.example.kreyolkeyboard.chemin.ApercuChemin.Jalon(
-                    n, c.etoiles(this@SettingsActivity, n),
-                    c.ouvert(this@SettingsActivity, n), n == actuel
-                )
-            }
-            region = niveau?.monde?.nom.orEmpty()
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-        })
-        carte.addView(LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(enDp(8), enDp(12), enDp(4), 0)
-            addView(LinearLayout(this@SettingsActivity).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                )
-                // Le lieu d'abord, comme sur la carte du voyage : c'est lui
-                // qu'on reconnaît, le numéro ne dit que l'ordre.
-                addView(TextView(this@SettingsActivity).apply {
-                    text = niveau?.lieu.orEmpty()
-                    textSize = 18f
-                    setTypeface(null, Typeface.BOLD)
-                    setTextColor(Matiere.couleur(Matiere.ENCRE))
-                })
-                addView(TextView(this@SettingsActivity).apply {
-                    text = getString(R.string.chemin_niveau_sur, actuel, c.NIVEAUX.size)
-                    textSize = 14f
-                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
-                })
-                niveau?.monde?.let { monde ->
-                    val dans = c.totalDuMonde(this@SettingsActivity, monde)
-                    val sur = c.NIVEAUX.count { it.monde == monde } * 3
-                    addView(TextView(this@SettingsActivity).apply {
-                        text = "★  " + resources.getQuantityString(
-                            R.plurals.etoiles_region, dans, dans, sur, monde.nom
-                        )
-                        textSize = 14f
-                        setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
-                    })
-                }
-            })
-            addView(TextView(this@SettingsActivity).apply {
-                text = getString(R.string.chemin_continuer)
-                textSize = 16f
-                setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.WHITE)
-                background = Matiere.pilule(this@SettingsActivity, "#ED2939", 24f)
-                setPadding(enDp(20), enDp(10), enDp(20), enDp(10))
-                setOnClickListener { ouvrirSpiller(JEU_CHEMIN, TAB_STATS) }
-            })
-        })
-        return carte
-    }
-
-    /**
      * « Vos mots » : les deux chiffres, puis la première ligne des mots
      * découverts et un chevron qui ouvre les listes entières.
      *
@@ -5500,6 +5420,103 @@ class SettingsActivity : AppCompatActivity() {
      * trois écrans sur une page où l'on vient voir sa progression. Elles sont
      * gardées telles quelles, derrière la ligne qui les annonce.
      */
+    /**
+     * La bande du niveau, en tête de « Mäi Lëtzebuergesch » (76.1.0).
+     *
+     * L'onglet montre maintenant la carte du voyage, pleine page : le niveau,
+     * les mots découverts et la marche jusqu'au palier suivant tiennent sur
+     * cette bande, et tout le reste (la carte de niveau à partager, le mot du
+     * jour, les listes de mots) se lit d'une touche, derrière le chevron.
+     *
+     * Elle lit le fichier d'usage sur le fil principal, comme le faisait la
+     * page entière : c'est le même coût, pour beaucoup moins de vues.
+     */
+    internal fun bandeauNiveau(): View {
+        val stats = loadVocabularyStats()
+        val mots = stats.wordsDiscovered
+        val palier = getCurrentLevel(mots).split(" ")
+        val emoji = palier.firstOrNull() ?: ""
+        val nom = if (palier.size > 1) palier.drop(1).joinToString(" ") else ""
+        val (suivant, restants) = getNextLevelInfo(mots)
+        val auSommet = getCurrentLevelIndex(mots) == LuxLevels.MAX_INDEX
+
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setBackgroundColor(Color.parseColor(SARCELLE))
+            setPadding(enDp(14), enDp(8), enDp(10), enDp(8))
+            isClickable = true
+            // Le nom de l'onglet reste en luxembourgeois dans toutes les
+            // langues, comme sur la barre.
+            contentDescription = "Mäi Lëtzebuergesch"
+            setOnClickListener {
+                SheetFragment.pour(SheetFragment.PAGE_CHIFFRES)
+                    .show(supportFragmentManager, "chiffres")
+            }
+            addView(TextView(this@SettingsActivity).apply {
+                text = emoji
+                textSize = 26f
+                setPadding(0, 0, enDp(10), 0)
+            })
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+                addView(LinearLayout(this@SettingsActivity).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    addView(TextView(this@SettingsActivity).apply {
+                        text = "Mäi Lëtzebuergesch"
+                        textSize = 17f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.WHITE)
+                        maxLines = 1
+                        ellipsize = android.text.TextUtils.TruncateAt.END
+                        layoutParams = LinearLayout.LayoutParams(
+                            0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                        )
+                    })
+                    addView(TextView(this@SettingsActivity).apply {
+                        text = resources.getQuantityString(
+                            R.plurals.mots, mots, mots
+                        )
+                        textSize = 15f
+                        setTextColor(Color.WHITE)
+                        setPadding(enDp(8), 0, 0, 0)
+                    })
+                })
+                creerBarreNiveau(mots)?.let { barre ->
+                    // Sur la sarcelle, la piste grise et le remplissage
+                    // sarcelle disparaissaient l'un dans l'autre.
+                    (barre as? android.widget.ProgressBar)?.apply {
+                        progressTintList = android.content.res.ColorStateList
+                            .valueOf(Color.parseColor(Matiere.BOIS))
+                        progressBackgroundTintList =
+                            android.content.res.ColorStateList.valueOf(0x33000000)
+                    }
+                    addView(FrameLayout(this@SettingsActivity).apply { addView(barre) })
+                }
+                addView(TextView(this@SettingsActivity).apply {
+                    text = if (auSommet) getString(R.string.sa_vous_avez_atteint_le_plus)
+                    else nom + "  ·  " + resources.getQuantityString(
+                        R.plurals.encore_mots_avant, restants, nombre(restants), suivant
+                    )
+                    textSize = 14f
+                    setTextColor(SARCELLE_PALE)
+                    maxLines = 1
+                    ellipsize = android.text.TextUtils.TruncateAt.END
+                })
+            })
+            addView(TextView(this@SettingsActivity).apply {
+                text = "\u203A"
+                textSize = 24f
+                setTextColor(Color.WHITE)
+                setPadding(enDp(8), 0, enDp(6), 0)
+            })
+        }
+    }
+
     private fun carteDeVosMots(stats: VocabularyStats, listes: List<View>): View {
         val carte = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -6444,7 +6461,76 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     // Fragment pour les statistiques
+    /**
+     * « Mäi Lëtzebuergesch » : la bande du niveau, puis la carte du voyage.
+     *
+     * L'onglet empilait un titre, la carte de niveau, un aperçu du voyage, le
+     * mot du jour et deux listes de mots ; la vraie carte, elle, vivait dans
+     * le hub des jeux, où elle n'avait que la moitié de l'écran. Depuis la
+     * 76.1.0 c'est l'inverse : la carte est la page, et les chiffres se
+     * lisent d'une touche sur la bande.
+     */
     class StatsFragment : Fragment() {
+        private var bande: ViewGroup? = null
+
+        override fun onCreateView(
+            inflater: android.view.LayoutInflater,
+            container: android.view.ViewGroup?,
+            savedInstanceState: android.os.Bundle?
+        ): View {
+            val activity = requireActivity() as SettingsActivity
+            val colonne = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
+            }
+            val cadreBande = FrameLayout(activity).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                addView(activity.bandeauNiveau())
+            }
+            bande = cadreBande
+            colonne.addView(cadreBande)
+
+            val hote = FrameLayout(activity).apply {
+                id = View.generateViewId()
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+                )
+            }
+            colonne.addView(hote)
+            // Le voyage est un fragment, comme dans le hub : il garde son
+            // état (le niveau choisi) à travers une rotation.
+            if (childFragmentManager.findFragmentById(hote.id) == null) {
+                childFragmentManager.beginTransaction()
+                    .replace(hote.id, com.example.kreyolkeyboard.chemin.CheminFragment())
+                    .commit()
+            }
+            return colonne
+        }
+
+        override fun onResume() {
+            super.onResume()
+            // Une partie qui vient de finir a changé les mots découverts : la
+            // bande se refait, comme la page entière le faisait avant elle.
+            val activity = activity as? SettingsActivity ?: return
+            val cadre = bande ?: return
+            cadre.removeAllViews()
+            cadre.addView(activity.bandeauNiveau())
+        }
+
+        override fun onDestroyView() {
+            super.onDestroyView()
+            bande = null
+        }
+    }
+
+    /**
+     * La page des chiffres, derrière le chevron de la bande : tout ce que
+     * l'onglet montrait avant la 76.1.0, à l'aperçu du voyage près.
+     */
+    class ChiffresFragment : Fragment() {
         private var scrollView: ScrollView? = null
 
         override fun onCreateView(
@@ -6452,57 +6538,29 @@ class SettingsActivity : AppCompatActivity() {
             container: android.view.ViewGroup?,
             savedInstanceState: android.os.Bundle?
         ): View {
-            Log.d("SettingsActivity", "Création de la vue StatsFragment")
             val activity = requireActivity() as SettingsActivity
-
-            // Créer le SwipeRefreshLayout pour le Pull-to-Refresh
             val swipeRefreshLayout = androidx.swiperefreshlayout.widget.SwipeRefreshLayout(activity).apply {
                 setColorSchemeColors(
-                    Color.parseColor("#0080FF"), // Bleu principal
-                    Color.parseColor("#4CAF50"), // Vert
-                    Color.parseColor("#FF9800")  // Orange
+                    Color.parseColor("#0080FF"),
+                    Color.parseColor("#4CAF50"),
+                    Color.parseColor("#FF9800")
                 )
                 setProgressBackgroundColorSchemeColor(Color.WHITE)
-
-                // Configurer l'action de rafraîchissement
                 setOnRefreshListener {
-                    Log.d("SettingsActivity", "🔄 Pull-to-Refresh déclenché")
-
-                    // Afficher un message
-                    Toast.makeText(activity, getString(R.string.sa_actualisation_des_statistiques), Toast.LENGTH_SHORT).show()
-
-                    // Attendre un peu puis recréer l'activité
-                    android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-                        Log.d("SettingsActivity", "🔄 Rechargement de l'activité après pull-to-refresh")
-                        activity.recreate() // Redémarre complètement l'activité
-                    }, 500) // Attendre 500ms
+                    val vue = this@ChiffresFragment.scrollView
+                    isRefreshing = false
+                    vue?.removeAllViews()
+                    vue?.addView(activity.createStatsContent())
                 }
             }
-
             val scrollView = ScrollView(activity).apply {
                 setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 isFillViewport = true
             }
             this.scrollView = scrollView
-            val statsContent = activity.createStatsContent()
-            scrollView.addView(statsContent)
-
-            // Ajouter le ScrollView dans le SwipeRefreshLayout
+            scrollView.addView(activity.createStatsContent())
             swipeRefreshLayout.addView(scrollView)
-            
-            Log.d("SettingsActivity", "StatsFragment créé avec Pull-to-Refresh")
             return swipeRefreshLayout
-        }
-
-        override fun onResume() {
-            super.onResume()
-            // Recharge les stats à chaque retour au premier plan (ex. après une session de
-            // frappe) : sans ce rafraîchissement, l'onglet réaffiche les chiffres capturés à
-            // sa création jusqu'à un pull-to-refresh manuel ou un redémarrage de l'activité.
-            val activity = requireActivity() as? SettingsActivity ?: return
-            val container = scrollView ?: return
-            container.removeAllViews()
-            container.addView(activity.createStatsContent())
         }
 
         override fun onDestroyView() {
@@ -16170,8 +16228,14 @@ class SettingsActivity : AppCompatActivity() {
         private val chemin = Jeu("🗺️", JEU_CHEMIN, R.string.chemin_accroche, "#00695C",
             titre = R.string.chemin_titre) { com.example.kreyolkeyboard.chemin.CheminFragment() }
 
-        /** Tout ce qui s'ouvre dans le cadre : les jeux, puis le chemin. */
-        private val ouvrables get() = jeux + chemin
+        /**
+         * Tout ce qui s'ouvre dans le cadre.
+         *
+         * Le voyage n'en fait plus partie depuis la 76.1.0 : il est la page
+         * de « Mäi Lëtzebuergesch ». L'entrée [chemin] reste, mais pour ce
+         * qu'elle dessine (emoji, couleur, titre) dans la bannière.
+         */
+        private val ouvrables get() = jeux
 
         override fun onCreateView(
             inflater: android.view.LayoutInflater,
@@ -16218,8 +16282,14 @@ class SettingsActivity : AppCompatActivity() {
                 val restaure = childFragmentManager.findFragmentById(R.id.conteneur_jeu)
                 if (restaure != null) ouvrirLeJeu(ouvrables[i], restaure) else ouvrirLeJeu(ouvrables[i])
             }
-            // Aucun jeu ouvert : plus aucun niveau n'est en cours.
-            if (ouvert == null) com.example.kreyolkeyboard.chemin.Chemin.quitter(activity)
+            // Aucun jeu ouvert et aucun demandé : plus aucun niveau n'est en
+            // cours. Le jeu demandé compte, sans quoi le hub, créé par le
+            // passage à Spiller que « Jouer » vient de provoquer, annulerait le
+            // niveau lancé une milliseconde plus tôt : le jeu s'ouvrirait sans
+            // sa difficulté ni son objectif, et sans rendre ses étoiles.
+            if (ouvert == null && activity.jeuDemande == null) {
+                com.example.kreyolkeyboard.chemin.Chemin.quitter(activity)
+            }
             return colonne
         }
 
@@ -16463,7 +16533,9 @@ class SettingsActivity : AppCompatActivity() {
                     }
                 })
                 isClickable = true
-                setOnClickListener { ouvrirLeJeu(chemin) }
+                setOnClickListener {
+                    (activity as? SettingsActivity)?.allerAOnglet(TAB_STATS)
+                }
             }
         }
 
@@ -16471,14 +16543,6 @@ class SettingsActivity : AppCompatActivity() {
             val ctx = context ?: return
             val c = com.example.kreyolkeyboard.chemin.Chemin
             tvCheminProgres?.text = getString(R.string.chemin_progres, c.actuel(ctx), c.NIVEAUX.size, c.total(ctx))
-        }
-
-        /**
-         * Un niveau lancé depuis le chemin : le jeu du niveau s'ouvre, et la
-         * barre de retour ramène au chemin.
-         */
-        fun jouerDepuisLeChemin(nom: String) {
-            jeux.firstOrNull { it.nom == nom }?.let { ouvrirLeJeu(it) }
         }
 
         /**
@@ -16535,8 +16599,8 @@ class SettingsActivity : AppCompatActivity() {
                 val revision = activite.revisionDemandee
                 activite.jeuDemande = null
                 activite.revisionDemandee = false
-                // `ouvrables` et non `jeux` : le voyage s'ouvre ici depuis
-                // « Mäi Lëtzebuergesch » (74.7.0), et il n'est pas un jeu.
+                // `ouvrables` et non `jeux` : la Boîte de Leitner s'ouvre ici
+                // comme un jeu sans en être un.
                 ouvrables.firstOrNull { it.nom == nom }?.let { jeu ->
                     if (revision && nom == JEU_LEITNER) ouvrirLeJeu(jeu, BoiteFragment.pourRevision())
                     else ouvrirLeJeu(jeu)
@@ -16676,17 +16740,11 @@ class SettingsActivity : AppCompatActivity() {
          */
         fun fermerLeJeu() {
             val conteneur = conteneurJeu ?: return
-            // La fin d'un niveau du chemin : retour au chemin, qui montre ses
-            // étoiles, plutôt qu'au choix des jeux.
+            // La fin d'un niveau du voyage : la partie est close ici, et le
+            // retour à l'onglet d'origine (« Mäi Lëtzebuergesch », posé par
+            // `jouerUnNiveauDuChemin`) rouvre la carte avec ses étoiles.
             val ctx = context
-            if (ctx != null && com.example.kreyolkeyboard.chemin.Chemin.enCours(ctx) != null) {
-                com.example.kreyolkeyboard.chemin.Chemin.quitter(ctx)
-                val sur = (activity as? SettingsActivity)?.jeuOuvert ?: -1
-                if (sur != ouvrables.indexOf(chemin)) {
-                    ouvrirLeJeu(chemin)
-                    return
-                }
-            }
+            if (ctx != null) com.example.kreyolkeyboard.chemin.Chemin.quitter(ctx)
             (activity as? SettingsActivity)?.jeuOuvert = -1
             // Le hub redevient visible sans repasser par onResume : la
             // bannière se remettrait à jour au prochain onglet, c'est-à-dire
@@ -16964,6 +17022,7 @@ class SettingsActivity : AppCompatActivity() {
             const val PAGE_A_PROPOS = "a_propos"
             const val PAGE_ACTUALITES = "actualites"
             const val PAGE_MAGAZINE = "magazine"
+            const val PAGE_CHIFFRES = "chiffres"
 
             /** [numero] n'a de sens que pour [PAGE_MAGAZINE] : le numéro à ouvrir. */
             fun pour(page: String, numero: String? = null) = SheetFragment().apply {
@@ -17006,6 +17065,7 @@ class SettingsActivity : AppCompatActivity() {
                         PAGE_GUIDE -> getString(R.string.sa_guide)
                         PAGE_ACTUALITES -> getString(R.string.act_titre_page)
                         PAGE_MAGAZINE -> getString(R.string.mag_titre_page)
+                        PAGE_CHIFFRES -> "Mäi Lëtzebuergesch"
                         else -> getString(R.string.sa_propos)
                     }
                     textSize = 18f
@@ -17053,6 +17113,7 @@ class SettingsActivity : AppCompatActivity() {
                         when (page) {
                             PAGE_GUIDE -> GuideFragment()
                             PAGE_ACTUALITES -> com.example.kreyolkeyboard.actualites.ActualitesFragment()
+                            PAGE_CHIFFRES -> ChiffresFragment()
                             PAGE_MAGAZINE -> arguments?.getString(ARG_NUMERO)
                                 ?.let { com.example.kreyolkeyboard.magazine.EcranMagazine.pour(it) }
                                 ?: com.example.kreyolkeyboard.magazine.EcranMagazine()

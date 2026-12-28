@@ -67,21 +67,21 @@ class CaptureCheminThemeTest {
         assertEquals(Chemin.JeuDuChemin.WUERTLUECK, six.jeu)
 
         val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
-        val hub = SettingsActivity.GamesFragment()
-        activite.supportFragmentManager.beginTransaction().add(android.R.id.content, hub, "hub").commitNow()
+        // Le voyage est la page de l'onglet « Mäi Lëtzebuergesch » (76.1.0) :
+        // c'est de là qu'on ouvre un niveau, et le jeu s'ouvre dans Spiller.
+        val onglet = SettingsActivity.StatsFragment()
+        activite.supportFragmentManager.beginTransaction().add(android.R.id.content, onglet, "stats").commitNow()
         val looper = shadowOf(Looper.getMainLooper())
-        looper.idleFor(Duration.ofMillis(500))
+        looper.idleFor(Duration.ofMillis(1_000))
         val decor = activite.window.decorView
-
-        val chemin = hub.javaClass.getDeclaredField("chemin").apply { isAccessible = true }.get(hub)
-        hub.javaClass.declaredMethods.first { it.name == "ouvrirLeJeu" && it.parameterCount == 2 }
-            .apply { isAccessible = true }.invoke(hub, chemin, CheminFragment())
-        looper.idleFor(Duration.ofMillis(800))
         capturer(decor, "3_fiche_theme.png")
 
-        val fiche = hub.childFragmentManager.fragments.single() as CheminFragment
+        val fiche = onglet.childFragmentManager.fragments
+            .filterIsInstance<CheminFragment>().single()
         fiche.javaClass.getDeclaredMethod("jouer").apply { isAccessible = true }.invoke(fiche)
         looper.idleFor(Duration.ofMillis(1_500))
+        val hub = activite.supportFragmentManager.fragments
+            .filterIsInstance<SettingsActivity.GamesFragment>().first()
         val jeu = hub.childFragmentManager.fragments.single() as SettingsActivity.ClozeFragment
         jeu.hasard = Rien()
         val classe = SettingsActivity.ClozeFragment::class.java
