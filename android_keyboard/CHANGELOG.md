@@ -9,6 +9,15 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [78.3.0] - 2026-12-28
+
+### ✨ Nouveautés
+
+- **La carte du voyage suit les quatre saisons** : les jeunes pousses du printemps, les verts pleins de l'été, l'or et la rouille de l'automne, les arbres nus et la neige de l'hiver.
+- **Le changement se fait en fondu**, jour après jour : rien ne bascule d'un coup, et la carte d'un 1er mars ressemble encore un peu à celle de février.
+- **En automne, chaque arbre vire à son rythme** : l'un passe à l'or quand son voisin résiste encore, et les résineux restent verts tout l'hiver.
+- **La neige ne tombe pas partout pareil** : l'Éislek et le Minett blanchissent avant les coteaux de la Moselle.
+
 ## [78.2.0] - 2026-12-28
 
 ### ✨ Nouveautés

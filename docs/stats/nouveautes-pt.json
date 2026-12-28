@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.2.0",
+ "derniere_version": "78.3.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.3.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "O mapa da viagem segue as quatro estações",
+       "texte": "Os rebentos novos da primavera, os verdes cheios do verão, o ouro e a ferrugem do outono, as árvores nuas e a neve do inverno."
+      },
+      {
+       "titre": "A mudança faz-se em desvanecimento",
+       "texte": "Dia após dia: nada muda de repente, e o mapa de 1 de março ainda se parece um pouco com o de fevereiro."
+      },
+      {
+       "titre": "No outono, cada árvore muda ao seu ritmo",
+       "texte": "Uma passa a ouro enquanto a vizinha ainda resiste, e as coníferas ficam verdes todo o inverno."
+      },
+      {
+       "titre": "A neve não cai da mesma maneira em toda a parte",
+       "texte": "O Éislek e o Minett ficam brancos antes das encostas do Mosela."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_saisons_7830.webp",
+     "alt": "Quatro vezes o mesmo pedaço do mapa, as etapas 15 a 18 no Éislek ao longo do Sûre. Em cima à esquerda a primavera, em verdes novos e claros; em cima à direita o verão, em verdes cheios; em baixo à esquerda o outono, onde as árvores passam a ouro, cobre e ferrugem enquanto outras ficam verdes; em baixo à direita o inverno, em castanhos acinzentados cobertos de neve, com algumas coníferas ainda escuras.",
+     "legende": "O mesmo caminho na primavera, no verão, no outono e no inverno."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_saisons_7830.webp",
+   "image_alt": "Quatro vezes o mesmo pedaço do mapa, as etapas 15 a 18 no Éislek ao longo do Sûre. Em cima à esquerda a primavera, em verdes novos e claros; em cima à direita o verão, em verdes cheios; em baixo à esquerda o outono, onde as árvores passam a ouro, cobre e ferrugem enquanto outras ficam verdes; em baixo à direita o inverno, em castanhos acinzentados cobertos de neve, com algumas coníferas ainda escuras.",
+   "image_legende": "O mesmo caminho na primavera, no verão, no outono e no inverno.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.3.0"
+  },
   {
    "version": "78.2.0",
    "date": "2026-12-28",
@@ -211,30 +253,6 @@
    "image_alt": "O mesmo mapa da viagem duas vezes, de dia à esquerda e de noite à direita. 1. De dia: um caminho claro serpenteia entre árvores verdes, as etapas 8 a 12 têm as suas estrelas, a placa da região ÉISLEK está plantada em cima. 2. De noite: a paisagem é azul-escura, pequenas lanternas marcam o caminho já percorrido, a etapa do momento brilha como um candeeiro, pontos verdes acendem-se na erva, e a ficha de baixo passou a papel escuro.",
    "image_legende": "O mesmo mapa ao meio-dia e depois de anoitecer.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.2.0"
-  },
-  {
-   "version": "77.1.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Uma frase no verso das suas cartas",
-       "texte": "Vire uma carta e leia a palavra numa frase em luxemburguês. Com a aplicação em francês, alemão ou inglês, a tradução aparece logo por baixo, quando existe. A palavra está sublinhada para a encontrar num relance."
-      },
-      {
-       "titre": "A ficha completa também",
-       "texte": "A palavra está sublinhada em todas as suas frases de exemplo."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.1.0"
   }
  ]
 }

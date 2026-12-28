@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.2.0",
+ "derniere_version": "78.3.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.3.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "La carte du voyage suit les quatre saisons",
+       "texte": "Les jeunes pousses du printemps, les verts pleins de l'été, l'or et la rouille de l'automne, les arbres nus et la neige de l'hiver."
+      },
+      {
+       "titre": "Le changement se fait en fondu",
+       "texte": "Jour après jour : rien ne bascule d'un coup, et la carte d'un 1er mars ressemble encore un peu à celle de février."
+      },
+      {
+       "titre": "En automne, chaque arbre vire à son rythme",
+       "texte": "L'un passe à l'or quand son voisin résiste encore, et les résineux restent verts tout l'hiver."
+      },
+      {
+       "titre": "La neige ne tombe pas partout pareil",
+       "texte": "L'Éislek et le Minett blanchissent avant les coteaux de la Moselle."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_saisons_7830.webp",
+     "alt": "Quatre fois le même morceau de carte, les étapes 15 à 18 de l'Éislek le long de la Sûre. En haut à gauche le printemps, en jeunes verts clairs ; en haut à droite l'été, en verts pleins ; en bas à gauche l'automne, où les arbres virent à l'or, au cuivre et à la rouille tandis que d'autres restent verts ; en bas à droite l'hiver, en bruns gris coiffés de neige, avec quelques résineux restés sombres.",
+     "legende": "Le même chemin, au printemps, en été, en automne et en hiver."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_saisons_7830.webp",
+   "image_alt": "Quatre fois le même morceau de carte, les étapes 15 à 18 de l'Éislek le long de la Sûre. En haut à gauche le printemps, en jeunes verts clairs ; en haut à droite l'été, en verts pleins ; en bas à gauche l'automne, où les arbres virent à l'or, au cuivre et à la rouille tandis que d'autres restent verts ; en bas à droite l'hiver, en bruns gris coiffés de neige, avec quelques résineux restés sombres.",
+   "image_legende": "Le même chemin, au printemps, en été, en automne et en hiver.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.3.0"
+  },
   {
    "version": "78.2.0",
    "date": "2026-12-28",
@@ -211,30 +253,6 @@
    "image_alt": "La même carte du voyage deux fois, de jour à gauche et de nuit à droite. 1. De jour : un sentier clair serpente entre les arbres verts, les étapes 8 à 12 portent leurs étoiles, le panneau de la région ÉISLEK est planté en haut. 2. De nuit : le paysage est bleu sombre, de petites lanternes jalonnent le chemin déjà parcouru, l'étape du moment brille comme une lampe, des points verts s'allument dans l'herbe, et la fiche du bas est passée au papier sombre.",
    "image_legende": "La même carte à midi et après la tombée du jour.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.2.0"
-  },
-  {
-   "version": "77.1.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Une phrase au dos de vos cartes",
-       "texte": "Retournez une carte, vous y lisez le mot dans une phrase en luxembourgeois. Quand une traduction existe, elle s'affiche juste en dessous, dans la langue de l'application. Le mot est souligné pour le repérer d'un coup d'œil."
-      },
-      {
-       "titre": "La fiche complète aussi",
-       "texte": "Le mot est souligné dans toutes ses phrases d'exemple."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.1.0"
   }
  ]
 }

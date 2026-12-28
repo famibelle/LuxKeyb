@@ -1,5 +1,37 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "78.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Die Reisekarte folgt den vier Jahreszeiten",
+            "texte": "Die jungen Triebe des Frühlings, das satte Grün des Sommers, Gold und Rost des Herbstes, die kahlen Bäume und der Schnee des Winters."
+          },
+          {
+            "titre": "Der Wechsel geschieht als langsame Überblendung",
+            "texte": "Tag für Tag: nichts springt um, und die Karte am 1. März sieht noch ein wenig aus wie im Februar."
+          },
+          {
+            "titre": "Im Herbst färbt sich jeder Baum in seinem Tempo",
+            "texte": "Der eine wird golden, während der Nachbar noch hält, und die Nadelbäume bleiben den ganzen Winter grün."
+          },
+          {
+            "titre": "Der Schnee fällt nicht überall gleich",
+            "texte": "Éislek und Minett werden weiß, bevor es die Moselhänge werden."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Viermal derselbe Ausschnitt der Karte, die Etappen 15 bis 18 im Éislek entlang der Sauer. Oben links der Frühling in hellen jungen Grüntönen; oben rechts der Sommer in sattem Grün; unten links der Herbst, wo die Bäume golden, kupfern und rostrot werden, während andere grün bleiben; unten rechts der Winter in Grau- und Brauntönen mit Schneehauben und einigen dunkel gebliebenen Nadelbäumen.",
+        "legende": "Derselbe Weg im Frühling, im Sommer, im Herbst und im Winter."
+      }
+    ]
+  },
   "78.2.0": {
     "intro": "",
     "sections": [

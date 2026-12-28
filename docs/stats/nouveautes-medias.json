@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "78.3.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_saisons_7830.webp",
+        "alt": "Quatre fois le même morceau de carte, les étapes 15 à 18 de l'Éislek le long de la Sûre. En haut à gauche le printemps, en jeunes verts clairs ; en haut à droite l'été, en verts pleins ; en bas à gauche l'automne, où les arbres virent à l'or, au cuivre et à la rouille tandis que d'autres restent verts ; en bas à droite l'hiver, en bruns gris coiffés de neige, avec quelques résineux restés sombres.",
+        "legende": "Le même chemin, au printemps, en été, en automne et en hiver."
+      }
+    ]
+  },
   "78.2.0": {
     "images": [
       {

@@ -134,6 +134,9 @@ class VueChemin(context: Context) : View(context) {
         intArrayOf(0xFFC3D5B2.toInt(), 0xFFA6BE95.toInt(), 0xFF86A179.toInt())
     )
 
+    /** Le blanc de la neige, posé sur les houppiers l'hiver. */
+    private val blancDeNeige = Color.parseColor("#FBFAF7")
+
     /** L'eau : son lit, sa rive et le fil clair du courant. */
     private val eau = Color.parseColor("#9BC3D9")
     private val eauClaire = Color.parseColor("#CFE4EF")
@@ -196,6 +199,9 @@ class VueChemin(context: Context) : View(context) {
 
     override fun onDraw(canvas: Canvas) {
         val e = etat ?: return
+        // La date se lit une fois par trame, et toutes les couleurs de la
+        // saison en découlent.
+        Saisons.rafraichir()
         clairDeLune(nuit)
         dessinerRegions(canvas)
         dessinerEaux(canvas)
@@ -264,7 +270,7 @@ class VueChemin(context: Context) : View(context) {
     private fun dessinerRegions(canvas: Canvas) {
         Chemin.Monde.values().forEach { monde ->
             val (haut, bas) = bande(monde.ordinal)
-            fond.color = papiers[monde.ordinal % papiers.size]
+            fond.color = Saisons.sol(papiers[monde.ordinal % papiers.size])
             canvas.drawRect(0f, haut, width.toFloat(), bas, fond)
         }
     }
@@ -822,7 +828,10 @@ class VueChemin(context: Context) : View(context) {
             val rc = r * (0.17f + alea(i, 220 + k * 10 + j) * 0.06f)
             bosquet.color = ombreFeuillage
             canvas.drawCircle(x + 0.8f * d, y + 1.8f * d, rc, bosquet)
-            bosquet.color = teintes[((alea(i, 230 + k * 10 + j) * 3f).toInt()).coerceIn(0, 2)]
+            bosquet.color = Saisons.feuillage(
+                teintes[((alea(i, 230 + k * 10 + j) * 3f).toInt()).coerceIn(0, 2)],
+                alea(i, 240 + k * 10 + j)
+            )
             canvas.drawCircle(x, y, rc, bosquet)
         }
     }
@@ -948,7 +957,7 @@ class VueChemin(context: Context) : View(context) {
      * sol, pas une couleur de feuille.
      */
     private fun sousBois(i: Int): Int {
-        val c = feuillages(i)[2]
+        val c = Saisons.litDeForet(feuillages(i)[2])
         return Color.rgb(
             (Color.red(c) * 0.78f).toInt(),
             (Color.green(c) * 0.80f).toInt(),
@@ -959,7 +968,12 @@ class VueChemin(context: Context) : View(context) {
     private fun touffe(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
         bosquet.color = ombreFeuillage
         canvas.drawCircle(cx + 1.5f * d, cy + 3f * d, r, bosquet)
-        bosquet.color = feuillages(i)[((alea(i, 100 + k) * 3f).toInt()).coerceIn(0, 2)]
+        // La saison tient dans ce seul tirage : c'est lui qui décide si ce
+        // houppier-ci vire à l'or quand son voisin résiste encore.
+        val graine = alea(i, 170 + k)
+        bosquet.color = Saisons.feuillage(
+            feuillages(i)[((alea(i, 100 + k) * 3f).toInt()).coerceIn(0, 2)], graine
+        )
         // Un houppier n'est pas un rond : légèrement ovale, et chacun dans son
         // sens, sinon la forêt se lit comme une rangée de pois.
         val large = 1f + (alea(i, 190 + k) - 0.5f) * 0.5f
@@ -972,6 +986,25 @@ class VueChemin(context: Context) : View(context) {
                 r * (0.45f + alea(i, 150 + k * 4 + j) * 0.3f), bosquet
             )
         }
+        neigeSur(canvas, cx, cy, r, i, k)
+    }
+
+    /**
+     * La neige posée sur le dessus d'un houppier : une calotte, pas un
+     * repeint. Elle ne couvre que la moitié haute, parce que la neige tombe
+     * d'en haut et que c'est ce décalage qui la distingue d'un arbre blanc.
+     */
+    private fun neigeSur(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
+        val neige = Saisons.neige(i / Chemin.PAR_MONDE)
+        if (neige < 0.08f) return
+        bosquet.color = blancDeNeige
+        bosquet.alpha = (neige * 205f * (0.72f + alea(i, 310 + k) * 0.28f)).toInt().coerceIn(0, 255)
+        val large = 1f + (alea(i, 190 + k) - 0.5f) * 0.5f
+        canvas.drawOval(
+            cx - r * large * 0.86f, cy - r / large,
+            cx + r * large * 0.86f, cy + r / large * 0.18f, bosquet
+        )
+        bosquet.alpha = 255
     }
 
     /**
