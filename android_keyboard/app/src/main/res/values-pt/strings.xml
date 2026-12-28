@@ -1207,6 +1207,8 @@
     <string name="chemin_titre">A minha viagem</string>
     <string name="chemin_etape_region">Etapa %1$d · %2$s</string>
     <string name="chemin_sous_titre">A sua viagem através do Luxemburgo</string>
+    <string name="chemin_mini">Toda a viagem</string>
+    <string name="chemin_mini_ici">Voltar à etapa atual</string>
     <string name="chemin_trouvailles">Cartas escondidas: %1$d encontradas de %2$d</string>
     <string name="chemin_progres">Nível %1$d de %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Níveis através do país, uma região por mundo.</string>

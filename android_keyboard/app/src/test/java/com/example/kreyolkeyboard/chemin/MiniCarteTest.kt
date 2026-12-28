@@ -223,7 +223,8 @@ class MiniCarteTest {
     @Test
     fun `TalkBack la lit et change de region`() {
         ouvrir()
-        assertTrue(mini.contentDescription.toString().contains("Éislek"))
+        assertEquals("Tout le voyage. Étape 16 · Éislek", mini.contentDescription.toString())
+        assertTrue(mini.createAccessibilityNodeInfo().actionList.any { it.label == "Revenir à l'étape en cours" })
         assertTrue(mini.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, null))
         avancer(50)
         assertTrue(mini.contentDescription.toString().contains("Musel"))

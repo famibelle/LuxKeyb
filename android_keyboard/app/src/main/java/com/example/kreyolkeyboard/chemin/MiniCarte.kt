@@ -128,6 +128,7 @@ internal class MiniCarte(context: Context, private val carte: VueChemin) : View(
         if (avance?.isRunning == true && avanceVers == vers) return
         avance?.cancel()
         fait = vers
+        majDescription()
         invalidate()
     }
 
@@ -347,12 +348,20 @@ internal class MiniCarte(context: Context, private val carte: VueChemin) : View(
 
     // ---- Pour qui se la fait lire : l'endroit vu, et une région par geste.
 
-    private fun rangVu() = rangDe((vueHaut + vueBas) / 2f)
+    /**
+     * L'étape en cours si elle est à l'écran, où elle se tient plus bas que le
+     * milieu ; sinon celle du milieu.
+     */
+    private fun rangVu(): Int {
+        val ici = fait.roundToInt()
+        return if (carte.centreY(ici) in vueHaut..vueBas) ici else rangDe((vueHaut + vueBas) / 2f)
+    }
 
     private fun majDescription() {
         if (carte.height == 0) return
         val niveau = Chemin.NIVEAUX[rangVu()]
-        val texte = context.getString(R.string.chemin_etape_region, niveau.numero, niveau.monde.nom)
+        val texte = context.getString(R.string.chemin_mini) + ". " +
+            context.getString(R.string.chemin_etape_region, niveau.numero, niveau.monde.nom)
         if (texte != contentDescription?.toString()) contentDescription = texte
     }
 
@@ -367,6 +376,9 @@ internal class MiniCarte(context: Context, private val carte: VueChemin) : View(
         super.onInitializeAccessibilityNodeInfo(info)
         info.className = "android.widget.SeekBar"
         info.isScrollable = true
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction(
+            AccessibilityNodeInfo.ACTION_CLICK, context.getString(R.string.chemin_mini_ici)
+        ))
         val region = rangVu() / Chemin.PAR_MONDE
         if (region < Chemin.Monde.values().size - 1)
             info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
