@@ -1,5 +1,19 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "78.1.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Quellen der Spiele sind auf dem neuesten Stand",
+            "texte": "Die Wörter und Definitionen von Kräizwuert und Wuertplaz stammen, wie die Sätze von Wuertlück, aus lod.lu, dem offiziellen Wörterbuch des Luxemburgischen. Die Lizenzübersicht auf der Website nannte noch andere Quellen. An den Spielen ändert sich nichts."
+          }
+        ]
+      }
+    ]
+  },
   "78.1.0": {
     "intro": "",
     "sections": [

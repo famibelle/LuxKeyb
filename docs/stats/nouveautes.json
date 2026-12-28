@@ -1,9 +1,29 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.1.0",
+ "derniere_version": "78.1.1",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.1.1",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Les sources des jeux sont à jour",
+       "texte": "Les mots et les définitions de Kräizwuert et de Wuertplaz, comme les phrases de Wuertlück, viennent de lod.lu, le dictionnaire officiel du luxembourgeois. Le dossier des licences, sur le site, citait encore d'autres sources. Rien ne change dans les jeux."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
+  },
   {
    "version": "78.1.0",
    "date": "2026-12-28",
@@ -207,26 +227,6 @@
    "image_alt": "Trois écrans du jeu Fuedem. 1. Le plateau en Facile : des rangées de cases vides, le sens « 3 lettres : roue, vélo », et six lettres de bois en rond sur une ardoise. 2. Un fil doré relie S, A, N et D, et le bandeau affiche SAND. 3. Le niveau Difficile : six mots à trouver et sept lettres sur l'ardoise.",
    "image_legende": "Dans Fuedem, on relie les lettres du doigt pour écrire le mot dont le sens est affiché.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
-  },
-  {
-   "version": "76.0.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le magazine s'est rempli",
-       "texte": "Les quatre séries de Wuertschatz ont maintenant leurs numéros 2 à 5, de février à mai 2027. Chez les enfants : manger, le jardin, la ferme et la forêt. En A1 : le restaurant, la famille, le marché et la maison. En A2 : le médecin, le travail, le nouveau logement et le sport. En B1 : le carnaval, la vie en ligne, la nature, nos langues, et les bonnes résolutions du hors-série. Comme avant, un numéro ne se télécharge que si vous le demandez, puis se lit sans réseau."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
   }
  ]
 }

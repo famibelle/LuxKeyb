@@ -1,5 +1,19 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "78.1.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The sources of the games are up to date",
+            "texte": "The words and definitions in Kräizwuert and Wuertplaz, like the sentences in Wuertlück, come from lod.lu, the official dictionary of Luxembourgish. The licence file on the website still named other sources. Nothing changes in the games."
+          }
+        ]
+      }
+    ]
+  },
   "78.1.0": {
     "intro": "",
     "sections": [

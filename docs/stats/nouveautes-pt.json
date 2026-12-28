@@ -1,9 +1,29 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.1.0",
+ "derniere_version": "78.1.1",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.1.1",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "As fontes dos jogos estão atualizadas",
+       "texte": "As palavras e as definições do Kräizwuert e do Wuertplaz, tal como as frases do Wuertlück, vêm de lod.lu, o dicionário oficial do luxemburguês. O dossiê das licenças, no site, ainda citava outras fontes. Nada muda nos jogos."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
+  },
   {
    "version": "78.1.0",
    "date": "2026-12-28",
@@ -207,26 +227,6 @@
    "image_alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
    "image_legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
-  },
-  {
-   "version": "76.0.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A revista encheu-se",
-       "texte": "As quatro séries da Wuertschatz têm agora os números 2 a 5, de fevereiro a maio de 2027. Nas crianças: comer, o jardim, a quinta e a floresta. Em A1: o restaurante, a família, o mercado e a casa. Em A2: o médico, o trabalho, a nova casa e o desporto. Em B1: o Carnaval, a vida em linha, a natureza, as nossas línguas e as boas resoluções do número especial. Como antes, um número só é descarregado quando o pedir, e depois lê-se sem rede."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
   }
  ]
 }

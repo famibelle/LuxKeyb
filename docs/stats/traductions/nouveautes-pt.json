@@ -1,5 +1,19 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "78.1.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "As fontes dos jogos estão atualizadas",
+            "texte": "As palavras e as definições do Kräizwuert e do Wuertplaz, tal como as frases do Wuertlück, vêm de lod.lu, o dicionário oficial do luxemburguês. O dossiê das licenças, no site, ainda citava outras fontes. Nada muda nos jogos."
+          }
+        ]
+      }
+    ]
+  },
   "78.1.0": {
     "intro": "",
     "sections": [

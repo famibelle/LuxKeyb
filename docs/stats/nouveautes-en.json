@@ -1,9 +1,29 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.1.0",
+ "derniere_version": "78.1.1",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.1.1",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "The sources of the games are up to date",
+       "texte": "The words and definitions in Kräizwuert and Wuertplaz, like the sentences in Wuertlück, come from lod.lu, the official dictionary of Luxembourgish. The licence file on the website still named other sources. Nothing changes in the games."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
+  },
   {
    "version": "78.1.0",
    "date": "2026-12-28",
@@ -207,26 +227,6 @@
    "image_alt": "Three screens of the game Fuedem. 1. The board on Easy: rows of empty boxes, the meaning “3 lettres : roue, vélo”, and six wooden letters in a circle on a slate. 2. A golden thread joins S, A, N and D, and the band shows SAND. 3. The Hard level: six words to find and seven letters on the slate.",
    "image_legende": "In Fuedem, you join the letters with your finger to write the word whose meaning is shown.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
-  },
-  {
-   "version": "76.0.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The magazine is filling up",
-       "texte": "The four Wuertschatz series now have their issues 2 to 5, from February to May 2027. For children: food, the garden, the farm and the forest. In A1: the restaurant, the family, the market and the home. In A2: the doctor, work, the new flat and sport. In B1: carnival, life online, nature, our languages, and the New Year's resolutions of the special issue. As before, an issue is only downloaded when you ask for it, and then reads with no network."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
   }
  ]
 }
