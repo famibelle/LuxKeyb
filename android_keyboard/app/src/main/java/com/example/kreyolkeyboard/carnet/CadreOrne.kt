@@ -5588,8 +5588,8 @@ class CarteOrnee(
         relancer()
     }
 
-    /** Le lieu en fond de la face : carte ouverte de l'appli seulement, voir [FondDuLieu]. */
-    private val fondPorte: Boolean get() = !vignette && ecus == null
+    /** Le lieu en fond de la face : carte ouverte, partagée ou imprimée, voir [FondDuLieu]. */
+    private val fondPorte: Boolean get() = !vignette
 
     private fun fondDuLieu(largeurPx: Int): Bitmap? =
         FondDuLieu.image(Lieu.de(blason), blason.champ, rarete, teinte, largeurPx)

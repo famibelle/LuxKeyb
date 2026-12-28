@@ -28,15 +28,18 @@ import kotlin.math.min
  * - *rare* : la gouache, ses contours gravés dans la même teinte ;
  * - *très rare* : la gouache, ses contours à l'or.
  *
- * Carte ouverte et image partagée seulement : une vignette n'a pas la place, et
- * la carte imprimée garde sa face unie tant qu'un BAT ne l'a pas validé.
+ * Carte ouverte, image partagée et carte imprimée (propriétaire, 2026-12-28) :
+ * seule une vignette n'a pas la place.
  */
 object FondDuLieu {
 
     /** Où il se peint, en unités de carte : de sous la plaque au pied de la face. */
     val ZONE = RectF(12f, 216f, 288f, 430f)
 
-    /** Au-delà, un fond pâle ne gagne rien et pèse en mémoire. */
+    /**
+     * Au-delà, un fond pâle ne gagne rien et pèse en mémoire. Sur papier, où
+     * la carte fait 57 mm de large, c'est encore 345 points par pouce.
+     */
     private const val ECHELLE_MAX = 2.6f
 
     /**
