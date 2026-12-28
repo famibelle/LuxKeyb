@@ -454,10 +454,12 @@ class Fin:
         def bloc(texte, f, coul, il, l=940):
             c = Image.new("RGBA", (W, 500))
             return c.crop((0, 0, W, bloc_texte(ImageDraw.Draw(c), 0, texte, f, coul, il, centre=True, largeur=l)))
-        # (calque, espace dessous, instant d'arrivée) : les trois gestes un par
-        # un, chacun sur sa note, puis le nom et le badge.
-        gestes = [bloc(g, police(112, True), ENCRE, 132) for g in ("Écrivez-le.", "Parlez-le.", "Jouez avec.")]
+        # (calque, espace dessous, instant d'arrivée) : la langue dès la première
+        # image, les trois gestes un par un, chacun sur sa note, puis le nom et
+        # le badge. Noir puis bleu, comme le slogan d'ouverture.
+        gestes = [bloc(g, police(112, True), BLEU, 132) for g in ("Écrivez-le.", "Parlez-le.", "Jouez avec.")]
         self.calques = [
+            (bloc("Le luxembourgeois", police(112, True), ENCRE, 132, 1000), 24, 0),
             *((c, 0 if i < 2 else 80, GESTES[i]) for i, c in enumerate(gestes)),
             (icone(170), 30, NOM), (bloc("De Lëtzebuerger Clavier", police(66, True), ENCRE, 76), 44, NOM + 0.1),
             (bloc("Gratuit sur Google" + NB + "Play", police(56, True), BLEU, 66), 30, NOM + 0.2),

@@ -109,7 +109,7 @@ Instagram pose la légende et les boutons.
 
 `Letzebuergesch_Clavier_promo_fr.mp4` : 58 s, 1080 × 1920, 30 i/s.
 Scénario et textes validés le 2026-12-28, mot de la fin choisi par Medhi :
-« Écrivez-le. Parlez-le. Jouez avec. » `python3 promo.py` la refait en une
+sous « Le luxembourgeois », « Écrivez-le. Parlez-le. Jouez avec. » `python3 promo.py` la refait en une
 minute environ ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle.
 
 Le site en a une copie, à refaire après chaque rendu :
