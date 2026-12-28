@@ -9,6 +9,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [81.2.0] - 2026-12-28
+
+### ✨ Nouveautés
+
+- **La jauge éclate et la carte en sort** : quand vos parties vous ont fait gagner une carte rare, un tube de verre se remplit, tremble, puis son sommet éclate et libère la carte. Touchez l'écran si vous préférez la voir tout de suite.
+- **Votre jauge sous les yeux pendant que vous jouez** : un petit tube, en haut de chaque jeu, montre où vous en êtes. Touchez-le pour savoir combien de points il manque.
+- **Argent ou or** : le socle du tube annonce la prochaine carte. Argent et ★ pour une carte rare, or et ✦ pour une carte très rare.
+
+### 🐛 Corrections
+
+- **Le nom du jeu s'affiche en entier** : sur les petits écrans, il était coupé en haut de la partie. Le bouton du carnet y est plus court, avec 📔 et le nombre de vos cartes.
+
 ## [81.1.0] - 2026-12-28
 
 ### ✨ Nouveautés
