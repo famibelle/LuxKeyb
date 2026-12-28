@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.6.0",
+ "derniere_version": "79.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "79.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "“Easy” really is easy",
+       "texte": "In Kräizwuert and Wuertplaz, about eight words out of ten are the ones you learn first."
+      },
+      {
+       "titre": "Each level prepares you for the next",
+       "texte": "“Normal” adds everyday words, “Hard” keeps a few simple words and slips in some rarer ones."
+      },
+      {
+       "titre": "Rare cards are won on “Hard”",
+       "texte": "That is where they now hide in these two games."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
+     "alt": "Three Wuertplaz screens side by side, each with an empty grid and the list of words to place. 1. On Easy, seven words, including Bus, Kand and kleng. 2. On Normal, ten words, including Schal, Gare and Taxi. 3. On Hard, thirteen words, including Geld, but also Gilet, Tratt and Lira.",
+     "legende": "Wuertplaz on Easy, Normal and Hard."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
+   "image_alt": "Three Wuertplaz screens side by side, each with an empty grid and the list of words to place. 1. On Easy, seven words, including Bus, Kand and kleng. 2. On Normal, ten words, including Schal, Gare and Taxi. 3. On Hard, thirteen words, including Geld, but also Gilet, Tratt and Lira.",
+   "image_legende": "Wuertplaz on Easy, Normal and Hard.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
+  },
   {
    "version": "78.6.0",
    "date": "2026-12-28",
@@ -224,26 +262,6 @@
    "image_alt": "Above, the journey map in autumn: the path passes stages 9 to 12 through a dense forest, and a skein of cranes crosses the sky in a V, in small dark silhouettes. Below, two close-ups of the skein: three cranes one behind the other on the left, four on the right, wings swept back, neck held out in front and legs straight behind.",
    "image_legende": "From 10 October to 25 November, the cranes cross the map.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
-  },
-  {
-   "version": "78.1.1",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The sources of the games are up to date",
-       "texte": "The words and definitions in Kräizwuert and Wuertplaz, like the sentences in Wuertlück, come from lod.lu, the official dictionary of Luxembourgish. The licence file on the website still named other sources. Nothing changes in the games."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
   }
  ]
 }

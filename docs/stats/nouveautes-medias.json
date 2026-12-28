@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "79.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
+        "alt": "Trois écrans de Wuertplaz côte à côte, avec une grille vide et la liste des mots à placer. 1. En Facile, sept mots, dont Bus, Kand et kleng. 2. En Normal, dix mots, dont Schal, Gare et Taxi. 3. En Difficile, treize mots, dont Geld, mais aussi Gilet, Tratt et Lira.",
+        "legende": "Wuertplaz en Facile, en Normal et en Difficile."
+      }
+    ]
+  },
   "78.6.0": {
     "images": [
       {

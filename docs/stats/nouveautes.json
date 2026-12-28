@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.6.0",
+ "derniere_version": "79.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "79.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "« Facile » est vraiment facile",
+       "texte": "Dans Kräizwuert et Wuertplaz, huit mots sur dix environ sont ceux qu'on apprend en premier."
+      },
+      {
+       "titre": "Chaque niveau prépare au suivant",
+       "texte": "« Normal » ajoute les mots de tous les jours, « Difficile » garde quelques mots simples et en glisse de plus rares."
+      },
+      {
+       "titre": "Les cartes rares se gagnent en « Difficile »",
+       "texte": "C'est là qu'elles se cachent désormais dans ces deux jeux."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
+     "alt": "Trois écrans de Wuertplaz côte à côte, avec une grille vide et la liste des mots à placer. 1. En Facile, sept mots, dont Bus, Kand et kleng. 2. En Normal, dix mots, dont Schal, Gare et Taxi. 3. En Difficile, treize mots, dont Geld, mais aussi Gilet, Tratt et Lira.",
+     "legende": "Wuertplaz en Facile, en Normal et en Difficile."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
+   "image_alt": "Trois écrans de Wuertplaz côte à côte, avec une grille vide et la liste des mots à placer. 1. En Facile, sept mots, dont Bus, Kand et kleng. 2. En Normal, dix mots, dont Schal, Gare et Taxi. 3. En Difficile, treize mots, dont Geld, mais aussi Gilet, Tratt et Lira.",
+   "image_legende": "Wuertplaz en Facile, en Normal et en Difficile.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
+  },
   {
    "version": "78.6.0",
    "date": "2026-12-28",
@@ -224,26 +262,6 @@
    "image_alt": "En haut, la carte du voyage en automne : le sentier passe les étapes 9 à 12 au milieu d'une forêt dense, et une volée de grues traverse le ciel en V, en petites silhouettes sombres. En bas, deux gros plans de la volée : à gauche trois grues l'une derrière l'autre, à droite quatre, les ailes en flèche, le cou tendu devant et les pattes droites derrière.",
    "image_legende": "Du 10 octobre au 25 novembre, les grues traversent la carte.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
-  },
-  {
-   "version": "78.1.1",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Les sources des jeux sont à jour",
-       "texte": "Les mots et les définitions de Kräizwuert et de Wuertplaz, comme les phrases de Wuertlück, viennent de lod.lu, le dictionnaire officiel du luxembourgeois. Le dossier des licences, sur le site, citait encore d'autres sources. Rien ne change dans les jeux."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
   }
  ]
 }

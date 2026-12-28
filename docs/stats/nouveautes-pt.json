@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.6.0",
+ "derniere_version": "79.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "79.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "« Fácil » é mesmo fácil",
+       "texte": "Em Kräizwuert e Wuertplaz, cerca de oito em cada dez palavras são as que se aprendem primeiro."
+      },
+      {
+       "titre": "Cada nível prepara o seguinte",
+       "texte": "« Normal » junta as palavras do dia a dia, « Difícil » guarda algumas palavras simples e acrescenta outras mais raras."
+      },
+      {
+       "titre": "As cartas raras ganham-se em « Difícil »",
+       "texte": "É aí que agora se escondem nestes dois jogos."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
+     "alt": "Três ecrãs de Wuertplaz lado a lado, cada um com uma grelha vazia e a lista das palavras a colocar. 1. Em Fácil, sete palavras, entre elas Bus, Kand e kleng. 2. Em Normal, dez palavras, entre elas Schal, Gare e Taxi. 3. Em Difícil, treze palavras, entre elas Geld, mas também Gilet, Tratt e Lira.",
+     "legende": "Wuertplaz em Fácil, Normal e Difícil."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
+   "image_alt": "Três ecrãs de Wuertplaz lado a lado, cada um com uma grelha vazia e a lista das palavras a colocar. 1. Em Fácil, sete palavras, entre elas Bus, Kand e kleng. 2. Em Normal, dez palavras, entre elas Schal, Gare e Taxi. 3. Em Difícil, treze palavras, entre elas Geld, mas também Gilet, Tratt e Lira.",
+   "image_legende": "Wuertplaz em Fácil, Normal e Difícil.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
+  },
   {
    "version": "78.6.0",
    "date": "2026-12-28",
@@ -224,26 +262,6 @@
    "image_alt": "Em cima, o mapa da viagem no outono: o caminho passa pelas etapas 9 a 12 no meio de uma floresta densa, e um bando de grous atravessa o céu em V, em pequenas silhuetas escuras. Em baixo, dois grandes planos do bando: à esquerda três grous um atrás do outro, à direita quatro, com as asas em flecha, o pescoço esticado à frente e as patas direitas atrás.",
    "image_legende": "De 10 de outubro a 25 de novembro, os grous atravessam o mapa.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
-  },
-  {
-   "version": "78.1.1",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "As fontes dos jogos estão atualizadas",
-       "texte": "As palavras e as definições do Kräizwuert e do Wuertplaz, tal como as frases do Wuertlück, vêm de lod.lu, o dicionário oficial do luxemburguês. O dossiê das licenças, no site, ainda citava outras fontes. Nada muda nos jogos."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
   }
  ]
 }

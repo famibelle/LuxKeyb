@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.6.0",
+ "derniere_version": "79.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "79.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "„Leicht“ ist wirklich leicht",
+       "texte": "In Kräizwuert und Wuertplaz gehören etwa acht von zehn Wörtern zu denen, die man zuerst lernt."
+      },
+      {
+       "titre": "Jede Stufe bereitet auf die nächste vor",
+       "texte": "„Normal“ bringt Wörter aus dem Alltag dazu, „Schwer“ behält ein paar einfache Wörter und mischt seltenere darunter."
+      },
+      {
+       "titre": "Seltene Karten gewinnt man auf „Schwer“",
+       "texte": "Dort verstecken sie sich jetzt in diesen beiden Spielen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
+     "alt": "Drei Bildschirme von Wuertplaz nebeneinander, jeweils mit leerem Raster und der Liste der Wörter. 1. Auf Leicht sieben Wörter, darunter Bus, Kand und kleng. 2. Auf Normal zehn Wörter, darunter Schal, Gare und Taxi. 3. Auf Schwer dreizehn Wörter, darunter Geld, aber auch Gilet, Tratt und Lira.",
+     "legende": "Wuertplaz auf Leicht, Normal und Schwer."
+    }
+   ],
+   "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
+   "image_alt": "Drei Bildschirme von Wuertplaz nebeneinander, jeweils mit leerem Raster und der Liste der Wörter. 1. Auf Leicht sieben Wörter, darunter Bus, Kand und kleng. 2. Auf Normal zehn Wörter, darunter Schal, Gare und Taxi. 3. Auf Schwer dreizehn Wörter, darunter Geld, aber auch Gilet, Tratt und Lira.",
+   "image_legende": "Wuertplaz auf Leicht, Normal und Schwer.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
+  },
   {
    "version": "78.6.0",
    "date": "2026-12-28",
@@ -224,26 +262,6 @@
    "image_alt": "Oben die Reisekarte im Herbst: der Weg führt durch einen dichten Wald an den Etappen 9 bis 12 vorbei, und ein Kranichzug überquert den Himmel in V-Form, als kleine dunkle Silhouetten. Unten zwei Nahaufnahmen des Zuges: links drei Kraniche hintereinander, rechts vier, mit zurückgepfeilten Flügeln, vorgestrecktem Hals und geraden Beinen dahinter.",
    "image_legende": "Vom 10. Oktober bis zum 25. November ziehen die Kraniche über die Karte.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
-  },
-  {
-   "version": "78.1.1",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Die Quellen der Spiele sind auf dem neuesten Stand",
-       "texte": "Die Wörter und Definitionen von Kräizwuert und Wuertplaz stammen, wie die Sätze von Wuertlück, aus lod.lu, dem offiziellen Wörterbuch des Luxemburgischen. Die Lizenzübersicht auf der Website nannte noch andere Quellen. An den Spielen ändert sich nichts."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
   }
  ]
 }
