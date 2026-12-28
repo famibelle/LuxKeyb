@@ -43,6 +43,9 @@ object Etoiles {
     fun noter(context: Context, cle: String, etoiles: Int): Boolean {
         // Le chemin des niveaux garde les siennes, même sans record du jeu.
         com.example.kreyolkeyboard.chemin.Chemin.surEtoiles(context, cle, etoiles)
+        // Une partie finie passe ici une fois, et une seule : la jauge des
+        // cartes rares compte toutes les parties, pas seulement les records.
+        JaugeRare.ajouter(context, JaugeRare.pointsPour(cle, etoiles))
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (etoiles <= prefs.getInt(cle, 0)) return false
         prefs.edit().putInt(cle, etoiles).apply()

@@ -1282,4 +1282,21 @@
         <item quantity="one">A grelha está completa, com %d palavra extra.</item>
         <item quantity="other">A grelha está completa, com %d palavras extra.</item>
     </plurals>
+
+    <!-- La jauge des cartes rares (recompense/JaugeRare.kt) -->
+    <string name="jauge_titre">As cartas raras</string>
+    <plurals name="jauge_rare_encore">
+        <item quantity="one">💎 Falta %1$d ponto para uma carta rara</item>
+        <item quantity="other">💎 Faltam %1$d pontos para uma carta rara</item>
+    </plurals>
+    <plurals name="jauge_tres_rare_encore">
+        <item quantity="one">💎 Falta %1$d ponto para uma carta muito rara</item>
+        <item quantity="other">💎 Faltam %1$d pontos para uma carta muito rara</item>
+    </plurals>
+    <string name="jauge_rare_prete">💎 Uma carta rara espera por si no próximo pacote</string>
+    <string name="jauge_tres_rare_prete">💎 Uma carta muito rara espera por si no próximo pacote</string>
+    <string name="pochette_rare_gagnee">★ Ganhou uma carta rara</string>
+    <string name="pochette_tres_rare_gagnee">✦ Ganhou uma carta muito rara</string>
+    <string name="jauge_regle">Cada jogo terminado enche a barra, seja qual for o nível:\n\n• Fácil, e jogos sem níveis: 1 ponto por estrela\n• Normal: 1 ponto por estrela, mais 1\n• Difícil: 2 pontos por estrela\n• Wuertsich: 1 ponto por grelha terminada\n• Uma palavra aprendida na Caixa de Leitner: 2 pontos\n\nA cada %1$d pontos, a carta surpresa do seu pacote é uma carta rara. Uma vez em cada %2$d, é muito rara.\n\nA barra nunca desce, mesmo que pare de jogar durante algum tempo. Recebe até %3$d pontos por dia.</string>
+    <string name="jauge_du_jour">Pontos de hoje: %1$d de %2$d.</string>
 </resources>

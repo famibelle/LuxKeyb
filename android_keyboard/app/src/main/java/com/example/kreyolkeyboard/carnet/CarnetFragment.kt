@@ -1,5 +1,6 @@
 package com.example.kreyolkeyboard.carnet
 
+import com.example.kreyolkeyboard.recompense.JaugeRare
 import com.example.kreyolkeyboard.R
 import androidx.annotation.StringRes
 import androidx.activity.ComponentDialog
@@ -235,6 +236,8 @@ class CarnetFragment : DialogFragment() {
     /** Le bandeau de l'Adventskalenner, du 1er décembre au 6 janvier : voir [AdventsKalenner]. */
     private var bandeauAvent: TextView? = null
     private var bandeauPresqueAcquises: TextView? = null
+    /** La prochaine carte rare : voir [JaugeRare]. */
+    private var bandeauJauge: TextView? = null
     /** Le thème du jour : voir [Series.duJour]. */
     private var bandeauTheme: TextView? = null
 
@@ -464,6 +467,18 @@ class CarnetFragment : DialogFragment() {
                 remonterEnHaut()
             }
             bandeauPresqueAcquises = this
+        })
+        // La jauge des cartes rares : ce qui manque, et comment la remplir.
+        carteAujourdhui?.addView(filetDuJour(ctx))
+        carteAujourdhui?.addView(TextView(ctx).apply {
+            textSize = 15f
+            setTextColor(0xFF4A148C.toInt())
+            setTypeface(null, Typeface.BOLD)
+            setPadding(dp(16f), dp(12f), dp(16f), dp(12f))
+            isClickable = true
+            visibility = View.GONE
+            setOnClickListener { JaugeRare.expliquer(ctx) }
+            bandeauJauge = this
         })
         // Recevoir une carte qu'un autre téléphone cède : voir [Cession].
         // Toujours proposé, lui : c'est la seule porte d'entrée de l'échange.
@@ -2248,6 +2263,10 @@ class CarnetFragment : DialogFragment() {
         bandeauPresqueAcquises?.apply {
             visibility = if (n > 0) View.VISIBLE else View.GONE
             if (n > 0) text = resources.getQuantityString(R.plurals.carnet_presque_acquises, n, n)
+        }
+        bandeauJauge?.apply {
+            visibility = if (contenus.isNotEmpty()) View.VISIBLE else View.GONE
+            text = JaugeRare.texte(context)
         }
         majCarteAujourdhui()
     }

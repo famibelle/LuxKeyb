@@ -336,6 +336,25 @@ Une mauvaise réponse reste neutre et silencieuse.
    ne restait qu'une phrase, et c'était le levier le plus proche du jeu
    d'argent.
 
+### La jauge des cartes rares (81.0.0)
+
+Demandée par le propriétaire le 28 décembre 2026 : un joueur assidu qui ne joue
+qu'en Facile doit pouvoir gagner des cartes rares et très rares. Ce qui se
+récompense, c'est de revenir et de maîtriser ses mots, pas d'être déjà fort.
+
+- **Les points** : 1 par étoile en Facile et dans les jeux sans niveau, 1 par
+  étoile plus 1 en Normal, 2 par étoile en Difficile, 1 par grille finie de
+  Wuertsich, 2 par mot acquis dans la Boîte de Leitner.
+- **Ce qu'elle donne** : tous les 12 points, la carte surprise de la pochette est
+  rare ; une fois sur quatre, très rare. Le palier est dû et connu d'avance, il ne
+  se tire donc toujours pas : le hasard ne choisit que le mot.
+- **15 points par jour au plus**, et la jauge ne redescend jamais. Aucun compte de
+  jours de suite.
+- **Le mot** se rattache d'abord à ceux de la partie, puis à une série commencée,
+  puis à ceux du carnet ; sinon c'est l'un des 300 plus courants du palier.
+
+Code : `recompense/JaugeRare.kt`, `Surprise.choisirDuPalier` ; `JaugeRareTest`.
+
 ### Les garde-fous
 
 - **Un second essai se gagne par un mot.** « Encore un coup » se mérite en

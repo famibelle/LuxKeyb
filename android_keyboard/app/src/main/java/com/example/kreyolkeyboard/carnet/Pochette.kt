@@ -99,8 +99,9 @@ object Pochette {
             // cérémonie était dépensée sur un contenu connu d'avance (voir
             // [Surprise]). Seuls les sept jeux en donnent une : l'Avent, la
             // carte en papier et le mot du jour sont déjà des surprises.
-            val carteEnPlus = if (jeu in JeuCarte.JEUX && contenus.isNotEmpty())
+            val tiree = if (jeu in JeuCarte.JEUX && contenus.isNotEmpty())
                 runCatching { Surprise.ajouter(ctx, distinctes) }.getOrNull() else null
+            val carteEnPlus = tiree?.carte
             val surprise = carteEnPlus?.let { CarteCarnet.contenu(ctx, it) }
             val inedites = if (carteEnPlus == null) neuves else neuves + carteEnPlus.forme
             val toutes = { f: String -> connues[f] ?: carteEnPlus?.takeIf { it.forme == f } }
@@ -125,6 +126,7 @@ object Pochette {
                         Booster.ouvrir(
                             hote, jeu, contenus, neuves, anime,
                             surprise = surprise,
+                            palierGagne = tiree?.palier,
                             seriesCompletees = completees,
                             seriesAvancees = avancees,
                             etape = etape,

@@ -1282,4 +1282,21 @@
         <item quantity="one">Das Gitter ist vollständig, mit %d Extrawort.</item>
         <item quantity="other">Das Gitter ist vollständig, mit %d Extrawörtern.</item>
     </plurals>
+
+    <!-- La jauge des cartes rares (recompense/JaugeRare.kt) -->
+    <string name="jauge_titre">Seltene Karten</string>
+    <plurals name="jauge_rare_encore">
+        <item quantity="one">💎 Noch %1$d Punkt bis zu einer seltenen Karte</item>
+        <item quantity="other">💎 Noch %1$d Punkte bis zu einer seltenen Karte</item>
+    </plurals>
+    <plurals name="jauge_tres_rare_encore">
+        <item quantity="one">💎 Noch %1$d Punkt bis zu einer sehr seltenen Karte</item>
+        <item quantity="other">💎 Noch %1$d Punkte bis zu einer sehr seltenen Karte</item>
+    </plurals>
+    <string name="jauge_rare_prete">💎 Eine seltene Karte wartet in Ihrem nächsten Päckchen</string>
+    <string name="jauge_tres_rare_prete">💎 Eine sehr seltene Karte wartet in Ihrem nächsten Päckchen</string>
+    <string name="pochette_rare_gagnee">★ Seltene Karte gewonnen</string>
+    <string name="pochette_tres_rare_gagnee">✦ Sehr seltene Karte gewonnen</string>
+    <string name="jauge_regle">Jedes beendete Spiel füllt die Anzeige, egal auf welcher Stufe:\n\n• Leicht und Spiele ohne Stufen: 1 Punkt pro Stern\n• Normal: 1 Punkt pro Stern, plus 1\n• Schwer: 2 Punkte pro Stern\n• Wuertsich: 1 Punkt pro fertigem Raster\n• Ein in der Lernkartei gelerntes Wort: 2 Punkte\n\nAlle %1$d Punkte ist die Überraschungskarte in Ihrem Päckchen eine seltene Karte. Jedes %2$d. Mal ist sie sehr selten.\n\nDie Anzeige sinkt nie, auch wenn Sie eine Weile nicht spielen. Sie nimmt bis zu %3$d Punkte am Tag auf.</string>
+    <string name="jauge_du_jour">Punkte heute: %1$d von %2$d.</string>
 </resources>

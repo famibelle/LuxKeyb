@@ -7,6 +7,7 @@ import android.content.Context
 import android.graphics.Color
 import android.util.Log
 import com.example.kreyolkeyboard.zuelen.ZuelenSpeller
+import com.example.kreyolkeyboard.recompense.JaugeRare
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -444,9 +445,13 @@ object Carnet {
 
     /**
      * Le jackpot de maîtrise : [forme] vient d'être acquise, sa carte devient
-     * brillante. Rend vrai si elle l'est devenue maintenant.
+     * brillante. Rend vrai si elle l'est devenue maintenant. Elle fait aussi
+     * avancer la jauge des cartes rares.
      */
-    fun recompenserLaMaitrise(context: Context, forme: String): Boolean = faireBriller(context, forme)
+    fun recompenserLaMaitrise(context: Context, forme: String): Boolean {
+        JaugeRare.ajouter(context, JaugeRare.POINTS_MAITRISE)
+        return faireBriller(context, forme)
+    }
 
     /**
      * Rareté d'une carte.

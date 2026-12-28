@@ -100,6 +100,8 @@ object Booster {
          * le joueur ne sait pas ce qui vient.
          */
         surprise: ContenuCarte? = null,
+        /** Le palier de la surprise quand la jauge la devait : elle s'annonce alors par lui. */
+        palierGagne: Rarete? = null,
         /** Les titres des séries que ces cartes viennent de compléter : voir [Series.aFeter]. */
         seriesCompletees: List<String> = emptyList(),
         /** Le palier de collection que cette pochette franchit : voir [Etapes]. */
@@ -509,7 +511,11 @@ object Booster {
                 // Le compteur ne compte que les cartes gagnées : arrivé à la
                 // surprise, il la nomme au lieu d'annoncer un paquet plus gros.
                 progres.text = if (surprise != null && index == ordre.lastIndex)
-                    ctx.getString(R.string.pochette_surprise)
+                    ctx.getString(when (palierGagne) {
+                        Rarete.TRES_RARE -> R.string.pochette_tres_rare_gagnee
+                        Rarete.RARE -> R.string.pochette_rare_gagnee
+                        else -> R.string.pochette_surprise
+                    })
                 else "${index + 1} / ${contenus.size}" +
                     (if (contenus.size > 1) "   ·   " + ctx.getString(R.string.pochette_parcourir) else "")
                 titre.text = ctx.getString(R.string.pochette_titre, jeu.libelle(ctx))

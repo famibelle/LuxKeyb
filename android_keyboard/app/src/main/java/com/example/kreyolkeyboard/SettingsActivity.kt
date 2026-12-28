@@ -81,6 +81,7 @@ import com.example.kreyolkeyboard.crossword.Encouragements
 import com.example.kreyolkeyboard.crossword.Fanfare
 import com.example.kreyolkeyboard.chemin.CheminEnJeu
 import com.example.kreyolkeyboard.recompense.BonusSurprise
+import com.example.kreyolkeyboard.recompense.JaugeRare
 import com.example.kreyolkeyboard.recompense.Combo
 import com.example.kreyolkeyboard.recompense.EncoreUnCoup
 import com.example.kreyolkeyboard.recompense.Etoiles
@@ -7101,7 +7102,11 @@ class SettingsActivity : AppCompatActivity() {
                 gridView.announceForAccessibility(getString(R.string.sa_mot_trouve_pts, word, points))
             }
 
-            if (wordsFound == currentPuzzle?.words?.size) ouvrirPochette()
+            if (wordsFound == currentPuzzle?.words?.size) {
+                // Pas d'étoiles dans ce jeu : la grille finie vaut un point.
+                context?.let { JaugeRare.ajouter(it, JaugeRare.POINTS_SANS_ETOILES) }
+                ouvrirPochette()
+            }
         }
 
         /** La boîte d'un mot dans la fenêtre, de sa première à sa dernière case. */
@@ -9118,6 +9123,8 @@ class SettingsActivity : AppCompatActivity() {
             memoire.finComptee = true
             memoire.etoiles = Etoiles.pourEssais(currentAttempt, won)
             memoire.serie = Etoiles.noterSerie(ctx, cleSerie, won)
+            // Pas de record d'étoiles ici, donc pas de [Etoiles.noter].
+            JaugeRare.ajouter(ctx, JaugeRare.pointsPour(cleSerie, memoire.etoiles))
             memoire.brillant = won && BonusSurprise.tirerBrillantSeul(hasard) && Carnet.faireBriller(ctx, forme)
             majSerie()
             return true

@@ -1282,4 +1282,21 @@
         <item quantity="one">La grille est complète, avec %d mot en plus.</item>
         <item quantity="other">La grille est complète, avec %d mots en plus.</item>
     </plurals>
+
+    <!-- La jauge des cartes rares (recompense/JaugeRare.kt) -->
+    <string name="jauge_titre">Les cartes rares</string>
+    <plurals name="jauge_rare_encore">
+        <item quantity="one">💎 Encore %1$d point avant une carte rare</item>
+        <item quantity="other">💎 Encore %1$d points avant une carte rare</item>
+    </plurals>
+    <plurals name="jauge_tres_rare_encore">
+        <item quantity="one">💎 Encore %1$d point avant une carte très rare</item>
+        <item quantity="other">💎 Encore %1$d points avant une carte très rare</item>
+    </plurals>
+    <string name="jauge_rare_prete">💎 Une carte rare vous attend dans votre prochaine pochette</string>
+    <string name="jauge_tres_rare_prete">💎 Une carte très rare vous attend dans votre prochaine pochette</string>
+    <string name="pochette_rare_gagnee">★ Carte rare gagnée</string>
+    <string name="pochette_tres_rare_gagnee">✦ Carte très rare gagnée</string>
+    <string name="jauge_regle">Chaque partie finie remplit la jauge, quel que soit le niveau :\n\n• Facile, et jeux sans niveau : 1 point par étoile\n• Normal : 1 point par étoile, plus 1\n• Difficile : 2 points par étoile\n• Wuertsich : 1 point par grille finie\n• Un mot acquis dans la Boîte de Leitner : 2 points\n\nTous les %1$d points, la carte surprise de votre pochette est une carte rare. Une fois sur %2$d, elle est très rare.\n\nLa jauge ne redescend jamais, même si vous arrêtez de jouer un moment. Elle prend jusqu\'à %3$d points par jour.</string>
+    <string name="jauge_du_jour">Points du jour : %1$d sur %2$d.</string>
 </resources>

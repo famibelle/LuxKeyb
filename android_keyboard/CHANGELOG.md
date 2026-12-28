@@ -9,6 +9,15 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [81.0.0] - 2026-12-28
+
+### ✨ Nouveautés
+
+- **Jouez, une carte rare vous attend** : chaque partie finie remplit une jauge. Quand elle est pleine, votre prochaine pochette contient une carte rare, et une fois sur quatre une carte très rare.
+- **Tous les niveaux comptent** : même en jouant seulement en « Facile », vous gagnez des cartes rares et très rares. « Normal » et « Difficile » remplissent la jauge plus vite.
+- **Apprendre rapporte aussi** : un mot acquis dans la Boîte de Leitner fait avancer la jauge.
+- **Rien ne se perd** : la jauge ne redescend jamais, même après une pause. Vous la voyez à la fin de chaque partie et en haut de votre carnet ; touchez-la pour savoir comment elle se remplit.
+
 ## [80.0.0] - 2026-12-28
 
 ### ✨ Améliorations

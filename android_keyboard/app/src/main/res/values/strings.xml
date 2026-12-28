@@ -1291,4 +1291,21 @@
         <item quantity="one">The grid is complete, with %d extra word.</item>
         <item quantity="other">The grid is complete, with %d extra words.</item>
     </plurals>
+
+    <!-- La jauge des cartes rares (recompense/JaugeRare.kt) -->
+    <string name="jauge_titre">Rare cards</string>
+    <plurals name="jauge_rare_encore">
+        <item quantity="one">💎 %1$d more point until a rare card</item>
+        <item quantity="other">💎 %1$d more points until a rare card</item>
+    </plurals>
+    <plurals name="jauge_tres_rare_encore">
+        <item quantity="one">💎 %1$d more point until a very rare card</item>
+        <item quantity="other">💎 %1$d more points until a very rare card</item>
+    </plurals>
+    <string name="jauge_rare_prete">💎 A rare card is waiting in your next pack</string>
+    <string name="jauge_tres_rare_prete">💎 A very rare card is waiting in your next pack</string>
+    <string name="pochette_rare_gagnee">★ You earned a rare card</string>
+    <string name="pochette_tres_rare_gagnee">✦ You earned a very rare card</string>
+    <string name="jauge_regle">Every game you finish fills the gauge, whatever the level:\n\n• Easy, and games without levels: 1 point per star\n• Normal: 1 point per star, plus 1\n• Hard: 2 points per star\n• Wuertsich: 1 point per finished grid\n• A word fully learned in the Leitner box: 2 points\n\nEvery %1$d points, the surprise card in your pack is a rare one. One time in %2$d, it is very rare.\n\nThe gauge never goes down, even if you stop playing for a while. It takes up to %3$d points a day.</string>
+    <string name="jauge_du_jour">Points today: %1$d of %2$d.</string>
 </resources>
