@@ -1,5 +1,46 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "78.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Wuertlück takes time for the translation",
+            "texte": "When you find the right word, the whole sentence stays on screen with its translation just below, and the word you found stands out in green. The translation appears in French, German or English, depending on the app's language."
+          },
+          {
+            "titre": "You set the pace",
+            "texte": "Tap “Next sentence” when you have finished reading. If you do nothing, the next one comes by itself after a few seconds. Tap the sentence to stop the clock."
+          },
+          {
+            "titre": "Tap an underlined word",
+            "texte": "Its meaning appears, and the word lights up in both sentences."
+          },
+          {
+            "titre": "A pile of sentences read",
+            "texte": "Each sentence you complete joins the pile. At the end of the round, “Read the sentences again” opens them all again with their translation."
+          }
+        ]
+      },
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Fresh sentences",
+            "texte": "All 1,600 sentences in the game now have their translation."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Three screens of the game Wuertlück. 1. A Luxembourgish sentence with a gap, and four words to choose from below. 2. The word “Mammendag” is found: it sits in green in the sentence, and the French translation appears below, with “fête des Mères” in green. The “Next sentence” button gradually empties. 3. The word “Sonndeg” has been tapped: it lights up in orange, as does “dimanche” in the translation, and the clock has stopped.",
+        "legende": "The sentence, its translation, then the meaning of a word you tap."
+      }
+    ]
+  },
   "77.2.0": {
     "intro": "",
     "sections": [

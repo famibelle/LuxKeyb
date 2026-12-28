@@ -1,9 +1,63 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "77.2.0",
+ "derniere_version": "78.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Wuertlück takes time for the translation",
+       "texte": "When you find the right word, the whole sentence stays on screen with its translation just below, and the word you found stands out in green. The translation appears in French, German or English, depending on the app's language."
+      },
+      {
+       "titre": "You set the pace",
+       "texte": "Tap “Next sentence” when you have finished reading. If you do nothing, the next one comes by itself after a few seconds. Tap the sentence to stop the clock."
+      },
+      {
+       "titre": "Tap an underlined word",
+       "texte": "Its meaning appears, and the word lights up in both sentences."
+      },
+      {
+       "titre": "A pile of sentences read",
+       "texte": "Each sentence you complete joins the pile. At the end of the round, “Read the sentences again” opens them all again with their translation."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "Fresh sentences",
+       "texte": "All 1,600 sentences in the game now have their translation."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
+     "alt": "Three screens of the game Wuertlück. 1. A Luxembourgish sentence with a gap, and four words to choose from below. 2. The word “Mammendag” is found: it sits in green in the sentence, and the French translation appears below, with “fête des Mères” in green. The “Next sentence” button gradually empties. 3. The word “Sonndeg” has been tapped: it lights up in orange, as does “dimanche” in the translation, and the clock has stopped.",
+     "legende": "The sentence, its translation, then the meaning of a word you tap."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
+   "image_alt": "Three screens of the game Wuertlück. 1. A Luxembourgish sentence with a gap, and four words to choose from below. 2. The word “Mammendag” is found: it sits in green in the sentence, and the French translation appears below, with “fête des Mères” in green. The “Next sentence” button gradually empties. 3. The word “Sonndeg” has been tapped: it lights up in orange, as does “dimanche” in the translation, and the clock has stopped.",
+   "image_legende": "The sentence, its translation, then the meaning of a word you tap.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.0.0"
+  },
   {
    "version": "77.2.0",
    "date": "2026-12-28",
@@ -160,26 +214,6 @@
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.18.0",
    "langue": "fr"
-  },
-  {
-   "version": "75.17.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "There is something to find",
-       "texte": "The journey map does not show everything. Keep your eyes open as you travel it."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.17.0"
   }
  ]
 }

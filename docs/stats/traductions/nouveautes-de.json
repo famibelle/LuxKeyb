@@ -1,5 +1,46 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "78.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Wuertlück nimmt sich Zeit für die Übersetzung",
+            "texte": "Wenn Sie das richtige Wort finden, bleibt der ganze Satz mit seiner Übersetzung direkt darunter auf dem Bildschirm, und das gefundene Wort erscheint in Grün. Die Übersetzung erscheint auf Französisch, Deutsch oder Englisch, je nach Sprache der App."
+          },
+          {
+            "titre": "Sie bestimmen das Tempo",
+            "texte": "Tippen Sie auf „Nächster Satz“, wenn Sie fertig gelesen haben. Wenn Sie nichts tun, geht es nach einigen Sekunden von selbst weiter. Tippen Sie auf den Satz, um die Zeit anzuhalten."
+          },
+          {
+            "titre": "Tippen Sie auf ein unterstrichenes Wort",
+            "texte": "Seine Bedeutung erscheint, und das Wort leuchtet in beiden Sätzen auf."
+          },
+          {
+            "titre": "Ein Stapel gelesener Sätze",
+            "texte": "Jeder gefundene Satz kommt auf den Stapel. Am Ende der Runde öffnet „Die Sätze noch einmal lesen“ sie alle noch einmal, mit ihrer Übersetzung."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Neue Sätze",
+            "texte": "Alle 1.600 Sätze des Spiels haben jetzt ihre Übersetzung."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme des Spiels Wuertlück. 1. Ein luxemburgischer Satz mit einer Lücke, darunter vier Wörter zur Auswahl. 2. Das Wort „Mammendag“ ist gefunden: Es steht grün im Satz, darunter erscheint die französische Übersetzung mit „fête des Mères“ in Grün. Die Schaltfläche „Nächster Satz“ leert sich nach und nach. 3. Das Wort „Sonndeg“ wurde angetippt: Es leuchtet orange, ebenso „dimanche“ in der Übersetzung, und die Zeit steht still.",
+        "legende": "Der Satz, seine Übersetzung, dann die Bedeutung eines angetippten Wortes."
+      }
+    ]
+  },
   "77.2.0": {
     "intro": "",
     "sections": [
