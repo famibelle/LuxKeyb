@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.2.0",
+ "derniere_version": "78.3.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.3.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Die Reisekarte folgt den vier Jahreszeiten",
+       "texte": "Die jungen Triebe des Frühlings, das satte Grün des Sommers, Gold und Rost des Herbstes, die kahlen Bäume und der Schnee des Winters."
+      },
+      {
+       "titre": "Der Wechsel geschieht als langsame Überblendung",
+       "texte": "Tag für Tag: nichts springt um, und die Karte am 1. März sieht noch ein wenig aus wie im Februar."
+      },
+      {
+       "titre": "Im Herbst färbt sich jeder Baum in seinem Tempo",
+       "texte": "Der eine wird golden, während der Nachbar noch hält, und die Nadelbäume bleiben den ganzen Winter grün."
+      },
+      {
+       "titre": "Der Schnee fällt nicht überall gleich",
+       "texte": "Éislek und Minett werden weiß, bevor es die Moselhänge werden."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_saisons_7830.webp",
+     "alt": "Viermal derselbe Ausschnitt der Karte, die Etappen 15 bis 18 im Éislek entlang der Sauer. Oben links der Frühling in hellen jungen Grüntönen; oben rechts der Sommer in sattem Grün; unten links der Herbst, wo die Bäume golden, kupfern und rostrot werden, während andere grün bleiben; unten rechts der Winter in Grau- und Brauntönen mit Schneehauben und einigen dunkel gebliebenen Nadelbäumen.",
+     "legende": "Derselbe Weg im Frühling, im Sommer, im Herbst und im Winter."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_saisons_7830.webp",
+   "image_alt": "Viermal derselbe Ausschnitt der Karte, die Etappen 15 bis 18 im Éislek entlang der Sauer. Oben links der Frühling in hellen jungen Grüntönen; oben rechts der Sommer in sattem Grün; unten links der Herbst, wo die Bäume golden, kupfern und rostrot werden, während andere grün bleiben; unten rechts der Winter in Grau- und Brauntönen mit Schneehauben und einigen dunkel gebliebenen Nadelbäumen.",
+   "image_legende": "Derselbe Weg im Frühling, im Sommer, im Herbst und im Winter.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.3.0"
+  },
   {
    "version": "78.2.0",
    "date": "2026-12-28",
@@ -211,30 +253,6 @@
    "image_alt": "Dieselbe Reisekarte zweimal, links am Tag und rechts in der Nacht. 1. Am Tag: ein heller Pfad windet sich zwischen grünen Bäumen, die Etappen 8 bis 12 tragen ihre Sterne, oben steht das Schild der Region ÉISLEK. 2. In der Nacht: die Landschaft ist dunkelblau, kleine Laternen säumen den schon gegangenen Weg, die aktuelle Etappe leuchtet wie eine Lampe, grüne Punkte gehen im Gras an, und die Karte unten ist auf dunkles Papier gewechselt.",
    "image_legende": "Dieselbe Karte mittags und nach Einbruch der Dunkelheit.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.2.0"
-  },
-  {
-   "version": "77.1.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Ein Satz auf der Rückseite Ihrer Karten",
-       "texte": "Drehen Sie eine Karte um und lesen Sie das Wort in einem luxemburgischen Satz. Gibt es eine Übersetzung, steht sie direkt darunter, in der Sprache der App. Das Wort ist unterstrichen, damit Sie es auf einen Blick finden."
-      },
-      {
-       "titre": "Auch im vollständigen Eintrag",
-       "texte": "Das Wort ist in allen Beispielsätzen unterstrichen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.1.0"
   }
  ]
 }

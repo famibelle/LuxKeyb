@@ -1,5 +1,37 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "78.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "O mapa da viagem segue as quatro estações",
+            "texte": "Os rebentos novos da primavera, os verdes cheios do verão, o ouro e a ferrugem do outono, as árvores nuas e a neve do inverno."
+          },
+          {
+            "titre": "A mudança faz-se em desvanecimento",
+            "texte": "Dia após dia: nada muda de repente, e o mapa de 1 de março ainda se parece um pouco com o de fevereiro."
+          },
+          {
+            "titre": "No outono, cada árvore muda ao seu ritmo",
+            "texte": "Uma passa a ouro enquanto a vizinha ainda resiste, e as coníferas ficam verdes todo o inverno."
+          },
+          {
+            "titre": "A neve não cai da mesma maneira em toda a parte",
+            "texte": "O Éislek e o Minett ficam brancos antes das encostas do Mosela."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Quatro vezes o mesmo pedaço do mapa, as etapas 15 a 18 no Éislek ao longo do Sûre. Em cima à esquerda a primavera, em verdes novos e claros; em cima à direita o verão, em verdes cheios; em baixo à esquerda o outono, onde as árvores passam a ouro, cobre e ferrugem enquanto outras ficam verdes; em baixo à direita o inverno, em castanhos acinzentados cobertos de neve, com algumas coníferas ainda escuras.",
+        "legende": "O mesmo caminho na primavera, no verão, no outono e no inverno."
+      }
+    ]
+  },
   "78.2.0": {
     "intro": "",
     "sections": [
