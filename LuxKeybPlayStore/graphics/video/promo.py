@@ -3,8 +3,7 @@
 Scénario validé le 2026-12-28 : clavier, dictée, Wierderbuch, jeux, pochette,
 voyage, magazine. Elle sert à juger du rythme avant de filmer : ses images
 sont celles du dépôt (vidéo de présentation, captures de la page Nouveautés),
-et trois gestes sont redessinés (la recherche du Wierderbuch, le trait de
-Fuedem, l'inclinaison de la carte). D'où la mention « MAQUETTE ».
+et deux gestes sont redessinés (le trait de Fuedem, l'inclinaison de la carte). D'où la mention « MAQUETTE ».
 
 La bande-son ne porte que les sons de l'application, rendus par son code
 (`sons/`, voir `sons/exporter.sh`), sans musique : chacun ajoute la sienne au
@@ -118,33 +117,41 @@ def f_frappe(t):
     return i, lambda: frappe()[i]
 
 
-# 4. Le Wierderbuch : la recherche redessinée, puis la vraie fiche.
+# 4. Le Wierderbuch : les écrans de l'application, dessinés par son propre code
+# (`CapturePromoWierderbuchTest`), une image par lettre puis la fiche entière.
 MOT = "gromperekich"
-FICHE = 2.3
+TOUCHE, FICHE = 1.95, 2.15
+WB = V / "promo_wierderbuch"
+
+
+@functools.lru_cache(None)
+def capture_wb(nom):
+    return Image.open(WB / f"{nom}.webp").convert("RGB")
 
 
 def f_wierderbuch(t):
-    n = int(mélange(t, 0.4, 0.4 + 0.11 * len(MOT)) * len(MOT) + 1e-6)
+    n = sum(t >= 0.4 + 0.1 * (i + 1) for i in range(len(MOT)))
+    doigt = TOUCHE <= t < FICHE + 0.1
     a = ease(mélange(t, FICHE, FICHE + 0.45))
+    # la fiche monte, on lit le sens et l'exemple, puis elle défile jusqu'aux
+    # autres langues
+    u = mélange(t, 3.35, 4.25)
+    défile = round(690 * u * u * (3 - 2 * u))
 
     def dessine():
-        im = Image.new("RGB", (1080, 1230), (238, 231, 219))
-        d = ImageDraw.Draw(im)
-        d.text((60, 50), "Wierderbuch", font=police(68, True), fill=ENCRE)
-        d.rounded_rectangle((60, 160, 1020, 270), 24, fill="white")
-        d.text((100, 184), MOT[:n], font=police(54), fill=ENCRE)
-        x = 104 + police(54).getlength(MOT[:n])
-        d.rectangle((x, 185, x + 4, 245), fill=BLEU)
-        if n >= 6:
-            d.rounded_rectangle((60, 310, 1020, 480), 24, fill="white")
-            d.text((100, 332), "Gromperekichelchen", font=police(54, True), fill=ENCRE)
-            d.text((100, 402), "galette de pommes de terre", font=police(44), fill=GRIS)
+        im = capture_wb(f"recherche_{n:02d}").copy()
+        if doigt:
+            c = Image.new("RGBA", im.size)
+            ImageDraw.Draw(c).ellipse((560, 720, 680, 840), fill=(*BLEU, 110), outline=(*BLEU, 230), width=5)
+            im = Image.alpha_composite(im.convert("RGBA"), c).convert("RGB")
         if a > 0:
-            im = Image.blend(im, Image.new("RGB", im.size), 0.45 * a)
-            fiche = Image.open(SHOTS / "lux_wierderbuch_gromperekichelchen.png").convert("RGB")
-            im.paste(fiche, (0, round(1230 - 950 * a)))
+            im = Image.blend(im, Image.new("RGB", im.size), 0.5 * a)
+            haut = 190 + round((1500 - 190) * (1 - a))
+            im.paste(capture_wb("fiche").crop((0, défile, 1233, défile + 1310)), (0, haut))
+            # la croix ne défile pas
+            im.paste(capture_wb("fiche_ecran").crop((1060, 20, 1210, 170)), (1060, haut + 20))
         return im
-    return (n, round(a, 3)), dessine
+    return (n, doigt, round(a, 3), défile), dessine
 
 
 # 5. Les jeux : Fuedem, puis Wuertmix.
@@ -408,7 +415,8 @@ def sons():
     out = [(s0[1] + t, "tic", 1.8) for t in ts[1:]]
     out.append((s0[1] + ts[n - 2], "mot_trouve", 0.8))
     out.append((s0[2] + 0.35, "tic", 1.8))
-    out += [(s0[3] + 0.4 + 0.11 * (i + 1), "tic", 1.8) for i in range(len(MOT))]
+    out += [(s0[3] + 0.4 + 0.1 * (i + 1), "tic", 1.8) for i in range(len(MOT))]
+    out.append((s0[3] + TOUCHE, "tic", 1.8))
     out.append((s0[3] + FICHE, "souffle", 1))
     out += [(s0[4] + p, "tic", 1.8) for p in PAS_FUEDEM] + [(s0[4] + POSÉ, "mot_trouve", 1)]
     # Wuertmix : une lettre par image du GIF, puis le combo ×2, un palier

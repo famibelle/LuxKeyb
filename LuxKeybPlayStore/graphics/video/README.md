@@ -108,8 +108,8 @@ Instagram pose la légende et les boutons.
 ## Vidéo de promotion (maquette)
 
 `Letzebuergesch_Clavier_promo_maquette_fr.mp4` : 50 s, 1080 × 1920, 30 i/s.
-Scénario et textes validés le 2026-12-28. Mot de la fin choisi par Medhi : « Écrivez-le. Parlez-le. Jouez avec. »
- `python3 promo.py` la refait en moins
+Scénario et textes validés le 2026-12-28, mot de la fin choisi par Medhi :
+« Écrivez-le. Parlez-le. Jouez avec. » `python3 promo.py` la refait en moins
 d'une minute ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle.
 
 **Sons de l'application, sans musique** : celles et ceux qui publient ajoutent
@@ -117,7 +117,15 @@ la leur. Les WAV de `sons/` sont rendus par le code de l'appli
 (`carnet/Carillon.kt`) ; `sons/exporter.sh` les régénère si elle change.
 
 C'est une maquette, d'où la mention à l'écran. Avant la version publiable, à
-refilmer sous la version courante : le Wierderbuch (recherche redessinée),
-Fuedem (trait et mot posé redessinés), Wuertmix (GIF de la 71.4, les mots
+refilmer sous la version courante : Fuedem (trait et mot posé redessinés), Wuertmix (GIF de la 71.4, les mots
 tiennent depuis sur une rangée), la pochette et la carte inclinée (la
 perspective est simulée), le voyage, le magazine dans l'application.
+
+Le Wierderbuch est, lui, à jour (78.3.0) : `promo_wierderbuch/` vient du code de
+l'application, sans téléphone ni émulateur. Pour le refaire après un
+changement, depuis `android_keyboard/`, puis recadrer les recherches à
+1233 × 1500 et tout convertir en WebP :
+
+```bash
+./gradlew :app:testDebugUnitTest --tests '*CapturePromo*' -Pplanche=<dossier> -PplancheCarnet
+```
