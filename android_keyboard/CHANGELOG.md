@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [78.6.0] - 2026-12-28
+
+### ✨ Améliorations
+
+- **Toute la place pour la carte** : dans « Mon voyage », la bande verte du haut a disparu et la carte du Luxembourg remplit la page.
+- **Une fiche d'étape deux fois plus petite** : le lieu, vos étoiles, le jeu et sa difficulté tiennent sur une seule rangée, avec le bouton « Jouer » juste à côté.
+- **Vos progrès restent à portée de doigt** : le bouton rond, à droite de vos étoiles, ouvre votre niveau, le mot du jour et vos listes de mots.
+
 ## [78.5.0] - 2026-12-28
 
 ### ✨ Nouveautés
