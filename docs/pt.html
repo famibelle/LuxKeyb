@@ -142,14 +142,11 @@ p{margin:0}
 .essai-titre .chapo{margin-top:14px}
 .gestes{list-style:none;padding:0;margin:0;display:grid;gap:26px}
 .gestes li{display:grid;gap:6px}
-.gestes li p:not(.exemple){color:var(--encre-douce)}
 .exemple{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:6px}
 .fleche{color:var(--encre-douce)}
 .saisie{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:16px;color:var(--encre)}
 .puce{font-family:var(--display);font-weight:600;font-size:16px;padding:6px 12px;border-radius:10px;background:var(--touche);box-shadow:0 2px 0 var(--touche-ombre);color:var(--encre)}
 .puce.choisie{background:var(--rouge);color:#fff;box-shadow:0 2px 0 #A8121F}
-.puce.micro{background:var(--rouge);color:#fff;box-shadow:0 2px 0 #A8121F;display:inline-flex;align-items:center;gap:8px}
-.micro svg{width:16px;height:16px}
 .essai-cadre{justify-self:center;width:100%;max-width:380px}
 .essai-note{margin-top:6px;font-size:14px;color:var(--encre-douce);text-align:center}
 .essai-cadre iframe{display:block;width:100%;height:580px;border:0;background:transparent}
@@ -161,45 +158,51 @@ p{margin:0}
 .cadre-gif{background:var(--gif-cadre-fond);border:1px solid var(--gif-cadre-bord);border-radius:22px;padding:var(--gif-cadre-marge)}
 .dictee img{display:block;width:100%;height:auto;border-radius:14px;filter:brightness(var(--gif-luminosite))}
 .dictee figcaption{margin-top:12px;font-size:15px;color:var(--encre-douce);text-align:center;font-style:italic}
-.confiance{margin-top:24px;padding:16px 18px;border-left:4px solid var(--ciel);background:var(--carte);border-radius:0 12px 12px 0;font-size:16px;color:var(--encre-douce)}
+.confiance{margin-top:20px;font-size:16px;color:var(--encre-douce)}
 .confiance strong{color:var(--encre)}
-.etapes-dictee{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;counter-reset:d}
-.etapes-dictee li{counter-increment:d;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:baseline;color:var(--encre-douce)}
-.etapes-dictee li::before{content:counter(d);width:30px;height:30px;border-radius:50%;background:var(--rouge);color:#fff;font-family:var(--display);font-weight:700;display:grid;place-items:center;align-self:start;margin-top:-2px}
-.etapes-dictee strong{color:var(--encre)}
-.applis-intro{margin-top:24px;color:var(--encre-douce)}
-.applis{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.applis span{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--filet);color:var(--encre-douce);background:var(--carte)}
+
+/* ---------- Boutons : l'action en rouge, l'autre en contour ---------- */
+.liens{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.reserver,.second{display:inline-flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;padding:10px 22px;border-radius:10px;font-weight:700;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.reserver{color:#fff;background:var(--rouge)}
+.second{color:var(--lien);border:1px solid currentColor}
+.reserver:hover,.second:hover{transform:translateY(-3px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+/* Une bande sur deux en relief, pour séparer les sections. */
+.relief{background:var(--carte);border-block:1px solid var(--filet)}
+
+/* ---------- Vidéo ---------- */
+.video{background:var(--nuit)}
+.video h2{color:#fff}
+.video .chapo{color:var(--sur-nuit-doux)}
+.lecteur{margin:0;justify-self:center;width:min(300px,100%)}
+.ecran{background:#0B0F14;border-radius:40px;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.12)}
+.lancer,.ecran iframe{display:block;position:relative;width:100%;aspect-ratio:9/16;border:0;border-radius:30px;overflow:hidden;background:#000}
+.lancer img{display:block;width:100%;height:100%;object-fit:cover}
+/* Le bouton se pose sur le bois de la table : ni la carte ni le mot ne sont cachés. */
+.lecture{position:absolute;left:44%;top:88%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--rouge);display:grid;place-items:center;transition:transform .2s ease}
+.lancer:hover .lecture{transform:scale(1.08)}
+.lecteur figcaption{margin-top:14px;text-align:center;font-size:15px;color:var(--sur-nuit-doux)}
+.vers-video{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;min-height:44px;margin:8px auto 0;color:#7FD0F0;font-weight:700;text-underline-offset:4px}
 
 /* ---------- Cartes ---------- */
-.cartes{background:var(--carte);border-block:1px solid var(--filet)}
-.cartes .duo{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-.cartes figure{margin:0}
-.cartes figure img{width:100%;height:auto;display:block}
-/* Les cartes à jouer : texte à gauche, photo de la maquette à droite. */
+.deux-cartes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px;align-items:end;margin-top:28px}
+.deux-cartes>div{align-self:stretch;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:12px}
+.deux-cartes img{display:block;width:100%;height:auto;align-self:end}
+.deux-cartes .vers-precommande{align-self:end}
+.deux-cartes .vers-precommande img{border-radius:14px}
+.deux-cartes p{color:var(--encre-douce)}
+.deux-cartes p strong{color:var(--encre)}
+.deux-cartes .liens{margin-top:6px}
+.magazines .chapo{margin-top:14px}
 .kiosque{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px;margin-top:28px}
 .kiosque a{color:inherit;text-decoration:none;display:block}
 .kiosque img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 8px 26px rgba(0,0,0,.22);margin-bottom:14px}
 .kiosque strong{display:block;font-size:19px;color:var(--titre,inherit)}.kiosque span{color:var(--encre-douce)}
 .kiosque a:hover strong{text-decoration:underline}
-@media(max-width:640px){.kiosque{grid-template-columns:repeat(8,64vw);gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity}.kiosque a{scroll-snap-align:start}}
-.jeu-papier figure{margin:0}
-.jeu-papier figure img{width:100%;height:auto;display:block;border-radius:14px}
-.jeu-papier figcaption{font-size:15px;color:var(--encre-douce);margin-top:10px}
-.jeu-papier .liens{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:24px}
-/* Le bouton vers la vitrine des boîtes, rouge comme celui de precommande.html. */
-.jeu-papier .reserver{display:inline-block;text-decoration:none;font-weight:700;color:#fff;background:var(--rouge);border-radius:10px;padding:12px 22px;transition:transform .2s ease,box-shadow .2s ease}
-.jeu-papier .reserver:hover{transform:translateY(-3px);box-shadow:0 4px 12px rgba(237,41,57,.35)}
+@media(max-width:640px){.kiosque{grid-template-columns:repeat(4,64vw);gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity}.kiosque a{scroll-snap-align:start}}
 /* La photo mène aussi à la vitrine, et se soulève comme les liens vers Google Play. */
 .vers-precommande{display:block;border-radius:14px;transition:transform .2s ease}
 .vers-precommande:hover{transform:translateY(-3px)}
-/* Ce que le jeu apporte, avant le prix. */
-.atouts{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
-.atouts li{position:relative;padding-left:36px;color:var(--encre-douce)}
-.atouts li::before{content:"✓";position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--rouge);color:#fff;font-weight:700;font-size:14px;line-height:1;display:grid;place-items:center}
-.atouts strong{display:block;color:var(--encre)}
-.offre{margin-top:22px;font-size:19px;color:var(--encre)}
-.offre strong{color:var(--titre)}
 /* ---------- Annonce de la précommande, tout en haut ---------- */
 .annonce{display:block;background:#0E1621;color:#fff;text-decoration:none;font-size:15px;line-height:1.45;text-align:center;
   padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));padding-top:max(10px,env(safe-area-inset-top,0px))}
@@ -208,17 +211,12 @@ p{margin:0}
 .annonce-lien{font-weight:700;color:#7FD0F0;white-space:nowrap;margin-left:6px}
 .annonce:hover .annonce-lien{text-decoration:underline}
 .annonce .langue-fr{border-color:rgba(255,255,255,.5);color:#C8D7EA}
-/* Sur les accueils traduits, la marque « FR » du bouton passe en blanc. */
-.jeu-papier .reserver .langue-fr{border-color:rgba(255,255,255,.6);color:#fff}
-.surtitre-clair{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);font-weight:700;margin-bottom:12px}
-.jeux{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.jeux span{font-family:var(--display);font-weight:600;font-size:15px;padding:6px 12px;border-radius:10px;background:var(--papier);border:1px solid var(--filet)}
-.jeux small{font-family:var(--texte);font-weight:400;color:var(--encre-douce);margin-left:4px}
 
 /* ---------- Questions ---------- */
-.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:40px}
-.question h3{font-size:20px;color:var(--encre)}
-.question p{margin-top:8px;color:var(--encre-douce)}
+.questions{margin-top:28px;border-bottom:1px solid var(--filet)}
+.question{border-top:1px solid var(--filet);padding:16px 0}
+.question summary{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.3;color:var(--encre);cursor:pointer}
+.question p{margin-top:10px;color:var(--encre-douce);max-width:70ch}
 
 /* ---------- Installer ---------- */
 .installer{background:var(--nuit);color:#fff}
@@ -253,21 +251,22 @@ p{margin:0}
 .credits{margin-top:36px;padding-top:20px;border-top:1px solid var(--filet);font-size:14px;max-width:80ch}
 
 @media (max-width:860px){
-  .heros,.duo,.cartes .duo,.installer .grille{grid-template-columns:minmax(0,1fr)}
+  .heros,.duo,.installer .grille{grid-template-columns:minmax(0,1fr)}
   .heros{padding-block:16px 100px;gap:36px}
   .essai{grid-template-columns:minmax(0,1fr);grid-template-areas:"titre" "cadre" "texte";row-gap:28px}
-  .questions{grid-template-columns:minmax(0,1fr)}
+  .deux-cartes{grid-template-columns:minmax(0,1fr);gap:44px}
+  .deux-cartes>div{grid-template-rows:none;grid-row:auto}
   .pied nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .bande{padding-block:56px}
   .telephone{transform:none;width:min(300px,100%)}
-  .cartes figure{order:-1}
 }
 @media (max-width:480px){
+  .liens a{flex:1 1 100%}
   .marque{flex-basis:100%}
   .theme-toggle{margin-left:auto}
   .pied nav{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){.telephone{transform:none}.vers-play,.vers-play:hover,.badge-play,.badge-play:hover,.jeu-papier .reserver,.jeu-papier .reserver:hover,.vers-precommande,.vers-precommande:hover{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.telephone{transform:none}.vers-play,.vers-play:hover,.badge-play,.badge-play:hover,.reserver,.reserver:hover,.second,.second:hover,.lecture,.lancer:hover .lecture,.vers-precommande,.vers-precommande:hover{transition:none;transform:none}}
 
 /* ---- 2026-11-28 : les deux actions à égalité, installer et réserver ---- */
 .vers-jeu{display:flex;align-items:center;gap:14px;margin:22px auto 0;max-width:520px;padding:10px 14px 10px 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:var(--sur-nuit-doux,#C8D7EA);text-decoration:none;font-size:15px;line-height:1.4;transition:transform .2s ease,background .2s ease}
@@ -281,6 +280,7 @@ p{margin:0}
   .barre-actions.visible{transform:none}
   .barre-actions a{flex:1;text-align:center;font-weight:700;font-size:15px;text-decoration:none;border-radius:10px;padding:12px 8px;color:#fff}
   .barre-actions .ba-installer{background:#17773F}
+  .barre-actions .ba-magazines{background:#E8EEF2;color:#0A2A57}
   .barre-actions .ba-cartes{background:#ED2939}
   body{padding-bottom:72px}
 }
@@ -321,6 +321,7 @@ p{margin:0}
           <img class="badge-app-store" src="assets/app-store-bientot.png" alt="Em breve na App Store" width="262" height="80">
         </div>
         <p class="mention mention-heros">Grátis · Android 7.0 ou mais recente</p>
+        <a class="vers-video" href="#video"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M9.5 7.5v9l7-4.5z" fill="#0A2A57"/></svg><span>Ver o vídeo</span></a>
         <a class="vers-jeu" href="precommande-pt.html">
           <img src="assets/boutique/collection.webp" width="1000" height="414" alt="">
           <span><strong>Novo: o jogo de cartas</strong>O Wuertduell, para aprender luxemburguês a jogar. <span class="fleche-jeu">Reservar sem pagar&nbsp;→</span></span>
@@ -343,7 +344,7 @@ p{margin:0}
     <div class="enveloppe essai">
       <div class="essai-titre">
         <h2 id="t-gestes">Escrever <span class="accent">como se fala</span></h2>
-        <p class="chapo">Sabe dizê-lo, mas escrevê-lo é outra coisa: onde fica o ë, leva maiúscula, um e ou dois? O teclado responde-lhe enquanto escreve. Veja-o escrever e depois assuma o controlo: toque numa letra do teclado de teste, ou no microfone para lhe falar.</p>
+        <p class="chapo">Veja-o escrever e depois assuma o controlo: toque numa letra do teclado de teste, ou no microfone para lhe falar.</p>
       </div>
 
       <div class="essai-texte">
@@ -352,24 +353,20 @@ p{margin:0}
              le 2026-11-25 : chaque mot proposé arrive en tête de la barre. -->
         <ul class="gestes">
           <li>
-            <p class="exemple" aria-hidden="true"><span class="saisie">nach eng</span><span class="fleche">→</span><span class="puce choisie">Kéier</span></p>
-            <h3>Adivinha a continuação</h3>
-            <p>Depois de «nach eng», já sugere «Kéier». Tem em conta o que acabou de escrever: um toque, e a palavra seguinte fica escrita.</p>
+            <h3>Adivinha a continuação.</h3>
+            <p class="exemple" lang="lb"><span class="saisie">nach eng</span><span class="fleche" aria-hidden="true">→</span><span class="puce choisie">Kéier</span></p>
           </li>
           <li>
-            <p class="exemple" aria-hidden="true"><span class="saisie">schwatzen</span><span class="fleche">→</span><span class="puce choisie">schwätzen</span></p>
-            <h3>Põe os acentos no sítio</h3>
-            <p>Escreva sem se preocupar com o ä, o ë e o é: sugere a palavra bem escrita. Se preferir escrevê-los, cada um tem a sua tecla.</p>
+            <h3>Põe os acentos.</h3>
+            <p class="exemple" lang="lb"><span class="saisie">schwatzen</span><span class="fleche" aria-hidden="true">→</span><span class="puce choisie">schwätzen</span></p>
           </li>
           <li>
-            <p class="exemple" aria-hidden="true"><span class="saisie">Schueberfuer</span><span class="fleche">→</span><span class="puce choisie">Schueberfouer</span></p>
-            <h3>Corrige as gralhas</h3>
-            <p>Uma letra esquecida, uma letra a mais, uma tecla ao lado: a palavra certa aparece na mesma.</p>
+            <h3>Corrige as gralhas.</h3>
+            <p class="exemple" lang="lb"><span class="saisie">Schueberfuer</span><span class="fleche" aria-hidden="true">→</span><span class="puce choisie">Schueberfouer</span></p>
           </li>
           <li>
-            <p class="exemple" aria-hidden="true"><span class="saisie">gromperekichelcher</span><span class="fleche">→</span><span class="puce choisie">Gromperekichelcher</span></p>
-            <h3>Conhece a ortografia</h3>
-            <p>Os substantivos levam maiúscula, como manda a ortografia luxemburguesa, e as palavras longas escrevem-se com um toque. O teclado baseia-se no dicionário oficial da língua: não inventa nada, escolhe.</p>
+            <h3>Conhece as maiúsculas.</h3>
+            <p class="exemple" lang="lb"><span class="saisie">gromperekichelcher</span><span class="fleche" aria-hidden="true">→</span><span class="puce choisie">Gromperekichelcher</span></p>
           </li>
         </ul>
       </div>
@@ -386,21 +383,12 @@ p{margin:0}
     </div>
   </section>
 
-  <section class="bande" style="padding-top:0" aria-labelledby="t-dictee">
+  <section class="bande relief" aria-labelledby="t-dictee">
     <div class="enveloppe duo">
       <div>
         <h2 id="t-dictee">Fale luxemburguês, <span class="accent">ele escreve</span></h2>
-        <p class="chapo">Deixe de procurar a ortografia: diga a sua frase e o teclado escreve-a por si, com maiúsculas e pontuação.</p>
-        <ol class="etapes-dictee">
-          <li><span><strong>Toque no microfone</strong>, à direita das sugestões.</span></li>
-          <li><span><strong>Fale normalmente.</strong> O texto vai aparecendo enquanto fala, e o microfone fecha-se sozinho quando para.</span></li>
-          <li><span><strong>Releia</strong> e envie.</span></li>
-        </ol>
-        <p class="applis-intro">O microfone faz parte do teclado: acompanha-o em todo o lado onde escreve.</p>
-        <div class="applis" aria-label="Exemplos de aplicações">
-          <span>WhatsApp</span><span>SMS</span><span>E-mail</span><span>Facebook</span><span>Notas</span>
-        </div>
-        <p class="confiance"><strong>A sua voz só sai do telemóvel quando toca no microfone</strong>, para o serviço de reconhecimento de voz da Universidade do Luxemburgo, que a transforma em texto sem a guardar. Por isso, precisa de uma ligação à Internet para ditar. O que escreve no teclado fica no seu telemóvel.</p>
+        <p class="chapo">Toque no microfone, fale normalmente, releia. As maiúsculas e a pontuação já lá estão.</p>
+        <p class="confiance"><strong>A sua voz só sai do telemóvel quando toca no microfone</strong>, para a Universidade do Luxemburgo, que a transcreve sem a guardar. O que escreve no teclado fica no seu telemóvel.</p>
       </div>
       <figure class="dictee">
         <div class="cadre-gif">
@@ -412,68 +400,63 @@ p{margin:0}
     </div>
   </section>
 
-  <section class="bande cartes" aria-labelledby="t-cartes">
-    <div class="enveloppe duo">
-      <figure>
-        <img src="assets/accueil/cartes-eventail.png" width="964" height="598" loading="lazy"
-             alt="Três cartas em leque: Hond (cão) em bronze, Kuch (bolo) em prata, Kaz (gato) em ouro. Cada uma mostra um desenho diante de um lugar do país, a palavra, a sua classe, o seu significado em francês e uma frase de exemplo">
-      </figure>
-      <div>
-        <p class="surtitre-clair">Como bónus</p>
-        <h2 id="t-cartes">Cada palavra encontrada <span class="accent">torna-se uma carta</span></h2>
-        <p class="chapo">Sete pequenos jogos fazem-no descobrir palavras novas. Cada palavra ganha entra na sua caderneta, numa carta aberta sobre um lugar do país, e volta por si até a fixar.</p>
-        <div class="jeux" aria-label="Os sete jogos">
-          <span>Wuertsich <small>sopa de letras</small></span>
-          <span>Wuertmix <small>palavras baralhadas</small></span>
-          <span>Wuertriet <small>uma palavra em seis tentativas</small></span>
-          <span>Wuertlück <small>a palavra que falta</small></span>
-          <span>Zuelwuert <small>os números</small></span>
-          <span>Kräizwuert <small>palavras cruzadas</small></span>
-          <span>Wuertplaz <small>a grelha para preencher</small></span>
-        </div>
-        <p style="margin-top:22px"><a href="regle-du-jeu.html" hreflang="fr">As cartas também se jogam à mesa, a dois <small class="langue-fr" title="em francês">FR</small></a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="bande jeu-papier" aria-labelledby="t-jeu-papier">
-    <div class="enveloppe duo">
-      <div>
-        <p class="surtitre-clair">Pré-encomenda</p>
-        <h2 id="t-jeu-papier">Pré-encomende <span class="accent">o seu jogo de cartas</span></h2>
-        <p class="chapo">O Wuertduell é o luxemburguês que se aprende a jogar, a dois à volta de uma mesa.</p>
-        <ul class="atouts">
-          <li><strong>Palavras que ficam.</strong> Lê-as em voz alta, joga-as e memoriza-as.</li>
-          <li><strong>Uma coleção que continua no telemóvel.</strong> O código da caixa junta as suas cartas ao seu caderno na aplicação.</li>
-          <li><strong>Nada a pagar hoje.</strong> Reserve agora e pague só quando a impressão estiver a ser preparada.</li>
-        </ul>
-        <p class="offre">Quatro caixas de 54 cartas, <strong>9,90 € a caixa</strong>, ou <strong>34,90 € as quatro</strong>.</p>
-        <p class="liens"><a class="reserver" href="precommande-pt.html">Pré-encomendar o meu jogo</a>
-        <a href="regle-du-jeu.html" hreflang="fr">Ler as regras do jogo <small class="langue-fr" title="em francês">FR</small></a></p>
-      </div>
-      <figure>
-        <a class="vers-precommande" href="precommande-pt.html" aria-label="Ver as caixas e reservar">
-        <img src="assets/accueil/eventail-boite.webp" width="1400" height="898" loading="lazy"
-             alt="Maquete da caixa inicial do Wuertduell, aberta, em azul-noite e dourado. As suas 52 cartas estão abertas em meia-lua, com três cartas por cima: Hond (cão), spillen (jogar) e Kanéngchen (coelho)">
-        </a>
-        <figcaption>Uma maquete da caixa inicial e das suas 52 cartas.</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section class="bande magazines" aria-labelledby="t-magazines">
     <div class="enveloppe">
       <h2 id="t-magazines">As suas <span class="accent">revistas</span></h2>
       <p class="chapo">Dezasseis páginas para ler, escrever e recortar enquanto aprende luxemburguês. Grátis, com instruções em francês.</p>
+      <!-- Une couverture par série (enfants, A1, A2, B1) : la dernière parue. -->
       <div class="kiosque">
-        <a href="magazine.html#nouvel-an"><img src="magazine/wuertschatz-a1-hs2027-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">E gudde Rutsch!</strong><span>Edição especial 2027, nível A1 <small class="langue-fr" title="em francês">FR</small></span></a>
-        <a href="magazine.html#nouvel-an-enfants"><img src="magazine/wuertschatz-hs2027-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">D'Freedefeier</strong><span>Edição especial 2027, para crianças <small class="langue-fr" title="em francês">FR</small></span></a>
-        <a href="magazine.html#nouvel-an-a2"><img src="magazine/wuertschatz-a2-hs2027-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">E gudden Appetit!</strong><span>Edição especial 2027, nível A2 <small class="langue-fr" title="em francês">FR</small></span></a>
-        <a href="magazine.html#nouvel-an-b1"><img src="magazine/wuertschatz-b1-hs2027-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">Gutt Virsätz</strong><span>Edição especial 2027, nível B1 <small class="langue-fr" title="em francês">FR</small></span></a>
-        <a href="magazine.html#enfants"><img src="magazine/wuertschatz-n06-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">Um Séi</strong><span>Para crianças <small class="langue-fr" title="em francês">FR</small></span></a>
-        <a href="magazine.html#a1"><img src="magazine/wuertschatz-a1-n06-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">D'Vakanz</strong><span>Adultos, nível A1 <small class="langue-fr" title="em francês">FR</small></span></a>
-        <a href="magazine.html#a2"><img src="magazine/wuertschatz-a2-n06-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">Eis Fester</strong><span>Adultos, nível A2 <small class="langue-fr" title="em francês">FR</small></span></a>
-        <a href="magazine.html#b1"><img src="magazine/wuertschatz-b1-n06-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">Op der Rees</strong><span>Adultos, nível B1 <small class="langue-fr" title="em francês">FR</small></span></a>
+        <a href="magazine.html#nouvel-an"><img src="magazine/wuertschatz-a1-hs2027-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">E gudde Rutsch!</strong><span>Nível A1 <small class="langue-fr" title="em francês">FR</small></span></a>
+        <a href="magazine.html#nouvel-an-enfants"><img src="magazine/wuertschatz-hs2027-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">D'Freedefeier</strong><span>Para crianças <small class="langue-fr" title="em francês">FR</small></span></a>
+        <a href="magazine.html#nouvel-an-a2"><img src="magazine/wuertschatz-a2-hs2027-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">E gudden Appetit!</strong><span>Nível A2 <small class="langue-fr" title="em francês">FR</small></span></a>
+        <a href="magazine.html#nouvel-an-b1"><img src="magazine/wuertschatz-b1-hs2027-640.webp" width="640" height="906" loading="lazy" alt=""><strong lang="lb">Gutt Virsätz</strong><span>Nível B1 <small class="langue-fr" title="em francês">FR</small></span></a>
+      </div>
+      <p class="liens"><a class="second" href="magazine.html" hreflang="fr">Ver todas as revistas <small class="langue-fr" title="em francês">FR</small></a></p>
+    </div>
+  </section>
+
+  <!-- La vidéo de présentation. Rien n'est demandé à YouTube avant le premier
+       appui : jusque-là, ce n'est qu'une image du site (la 35e seconde de
+       assets/video-promotion-letzebuergesch-clavier-fr.mp4). Sans script, le
+       lien ouvre YouTube. -->
+  <section class="bande video" id="video" aria-labelledby="t-video">
+    <div class="enveloppe duo">
+      <div>
+        <h2 id="t-video">Descobrir tudo <span class="accent">em vídeo</span></h2>
+        <p class="chapo">O teclado, as cartas e as revistas, apresentados num minuto.</p>
+      </div>
+      <figure class="lecteur">
+        <div class="ecran">
+          <a class="lancer" href="https://www.youtube.com/shorts/JuzthAjQiPI" data-video="JuzthAjQiPI" data-titre="Vídeo de apresentação" aria-label="Ver o vídeo de apresentação, no YouTube, em francês">
+            <img src="assets/accueil/video-affiche.webp" width="720" height="1280" loading="lazy" alt="">
+            <span class="lecture" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="#fff"/></svg></span>
+          </a>
+        </div>
+        <figcaption>Toque para ver o vídeo do YouTube, em francês</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bande relief cartes" aria-labelledby="t-cartes">
+    <div class="enveloppe">
+      <h2 id="t-cartes">Cada palavra <span class="accent">torna-se uma carta</span></h2>
+      <div class="deux-cartes">
+        <div>
+          <img src="assets/accueil/cartes-eventail.png" width="964" height="598" loading="lazy"
+               alt="Três cartas em leque: Hond (cão) em bronze, Kuch (bolo) em prata, Kaz (gato) em ouro. Cada uma mostra um desenho diante de um lugar do país, a palavra, a sua classe, o seu significado em francês e uma frase de exemplo">
+          <h3>Na aplicação</h3>
+          <p>Sete pequenos jogos fazem-no descobrir palavras novas. Cada palavra ganha entra na sua caderneta e volta até a fixar.</p>
+        </div>
+        <div>
+          <a class="vers-precommande" href="precommande-pt.html" aria-label="Ver as caixas e reservar">
+          <img src="assets/accueil/eventail-boite.webp" width="1400" height="898" loading="lazy"
+               alt="Maquete da caixa inicial do Wuertduell, aberta, em azul-noite e dourado. As suas 52 cartas estão abertas em meia-lua, com três cartas por cima: Hond (cão), spillen (jogar) e Kanéngchen (coelho)">
+          </a>
+          <h3>À mesa, a dois</h3>
+          <p>Quatro caixas de 54 cartas, <strong>9,90 € a caixa</strong> ou <strong>34,90 € as quatro</strong>. Reserve agora e pague só quando a impressão estiver a ser preparada.</p>
+          <p class="liens"><a class="reserver" href="precommande-pt.html">Reservar sem pagar</a>
+          <a class="second" href="regle-du-jeu.html" hreflang="fr">Ler as regras do jogo <small class="langue-fr" title="em francês">FR</small></a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -482,22 +465,22 @@ p{margin:0}
     <div class="enveloppe">
       <h2 id="t-questions">As suas <span class="accent">perguntas</span></h2>
       <div class="questions">
-        <div class="question">
-          <h3>«O meu telemóvel sublinha as minhas palavras a vermelho.»</h3>
+        <details class="question" open>
+          <summary>«O meu telemóvel sublinha as minhas palavras a vermelho.»</summary>
           <p>Ative o corretor do teclado: as suas palavras luxemburguesas passam a ser reconhecidas nas mensagens, nas notas e nos e-mails.</p>
-        </div>
-        <div class="question">
-          <h3>«Misturo com francês.»</h3>
+        </details>
+        <details class="question">
+          <summary>«Misturo com francês.»</summary>
           <p>Ative «Sugestões em francês» nas definições do teclado: «ech hunn eng réunion muer» escreve-se sem mudar de teclado.</p>
-        </div>
-        <div class="question">
-          <h3>«O Android mostra-me um aviso.»</h3>
+        </details>
+        <details class="question">
+          <summary>«O Android mostra-me um aviso.»</summary>
           <p>Aparece para todos os teclados, sem exceção, no momento de os ativar. Este não envia nada do que escreve.</p>
-        </div>
-        <div class="question">
-          <h3>«Tenho um iPhone.»</h3>
+        </details>
+        <details class="question">
+          <summary>«Tenho um iPhone.»</summary>
           <p>Por agora, o teclado existe para Android. No iPhone ou no computador, experimente-o mais acima nesta página: toque numa letra do teclado de teste.</p>
-        </div>
+        </details>
       </div>
       <p style="margin-top:32px"><a href="faq.html" hreflang="fr">Todas as respostas <small class="langue-fr" title="em francês">FR</small></a></p>
     </div>
@@ -568,9 +551,29 @@ p{margin:0}
   <!-- mentions-asbl --><p class="mentions-asbl" style="margin:1em 0 0">LuxKeyb asbl · associação sem fins lucrativos · RCS Luxembourg F16068 · sede em Rambrouch</p><!-- /mentions-asbl -->
 </footer>
 <nav class="barre-actions" aria-label="Atalhos">
-  <a class="ba-installer" href="https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard&amp;hl=pt&amp;referrer=utm_source%3Dsite%26utm_medium%3Daccueil-pt%26utm_campaign%3Dbarre">Instalar a app</a>
-  <a class="ba-cartes" href="precommande-pt.html">Reservar as cartas</a>
+  <a class="ba-installer" href="https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard&amp;hl=pt&amp;referrer=utm_source%3Dsite%26utm_medium%3Daccueil-pt%26utm_campaign%3Dbarre">A app</a>
+  <a class="ba-magazines" href="magazine.html" hreflang="fr">Revistas</a>
+  <a class="ba-cartes" href="precommande-pt.html">As cartas</a>
 </nav>
+<script>
+/* La vidéo : le lecteur YouTube ne remplace l'image qu'au premier appui. */
+(function () {
+  var lien = document.querySelector('.lancer');
+  if (!lien) return;
+  lien.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var cadre = document.createElement('iframe');
+    cadre.src = 'https://www.youtube-nocookie.com/embed/' + lien.dataset.video + '?autoplay=1&playsinline=1&rel=0';
+    cadre.title = lien.dataset.titre;
+    cadre.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    cadre.referrerPolicy = 'strict-origin-when-cross-origin';
+    cadre.allowFullscreen = true;
+    lien.replaceWith(cadre);
+    cadre.focus();
+  });
+})();
+</script>
 <script>
 /* Sur téléphone, la barre du bas paraît dès que le haut de page est passé,
    et s'efface quand les boutons d'installation sont déjà à l'écran. */
