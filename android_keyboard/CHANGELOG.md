@@ -9,6 +9,15 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [78.5.0] - 2026-12-28
+
+### ✨ Nouveautés
+
+- **Tout le voyage d'un coup d'œil** : dans « Mon voyage », un trait fin au bord droit de la carte montre la route entière, jusqu'à la Gëlle Fra. En rouge, ce que vous avez fait ; en gris, ce qui vous attend ; le point rouge, c'est vous.
+- **Il se déplie quand vous en avez besoin** : faites défiler la carte ou touchez le trait, il s'élargit et montre la route, les six régions et l'endroit que vous regardez. Il se replie ensuite tout seul.
+- **Traversez le pays du bout du doigt** : touchez un endroit, la carte y glisse. Faites glisser le doigt, le nom de la région s'affiche. Touchez le point rouge, vous revenez à votre étape.
+- **Chaque étape gagnée se voit** : le trait rouge avance sous vos yeux jusqu'à la suivante.
+
 ## [78.4.0] - 2026-12-28
 
 ### ✨ Nouveautés
