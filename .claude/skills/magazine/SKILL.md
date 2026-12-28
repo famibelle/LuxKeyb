@@ -119,15 +119,21 @@ Le script contrôle les débordements, l'EPUB, la lecture des codes, le Flashcod
 
 **Mettre un nouveau numéro en ligne**, après l'accord de Medhi :
 
-1. `fabriquer.py --site`, qui copie aussi la couverture si elle a changé, puis appelle `feuilleter.py` : les seize pages en images dans `docs/magazine/pages/<numéro>/NN.webp` (A4 à 250 ppp, 3 à 5 Mo par numéro), et la liste `NUMEROS` de `docs/feuilleter.html`. Rien à écrire à la main dans cette page. L'option `--tel` ajoute `docs/magazine/tel/` (les blocs refaits à la largeur d'un téléphone, voir `telephone.js`), que le site ne lit pas encore. À la main, `carte-<mot>.webp`, et pour le B1 `ecoute.html` renommé `ecoute-b1-nNN.html` avec ses `sons/`.
+1. `fabriquer.py --site`, qui copie aussi la couverture si elle a changé, puis appelle `feuilleter.py` (les seize pages en images dans `docs/magazine/pages/<numéro>/NN.webp` (A4 à 250 ppp, 3 à 5 Mo par numéro) et `partager.py` (la liste `NUMEROS` de `docs/feuilleter.html`, et la page de partage `docs/feuilleter/<numéro>.html`, voir plus bas). Rien à écrire à la main dans ces pages, mais récrire d'abord la clé `site` de `numero.json` : `nouveau.py` y laisse les textes du numéro précédent. L'option `--tel` ajoute `docs/magazine/tel/` (les blocs refaits à la largeur d'un téléphone, voir `telephone.js`), que le site ne lit pas encore. À la main, `carte-<mot>.webp`, et pour le B1 `ecoute.html` renommé `ecoute-b1-nNN.html` avec ses `sons/`.
 2. `docs/magazine.html`, par `python3 magazine/publier.py <numéro>` : « Feuilleter » est le bouton principal, « Imprimer le PDF » et « Télécharger l'EPUB » viennent après. La fiche du numéro (section `#enfants`, `#a1`, `#a2` ou `#b1`), « Les cartes du numéro », et un lien vers le numéro précédent, qui reste en ligne à la même adresse.
 3. L'accueil dans **quatre fichiers** : `docs/index.html`, `de.html`, `en.html`, `pt.html` (couverture, titre, niveau, mention « FR » hors de la page française). Puis la date dans `docs/sitemap.xml`.
-4. Ouvrir ces pages dans Chromium, large et en 390 px : ni débordement, ni image cassée, ni lien mort. Dans `feuilleter.html#<numéro>`, essayer les deux boutons, le glissé du doigt, l'agrandissement et le retour.
+4. Ouvrir ces pages dans Chromium, large et en 390 px : ni débordement, ni image cassée, ni lien mort. Vérifier `python3 magazine/partager.py --verifier`. Dans `feuilleter/<numéro>.html`, essayer les deux boutons, le glissé du doigt, l'agrandissement et le retour.
 5. Pousser la branche, puis `main` si Medhi a dit oui, et attendre que le déploiement GitHub soit réussi. Si `main` a avancé, le fusionner dans la branche d'abord, sans jamais forcer.
 
 Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.py` doit annoncer comme différentes les seules pages voulues.
 
-**La page à feuilleter**, `docs/feuilleter.html`, est faite pour quelqu'un de peu à l'aise avec un téléphone : un lien, et la couverture s'affiche. La garder simple : deux boutons qui disent où ils mènent, un toucher pour agrandir, un bouton pour revenir. Ni menu, ni compte, ni réglage. `#a1-n03-5` ouvre à la page 5 : ces liens s'envoient, ne pas changer leur forme. En paysage à partir de 900 px, deux pages côte à côte.
+**La page à feuilleter**, `docs/feuilleter.html`, est faite pour quelqu'un de peu à l'aise avec un téléphone : un lien, et la couverture s'affiche. La garder simple : deux boutons qui disent où ils mènent, un toucher pour agrandir, un bouton pour revenir. Ni menu, ni compte, ni réglage, ni bouton de partage. En paysage à partir de 900 px, deux pages côte à côte.
+
+**L'aperçu d'un lien partagé** (WhatsApp, iMessage, Facebook) : ce qui suit un « # » n'est jamais envoyé au serveur, donc chaque numéro a sa petite page, `docs/feuilleter/a1-n03.html`, avec son titre, son résumé (`site.resume`, sinon `description`) et sa couverture en JPEG (moins de 600 Ko). Elle envoie aussitôt au lecteur, qui remet cette adresse dans la barre du navigateur.
+
+- Partager `feuilleter/a1-n03.html`, ou `feuilleter/a1-n03.html#5` pour la page 5. Les anciens liens, `feuilleter.html#a1-n03` et `feuilleter.html#a1-n03-5`, marchent toujours, sans le bon aperçu. Ces liens s'envoient : ne jamais changer ces formes, ni effacer une page.
+- `python3 magazine/partager.py` écrit ces pages, `--verifier` échoue si elles ne sont plus à jour. À relancer après toute retouche de `numero.json` ou d'une couverture ; `fabriquer.py --site` et `publier.py` le font.
+- Dans `docs/feuilleter.html`, toute adresse d'image ou de lien part de `BASE` : la barre du navigateur est dans `feuilleter/`, un chemin relatif y casserait.
 
 ## 8. Ce que Medhi a déjà tranché
 
@@ -166,6 +172,7 @@ Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
 | `nouveau.py`, `chercher.py`, `fabriquer.py` | Préparer, trouver la matière, fabriquer et contrôler |
 | `cartes.sh`, `clavier.js` | Dessiner une carte, mesurer le défi de l'application |
 | `pdf.js`, `epub.js`, `pages.js` | Appelés par `fabriquer.py` |
-| `feuilleter.py` | Les pages en images et la liste que lit `docs/feuilleter.html` |
+| `feuilleter.py` | Les pages en images que lit `docs/feuilleter.html` |
+| `partager.py` | La liste des numéros du lecteur, et une page par numéro pour l'aperçu des liens partagés |
 | `telephone.js` | La même page refaite à la largeur d'un téléphone, bloc par bloc |
 | `A-RELIRE.md`, `LIEUX.md` | Phrases à relire, sources des lieux |

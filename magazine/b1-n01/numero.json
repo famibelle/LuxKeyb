@@ -1,4 +1,7 @@
 {
   "titre": "Wuertschatz B1, n° 1 : Une rue sans voitures",
-  "description": "Magazine gratuit pour discuter en luxembourgeois, niveau B1."
+  "description": "Magazine gratuit pour discuter en luxembourgeois, niveau B1.",
+  "site": {
+    "couverture": "un vélo rouge sur les pavés, devant l'ascenseur du Pfaffenthal"
+  }
 }
