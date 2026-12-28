@@ -127,8 +127,9 @@ sans téléphone ni émulateur, depuis `android_keyboard/` :
 
 - `promo_wierderbuch/` : recherches recadrées à 1233 × 1500, fiches entières ;
 - `promo_wuertmix/` : recadré à 1233 × 1700. « Famill », sur une rangée ;
-- `promo_ecrans/` : le clavier (`clavier_NN.webp`, une image par touche,
-  recadrée à partir de y = 1410, et `clavier.txt`, la place de chaque touche),
+- `promo_ecrans/` : le clavier (`clavier_NN.webp`, une image par geste,
+  recadrée à partir de y = 1410, et `clavier.txt`, la place de chaque geste ;
+  un mot est touché dès que le clavier le propose),
   le voyage (y de 330 à 2173), et trois films à 30 i/s : `fuedem.mp4`
   (1232 × 1960), `sachet.mp4` et `carte.mp4` (822 × 1460, à partir de l'image
   80 pour la carte).

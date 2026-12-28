@@ -1,25 +1,16 @@
-0 -1 -1 
-1 291 2199 E
-2 506 2511 Ec
-3 615 2355 Ech
-4 513 2667 Ech 
-5 184 2355 Ech s
-6 831 2199 Ech si
-7 836 2511 Ech sin
-8 836 2511 Ech sinn
-9 513 2667 Ech sinn 
-10 939 2199 Ech sinn o
-11 1047 2199 Ech sinn op
-12 513 2667 Ech sinn op 
-13 291 2355 Ech sinn op d
-14 291 2199 Ech sinn op de
-15 399 2199 Ech sinn op der
-16 513 2667 Ech sinn op der 
-17 184 2355 Ech sinn op der s
-18 506 2511 Ech sinn op der sc
-19 615 2355 Ech sinn op der sch
-20 723 2199 Ech sinn op der schu
-21 291 2199 Ech sinn op der schue
-22 726 2511 Ech sinn op der schueb
-puce 339 2034
-23 -1 -1 Ech sinn op der Schueberfouer 
+0 -1 -1 touche
+1 291 2199 touche E
+2 506 2511 touche Ec
+3 251 2034 puce Ech
+4 184 2355 touche Ech s
+5 251 2034 puce Ech sinn
+6 939 2199 touche Ech sinn o
+7 251 2034 puce Ech sinn op
+8 198 2034 puce Ech sinn op der
+9 184 2355 touche Ech sinn op der s
+10 506 2511 touche Ech sinn op der sc
+11 615 2355 touche Ech sinn op der sch
+12 723 2199 touche Ech sinn op der schu
+13 291 2199 touche Ech sinn op der schue
+14 726 2511 touche Ech sinn op der schueb
+15 339 2034 puce Ech sinn op der Schueberfouer

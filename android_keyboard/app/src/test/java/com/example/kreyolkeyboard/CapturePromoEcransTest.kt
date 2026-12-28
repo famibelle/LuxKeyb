@@ -179,7 +179,7 @@ class CapturePromoEcransTest {
             val e = IntArray(2).also { ecran.getLocationInWindow(it) }
             val x = if (doigt == null) -1 else o[0] - e[0] + doigt.width / 2
             val y = if (doigt == null) -1 else o[1] - e[1] + doigt.height / 2
-            journal.append("$n $x $y ${champ.text}\n")
+            journal.append("$n $x $y touche ${champ.text}\n")
             capturer(ecran, "clavier_%02d".format(n++))
         }
         fun touche(cle: String): View = vues(clavier).first { it.tag == cle && it.isShown && it.width > 0 }
@@ -195,20 +195,38 @@ class CapturePromoEcransTest {
             // Les propositions se calculent sur un autre fil.
             repeat(12) { attendre(48); Thread.sleep(12) }
         }
-        photo(null)
-        for (c in "Ech sinn op der schueb") {
-            val v = touche(c.lowercase())
-            appuyer(v)
-            photo(v)
+        /** Le mot est-il proposé, et entier à l'écran ? */
+        fun puce(mot: String): View? = vues(clavier).filterIsInstance<TextView>().firstOrNull {
+            val r = android.graphics.Rect()
+            it.isShown && it.tag == null && it.text.toString() == mot && it.getGlobalVisibleRect(r) && r.width() == it.width
         }
-        assertEquals("Ech sinn op der schueb", champ.text.toString())
-        val puce = vues(clavier).filterIsInstance<TextView>().first { it.isShown && it.text.toString() == "Schueberfouer" }
-        val o = IntArray(2).also { puce.getLocationInWindow(it) }
-        val e = IntArray(2).also { ecran.getLocationInWindow(it) }
-        journal.append("puce ${o[0] - e[0] + puce.width / 2} ${o[1] - e[1] + puce.height / 2}\n")
-        appuyer(puce)
+        // On tape comme on doit s'en servir : le mot est touché dès qu'il est
+        // proposé, parfois avant sa première lettre.
+        val phrase = "Ech sinn op der Schueberfouer"
         photo(null)
-        assertEquals("Ech sinn op der Schueberfouer", champ.text.toString().trim())
+        for (mot in phrase.split(" ")) {
+            var ecrit = 0
+            while (true) {
+                val p = puce(mot)
+                if (p != null) {
+                    val o = IntArray(2).also { p.getLocationInWindow(it) }
+                    val e = IntArray(2).also { ecran.getLocationInWindow(it) }
+                    val x = o[0] - e[0] + p.width / 2
+                    val y = o[1] - e[1] + p.height / 2
+                    appuyer(p)
+                    photo(null)
+                    // Le doigt se voit sur la puce, donc sur l'image d'avant.
+                    journal.setLength(journal.trimEnd().lastIndexOf('\n') + 1)
+                    journal.append("${n - 1} $x $y puce ${champ.text}\n")
+                    break
+                }
+                assertTrue("« $mot » n'est jamais proposé", ecrit < mot.length)
+                val v = touche(mot[ecrit++].lowercase())
+                appuyer(v)
+                photo(v)
+            }
+        }
+        assertEquals(phrase, champ.text.toString().trim())
         File(dossier, "ecrans/clavier.txt").writeText(journal.toString())
     }
 

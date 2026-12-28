@@ -58,16 +58,12 @@ def doigt(im, x, y, r=60, a=1.0):
     return Image.alpha_composite(im.convert("RGBA"), c).convert("RGB")
 
 
-# Le clavier : une image par touche, et l'endroit de chaque touche.
+# Le clavier : une image par geste, où il a lieu, et si c'est une proposition.
 HAUT_CLAVIER = 1410
-TOUCHES, PUCE = [], None
+TOUCHES = []
 for _l in (ECRANS / "clavier.txt").read_text().splitlines():
     _m = _l.split()
-    if _m[0] == "puce":
-        PUCE = int(_m[1]), int(_m[2]) - HAUT_CLAVIER
-    else:
-        TOUCHES.append((int(_m[1]), int(_m[2]) - HAUT_CLAVIER))
-TOUCHES[-1] = PUCE
+    TOUCHES.append((int(_m[1]), int(_m[2]) - HAUT_CLAVIER, _m[3] == "puce"))
 # Fuedem : où est le doigt, image par image.
 TRAIT = [tuple(map(int, l.split()[1:])) for l in (ECRANS / "fuedem.txt").read_text().splitlines()]
 
@@ -104,12 +100,14 @@ BASCULE = 3.0
 
 @functools.lru_cache(None)
 def temps_frappe():
-    n = len(TOUCHES)
     ts, t = [0.0], 0.12
-    for i in range(1, n):
+    for i in range(1, len(TOUCHES)):
         ts.append(t)
-        # n-2 : « schueb » écrit et « Schueberfouer » proposé ; n-1 : choisi
-        t += 1.3 if i == n - 2 else 0.21
+        if i + 1 < len(TOUCHES) and TOUCHES[i + 1][2]:
+            # le temps de lire la proposition ; davantage pour le mot long
+            t += 1.0 if i + 1 == len(TOUCHES) - 1 else 0.62
+        else:
+            t += 0.33 if TOUCHES[i][2] else 0.24
     return ts
 
 
@@ -117,12 +115,17 @@ def f_frappe(t):
     ts = temps_frappe()
     i = int(np.searchsorted(ts, t, side="right")) - 1
     # le doigt arrive un peu avant que la proposition soit prise
-    prend = ts[-1] - 0.18 <= t < ts[-1]
-    pose = prend or (0 < i < len(ts) - 1 and t < ts[i] + 0.13)
+    prend = i + 1 < len(ts) and TOUCHES[i + 1][2] and t >= ts[i + 1] - 0.3
+    pose = prend or (i > 0 and not TOUCHES[i][2] and t < ts[i] + 0.13)
 
     def dessine():
         im = Image.open(ECRANS / f"clavier_{i:02d}.webp").convert("RGB")
-        return doigt(im, *(PUCE if prend else TOUCHES[i]), 58) if pose else im
+        if not pose:
+            return im
+        x, y, _ = TOUCHES[i + prend]
+        if prend:       # sur le rouge d'une proposition, le bleu seul se perd
+            ImageDraw.Draw(im).ellipse((x - 68, y - 68, x + 68, y + 68), outline="white", width=11)
+        return doigt(im, x, y, 58)
     return (i, pose, prend), dessine
 
 
