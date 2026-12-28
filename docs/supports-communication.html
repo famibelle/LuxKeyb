@@ -102,8 +102,8 @@ a{color:var(--sea);}
 .support.paysage img{flex-basis:210px;width:210px;}
 .support.etroit img{flex-basis:110px;width:110px;}
 .support .body{flex:1 1 auto;min-width:0;}
-/* Le Reel est vertical (9:16) : la vidéo se lit sur place, sans son, la
-   musique s'ajoute dans Instagram au moment de publier. */
+/* Les vidéos sont verticales (9:16) et se lisent sur place ; la musique
+   s'ajoute au moment de publier. */
 .support video{flex:0 0 150px;width:150px;height:auto;aspect-ratio:9/16;border:1px solid var(--line);border-radius:8px;background:#fff;}
 @media (max-width:520px){.support{flex-direction:column;}.support img,.support.paysage img,.support video{width:100%;max-width:280px;flex:none;}.support.etroit img{max-width:170px;}}
 </style>
@@ -141,8 +141,8 @@ a{color:var(--sea);}
     le QR code de la fiche Google Play : on le scanne, on installe.
     Ils existent aussi en luxembourgeois, en allemand, en anglais et en
     portugais, les langues de l'application. Pour les stands, un kakemono de
-    85 × 200 cm est prêt à faire imprimer. Pour les réseaux sociaux, une
-    courte vidéo verticale et des annonces Reddit sont prêtes à publier.
+    85 × 200 cm est prêt à faire imprimer. Pour les réseaux sociaux, deux
+    vidéos verticales et des annonces Reddit sont prêtes à publier.
   </p>
 </header>
 
@@ -207,11 +207,29 @@ a{color:var(--sea);}
     </div>
   </div>
 
+  <div class="card" id="video-promotion">
+    <div class="support">
+      <video src="assets/video-promotion-letzebuergesch-clavier-fr.mp4" poster="assets/supports-video-promotion-1.jpg" controls playsinline preload="none" aria-label="Vidéo verticale de 58 secondes présentant l'application"></video>
+      <div class="body">
+        <h3>🎬 Vidéo de promotion</h3>
+        <p class="meta">58 secondes, format vertical, en français · Instagram, Facebook, TikTok, groupes WhatsApp</p>
+        <p>Toute l'application en une minute : les mots proposés, la dictée,
+        le dictionnaire, les jeux et leurs cartes, le Wuertduell autour d'une
+        table, le voyage à travers le pays et les deux magazines. On y entend
+        les sons de l'application : ajoutez la musique de votre choix au moment
+        de publier.</p>
+        <div class="actions">
+          <a class="btn primary" href="assets/video-promotion-letzebuergesch-clavier-fr.mp4" download>⬇️ Télécharger la vidéo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="card">
     <div class="support">
       <video src="assets/reel-letzebuergesch-clavier-fr.mp4" poster="assets/supports-reel-1.jpg" controls playsinline preload="none" aria-label="Vidéo verticale de 25 secondes présentant le clavier"></video>
       <div class="body">
-        <h3>🎬 Vidéo pour Instagram</h3>
+        <h3>🎬 Vidéo courte pour Instagram</h3>
         <p class="meta">25 secondes, format vertical · Reel Instagram, story, statut WhatsApp, TikTok</p>
         <p>Le clavier en action : les mots proposés, la dictée, le dictionnaire,
         les jeux et le carnet, puis comment le trouver sur Google Play. La vidéo
