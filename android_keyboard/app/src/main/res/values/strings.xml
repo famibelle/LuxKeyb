@@ -272,7 +272,6 @@
     <string name="citation">“%1$s”</string>
     <string name="carte_meme_famille">Same family: %1$s</string>
     <!-- Idée 1 de IDEES-CARTES.md : l'onglet de stade, la ligne sous le nom, le médaillon de la carte de base. -->
-    <string name="carte_stade_mot">WORD</string>
     <string name="carte_stade_forme">FORM</string>
     <string name="carte_forme_de">Form of: %1$s</string>
     <string name="carte_base_ouvrir">Open the card “%1$s”</string>
@@ -1216,6 +1215,8 @@
     <string name="chemin_titre">My journey</string>
     <string name="chemin_etape_region">Stage %1$d · %2$s</string>
     <string name="chemin_sous_titre">Your journey across Luxembourg</string>
+    <string name="chemin_mini">The whole journey</string>
+    <string name="chemin_mini_ici">Back to the current stage</string>
     <string name="chemin_trouvailles">Hidden cards: %1$d found out of %2$d</string>
     <string name="chemin_progres">Level %1$d of %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Levels across the country, one region per world.</string>

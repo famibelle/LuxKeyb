@@ -15,7 +15,7 @@ import json, re, shutil, subprocess, sys, tempfile, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import cv2, numpy as np
-import feuilleter
+import feuilleter, partager
 M = Path(__file__).resolve().parent; SITE = M.parent / 'docs/magazine'
 VERSION = '5.2.1'; CACHE = Path.home() / '.cache/epubcheck'; JAR = CACHE / f'epubcheck-{VERSION}/epubcheck.jar'
 def lance(*c):
@@ -109,10 +109,11 @@ if __name__ == '__main__':
                 if tel: print('\n'.join('  ' + x for x in pages_telephone(nom, tmp)))
                 print('  copié dans docs/magazine/')
                 publie = True
-    # La liste que lit l'application se refait d'après ce qui est publié : tenue
-    # à la main, elle vieillirait au premier numéro suivant.
+    # Les listes que lisent le lecteur et l'application se refont d'après ce qui est publié : tenues
+    # à la main, elles vieilliraient au premier numéro suivant.
     if publie:
-        feuilleter.liste()
+        print('\n== liens à partager (docs/feuilleter/)')
+        rate |= not partager.main()
         code, t = lance('python3', M / 'asset_appli.py')
         print('\n== liste de l\'application : ' + ('À CORRIGER' if code else 'à jour'))
         print('\n'.join('  ' + l for l in t.splitlines()))

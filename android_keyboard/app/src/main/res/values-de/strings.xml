@@ -268,7 +268,6 @@
     <string name="citation">„%1$s“</string>
     <string name="carte_meme_famille">Gleiche Familie: %1$s</string>
     <!-- Idée 1 de IDEES-CARTES.md : l'onglet de stade, la ligne sous le nom, le médaillon de la carte de base. -->
-    <string name="carte_stade_mot">WORT</string>
     <string name="carte_stade_forme">FORM</string>
     <string name="carte_forme_de">Form von: %1$s</string>
     <string name="carte_base_ouvrir">Karte „%1$s“ öffnen</string>
@@ -1207,6 +1206,8 @@
     <string name="chemin_titre">Meine Reise</string>
     <string name="chemin_etape_region">Etappe %1$d · %2$s</string>
     <string name="chemin_sous_titre">Ihre Reise durch Luxemburg</string>
+    <string name="chemin_mini">Die ganze Reise</string>
+    <string name="chemin_mini_ici">Zurück zur aktuellen Etappe</string>
     <string name="chemin_trouvailles">Versteckte Karten: %1$d von %2$d gefunden</string>
     <string name="chemin_progres">Level %1$d von %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Level quer durchs Land, eine Region pro Welt.</string>

@@ -61,7 +61,7 @@ DEPOT = "https://github.com/famibelle/LuxKeyb"
 # l'API des releases ; une version nouvelle n'est annoncée ici qu'une fois sa
 # release construite, elle a donc toujours la sienne.
 VERSIONS_SANS_RELEASE = {
-    "66.0.0", "61.0.0", "50.0.0", "49.0.1", "49.0.0", "48.0.0", "47.0.0",
+    "78.3.0", "66.0.0", "61.0.0", "50.0.0", "49.0.1", "49.0.0", "48.0.0", "47.0.0",
     "44.0.1", "44.0.0", "43.0.0", "42.2.1", "42.2.0", "41.0.0", "39.2.0",
     "39.1.0", "39.0.0", "37.7.4", "37.7.3", "37.7.2", "30.2.0", "26.3.0",
     "22.7.0", "22.6.1", "22.5.3", "22.5.0", "10.9.3",

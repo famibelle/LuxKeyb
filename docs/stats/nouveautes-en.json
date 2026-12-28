@@ -1,9 +1,59 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.3.0",
+ "derniere_version": "78.4.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.4.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The card's landscape continues behind the text",
+       "texte": "Open a card in Mäi Carnet and its corner of Luxembourg appears around the translation, in the card's own colour. The text keeps its light panel and is as easy to read as before."
+      },
+      {
+       "titre": "The rarer the card, the richer the drawing",
+       "texte": "Very pale on a common card, painted on an uncommon one, finely engraved on a rare one, outlined in gold on a very rare one."
+      },
+      {
+       "titre": "The cards you have already won get it too",
+       "texte": "Nothing to do, just open them. The picture you share shows the same scenery."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "The top of the card is clearer",
+       "texte": "The “WORD” label is gone, because the type of word is already written under its name. The “FORM” label stays, and the stone showing the number of letters is now fully visible."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_carte_decor_7840.webp",
+     "alt": "Four open cards side by side. 1. “Auto”, common, pewter frame: the Pafendall lift, repeated very pale around the text. 2. “Camion”, uncommon, bronze frame: the red bridge, painted in light brown. 3. “Mound”, rare, silver frame: a meadow and its sheep, in green, with engraved outlines. 4. “Ameis”, very rare, gold frame: the rooftops of the city, in purple, with golden outlines.",
+     "legende": "Four cards, from common to very rare: the landscape continues behind the text."
+    }
+   ],
+   "image": "Screenshots/lux_carte_decor_7840.webp",
+   "image_alt": "Four open cards side by side. 1. “Auto”, common, pewter frame: the Pafendall lift, repeated very pale around the text. 2. “Camion”, uncommon, bronze frame: the red bridge, painted in light brown. 3. “Mound”, rare, silver frame: a meadow and its sheep, in green, with engraved outlines. 4. “Ameis”, very rare, gold frame: the rooftops of the city, in purple, with golden outlines.",
+   "image_legende": "Four cards, from common to very rare: the landscape continues behind the text.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.4.0"
+  },
   {
    "version": "78.3.0",
    "date": "2026-12-28",
@@ -43,8 +93,7 @@
    ],
    "image": "Screenshots/lux_chemin_saisons_7830.webp",
    "image_alt": "The same piece of map four times, stages 15 to 18 in the Éislek along the Sûre. Top left spring, in pale young greens; top right summer, in full greens; bottom left autumn, where the trees turn gold, copper and rust while others stay green; bottom right winter, in greys and browns capped with snow, with a few conifers still dark.",
-   "image_legende": "The same path in spring, summer, autumn and winter.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.3.0"
+   "image_legende": "The same path in spring, summer, autumn and winter."
   },
   {
    "version": "78.2.0",
@@ -203,56 +252,6 @@
    "image_alt": "Three screens of the game Wuertlück. 1. A Luxembourgish sentence with a gap, and four words to choose from below. 2. The word “Mammendag” is found: it sits in green in the sentence, and the French translation appears below, with “fête des Mères” in green. The “Next sentence” button gradually empties. 3. The word “Sonndeg” has been tapped: it lights up in orange, as does “dimanche” in the translation, and the clock has stopped.",
    "image_legende": "The sentence, its translation, then the meaning of a word you tap.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.0.0"
-  },
-  {
-   "version": "77.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Your journey takes the whole page",
-       "texte": "The map of the stages now opens inside “Mäi Lëtzebuergesch”, with your current level on a band above it. Your figures, the word of the day and your word lists stay within reach, behind the band."
-      },
-      {
-       "titre": "The map turns to night when you do",
-       "texte": "As the day ends, the landscape dims, the buzzards go to sleep and glow-worms light up along the path. The way already walked is lined with small lanterns, the stage you are on shines like a lamp, the town lights its windows and the moon runs on the water. The hour follows the country's own: night falls around 5.15 p.m. in mid-December and around 9.30 p.m. in mid-June."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "A level started from the map keeps its difficulty",
-       "texte": "Opened from the journey, the game sometimes started without its goal and gave back no stars."
-      },
-      {
-       "titre": "What moves on the map is in its place",
-       "texte": "The buzzards, the boats and the glints on the water were drawn slightly too high against the landscape."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_nuit_7720.webp",
-     "alt": "The same journey map twice, by day on the left and by night on the right. 1. By day: a pale path winds between green trees, stages 8 to 12 carry their stars, the ÉISLEK region sign stands at the top. 2. By night: the landscape is deep blue, small lanterns line the way already walked, the current stage shines like a lamp, green dots light up in the grass, and the panel at the bottom has turned to dark paper.",
-     "legende": "The same map at noon and after nightfall."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_nuit_7720.webp",
-   "image_alt": "The same journey map twice, by day on the left and by night on the right. 1. By day: a pale path winds between green trees, stages 8 to 12 carry their stars, the ÉISLEK region sign stands at the top. 2. By night: the landscape is deep blue, small lanterns line the way already walked, the current stage shines like a lamp, green dots light up in the grass, and the panel at the bottom has turned to dark paper.",
-   "image_legende": "The same map at noon and after nightfall.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.2.0"
   }
  ]
 }

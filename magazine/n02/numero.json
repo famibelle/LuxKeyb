@@ -1,4 +1,7 @@
 {
   "titre": "Wuertschatz n° 2 : Iessen!",
-  "description": "Le magazine mensuel pour jouer en luxembourgeois, pour les enfants. Numéro 2, février 2027 : les mots de la cuisine."
+  "description": "Le magazine mensuel pour jouer en luxembourgeois, pour les enfants. Numéro 2, février 2027 : les mots de la cuisine.",
+  "site": {
+    "couverture": "une grande marmite rouge sur une table à carreaux, avec un chat et un chien, devant les maisons du Grund"
+  }
 }
