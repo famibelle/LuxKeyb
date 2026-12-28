@@ -1,4 +1,4 @@
-"""La vidéo de promotion : 57 s, 1080x1920, 30 i/s.
+"""La vidéo de promotion : 58 s, 1080x1920, 30 i/s.
 
 Scénario validé le 2026-12-28 : clavier, dictée, Wierderbuch, jeux, pochette,
 Wuertduell, voyage, magazines. Tous les écrans sont dessinés par le code de
@@ -330,11 +330,11 @@ class Wuertduell(SansTéléphone):
 
 # 8. Le voyage (`promo_voyage/`) : la carte est une image des progrès. À chaque
 # halte, une saison plus loin, le voyageur en dit un peu plus.
-VOYAGE, HAUT_VOYAGE = 8.4, 400
+VOYAGE, HAUT_VOYAGE = 8.9, 400
 # (début, fin, niveau au début, niveau à la fin)
 HALTES = ((0, 1.45, 1, 1.55), (2.15, 3.55, 11, 11.55), (4.25, 5.75, 21, 21.55), (6.45, 7.0, 35.55, 36))
 BULLES = ((0.3, 1.4), (2.2, 3.5), (4.3, 5.7), (6.6, 99))
-ARRIVÉE = 7.1
+ARRIVÉE = 6.9
 
 
 @functools.lru_cache(None)
@@ -351,7 +351,7 @@ class Voyage(SansTéléphone):
         if a <= 0:
             return im
         c = Image.new("RGBA", (W, 200))
-        bloc_texte(ImageDraw.Draw(c), 0, "Avancez\nà votre rythme", police(76, True), BLEU, 82)
+        bloc_texte(ImageDraw.Draw(c), 0, "Suivez vos progrès\ndans l'application", police(76, True), BLEU, 82)
         im = im.convert("RGBA")
         poser(im, c, (0, self.textes[0][1] + 200 + dy), a)
         return im.convert("RGB")
