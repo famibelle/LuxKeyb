@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "80.0.0",
+ "derniere_version": "81.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "81.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Jogue, uma carta rara espera por si",
+       "texte": "Cada jogo terminado enche uma barra. Quando está cheia, o seu próximo pacote traz uma carta rara e, uma vez em cada quatro, uma carta muito rara."
+      },
+      {
+       "titre": "Todos os níveis contam",
+       "texte": "Mesmo jogando só em « Fácil », ganha cartas raras e muito raras. « Normal » e « Difícil » enchem a barra mais depressa."
+      },
+      {
+       "titre": "Aprender também conta",
+       "texte": "Uma palavra aprendida na Caixa de Leitner faz avançar a barra."
+      },
+      {
+       "titre": "Nada se perde",
+       "texte": "A barra nunca desce, mesmo depois de uma pausa. Vê-a no fim de cada jogo e no topo da sua coleção; toque nela para saber como se enche."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
+     "alt": "Três ecrãs lado a lado. 1. O fim de um jogo de Fuedem, três estrelas e uma barra quase cheia: « Faltam 3 pontos para uma carta rara ». 2. Um pacote aberto numa carta rara com moldura de prata, Monolog, monólogo. 3. Um pacote aberto numa carta muito rara com moldura de ouro, Skrupel, escrúpulo.",
+     "legende": "A barra enche-se a cada jogo, depois a carta rara chega no seu pacote."
+    }
+   ],
+   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
+   "image_alt": "Três ecrãs lado a lado. 1. O fim de um jogo de Fuedem, três estrelas e uma barra quase cheia: « Faltam 3 pontos para uma carta rara ». 2. Um pacote aberto numa carta rara com moldura de prata, Monolog, monólogo. 3. Um pacote aberto numa carta muito rara com moldura de ouro, Skrupel, escrúpulo.",
+   "image_legende": "A barra enche-se a cada jogo, depois a carta rara chega no seu pacote.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
+  },
   {
    "version": "80.0.0",
    "date": "2026-12-28",
@@ -217,47 +259,6 @@
    "image_alt": "Quatro cartas abertas lado a lado. 1. « Auto », comum, moldura de estanho: o elevador do Pafendall, repetido muito pálido à volta do texto. 2. « Camion », pouco comum, moldura de bronze: a ponte vermelha, pintada em castanho claro. 3. « Mound », rara, moldura de prata: um prado com ovelhas, em verde, de contornos gravados. 4. « Ameis », muito rara, moldura de ouro: os telhados da cidade, em violeta, de contornos dourados.",
    "image_legende": "Quatro cartas, da comum à muito rara: a paisagem continua por trás do texto.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.4.0"
-  },
-  {
-   "version": "78.3.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O mapa da viagem segue as quatro estações",
-       "texte": "Os rebentos novos da primavera, os verdes cheios do verão, o ouro e a ferrugem do outono, as árvores nuas e a neve do inverno."
-      },
-      {
-       "titre": "A mudança faz-se em desvanecimento",
-       "texte": "Dia após dia: nada muda de repente, e o mapa de 1 de março ainda se parece um pouco com o de fevereiro."
-      },
-      {
-       "titre": "No outono, cada árvore muda ao seu ritmo",
-       "texte": "Uma passa a ouro enquanto a vizinha ainda resiste, e as coníferas ficam verdes todo o inverno."
-      },
-      {
-       "titre": "A neve não cai da mesma maneira em toda a parte",
-       "texte": "O Éislek e o Minett ficam brancos antes das encostas do Mosela."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_saisons_7830.webp",
-     "alt": "Quatro vezes o mesmo pedaço do mapa, as etapas 15 a 18 no Éislek ao longo do Sûre. Em cima à esquerda a primavera, em verdes novos e claros; em cima à direita o verão, em verdes cheios; em baixo à esquerda o outono, onde as árvores passam a ouro, cobre e ferrugem enquanto outras ficam verdes; em baixo à direita o inverno, em castanhos acinzentados cobertos de neve, com algumas coníferas ainda escuras.",
-     "legende": "O mesmo caminho na primavera, no verão, no outono e no inverno."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_saisons_7830.webp",
-   "image_alt": "Quatro vezes o mesmo pedaço do mapa, as etapas 15 a 18 no Éislek ao longo do Sûre. Em cima à esquerda a primavera, em verdes novos e claros; em cima à direita o verão, em verdes cheios; em baixo à esquerda o outono, onde as árvores passam a ouro, cobre e ferrugem enquanto outras ficam verdes; em baixo à direita o inverno, em castanhos acinzentados cobertos de neve, com algumas coníferas ainda escuras.",
-   "image_legende": "O mesmo caminho na primavera, no verão, no outono e no inverno."
   }
  ]
 }

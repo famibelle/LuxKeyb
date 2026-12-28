@@ -1,5 +1,37 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "81.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Spielen Sie, eine seltene Karte wartet auf Sie",
+            "texte": "Jedes beendete Spiel füllt eine Anzeige. Ist sie voll, steckt in Ihrem nächsten Päckchen eine seltene Karte, und jedes vierte Mal eine sehr seltene."
+          },
+          {
+            "titre": "Alle Stufen zählen",
+            "texte": "Auch wer nur auf „Leicht“ spielt, gewinnt seltene und sehr seltene Karten. „Normal“ und „Schwer“ füllen die Anzeige schneller."
+          },
+          {
+            "titre": "Auch Lernen bringt Punkte",
+            "texte": "Ein in der Lernkartei gelerntes Wort bringt die Anzeige voran."
+          },
+          {
+            "titre": "Nichts geht verloren",
+            "texte": "Die Anzeige sinkt nie, auch nicht nach einer Pause. Sie sehen sie am Ende jedes Spiels und oben in Ihrer Sammlung; tippen Sie darauf, um zu erfahren, wie sie sich füllt."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme nebeneinander. 1. Das Ende einer Partie Fuedem, drei Sterne und ein fast voller Balken: „Noch 3 Punkte bis zu einer seltenen Karte“. 2. Ein Päckchen mit einer seltenen Karte im Silberrahmen, Monolog. 3. Ein Päckchen mit einer sehr seltenen Karte im Goldrahmen, Skrupel.",
+        "legende": "Die Anzeige füllt sich mit jedem Spiel, dann steckt die seltene Karte in Ihrem Päckchen."
+      }
+    ]
+  },
   "80.0.0": {
     "intro": "",
     "sections": [

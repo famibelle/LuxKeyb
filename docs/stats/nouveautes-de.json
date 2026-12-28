@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "80.0.0",
+ "derniere_version": "81.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "81.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Spielen Sie, eine seltene Karte wartet auf Sie",
+       "texte": "Jedes beendete Spiel füllt eine Anzeige. Ist sie voll, steckt in Ihrem nächsten Päckchen eine seltene Karte, und jedes vierte Mal eine sehr seltene."
+      },
+      {
+       "titre": "Alle Stufen zählen",
+       "texte": "Auch wer nur auf „Leicht“ spielt, gewinnt seltene und sehr seltene Karten. „Normal“ und „Schwer“ füllen die Anzeige schneller."
+      },
+      {
+       "titre": "Auch Lernen bringt Punkte",
+       "texte": "Ein in der Lernkartei gelerntes Wort bringt die Anzeige voran."
+      },
+      {
+       "titre": "Nichts geht verloren",
+       "texte": "Die Anzeige sinkt nie, auch nicht nach einer Pause. Sie sehen sie am Ende jedes Spiels und oben in Ihrer Sammlung; tippen Sie darauf, um zu erfahren, wie sie sich füllt."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
+     "alt": "Drei Bildschirme nebeneinander. 1. Das Ende einer Partie Fuedem, drei Sterne und ein fast voller Balken: „Noch 3 Punkte bis zu einer seltenen Karte“. 2. Ein Päckchen mit einer seltenen Karte im Silberrahmen, Monolog. 3. Ein Päckchen mit einer sehr seltenen Karte im Goldrahmen, Skrupel.",
+     "legende": "Die Anzeige füllt sich mit jedem Spiel, dann steckt die seltene Karte in Ihrem Päckchen."
+    }
+   ],
+   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
+   "image_alt": "Drei Bildschirme nebeneinander. 1. Das Ende einer Partie Fuedem, drei Sterne und ein fast voller Balken: „Noch 3 Punkte bis zu einer seltenen Karte“. 2. Ein Päckchen mit einer seltenen Karte im Silberrahmen, Monolog. 3. Ein Päckchen mit einer sehr seltenen Karte im Goldrahmen, Skrupel.",
+   "image_legende": "Die Anzeige füllt sich mit jedem Spiel, dann steckt die seltene Karte in Ihrem Päckchen.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
+  },
   {
    "version": "80.0.0",
    "date": "2026-12-28",
@@ -217,47 +259,6 @@
    "image_alt": "Vier geöffnete Karten nebeneinander. 1. „Auto“, häufig, Zinnrahmen: der Aufzug im Pafendall, sehr blass rund um den Text wiederholt. 2. „Camion“, ungewöhnlich, Bronzerahmen: die rote Brücke, in hellem Braun gemalt. 3. „Mound“, selten, Silberrahmen: eine Wiese mit Schafen, in Grün, mit gravierten Umrissen. 4. „Ameis“, sehr selten, Goldrahmen: die Dächer der Stadt, in Violett, mit goldenen Umrissen.",
    "image_legende": "Vier Karten, von häufig bis sehr selten: Die Landschaft geht hinter dem Text weiter.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.4.0"
-  },
-  {
-   "version": "78.3.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Die Reisekarte folgt den vier Jahreszeiten",
-       "texte": "Die jungen Triebe des Frühlings, das satte Grün des Sommers, Gold und Rost des Herbstes, die kahlen Bäume und der Schnee des Winters."
-      },
-      {
-       "titre": "Der Wechsel geschieht als langsame Überblendung",
-       "texte": "Tag für Tag: nichts springt um, und die Karte am 1. März sieht noch ein wenig aus wie im Februar."
-      },
-      {
-       "titre": "Im Herbst färbt sich jeder Baum in seinem Tempo",
-       "texte": "Der eine wird golden, während der Nachbar noch hält, und die Nadelbäume bleiben den ganzen Winter grün."
-      },
-      {
-       "titre": "Der Schnee fällt nicht überall gleich",
-       "texte": "Éislek und Minett werden weiß, bevor es die Moselhänge werden."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_saisons_7830.webp",
-     "alt": "Viermal derselbe Ausschnitt der Karte, die Etappen 15 bis 18 im Éislek entlang der Sauer. Oben links der Frühling in hellen jungen Grüntönen; oben rechts der Sommer in sattem Grün; unten links der Herbst, wo die Bäume golden, kupfern und rostrot werden, während andere grün bleiben; unten rechts der Winter in Grau- und Brauntönen mit Schneehauben und einigen dunkel gebliebenen Nadelbäumen.",
-     "legende": "Derselbe Weg im Frühling, im Sommer, im Herbst und im Winter."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_saisons_7830.webp",
-   "image_alt": "Viermal derselbe Ausschnitt der Karte, die Etappen 15 bis 18 im Éislek entlang der Sauer. Oben links der Frühling in hellen jungen Grüntönen; oben rechts der Sommer in sattem Grün; unten links der Herbst, wo die Bäume golden, kupfern und rostrot werden, während andere grün bleiben; unten rechts der Winter in Grau- und Brauntönen mit Schneehauben und einigen dunkel gebliebenen Nadelbäumen.",
-   "image_legende": "Derselbe Weg im Frühling, im Sommer, im Herbst und im Winter."
   }
  ]
 }

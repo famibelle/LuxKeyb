@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "80.0.0",
+ "derniere_version": "81.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "81.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Play, and a rare card is waiting for you",
+       "texte": "Every game you finish fills a gauge. When it is full, your next pack holds a rare card, and one time in four a very rare card."
+      },
+      {
+       "titre": "Every level counts",
+       "texte": "Even if you only play on “Easy”, you win rare and very rare cards. “Normal” and “Hard” fill the gauge faster."
+      },
+      {
+       "titre": "Learning pays too",
+       "texte": "A word fully learned in the Leitner box moves the gauge forward."
+      },
+      {
+       "titre": "Nothing is lost",
+       "texte": "The gauge never goes down, even after a break. You see it at the end of every game and at the top of your collection; touch it to find out how it fills up."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
+     "alt": "Three screens side by side. 1. The end of a game of Fuedem, three stars, and a bar that is almost full: “3 more points until a rare card”. 2. A pack opened on a rare card with a silver frame, Monolog, monologue. 3. A pack opened on a very rare card with a gold frame, Skrupel, scruple.",
+     "legende": "The gauge fills up with every game, then the rare card arrives in your pack."
+    }
+   ],
+   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
+   "image_alt": "Three screens side by side. 1. The end of a game of Fuedem, three stars, and a bar that is almost full: “3 more points until a rare card”. 2. A pack opened on a rare card with a silver frame, Monolog, monologue. 3. A pack opened on a very rare card with a gold frame, Skrupel, scruple.",
+   "image_legende": "The gauge fills up with every game, then the rare card arrives in your pack.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
+  },
   {
    "version": "80.0.0",
    "date": "2026-12-28",
@@ -217,47 +259,6 @@
    "image_alt": "Four open cards side by side. 1. “Auto”, common, pewter frame: the Pafendall lift, repeated very pale around the text. 2. “Camion”, uncommon, bronze frame: the red bridge, painted in light brown. 3. “Mound”, rare, silver frame: a meadow and its sheep, in green, with engraved outlines. 4. “Ameis”, very rare, gold frame: the rooftops of the city, in purple, with golden outlines.",
    "image_legende": "Four cards, from common to very rare: the landscape continues behind the text.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.4.0"
-  },
-  {
-   "version": "78.3.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The journey map follows the four seasons",
-       "texte": "The young shoots of spring, the full greens of summer, the gold and rust of autumn, the bare trees and the snow of winter."
-      },
-      {
-       "titre": "The change happens as a slow fade",
-       "texte": "Day after day: nothing switches over at once, and the map on 1 March still looks a little like February's."
-      },
-      {
-       "titre": "In autumn each tree turns at its own pace",
-       "texte": "One goes to gold while its neighbour still holds out, and the conifers stay green all winter."
-      },
-      {
-       "titre": "Snow does not fall the same everywhere",
-       "texte": "The Éislek and the Minett turn white before the slopes of the Moselle."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_saisons_7830.webp",
-     "alt": "The same piece of map four times, stages 15 to 18 in the Éislek along the Sûre. Top left spring, in pale young greens; top right summer, in full greens; bottom left autumn, where the trees turn gold, copper and rust while others stay green; bottom right winter, in greys and browns capped with snow, with a few conifers still dark.",
-     "legende": "The same path in spring, summer, autumn and winter."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_saisons_7830.webp",
-   "image_alt": "The same piece of map four times, stages 15 to 18 in the Éislek along the Sûre. Top left spring, in pale young greens; top right summer, in full greens; bottom left autumn, where the trees turn gold, copper and rust while others stay green; bottom right winter, in greys and browns capped with snow, with a few conifers still dark.",
-   "image_legende": "The same path in spring, summer, autumn and winter."
   }
  ]
 }

@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "81.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
+        "alt": "Trois écrans côte à côte. 1. La fin d'une partie de Fuedem, trois étoiles, et une barre presque pleine : « Encore 3 points avant une carte rare ». 2. Une pochette ouverte sur une carte rare au cadre d'argent, Monolog, monologue. 3. Une pochette ouverte sur une carte très rare au cadre d'or, Skrupel, scrupule.",
+        "legende": "La jauge se remplit à chaque partie, puis la carte rare arrive dans votre pochette."
+      }
+    ]
+  },
   "80.0.0": {
     "images": [
       {

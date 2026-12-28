@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "80.0.0",
+ "derniere_version": "81.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "81.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Jouez, une carte rare vous attend",
+       "texte": "Chaque partie finie remplit une jauge. Quand elle est pleine, votre prochaine pochette contient une carte rare, et une fois sur quatre une carte très rare."
+      },
+      {
+       "titre": "Tous les niveaux comptent",
+       "texte": "Même en jouant seulement en « Facile », vous gagnez des cartes rares et très rares. « Normal » et « Difficile » remplissent la jauge plus vite."
+      },
+      {
+       "titre": "Apprendre rapporte aussi",
+       "texte": "Un mot acquis dans la Boîte de Leitner fait avancer la jauge."
+      },
+      {
+       "titre": "Rien ne se perd",
+       "texte": "La jauge ne redescend jamais, même après une pause. Vous la voyez à la fin de chaque partie et en haut de votre carnet ; touchez-la pour savoir comment elle se remplit."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
+     "alt": "Trois écrans côte à côte. 1. La fin d'une partie de Fuedem, trois étoiles, et une barre presque pleine : « Encore 3 points avant une carte rare ». 2. Une pochette ouverte sur une carte rare au cadre d'argent, Monolog, monologue. 3. Une pochette ouverte sur une carte très rare au cadre d'or, Skrupel, scrupule.",
+     "legende": "La jauge se remplit à chaque partie, puis la carte rare arrive dans votre pochette."
+    }
+   ],
+   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
+   "image_alt": "Trois écrans côte à côte. 1. La fin d'une partie de Fuedem, trois étoiles, et une barre presque pleine : « Encore 3 points avant une carte rare ». 2. Une pochette ouverte sur une carte rare au cadre d'argent, Monolog, monologue. 3. Une pochette ouverte sur une carte très rare au cadre d'or, Skrupel, scrupule.",
+   "image_legende": "La jauge se remplit à chaque partie, puis la carte rare arrive dans votre pochette.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
+  },
   {
    "version": "80.0.0",
    "date": "2026-12-28",
@@ -217,47 +259,6 @@
    "image_alt": "Quatre cartes ouvertes côte à côte. 1. « Auto », commune, cadre d'étain : l'ascenseur du Pafendall, repris très pâle autour du texte. 2. « Camion », peu commune, cadre de bronze : le pont rouge, peint en brun clair. 3. « Mound », rare, cadre d'argent : un pré et ses moutons, en vert, aux contours gravés. 4. « Ameis », très rare, cadre d'or : les toits de la ville, en violet, aux contours dorés.",
    "image_legende": "Quatre cartes, de la commune à la très rare : le paysage se prolonge derrière le texte.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.4.0"
-  },
-  {
-   "version": "78.3.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "La carte du voyage suit les quatre saisons",
-       "texte": "Les jeunes pousses du printemps, les verts pleins de l'été, l'or et la rouille de l'automne, les arbres nus et la neige de l'hiver."
-      },
-      {
-       "titre": "Le changement se fait en fondu",
-       "texte": "Jour après jour : rien ne bascule d'un coup, et la carte d'un 1er mars ressemble encore un peu à celle de février."
-      },
-      {
-       "titre": "En automne, chaque arbre vire à son rythme",
-       "texte": "L'un passe à l'or quand son voisin résiste encore, et les résineux restent verts tout l'hiver."
-      },
-      {
-       "titre": "La neige ne tombe pas partout pareil",
-       "texte": "L'Éislek et le Minett blanchissent avant les coteaux de la Moselle."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_saisons_7830.webp",
-     "alt": "Quatre fois le même morceau de carte, les étapes 15 à 18 de l'Éislek le long de la Sûre. En haut à gauche le printemps, en jeunes verts clairs ; en haut à droite l'été, en verts pleins ; en bas à gauche l'automne, où les arbres virent à l'or, au cuivre et à la rouille tandis que d'autres restent verts ; en bas à droite l'hiver, en bruns gris coiffés de neige, avec quelques résineux restés sombres.",
-     "legende": "Le même chemin, au printemps, en été, en automne et en hiver."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_saisons_7830.webp",
-   "image_alt": "Quatre fois le même morceau de carte, les étapes 15 à 18 de l'Éislek le long de la Sûre. En haut à gauche le printemps, en jeunes verts clairs ; en haut à droite l'été, en verts pleins ; en bas à gauche l'automne, où les arbres virent à l'or, au cuivre et à la rouille tandis que d'autres restent verts ; en bas à droite l'hiver, en bruns gris coiffés de neige, avec quelques résineux restés sombres.",
-   "image_legende": "Le même chemin, au printemps, en été, en automne et en hiver."
   }
  ]
 }

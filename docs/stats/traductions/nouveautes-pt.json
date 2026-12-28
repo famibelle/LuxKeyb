@@ -1,5 +1,37 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "81.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Jogue, uma carta rara espera por si",
+            "texte": "Cada jogo terminado enche uma barra. Quando está cheia, o seu próximo pacote traz uma carta rara e, uma vez em cada quatro, uma carta muito rara."
+          },
+          {
+            "titre": "Todos os níveis contam",
+            "texte": "Mesmo jogando só em « Fácil », ganha cartas raras e muito raras. « Normal » e « Difícil » enchem a barra mais depressa."
+          },
+          {
+            "titre": "Aprender também conta",
+            "texte": "Uma palavra aprendida na Caixa de Leitner faz avançar a barra."
+          },
+          {
+            "titre": "Nada se perde",
+            "texte": "A barra nunca desce, mesmo depois de uma pausa. Vê-a no fim de cada jogo e no topo da sua coleção; toque nela para saber como se enche."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três ecrãs lado a lado. 1. O fim de um jogo de Fuedem, três estrelas e uma barra quase cheia: « Faltam 3 pontos para uma carta rara ». 2. Um pacote aberto numa carta rara com moldura de prata, Monolog, monólogo. 3. Um pacote aberto numa carta muito rara com moldura de ouro, Skrupel, escrúpulo.",
+        "legende": "A barra enche-se a cada jogo, depois a carta rara chega no seu pacote."
+      }
+    ]
+  },
   "80.0.0": {
     "intro": "",
     "sections": [
