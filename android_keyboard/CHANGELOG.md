@@ -9,6 +9,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [78.2.0] - 2026-12-28
+
+### ✨ Nouveautés
+
+- **Chaque bête a sa saison sur la carte du voyage** : l'hirondelle s'en va au début d'octobre et revient en avril, le machaon et la demoiselle ne volent que de mai à septembre. La buse et le martin-pêcheur, eux, restent toute l'année : l'hiver n'est jamais vide.
+- **Les grues traversent la carte à l'automne** : du 10 octobre au 25 novembre, une volée passe en formation dans le ciel, de temps en temps, et s'en va.
+- **Les vers luisants éclairent les nuits de mai à septembre**.
+
+### 🐛 Corrections
+
+- **Les oiseaux volent enfin dans le bon sens** : ils partaient d'un quart de tour de travers.
+
 ## [78.1.1] - 2026-12-28
 
 ### 🐛 Corrections

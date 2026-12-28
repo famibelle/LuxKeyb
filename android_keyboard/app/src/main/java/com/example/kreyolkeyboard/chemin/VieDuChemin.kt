@@ -150,13 +150,18 @@ internal class VieDuChemin(context: Context) : View(context) {
             // prennent leur place. Pas sur les trottoirs de la ville :
             // elle a ses fenêtres et son tram.
             if (!nuit) faune(canvas, carte, ordinal, haut, bas)
-            if (nuit && ordinal != 5) versLuisants(canvas, carte, ordinal, haut, bas)
+            if (nuit && ordinal != 5 && Calendrier.vole(Calendrier.Bete.VER_LUISANT)) {
+                versLuisants(canvas, carte, ordinal, haut, bas)
+            }
         }
         feuilles.forEach { dessinerFeuille(canvas, it) }
         clairDeLune(false)
         // Les cachettes brillent de leur propre lumière, à toute heure.
         cachettes(canvas, carte, haut, bas)
         canvas.restore()
+        // Les grues sont dans le ciel, pas sur la carte : elles ne défilent
+        // pas avec elle.
+        grues(canvas, carte, haut)
 
         if (anime) postInvalidateOnAnimation()
     }
@@ -479,9 +484,61 @@ internal class VieDuChemin(context: Context) : View(context) {
         when (ordinal) {
             0 -> buses(canvas, carte, haut, bas)
             1 -> martinPecheur(canvas, carte, haut, bas)
-            2 -> demoiselles(canvas, carte, haut, bas)
-            3 -> machaons(canvas, carte, haut, bas)
-            4, 5 -> hirondelles(canvas, carte, ordinal, haut, bas)
+            2 -> if (Calendrier.vole(Calendrier.Bete.JOFFER)) {
+                demoiselles(canvas, carte, haut, bas)
+            }
+            3 -> if (Calendrier.vole(Calendrier.Bete.PAIPERLEK)) {
+                machaons(canvas, carte, haut, bas)
+            }
+            4, 5 -> if (Calendrier.vole(Calendrier.Bete.SCHMUEWEL)) {
+                hirondelles(canvas, carte, ordinal, haut, bas)
+            }
+        }
+    }
+
+    /**
+     * La volée de grues de l'automne : elle entre par le haut à droite,
+     * traverse en biais et s'en va par le bas à gauche, en vingt-deux
+     * secondes, puis plus rien pendant deux minutes.
+     *
+     * Elle passe **dans le ciel** : elle ne suit pas le défilement de la
+     * carte, parce qu'on ne fait pas défiler le ciel en faisant glisser le
+     * sol. C'est aussi pour cela qu'elle est dessinée hors du repère de la
+     * carte, et la seule bête dans ce cas.
+     *
+     * De jour seulement : les grues migrent aussi de nuit, mais une volée
+     * grise sur une carte éteinte n'est plus une volée, c'est une tache. Rien
+     * ne passe non plus sur un nom de lieu : l'oiseau disparaît derrière,
+     * comme derrière un nuage, et la formation se referme aussitôt.
+     */
+    private fun grues(canvas: Canvas, carte: VueChemin, haut: Float) {
+        if (nuit || !Calendrier.vole(Calendrier.Bete.KRANECH)) return
+        val cycle = temps % 120f
+        if (cycle > 22f) return
+        val u = cycle / 22f
+        val teteX = width * (1.22f - 1.62f * u)
+        val teteY = height * (-0.12f + 0.92f * u)
+        val dx = -1.62f * width
+        val dy = 0.92f * height
+        val cap = Volants.cap(dx, dy)
+        // Le repère de la formation : le long du vol, et de travers.
+        val norme = kotlin.math.sqrt(dx * dx + dy * dy)
+        val avantX = dx / norme
+        val avantY = dy / norme
+        for (k in 0 until 9) {
+            val rang = (k + 1) / 2
+            val aile = if (k % 2 == 0) 1f else -1f
+            // Chacun un peu en arrière et sur le côté de celui qui précède,
+            // avec le flottement qui empêche le V d'être un dessin.
+            // Le V est largement ouvert, presque cinquante degrés de
+            // demi-angle : plus serré, la formation se lit comme une file.
+            val recul = rang * 20f * d + Volants.errance(temps * 0.7f, k * 0.31f) * 5f * d
+            val ecart = aile * rang * 23f * d + Volants.errance(temps * 0.6f, k * 0.53f) * 4f * d
+            val x = teteX - avantX * recul - avantY * ecart
+            val y = teteY - avantY * recul + avantX * ecart
+            if (x < -40f * d || x > width + 40f * d) continue
+            if (carte.poseSurLaCarte(x, y + haut)) continue
+            volants.grue(canvas, x, y, cap, temps, k * 0.42f)
         }
     }
 
