@@ -86,14 +86,16 @@ class CaptureCheminTest {
         vueChemin.javaClass.getDeclaredMethod("choisir", Int::class.java).apply { isAccessible = true }
             .invoke(vueChemin, niveau.numero)
         appeler(vueChemin, "jouer")
-        avancer(300)
+        // La demande se lit tout de suite : dès que l'onglet Spiller paraît,
+        // son hub la consomme pour ouvrir le jeu.
         assertEquals(niveau.jeu.nom, activite.jeuDemande)
         assertEquals(SettingsActivity.TAB_STATS, activite.ongletDOrigine)
-
-        val hub = SettingsActivity.GamesFragment()
-        activite.supportFragmentManager.beginTransaction()
-            .add(android.R.id.content, hub, "hub").commitNow()
         avancer(1_500)
+
+        // Le hub est celui que le pager a réveillé : en ajouter un second à la
+        // main ne trouverait plus de demande à honorer.
+        val hub = activite.supportFragmentManager.fragments
+            .filterIsInstance<SettingsActivity.GamesFragment>().first()
         val jeu = hub.childFragmentManager.fragments.single()
         assertTrue(jeu is SettingsActivity.CrosswordFragment)
         val difficulte = jeu.javaClass.getDeclaredMethod("getDifficulte").apply { isAccessible = true }
