@@ -84,15 +84,19 @@ enum class WordDirection {
     DIAGONAL_UP_LEFT
 }
 
-enum class WordSearchDifficulty {
-    EASY,      // 6x6, 4 mots, horizontal/vertical seulement
-    NORMAL,    // 8x8, 6 mots, + diagonales
-    HARD,      // 10x10, 8 mots, toutes directions + mots inversés
-    EXPERT     // 12x12, 10 mots, mots qui se croisent
+/**
+ * Les trois niveaux (81.1.0) : le côté de la grille, le nombre de mots et leurs
+ * directions. Neuf cases au plus : à dix, une case ferait moins de 27 dp sur un
+ * petit téléphone, trop peu pour un doigt.
+ */
+enum class WordSearchDifficulty(val cote: Int, val mots: Int, val directions: List<WordDirection>) {
+    EASY(6, 4, listOf(WordDirection.HORIZONTAL, WordDirection.VERTICAL)),
+    NORMAL(8, 5, EASY.directions + listOf(WordDirection.DIAGONAL_DOWN_RIGHT, WordDirection.DIAGONAL_DOWN_LEFT)),
+    HARD(9, 7, NORMAL.directions + listOf(WordDirection.HORIZONTAL_REVERSE, WordDirection.VERTICAL_REVERSE))
 }
 
 /**
- * Les mots de Wuertsich, tirés du vivier du LOD (73.1.0).
+ * Les mots de Wuertsich, pris dans le vivier du LOD (73.1.0).
  */
 object WordSearchThemes {
 
@@ -104,8 +108,9 @@ object WordSearchThemes {
      * clavier : 79 % de ses formes sont au-delà du rang 9 000, et la grille
      * cachait surtout des noms de lieux, des formes conjuguées rares et des
      * mots que personne n'apprend. Le vivier ne garde que des noms, verbes,
-     * adjectifs et adverbes du LOD, glosés et illustrés d'un exemple ; le
-     * tirage y reste uniforme, sans palier à annoncer.
+     * adjectifs et adverbes du LOD, glosés et illustrés d'un exemple. Depuis
+     * la 81.1.0, [WordSearchGenerator] y tire selon le niveau
+     * ([com.example.kreyolkeyboard.carnet.Repartition]).
      *
      * Le filtre par la traduction n'est pas cosmétique : la grille affiche la
      * glose à côté de chaque mot à trouver, et un mot sans glose y laisserait

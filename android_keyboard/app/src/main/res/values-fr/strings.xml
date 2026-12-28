@@ -536,7 +536,7 @@
     <string name="sa_chargement">⏳ Chargement...</string>
     <string name="sa_nouvelle_grille_2">🔄 Nouvelle Grille</string>
     <string name="sa_mots_trouver">📝 Mots à trouver :</string>
-    <string name="wuertsich_regle">Retrouvez dans la grille les mots de la liste : faites glisser le doigt de leur première à leur dernière lettre. Ils se lisent de gauche à droite, de haut en bas ou en diagonale vers le bas. Chaque mot trouvé rejoint votre carnet.</string>
+    <string name="wuertsich_regle">Retrouvez dans la grille les mots de la liste : faites glisser le doigt de leur première à leur dernière lettre. En Facile, ils se lisent de gauche à droite ou de haut en bas ; Normal ajoute les diagonales vers le bas, et Difficile en cache aussi à l\'envers. Chaque mot trouvé rejoint votre carnet.</string>
     <string name="wuertsich_trouve">trouvé</string>
     <string name="wuertsich_indice">💡 Indice · %d</string>
     <string name="wuertsich_indice_regle">Les indices : %d par grille. Un indice entoure la première lettre d\'un mot qui reste à trouver ; ce mot rapporte alors la moitié de ses points, mais rejoint votre carnet comme les autres.</string>
@@ -1189,10 +1189,9 @@
     <string name="joker_regle_nombres">Joker : %1$d bonnes réponses d\'affilée vous donnent un joker. Il retire deux mauvaises orthographes de la question en cours. Vous n\'en tenez qu\'un à la fois, et il s\'arrête à la fin de la partie.</string>
     <string name="combo_regle_mots">Combo : à 2 mots trouvés d\'affilée, chaque mot vaut 2 points de combo, à 4 il en vaut 3. Passer un mot vide la jauge, sans rien faire perdre.</string>
     <string name="bonus_regle_mots">Bonus surprise : après chaque mot trouvé, une chance sur 5 de gagner un bonus. Une chance sur 20 qu\'un brillant se pose sur la carte du mot, trois sur 20 que le mot compte double. Le hasard ne change jamais la rareté d\'une carte : elle reste celle du mot.</string>
-    <string name="etoiles_regle_mots" formatted="false">Étoiles : une étoile à partir de la moitié des mots trouvés, deux à partir de 80 %, trois quand tous les mots sont trouvés. Votre meilleur résultat s\'affiche sous la barre de progression. Bouquet final : la série en cours à la fin de la partie rapporte un point par mot trouvé d\'affilée.</string>
-    <string name="etoiles_meilleur">Meilleur résultat : %s</string>
+    <string name="etoiles_regle_mots" formatted="false">Étoiles : une étoile à partir de la moitié des mots trouvés, deux à partir de 80 %, trois quand tous les mots sont trouvés. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bouquet final : la série en cours à la fin de la partie rapporte un point par mot trouvé d\'affilée.</string>
     <string name="etoiles_record_simple">⭐ Nouveau record : %s</string>
-    <string name="etoiles_regle_essais">Étoiles : trois si vous trouvez le mot en 3 essais ou moins, deux en 4 ou 5, une au 6ᵉ. Série : les mots trouvés d\'affilée, d\'une partie à l\'autre ; un mot manqué la remet à zéro, une pause jamais.</string>
+    <string name="etoiles_regle_essais">Étoiles : trois si vous trouvez le mot en 3 essais ou moins, deux en 4 ou 5, une au 6ᵉ. Série : les mots trouvés d\'affilée, d\'une partie à l\'autre ; un mot manqué la remet à zéro, une pause jamais. Votre meilleur résultat s\'affiche sur le bouton de la difficulté.</string>
     <string name="serie_en_cours">🔥 Série : %1$d · record : %2$d</string>
     <string name="serie_record">⭐ Nouveau record de série : %d</string>
     <string name="bonus_chances_brillant">🎁 Mot trouvé : ✨ brillant 1 sur %d</string>
@@ -1200,6 +1199,7 @@
     <string name="etoiles_regle_grille">Étoiles : trois pour une grille sans mot rempli de travers, deux avec un ou deux, une au-delà. Une grille dont la solution a été affichée n\'en donne pas. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bonus surprise : chaque mot trouvé a une chance sur 20 de recevoir un brillant sur sa carte.</string>
     <string name="etoiles_regle_wuertplaz">Étoiles : trois pour une grille finie sans reprendre un mot, deux avec une ou deux reprises, une au-delà. Une grille dont la solution a été affichée n\'en donne pas. Votre meilleur résultat s\'affiche sur le bouton de la difficulté. Bonus surprise : chaque mot verrouillé a une chance sur 20 de recevoir un brillant sur sa carte.</string>
     <string name="wuertplaz_glisser_regle">Vous pouvez aussi glisser un mot du doigt jusqu\'à sa place : les emplacements où il peut aller s\'éclairent en chemin.</string>
+    <string name="niveaux_regle">Les niveaux : Facile garde surtout les mots qu\'on apprend en premier, Normal ajoute les mots de tous les jours, Difficile en glisse de plus rares.</string>
     <string name="wuertmix_regle">Remettez les lettres dans l\'ordre : le mot se vérifie seul dès que sa dernière lettre est posée. S\'il n\'est pas juste, les lettres reviennent, sans pénalité, et l\'on réessaie. Le mot suivant arrive seul ; touchez le tapis pour l\'appeler plus tôt.</string>
     <string name="wuertriet_indice_donne">💡 Le mot commence par %1$s.</string>
     <string name="wuertriet_indice_regle">L\'indice : un par partie. Il donne la première lettre du mot, en vert parmi les lettres jouées, et l\'écrit en tête de la rangée en cours.</string>
@@ -1214,7 +1214,6 @@
     <string name="chemin_retour">‹  Mon voyage</string>
     <string name="chemin_niveau">Niveau %1$d · %2$s</string>
     <string name="chemin_objectif">Objectif : une partie en %s, avec au moins une étoile.</string>
-    <string name="chemin_objectif_simple">Objectif : une partie, avec au moins une étoile.</string>
     <string name="chemin_ferme">Gagnez une étoile au niveau %d pour ouvrir celui-ci.</string>
     <string name="chemin_jouer">Jouer</string>
     <string name="chemin_rejouer">Rejouer</string>
@@ -1223,7 +1222,6 @@
     <string name="chemin_monde_ferme">%1$s · s\'ouvre après le niveau %2$d</string>
     <string name="chemin_regle">Chaque niveau est une partie d\'un jeu, à une difficulté donnée. Une étoile ouvre le niveau suivant ; rejouez un niveau quand vous voulez pour en gagner plus. Hors du chemin, tous les jeux restent ouverts.</string>
     <string name="chemin_objectif_theme">Objectif : %1$d mots du thème « %2$s », en %3$s.</string>
-    <string name="chemin_objectif_theme_simple">Objectif : %1$d mots du thème « %2$s ».</string>
     <string name="chemin_en_jeu">🗺️ Niveau %1$d · %2$s : %3$d / %4$d</string>
     <string name="chemin_objectif_atteint">Objectif atteint !</string>
     <string name="chemin_niveau_reussi">Niveau %d réussi !</string>
@@ -1297,6 +1295,6 @@
     <string name="jauge_tres_rare_prete">💎 Une carte très rare vous attend dans votre prochaine pochette</string>
     <string name="pochette_rare_gagnee">★ Carte rare gagnée</string>
     <string name="pochette_tres_rare_gagnee">✦ Carte très rare gagnée</string>
-    <string name="jauge_regle">Chaque partie finie remplit la jauge, quel que soit le niveau :\n\n• Facile, et jeux sans niveau : 1 point par étoile\n• Normal : 1 point par étoile, plus 1\n• Difficile : 2 points par étoile\n• Wuertsich : 1 point par grille finie\n• Un mot acquis dans la Boîte de Leitner : 2 points\n\nTous les %1$d points, la carte surprise de votre pochette est une carte rare. Une fois sur %2$d, elle est très rare.\n\nLa jauge ne redescend jamais, même si vous arrêtez de jouer un moment. Elle prend jusqu\'à %3$d points par jour.</string>
+    <string name="jauge_regle">Chaque partie finie remplit la jauge, quel que soit le niveau :\n\n• Facile : 1 point par étoile\n• Normal : 1 point par étoile, plus 1\n• Difficile : 2 points par étoile\n• Wuertsich : 1, 2 ou 3 points par grille finie, selon le niveau\n• Un mot acquis dans la Boîte de Leitner : 2 points\n\nTous les %1$d points, la carte surprise de votre pochette est une carte rare. Une fois sur %2$d, elle est très rare.\n\nLa jauge ne redescend jamais, même si vous arrêtez de jouer un moment. Elle prend jusqu\'à %3$d points par jour.</string>
     <string name="jauge_du_jour">Points du jour : %1$d sur %2$d.</string>
 </resources>

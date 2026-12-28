@@ -7,7 +7,7 @@ import com.example.kreyolkeyboard.fuedem.FuedemData.Reglage
 import com.example.kreyolkeyboard.fuedem.FuedemSession
 import com.example.kreyolkeyboard.fuedem.MotJouable
 import com.example.kreyolkeyboard.fuedem.Roue
-import com.example.kreyolkeyboard.fuedem.Tranche
+import com.example.kreyolkeyboard.carnet.Tranche
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith

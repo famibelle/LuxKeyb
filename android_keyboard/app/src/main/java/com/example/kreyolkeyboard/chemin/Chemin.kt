@@ -59,12 +59,12 @@ object Chemin {
      * d'étoiles. Wuertriet et Wuertsich n'y sont pas : le premier compte ses
      * étoiles au mot, le second n'en donne pas.
      */
-    enum class JeuDuChemin(val nom: String, val prefixe: String, val aDesDifficultes: Boolean = true) {
+    enum class JeuDuChemin(val nom: String, val prefixe: String) {
         WUERTLUECK("Wuertlück", "wuertlueck"),
         KRAIZWUERT("Kräizwuert", "kraizwuert"),
         ZUELWUERT("Zuelwuert", "zuelwuert"),
         WUERTPLAZ("Wuertplaz", "wuertplaz"),
-        WUERTMIX("Wuertmix", "wuertmix", aDesDifficultes = false)
+        WUERTMIX("Wuertmix", "wuertmix")
     }
 
     /** Les difficultés, dans l'ordre des trois boutons de chaque jeu. */
@@ -84,7 +84,7 @@ object Chemin {
         val theme: String? = null
     ) {
         /** La clé d'étoiles que le jeu note à la fin d'une partie de ce niveau. */
-        val cle: String get() = if (jeu.aDesDifficultes) jeu.prefixe + "_" + palier.nomCle else jeu.prefixe
+        val cle: String get() = jeu.prefixe + "_" + palier.nomCle
     }
 
     const val PAR_MONDE = 6
@@ -234,7 +234,7 @@ object Chemin {
      * chemin : 1 facile, 2 normal, 3 difficile, comme les `level` des jeux.
      */
     fun difficulteDemandee(ctx: Context, prefixe: String): Int? =
-        enCours(ctx)?.takeIf { it.jeu.prefixe == prefixe && it.jeu.aDesDifficultes }?.let { it.palier.ordinal + 1 }
+        enCours(ctx)?.takeIf { it.jeu.prefixe == prefixe }?.let { it.palier.ordinal + 1 }
 
     /**
      * Les étoiles d'une partie, venues de `Etoiles.noter`. Gardées par le

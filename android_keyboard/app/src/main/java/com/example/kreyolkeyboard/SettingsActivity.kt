@@ -55,6 +55,7 @@ import com.example.kreyolkeyboard.wordsearch.WordSearchGenerator
 import com.example.kreyolkeyboard.wordsearch.WordSearchPuzzle
 import com.example.kreyolkeyboard.wordsearch.WordSearchWord
 import com.example.kreyolkeyboard.wordsearch.WordSearchDifficulty
+import com.example.kreyolkeyboard.table.BarreDeNiveaux
 import com.example.kreyolkeyboard.wordsearch.WordSearchThemes
 import com.example.kreyolkeyboard.wordsearch.WordSearchGridAdapter
 import com.example.kreyolkeyboard.wuertriet.RouleauView
@@ -6639,6 +6640,7 @@ class SettingsActivity : AppCompatActivity() {
          */
         class Partie : androidx.lifecycle.ViewModel() {
             var puzzle: WordSearchPuzzle? = null
+            var difficulte = CrosswordDifficulty.NORMALE
             /** Les rangs des mots trouvés, dans l'ordre : le dernier colore les cases partagées (70.8.0). */
             val ordre = mutableListOf<Int>()
             var startTime: Long = 0
@@ -6659,6 +6661,9 @@ class SettingsActivity : AppCompatActivity() {
         companion object {
             /** Les indices d'une grille : la première lettre de deux mots. */
             const val INDICES = 2
+
+            /** L'espace entre deux cases, en dp. */
+            private const val ESPACE = 4f
         }
 
         private val memoire by lazy {
@@ -6675,6 +6680,12 @@ class SettingsActivity : AppCompatActivity() {
             get() = memoire.wordsFound
             set(valeur) { memoire.wordsFound = valeur }
         private lateinit var gridView: GridView
+
+        /** Le cadre de la grille, et la place qu'il a : le nombre de cases suit le niveau (81.1.0). */
+        private lateinit var cadreGrille: android.widget.FrameLayout
+        private lateinit var ligneDifficulte: LinearLayout
+        private var largeurDispo = 0
+        private var hauteurDispo = Int.MAX_VALUE
 
         /** La gélule du tracé, par-dessus la grille (70.8.0). */
         private lateinit var gelule: com.example.kreyolkeyboard.wordsearch.Gelule
@@ -6735,6 +6746,12 @@ class SettingsActivity : AppCompatActivity() {
                     )
                     addView(enTete)
 
+                    ligneDifficulte = BarreDeNiveaux.creer(activity) { niveau ->
+                        memoire.difficulte = niveau
+                        generateNewPuzzle()
+                    }
+                    addView(ligneDifficulte)
+
                     // Les mots trouvés à gauche, le score à droite, la barre entre les deux.
                     tvTheme = TextView(activity).apply {
                         textSize = 13f
@@ -6780,13 +6797,9 @@ class SettingsActivity : AppCompatActivity() {
                         // La largeur utile : l'écran moins les marges du
                         // papier et du tapis.
                         val screenWidth = LargeurLecture.largeurEcran(activity)
-                        val availableWidth = ((screenWidth - 2 * dp(16f) - 2 * dp(12f)) *
+                        largeurDispo = ((screenWidth - 2 * dp(16f) - 2 * dp(12f)) *
                             (if (deuxColonnes) DeuxColonnes.PART_GRILLE else 1f)).toInt()
-                        val espace = dp(4f)
-
-                        // La grille est toujours 8x8
-                        val gridSize = 8
-                        var cellSize = (availableWidth - espace * (gridSize - 1)) / gridSize
+                        val espace = dp(ESPACE)
                         // Sur tablette, la largeur seule donnait des cases de
                         // trois centimètres et une grille plus haute que
                         // l'écran : la hauteur borne aussi. Un téléphone
@@ -6795,12 +6808,9 @@ class SettingsActivity : AppCompatActivity() {
                         val configuration = resources.configuration
                         if (configuration.smallestScreenWidthDp >= 600 ||
                             configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE) {
-                            val budgetHauteur = (resources.displayMetrics.heightPixels *
+                            hauteurDispo = (resources.displayMetrics.heightPixels *
                                 (if (deuxColonnes) DeuxColonnes.PART_HAUTEUR else 0.5f)).toInt()
-                            cellSize = minOf(cellSize, budgetHauteur / gridSize)
                         }
-                        val cote = cellSize * gridSize + espace * (gridSize - 1)
-                        layoutParams = LinearLayout.LayoutParams(cote, cote)
                         setPadding(0, 0, 0, 0)
                         stretchMode = GridView.STRETCH_COLUMN_WIDTH
                         verticalSpacing = espace
@@ -6832,18 +6842,18 @@ class SettingsActivity : AppCompatActivity() {
                         }
                     }
                     // La gélule se pose par-dessus la grille, à sa taille.
-                    val cadre = android.widget.FrameLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(gridView.layoutParams.width, gridView.layoutParams.height)
+                    cadreGrille = android.widget.FrameLayout(activity).apply {
                         clipChildren = false
                     }
                     gelule = com.example.kreyolkeyboard.wordsearch.Gelule(activity, gridView)
-                    cadre.addView(gridView, android.widget.FrameLayout.LayoutParams(
+                    cadreGrille.addView(gridView, android.widget.FrameLayout.LayoutParams(
                         android.widget.FrameLayout.LayoutParams.MATCH_PARENT, android.widget.FrameLayout.LayoutParams.MATCH_PARENT
                     ))
-                    cadre.addView(gelule, android.widget.FrameLayout.LayoutParams(
+                    cadreGrille.addView(gelule, android.widget.FrameLayout.LayoutParams(
                         android.widget.FrameLayout.LayoutParams.MATCH_PARENT, android.widget.FrameLayout.LayoutParams.MATCH_PARENT
                     ))
-                    tapis.addView(cadre)
+                    tapis.addView(cadreGrille)
+                    dimensionner(WordSearchDifficulty.values()[memoire.difficulte.ordinal].cote)
                     addView(tapis)
 
                     // Les mots à trouver, avec leur traduction, en carte blanche.
@@ -6888,7 +6898,7 @@ class SettingsActivity : AppCompatActivity() {
                     if (deuxColonnes) {
                         DeuxColonnes.repartir(
                             this,
-                            enHaut = listOf(enTete, progression, chances),
+                            enHaut = listOf(enTete, ligneDifficulte, progression, chances),
                             aGauche = listOf(tapis)
                         )
                     }
@@ -6917,11 +6927,20 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        /** La grille et sa gélule à la taille de [n] cases de côté, dans la place qu'elles ont. */
+        private fun dimensionner(n: Int) {
+            val espace = TableDeJeu.dp(cadreGrille.context, ESPACE)
+            val case = minOf((largeurDispo - espace * (n - 1)) / n, hauteurDispo / n)
+            val cote = case * n + espace * (n - 1)
+            cadreGrille.layoutParams = LinearLayout.LayoutParams(cote, cote)
+            for (vue in listOf(gridView, gelule)) vue.layoutParams = android.widget.FrameLayout.LayoutParams(cote, cote)
+        }
+
         private fun generateNewPuzzle() {
             try {
                 val activity = requireActivity() as SettingsActivity
 
-                // Générer une nouvelle grille 8x8 avec des mots aléatoires du dictionnaire
+                // Une nouvelle grille, à la taille et aux mots du niveau.
                 memoire.ordre.clear()
                 memoire.indices.clear()
                 memoire.indicesRestants = INDICES
@@ -6931,8 +6950,7 @@ class SettingsActivity : AppCompatActivity() {
                 currentPuzzle = WordSearchGenerator.generatePuzzle(
                     context = activity,
                     theme = "lux", // Thème unique
-                    gridSize = 8,
-                    difficulty = WordSearchDifficulty.NORMAL
+                    difficulty = WordSearchDifficulty.values()[memoire.difficulte.ordinal]
                 )
 
                 // Afficher la grille
@@ -6965,6 +6983,8 @@ class SettingsActivity : AppCompatActivity() {
             adapter.gelule = gelule
             adapter.anime = !Pochette.animationsReduites(activity)
             gelule.effacer()
+            BarreDeNiveaux.marquer(ligneDifficulte, memoire.difficulte, Color.parseColor("#9C27B0"), prefixe = null)
+            dimensionner(puzzle.gridSize)
             adapter.setOnWordFoundListener { word ->
                 onWordFound(word)
             }
@@ -7103,8 +7123,8 @@ class SettingsActivity : AppCompatActivity() {
             }
 
             if (wordsFound == currentPuzzle?.words?.size) {
-                // Pas d'étoiles dans ce jeu : la grille finie vaut un point.
-                context?.let { JaugeRare.ajouter(it, JaugeRare.POINTS_SANS_ETOILES) }
+                // Pas d'étoiles dans ce jeu : la grille finie vaut ses points selon le niveau.
+                context?.let { JaugeRare.ajouter(it, JaugeRare.pointsDeGrille(memoire.difficulte)) }
                 ouvrirPochette()
             }
         }
@@ -7300,7 +7320,7 @@ class SettingsActivity : AppCompatActivity() {
         
         /** La règle du jeu et celle du bonus, derrière le « ? » de l'en-tête. */
         private fun texteDesRegles(): String =
-            getString(R.string.wuertsich_regle) + "\n\n" + getString(R.string.wuertsich_indice_regle, INDICES) +
+            getString(R.string.wuertsich_regle) + "\n\n" + getString(R.string.niveaux_regle) + "\n\n" + getString(R.string.wuertsich_indice_regle, INDICES) +
                 "\n\n" + getString(R.string.bonus_regle_mots)
 
         private fun updateScore(points: Int) {
@@ -7336,7 +7356,7 @@ class SettingsActivity : AppCompatActivity() {
         /** La réponse fausse se secoue : les gestes attendent qu'elle se vide. */
         private var enSecousse = false
         private lateinit var jaugeCombo: JaugeCombo
-        private lateinit var tvRecord: TextView
+        private lateinit var ligneDifficulte: LinearLayout
         private var pastilleBonus: View? = null
 
         /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
@@ -7362,7 +7382,7 @@ class SettingsActivity : AppCompatActivity() {
             var currentWordIndex = 0
             var wordsCorrect = 0
             var score = 0
-            var difficulty = com.example.kreyolkeyboard.wordscramble.ScrambleDifficulty.NORMAL
+            var difficulte = CrosswordDifficulty.NORMALE
             val gagnes = mutableListOf<String>()
             val neuves = mutableSetOf<String>()
             /** La série de mots trouvés et les points de combo de la partie. */
@@ -7409,9 +7429,9 @@ class SettingsActivity : AppCompatActivity() {
         private var score: Int
             get() = memoire.score
             set(valeur) { memoire.score = valeur }
-        private var difficulty: com.example.kreyolkeyboard.wordscramble.ScrambleDifficulty
-            get() = memoire.difficulty
-            set(valeur) { memoire.difficulty = valeur }
+        private var difficulte: CrosswordDifficulty
+            get() = memoire.difficulte
+            set(valeur) { memoire.difficulte = valeur }
 
         private lateinit var boutonCarnet: TextView
 
@@ -7425,6 +7445,11 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Un niveau du chemin s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.chemin.Chemin
+                .difficulteDemandee(requireContext(), "wuertmix")?.let { difficulte = CrosswordDifficulty.fromLevel(it) }
+            // Jusqu'à la 81.0.0, Wuertmix se jouait toujours en Normal.
+            Etoiles.reprendre(requireContext(), "wuertmix", BarreDeNiveaux.cle("wuertmix", CrosswordDifficulty.NORMALE))
             val activity = requireActivity() as SettingsActivity
             
             val dp = { v: Float -> TableDeJeu.dp(activity, v) }
@@ -7460,6 +7485,12 @@ class SettingsActivity : AppCompatActivity() {
                         retour = retourAuHub(this@WordScrambleFragment)
                     ))
 
+                    ligneDifficulte = BarreDeNiveaux.creer(activity) { niveau ->
+                        difficulte = niveau
+                        startNewGame()
+                    }
+                    addView(ligneDifficulte)
+
                     // Le mot en cours à gauche, le score à droite, la barre entre les deux.
                     tvWordNumber = TextView(activity).apply {
                         text = getString(R.string.sa_mot_2)
@@ -7476,18 +7507,6 @@ class SettingsActivity : AppCompatActivity() {
                         maxLines = 1
                     }
                     addView(TableDeJeu.ligneProgression(activity, tvWordNumber, perles, tvScore))
-
-                    // Le meilleur résultat, en étoiles.
-                    tvRecord = TextView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = dp(6f) }
-                        textSize = 13f
-                        setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
-                        visibility = View.GONE
-                    }
-                    addView(tvRecord)
 
                     // Le combo, comme dans Wuertlück : les mots trouvés
                     // d'affilée font monter les points.
@@ -7685,7 +7704,7 @@ class SettingsActivity : AppCompatActivity() {
             
             com.example.kreyolkeyboard.chemin.Chemin.nouvellePartie(requireContext())
             gameWords = com.example.kreyolkeyboard.wordscramble.WordScrambleData.loadWords(
-                requireContext(), difficulty,
+                requireContext(), com.example.kreyolkeyboard.wordscramble.ScrambleDifficulty.values()[difficulte.ordinal],
                 com.example.kreyolkeyboard.chemin.Chemin.themeDemande(requireContext(), "wuertmix")
             )
             CheminEnJeu.majLigne(tvObjectif, "wuertmix")
@@ -7820,6 +7839,7 @@ class SettingsActivity : AppCompatActivity() {
         /** Les règles, derrière le « ? » de l'en-tête. */
         private fun texteDesRegles(): String =
             getString(R.string.wuertmix_regle) +
+                "\n\n" + getString(R.string.niveaux_regle) +
                 "\n\n" + getString(R.string.combo_regle_mots) +
                 "\n\n" + getString(R.string.bonus_regle_mots) +
                 "\n\n" + getString(R.string.etoiles_regle_mots)
@@ -8125,14 +8145,11 @@ class SettingsActivity : AppCompatActivity() {
             )
         }
 
-        private val cleEtoiles = "wuertmix"
+        private val cleEtoiles get() = BarreDeNiveaux.cle("wuertmix", difficulte)
 
-        /** Le meilleur résultat, sous la barre de progression. */
+        /** Le niveau choisi, et le meilleur résultat de chacun en étoiles. */
         private fun montrerRecord() {
-            val ctx = context ?: return
-            val record = Etoiles.record(ctx, cleEtoiles)
-            tvRecord.visibility = if (record > 0) View.VISIBLE else View.GONE
-            tvRecord.text = getString(R.string.etoiles_meilleur, Etoiles.texte(record))
+            BarreDeNiveaux.marquer(ligneDifficulte, difficulte, Color.parseColor("#1976D2"), "wuertmix")
         }
 
         /** Compte la fin de partie une seule fois : bouquet final, étoiles, record. */
@@ -8231,6 +8248,7 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var legendContainer: LinearLayout
         private lateinit var tvMessage: TextView
         private lateinit var tvSerie: TextView
+        private lateinit var ligneDifficulte: LinearLayout
         private lateinit var barreEssais: ProgressBar
         private lateinit var tvToucher: TextView
         /** L'indice « première lettre », un par partie (71.5.0). */
@@ -8257,6 +8275,7 @@ class SettingsActivity : AppCompatActivity() {
          */
         class Partie : androidx.lifecycle.ViewModel() {
             var targetWord: String = ""
+            var difficulte = CrosswordDifficulty.NORMALE
             var currentAttempt = 0
             var gameOver = false
             val rows = mutableListOf<WuertrietRow>()
@@ -8341,6 +8360,12 @@ class SettingsActivity : AppCompatActivity() {
                         nouvelle = { startNewGame() },
                         retour = retourAuHub(this@WuertrietFragment)
                     ))
+
+                    ligneDifficulte = BarreDeNiveaux.creer(activity) { niveau ->
+                        memoire.difficulte = niveau
+                        startNewGame()
+                    }
+                    addView(ligneDifficulte)
 
                     // La série à gauche, les essais à droite, la barre entre
                     // les deux (GAMIFICATION-CARNET.md §10 pour la série).
@@ -8707,6 +8732,7 @@ class SettingsActivity : AppCompatActivity() {
         /** Les règles, derrière le « ? » de l'en-tête. */
         private fun texteDesRegles(): String =
             getString(R.string.sa_devine_le_mot_luxembourgeois_de, WuertrietData.WORD_LENGTH, WuertrietData.MAX_ATTEMPTS) +
+                "\n\n" + getString(R.string.niveaux_regle) +
                 "\n\n" + getString(R.string.wuertriet_indice_regle) +
                 "\n\n" + getString(R.string.etoiles_regle_essais) +
                 "\n\n" + getString(R.string.bonus_regle_brillant)
@@ -8785,7 +8811,7 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun startNewGame() {
             val activity = requireActivity()
-            targetWord = WuertrietData.pickRandomWord(activity)
+            targetWord = WuertrietData.pickRandomWord(activity, memoire.difficulte)
             currentAttempt = 0
             gameOver = false
             memoire.finEnAttente = null
@@ -9106,9 +9132,10 @@ class SettingsActivity : AppCompatActivity() {
 
         private val cleSerie = "wuertriet"
 
-        /** La série en cours et son record, sous le titre. */
+        /** La série en cours et son record, sous le titre ; le niveau et ses étoiles, au-dessus. */
         private fun majSerie() {
             val ctx = context ?: return
+            BarreDeNiveaux.marquer(ligneDifficulte, memoire.difficulte, Color.parseColor(Encres.VERT), cleSerie)
             val s = Etoiles.serie(ctx, cleSerie)
             tvSerie.text = getString(R.string.serie_en_cours, s.longueur, s.record)
         }
@@ -9123,8 +9150,7 @@ class SettingsActivity : AppCompatActivity() {
             memoire.finComptee = true
             memoire.etoiles = Etoiles.pourEssais(currentAttempt, won)
             memoire.serie = Etoiles.noterSerie(ctx, cleSerie, won)
-            // Pas de record d'étoiles ici, donc pas de [Etoiles.noter].
-            JaugeRare.ajouter(ctx, JaugeRare.pointsPour(cleSerie, memoire.etoiles))
+            Etoiles.noter(ctx, BarreDeNiveaux.cle(cleSerie, memoire.difficulte), memoire.etoiles)
             memoire.brillant = won && BonusSurprise.tirerBrillantSeul(hasard) && Carnet.faireBriller(ctx, forme)
             majSerie()
             return true

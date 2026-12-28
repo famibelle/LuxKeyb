@@ -5,7 +5,9 @@ import android.graphics.Color
 import com.example.kreyolkeyboard.Encres
 import com.example.kreyolkeyboard.TranslationDictionary
 import com.example.kreyolkeyboard.carnet.Essentiels
+import com.example.kreyolkeyboard.carnet.Repartition
 import com.example.kreyolkeyboard.carnet.Vivier
+import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedReader
@@ -222,16 +224,22 @@ object WuertrietData {
      * cas (Mango, Tomat, Muert, Kraut, Fritt, Müsli, Awuer, Härin, Drauf) :
      * les tirer donnerait une carte en minuscules et sans rang, donc rangée
      * parmi les plus rares.
+     *
+     * [niveau] choisit la tranche du mot (81.1.0, [Repartition]) : un seul mot
+     * par partie, la part se retrouve au fil des parties.
      */
-    fun pickRandomWord(context: Context): String {
+    fun pickRandomWord(context: Context, niveau: CrosswordDifficulty = CrosswordDifficulty.NORMALE): String {
         // Une partie sur deux, un essentiel de cinq lettres que le carnet n'a
         // pas encore, s'il en reste un que le jeu accepte. Voir [Essentiels].
-        if (kotlin.random.Random.nextBoolean()) {
-            Essentiels.manquantsPour(context, 1) { Essentiels.pourWuertriet(it) && estAuDictionnaire(context, it) }
-                .firstOrNull()?.let { return it.lowercase() }
-        }
-        val words = TranslationDictionary.filtrerMotsTraduits(context, motsATirer(context))
-        return words.random()
+        // Il ne prend que la place d'un mot simple : Difficile reste difficile.
+        val manquant = if (!kotlin.random.Random.nextBoolean()) emptyList()
+        else Essentiels.manquantsPour(context, 1) { Essentiels.pourWuertriet(it) && estAuDictionnaire(context, it) }
+        val traduits = TranslationDictionary.filtrerMotsTraduits(context, motsATirer(context)).toHashSet()
+        // Le vivier va du plus élémentaire au plus rare : de « flott » et
+        // « Flott », c'est le premier qui donne la tranche.
+        val candidats = Vivier.mots(context).filter { it.forme.lowercase() in traduits }.distinctBy { it.forme.lowercase() }
+        return Repartition.tirer(niveau, 1, candidats, manquant).firstOrNull()?.lowercase()
+            ?: motsATirer(context).random()
     }
 
     /**

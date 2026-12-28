@@ -2,6 +2,9 @@ package com.example.kreyolkeyboard.wordsearch
 
 import android.content.Context
 import com.example.kreyolkeyboard.carnet.Essentiels
+import com.example.kreyolkeyboard.carnet.Repartition
+import com.example.kreyolkeyboard.carnet.Vivier
+import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import kotlin.random.Random
 
 /**
@@ -18,66 +21,43 @@ object WordSearchGenerator {
     
     fun generatePuzzle(
         context: Context,
-        theme: String, 
-        gridSize: Int = 8, 
+        theme: String,
         difficulty: WordSearchDifficulty = WordSearchDifficulty.NORMAL
     ): WordSearchPuzzle {
-        
-        // Limiter la taille de grille à 8x8 maximum
-        val actualGridSize = minOf(gridSize, 8)
-        
-        // Récupérer les mots du thème depuis le dictionnaire
-        val availableWords = WordSearchThemes.getThemeWords(theme, context)
-        
-        // Déterminer le nombre de mots selon la difficulté (réduit pour grille 8x8)
-        val wordCount = when (difficulty) {
-            WordSearchDifficulty.EASY -> 3
-            WordSearchDifficulty.NORMAL -> 5
-            WordSearchDifficulty.HARD -> 6
-            WordSearchDifficulty.EXPERT -> 8
-        }
-        
-        // Sélectionner des mots aléatoires qui rentrent dans la grille, les
-        // essentiels qui manquent au carnet d'abord : deux au plus, pour que
-        // la grille reste une partie et non une leçon. Voir [Essentiels].
-        val prioritaires = Essentiels.manquantsPour(context, 2) { it.length <= minOf(actualGridSize - 1, 7) && Essentiels.pourWuertsich(it) }
-        val selectedWords = selectWordsForGrid(availableWords, actualGridSize, wordCount, prioritaires)
-        
-        // Créer la grille vide
-        val grid = Array(actualGridSize) { CharArray(actualGridSize) { ' ' } }
-        
-        // Placer les mots dans la grille
-        val placedWords = placeWordsInGrid(grid, selectedWords, difficulty)
-        
-        // Remplir les cases vides avec des lettres aléatoires
+        val cote = difficulty.cote
+        // Un mot n'occupe jamais toute une ligne.
+        val traduits = WordSearchThemes.getThemeWords(theme, context).filter { it.length < cote }.toHashSet()
+        val candidats = Vivier.mots(context).filter { it.forme in traduits }
+        // Les essentiels qui manquent au carnet d'abord : deux au plus, pour
+        // que la grille reste une partie et non une leçon. Voir [Essentiels].
+        val prioritaires = Essentiels.manquantsPour(context, 2) { it.length < cote && Essentiels.pourWuertsich(it) }
+        val mots = Repartition.tirer(
+            CrosswordDifficulty.values()[difficulty.ordinal], difficulty.mots, candidats, prioritaires, random
+        ).ifEmpty { traduits.shuffled(random).take(difficulty.mots) }
+
+        // Les mots longs se posent d'abord, et une grille où l'un d'eux n'a
+        // pas trouvé sa place se recommence.
+        var grid: Array<CharArray>
+        var places: List<WordSearchWord>
+        var essais = 0
+        do {
+            grid = Array(cote) { CharArray(cote) { ' ' } }
+            places = placeWordsInGrid(grid, mots.sortedByDescending { it.length }, difficulty)
+        } while (places.size < mots.size && ++essais < 20)
+        // La liste garde l'ordre du tirage, pas celui des longueurs.
+        places = places.sortedBy { mots.indexOf(it.canonical) }
+
         fillEmptySpaces(grid)
-        
+
         return WordSearchPuzzle(
             theme = theme,
             grid = grid,
-            words = placedWords,
-            gridSize = actualGridSize,
+            words = places,
+            gridSize = cote,
             difficulty = difficulty
         )
     }
-    
-    private fun selectWordsForGrid(
-        words: List<String>,
-        gridSize: Int,
-        count: Int,
-        prioritaires: List<String> = emptyList()
-    ): List<String> {
-        // Filtrer les mots qui peuvent rentrer dans la grille (pour 8x8, mots de 3-7 lettres max)
-        val fittingWords = words.filter { 
-            it.length >= 3 && it.length <= minOf(gridSize - 1, 7) 
-        }
-        
-        // Les prioritaires d'abord, puis le hasard pour compléter
-        val devant = prioritaires.take(count)
-        val dejaPris = devant.mapTo(HashSet()) { it.lowercase() }
-        return devant + fittingWords.filterNot { it.lowercase() in dejaPris }.shuffled(random).take(count - devant.size)
-    }
-    
+
     private fun placeWordsInGrid(
         grid: Array<CharArray>, 
         words: List<String>, 
@@ -88,7 +68,7 @@ object WordSearchGenerator {
         val gridSize = grid.size
         
         // Déterminer les directions possibles selon la difficulté
-        val allowedDirections = getAllowedDirections(difficulty)
+        val allowedDirections = difficulty.directions
         
         for (word in words) {
             var placed = false
@@ -115,30 +95,6 @@ object WordSearchGenerator {
         }
         
         return placedWords
-    }
-    
-    private fun getAllowedDirections(difficulty: WordSearchDifficulty): List<WordDirection> {
-        return when (difficulty) {
-            WordSearchDifficulty.EASY -> listOf(
-                WordDirection.HORIZONTAL,
-                WordDirection.VERTICAL
-            )
-            WordSearchDifficulty.NORMAL -> listOf(
-                WordDirection.HORIZONTAL,
-                WordDirection.VERTICAL,
-                WordDirection.DIAGONAL_DOWN_RIGHT,
-                WordDirection.DIAGONAL_DOWN_LEFT
-            )
-            WordSearchDifficulty.HARD -> listOf(
-                WordDirection.HORIZONTAL,
-                WordDirection.VERTICAL,
-                WordDirection.DIAGONAL_DOWN_RIGHT,
-                WordDirection.DIAGONAL_DOWN_LEFT,
-                WordDirection.HORIZONTAL_REVERSE,
-                WordDirection.VERTICAL_REVERSE
-            )
-            WordSearchDifficulty.EXPERT -> WordDirection.values().toList()
-        }
     }
     
     private fun generateRandomPosition(

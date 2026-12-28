@@ -759,12 +759,10 @@ class CheminFragment : Fragment() {
         // L'objectif en toutes lettres, pour qui se fait lire l'écran.
         val objectif = when {
             !ouvert -> getString(R.string.chemin_ferme, niveau.numero - 1)
-            titreTheme != null && niveau.jeu.aDesDifficultes -> getString(
+            titreTheme != null -> getString(
                 R.string.chemin_objectif_theme, Chemin.OBJECTIF, titreTheme, getString(libellePalier(niveau.palier))
             )
-            titreTheme != null -> getString(R.string.chemin_objectif_theme_simple, Chemin.OBJECTIF, titreTheme)
-            niveau.jeu.aDesDifficultes -> getString(R.string.chemin_objectif, getString(libellePalier(niveau.palier)))
-            else -> getString(R.string.chemin_objectif_simple)
+            else -> getString(R.string.chemin_objectif, getString(libellePalier(niveau.palier)))
         }
         // À l'œil, l'essentiel : le jeu et sa difficulté, ou les mots à
         // trouver d'une étape à thème (la vignette y dit seule le jeu, sans
@@ -772,7 +770,7 @@ class CheminFragment : Fragment() {
         // comment l'ouvrir.
         tvObjectif?.text = if (!ouvert) objectif else listOfNotNull(
             niveau.jeu.nom.takeIf { titreTheme == null },
-            getString(libellePalier(niveau.palier)).takeIf { niveau.jeu.aDesDifficultes },
+            getString(libellePalier(niveau.palier)),
             titreTheme?.let { getString(R.string.chemin_objectif_mots, Chemin.OBJECTIF, it) }
         ).joinToString(" · ")
         tvObjectif?.contentDescription = listOfNotNull(

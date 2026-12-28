@@ -540,7 +540,7 @@
     <string name="sa_chargement">⏳ Loading...</string>
     <string name="sa_nouvelle_grille_2">🔄 New grid</string>
     <string name="sa_mots_trouver">📝 Words to find:</string>
-    <string name="wuertsich_regle">Find the words of the list in the grid: slide your finger from their first letter to their last. They read left to right, top to bottom or diagonally downwards. Each word you find goes into your notebook.</string>
+    <string name="wuertsich_regle">Find the words of the list in the grid: slide your finger from their first letter to their last. On Easy they read left to right or top to bottom; Normal adds the downward diagonals, and Hard also hides them backwards. Each word you find goes into your notebook.</string>
     <string name="wuertsich_trouve">found</string>
     <string name="wuertsich_indice">💡 Hint · %d</string>
     <string name="wuertsich_indice_regle">Hints: %d per grid. A hint circles the first letter of a word still to find; that word then earns half its points, but goes into your notebook like the others.</string>
@@ -1198,10 +1198,9 @@
     <string name="joker_regle_nombres">Joker: %1$d right answers in a row give you a joker. It removes two wrong spellings from the current question. You hold only one at a time, and it ends with the game.</string>
     <string name="combo_regle_mots">Combo: from 2 words found in a row, each word is worth 2 combo points, from 4 it is worth 3. Skipping a word empties the gauge, and you lose nothing.</string>
     <string name="bonus_regle_mots">Surprise bonus: after each word found, 1 chance in 5 to win a bonus. 1 in 20 that the word\'s card gets a shiny finish, 3 in 20 that the word counts double. Chance never changes a card\'s rarity: it stays that of the word.</string>
-    <string name="etoiles_regle_mots" formatted="false">Stars: one star from half the words found, two from 80%, three when every word is found. Your best result shows under the progress bar. Grand finale: the streak still running at the end of the game earns one point per word found in a row.</string>
-    <string name="etoiles_meilleur">Best result: %s</string>
+    <string name="etoiles_regle_mots" formatted="false">Stars: one star from half the words found, two from 80%, three when every word is found. Your best result shows on the difficulty button. Grand finale: the streak still running at the end of the game earns one point per word found in a row.</string>
     <string name="etoiles_record_simple">⭐ New record: %s</string>
-    <string name="etoiles_regle_essais">Stars: three if you find the word in 3 tries or fewer, two in 4 or 5, one on the 6th. Streak: the words found in a row, from one game to the next; a missed word resets it, a break never does.</string>
+    <string name="etoiles_regle_essais">Stars: three if you find the word in 3 tries or fewer, two in 4 or 5, one on the 6th. Streak: the words found in a row, from one game to the next; a missed word resets it, a break never does. Your best result shows on the difficulty button.</string>
     <string name="serie_en_cours">🔥 Streak: %1$d · record: %2$d</string>
     <string name="serie_record">⭐ New streak record: %d</string>
     <string name="bonus_chances_brillant">🎁 Word found: ✨ shine 1 in %d</string>
@@ -1209,6 +1208,7 @@
     <string name="etoiles_regle_grille">Stars: three for a grid with no word filled in wrong, two with one or two, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word found has 1 chance in 20 of getting a shine on its card.</string>
     <string name="etoiles_regle_wuertplaz">Stars: three for a grid finished without taking back a word, two with one or two take-backs, one beyond that. A grid whose solution was shown gives none. Your best result shows on the difficulty button. Surprise bonus: each word locked in has 1 chance in 20 of getting a shine on its card.</string>
     <string name="wuertplaz_glisser_regle">You can also drag a word with your finger to its place: the slots where it fits light up on the way.</string>
+    <string name="niveaux_regle">Levels: Easy mostly keeps the words you learn first, Normal adds everyday words, Hard brings in rarer ones.</string>
     <string name="wuertmix_regle">Put the letters in order: the word checks itself as soon as its last letter is placed. If it isn\'t right, the letters go back, with no penalty, and you try again. The next word comes on its own; tap the mat to call it sooner.</string>
     <string name="wuertriet_indice_donne">💡 The word starts with %1$s.</string>
     <string name="wuertriet_indice_regle">The hint: one per game. It gives the first letter of the word, in green among the letters played, and writes it at the start of the current row.</string>
@@ -1223,7 +1223,6 @@
     <string name="chemin_retour">‹  My journey</string>
     <string name="chemin_niveau">Level %1$d · %2$s</string>
     <string name="chemin_objectif">Goal: one game in %s, with at least one star.</string>
-    <string name="chemin_objectif_simple">Goal: one game, with at least one star.</string>
     <string name="chemin_ferme">Win a star on level %d to open this one.</string>
     <string name="chemin_jouer">Play</string>
     <string name="chemin_rejouer">Replay</string>
@@ -1232,7 +1231,6 @@
     <string name="chemin_monde_ferme">%1$s · opens after level %2$d</string>
     <string name="chemin_regle">Each level is one game at a set difficulty. One star opens the next level; replay a level whenever you like to win more. Outside the path, every game stays open.</string>
     <string name="chemin_objectif_theme">Goal: %1$d words from the theme “%2$s”, in %3$s.</string>
-    <string name="chemin_objectif_theme_simple">Goal: %1$d words from the theme “%2$s”.</string>
     <string name="chemin_en_jeu">🗺️ Level %1$d · %2$s: %3$d / %4$d</string>
     <string name="chemin_objectif_atteint">Goal reached!</string>
     <string name="chemin_niveau_reussi">Level %d cleared!</string>
@@ -1306,6 +1304,6 @@
     <string name="jauge_tres_rare_prete">💎 A very rare card is waiting in your next pack</string>
     <string name="pochette_rare_gagnee">★ You earned a rare card</string>
     <string name="pochette_tres_rare_gagnee">✦ You earned a very rare card</string>
-    <string name="jauge_regle">Every game you finish fills the gauge, whatever the level:\n\n• Easy, and games without levels: 1 point per star\n• Normal: 1 point per star, plus 1\n• Hard: 2 points per star\n• Wuertsich: 1 point per finished grid\n• A word fully learned in the Leitner box: 2 points\n\nEvery %1$d points, the surprise card in your pack is a rare one. One time in %2$d, it is very rare.\n\nThe gauge never goes down, even if you stop playing for a while. It takes up to %3$d points a day.</string>
+    <string name="jauge_regle">Every game you finish fills the gauge, whatever the level:\n\n• Easy: 1 point per star\n• Normal: 1 point per star, plus 1\n• Hard: 2 points per star\n• Wuertsich: 1, 2 or 3 points per finished grid, depending on the level\n• A word fully learned in the Leitner box: 2 points\n\nEvery %1$d points, the surprise card in your pack is a rare one. One time in %2$d, it is very rare.\n\nThe gauge never goes down, even if you stop playing for a while. It takes up to %3$d points a day.</string>
     <string name="jauge_du_jour">Points today: %1$d of %2$d.</string>
 </resources>

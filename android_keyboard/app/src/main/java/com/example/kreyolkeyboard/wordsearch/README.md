@@ -28,10 +28,9 @@ L'UI du jeu est l'onglet « Mots Mêlés » de `SettingsActivity` (`WordSearchFr
 - **Transport** : machin, bis, moto, bisiklèt...
 
 ### 🎮 Niveaux de difficulté
-1. **EASY** (6x6) : 4 mots, horizontal/vertical uniquement
-2. **NORMAL** (8x8) : 6 mots, + diagonales
-3. **HARD** (10x10) : 8 mots, toutes directions + mots inversés
-4. **EXPERT** (12x12) : 10 mots, mots qui se croisent
+1. **EASY** (6x6) : 4 mots, de gauche à droite ou de haut en bas
+2. **NORMAL** (8x8) : 5 mots, + diagonales vers le bas
+3. **HARD** (9x9) : 7 mots, + mots à l'envers
 
 ### 🏆 Système de points
 - **+10 points** par mot trouvé

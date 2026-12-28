@@ -536,7 +536,7 @@
     <string name="sa_chargement">⏳ Gëtt gelueden...</string>
     <string name="sa_nouvelle_grille_2">🔄 Neit Gitter</string>
     <string name="sa_mots_trouver">📝 Wierder fir ze fannen:</string>
-    <string name="wuertsich_regle">Fannt d\'Wierder vun der Lëscht am Gitter: Zitt de Fanger vun hirem éischten bis bei hire leschte Buschtaf. Si stinn vu lénks no riets, vun uewen no ënnen oder schréi no ënnen. All Wuert, dat Dir fannt, kënnt an Äre Carnet.</string>
+    <string name="wuertsich_regle">Fannt d\'Wierder vun der Lëscht am Gitter: Zitt de Fanger vun hirem éischten bis bei hire leschte Buschtaf. Op Liicht stinn se vu lénks no riets oder vun uewen no ënnen; Normal setzt déi schréi no ënnen derbäi, a Schwéier verstoppt se och hannerzeg. All Wuert, dat Dir fannt, kënnt an Äre Carnet.</string>
     <string name="wuertsich_trouve">fonnt</string>
     <string name="wuertsich_indice">💡 Hiweis · %d</string>
     <string name="wuertsich_indice_regle">D\'Hiweiser: %d pro Gitter. En Hiweis kreest den éischte Buschtaf vun engem Wuert an, dat nach ze fannen ass; dëst Wuert bréngt dann d\'Hallschent vu senge Punkten, kënnt awer wéi déi aner an Äre Carnet.</string>
@@ -1189,10 +1189,9 @@
     <string name="joker_regle_nombres">Joker: %1$d richteg Äntwerten hannereneen bréngen Iech e Joker. En hëlt zwou falsch Schreifweisen aus der aktueller Fro ewech. Dir hutt ëmmer nëmmen een, an en hält bis um Enn vun der Partie.</string>
     <string name="combo_regle_mots">Combo: Vun 2 fonnte Wierder hannereneen u gëtt all Wuert 2 Combo-Punkten, vu 4 un 3. E Wuert iwwersprangen mécht d\'Leescht eidel, mee et geet näischt verluer.</string>
     <string name="bonus_regle_mots">Iwwerraschungsbonus: No all fonnte Wuert gëtt et eng Chance vun 1 op 5 op e Bonus. An 1 vun 20 Fäll kritt d\'Kaart vum Wuert e Glanz, an 3 vun 20 zielt d\'Wuert duebel. Den Zoufall ännert ni d\'Seltenheet vun enger Kaart: Si bleift déi vum Wuert.</string>
-    <string name="etoiles_regle_mots" formatted="false">Stären: ee Stär vun der Hallschent vun de fonnte Wierder un, zwee vun 80 % un, dräi wann all Wierder fonnt sinn. Äert bescht Resultat steet ënner der Fortschrëttsbar. Grousse Finale: D\'Serie, déi um Enn vun der Partie leeft, bréngt ee Punkt pro Wuert hannereneen.</string>
-    <string name="etoiles_meilleur">Bescht Resultat: %s</string>
+    <string name="etoiles_regle_mots" formatted="false">Stären: ee Stär vun der Hallschent vun de fonnte Wierder un, zwee vun 80 % un, dräi wann all Wierder fonnt sinn. Äert bescht Resultat steet um Knäppchen vun der Schwieregkeet. Grousse Finale: D\'Serie, déi um Enn vun der Partie leeft, bréngt ee Punkt pro Wuert hannereneen.</string>
     <string name="etoiles_record_simple">⭐ Neie Rekord: %s</string>
-    <string name="etoiles_regle_essais">Stären: dräi, wann Dir d\'Wuert an 3 Versich oder manner fannt, zwee an 4 oder 5, ee beim 6. Serie: d\'Wierder, déi Dir hannereneen fannt, vun enger Partie zur nächster; e verpasst Wuert setzt se op null, eng Paus ni.</string>
+    <string name="etoiles_regle_essais">Stären: dräi, wann Dir d\'Wuert an 3 Versich oder manner fannt, zwee an 4 oder 5, ee beim 6. Serie: d\'Wierder, déi Dir hannereneen fannt, vun enger Partie zur nächster; e verpasst Wuert setzt se op null, eng Paus ni. Äert bescht Resultat steet um Knäppchen vun der Schwieregkeet.</string>
     <string name="serie_en_cours">🔥 Serie: %1$d · Rekord: %2$d</string>
     <string name="serie_record">⭐ Neie Serierekord: %d</string>
     <string name="bonus_chances_brillant">🎁 Wuert fonnt: ✨ Glanz 1 vun %d</string>
@@ -1200,6 +1199,7 @@
     <string name="etoiles_regle_grille">Stären: dräi fir e Gitter ouni falsch ausgefëllt Wuert, zwee mat engem oder zwee, ee wann et méi sinn. E Gitter, vun deem d\'Léisung gewise gouf, gëtt keng. Äert bescht Resultat steet um Knäppchen vum Schwieregkeetsgrad. Iwwerraschungsbonus: All fonnt Wuert huet eng Chance vun 1 op 20 op e Glanz op senger Kaart.</string>
     <string name="etoiles_regle_wuertplaz">Stären: dräi fir e Gitter, dat fäerdeg gëtt, ouni e Wuert zeréckzehuelen, zwee mat engem oder zwee Mol zeréckgeholl, ee wann et méi sinn. E Gitter, vun deem d\'Léisung gewise gouf, gëtt keng. Äert bescht Resultat steet um Knäppchen vum Schwieregkeetsgrad. Iwwerraschungsbonus: All Wuert, dat fest gëtt, huet eng Chance vun 1 op 20 op e Glanz op senger Kaart.</string>
     <string name="wuertplaz_glisser_regle">Dir kënnt e Wuert och mam Fanger op seng Plaz zéien: d\'Plazen, wou et hikënnt, liichten ënnerwee op.</string>
+    <string name="niveaux_regle">D\'Niveauen: Liicht hält virun allem déi Wierder, déi een als éischt léiert, Normal setzt déi alldeeglech Wierder derbäi, a Schwéier bréngt méi seelener.</string>
     <string name="wuertmix_regle">Setzt d\'Buschtawen an déi richteg Reiefolleg: D\'Wuert gëtt eleng iwwerpréift, soubal säi leschte Buschtaf geluecht ass. Ass et net richteg, ginn d\'Buschtawen zréck, ouni Strof, an Dir probéiert nach eng Kéier. Dat nächst Wuert kënnt eleng; tippt op den Teppech, fir et méi fréi ze ruffen.</string>
     <string name="wuertriet_indice_donne">💡 D\'Wuert fänkt mat %1$s un.</string>
     <string name="wuertriet_indice_regle">Den Hiweis: ee pro Partie. E gëtt den éischte Buschtaf vum Wuert, a Gréng bei de gespillte Buschtawen, a schreift en un den Ufank vun der aktueller Rei.</string>
@@ -1214,7 +1214,6 @@
     <string name="chemin_retour">‹  Meng Rees</string>
     <string name="chemin_niveau">Niveau %1$d · %2$s</string>
     <string name="chemin_objectif">Zil: eng Partie op %s, mat mindestens engem Stär.</string>
-    <string name="chemin_objectif_simple">Zil: eng Partie, mat mindestens engem Stär.</string>
     <string name="chemin_ferme">Gewannt e Stär um Niveau %d, fir dësen opzemaachen.</string>
     <string name="chemin_jouer">Spillen</string>
     <string name="chemin_rejouer">Nach emol</string>
@@ -1223,7 +1222,6 @@
     <string name="chemin_monde_ferme">%1$s · geet op nom Niveau %2$d</string>
     <string name="chemin_regle">All Niveau ass eng Partie vun engem Spill, op engem feste Schwieregkeetsgrad. E Stär mécht den nächsten Niveau op; spillt en Niveau nach eng Kéier, wann Dir wëllt, fir der méi ze gewannen. Ausserhalb vum Wee bleiwen all Spiller op.</string>
     <string name="chemin_objectif_theme">Zil: %1$d Wierder aus dem Thema „%2$s“, op %3$s.</string>
-    <string name="chemin_objectif_theme_simple">Zil: %1$d Wierder aus dem Thema „%2$s“.</string>
     <string name="chemin_en_jeu">🗺️ Niveau %1$d · %2$s: %3$d / %4$d</string>
     <string name="chemin_objectif_atteint">Zil erreecht!</string>
     <string name="chemin_niveau_reussi">Niveau %d gepackt!</string>
@@ -1297,6 +1295,6 @@
     <string name="jauge_tres_rare_prete">💎 Eng ganz seele Kaart waart an Ärem nächste Kaartepak</string>
     <string name="pochette_rare_gagnee">★ Seele Kaart gewonnen</string>
     <string name="pochette_tres_rare_gagnee">✦ Ganz seele Kaart gewonnen</string>
-    <string name="jauge_regle">All fäerdegt Spill fëllt d\'Jauge, egal op wéi engem Niveau:\n\n• Liicht, a Spiller ouni Niveau: 1 Punkt pro Stär\n• Normal: 1 Punkt pro Stär, plus 1\n• Schwéier: 2 Punkte pro Stär\n• Wuertsich: 1 Punkt pro fäerdegt Gitter\n• E Wuert, dat Dir an der Leitner-Këscht geléiert hutt: 2 Punkten\n\nAll %1$d Punkten ass d\'Iwwerraschungskaart an Ärem Kaartepak eng seele Kaart. All %2$d. Kéier ass se ganz seelen.\n\nD\'Jauge geet ni erof, och wann Dir eng Zäitche net spillt. Si hëlt bis zu %3$d Punkten den Dag.</string>
+    <string name="jauge_regle">All fäerdegt Spill fëllt d\'Jauge, egal op wéi engem Niveau:\n\n• Liicht: 1 Punkt pro Stär\n• Normal: 1 Punkt pro Stär, plus 1\n• Schwéier: 2 Punkte pro Stär\n• Wuertsich: 1, 2 oder 3 Punkte pro fäerdegt Gitter, jee no Niveau\n• E Wuert, dat Dir an der Leitner-Këscht geléiert hutt: 2 Punkten\n\nAll %1$d Punkten ass d\'Iwwerraschungskaart an Ärem Kaartepak eng seele Kaart. All %2$d. Kéier ass se ganz seelen.\n\nD\'Jauge geet ni erof, och wann Dir eng Zäitche net spillt. Si hëlt bis zu %3$d Punkten den Dag.</string>
     <string name="jauge_du_jour">Punkten haut: %1$d / %2$d.</string>
 </resources>

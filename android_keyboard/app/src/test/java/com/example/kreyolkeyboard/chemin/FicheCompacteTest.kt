@@ -103,7 +103,9 @@ class FicheCompacteTest {
             if (h > 86f) hautes += n.numero
         }
         println("hautes $langue $hautes")
-        assertTrue("$langue : fiches hautes $hautes", hautes.size <= 4)
+        // Une de plus depuis la 81.1.0 : l'étape à thème de Wuertmix dit
+        // aussi son niveau, et le luxembourgeois est la langue la plus longue.
+        assertTrue("$langue : fiches hautes $hautes", hautes.size <= 5)
         choisir(12); capturer("${langue}_12")
         choisir(22); capturer("${langue}_22")
         choisir(26); capturer("${langue}_26")

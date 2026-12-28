@@ -65,7 +65,9 @@ class WordSearchGridAdapter(
             // dernière colonne et la dernière rangée débordaient de 20 px.
             val espace = (parent as? android.widget.GridView)?.horizontalSpacing ?: 4
             val utile = parent?.let {
-                it.width - it.paddingLeft - it.paddingRight - espace * (puzzle.gridSize - 1)
+                // La largeur voulue, pas celle de la grille d'avant : elle
+                // change avec le niveau, et la nouvelle n'est pas encore posée.
+                (it.layoutParams?.width?.takeIf { l -> l > 0 } ?: it.width) - it.paddingLeft - it.paddingRight - espace * (puzzle.gridSize - 1)
             } ?: 800
             val cellSize = utile / puzzle.gridSize
             layoutParams = ViewGroup.LayoutParams(cellSize, cellSize)

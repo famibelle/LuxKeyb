@@ -536,7 +536,7 @@
     <string name="sa_chargement">⏳ A carregar...</string>
     <string name="sa_nouvelle_grille_2">🔄 Nova grelha</string>
     <string name="sa_mots_trouver">📝 Palavras a encontrar:</string>
-    <string name="wuertsich_regle">Encontre na grelha as palavras da lista: deslize o dedo da primeira à última letra. Leem-se da esquerda para a direita, de cima para baixo ou na diagonal para baixo. Cada palavra encontrada vai para o seu caderno.</string>
+    <string name="wuertsich_regle">Encontre na grelha as palavras da lista: deslize o dedo da primeira à última letra. No Fácil, leem-se da esquerda para a direita ou de cima para baixo; o Normal junta as diagonais para baixo, e o Difícil também as esconde ao contrário. Cada palavra encontrada vai para o seu caderno.</string>
     <string name="wuertsich_trouve">encontrada</string>
     <string name="wuertsich_indice">💡 Pista · %d</string>
     <string name="wuertsich_indice_regle">As pistas: %d por grelha. Uma pista rodeia a primeira letra de uma palavra que falta encontrar; essa palavra dá então metade dos pontos, mas entra no seu caderno como as outras.</string>
@@ -1189,10 +1189,9 @@
     <string name="joker_regle_nombres">Joker: %1$d respostas certas seguidas dão-lhe um joker. Ele retira duas grafias erradas da pergunta em curso. Só pode ter um de cada vez, e acaba com a partida.</string>
     <string name="combo_regle_mots">Combo: a partir de 2 palavras encontradas seguidas, cada palavra vale 2 pontos de combo, a partir de 4 vale 3. Saltar uma palavra esvazia a barra, sem perder nada.</string>
     <string name="bonus_regle_mots">Bónus surpresa: depois de cada palavra encontrada, 1 hipótese em 5 de ganhar um bónus. 1 em 20 de a carta da palavra ganhar um brilho, 3 em 20 de a palavra contar a dobrar. O acaso nunca muda a raridade de uma carta: continua a ser a da palavra.</string>
-    <string name="etoiles_regle_mots" formatted="false">Estrelas: uma estrela a partir de metade das palavras encontradas, duas a partir de 80 %, três quando todas as palavras são encontradas. O seu melhor resultado aparece por baixo da barra de progresso. Grande final: a série em curso no fim da partida dá um ponto por cada palavra encontrada seguida.</string>
-    <string name="etoiles_meilleur">Melhor resultado: %s</string>
+    <string name="etoiles_regle_mots" formatted="false">Estrelas: uma estrela a partir de metade das palavras encontradas, duas a partir de 80 %, três quando todas as palavras são encontradas. O seu melhor resultado aparece no botão da dificuldade. Grande final: a série em curso no fim da partida dá um ponto por cada palavra encontrada seguida.</string>
     <string name="etoiles_record_simple">⭐ Novo recorde: %s</string>
-    <string name="etoiles_regle_essais">Estrelas: três se encontrar a palavra em 3 tentativas ou menos, duas em 4 ou 5, uma à 6.ª. Série: as palavras encontradas seguidas, de uma partida para a outra; uma palavra falhada põe-na a zero, uma pausa nunca.</string>
+    <string name="etoiles_regle_essais">Estrelas: três se encontrar a palavra em 3 tentativas ou menos, duas em 4 ou 5, uma à 6.ª. Série: as palavras encontradas seguidas, de uma partida para a outra; uma palavra falhada põe-na a zero, uma pausa nunca. O seu melhor resultado aparece no botão da dificuldade.</string>
     <string name="serie_en_cours">🔥 Série: %1$d · recorde: %2$d</string>
     <string name="serie_record">⭐ Novo recorde de série: %d</string>
     <string name="bonus_chances_brillant">🎁 Palavra encontrada: ✨ brilho 1 em %d</string>
@@ -1200,6 +1199,7 @@
     <string name="etoiles_regle_grille">Estrelas: três para uma grelha sem nenhuma palavra preenchida errada, duas com uma ou duas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão da dificuldade. Bónus surpresa: cada palavra encontrada tem 1 hipótese em 20 de receber um brilho na sua carta.</string>
     <string name="etoiles_regle_wuertplaz">Estrelas: três para uma grelha terminada sem retirar nenhuma palavra, duas com uma ou duas retiradas, uma para além disso. Uma grelha cuja solução foi mostrada não dá nenhuma. O seu melhor resultado aparece no botão da dificuldade. Bónus surpresa: cada palavra fixada tem 1 hipótese em 20 de receber um brilho na sua carta.</string>
     <string name="wuertplaz_glisser_regle">Também pode arrastar uma palavra com o dedo até ao seu lugar: os sítios onde cabe acendem-se pelo caminho.</string>
+    <string name="niveaux_regle">Os níveis: o Fácil fica sobretudo com as palavras que se aprendem primeiro, o Normal junta as palavras do dia a dia, o Difícil traz algumas mais raras.</string>
     <string name="wuertmix_regle">Ponha as letras por ordem: a palavra verifica-se sozinha assim que a última letra é colocada. Se não estiver certa, as letras voltam, sem penalização, e tenta-se outra vez. A palavra seguinte chega sozinha; toque no tapete para a chamar mais cedo.</string>
     <string name="wuertriet_indice_donne">💡 A palavra começa por %1$s.</string>
     <string name="wuertriet_indice_regle">A pista: uma por partida. Dá a primeira letra da palavra, a verde entre as letras jogadas, e escreve-a no início da fila em curso.</string>
@@ -1214,7 +1214,6 @@
     <string name="chemin_retour">‹  A minha viagem</string>
     <string name="chemin_niveau">Nível %1$d · %2$s</string>
     <string name="chemin_objectif">Objetivo: uma partida em %s, com pelo menos uma estrela.</string>
-    <string name="chemin_objectif_simple">Objetivo: uma partida, com pelo menos uma estrela.</string>
     <string name="chemin_ferme">Ganhe uma estrela no nível %d para abrir este.</string>
     <string name="chemin_jouer">Jogar</string>
     <string name="chemin_rejouer">Repetir</string>
@@ -1223,7 +1222,6 @@
     <string name="chemin_monde_ferme">%1$s · abre depois do nível %2$d</string>
     <string name="chemin_regle">Cada nível é uma partida de um jogo, numa dificuldade fixa. Uma estrela abre o nível seguinte; jogue de novo um nível quando quiser para ganhar mais. Fora do caminho, todos os jogos continuam abertos.</string>
     <string name="chemin_objectif_theme">Objetivo: %1$d palavras do tema «%2$s», em %3$s.</string>
-    <string name="chemin_objectif_theme_simple">Objetivo: %1$d palavras do tema «%2$s».</string>
     <string name="chemin_en_jeu">🗺️ Nível %1$d · %2$s: %3$d / %4$d</string>
     <string name="chemin_objectif_atteint">Objetivo alcançado!</string>
     <string name="chemin_niveau_reussi">Nível %d superado!</string>
@@ -1297,6 +1295,6 @@
     <string name="jauge_tres_rare_prete">💎 Uma carta muito rara espera por si no próximo pacote</string>
     <string name="pochette_rare_gagnee">★ Ganhou uma carta rara</string>
     <string name="pochette_tres_rare_gagnee">✦ Ganhou uma carta muito rara</string>
-    <string name="jauge_regle">Cada jogo terminado enche a barra, seja qual for o nível:\n\n• Fácil, e jogos sem níveis: 1 ponto por estrela\n• Normal: 1 ponto por estrela, mais 1\n• Difícil: 2 pontos por estrela\n• Wuertsich: 1 ponto por grelha terminada\n• Uma palavra aprendida na Caixa de Leitner: 2 pontos\n\nA cada %1$d pontos, a carta surpresa do seu pacote é uma carta rara. Uma vez em cada %2$d, é muito rara.\n\nA barra nunca desce, mesmo que pare de jogar durante algum tempo. Recebe até %3$d pontos por dia.</string>
+    <string name="jauge_regle">Cada jogo terminado enche a barra, seja qual for o nível:\n\n• Fácil: 1 ponto por estrela\n• Normal: 1 ponto por estrela, mais 1\n• Difícil: 2 pontos por estrela\n• Wuertsich: 1, 2 ou 3 pontos por grelha terminada, conforme o nível\n• Uma palavra aprendida na Caixa de Leitner: 2 pontos\n\nA cada %1$d pontos, a carta surpresa do seu pacote é uma carta rara. Uma vez em cada %2$d, é muito rara.\n\nA barra nunca desce, mesmo que pare de jogar durante algum tempo. Recebe até %3$d pontos por dia.</string>
     <string name="jauge_du_jour">Pontos de hoje: %1$d de %2$d.</string>
 </resources>

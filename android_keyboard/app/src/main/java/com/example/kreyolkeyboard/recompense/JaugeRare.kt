@@ -5,6 +5,7 @@ import android.content.Context
 import com.example.kreyolkeyboard.R
 import com.example.kreyolkeyboard.carnet.Rarete
 import com.example.kreyolkeyboard.carnet.Widderhuelen
+import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 
 /**
  * La jauge des cartes rares (81.0.0), demandée par le propriétaire : « un
@@ -32,7 +33,6 @@ object JaugeRare {
     const val TRES_RARE_TOUTES_LES = 4
     const val PLAFOND_DU_JOUR = 15
     const val POINTS_MAITRISE = 2
-    const val POINTS_SANS_ETOILES = 1
 
     private const val PREFS = "jauge_rare"
     private const val CLE_POINTS = "points"
@@ -58,7 +58,7 @@ object JaugeRare {
     /**
      * Les points d'une partie : un par étoile, un de plus en Normal, le double
      * en Difficile. [cle] est celle de [Etoiles.noter], qui finit par le
-     * niveau ; un jeu sans niveau compte comme Facile.
+     * niveau.
      */
     fun pointsPour(cle: String, etoiles: Int): Int = when {
         etoiles <= 0 -> 0
@@ -66,6 +66,9 @@ object JaugeRare {
         cle.endsWith("_NORMALE") -> etoiles + 1
         else -> etoiles
     }
+
+    /** Une grille de Wuertsich, jeu sans étoiles : 1 point en Facile, 2 en Normal, 3 en Difficile. */
+    fun pointsDeGrille(niveau: CrosswordDifficulty): Int = niveau.ordinal + 1
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 

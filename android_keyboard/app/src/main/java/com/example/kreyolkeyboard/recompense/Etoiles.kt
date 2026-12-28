@@ -53,6 +53,17 @@ object Etoiles {
     }
 
     /**
+     * Un jeu reçoit ses niveaux (Wuertmix, 81.1.0) : son record d'avant, gagné
+     * sans niveau, passe à [nouvelle]. Une seule fois.
+     */
+    fun reprendre(context: Context, ancienne: String, nouvelle: String) {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (!prefs.contains(ancienne)) return
+        val garde = maxOf(prefs.getInt(ancienne, 0), prefs.getInt(nouvelle, 0))
+        prefs.edit().putInt(nouvelle, garde).remove(ancienne).apply()
+    }
+
+    /**
      * Les étoiles d'un mot trouvé en [essais] (Wuertriet) : trois en 3 essais
      * ou moins, deux en 4 ou 5, une au dernier ; aucune s'il est manqué.
      */

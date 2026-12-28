@@ -1,5 +1,6 @@
 package com.example.kreyolkeyboard
 
+import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import android.content.Context
 import com.example.kreyolkeyboard.carnet.Carnet
 import com.example.kreyolkeyboard.carnet.JeuCarte
@@ -34,7 +35,7 @@ class JaugeRareTest {
         assertEquals(3, JaugeRare.pointsPour("fuedem_FACILE", 3))
         assertEquals(4, JaugeRare.pointsPour("fuedem_NORMALE", 3))
         assertEquals(6, JaugeRare.pointsPour("fuedem_DIFFICILE", 3))
-        assertEquals("sans niveau, comme Facile", 2, JaugeRare.pointsPour("wuertmix", 2))
+        assertEquals("une grille de Wuertsich", listOf(1, 2, 3), CrosswordDifficulty.values().map { JaugeRare.pointsDeGrille(it) })
         for (cle in listOf("fuedem_FACILE", "fuedem_NORMALE", "fuedem_DIFFICILE")) assertEquals(0, JaugeRare.pointsPour(cle, 0))
     }
 

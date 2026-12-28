@@ -342,9 +342,9 @@ Demandée par le propriétaire le 28 décembre 2026 : un joueur assidu qui ne jo
 qu'en Facile doit pouvoir gagner des cartes rares et très rares. Ce qui se
 récompense, c'est de revenir et de maîtriser ses mots, pas d'être déjà fort.
 
-- **Les points** : 1 par étoile en Facile et dans les jeux sans niveau, 1 par
-  étoile plus 1 en Normal, 2 par étoile en Difficile, 1 par grille finie de
-  Wuertsich, 2 par mot acquis dans la Boîte de Leitner.
+- **Les points** : 1 par étoile en Facile, 1 par étoile plus 1 en Normal, 2 par
+  étoile en Difficile ; pour une grille finie de Wuertsich, jeu sans étoiles,
+  1, 2 ou 3 selon le niveau (depuis la 81.1.0) ; 2 par mot acquis dans la Boîte de Leitner.
 - **Ce qu'elle donne** : tous les 12 points, la carte surprise de la pochette est
   rare ; une fois sur quatre, très rare. Le palier est dû et connu d'avance, il ne
   se tire donc toujours pas : le hasard ne choisit que le mot.
@@ -354,6 +354,27 @@ récompense, c'est de revenir et de maîtriser ses mots, pas d'être déjà fort
   puis à ceux du carnet ; sinon c'est l'un des 300 plus courants du palier.
 
 Code : `recompense/JaugeRare.kt`, `Surprise.choisirDuPalier` ; `JaugeRareTest`.
+
+### Trois niveaux dans tous les jeux (81.1.0)
+
+Demandé par le propriétaire le 28 décembre 2026 : la barre « Facile, Normal,
+Difficile » de Wuertlück dans tous les jeux. Wuertsich, Wuertmix et Wuertriet ne
+l'avaient pas.
+
+| Mots | A1 | A2 | courants | rares |
+|---|---|---|---|---|
+| Facile | 80 % | 20 % | 0 | 0 |
+| Normal | 20 % | 50 % | 30 % | 0 |
+| Difficile | 10 % | 20 % | 40 % | 30 % |
+
+- Les essentiels qui manquent au carnet passent toujours devant, mais seulement à
+  une place de leur tranche : ils ne rendent pas « Difficile » plus facile.
+- Wuertsich : 4 mots en 6 × 6, 5 en 8 × 8, 7 en 9 × 9. Wuertriet garde cinq
+  lettres et six essais ; sa série court d'un niveau à l'autre.
+- Le record de Wuertmix, gagné sans niveau, est passé en Normal
+  (`Etoiles.reprendre`), et ses étapes de « Mon voyage » suivent leur palier.
+
+Code : `carnet/Repartition.kt`, `table/BarreDeNiveaux.kt` ; `NiveauxDesJeuxTest`.
 
 ### Les garde-fous
 
@@ -444,7 +465,7 @@ niveau facile « pour souffler ».
   résultat est gardé ; rejouer un niveau, c'est revoir ses mots.
 - **Rien ne se perd** : pas de vies, pas de minuteur, pas de niveau réglé
   pour qu'on échoue de peu.
-- Wuertriet (ses étoiles se comptent au mot) et Wuertsich (sans étoiles)
+- Wuertriet (un seul mot par partie) et Wuertsich (sans étoiles)
   n'y sont pas.
 - **Les objectifs à thème (59.1.0)** : les niveaux de Wuertlück et de
   Wuertmix demandent 3 mots d'un thème des essentiels ou des manuels A1/A2

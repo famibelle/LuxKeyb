@@ -54,7 +54,7 @@ class CheminTest {
     fun `les cles sont celles que les jeux notent`() {
         val k = Chemin.NIVEAUX.first { it.jeu == Chemin.JeuDuChemin.KRAIZWUERT && it.palier == Chemin.Palier.NORMALE }
         assertEquals("kraizwuert_NORMALE", k.cle)
-        assertEquals("wuertmix", Chemin.NIVEAUX.first { it.jeu == Chemin.JeuDuChemin.WUERTMIX }.cle)
+        assertEquals("wuertmix_NORMALE", Chemin.NIVEAUX.first { it.jeu == Chemin.JeuDuChemin.WUERTMIX && it.palier == Chemin.Palier.NORMALE }.cle)
     }
 
     @Test
@@ -103,7 +103,7 @@ class CheminTest {
         val un = Chemin.niveau(1)!!
         Chemin.lancer(ctx, 1)
         assertEquals(un.palier.ordinal + 1, Chemin.difficulteDemandee(ctx, un.jeu.prefixe))
-        val autre = Chemin.JeuDuChemin.values().first { it != un.jeu && it.aDesDifficultes }
+        val autre = Chemin.JeuDuChemin.values().first { it != un.jeu }
         assertNull(Chemin.difficulteDemandee(ctx, autre.prefixe))
     }
 

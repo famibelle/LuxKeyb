@@ -6,7 +6,7 @@ import com.example.kreyolkeyboard.AccentTolerantMatcher
 import com.example.kreyolkeyboard.MotsEcartes
 import com.example.kreyolkeyboard.R
 import com.example.kreyolkeyboard.TranslationDictionary
-import com.example.kreyolkeyboard.carnet.Rarete
+import com.example.kreyolkeyboard.carnet.Tranche
 import com.example.kreyolkeyboard.carnet.Vivier
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import org.json.JSONArray
@@ -24,25 +24,6 @@ import kotlin.random.Random
  * c'est elle qu'on affiche et qu'on verse au carnet. Les lettres de la roue et
  * les tracés sont en minuscules : la majuscule des noms ne se trace pas.
  */
-
-/**
- * À qui un mot s'adresse, du plus élémentaire au plus rare. [A1] et [A2] sont
- * les mots des manuels tels que le LOD les marque ; les autres se rangent par
- * leur rang, aux bornes de Kräizwuert et de Wuertplaz.
- */
-enum class Tranche {
-    A1, A2, COURANT, RARE, TRES_RARE;
-
-    companion object {
-        fun de(mot: Vivier.Mot): Tranche = when {
-            mot.niveau == 0 -> A1
-            mot.niveau == 1 -> A2
-            mot.rang < Rarete.SEUIL_COMMUN -> COURANT
-            mot.rang < Rarete.SEUIL_RARE -> RARE
-            else -> TRES_RARE
-        }
-    }
-}
 
 /** Un mot jouable, sa fréquence dans le corpus et sa [tranche]. */
 data class MotJouable(val forme: String, val frequence: Int, val tranche: Tranche = Tranche.COURANT)
