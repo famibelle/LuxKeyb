@@ -26,6 +26,7 @@ import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.chemin.CheminFragment
 import com.example.kreyolkeyboard.chemin.Nuit
 import com.example.kreyolkeyboard.chemin.Saisons
+import com.example.kreyolkeyboard.chemin.VueChemin
 import com.example.kreyolkeyboard.fuedem.FuedemFragment
 import com.example.kreyolkeyboard.fuedem.FuedemSession
 import com.example.kreyolkeyboard.fuedem.Roue
@@ -358,28 +359,40 @@ class CapturePromoEcransTest {
 
     // ------------------------------------------------------------- le voyage
 
+    /**
+     * La carte entière du voyage, aux quatre saisons, avant le départ (`_0`) et
+     * tout le chemin fait (`_1`), en bandes de 1500 px, et la place de la route.
+     * `promo_voyage/rendre.py` en fait la scène de la vidéo.
+     */
     @Test
     fun voyage() {
-        for ((mois, nom) in listOf(4 to "0", 7 to "1", 10 to "2", 1 to "3")) {
+        val d = File(dossier, "voyage").apply { mkdirs() }
+        for ((saison, mois) in listOf(4, 7, 10, 1).withIndex()) for (fini in listOf(false, true)) {
             Nuit.maintenant = {
                 Calendar.getInstance().apply { set(2027, mois - 1, 15, 10, 0, 0); set(Calendar.MILLISECOND, 0) }
             }
             Saisons.rafraichir()
             val prefs = ctx.getSharedPreferences("chemin", Context.MODE_PRIVATE).edit().clear()
-            listOf(3, 2, 3, 1, 3, 2, 3, 3, 2, 1, 2, 3, 2, 3, 1, 2, 3, 2)
-                .forEachIndexed { i, e -> prefs.putInt("n_${i + 1}", e) }
+            if (fini) for (i in 1..36) prefs.putInt("n_$i", if (i % 5 == 3) 2 else 3)
             prefs.commit()
             val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
             val fragment = CheminFragment()
             activite.supportFragmentManager.beginTransaction()
                 .add(android.R.id.content, fragment, "chemin").commitNow()
-            attendre(1_200)
-            for (methode in listOf("choisir", "centrerSur")) {
-                CheminFragment::class.java.getDeclaredMethod(methode, Int::class.java)
-                    .apply { isAccessible = true }.invoke(fragment, 15)
+            attendre(640)
+            val vue = CheminFragment::class.java.getDeclaredField("vue")
+                .apply { isAccessible = true }.get(fragment) as VueChemin
+            val place = StringBuilder()
+            for (i in 0 until 36) place.append("niveau ${vue.centreX(i)} ${vue.centreY(i)}\n")
+            for (y in 0 until vue.height step 12) place.append("route ${vue.xDuChemin(y.toFloat())} $y\n")
+            File(d, "place.txt").writeText(place.toString())
+            for ((bande, haut) in (0 until vue.height step 1500).withIndex()) {
+                val b = Bitmap.createBitmap(vue.width, minOf(1500, vue.height - haut), Bitmap.Config.ARGB_8888)
+                Canvas(b).apply { translate(0f, -haut.toFloat()) }.let { vue.draw(it) }
+                File(d, "saison${saison}_${if (fini) 1 else 0}_%02d.png".format(bande)).outputStream()
+                    .use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                b.recycle()
             }
-            attendre(1_500)
-            capturer(fragment.requireView(), "voyage_$nom")
         }
     }
 }

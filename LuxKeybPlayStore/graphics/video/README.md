@@ -107,7 +107,7 @@ Instagram pose la légende et les boutons.
 
 ## Vidéo de promotion
 
-`Letzebuergesch_Clavier_promo_fr.mp4` : 53 s, 1080 × 1920, 30 i/s.
+`Letzebuergesch_Clavier_promo_fr.mp4` : 57 s, 1080 × 1920, 30 i/s.
 Scénario et textes validés le 2026-12-28, mot de la fin choisi par Medhi :
 « Écrivez-le. Parlez-le. Jouez avec. » `python3 promo.py` la refait en une
 minute environ ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle.
@@ -115,8 +115,6 @@ minute environ ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle
 **Sons de l'application, sans musique** : celles et ceux qui publient ajoutent
 la leur. Les WAV de `sons/` sont rendus par le code de l'appli
 (`carnet/Carillon.kt`) ; `sons/exporter.sh` les régénère si elle change.
-Une exception, `etoile_3` : le do aigu qui conclut le voyage aux quatre saisons.
-L'appli s'arrête à trois étoiles ; c'est sa clochette, sur la note suivante.
 
 Tous les écrans sont ceux de la 78.3.0, rendus par le code de l'application
 sans téléphone ni émulateur, depuis `android_keyboard/` :
@@ -130,7 +128,7 @@ sans téléphone ni émulateur, depuis `android_keyboard/` :
 - `promo_ecrans/` : le clavier (`clavier_NN.webp`, une image par geste,
   recadrée à partir de y = 1410, et `clavier.txt`, la place de chaque geste ;
   un mot est touché dès que le clavier le propose),
-  le voyage (y de 330 à 2173), et trois films à 30 i/s : `fuedem.mp4`
+  et trois films à 30 i/s : `fuedem.mp4`
   (1232 × 1960), `sachet.mp4` et `carte.mp4` (822 × 1460, à partir de l'image
   80 pour la carte).
 
@@ -141,4 +139,11 @@ la coupe dans la cérémonie de la carte très rare.
 `promo_wuertduell/` : deux cartes de `cartes-imprimables/boite/rectos_52.pdf` et
 le dos, sans leur fond perdu. `promo_table/` les pose sur une table en trois
 dimensions, avec la boîte de départ de la boutique ; `rendre.js` (mode d'emploi
-en tête) refait `promo_ecrans/table.mp4`. Les magazines viennent de `docs/magazine/`.
+en tête) refait `promo_ecrans/table.mp4`.
+
+`promo_voyage/rendre.py` refait `promo_ecrans/voyage.mp4` à partir de la carte
+entière du voyage, capturée dans `<dossier>/voyage`. Le voyageur, ses bulles et
+le tracé sur le côté ne sont pas de l'application : ils disent que la carte est
+une image des progrès en luxembourgeois.
+
+Les magazines viennent de `docs/magazine/`.

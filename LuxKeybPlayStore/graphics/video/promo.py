@@ -1,4 +1,4 @@
-"""La vidéo de promotion : 53 s, 1080x1920, 30 i/s.
+"""La vidéo de promotion : 57 s, 1080x1920, 30 i/s.
 
 Scénario validé le 2026-12-28 : clavier, dictée, Wierderbuch, jeux, pochette,
 Wuertduell, voyage, magazines. Tous les écrans sont dessinés par le code de
@@ -6,7 +6,7 @@ l'application, version 78.3.0 (tests `CapturePromo*`, voir README.md) ; seuls
 le doigt bleu, sa traînée et le motif de la dictée sont ajoutés ici.
 
 La bande-son ne porte que les sons de l'application, rendus par son code
-(`sons/`, voir `sons/exporter.sh` ; `etoile_3` y est ajoutée), sans musique : chacun ajoute la sienne au
+(`sons/`, voir `sons/exporter.sh`), sans musique : chacun ajoute la sienne au
 moment de publier.
 
     python3 promo.py           ->  Letzebuergesch_Clavier_promo_fr.mp4
@@ -293,29 +293,6 @@ def f_pochette(t):
 
 
 # Une note de clochette par saison : do, mi, sol, do.
-SAISONS = (0.35, 1.25, 2.15, 3.05)
-
-
-# 8. Le voyage : quatre saisons fondues, pendant qu'on remonte le sentier.
-@functools.lru_cache(None)
-def saisons():
-    return [Image.open(ECRANS / f"voyage_{i}.webp").convert("RGB") for i in range(4)]
-
-
-def f_voyage(t):
-    def dessine():
-        s = saisons()
-        im = s[0]
-        for i in (1, 2, 3):
-            a = mélange(t, SAISONS[i], SAISONS[i] + 0.45)
-            if a > 0:
-                im = Image.blend(im, s[i], a)
-        # au pixel près d'une image agrandie, pour que la montée ne saute pas
-        y = (im.height - 1427) * (1 - mélange(t, 0, 4))
-        return im.transform((1233, 1427), Image.AFFINE, (1, 0, 0, 0, 1, y), Image.BILINEAR)
-    return round(t, 3), dessine
-
-
 class SansTéléphone(Animé):
     """Une scène posée sur le fond : seul le titre vient d'`Écran`."""
 
@@ -349,6 +326,35 @@ class Wuertduell(SansTéléphone):
         im = self.base(t).convert("RGB")
         im.paste(vue("table", round(t * FPS)), (0, HAUT_TABLE), masque_table())
         return im
+
+
+# 8. Le voyage (`promo_voyage/`) : la carte est une image des progrès. À chaque
+# halte, une saison plus loin, le voyageur en dit un peu plus.
+VOYAGE, HAUT_VOYAGE = 8.4, 400
+# (début, fin, niveau au début, niveau à la fin)
+HALTES = ((0, 1.45, 1, 1.55), (2.15, 3.55, 11, 11.55), (4.25, 5.75, 21, 21.55), (6.45, 7.0, 35.55, 36))
+BULLES = ((0.3, 1.4), (2.2, 3.5), (4.3, 5.7), (6.6, 99))
+ARRIVÉE = 7.1
+
+
+@functools.lru_cache(None)
+def masque_voyage():
+    rampe = np.clip(np.arange(H - HAUT_VOYAGE) / 70, 0, 1) * 255
+    return Image.fromarray(np.repeat(rampe[:, None], W, 1).astype("uint8"))
+
+
+class Voyage(SansTéléphone):
+    def rendu(self, t):
+        im = self.base(t).convert("RGB")
+        im.paste(vue("voyage", round(t * FPS)), (0, HAUT_VOYAGE), masque_voyage())
+        a, dy = entrée(None, t, ARRIVÉE)
+        if a <= 0:
+            return im
+        c = Image.new("RGBA", (W, 200))
+        bloc_texte(ImageDraw.Draw(c), 0, "Avancez\nà votre rythme", police(76, True), BLEU, 82)
+        im = im.convert("RGBA")
+        poser(im, c, (0, self.textes[0][1] + 200 + dy), a)
+        return im.convert("RGB")
 
 
 # 9. Les magazines : les deux couvertures côte à côte, puis chacune à son tour
@@ -478,7 +484,7 @@ def scènes():
             Animé("Apprendre en jouant,\nà tout âge", f_jeux, 6.2),
             Animé("Chaque mot gagné\ndevient une carte", f_pochette, 6.5),
             Wuertduell("Et on y joue aussi\nautour d'une table", 6.8),
-            Animé("Votre voyage\nà travers le Luxembourg", f_voyage, 4),
+            Voyage("Le luxembourgeois\nest un voyage", VOYAGE),
             Magazine(f"Chaque mois,\ndeux magazines gratuits{NB}:\nun pour les enfants,\nun pour les débutants", 7),
             Fin(5)]
 
@@ -517,7 +523,10 @@ def sons():
     out += [(u + q, "retournement", 2) for q in (0.4, 1.5)] + [(u + q, "coup_sourd", 2) for q in (0.98, 2.08)]
     out += [(u + 1.05 + 0.12 * i, "tic", 1.8) for i in range(3)] + [(u + 2.2 + 0.1 * i, "tic", 1.8) for i in range(10)]
     out += [(u + LÈVE, "palier", 1), (u + 5.5, "eventail", 2.4), (u + 5.75, "souffle", 1.6), (u + 6.3, "coup_sourd", 1.6)]
-    out += [(s0[VO] + q, f"etoile_{i}", 1) for i, q in enumerate(SAISONS)]
+    # le mot trouvé, un cran plus haut à chaque halte ; un souffle par trajet
+    out += [(s0[VO] + a + 0.05, n, 1) for (a, _), n in
+            zip(BULLES, ("mot_trouve", "mot_trouve_2", "mot_trouve_5", "mot_trouve_7"))]
+    out += [(s0[VO] + h[1] + 0.12 * i, "souffle", g) for h in HALTES[:3] for i, g in enumerate((1.2, 2, 2.4, 2, 1.2))]
     out += [(s0[M] + 0.1, "souffle", 1.6), (s0[M] + 0.35, "souffle", 1.6)]
     out += [(s0[M] + q, "tic", 1.8) for q in FOCUS]
     out += [(s0[M] + q + OUVRE + 0.1, "eventail", 2.4) for q in FOCUS]
@@ -578,7 +587,7 @@ def main():
         return
     durée = sum(s.duree for s in scènes())
     n = round(durée * FPS)
-    for nom in ("fuedem", "sachet", "carte", "table"):
+    for nom in ("fuedem", "sachet", "carte", "table", "voyage"):
         film(nom)       # une fois pour tous les processus
     with tempfile.TemporaryDirectory() as d:
         pas = 50
