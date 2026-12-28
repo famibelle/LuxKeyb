@@ -1,5 +1,42 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "78.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A paisagem da carta continua por trás do texto",
+            "texte": "Abra uma carta em Mäi Carnet e o seu recanto do Luxemburgo aparece à volta da tradução, na cor da carta. O texto mantém o seu quadro claro e lê-se tão bem como antes."
+          },
+          {
+            "titre": "Quanto mais rara é a carta, mais rico é o desenho",
+            "texte": "Muito pálido numa carta comum, pintado numa pouco comum, finamente gravado numa rara, contornado a ouro numa muito rara."
+          },
+          {
+            "titre": "As cartas que já ganhou também mudam",
+            "texte": "Não precisa de fazer nada, basta abri-las. A imagem que partilha mostra a mesma paisagem."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "O topo da carta está mais claro",
+            "texte": "A etiqueta « PALAVRA » desapareceu, porque o tipo de palavra já está escrito por baixo do nome. A etiqueta « FORMA » mantém-se, e a pedra que indica o número de letras vê-se por inteiro."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Quatro cartas abertas lado a lado. 1. « Auto », comum, moldura de estanho: o elevador do Pafendall, repetido muito pálido à volta do texto. 2. « Camion », pouco comum, moldura de bronze: a ponte vermelha, pintada em castanho claro. 3. « Mound », rara, moldura de prata: um prado com ovelhas, em verde, de contornos gravados. 4. « Ameis », muito rara, moldura de ouro: os telhados da cidade, em violeta, de contornos dourados.",
+        "legende": "Quatro cartas, da comum à muito rara: a paisagem continua por trás do texto."
+      }
+    ]
+  },
   "78.3.0": {
     "intro": "",
     "sections": [

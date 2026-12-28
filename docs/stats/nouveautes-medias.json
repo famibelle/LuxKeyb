@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "78.4.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_carte_decor_7840.webp",
+        "alt": "Quatre cartes ouvertes côte à côte. 1. « Auto », commune, cadre d'étain : l'ascenseur du Pafendall, repris très pâle autour du texte. 2. « Camion », peu commune, cadre de bronze : le pont rouge, peint en brun clair. 3. « Mound », rare, cadre d'argent : un pré et ses moutons, en vert, aux contours gravés. 4. « Ameis », très rare, cadre d'or : les toits de la ville, en violet, aux contours dorés.",
+        "legende": "Quatre cartes, de la commune à la très rare : le paysage se prolonge derrière le texte."
+      }
+    ]
+  },
   "78.3.0": {
     "images": [
       {

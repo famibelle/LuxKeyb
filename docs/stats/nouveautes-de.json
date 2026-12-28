@@ -1,9 +1,59 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.3.0",
+ "derniere_version": "78.4.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.4.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Die Landschaft der Karte geht hinter dem Text weiter",
+       "texte": "Öffnen Sie eine Karte in Mäi Carnet, und ihr Stück Luxemburg erscheint rund um die Übersetzung, in der Farbe der Karte. Der Text behält sein helles Feld und ist so gut lesbar wie zuvor."
+      },
+      {
+       "titre": "Je seltener die Karte, desto reicher die Zeichnung",
+       "texte": "Sehr blass auf einer häufigen Karte, gemalt auf einer ungewöhnlichen, fein graviert auf einer seltenen, goldumrandet auf einer sehr seltenen."
+      },
+      {
+       "titre": "Auch Ihre bereits gewonnenen Karten sind dabei",
+       "texte": "Sie müssen nichts tun, nur die Karten öffnen. Das Bild, das Sie teilen, zeigt dieselbe Landschaft."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Der obere Teil der Karte ist übersichtlicher",
+       "texte": "Das Etikett „WORT“ ist weg, denn die Wortart steht schon unter dem Namen. Das Etikett „FORM“ bleibt, und der Stein mit der Zahl der Buchstaben ist ganz zu sehen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_carte_decor_7840.webp",
+     "alt": "Vier geöffnete Karten nebeneinander. 1. „Auto“, häufig, Zinnrahmen: der Aufzug im Pafendall, sehr blass rund um den Text wiederholt. 2. „Camion“, ungewöhnlich, Bronzerahmen: die rote Brücke, in hellem Braun gemalt. 3. „Mound“, selten, Silberrahmen: eine Wiese mit Schafen, in Grün, mit gravierten Umrissen. 4. „Ameis“, sehr selten, Goldrahmen: die Dächer der Stadt, in Violett, mit goldenen Umrissen.",
+     "legende": "Vier Karten, von häufig bis sehr selten: Die Landschaft geht hinter dem Text weiter."
+    }
+   ],
+   "image": "Screenshots/lux_carte_decor_7840.webp",
+   "image_alt": "Vier geöffnete Karten nebeneinander. 1. „Auto“, häufig, Zinnrahmen: der Aufzug im Pafendall, sehr blass rund um den Text wiederholt. 2. „Camion“, ungewöhnlich, Bronzerahmen: die rote Brücke, in hellem Braun gemalt. 3. „Mound“, selten, Silberrahmen: eine Wiese mit Schafen, in Grün, mit gravierten Umrissen. 4. „Ameis“, sehr selten, Goldrahmen: die Dächer der Stadt, in Violett, mit goldenen Umrissen.",
+   "image_legende": "Vier Karten, von häufig bis sehr selten: Die Landschaft geht hinter dem Text weiter.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.4.0"
+  },
   {
    "version": "78.3.0",
    "date": "2026-12-28",
@@ -43,8 +93,7 @@
    ],
    "image": "Screenshots/lux_chemin_saisons_7830.webp",
    "image_alt": "Viermal derselbe Ausschnitt der Karte, die Etappen 15 bis 18 im Éislek entlang der Sauer. Oben links der Frühling in hellen jungen Grüntönen; oben rechts der Sommer in sattem Grün; unten links der Herbst, wo die Bäume golden, kupfern und rostrot werden, während andere grün bleiben; unten rechts der Winter in Grau- und Brauntönen mit Schneehauben und einigen dunkel gebliebenen Nadelbäumen.",
-   "image_legende": "Derselbe Weg im Frühling, im Sommer, im Herbst und im Winter.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.3.0"
+   "image_legende": "Derselbe Weg im Frühling, im Sommer, im Herbst und im Winter."
   },
   {
    "version": "78.2.0",
@@ -203,56 +252,6 @@
    "image_alt": "Drei Bildschirme des Spiels Wuertlück. 1. Ein luxemburgischer Satz mit einer Lücke, darunter vier Wörter zur Auswahl. 2. Das Wort „Mammendag“ ist gefunden: Es steht grün im Satz, darunter erscheint die französische Übersetzung mit „fête des Mères“ in Grün. Die Schaltfläche „Nächster Satz“ leert sich nach und nach. 3. Das Wort „Sonndeg“ wurde angetippt: Es leuchtet orange, ebenso „dimanche“ in der Übersetzung, und die Zeit steht still.",
    "image_legende": "Der Satz, seine Übersetzung, dann die Bedeutung eines angetippten Wortes.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.0.0"
-  },
-  {
-   "version": "77.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Ihre Reise nimmt die ganze Seite ein",
-       "texte": "Die Karte der Etappen öffnet sich jetzt in „Mäi Lëtzebuergesch“, mit Ihrer aktuellen Stufe auf einem Band darüber. Ihre Zahlen, das Wort des Tages und Ihre Wortlisten bleiben in Reichweite, hinter dem Band."
-      },
-      {
-       "titre": "Die Karte wird Nacht, wenn es bei Ihnen Nacht wird",
-       "texte": "Wenn der Tag zu Ende geht, verdunkelt sich die Landschaft, die Bussarde schlafen ein und Glühwürmchen leuchten am Wegrand auf. Der bereits zurückgelegte Weg ist von kleinen Laternen gesäumt, die Etappe, auf der Sie stehen, leuchtet wie eine Lampe, die Stadt macht ihre Fenster an und der Mond läuft über das Wasser. Die Uhrzeit folgt der des Landes: Mitte Dezember wird es gegen 17.15 Uhr Nacht, Mitte Juni gegen 21.30 Uhr."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Eine von der Karte aus gestartete Stufe behält ihren Schwierigkeitsgrad",
-       "texte": "Von der Reise aus geöffnet, startete das Spiel manchmal ohne sein Ziel und gab keine Sterne zurück."
-      },
-      {
-       "titre": "Was sich auf der Karte bewegt, ist am richtigen Platz",
-       "texte": "Die Bussarde, die Schiffe und die Lichter auf dem Wasser wurden etwas zu hoch über der Landschaft gezeichnet."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_nuit_7720.webp",
-     "alt": "Dieselbe Reisekarte zweimal, links am Tag und rechts in der Nacht. 1. Am Tag: ein heller Pfad windet sich zwischen grünen Bäumen, die Etappen 8 bis 12 tragen ihre Sterne, oben steht das Schild der Region ÉISLEK. 2. In der Nacht: die Landschaft ist dunkelblau, kleine Laternen säumen den schon gegangenen Weg, die aktuelle Etappe leuchtet wie eine Lampe, grüne Punkte gehen im Gras an, und die Karte unten ist auf dunkles Papier gewechselt.",
-     "legende": "Dieselbe Karte mittags und nach Einbruch der Dunkelheit."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_nuit_7720.webp",
-   "image_alt": "Dieselbe Reisekarte zweimal, links am Tag und rechts in der Nacht. 1. Am Tag: ein heller Pfad windet sich zwischen grünen Bäumen, die Etappen 8 bis 12 tragen ihre Sterne, oben steht das Schild der Region ÉISLEK. 2. In der Nacht: die Landschaft ist dunkelblau, kleine Laternen säumen den schon gegangenen Weg, die aktuelle Etappe leuchtet wie eine Lampe, grüne Punkte gehen im Gras an, und die Karte unten ist auf dunkles Papier gewechselt.",
-   "image_legende": "Dieselbe Karte mittags und nach Einbruch der Dunkelheit.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.2.0"
   }
  ]
 }
