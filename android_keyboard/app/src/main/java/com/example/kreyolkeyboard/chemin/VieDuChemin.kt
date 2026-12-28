@@ -65,6 +65,14 @@ internal class VieDuChemin(context: Context) : View(context) {
     /** Ce qui reste de la dernière secousse, de 1 à 0. */
     private var elan = 0f
 
+    /**
+     * La nuit ([Nuit]) : les buses dorment, des vers luisants s'allument dans
+     * l'herbe, la lune court sur l'eau, et ce qui travaille la nuit garde ses
+     * lumières (le tram, le haut fourneau, la péniche).
+     */
+    var nuit = false
+        set(valeur) { if (field != valeur) { field = valeur; invalidate() } }
+
     /** Les cachettes déjà vidées : elles ne brillent plus. */
     var trouvailles: Set<String> = emptySet()
         set(valeur) { field = valeur; invalidate() }
@@ -79,6 +87,9 @@ internal class VieDuChemin(context: Context) : View(context) {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
     }
+    /** Ce qui éclaire : jamais sous le clair de lune. */
+    private val feu = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val volants = Volants(resources.displayMetrics.density)
 
     private val eauVive = Color.parseColor("#E7F3F8")
     private val ecume = Color.parseColor("#F4FAFC")
@@ -118,28 +129,107 @@ internal class VieDuChemin(context: Context) : View(context) {
             avancerLesFeuilles(dt)
         } else instantPrecedent = 0L
 
-        val haut = defilement().toFloat()
+        val haut = defilement().toFloat() - cale
         val bas = haut + height
         canvas.save()
         canvas.translate(0f, -haut)
+        clairDeLune(nuit)
         for (ordinal in 0 until 6) {
             val (hautRegion, basRegion) = carte.bornesDeLaRegion(ordinal)
             if (basRegion < haut || hautRegion > bas) continue
             scintillement(canvas, carte, ordinal, haut, bas)
             when (ordinal) {
-                0 -> buses(canvas, carte, haut, bas)
+                // La buse dort ; le reste travaille aussi la nuit, et le
+                // bateau de promenade du Stauséi est rentré au ponton.
+                0 -> if (!nuit) buses(canvas, carte, haut, bas)
                 1 -> cascade(canvas, carte)
                 2 -> lacEtBarrage(canvas, carte)
                 3 -> peniche(canvas, carte)
                 4 -> cheminee(canvas, carte)
                 5 -> tram(canvas, carte)
             }
+            // Pas de vers luisants sur les trottoirs de la ville : elle a
+            // ses fenêtres et son tram.
+            if (nuit && ordinal != 5) versLuisants(canvas, carte, ordinal, haut, bas)
         }
-        cachettes(canvas, carte, haut, bas)
         feuilles.forEach { dessinerFeuille(canvas, it) }
+        clairDeLune(false)
+        // Les cachettes brillent de leur propre lumière, à toute heure.
+        cachettes(canvas, carte, haut, bas)
         canvas.restore()
 
         if (anime) postInvalidateOnAnimation()
+    }
+
+    /** Une petite lumière chaude et son halo, hors du clair de lune. */
+    private fun lumiere(canvas: Canvas, x: Float, y: Float, r: Float, couleur: Int = Nuit.lampe) {
+        feu.style = Paint.Style.FILL
+        feu.color = couleur
+        feu.alpha = 26
+        canvas.drawCircle(x, y, r * 4.6f, feu)
+        feu.alpha = 54
+        canvas.drawCircle(x, y, r * 2.6f, feu)
+        feu.alpha = 255
+        canvas.drawCircle(x, y, r, feu)
+    }
+
+    /**
+     * Ce qui cale la couche sur la carte.
+     *
+     * La carte est dans un `ScrollView` qui lui met 58 dp de marge en haut :
+     * son contenu descend donc d'autant, tandis que cette couche-ci est
+     * posée à plat sur le cadre. Sans cette cale, tout ce qui bouge était
+     * 58 dp trop haut, ce qui ne se voyait pas sur une rivière verticale,
+     * mais mettait les vers luisants dans l'eau et sur les noms de lieux.
+     */
+    private val cale: Float get() = (carte?.top ?: 0).toFloat()
+
+    /** Pose ou retire le clair de lune sur les pinceaux de la couche. */
+    private fun clairDeLune(pose: Boolean) {
+        val f = if (pose) Nuit.filtre else null
+        pinceau.colorFilter = f
+        trait.colorFilter = f
+    }
+
+    /**
+     * Les vers luisants : cinq par jalon, dans l'herbe du bord du sentier.
+     *
+     * Chez nous, c'est la femelle qui brille, et elle ne vole pas : elle
+     * allume son dernier anneau au pied d'un talus et attend, une heure ou
+     * deux. Les nôtres ne traversent donc pas la clairière, ils respirent sur
+     * place. La secousse les allume tous d'un coup.
+     */
+    private fun versLuisants(
+        canvas: Canvas, carte: VueChemin, ordinal: Int, haut: Float, bas: Float
+    ) {
+        val pas = carte.hauteurDuPas
+        for (i in ordinal * Chemin.PAR_MONDE until (ordinal + 1) * Chemin.PAR_MONDE) {
+            if (i >= Chemin.NIVEAUX.size) break
+            val cy = carte.centreY(i)
+            if (cy < haut - pas || cy > bas + pas) continue
+            for (k in 0 until 5) {
+                val graine = alea(i, 1920 + k)
+                val y = cy - pas * (0.12f + 0.72f * alea(i, 1930 + k)) +
+                    Volants.errance(temps * 0.5f, graine + 0.37f) * 6f * d - elan * 16f * d
+                val cote = if (k % 2 == 0) 1f else -1f
+                val x = carte.xDuChemin(y) + cote * (26f + 46f * alea(i, 1940 + k)) * d +
+                    Volants.errance(temps * 0.6f, graine) * 8f * d
+                if (x < 12f * d || x > width - 12f * d) continue
+                if (carte.poseSurLaCarte(x, y)) continue
+                // Un ver luisant ne brille pas sur l'eau : il est dans
+                // l'herbe du talus.
+                val riviere = carte.xDeLaRiviere(ordinal, y)
+                if (riviere != null &&
+                    kotlin.math.abs(x - riviere) < carte.largeurDeLaRiviere(ordinal) * 0.7f + 6f * d
+                ) continue
+                // Une lueur qui monte, tient longtemps, puis s'éteint : une
+                // quinzaine de secondes, et chacun à son heure.
+                val periode = 11f + 6f * alea(i, 1950 + k)
+                val eclat = Volants.pulsation(((temps / periode) + graine) % 1f) *
+                    (0.78f + 0.22f * sin((temps * 0.9f + graine * 6.28f).toDouble()).toFloat())
+                volants.verLuisant(canvas, x, y, maxOf(eclat, elan))
+            }
+        }
     }
 
     // ---- L'eau
@@ -162,8 +252,15 @@ internal class VieDuChemin(context: Context) : View(context) {
         // descend de `vitesse`, donc son ordonnée ne dépend que de n et du
         // temps, jamais de la fenêtre.
         var n = Math.floor(((debut + temps * vitesse) / ecart).toDouble()).toInt()
-        trait.color = eauVive
-        trait.strokeWidth = largeur * 0.26f
+        // La nuit, c'est la lune qui court sur l'eau : les mêmes éclats, plus
+        // clairs et hors du clair de lune, puisqu'ils en sont la cause.
+        val p = if (nuit) feu else trait
+        if (nuit) {
+            p.style = Paint.Style.STROKE
+            p.strokeCap = Paint.Cap.ROUND
+        }
+        p.color = if (nuit) Nuit.lune else eauVive
+        p.strokeWidth = largeur * 0.26f
         while (true) {
             val y = n * ecart - temps * vitesse
             if (y > fin) break
@@ -172,12 +269,19 @@ internal class VieDuChemin(context: Context) : View(context) {
             val x = carte.xDeLaRiviere(ordinal, y) ?: continue
             val x2 = carte.xDeLaRiviere(ordinal, y + 9f * d) ?: continue
             val cote = if (n % 2 == 0) 0.18f else -0.16f
-            trait.alpha = (150 * ondulation(y)).toInt().coerceIn(0, 255)
+            // Sous un panneau de région, l'eau ne bouge pas : le panneau
+            // paraîtrait trembler.
+            if (carte.poseSurLaCarte(x + largeur * cote, y)) continue
+            // La lune se pose moins fort que le soleil ne frappe : à 190 les
+            // éclats faisaient des tirets de marquage au sol sur la Moselle.
+            p.alpha = ((if (nuit) 135 else 150) * ondulation(y)).toInt().coerceIn(0, 255)
             canvas.drawLine(
-                x + largeur * cote, y, x2 + largeur * cote, y + 9f * d, trait
+                x + largeur * cote, y, x2 + largeur * cote, y + 9f * d, p
             )
         }
-        trait.alpha = 255
+        p.alpha = 255
+        // `feu` sert ailleurs à remplir : il repart comme il est venu.
+        if (nuit) p.style = Paint.Style.FILL
     }
 
     /** Une pulsation lente, pour qu'un éclat naisse et s'éteigne. */
@@ -262,7 +366,12 @@ internal class VieDuChemin(context: Context) : View(context) {
      */
     private fun lacEtBarrage(canvas: Canvas, carte: VueChemin) {
         val (yMur, longueur) = carte.barrageDeLaRegion(2) ?: return
-        // Le bateau remonte la retenue et redescend, sans jamais toucher le mur.
+        // Le bateau de promenade remonte la retenue et redescend, sans jamais
+        // toucher le mur ; la nuit, il est rentré au ponton.
+        if (nuit) {
+            tropPlein(canvas, carte, yMur)
+            return
+        }
         val va = (sin((temps * 0.17f).toDouble()).toFloat() + 1f) / 2f
         val y = yMur - longueur * (0.18f + 0.6f * va)
         val x = carte.xDeLaRiviere(2, y) ?: return
@@ -285,7 +394,11 @@ internal class VieDuChemin(context: Context) : View(context) {
         )
         canvas.restore()
 
-        // Le trop-plein : des bouillons qui descendent sous le mur.
+        tropPlein(canvas, carte, yMur)
+    }
+
+    /** Le trop-plein du barrage : des bouillons qui descendent sous le mur. */
+    private fun tropPlein(canvas: Canvas, carte: VueChemin, yMur: Float) {
         pinceau.color = ecume
         for (k in 0 until 6) {
             val avance = ((temps * 0.6f + k * 0.17f) % 1f)
@@ -319,6 +432,12 @@ internal class VieDuChemin(context: Context) : View(context) {
         canvas.drawRect(-3.4f * d, -8f * d, 3.4f * d, 12f * d, pinceau)
         pinceau.color = cabine
         canvas.drawRoundRect(RectF(-3f * d, -15f * d, 3f * d, -9f * d), 1.4f * d, 1.4f * d, pinceau)
+        // Une péniche navigue de nuit, feu de mât allumé : c'est à ce point
+        // blanc qui descend le fleuve qu'on la suit.
+        if (nuit) {
+            lumiere(canvas, 0f, -12f * d, 1.4f * d, Nuit.lune)
+            lumiere(canvas, 0f, 15f * d, 1.2f * d)
+        }
         canvas.restore()
     }
 
@@ -389,12 +508,24 @@ internal class VieDuChemin(context: Context) : View(context) {
         canvas.drawPath(corps, pinceau)
         canvas.drawRect(xPied - 7.5f * d, yPied - 13f * d, xPied + 7.5f * d, yPied - 9f * d, pinceau)
         canvas.drawRect(xPied - 3f * d, yPied - 22f * d, xPied + 3f * d, yPied - 12f * d, pinceau)
+        // La nuit, le haut fourneau est éclairé : c'est ainsi qu'on voit
+        // Belval depuis l'autoroute, et la fumée, elle, ne se voit plus.
+        if (nuit) {
+            lumiere(canvas, xPied - 11f * d, yPied + 5f * d, 1.6f * d)
+            lumiere(canvas, xPied + 11f * d, yPied + 5f * d, 1.6f * d)
+            feu.color = Nuit.lampe
+            feu.alpha = 38
+            canvas.drawRect(
+                xPied - 9f * d, yPied - 22f * d, xPied + 9f * d, yPied + 6f * d, feu
+            )
+            feu.alpha = 255
+        }
         pinceau.color = fumee
         for (k in 0 until 7) {
             val avance = ((temps * 0.2f + k / 7f) % 1f)
             val y = yPied - 23f * d - avance * carte.hauteurDuPas * 0.5f
             val x = xPied + sin((avance * 3.6f + k).toDouble()).toFloat() * 9f * d * avance
-            pinceau.alpha = ((1f - avance * 0.9f) * 185).toInt().coerceIn(0, 255)
+            pinceau.alpha = ((1f - avance * 0.9f) * (if (nuit) 90 else 185)).toInt().coerceIn(0, 255)
             canvas.drawCircle(x, y, (3.5f + avance * 10f) * d, pinceau)
         }
         pinceau.alpha = 255
@@ -442,6 +573,18 @@ internal class VieDuChemin(context: Context) : View(context) {
         canvas.drawRect(-2.8f * d, -9f * d, 2.8f * d, -6.6f * d, pinceau)
         canvas.drawRect(-2.8f * d, 6.6f * d, 2.8f * d, 9f * d, pinceau)
         pinceau.alpha = 255
+        // Le tram roule jusqu'à minuit passé : ses fenêtres sont allumées, et
+        // c'est tout ce qu'on en voit d'en haut.
+        if (nuit) {
+            feu.style = Paint.Style.FILL
+            feu.color = Nuit.lampe
+            feu.alpha = (opacite * 0.9f).toInt()
+            canvas.drawRect(-3.2f * d, -9.4f * d, 3.2f * d, -6.2f * d, feu)
+            canvas.drawRect(-3.2f * d, 6.2f * d, 3.2f * d, 9.4f * d, feu)
+            feu.alpha = (opacite * 0.35f).toInt()
+            canvas.drawRoundRect(RectF(-5f * d, -12f * d, 5f * d, 12f * d), 3f * d, 3f * d, feu)
+            feu.alpha = 255
+        }
         canvas.restore()
     }
 
@@ -614,7 +757,7 @@ internal class VieDuChemin(context: Context) : View(context) {
     fun secouer(force: Float) {
         if (reduites) return
         elan = maxOf(elan, force)
-        val haut = defilement().toFloat()
+        val haut = defilement().toFloat() - cale
         val n = (14 + force * 14).toInt()
         repeat(n) { k ->
             val a = alea(k, feuilles.size)
@@ -695,7 +838,7 @@ internal class VieDuChemin(context: Context) : View(context) {
         val carte = carte ?: return false
         when (event.actionMasked) {
             android.view.MotionEvent.ACTION_DOWN -> {
-                val y = event.y + defilement()
+                val y = event.y + defilement() - cale
                 val portee = 26f * d
                 val visee = Trouvailles.CACHETTES.firstOrNull { c ->
                     c.id !in trouvailles && posees[c.id]?.let { p ->

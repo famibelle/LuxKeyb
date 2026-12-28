@@ -65,6 +65,10 @@ class CheminFragment : Fragment() {
     private var tvEtapes: TextView? = null
     /** La feuille du bas : sa hauteur dit jusqu'où la route peut défiler. */
     private var fiche: View? = null
+    /** L'étiquette du titre et le cadre de la carte, que la nuit assombrit. */
+    private var etiquette: View? = null
+    private var tvTitre: TextView? = null
+    private var cadreCarte: View? = null
     private var tvTitreNiveau: TextView? = null
     private var tvObjectif: TextView? = null
     private var tvMeilleur: TextView? = null
@@ -81,6 +85,11 @@ class CheminFragment : Fragment() {
 
     /** Le rouge du drapeau : l'action, ici comme sur le reste de l'appli. */
     private val rouge = Color.parseColor("#ED2939")
+
+    /** Le pré que la carte laisse voir à ses deux bouts, de jour. */
+    private val preDuJour = "#E9EFE3"
+    /** L'orange du surtitre, éclairci pour la nuit : 8,6:1 sur son papier. */
+    private val orangeDeNuit = Color.parseColor("#FFB870")
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val ctx = requireContext()
@@ -129,20 +138,21 @@ class CheminFragment : Fragment() {
         // Animations coupées, la couche ne se redessine pas d'elle-même : il
         // faut la prévenir quand la carte glisse sous elle.
         defilement?.viewTreeObserver?.addOnScrollChangedListener { vie?.invalidate() }
-        cadre.addView(android.widget.FrameLayout(ctx).apply {
+        cadreCarte = android.widget.FrameLayout(ctx).apply {
             layoutParams = android.widget.FrameLayout.LayoutParams(
                 android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
                 android.widget.FrameLayout.LayoutParams.MATCH_PARENT
             )
-            setBackgroundColor(Color.parseColor("#E9EFE3"))
+            setBackgroundColor(Color.parseColor(preDuJour))
             addView(defilement)
             addView(vie)
-        })
+        }
+        cadre.addView(cadreCarte)
 
         // L'étiquette du titre, posée en haut à gauche et non au milieu : au
         // milieu elle couvrirait le panneau de région que la route peint
         // elle-même.
-        cadre.addView(LinearLayout(ctx).apply {
+        etiquette = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
@@ -161,12 +171,13 @@ class CheminFragment : Fragment() {
                 gravity = Gravity.TOP or Gravity.START
                 setMargins(dp(12f), dp(12f), dp(12f), 0)
             }
-            addView(TextView(ctx).apply {
+            tvTitre = TextView(ctx).apply {
                 text = getString(R.string.chemin_titre)
                 textSize = 20f
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE))
-            })
+            }
+            addView(tvTitre)
             tvEtapes = TextView(ctx).apply {
                 textSize = 15f
                 setTypeface(null, Typeface.BOLD)
@@ -174,7 +185,8 @@ class CheminFragment : Fragment() {
                 setPadding(dp(12f), 0, 0, 0)
             }
             addView(tvEtapes)
-        })
+        }
+        cadre.addView(etiquette)
 
         // Les étoiles en haut à droite et, dessous, le compte des trouvailles.
         tvTotal = TextView(ctx).apply {
@@ -315,8 +327,47 @@ class CheminFragment : Fragment() {
         super.onResume()
         context?.let { vie?.trouvailles = Trouvailles.trouvees(it) }
         majTout()
+        poserLHeure()
         feter()
     }
+
+    /** Rien ne veille quand l'écran n'est plus là. */
+    override fun onPause() {
+        super.onPause()
+        defilement?.removeCallbacks(bascule)
+    }
+
+    /**
+     * Le jour ou la nuit, à l'heure du téléphone ([Nuit]), et le rendez-vous
+     * suivant : la carte s'assombrit sous les yeux de qui la regarde à la
+     * tombée du jour, sans attendre qu'il revienne.
+     */
+    private fun poserLHeure() {
+        val nuit = Nuit.ilFaitNuit()
+        vue?.nuit = nuit
+        vie?.nuit = nuit
+        // Le pré se voit aux deux bouts de la route : du vert tendre au bout
+        // d'une carte de nuit ferait un écran allumé.
+        cadreCarte?.setBackgroundColor(if (nuit) Nuit.fond else Color.parseColor(preDuJour))
+        // L'étiquette et la fiche suivent la carte : en papier clair, elles
+        // feraient deux lampes sur la nuit.
+        val papier = if (nuit) Nuit.papier else
+            com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.PAPIER)
+        val encre = if (nuit) Nuit.encre else
+            com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE)
+        val attenuee = if (nuit) Nuit.encreAttenuee else
+            com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE)
+        for (feuille in listOf(etiquette, fiche, tvTotal, tvTrouvailles)) {
+            (feuille?.background as? GradientDrawable)?.setColor(papier)
+        }
+        for (t in listOf(tvTitre, tvTotal, tvTrouvailles, tvNomJeu)) t?.setTextColor(encre)
+        for (t in listOf(tvEtapes, tvObjectif)) t?.setTextColor(attenuee)
+        tvTitreNiveau?.setTextColor(if (nuit) orangeDeNuit else orange)
+        defilement?.removeCallbacks(bascule)
+        defilement?.postDelayed(bascule, Nuit.avantLaBascule() + 500L)
+    }
+
+    private val bascule = Runnable { if (isAdded) poserLHeure() }
 
     /**
      * Une cachette vient d'être touchée : la carte est versée au carnet et
@@ -527,9 +578,13 @@ class CheminFragment : Fragment() {
         super.onDestroyView()
         Fanfare.retirer(pastille)
         pastille = null
+        defilement?.removeCallbacks(bascule)
         vue = null
         vie = null
         defilement = null
+        etiquette = null
+        tvTitre = null
+        cadreCarte = null
         tvTotal = null
         tvTrouvailles = null
         tvEtapes = null
