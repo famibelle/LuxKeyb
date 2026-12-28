@@ -139,7 +139,7 @@ pochette, étoiles).
   mot. **Pas de « série de jours »** : la maquette en montrait une, elle est
   écartée (`GAMIFICATION-CARNET.md`, rien ne sanctionne l'absence).
 
-- **77.1.0, la pause** (`table/PauseTraduction.kt`, `table/PileDePhrases.kt`) :
+- **78.0.0, la pause** (`table/PauseTraduction.kt`, `table/PileDePhrases.kt`) :
   la phrase suivante n'arrive plus en 1,5 s. La phrase entière et sa
   traduction officielle restent l'une sous l'autre, de 7 à 15 s selon leur
   longueur (4 s + 0,3 s par mot), et le bouton « Phrase suivante » se vide

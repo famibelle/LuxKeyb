@@ -20,7 +20,7 @@ Commons, et les leurres du modèle n-grammes du clavier.
 
 Quatre choix qui décident de la qualité du jeu :
 
-0. **Chaque phrase a sa traduction officielle** (77.1.0). Le jeu marque une
+0. **Chaque phrase a sa traduction officielle** (78.0.0). Le jeu marque une
    pause après la bonne réponse et montre la phrase entière dans la langue du
    joueur. Seuls restent donc les exemples que le Zenter fir d'Lëtzebuerger
    Sprooch a traduits (corpus du ZLS, CC0, en français, allemand et anglais).

@@ -8,7 +8,7 @@ import android.graphics.RectF
 import android.view.View
 
 /**
- * La pile des phrases lues pendant la manche de Wuertlück (77.1.0) : des
+ * La pile des phrases lues pendant la manche de Wuertlück (78.0.0) : des
  * cartes blanches qui s'empilent, une de plus par phrase, quatre dessinées au
  * plus. Le nombre s'écrit à côté ; la pile ne fait que le montrer.
  */

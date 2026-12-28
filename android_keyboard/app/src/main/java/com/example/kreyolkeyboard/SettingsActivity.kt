@@ -9318,7 +9318,7 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var tvGlose: TextView
 
         /**
-         * La pause d'après la bonne réponse (77.1.0) : la phrase traduite
+         * La pause d'après la bonne réponse (78.0.0) : la phrase traduite
          * sous la phrase, la pile des phrases lues et le décompte.
          */
         private lateinit var panneauTraduction: LinearLayout
@@ -9583,7 +9583,7 @@ class SettingsActivity : AppCompatActivity() {
                             }
                             addView(tvSource)
 
-                            // La phrase miroir (77.1.0) : la traduction entière
+                            // La phrase miroir (78.0.0) : la traduction entière
                             // sous la phrase, sur le bleu pâle de l'autre langue.
                             tvLangueTraduction = TextView(activity).apply {
                                 textSize = 12f
@@ -10017,7 +10017,7 @@ class SettingsActivity : AppCompatActivity() {
 
         /**
          * Après une bonne réponse, le décompte vers la phrase suivante
-         * (77.1.0). Il dure le temps de lire la phrase et sa traduction, se
+         * (78.0.0). Il dure le temps de lire la phrase et sa traduction, se
          * voit sur le bouton, et s'arrête pour de bon dès qu'on touche la
          * phrase. Avec un lecteur d'écran, seul le bouton fait avancer.
          */
@@ -10607,7 +10607,7 @@ class SettingsActivity : AppCompatActivity() {
 
         /**
          * La bonne tuile est entrée (70.5.0) : elle devient le mot vert dans
-         * le trou, et la pause montre la phrase entière traduite (77.1.0).
+         * le trou, et la pause montre la phrase entière traduite (78.0.0).
          */
         private fun montrerTrouRempli(question: ClozeQuestion, position: Int) {
             val ctx = requireContext()
@@ -10690,7 +10690,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         /**
-         * La phrase suivante (70.5.0) : la carte lue rejoint la pile (77.1.0),
+         * La phrase suivante (70.5.0) : la carte lue rejoint la pile (78.0.0),
          * la nouvelle arrive de droite et les tuiles se redistribuent une à une. L'état
          * change tout de suite ; seule l'image prend son temps.
          */
@@ -11020,7 +11020,7 @@ class SettingsActivity : AppCompatActivity() {
 
         /**
          * « Relire les phrases » (70.7.0) : les phrases de la manche,
-         * complétées, le mot en vert, la phrase traduite (77.1.0) et le sens
+         * complétées, le mot en vert, la phrase traduite (78.0.0) et le sens
          * du mot dessous. Ce que la partie
          * a fait lire, à relire sans enjeu : ni point ni chrono.
          */

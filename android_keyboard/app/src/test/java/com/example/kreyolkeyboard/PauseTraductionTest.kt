@@ -29,7 +29,7 @@ import java.io.File
 import java.time.Duration
 
 /**
- * La pause de Wuertlück (77.1.0) : la phrase entière et sa traduction après
+ * La pause de Wuertlück (78.0.0) : la phrase entière et sa traduction après
  * la bonne réponse, le décompte, le temps qu'on arrête en touchant un mot, et
  * la pile des phrases lues.
  *

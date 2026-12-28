@@ -10,7 +10,7 @@ import android.view.Gravity
 import com.example.kreyolkeyboard.TranslationDictionary
 
 /**
- * La pause de Wuertlück (77.1.0) : après la bonne réponse, la phrase entière
+ * La pause de Wuertlück (78.0.0) : après la bonne réponse, la phrase entière
  * et sa traduction restent à l'écran, le temps de les lire toutes les deux.
  *
  * Ici, ce qui se décide sans écran : combien de temps attendre, et quels mots

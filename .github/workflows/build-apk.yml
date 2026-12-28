@@ -218,7 +218,7 @@ jobs:
           exit 1
         fi
 
-        # Après chaque bonne réponse, le jeu montre la phrase traduite (77.1.0).
+        # Après chaque bonne réponse, le jeu montre la phrase traduite (78.0.0).
         CLOZE_SANS_TRADUCTION=$(jq '[.items[] | select((.t.fr // "") == "" or (.t.de // "") == "" or (.t.en // "") == "")] | length' "$A/luxemburgish_cloze.json")
         if [ "$CLOZE_SANS_TRADUCTION" -ne 0 ]; then
           echo "::error::$CLOZE_SANS_TRADUCTION phrases à trous sans traduction : la pause de Wuertlück n'aurait rien à montrer."
