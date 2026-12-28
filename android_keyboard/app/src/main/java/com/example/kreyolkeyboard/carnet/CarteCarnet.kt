@@ -361,6 +361,9 @@ object CarteCarnet {
         if (largeurPx <= 0) return
         Ornement.metal(context, c.rarete, largeurPx, vignette = false)
         Ornement.rayons(c.rarete, largeurPx, vignette = false)
+        FondDuLieu.image(
+            Lieu.de(c.blason), c.blason.champ, c.rarete, Ornement.teinteDe(c.carte.forme, c.blason.champ), largeurPx
+        )
         Motif(c.carte.forme, c.rarete, Ornement.FENETRE, c.blason, Souvenir.de(c.carte.premiereFois))
             .apply { profondeur = !Pochette.animationsReduites(context) }
             .rendreIci(largeurPx / Ornement.LARGEUR)
@@ -421,11 +424,9 @@ object CarteCarnet {
         val base = if (stade == CarteCarnet.Stade.FORME) c.base else null
         val carteDeBase = base?.let { Carnet.carte(context, it) }
         carte.avecStade(
-            when (stade) {
-                CarteCarnet.Stade.MOT -> context.getString(R.string.carte_stade_mot)
-                CarteCarnet.Stade.FORME -> context.getString(R.string.carte_stade_forme)
-                null -> null
-            },
+            // Rien pour un mot de base : « MOT » redisait la pastille de nature
+            // (propriétaire, 2026-12-28). Seule la forme annonce une autre carte.
+            if (stade == CarteCarnet.Stade.FORME) context.getString(R.string.carte_stade_forme) else null,
             base?.let { b ->
                 // La vignette du médaillon est celle de la carte de base : son
                 // palier, son lieu et sa saison si le joueur l'a ; sinon celle

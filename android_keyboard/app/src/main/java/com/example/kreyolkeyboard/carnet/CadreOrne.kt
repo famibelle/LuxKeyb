@@ -2145,14 +2145,14 @@ object Ornement {
     private val TIRETS_ABSENTE = android.graphics.DashPathEffect(floatArrayOf(2.6f, 1.8f), 0f)
 
     /**
-     * L'onglet de stade : « MOT » ou « FORME », dans le métal du palier, posé
+     * L'onglet de stade : « FORME », dans le métal du palier, posé
      * sur le bord haut de la face entre la gemme de la Force et la pierre du
      * haut.
      *
-     * Son bout gauche passe sous la gemme, qu'on peint ensuite : l'onglet en
-     * sort au lieu de flotter à côté. Son bout droit est coupé en biais,
-     * comme dans la maquette, et s'allonge avec le mot (« PALAVRA » en
-     * portugais) sans jamais atteindre la pierre du haut, à 141.
+     * Son bout gauche passe sous la gemme et sa sertissure, qu'on peint
+     * ensuite : l'onglet en sort au lieu de flotter à côté. Son bout droit est
+     * coupé en biais, comme dans la maquette, et s'allonge avec le mot sans
+     * jamais atteindre la pierre du haut, à 141.
      *
      * Le texte est en `trait` sur un dégradé qui s'arrête à mi-chemin de
      * `mid` : sur l'étain, le plus sombre des métaux, c'est encore 8:1.
@@ -4727,6 +4727,7 @@ class CarteOrnee(
     override val suitLaLumiere: Boolean get() = !vignette
 
     private val pinceau = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val pinceauFond = Paint(Paint.FILTER_BITMAP_FLAG)
     private val teinte: Float
     private var boite = 0
 
@@ -5312,7 +5313,7 @@ class CarteOrnee(
         if (matierePrete || w <= 0 || w == largeurPreparee) return
         largeurPreparee = w
         val principal = android.os.Handler(android.os.Looper.getMainLooper())
-        var restants = 2
+        var restants = if (fondPorte) 3 else 2
         val fini: () -> Unit = {
             restants--
             if (restants == 0 && largeurPreparee == w) {
@@ -5334,6 +5335,14 @@ class CarteOrnee(
             }
             principal.post(fini)
         }, "metal").start()
+        if (fondPorte) Thread({
+            try {
+                fondDuLieu(w)
+            } catch (e: Throwable) {
+                android.util.Log.w("CarteOrnee", "Fond non préparé : ${e.message}")
+            }
+            principal.post(fini)
+        }, "fond").start()
         motif.preparer(w / Ornement.LARGEUR, principal, fini)
     }
 
@@ -5448,7 +5457,7 @@ class CarteOrnee(
     private var peintureBase: BitmapShader? = null
 
     /**
-     * L'onglet « MOT » ou « FORME » ([texteStade]) et, pour une forme, le
+     * L'onglet « FORME » ([texteStade], `null` pour un mot de base) et le
      * médaillon de la carte de son mot de base ([base]). À poser avant le
      * premier dessin. La vignette du médaillon est rendue à la taille de la
      * carte au premier dessin, son paysage en arrière-plan comme celui des
@@ -5579,7 +5588,13 @@ class CarteOrnee(
         relancer()
     }
 
-    /** La face, les rayons et le motif : tout ce que le métal recouvre. */
+    /** Le lieu en fond de la face : carte ouverte de l'appli seulement, voir [FondDuLieu]. */
+    private val fondPorte: Boolean get() = !vignette && ecus == null
+
+    private fun fondDuLieu(largeurPx: Int): Bitmap? =
+        FondDuLieu.image(Lieu.de(blason), blason.champ, rarete, teinte, largeurPx)
+
+    /** La face, les rayons, le lieu en fond et le motif : tout ce que le métal recouvre. */
     private fun dessous(
         canvas: Canvas, u: Float, avecIris: Boolean, avecSujet: Boolean = true,
         avecLieu: Boolean = true, regard: Boolean = false
@@ -5593,6 +5608,7 @@ class CarteOrnee(
 
         canvas.save()
         canvas.scale(u, u)
+        if (fondPorte) fondDuLieu(width)?.let { canvas.drawBitmap(it, null, FondDuLieu.ZONE, pinceauFond) }
         // Le partage dessine la carte au repos : une image figée n'a pas à
         // garder l'angle de l'instant.
         motif.peindre(
@@ -5610,6 +5626,14 @@ class CarteOrnee(
             it.encastrement(canvas)
             canvas.restore()
         }
+        // L'onglet avant le métal : la sertissure de la gemme et ses perles y
+        // sont cuites, et il doit sortir de dessous, pas mordre dessus.
+        stade?.let {
+            canvas.save()
+            canvas.scale(u, u)
+            Ornement.dessinerOngletStade(canvas, pinceau, it, Ornement.metal(rarete))
+            canvas.restore()
+        }
         Ornement.metal(context, rarete, width, vignette, ecus)?.let { canvas.drawBitmap(it, 0f, 0f, null) }
 
         canvas.save()
@@ -5617,8 +5641,6 @@ class CarteOrnee(
         if (vignette) {
             Ornement.dessinerBoite(canvas, pinceau, boite)
         } else {
-            // L'onglet d'abord : son bout gauche passe sous la gemme.
-            stade?.let { Ornement.dessinerOngletStade(canvas, pinceau, it, Ornement.metal(rarete)) }
             // Les corps seuls : leur lumière vit dans [bomberLesPierres],
             // qui se trace à chaque trame par-dessus cette couche.
             Ornement.dessinerGemme(canvas, pinceau, degradeGemme, intensite = intensite)

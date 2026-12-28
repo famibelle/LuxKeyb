@@ -363,6 +363,10 @@ object Paysages {
         return bitmap
     }
 
+    /** Le lieu à plat, hors du cache : pour qui n'en garde qu'un dérivé ([FondDuLieu]). */
+    internal fun rendreHorsCache(lieu: Lieu, heure: Heure, largeurPx: Int, hauteurPx: Int, facture: Facture): Bitmap? =
+        rendu(lieu, heure, largeurPx, hauteurPx, null, facture)
+
     private fun cle(lieu: Lieu, heure: Heure, teinte: Float?, l: Int, h: Int, souvenir: Souvenir?,
                     facture: Facture = Facture.VIGNETTE) =
         "${lieu.ordinal}_${heure.rang}_${teinte}_${souvenir?.saison}_${souvenir?.fete}_${facture.ordinal}_${l}x${h}_$VIF"

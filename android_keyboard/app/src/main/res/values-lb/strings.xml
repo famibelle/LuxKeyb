@@ -268,7 +268,6 @@
     <string name="citation">„%1$s“</string>
     <string name="carte_meme_famille">Selwecht Famill: %1$s</string>
     <!-- Idée 1 de IDEES-CARTES.md : l'onglet de stade, la ligne sous le nom, le médaillon de la carte de base. -->
-    <string name="carte_stade_mot">WUERT</string>
     <string name="carte_stade_forme">FORM</string>
     <string name="carte_forme_de">Form vun: %1$s</string>
     <string name="carte_base_ouvrir">D\'Kaart „%1$s“ opmaachen</string>
