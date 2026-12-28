@@ -353,7 +353,16 @@ récompense, c'est de revenir et de maîtriser ses mots, pas d'être déjà fort
 - **Le mot** se rattache d'abord à ceux de la partie, puis à une série commencée,
   puis à ceux du carnet ; sinon c'est l'un des 300 plus courants du palier.
 
-Code : `recompense/JaugeRare.kt`, `Surprise.choisirDuPalier` ; `JaugeRareTest`.
+- **Elle se voit** (81.2.0, demandé par le propriétaire) : un petit tube de verre
+  debout dans l'en-tête de chaque jeu et au bilan, socle argent et ★ pour une
+  rare, socle or et ✦ pour une très rare. Quand la carte due arrive en fin de
+  pochette, le grand tube se remplit, tremble (« Ça va éclater… »), son sommet
+  éclate et la carte en sort : moins de cinq secondes, qu'un toucher passe. Le
+  joueur voit que ses parties l'ont gagnée, et non la chance. Pas de
+  clignotement ; animations coupées, la scène est une image fixe.
+
+Code : `recompense/JaugeRare.kt`, `recompense/PetitTube.kt`, `carnet/SceneJauge.kt`,
+`Surprise.choisirDuPalier` ; `JaugeRareTest`, `JaugeVisibleTest`.
 
 ### Trois niveaux dans tous les jeux (81.1.0)
 

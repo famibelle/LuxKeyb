@@ -22,4 +22,6 @@
     <!-- Le mot en cours de frappe dans Wuertriet, pour la même raison : sans
          identifiant, une rotation l'effaçait. -->
     <item name="essai_wuertriet" type="id" />
+    <!-- La pastille du carnet réduite au 📔 et au nombre, dans l'en-tête d'un jeu. -->
+    <item name="puce_courte" type="id" />
 </resources>

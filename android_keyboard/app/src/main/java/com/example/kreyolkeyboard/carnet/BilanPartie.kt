@@ -329,16 +329,15 @@ object BilanPartie {
 
     /**
      * La jauge des cartes rares (81.0.0) : ce qui manque avant la prochaine,
-     * et une barre. La toucher explique comment elle se remplit.
+     * et le petit tube de l'en-tête, en un peu plus grand (81.2.0). La toucher
+     * explique comment elle se remplit.
      */
     private fun ligneDeLaJauge(context: Context, principale: Int): View {
         val d = context.resources.displayMetrics.density
-        val etat = JaugeRare.etat(context)
         return LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            minimumHeight = (48 * d).toInt()
+            orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding((12 * d).toInt(), (10 * d).toInt(), (12 * d).toInt(), (12 * d).toInt())
+            setPadding((12 * d).toInt(), (8 * d).toInt(), (12 * d).toInt(), (8 * d).toInt())
             background = GradientDrawable().apply {
                 cornerRadius = 12 * d
                 setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(principale, 0x14))
@@ -346,29 +345,18 @@ object BilanPartie {
             isClickable = true
             isFocusable = true
             setOnClickListener { JaugeRare.expliquer(context) }
+            addView(com.example.kreyolkeyboard.recompense.PetitTube(context).apply {
+                // La ligne entière se touche et se lit : le tube n'y ajoute rien.
+                isClickable = false
+                isFocusable = false
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, LinearLayout.LayoutParams((38 * d).toInt(), (58 * d).toInt()).apply { marginEnd = (10 * d).toInt() })
             addView(TextView(context).apply {
-                text = JaugeRare.texte(context, etat)
+                text = JaugeRare.texteNu(context)
                 textSize = 14f
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(principale)
-            })
-            addView(LinearLayout(context).apply {
-                orientation = LinearLayout.HORIZONTAL
-                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                background = GradientDrawable().apply {
-                    cornerRadius = 4 * d
-                    setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(principale, 0x30))
-                }
-                weightSum = JaugeRare.SEUIL.toFloat()
-                if (etat.rempli > 0) addView(View(context).apply {
-                    background = GradientDrawable().apply {
-                        cornerRadius = 4 * d
-                        setColor(etat.palier.couleur)
-                    }
-                }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, etat.rempli.toFloat()))
-            }, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, (8 * d).toInt()
-            ).apply { topMargin = (8 * d).toInt() })
+            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         }
     }
 

@@ -19,6 +19,7 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import com.example.kreyolkeyboard.R
+import com.example.kreyolkeyboard.recompense.PetitTube
 
 /**
  * La table de jeu commune (68.0.0) : ce qui fait qu'un plateau ressemble à
@@ -228,8 +229,36 @@ object TableDeJeu {
         }
 
     /**
+     * Le nom du jeu, en entier : sur un écran étroit il perd son emoji, puis
+     * quelques points de taille, plutôt que de finir en « Wu… ».
+     */
+    private class TitreDeJeu(ctx: Context, private val entier: String) : androidx.appcompat.widget.AppCompatTextView(ctx) {
+        private val nu = sansEmoji(entier)
+
+        init {
+            text = entier
+            textSize = 20f
+        }
+
+        override fun onMeasure(largeurVoulue: Int, hauteurVoulue: Int) {
+            val place = MeasureSpec.getSize(largeurVoulue) - paddingLeft - paddingRight
+            if (MeasureSpec.getMode(largeurVoulue) != MeasureSpec.UNSPECIFIED && place > 0) {
+                val essais = listOf(entier to 20f) + (20 downTo 12).map { nu to it.toFloat() }
+                val (mot, taille) = essais.firstOrNull { (m, t) ->
+                    textSize = t
+                    kotlin.math.ceil(paint.measureText(m)) <= place
+                } ?: essais.last()
+                textSize = taille
+                if (text.toString() != mot) text = mot
+            }
+            super.onMeasure(largeurVoulue, hauteurVoulue)
+        }
+    }
+
+    /**
      * L'en-tête commun : l'emoji et le nom du jeu dans sa couleur (20 sp
-     * gras, texte large), la puce du carnet, puis « ? » pour les règles et
+     * gras, texte large), la petite jauge des cartes rares (81.2.0), la puce
+     * du carnet, puis « ? » pour les règles et
      * ↻ pour une nouvelle partie.
      */
     fun enTete(
@@ -254,15 +283,14 @@ object TableDeJeu {
             addView(icone(ctx, R.drawable.ic_retour, sansEmoji(ctx.getString(R.string.sa_tous_les_jeux)), it),
                 LinearLayout.LayoutParams(dp(ctx, 48f), dp(ctx, 48f)).apply { marginEnd = dp(ctx, 2f) })
         }
-        addView(TextView(ctx).apply {
-            text = nom
-            textSize = 20f
+        addView(TitreDeJeu(ctx, nom).apply {
             setTypeface(null, Typeface.BOLD)
             setTextColor(encre)
             maxLines = 1
             ellipsize = android.text.TextUtils.TruncateAt.END
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         })
+        addView(PetitTube(ctx), LinearLayout.LayoutParams(dp(ctx, 32f), dp(ctx, 48f)).apply { marginEnd = dp(ctx, 4f) })
         (carnet.parent as? ViewGroup)?.removeView(carnet)
         addView(carnet, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT

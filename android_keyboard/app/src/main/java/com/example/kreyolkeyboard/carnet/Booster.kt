@@ -443,6 +443,9 @@ object Booster {
         /** La page à l'écran. Elle seule suit le doigt ; la scène ne bouge pas. */
         var plateau: FrameLayout? = null
 
+        /** La jauge qui éclate, tant qu'elle se joue : un toucher la passe. */
+        var sceneJauge: SceneJauge? = null
+
         fun largeur(): Float = (
             scene.width.takeIf { it > 0 } ?: ctx.resources.displayMetrics.widthPixels
             ).toFloat()
@@ -511,11 +514,8 @@ object Booster {
                 // Le compteur ne compte que les cartes gagnées : arrivé à la
                 // surprise, il la nomme au lieu d'annoncer un paquet plus gros.
                 progres.text = if (surprise != null && index == ordre.lastIndex)
-                    ctx.getString(when (palierGagne) {
-                        Rarete.TRES_RARE -> R.string.pochette_tres_rare_gagnee
-                        Rarete.RARE -> R.string.pochette_rare_gagnee
-                        else -> R.string.pochette_surprise
-                    })
+                    palierGagne?.let { it.symbole + " " + ctx.getString(R.string.pochette_grace_a_la_jauge) }
+                        ?: ctx.getString(R.string.pochette_surprise)
                 else "${index + 1} / ${contenus.size}" +
                     (if (contenus.size > 1) "   ·   " + ctx.getString(R.string.pochette_parcourir) else "")
                 titre.text = ctx.getString(R.string.pochette_titre, jeu.libelle(ctx))
@@ -723,10 +723,31 @@ object Booster {
          * a droit au dos et au retournement : revenir sur une carte déjà
          * ouverte la rend telle qu'on l'a laissée, parce que rejouer la
          * cérémonie ferait d'un aller-retour une attente.
+         *
+         * [apresJauge] : la carte sort à l'instant de la jauge ([SceneJauge]).
+         * Elle est déjà à l'écran, sa rareté annoncée.
          */
-        fun remplir(page: FrameLayout, index: Int, decouverte: Boolean) {
+        fun remplir(page: FrameLayout, index: Int, decouverte: Boolean, apresJauge: Boolean = false) {
             if (index >= ordre.size) {
                 bilan(page)
+                return
+            }
+            // La carte que la jauge devait en sort sous les yeux du joueur :
+            // sans cela, rien ne disait que ses parties l'avaient gagnée.
+            if (decouverte && !apresJauge && palierGagne != null && surprise != null && index == ordre.lastIndex) {
+                val jaugePleine = SceneJauge(ctx, jeu, palierGagne) {
+                    val finie = sceneJauge
+                    sceneJauge = null
+                    if (finie != null && !ferme && page.parent != null) {
+                        page.removeView(finie)
+                        remplir(page, index, decouverte = true, apresJauge = true)
+                    }
+                }
+                sceneJauge = jaugePleine
+                page.addView(jaugePleine, FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+                ))
+                jaugePleine.jouer(animations)
                 return
             }
             val c = ordre[index]
@@ -835,14 +856,15 @@ object Booster {
             // s'efface au retournement (voir [Foire]). Le chenillard d'ampoules
             // qui l'entourait est parti en 60.0.0 : la récompense est dans ce
             // que fait le téléphone, pas dans la décoration.
-            val jauge = Jauge(ctx, dos, rarete).apply {
+            // Pas de seconde jauge pour la carte qui vient d'en sortir d'une.
+            val jauge = if (apresJauge) null else Jauge(ctx, dos, rarete).apply {
                 layoutParams = FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT,
                     FrameLayout.LayoutParams.MATCH_PARENT
                 )
             }
             page.addView(dos)
-            page.addView(jauge)
+            jauge?.let { page.addView(it) }
 
             // La cérémonie appartient à cette page-là. Si le joueur glisse
             // pendant qu'elle se joue, la page quitte la scène et tout ce qui
@@ -867,11 +889,11 @@ object Booster {
             val attente = when (rarete) {
                 Rarete.TRES_RARE -> {
                     val lenteur = if (premiere) LENTEUR_PREMIERE else 1f
-                    preluderTresRare(page, dos, halo, rarete, lenteur)
+                    preluderTresRare(page, dos, halo, rarete, lenteur, duCiel = apresJauge)
                     (PRELUDE_TRES_RARE * lenteur).toLong()
                 }
                 Rarete.RARE -> {
-                    arriverDos(dos)
+                    if (!apresJauge) arriverDos(dos)
                     fremir(dos)
                     if (premiere) {
                         fremir(dos, delai = 1150L, force = 1.6f)
@@ -885,7 +907,7 @@ object Booster {
             }
             if (rarete != Rarete.TRES_RARE) halo?.animate()?.alpha(1f)?.setDuration(attente)?.start()
             // Le palet arrive un peu avant le retournement : on le voit posé.
-            jauge.monter((attente * 0.8f).toLong())
+            jauge?.monter((attente * 0.8f).toLong())
 
             val lente = rarete == Rarete.TRES_RARE
             dos.postDelayed({
@@ -918,7 +940,7 @@ object Booster {
                     .withEndAction {
                         if (abandonnee()) return@withEndAction
                         page.removeView(dos)
-                        jauge.effacer()
+                        jauge?.effacer()
                         // Le halo reste derrière la carte révélée et s'efface
                         // doucement : la lueur ne s'éteint pas au moment où
                         // elle a enfin quelque chose à éclairer.
@@ -1010,6 +1032,7 @@ object Booster {
         fun poser(cible: Int, sens: Int) {
             if (ferme || cible < 0 || cible >= pages) return
             val ancien = plateau
+            sceneJauge = null
             rang = cible
             val decouverte = cible !in vues
             if (cible < ordre.size) vues.add(cible)
@@ -1089,8 +1112,14 @@ object Booster {
         // L'appui simple reste ce qu'il était : il passe à la suivante, et
         // ferme une fois le bilan atteint. Il ne marchait plus depuis que la
         // carte vit dans un `ScrollView` — voir [ScenePochette].
-        scene.surTape = { if (rang >= ordre.size) fermer() else poser(rang + 1, 1) }
-        voile.setOnClickListener { if (rang >= ordre.size) fermer() else poser(rang + 1, 1) }
+        // Pendant que la jauge éclate, il va droit à la carte.
+        fun avancer() {
+            val enCours = sceneJauge
+            if (enCours != null) enCours.passer()
+            else if (rang >= ordre.size) fermer() else poser(rang + 1, 1)
+        }
+        scene.surTape = { avancer() }
+        voile.setOnClickListener { avancer() }
         passer.setOnClickListener { fermer() }
         versCarnet.setOnClickListener {
             fermer()
@@ -1186,7 +1215,9 @@ object Booster {
         halo: View?,
         rarete: Rarete,
         /** 1 d'ordinaire ; plus pour la première très rare, qui prend son temps. */
-        lenteur: Float = 1f
+        lenteur: Float = 1f,
+        /** Elle vient de s'envoler de la jauge : elle redescend, au lieu de monter. */
+        duCiel: Boolean = false
     ) {
         val ctx = page.context
         fun t(ms: Long) = (ms * lenteur).toLong()
@@ -1200,7 +1231,7 @@ object Booster {
         page.addView(nuit, 0)
         nuit.animate().alpha(1f).setDuration(t(500)).start()
 
-        dos.translationY = ctx.resources.displayMetrics.heightPixels * 0.6f
+        dos.translationY = ctx.resources.displayMetrics.heightPixels * (if (duCiel) -0.8f else 0.6f)
         dos.scaleX = 0.7f
         dos.scaleY = 0.7f
         dos.animate().translationY(0f).scaleX(1f).scaleY(1f).rotationY(360f)

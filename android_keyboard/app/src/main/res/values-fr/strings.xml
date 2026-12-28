@@ -1293,8 +1293,11 @@
     </plurals>
     <string name="jauge_rare_prete">💎 Une carte rare vous attend dans votre prochaine pochette</string>
     <string name="jauge_tres_rare_prete">💎 Une carte très rare vous attend dans votre prochaine pochette</string>
-    <string name="pochette_rare_gagnee">★ Carte rare gagnée</string>
-    <string name="pochette_tres_rare_gagnee">✦ Carte très rare gagnée</string>
+    <string name="jauge_va_eclater">Ça va éclater…</string>
+    <string name="jauge_pleine">Jauge pleine !</string>
+    <string name="jauge_gagne_rare">Vos parties vous ont fait gagner une carte rare.</string>
+    <string name="jauge_gagne_tres_rare">Vos parties vous ont fait gagner une carte très rare.</string>
+    <string name="pochette_grace_a_la_jauge">Gagnée grâce à votre jauge</string>
     <string name="jauge_regle">Chaque partie finie remplit la jauge, quel que soit le niveau :\n\n• Facile : 1 point par étoile\n• Normal : 1 point par étoile, plus 1\n• Difficile : 2 points par étoile\n• Wuertsich : 1, 2 ou 3 points par grille finie, selon le niveau\n• Un mot acquis dans la Boîte de Leitner : 2 points\n\nTous les %1$d points, la carte surprise de votre pochette est une carte rare. Une fois sur %2$d, elle est très rare.\n\nLa jauge ne redescend jamais, même si vous arrêtez de jouer un moment. Elle prend jusqu\'à %3$d points par jour.</string>
     <string name="jauge_du_jour">Points du jour : %1$d sur %2$d.</string>
 </resources>

@@ -70,7 +70,7 @@ object JaugeRare {
     /** Une grille de Wuertsich, jeu sans étoiles : 1 point en Facile, 2 en Normal, 3 en Difficile. */
     fun pointsDeGrille(niveau: CrosswordDifficulty): Int = niveau.ordinal + 1
 
-    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    internal fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun etat(context: Context, jour: Int = Widderhuelen.aujourdHui()): Etat {
         val p = prefs(context)
@@ -111,6 +111,9 @@ object JaugeRare {
             if (tres) R.plurals.jauge_tres_rare_encore else R.plurals.jauge_rare_encore, etat.manque, etat.manque
         )
     }
+
+    /** Le même texte sans le 💎, là où le [PetitTube] dessine déjà la jauge. */
+    fun texteNu(context: Context, etat: Etat = etat(context)): String = texte(context, etat).removePrefix("💎").trim()
 
     /** Comment la jauge se remplit, au toucher de sa ligne. */
     fun expliquer(context: Context) {

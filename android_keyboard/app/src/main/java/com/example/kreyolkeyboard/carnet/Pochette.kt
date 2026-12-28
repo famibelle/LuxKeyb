@@ -204,14 +204,22 @@ object Pochette {
             }
             isClickable = true
             setOnClickListener { montrerLeCarnet(fragment) }
+            setTag(R.id.puce_courte, petit)
             rafraichir(this, ctx)
         }
     }
 
-    /** Remet le total à jour sur une pastille créée par [bouton]. */
+    /**
+     * Remet le total à jour sur une pastille créée par [bouton]. La petite, dans
+     * l'en-tête d'un jeu, ne garde que le 📔 et le nombre (81.2.0) : le mot
+     * prenait la place du nom du jeu. Il reste dit au lecteur d'écran.
+     */
     fun rafraichir(bouton: TextView, context: Context) {
         val total = Carnet.taille(context)
-        bouton.text = if (total == 0) context.getString(R.string.carnet_bouton) else context.getString(R.string.carnet_bouton_total, total)
+        val entier = if (total == 0) context.getString(R.string.carnet_bouton) else context.getString(R.string.carnet_bouton_total, total)
+        val court = bouton.getTag(R.id.puce_courte) == true
+        bouton.text = if (!court) entier else if (total == 0) "📔" else "📔 $total"
+        bouton.contentDescription = if (court) entier.removePrefix("📔").trim() else null
     }
 
     /**
