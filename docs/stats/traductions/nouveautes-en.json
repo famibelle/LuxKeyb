@@ -1,5 +1,42 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "81.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The gauge bursts and your card comes out",
+            "texte": "When your games have earned you a rare card, a glass tube fills up, shakes, then its top bursts and sets the card free. Touch the screen if you would rather see it straight away."
+          },
+          {
+            "titre": "Your gauge in sight while you play",
+            "texte": "A small tube at the top of every game shows how far along you are. Touch it to find out how many points are missing."
+          },
+          {
+            "titre": "Silver or gold",
+            "texte": "The base of the tube announces your next card. Silver and ★ for a rare card, gold and ✦ for a very rare one."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The name of the game shows in full",
+            "texte": "On small screens it was cut off at the top of the game. The collection button is shorter there, with 📔 and the number of your cards."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Four screens side by side. 1. A game of Wuertlück: a small glass tube, almost half full, next to the name of the game. 2. The large tube, full of blue: the ball at its top is cracking, with the words “It's about to burst…”. 3. The top has burst and a card comes out, face down: “Gauge full! Your games have earned you a rare card.” 4. The card turned over, Monolog, with its silver border.",
+        "legende": "The tube rises, shakes, bursts, and out comes your rare card."
+      }
+    ]
+  },
   "81.1.0": {
     "intro": "",
     "sections": [

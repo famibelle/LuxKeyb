@@ -1,9 +1,59 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "81.1.0",
+ "derniere_version": "81.2.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "81.2.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Die Anzeige platzt und die Karte kommt heraus",
+       "texte": "Wenn Ihre Spiele Ihnen eine seltene Karte eingebracht haben, füllt sich ein Glasrohr, zittert, dann platzt seine Spitze und gibt die Karte frei. Tippen Sie auf den Bildschirm, wenn Sie sie lieber gleich sehen möchten."
+      },
+      {
+       "titre": "Ihre Anzeige im Blick, während Sie spielen",
+       "texte": "Ein kleines Rohr oben in jedem Spiel zeigt, wie weit Sie sind. Tippen Sie darauf, um zu erfahren, wie viele Punkte fehlen."
+      },
+      {
+       "titre": "Silber oder Gold",
+       "texte": "Der Sockel des Rohrs kündigt die nächste Karte an. Silber und ★ für eine seltene Karte, Gold und ✦ für eine sehr seltene."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Der Name des Spiels ist ganz zu lesen",
+       "texte": "Auf kleinen Bildschirmen war er oben im Spiel abgeschnitten. Die Taste der Sammlung ist dort kürzer, mit 📔 und der Zahl Ihrer Karten."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_jauge_eclate_8120.webp",
+     "alt": "Vier Bildschirme nebeneinander. 1. Eine Partie Wuertlück: ein kleines Glasrohr, fast halb voll, neben dem Namen des Spiels. 2. Das große Rohr, voll und blau: Die Kugel an seiner Spitze bekommt Risse, dazu „Gleich platzt es…“. 3. Die Spitze ist geplatzt, eine Karte kommt verdeckt heraus: „Anzeige voll! Ihre Spiele haben Ihnen eine seltene Karte eingebracht.“ 4. Die umgedrehte Karte, Monolog, mit silbernem Rand.",
+     "legende": "Das Rohr füllt sich, zittert, platzt, und Ihre seltene Karte kommt heraus."
+    }
+   ],
+   "image": "Screenshots/lux_jauge_eclate_8120.webp",
+   "image_alt": "Vier Bildschirme nebeneinander. 1. Eine Partie Wuertlück: ein kleines Glasrohr, fast halb voll, neben dem Namen des Spiels. 2. Das große Rohr, voll und blau: Die Kugel an seiner Spitze bekommt Risse, dazu „Gleich platzt es…“. 3. Die Spitze ist geplatzt, eine Karte kommt verdeckt heraus: „Anzeige voll! Ihre Spiele haben Ihnen eine seltene Karte eingebracht.“ 4. Die umgedrehte Karte, Monolog, mit silbernem Rand.",
+   "image_legende": "Das Rohr füllt sich, zittert, platzt, und Ihre seltene Karte kommt heraus.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
+  },
   {
    "version": "81.1.0",
    "date": "2026-12-28",
@@ -213,48 +263,6 @@
    "image_alt": "Zweimal der Bildschirm „Meine Reise“, ohne Streifen über der Karte. Links Etappe 2, Huelmes: Eine einzeilige Karte zeigt das Bild von Kräizwuert, drei Sterne zum Gewinnen, die Stufe Leicht und den roten Knopf „Spielen“. Rechts Etappe 12, Schéissendëmpel, mit Zuelwuert: Die Sterne stehen unter dem Namen. Oben rechts folgt auf jedem Bildschirm ein runder Knopf mit drei Balken auf die Zahl der Sterne.",
    "image_legende": "Die Karte bekommt den ganzen Platz, die Etappe passt in eine Reihe.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.6.0"
-  },
-  {
-   "version": "78.5.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Die ganze Reise auf einen Blick",
-       "texte": "In „Meine Reise“ zeigt eine feine Linie am rechten Rand der Karte die ganze Strecke bis zur Gëlle Fra. Rot ist, was Sie geschafft haben; grau, was noch vor Ihnen liegt; der rote Punkt sind Sie."
-      },
-      {
-       "titre": "Sie klappt auf, wenn Sie sie brauchen",
-       "texte": "Scrollen Sie die Karte oder berühren Sie die Linie: Sie wird breiter und zeigt die Strecke, die sechs Regionen und die Stelle, die Sie gerade ansehen. Danach klappt sie von selbst wieder zu."
-      },
-      {
-       "titre": "Mit der Fingerspitze durchs Land",
-       "texte": "Berühren Sie eine Stelle, und die Karte gleitet dorthin. Ziehen Sie den Finger, und der Name der Region erscheint. Berühren Sie den roten Punkt, um zu Ihrer Etappe zurückzukehren."
-      },
-      {
-       "titre": "Jede geschaffte Etappe ist zu sehen",
-       "texte": "Die rote Linie rückt vor Ihren Augen bis zur nächsten vor."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
-     "alt": "Zweimal der Bildschirm „Meine Reise“. Links, in Ruhe: Bei Etappe 16 läuft eine feine Linie am rechten Rand der Karte entlang, rot bis zum roten Punkt, danach grau bis zur Fahne. Rechts, nach dem Scrollen der Karte: Die Linie ist zu einem Streifen geworden, der die gewundene Strecke zeigt, kleine Striche zwischen den Regionen und einen Rahmen um die betrachtete Stelle.",
-     "legende": "In Ruhe eine feine Linie; sobald die Karte scrollt, die ganze Strecke."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
-   "image_alt": "Zweimal der Bildschirm „Meine Reise“. Links, in Ruhe: Bei Etappe 16 läuft eine feine Linie am rechten Rand der Karte entlang, rot bis zum roten Punkt, danach grau bis zur Fahne. Rechts, nach dem Scrollen der Karte: Die Linie ist zu einem Streifen geworden, der die gewundene Strecke zeigt, kleine Striche zwischen den Regionen und einen Rahmen um die betrachtete Stelle.",
-   "image_legende": "In Ruhe eine feine Linie; sobald die Karte scrollt, die ganze Strecke.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.5.0"
   }
  ]
 }

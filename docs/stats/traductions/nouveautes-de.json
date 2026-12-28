@@ -1,5 +1,42 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "81.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Die Anzeige platzt und die Karte kommt heraus",
+            "texte": "Wenn Ihre Spiele Ihnen eine seltene Karte eingebracht haben, füllt sich ein Glasrohr, zittert, dann platzt seine Spitze und gibt die Karte frei. Tippen Sie auf den Bildschirm, wenn Sie sie lieber gleich sehen möchten."
+          },
+          {
+            "titre": "Ihre Anzeige im Blick, während Sie spielen",
+            "texte": "Ein kleines Rohr oben in jedem Spiel zeigt, wie weit Sie sind. Tippen Sie darauf, um zu erfahren, wie viele Punkte fehlen."
+          },
+          {
+            "titre": "Silber oder Gold",
+            "texte": "Der Sockel des Rohrs kündigt die nächste Karte an. Silber und ★ für eine seltene Karte, Gold und ✦ für eine sehr seltene."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Der Name des Spiels ist ganz zu lesen",
+            "texte": "Auf kleinen Bildschirmen war er oben im Spiel abgeschnitten. Die Taste der Sammlung ist dort kürzer, mit 📔 und der Zahl Ihrer Karten."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Vier Bildschirme nebeneinander. 1. Eine Partie Wuertlück: ein kleines Glasrohr, fast halb voll, neben dem Namen des Spiels. 2. Das große Rohr, voll und blau: Die Kugel an seiner Spitze bekommt Risse, dazu „Gleich platzt es…“. 3. Die Spitze ist geplatzt, eine Karte kommt verdeckt heraus: „Anzeige voll! Ihre Spiele haben Ihnen eine seltene Karte eingebracht.“ 4. Die umgedrehte Karte, Monolog, mit silbernem Rand.",
+        "legende": "Das Rohr füllt sich, zittert, platzt, und Ihre seltene Karte kommt heraus."
+      }
+    ]
+  },
   "81.1.0": {
     "intro": "",
     "sections": [

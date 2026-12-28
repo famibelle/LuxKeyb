@@ -1,9 +1,59 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "81.1.0",
+ "derniere_version": "81.2.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "81.2.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The gauge bursts and your card comes out",
+       "texte": "When your games have earned you a rare card, a glass tube fills up, shakes, then its top bursts and sets the card free. Touch the screen if you would rather see it straight away."
+      },
+      {
+       "titre": "Your gauge in sight while you play",
+       "texte": "A small tube at the top of every game shows how far along you are. Touch it to find out how many points are missing."
+      },
+      {
+       "titre": "Silver or gold",
+       "texte": "The base of the tube announces your next card. Silver and ★ for a rare card, gold and ✦ for a very rare one."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "The name of the game shows in full",
+       "texte": "On small screens it was cut off at the top of the game. The collection button is shorter there, with 📔 and the number of your cards."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_jauge_eclate_8120.webp",
+     "alt": "Four screens side by side. 1. A game of Wuertlück: a small glass tube, almost half full, next to the name of the game. 2. The large tube, full of blue: the ball at its top is cracking, with the words “It's about to burst…”. 3. The top has burst and a card comes out, face down: “Gauge full! Your games have earned you a rare card.” 4. The card turned over, Monolog, with its silver border.",
+     "legende": "The tube rises, shakes, bursts, and out comes your rare card."
+    }
+   ],
+   "image": "Screenshots/lux_jauge_eclate_8120.webp",
+   "image_alt": "Four screens side by side. 1. A game of Wuertlück: a small glass tube, almost half full, next to the name of the game. 2. The large tube, full of blue: the ball at its top is cracking, with the words “It's about to burst…”. 3. The top has burst and a card comes out, face down: “Gauge full! Your games have earned you a rare card.” 4. The card turned over, Monolog, with its silver border.",
+   "image_legende": "The tube rises, shakes, bursts, and out comes your rare card.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
+  },
   {
    "version": "81.1.0",
    "date": "2026-12-28",
@@ -213,48 +263,6 @@
    "image_alt": "The “My journey” screen twice, with no strip above the map. On the left, stage 2, Huelmes: a single-row card shows the Kräizwuert picture, three stars to win, the Easy difficulty and the red Play button. On the right, stage 12, Schéissendëmpel, with Zuelwuert: the stars have moved below the name. At the top right of each screen, a round button with three bars follows the star count.",
    "image_legende": "The map takes all the room, the card fits on one row.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.6.0"
-  },
-  {
-   "version": "78.5.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The whole journey at a glance",
-       "texte": "In “My journey”, a thin line along the right edge of the map shows the entire route, all the way to the Gëlle Fra. In red, what you have done; in grey, what lies ahead; the red dot is you."
-      },
-      {
-       "titre": "It opens out when you need it",
-       "texte": "Scroll the map or touch the line: it widens to show the route, the six regions and the place you are looking at. Then it folds away by itself."
-      },
-      {
-       "titre": "Cross the country with a fingertip",
-       "texte": "Touch a spot and the map glides there. Slide your finger and the name of the region appears. Touch the red dot to come back to your stage."
-      },
-      {
-       "titre": "Every stage you win shows",
-       "texte": "The red line moves on to the next one before your eyes."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
-     "alt": "The “My journey” screen twice. On the left, at rest: at stage 16, a thin line runs along the right edge of the map, red up to the red dot, then grey up to the flag. On the right, after scrolling the map: the line has widened into a strip showing the winding route, small marks between the regions and a frame around the place being looked at.",
-     "legende": "At rest, a thin line; as soon as the map scrolls, the whole route."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
-   "image_alt": "The “My journey” screen twice. On the left, at rest: at stage 16, a thin line runs along the right edge of the map, red up to the red dot, then grey up to the flag. On the right, after scrolling the map: the line has widened into a strip showing the winding route, small marks between the regions and a frame around the place being looked at.",
-   "image_legende": "At rest, a thin line; as soon as the map scrolls, the whole route.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.5.0"
   }
  ]
 }

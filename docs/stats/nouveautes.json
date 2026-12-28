@@ -1,9 +1,59 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "81.1.0",
+ "derniere_version": "81.2.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "81.2.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "La jauge éclate et la carte en sort",
+       "texte": "Quand vos parties vous ont fait gagner une carte rare, un tube de verre se remplit, tremble, puis son sommet éclate et libère la carte. Touchez l'écran si vous préférez la voir tout de suite."
+      },
+      {
+       "titre": "Votre jauge sous les yeux pendant que vous jouez",
+       "texte": "Un petit tube, en haut de chaque jeu, montre où vous en êtes. Touchez-le pour savoir combien de points il manque."
+      },
+      {
+       "titre": "Argent ou or",
+       "texte": "Le socle du tube annonce la prochaine carte. Argent et ★ pour une carte rare, or et ✦ pour une carte très rare."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Le nom du jeu s'affiche en entier",
+       "texte": "Sur les petits écrans, il était coupé en haut de la partie. Le bouton du carnet y est plus court, avec 📔 et le nombre de vos cartes."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_jauge_eclate_8120.webp",
+     "alt": "Quatre écrans côte à côte. 1. Une partie de Wuertlück : un petit tube de verre, presque à moitié plein, à côté du nom du jeu. 2. Le grand tube, plein de bleu : la boule de son sommet se fendille, avec les mots « Ça va éclater… ». 3. Le sommet a éclaté, une carte en sort, face cachée : « Jauge pleine ! Vos parties vous ont fait gagner une carte rare. » 4. La carte retournée, Monolog, à la bordure d'argent.",
+     "legende": "Le tube monte, tremble, éclate, et votre carte rare en sort."
+    }
+   ],
+   "image": "Screenshots/lux_jauge_eclate_8120.webp",
+   "image_alt": "Quatre écrans côte à côte. 1. Une partie de Wuertlück : un petit tube de verre, presque à moitié plein, à côté du nom du jeu. 2. Le grand tube, plein de bleu : la boule de son sommet se fendille, avec les mots « Ça va éclater… ». 3. Le sommet a éclaté, une carte en sort, face cachée : « Jauge pleine ! Vos parties vous ont fait gagner une carte rare. » 4. La carte retournée, Monolog, à la bordure d'argent.",
+   "image_legende": "Le tube monte, tremble, éclate, et votre carte rare en sort.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
+  },
   {
    "version": "81.1.0",
    "date": "2026-12-28",
@@ -213,48 +263,6 @@
    "image_alt": "Deux fois l'écran « Mon voyage », sans bande au-dessus de la carte. À gauche, l'étape 2, Huelmes : une fiche d'une seule rangée montre la vignette de Kräizwuert, trois étoiles à gagner, la difficulté Facile et le bouton rouge « Jouer ». À droite, l'étape 12, Schéissendëmpel, avec Zuelwuert : les étoiles sont passées sous le nom. En haut à droite de chaque écran, un bouton rond à trois barres suit le compte des étoiles.",
    "image_legende": "La carte prend toute la place, la fiche tient sur une rangée.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.6.0"
-  },
-  {
-   "version": "78.5.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Tout le voyage d'un coup d'œil",
-       "texte": "Dans « Mon voyage », un trait fin au bord droit de la carte montre la route entière, jusqu'à la Gëlle Fra. En rouge, ce que vous avez fait ; en gris, ce qui vous attend ; le point rouge, c'est vous."
-      },
-      {
-       "titre": "Il se déplie quand vous en avez besoin",
-       "texte": "Faites défiler la carte ou touchez le trait, il s'élargit et montre la route, les six régions et l'endroit que vous regardez. Il se replie ensuite tout seul."
-      },
-      {
-       "titre": "Traversez le pays du bout du doigt",
-       "texte": "Touchez un endroit, la carte y glisse. Faites glisser le doigt, le nom de la région s'affiche. Touchez le point rouge, vous revenez à votre étape."
-      },
-      {
-       "titre": "Chaque étape gagnée se voit",
-       "texte": "Le trait rouge avance sous vos yeux jusqu'à la suivante."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
-     "alt": "Deux fois l'écran « Mon voyage ». À gauche, au repos : à l'étape 16, un trait fin longe le bord droit de la carte, rouge jusqu'au point rouge, gris ensuite jusqu'au drapeau. À droite, après avoir fait défiler la carte : le trait s'est élargi en une bande qui montre la route qui serpente, de petits traits entre les régions et un cadre autour de l'endroit regardé.",
-     "legende": "Au repos, un trait fin ; dès que la carte défile, toute la route."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
-   "image_alt": "Deux fois l'écran « Mon voyage ». À gauche, au repos : à l'étape 16, un trait fin longe le bord droit de la carte, rouge jusqu'au point rouge, gris ensuite jusqu'au drapeau. À droite, après avoir fait défiler la carte : le trait s'est élargi en une bande qui montre la route qui serpente, de petits traits entre les régions et un cadre autour de l'endroit regardé.",
-   "image_legende": "Au repos, un trait fin ; dès que la carte défile, toute la route.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.5.0"
   }
  ]
 }

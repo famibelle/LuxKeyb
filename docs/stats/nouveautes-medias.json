@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "81.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_jauge_eclate_8120.webp",
+        "alt": "Quatre écrans côte à côte. 1. Une partie de Wuertlück : un petit tube de verre, presque à moitié plein, à côté du nom du jeu. 2. Le grand tube, plein de bleu : la boule de son sommet se fendille, avec les mots « Ça va éclater… ». 3. Le sommet a éclaté, une carte en sort, face cachée : « Jauge pleine ! Vos parties vous ont fait gagner une carte rare. » 4. La carte retournée, Monolog, à la bordure d'argent.",
+        "legende": "Le tube monte, tremble, éclate, et votre carte rare en sort."
+      }
+    ]
+  },
   "81.1.0": {
     "images": [
       {
