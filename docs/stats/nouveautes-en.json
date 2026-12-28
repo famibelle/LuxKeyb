@@ -1,9 +1,47 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.5.0",
+ "derniere_version": "78.6.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.6.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "All the room for the map",
+       "texte": "In “My journey”, the green strip at the top is gone and the map of Luxembourg fills the page."
+      },
+      {
+       "titre": "A stage card half the size",
+       "texte": "The place, your stars, the game and its difficulty fit on a single row, with the “Play” button right beside them."
+      },
+      {
+       "titre": "Your progress stays within reach",
+       "texte": "The round button, to the right of your stars, opens your level, the word of the day and your word lists."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_fiche_7860.webp",
+     "alt": "The “My journey” screen twice, with no strip above the map. On the left, stage 2, Huelmes: a single-row card shows the Kräizwuert picture, three stars to win, the Easy difficulty and the red Play button. On the right, stage 12, Schéissendëmpel, with Zuelwuert: the stars have moved below the name. At the top right of each screen, a round button with three bars follows the star count.",
+     "legende": "The map takes all the room, the card fits on one row."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_fiche_7860.webp",
+   "image_alt": "The “My journey” screen twice, with no strip above the map. On the left, stage 2, Huelmes: a single-row card shows the Kräizwuert picture, three stars to win, the Easy difficulty and the red Play button. On the right, stage 12, Schéissendëmpel, with Zuelwuert: the stars have moved below the name. At the top right of each screen, a round button with three bars follows the star count.",
+   "image_legende": "The map takes all the room, the card fits on one row.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.6.0"
+  },
   {
    "version": "78.5.0",
    "date": "2026-12-28",
@@ -206,40 +244,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
-  },
-  {
-   "version": "78.1.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Five creatures of the country on the journey map",
-       "texte": "One per region, each at home. The buzzard circles over the fields of the Guttland, the kingfisher skims the river of the Mëllerdall then goes and perches, the damselfly holds its place in the air by the Stauséi, the swallowtail rises and falls over the slopes of the Moselle, the swallow cuts the air above the Minett and the rooftops of the town. At night they sleep."
-      },
-      {
-       "titre": "The forest is a forest at last",
-       "texte": "Dense, with a closed canopy, like the ones here. The path, the water and the place names keep their place in the open."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_faune_7810.webp",
-     "alt": "On the left, the journey map in a dense forest: the pale path winds between trees whose crowns touch, stages 2 to 6 carry their stars, a river runs down on the right, and a buzzard glides near stage 3. On the right, five close-ups: a buzzard with wings wide open, a blue kingfisher with a long bill, a green damselfly with bluish wings beside a bridge, a yellow swallowtail edged with black, a midnight-blue swallow with a forked tail.",
-     "legende": "Every region has its creature, and the forest has closed over."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_faune_7810.webp",
-   "image_alt": "On the left, the journey map in a dense forest: the pale path winds between trees whose crowns touch, stages 2 to 6 carry their stars, a river runs down on the right, and a buzzard glides near stage 3. On the right, five close-ups: a buzzard with wings wide open, a blue kingfisher with a long bill, a green damselfly with bluish wings beside a bridge, a yellow swallowtail edged with black, a midnight-blue swallow with a forked tail.",
-   "image_legende": "Every region has its creature, and the forest has closed over.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.0"
   }
  ]
 }

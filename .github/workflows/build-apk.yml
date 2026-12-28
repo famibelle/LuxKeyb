@@ -34,7 +34,18 @@ jobs:
       ngrams-count: ${{ steps.stats.outputs.ngrams-count }}
 
     steps:
+    # Le 28 décembre 2026, ce téléchargement (une minute d'habitude) est resté
+    # figé des heures sur deux runs, sans échouer. Chaque job lui donne donc
+    # 15 minutes, puis un second essai ; si celui-ci échoue, le job échoue.
     - name: Checkout Repository
+      id: checkout
+      timeout-minutes: 15
+      continue-on-error: true
+      uses: actions/checkout@v5
+
+    - name: Checkout Repository (second essai)
+      if: steps.checkout.outcome == 'failure'
+      timeout-minutes: 15
       uses: actions/checkout@v5
 
     - name: 🐍 Setup Python
@@ -564,6 +575,14 @@ jobs:
 
     steps:
     - name: Checkout Repository
+      id: checkout
+      timeout-minutes: 15
+      continue-on-error: true
+      uses: actions/checkout@v5
+
+    - name: Checkout Repository (second essai)
+      if: steps.checkout.outcome == 'failure'
+      timeout-minutes: 15
       uses: actions/checkout@v5
 
     - name: ☕ Setup JDK 17
@@ -608,6 +627,14 @@ jobs:
 
     steps:
     - name: Checkout Repository
+      id: checkout
+      timeout-minutes: 15
+      continue-on-error: true
+      uses: actions/checkout@v5
+
+    - name: Checkout Repository (second essai)
+      if: steps.checkout.outcome == 'failure'
+      timeout-minutes: 15
       uses: actions/checkout@v5
 
     - name: 📥 Download Fresh Dictionary Assets
@@ -679,6 +706,14 @@ jobs:
 
     steps:
     - name: Checkout Repository
+      id: checkout
+      timeout-minutes: 15
+      continue-on-error: true
+      uses: actions/checkout@v5
+
+    - name: Checkout Repository (second essai)
+      if: steps.checkout.outcome == 'failure'
+      timeout-minutes: 15
       uses: actions/checkout@v5
 
     - name: 📥 Download Fresh Dictionary Assets
@@ -730,6 +765,14 @@ jobs:
 
     steps:
     - name: Checkout Repository
+      id: checkout
+      timeout-minutes: 15
+      continue-on-error: true
+      uses: actions/checkout@v5
+
+    - name: Checkout Repository (second essai)
+      if: steps.checkout.outcome == 'failure'
+      timeout-minutes: 15
       uses: actions/checkout@v5
 
     - name: 📥 Download Fresh Dictionary Assets
@@ -833,6 +876,14 @@ jobs:
 
     steps:
     - name: Checkout Repository
+      id: checkout
+      timeout-minutes: 15
+      continue-on-error: true
+      uses: actions/checkout@v5
+
+    - name: Checkout Repository (second essai)
+      if: steps.checkout.outcome == 'failure'
+      timeout-minutes: 15
       uses: actions/checkout@v5
 
     - name: 📥 Download Fresh Dictionary Assets
@@ -990,6 +1041,16 @@ jobs:
       tag: ${{ steps.info.outputs.tag }}
     steps:
     - name: Checkout Repository
+      id: checkout
+      timeout-minutes: 15
+      continue-on-error: true
+      uses: actions/checkout@v5
+      with:
+        ref: ${{ github.sha }}
+
+    - name: Checkout Repository (second essai)
+      if: steps.checkout.outcome == 'failure'
+      timeout-minutes: 15
       uses: actions/checkout@v5
       with:
         ref: ${{ github.sha }}
@@ -1026,10 +1087,21 @@ jobs:
     
     steps:
     - name: Checkout Repository
+      id: checkout
+      timeout-minutes: 15
+      continue-on-error: true
       uses: actions/checkout@v5
       with:
         # Le commit du run, pas main : sinon une version poussée pendant le
         # build de la précédente lui volerait son CHANGELOG.
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+
+    - name: Checkout Repository (second essai)
+      if: steps.checkout.outcome == 'failure'
+      timeout-minutes: 15
+      uses: actions/checkout@v5
+      with:
         ref: ${{ github.sha }}
         fetch-depth: 0
       

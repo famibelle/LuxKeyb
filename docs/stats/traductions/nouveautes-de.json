@@ -1,5 +1,33 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "78.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Der ganze Platz für die Karte",
+            "texte": "In „Meine Reise“ ist der grüne Streifen oben verschwunden, und die Karte von Luxemburg füllt die Seite."
+          },
+          {
+            "titre": "Eine nur halb so große Etappenkarte",
+            "texte": "Der Ort, Ihre Sterne, das Spiel und sein Schwierigkeitsgrad passen in eine einzige Reihe, der Knopf „Spielen“ steht gleich daneben."
+          },
+          {
+            "titre": "Ihr Fortschritt bleibt griffbereit",
+            "texte": "Der runde Knopf rechts neben Ihren Sternen öffnet Ihr Niveau, das Wort des Tages und Ihre Wortlisten."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zweimal der Bildschirm „Meine Reise“, ohne Streifen über der Karte. Links Etappe 2, Huelmes: Eine einzeilige Karte zeigt das Bild von Kräizwuert, drei Sterne zum Gewinnen, die Stufe Leicht und den roten Knopf „Spielen“. Rechts Etappe 12, Schéissendëmpel, mit Zuelwuert: Die Sterne stehen unter dem Namen. Oben rechts folgt auf jedem Bildschirm ein runder Knopf mit drei Balken auf die Zahl der Sterne.",
+        "legende": "Die Karte bekommt den ganzen Platz, die Etappe passt in eine Reihe."
+      }
+    ]
+  },
   "78.5.0": {
     "intro": "",
     "sections": [
