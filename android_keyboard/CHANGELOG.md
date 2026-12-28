@@ -9,6 +9,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [78.4.0] - 2026-12-28
+
+### ✨ Nouveautés
+
+- **Le paysage de la carte continue derrière le texte** : ouvrez une carte de Mäi Carnet, son coin du Luxembourg se retrouve autour de la traduction, dans la couleur de la carte. Le texte garde son cadre clair et se lit aussi bien qu'avant.
+- **Plus la carte est rare, plus le dessin est riche** : très pâle sur une carte commune, peint sur une peu commune, finement gravé sur une rare, souligné d'or sur une très rare.
+- **Vos cartes déjà gagnées en profitent aussi** : il n'y a rien à faire, ouvrez-les. L'image que vous partagez montre le même décor.
+
+### 🐛 Corrections
+
+- **Le haut de la carte est plus clair** : l'étiquette « MOT » a disparu, car la nature du mot est déjà écrite sous son nom. L'étiquette « FORME » reste, et la pierre qui indique le nombre de lettres se voit en entier.
+
 ## [78.3.0] - 2026-12-28
 
 ### ✨ Nouveautés
