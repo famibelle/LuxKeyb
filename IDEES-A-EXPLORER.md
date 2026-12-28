@@ -885,7 +885,8 @@ Textes à montrer avant d'être écrits, dans les cinq langues (skill
 
 ## Une vue globale de la carte du voyage
 
-*Noté le 2026-12-28. Idée de Medhi, à faire dans un second temps.*
+✅ *Fait le 2026-12-28, en 78.5.0* (`chemin/MiniCarte.kt`, `MiniCarteTest`),
+sous le nom « Tout le voyage ». *Noté le même jour. Idée de Medhi.*
 
 Elle vient de la maquette de la scène du voyage pour la vidéo de promotion :
 sur le côté, une bande montre **la route entière**, du premier niveau au
@@ -900,9 +901,10 @@ Ce qui est établi :
 - `VueChemin` donne déjà la géométrie : `centreX`, `centreY`, `xDuChemin`,
   `bornesDeLaRegion`.
 
-À décider : une bande toujours visible au bord de la carte ou un écran à
-part ; toucher la bande y emmène-t-il ; montrer ou non les six régions et les
-étoiles. Les cartes cachées n'y figurent pas : rien ne les signale.
+Ce qui a été retenu : un trait fin au bord droit, qui se déplie quand la carte
+défile ou qu'on le touche et se replie tout seul. Il montre les six régions et
+l'endroit qu'on regarde ; toucher y emmène, glisser parcourt le pays, le point
+rouge ramène à l'étape en cours.
 
 ---
 
