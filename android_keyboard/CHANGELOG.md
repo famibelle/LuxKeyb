@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [79.0.0] - 2026-12-28
+
+### ✨ Améliorations
+
+- **« Facile » est vraiment facile** : dans Kräizwuert et Wuertplaz, huit mots sur dix environ sont ceux qu'on apprend en premier.
+- **Chaque niveau prépare au suivant** : « Normal » ajoute les mots de tous les jours, « Difficile » garde quelques mots simples et en glisse de plus rares.
+- **Les cartes rares se gagnent en « Difficile »** : c'est là qu'elles se cachent désormais dans ces deux jeux.
+
 ## [78.6.0] - 2026-12-28
 
 ### ✨ Améliorations
