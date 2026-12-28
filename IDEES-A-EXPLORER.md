@@ -883,6 +883,29 @@ Textes à montrer avant d'être écrits, dans les cinq langues (skill
 
 ---
 
+## Une vue globale de la carte du voyage
+
+*Noté le 2026-12-28. Idée de Medhi, à faire dans un second temps.*
+
+Elle vient de la maquette de la scène du voyage pour la vidéo de promotion :
+sur le côté, une bande montre **la route entière**, du premier niveau au
+drapeau de la Gëlle Fra, et se remplit à mesure qu'on avance. Dans « Mon
+voyage », on ne voit que quelques étapes à la fois, jamais tout le parcours.
+
+Ce qui est établi :
+
+- La carte est douze fois plus haute que large (1233 × 14 670 px en xxhdpi).
+  La réduire en entier donne un ruban illisible : il faut un dessin à part,
+  comme la bande de la vidéo, qui ne garde que le tracé.
+- `VueChemin` donne déjà la géométrie : `centreX`, `centreY`, `xDuChemin`,
+  `bornesDeLaRegion`.
+
+À décider : une bande toujours visible au bord de la carte ou un écran à
+part ; toucher la bande y emmène-t-il ; montrer ou non les six régions et les
+étoiles. Les cartes cachées n'y figurent pas : rien ne les signale.
+
+---
+
 ## Les travaux en attente
 
 *Relevé le 2026-12-14, après la 45.2.0.* Ce ne sont pas des sujets à
