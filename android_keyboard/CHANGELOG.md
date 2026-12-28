@@ -9,6 +9,15 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [80.0.0] - 2026-12-28
+
+### ✨ Améliorations
+
+- **Fuedem : « Facile » ne demande plus de mots rares** : presque tous les mots à trouver sont ceux qu'on apprend en premier, et quelques mots de tous les jours complètent l'ardoise.
+- **Fuedem suit trois vrais niveaux** : « Normal » s'ouvre aux mots de tous les jours, et « Difficile » est le seul à demander des mots rares.
+- **Une ardoise de six lettres peut apparaître en « Facile »** : elle permet de cacher plus de mots que vous connaissez.
+- **Vos trouvailles comptent toujours** : si vous reliez un mot rare qui n'était pas demandé, il rejoint quand même votre carnet.
+
 ## [79.0.0] - 2026-12-28
 
 ### ✨ Améliorations
