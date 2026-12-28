@@ -97,7 +97,6 @@ internal class VieDuChemin(context: Context) : View(context) {
     private val pont = Color.parseColor("#D8CFC0")
     private val cabine = Color.parseColor("#FAFAFA")
     private val rouge = Color.parseColor("#ED2939")
-    private val aile = Color.parseColor("#6B625A")
     private val fumee = Color.parseColor("#B9B2A8")
     private val acier = Color.parseColor("#7A6A5C")
     private val feuille = intArrayOf(
@@ -139,17 +138,18 @@ internal class VieDuChemin(context: Context) : View(context) {
             if (basRegion < haut || hautRegion > bas) continue
             scintillement(canvas, carte, ordinal, haut, bas)
             when (ordinal) {
-                // La buse dort ; le reste travaille aussi la nuit, et le
-                // bateau de promenade du Stauséi est rentré au ponton.
-                0 -> if (!nuit) buses(canvas, carte, haut, bas)
+                // Le reste travaille aussi la nuit ; le bateau de promenade
+                // du Stauséi, lui, est rentré au ponton.
                 1 -> cascade(canvas, carte)
                 2 -> lacEtBarrage(canvas, carte)
                 3 -> peniche(canvas, carte)
                 4 -> cheminee(canvas, carte)
                 5 -> tram(canvas, carte)
             }
-            // Pas de vers luisants sur les trottoirs de la ville : elle a
-            // ses fenêtres et son tram.
+            // Les bêtes du jour dorment la nuit, et les vers luisants
+            // prennent leur place. Pas sur les trottoirs de la ville :
+            // elle a ses fenêtres et son tram.
+            if (!nuit) faune(canvas, carte, ordinal, haut, bas)
             if (nuit && ordinal != 5) versLuisants(canvas, carte, ordinal, haut, bas)
         }
         feuilles.forEach { dessinerFeuille(canvas, it) }
@@ -458,6 +458,140 @@ internal class VieDuChemin(context: Context) : View(context) {
         trait.alpha = 255
     }
 
+    // ---- Les bêtes du jour
+
+    /**
+     * Une espèce par région, chacune de chez nous, chacune dans son milieu
+     * et avec le vol de son espèce : la buse (*Bussar*) qui tourne au-dessus
+     * des champs du Guttland, le martin-pêcheur (*Äisvull*) qui descend la
+     * rivière du Mëllerdall en ligne droite puis s'absente, la demoiselle
+     * (*Waasserjoffer*) qui fait du sur-place au bord du Stauséi, le machaon
+     * (*Päiperlek*) qui monte et descend sur les coteaux de la Moselle,
+     * l'hirondelle (*Schmuewel*) qui sabre l'air au-dessus de la friche du
+     * Minett et des toits de la ville.
+     *
+     * Aucune ne passe sur un jalon, sur un nom de lieu ni sur un panneau de
+     * région : elle disparaît derrière, comme un oiseau derrière une
+     * pancarte. C'est `poseSurLaCarte` qui le dit, et c'est la même règle
+     * que pour les vers luisants et pour l'eau qui scintille.
+     */
+    private fun faune(canvas: Canvas, carte: VueChemin, ordinal: Int, haut: Float, bas: Float) {
+        when (ordinal) {
+            0 -> buses(canvas, carte, haut, bas)
+            1 -> martinPecheur(canvas, carte, haut, bas)
+            2 -> demoiselles(canvas, carte, haut, bas)
+            3 -> machaons(canvas, carte, haut, bas)
+            4, 5 -> hirondelles(canvas, carte, ordinal, haut, bas)
+        }
+    }
+
+    /**
+     * Le martin-pêcheur du Mëllerdall : il file au ras de l'eau, droit,
+     * d'un bout de la région à l'autre, puis disparaît une dizaine de
+     * secondes sur une branche. C'est ainsi qu'on le voit pour de vrai :
+     * un trait bleu, et plus rien.
+     */
+    private fun martinPecheur(canvas: Canvas, carte: VueChemin, haut: Float, bas: Float) {
+        val cycle = temps % 13f
+        if (cycle > 4.6f) return
+        val (hautRegion, basRegion) = carte.bornesDeLaRegion(1)
+        val y = hautRegion + (cycle / 4.6f) * (basRegion - hautRegion)
+        if (y < haut - 30f * d || y > bas + 30f * d) return
+        val x = (carte.xDeLaRiviere(1, y) ?: return) - elan * 14f * d
+        val suivant = carte.xDeLaRiviere(1, y + 12f * d) ?: x
+        if (carte.poseSurLaCarte(x, y)) return
+        volants.martinPecheur(canvas, x, y, Volants.cap(suivant - x, 12f * d), temps)
+    }
+
+    /**
+     * Les demoiselles du Stauséi : trois, au bord de l'eau, qui tiennent
+     * leur place en l'air et se déplacent par à-coups. Elles ne s'éloignent
+     * jamais de la rive, parce qu'une demoiselle ne s'en éloigne pas.
+     */
+    private fun demoiselles(canvas: Canvas, carte: VueChemin, haut: Float, bas: Float) {
+        val pas = carte.hauteurDuPas
+        for (k in 0 until 3) {
+            val i = 12 + k * 2
+            if (i >= Chemin.NIVEAUX.size) break
+            val base = carte.centreY(i) - pas * 0.34f
+            if (base < haut - pas || base > bas + pas) continue
+            val cote = if (k % 2 == 0) 1f else -1f
+            fun fy(t: Float) = base + Volants.errance(t * 2.1f, k * 0.71f + 0.3f) * 9f * d -
+                elan * 22f * d
+            fun fx(t: Float): Float {
+                val riviere = carte.xDeLaRiviere(2, fy(t)) ?: return Float.NaN
+                return riviere + cote * (carte.largeurDeLaRiviere(2) * 0.5f + (12f + 7f * k) * d) +
+                    Volants.errance(t * 1.7f, k * 0.37f) * 11f * d
+            }
+            val x = fx(temps)
+            val y = fy(temps)
+            if (x.isNaN() || carte.poseSurLaCarte(x, y)) continue
+            val avant = temps - 0.09f
+            val ax = fx(avant)
+            if (ax.isNaN()) continue
+            volants.demoiselle(canvas, x, y, Volants.cap(x - ax, y - fy(avant)), temps)
+        }
+    }
+
+    /**
+     * Les machaons des coteaux de la Moselle : ils montent et descendent
+     * plus qu'ils n'avancent, et c'est ce balancement qu'on reconnaît de
+     * loin. Ils restent du côté des vignes, pas au-dessus du fleuve.
+     */
+    private fun machaons(canvas: Canvas, carte: VueChemin, haut: Float, bas: Float) {
+        val pas = carte.hauteurDuPas
+        for (k in 0 until 2) {
+            val i = 19 + k * 3
+            if (i >= Chemin.NIVEAUX.size) break
+            val base = carte.centreY(i) - pas * 0.2f
+            if (base < haut - pas || base > bas + pas) continue
+            val cote = if (k % 2 == 0) -1f else 1f
+            val ancre = carte.xDuChemin(base) + cote * pas * 0.33f
+            fun fx(t: Float) = ancre + Volants.errance(t * 0.5f, k * 0.43f) * 30f * d
+            fun fy(t: Float) = base + Volants.errance(t * 0.62f, k * 0.43f + 0.5f) * 22f * d +
+                sin((t * 2.2f + k).toDouble()).toFloat() * 6f * d - elan * 26f * d
+            val x = fx(temps)
+            val y = fy(temps)
+            if (x < 14f * d || x > width - 14f * d || carte.poseSurLaCarte(x, y)) continue
+            val avant = temps - 0.1f
+            volants.machaon(canvas, x, y, Volants.cap(x - fx(avant), y - fy(avant)), temps)
+        }
+    }
+
+    /**
+     * Les hirondelles : au-dessus de la friche du Minett et des toits de la
+     * ville, deux grands huit rapides. Le virage les met sur l'aile, et
+     * c'est à cela qu'on les reconnaît bien avant la queue fourchue.
+     */
+    private fun hirondelles(
+        canvas: Canvas, carte: VueChemin, ordinal: Int, haut: Float, bas: Float
+    ) {
+        val pas = carte.hauteurDuPas
+        for (k in 0 until 2) {
+            val i = ordinal * Chemin.PAR_MONDE + 1 + k * 3
+            if (i >= Chemin.NIVEAUX.size) break
+            val cy = carte.centreY(i) - pas * 0.1f
+            if (cy < haut - pas || cy > bas + pas) continue
+            val cx = carte.xDuChemin(cy)
+            val phase = k * 2.1f + ordinal * 0.7f
+            val vitesse = 1.05f + k * 0.12f
+            fun fx(t: Float) = cx + sin((t * vitesse + phase).toDouble()).toFloat() * pas * 0.42f
+            fun fy(t: Float) = cy + sin((t * vitesse * 2f + phase).toDouble()).toFloat() * pas * 0.26f -
+                elan * 30f * d
+            val x = fx(temps)
+            val y = fy(temps)
+            if (x < 14f * d || x > width - 14f * d || carte.poseSurLaCarte(x, y)) continue
+            val avant = temps - 0.07f
+            val apres = temps + 0.07f
+            val capAvant = Volants.cap(x - fx(avant), y - fy(avant))
+            val capApres = Volants.cap(fx(apres) - x, fy(apres) - y)
+            // Le roulis suit le virage : ce que le cap gagne en un dixième de
+            // seconde, posé entre -1 et 1.
+            val virage = ((capApres - capAvant) % 360f + 540f) % 360f - 180f
+            volants.hirondelle(canvas, x, y, capAvant, (virage / 20f).coerceIn(-1f, 1f), temps)
+        }
+    }
+
     /**
      * Les buses du Guttland : deux rapaces qui tournent lentement au-dessus
      * des champs. La secousse les fait monter et battre des ailes.
@@ -471,22 +605,13 @@ internal class VieDuChemin(context: Context) : View(context) {
             val rayon = pas * (0.30f + k * 0.08f)
             val x = carte.xDuChemin(centreYv) + cos(tour.toDouble()).toFloat() * rayon * 1.5f
             val y = centreYv + sin(tour.toDouble()).toFloat() * rayon - elan * pas * 0.35f
-            oiseau(canvas, x, y, (5.5f + k) * d, tour)
+            if (carte.poseSurLaCarte(x, y)) continue
+            // La tangente du cercle : elle regarde là où elle va.
+            val cap = Volants.cap(
+                -sin(tour.toDouble()).toFloat() * 1.5f, cos(tour.toDouble()).toFloat()
+            )
+            volants.buse(canvas, x, y, cap, temps, elan)
         }
-    }
-
-    /** Un oiseau vu d'en haut : deux ailes en accent, qui battent à peine. */
-    private fun oiseau(canvas: Canvas, x: Float, y: Float, taille: Float, phase: Float) {
-        val battement = 0.35f + 0.3f * sin((phase * 6f + elan * 18f).toDouble()).toFloat()
-        trait.color = aile
-        trait.alpha = 190
-        trait.strokeWidth = 1.8f * d
-        val chemin = Path()
-        chemin.moveTo(x - taille, y + taille * battement)
-        chemin.quadTo(x - taille * 0.4f, y - taille * 0.25f, x, y)
-        chemin.quadTo(x + taille * 0.4f, y - taille * 0.25f, x + taille, y + taille * battement)
-        canvas.drawPath(chemin, trait)
-        trait.alpha = 255
     }
 
     /**
