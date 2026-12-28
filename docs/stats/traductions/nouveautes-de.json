@@ -1,5 +1,37 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "78.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Die ganze Reise auf einen Blick",
+            "texte": "In „Meine Reise“ zeigt eine feine Linie am rechten Rand der Karte die ganze Strecke bis zur Gëlle Fra. Rot ist, was Sie geschafft haben; grau, was noch vor Ihnen liegt; der rote Punkt sind Sie."
+          },
+          {
+            "titre": "Sie klappt auf, wenn Sie sie brauchen",
+            "texte": "Scrollen Sie die Karte oder berühren Sie die Linie: Sie wird breiter und zeigt die Strecke, die sechs Regionen und die Stelle, die Sie gerade ansehen. Danach klappt sie von selbst wieder zu."
+          },
+          {
+            "titre": "Mit der Fingerspitze durchs Land",
+            "texte": "Berühren Sie eine Stelle, und die Karte gleitet dorthin. Ziehen Sie den Finger, und der Name der Region erscheint. Berühren Sie den roten Punkt, um zu Ihrer Etappe zurückzukehren."
+          },
+          {
+            "titre": "Jede geschaffte Etappe ist zu sehen",
+            "texte": "Die rote Linie rückt vor Ihren Augen bis zur nächsten vor."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zweimal der Bildschirm „Meine Reise“. Links, in Ruhe: Bei Etappe 16 läuft eine feine Linie am rechten Rand der Karte entlang, rot bis zum roten Punkt, danach grau bis zur Fahne. Rechts, nach dem Scrollen der Karte: Die Linie ist zu einem Streifen geworden, der die gewundene Strecke zeigt, kleine Striche zwischen den Regionen und einen Rahmen um die betrachtete Stelle.",
+        "legende": "In Ruhe eine feine Linie; sobald die Karte scrollt, die ganze Strecke."
+      }
+    ]
+  },
   "78.4.0": {
     "intro": "",
     "sections": [

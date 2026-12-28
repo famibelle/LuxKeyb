@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.4.0",
+ "derniere_version": "78.5.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.5.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Tout le voyage d'un coup d'œil",
+       "texte": "Dans « Mon voyage », un trait fin au bord droit de la carte montre la route entière, jusqu'à la Gëlle Fra. En rouge, ce que vous avez fait ; en gris, ce qui vous attend ; le point rouge, c'est vous."
+      },
+      {
+       "titre": "Il se déplie quand vous en avez besoin",
+       "texte": "Faites défiler la carte ou touchez le trait, il s'élargit et montre la route, les six régions et l'endroit que vous regardez. Il se replie ensuite tout seul."
+      },
+      {
+       "titre": "Traversez le pays du bout du doigt",
+       "texte": "Touchez un endroit, la carte y glisse. Faites glisser le doigt, le nom de la région s'affiche. Touchez le point rouge, vous revenez à votre étape."
+      },
+      {
+       "titre": "Chaque étape gagnée se voit",
+       "texte": "Le trait rouge avance sous vos yeux jusqu'à la suivante."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
+     "alt": "Deux fois l'écran « Mon voyage ». À gauche, au repos : à l'étape 16, un trait fin longe le bord droit de la carte, rouge jusqu'au point rouge, gris ensuite jusqu'au drapeau. À droite, après avoir fait défiler la carte : le trait s'est élargi en une bande qui montre la route qui serpente, de petits traits entre les régions et un cadre autour de l'endroit regardé.",
+     "legende": "Au repos, un trait fin ; dès que la carte défile, toute la route."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
+   "image_alt": "Deux fois l'écran « Mon voyage ». À gauche, au repos : à l'étape 16, un trait fin longe le bord droit de la carte, rouge jusqu'au point rouge, gris ensuite jusqu'au drapeau. À droite, après avoir fait défiler la carte : le trait s'est élargi en une bande qui montre la route qui serpente, de petits traits entre les régions et un cadre autour de l'endroit regardé.",
+   "image_legende": "Au repos, un trait fin ; dès que la carte défile, toute la route.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.5.0"
+  },
   {
    "version": "78.4.0",
    "date": "2026-12-28",
@@ -198,60 +240,6 @@
    "image_alt": "À gauche, la carte du voyage dans une forêt dense : le sentier clair serpente entre des arbres dont les houppiers se touchent, les étapes 2 à 6 portent leurs étoiles, une rivière descend à droite, et une buse plane près de l'étape 3. À droite, cinq gros plans : une buse aux ailes largement ouvertes, un martin-pêcheur bleu au long bec, une demoiselle verte aux ailes bleutées près d'un pont, un machaon jaune bordé de noir, une hirondelle bleu nuit à la queue fourchue.",
    "image_legende": "Chaque région a sa bête, et la forêt s'est refermée.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.0"
-  },
-  {
-   "version": "78.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Wuertlück prend le temps de la traduction",
-       "texte": "Quand vous trouvez le bon mot, la phrase entière reste à l'écran avec sa traduction juste en dessous, et le mot trouvé ressort en vert. La traduction s'affiche en français, en allemand ou en anglais, selon la langue de l'application."
-      },
-      {
-       "titre": "À vous de donner le rythme",
-       "texte": "Touchez « Phrase suivante » quand vous avez fini de lire. Si vous ne faites rien, la suite arrive seule au bout de quelques secondes. Touchez la phrase pour arrêter le temps."
-      },
-      {
-       "titre": "Touchez un mot souligné",
-       "texte": "Son sens s'affiche, et le mot s'éclaire dans les deux phrases."
-      },
-      {
-       "titre": "Une pile de phrases lues",
-       "texte": "Chaque phrase trouvée rejoint la pile. À la fin de la manche, « Relire les phrases » les rouvre toutes avec leur traduction."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Des phrases renouvelées",
-       "texte": "Les 1 600 phrases du jeu ont maintenant toutes leur traduction."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
-     "alt": "Trois écrans du jeu Wuertlück. 1. Une phrase luxembourgeoise avec un trou, et quatre mots à choisir en dessous. 2. Le mot « Mammendag » est trouvé : il est posé en vert dans la phrase, et la traduction française s'affiche en dessous, avec « fête des Mères » en vert. Le bouton « Phrase suivante » se vide peu à peu. 3. Le mot « Sonndeg » est touché : il s'éclaire en orange, ainsi que « dimanche » dans la traduction, et le temps est arrêté.",
-     "legende": "La phrase, sa traduction, puis le sens d'un mot touché."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
-   "image_alt": "Trois écrans du jeu Wuertlück. 1. Une phrase luxembourgeoise avec un trou, et quatre mots à choisir en dessous. 2. Le mot « Mammendag » est trouvé : il est posé en vert dans la phrase, et la traduction française s'affiche en dessous, avec « fête des Mères » en vert. Le bouton « Phrase suivante » se vide peu à peu. 3. Le mot « Sonndeg » est touché : il s'éclaire en orange, ainsi que « dimanche » dans la traduction, et le temps est arrêté.",
-   "image_legende": "La phrase, sa traduction, puis le sens d'un mot touché.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.0.0"
   }
  ]
 }

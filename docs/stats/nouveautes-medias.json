@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "78.5.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
+        "alt": "Deux fois l'écran « Mon voyage ». À gauche, au repos : à l'étape 16, un trait fin longe le bord droit de la carte, rouge jusqu'au point rouge, gris ensuite jusqu'au drapeau. À droite, après avoir fait défiler la carte : le trait s'est élargi en une bande qui montre la route qui serpente, de petits traits entre les régions et un cadre autour de l'endroit regardé.",
+        "legende": "Au repos, un trait fin ; dès que la carte défile, toute la route."
+      }
+    ]
+  },
   "78.4.0": {
     "images": [
       {

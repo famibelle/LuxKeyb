@@ -1,5 +1,37 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "78.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Toda a viagem num relance",
+            "texte": "Em « A minha viagem », uma linha fina na margem direita do mapa mostra o percurso inteiro, até à Gëlle Fra. A vermelho, o que já fez; a cinzento, o que o espera; o ponto vermelho é você."
+          },
+          {
+            "titre": "Abre-se quando precisa",
+            "texte": "Deslize o mapa ou toque na linha: ela alarga-se e mostra o percurso, as seis regiões e o lugar para onde está a olhar. Depois recolhe-se sozinha."
+          },
+          {
+            "titre": "Atravesse o país com a ponta do dedo",
+            "texte": "Toque num lugar e o mapa desliza até lá. Arraste o dedo e aparece o nome da região. Toque no ponto vermelho para voltar à sua etapa."
+          },
+          {
+            "titre": "Cada etapa ganha vê-se",
+            "texte": "A linha vermelha avança diante dos seus olhos até à seguinte."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Duas vezes o ecrã « A minha viagem ». À esquerda, em repouso: na etapa 16, uma linha fina acompanha a margem direita do mapa, vermelha até ao ponto vermelho, depois cinzenta até à bandeira. À direita, depois de deslizar o mapa: a linha alargou-se numa faixa que mostra o percurso sinuoso, pequenos traços entre as regiões e uma moldura à volta do lugar observado.",
+        "legende": "Em repouso, uma linha fina; assim que o mapa desliza, todo o percurso."
+      }
+    ]
+  },
   "78.4.0": {
     "intro": "",
     "sections": [

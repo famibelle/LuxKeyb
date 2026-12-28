@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.4.0",
+ "derniere_version": "78.5.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.5.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The whole journey at a glance",
+       "texte": "In “My journey”, a thin line along the right edge of the map shows the entire route, all the way to the Gëlle Fra. In red, what you have done; in grey, what lies ahead; the red dot is you."
+      },
+      {
+       "titre": "It opens out when you need it",
+       "texte": "Scroll the map or touch the line: it widens to show the route, the six regions and the place you are looking at. Then it folds away by itself."
+      },
+      {
+       "titre": "Cross the country with a fingertip",
+       "texte": "Touch a spot and the map glides there. Slide your finger and the name of the region appears. Touch the red dot to come back to your stage."
+      },
+      {
+       "titre": "Every stage you win shows",
+       "texte": "The red line moves on to the next one before your eyes."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
+     "alt": "The “My journey” screen twice. On the left, at rest: at stage 16, a thin line runs along the right edge of the map, red up to the red dot, then grey up to the flag. On the right, after scrolling the map: the line has widened into a strip showing the winding route, small marks between the regions and a frame around the place being looked at.",
+     "legende": "At rest, a thin line; as soon as the map scrolls, the whole route."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
+   "image_alt": "The “My journey” screen twice. On the left, at rest: at stage 16, a thin line runs along the right edge of the map, red up to the red dot, then grey up to the flag. On the right, after scrolling the map: the line has widened into a strip showing the winding route, small marks between the regions and a frame around the place being looked at.",
+   "image_legende": "At rest, a thin line; as soon as the map scrolls, the whole route.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.5.0"
+  },
   {
    "version": "78.4.0",
    "date": "2026-12-28",
@@ -198,60 +240,6 @@
    "image_alt": "On the left, the journey map in a dense forest: the pale path winds between trees whose crowns touch, stages 2 to 6 carry their stars, a river runs down on the right, and a buzzard glides near stage 3. On the right, five close-ups: a buzzard with wings wide open, a blue kingfisher with a long bill, a green damselfly with bluish wings beside a bridge, a yellow swallowtail edged with black, a midnight-blue swallow with a forked tail.",
    "image_legende": "Every region has its creature, and the forest has closed over.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.0"
-  },
-  {
-   "version": "78.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Wuertlück takes time for the translation",
-       "texte": "When you find the right word, the whole sentence stays on screen with its translation just below, and the word you found stands out in green. The translation appears in French, German or English, depending on the app's language."
-      },
-      {
-       "titre": "You set the pace",
-       "texte": "Tap “Next sentence” when you have finished reading. If you do nothing, the next one comes by itself after a few seconds. Tap the sentence to stop the clock."
-      },
-      {
-       "titre": "Tap an underlined word",
-       "texte": "Its meaning appears, and the word lights up in both sentences."
-      },
-      {
-       "titre": "A pile of sentences read",
-       "texte": "Each sentence you complete joins the pile. At the end of the round, “Read the sentences again” opens them all again with their translation."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "Fresh sentences",
-       "texte": "All 1,600 sentences in the game now have their translation."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
-     "alt": "Three screens of the game Wuertlück. 1. A Luxembourgish sentence with a gap, and four words to choose from below. 2. The word “Mammendag” is found: it sits in green in the sentence, and the French translation appears below, with “fête des Mères” in green. The “Next sentence” button gradually empties. 3. The word “Sonndeg” has been tapped: it lights up in orange, as does “dimanche” in the translation, and the clock has stopped.",
-     "legende": "The sentence, its translation, then the meaning of a word you tap."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
-   "image_alt": "Three screens of the game Wuertlück. 1. A Luxembourgish sentence with a gap, and four words to choose from below. 2. The word “Mammendag” is found: it sits in green in the sentence, and the French translation appears below, with “fête des Mères” in green. The “Next sentence” button gradually empties. 3. The word “Sonndeg” has been tapped: it lights up in orange, as does “dimanche” in the translation, and the clock has stopped.",
-   "image_legende": "The sentence, its translation, then the meaning of a word you tap.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.0.0"
   }
  ]
 }

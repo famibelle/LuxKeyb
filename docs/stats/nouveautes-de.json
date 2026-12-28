@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.4.0",
+ "derniere_version": "78.5.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.5.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Die ganze Reise auf einen Blick",
+       "texte": "In „Meine Reise“ zeigt eine feine Linie am rechten Rand der Karte die ganze Strecke bis zur Gëlle Fra. Rot ist, was Sie geschafft haben; grau, was noch vor Ihnen liegt; der rote Punkt sind Sie."
+      },
+      {
+       "titre": "Sie klappt auf, wenn Sie sie brauchen",
+       "texte": "Scrollen Sie die Karte oder berühren Sie die Linie: Sie wird breiter und zeigt die Strecke, die sechs Regionen und die Stelle, die Sie gerade ansehen. Danach klappt sie von selbst wieder zu."
+      },
+      {
+       "titre": "Mit der Fingerspitze durchs Land",
+       "texte": "Berühren Sie eine Stelle, und die Karte gleitet dorthin. Ziehen Sie den Finger, und der Name der Region erscheint. Berühren Sie den roten Punkt, um zu Ihrer Etappe zurückzukehren."
+      },
+      {
+       "titre": "Jede geschaffte Etappe ist zu sehen",
+       "texte": "Die rote Linie rückt vor Ihren Augen bis zur nächsten vor."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
+     "alt": "Zweimal der Bildschirm „Meine Reise“. Links, in Ruhe: Bei Etappe 16 läuft eine feine Linie am rechten Rand der Karte entlang, rot bis zum roten Punkt, danach grau bis zur Fahne. Rechts, nach dem Scrollen der Karte: Die Linie ist zu einem Streifen geworden, der die gewundene Strecke zeigt, kleine Striche zwischen den Regionen und einen Rahmen um die betrachtete Stelle.",
+     "legende": "In Ruhe eine feine Linie; sobald die Karte scrollt, die ganze Strecke."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
+   "image_alt": "Zweimal der Bildschirm „Meine Reise“. Links, in Ruhe: Bei Etappe 16 läuft eine feine Linie am rechten Rand der Karte entlang, rot bis zum roten Punkt, danach grau bis zur Fahne. Rechts, nach dem Scrollen der Karte: Die Linie ist zu einem Streifen geworden, der die gewundene Strecke zeigt, kleine Striche zwischen den Regionen und einen Rahmen um die betrachtete Stelle.",
+   "image_legende": "In Ruhe eine feine Linie; sobald die Karte scrollt, die ganze Strecke.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.5.0"
+  },
   {
    "version": "78.4.0",
    "date": "2026-12-28",
@@ -198,60 +240,6 @@
    "image_alt": "Links die Reisekarte in einem dichten Wald: der helle Weg windet sich zwischen Bäumen, deren Kronen sich berühren, die Etappen 2 bis 6 tragen ihre Sterne, rechts fließt ein Fluss hinab, und ein Bussard gleitet nahe der Etappe 3. Rechts fünf Nahaufnahmen: ein Bussard mit weit offenen Flügeln, ein blauer Eisvogel mit langem Schnabel, eine grüne Prachtlibelle mit bläulichen Flügeln neben einer Brücke, ein gelber Schwalbenschwanz mit schwarzem Rand, eine nachtblaue Schwalbe mit gegabeltem Schwanz.",
    "image_legende": "Jede Region hat ihr Tier, und der Wald hat sich geschlossen.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.0"
-  },
-  {
-   "version": "78.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neu",
-     "points": [
-      {
-       "titre": "Wuertlück nimmt sich Zeit für die Übersetzung",
-       "texte": "Wenn Sie das richtige Wort finden, bleibt der ganze Satz mit seiner Übersetzung direkt darunter auf dem Bildschirm, und das gefundene Wort erscheint in Grün. Die Übersetzung erscheint auf Französisch, Deutsch oder Englisch, je nach Sprache der App."
-      },
-      {
-       "titre": "Sie bestimmen das Tempo",
-       "texte": "Tippen Sie auf „Nächster Satz“, wenn Sie fertig gelesen haben. Wenn Sie nichts tun, geht es nach einigen Sekunden von selbst weiter. Tippen Sie auf den Satz, um die Zeit anzuhalten."
-      },
-      {
-       "titre": "Tippen Sie auf ein unterstrichenes Wort",
-       "texte": "Seine Bedeutung erscheint, und das Wort leuchtet in beiden Sätzen auf."
-      },
-      {
-       "titre": "Ein Stapel gelesener Sätze",
-       "texte": "Jeder gefundene Satz kommt auf den Stapel. Am Ende der Runde öffnet „Die Sätze noch einmal lesen“ sie alle noch einmal, mit ihrer Übersetzung."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Neue Sätze",
-       "texte": "Alle 1.600 Sätze des Spiels haben jetzt ihre Übersetzung."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
-     "alt": "Drei Bildschirme des Spiels Wuertlück. 1. Ein luxemburgischer Satz mit einer Lücke, darunter vier Wörter zur Auswahl. 2. Das Wort „Mammendag“ ist gefunden: Es steht grün im Satz, darunter erscheint die französische Übersetzung mit „fête des Mères“ in Grün. Die Schaltfläche „Nächster Satz“ leert sich nach und nach. 3. Das Wort „Sonndeg“ wurde angetippt: Es leuchtet orange, ebenso „dimanche“ in der Übersetzung, und die Zeit steht still.",
-     "legende": "Der Satz, seine Übersetzung, dann die Bedeutung eines angetippten Wortes."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
-   "image_alt": "Drei Bildschirme des Spiels Wuertlück. 1. Ein luxemburgischer Satz mit einer Lücke, darunter vier Wörter zur Auswahl. 2. Das Wort „Mammendag“ ist gefunden: Es steht grün im Satz, darunter erscheint die französische Übersetzung mit „fête des Mères“ in Grün. Die Schaltfläche „Nächster Satz“ leert sich nach und nach. 3. Das Wort „Sonndeg“ wurde angetippt: Es leuchtet orange, ebenso „dimanche“ in der Übersetzung, und die Zeit steht still.",
-   "image_legende": "Der Satz, seine Übersetzung, dann die Bedeutung eines angetippten Wortes.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.0.0"
   }
  ]
 }

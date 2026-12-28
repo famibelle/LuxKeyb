@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.4.0",
+ "derniere_version": "78.5.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.5.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Toda a viagem num relance",
+       "texte": "Em « A minha viagem », uma linha fina na margem direita do mapa mostra o percurso inteiro, até à Gëlle Fra. A vermelho, o que já fez; a cinzento, o que o espera; o ponto vermelho é você."
+      },
+      {
+       "titre": "Abre-se quando precisa",
+       "texte": "Deslize o mapa ou toque na linha: ela alarga-se e mostra o percurso, as seis regiões e o lugar para onde está a olhar. Depois recolhe-se sozinha."
+      },
+      {
+       "titre": "Atravesse o país com a ponta do dedo",
+       "texte": "Toque num lugar e o mapa desliza até lá. Arraste o dedo e aparece o nome da região. Toque no ponto vermelho para voltar à sua etapa."
+      },
+      {
+       "titre": "Cada etapa ganha vê-se",
+       "texte": "A linha vermelha avança diante dos seus olhos até à seguinte."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
+     "alt": "Duas vezes o ecrã « A minha viagem ». À esquerda, em repouso: na etapa 16, uma linha fina acompanha a margem direita do mapa, vermelha até ao ponto vermelho, depois cinzenta até à bandeira. À direita, depois de deslizar o mapa: a linha alargou-se numa faixa que mostra o percurso sinuoso, pequenos traços entre as regiões e uma moldura à volta do lugar observado.",
+     "legende": "Em repouso, uma linha fina; assim que o mapa desliza, todo o percurso."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_tout_le_voyage_7850.webp",
+   "image_alt": "Duas vezes o ecrã « A minha viagem ». À esquerda, em repouso: na etapa 16, uma linha fina acompanha a margem direita do mapa, vermelha até ao ponto vermelho, depois cinzenta até à bandeira. À direita, depois de deslizar o mapa: a linha alargou-se numa faixa que mostra o percurso sinuoso, pequenos traços entre as regiões e uma moldura à volta do lugar observado.",
+   "image_legende": "Em repouso, uma linha fina; assim que o mapa desliza, todo o percurso.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.5.0"
+  },
   {
    "version": "78.4.0",
    "date": "2026-12-28",
@@ -198,60 +240,6 @@
    "image_alt": "À esquerda, o mapa da viagem numa floresta densa: o caminho claro serpenteia entre árvores cujas copas se tocam, as etapas 2 a 6 têm as suas estrelas, um rio desce à direita, e um bútio plana perto da etapa 3. À direita, cinco grandes planos: um bútio de asas bem abertas, um guarda-rios azul de bico comprido, uma libelinha verde de asas azuladas junto a uma ponte, uma cauda-de-andorinha amarela orlada de preto, uma andorinha azul-escura de cauda bifurcada.",
    "image_legende": "Cada região tem o seu animal, e a floresta fechou-se.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.0"
-  },
-  {
-   "version": "78.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "O Wuertlück dá tempo à tradução",
-       "texte": "Quando encontra a palavra certa, a frase inteira fica no ecrã com a tradução logo abaixo, e a palavra encontrada destaca-se a verde. Com a aplicação em português, a frase aparece traduzida em francês."
-      },
-      {
-       "titre": "O ritmo é seu",
-       "texte": "Toque em « Frase seguinte » quando acabar de ler. Se não fizer nada, a seguinte chega sozinha ao fim de alguns segundos. Toque na frase para parar o tempo."
-      },
-      {
-       "titre": "Toque numa palavra sublinhada",
-       "texte": "O seu significado aparece e, quando possível, a palavra ilumina-se nas duas frases."
-      },
-      {
-       "titre": "Uma pilha de frases lidas",
-       "texte": "Cada frase encontrada junta-se à pilha. No fim da ronda, « Reler as frases » volta a abri-las todas com a tradução."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Frases renovadas",
-       "texte": "As 1600 frases do jogo têm agora todas a sua tradução."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
-     "alt": "Três ecrãs do jogo Wuertlück. 1. Uma frase luxemburguesa com uma lacuna e quatro palavras à escolha por baixo. 2. A palavra « Mammendag » foi encontrada: está a verde na frase, e a tradução francesa aparece por baixo, com « fête des Mères » a verde. O botão « Frase seguinte » esvazia-se pouco a pouco. 3. A palavra « Sonndeg » foi tocada: ilumina-se a laranja, tal como « dimanche » na tradução, e o tempo está parado.",
-     "legende": "A frase, a sua tradução e depois o significado de uma palavra tocada."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_pause_7800.webp",
-   "image_alt": "Três ecrãs do jogo Wuertlück. 1. Uma frase luxemburguesa com uma lacuna e quatro palavras à escolha por baixo. 2. A palavra « Mammendag » foi encontrada: está a verde na frase, e a tradução francesa aparece por baixo, com « fête des Mères » a verde. O botão « Frase seguinte » esvazia-se pouco a pouco. 3. A palavra « Sonndeg » foi tocada: ilumina-se a laranja, tal como « dimanche » na tradução, e o tempo está parado.",
-   "image_legende": "A frase, a sua tradução e depois o significado de uma palavra tocada.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.0.0"
   }
  ]
 }
