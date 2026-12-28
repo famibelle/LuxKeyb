@@ -112,6 +112,10 @@ Scénario et textes validés le 2026-12-28, mot de la fin choisi par Medhi :
 « Écrivez-le. Parlez-le. Jouez avec. » `python3 promo.py` la refait en une
 minute environ ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle.
 
+Le site en a une copie, à refaire après chaque rendu :
+`docs/assets/video-promotion-letzebuergesch-clavier-fr.mp4` et son aperçu
+`docs/assets/supports-video-promotion-1.jpg`.
+
 **Sons de l'application, sans musique** : celles et ceux qui publient ajoutent
 la leur. Les WAV de `sons/` sont rendus par le code de l'appli
 (`carnet/Carillon.kt`) ; `sons/exporter.sh` les régénère si elle change.
