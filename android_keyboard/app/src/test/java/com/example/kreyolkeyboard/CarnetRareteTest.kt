@@ -75,7 +75,9 @@ class CarnetRareteTest {
     /**
      * La courbe doit rester celle d'un jeu de cartes : le commun domine, la
      * dernière catégorie se mérite. Mesuré au moment de l'écriture sur les
-     * 1 963 formes de Wuertplaz : 37 / 34 / 20 / 8 %.
+     * 1 963 formes de Wuertplaz : 37 / 34 / 20 / 8 %. Depuis la 79.0.0 les
+     * niveaux Facile et Normal ne donnent que des communs, par décision du
+     * propriétaire : 81 / 10 / 7 / 2 %, et le plafond du commun est à 85 %.
      */
     @Test
     fun `la courbe de rarete de Wuertplaz reste jouable`() {
@@ -88,7 +90,7 @@ class CarnetRareteTest {
 
         assertTrue(
             "le commun doit dominer sans tout prendre (${pourcent(Rarete.COMMUN)} %)",
-            pourcent(Rarete.COMMUN) in 20..55
+            pourcent(Rarete.COMMUN) in 20..85
         )
         assertTrue(
             "le très rare doit rester une trouvaille (${pourcent(Rarete.TRES_RARE)} %)",
@@ -107,7 +109,8 @@ class CarnetRareteTest {
      * sont bornés sur le rang du LOD (manuels A1-A2, 3 000, 9 000) : aucune de
      * ses réponses n'est très rare, par construction — un mot qu'on ne connaît
      * pas ne se devine pas à sa définition. Les trois autres paliers doivent
-     * exister.
+     * exister. Le commun y fait 78 % des mots depuis la répartition par
+     * niveau de la 79.0.0 ; plafond à 85 %, comme Wuertplaz.
      */
     @Test
     fun `les memes seuils tiennent pour le vivier de Kraizwuert`() {
@@ -123,7 +126,7 @@ class CarnetRareteTest {
         assertEquals("Kräizwuert ne demande aucun mot très rare", 0, parts[Rarete.TRES_RARE] ?: 0)
         assertTrue(
             "le commun ne doit pas tout absorber",
-            (parts[Rarete.COMMUN] ?: 0) * 100 / formes.size <= 75
+            (parts[Rarete.COMMUN] ?: 0) * 100 / formes.size <= 85
         )
     }
 

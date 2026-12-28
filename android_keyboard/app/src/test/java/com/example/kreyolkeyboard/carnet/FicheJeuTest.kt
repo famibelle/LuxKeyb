@@ -32,12 +32,12 @@ class FicheJeuTest {
     }
 
     @Test
-    fun `Wuertplaz a la courbe d'un jeu de cartes, et promet une peu commune`() {
+    fun `Wuertplaz a la courbe d'un jeu de cartes, sans garantie`() {
         val s = FicheJeu.calculer(ctx, JeuCarte.WUERTPLAZ)
-        // Relu à la 73.3.0, quand les grilles ont pris leurs mots dans le
-        // vivier du LOD, celui qui fait aussi la rareté : chaque grille
-        // retrouve au moins une peu commune.
-        assertEquals(Rarete.PEU_COMMUN, s.garantie)
+        // De la 73.3.0 à la 78, chaque grille avait au moins une peu commune.
+        // Depuis la 79.0.0, Facile et Normal n'ont que des mots communs : la
+        // fiche ne promet plus rien (décision du propriétaire).
+        assertNull(s.garantie)
         assertTrue(s.mots.size > 1000)
         assertTrue(s.parGrille!! > 5f)
         assertEquals(1f, s.parts.values.sum(), 0.001f)
