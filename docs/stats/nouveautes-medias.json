@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "80.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
+        "alt": "Trois écrans de Fuedem côte à côte, presque finis : il reste le mot le plus long. 1. En Facile, six lettres sur l'ardoise ; och, Ochs et Sonn sont trouvés. 2. En Normal, six lettres ; rau, aner, Raum et Mauer sont trouvés. 3. En Difficile, sept lettres ; rar, Rent, Tape, Trap et Pater sont trouvés.",
+        "legende": "Fuedem en Facile, en Normal et en Difficile. Trouverez-vous le dernier mot de chaque ardoise ?"
+      }
+    ]
+  },
   "79.0.0": {
     "images": [
       {

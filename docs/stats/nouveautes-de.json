@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "79.0.0",
+ "derniere_version": "80.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "80.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Fuedem: „Leicht“ fragt keine seltenen Wörter mehr",
+       "texte": "Fast alle gesuchten Wörter gehören zu denen, die man zuerst lernt; ein paar Wörter aus dem Alltag füllen die Tafel auf."
+      },
+      {
+       "titre": "Fuedem hat jetzt drei echte Stufen",
+       "texte": "„Normal“ öffnet sich für Wörter aus dem Alltag, und nur „Schwer“ fragt nach seltenen Wörtern."
+      },
+      {
+       "titre": "Auf „Leicht“ kann eine Tafel mit sechs Buchstaben erscheinen",
+       "texte": "So passen mehr Wörter hinein, die Sie kennen."
+      },
+      {
+       "titre": "Ihre Funde zählen immer",
+       "texte": "Verbinden Sie ein seltenes Wort, das nicht gesucht war, kommt es trotzdem in Ihre Sammlung."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
+     "alt": "Drei Bildschirme von Fuedem nebeneinander, fast fertig: Es fehlt nur das längste Wort. 1. Auf Leicht sechs Buchstaben auf der Tafel; och, Ochs und Sonn sind gefunden. 2. Auf Normal sechs Buchstaben; rau, aner, Raum und Mauer sind gefunden. 3. Auf Schwer sieben Buchstaben; rar, Rent, Tape, Trap und Pater sind gefunden.",
+     "legende": "Fuedem auf Leicht, Normal und Schwer. Finden Sie das letzte Wort jeder Tafel?"
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
+   "image_alt": "Drei Bildschirme von Fuedem nebeneinander, fast fertig: Es fehlt nur das längste Wort. 1. Auf Leicht sechs Buchstaben auf der Tafel; och, Ochs und Sonn sind gefunden. 2. Auf Normal sechs Buchstaben; rau, aner, Raum und Mauer sind gefunden. 3. Auf Schwer sieben Buchstaben; rar, Rent, Tape, Trap und Pater sind gefunden.",
+   "image_legende": "Fuedem auf Leicht, Normal und Schwer. Finden Sie das letzte Wort jeder Tafel?",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
+  },
   {
    "version": "79.0.0",
    "date": "2026-12-28",
@@ -216,56 +258,6 @@
    "image": "Screenshots/lux_chemin_saisons_7830.webp",
    "image_alt": "Viermal derselbe Ausschnitt der Karte, die Etappen 15 bis 18 im Éislek entlang der Sauer. Oben links der Frühling in hellen jungen Grüntönen; oben rechts der Sommer in sattem Grün; unten links der Herbst, wo die Bäume golden, kupfern und rostrot werden, während andere grün bleiben; unten rechts der Winter in Grau- und Brauntönen mit Schneehauben und einigen dunkel gebliebenen Nadelbäumen.",
    "image_legende": "Derselbe Weg im Frühling, im Sommer, im Herbst und im Winter."
-  },
-  {
-   "version": "78.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Jedes Tier hat seine Jahreszeit auf der Reisekarte",
-       "texte": "Die Schwalbe zieht Anfang Oktober fort und kehrt im April zurück, Schwalbenschwanz und Prachtlibelle fliegen nur von Mai bis September. Bussard und Eisvogel bleiben das ganze Jahr: im Winter ist die Karte nie leer."
-      },
-      {
-       "titre": "Im Herbst ziehen die Kraniche über die Karte",
-       "texte": "Vom 10. Oktober bis zum 25. November zieht hin und wieder ein Zug in Formation über den Himmel und verschwindet wieder."
-      },
-      {
-       "titre": "Glühwürmchen erhellen die Nächte von Mai bis September",
-       "texte": "Den Rest des Jahres erhellen die Laternen und die erleuchteten Fenster die Karte."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Die Vögel fliegen endlich richtig herum",
-       "texte": "Sie flogen eine Vierteldrehung quer."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_grues_7820.webp",
-     "alt": "Oben die Reisekarte im Herbst: der Weg führt durch einen dichten Wald an den Etappen 9 bis 12 vorbei, und ein Kranichzug überquert den Himmel in V-Form, als kleine dunkle Silhouetten. Unten zwei Nahaufnahmen des Zuges: links drei Kraniche hintereinander, rechts vier, mit zurückgepfeilten Flügeln, vorgestrecktem Hals und geraden Beinen dahinter.",
-     "legende": "Vom 10. Oktober bis zum 25. November ziehen die Kraniche über die Karte."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_grues_7820.webp",
-   "image_alt": "Oben die Reisekarte im Herbst: der Weg führt durch einen dichten Wald an den Etappen 9 bis 12 vorbei, und ein Kranichzug überquert den Himmel in V-Form, als kleine dunkle Silhouetten. Unten zwei Nahaufnahmen des Zuges: links drei Kraniche hintereinander, rechts vier, mit zurückgepfeilten Flügeln, vorgestrecktem Hals und geraden Beinen dahinter.",
-   "image_legende": "Vom 10. Oktober bis zum 25. November ziehen die Kraniche über die Karte.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
   }
  ]
 }

@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "79.0.0",
+ "derniere_version": "80.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "80.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Fuedem : « Facile » ne demande plus de mots rares",
+       "texte": "Presque tous les mots à trouver sont ceux qu'on apprend en premier, et quelques mots de tous les jours complètent l'ardoise."
+      },
+      {
+       "titre": "Fuedem suit trois vrais niveaux",
+       "texte": "« Normal » s'ouvre aux mots de tous les jours, et « Difficile » est le seul à demander des mots rares."
+      },
+      {
+       "titre": "Une ardoise de six lettres peut apparaître en « Facile »",
+       "texte": "Elle permet de cacher plus de mots que vous connaissez."
+      },
+      {
+       "titre": "Vos trouvailles comptent toujours",
+       "texte": "Si vous reliez un mot rare qui n'était pas demandé, il rejoint quand même votre carnet."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
+     "alt": "Trois écrans de Fuedem côte à côte, presque finis : il reste le mot le plus long. 1. En Facile, six lettres sur l'ardoise ; och, Ochs et Sonn sont trouvés. 2. En Normal, six lettres ; rau, aner, Raum et Mauer sont trouvés. 3. En Difficile, sept lettres ; rar, Rent, Tape, Trap et Pater sont trouvés.",
+     "legende": "Fuedem en Facile, en Normal et en Difficile. Trouverez-vous le dernier mot de chaque ardoise ?"
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
+   "image_alt": "Trois écrans de Fuedem côte à côte, presque finis : il reste le mot le plus long. 1. En Facile, six lettres sur l'ardoise ; och, Ochs et Sonn sont trouvés. 2. En Normal, six lettres ; rau, aner, Raum et Mauer sont trouvés. 3. En Difficile, sept lettres ; rar, Rent, Tape, Trap et Pater sont trouvés.",
+   "image_legende": "Fuedem en Facile, en Normal et en Difficile. Trouverez-vous le dernier mot de chaque ardoise ?",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
+  },
   {
    "version": "79.0.0",
    "date": "2026-12-28",
@@ -216,56 +258,6 @@
    "image": "Screenshots/lux_chemin_saisons_7830.webp",
    "image_alt": "Quatre fois le même morceau de carte, les étapes 15 à 18 de l'Éislek le long de la Sûre. En haut à gauche le printemps, en jeunes verts clairs ; en haut à droite l'été, en verts pleins ; en bas à gauche l'automne, où les arbres virent à l'or, au cuivre et à la rouille tandis que d'autres restent verts ; en bas à droite l'hiver, en bruns gris coiffés de neige, avec quelques résineux restés sombres.",
    "image_legende": "Le même chemin, au printemps, en été, en automne et en hiver."
-  },
-  {
-   "version": "78.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Chaque bête a sa saison sur la carte du voyage",
-       "texte": "L'hirondelle s'en va au début d'octobre et revient en avril, le machaon et la demoiselle ne volent que de mai à septembre. La buse et le martin-pêcheur, eux, restent toute l'année : l'hiver n'est jamais vide."
-      },
-      {
-       "titre": "Les grues traversent la carte à l'automne",
-       "texte": "Du 10 octobre au 25 novembre, une volée passe en formation dans le ciel, de temps en temps, et s'en va."
-      },
-      {
-       "titre": "Les vers luisants éclairent les nuits de mai à septembre",
-       "texte": "Le reste de l'année, ce sont les lanternes et les fenêtres allumées qui éclairent la carte."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Les oiseaux volent enfin dans le bon sens",
-       "texte": "Ils partaient d'un quart de tour de travers."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_grues_7820.webp",
-     "alt": "En haut, la carte du voyage en automne : le sentier passe les étapes 9 à 12 au milieu d'une forêt dense, et une volée de grues traverse le ciel en V, en petites silhouettes sombres. En bas, deux gros plans de la volée : à gauche trois grues l'une derrière l'autre, à droite quatre, les ailes en flèche, le cou tendu devant et les pattes droites derrière.",
-     "legende": "Du 10 octobre au 25 novembre, les grues traversent la carte."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_grues_7820.webp",
-   "image_alt": "En haut, la carte du voyage en automne : le sentier passe les étapes 9 à 12 au milieu d'une forêt dense, et une volée de grues traverse le ciel en V, en petites silhouettes sombres. En bas, deux gros plans de la volée : à gauche trois grues l'une derrière l'autre, à droite quatre, les ailes en flèche, le cou tendu devant et les pattes droites derrière.",
-   "image_legende": "Du 10 octobre au 25 novembre, les grues traversent la carte.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
   }
  ]
 }

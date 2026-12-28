@@ -1,5 +1,37 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "80.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Fuedem: „Leicht“ fragt keine seltenen Wörter mehr",
+            "texte": "Fast alle gesuchten Wörter gehören zu denen, die man zuerst lernt; ein paar Wörter aus dem Alltag füllen die Tafel auf."
+          },
+          {
+            "titre": "Fuedem hat jetzt drei echte Stufen",
+            "texte": "„Normal“ öffnet sich für Wörter aus dem Alltag, und nur „Schwer“ fragt nach seltenen Wörtern."
+          },
+          {
+            "titre": "Auf „Leicht“ kann eine Tafel mit sechs Buchstaben erscheinen",
+            "texte": "So passen mehr Wörter hinein, die Sie kennen."
+          },
+          {
+            "titre": "Ihre Funde zählen immer",
+            "texte": "Verbinden Sie ein seltenes Wort, das nicht gesucht war, kommt es trotzdem in Ihre Sammlung."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme von Fuedem nebeneinander, fast fertig: Es fehlt nur das längste Wort. 1. Auf Leicht sechs Buchstaben auf der Tafel; och, Ochs und Sonn sind gefunden. 2. Auf Normal sechs Buchstaben; rau, aner, Raum und Mauer sind gefunden. 3. Auf Schwer sieben Buchstaben; rar, Rent, Tape, Trap und Pater sind gefunden.",
+        "legende": "Fuedem auf Leicht, Normal und Schwer. Finden Sie das letzte Wort jeder Tafel?"
+      }
+    ]
+  },
   "79.0.0": {
     "intro": "",
     "sections": [

@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "79.0.0",
+ "derniere_version": "80.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "80.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "Fuedem: “Easy” no longer asks for rare words",
+       "texte": "Nearly all the words to find are the ones you learn first, and a few everyday words fill up the slate."
+      },
+      {
+       "titre": "Fuedem now has three real levels",
+       "texte": "“Normal” opens up to everyday words, and “Hard” is the only one to ask for rare words."
+      },
+      {
+       "titre": "A six-letter slate can appear on “Easy”",
+       "texte": "It leaves room to hide more words you know."
+      },
+      {
+       "titre": "Your finds always count",
+       "texte": "If you link a rare word that was not asked for, it still joins your collection."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
+     "alt": "Three Fuedem screens side by side, almost finished: only the longest word is left. 1. On Easy, six letters on the slate; och, Ochs and Sonn have been found. 2. On Normal, six letters; rau, aner, Raum and Mauer have been found. 3. On Hard, seven letters; rar, Rent, Tape, Trap and Pater have been found.",
+     "legende": "Fuedem on Easy, Normal and Hard. Can you find the last word on each slate?"
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
+   "image_alt": "Three Fuedem screens side by side, almost finished: only the longest word is left. 1. On Easy, six letters on the slate; och, Ochs and Sonn have been found. 2. On Normal, six letters; rau, aner, Raum and Mauer have been found. 3. On Hard, seven letters; rar, Rent, Tape, Trap and Pater have been found.",
+   "image_legende": "Fuedem on Easy, Normal and Hard. Can you find the last word on each slate?",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
+  },
   {
    "version": "79.0.0",
    "date": "2026-12-28",
@@ -216,56 +258,6 @@
    "image": "Screenshots/lux_chemin_saisons_7830.webp",
    "image_alt": "The same piece of map four times, stages 15 to 18 in the Éislek along the Sûre. Top left spring, in pale young greens; top right summer, in full greens; bottom left autumn, where the trees turn gold, copper and rust while others stay green; bottom right winter, in greys and browns capped with snow, with a few conifers still dark.",
    "image_legende": "The same path in spring, summer, autumn and winter."
-  },
-  {
-   "version": "78.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Every creature has its season on the journey map",
-       "texte": "The swallow leaves at the beginning of October and comes back in April, the swallowtail and the damselfly only fly from May to September. The buzzard and the kingfisher stay all year round: the winter map is never empty."
-      },
-      {
-       "titre": "Cranes cross the map in autumn",
-       "texte": "From 10 October to 25 November a skein passes overhead in formation, now and then, and goes on its way."
-      },
-      {
-       "titre": "Glow-worms light the nights from May to September",
-       "texte": "The rest of the year, the lanterns and the lit windows light the map instead."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The birds now fly the right way round",
-       "texte": "They were setting off a quarter turn sideways."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_grues_7820.webp",
-     "alt": "Above, the journey map in autumn: the path passes stages 9 to 12 through a dense forest, and a skein of cranes crosses the sky in a V, in small dark silhouettes. Below, two close-ups of the skein: three cranes one behind the other on the left, four on the right, wings swept back, neck held out in front and legs straight behind.",
-     "legende": "From 10 October to 25 November, the cranes cross the map."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_grues_7820.webp",
-   "image_alt": "Above, the journey map in autumn: the path passes stages 9 to 12 through a dense forest, and a skein of cranes crosses the sky in a V, in small dark silhouettes. Below, two close-ups of the skein: three cranes one behind the other on the left, four on the right, wings swept back, neck held out in front and legs straight behind.",
-   "image_legende": "From 10 October to 25 November, the cranes cross the map.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
   }
  ]
 }

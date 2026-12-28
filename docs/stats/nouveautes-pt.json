@@ -1,9 +1,51 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "79.0.0",
+ "derniere_version": "80.0.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "80.0.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Fuedem: « Fácil » já não pede palavras raras",
+       "texte": "Quase todas as palavras a encontrar são as que se aprendem primeiro, e algumas palavras do dia a dia completam a ardósia."
+      },
+      {
+       "titre": "Fuedem tem agora três verdadeiros níveis",
+       "texte": "« Normal » abre-se às palavras do dia a dia, e « Difícil » é o único a pedir palavras raras."
+      },
+      {
+       "titre": "Uma ardósia de seis letras pode aparecer em « Fácil »",
+       "texte": "Permite esconder mais palavras que conhece."
+      },
+      {
+       "titre": "O que encontra conta sempre",
+       "texte": "Se ligar uma palavra rara que não era pedida, ela entra na mesma na sua coleção."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
+     "alt": "Três ecrãs de Fuedem lado a lado, quase terminados: falta a palavra mais comprida. 1. Em Fácil, seis letras na ardósia; och, Ochs e Sonn estão encontradas. 2. Em Normal, seis letras; rau, aner, Raum e Mauer estão encontradas. 3. Em Difícil, sete letras; rar, Rent, Tape, Trap e Pater estão encontradas.",
+     "legende": "Fuedem em Fácil, Normal e Difícil. Consegue encontrar a última palavra de cada ardósia?"
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
+   "image_alt": "Três ecrãs de Fuedem lado a lado, quase terminados: falta a palavra mais comprida. 1. Em Fácil, seis letras na ardósia; och, Ochs e Sonn estão encontradas. 2. Em Normal, seis letras; rau, aner, Raum e Mauer estão encontradas. 3. Em Difícil, sete letras; rar, Rent, Tape, Trap e Pater estão encontradas.",
+   "image_legende": "Fuedem em Fácil, Normal e Difícil. Consegue encontrar a última palavra de cada ardósia?",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
+  },
   {
    "version": "79.0.0",
    "date": "2026-12-28",
@@ -216,56 +258,6 @@
    "image": "Screenshots/lux_chemin_saisons_7830.webp",
    "image_alt": "Quatro vezes o mesmo pedaço do mapa, as etapas 15 a 18 no Éislek ao longo do Sûre. Em cima à esquerda a primavera, em verdes novos e claros; em cima à direita o verão, em verdes cheios; em baixo à esquerda o outono, onde as árvores passam a ouro, cobre e ferrugem enquanto outras ficam verdes; em baixo à direita o inverno, em castanhos acinzentados cobertos de neve, com algumas coníferas ainda escuras.",
    "image_legende": "O mesmo caminho na primavera, no verão, no outono e no inverno."
-  },
-  {
-   "version": "78.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Cada animal tem a sua estação no mapa da viagem",
-       "texte": "A andorinha parte no início de outubro e volta em abril, a cauda-de-andorinha e a libelinha só voam de maio a setembro. O bútio e o guarda-rios ficam o ano inteiro: no inverno o mapa nunca está vazio."
-      },
-      {
-       "titre": "No outono, os grous atravessam o mapa",
-       "texte": "De 10 de outubro a 25 de novembro, um bando passa no céu em formação, de vez em quando, e segue caminho."
-      },
-      {
-       "titre": "Os pirilampos iluminam as noites de maio a setembro",
-       "texte": "No resto do ano, são as lanternas e as janelas acesas que iluminam o mapa."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "Os pássaros voam finalmente no sentido certo",
-       "texte": "Partiam com um quarto de volta de través."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_grues_7820.webp",
-     "alt": "Em cima, o mapa da viagem no outono: o caminho passa pelas etapas 9 a 12 no meio de uma floresta densa, e um bando de grous atravessa o céu em V, em pequenas silhuetas escuras. Em baixo, dois grandes planos do bando: à esquerda três grous um atrás do outro, à direita quatro, com as asas em flecha, o pescoço esticado à frente e as patas direitas atrás.",
-     "legende": "De 10 de outubro a 25 de novembro, os grous atravessam o mapa."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_grues_7820.webp",
-   "image_alt": "Em cima, o mapa da viagem no outono: o caminho passa pelas etapas 9 a 12 no meio de uma floresta densa, e um bando de grous atravessa o céu em V, em pequenas silhuetas escuras. Em baixo, dois grandes planos do bando: à esquerda três grous um atrás do outro, à direita quatro, com as asas em flecha, o pescoço esticado à frente e as patas direitas atrás.",
-   "image_legende": "De 10 de outubro a 25 de novembro, os grous atravessam o mapa.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
   }
  ]
 }

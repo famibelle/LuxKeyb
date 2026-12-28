@@ -1,5 +1,37 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "80.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Fuedem: “Easy” no longer asks for rare words",
+            "texte": "Nearly all the words to find are the ones you learn first, and a few everyday words fill up the slate."
+          },
+          {
+            "titre": "Fuedem now has three real levels",
+            "texte": "“Normal” opens up to everyday words, and “Hard” is the only one to ask for rare words."
+          },
+          {
+            "titre": "A six-letter slate can appear on “Easy”",
+            "texte": "It leaves room to hide more words you know."
+          },
+          {
+            "titre": "Your finds always count",
+            "texte": "If you link a rare word that was not asked for, it still joins your collection."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Three Fuedem screens side by side, almost finished: only the longest word is left. 1. On Easy, six letters on the slate; och, Ochs and Sonn have been found. 2. On Normal, six letters; rau, aner, Raum and Mauer have been found. 3. On Hard, seven letters; rar, Rent, Tape, Trap and Pater have been found.",
+        "legende": "Fuedem on Easy, Normal and Hard. Can you find the last word on each slate?"
+      }
+    ]
+  },
   "79.0.0": {
     "intro": "",
     "sections": [

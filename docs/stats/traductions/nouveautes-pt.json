@@ -1,5 +1,37 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "80.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Fuedem: « Fácil » já não pede palavras raras",
+            "texte": "Quase todas as palavras a encontrar são as que se aprendem primeiro, e algumas palavras do dia a dia completam a ardósia."
+          },
+          {
+            "titre": "Fuedem tem agora três verdadeiros níveis",
+            "texte": "« Normal » abre-se às palavras do dia a dia, e « Difícil » é o único a pedir palavras raras."
+          },
+          {
+            "titre": "Uma ardósia de seis letras pode aparecer em « Fácil »",
+            "texte": "Permite esconder mais palavras que conhece."
+          },
+          {
+            "titre": "O que encontra conta sempre",
+            "texte": "Se ligar uma palavra rara que não era pedida, ela entra na mesma na sua coleção."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três ecrãs de Fuedem lado a lado, quase terminados: falta a palavra mais comprida. 1. Em Fácil, seis letras na ardósia; och, Ochs e Sonn estão encontradas. 2. Em Normal, seis letras; rau, aner, Raum e Mauer estão encontradas. 3. Em Difícil, sete letras; rar, Rent, Tape, Trap e Pater estão encontradas.",
+        "legende": "Fuedem em Fácil, Normal e Difícil. Consegue encontrar a última palavra de cada ardósia?"
+      }
+    ]
+  },
   "79.0.0": {
     "intro": "",
     "sections": [
