@@ -1,9 +1,80 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.1.0",
+ "derniere_version": "78.2.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.2.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Every creature has its season on the journey map",
+       "texte": "The swallow leaves at the beginning of October and comes back in April, the swallowtail and the damselfly only fly from May to September. The buzzard and the kingfisher stay all year round: the winter map is never empty."
+      },
+      {
+       "titre": "Cranes cross the map in autumn",
+       "texte": "From 10 October to 25 November a skein passes overhead in formation, now and then, and goes on its way."
+      },
+      {
+       "titre": "Glow-worms light the nights from May to September",
+       "texte": "The rest of the year, the lanterns and the lit windows light the map instead."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "The birds now fly the right way round",
+       "texte": "They were setting off a quarter turn sideways."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_grues_7820.webp",
+     "alt": "Above, the journey map in autumn: the path passes stages 9 to 12 through a dense forest, and a skein of cranes crosses the sky in a V, in small dark silhouettes. Below, two close-ups of the skein: three cranes one behind the other on the left, four on the right, wings swept back, neck held out in front and legs straight behind.",
+     "legende": "From 10 October to 25 November, the cranes cross the map."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_grues_7820.webp",
+   "image_alt": "Above, the journey map in autumn: the path passes stages 9 to 12 through a dense forest, and a skein of cranes crosses the sky in a V, in small dark silhouettes. Below, two close-ups of the skein: three cranes one behind the other on the left, four on the right, wings swept back, neck held out in front and legs straight behind.",
+   "image_legende": "From 10 October to 25 November, the cranes cross the map.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
+  },
+  {
+   "version": "78.1.1",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Les sources des jeux sont à jour",
+       "texte": "Les mots et les définitions de Kräizwuert et de Wuertplaz, comme les phrases de Wuertlück, viennent de lod.lu, le dictionnaire officiel du luxembourgeois. Le dossier des licences, sur le site, citait encore d'autres sources. Rien ne change dans les jeux."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1",
+   "langue": "fr"
+  },
   {
    "version": "78.1.0",
    "date": "2026-12-28",
@@ -165,68 +236,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.1.0"
-  },
-  {
-   "version": "77.0.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "A new game, Fuedem",
-       "texte": "Letters are set in a circle on a slate. Slide your finger from one to the next to write the hidden words: their meaning is always shown, and it is up to you to find the Luxembourgish word."
-      },
-      {
-       "titre": "Three levels",
-       "texte": "Four words with five letters to begin with, five words with six letters, then six words with seven letters. The longest one uses every letter."
-      },
-      {
-       "titre": "Play at your own pace",
-       "texte": "A mistake costs nothing. “Hint” writes a letter and “Shuffle” changes the order, as often as you like. Without a hint, you win three stars."
-      },
-      {
-       "titre": "Extra cards",
-       "texte": "Every word you find joins your collection, even if it was not asked for."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fuedem_7700.png",
-     "alt": "Three screens of the game Fuedem. 1. The board on Easy: rows of empty boxes, the meaning “3 lettres : roue, vélo”, and six wooden letters in a circle on a slate. 2. A golden thread joins S, A, N and D, and the band shows SAND. 3. The Hard level: six words to find and seven letters on the slate.",
-     "legende": "In Fuedem, you join the letters with your finger to write the word whose meaning is shown."
-    }
-   ],
-   "image": "Screenshots/lux_fuedem_7700.png",
-   "image_alt": "Three screens of the game Fuedem. 1. The board on Easy: rows of empty boxes, the meaning “3 lettres : roue, vélo”, and six wooden letters in a circle on a slate. 2. A golden thread joins S, A, N and D, and the band shows SAND. 3. The Hard level: six words to find and seven letters on the slate.",
-   "image_legende": "In Fuedem, you join the letters with your finger to write the word whose meaning is shown.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
-  },
-  {
-   "version": "76.0.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The magazine is filling up",
-       "texte": "The four Wuertschatz series now have their issues 2 to 5, from February to May 2027. For children: food, the garden, the farm and the forest. In A1: the restaurant, the family, the market and the home. In A2: the doctor, work, the new flat and sport. In B1: carnival, life online, nature, our languages, and the New Year's resolutions of the special issue. As before, an issue is only downloaded when you ask for it, and then reads with no network."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
   }
  ]
 }

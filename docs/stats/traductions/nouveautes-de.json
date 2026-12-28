@@ -1,5 +1,42 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "78.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Jedes Tier hat seine Jahreszeit auf der Reisekarte",
+            "texte": "Die Schwalbe zieht Anfang Oktober fort und kehrt im April zurück, Schwalbenschwanz und Prachtlibelle fliegen nur von Mai bis September. Bussard und Eisvogel bleiben das ganze Jahr: im Winter ist die Karte nie leer."
+          },
+          {
+            "titre": "Im Herbst ziehen die Kraniche über die Karte",
+            "texte": "Vom 10. Oktober bis zum 25. November zieht hin und wieder ein Zug in Formation über den Himmel und verschwindet wieder."
+          },
+          {
+            "titre": "Glühwürmchen erhellen die Nächte von Mai bis September",
+            "texte": "Den Rest des Jahres erhellen die Laternen und die erleuchteten Fenster die Karte."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Vögel fliegen endlich richtig herum",
+            "texte": "Sie flogen eine Vierteldrehung quer."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Oben die Reisekarte im Herbst: der Weg führt durch einen dichten Wald an den Etappen 9 bis 12 vorbei, und ein Kranichzug überquert den Himmel in V-Form, als kleine dunkle Silhouetten. Unten zwei Nahaufnahmen des Zuges: links drei Kraniche hintereinander, rechts vier, mit zurückgepfeilten Flügeln, vorgestrecktem Hals und geraden Beinen dahinter.",
+        "legende": "Vom 10. Oktober bis zum 25. November ziehen die Kraniche über die Karte."
+      }
+    ]
+  },
   "78.1.0": {
     "intro": "",
     "sections": [

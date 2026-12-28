@@ -1,5 +1,42 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "78.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Cada animal tem a sua estação no mapa da viagem",
+            "texte": "A andorinha parte no início de outubro e volta em abril, a cauda-de-andorinha e a libelinha só voam de maio a setembro. O bútio e o guarda-rios ficam o ano inteiro: no inverno o mapa nunca está vazio."
+          },
+          {
+            "titre": "No outono, os grous atravessam o mapa",
+            "texte": "De 10 de outubro a 25 de novembro, um bando passa no céu em formação, de vez em quando, e segue caminho."
+          },
+          {
+            "titre": "Os pirilampos iluminam as noites de maio a setembro",
+            "texte": "No resto do ano, são as lanternas e as janelas acesas que iluminam o mapa."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "Os pássaros voam finalmente no sentido certo",
+            "texte": "Partiam com um quarto de volta de través."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Em cima, o mapa da viagem no outono: o caminho passa pelas etapas 9 a 12 no meio de uma floresta densa, e um bando de grous atravessa o céu em V, em pequenas silhuetas escuras. Em baixo, dois grandes planos do bando: à esquerda três grous um atrás do outro, à direita quatro, com as asas em flecha, o pescoço esticado à frente e as patas direitas atrás.",
+        "legende": "De 10 de outubro a 25 de novembro, os grous atravessam o mapa."
+      }
+    ]
+  },
   "78.1.0": {
     "intro": "",
     "sections": [

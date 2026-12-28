@@ -1,9 +1,80 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.1.0",
+ "derniere_version": "78.2.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.2.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Cada animal tem a sua estação no mapa da viagem",
+       "texte": "A andorinha parte no início de outubro e volta em abril, a cauda-de-andorinha e a libelinha só voam de maio a setembro. O bútio e o guarda-rios ficam o ano inteiro: no inverno o mapa nunca está vazio."
+      },
+      {
+       "titre": "No outono, os grous atravessam o mapa",
+       "texte": "De 10 de outubro a 25 de novembro, um bando passa no céu em formação, de vez em quando, e segue caminho."
+      },
+      {
+       "titre": "Os pirilampos iluminam as noites de maio a setembro",
+       "texte": "No resto do ano, são as lanternas e as janelas acesas que iluminam o mapa."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "Os pássaros voam finalmente no sentido certo",
+       "texte": "Partiam com um quarto de volta de través."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_grues_7820.webp",
+     "alt": "Em cima, o mapa da viagem no outono: o caminho passa pelas etapas 9 a 12 no meio de uma floresta densa, e um bando de grous atravessa o céu em V, em pequenas silhuetas escuras. Em baixo, dois grandes planos do bando: à esquerda três grous um atrás do outro, à direita quatro, com as asas em flecha, o pescoço esticado à frente e as patas direitas atrás.",
+     "legende": "De 10 de outubro a 25 de novembro, os grous atravessam o mapa."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_grues_7820.webp",
+   "image_alt": "Em cima, o mapa da viagem no outono: o caminho passa pelas etapas 9 a 12 no meio de uma floresta densa, e um bando de grous atravessa o céu em V, em pequenas silhuetas escuras. Em baixo, dois grandes planos do bando: à esquerda três grous um atrás do outro, à direita quatro, com as asas em flecha, o pescoço esticado à frente e as patas direitas atrás.",
+   "image_legende": "De 10 de outubro a 25 de novembro, os grous atravessam o mapa.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
+  },
+  {
+   "version": "78.1.1",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Les sources des jeux sont à jour",
+       "texte": "Les mots et les définitions de Kräizwuert et de Wuertplaz, comme les phrases de Wuertlück, viennent de lod.lu, le dictionnaire officiel du luxembourgeois. Le dossier des licences, sur le site, citait encore d'autres sources. Rien ne change dans les jeux."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1",
+   "langue": "fr"
+  },
   {
    "version": "78.1.0",
    "date": "2026-12-28",
@@ -165,68 +236,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.1.0"
-  },
-  {
-   "version": "77.0.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Um novo jogo, Fuedem",
-       "texte": "Há letras dispostas em círculo numa ardósia. Deslize o dedo de uma para a outra para escrever as palavras escondidas: o sentido está sempre à vista, cabe-lhe encontrar a palavra luxemburguesa."
-      },
-      {
-       "titre": "Três níveis",
-       "texte": "Quatro palavras com cinco letras para começar, cinco palavras com seis letras, depois seis palavras com sete letras. A mais longa usa todas as letras."
-      },
-      {
-       "titre": "Jogue ao seu ritmo",
-       "texte": "Um erro não custa nada. «Pista» escreve uma letra, «Baralhar» muda a ordem, tantas vezes quantas quiser. Sem pistas, ganha três estrelas."
-      },
-      {
-       "titre": "Cartas extra",
-       "texte": "Cada palavra encontrada entra na sua coleção, mesmo que não fosse pedida."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fuedem_7700.png",
-     "alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
-     "legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado."
-    }
-   ],
-   "image": "Screenshots/lux_fuedem_7700.png",
-   "image_alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
-   "image_legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
-  },
-  {
-   "version": "76.0.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A revista encheu-se",
-       "texte": "As quatro séries da Wuertschatz têm agora os números 2 a 5, de fevereiro a maio de 2027. Nas crianças: comer, o jardim, a quinta e a floresta. Em A1: o restaurante, a família, o mercado e a casa. Em A2: o médico, o trabalho, a nova casa e o desporto. Em B1: o Carnaval, a vida em linha, a natureza, as nossas línguas e as boas resoluções do número especial. Como antes, um número só é descarregado quando o pedir, e depois lê-se sem rede."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
   }
  ]
 }

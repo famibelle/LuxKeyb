@@ -1,5 +1,42 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "78.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Every creature has its season on the journey map",
+            "texte": "The swallow leaves at the beginning of October and comes back in April, the swallowtail and the damselfly only fly from May to September. The buzzard and the kingfisher stay all year round: the winter map is never empty."
+          },
+          {
+            "titre": "Cranes cross the map in autumn",
+            "texte": "From 10 October to 25 November a skein passes overhead in formation, now and then, and goes on its way."
+          },
+          {
+            "titre": "Glow-worms light the nights from May to September",
+            "texte": "The rest of the year, the lanterns and the lit windows light the map instead."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The birds now fly the right way round",
+            "texte": "They were setting off a quarter turn sideways."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Above, the journey map in autumn: the path passes stages 9 to 12 through a dense forest, and a skein of cranes crosses the sky in a V, in small dark silhouettes. Below, two close-ups of the skein: three cranes one behind the other on the left, four on the right, wings swept back, neck held out in front and legs straight behind.",
+        "legende": "From 10 October to 25 November, the cranes cross the map."
+      }
+    ]
+  },
   "78.1.0": {
     "intro": "",
     "sections": [

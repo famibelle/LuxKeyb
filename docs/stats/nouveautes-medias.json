@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "78.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_grues_7820.webp",
+        "alt": "En haut, la carte du voyage en automne : le sentier passe les étapes 9 à 12 au milieu d'une forêt dense, et une volée de grues traverse le ciel en V, en petites silhouettes sombres. En bas, deux gros plans de la volée : à gauche trois grues l'une derrière l'autre, à droite quatre, les ailes en flèche, le cou tendu devant et les pattes droites derrière.",
+        "legende": "Du 10 octobre au 25 novembre, les grues traversent la carte."
+      }
+    ]
+  },
   "78.1.0": {
     "images": [
       {

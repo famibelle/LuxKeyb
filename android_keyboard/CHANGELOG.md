@@ -15,7 +15,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - **Chaque bête a sa saison sur la carte du voyage** : l'hirondelle s'en va au début d'octobre et revient en avril, le machaon et la demoiselle ne volent que de mai à septembre. La buse et le martin-pêcheur, eux, restent toute l'année : l'hiver n'est jamais vide.
 - **Les grues traversent la carte à l'automne** : du 10 octobre au 25 novembre, une volée passe en formation dans le ciel, de temps en temps, et s'en va.
-- **Les vers luisants éclairent les nuits de mai à septembre**.
+- **Les vers luisants éclairent les nuits de mai à septembre** : le reste de l'année, ce sont les lanternes et les fenêtres allumées qui éclairent la carte.
 
 ### 🐛 Corrections
 

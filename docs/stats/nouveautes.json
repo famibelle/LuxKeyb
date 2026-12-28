@@ -1,9 +1,79 @@
 {
  "genere_le": "2026-12-28",
- "derniere_version": "78.1.0",
+ "derniere_version": "78.2.0",
  "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "78.2.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Chaque bête a sa saison sur la carte du voyage",
+       "texte": "L'hirondelle s'en va au début d'octobre et revient en avril, le machaon et la demoiselle ne volent que de mai à septembre. La buse et le martin-pêcheur, eux, restent toute l'année : l'hiver n'est jamais vide."
+      },
+      {
+       "titre": "Les grues traversent la carte à l'automne",
+       "texte": "Du 10 octobre au 25 novembre, une volée passe en formation dans le ciel, de temps en temps, et s'en va."
+      },
+      {
+       "titre": "Les vers luisants éclairent les nuits de mai à septembre",
+       "texte": "Le reste de l'année, ce sont les lanternes et les fenêtres allumées qui éclairent la carte."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Les oiseaux volent enfin dans le bon sens",
+       "texte": "Ils partaient d'un quart de tour de travers."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_grues_7820.webp",
+     "alt": "En haut, la carte du voyage en automne : le sentier passe les étapes 9 à 12 au milieu d'une forêt dense, et une volée de grues traverse le ciel en V, en petites silhouettes sombres. En bas, deux gros plans de la volée : à gauche trois grues l'une derrière l'autre, à droite quatre, les ailes en flèche, le cou tendu devant et les pattes droites derrière.",
+     "legende": "Du 10 octobre au 25 novembre, les grues traversent la carte."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_grues_7820.webp",
+   "image_alt": "En haut, la carte du voyage en automne : le sentier passe les étapes 9 à 12 au milieu d'une forêt dense, et une volée de grues traverse le ciel en V, en petites silhouettes sombres. En bas, deux gros plans de la volée : à gauche trois grues l'une derrière l'autre, à droite quatre, les ailes en flèche, le cou tendu devant et les pattes droites derrière.",
+   "image_legende": "Du 10 octobre au 25 novembre, les grues traversent la carte.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.2.0"
+  },
+  {
+   "version": "78.1.1",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Les sources des jeux sont à jour",
+       "texte": "Les mots et les définitions de Kräizwuert et de Wuertplaz, comme les phrases de Wuertlück, viennent de lod.lu, le dictionnaire officiel du luxembourgeois. Le dossier des licences, sur le site, citait encore d'autres sources. Rien ne change dans les jeux."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.1.1"
+  },
   {
    "version": "78.1.0",
    "date": "2026-12-28",
@@ -165,68 +235,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.1.0"
-  },
-  {
-   "version": "77.0.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Un nouveau jeu, Fuedem",
-       "texte": "Des lettres sont posées en rond sur une ardoise. Glissez le doigt de l'une à l'autre pour écrire les mots cachés : leur sens est toujours affiché, à vous de retrouver le mot luxembourgeois."
-      },
-      {
-       "titre": "Trois niveaux",
-       "texte": "Quatre mots avec cinq lettres pour commencer, cinq mots avec six lettres, puis six mots avec sept lettres. Le plus long utilise toutes les lettres."
-      },
-      {
-       "titre": "Jouez à votre rythme",
-       "texte": "Une erreur ne coûte rien. « Indice » écrit une lettre, « Mélanger » change l'ordre, aussi souvent que vous voulez. Sans indice, vous gagnez trois étoiles."
-      },
-      {
-       "titre": "Des cartes en plus",
-       "texte": "Chaque mot trouvé rejoint votre carnet, même s'il n'était pas demandé."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fuedem_7700.png",
-     "alt": "Trois écrans du jeu Fuedem. 1. Le plateau en Facile : des rangées de cases vides, le sens « 3 lettres : roue, vélo », et six lettres de bois en rond sur une ardoise. 2. Un fil doré relie S, A, N et D, et le bandeau affiche SAND. 3. Le niveau Difficile : six mots à trouver et sept lettres sur l'ardoise.",
-     "legende": "Dans Fuedem, on relie les lettres du doigt pour écrire le mot dont le sens est affiché."
-    }
-   ],
-   "image": "Screenshots/lux_fuedem_7700.png",
-   "image_alt": "Trois écrans du jeu Fuedem. 1. Le plateau en Facile : des rangées de cases vides, le sens « 3 lettres : roue, vélo », et six lettres de bois en rond sur une ardoise. 2. Un fil doré relie S, A, N et D, et le bandeau affiche SAND. 3. Le niveau Difficile : six mots à trouver et sept lettres sur l'ardoise.",
-   "image_legende": "Dans Fuedem, on relie les lettres du doigt pour écrire le mot dont le sens est affiché.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
-  },
-  {
-   "version": "76.0.0",
-   "date": "2026-12-27",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Le magazine s'est rempli",
-       "texte": "Les quatre séries de Wuertschatz ont maintenant leurs numéros 2 à 5, de février à mai 2027. Chez les enfants : manger, le jardin, la ferme et la forêt. En A1 : le restaurant, la famille, le marché et la maison. En A2 : le médecin, le travail, le nouveau logement et le sport. En B1 : le carnaval, la vie en ligne, la nature, nos langues, et les bonnes résolutions du hors-série. Comme avant, un numéro ne se télécharge que si vous le demandez, puis se lit sans réseau."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v76.0.0"
   }
  ]
 }
