@@ -1,9 +1,59 @@
 {
- "genere_le": "2026-12-27",
- "derniere_version": "77.1.0",
- "derniere_date": "2026-12-27",
+ "genere_le": "2026-12-28",
+ "derniere_version": "77.2.0",
+ "derniere_date": "2026-12-28",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "77.2.0",
+   "date": "2026-12-28",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A sua viagem ocupa a página inteira",
+       "texte": "O mapa das etapas abre-se agora em «Mäi Lëtzebuergesch», com o seu nível do momento numa faixa por cima. Os seus números, a palavra do dia e as suas listas de palavras ficam à mão, atrás da faixa."
+      },
+      {
+       "titre": "O mapa passa à noite ao mesmo tempo que você",
+       "texte": "Ao cair do dia, a paisagem apaga-se, os bútios vão dormir e pirilampos acendem-se à beira do caminho. O caminho já percorrido ilumina-se de pequenas lanternas, a etapa do momento brilha como um candeeiro, a cidade acende as janelas e a lua corre sobre a água. A hora segue a do país: a noite cai por volta das 17h15 em meados de dezembro e das 21h30 em meados de junho."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "Um nível começado a partir do mapa mantém a sua dificuldade",
+       "texte": "Aberto a partir da viagem, o jogo arrancava por vezes sem o seu objetivo e não devolvia as estrelas."
+      },
+      {
+       "titre": "O que se mexe no mapa está no seu lugar",
+       "texte": "Os bútios, os barcos e os reflexos da água eram desenhados um pouco acima de mais em relação à paisagem."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_nuit_7720.webp",
+     "alt": "O mesmo mapa da viagem duas vezes, de dia à esquerda e de noite à direita. 1. De dia: um caminho claro serpenteia entre árvores verdes, as etapas 8 a 12 têm as suas estrelas, a placa da região ÉISLEK está plantada em cima. 2. De noite: a paisagem é azul-escura, pequenas lanternas marcam o caminho já percorrido, a etapa do momento brilha como um candeeiro, pontos verdes acendem-se na erva, e a ficha de baixo passou a papel escuro.",
+     "legende": "O mesmo mapa ao meio-dia e depois de anoitecer."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_nuit_7720.webp",
+   "image_alt": "O mesmo mapa da viagem duas vezes, de dia à esquerda e de noite à direita. 1. De dia: um caminho claro serpenteia entre árvores verdes, as etapas 8 a 12 têm as suas estrelas, a placa da região ÉISLEK está plantada em cima. 2. De noite: a paisagem é azul-escura, pequenas lanternas marcam o caminho já percorrido, a etapa do momento brilha como um candeeiro, pontos verdes acendem-se na erva, e a ficha de baixo passou a papel escuro.",
+   "image_legende": "O mesmo mapa ao meio-dia e depois de anoitecer.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.2.0"
+  },
   {
    "version": "77.1.0",
    "date": "2026-12-27",
@@ -130,40 +180,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.17.0"
-  },
-  {
-   "version": "75.16.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "O mapa da viagem ganha vida",
-       "texte": "Os rios correm, uma barcaça desce o Mosela, um barco atravessa o Stauséi, o elétrico passa na Rout Bréck, a espuma borbulha no Schéissendëmpel e ao pé da barragem, o alto-forno de Belval fumega e os milhafres planam sobre o Guttland."
-      },
-      {
-       "titre": "Abane o telemóvel",
-       "texte": "Os pássaros sobem, a água corre mais depressa e um voo de folhas atravessa o país."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_vie.gif",
-     "alt": "Três vistas animadas do mapa da viagem, lado a lado. 1. O Mosela: uma barcaça desce o rio ao longo das vinhas, passando pelas etapas Haff Réimech, Gréiwemaacher e Wuermeldeng. 2. A cidade: o elétrico atravessa a ponte da Rout Bréck, desaparece por trás da peça da etapa e sai do outro lado. 3. O Mëllerdall: o telemóvel é sacudido, e um voo de folhas atravessa a floresta junto às etapas Bäerdref, Hohllay e Kallektuffquell.",
-     "legende": "No mapa da viagem, a barcaça desce o Mosela, o elétrico atravessa a Rout Bréck, e um abanão do telemóvel levanta um voo de folhas."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_vie.gif",
-   "image_alt": "Três vistas animadas do mapa da viagem, lado a lado. 1. O Mosela: uma barcaça desce o rio ao longo das vinhas, passando pelas etapas Haff Réimech, Gréiwemaacher e Wuermeldeng. 2. A cidade: o elétrico atravessa a ponte da Rout Bréck, desaparece por trás da peça da etapa e sai do outro lado. 3. O Mëllerdall: o telemóvel é sacudido, e um voo de folhas atravessa a floresta junto às etapas Bäerdref, Hohllay e Kallektuffquell.",
-   "image_legende": "No mapa da viagem, a barcaça desce o Mosela, o elétrico atravessa a Rout Bréck, e um abanão do telemóvel levanta um voo de folhas.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.16.0"
   }
  ]
 }

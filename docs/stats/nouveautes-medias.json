@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "77.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_nuit_7720.webp",
+        "alt": "La même carte du voyage deux fois, de jour à gauche et de nuit à droite. 1. De jour : un sentier clair serpente entre les arbres verts, les étapes 8 à 12 portent leurs étoiles, le panneau de la région ÉISLEK est planté en haut. 2. De nuit : le paysage est bleu sombre, de petites lanternes jalonnent le chemin déjà parcouru, l'étape du moment brille comme une lampe, des points verts s'allument dans l'herbe, et la fiche du bas est passée au papier sombre.",
+        "legende": "La même carte à midi et après la tombée du jour."
+      }
+    ]
+  },
   "77.0.0": {
     "images": [
       {

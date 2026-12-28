@@ -1,4 +1,42 @@
 {
+  "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "77.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A sua viagem ocupa a página inteira",
+            "texte": "O mapa das etapas abre-se agora em «Mäi Lëtzebuergesch», com o seu nível do momento numa faixa por cima. Os seus números, a palavra do dia e as suas listas de palavras ficam à mão, atrás da faixa."
+          },
+          {
+            "titre": "O mapa passa à noite ao mesmo tempo que você",
+            "texte": "Ao cair do dia, a paisagem apaga-se, os bútios vão dormir e pirilampos acendem-se à beira do caminho. O caminho já percorrido ilumina-se de pequenas lanternas, a etapa do momento brilha como um candeeiro, a cidade acende as janelas e a lua corre sobre a água. A hora segue a do país: a noite cai por volta das 17h15 em meados de dezembro e das 21h30 em meados de junho."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "Um nível começado a partir do mapa mantém a sua dificuldade",
+            "texte": "Aberto a partir da viagem, o jogo arrancava por vezes sem o seu objetivo e não devolvia as estrelas."
+          },
+          {
+            "titre": "O que se mexe no mapa está no seu lugar",
+            "texte": "Os bútios, os barcos e os reflexos da água eram desenhados um pouco acima de mais em relação à paisagem."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O mesmo mapa da viagem duas vezes, de dia à esquerda e de noite à direita. 1. De dia: um caminho claro serpenteia entre árvores verdes, as etapas 8 a 12 têm as suas estrelas, a placa da região ÉISLEK está plantada em cima. 2. De noite: a paisagem é azul-escura, pequenas lanternas marcam o caminho já percorrido, a etapa do momento brilha como um candeeiro, pontos verdes acendem-se na erva, e a ficha de baixo passou a papel escuro.",
+        "legende": "O mesmo mapa ao meio-dia e depois de anoitecer."
+      }
+    ]
+  },
   "77.1.0": {
     "intro": "",
     "sections": [
@@ -1956,7 +1994,6 @@
       }
     ]
   },
-  "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
   "46.2.1": {
     "intro": "",
     "sections": [
