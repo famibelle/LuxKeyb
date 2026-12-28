@@ -1,5 +1,29 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "78.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Fünf Tiere des Landes auf der Reisekarte",
+            "texte": "Eines je Region, jedes bei sich zu Hause. Der Bussard kreist über den Feldern des Guttlands, der Eisvogel fliegt dicht über den Fluss des Mëllerdall und setzt sich dann, die Prachtlibelle hält ihren Platz in der Luft am Stausee, der Schwalbenschwanz steigt und sinkt über den Hängen der Mosel, die Schwalbe schneidet die Luft über dem Minett und den Dächern der Stadt. Nachts schlafen sie."
+          },
+          {
+            "titre": "Der Wald ist endlich ein Wald",
+            "texte": "Dicht, mit geschlossenem Kronendach, wie die Wälder hier. Der Weg, das Wasser und die Ortsnamen behalten ihren freien Platz."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Links die Reisekarte in einem dichten Wald: der helle Weg windet sich zwischen Bäumen, deren Kronen sich berühren, die Etappen 2 bis 6 tragen ihre Sterne, rechts fließt ein Fluss hinab, und ein Bussard gleitet nahe der Etappe 3. Rechts fünf Nahaufnahmen: ein Bussard mit weit offenen Flügeln, ein blauer Eisvogel mit langem Schnabel, eine grüne Prachtlibelle mit bläulichen Flügeln neben einer Brücke, ein gelber Schwalbenschwanz mit schwarzem Rand, eine nachtblaue Schwalbe mit gegabeltem Schwanz.",
+        "legende": "Jede Region hat ihr Tier, und der Wald hat sich geschlossen."
+      }
+    ]
+  },
   "78.0.0": {
     "intro": "",
     "sections": [

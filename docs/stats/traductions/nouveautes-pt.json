@@ -1,5 +1,29 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "78.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Cinco animais do país no mapa da viagem",
+            "texte": "Um por região, cada um em sua casa. O bútio voa em círculos sobre os campos do Guttland, o guarda-rios rasa o rio do Mëllerdall e depois vai pousar, a libelinha mantém o seu lugar no ar à beira do Stauséi, a cauda-de-andorinha sobe e desce sobre as encostas do Mosela, a andorinha corta o ar por cima do Minett e dos telhados da cidade. De noite, dormem."
+          },
+          {
+            "titre": "A floresta é finalmente uma floresta",
+            "texte": "Densa, de copas fechadas, como as daqui. O caminho, a água e os nomes dos lugares mantêm o seu espaço livre."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "À esquerda, o mapa da viagem numa floresta densa: o caminho claro serpenteia entre árvores cujas copas se tocam, as etapas 2 a 6 têm as suas estrelas, um rio desce à direita, e um bútio plana perto da etapa 3. À direita, cinco grandes planos: um bútio de asas bem abertas, um guarda-rios azul de bico comprido, uma libelinha verde de asas azuladas junto a uma ponte, uma cauda-de-andorinha amarela orlada de preto, uma andorinha azul-escura de cauda bifurcada.",
+        "legende": "Cada região tem o seu animal, e a floresta fechou-se."
+      }
+    ]
+  },
   "78.0.0": {
     "intro": "",
     "sections": [
