@@ -107,7 +107,7 @@ Instagram pose la légende et les boutons.
 
 ## Vidéo de promotion
 
-`Letzebuergesch_Clavier_promo_fr.mp4` : 50 s, 1080 × 1920, 30 i/s.
+`Letzebuergesch_Clavier_promo_fr.mp4` : 53 s, 1080 × 1920, 30 i/s.
 Scénario et textes validés le 2026-12-28, mot de la fin choisi par Medhi :
 « Écrivez-le. Parlez-le. Jouez avec. » `python3 promo.py` la refait en une
 minute environ ; `python3 promo.py 12.5 31` écrit des images fixes de contrôle.
@@ -137,5 +137,7 @@ sans téléphone ni émulateur, depuis `android_keyboard/` :
 choses ne sont pas de l'application : la conversation au-dessus du clavier et
 la coupe dans la cérémonie de la carte très rare.
 
-`promo_wuertduell/` : sept cartes de `cartes-imprimables/boite/rectos_52.pdf` et
-le dos, sans leur fond perdu. Les magazines viennent de `docs/magazine/`.
+`promo_wuertduell/` : deux cartes de `cartes-imprimables/boite/rectos_52.pdf` et
+le dos, sans leur fond perdu. `promo_table/` les pose sur une table en trois
+dimensions, avec la boîte de départ de la boutique ; `rendre.js` (mode d'emploi
+en tête) refait `promo_ecrans/table.mp4`. Les magazines viennent de `docs/magazine/`.

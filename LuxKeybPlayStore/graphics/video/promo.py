@@ -1,4 +1,4 @@
-"""La vidéo de promotion : 50 s, 1080x1920, 30 i/s.
+"""La vidéo de promotion : 53 s, 1080x1920, 30 i/s.
 
 Scénario validé le 2026-12-28 : clavier, dictée, Wierderbuch, jeux, pochette,
 Wuertduell, voyage, magazines. Tous les écrans sont dessinés par le code de
@@ -262,12 +262,6 @@ def f_voyage(t):
     return round(t, 3), dessine
 
 
-# 7. Le Wuertduell : les cartes imprimées, en éventail puis en duel. La règle de
-# la Bataille des mots : le mot le plus long gagne.
-ÉVENTAIL = ("kuch", "elefant", "paerd", "krokodil", "paangech")
-DUEL = 2.0
-
-
 class SansTéléphone(Animé):
     """Une scène posée sur le fond : seul le titre vient d'`Écran`."""
 
@@ -283,59 +277,24 @@ class SansTéléphone(Animé):
         return im
 
 
+# 7. Le Wuertduell, sur une vraie table (`promo_table/`). La règle de la Bataille
+# des mots : le mot le plus long gagne, et son joueur prend les deux cartes.
+HAUT_TABLE = 420            # le film commence sous le titre
+LÈVE = 3.4                  # la carte gagnante quitte la table
+
+
 @functools.lru_cache(None)
-def carte_wd(nom, largeur):
-    c = Image.open(V / "promo_wuertduell" / f"{nom}.webp").convert("RGBA")
-    c = c.resize((largeur, round(largeur * 880 / 630)), Image.LANCZOS)
-    out = Image.new("RGBA", (c.width + 80, c.height + 80))
-    m = Image.new("L", out.size, 0)
-    ImageDraw.Draw(m).rounded_rectangle((40, 52, 40 + c.width, 52 + c.height), 24, fill=110)
-    out.paste(ENCRE, (0, 0, *out.size), m.filter(reel.ImageFilter.GaussianBlur(14)))
-    out.alpha_composite(c, (40, 40))
-    return out
-
-
-def centrer(im, c, x, y):
-    im.alpha_composite(c, (round(x - c.width / 2), round(y - c.height / 2)))
+def masque_table():
+    """Le haut du film se fond dans le papier, sans couture."""
+    rampe = np.clip(np.arange(H - HAUT_TABLE) / 50, 0, 1) * 255
+    return Image.fromarray(np.repeat(rampe[:, None], W, 1).astype("uint8"))
 
 
 class Wuertduell(SansTéléphone):
     def rendu(self, t):
-        im = self.base(t)
-        cy = (self.y_tel + reel.BAS) // 2
-        sort = ease(mélange(t, DUEL - 0.35, DUEL))
-        if sort < 1:
-            ouvre = ease(mélange(t, 0.3, 0.95))
-            for i, nom in enumerate(ÉVENTAIL):
-                r = (i - 2) * ouvre
-                # la carte du dessus se retourne, puis l'éventail s'ouvre
-                tour = mélange(t, 0.0, 0.3)
-                c = carte_wd("dos" if tour < 0.5 else nom, 430)
-                if tour < 1:
-                    c = c.resize((max(4, round(c.width * abs(math.cos(math.pi * tour)))), c.height), Image.BILINEAR)
-                c = c.rotate(-11 * r, Image.BICUBIC, expand=True)
-                centrer(im, c, W / 2 + 108 * r, cy + 22 * r * r - 20 + 1500 * sort)
-        for i, (nom, x, angle, quand) in enumerate((("kaz", 292, 4, DUEL - 0.3), ("kanengchen", 788, -4, DUEL + 0.5))):
-            a = ease(mélange(t, quand, quand + 0.3))
-            if a <= 0:
-                continue
-            # la carte tombe sur la table ; la gagnante grandit un peu
-            gagne = ease(mélange(t, DUEL + 1.0, DUEL + 1.25)) if i else 0
-            c = carte_wd(nom, round((440 + 36 * gagne) * (1 + 0.35 * (1 - a))))
-            c = c.rotate(angle * a, Image.BICUBIC, expand=True)
-            if a < 1:
-                c.putalpha(c.getchannel("A").point(lambda v: int(v * a)))
-            centrer(im, c, x, cy - 10 * gagne)
-        a, dy = entrée(None, t, DUEL + 1.0)
-        if a > 0:
-            f = police(54, True)
-            l = f.getlength("Wuertduell")
-            c = Image.new("RGBA", (round(l) + 80, 92))
-            d = ImageDraw.Draw(c)
-            d.rounded_rectangle((0, 0, c.width - 1, 91), 46, fill=(22, 32, 74))
-            d.text((40, 13), "Wuertduell", font=f, fill=(240, 205, 110))
-            poser(im, c, ((W - c.width) // 2, cy + 375 + dy), a)
-        return im.convert("RGB")
+        im = self.base(t).convert("RGB")
+        im.paste(vue("table", round(t * FPS)), (0, HAUT_TABLE), masque_table())
+        return im
 
 
 # 9. Les magazines : les deux couvertures côte à côte, puis chacune à son tour
@@ -464,7 +423,7 @@ def scènes():
             Animé(f"Un mot vous échappe{NB}?\nIl le traduit", f_wierderbuch, 5),
             Animé("Apprendre en jouant,\nà tout âge", f_jeux, 6.2),
             Animé("Chaque mot gagné\ndevient une carte", f_pochette, 6.5),
-            Wuertduell("Et on y joue aussi\nautour d'une table", 4),
+            Wuertduell("Et on y joue aussi\nautour d'une table", 6.8),
             Animé("Votre voyage\nà travers le Luxembourg", f_voyage, 4),
             Magazine(f"Chaque mois,\ndeux magazines gratuits{NB}:\nun pour les enfants,\nun pour les débutants", 7),
             Fin(5)]
@@ -499,9 +458,11 @@ def sons():
     out += [(p + DECHIRE + 0.12 * i, f"dechirure_{i}", 2.8) for i in range(7)]
     out += [(p + ENVOL, "rabat", 1.6), (p + ENVOL + 0.1, "eclats", 2), (p + SORT, "montee", 1),
             (p + CARTE + 0.15, "retournement", 1), (p + CARTE + 0.45, "carillon", 1)]
-    out += [(s0[DU] + 0.05, "retournement", 2), (s0[DU] + 0.3, "eventail", 2.4)]
-    out += [(s0[DU] + DUEL - 0.1, "coup_sourd", 2), (s0[DU] + DUEL + 0.7, "coup_sourd", 2),
-            (s0[DU] + DUEL + 1.0, "mot_trouve", 1)]
+    # deux cartes retournées, les lettres une à une, la gagnante, le ramassage
+    u = s0[DU]
+    out += [(u + q, "retournement", 2) for q in (0.4, 1.5)] + [(u + q, "coup_sourd", 2) for q in (0.98, 2.08)]
+    out += [(u + 1.05 + 0.12 * i, "tic", 1.8) for i in range(3)] + [(u + 2.2 + 0.1 * i, "tic", 1.8) for i in range(10)]
+    out += [(u + LÈVE, "palier", 1), (u + 5.5, "eventail", 2.4), (u + 5.75, "souffle", 1.6), (u + 6.3, "coup_sourd", 1.6)]
     out += [(s0[VO] + q, f"etoile_{i}", 1) for i, q in enumerate(SAISONS)]
     out += [(s0[M] + 0.1, "souffle", 1.6), (s0[M] + 0.35, "souffle", 1.6)]
     out += [(s0[M] + q, "tic", 1.8) for q in FOCUS]
@@ -563,7 +524,7 @@ def main():
         return
     durée = sum(s.duree for s in scènes())
     n = round(durée * FPS)
-    for nom in ("fuedem", "sachet", "carte"):
+    for nom in ("fuedem", "sachet", "carte", "table"):
         film(nom)       # une fois pour tous les processus
     with tempfile.TemporaryDirectory() as d:
         pas = 50
