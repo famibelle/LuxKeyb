@@ -13,9 +13,9 @@ import android.view.View
  * La vignette peinte d'un jeu : une petite scène du jeu sur un aplat de sa
  * couleur, et son nom sur une plaque de bois sombre.
  *
- * Les huit cartes du hub portaient un emoji de 40 sp au-dessus de leur titre.
+ * Les cartes du hub portaient un emoji de 40 sp au-dessus de leur titre.
  * Un emoji est dessiné par la police du téléphone : il change d'un appareil à
- * l'autre, il ne dit pas de quoi le jeu a l'air, et huit emoji alignés font
+ * l'autre, il ne dit pas de quoi le jeu a l'air, et des emoji alignés font
  * une liste d'icônes, pas une étagère de jeux. La vignette montre une grille
  * de Wuertriet, les lettres de bois de Wuertmix, la phrase à trou de
  * Wuertlück : on reconnaît le jeu avant d'avoir lu son nom.
@@ -33,7 +33,7 @@ class VignetteJeu(
     private val fond: Int
 ) : View(context) {
 
-    enum class Scene { LEITNER, WUERTSICH, WUERTMIX, WUERTRIET, WUERTLUECK, ZUELWUERT, KRAIZWUERT, WUERTPLAZ }
+    enum class Scene { LEITNER, WUERTSICH, WUERTMIX, WUERTRIET, WUERTLUECK, ZUELWUERT, KRAIZWUERT, WUERTPLAZ, FUEDEM }
 
     companion object {
         private const val REF_L = 476f
@@ -49,6 +49,7 @@ class VignetteJeu(
             "Zuelwuert" -> Scene.ZUELWUERT
             "Kräizwuert" -> Scene.KRAIZWUERT
             "Wuertplaz" -> Scene.WUERTPLAZ
+            "Fuedem" -> Scene.FUEDEM
             else -> null
         }
     }
@@ -99,6 +100,7 @@ class VignetteJeu(
             Scene.ZUELWUERT -> zuelwuert(canvas)
             Scene.KRAIZWUERT -> kraizwuert(canvas)
             Scene.WUERTPLAZ -> wuertplaz(canvas)
+            Scene.FUEDEM -> fuedem(canvas)
         }
         canvas.restore()
 
@@ -116,7 +118,7 @@ class VignetteJeu(
         canvas.restore()
     }
 
-    // --- les huit scènes, dans le repère 476 × 196 -------------------------
+    // --- les scènes, dans le repère 476 × 196 -------------------------
 
     private fun rect(c: Canvas, x: Float, y: Float, x2: Float, y2: Float, r: Float, couleur: Int) {
         p.style = Paint.Style.FILL
@@ -260,5 +262,32 @@ class VignetteJeu(
         rect(c, REF_L - 250, REF_H - 108, REF_L - 20, REF_H - 40, 12f, bois)
         lettre(c, "WAASSER", REF_L - 135, REF_H - 74, 34f, encreBois)
         c.restore()
+    }
+
+    /** L'ardoise de Fuedem : des lettres de bois, et le fil qui les relie. */
+    private fun fuedem(c: Canvas) {
+        val lettres = listOf(
+            Triple("M", 86f, 128f), Triple("O", 162f, 54f), Triple("I", 238f, 134f),
+            Triple("E", 314f, 54f), Triple("N", 390f, 128f)
+        )
+        p.color = boisBord
+        c.drawOval(22f, 6f, REF_L - 22, REF_H - 6, p)
+        p.color = Color.parseColor("#353F46")
+        c.drawOval(32f, 14f, REF_L - 32, REF_H - 14, p)
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 14f
+        p.strokeJoin = Paint.Join.ROUND
+        p.color = Color.parseColor("#FFC24B")
+        val fil = Path()
+        lettres.forEachIndexed { i, (_, x, y) -> if (i == 0) fil.moveTo(x, y) else fil.lineTo(x, y) }
+        c.drawPath(fil, p)
+        p.style = Paint.Style.FILL
+        for ((s, x, y) in lettres) {
+            p.color = boisBord
+            c.drawCircle(x, y + 5, 33f, p)
+            p.color = bois
+            c.drawCircle(x, y, 33f, p)
+            lettre(c, s, x, y, 40f, encreBois)
+        }
     }
 }

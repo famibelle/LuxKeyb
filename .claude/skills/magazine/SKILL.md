@@ -32,7 +32,7 @@ Pour une page nouvelle ou un changement de style, montrer une seule page en maqu
 | 2 | Édito, sommaire, mentions légales | idem | idem |
 | 3 à 5 | Premiers mots, une scène en six répliques | Une invitation, une scène | Feuilleton, pour ou contre, répondre |
 | 6 | **La règle du numéro** | **La règle du numéro** | **La règle du numéro** |
-| 7 à 13 | Verbes, compter, l'heure, cartes à découper, lecture | Passé, comparer, météo, cartes, lecture | Relier, demander, lecture, écoute, écrire |
+| 7 à 13 | Verbes, compter, l'heure, **grande image** (9 et 10), lecture | Passé, comparer, météo, **jeu de l'oie** (9 et 10), lecture | Relier, demander, lecture, écoute, écrire |
 | 14 | Jeux et solutions | Jeux et solutions | Mots croisés et solutions |
 | 15 | **La carte du numéro et son lieu** | idem | idem |
 | 16 | **Notre application**, le défi du mois | idem | idem |
@@ -150,6 +150,7 @@ Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.
 | « Tu peux aller jusqu'au numéro de juin » (27 décembre 2026) | Numéros de février à juin 2027, les quatre séries : écrire et mettre en ligne sans redemander. Après juin, demander de nouveau |
 | Feuilleter le magazine en ligne (27 décembre 2026) | « Feuilleter » en premier sur chaque fiche, sans téléchargement |
 | Uniquement des phrases du LOD | Dans les quatre séries, enfants compris, au mot près |
+| Plus de cartes à découper chez les adultes (27/12/2026), sur le modèle de Klavyé Kréyòl | `jeux.py` : `grande()` pour l'A1 (une scène par numéro, douze mots à trouver, réponses au dos), `oie()` pour l'A2 (24 cases, les six défis reprennent les messages de la page 3) |
 
 Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
 
@@ -161,6 +162,7 @@ Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
 | `adultes.py` | Données du LOD, grille, styles des adultes, mots croisés, `promo()`, `ecrire()` |
 | `manger.py`, `fete.py` | Aliments, vaisselle, neige et feux d'artifice en papier découpé |
 | `une.py`, `personnages.py`, `orfevrerie.py` | Couverture et papier découpé, personnages, ornements |
+| `jeux.py` | Pages 9 et 10 des adultes : grande image et jeu de l'oie |
 | `nouveau.py`, `chercher.py`, `fabriquer.py` | Préparer, trouver la matière, fabriquer et contrôler |
 | `cartes.sh`, `clavier.js` | Dessiner une carte, mesurer le défi de l'application |
 | `pdf.js`, `epub.js`, `pages.js` | Appelés par `fabriquer.py` |

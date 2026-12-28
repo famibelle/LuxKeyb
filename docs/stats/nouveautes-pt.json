@@ -1,9 +1,75 @@
 {
  "genere_le": "2026-12-27",
- "derniere_version": "76.0.0",
+ "derniere_version": "77.1.0",
  "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "77.1.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Uma frase no verso das suas cartas",
+       "texte": "Vire uma carta e leia a palavra numa frase em luxemburguês. Com a aplicação em francês, alemão ou inglês, a tradução aparece logo por baixo, quando existe. A palavra está sublinhada para a encontrar num relance."
+      },
+      {
+       "titre": "A ficha completa também",
+       "texte": "A palavra está sublinhada em todas as suas frases de exemplo."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.1.0"
+  },
+  {
+   "version": "77.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Um novo jogo, Fuedem",
+       "texte": "Há letras dispostas em círculo numa ardósia. Deslize o dedo de uma para a outra para escrever as palavras escondidas: o sentido está sempre à vista, cabe-lhe encontrar a palavra luxemburguesa."
+      },
+      {
+       "titre": "Três níveis",
+       "texte": "Quatro palavras com cinco letras para começar, cinco palavras com seis letras, depois seis palavras com sete letras. A mais longa usa todas as letras."
+      },
+      {
+       "titre": "Jogue ao seu ritmo",
+       "texte": "Um erro não custa nada. «Pista» escreve uma letra, «Baralhar» muda a ordem, tantas vezes quantas quiser. Sem pistas, ganha três estrelas."
+      },
+      {
+       "titre": "Cartas extra",
+       "texte": "Cada palavra encontrada entra na sua coleção, mesmo que não fosse pedida."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_7700.png",
+     "alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
+     "legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado."
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_7700.png",
+   "image_alt": "Três ecrãs do jogo Fuedem. 1. O tabuleiro no nível Fácil: filas de casas vazias, o sentido «3 lettres : roue, vélo» e seis letras de madeira em círculo numa ardósia. 2. Um fio dourado liga S, A, N e D, e a faixa mostra SAND. 3. O nível Difícil: seis palavras a encontrar e sete letras na ardósia.",
+   "image_legende": "No Fuedem, liga as letras com o dedo para escrever a palavra cujo sentido é mostrado.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
+  },
   {
    "version": "76.0.0",
    "date": "2026-12-27",
@@ -98,74 +164,6 @@
    "image_alt": "Três vistas animadas do mapa da viagem, lado a lado. 1. O Mosela: uma barcaça desce o rio ao longo das vinhas, passando pelas etapas Haff Réimech, Gréiwemaacher e Wuermeldeng. 2. A cidade: o elétrico atravessa a ponte da Rout Bréck, desaparece por trás da peça da etapa e sai do outro lado. 3. O Mëllerdall: o telemóvel é sacudido, e um voo de folhas atravessa a floresta junto às etapas Bäerdref, Hohllay e Kallektuffquell.",
    "image_legende": "No mapa da viagem, a barcaça desce o Mosela, o elétrico atravessa a Rout Bréck, e um abanão do telemóvel levanta um voo de folhas.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.16.0"
-  },
-  {
-   "version": "75.15.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "A viagem atravessa um país a sério",
-       "texte": "O caminho de Mäi Lëtzebuergesch já não é uma fila de círculos sobre um fundo pastel, é um mapa. Um trilho de terra sobe através da floresta, cada etapa tem o nome de um lugar do Luxemburgo, e cada região tem a sua paisagem: as faias do Guttland, as gargantas do Mëllerdall, os abetos do Éislek, as vinhas do Musel, a terra vermelha do Minett e os telhados da cidade."
-      },
-      {
-       "titre": "Os rios, as pontes e as barragens",
-       "texte": "O Eisch, o Ernz, o Sûre, o Mosela e o Alzette correm no mapa, e por todo o lado onde o caminho os atravessa há uma ponte de madeira. O Stauséi é retido pela sua barragem, como em Esch-sur-Sûre, e o Our pela de Vianden."
-      },
-      {
-       "titre": "O lugar antes do número",
-       "texte": "Por baixo do mapa, a ficha anuncia « Etapa 12 · Mëllerdall », depois o nome do lugar, depois o jogo. O cartão de pré-visualização de Mäi Lëtzebuergesch também diz onde está."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_carte.png",
-     "alt": "Três imagens. 1. « Antes »: o ecrã « A minha viagem », círculos cinzentos e verdes ligados por pontos sobre um fundo verde pálido, sem nomes de lugares, e a ficha de baixo a anunciar « NÍVEL 12 DE 36 » e o jogo Zuelwuert. 2. « Agora »: o mesmo ecrã transformado num mapa do país, um trilho de terra que sobe pela floresta, uma peça por etapa com o nome do seu lugar por baixo (Klierf, Veianen, Schéissendëmpel), um rio, uma ponte de madeira, a placa de madeira « ÉISLEK », e a ficha a anunciar « ETAPA 12 · MËLLERDALL » e o lugar « Schéissendëmpel ». 3. « O Sûre e a sua barragem »: um pedaço do mapa no Éislek, o rio atravessado por duas pontes, o lago do Stauséi retido pelo muro da barragem, e as etapas Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall e Conzefenn.",
-     "legende": "O caminho de Mäi Lëtzebuergesch tornou-se um mapa do Luxemburgo, com os seus lugares, florestas, vinhas, rios e barragens."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_carte.png",
-   "image_alt": "Três imagens. 1. « Antes »: o ecrã « A minha viagem », círculos cinzentos e verdes ligados por pontos sobre um fundo verde pálido, sem nomes de lugares, e a ficha de baixo a anunciar « NÍVEL 12 DE 36 » e o jogo Zuelwuert. 2. « Agora »: o mesmo ecrã transformado num mapa do país, um trilho de terra que sobe pela floresta, uma peça por etapa com o nome do seu lugar por baixo (Klierf, Veianen, Schéissendëmpel), um rio, uma ponte de madeira, a placa de madeira « ÉISLEK », e a ficha a anunciar « ETAPA 12 · MËLLERDALL » e o lugar « Schéissendëmpel ». 3. « O Sûre e a sua barragem »: um pedaço do mapa no Éislek, o rio atravessado por duas pontes, o lago do Stauséi retido pelo muro da barragem, e as etapas Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall e Conzefenn.",
-   "image_legende": "O caminho de Mäi Lëtzebuergesch tornou-se um mapa do Luxemburgo, com os seus lugares, florestas, vinhas, rios e barragens.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
-  },
-  {
-   "version": "75.14.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "A palavra do dia abre a sua carta",
-       "texte": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia mostra a carta ganha em grande, inclinável como no carnet, em vez de abrir o dicionário. O sentido, a frase e a ligação para o dicionário oficial estão no verso."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_carte.png",
-     "alt": "Dois ecrãs lado a lado. 1. O ecrã inicial: o cartão «PALAVRA DO DIA» mostra a miniatura da carta ganha, a palavra «uleeën», o seu sentido «aménager, établir, placer», a frase do dicionário e a ligação «Abrir a carta «uleeën»». 2. O mesmo ecrã depois de lhe tocar: a carta está aberta em grande, com a sua paisagem, a palavra gravada numa placa, o seu sentido, «ENCONTRADA NA PALAVRA DO DIA» e um botão «Partilhar».",
-     "legende": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia abre a própria carta ganha."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_carte.png",
-   "image_alt": "Dois ecrãs lado a lado. 1. O ecrã inicial: o cartão «PALAVRA DO DIA» mostra a miniatura da carta ganha, a palavra «uleeën», o seu sentido «aménager, établir, placer», a frase do dicionário e a ligação «Abrir a carta «uleeën»». 2. O mesmo ecrã depois de lhe tocar: a carta está aberta em grande, com a sua paisagem, a palavra gravada numa placa, o seu sentido, «ENCONTRADA NA PALAVRA DO DIA» e um botão «Partilhar».",
-   "image_legende": "Depois de a saqueta estar rasgada, tocar no cartão da palavra do dia abre a própria carta ganha.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
   }
  ]
 }

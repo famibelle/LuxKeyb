@@ -88,7 +88,7 @@
    "numero": "n° 1",
    "resume": "Le magazine mensuel pour débuter en luxembourgeois. Adultes, niveau A1.",
    "pages": 16,
-   "octets": 4653479
+   "octets": 4514495
   },
   {
    "id": "a1-n02",
@@ -99,7 +99,7 @@
    "numero": "n° 2",
    "resume": "Numéro 2, février 2027. Réserver sa place, commander, dire non et payer l'addition en luxembourgeois. Adultes, niveau A1.",
    "pages": 16,
-   "octets": 5388621
+   "octets": 5259053
   },
   {
    "id": "a1-n03",
@@ -110,7 +110,7 @@
    "numero": "n° 3",
    "resume": "Numéro 3, mars 2027. Présenter ses proches, dire mon, ma, mes, et lire un arbre de famille en luxembourgeois. Adultes, niveau A1.",
    "pages": 16,
-   "octets": 5557009
+   "octets": 5438135
   },
   {
    "id": "a1-n04",
@@ -121,7 +121,7 @@
    "numero": "n° 4",
    "resume": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 4, avril 2027 : faire ses courses au marché, et le pluriel des noms.",
    "pages": 16,
-   "octets": 6092888
+   "octets": 5962990
   },
   {
    "id": "a1-n05",
@@ -132,7 +132,7 @@
    "numero": "n° 5",
    "resume": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 5, mai 2027 : la maison, les meubles, et les petits mots pour dire où sont les choses.",
    "pages": 16,
-   "octets": 5065870
+   "octets": 4916921
   },
   {
    "id": "a1-n06",
@@ -143,7 +143,7 @@
    "numero": "n° 6",
    "resume": "Le magazine mensuel pour débuter en luxembourgeois, niveau A1. Numéro 6, juin 2027 : les vacances, la valise, et la place du verbe dans la phrase.",
    "pages": 16,
-   "octets": 5086380
+   "octets": 4942520
   },
   {
    "id": "a1-hs2027",
@@ -154,7 +154,7 @@
    "numero": "hors-série 2027",
    "resume": "Le numéro spécial du Nouvel An, pour débuter en luxembourgeois. Adultes, niveau A1.",
    "pages": 16,
-   "octets": 5221491
+   "octets": 5090923
   },
   {
    "id": "a2-n01",
@@ -165,7 +165,7 @@
    "numero": "n° 1",
    "resume": "Le magazine mensuel pour avancer en luxembourgeois. Adultes, niveau A2.",
    "pages": 16,
-   "octets": 4862643
+   "octets": 4738292
   },
   {
    "id": "a2-n02",
@@ -176,7 +176,7 @@
    "numero": "n° 2",
    "resume": "Numéro 2, février 2027. Dire où on a mal, comprendre une ordonnance et les verbes devoir et pouvoir en luxembourgeois. Adultes, niveau A2.",
    "pages": 16,
-   "octets": 4528124
+   "octets": 4394708
   },
   {
    "id": "a2-n03",
@@ -187,7 +187,7 @@
    "numero": "n° 3",
    "resume": "Numéro 3, mars 2027. Prévenir de son retard, expliquer pourquoi, parler de son métier en luxembourgeois. Adultes, niveau A2.",
    "pages": 16,
-   "octets": 4226130
+   "octets": 4088039
   },
   {
    "id": "a2-n04",
@@ -198,7 +198,7 @@
    "numero": "n° 4",
    "resume": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 4, avril 2027 : chercher un logement, déménager, et dire où l'on pose les choses.",
    "pages": 16,
-   "octets": 4340137
+   "octets": 4200521
   },
   {
    "id": "a2-n05",
@@ -209,7 +209,7 @@
    "numero": "n° 5",
    "resume": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 5, mai 2027 : courir, nager, perdre un match, et les verbes qui se coupent en deux.",
    "pages": 16,
-   "octets": 5239519
+   "octets": 5108371
   },
   {
    "id": "a2-n06",
@@ -220,7 +220,7 @@
    "numero": "n° 6",
    "resume": "Le magazine mensuel pour avancer en luxembourgeois, niveau A2. Numéro 6, juin 2027 : inviter, féliciter, offrir, et dire à qui.",
    "pages": 16,
-   "octets": 5019149
+   "octets": 4884488
   },
   {
    "id": "a2-hs2027",
@@ -231,7 +231,7 @@
    "numero": "hors-série 2027",
    "resume": "Hors-série du Nouvel An 2027. Inviter, mettre la table, servir et remercier en luxembourgeois. Adultes, niveau A2.",
    "pages": 16,
-   "octets": 4232642
+   "octets": 4576671
   },
   {
    "id": "b1-n01",

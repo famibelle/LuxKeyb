@@ -13,6 +13,7 @@ import manquer
 from personnages import echarpe, en_hiver
 from famille import stetho, sirop, pilules, tisane, thermo
 adultes.SUJETS.update({'Tom a de la fièvre': ('telephone', '#B31224', 22), 'Au cabinet': '', 'Muss, soll, kann, däerf': ('medicament', '#B31224', 24), 'Les quatre verbes': '', 'Où avez-vous mal ?': '', 'Onze mots pour se soigner': ('crayon', '#E8A02E', 25)})
+import jeux as G
 pages = []
 
 # 1 couverture
@@ -22,7 +23,7 @@ pages.append(une('Février', 2, 'Beim Dokter', ['Dire où on a mal', 'Comprendre
 
 # 2 édito
 SOM = [(3, 'Quelques messages', 'Tom a de la fièvre'), (4, 'Une scène, six répliques', 'Au cabinet'), (6, 'La règle du numéro', 'Muss, soll, kann, däerf'), (7, 'Les quatre verbes', "La règle, en s'exerçant"), (8, 'À ne pas manquer', 'Le mois dans votre commune'),
-       (9, 'Douze cartes à découper', 'Le corps et les soins'), (11, 'Où avez-vous mal ?', 'De la tête aux doigts'), (12, 'Lecture', "La grippe de Tom"), (14, 'Mots croisés et solutions', 'Onze mots pour se soigner'), (15, 'La carte du numéro', 'Nerv, et le Mullerthal'), (16, 'Notre application', 'Le défi du mois')]
+       (9, "Le jeu de l'oie", 'De la fièvre à la guérison'), (11, 'Où avez-vous mal ?', 'De la tête aux doigts'), (12, 'Lecture', "La grippe de Tom"), (14, 'Mots croisés et solutions', 'Onze mots pour se soigner'), (15, 'La carte du numéro', 'Nerv, et le Mullerthal'), (16, 'Notre application', 'Le défi du mois')]
 pages.append(edito("En février, la moitié du pays tousse, et l'autre moitié lui conseille une tisane. Ce numéro vous donne les mots pour dire où vous avez mal, comprendre ce que répond le médecin, et suivre l'ordonnance.",
     SOM, ['dire où vous avez mal', 'raconter depuis quand', 'comprendre une ordonnance', 'dire ce qui est obligé, conseillé ou interdit', 'prendre rendez-vous'], 'mellerdall_commun', pp('doktesch', 34, 293, 1.1) + stetho(34, 293, 1.1)))
 
@@ -71,13 +72,13 @@ pages.append(p7)
 # 8 le mois
 pages.append(manquer.page('2027-02', "Cavalcades, bals et feux de l'hiver : le mois de février, jour par jour.", "<h2>Le mot du mois</h2><p><b class='lb'>" + ph("mam Buergbrennen op Buergsonndeg gëtt symbolesch de Wanter verbrannt") + "</b> Avec le Buergbrennen, on brûle l'hiver.</p>", AGENDA('27 décembre 2026'), 'Buergbrennen'))
 
-# 9-10 douze cartes
+# 9-10
 CARTES = [('Dokter', 'médecin', 'stethoscope', 'mäin Dokter ass den Ament am Congé', 'Mon médecin est en congé en ce moment.'), ('Apdikt', 'pharmacie', 'pharmacie', "d'Apdikt läit diagonal vis-à-vis vun der Schoul", "La pharmacie est en diagonale, en face de l'école."), ('Medikament', 'médicament', 'medicament', 'dëst Medikament huet bei mir keng Wierkung', "Ce médicament n'a aucun effet sur moi."),
           ('Spidol', 'hôpital', 'hopital', 'mäi Brudder schafft als Infirmier an engem grousse Spidol', 'Mon frère est infirmier dans un grand hôpital.'), ('Ambulanz', 'ambulance', 'ambulance', "de Kranke gouf mat der Ambulanz an d'Spidol gefouert", "Le malade a été conduit à l'hôpital en ambulance."), ('Bett', 'lit', 'lit', 'du hues Féiwer, also gees de an d\'Bett!', 'Tu as de la fièvre, donc tu vas au lit !'),
           ('Ouer', 'oreille', 'oreille', 'eisen Hond ass op engem Ouer daf', "Notre chien est sourd d'une oreille."), ('Nues', 'nez', 'nez', 'meng Nues huet haut schonn zweemol geblutt', "J'ai déjà saigné deux fois du nez aujourd'hui."), ('Zant', 'dent', 'dent', 'den Zänndokter huet mir en Zant plombéiert', "Le dentiste m'a plombé une dent."),
           ('Been', 'jambe', 'jambe', 'hien huet eng fierchterlech Péng am Been', 'Il a une douleur terrible à la jambe.'), ('Fouss', 'pied', 'pied', 'ech hu mer de Fouss verstaucht', 'Je me suis foulé le pied.'), ('Téi', 'thé', 'cafe', 'kanns de mer wannechgelift en Téi matbestellen?', "Peux-tu me commander un thé, s'il te plaît ?")]
 adultes.OBJETS.update(stethoscope='#1D3A46', pharmacie='#2F7F4C', medicament='#C41627', hopital='#2F7F8C', ambulance='#C9582E', lit='#7A4B2E', oreille='#C9853A', nez='#B8561C', dent='#4A5A6A', jambe='#7A2433', pied='#1F7FA6', cafe='#B31224')
-pages += douze('le corps et les soins', CARTES, 'stad veianen ourdall haff_reimech'.split())
+pages += G.oie('de la fièvre à la guérison', CARTES, [(b, c) for _, b, c in SMS], ['La fièvre est tombée !', "Vous avez perdu l'ordonnance.", 'Un thé, et ça repart.', "La salle d'attente est pleine."], 'ourdall_commun')
 
 # 11 où avez-vous mal ?
 MAL = [('ech hu liichte Kappwéi', "J'ai un léger mal de tête.", (33, 23)), ("als Kand hat ech dacks d'Ouere wéi", "Enfant, j'avais souvent mal aux oreilles.", (28, 46)), ('ech hat mer beim Rolzen en Zant gebrach', "Je m'étais cassé une dent en chahutant.", (35, 60)), ('ech hunn Halswéi a mäin Zäppchen ass geschwollen', "J'ai mal à la gorge et la luette enflée.", (39, 73)), ('wann ech ze vill Kaffi drénken, kréien ech de Mo wéi', "Quand je bois trop de café, j'ai mal à l'estomac.", (39, 118)), ('ech hu mer de Fanger an der Dier gequëtscht', 'Je me suis coincé le doigt dans la porte.', (13, 141))]
@@ -129,7 +130,7 @@ pages.append(promo('a2-n02', 'mellerdall_haut', 'Rendez-vous<br>pris ?', 'Un cla
     '<p>Prévenez un proche :</p><p><b class="lb">' + PHRASE + '</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 28, PHRASE,
     '<p><b>Le mois prochain :</b> Op der Aarbecht</p><p>famibelle.github.io/LuxKeyb</p>'))
 D = lambda x: x and x + '_commun'
-SUITE = [(D(a), b) for a, b in [('', ''), ('', ''), ('haff_reimech', 'Écrire'), ('mellerdall', 'Lire'), ('', 'Lire'), ('ourdall', 'Comprendre'), ('veianen', 'Conjuguer'), ('fouer', 'Sortir'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [(D(a), b) for a, b in [('', ''), ('', ''), ('haff_reimech', 'Écrire'), ('mellerdall', 'Lire'), ('', 'Lire'), ('ourdall', 'Comprendre'), ('veianen', 'Conjuguer'), ('fouer', 'Sortir'), ('', 'Jouer'), ('', 'Réviser'),
          ('musel', 'Situer'), ('mellerdall', 'Lire'), ('hohllay', 'Raconter'), ('stad', 'Jouer'), ('mellerdall', 'Découvrir'), ('mellerdall', '')]]
 ecrire(ICI, pages, 'Wuertschatz A2, n° 2', SUITE, 'a2')
 garde_fou(ICI)

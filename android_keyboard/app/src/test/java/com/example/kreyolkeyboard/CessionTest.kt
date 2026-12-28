@@ -107,11 +107,11 @@ class CessionTest {
         assertEquals(emptyList<Cession.Remise>(), Cession.remisesValides("pas du json", maintenant))
     }
 
-    /** Le cadeau n'est pas un jeu : il ne compte pas dans la série des sept jeux. */
+    /** Le cadeau n'est pas un jeu : il ne compte pas dans la série des huit jeux. */
     @Test
     fun leCadeauNestPasUnJeu() {
         assertFalse(JeuCarte.CADEAU in JeuCarte.JEUX)
-        assertEquals(7, JeuCarte.JEUX.size)
+        assertEquals(8, JeuCarte.JEUX.size)
         assertNotEquals(JeuCarte.CADEAU, JeuCarte.parId("ac"))
         assertEquals(JeuCarte.CADEAU, JeuCarte.parId("cd"))
     }

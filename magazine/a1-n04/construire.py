@@ -13,6 +13,7 @@ import manquer, marche as M, foire
 import famille                                                                  # les parents et grands-parents de Léa
 from personnages import pose
 adultes.SUJETS.update({'Demander et goûter': ('the', '#C41627', 24), 'Un, deux, plusieurs': '', "L'étal et ses prix": '', 'Devant les fraises': '', 'Douze mots du marché': ('crayon', '#E8A02E', 25)})
+import jeux as G
 pages = []
 
 # 1 couverture : l'étal
@@ -23,7 +24,7 @@ pages.append(une('Avril', 4, 'Um Maart', ['Demander, goûter, payer', 'Le plurie
 
 # 2 édito
 SOM = [(3, 'Premiers mots', 'Demander et goûter'), (4, 'Une scène, six répliques', 'Devant les fraises'), (6, 'La règle du numéro', 'Un, deux, plusieurs'), (7, 'Quatre verbes pour les courses', 'Acheter, vendre, prendre, avoir besoin de'), (8, 'À ne pas manquer', 'Le mois dans votre commune'),
-       (9, 'Douze cartes à découper', 'Le panier'), (11, "L'étal et ses prix", 'Trois paniers à calculer'), (12, 'Lecture', 'Um Maart'), (14, 'Mots croisés et solutions', 'Douze mots du marché'), (15, 'La carte du numéro', 'Heederzalot, et la gorge du loup'), (16, 'Notre application', 'Le défi du mois')]
+       (9, 'La grande image', "L'étal"), (11, "L'étal et ses prix", 'Trois paniers à calculer'), (12, 'Lecture', 'Um Maart'), (14, 'Mots croisés et solutions', 'Douze mots du marché'), (15, 'La carte du numéro', 'Heederzalot, et la gorge du loup'), (16, 'Notre application', 'Le défi du mois')]
 pages.append(edito("Au marché, on montre, on goûte, on compte : trois mots suffisent pour commencer. Et le marchand a le temps de répondre. En avril, il y a même une foire où nous vous attendons : elle est page 5.",
     SOM, ['demander poliment', 'goûter avant d\'acheter', 'mettre un nom au pluriel', 'lire un prix', 'dire vos préférences'], 'felsmillen_commun', M.panier_plein(35, 276, 44)))
 
@@ -81,12 +82,12 @@ pages.append(p7)
 # 8 le mois
 pages.append(manquer.page('2027-04', "Fierkelsmaart, courses à pied et jours de marché : le mois d'avril, jour par jour.", "<h2>Le mot du mois</h2><p><b class='lb'>" + ph("am Abrëll ass d'Wieder dacks onberechenbar") + "</b> En avril, le temps est souvent imprévisible. Prenez un parapluie !</p>", AGENDA('27 décembre 2026')))
 
-# 9-10 douze cartes
+# 9-10
 CARTES = [('Tomat', 'tomate', A.tomate, 'ass et net nach ze kal, fir Tomaten ze setzen?', 'Ne fait-il pas encore trop froid pour planter des tomates ?'), ('Muert', 'carotte', A.carotte, "ech maache gerappte Muerte mat an d'Zalot", "J'ajoute des carottes râpées à la salade."), ('Ënn', 'oignon', A.oignon, 'mir hunn um Maart Porretten, Ënnen an e Kürbis kaaft', 'Nous avons acheté des poireaux, des oignons et un potiron au marché.'),
           ('Spargel', 'asperge', M.asperges, 'ech hu mer um Maart eng Bott Spargele kaaft', "Je me suis acheté une botte d'asperges au marché."), ('Apel', 'pomme', A.pomme, 'wëlls de e Stéck vu mengem Apel?', 'Veux-tu un morceau de ma pomme ?'), ('Äerdbier', 'fraise', A.fraise, 'ech hunn de Kuch mat enger Äerdbier dekoréiert', "J'ai décoré le gâteau avec une fraise."),
           ('Kiischt', 'cerise', A.cerise, 'déi Kiischte si mir ze sauer', 'Ces cerises sont trop acides pour moi.'), ('Hunneg', 'miel', M.miel, 'ech kafe mäin Hunneg direkt beim Imker', "J'achète mon miel directement chez l'apiculteur."), ('Kéis', 'fromage', A.fromage, "hien huet d'Grompere mat Kéis iwwerbak", 'Il a gratiné les pommes de terre au fromage.'),
           ('Brout', 'pain', A.pain, 'ech hunn de Muere frëscht Brout kaaft', "J'ai acheté du pain frais ce matin."), ('Kuerf', 'panier', M.panier_plein, 'mir hunn um Maart e geflechte Kuerf kaaft', 'Au marché, nous avons acheté un panier tressé.'), ('Bouquet', 'bouquet', M.bouquet, "d'Pianistin krut nom Concert e Bouquet Tulpen iwwerreecht", 'La pianiste a reçu un bouquet de tulipes après le concert.')]
-pages += douze('le panier', CARTES, 'musel haff_reimech stad gelle_fra'.split())
+pages += G.grande("l'étal", 'Douze choses à acheter, sur trois planches. Dites-les à voix haute, puis trouvez leur numéro.', CARTES, G.s_etal(), 'a1-n04', "L'un fait ses courses avec trois numéros, l'autre dit ce qu'il y a dans le panier. Puis on échange.")
 
 # 11 l'étal
 ETAL = [('Tomaten', 'le kilo', 4, A.tomate, 4), ('Muerten', 'la botte', 2, A.carotte, 5), ('Äppel', 'le kilo', 3, A.pomme, 4), ('Heederzaloten', 'la pièce', 1, A.salade, 4), ('Spargelen', 'la botte', 9, M.asperges, 3), ('Eeër', 'les six', 3, M.oeufs, 1), ('Kéis', 'la part', 6, A.fromage, 2), ('Hunneg', 'le pot', 8, M.miel, 3)]
@@ -130,7 +131,7 @@ pages.append(la_carte('a1-n04', 'Heederzalot', 'Heederzalot, et la Wollefsschluc
     "<p>La Wollefsschlucht, la gorge du loup, est une fente dans le rocher, près d'Echternach. Un escalier passe entre deux murs de grès.</p><p>Son nom est récent : un promeneur venu de Trèves l'a trouvé en 1881. Avant, on l'appelait autrement, avec le diable dedans !</p><p style='margin:0'><b>À voir sur place :</b> le petit pont, tout en haut, et le sentier du Mullerthal Trail. Mettez de bonnes chaussures.</p>",
     [('1881', 'La gorge reçoit son nom.'), ('50 m', 'La hauteur que les parois peuvent atteindre.'), ('900 m', 'À pied, depuis le parking Trooskneppchen.')],
     f"<p><b class='lb'>{ph('ech hu rout a gréng Heederzalot geplanzt')}</b><br>J'ai planté de la laitue rouge et verte.</p><p style='margin:0'>Et le rocher ? <b class='lb'>{ph('dee Fiels besteet aus Sandsteen')}</b> Il est en grès.</p>",
-    "Prenez les cartes de la page 9. L'un demande : ech hätt gär… L'autre cherche la carte et annonce un prix."))
+    "Ouvrez la page 9. L'un demande : ech hätt gär… L'autre montre le produit et annonce un prix."))
 
 # 16 l'application. 26 touches pour 42 caractères : compté par magazine/clavier.js le 2026-12-27 (à recompter si la phrase change)
 PHRASE = 'Ech hunn um Maart zwou Heederzalote kaaft.'; assert len(PHRASE) == 42; lod('ech hunn um Maart zwou Heederzalote kaaft')
@@ -138,7 +139,7 @@ pages.append(promo('a1-n04', 'wollefsschlucht_haut', 'Racontez<br>vos courses.',
     'Tom', svg('-16.5 -64 34 34', pp(TOM, 0, 0, 1)), '<p class="lb">Ass dëse Sonndeg Maart um Glacis?</p>', 'Ech <u>h</u>',
     '<p>Racontez ce que vous avez acheté :</p><p><b class="lb">' + PHRASE + '</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 26, PHRASE,
     '<p><b>Le mois prochain :</b> Doheem</p><p>famibelle.github.io/LuxKeyb</p>'))
-SUITE = [('', ''), ('', ''), ('breedewee_commun', 'Parler'), ('musel_commun', 'Lire'), ('', 'Visiter'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('gelle_fra_commun', 'Sortir'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('breedewee_commun', 'Parler'), ('musel_commun', 'Lire'), ('', 'Visiter'), ('rout_breck_commun', 'Comprendre'), ('nei_breck_commun', 'Conjuguer'), ('gelle_fra_commun', 'Sortir'), ('', 'Chercher'), ('', 'Réviser'),
          ('esch_sauer_commun', 'Compter'), ('haff_reimech_commun', 'Lire'), ('mellerdall_commun', 'Préférer'), ('stad_commun', 'Jouer'), (LIEU, 'Découvrir'), ('haff_reimech_commun', '')]
 ecrire(ICI, pages, 'Wuertschatz A1, n° 4', SUITE)
 garde_fou(ICI)

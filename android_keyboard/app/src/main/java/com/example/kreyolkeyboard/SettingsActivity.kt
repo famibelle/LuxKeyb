@@ -15892,7 +15892,7 @@ class SettingsActivity : AppCompatActivity() {
 
         /**
          * [nom] identifie le jeu (il est retenu pour « Rejouer à … ») et reste le
-         * même dans toutes les langues : les sept jeux portent un nom
+         * même dans toutes les langues : les huit jeux portent un nom
          * luxembourgeois. Seule la Boîte de Leitner a un [titre] traduit.
          */
         private data class Jeu(
@@ -15920,7 +15920,9 @@ class SettingsActivity : AppCompatActivity() {
             Jeu("🧩", "Kräizwuert", R.string.sa_ecrivez_les_mots_dans_la,
                 "#C2185B") { CrosswordFragment() },
             Jeu("🔡", "Wuertplaz", R.string.sa_casez_les_mots_donnes_dans,
-                "#00796B") { ChasseCroiseFragment() }
+                "#00796B") { ChasseCroiseFragment() },
+            Jeu("🧵", "Fuedem", R.string.fuedem_resume,
+                "#455A64") { com.example.kreyolkeyboard.fuedem.FuedemFragment() }
         )
 
         /**
@@ -16058,10 +16060,9 @@ class SettingsActivity : AppCompatActivity() {
             // poussé les derniers hors de l'écran, là où on ne les découvre
             // plus. Un nombre impair de jeux laisse le dernier occuper toute
             // la ligne — c'est voulu, il est ainsi le plus visible.
-            // Quatre sur une tablette couchée : les huit jeux y tiennent alors
-            // sur un écran, au lieu de cartes de 50 cm de large qu'il fallait
-            // faire défiler.
-            val parLigne = if (DeuxColonnes.actives(activity)) 4 else 2
+            // Trois sur une tablette couchée, pour neuf cartes : à quatre, la
+            // dernière resterait seule et prendrait l'écran entier.
+            val parLigne = if (DeuxColonnes.actives(activity)) 3 else 2
             jeux.chunked(parLigne).forEach { paire ->
                 colonne.addView(LinearLayout(activity).apply {
                     orientation = LinearLayout.HORIZONTAL

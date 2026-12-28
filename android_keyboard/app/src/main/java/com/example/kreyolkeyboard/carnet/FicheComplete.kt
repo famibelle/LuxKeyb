@@ -938,12 +938,13 @@ object FicheComplete {
             }
             bloc.addView(TextView(ctx).apply {
                 text = style.texteExemple?.invoke(e) ?: SpannableStringBuilder(
-                    TranslationDictionary.enGras(e.phrase, listOf(donnees.forme) + fiche.formes)
+                    FicheDuMot.souligner(TranslationDictionary.enGras(
+                        e.phrase, e.phrase, e.vedettes, listOf(donnees.forme) + fiche.formes))
                 ).apply {
                     e.traduction?.let { t ->
                         append("\n")
                         val debut = length
-                        append(t)
+                        append(FicheDuMot.souligner(TranslationDictionary.glosEnGras(t, fiche.glose)))
                         setSpan(RelativeSizeSpan(0.9f), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                         setSpan(ForegroundColorSpan(DOUX), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                     }

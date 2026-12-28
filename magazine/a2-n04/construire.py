@@ -11,6 +11,7 @@ sys.path.insert(0, str(ICI.parent))
 from serie_a2 import *
 import manquer, logement as L, foire, manger as A
 adultes.SUJETS.update({'Léa a trouvé !': ('cle', '#B31224', 24), 'Le jour des cartons': '', 'Où, et vers où ?': ('maison', '#B31224', 25), 'Quatre verbes pour déménager': '', 'Quelle pièce ?': '', 'Onze mots de la maison': ('crayon', '#E8A02E', 25)})
+import jeux as G
 pages = []
 
 # 1 couverture
@@ -21,7 +22,7 @@ for w in ('Bicher', 'Kleeder'): assert any(w in p for p in LOD)
 
 # 2 édito
 SOM = [(3, 'Quelques messages', 'Léa a trouvé !'), (4, 'Une scène, six répliques', 'Le jour des cartons'), (6, 'La règle du numéro', 'Où, et vers où ?'), (7, 'Quatre verbes pour déménager', 'Chercher, habiter, déménager, poser'), (8, 'À ne pas manquer', 'Le mois dans votre commune'),
-       (9, 'Douze cartes à découper', 'Les meubles et la maison'), (11, 'Quelle pièce ?', "Le plan de l'appartement"), (12, 'Lecture', 'Eis nei Wunneng'), (14, 'Mots croisés et solutions', 'Onze mots de la maison'), (15, 'La carte du numéro', "Zonk, et Esch-sur-Sûre"), (16, 'Notre application', 'Le défi du mois')]
+       (9, "Le jeu de l'oie", 'Le déménagement'), (11, 'Quelle pièce ?', "Le plan de l'appartement"), (12, 'Lecture', 'Eis nei Wunneng'), (14, 'Mots croisés et solutions', 'Onze mots de la maison'), (15, 'La carte du numéro', "Zonk, et Esch-sur-Sûre"), (16, 'Notre application', 'Le défi du mois')]
 pages.append(edito("Douze cartons marqués « divers », un ascenseur capricieux, une clé au fond de l'égout : bienvenue chez vous. Ce numéro vous aide à trouver un logement, puis à survivre au samedi du déménagement.",
     SOM, ['parler du loyer', 'décrire un logement', 'dire où poser un meuble', 'demander de l\'aide', 'signaler une panne'], 'esch_sauer_commun', pp(TOM, 34, 293, 1.1)))
 
@@ -68,7 +69,7 @@ pages.append(p7)
 # 8 le mois
 pages.append(manquer.page('2027-04', "Fierkelsmaart, courses à pied et jours de marché : le mois d'avril, jour par jour.", "<h2>Le mot du mois</h2><p><b class='lb'>" + ph("looss dech net uschmieren, haut ass den éischten Abrëll!") + "</b> Ne te laisse pas avoir, c'est le premier avril !</p>", AGENDA('27 décembre 2026')))
 
-# 9-10 douze cartes
+# 9-10
 CARTES = [('Dësch', 'table', 'table', 'eisen neien Dësch huet nonzénghonnert Euro kascht', 'Notre nouvelle table a coûté mille neuf cents euros.'), ('Stull', 'chaise', 'chaise', 'ech hätt gär en anere Stull, deen heite wackelt', 'Je voudrais une autre chaise, celle-ci est bancale.'), ('Schaf', 'armoire', 'armoire', 'dëse Schaf ass aus massivem Holz', 'Cette armoire est en bois massif.'),
           ('Bett', 'lit', 'lit', 'méindes kommen ech ni gutt aus dem Bett', "Le lundi, j'ai toujours du mal à sortir du lit."), ('Kusch', 'canapé', 'canape', 'mir hunn eis an de Solden eng gréng Kusch kaaft', "Nous nous sommes acheté un canapé vert pendant les soldes."), ('Luucht', 'lampe', 'lampe', "d'Luucht huet e Wackelkontakt", 'La lampe a un faux contact.'),
           ('Fënster', 'fenêtre', 'fenetre', 'mir kréie méi eng grouss Fënster an der Stuff', 'Nous aurons une fenêtre plus grande dans le séjour.'), ('Dier', 'porte', 'porte', "maach d'Dier nëmme bäi, ech hu kee Schlëssel", "Ne ferme pas complètement la porte, je n'ai pas de clé."), ('Buedbidden', 'baignoire', 'baignoire', '', ''),
@@ -76,7 +77,7 @@ CARTES = [('Dësch', 'table', 'table', 'eisen neien Dësch huet nonzénghonnert 
 CARTES[8] = ('Këscht', 'caisse', lambda x, y, t: L.carton(x, y, t), 'dës Këscht léisst sech net gutt droen, et ass keng Upak drun', "Cette caisse n'est pas facile à porter, elle n'a pas de poignée.")
 CARTES[10] = ('Spigel', 'miroir', lambda x, y, t: f'<g transform="translate({x} {y})">' + L.pose(L.rond(0, 0, 34, 46), '#A56B3C') + L.pose(L.rond(0, 0, 27, 39), '#CFE9F5') + L.plat('M-14-18L6-34L14-30L-16 2Z', '#fff', .8) + '</g>', "d'Kanner hunn um Späicher e blanne Spigel fonnt", 'Les enfants ont trouvé un miroir terni au grenier.')
 adultes.OBJETS.update(table='#8A5433', chaise='#B31224', armoire='#7A4B2E', lit='#6B3F9A', canape='#2F7F4C', lampe='#C98A1B', fenetre='#2F7F8C', porte='#8A5433', douche='#0E5C73', billets='#2F7F4C')
-pages += douze('la maison', CARTES, 'stad veianen pafendall haff_reimech'.split())
+pages += G.oie('le déménagement', CARTES, [(b, c) for _, b, c in SMS], ['Les amis portent les cartons !', "L'armoire ne passe pas la porte.", "L'ascenseur fonctionne.", 'Vous cherchez la clé.'], 'pafendall_commun')
 
 # 11 le plan
 PIECES = [('le séjour', 'dobannen an der Stuff steet en neie Schaf', 'Il y a une nouvelle armoire.'), ('la cuisine', 'de Krunn an der Kichen drëpst', 'Le robinet goutte.'), ('la salle de bains', "am Buedzëmmer mussen d'Plättercher nei gefout ginn", 'Il faut refaire les joints du carrelage.'), ('la chambre', 'an hirer Schlofkummer hänke fromm Biller', 'Des images pieuses y sont accrochées.'),
@@ -121,7 +122,7 @@ pages.append(promo('a2-n04', 'esch_sauer_haut', "Écrivez au<br>propriétaire.",
     "<p>Le robinet goutte, l'évier penche. Soyez clair :</p><p><b class=\"lb\">" + PHRASE + '</b></p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 13, PHRASE,
     '<p><b>Le mois prochain :</b> Sport</p><p>famibelle.github.io/LuxKeyb</p>'))
 D = lambda x: x and x + '_commun'
-SUITE = [(D(a), b) for a, b in [('', ''), ('', ''), ('pafendall', 'Écrire'), ('esch_sauer', 'Lire'), ('', 'Visiter'), ('nei_breck', 'Comprendre'), ('stad', 'Conjuguer'), ('ansebuerg', 'Sortir'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [(D(a), b) for a, b in [('', ''), ('', ''), ('pafendall', 'Écrire'), ('esch_sauer', 'Lire'), ('', 'Visiter'), ('nei_breck', 'Comprendre'), ('stad', 'Conjuguer'), ('ansebuerg', 'Sortir'), ('', 'Jouer'), ('', 'Réviser'),
          ('belval', 'Associer'), ('esch_sauer', 'Lire'), ('musel', 'Raconter'), ('stad', 'Jouer'), ('esch_sauer', 'Découvrir'), ('esch_sauer', '')]]
 ecrire(ICI, pages, 'Wuertschatz A2, n° 4', SUITE, 'a2')
 garde_fou(ICI)

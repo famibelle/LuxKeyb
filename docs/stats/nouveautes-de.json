@@ -1,9 +1,75 @@
 {
  "genere_le": "2026-12-27",
- "derniere_version": "76.0.0",
+ "derniere_version": "77.1.0",
  "derniere_date": "2026-12-27",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "77.1.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Ein Satz auf der Rückseite Ihrer Karten",
+       "texte": "Drehen Sie eine Karte um und lesen Sie das Wort in einem luxemburgischen Satz. Gibt es eine Übersetzung, steht sie direkt darunter, in der Sprache der App. Das Wort ist unterstrichen, damit Sie es auf einen Blick finden."
+      },
+      {
+       "titre": "Auch im vollständigen Eintrag",
+       "texte": "Das Wort ist in allen Beispielsätzen unterstrichen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.1.0"
+  },
+  {
+   "version": "77.0.0",
+   "date": "2026-12-27",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Ein neues Spiel, Fuedem",
+       "texte": "Buchstaben liegen im Kreis auf einer Schiefertafel. Ziehen Sie den Finger von einem zum anderen, um die versteckten Wörter zu schreiben: Ihre Bedeutung steht immer da, das luxemburgische Wort finden Sie."
+      },
+      {
+       "titre": "Drei Stufen",
+       "texte": "Vier Wörter mit fünf Buchstaben zum Einstieg, fünf Wörter mit sechs Buchstaben, dann sechs Wörter mit sieben Buchstaben. Das längste braucht alle Buchstaben."
+      },
+      {
+       "titre": "Spielen Sie in Ihrem Tempo",
+       "texte": "Ein Fehler kostet nichts. „Hinweis“ schreibt einen Buchstaben, „Mischen“ ändert die Reihenfolge, so oft Sie möchten. Ohne Hinweis gewinnen Sie drei Sterne."
+      },
+      {
+       "titre": "Zusätzliche Karten",
+       "texte": "Jedes gefundene Wort kommt in Ihre Sammlung, auch wenn es nicht gesucht war."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_fuedem_7700.png",
+     "alt": "Drei Bildschirme des Spiels Fuedem. 1. Das Spielfeld auf der Stufe Leicht: Reihen leerer Felder, die Bedeutung „3 lettres : roue, vélo“ und sechs Holzbuchstaben im Kreis auf einer Schiefertafel. 2. Ein goldener Faden verbindet S, A, N und D, im Band steht SAND. 3. Die Stufe Schwer: sechs gesuchte Wörter und sieben Buchstaben auf der Tafel.",
+     "legende": "In Fuedem verbinden Sie die Buchstaben mit dem Finger zu dem Wort, dessen Bedeutung angezeigt wird."
+    }
+   ],
+   "image": "Screenshots/lux_fuedem_7700.png",
+   "image_alt": "Drei Bildschirme des Spiels Fuedem. 1. Das Spielfeld auf der Stufe Leicht: Reihen leerer Felder, die Bedeutung „3 lettres : roue, vélo“ und sechs Holzbuchstaben im Kreis auf einer Schiefertafel. 2. Ein goldener Faden verbindet S, A, N und D, im Band steht SAND. 3. Die Stufe Schwer: sechs gesuchte Wörter und sieben Buchstaben auf der Tafel.",
+   "image_legende": "In Fuedem verbinden Sie die Buchstaben mit dem Finger zu dem Wort, dessen Bedeutung angezeigt wird.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v77.0.0"
+  },
   {
    "version": "76.0.0",
    "date": "2026-12-27",
@@ -98,74 +164,6 @@
    "image_alt": "Drei bewegte Ansichten der Reisekarte nebeneinander. 1. Die Mosel: ein Lastkahn fährt den Fluss hinunter, an den Rebzeilen und den Etappen Haff Réimech, Gréiwemaacher und Wuermeldeng vorbei. 2. Die Stadt: die Tram überquert die Rout Bréck, verschwindet hinter dem Etappenstein und kommt auf der anderen Seite wieder heraus. 3. Das Mëllerdall: das Telefon wird geschüttelt, und ein Schwarm Blätter weht über den Wald bei den Etappen Bäerdref, Hohllay und Kallektuffquell.",
    "image_legende": "Auf der Reisekarte fährt der Lastkahn die Mosel hinunter, die Tram überquert die Rout Bréck, und ein Schütteln des Telefons wirbelt Blätter auf.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.16.0"
-  },
-  {
-   "version": "75.15.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Die Reise führt durch ein echtes Land",
-       "texte": "Der Weg in Mäi Lëtzebuergesch ist keine Reihe von Kreisen auf pastellfarbenem Grund mehr, sondern eine Karte. Ein Erdpfad steigt durch den Wald, jede Etappe trägt den Namen eines Ortes in Luxemburg, und jede Region hat ihre eigene Landschaft: die Buchen des Guttlands, die Schluchten des Mëllerdalls, die Tannen des Éisleks, die Rebzeilen an der Mosel, die rote Erde des Minett und die Dächer der Stadt."
-      },
-      {
-       "titre": "Flüsse, Brücken und Talsperren",
-       "texte": "Eisch, Ernz, Sauer, Mosel und Alzette fließen über die Karte, und überall, wo der Weg sie kreuzt, liegt eine Holzbrücke. Den Stauséi hält seine Talsperre wie in Esch-Sauer, die Our die von Vianden."
-      },
-      {
-       "titre": "Der Ort vor der Nummer",
-       "texte": "Unter der Karte steht jetzt „Etappe 12 · Mëllerdall“, dann der Name des Ortes, dann das Spiel. Auch die Übersichtskarte in Mäi Lëtzebuergesch nennt den Ort."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_carte.png",
-     "alt": "Drei Bilder. 1. „Vorher“: der Bildschirm „Meine Reise“, graue und grüne Kreise, durch Punkte verbunden, auf blassgrünem Grund, ohne Ortsnamen, und die Karte darunter mit „STUFE 12 VON 36“ und dem Spiel Zuelwuert. 2. „Jetzt“: derselbe Bildschirm als Landkarte, ein Erdpfad steigt durch den Wald, ein Spielstein je Etappe mit dem Namen seines Ortes darunter (Klierf, Veianen, Schéissendëmpel), ein Fluss, eine Holzbrücke, das Holzschild „ÉISLEK“, und die Karte mit „ETAPPE 12 · MËLLERDALL“ und dem Ort „Schéissendëmpel“. 3. „Die Sauer und ihre Talsperre“: ein Ausschnitt der Karte im Éislek, der Fluss von zwei Brücken überquert, der Stauséi von seiner Staumauer gehalten, und die Etappen Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall und Conzefenn.",
-     "legende": "Der Weg in Mäi Lëtzebuergesch ist zu einer Karte Luxemburgs geworden, mit seinen Orten, Wäldern, Weinbergen, Flüssen und Talsperren."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_carte.png",
-   "image_alt": "Drei Bilder. 1. „Vorher“: der Bildschirm „Meine Reise“, graue und grüne Kreise, durch Punkte verbunden, auf blassgrünem Grund, ohne Ortsnamen, und die Karte darunter mit „STUFE 12 VON 36“ und dem Spiel Zuelwuert. 2. „Jetzt“: derselbe Bildschirm als Landkarte, ein Erdpfad steigt durch den Wald, ein Spielstein je Etappe mit dem Namen seines Ortes darunter (Klierf, Veianen, Schéissendëmpel), ein Fluss, eine Holzbrücke, das Holzschild „ÉISLEK“, und die Karte mit „ETAPPE 12 · MËLLERDALL“ und dem Ort „Schéissendëmpel“. 3. „Die Sauer und ihre Talsperre“: ein Ausschnitt der Karte im Éislek, der Fluss von zwei Brücken überquert, der Stauséi von seiner Staumauer gehalten, und die Etappen Veianen, Klierf, Esch-Sauer, Stauséi, Ourdall und Conzefenn.",
-   "image_legende": "Der Weg in Mäi Lëtzebuergesch ist zu einer Karte Luxemburgs geworden, mit seinen Orten, Wäldern, Weinbergen, Flüssen und Talsperren.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.15.0"
-  },
-  {
-   "version": "75.14.0",
-   "date": "2026-12-26",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Das Wort des Tages öffnet seine Karte",
-       "texte": "Ist die Tüte aufgerissen, zeigt ein Tippen auf die Karte des Tageswortes die gewonnene Karte in groß, neigbar wie im Kartenheft, statt das Wörterbuch zu öffnen. Bedeutung, Beispielsatz und der Link zum offiziellen Wörterbuch stehen auf der Rückseite."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_mot_du_jour_carte.png",
-     "alt": "Zwei Bildschirme nebeneinander. 1. Der Startbildschirm: die Karte „WORT DES TAGES“ zeigt das Miniaturbild der gewonnenen Karte, das Wort „uleeën“, seine Bedeutung „aménager, établir, placer“, den Beispielsatz und den Link „Karte „uleeën“ öffnen“. 2. Derselbe Bildschirm nach dem Antippen: die Karte ist groß geöffnet, mit ihrer Landschaft, dem Wort auf einem Schild, ihrer Bedeutung, „IM WORT DES TAGES GEFUNDEN“ und einer Schaltfläche „Teilen“.",
-     "legende": "Ist die Tüte aufgerissen, öffnet ein Tippen auf die Karte des Tageswortes die gewonnene Karte selbst."
-    }
-   ],
-   "image": "Screenshots/lux_mot_du_jour_carte.png",
-   "image_alt": "Zwei Bildschirme nebeneinander. 1. Der Startbildschirm: die Karte „WORT DES TAGES“ zeigt das Miniaturbild der gewonnenen Karte, das Wort „uleeën“, seine Bedeutung „aménager, établir, placer“, den Beispielsatz und den Link „Karte „uleeën“ öffnen“. 2. Derselbe Bildschirm nach dem Antippen: die Karte ist groß geöffnet, mit ihrer Landschaft, dem Wort auf einem Schild, ihrer Bedeutung, „IM WORT DES TAGES GEFUNDEN“ und einer Schaltfläche „Teilen“.",
-   "image_legende": "Ist die Tüte aufgerissen, öffnet ein Tippen auf die Karte des Tageswortes die gewonnene Karte selbst.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v75.14.0"
   }
  ]
 }

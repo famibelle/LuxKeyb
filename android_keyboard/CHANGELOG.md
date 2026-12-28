@@ -9,6 +9,22 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [77.1.0] - 2026-12-27
+
+### ✨ Améliorations
+
+- **Une phrase au dos de vos cartes** : retournez une carte, vous y lisez le mot dans une phrase en luxembourgeois. Quand une traduction existe, elle s'affiche juste en dessous, dans la langue de l'application. Le mot est souligné pour le repérer d'un coup d'œil.
+- **La fiche complète aussi** : le mot est souligné dans toutes ses phrases d'exemple.
+
+## [77.0.0] - 2026-12-27
+
+### ✨ Nouveautés
+
+- **Un nouveau jeu, Fuedem** : des lettres sont posées en rond sur une ardoise. Glissez le doigt de l'une à l'autre pour écrire les mots cachés : leur sens est toujours affiché, à vous de retrouver le mot luxembourgeois.
+- **Trois niveaux** : quatre mots avec cinq lettres pour commencer, cinq mots avec six lettres, puis six mots avec sept lettres. Le plus long utilise toutes les lettres.
+- **Jouez à votre rythme** : une erreur ne coûte rien. « Indice » écrit une lettre, « Mélanger » change l'ordre, aussi souvent que vous voulez. Sans indice, vous gagnez trois étoiles.
+- **Des cartes en plus** : chaque mot trouvé rejoint votre carnet, même s'il n'était pas demandé.
+
 ## [76.0.0] - 2026-12-27
 
 ### ✨ Nouveautés
