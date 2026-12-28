@@ -1217,7 +1217,7 @@
     <string name="chemin_objectif_simple">Objectif : une partie, avec au moins une étoile.</string>
     <string name="chemin_ferme">Gagnez une étoile au niveau %d pour ouvrir celui-ci.</string>
     <string name="chemin_jouer">Jouer</string>
-    <string name="chemin_rejouer">Rejouer pour plus d\'étoiles</string>
+    <string name="chemin_rejouer">Rejouer</string>
     <string name="chemin_pour_souffler">🍃 pour souffler</string>
     <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
     <string name="chemin_monde_ferme">%1$s · s\'ouvre après le niveau %2$d</string>

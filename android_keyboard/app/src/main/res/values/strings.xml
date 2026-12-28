@@ -1226,7 +1226,7 @@
     <string name="chemin_objectif_simple">Goal: one game, with at least one star.</string>
     <string name="chemin_ferme">Win a star on level %d to open this one.</string>
     <string name="chemin_jouer">Play</string>
-    <string name="chemin_rejouer">Play again for more stars</string>
+    <string name="chemin_rejouer">Replay</string>
     <string name="chemin_pour_souffler">🍃 a breather</string>
     <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
     <string name="chemin_monde_ferme">%1$s · opens after level %2$d</string>

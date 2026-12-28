@@ -1217,7 +1217,7 @@
     <string name="chemin_objectif_simple">Zil: eng Partie, mat mindestens engem Stär.</string>
     <string name="chemin_ferme">Gewannt e Stär um Niveau %d, fir dësen opzemaachen.</string>
     <string name="chemin_jouer">Spillen</string>
-    <string name="chemin_rejouer">Nach eng Kéier spille fir méi Stären</string>
+    <string name="chemin_rejouer">Nach emol</string>
     <string name="chemin_pour_souffler">🍃 fir ze verschnaufen</string>
     <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
     <string name="chemin_monde_ferme">%1$s · geet op nom Niveau %2$d</string>

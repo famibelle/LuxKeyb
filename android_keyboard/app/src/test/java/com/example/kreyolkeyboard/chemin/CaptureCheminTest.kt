@@ -67,8 +67,8 @@ class CaptureCheminTest {
         assertEquals(12, Chemin.actuel(ctx))
 
         val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
-        // Le voyage est la page de « Mäi Lëtzebuergesch », sous la bande du
-        // niveau : c'est cet onglet qui le porte, plus le hub des jeux.
+        // Le voyage est la page de « Mäi Lëtzebuergesch », sans rien
+        // au-dessus : c'est cet onglet qui le porte, plus le hub des jeux.
         val onglet = SettingsActivity.StatsFragment()
         activite.supportFragmentManager.beginTransaction()
             .add(android.R.id.content, onglet, "stats").commitNow()

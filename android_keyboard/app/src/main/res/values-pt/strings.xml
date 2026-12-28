@@ -1217,7 +1217,7 @@
     <string name="chemin_objectif_simple">Objetivo: uma partida, com pelo menos uma estrela.</string>
     <string name="chemin_ferme">Ganhe uma estrela no nível %d para abrir este.</string>
     <string name="chemin_jouer">Jogar</string>
-    <string name="chemin_rejouer">Jogar de novo para mais estrelas</string>
+    <string name="chemin_rejouer">Repetir</string>
     <string name="chemin_pour_souffler">🍃 para respirar</string>
     <string name="chemin_monde">%1$s · ★ %2$d / %3$d</string>
     <string name="chemin_monde_ferme">%1$s · abre depois do nível %2$d</string>
