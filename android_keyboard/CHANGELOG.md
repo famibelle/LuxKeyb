@@ -9,6 +9,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [77.2.0] - 2026-12-28
+
+### ✨ Nouveautés
+
+- **Votre voyage prend toute la page** : la carte des étapes s'ouvre maintenant dans « Mäi Lëtzebuergesch », votre niveau du moment sur une bande au-dessus d'elle. Vos chiffres, le mot du jour et vos listes de mots restent à portée, derrière la bande.
+- **La carte passe à la nuit en même temps que vous** : à la tombée du jour, le paysage s'éteint, les buses vont dormir et des vers luisants s'allument au bord du sentier. Le chemin déjà parcouru s'éclaire de petites lanternes, l'étape du moment brille comme une lampe, la ville allume ses fenêtres et la lune court sur l'eau. L'heure suit celle du pays : la nuit tombe vers 17 h 15 à la mi-décembre et vers 21 h 30 à la mi-juin.
+
+### 🐛 Corrections
+
+- **Un niveau lancé depuis la carte garde sa difficulté** : ouvert depuis le voyage, le jeu partait parfois sans son objectif et ne rendait pas ses étoiles.
+- **Ce qui bouge sur la carte est à sa place** : les buses, les bateaux et les reflets de l'eau étaient dessinés un peu trop haut par rapport au paysage.
+
 ## [77.1.0] - 2026-12-27
 
 ### ✨ Améliorations
