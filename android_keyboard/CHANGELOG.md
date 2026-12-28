@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [78.1.0] - 2026-12-28
+
+### ✨ Nouveautés
+
+- **Cinq bêtes du pays sur la carte du voyage** : une par région, chacune chez elle. La buse tourne au-dessus des champs du Guttland, le martin-pêcheur file au ras de la rivière du Mëllerdall puis va se poser, la demoiselle tient sa place en l'air au bord du Stauséi, le machaon monte et descend sur les coteaux de la Moselle, l'hirondelle sabre l'air au-dessus du Minett et des toits de la ville. La nuit, elles dorment.
+- **La forêt est enfin une forêt** : dense, la canopée fermée, comme celles d'ici. Le sentier, l'eau et les noms de lieux gardent leur place au clair.
+
 ## [78.0.0] - 2026-12-28
 
 ### ✨ Nouveautés

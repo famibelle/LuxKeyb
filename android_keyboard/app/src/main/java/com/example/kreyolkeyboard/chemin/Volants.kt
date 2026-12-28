@@ -520,6 +520,17 @@ internal class Volants(private val d: Float) {
         fun angle(dx: Float, dy: Float): Float =
             Math.toDegrees(atan2(dy, dx).toDouble()).toFloat()
 
+        /**
+         * La rotation à donner à une bête pour qu'elle aille vers
+         * ([dx], [dy]).
+         *
+         * Toutes sont dessinées la tête en haut, c'est-à-dire vers les y
+         * négatifs ; le quart de tour est ce qui sépare cet axe-là de celui
+         * de [angle], qui part vers la droite. Sans lui, elles volent de
+         * travers, ce qui ne se voit qu'une fois posées sur la carte.
+         */
+        fun cap(dx: Float, dy: Float): Float = angle(dx, dy) + 90f
+
         /** De [a] vers [b] par le plus court chemin. */
         fun tourner(a: Float, b: Float, u: Float): Float {
             val ecart = ((b - a) % 360f + 540f) % 360f - 180f

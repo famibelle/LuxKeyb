@@ -716,6 +716,10 @@ class VueChemin(context: Context) : View(context) {
             val y = centreY(i)
             if (y < vue.top - pas * 1.5f || y > vue.bottom + pas * 1.5f) continue
             val x = centreX(i)
+            if (couvert(niveaux[i].monde) == Couvert.FORET) {
+                foretDense(canvas, i, y)
+                continue
+            }
             for (k in 0 until 12) {
                 // Huit touffes serrées aux deux bords, en deux rangs qui se
                 // recouvrent pour que la forêt s'y ferme, six au large.
@@ -746,7 +750,7 @@ class VueChemin(context: Context) : View(context) {
                 if (kotlin.math.abs(cx - xDuSentier(cy)) < r + sentier / 2 + 30f * d) continue
                 if (dansLEau(cx, cy, r)) continue
                 when (couvert(niveaux[i].monde)) {
-                    Couvert.FORET -> touffe(canvas, cx, cy, r, i, k)
+                    Couvert.FORET -> Unit
                     // Un arbre sur quatre reste, dans la vigne comme en ville :
                     // ni l'une ni l'autre n'est rase.
                     Couvert.VIGNE ->
@@ -884,6 +888,74 @@ class VueChemin(context: Context) : View(context) {
     }
 
     /** Un houppier : quelques disques en grappe, son ombre portée dessous. */
+    /**
+     * La forêt d'ici : dense, et la canopée fermée.
+     *
+     * Elle ne se sème pas en bosquets posés sur une prairie, qui se lisaient
+     * comme un verger : les houppiers viennent sur une grille brouillée de
+     * neuf colonnes par trois rangs et par niveau, assez larges pour se
+     * toucher, et c'est leur recouvrement qui ferme le couvert. Le rang du
+     * dehors déborde l'écran des deux côtés, sans quoi la forêt s'arrêterait
+     * net sur un arbre entier.
+     *
+     * Trois choses restent dégagées, et elles seules : le couloir du sentier
+     * (un houppier dessus efface la route et le nom du lieu avec elle),
+     * l'eau, et ce que la couche du dessus doit pouvoir montrer.
+     */
+    private fun foretDense(canvas: Canvas, i: Int, y: Float) {
+        val colonnes = 9
+        val rangs = 4
+        // Le sous-bois d'abord : sans lui, le sol clair se voit entre les
+        // houppiers et la forêt redevient un verger. Une touffe sur deux
+        // suffit, large, puisqu'il ne s'agit que de teindre le dessous.
+        bosquet.color = sousBois(i)
+        for (c in 0 until colonnes) {
+            for (rang in 0 until rangs) {
+                if ((c + rang) % 2 != 0) continue
+                val k = c * rangs + rang
+                val cx = foretX(i, c, colonnes, k)
+                val cy = foretY(i, y, rang, rangs, k)
+                val r = (15f + alea(i, 600 + k) * 13f) * d
+                if (degage(cx, cy, r * 1.9f)) continue
+                canvas.drawCircle(cx, cy, r * 1.9f, bosquet)
+            }
+        }
+        for (c in 0 until colonnes) {
+            for (rang in 0 until rangs) {
+                val k = c * rangs + rang
+                val cx = foretX(i, c, colonnes, k)
+                val cy = foretY(i, y, rang, rangs, k)
+                val r = (15f + alea(i, 600 + k) * 13f) * d
+                if (degage(cx, cy, r)) continue
+                touffe(canvas, cx, cy, r, i, k)
+            }
+        }
+    }
+
+    private fun foretX(i: Int, c: Int, colonnes: Int, k: Int): Float =
+        width * (-0.06f + 1.12f * (c + 0.12f + 0.76f * alea(i, 400 + k)) / colonnes)
+
+    private fun foretY(i: Int, y: Float, rang: Int, rangs: Int, k: Int): Float =
+        y - pas * ((rang + 0.1f + 0.8f * alea(i, 500 + k)) / rangs)
+
+    /** Ce qui ne se boise pas : le couloir du sentier et l'eau. */
+    private fun degage(cx: Float, cy: Float, r: Float): Boolean =
+        kotlin.math.abs(cx - xDuSentier(cy)) < r + sentier / 2 + 14f * d || dansLEau(cx, cy, r)
+
+    /**
+     * Le dessous du couvert : la teinte la plus sombre de la région, encore
+     * assombrie d'un cinquième. C'est l'ombre portée de la canopée sur le
+     * sol, pas une couleur de feuille.
+     */
+    private fun sousBois(i: Int): Int {
+        val c = feuillages(i)[2]
+        return Color.rgb(
+            (Color.red(c) * 0.78f).toInt(),
+            (Color.green(c) * 0.80f).toInt(),
+            (Color.blue(c) * 0.76f).toInt()
+        )
+    }
+
     private fun touffe(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
         bosquet.color = ombreFeuillage
         canvas.drawCircle(cx + 1.5f * d, cy + 3f * d, r, bosquet)
@@ -1106,10 +1178,14 @@ class VueChemin(context: Context) : View(context) {
             if (k < 0 || k >= niveaux.size) continue
             val cy = centreY(k)
             val dx = x - centreX(k)
-            // Le jeton, puis l'étiquette du nom, large d'un quart d'écran.
+            // Le jeton, puis les étoiles et l'étiquette du nom. La boîte
+            // de l'étiquette couvre le plus long des noms du voyage
+            // (« Schéissendëmpel ») et rien de plus : à un quart d'écran de
+            // demi-largeur, elle interdisait la moitié de la carte et le
+            // martin-pêcheur ne sortait jamais.
             if (dx * dx + (y - cy) * (y - cy) < (rayon * 1.2f) * (rayon * 1.2f)) return true
-            if (y > cy + rayon && y < cy + rayon + 46f * d &&
-                kotlin.math.abs(dx) < width * 0.26f
+            if (y > cy + rayon && y < cy + rayon + 42f * d &&
+                kotlin.math.abs(dx) < width * 0.16f
             ) return true
         }
         for (ordinal in Chemin.Monde.values().indices) {
