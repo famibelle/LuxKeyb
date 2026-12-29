@@ -1190,7 +1190,6 @@
     <string name="ecouter_prix">🔊 Listen: the word will be worth 1 point</string>
     <string name="ecouter_encore">🔊 Listen again</string>
     <string name="ecouter_libre">🔊 Listen to the sentence</string>
-    <string name="ecouter_hors_ligne">🔊 Listen: connection needed</string>
     <string name="ecouter_compte">🔊 Sentence played: 1 point</string>
     <string name="ecouter_regle">Listen: 🔊 plays the whole sentence, including the word you are looking for. That word is then worth 1 point, with no joker or surprise bonus. Your streak stays where it is, and you still win the card. Once you have found the answer, listen as often as you like. The first time you play a sentence, you need a connection; after that, it plays without one.</string>
     <string name="maitrise_titre">🏆 Learnt!</string>

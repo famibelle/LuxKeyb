@@ -10173,26 +10173,25 @@ class SettingsActivity : AppCompatActivity() {
         /**
          * Les deux 🔊 : l'aide sous les tuiles tant qu'on cherche, l'écoute
          * libre à côté de la phrase après. Sans réseau, une phrase jamais
-         * écoutée ne peut pas se lire : le bouton le dit au lieu d'un prix.
+         * écoutée ne peut pas se lire : pas de bouton.
          */
         private fun majEcouter() {
             val ctx = context ?: return
             val son = sonEnCours()
-            btnEcouter.visibility = if (son != null && !answered) View.VISIBLE else View.GONE
-            btnEcouterPause.visibility = if (son != null && answered) View.VISIBLE else View.GONE
-            if (son == null) return
-            val possible = enLigne || com.example.kreyolkeyboard.carnet.FicheComplete.phraseGardee(ctx, son)
+            val possible = son != null && (enLigne || com.example.kreyolkeyboard.carnet.FicheComplete.phraseGardee(ctx, son))
+            btnEcouter.visibility = if (possible && !answered) View.VISIBLE else View.GONE
+            btnEcouterPause.visibility = if (possible && answered) View.VISIBLE else View.GONE
+            if (!possible) return
             btnEcouter.text = getString(when {
-                !possible -> R.string.ecouter_hors_ligne
                 memoire.ecoute -> R.string.ecouter_encore
                 // Après un essai, le mot ne rapporte déjà plus de point : rien à payer.
                 memoire.essais.isNotEmpty() -> R.string.ecouter_libre
                 else -> R.string.ecouter_prix
             })
-            btnEcouterPause.text = if (possible) "🔊 " + getString(R.string.fiche_ecouter) else getString(R.string.ecouter_hors_ligne)
+            btnEcouterPause.text = "🔊 " + getString(R.string.fiche_ecouter)
             listOf(btnEcouter, btnEcouterPause).forEach {
                 it.alpha = 1f
-                TableDeJeu.peindreJoker(it, possible, couleurJeu)
+                TableDeJeu.peindreJoker(it, true, couleurJeu)
             }
         }
 
@@ -11083,7 +11082,7 @@ class SettingsActivity : AppCompatActivity() {
                     gravity = Gravity.CENTER_VERTICAL
                     setPadding(0, if (i == 0) 0 else (12 * d).toInt(), 0, 0)
                     addView(ligne, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-                    q.son?.let {
+                    q.son?.takeIf { enLigne || com.example.kreyolkeyboard.carnet.FicheComplete.phraseGardee(ctx, it) }?.let {
                         addView(
                             com.example.kreyolkeyboard.carnet.FicheComplete.ecouterPhrase(dc, it, couleurJeu),
                             LinearLayout.LayoutParams((40 * d).toInt(), (40 * d).toInt()).apply { marginStart = (8 * d).toInt() }

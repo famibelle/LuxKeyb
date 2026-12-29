@@ -97,8 +97,8 @@
 <button type="button" class="theme-toggle fixed" aria-label="Changer de thème">🌙</button>
 <h1>Politique de Confidentialité - Lëtzebuergesch Clavier</h1>
 <p><strong>Date d'entrée en vigueur :</strong> 19 septembre 2025<br>
-<strong>Dernière mise à jour :</strong> 15 décembre 2026<br>
-<strong>Version :</strong> 3.7 (l'éditeur devient LuxKeyb asbl)<br>
+<strong>Dernière mise à jour :</strong> 29 décembre 2026<br>
+<strong>Version :</strong> 3.8 (le 🔊 arrive dans le jeu Wuertlück)<br>
 <strong>Application :</strong> Lëtzebuergesch Clavier<br>
 <strong>Nom du package :</strong> com.potomitan.luxkeyboard</p>
 <hr>
@@ -134,7 +134,7 @@
 <h2>🔒 Résumé Data Safety Google Play</h2>
 <p><strong>Cette section remplit les exigences de sécurité des données du Google Play Store et fournit un aperçu complet de nos pratiques.</strong></p>
 <h3>✅ Résumé de la Collecte de Données</h3>
-<p><strong>Nous, éditeur de l'application, ne recevons aucune donnée personnelle.</strong> Ce que vous tapez n'est ni collecté, ni partagé, ni transmis. <strong>Une seule donnée quitte le téléphone : votre voix, quand vous utilisez la dictée.</strong> Elle part directement vers l'Université du Luxembourg pour être transcrite, sans passer par nous (voir <a href="#dictee-vocale">🎙️ La dictée vocale</a>). Le bouton 🔊 du carnet télécharge des enregistrements publics sur lod.lu, sans rien envoyer de vous (voir <a href="#sons-lod">🔊 Les enregistrements du dictionnaire</a>).</p>
+<p><strong>Nous, éditeur de l'application, ne recevons aucune donnée personnelle.</strong> Ce que vous tapez n'est ni collecté, ni partagé, ni transmis. <strong>Une seule donnée quitte le téléphone : votre voix, quand vous utilisez la dictée.</strong> Elle part directement vers l'Université du Luxembourg pour être transcrite, sans passer par nous (voir <a href="#dictee-vocale">🎙️ La dictée vocale</a>). Le bouton 🔊 du carnet et du jeu Wuertlück télécharge des enregistrements publics sur lod.lu, sans rien envoyer de vous (voir <a href="#sons-lod">🔊 Les enregistrements du dictionnaire</a>).</p>
 <table>
 <thead>
 <tr>
@@ -253,14 +253,14 @@
 <li><strong>Chiffrement au repos :</strong> Non applicable (aucun stockage de données sur nos serveurs)</li>
 <li><strong>Suppression des données :</strong> Non applicable (aucune donnée collectée à supprimer)</li>
 <li><strong>Privacy by Design :</strong> L'architecture de l'app empêche toute collecte de données par conception</li>
-<li><strong>Fonctionnement hors ligne :</strong> La frappe, les suggestions, le correcteur et les jeux fonctionnent entièrement sans Internet. Seules la dictée vocale et la première écoute d'un 🔊 en ont besoin</li>
+<li><strong>Fonctionnement hors ligne :</strong> La frappe, les suggestions, le correcteur et les jeux fonctionnent sans Internet. Seules la dictée vocale et la première écoute d'un 🔊, dans le carnet ou dans le jeu Wuertlück, en ont besoin</li>
 <li><strong>Aucun suivi tiers :</strong> Pas d'analytics, pas de SDK publicitaires</li>
 <li><strong>Aucun serveur backend :</strong> Nous n'avons aucune infrastructure collectant ou stockant des données utilisateur. La dictée est traitée par le serveur de l'Université du Luxembourg, pas par un serveur à nous</li>
 <li><strong>Sandbox Android :</strong> L'app fonctionne dans le bac à sable Android avec permissions restreintes</li>
 <li><strong>Audit du code :</strong> Code open source disponible pour examen de sécurité</li>
 </ul>
 <h3>🛡️ Services et SDK Tiers</h3>
-<p><strong>Nous n'utilisons que deux services extérieurs, chacun pour une seule fonction : LuxASR, de l'Université du Luxembourg, pour la dictée vocale, et lod.lu pour le 🔊 du carnet, qui ne reçoit que la demande d'un enregistrement.</strong> LuxASR ne reçoit que votre voix, et seulement quand vous appuyez sur le micro. Aucun autre service tiers n'est utilisé. Spécifiquement :</p>
+<p><strong>Nous n'utilisons que deux services extérieurs, chacun pour une seule fonction : LuxASR, de l'Université du Luxembourg, pour la dictée vocale, et lod.lu pour le 🔊 du carnet et du jeu Wuertlück, qui ne reçoit que la demande d'un enregistrement.</strong> LuxASR ne reçoit que votre voix, et seulement quand vous appuyez sur le micro. Aucun autre service tiers n'est utilisé. Spécifiquement :</p>
 <ul>
 <li>❌ Pas de services d'analytics (Google Analytics, Firebase Analytics, etc.)</li>
 <li>❌ Pas de réseaux publicitaires (AdMob, Facebook Audience Network, etc.)</li>
@@ -406,7 +406,7 @@
 <hr>
 <p><a id="sons-lod"></a></p>
 <h2>🔊 Les enregistrements du dictionnaire (lod.lu)</h2>
-<p>Dans la fiche d'un mot du carnet, le bouton 🔊 fait entendre le mot ou une phrase d'exemple. Ce sont les enregistrements du Lëtzebuerger Online Dictionnaire (LOD), le dictionnaire officiel du Zenter fir d'Lëtzebuerger Sprooch.</p>
+<p>Dans la fiche d'un mot du carnet, le bouton 🔊 fait entendre le mot ou une phrase d'exemple. Dans le jeu Wuertlück, il lit la phrase à compléter. Ce sont les enregistrements du Lëtzebuerger Online Dictionnaire (LOD), le dictionnaire officiel du Zenter fir d'Lëtzebuerger Sprooch.</p>
 <h3>Ce qui est demandé</h3>
 <p>Quand vous touchez 🔊, le téléphone télécharge l'enregistrement sur <code>lod.lu</code>, en connexion chiffrée. Rien de vous n'est envoyé : ni ce que vous tapez, ni votre carnet, ni votre voix. Le site reçoit seulement ce que reçoit tout site web consulté : l'adresse IP de la connexion et le nom du fichier demandé, c'est-à-dire le mot ou la phrase écoutés. La demande ne porte ni identifiant, ni cookie, ni le modèle de votre téléphone.</p>
 <h3>Quand</h3>
@@ -505,8 +505,8 @@
 <strong>Emplacement des données :</strong> La voix est envoyée en direct à l'Université du Luxembourg pour transcription, jamais stockée sur le téléphone</p>
 <h3>5️⃣ INTERNET et ACCESS_NETWORK_STATE (Automatiques, sans invite)</h3>
 <p><strong>Ce qu'elles font :</strong> INTERNET ouvre la connexion de la dictée et télécharge les enregistrements du 🔊 ; ACCESS_NETWORK_STATE dit si un réseau est disponible<br>
-<strong>Pourquoi nous en avons besoin :</strong> Pour la dictée vocale et le 🔊 du carnet. Sans réseau, le micro apparaît barré et un 🔊 pas encore écouté apparaît grisé, au lieu de vous faire attendre pour rien<br>
-<strong>Impact sur la vie privée :</strong> Deux connexions possibles, toutes deux après un geste de votre part : <code>luxasr.uni.lu</code> quand vous dictez, <code>lod.lu</code> quand vous touchez le 🔊 d'un son pas encore écouté. Ni la frappe, ni les suggestions, ni le correcteur, ni les jeux n'utilisent le réseau<br>
+<strong>Pourquoi nous en avons besoin :</strong> Pour la dictée vocale et le 🔊 du carnet et du jeu Wuertlück. Sans réseau, le micro apparaît barré et un 🔊 pas encore écouté apparaît grisé dans le carnet, ou disparaît dans le jeu, au lieu de vous faire attendre pour rien<br>
+<strong>Impact sur la vie privée :</strong> Deux connexions possibles, toutes deux après un geste de votre part : <code>luxasr.uni.lu</code> quand vous dictez, <code>lod.lu</code> quand vous touchez le 🔊 d'un son pas encore écouté. Ni la frappe, ni les suggestions, ni le correcteur n'utilisent le réseau, et les jeux ne s'en servent que pour ce 🔊<br>
 <strong>Ce qu'elles NE PEUVENT PAS faire :</strong> Envoyer ce que vous tapez : le code qui gère la frappe ne contient aucun envoi réseau, ce que le code source public permet de vérifier<br>
 <strong>Contrôle utilisateur :</strong> Ne pas utiliser la dictée ni le 🔊 suffit : aucune connexion n'est alors ouverte<br>
 <strong>Emplacement des données :</strong> Aucune donnée n'est envoyée en dehors de la voix dictée ; le 🔊 ne fait que télécharger</p>
@@ -530,11 +530,11 @@
 <li><strong>READ_CALL_LOG :</strong> Pas d'historique d'appels</li>
 <li><strong>BLUETOOTH / NFC :</strong> Pas de collecte de données sans fil</li>
 </ul>
-<p><strong>À propos de l'autorisation INTERNET :</strong> les versions précédentes ne la demandaient pas du tout. Elle est arrivée avec la dictée vocale ; elle sert aussi, depuis la version 43.0.0, au 🔊 du carnet. Ce que vous tapez ne passe jamais par le réseau.</p>
+<p><strong>À propos de l'autorisation INTERNET :</strong> les versions précédentes ne la demandaient pas du tout. Elle est arrivée avec la dictée vocale ; elle sert aussi, depuis la version 43.0.0, au 🔊 du carnet, et maintenant à celui du jeu Wuertlück. Ce que vous tapez ne passe jamais par le réseau.</p>
 <hr>
 <h2>🤝 Partage de Données et Tiers</h2>
 <h3>Partage avec des Tiers :</h3>
-<p><strong>Nous partageons ZÉRO donnée avec des tiers</strong> car nous collectons zéro donnée. La seule chose qui quitte votre téléphone est votre voix, quand vous dictez, et elle va directement à l'Université du Luxembourg pour être transcrite (voir <a href="#dictee-vocale">🎙️ La dictée vocale</a>). Le 🔊 du carnet, lui, ne fait que télécharger des enregistrements publics sur lod.lu (voir <a href="#sons-lod">🔊 Les enregistrements du dictionnaire</a>).</p>
+<p><strong>Nous partageons ZÉRO donnée avec des tiers</strong> car nous collectons zéro donnée. La seule chose qui quitte votre téléphone est votre voix, quand vous dictez, et elle va directement à l'Université du Luxembourg pour être transcrite (voir <a href="#dictee-vocale">🎙️ La dictée vocale</a>). Le 🔊 du carnet et du jeu Wuertlück, lui, ne fait que télécharger des enregistrements publics sur lod.lu (voir <a href="#sons-lod">🔊 Les enregistrements du dictionnaire</a>).</p>
 <p>La newsletter du site est à part : si vous vous y inscrivez, votre adresse e-mail est gardée par Brevo pour vous l'envoyer (voir <a href="#-la-newsletter-du-site">📰 La newsletter du site</a>).</p>
 <p>Soyons explicites sur ce que nous <strong>ne faisons pas</strong> :</p>
 <ul>
@@ -826,7 +826,7 @@ Ceci est contrôlé par la politique de confidentialité de Google, pas la nôtr
 </ul>
 <h3>Contrôle de Version :</h3>
 <ol>
-<li><strong>Numéro de Version :</strong> Chaque mise à jour incrémente la version (Actuelle : <strong>3.7</strong>)</li>
+<li><strong>Numéro de Version :</strong> Chaque mise à jour incrémente la version (Actuelle : <strong>3.8</strong>)</li>
 <li><strong>Date d'Entrée en Vigueur :</strong> Mise à jour en haut de ce document</li>
 <li><strong>Historique des Changements :</strong> Disponible sur notre dépôt GitHub</li>
 <li><strong>Changements Importants :</strong> Seront mis en évidence dans les annonces de mise à jour</li>
@@ -846,6 +846,11 @@ Ceci est contrôlé par la politique de confidentialité de Google, pas la nôtr
 <li>Option de réviser les changements avant d'accepter</li>
 </ul>
 <h3>Historique des Changements :</h3>
+<p><strong>Version 3.8 (29 décembre 2026) :</strong></p>
+<ul>
+<li>Le bouton 🔊 sert aussi dans le jeu Wuertlück, pour écouter la phrase à compléter : même service (lod.lu), même demande, seulement quand vous touchez 🔊</li>
+<li>Rien de nouveau n'est collecté</li>
+</ul>
 <p><strong>Version 3.7 (15 décembre 2026) :</strong></p>
 <ul>
 <li>L'application est désormais éditée par LuxKeyb asbl, association sans but lucratif (RCS Luxembourg F16068, siège à Rambrouch), qui devient responsable du traitement à la place du développeur à titre personnel</li>
@@ -1044,7 +1049,7 @@ Ceci est contrôlé par la politique de confidentialité de Google, pas la nôtr
 <li>🔒 <strong>Zéro collecte de données :</strong> Nous ne collectons, ne stockons ni ne partageons AUCUNE donnée personnelle</li>
 <li>📱 <strong>Frappe 100% hors ligne :</strong> Ce que vous tapez ne quitte jamais votre téléphone</li>
 <li>🎙️ <strong>Dictée vocale facultative :</strong> Quand vous appuyez sur le micro, votre voix part à l'Université du Luxembourg pour être transcrite, puis est effacée</li>
-<li>🔊 <strong>Écouter un mot :</strong> Le bouton 🔊 du carnet télécharge l'enregistrement sur lod.lu, sans rien envoyer de vous, et le garde pour le réécouter hors ligne</li>
+<li>🔊 <strong>Écouter un mot :</strong> Le bouton 🔊 du carnet et du jeu Wuertlück télécharge l'enregistrement sur lod.lu, sans rien envoyer de vous, et le garde pour le réécouter hors ligne</li>
 <li>🚫 <strong>Aucun suivi :</strong> Pas d'analytics, pas de pubs, pas de SDK tiers</li>
 <li>🎓 <strong>App éducative :</strong> Construite pour promouvoir l'apprentissage du luxembourgeois</li>
 <li>🆓 <strong>Complètement gratuite :</strong> Pas d'achats intégrés, pas de fonctionnalités premium</li>
@@ -1135,7 +1140,7 @@ Ceci est contrôlé par la politique de confidentialité de Google, pas la nôtr
 
 <div class="footer">
     <p><strong>Contact :</strong> medhi.famibelle@gmail.com</p>
-    <p><em>Dernière mise à jour : 15 décembre 2026</em></p>
+    <p><em>Dernière mise à jour : 29 décembre 2026</em></p>
 </div>
 <footer class="mentions-asbl-pied" style="text-align:center;padding:1.5em 16px"><!-- mentions-asbl --><p class="mentions-asbl" style="margin:1em 0 0">LuxKeyb asbl · association sans but lucratif · RCS Luxembourg F16068 · siège à Rambrouch</p><!-- /mentions-asbl --></footer>
 </body>

@@ -1181,7 +1181,6 @@
     <string name="ecouter_prix">🔊 Anhören: Das Wort zählt dann 1 Punkt</string>
     <string name="ecouter_encore">🔊 Satz noch einmal anhören</string>
     <string name="ecouter_libre">🔊 Satz anhören</string>
-    <string name="ecouter_hors_ligne">🔊 Anhören: Verbindung nötig</string>
     <string name="ecouter_compte">🔊 Satz angehört: 1 Punkt</string>
     <string name="ecouter_regle">Anhören: 🔊 liest den ganzen Satz vor, auch das gesuchte Wort. Dieses Wort zählt dann 1 Punkt, ohne Joker und ohne Überraschungsbonus. Ihre Serie bleibt, wo sie ist, und die Karte gewinnen Sie trotzdem. Sobald die Antwort gefunden ist, hören Sie den Satz so oft Sie möchten. Beim ersten Anhören eines Satzes ist eine Verbindung nötig, danach geht es auch ohne Netz.</string>
     <string name="maitrise_titre">🏆 Gelernt!</string>

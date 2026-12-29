@@ -156,13 +156,12 @@ class EcouterPhraseTest {
     }
 
     @Test
-    fun sansReseauLeBoutonLeDitEtNeCouteRien() {
+    fun sansReseauPasDeBouton() {
         val f = ouvrir(connecte = false, garde = false)
-        assertTrue(aide(f).text.toString(), aide(f).text.contains("connexion nécessaire"))
+        assertEquals(View.GONE, aide(f).visibility)
         capturer(f, "3_hors_ligne")
-        toucher(aide(f))
-        assertFalse(memoire(f).ecoute)
         repondre(f)
+        assertEquals(View.GONE, libre(f).visibility)
         assertEquals(1, memoire(f).combo.serie)
         capturer(f, "4_hors_ligne_apres")
     }
@@ -170,6 +169,7 @@ class EcouterPhraseTest {
     @Test
     fun unePhraseDejaEcouteeSeReecouteSansReseau() {
         val f = ouvrir(connecte = false, garde = true)
+        assertEquals(View.VISIBLE, aide(f).visibility)
         assertTrue(aide(f).text.contains("le mot vaudra"))
         toucher(aide(f))
         assertTrue(memoire(f).ecoute)
@@ -181,10 +181,10 @@ class EcouterPhraseTest {
         val cm = shadowOf(f.requireContext().getSystemService(ConnectivityManager::class.java))
         cm.networkCallbacks.forEach { it.onAvailable(org.robolectric.shadows.ShadowNetwork.newInstance(7)) }
         looper.idle()
-        assertTrue(aide(f).text.contains("le mot vaudra"))
+        assertEquals(View.VISIBLE, aide(f).visibility)
         cm.networkCallbacks.forEach { it.onLost(org.robolectric.shadows.ShadowNetwork.newInstance(7)) }
         looper.idle()
-        assertTrue(aide(f).text.contains("connexion nécessaire"))
+        assertEquals(View.GONE, aide(f).visibility)
     }
 
     @Test

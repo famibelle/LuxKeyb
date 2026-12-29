@@ -1181,7 +1181,6 @@
     <string name="ecouter_prix">🔊 Écouter : le mot vaudra 1 point</string>
     <string name="ecouter_encore">🔊 Réécouter la phrase</string>
     <string name="ecouter_libre">🔊 Écouter la phrase</string>
-    <string name="ecouter_hors_ligne">🔊 Écouter : connexion nécessaire</string>
     <string name="ecouter_compte">🔊 Phrase écoutée : 1 point</string>
     <string name="ecouter_regle">Écouter : 🔊 lit la phrase entière, avec le mot que vous cherchez. Ce mot vaut alors 1 point, sans joker ni bonus surprise. Votre série reste où elle est, et vous gagnez quand même la carte. Une fois la réponse trouvée, écoutez autant que vous voulez. La première écoute d\'une phrase demande une connexion ; ensuite, elle se réécoute sans réseau.</string>
     <string name="maitrise_titre">🏆 Acquis !</string>
