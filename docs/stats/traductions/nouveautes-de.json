@@ -1,5 +1,42 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "82.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Hören Sie den Satz in Wuertlück",
+            "texte": "Ein Wort fällt Ihnen nicht ein? Tippen Sie auf 🔊, und eine echte Stimme liest den ganzen Satz vor, auch das gesuchte Wort. Es zählt dann 1 Punkt, Ihre Serie wartet auf Sie, und die Karte gewinnen Sie trotzdem."
+          },
+          {
+            "titre": "Hören Sie ihn so oft Sie möchten",
+            "texte": "Sobald die richtige Antwort gefunden ist, ist 🔊 kostenlos und der Countdown hält an. Sie finden es auch am Ende der Runde, neben den Sätzen zum Nachlesen."
+          },
+          {
+            "titre": "Mit oder ohne Verbindung",
+            "texte": "Beim ersten Anhören eines Satzes ist eine Verbindung nötig; danach geht es auch ohne Netz, solange das Handy ihn behält. Ohne Verbindung verschwindet die Taste bei den anderen Sätzen."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Lücke im Satz ist ganz zu sehen",
+            "texte": "Wenn das fehlende Wort in der letzten Zeile stand, war der untere Rand des Feldes abgeschnitten."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme von Wuertlück nebeneinander, auf Französisch. 1. Ein Satz, in dem ein Wort fehlt, vier Wörter zur Auswahl und darunter die Taste „🔊 Anhören: Das Wort zählt dann 1 Punkt“. 2. Nach dem Anhören heißt die Taste „🔊 Satz noch einmal anhören“. 3. Das gefundene Wort, Schockela, grün im Satz, daneben die Taste „🔊 Anhören“ und darunter die französische Übersetzung.",
+        "legende": "Ein Wort fällt Ihnen nicht ein? Hören Sie den Satz, dann finden Sie es."
+      }
+    ]
+  },
   "81.2.0": {
     "intro": "",
     "sections": [

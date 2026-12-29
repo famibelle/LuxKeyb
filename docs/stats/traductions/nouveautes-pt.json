@@ -1,5 +1,42 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "82.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Ouça a frase no Wuertlück",
+            "texte": "Há uma palavra que lhe escapa? Toque em 🔊 e uma voz verdadeira lê a frase inteira, com a palavra que procura. Ela vale então 1 ponto, a sua série espera por si, e ganha a carta na mesma."
+          },
+          {
+            "titre": "Ouça as vezes que quiser",
+            "texte": "Depois de encontrar a resposta certa, 🔊 é gratuito e a contagem decrescente para. Também o encontra no fim da ronda, ao lado das frases para reler."
+          },
+          {
+            "titre": "Com ou sem ligação",
+            "texte": "A primeira audição de uma frase precisa de uma ligação; depois, ouve-se sem rede, enquanto o telemóvel a guardar. Sem ligação, o botão esconde-se nas outras frases."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "O espaço da frase aparece inteiro",
+            "texte": "Quando a palavra em falta caía na última linha, a parte de baixo da sua caixa ficava cortada."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três ecrãs do Wuertlück lado a lado, em francês. 1. Uma frase a que falta uma palavra, quatro palavras propostas e, por baixo, o botão «🔊 Ouvir: a palavra valerá 1 ponto». 2. Depois de ouvir, o botão passa a «🔊 Ouvir a frase outra vez». 3. A palavra encontrada, Schockela, a verde na frase, com o botão «🔊 Ouvir» ao lado e a tradução francesa por baixo.",
+        "legende": "Há uma palavra que lhe escapa? Ouça a frase e encontre-a."
+      }
+    ]
+  },
   "81.2.0": {
     "intro": "",
     "sections": [

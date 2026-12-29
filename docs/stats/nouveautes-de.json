@@ -1,9 +1,59 @@
 {
- "genere_le": "2026-12-28",
- "derniere_version": "81.2.0",
- "derniere_date": "2026-12-28",
+ "genere_le": "2026-12-29",
+ "derniere_version": "82.0.0",
+ "derniere_date": "2026-12-29",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "82.0.0",
+   "date": "2026-12-29",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Hören Sie den Satz in Wuertlück",
+       "texte": "Ein Wort fällt Ihnen nicht ein? Tippen Sie auf 🔊, und eine echte Stimme liest den ganzen Satz vor, auch das gesuchte Wort. Es zählt dann 1 Punkt, Ihre Serie wartet auf Sie, und die Karte gewinnen Sie trotzdem."
+      },
+      {
+       "titre": "Hören Sie ihn so oft Sie möchten",
+       "texte": "Sobald die richtige Antwort gefunden ist, ist 🔊 kostenlos und der Countdown hält an. Sie finden es auch am Ende der Runde, neben den Sätzen zum Nachlesen."
+      },
+      {
+       "titre": "Mit oder ohne Verbindung",
+       "texte": "Beim ersten Anhören eines Satzes ist eine Verbindung nötig; danach geht es auch ohne Netz, solange das Handy ihn behält. Ohne Verbindung verschwindet die Taste bei den anderen Sätzen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Die Lücke im Satz ist ganz zu sehen",
+       "texte": "Wenn das fehlende Wort in der letzten Zeile stand, war der untere Rand des Feldes abgeschnitten."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
+     "alt": "Drei Bildschirme von Wuertlück nebeneinander, auf Französisch. 1. Ein Satz, in dem ein Wort fehlt, vier Wörter zur Auswahl und darunter die Taste „🔊 Anhören: Das Wort zählt dann 1 Punkt“. 2. Nach dem Anhören heißt die Taste „🔊 Satz noch einmal anhören“. 3. Das gefundene Wort, Schockela, grün im Satz, daneben die Taste „🔊 Anhören“ und darunter die französische Übersetzung.",
+     "legende": "Ein Wort fällt Ihnen nicht ein? Hören Sie den Satz, dann finden Sie es."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
+   "image_alt": "Drei Bildschirme von Wuertlück nebeneinander, auf Französisch. 1. Ein Satz, in dem ein Wort fehlt, vier Wörter zur Auswahl und darunter die Taste „🔊 Anhören: Das Wort zählt dann 1 Punkt“. 2. Nach dem Anhören heißt die Taste „🔊 Satz noch einmal anhören“. 3. Das gefundene Wort, Schockela, grün im Satz, daneben die Taste „🔊 Anhören“ und darunter die französische Übersetzung.",
+   "image_legende": "Ein Wort fällt Ihnen nicht ein? Hören Sie den Satz, dann finden Sie es.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v82.0.0"
+  },
   {
    "version": "81.2.0",
    "date": "2026-12-28",
@@ -225,44 +275,6 @@
    "image_alt": "Drei Bildschirme von Wuertplaz nebeneinander, jeweils mit leerem Raster und der Liste der Wörter. 1. Auf Leicht sieben Wörter, darunter Bus, Kand und kleng. 2. Auf Normal zehn Wörter, darunter Schal, Gare und Taxi. 3. Auf Schwer dreizehn Wörter, darunter Geld, aber auch Gilet, Tratt und Lira.",
    "image_legende": "Wuertplaz auf Leicht, Normal und Schwer.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
-  },
-  {
-   "version": "78.6.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Der ganze Platz für die Karte",
-       "texte": "In „Meine Reise“ ist der grüne Streifen oben verschwunden, und die Karte von Luxemburg füllt die Seite."
-      },
-      {
-       "titre": "Eine nur halb so große Etappenkarte",
-       "texte": "Der Ort, Ihre Sterne, das Spiel und sein Schwierigkeitsgrad passen in eine einzige Reihe, der Knopf „Spielen“ steht gleich daneben."
-      },
-      {
-       "titre": "Ihr Fortschritt bleibt griffbereit",
-       "texte": "Der runde Knopf rechts neben Ihren Sternen öffnet Ihr Niveau, das Wort des Tages und Ihre Wortlisten."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_fiche_7860.webp",
-     "alt": "Zweimal der Bildschirm „Meine Reise“, ohne Streifen über der Karte. Links Etappe 2, Huelmes: Eine einzeilige Karte zeigt das Bild von Kräizwuert, drei Sterne zum Gewinnen, die Stufe Leicht und den roten Knopf „Spielen“. Rechts Etappe 12, Schéissendëmpel, mit Zuelwuert: Die Sterne stehen unter dem Namen. Oben rechts folgt auf jedem Bildschirm ein runder Knopf mit drei Balken auf die Zahl der Sterne.",
-     "legende": "Die Karte bekommt den ganzen Platz, die Etappe passt in eine Reihe."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_fiche_7860.webp",
-   "image_alt": "Zweimal der Bildschirm „Meine Reise“, ohne Streifen über der Karte. Links Etappe 2, Huelmes: Eine einzeilige Karte zeigt das Bild von Kräizwuert, drei Sterne zum Gewinnen, die Stufe Leicht und den roten Knopf „Spielen“. Rechts Etappe 12, Schéissendëmpel, mit Zuelwuert: Die Sterne stehen unter dem Namen. Oben rechts folgt auf jedem Bildschirm ein runder Knopf mit drei Balken auf die Zahl der Sterne.",
-   "image_legende": "Die Karte bekommt den ganzen Platz, die Etappe passt in eine Reihe.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.6.0"
   }
  ]
 }

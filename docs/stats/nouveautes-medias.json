@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "82.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
+        "alt": "Trois écrans de Wuertlück côte à côte. 1. Une phrase dont un mot manque, quatre mots proposés, et dessous le bouton « 🔊 Écouter : le mot vaudra 1 point ». 2. Après l'écoute, le bouton devient « 🔊 Réécouter la phrase ». 3. Le mot trouvé, Schockela, en vert dans la phrase, le bouton « 🔊 Écouter » à côté, et la traduction en français dessous.",
+        "legende": "Un mot vous échappe ? Écoutez la phrase, puis retrouvez-le."
+      }
+    ]
+  },
   "81.2.0": {
     "images": [
       {

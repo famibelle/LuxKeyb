@@ -1,9 +1,59 @@
 {
- "genere_le": "2026-12-28",
- "derniere_version": "81.2.0",
- "derniere_date": "2026-12-28",
+ "genere_le": "2026-12-29",
+ "derniere_version": "82.0.0",
+ "derniere_date": "2026-12-29",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "82.0.0",
+   "date": "2026-12-29",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Listen to the sentence in Wuertlück",
+       "texte": "Is a word escaping you? Touch 🔊 and a real voice reads the whole sentence, including the word you are looking for. It is then worth 1 point, your streak waits for you, and you still win its card."
+      },
+      {
+       "titre": "Listen again as often as you like",
+       "texte": "Once you have found the right answer, 🔊 is free and the countdown stops. You will also find it at the end of the round, next to the sentences to read again."
+      },
+      {
+       "titre": "With or without a connection",
+       "texte": "The first time you play a sentence, you need a connection; after that, it plays without one, for as long as the phone keeps it. Without a connection, the button hides for the other sentences."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "The gap in the sentence shows in full",
+       "texte": "When the missing word fell on the last line, the bottom of its box was cut off."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
+     "alt": "Three Wuertlück screens side by side, in French. 1. A sentence with a missing word, four words to choose from, and below them the button “🔊 Listen: the word will be worth 1 point”. 2. After listening, the button becomes “🔊 Listen again”. 3. The word that was found, Schockela, in green in the sentence, with the “🔊 Listen” button beside it and the French translation below.",
+     "legende": "Is a word escaping you? Listen to the sentence, then find it."
+    }
+   ],
+   "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
+   "image_alt": "Three Wuertlück screens side by side, in French. 1. A sentence with a missing word, four words to choose from, and below them the button “🔊 Listen: the word will be worth 1 point”. 2. After listening, the button becomes “🔊 Listen again”. 3. The word that was found, Schockela, in green in the sentence, with the “🔊 Listen” button beside it and the French translation below.",
+   "image_legende": "Is a word escaping you? Listen to the sentence, then find it.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v82.0.0"
+  },
   {
    "version": "81.2.0",
    "date": "2026-12-28",
@@ -225,44 +275,6 @@
    "image_alt": "Three Wuertplaz screens side by side, each with an empty grid and the list of words to place. 1. On Easy, seven words, including Bus, Kand and kleng. 2. On Normal, ten words, including Schal, Gare and Taxi. 3. On Hard, thirteen words, including Geld, but also Gilet, Tratt and Lira.",
    "image_legende": "Wuertplaz on Easy, Normal and Hard.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
-  },
-  {
-   "version": "78.6.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "All the room for the map",
-       "texte": "In “My journey”, the green strip at the top is gone and the map of Luxembourg fills the page."
-      },
-      {
-       "titre": "A stage card half the size",
-       "texte": "The place, your stars, the game and its difficulty fit on a single row, with the “Play” button right beside them."
-      },
-      {
-       "titre": "Your progress stays within reach",
-       "texte": "The round button, to the right of your stars, opens your level, the word of the day and your word lists."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_fiche_7860.webp",
-     "alt": "The “My journey” screen twice, with no strip above the map. On the left, stage 2, Huelmes: a single-row card shows the Kräizwuert picture, three stars to win, the Easy difficulty and the red Play button. On the right, stage 12, Schéissendëmpel, with Zuelwuert: the stars have moved below the name. At the top right of each screen, a round button with three bars follows the star count.",
-     "legende": "The map takes all the room, the card fits on one row."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_fiche_7860.webp",
-   "image_alt": "The “My journey” screen twice, with no strip above the map. On the left, stage 2, Huelmes: a single-row card shows the Kräizwuert picture, three stars to win, the Easy difficulty and the red Play button. On the right, stage 12, Schéissendëmpel, with Zuelwuert: the stars have moved below the name. At the top right of each screen, a round button with three bars follows the star count.",
-   "image_legende": "The map takes all the room, the card fits on one row.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v78.6.0"
   }
  ]
 }
