@@ -9466,6 +9466,9 @@ class SettingsActivity : AppCompatActivity() {
                                 textSize = 20f
                                 setLineSpacing(0f, 1.45f)
                                 setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                                // Le trou déborde de sa ligne de texte : sans cette place,
+                                // la vue le rogne sur la première et la dernière ligne.
+                                setPadding(0, dp(3f), 0, dp(6f))
                             }
                             addView(tvSentence)
 

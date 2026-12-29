@@ -161,6 +161,27 @@ class PauseTraductionTest {
         capturer(f, "3_derniere")
     }
 
+    /** Le trou déborde de sa ligne : sur la première ou la dernière, la vue le rognait. */
+    @Test
+    fun leTrouNEstJamaisRogne() {
+        val schockela = ClozeQuestion(
+            "Dee Klenge kënnt ëmmer bei mech schmieren, fir e Stéck ___ ze kréien.", "Schockela",
+            listOf("Kamillentéi", "Schockela", "Buedem", "Aarbechter"), ClozeDifficulty.FACILE, "LOD"
+        )
+        val enTete = schockela.copy(sentence = "___ ass gutt.")
+        for (question in listOf(schockela, enTete)) {
+            val f = ouvrir(question)
+            val tv = champ<TextView>(f, "tvSentence")
+            val ligne = tv.layout.getLineForOffset(question.before.length)
+            if (question === schockela) assertEquals("le trou est en dernière ligne", tv.lineCount - 1, ligne)
+            val boite = com.example.kreyolkeyboard.table.Trou.boite(tv, question.before.length)!!
+            val haut = IntArray(2).also { tv.getLocationInWindow(it) }[1]
+            assertTrue("rogné en haut", boite.top >= haut)
+            assertTrue("rogné en bas : ${boite.bottom} > ${haut + tv.height}", boite.bottom <= haut + tv.height)
+            capturer(f, "trou_${question.before.length}")
+        }
+    }
+
     @Test
     fun toucherUnMotArreteLeTempsEtLeBoutonFaitAvancer() {
         val f = ouvrir(mammendag, relaxen)
