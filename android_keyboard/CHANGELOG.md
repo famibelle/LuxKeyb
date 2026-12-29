@@ -9,6 +9,18 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [82.0.0] - 2026-12-29
+
+### ✨ Nouveautés
+
+- **Écoutez la phrase dans Wuertlück** : un mot vous échappe ? Touchez 🔊, une vraie voix lit la phrase entière, avec le mot que vous cherchez. Il vaut alors 1 point, votre série vous attend, et vous gagnez quand même sa carte.
+- **Réécoutez autant que vous voulez** : une fois la bonne réponse trouvée, 🔊 est gratuit et le compte à rebours s'arrête. Vous le retrouvez aussi en fin de manche, à côté des phrases à relire.
+- **Avec ou sans connexion** : la première écoute d'une phrase demande une connexion ; ensuite, elle se réécoute sans réseau, tant que le téléphone la garde. Sans connexion, le bouton se cache pour les autres phrases.
+
+### 🐛 Corrections
+
+- **La case de la phrase s'affiche en entier** : quand le mot manquant tombait sur la dernière ligne, le bas de sa case était coupé.
+
 ## [81.2.0] - 2026-12-28
 
 ### ✨ Nouveautés
