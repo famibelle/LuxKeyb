@@ -364,13 +364,13 @@ object FicheComplete {
      * [bouton] pâlit le temps du chargement ; un nouveau toucher, ici ou sur
      * un autre 🔊, coupe le son en cours.
      */
-    private fun jouer(ctx: Context, adresse: String, bouton: View) {
+    private fun jouer(ctx: Context, adresse: String, bouton: View, surDebut: () -> Unit = {}) {
         lecteur?.release()
         lecteur = null
         val numero = ++demande
         val local = CacheSons.present(ctx, adresse)
         if (local != null) {
-            lire(ctx, local, bouton)
+            lire(ctx, local, bouton, surDebut)
             return
         }
         if (!enLigne(ctx)) {
@@ -392,17 +392,34 @@ object FicheComplete {
                     bouton.alpha = alphaRepos(ctx, adresse)
                     erreurSon(ctx)
                 } else {
-                    lire(ctx, f, bouton)
+                    lire(ctx, f, bouton, surDebut)
                 }
             }
         }.start()
     }
 
-    private fun erreurSon(ctx: Context) =
+    /**
+     * Lit la phrase d'exemple [id] pour un jeu. [surDebut] n'est appelé que
+     * quand le son commence vraiment : une écoute qui échoue ne coûte rien.
+     */
+    internal fun jouerPhrase(ctx: Context, id: String, bouton: View, surDebut: () -> Unit) =
+        jouer(ctx, adresseSonExemple(id), bouton, surDebut)
+
+    /** Vrai si la phrase [id] se réécoute sans réseau. */
+    internal fun phraseGardee(ctx: Context, id: String) = CacheSons.connu(ctx, adresseSonExemple(id))
+
+    /** Coupe le son en cours, et celui qui se télécharge encore. */
+    internal fun couperLeSon() {
+        demande++
+        lecteur?.release()
+        lecteur = null
+    }
+
+    internal fun erreurSon(ctx: Context) =
         android.widget.Toast.makeText(ctx, R.string.fiche_ecouter_erreur, android.widget.Toast.LENGTH_SHORT).show()
 
     /** Lit le fichier [f] du cache. */
-    private fun lire(ctx: Context, f: java.io.File, bouton: View) {
+    private fun lire(ctx: Context, f: java.io.File, bouton: View, surDebut: () -> Unit) {
         bouton.alpha = 0.5f
         lecteur = runCatching {
             android.media.MediaPlayer().apply {
@@ -413,7 +430,7 @@ object FicheComplete {
                         .build()
                 )
                 setDataSource(f.path)
-                setOnPreparedListener { it.start(); bouton.alpha = 1f }
+                setOnPreparedListener { it.start(); bouton.alpha = 1f; surDebut() }
                 setOnCompletionListener { it.release(); if (lecteur === it) lecteur = null }
                 setOnErrorListener { mp, _, _ ->
                     bouton.alpha = 1f
@@ -450,7 +467,7 @@ object FicheComplete {
     }
 
     /** Le petit 🔊 au bout d'une phrase d'exemple, qui la lit sur lod.lu. */
-    private fun ecouterPhrase(ctx: Context, id: String, accent: Int) = TextView(ctx).apply {
+    internal fun ecouterPhrase(ctx: Context, id: String, accent: Int) = TextView(ctx).apply {
         val d = ctx.resources.displayMetrics.density
         text = "🔊"
         textSize = 16f

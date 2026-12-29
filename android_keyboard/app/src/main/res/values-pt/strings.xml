@@ -1178,6 +1178,12 @@
     <string name="joker_gagne_serie">🃏 Joker ganho: %1$d respostas certas seguidas</string>
     <string name="joker_gagne_mot">🃏 Joker ganho: «%1$s», uma palavra de %2$d letras</string>
     <string name="joker_regle">Joker: uma palavra de %1$d letras ou mais, ou %2$d respostas certas seguidas, dão-lhe um joker. Ele retira duas respostas erradas da pergunta em curso. Só pode ter um de cada vez, e acaba com a partida.</string>
+    <string name="ecouter_prix">🔊 Ouvir: a palavra valerá 1 ponto</string>
+    <string name="ecouter_encore">🔊 Ouvir a frase outra vez</string>
+    <string name="ecouter_libre">🔊 Ouvir a frase</string>
+    <string name="ecouter_hors_ligne">🔊 Ouvir: ligação necessária</string>
+    <string name="ecouter_compte">🔊 Frase ouvida: 1 ponto</string>
+    <string name="ecouter_regle">Ouvir: 🔊 lê a frase inteira, com a palavra que procura. Essa palavra vale então 1 ponto, sem joker nem bónus surpresa. A sua série fica onde está, e ganha a carta na mesma. Depois de encontrar a resposta, ouça as vezes que quiser. A primeira audição de uma frase precisa de uma ligação; depois, ouve-se sem rede.</string>
     <string name="maitrise_titre">🏆 Aprendido!</string>
     <string name="maitrise_gain">A carta «%s» brilha agora</string>
     <string name="maitrise_bilan">🏆 Aprendido hoje: %s. Estas cartas brilham agora.</string>

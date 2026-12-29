@@ -77,6 +77,7 @@ from lod_source import ATTRIBUTION, _recoller, telecharger_source
 from generate_vivier_lod import mots_ecartes, plier
 import zls_source
 from zls_source import cle_de_comparaison
+from generate_sons_exemples import sonoriser_cloze
 
 if sys.platform.startswith('win'):
     import codecs
@@ -620,6 +621,9 @@ def main():
         print(f"\n❌ Mode strict : {len(livraison)} questions seulement, attendu ~{CIBLE_TOTAL}.")
         return 1
     sauvegarder(livraison)
+    # Le 🔊 du jeu : l'enregistrement du LOD de chaque phrase.
+    if sonoriser_cloze("--hors-ligne" in sys.argv) and strict:
+        return 1
     print("\n🎉 TERMINÉ")
     return 0
 

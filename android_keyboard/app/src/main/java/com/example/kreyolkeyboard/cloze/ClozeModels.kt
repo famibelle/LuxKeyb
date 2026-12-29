@@ -42,7 +42,9 @@ data class ClozeQuestion(
     val difficulty: ClozeDifficulty,
     val source: String,
     /** La phrase entière traduite par le ZLS, par langue (« fr », « de », « en »). */
-    val traductions: Map<String, String> = emptyMap()
+    val traductions: Map<String, String> = emptyMap(),
+    /** L'identifiant de l'enregistrement de la phrase sur lod.lu, ou `null` (3 phrases sur 1 600). */
+    val son: String? = null
 ) {
     /** Texte avant le trou, tel qu'il doit être affiché. */
     val before: String get() = sentence.substringBefore(ClozeData.MARKER)
@@ -126,7 +128,8 @@ object ClozeData {
                         source = item.optString("src", ""),
                         traductions = item.optJSONObject("t")?.let { t ->
                             t.keys().asSequence().associateWith { t.getString(it) }
-                        }.orEmpty()
+                        }.orEmpty(),
+                        son = item.optString("son", "").ifEmpty { null }
                     )
                 )
             }

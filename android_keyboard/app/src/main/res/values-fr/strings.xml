@@ -1178,6 +1178,12 @@
     <string name="joker_gagne_serie">🃏 Joker gagné : %1$d bonnes réponses d\'affilée</string>
     <string name="joker_gagne_mot">🃏 Joker gagné : « %1$s », un mot de %2$d lettres</string>
     <string name="joker_regle">Joker : un mot de %1$d lettres ou plus, ou %2$d bonnes réponses d\'affilée, vous donnent un joker. Il retire deux mauvaises réponses de la question en cours. Vous n\'en tenez qu\'un à la fois, et il s\'arrête à la fin de la partie.</string>
+    <string name="ecouter_prix">🔊 Écouter : le mot vaudra 1 point</string>
+    <string name="ecouter_encore">🔊 Réécouter la phrase</string>
+    <string name="ecouter_libre">🔊 Écouter la phrase</string>
+    <string name="ecouter_hors_ligne">🔊 Écouter : connexion nécessaire</string>
+    <string name="ecouter_compte">🔊 Phrase écoutée : 1 point</string>
+    <string name="ecouter_regle">Écouter : 🔊 lit la phrase entière, avec le mot que vous cherchez. Ce mot vaut alors 1 point, sans joker ni bonus surprise. Votre série reste où elle est, et vous gagnez quand même la carte. Une fois la réponse trouvée, écoutez autant que vous voulez. La première écoute d\'une phrase demande une connexion ; ensuite, elle se réécoute sans réseau.</string>
     <string name="maitrise_titre">🏆 Acquis !</string>
     <string name="maitrise_gain">La carte « %s » brille désormais</string>
     <string name="maitrise_bilan">🏆 Acquis aujourd\'hui : %s. Ces cartes brillent désormais.</string>

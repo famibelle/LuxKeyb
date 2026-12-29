@@ -9196,6 +9196,13 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var difficultyRow: LinearLayout
         private lateinit var jaugeCombo: JaugeCombo
         private lateinit var btnJoker: Button
+        /** L'aide à l'oreille : la phrase lue, contre un mot à 1 point. */
+        private lateinit var btnEcouter: Button
+        /** Le même 🔊, libre, à côté de la phrase une fois la réponse donnée. */
+        private lateinit var btnEcouterPause: Button
+        /** Y a-t-il un réseau ? Suivi tant que l'écran est là, pour les deux 🔊. */
+        private var reseau: com.example.kreyolkeyboard.stt.ReseauDictee? = null
+        private var enLigne = true
         private var pastilleCri: View? = null
 
         /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
@@ -9282,6 +9289,8 @@ class SettingsActivity : AppCompatActivity() {
             /** Le joker est en main ; [retirees] : les propositions qu'il a retirées à la question en cours. */
             var joker = false
             var retirees: List<Int> = emptyList()
+            /** La phrase en cours a été écoutée avant la réponse : le mot vaut 1 point. */
+            var ecoute = false
             /** Les tuiles déjà essayées à la question en cours, qui ne sont pas entrées. */
             val essais = mutableListOf<Int>()
             /** Une perle par question : ce que la question a donné. */
@@ -9477,13 +9486,30 @@ class SettingsActivity : AppCompatActivity() {
                             // citation de leurs auteurs.
                             tvSource = TextView(activity).apply {
                                 layoutParams = LinearLayout.LayoutParams(
-                                    LinearLayout.LayoutParams.MATCH_PARENT,
-                                    LinearLayout.LayoutParams.WRAP_CONTENT
-                                ).apply { topMargin = dp(10f) }
+                                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                                )
                                 textSize = 12f
                                 setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
                             }
-                            addView(tvSource)
+                            btnEcouterPause = TableDeJeu.boutonJoker(activity).apply {
+                                minWidth = 0
+                                minimumWidth = 0
+                                visibility = View.GONE
+                                setOnClickListener { ecouterLaPhrase(it) }
+                            }
+                            addView(LinearLayout(activity).apply {
+                                orientation = LinearLayout.HORIZONTAL
+                                gravity = Gravity.CENTER_VERTICAL
+                                layoutParams = LinearLayout.LayoutParams(
+                                    LinearLayout.LayoutParams.MATCH_PARENT,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT
+                                ).apply { topMargin = dp(10f) }
+                                addView(tvSource)
+                                addView(btnEcouterPause, LinearLayout.LayoutParams(
+                                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT
+                                ).apply { marginStart = dp(8f) })
+                            })
 
                             // La phrase miroir (78.0.0) : la traduction entière
                             // sous la phrase, sur le bleu pâle de l'autre langue.
@@ -9616,6 +9642,17 @@ class SettingsActivity : AppCompatActivity() {
                         }
                         addView(optionsContainer)
 
+                        // Écouter la phrase : le mot caché s'y entend, il ne
+                        // vaut donc plus qu'un point. Le bouton le dit avant.
+                        btnEcouter = TableDeJeu.boutonJoker(activity).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { topMargin = dp(2f); bottomMargin = dp(8f) }
+                            setOnClickListener { ecouterLaPhrase(it) }
+                        }
+                        addView(btnEcouter)
+
                         // Le joker : gagné par un mot long ou une série de trois,
                         // il retire deux mauvaises réponses. Le bouton dit toujours
                         // comment le gagner.
@@ -9705,6 +9742,7 @@ class SettingsActivity : AppCompatActivity() {
             memoire.ratees = 0
             repeat(round.size) { memoire.perles += com.example.kreyolkeyboard.table.Perles.Etat.A_VENIR }
             annulerAvance()
+            com.example.kreyolkeyboard.carnet.FicheComplete.couperLeSon()
             enVol = false
             enTransition = false
             jaugeCombo.montrer(combo, anime = false)
@@ -9732,6 +9770,7 @@ class SettingsActivity : AppCompatActivity() {
             val annonces = memoire.annonces
             val retirees = memoire.retirees
             val essais = memoire.essais.toList()
+            val ecoute = memoire.ecoute
             val tempsArrete = memoire.tempsArrete
             val motTouche = memoire.motTouche
             highlightDifficulty()
@@ -9757,8 +9796,9 @@ class SettingsActivity : AppCompatActivity() {
             }
             renderQuestion()
             memoire.retirees = retirees
-            appliquerJoker()
+            memoire.ecoute = ecoute
             memoire.essais += essais
+            appliquerJoker()
             essais.forEach { tuiles.getOrNull(it)?.let { t -> TableDeJeu.peindreTuile(t, TableDeJeu.EtatTuile.ETEINTE) } }
             if (choisi >= 0) {
                 answered = true
@@ -9846,6 +9886,7 @@ class SettingsActivity : AppCompatActivity() {
             poserLesTuiles(question.options)
             majPerles()
             memoire.retirees = emptyList()
+            memoire.ecoute = false
             majJoker()
         }
 
@@ -9974,10 +10015,19 @@ class SettingsActivity : AppCompatActivity() {
         override fun onPause() {
             super.onPause()
             annulerAvance()
+            com.example.kreyolkeyboard.carnet.FicheComplete.couperLeSon()
+            reseau?.arreter()
+            reseau = null
         }
 
         override fun onResume() {
             super.onResume()
+            // Le 🔊 suit le réseau sous les yeux du joueur, comme le micro du clavier.
+            reseau = com.example.kreyolkeyboard.stt.ReseauDictee(requireContext()) {
+                enLigne = it
+                if (reseau != null && rootView != null) majEcouter()
+            }.also { enLigne = it.disponible(); it.ecouter() }
+            if (rootView != null) majEcouter()
             if (rootView != null && round.isNotEmpty() && answered && !enTransition && btnNext.visibility == View.VISIBLE) programmerAvance()
         }
 
@@ -9994,6 +10044,7 @@ class SettingsActivity : AppCompatActivity() {
             memoire.motTouche = -1
             grilleTuiles.visibility = View.GONE
             btnJoker.visibility = View.GONE
+            majEcouter()
             val traduction = traductionDe(question)
             // Les gloses et la traduction doivent parler la même langue pour se
             // répondre : en portugais, la phrase se montre en français.
@@ -10115,8 +10166,65 @@ class SettingsActivity : AppCompatActivity() {
             tvGlose.announceForAccessibility(tvGlose.text)
         }
 
+        /** L'enregistrement de la question en cours, pendant la manche seulement. */
+        private fun sonEnCours(): String? =
+            if (memoire.etape != EncoreUnCoup.Etape.MANCHE) null else round.getOrNull(questionIndex)?.son
+
+        /**
+         * Les deux 🔊 : l'aide sous les tuiles tant qu'on cherche, l'écoute
+         * libre à côté de la phrase après. Sans réseau, une phrase jamais
+         * écoutée ne peut pas se lire : le bouton le dit au lieu d'un prix.
+         */
+        private fun majEcouter() {
+            val ctx = context ?: return
+            val son = sonEnCours()
+            btnEcouter.visibility = if (son != null && !answered) View.VISIBLE else View.GONE
+            btnEcouterPause.visibility = if (son != null && answered) View.VISIBLE else View.GONE
+            if (son == null) return
+            val possible = enLigne || com.example.kreyolkeyboard.carnet.FicheComplete.phraseGardee(ctx, son)
+            btnEcouter.text = getString(when {
+                !possible -> R.string.ecouter_hors_ligne
+                memoire.ecoute -> R.string.ecouter_encore
+                // Après un essai, le mot ne rapporte déjà plus de point : rien à payer.
+                memoire.essais.isNotEmpty() -> R.string.ecouter_libre
+                else -> R.string.ecouter_prix
+            })
+            btnEcouterPause.text = if (possible) "🔊 " + getString(R.string.fiche_ecouter) else getString(R.string.ecouter_hors_ligne)
+            listOf(btnEcouter, btnEcouterPause).forEach {
+                it.alpha = 1f
+                TableDeJeu.peindreJoker(it, possible, couleurJeu)
+            }
+        }
+
+        /** Un 🔊 touché : la phrase se lit, et le mot se paie si on le cherchait encore. */
+        private fun ecouterLaPhrase(bouton: View) {
+            val ctx = context ?: return
+            val question = round.getOrNull(questionIndex) ?: return
+            val son = sonEnCours() ?: return
+            if (enTransition) return
+            arreterLeTemps()
+            if (!enLigne && !com.example.kreyolkeyboard.carnet.FicheComplete.phraseGardee(ctx, son)) {
+                com.example.kreyolkeyboard.carnet.FicheComplete.erreurSon(ctx)
+                return
+            }
+            com.example.kreyolkeyboard.carnet.FicheComplete.jouerPhrase(ctx, son, bouton) { phraseEntendue(question) }
+        }
+
+        /**
+         * Le son de [question] commence. C'est là, et pas au toucher, que
+         * l'aide se compte : sans réseau, elle n'aurait rien donné. Une
+         * réponse déjà posée garde ses points.
+         */
+        private fun phraseEntendue(question: ClozeQuestion) {
+            if (!isAdded || rootView == null || answered || enVol || memoire.etape != EncoreUnCoup.Etape.MANCHE) return
+            if (round.getOrNull(questionIndex) !== question) return
+            memoire.ecoute = true
+            majEcouter()
+        }
+
         /** Le bouton du joker, selon qu'on le tient, qu'il a servi ou qu'il reste à gagner. */
         private fun majJoker() {
+            majEcouter()
             if (memoire.etape != EncoreUnCoup.Etape.MANCHE || round.isEmpty()) {
                 btnJoker.visibility = View.GONE
                 return
@@ -10242,6 +10350,7 @@ class SettingsActivity : AppCompatActivity() {
                 }
                 view?.let { Sensations.jouer(it, Sensations.Geste.ESSAI_RATE) }
                 eteindre(position)
+                majEcouter()
                 return
             }
 
@@ -10278,7 +10387,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             // Le mot trouvé monte d'un demi-ton à chaque bonne réponse de la
             // série (70.6.0) : le premier sonne comme avant.
-            view?.let { Sensations.jouer(it, geste, (combo.serie - 1).toFloat()) }
+            view?.let { Sensations.jouer(it, geste, (combo.serie - 1).coerceAtLeast(0).toFloat()) }
 
             montrerVerdict(position)
             recompenser(combo.points - pointsAvant)
@@ -10336,6 +10445,16 @@ class SettingsActivity : AppCompatActivity() {
          * réponse a déclenché (voir [Sensations.Geste]).
          */
         private fun compterCombo(question: ClozeQuestion, juste: Boolean): Sensations.Geste {
+            // Trouvé à l'oreille : un point, la série attend, et ni joker, ni
+            // carte en plus, ni bonus surprise.
+            if (juste && memoire.ecoute) {
+                val ctx = context ?: return Sensations.Geste.MOT_TROUVE
+                combo = combo.apresEcoute()
+                memoire.annonces = listOf(getString(R.string.ecouter_compte))
+                jaugeCombo.montrer(combo, !Pochette.animationsReduites(ctx), memoire.annonces)
+                Fanfare.retirer(pastilleCri)
+                return Sensations.Geste.MOT_TROUVE
+            }
             combo = combo.apres(juste)
             memoire.serieMax = maxOf(memoire.serieMax, combo.serie)
             val ctx = context ?: return Sensations.Geste.ESSAI_RATE
@@ -10567,6 +10686,7 @@ class SettingsActivity : AppCompatActivity() {
             // seule fois : l'avance programmée et un toucher ne se cumulent pas.
             if (memoire.etape == EncoreUnCoup.Etape.MANCHE && (!answered || enTransition)) return
             annulerAvance()
+            com.example.kreyolkeyboard.carnet.FicheComplete.couperLeSon()
             when (memoire.etape) {
                 EncoreUnCoup.Etape.REVISION -> {
                     if (memoire.revisionReussie) commencerRattrapage() else endRound()
@@ -10730,6 +10850,7 @@ class SettingsActivity : AppCompatActivity() {
                 "\n\n" + getString(R.string.encore_regle) +
                 "\n\n" + getString(R.string.etoiles_regle) +
                 "\n\n" + getString(R.string.joker_regle, Joker.MOT_LONG, Joker.SERIE) +
+                "\n\n" + getString(R.string.ecouter_regle) +
                 "\n\n" + getString(R.string.sa_phrases_extraites_des_corpus) +
                 ClozeData.attribution(requireContext())
 
@@ -10951,12 +11072,23 @@ class SettingsActivity : AppCompatActivity() {
                     setSpan(ForegroundColorSpan(vert), debut, debut + q.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                     setSpan(StyleSpan(Typeface.BOLD), debut, debut + q.answer.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 }
-                colonne.addView(TextView(dc).apply {
+                val ligne = TextView(dc).apply {
                     text = android.text.SpannableStringBuilder("${i + 1}. ").append(phrase)
                     textSize = 16f
                     setTextColor(encre)
                     setLineSpacing(0f, 1.15f)
+                }
+                colonne.addView(LinearLayout(dc).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
                     setPadding(0, if (i == 0) 0 else (12 * d).toInt(), 0, 0)
+                    addView(ligne, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+                    q.son?.let {
+                        addView(
+                            com.example.kreyolkeyboard.carnet.FicheComplete.ecouterPhrase(dc, it, couleurJeu),
+                            LinearLayout.LayoutParams((40 * d).toInt(), (40 * d).toInt()).apply { marginStart = (8 * d).toInt() }
+                        )
+                    }
                 })
                 traductionDe(q)?.let { (_, traduite) ->
                     colonne.addView(TextView(dc).apply {
@@ -10978,6 +11110,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             constructeur
                 .setTitle(getString(R.string.bilan_phrases_titre))
+                .setOnDismissListener { com.example.kreyolkeyboard.carnet.FicheComplete.couperLeSon() }
                 .setView(ScrollView(dc).apply { addView(colonne) })
                 .setPositiveButton(getString(R.string.fermer), null)
                 .show()

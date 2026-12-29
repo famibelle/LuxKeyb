@@ -52,6 +52,12 @@ object Combo {
         /** Les points de la réponse qui vient d'être comptée, comptés une seconde fois. */
         fun doubler(): Etat = if (serie <= 0) this else copy(points = points + multiplicateur)
 
+        /**
+         * L'état après un mot trouvé en ayant écouté la phrase : un point,
+         * quelle que soit la série, qui ne monte ni ne retombe.
+         */
+        fun apresEcoute(): Etat = copy(points = points + 1)
+
         /** L'état après une réponse. Une erreur ne remet que la série à zéro. */
         fun apres(juste: Boolean): Etat =
             if (!juste) copy(serie = 0)

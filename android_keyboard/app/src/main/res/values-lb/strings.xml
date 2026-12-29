@@ -1178,6 +1178,12 @@
     <string name="joker_gagne_serie">🃏 Joker gewonnen: %1$d richteg Äntwerten hannereneen</string>
     <string name="joker_gagne_mot">🃏 Joker gewonnen: „%1$s“, e Wuert mat %2$d Buschtawen</string>
     <string name="joker_regle">Joker: E Wuert mat %1$d oder méi Buschtawen, oder %2$d richteg Äntwerten hannereneen, bréngen Iech e Joker. En hëlt zwou falsch Äntwerten aus der aktueller Fro ewech. Dir hutt ëmmer nëmmen een, an en hält bis um Enn vun der Partie.</string>
+    <string name="ecouter_prix">🔊 Lauschteren: d\'Wuert zielt dann 1 Punkt</string>
+    <string name="ecouter_encore">🔊 De Saz nach eng Kéier lauschteren</string>
+    <string name="ecouter_libre">🔊 De Saz lauschteren</string>
+    <string name="ecouter_hors_ligne">🔊 Lauschteren: Verbindung néideg</string>
+    <string name="ecouter_compte">🔊 Saz gelauschtert: 1 Punkt</string>
+    <string name="ecouter_regle">Lauschteren: 🔊 liest de ganze Saz vir, och d\'Wuert, dat Dir sicht. Dat Wuert zielt dann 1 Punkt, ouni Joker an ouni Iwwerraschungsbonus. Är Serie bleift, wou se ass, an d\'Kaart gewannt Dir trotzdeem. Wann d\'Äntwert fonnt ass, lauschtert esou dacks, wéi Dir wëllt. Fir d\'éischt Lauschtere vun engem Saz braucht Dir eng Verbindung; duerno geet et och ouni Netz.</string>
     <string name="maitrise_titre">🏆 Geléiert!</string>
     <string name="maitrise_gain">D\'Kaart „%s“ glänzt elo</string>
     <string name="maitrise_bilan">🏆 Haut geléiert: %s. Dës Kaarte glänzen elo.</string>
