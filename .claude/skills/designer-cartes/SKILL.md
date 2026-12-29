@@ -264,7 +264,12 @@ Contraintes propres au projet, non négociables :
   phrase du corpus RTL (`luxemburgish_cloze.json`, CC BY-NC) ; jamais le logo
   d'un tiers (on s'inspire, comme le porcelet de la Fierkelsmaart) ; accord
   écrit de l'organisateur avant de vendre une carte qui porte le nom de son
-  événement.
+  événement. **Seule exception : le logo d'un sponsor** qui le fournit en
+  vectoriel et l'autorise par écrit (propriétaire, décembre 2026 ; skill
+  `recherche-financement` § 5 et § 7). Il se place dans une **édition marquée**,
+  sans changer une règle, une rareté ni le choix d'un mot, et **le dos reste
+  identique et symétrique** (§ 1). Pas de logo de sponsor dans les PDF à
+  imprimer des écoles.
 - **PDF via Chromium** : pas de transparence avant un dégradé (couleurs
   mélangées d'avance), pas de texte avec contour (Type 3 : le vectoriser).
   Détails dans `carte_appli.py` et la skill `imprimeur`.

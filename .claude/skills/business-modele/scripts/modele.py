@@ -9,6 +9,7 @@ MODELE-ECONOMIQUE.md avec la date :
     python3 .claude/skills/business-modele/scripts/modele.py --prix pochette=1.5 boite=8
     python3 .claude/skills/business-modele/scripts/modele.py --collection
     python3 .claude/skills/business-modele/scripts/modele.py --plan
+    python3 .claude/skills/business-modele/scripts/modele.py --pubs
 
 Aucune dépendance. Les montants sont en euros, TVA comprise tant que la
 franchise s'applique (pas de TVA facturée, rien à reverser).
@@ -72,6 +73,21 @@ SAISON = dict(
                        "hypothèse"),
     evenements=(10, 15),  # stands et animations de la saison
     animation=(100, 200, 300),  # ce qu'une commune paierait : à demander, pas un tarif
+)
+
+# Espaces publicitaires du magazine Wuertschatz (décision du propriétaire,
+# notée le 2026-12-29). L'appli, elle, n'a jamais de publicité. Aucun format
+# publicitaire n'existe encore dans les numéros (16 pages pleines) et aucune
+# audience n'est mesurée : tout est hypothèse, et rien ne compte dans le
+# palier 1 tant qu'un bon d'insertion n'est pas signé (skill § 6).
+PUBLICITE = dict(
+    series_ouvertes=3,  # A1, A2, B1 ; la série enfants reste à décider (skill § 7 bis)
+    numeros_par_an=12,  # les quatre séries sont mensuelles
+    emplacements=(1, 2),  # encadrés vendables par numéro : à choisir
+    prix_encadre=(25, 50, 100),  # € par encadré et par numéro : à demander, pas un tarif
+    remplissage=(0.10, 0.25, 0.50),  # part des emplacements réellement vendus
+    source="aucune grille de petit magazine relevée (2026-12-29)",
+    statut="hypothèse",
 )
 
 # --- Calculs ------------------------------------------------------------------
@@ -225,6 +241,69 @@ def plan(prix_force):
     print("  Une animation payée vaut, en caisse, "
           + ", ".join(f"{a} € = {a / prix:.0f} boîtes" for a in s["animation"]) + ".")
     print()
+    piliers(prix_force)
+
+
+def ecart_palier2(prix_force):
+    """Ce que le tirage entier ne couvre pas du palier 2, au pire (€), et son prix."""
+    s = SAISON
+    p = PRODUITS[s["produit"]]
+    prix = prix_force.get(s["produit"], p["prix"])
+    n = s["tirage"]
+    cout = p["couts"]["offset"]
+    fixes = total_fixes()
+    haut = fixes[1] + 2 * n * cout[1] + s["charges_annuelles"][1]
+    return max(0.0, haut - n * prix)
+
+
+def piliers(prix_force):
+    """Les quatre piliers de financement : lesquels comptent dans le palier 1."""
+    print("Les quatre piliers (décision du 2026-12-29) :")
+    print("  L'application reste gratuite, sans publicité, pour toujours.")
+    print("  A. Les cartes (boîtes, pochettes)  : comptent dès qu'elles sont"
+          " payées ou précommandées.")
+    print("  B. Les animations                  : comptent sous bon de commande"
+          " signé.")
+    print("  C. Les espaces publicitaires du magazine : ne comptent PAS tant"
+          " qu'aucun bon d'insertion\n"
+          "     n'est signé (hypothèses : --pubs).")
+    print("  D. Le financement de l'asbl (subventions, mécénat, sponsors) :"
+          " compte une fois notifié\n"
+          "     par écrit ; hors recettes d'exploitation, donc pas de"
+          " rémunération durable dessus.\n")
+
+
+def pubs(prix_force):
+    """Espaces publicitaires du magazine : ce que ça pourrait rapporter, et ce qu'il faut vendre."""
+    q = PUBLICITE
+    manque = ecart_palier2(prix_force)
+    print(f"Espaces publicitaires du magazine ({q['statut']} · {q['source']})")
+    print("  Aucun format publicitaire n'existe encore dans les numéros, aucune"
+          " audience n'est mesurée :\n"
+          "  ces montants servent à dimensionner l'effort, ils ne sont pas des"
+          " tarifs et valent 0 € en recettes sûres.\n")
+    for empl in q["emplacements"]:
+        total = q["series_ouvertes"] * q["numeros_par_an"] * empl
+        print(f"  {empl} encadré(s) par numéro : {q['series_ouvertes']} séries"
+              f" × {q['numeros_par_an']} numéros × {empl} = {total} emplacements par an")
+        tete = "".join(f"{int(r * 100):>9} %" for r in q["remplissage"])
+        print(f"    {'prix par encadré':20}{tete}   (part des emplacements vendus)")
+        for prix in q["prix_encadre"]:
+            cases = "".join(f"{total * r * prix:>9.0f} €" for r in q["remplissage"])
+            print(f"    {prix:>10} € / encadré{cases}   par an")
+        print()
+    if manque:
+        print(f"  Ce que le tirage entier ne couvre pas du palier 2, au pire : {manque:.0f} €.")
+        total_max = q["series_ouvertes"] * q["numeros_par_an"] * q["emplacements"][-1]
+        for prix in q["prix_encadre"]:
+            n = manque / prix
+            print(f"    à {prix} € l'encadré : {n:.0f} encadrés vendus"
+                  f" ({n / total_max:.0%} des {total_max} emplacements, avec"
+                  f" {q['emplacements'][-1]} par numéro)")
+        print()
+    print("  Non compté : le temps de vente, la TVA si l'asbl sort de la franchise,"
+          " une éventuelle commission de régie.")
+    print()
 
 
 def main():
@@ -235,8 +314,13 @@ def main():
                     help="simuler le coût pour compléter une édition")
     ap.add_argument("--plan", action="store_true",
                     help="objectif de chiffre d'affaires de la saison (paliers)")
+    ap.add_argument("--pubs", action="store_true",
+                    help="espaces publicitaires du magazine (hypothèses, hors recettes sûres)")
     a = ap.parse_args()
     prix_force = {k: float(v) for k, v in (x.split("=") for x in a.prix)}
+    if a.pubs:
+        pubs(prix_force)
+        return
     if a.plan:
         plan(prix_force)
         return

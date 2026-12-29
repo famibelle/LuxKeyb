@@ -1065,11 +1065,27 @@ Une pochette de cartes donnée à des enfants avec le magazine est un **jouet** 
 essais EN 71, marquage CE, mentions du fabricant, avertissements (skill
 `conformite-jouet`). **Pas de cartes jointes tant que ce n'est pas fait.**
 
-### 12.5 Pas de publicité
+### 12.5 La publicité
 
-Pas de page de publicité au n° 1. Un partenaire (commune, bibliothèque,
-ministère) ne figure qu'avec son **accord écrit**, et son logo seulement
-s'il le fournit et l'autorise.
+**Décision du propriétaire, 2026-12-29** : le magazine peut vendre des espaces
+publicitaires, qui financent le projet (`MODELE-ECONOMIQUE.md`, skill
+`business-modele` § 7 bis). **L'appli reste sans publicité et gratuite.**
+
+**Tant qu'aucun bon d'insertion n'est signé, rien ne change dans les
+numéros** : pas de page de publicité, et les 16 pages restent pleines. Les
+numéros parus (n° 1 de décembre 2026 compris) n'en ont pas, et ne sont pas
+refaits.
+
+Règles proposées, **à valider par le propriétaire avant toute vente** :
+publicité signalée comme telle ; série enfants fermée tant que rien n'est
+décidé, et jamais d'exhortation à acheter adressée à un enfant ; alcool, tabac,
+jeux d'argent, crédit, partis politiques, contenus pour adultes et armes
+refusés ; aucune influence sur le contenu ; aucune donnée transmise ; droit de
+refuser ou de retirer. Le détail est dans `business-modele` § 7 bis.
+
+Un partenaire (commune, bibliothèque, ministère) ne figure qu'avec son
+**accord écrit**, et son logo seulement s'il le fournit et l'autorise. Un
+partenaire n'est pas un annonceur : il ne paie pas d'insertion.
 
 ---
 
@@ -1091,9 +1107,12 @@ s'il le fournit et l'autorise.
 
 ### 13.2 L'argent
 
-- **Gratuit au n° 1** (D5). Les exemplaires imprimés pour les animations sont
-  un coût de l'animation, à compter dans son budget (skill `business-modele`).
-- **Pas de vente** tant que le propriétaire ne l'a pas décidé (TVA,
+- **Gratuit pour le lecteur** (D5). Les exemplaires imprimés pour les animations
+  sont un coût de l'animation, à compter dans son budget (skill `business-modele`).
+- **Les espaces publicitaires** sont le revenu direct du magazine, depuis la
+  décision du 2026-12-29 (§ 12.5) : *le lecteur ne paie rien, l'annonceur paie*.
+  Aucun format, aucune audience mesurée, aucun tarif pour l'instant.
+- **Pas de vente du magazine** tant que le propriétaire ne l'a pas décidé (TVA,
   facturation : skill `asbl-administratif`).
 - **Subventions** : un magazine d'apprentissage du luxembourgeois pour les
   familles entre dans les sources de la skill `subventions` (vivre-ensemble,

@@ -413,6 +413,23 @@ les boîtes existent :
   de l'appli. Tester le scan sur l'épreuve imprimée, comme au § 2 ;
 - un kakemono plus tard, si les stands se multiplient.
 
+### Éditions marquées d'un sponsor (décembre 2026)
+
+Le propriétaire accepte qu'un sponsor mette son logo sur la carte, sur la boîte
+ou là où il le souhaite (`recherche-financement` § 5 et § 7). Pour
+l'imprimeur, c'est **une variante** :
+
+- **fichiers et BAT propres**, donc un minimum d'impression propre : le coût
+  d'une variante n'est dans aucun chiffre de ce fichier ni de
+  `business-modele`. **À demander en devis avant de promettre quoi que ce
+  soit** (le bandeau de l'étui d'abord, les cartes ensuite) ;
+- le plus sûr est une **édition offerte** (écoles, bibliothèques), payée par le
+  sponsor, plutôt qu'un dos différent dans le tirage de vente ;
+- logo **vectoriel** fourni par le sponsor, avec son autorisation écrite ;
+  **aucun marquage provisoire** dans un fichier d'impression ;
+- mêmes encres et mêmes certificats que le reste du tirage
+  (`conformite-jouet`) ; un nouveau fichier ne dispense pas des essais.
+
 ## 8. Contexte : porteur du projet basé au Luxembourg
 
 - **Choisir un imprimeur dans l'UE** (Cartamundi à Turnhout en Belgique,

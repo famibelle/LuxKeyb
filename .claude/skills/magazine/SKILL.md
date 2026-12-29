@@ -157,6 +157,7 @@ Corriger un numéro déjà paru : mêmes commandes, mêmes adresses. `fabriquer.
 | Feuilleter le magazine en ligne (27 décembre 2026) | « Feuilleter » en premier sur chaque fiche, sans téléchargement |
 | Uniquement des phrases du LOD | Dans les quatre séries, enfants compris, au mot près |
 | Plus de cartes à découper chez les adultes (27/12/2026), sur le modèle de Klavyé Kréyòl | `jeux.py` : `grande()` pour l'A1 (une scène par numéro, douze mots à trouver, réponses au dos), `oie()` pour l'A2 (24 cases, les six défis reprennent les messages de la page 3) |
+| Financer le projet par des espaces publicitaires dans les magazines (29/12/2026) | **Rien ne change dans un numéro tant qu'un bon d'insertion n'est pas signé** : aucune page de publicité, les 16 pages restent pleines. Formats, séries ouvertes et règles : `business-modele` § 7 bis et `MAGAZINE-CAHIER-DES-CHARGES.md` § 12.5. Ne jamais prendre la place d'un jeu pour une annonce sans le dire à Medhi |
 
 Une nouvelle décision de Medhi s'ajoute à ce tableau, le jour même.
 

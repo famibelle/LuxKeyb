@@ -1,6 +1,6 @@
 ---
 name: business-modele
-description: Modèle économique de LuxKeyb et de ses cartes — prix cibles des pochettes, boîtes et coffrets accessibles aux familles, équilibre dépenses/recettes (seuil de rentabilité), marge de sécurité de l'équipe, financement des tirages par précommande, coût pour compléter une collection, et réinvestissement des gains dans l'appli et les cartes. À utiliser quand on parle de prix, de tarif, de coût, de marge, de rentabilité, de budget, de réserve, de rémunération, de précommande, de subvention, de librairie ou de revendeur, quand on se demande si un paquet, une boîte ou une collection est trop cher pour un parent, ou d'où vient l'argent pour développer l'appli et les cartes.
+description: Modèle économique de LuxKeyb et de ses cartes — l'appli gratuite pour toujours et les quatre piliers qui financent le projet (cartes, animations, espaces publicitaires des magazines, financement de l'asbl), prix cibles des pochettes, boîtes et coffrets accessibles aux familles, équilibre dépenses/recettes (seuil de rentabilité), marge de sécurité de l'équipe, financement des tirages par précommande, coût pour compléter une collection, et réinvestissement des gains dans l'appli et les cartes. À utiliser quand on parle de prix, de tarif, de coût, de marge, de rentabilité, de budget, de réserve, de rémunération, de précommande, de subvention, de sponsor, de publicité dans le magazine, d'encadré ou d'annonceur, de librairie ou de revendeur, quand on se demande si un paquet, une boîte ou une collection est trop cher pour un parent, ou d'où vient l'argent pour développer l'appli et les cartes.
 ---
 
 # Business modèle — LuxKeyb et ses cartes
@@ -22,6 +22,42 @@ Quatre contraintes, vérifiées ensemble :
 
 Quand deux contraintes se heurtent, la skill le dit et propose **un**
 arbitrage chiffré. Elle ne cache jamais le conflit.
+
+---
+
+## 0 bis. Les quatre piliers
+
+**Décisions du propriétaire, notées le 2026-12-29.**
+
+> **L'application restera toujours gratuite** : ni prix, ni achat intégré, ni
+> publicité. L'argent vient d'ailleurs, de quatre piliers.
+
+| Pilier | D'où vient l'argent | Compte dans le palier 1 quand… | Détail |
+|---|---|---|---|
+| **A. Les cartes** | boîtes, pochettes, coffret, lots école | elles sont payées ou précommandées | § 1 à 5 |
+| **B. Les animations** | communes, bibliothèques, maisons relais | un bon de commande est signé | skill `animations-communes` |
+| **C. Les espaces publicitaires des magazines** | annonceurs de *Wuertschatz* | un bon d'insertion est signé | § 7 bis |
+| **D. Le financement de l'asbl** | subventions, mécénat, sponsors, dons | le montant est notifié par écrit | § 7, skills `subventions` et `recherche-financement` |
+
+Ce que cela change :
+
+- **L'appli ne rapporte rien et coûte du temps.** Son développement se paie
+  avec le surplus des piliers A et B, et avec C et D. C'est le sens du
+  réinvestissement (§ 9).
+- **Le gratuit pour le lecteur ne bouge pas** : l'appli, les PDF à imprimer et
+  le magazine restent gratuits pour les familles. Un annonceur ou un
+  financeur paie à leur place.
+- **Les piliers C et D ne paient pas une charge fixe tant qu'ils ne se
+  répètent pas.** Une recette de cartes ou d'animation se renouvelle avec le
+  stock et les événements ; une publicité ou une subvention peut ne pas être
+  reconduite. Tant qu'une convention ne couvre pas l'année, elles paient le
+  réinvestissement (§ 9), pas la réserve ni la rémunération (§ 6).
+- **Les cartes et le magazine restent de bons jeux avant d'être des supports.**
+  Les règles d'indépendance (`recherche-financement` § 5) valent pour C
+  comme pour D.
+
+Le calculateur résume les piliers en fin de `--plan` et chiffre le pilier C
+avec `--pubs`.
 
 ---
 
@@ -108,7 +144,8 @@ sans les autres.
 | PDF à imprimer soi-même (`cartes-imprimables/`) | **gratuit** | gratuit | familles, classes ; usage personnel et scolaire (`LICENSE-VISUELS.md`) |
 | Pochette de 6 cartes | **2 €** | 4 €, 3 pour 10 € | l'argent de poche, la surprise, l'échange |
 | Boîte de 54 (départ, Schoul et Natur, Niveau A1, Niveau A2) | **9,90 €** (§ 1) | 12–15 € (offset), ~29 € livrée (à la demande) | jouer tout de suite, à deux |
-| Coffret complet | **29 €** | 35–45 € | écoles, collectionneurs, ceux qui veulent tout |
+| Les quatre boîtes ensemble (collection) | **34,90 €** (propriétaire, 2026-11-27) au lieu de 4 × 9,90 € = 39,60 € | — | ceux qui veulent toute la gamme de boîtes |
+| Coffret complet (248 cartes, prévu plus tard) | **29 €** | 35–45 € | écoles, collectionneurs, ceux qui veulent tout |
 | Lot école | **prix public − 30 %** (la commission qu'une librairie aurait prise) : 20 pochettes pour 28 € | 20 pochettes pour 60 € | les classes |
 | Édition luxe (dorure, étui rigide) | **libre** | — | adultes, cadeaux, boutiques souvenirs (§ 7) |
 | Animation (environ 2 h, préparation comprise) | **200 €**, tarif de départ à confirmer (skill `animations-communes` § 2) | — | communes, bibliothèques, maisons relais |
@@ -268,9 +305,11 @@ impression, et une seule à 200 € vaut 20 boîtes. La saison 1 est dans
 
 **Seules les recettes sûres comptent dans le palier 1** : les ventes
 encaissées ou précommandées, les animations sous bon de commande signé
-(skill `animations-communes` § 4), et les subventions notifiées par écrit
-(skill `subventions` § 0). Une subvention demandée, une animation promise
-oralement ou une réservation sans paiement ne sont pas des recettes.
+(skill `animations-communes` § 4), les subventions notifiées par écrit
+(skill `subventions` § 0), et les espaces publicitaires du magazine sous
+bon d'insertion signé (§ 7 bis). Une subvention demandée, une animation promise
+oralement, une réservation sans paiement, un annonceur « intéressé » ou un
+montant de `--pubs` ne sont pas des recettes.
 
 L'ordre du surplus : réserve, puis rémunération, puis réinvestissement. Si une
 mauvaise période entame la réserve, le développement s'arrête avant la
@@ -292,25 +331,137 @@ recettes portent une part des frais fixes :
 - **Les adultes qui apprennent le luxembourgeois** (résidents, frontaliers,
   candidats à la nationalité) : le coffret et les boîtes Niveau A1 et A2 leur
   parlent, à un prix qui n'a pas besoin d'être celui de l'argent de poche.
-- **Les subventions et le mécénat** : les sources, leur degré de certitude
-  et la façon d'écrire un dossier sont dans la skill `subventions`. Une
+- **Les subventions et le mécénat** : les sources publiques et la façon
+  d'écrire un dossier sont dans la skill `subventions` ; les fondations, les
+  entreprises, le financement participatif et le suivi de toutes les pistes
+  sont dans la skill `recherche-financement`. Une
   subvention baisse le prix du lot école, offre des jeux aux bibliothèques
   ou finance un tirage. Elle ne paie pas la rémunération de façon durable.
 - **Les commandes groupées** des écoles et des communes, à l'avance (§ 4).
+- **Les sponsors** : acceptés par le propriétaire (2026-11-02), sans publicité
+  dans l'appli. Leur logo peut figurer sur les cartes, sur la boîte ou
+  ailleurs, là où ils le souhaitent (accord du propriétaire, décembre 2026),
+  dans les limites de `recherche-financement` § 5. Qui solliciter, quelles
+  contreparties : `recherche-financement` § 7. Un sponsor n'est une recette
+  qu'une fois la convention signée et le montant notifié (§ 6).
+- **Ce que l'asbl peut recevoir** (pilier D) : LuxKeyb asbl existe depuis le
+  2026-12-14 (`asbl-administratif` § 0). Elle peut recevoir des subventions, du
+  mécénat, des sponsors et des dons, mais **pas distribuer de bénéfice**.
+  Détail des sources : `subventions` et `recherche-financement`. Les dons
+  de particuliers ne sont déductibles de leurs impôts que si l'organisme est
+  agréé (`recherche-financement` § 2) : aucun agrément n'est mentionné pour l'asbl dans le dépôt.
 - **Les animations payées** par les communes, les bibliothèques et les maisons
   relais : jouer avec les cartes, montrer l'appli. C'est la recette la plus
   sûre du début, car elle ne demande ni tirage ni stock. Qui solliciter,
   quoi proposer et à quel tarif : skill `animations-communes`.
+- **Les espaces publicitaires du magazine** (pilier C) : § 7 bis.
+
+---
+
+## 7 bis. Les espaces publicitaires du magazine (pilier C)
+
+**La décision** (propriétaire, notée le 2026-12-29) : le financement passe
+aussi par la monétisation d'espaces publicitaires dans les magazines. *Le
+lecteur ne paie rien, l'annonceur paie.* **Interprétation retenue** :
+« les magazines » sont les quatre séries mensuelles de *Wuertschatz*
+(enfants, A1, A2, B1 ; skill `magazine`), dont LuxKeyb asbl est l'éditeur. Si
+le propriétaire pensait acheter de la publicité dans des magazines d'autres
+éditeurs, ce n'est pas le même pilier : il le dit, et la skill le réécrit.
+L'appli reste sans publicité (§ 0 bis).
+
+**Où on en est, au 2026-12-29** :
+
+| Fait | Conséquence |
+|---|---|
+| Les numéros ont 16 pages A4, toutes remplies, et le cahier des charges disait « pas de publicité » (§ 12.5, depuis mis à jour) | aucun emplacement n'existe : il faut en dessiner un |
+| Aucune mesure d'audience : la politique de confidentialité promet « aucune analytics » pour l'appli, et aucun compteur n'a été relevé sur le site | un annonceur ne verra aucun chiffre de lecteurs tant qu'on n'en compte pas |
+| Aucune grille de comparaison : pas de tarif de petit magazine gratuit trouvé. Les titres luxembourgeois relevés en ligne (L'essentiel : 5 420 € la pleine page en 2023, non vérifié) ne sont pas comparables | le prix d'un encadré n'est qu'une hypothèse (`--pubs`) |
+| Le magazine est gratuit et sans vente (cahier des charges § 13.2) | la pub est le seul revenu direct du magazine |
+
+**Rien ne se vend avant** : un format, un chiffre d'audience honnête, une
+offre d'une page. L'ordre de travail :
+
+1. **Choisir les formats et les séries** (décision du propriétaire).
+   Proposition : un *bandeau* (1/8 de page) ou un *encadré* (1/4 de page) dans
+   une page existante, plutôt qu'une page entière qui prendrait la place d'un
+   jeu ; les séries adultes A1, A2 et B1 ouvertes, la série enfants fermée tant
+   que le propriétaire n'a pas décidé. Les numéros restent à 16 pages.
+2. **Compter l'audience sans trahir la politique de confidentialité** :
+   exemplaires imprimés remis en animation, mesure sans cookie ni identifiant
+   si le propriétaire l'accepte. Décision à prendre, rien n'est installé.
+3. **Rédiger l'offre** : `recherche-financement/modeles/offre-espace-magazine-fr.md`.
+4. **Demander à cinq annonceurs possibles** ce qu'ils paieraient (écoles de
+   langues, librairies, éditeurs, associations culturelles, entreprises de la
+   commune du siège), et relever la grille de deux ou trois petits titres
+   locaux gratuits.
+5. **Un bon d'insertion signé** : alors seulement, dessiner le format dans le
+   magazine (skill `magazine`) et compter la recette (§ 6).
+
+**Les règles à valider** (propositions, rien n'est appliqué) :
+
+1. **La publicité se voit comme telle** : mention « Publicité » ou « Avec le
+   soutien de », jamais présentée comme un article ou un conseil du magazine.
+   (La publicité déguisée en contenu éditorial figure parmi les pratiques
+   interdites de la directive européenne sur les pratiques commerciales
+   déloyales, annexe I, point 11 : à confirmer.)
+2. **Les enfants** : la série enfants reste fermée à la publicité tant que le
+   propriétaire n'a pas décidé. Dans tout cas, aucune annonce ne dit à un
+   enfant d'acheter ou de faire acheter (même directive, annexe I, point 28,
+   reprise dans le Code de la consommation ; article luxembourgeois non
+   relevé : à faire confirmer). Les exemplaires imprimés pour les animations
+   portent les annonces de leur numéro.
+3. **Catégories refusées par défaut** : alcool, tabac et cigarette
+   électronique, jeux d'argent et paris, crédit à la consommation, partis
+   politiques, contenus pour adultes, armes. Le propriétaire complète la
+   liste, et peut refuser toute annonce contraire à la mission de l'asbl.
+4. **Aucune influence sur le contenu** : mots, phrases du LOD, cartes du
+   numéro, solutions. Pas de mot, de lieu ou de carte « sponsorisé ».
+5. **Aucune donnée** : le magazine ne collecte rien (cahier des charges § 12.2).
+   Un annonceur ne reçoit ni adresse, ni liste, ni statistique individuelle ;
+   un QR code d'annonceur mène à son site, sans traceur de notre côté.
+6. **Ni dans l'appli, ni sur le site** : la publicité n'existe que dans le PDF
+   et l'EPUB du numéro, et dans leurs images à feuilleter.
+7. **Droit de refuser ou de retirer** une annonce, avec remboursement : à
+   écrire dans le bon d'insertion.
+
+**À vérifier avant la première vente** :
+
+- **Les licences.** Un magazine qui vend de la publicité est un usage
+  commercial. Le LOD (CC0) et sitraka.lu (CC BY, à citer) le permettent. À
+  vérifier : qu'aucun élément du numéro ne vienne de données sous CC BY-NC
+  (`NOTICE.md`, `luxemburgish_dict.json`), par exemple les raretés de « la
+  carte du numéro », et la licence des pages de visitluxembourg.com, non
+  relevée.
+- **Le statut.** Vendre de la publicité est une activité commerciale : elle
+  doit rester **accessoire** à l'objet de l'asbl (`asbl-administratif` § 1),
+  se facture, et la TVA se traite avec le comptable (franchise, `asbl-administratif`
+  § 4).
+- **Les enfants et la publicité** : une relecture juridique avant d'ouvrir la
+  série enfants, ou toute annonce dans un numéro lu par des enfants.
+- **Les textes publics** (flyer, dossier de presse, fiche Play) disent « sans
+  publicité » **de l'appli**, et c'est exact. Ils doivent rester limités à
+  l'appli : dès qu'une annonce paraît dans un numéro, jamais « le projet est
+  sans publicité » (skill `textesPublics`).
+
+**Le prix ne se fixe pas ici.** `scripts/modele.py --pubs` donne des ordres de
+grandeur avec des valeurs repères de 25 à 100 € l'encadré, **qui ne sont pas des
+tarifs**. Résultat du 2026-12-29 : avec trois séries ouvertes, douze numéros
+par an et deux encadrés par numéro (72 emplacements), la moitié vendue à
+50 € rapporte 1 800 € par an. Pour combler à elle seule les 2 235 € que le
+tirage entier ne couvre pas au palier 2, il faudrait 45 encadrés à 50 €. **La
+publicité complète donc les animations (pilier B), elle ne les remplace pas**,
+tant que l'audience n'est pas mesurée.
 
 ---
 
 ## 8. Ce que les licences interdisent comme recettes
 
-- **L'appli ne peut pas devenir payante telle quelle.** Elle embarque des
-  dictionnaires sous **CC BY-NC** (`NOTICE.md`). Une appli payante, des achats
-  intégrés ou de la publicité demandent l'accord des ayants droit (contact :
-  <ai@rtl.lu>) ou le remplacement de ces données. Jusque-là, l'appli
-  reste gratuite et l'argent vient des cartes.
+- **L'appli reste gratuite, pour toujours** (§ 0 bis), et la licence le
+  confirme : elle embarque des dictionnaires sous **CC BY-NC** (`NOTICE.md`).
+  Une appli payante, des achats intégrés ou de la publicité demanderaient
+  l'accord des ayants droit (contact : <ai@rtl.lu>) ou le remplacement de ces
+  données. Le propriétaire a écarté ces trois pistes : l'argent vient des
+  quatre piliers.
 - **Les cartes vendues ne prennent que du contenu LOD (CC0)** : mots, sens,
   phrases et traductions du ZLS. Ni les phrases RTL de Wuertlück, ni les raretés
   dérivées de `luxemburgish_dict.json` (imprimeur § 7).
@@ -357,7 +508,8 @@ mesure (ventes, usage, retours).
    un prix réel est connu (statut `devis` ou `confirmé`).
 2. Lancer `python3 .claude/skills/business-modele/scripts/modele.py` (ajouter
    `--collection` pour les pochettes, `--plan` pour l'objectif de chiffre
-   d'affaires de la saison, `--prix pochette=1.5 boite=8` pour tester un
+   d'affaires de la saison et les quatre piliers, `--pubs` pour les espaces
+   publicitaires du magazine, `--prix pochette=1.5 boite=8` pour tester un
    prix).
 3. Vérifier les quatre contraintes du § 0 dans l'ordre. **Commencer par le
    prix** (§ 1) : c'est la production qui s'adapte.
