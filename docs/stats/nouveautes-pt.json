@@ -1,9 +1,63 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.3.0",
+ "derniere_version": "84.4.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.4.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Agite o telemóvel e o mapa da sua viagem responde à estação",
+       "texte": "No inverno, a neve desliza das árvores e volta a branqueá-las em cerca de dez segundos."
+      },
+      {
+       "titre": "Na primavera, há árvores em flor",
+       "texte": "Agite: as pétalas voam, e abrem-se flores uma a uma ao longo do caminho."
+      },
+      {
+       "titre": "No verão, o vento atravessa a floresta",
+       "texte": "Saem borboletas das árvores, entre as sementes de dente-de-leão. À noite, a luz dos pirilampos sobe pelo caminho."
+      },
+      {
+       "titre": "No outono, cada árvore perde folhas da sua cor",
+       "texte": "Pousam no chão, e o abanão seguinte volta a levantá-las."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "O vento também leva tudo o que voa",
+       "texte": "Incline o telemóvel, e as folhas, as pétalas e os flocos vão para esse lado."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_secousse_saisons_8440.webp",
+     "alt": "Animação do mapa da viagem, no mesmo lugar, nas quatro estações, quando se agita o telemóvel. 1. Em cima à esquerda, a primavera: as árvores cor-de-rosa e brancas largam as pétalas, depois abrem-se flores à beira do caminho. 2. Em cima à direita, o verão: o vento aclara as árvores e delas saem borboletas amarelas. 3. Em baixo à esquerda, o outono: folhas douradas e ruivas rodopiam e depois pousam. 4. Em baixo à direita, o inverno: a neve desliza das árvores e depois volta.",
+     "legende": "Um abanão, quatro estações: pétalas, borboletas, folhas e neve."
+    }
+   ],
+   "image": "Screenshots/lux_secousse_saisons_8440.webp",
+   "image_alt": "Animação do mapa da viagem, no mesmo lugar, nas quatro estações, quando se agita o telemóvel. 1. Em cima à esquerda, a primavera: as árvores cor-de-rosa e brancas largam as pétalas, depois abrem-se flores à beira do caminho. 2. Em cima à direita, o verão: o vento aclara as árvores e delas saem borboletas amarelas. 3. Em baixo à esquerda, o outono: folhas douradas e ruivas rodopiam e depois pousam. 4. Em baixo à direita, o inverno: a neve desliza das árvores e depois volta.",
+   "image_legende": "Um abanão, quatro estações: pétalas, borboletas, folhas e neve.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
+  },
   {
    "version": "84.3.0",
    "date": "2027-01-01",
@@ -224,75 +278,6 @@
    "image": "Screenshots/lux_sazmix_8400.webp",
    "image_alt": "Três ecrãs do Sazmix lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
    "image_legende": "Ouça a frase e depois ponha as suas palavras por ordem."
-  },
-  {
-   "version": "83.1.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Passe do dia à noite com um toque",
-       "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta à hora verdadeira no próximo nascer do sol ou ao próximo anoitecer."
-      },
-      {
-       "titre": "A lua desta noite está no seu mapa",
-       "texte": "Crescente, quarto ou lua cheia: o ícone mostra a lua tal como está hoje."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Noites mais claras",
-       "texte": "A floresta, os rios e os nomes dos lugares veem-se bem, mesmo à noite."
-      },
-      {
-       "titre": "As nove pontes passam bem por cima do seu rio",
-       "texte": "Os cursos de água foram redesenhados para passar a direito por baixo."
-      },
-      {
-       "titre": "A água corre mesmo",
-       "texte": "A corrente segue cada curva, por baixo das árvores e das pontes. O lago do Stauséi está maior, e a cascata do Schéissendëmpel tem agora as suas rochas e a sua bacia."
-      },
-      {
-       "titre": "Barcos a sério",
-       "texte": "A barcaça do Mosela tem os seus porões de madeira, a sua cabina e a sua bandeira, e o barco do Stauséi dá a volta ao lago."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "Os pirilampos ficam no seu lugar",
-       "texte": "À noite, já não saltam de um sítio para outro."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_ciel_8310.webp",
-     "alt": "Duas vezes o ecrã «Mon voyage» (A minha viagem), em francês, no mesmo lugar, numa noite de janeiro. 1. À esquerda, a noite: um ícone de meia-lua por baixo do título, a floresta e os rios em azul, o reflexo da lua no lago do Stauséi. 2. À direita, depois de tocar na lua: um sol ocupa o seu lugar, com a mensagem «Modo dia até às 07:50», e a mesma paisagem aparece de dia, coberta de neve, com um pequeno barco no lago e uma ponte de madeira sobre o rio.",
-     "legende": "Toque na lua e faz-se dia; toque no sol e cai a noite."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_ciel_8310.webp",
-   "image_alt": "Duas vezes o ecrã «Mon voyage» (A minha viagem), em francês, no mesmo lugar, numa noite de janeiro. 1. À esquerda, a noite: um ícone de meia-lua por baixo do título, a floresta e os rios em azul, o reflexo da lua no lago do Stauséi. 2. À direita, depois de tocar na lua: um sol ocupa o seu lugar, com a mensagem «Modo dia até às 07:50», e a mesma paisagem aparece de dia, coberta de neve, com um pequeno barco no lago e uma ponte de madeira sobre o rio.",
-   "image_legende": "Toque na lua e faz-se dia; toque no sol e cai a noite."
   }
  ]
 }

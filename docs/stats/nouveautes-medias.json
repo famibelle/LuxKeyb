@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "84.4.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_secousse_saisons_8440.webp",
+        "alt": "Animation de la carte du voyage, au même endroit, aux quatre saisons, quand on secoue le téléphone. 1. En haut à gauche, le printemps : les arbres roses et blancs lâchent leurs pétales, puis des fleurs s'ouvrent au bord du sentier. 2. En haut à droite, l'été : le vent éclaircit les arbres, des papillons jaunes en sortent. 3. En bas à gauche, l'automne : des feuilles dorées et rousses tourbillonnent, puis se posent. 4. En bas à droite, l'hiver : la neige glisse des arbres, puis revient.",
+        "legende": "Une secousse, quatre saisons : pétales, papillons, feuilles et neige."
+      }
+    ]
+  },
   "84.3.0": {
     "images": [
       {

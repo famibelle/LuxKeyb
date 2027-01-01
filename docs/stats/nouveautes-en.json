@@ -1,9 +1,63 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.3.0",
+ "derniere_version": "84.4.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.4.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Shake your phone and the map of your journey answers with the season",
+       "texte": "In winter, the snow slides off the trees, then whitens them again in about ten seconds."
+      },
+      {
+       "titre": "In spring, some trees are in blossom",
+       "texte": "Shake the phone: their petals fly away, and flowers open one by one along the path."
+      },
+      {
+       "titre": "In summer, the wind crosses the forest",
+       "texte": "Butterflies come out of the trees, among the dandelion seeds. At night, the light of the glow-worms travels up the path."
+      },
+      {
+       "titre": "In autumn, each tree sheds leaves of its own colour",
+       "texte": "They settle on the ground, and the next shake lifts them again."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The wind also carries whatever is flying",
+       "texte": "Tilt your phone, and the leaves, petals and snowflakes drift to that side."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_secousse_saisons_8440.webp",
+     "alt": "Animation of the journey map, at the same spot, in the four seasons, when you shake the phone. 1. Top left, spring: the pink and white trees drop their petals, then flowers open along the path. 2. Top right, summer: the wind lightens the trees and yellow butterflies come out. 3. Bottom left, autumn: golden and russet leaves swirl, then settle. 4. Bottom right, winter: the snow slides off the trees, then returns.",
+     "legende": "One shake, four seasons: petals, butterflies, leaves and snow."
+    }
+   ],
+   "image": "Screenshots/lux_secousse_saisons_8440.webp",
+   "image_alt": "Animation of the journey map, at the same spot, in the four seasons, when you shake the phone. 1. Top left, spring: the pink and white trees drop their petals, then flowers open along the path. 2. Top right, summer: the wind lightens the trees and yellow butterflies come out. 3. Bottom left, autumn: golden and russet leaves swirl, then settle. 4. Bottom right, winter: the snow slides off the trees, then returns.",
+   "image_legende": "One shake, four seasons: petals, butterflies, leaves and snow.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
+  },
   {
    "version": "84.3.0",
    "date": "2027-01-01",
@@ -224,75 +278,6 @@
    "image": "Screenshots/lux_sazmix_8400.webp",
    "image_alt": "Three Sazmix screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
    "image_legende": "Listen to the sentence, then put its words back in order."
-  },
-  {
-   "version": "83.1.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Switch from day to night with a tap",
-       "texte": "On the map of your journey, tap the moon and it is day, tap the sun and night falls. The map returns to the real time at the next sunrise or nightfall."
-      },
-      {
-       "titre": "Tonight’s moon is on your map",
-       "texte": "Crescent, quarter or full moon: the icon shows the moon as it is today."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "Brighter nights",
-       "texte": "The forest, the rivers and the place names are easy to see, even in the evening."
-      },
-      {
-       "titre": "The nine bridges properly span their rivers",
-       "texte": "The rivers have been redrawn to run straight underneath."
-      },
-      {
-       "titre": "The water really flows",
-       "texte": "The current follows every bend, under the trees and under the bridges. The Stauséi lake is bigger, and the Schéissendëmpel waterfall now has its rocks and its pool."
-      },
-      {
-       "titre": "Real boats",
-       "texte": "The Moselle barge has its wooden holds, its cabin and its flag, and the Stauséi boat sails around the lake."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The glow-worms stay where they are",
-       "texte": "At night, they no longer jump from one spot to another."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_ciel_8310.webp",
-     "alt": "The “Mon voyage” screen (My journey) twice, in French, at the same place, on a January evening. 1. On the left, night: a half-moon icon under the title, the forest and rivers in blue, the moon reflected in the Stauséi lake. 2. On the right, after tapping the moon: a sun takes its place, with the message “Day mode until 07:50”, and the same landscape appears in daylight, covered in snow, with a small boat on the lake and a wooden bridge across the river.",
-     "legende": "Tap the moon and it is day; tap the sun and night falls."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_ciel_8310.webp",
-   "image_alt": "The “Mon voyage” screen (My journey) twice, in French, at the same place, on a January evening. 1. On the left, night: a half-moon icon under the title, the forest and rivers in blue, the moon reflected in the Stauséi lake. 2. On the right, after tapping the moon: a sun takes its place, with the message “Day mode until 07:50”, and the same landscape appears in daylight, covered in snow, with a small boat on the lake and a wooden bridge across the river.",
-   "image_legende": "Tap the moon and it is day; tap the sun and night falls."
   }
  ]
 }
