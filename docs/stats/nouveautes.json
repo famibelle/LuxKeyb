@@ -1,9 +1,51 @@
 {
- "genere_le": "2026-12-29",
- "derniere_version": "82.0.0",
- "derniere_date": "2026-12-29",
+ "genere_le": "2027-01-01",
+ "derniere_version": "83.0.0",
+ "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "83.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Votre jauge avance pendant que vous jouez à Zuelwuert",
+       "texte": "À chaque étoile assurée, une goutte part du mot et tombe dans le petit tube en haut de l'écran. Le bleu clair montre les points que vous gagnerez en finissant la partie."
+      },
+      {
+       "titre": "Chaque bonne réponse compte à l'œil",
+       "texte": "Entre deux étoiles, le tube frémit et des bulles montent."
+      },
+      {
+       "titre": "Vous voyez d'où viennent vos points",
+       "texte": "À la fin de la partie, chaque point tombe goutte à goutte dans la jauge, et vous lisez combien il en manque avant votre prochaine carte rare."
+      },
+      {
+       "titre": "Une jauge pleine se savoure",
+       "texte": "Elle reste pleine jusqu'à l'ouverture de votre pochette."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
+     "alt": "Trois écrans de Zuelwuert côte à côte. 1. Cinquième bonne réponse : une goutte bleue monte du mot trouvé vers le petit tube en haut de l’écran. 2. La goutte est arrivée, le niveau du tube est monté en bleu clair. 3. Le bilan de la partie, 9 sur 10 et deux étoiles : la jauge remplie en partie, « +3 points » et « Encore 5 points avant une carte rare ».",
+     "legende": "Une goutte à chaque étoile, et le compte exact à la fin de la partie."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
+   "image_alt": "Trois écrans de Zuelwuert côte à côte. 1. Cinquième bonne réponse : une goutte bleue monte du mot trouvé vers le petit tube en haut de l’écran. 2. La goutte est arrivée, le niveau du tube est monté en bleu clair. 3. Le bilan de la partie, 9 sur 10 et deux étoiles : la jauge remplie en partie, « +3 points » et « Encore 5 points avant une carte rare ».",
+   "image_legende": "Une goutte à chaque étoile, et le compte exact à la fin de la partie.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
+  },
   {
    "version": "82.0.0",
    "date": "2026-12-29",
@@ -233,48 +275,6 @@
    "image_alt": "Trois écrans de Fuedem côte à côte, presque finis : il reste le mot le plus long. 1. En Facile, six lettres sur l'ardoise ; och, Ochs et Sonn sont trouvés. 2. En Normal, six lettres ; rau, aner, Raum et Mauer sont trouvés. 3. En Difficile, sept lettres ; rar, Rent, Tape, Trap et Pater sont trouvés.",
    "image_legende": "Fuedem en Facile, en Normal et en Difficile. Trouverez-vous le dernier mot de chaque ardoise ?",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
-  },
-  {
-   "version": "79.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Kräizwuert et Wuertplaz : « Facile » est vraiment facile",
-       "texte": "Huit mots sur dix environ sont ceux qu'on apprend en premier."
-      },
-      {
-       "titre": "Dans ces deux jeux, chaque niveau prépare au suivant",
-       "texte": "« Normal » ajoute les mots de tous les jours, « Difficile » garde quelques mots simples et en glisse de plus rares."
-      },
-      {
-       "titre": "Leurs cartes rares se gagnent en « Difficile »",
-       "texte": "C'est là qu'elles se cachent désormais."
-      },
-      {
-       "titre": "Les autres jeux ne changent pas",
-       "texte": "Vous y retrouvez les mêmes mots qu'avant."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
-     "alt": "Trois écrans de Wuertplaz côte à côte, avec une grille vide et la liste des mots à placer. 1. En Facile, sept mots, dont Bus, Kand et kleng. 2. En Normal, dix mots, dont Schal, Gare et Taxi. 3. En Difficile, treize mots, dont Geld, mais aussi Gilet, Tratt et Lira.",
-     "legende": "Wuertplaz en Facile, en Normal et en Difficile."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
-   "image_alt": "Trois écrans de Wuertplaz côte à côte, avec une grille vide et la liste des mots à placer. 1. En Facile, sept mots, dont Bus, Kand et kleng. 2. En Normal, dix mots, dont Schal, Gare et Taxi. 3. En Difficile, treize mots, dont Geld, mais aussi Gilet, Tratt et Lira.",
-   "image_legende": "Wuertplaz en Facile, en Normal et en Difficile.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
   }
  ]
 }
