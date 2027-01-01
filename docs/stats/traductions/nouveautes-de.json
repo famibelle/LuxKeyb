@@ -1,5 +1,38 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "84.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Auf der Karte Ihrer Reise stürzt sich der Bussard hinab",
+            "texte": "Nähert er sich einem Ortsnamen, legt er die Flügel an und stößt zum Wald hinab. Ein Stück weiter steigt er mit kräftigen Flügelschlägen wieder auf."
+          },
+          {
+            "titre": "Neigen Sie Ihr Telefon, und Wind kommt auf",
+            "texte": "Nach links oder nach rechts: Der Bussard legt sich auf den Flügel und lässt sich tragen. Auch die Schwalbe und der Schmetterling geben ein wenig nach."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die anderen Tiere verblassen sanft",
+            "texte": "Sie verschwinden vor den Ortsnamen nicht mehr schlagartig."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Animationen der Reisekarte nebeneinander. 1. Bei Ansebuerg legt ein Bussard die Flügel an, wird kleiner und verschwindet im Wald, dann steigt er ein Stück weiter wieder auf. 2. Bei Mamer legt sich ein Bussard auf den Flügel und lässt sich nach rechts tragen, dann nach links.",
+        "legende": "Links stürzt sich der Bussard hinab und steigt wieder auf. Rechts folgt er dem Wind, wenn man das Telefon neigt."
+      }
+    ]
+  },
   "84.1.0": {
     "intro": "",
     "sections": [
