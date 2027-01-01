@@ -1,9 +1,51 @@
 {
- "genere_le": "2026-12-29",
- "derniere_version": "82.0.0",
- "derniere_date": "2026-12-29",
+ "genere_le": "2027-01-01",
+ "derniere_version": "83.0.0",
+ "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "83.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A sua barra avança enquanto joga Zuelwuert",
+       "texte": "Por cada estrela garantida, uma gota sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo."
+      },
+      {
+       "titre": "Cada resposta certa vê-se",
+       "texte": "Entre duas estrelas, o tubo estremece e sobem bolhas."
+      },
+      {
+       "titre": "Vê de onde vêm os seus pontos",
+       "texte": "No fim do jogo, cada ponto cai gota a gota na barra, e pode ler quantos faltam para a sua próxima carta rara."
+      },
+      {
+       "titre": "Uma barra cheia é para saborear",
+       "texte": "Fica cheia até o seu pacote se abrir."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
+     "alt": "Três ecrãs de Zuelwuert lado a lado, em francês. 1. Quinta resposta certa: uma gota azul sobe da palavra encontrada para o pequeno tubo no topo do ecrã. 2. A gota chegou e o nível do tubo subiu em azul-claro. 3. O fim do jogo, 9 em 10 e duas estrelas: a barra cheia em parte, «+3 pontos» e «Faltam 5 pontos para uma carta rara».",
+     "legende": "Uma gota por cada estrela e a conta certa no fim do jogo."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
+   "image_alt": "Três ecrãs de Zuelwuert lado a lado, em francês. 1. Quinta resposta certa: uma gota azul sobe da palavra encontrada para o pequeno tubo no topo do ecrã. 2. A gota chegou e o nível do tubo subiu em azul-claro. 3. O fim do jogo, 9 em 10 e duas estrelas: a barra cheia em parte, «+3 pontos» e «Faltam 5 pontos para uma carta rara».",
+   "image_legende": "Uma gota por cada estrela e a conta certa no fim do jogo.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
+  },
   {
    "version": "82.0.0",
    "date": "2026-12-29",
@@ -233,48 +275,6 @@
    "image_alt": "Três ecrãs de Fuedem lado a lado, quase terminados: falta a palavra mais comprida. 1. Em Fácil, seis letras na ardósia; och, Ochs e Sonn estão encontradas. 2. Em Normal, seis letras; rau, aner, Raum e Mauer estão encontradas. 3. Em Difícil, sete letras; rar, Rent, Tape, Trap e Pater estão encontradas.",
    "image_legende": "Fuedem em Fácil, Normal e Difícil. Consegue encontrar a última palavra de cada ardósia?",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
-  },
-  {
-   "version": "79.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Kräizwuert e Wuertplaz: « Fácil » é mesmo fácil",
-       "texte": "Cerca de oito em cada dez palavras são as que se aprendem primeiro."
-      },
-      {
-       "titre": "Nestes dois jogos, cada nível prepara o seguinte",
-       "texte": "« Normal » junta as palavras do dia a dia, « Difícil » guarda algumas palavras simples e acrescenta outras mais raras."
-      },
-      {
-       "titre": "As suas cartas raras ganham-se em « Difícil »",
-       "texte": "É aí que agora se escondem."
-      },
-      {
-       "titre": "Os outros jogos não mudam",
-       "texte": "Encontra neles as mesmas palavras que antes."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
-     "alt": "Três ecrãs de Wuertplaz lado a lado, cada um com uma grelha vazia e a lista das palavras a colocar. 1. Em Fácil, sete palavras, entre elas Bus, Kand e kleng. 2. Em Normal, dez palavras, entre elas Schal, Gare e Taxi. 3. Em Difícil, treze palavras, entre elas Geld, mas também Gilet, Tratt e Lira.",
-     "legende": "Wuertplaz em Fácil, Normal e Difícil."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
-   "image_alt": "Três ecrãs de Wuertplaz lado a lado, cada um com uma grelha vazia e a lista das palavras a colocar. 1. Em Fácil, sete palavras, entre elas Bus, Kand e kleng. 2. Em Normal, dez palavras, entre elas Schal, Gare e Taxi. 3. Em Difícil, treze palavras, entre elas Geld, mas também Gilet, Tratt e Lira.",
-   "image_legende": "Wuertplaz em Fácil, Normal e Difícil.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
   }
  ]
 }
