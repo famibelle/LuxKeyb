@@ -1,5 +1,33 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "84.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The upper town is on the map of your journey",
+            "texte": "At the very top, after the Rout Bréck, find the Place d’Armes and its café terraces, the Grand Ducal Palace with its flag flying, the cathedral and the Bock rock."
+          },
+          {
+            "titre": "The Corniche path follows the rampart",
+            "texte": "It overlooks the whole valley. Below, Neimënster Abbey and the houses of the Grund line the Alzette."
+          },
+          {
+            "titre": "The town changes with the hour and the season",
+            "texte": "At night, the windows, the stained glass of the cathedral and the lamps of the Corniche light up. In winter, snow settles on the roofs."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The “Mon voyage” screen twice, at the same spot, at the very top of the map. 1. On the left, a summer day: the upper town on its rock, with the Place d’Armes and its parasols, the palace and its flag, the cathedral and the Bock. The Corniche path follows the rampart, and the Alzette flows below, near the abbey and the houses of the Grund. 2. On the right, a winter night: there is snow on the roofs, and the windows and the lamps of the Corniche are lit.",
+        "legende": "The upper town, on a summer day and on a winter night."
+      }
+    ]
+  },
   "84.2.1": {
     "intro": "",
     "sections": [
