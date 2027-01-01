@@ -1,4 +1,4 @@
-"""La ferme en papier découpé : f(x, y, taille), centrés, sauf la grange. Même dessin que jardin.py. Jamais d'yeux sur les bêtes."""
+"""La ferme en papier découpé : f(x, y, taille), centrés, sauf la grange. Même dessin que jardin.py. Jamais d'yeux sur les animaux."""
 from manger import objet, reflet
 from personnages import pose, plat, fil
 from fete import rond

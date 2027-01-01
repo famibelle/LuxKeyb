@@ -1,9 +1,75 @@
 {
- "genere_le": "2026-12-29",
- "derniere_version": "82.0.0",
- "derniere_date": "2026-12-29",
+ "genere_le": "2027-01-01",
+ "derniere_version": "83.0.1",
+ "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "83.0.1",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Die „Boîte de Leitner“ heißt auf Französisch jetzt „Boîte de révision“",
+       "texte": "So sagt der Name sofort, wozu sie da ist. Auf Deutsch bleibt es bei „Lernkartei“, und Ihre Karten und Fächer ändern sich nicht."
+      },
+      {
+       "titre": "Die Hilfe erklärt die Methode",
+       "texte": "Karten, die Sie gut können, kommen immer seltener wieder."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
+  },
+  {
+   "version": "83.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Ihre Anzeige füllt sich, während Sie Zuelwuert spielen",
+       "texte": "Bei jedem gesicherten Stern löst sich ein Tropfen vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden."
+      },
+      {
+       "titre": "Jede richtige Antwort ist zu sehen",
+       "texte": "Zwischen zwei Sternen zittert das Rohr und Blasen steigen auf."
+      },
+      {
+       "titre": "Sie sehen, woher Ihre Punkte kommen",
+       "texte": "Am Ende des Spiels fällt jeder Punkt Tropfen für Tropfen in die Anzeige, und Sie lesen, wie viele noch bis zu Ihrer nächsten seltenen Karte fehlen."
+      },
+      {
+       "titre": "Eine volle Anzeige darf man genießen",
+       "texte": "Sie bleibt voll, bis sich Ihr Päckchen öffnet."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
+     "alt": "Drei Bildschirme von Zuelwuert nebeneinander, auf Französisch. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom gefundenen Wort zum kleinen Rohr oben auf dem Bildschirm. 2. Der Tropfen ist angekommen, der Stand im Rohr ist in hellem Blau gestiegen. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: die teilweise gefüllte Anzeige, „+3 Punkte“ und „Noch 5 Punkte bis zu einer seltenen Karte“.",
+     "legende": "Ein Tropfen für jeden Stern und am Ende des Spiels die genaue Zahl."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
+   "image_alt": "Drei Bildschirme von Zuelwuert nebeneinander, auf Französisch. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom gefundenen Wort zum kleinen Rohr oben auf dem Bildschirm. 2. Der Tropfen ist angekommen, der Stand im Rohr ist in hellem Blau gestiegen. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: die teilweise gefüllte Anzeige, „+3 Punkte“ und „Noch 5 Punkte bis zu einer seltenen Karte“.",
+   "image_legende": "Ein Tropfen für jeden Stern und am Ende des Spiels die genaue Zahl.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
+  },
   {
    "version": "82.0.0",
    "date": "2026-12-29",
@@ -191,90 +257,6 @@
    "image_alt": "Drei Bildschirme nebeneinander. 1. Das Ende einer Partie Fuedem, drei Sterne und ein fast voller Balken: „Noch 3 Punkte bis zu einer seltenen Karte“. 2. Ein Päckchen mit einer seltenen Karte im Silberrahmen, Monolog. 3. Ein Päckchen mit einer sehr seltenen Karte im Goldrahmen, Skrupel.",
    "image_legende": "Die Anzeige füllt sich mit jedem Spiel, dann steckt die seltene Karte in Ihrem Päckchen.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
-  },
-  {
-   "version": "80.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Fuedem: „Leicht“ fragt keine seltenen Wörter mehr",
-       "texte": "Fast alle gesuchten Wörter gehören zu denen, die man zuerst lernt; ein paar Wörter aus dem Alltag füllen die Tafel auf."
-      },
-      {
-       "titre": "Fuedem hat jetzt drei echte Stufen",
-       "texte": "„Normal“ öffnet sich für Wörter aus dem Alltag, und nur „Schwer“ fragt nach seltenen Wörtern."
-      },
-      {
-       "titre": "Auf „Leicht“ kann eine Tafel mit sechs Buchstaben erscheinen",
-       "texte": "So passen mehr Wörter hinein, die Sie kennen."
-      },
-      {
-       "titre": "Ihre Funde zählen immer",
-       "texte": "Verbinden Sie ein seltenes Wort, das nicht gesucht war, kommt es trotzdem in Ihre Sammlung."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
-     "alt": "Drei Bildschirme von Fuedem nebeneinander, fast fertig: Es fehlt nur das längste Wort. 1. Auf Leicht sechs Buchstaben auf der Tafel; och, Ochs und Sonn sind gefunden. 2. Auf Normal sechs Buchstaben; rau, aner, Raum und Mauer sind gefunden. 3. Auf Schwer sieben Buchstaben; rar, Rent, Tape, Trap und Pater sind gefunden.",
-     "legende": "Fuedem auf Leicht, Normal und Schwer. Finden Sie das letzte Wort jeder Tafel?"
-    }
-   ],
-   "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
-   "image_alt": "Drei Bildschirme von Fuedem nebeneinander, fast fertig: Es fehlt nur das längste Wort. 1. Auf Leicht sechs Buchstaben auf der Tafel; och, Ochs und Sonn sind gefunden. 2. Auf Normal sechs Buchstaben; rau, aner, Raum und Mauer sind gefunden. 3. Auf Schwer sieben Buchstaben; rar, Rent, Tape, Trap und Pater sind gefunden.",
-   "image_legende": "Fuedem auf Leicht, Normal und Schwer. Finden Sie das letzte Wort jeder Tafel?",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
-  },
-  {
-   "version": "79.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Kräizwuert und Wuertplaz: „Leicht“ ist wirklich leicht",
-       "texte": "Etwa acht von zehn Wörtern gehören zu denen, die man zuerst lernt."
-      },
-      {
-       "titre": "In diesen beiden Spielen bereitet jede Stufe auf die nächste vor",
-       "texte": "„Normal“ bringt Wörter aus dem Alltag dazu, „Schwer“ behält ein paar einfache Wörter und mischt seltenere darunter."
-      },
-      {
-       "titre": "Ihre seltenen Karten gewinnt man auf „Schwer“",
-       "texte": "Dort verstecken sie sich jetzt."
-      },
-      {
-       "titre": "Die anderen Spiele bleiben, wie sie sind",
-       "texte": "Sie finden dort dieselben Wörter wie bisher."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
-     "alt": "Drei Bildschirme von Wuertplaz nebeneinander, jeweils mit leerem Raster und der Liste der Wörter. 1. Auf Leicht sieben Wörter, darunter Bus, Kand und kleng. 2. Auf Normal zehn Wörter, darunter Schal, Gare und Taxi. 3. Auf Schwer dreizehn Wörter, darunter Geld, aber auch Gilet, Tratt und Lira.",
-     "legende": "Wuertplaz auf Leicht, Normal und Schwer."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
-   "image_alt": "Drei Bildschirme von Wuertplaz nebeneinander, jeweils mit leerem Raster und der Liste der Wörter. 1. Auf Leicht sieben Wörter, darunter Bus, Kand und kleng. 2. Auf Normal zehn Wörter, darunter Schal, Gare und Taxi. 3. Auf Schwer dreizehn Wörter, darunter Geld, aber auch Gilet, Tratt und Lira.",
-   "image_legende": "Wuertplaz auf Leicht, Normal und Schwer.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
   }
  ]
 }

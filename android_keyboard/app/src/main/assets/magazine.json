@@ -33,7 +33,7 @@
    "numero": "n° 3",
    "resume": "Le magazine mensuel pour jouer en luxembourgeois, pour les enfants. Numéro 3, mars 2027 : les mots du jardin.",
    "pages": 16,
-   "octets": 4114434
+   "octets": 4114433
   },
   {
    "id": "n04",
@@ -53,9 +53,9 @@
    "ordre": 0,
    "titre": "Am Bësch",
    "numero": "n° 5",
-   "resume": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 5, mai 2027 : les bêtes de la forêt, un domino à découper et un tableau de feuilles.",
+   "resume": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 5, mai 2027 : les animaux de la forêt, un domino à découper et un tableau de feuilles.",
    "pages": 16,
-   "octets": 4418403
+   "octets": 4418404
   },
   {
    "id": "n06",
@@ -64,9 +64,9 @@
    "ordre": 0,
    "titre": "Um Séi",
    "numero": "n° 6",
-   "resume": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 6, juin 2027 : les bêtes de l'eau, une cocotte à plier et un bateau qui flotte.",
+   "resume": "Le magazine mensuel pour jouer en luxembourgeois. Numéro 6, juin 2027 : les animaux de l'eau, une cocotte à plier et un bateau qui flotte.",
    "pages": 16,
-   "octets": 3345984
+   "octets": 3345982
   },
   {
    "id": "hs2027",
@@ -275,7 +275,7 @@
    "numero": "n° 4",
    "resume": "Le magazine mensuel pour discuter en luxembourgeois, niveau B1. Numéro 4, avril 2027 : la forêt, les déchets, le vélo, et la voix passive.",
    "pages": 16,
-   "octets": 5181452
+   "octets": 5181453
   },
   {
    "id": "b1-n05",

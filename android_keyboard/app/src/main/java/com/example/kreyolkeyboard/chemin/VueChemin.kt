@@ -1201,7 +1201,7 @@ class VueChemin(context: Context) : View(context) {
      * Y a-t-il quelque chose de posé sur la carte en ([x], [y]) : un jalon,
      * le nom de son lieu, le panneau d'une région ?
      *
-     * Rien n'y vole et rien n'y ondule. Une bête qui passe sur un nom de
+     * Rien n'y vole et rien n'y ondule. Un animal qui passe sur un nom de
      * lieu le rend illisible une seconde sur deux, et une eau qui scintille
      * sous un panneau donne l'impression que le panneau tremble.
      */

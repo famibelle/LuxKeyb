@@ -50,8 +50,8 @@ class MeublesDomaineTest {
 
     @Test
     fun `ce qui se pose touche le sol`() {
-        // Le générateur pose au sol à y = 47 tout ce qui ne vole pas : si une
-        // bête flottait au-dessus de son paysage, c'est ici qu'on le verrait.
+        // Le générateur pose au sol à y = 47 tout ce qui ne vole pas : si un
+        // animal flottait au-dessus de son paysage, c'est ici qu'on le verrait.
         for (nom in listOf("chat", "chien", "cheval", "lion", "maison", "voiture", "arbre", "famille", "chaise")) {
             val bas = Meubles.anneaux(MeublesDomaine.TRACES.getValue(nom))
                 .maxOf { a -> (1 until a.size step 2).maxOf { a[it] } }
