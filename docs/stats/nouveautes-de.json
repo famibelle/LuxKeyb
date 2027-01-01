@@ -36,14 +36,14 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
-     "alt": "Drei Bildschirme von Zuelwuert nebeneinander, auf Französisch. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom gefundenen Wort zum kleinen Rohr oben auf dem Bildschirm. 2. Der Tropfen ist angekommen, der Stand im Rohr ist in hellem Blau gestiegen. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: die teilweise gefüllte Anzeige, „+3 Punkte“ und „Noch 5 Punkte bis zu einer seltenen Karte“.",
-     "legende": "Ein Tropfen für jeden Stern und am Ende des Spiels die genaue Zahl."
+     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+     "alt": "Animation von Zuelwuert, auf Französisch, rechts das kleine Rohr in Großaufnahme. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom Wort zum Rohr, und der Stand steigt in hellem Blau. 2. Sechste richtige Antwort: Das Rohr zittert und Blasen steigen auf. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: Drei Tropfen fallen nacheinander in die Anzeige, und der Text wechselt von „Noch 8 Punkte bis zu einer seltenen Karte“ zu „Noch 5 Punkte“.",
+     "legende": "Ein Tropfen für jeden Stern, dann ein Tropfen für jeden Punkt am Ende des Spiels."
     }
    ],
-   "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
-   "image_alt": "Drei Bildschirme von Zuelwuert nebeneinander, auf Französisch. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom gefundenen Wort zum kleinen Rohr oben auf dem Bildschirm. 2. Der Tropfen ist angekommen, der Stand im Rohr ist in hellem Blau gestiegen. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: die teilweise gefüllte Anzeige, „+3 Punkte“ und „Noch 5 Punkte bis zu einer seltenen Karte“.",
-   "image_legende": "Ein Tropfen für jeden Stern und am Ende des Spiels die genaue Zahl.",
+   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+   "image_alt": "Animation von Zuelwuert, auf Französisch, rechts das kleine Rohr in Großaufnahme. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom Wort zum Rohr, und der Stand steigt in hellem Blau. 2. Sechste richtige Antwort: Das Rohr zittert und Blasen steigen auf. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: Drei Tropfen fallen nacheinander in die Anzeige, und der Text wechselt von „Noch 8 Punkte bis zu einer seltenen Karte“ zu „Noch 5 Punkte“.",
+   "image_legende": "Ein Tropfen für jeden Stern, dann ein Tropfen für jeden Punkt am Ende des Spiels.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
   },
   {
