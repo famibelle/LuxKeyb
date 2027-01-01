@@ -1,5 +1,78 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "84.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "At Buergbrennen, spring arrives with the lanterns",
+            "texte": "On the cards won that day (14 February this year), people stroll across the winter scene, each carrying a paper lantern. Behind them, the snow melts and snowdrops come up."
+          },
+          {
+            "titre": "On the water, the procession takes the boat",
+            "texte": "In Esch-Sauer, in the Mëllerdall and at Haff Réimech, the lanterns shine in the water and flowers float behind the boats."
+          },
+          {
+            "titre": "Play with the lanterns",
+            "texte": "Shake the phone: they swing and the petals fly up. Tilt it: they tilt too."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation of two cards, side by side. 1. “Mamm” at Napoleonsgaart: people walk from left to right with red, yellow, blue and green lanterns. Behind them, the snow gives way to a meadow in bloom and to snowdrops. 2. “Schnéi” in Esch-Sauer: two boats carry passengers and their lanterns across the lake, and the trees on the shore get their leaves back as they pass.",
+        "legende": "Ahead of the procession, it is still winter. Behind it, it is spring."
+      }
+    ]
+  },
+  "84.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "A new game, Sazmix",
+            "texte": "Listen to a real sentence in Luxembourgish, then tap its words to put them back in order. There are ten sentences per game, from 5 to 9 words depending on the level."
+          },
+          {
+            "titre": "Correct without starting all over",
+            "texte": "If the sentence is not right yet, the misplaced words turn orange. Take those back; the others stay where they are."
+          },
+          {
+            "titre": "A card for every sentence you get right",
+            "texte": "Its translation appears, and one of its words joins your notebook."
+          },
+          {
+            "titre": "Review by ear",
+            "texte": "In the Review box, tap 🔊 at the top of the screen. The word is spoken instead of written, and it is up to you to find its meaning."
+          }
+        ]
+      },
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Sazmix also works offline",
+            "texte": "When the sentence cannot be heard, its translation takes its place."
+          },
+          {
+            "titre": "Less space on your phone",
+            "texte": "Sounds you have already played, kept so you can hear them again offline, take up 10 MB at most instead of 20."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Three Sazmix screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+        "legende": "Listen to the sentence, then put its words back in order."
+      }
+    ]
+  },
   "83.1.0": {
     "intro": "",
     "sections": [
@@ -7,12 +80,12 @@
         "titre": "New",
         "points": [
           {
-            "titre": "Switch from day to night with one tap",
-            "texte": "On your journey map, tap the moon and it is day, tap the sun and night falls. The map goes back to the real time at the next sunrise or nightfall."
+            "titre": "Switch from day to night with a tap",
+            "texte": "On the map of your journey, tap the moon and it is day, tap the sun and night falls. The map returns to the real time at the next sunrise or nightfall."
           },
           {
-            "titre": "Tonight's moon is on your map",
-            "texte": "Crescent, quarter or full moon, the icon shows the moon as it is today."
+            "titre": "Tonight’s moon is on your map",
+            "texte": "Crescent, quarter or full moon: the icon shows the moon as it is today."
           }
         ]
       },
@@ -24,8 +97,8 @@
             "texte": "The forest, the rivers and the place names are easy to see, even in the evening."
           },
           {
-            "titre": "The nine bridges now cross their river properly",
-            "texte": "The rivers have been redrawn to run straight under them."
+            "titre": "The nine bridges properly span their rivers",
+            "texte": "The rivers have been redrawn to run straight underneath."
           },
           {
             "titre": "The water really flows",
@@ -33,7 +106,7 @@
           },
           {
             "titre": "Real boats",
-            "texte": "The barge on the Moselle has its wooden holds, its cabin and its flag, and the Stauséi boat goes round the lake."
+            "texte": "The Moselle barge has its wooden holds, its cabin and its flag, and the Stauséi boat sails around the lake."
           }
         ]
       },
@@ -42,7 +115,7 @@
         "points": [
           {
             "titre": "The glow-worms stay where they are",
-            "texte": "At night, they no longer jump from one place to another."
+            "texte": "At night, they no longer jump from one spot to another."
           }
         ]
       }

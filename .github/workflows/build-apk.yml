@@ -53,22 +53,39 @@ jobs:
       with:
         python-version: '3.11'
 
-    # Construire une version avec les données déjà suivies en git, sans rien
-    # télécharger. Demandé par le propriétaire pour la 83.0.0, puis la 83.0.1 : le 1er janvier
-    # 2027, data.public.lu (la source du LOD) ne répondait plus. Ne vaut que
-    # pour la version nommée ici ; la suivante régénère tout comme avant.
+    # Toutes les sources sont téléchargées d'abord. Si l'une d'elles est en
+    # panne (data.public.lu le 1er janvier 2027), la version se construit avec
+    # les données suivies en git, toutes ensemble, et le résumé du run le dit.
+    # Une erreur de nos scripts, elle, arrête toujours le build. Les données
+    # fraîches reviennent d'elles-mêmes dès que les sources répondent.
     - name: 📌 Source des données
       id: source
-      env:
-        VERSION_DONNEES_DU_DEPOT: "83.0.1"
+      timeout-minutes: 30
       run: |
-        VERSION=$(sed -n 's/^## \[\(.*\)\].*/\1/p' android_keyboard/CHANGELOG.md | head -1)
-        if [ "$VERSION" = "$VERSION_DONNEES_DU_DEPOT" ]; then
-          echo "depot=true" >> "$GITHUB_OUTPUT"
-          echo "::notice::v$VERSION : données du dépôt, rien n'est régénéré. Le banc de frappes, qui télécharge ses phrases, est sauté."
-        else
-          echo "depot=false" >> "$GITHUB_OUTPUT"
-        fi
+        python -m pip install --upgrade pip
+        pip install datasets huggingface_hub
+        cd Dictionnaires
+        python -m unittest test_precharger_sources
+
+        CODE=0
+        # 20 minutes au plus : un site qui traîne sans échouer est en panne.
+        timeout --kill-after=30 1200 python precharger_sources.py 2>&1 | tee "$RUNNER_TEMP/sources.log" || CODE=${PIPESTATUS[0]}
+        case "$CODE" in
+          0)
+            echo "depot=false" >> "$GITHUB_OUTPUT"
+            ;;
+          75|124|137)
+            RAISON=$(grep '^❌' "$RUNNER_TEMP/sources.log" | tail -1 || true)
+            MESSAGE="${RAISON:-❌ Les sources ne répondent pas en 20 minutes.} Construit avec les données du dépôt : rien n'est régénéré, le banc de frappes est sauté."
+            echo "depot=true" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Données du dépôt::$MESSAGE"
+            echo "$MESSAGE" >> "$GITHUB_STEP_SUMMARY"
+            ;;
+          *)
+            echo "::error::Le préchargement des sources a échoué (code $CODE) : ce n'est pas une panne, voir l'erreur ci-dessus."
+            exit 1
+            ;;
+        esac
 
     - name: 📦 Generate Fresh Lëtzebuergesch Dictionary
       if: steps.source.outputs.depot != 'true'
@@ -80,9 +97,6 @@ jobs:
         echo "🔑 Token configuré (facultatif): $(if [ -n "$HF_TOKEN" ]; then echo "✅ Oui"; else echo "❌ Non"; fi)"
 
         cd Dictionnaires
-        python -m pip install --upgrade pip
-        pip install datasets huggingface_hub
-
         # LuxembourgishComplet.py écrit directement dans les assets Android,
         # au seul format que le moteur sait lire.
         # --strict : refuser le corpus local de secours plutôt que de
@@ -622,6 +636,13 @@ jobs:
         path: android_keyboard/app/src/main/assets/
 
     - name: 🧪 Run Unit Tests
+      env:
+        # Robolectric télécharge son Android au lancement des tests. Maven
+        # Central le lui a refusé le 1er janvier 2027 et a fait échouer la
+        # 84.0.0 : il le prend au miroir de Maven Central que tient Google.
+        JAVA_TOOL_OPTIONS: >-
+          -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
+          -Drobolectric.dependency.repo.id=miroir
       run: cd android_keyboard && gradle testDebugUnitTest --no-daemon
 
     - name: 📤 Upload Test Report

@@ -85,10 +85,16 @@ enum class JeuCarte(
      * identifiants, et l'ordre de cette liste est celui des compteurs. Le
      * blanc se lit à 7,24:1 sur son ardoise.
      */
-    FUEDEM("fu", "Fuedem", "🧵", 0xFF455A64.toInt());
+    FUEDEM("fu", "Fuedem", "🧵", 0xFF455A64.toInt()),
 
     /**
-     * Le nom affiché. Les huit jeux gardent leur nom luxembourgeois dans toutes
+     * Sazmix, une phrase écoutée à remettre dans l'ordre. À la fin pour la
+     * même raison. Le blanc se lit à 5,66:1 sur son olive.
+     */
+    SAZMIX("sm", "Sazmix", "🎧", 0xFF6D6A00.toInt());
+
+    /**
+     * Le nom affiché. Les neuf jeux gardent leur nom luxembourgeois dans toutes
      * les langues ; la bienvenue et le cadeau, qui ne sont pas des jeux, se
      * traduisent.
      */
@@ -119,7 +125,7 @@ enum class JeuCarte(
         private val PAR_ID = values().associateBy { it.id }
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
-        /** Les huit vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
+        /** Les neuf vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
         val JEUX: List<JeuCarte> = values().filter { it !in setOf(ACCUEIL, CADEAU, PAPIER, AVENT, MOT_DU_JOUR, SURPRISE, VOYAGE) }
     }
 }

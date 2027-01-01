@@ -1,9 +1,104 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.1.0",
+ "derniere_version": "84.1.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.1.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "No Buergbrennen, a primavera chega com as lanternas",
+       "texte": "Nas cartas ganhas nesse dia (14 de fevereiro este ano), várias pessoas atravessam a paisagem de inverno com uma lanterna de papel na mão. Atrás delas, a neve derrete e nascem as campainhas-brancas."
+      },
+      {
+       "titre": "Na água, o cortejo vai de barco",
+       "texte": "Em Esch-sur-Sûre, no Mëllerdall e no Haff Réimech, as lanternas brilham na água e há flores a flutuar atrás dos barcos."
+      },
+      {
+       "titre": "Brinque com as lanternas",
+       "texte": "Agite o telemóvel: elas balançam e as pétalas levantam voo. Incline-o: elas inclinam-se com ele."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+     "alt": "Animação de duas cartas, lado a lado. 1. « Mamm » no Napoleonsgaart: várias pessoas caminham da esquerda para a direita com lanternas vermelhas, amarelas, azuis e verdes. Atrás delas, a neve dá lugar a um prado florido e a campainhas-brancas. 2. « Schnéi » em Esch-sur-Sûre: dois barcos levam passageiros e as suas lanternas pelo lago, e as árvores da margem recuperam as folhas à sua passagem.",
+     "legende": "À frente do cortejo, ainda é inverno. Atrás dele, é primavera."
+    }
+   ],
+   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+   "image_alt": "Animação de duas cartas, lado a lado. 1. « Mamm » no Napoleonsgaart: várias pessoas caminham da esquerda para a direita com lanternas vermelhas, amarelas, azuis e verdes. Atrás delas, a neve dá lugar a um prado florido e a campainhas-brancas. 2. « Schnéi » em Esch-sur-Sûre: dois barcos levam passageiros e as suas lanternas pelo lago, e as árvores da margem recuperam as folhas à sua passagem.",
+   "image_legende": "À frente do cortejo, ainda é inverno. Atrás dele, é primavera.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
+  },
+  {
+   "version": "84.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Um novo jogo, Sazmix",
+       "texte": "Ouça uma frase verdadeira em luxemburguês e depois toque nas suas palavras para as pôr por ordem. Há dez frases por jogo, de 5 a 9 palavras consoante o nível."
+      },
+      {
+       "titre": "Corrigir sem recomeçar tudo",
+       "texte": "Se a frase ainda não estiver certa, as palavras fora do lugar ficam cor de laranja. Retire essas; as outras ficam onde estão."
+      },
+      {
+       "titre": "Uma carta por cada frase certa",
+       "texte": "A tradução aparece e uma das palavras entra no seu caderno."
+      },
+      {
+       "titre": "Reveja de ouvido",
+       "texte": "Na Caixa de revisão, toque em 🔊 no topo do ecrã. A palavra ouve-se em vez de aparecer escrita, e cabe-lhe encontrar o seu sentido."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Sazmix também se joga sem ligação",
+       "texte": "Quando não é possível ouvir a frase, a tradução toma o seu lugar."
+      },
+      {
+       "titre": "Menos espaço no seu telemóvel",
+       "texte": "Os sons já ouvidos, guardados para os voltar a ouvir sem rede, ocupam no máximo 10 MB, em vez de 20."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sazmix_8400.webp",
+     "alt": "Três ecrãs do Sazmix lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+     "legende": "Ouça a frase e depois ponha as suas palavras por ordem."
+    }
+   ],
+   "image": "Screenshots/lux_sazmix_8400.webp",
+   "image_alt": "Três ecrãs do Sazmix lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+   "image_legende": "Ouça a frase e depois ponha as suas palavras por ordem."
+  },
   {
    "version": "83.1.0",
    "date": "2027-01-01",
@@ -15,11 +110,11 @@
      "points": [
       {
        "titre": "Passe do dia à noite com um toque",
-       "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta à hora real no próximo nascer do sol ou no próximo cair da noite."
+       "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta à hora verdadeira no próximo nascer do sol ou ao próximo anoitecer."
       },
       {
        "titre": "A lua desta noite está no seu mapa",
-       "texte": "Crescente, quarto ou lua cheia, o ícone mostra a lua tal como está hoje."
+       "texte": "Crescente, quarto ou lua cheia: o ícone mostra a lua tal como está hoje."
       }
      ],
      "texte": "",
@@ -34,12 +129,12 @@
        "texte": "A floresta, os rios e os nomes dos lugares veem-se bem, mesmo à noite."
       },
       {
-       "titre": "As nove pontes atravessam bem o seu rio",
-       "texte": "Os cursos de água foram redesenhados para passarem a direito por baixo delas."
+       "titre": "As nove pontes passam bem por cima do seu rio",
+       "texte": "Os cursos de água foram redesenhados para passar a direito por baixo."
       },
       {
-       "titre": "A água corre de verdade",
-       "texte": "A corrente segue cada curva, debaixo das árvores e das pontes. O lago do Stauséi é maior, e a cascata do Schéissendëmpel tem agora as suas rochas e a sua bacia."
+       "titre": "A água corre mesmo",
+       "texte": "A corrente segue cada curva, por baixo das árvores e das pontes. O lago do Stauséi está maior, e a cascata do Schéissendëmpel tem agora as suas rochas e a sua bacia."
       },
       {
        "titre": "Barcos a sério",
@@ -71,8 +166,7 @@
    ],
    "image": "Screenshots/lux_chemin_ciel_8310.webp",
    "image_alt": "Duas vezes o ecrã «Mon voyage» (A minha viagem), em francês, no mesmo lugar, numa noite de janeiro. 1. À esquerda, a noite: um ícone de meia-lua por baixo do título, a floresta e os rios em azul, o reflexo da lua no lago do Stauséi. 2. À direita, depois de tocar na lua: um sol ocupa o seu lugar, com a mensagem «Modo dia até às 07:50», e a mesma paisagem aparece de dia, coberta de neve, com um pequeno barco no lago e uma ponte de madeira sobre o rio.",
-   "image_legende": "Toque na lua e faz-se dia; toque no sol e cai a noite.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.1.0"
+   "image_legende": "Toque na lua e faz-se dia; toque no sol e cai a noite."
   },
   {
    "version": "83.0.1",
@@ -189,102 +283,6 @@
    "image_alt": "Três ecrãs do Wuertlück lado a lado, em francês. 1. Uma frase a que falta uma palavra, quatro palavras propostas e, por baixo, o botão «🔊 Ouvir: a palavra valerá 1 ponto». 2. Depois de ouvir, o botão passa a «🔊 Ouvir a frase outra vez». 3. A palavra encontrada, Schockela, a verde na frase, com o botão «🔊 Ouvir» ao lado e a tradução francesa por baixo.",
    "image_legende": "Há uma palavra que lhe escapa? Ouça a frase e encontre-a.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v82.0.0"
-  },
-  {
-   "version": "81.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A barra rebenta e a carta sai",
-       "texte": "Quando os seus jogos lhe dão uma carta rara, um tubo de vidro enche-se, treme, e depois o topo rebenta e liberta a carta. Toque no ecrã se preferir vê-la logo."
-      },
-      {
-       "titre": "A sua barra à vista enquanto joga",
-       "texte": "Um pequeno tubo, no topo de cada jogo, mostra em que ponto está. Toque nele para saber quantos pontos faltam."
-      },
-      {
-       "titre": "Prata ou ouro",
-       "texte": "A base do tubo anuncia a próxima carta. Prata e ★ para uma carta rara, ouro e ✦ para uma carta muito rara."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Correções",
-     "points": [
-      {
-       "titre": "O nome do jogo aparece inteiro",
-       "texte": "Nos ecrãs pequenos, estava cortado no topo do jogo. O botão da coleção é aí mais curto, com 📔 e o número das suas cartas."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_jauge_eclate_8120.webp",
-     "alt": "Quatro ecrãs lado a lado. 1. Um jogo de Wuertlück: um pequeno tubo de vidro, quase meio cheio, ao lado do nome do jogo. 2. O tubo grande, cheio de azul: a bola do topo começa a rachar, com as palavras « Vai rebentar… ». 3. O topo rebentou e sai uma carta, virada para baixo: « Barra cheia! Os seus jogos deram-lhe uma carta rara. » 4. A carta virada, Monolog, com a sua moldura prateada.",
-     "legende": "O tubo sobe, treme, rebenta, e sai a sua carta rara."
-    }
-   ],
-   "image": "Screenshots/lux_jauge_eclate_8120.webp",
-   "image_alt": "Quatro ecrãs lado a lado. 1. Um jogo de Wuertlück: um pequeno tubo de vidro, quase meio cheio, ao lado do nome do jogo. 2. O tubo grande, cheio de azul: a bola do topo começa a rachar, com as palavras « Vai rebentar… ». 3. O topo rebentou e sai uma carta, virada para baixo: « Barra cheia! Os seus jogos deram-lhe uma carta rara. » 4. A carta virada, Monolog, com a sua moldura prateada.",
-   "image_legende": "O tubo sobe, treme, rebenta, e sai a sua carta rara.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
-  },
-  {
-   "version": "81.1.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "« Fácil », « Normal », « Difícil » em todos os jogos",
-       "texte": "Wuertsich, Wuertmix e Wuertriet têm agora a mesma barra que os outros jogos. Escolhe o seu nível no topo do ecrã."
-      },
-      {
-       "titre": "Palavras ao seu alcance",
-       "texte": "Nestes três jogos, « Fácil » fica com as palavras que se aprendem primeiro, « Normal » junta as do dia a dia e « Difícil » traz algumas mais raras."
-      },
-      {
-       "titre": "O Wuertsich cresce consigo",
-       "texte": "Quatro palavras numa grelha pequena em « Fácil », sete numa grande em « Difícil », onde algumas se leem ao contrário."
-      },
-      {
-       "titre": "Wuertmix, da palavra curta à longa",
-       "texte": "Palavras de cinco letras ou menos em « Fácil », até dez em « Difícil ». Em « A minha viagem », as suas etapas também têm agora o seu nível."
-      },
-      {
-       "titre": "As suas estrelas em cada botão",
-       "texte": "Wuertmix e Wuertriet mostram aí o seu melhor resultado. O que tinha no Wuertmix fica guardado, em « Normal »."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-     "alt": "Três ecrãs lado a lado, com a mesma barra « Fácil, Normal, Difícil » no topo. 1. Wuertsich em Fácil: uma grelha pequena e quatro palavras para encontrar. 2. Wuertmix em Fácil: uma palavra curta para pôr por ordem. 3. Wuertriet em Difícil, com três estrelas já ganhas no botão Fácil.",
-     "legende": "A mesma barra de níveis no topo de todos os jogos."
-    }
-   ],
-   "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-   "image_alt": "Três ecrãs lado a lado, com a mesma barra « Fácil, Normal, Difícil » no topo. 1. Wuertsich em Fácil: uma grelha pequena e quatro palavras para encontrar. 2. Wuertmix em Fácil: uma palavra curta para pôr por ordem. 3. Wuertriet em Difícil, com três estrelas já ganhas no botão Fácil.",
-   "image_legende": "A mesma barra de níveis no topo de todos os jogos.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
   }
  ]
 }

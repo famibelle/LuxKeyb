@@ -60,6 +60,28 @@ internal class Volants(private val d: Float) {
     private val lisere = Color.parseColor("#FFFDF6")
     private val ombre = Color.parseColor("#26000000")
 
+    /**
+     * Dessine un animal à [clarte], de 0 (effacé) à 1. Le voile prend la
+     * silhouette entière, liseré compris : l'opacité posée couleur par couleur
+     * laisserait voir le papier sous les plumes.
+     */
+    inline fun voiler(
+        canvas: Canvas, x: Float, y: Float, clarte: Float, dessin: () -> Unit
+    ) {
+        if (clarte <= 0.01f) return
+        if (clarte >= 0.99f) {
+            dessin()
+            return
+        }
+        val r = 46f * densite
+        canvas.saveLayerAlpha(x - r, y - r, x + r, y + r, (clarte * 255).toInt())
+        dessin()
+        canvas.restore()
+    }
+
+    /** La densité, pour [voiler]. */
+    val densite: Float get() = d
+
     // ------------------------------------------------------------ la buse
 
     private val buseDos = Color.parseColor("#6E5B44")
@@ -107,23 +129,45 @@ internal class Volants(private val d: Float) {
     }
 
     /**
-     * Une buse qui plane, le corps en ([x], [y]) et la tête vers [angle].
-     * Elle ne bat presque pas des ailes : elle tourne, et c'est son vol.
-     * [coup] de 0 à 1 lui fait donner de vrais battements, à la secousse.
+     * Une buse, le corps en ([x], [y]) et la tête vers [angle]. Quand elle
+     * plane, elle ne bat presque pas des ailes : elle tourne, et c'est son vol.
+     * [coup] de 0 à 1 lui fait donner de vrais battements, à la secousse et
+     * quand elle remonte.
+     *
+     * [roulis], de -1 à 1, la couche sur l'aile : vue d'en haut, l'aile basse
+     * est la plus loin, donc la plus courte. [pli] serre les ailes le long du
+     * corps, et [altitude] l'éloigne de nous, de 1 à sa hauteur de vol à 0
+     * dans les arbres.
      */
-    fun buse(canvas: Canvas, x: Float, y: Float, angle: Float, t: Float, coup: Float) {
+    fun buse(
+        canvas: Canvas, x: Float, y: Float, angle: Float, t: Float, coup: Float,
+        roulis: Float = 0f, pli: Float = 0f, altitude: Float = 1f
+    ) {
+        // L'ombre est au sol, pas sous l'aile : plus la buse est haute, plus
+        // son ombre est loin d'elle. C'est elle qui dit qu'on la voit plonger,
+        // et non une image qui rétrécit.
+        canvas.save()
+        canvas.translate(x + 7f * d * altitude, y + 15f * d * altitude)
+        canvas.rotate(angle)
+        val sol = d * BUSE * (LOIN + (0.72f - LOIN) * altitude)
+        canvas.scale(sol, sol)
+        p.style = Paint.Style.FILL
+        p.color = ombre
+        canvas.drawOval(-4.5f - 2f * pli, -17f + 12f * pli, 3.5f, 17f - 12f * pli, p)
+        canvas.drawOval(-12f, -2.6f, 6f, 2.6f, p)
+        canvas.restore()
+
         canvas.save()
         canvas.translate(x, y)
         canvas.rotate(angle)
-        canvas.scale(d * BUSE, d * BUSE)
-        val battue = if (coup > 0.02f) sin(t * 13f) * coup * 16f else sin(t * 1.3f) * 1.6f
-        p.style = Paint.Style.FILL
-        p.color = ombre
-        canvas.drawOval(-9f, 16f, 7f, 21f, p)
+        val taille = d * BUSE * (LOIN + (1f - LOIN) * altitude)
+        canvas.scale(taille, taille)
+        val battue = (if (coup > 0.02f) sin(t * 13f) * coup * 16f else sin(t * 1.3f) * 1.6f) *
+            (1f - pli)
         for (cote in floatArrayOf(1f, -1f)) {
             canvas.save()
-            canvas.scale(1f, cote)
-            canvas.rotate(battue)
+            canvas.scale(1f, cote * (1f - cote * roulis * 0.42f))
+            canvas.rotate(battue + pli * 62f)
             p.style = Paint.Style.STROKE
             p.strokeWidth = 2.2f
             p.color = lisere
@@ -597,6 +641,8 @@ internal class Volants(private val d: Float) {
         const val SCHMUEWEL = 0.92f
         const val JOFFER = 0.82f
         const val PAIPERLEK = 0.92f
+        /** La taille d'une buse au ras des arbres, pour 1 à sa hauteur de vol. */
+        const val LOIN = 0.35f
         /** La grue vole haut : elle est dessinée plus petite qu'elle n'est. */
         const val KRANECH = 0.54f
 

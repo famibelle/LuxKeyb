@@ -1,9 +1,104 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.1.0",
+ "derniere_version": "84.1.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.1.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Am Buergbrennen kommt der Frühling mit den Laternen",
+       "texte": "Auf den Karten, die Sie an diesem Tag gewinnen (dieses Jahr am 14. Februar), ziehen Spaziergänger mit Papierlaternen durch die Winterlandschaft. Hinter ihnen schmilzt der Schnee, und Schneeglöckchen sprießen."
+      },
+      {
+       "titre": "Auf dem Wasser fährt der Umzug im Boot",
+       "texte": "In Esch-Sauer, im Mëllerdall und am Haff Réimech leuchten die Laternen im Wasser, und hinter den Booten treiben Blüten."
+      },
+      {
+       "titre": "Spielen Sie mit den Laternen",
+       "texte": "Schütteln Sie das Telefon, dann schaukeln die Laternen und die Blütenblätter fliegen auf. Neigen Sie es, dann neigen sie sich mit."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+     "alt": "Animation von zwei Karten nebeneinander. 1. „Mamm“ am Napoleonsgaart: Spaziergänger gehen von links nach rechts mit roten, gelben, blauen und grünen Laternen. Hinter ihnen weicht der Schnee einer blühenden Wiese und Schneeglöckchen. 2. „Schnéi“ in Esch-Sauer: Zwei Boote tragen Fahrgäste und ihre Laternen über den See, und die Bäume am Ufer werden wieder grün, wenn sie vorbeifahren.",
+     "legende": "Vor dem Umzug ist noch Winter. Hinter ihm ist Frühling."
+    }
+   ],
+   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+   "image_alt": "Animation von zwei Karten nebeneinander. 1. „Mamm“ am Napoleonsgaart: Spaziergänger gehen von links nach rechts mit roten, gelben, blauen und grünen Laternen. Hinter ihnen weicht der Schnee einer blühenden Wiese und Schneeglöckchen. 2. „Schnéi“ in Esch-Sauer: Zwei Boote tragen Fahrgäste und ihre Laternen über den See, und die Bäume am Ufer werden wieder grün, wenn sie vorbeifahren.",
+   "image_legende": "Vor dem Umzug ist noch Winter. Hinter ihm ist Frühling.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
+  },
+  {
+   "version": "84.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Ein neues Spiel, Sazmix",
+       "texte": "Hören Sie einen echten Satz auf Luxemburgisch und tippen Sie dann seine Wörter in der richtigen Reihenfolge an. Ein Spiel hat zehn Sätze, je nach Niveau mit 5 bis 9 Wörtern."
+      },
+      {
+       "titre": "Verbessern, ohne ganz von vorn anzufangen",
+       "texte": "Stimmt der Satz noch nicht, werden die falsch gesetzten Wörter orange. Nehmen Sie diese zurück, die anderen bleiben an ihrem Platz."
+      },
+      {
+       "titre": "Eine Karte für jeden richtigen Satz",
+       "texte": "Die Übersetzung erscheint, und eines der Wörter kommt in Ihr Heft."
+      },
+      {
+       "titre": "Wiederholen Sie nach Gehör",
+       "texte": "Tippen Sie in der Lernkartei oben auf dem Bildschirm auf 🔊. Das Wort wird gesprochen statt geschrieben, und Sie finden seine Bedeutung."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Sazmix geht auch ohne Verbindung",
+       "texte": "Wenn der Satz nicht abgespielt werden kann, steht seine Übersetzung an seiner Stelle."
+      },
+      {
+       "titre": "Weniger Platz auf Ihrem Telefon",
+       "texte": "Schon gehörte Töne, die für später ohne Netz aufbewahrt werden, brauchen höchstens 10 MB statt 20."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sazmix_8400.webp",
+     "alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+     "legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge."
+    }
+   ],
+   "image": "Screenshots/lux_sazmix_8400.webp",
+   "image_alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+   "image_legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge."
+  },
   {
    "version": "83.1.0",
    "date": "2027-01-01",
@@ -15,7 +110,7 @@
      "points": [
       {
        "titre": "Mit einem Tippen vom Tag zur Nacht",
-       "texte": "Tippen Sie auf der Karte Ihrer Reise auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an. Beim nächsten Sonnenaufgang oder Einbruch der Nacht richtet sich die Karte wieder nach der echten Uhrzeit."
+       "texte": "Tippen Sie auf der Karte Ihrer Reise auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und es wird Nacht. Beim nächsten Sonnenaufgang oder Einbruch der Dunkelheit zeigt die Karte wieder die echte Tageszeit."
       },
       {
        "titre": "Der Mond von heute Abend steht auf Ihrer Karte",
@@ -31,19 +126,19 @@
      "points": [
       {
        "titre": "Hellere Nächte",
-       "texte": "Der Wald, die Flüsse und die Ortsnamen sind auch am Abend gut zu sehen."
+       "texte": "Der Wald, die Flüsse und die Ortsnamen sind gut zu sehen, auch am Abend."
       },
       {
-       "titre": "Die neun Brücken überqueren ihren Fluss jetzt richtig",
-       "texte": "Die Wasserläufe wurden neu gezeichnet, damit sie gerade darunter hindurchfließen."
+       "titre": "Die neun Brücken führen richtig über ihren Fluss",
+       "texte": "Die Wasserläufe wurden neu gezeichnet und fließen nun gerade darunter hindurch."
       },
       {
        "titre": "Das Wasser fließt wirklich",
-       "texte": "Die Strömung folgt jeder Schleife, unter den Bäumen und unter den Brücken. Der Stausee ist größer, und der Wasserfall Schéissendëmpel hat jetzt seine Felsen und sein Becken."
+       "texte": "Die Strömung folgt jeder Schleife, unter den Bäumen und unter den Brücken. Der Stauséi ist größer, und der Wasserfall Schéissendëmpel hat jetzt seine Felsen und sein Becken."
       },
       {
-       "titre": "Richtige Schiffe",
-       "texte": "Der Lastkahn auf der Mosel hat seine Laderäume aus Holz, seine Kabine und seine Flagge, und das Boot auf dem Stausee fährt um den See."
+       "titre": "Echte Boote",
+       "texte": "Der Lastkahn auf der Mosel hat seine Laderäume aus Holz, seine Kabine und seine Flagge, und das Boot auf dem Stauséi fährt rund um den See."
       }
      ],
      "texte": "",
@@ -71,8 +166,7 @@
    ],
    "image": "Screenshots/lux_chemin_ciel_8310.webp",
    "image_alt": "Zweimal der Bildschirm „Mon voyage“ (Meine Reise), auf Französisch, an derselben Stelle, an einem Januarabend. 1. Links die Nacht: ein Halbmond-Symbol unter dem Titel, Wald und Flüsse in Blau, der Mond spiegelt sich im Stausee. 2. Rechts, nach dem Tippen auf den Mond: Eine Sonne nimmt seinen Platz ein, mit der Meldung „Tagmodus bis 07:50“, und dieselbe Landschaft erscheint bei Tag, verschneit, mit einem kleinen Boot auf dem See und einer Holzbrücke über dem Fluss.",
-   "image_legende": "Tippen Sie auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.1.0"
+   "image_legende": "Tippen Sie auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an."
   },
   {
    "version": "83.0.1",
@@ -189,102 +283,6 @@
    "image_alt": "Drei Bildschirme von Wuertlück nebeneinander, auf Französisch. 1. Ein Satz, in dem ein Wort fehlt, vier Wörter zur Auswahl und darunter die Taste „🔊 Anhören: Das Wort zählt dann 1 Punkt“. 2. Nach dem Anhören heißt die Taste „🔊 Satz noch einmal anhören“. 3. Das gefundene Wort, Schockela, grün im Satz, daneben die Taste „🔊 Anhören“ und darunter die französische Übersetzung.",
    "image_legende": "Ein Wort fällt Ihnen nicht ein? Hören Sie den Satz, dann finden Sie es.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v82.0.0"
-  },
-  {
-   "version": "81.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Die Anzeige platzt und die Karte kommt heraus",
-       "texte": "Wenn Ihre Spiele Ihnen eine seltene Karte eingebracht haben, füllt sich ein Glasrohr, zittert, dann platzt seine Spitze und gibt die Karte frei. Tippen Sie auf den Bildschirm, wenn Sie sie lieber gleich sehen möchten."
-      },
-      {
-       "titre": "Ihre Anzeige im Blick, während Sie spielen",
-       "texte": "Ein kleines Rohr oben in jedem Spiel zeigt, wie weit Sie sind. Tippen Sie darauf, um zu erfahren, wie viele Punkte fehlen."
-      },
-      {
-       "titre": "Silber oder Gold",
-       "texte": "Der Sockel des Rohrs kündigt die nächste Karte an. Silber und ★ für eine seltene Karte, Gold und ✦ für eine sehr seltene."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Der Name des Spiels ist ganz zu lesen",
-       "texte": "Auf kleinen Bildschirmen war er oben im Spiel abgeschnitten. Die Taste der Sammlung ist dort kürzer, mit 📔 und der Zahl Ihrer Karten."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_jauge_eclate_8120.webp",
-     "alt": "Vier Bildschirme nebeneinander. 1. Eine Partie Wuertlück: ein kleines Glasrohr, fast halb voll, neben dem Namen des Spiels. 2. Das große Rohr, voll und blau: Die Kugel an seiner Spitze bekommt Risse, dazu „Gleich platzt es…“. 3. Die Spitze ist geplatzt, eine Karte kommt verdeckt heraus: „Anzeige voll! Ihre Spiele haben Ihnen eine seltene Karte eingebracht.“ 4. Die umgedrehte Karte, Monolog, mit silbernem Rand.",
-     "legende": "Das Rohr füllt sich, zittert, platzt, und Ihre seltene Karte kommt heraus."
-    }
-   ],
-   "image": "Screenshots/lux_jauge_eclate_8120.webp",
-   "image_alt": "Vier Bildschirme nebeneinander. 1. Eine Partie Wuertlück: ein kleines Glasrohr, fast halb voll, neben dem Namen des Spiels. 2. Das große Rohr, voll und blau: Die Kugel an seiner Spitze bekommt Risse, dazu „Gleich platzt es…“. 3. Die Spitze ist geplatzt, eine Karte kommt verdeckt heraus: „Anzeige voll! Ihre Spiele haben Ihnen eine seltene Karte eingebracht.“ 4. Die umgedrehte Karte, Monolog, mit silbernem Rand.",
-   "image_legende": "Das Rohr füllt sich, zittert, platzt, und Ihre seltene Karte kommt heraus.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
-  },
-  {
-   "version": "81.1.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "„Leicht“, „Normal“, „Schwer“ in allen Spielen",
-       "texte": "Wuertsich, Wuertmix und Wuertriet haben jetzt dieselbe Leiste wie die anderen Spiele. Sie wählen Ihre Stufe oben auf dem Bildschirm."
-      },
-      {
-       "titre": "Wörter, die zu Ihnen passen",
-       "texte": "In diesen drei Spielen behält „Leicht“ die Wörter, die man zuerst lernt, „Normal“ fügt Alltagswörter hinzu, und „Schwer“ mischt seltenere darunter."
-      },
-      {
-       "titre": "Wuertsich wächst mit Ihnen",
-       "texte": "Vier Wörter in einem kleinen Raster auf „Leicht“, sieben in einem großen auf „Schwer“, wo manche rückwärts stehen."
-      },
-      {
-       "titre": "Wuertmix, vom kurzen zum langen Wort",
-       "texte": "Wörter mit höchstens fünf Buchstaben auf „Leicht“, bis zu zehn auf „Schwer“. In „Meine Reise“ haben seine Etappen jetzt auch ihre Stufe."
-      },
-      {
-       "titre": "Ihre Sterne auf jeder Taste",
-       "texte": "Wuertmix und Wuertriet zeigen dort Ihr bestes Ergebnis. Das aus Wuertmix bleibt erhalten, unter „Normal“."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-     "alt": "Drei Bildschirme nebeneinander, oben jeweils dieselbe Leiste „Leicht, Normal, Schwer“. 1. Wuertsich auf Leicht: ein kleines Raster und vier Wörter. 2. Wuertmix auf Leicht: ein kurzes Wort zum Ordnen. 3. Wuertriet auf Schwer, mit drei schon gewonnenen Sternen auf der Taste Leicht.",
-     "legende": "Dieselbe Stufenleiste oben in allen Spielen."
-    }
-   ],
-   "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-   "image_alt": "Drei Bildschirme nebeneinander, oben jeweils dieselbe Leiste „Leicht, Normal, Schwer“. 1. Wuertsich auf Leicht: ein kleines Raster und vier Wörter. 2. Wuertmix auf Leicht: ein kurzes Wort zum Ordnen. 3. Wuertriet auf Schwer, mit drei schon gewonnenen Sternen auf der Taste Leicht.",
-   "image_legende": "Dieselbe Stufenleiste oben in allen Spielen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
   }
  ]
 }

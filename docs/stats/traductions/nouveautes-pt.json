@@ -1,5 +1,78 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "84.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "No Buergbrennen, a primavera chega com as lanternas",
+            "texte": "Nas cartas ganhas nesse dia (14 de fevereiro este ano), várias pessoas atravessam a paisagem de inverno com uma lanterna de papel na mão. Atrás delas, a neve derrete e nascem as campainhas-brancas."
+          },
+          {
+            "titre": "Na água, o cortejo vai de barco",
+            "texte": "Em Esch-sur-Sûre, no Mëllerdall e no Haff Réimech, as lanternas brilham na água e há flores a flutuar atrás dos barcos."
+          },
+          {
+            "titre": "Brinque com as lanternas",
+            "texte": "Agite o telemóvel: elas balançam e as pétalas levantam voo. Incline-o: elas inclinam-se com ele."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animação de duas cartas, lado a lado. 1. « Mamm » no Napoleonsgaart: várias pessoas caminham da esquerda para a direita com lanternas vermelhas, amarelas, azuis e verdes. Atrás delas, a neve dá lugar a um prado florido e a campainhas-brancas. 2. « Schnéi » em Esch-sur-Sûre: dois barcos levam passageiros e as suas lanternas pelo lago, e as árvores da margem recuperam as folhas à sua passagem.",
+        "legende": "À frente do cortejo, ainda é inverno. Atrás dele, é primavera."
+      }
+    ]
+  },
+  "84.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Um novo jogo, Sazmix",
+            "texte": "Ouça uma frase verdadeira em luxemburguês e depois toque nas suas palavras para as pôr por ordem. Há dez frases por jogo, de 5 a 9 palavras consoante o nível."
+          },
+          {
+            "titre": "Corrigir sem recomeçar tudo",
+            "texte": "Se a frase ainda não estiver certa, as palavras fora do lugar ficam cor de laranja. Retire essas; as outras ficam onde estão."
+          },
+          {
+            "titre": "Uma carta por cada frase certa",
+            "texte": "A tradução aparece e uma das palavras entra no seu caderno."
+          },
+          {
+            "titre": "Reveja de ouvido",
+            "texte": "Na Caixa de revisão, toque em 🔊 no topo do ecrã. A palavra ouve-se em vez de aparecer escrita, e cabe-lhe encontrar o seu sentido."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Sazmix também se joga sem ligação",
+            "texte": "Quando não é possível ouvir a frase, a tradução toma o seu lugar."
+          },
+          {
+            "titre": "Menos espaço no seu telemóvel",
+            "texte": "Os sons já ouvidos, guardados para os voltar a ouvir sem rede, ocupam no máximo 10 MB, em vez de 20."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três ecrãs do Sazmix lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+        "legende": "Ouça a frase e depois ponha as suas palavras por ordem."
+      }
+    ]
+  },
   "83.1.0": {
     "intro": "",
     "sections": [
@@ -8,11 +81,11 @@
         "points": [
           {
             "titre": "Passe do dia à noite com um toque",
-            "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta à hora real no próximo nascer do sol ou no próximo cair da noite."
+            "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta à hora verdadeira no próximo nascer do sol ou ao próximo anoitecer."
           },
           {
             "titre": "A lua desta noite está no seu mapa",
-            "texte": "Crescente, quarto ou lua cheia, o ícone mostra a lua tal como está hoje."
+            "texte": "Crescente, quarto ou lua cheia: o ícone mostra a lua tal como está hoje."
           }
         ]
       },
@@ -24,12 +97,12 @@
             "texte": "A floresta, os rios e os nomes dos lugares veem-se bem, mesmo à noite."
           },
           {
-            "titre": "As nove pontes atravessam bem o seu rio",
-            "texte": "Os cursos de água foram redesenhados para passarem a direito por baixo delas."
+            "titre": "As nove pontes passam bem por cima do seu rio",
+            "texte": "Os cursos de água foram redesenhados para passar a direito por baixo."
           },
           {
-            "titre": "A água corre de verdade",
-            "texte": "A corrente segue cada curva, debaixo das árvores e das pontes. O lago do Stauséi é maior, e a cascata do Schéissendëmpel tem agora as suas rochas e a sua bacia."
+            "titre": "A água corre mesmo",
+            "texte": "A corrente segue cada curva, por baixo das árvores e das pontes. O lago do Stauséi está maior, e a cascata do Schéissendëmpel tem agora as suas rochas e a sua bacia."
           },
           {
             "titre": "Barcos a sério",

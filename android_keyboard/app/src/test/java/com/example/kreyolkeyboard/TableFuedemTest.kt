@@ -348,7 +348,7 @@ class TableFuedemTest {
         assertTrue(roue.isShown && roue.width > 0)
     }
 
-    /** Neuf cartes au hub, Fuedem en dernier. */
+    /** Dix cartes au hub : la révision et les neuf jeux. */
     @Test
     fun leHubLePropose() = hub("8_hub")
 
@@ -362,7 +362,7 @@ class TableFuedemTest {
             .replace(android.R.id.content, hub, "hub").commitNow()
         attendre(500)
         val vignettes = vues(hub.requireView()).filter { it is VignetteJeu && it.isShown }
-        assertEquals(9, vignettes.size)
+        assertEquals(10, vignettes.size)
         assertTrue("aucune vignette ne remplit l'écran", vignettes.last().height < decor.height / 3)
         val defilant = generateSequence(vignettes.last()) { it.parent as? View }.first { it is ScrollView } as ViewGroup
         capturer(defilant.getChildAt(0), image)
