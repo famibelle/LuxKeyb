@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [83.0.1] - 2027-01-01
+
+### ✨ Améliorations
+
+- **La « Boîte de Leitner » s'appelle maintenant « Boîte de révision »** : son nom dit tout de suite à quoi elle sert. Vos cartes et vos casiers ne changent pas.
+- **L'aide explique la méthode** : les cartes que vous savez bien reviennent de moins en moins souvent.
+
 ## [83.0.0] - 2027-01-01
 
 ### ✨ Nouveautés
