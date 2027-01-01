@@ -303,8 +303,8 @@ portent des rivets, les rares et les très rares un rang de perles.
 
 **La saison dit quand vous l'avez gagnée.** Neige et toits blancs en hiver,
 fleurs au printemps, lumière chaude en été, feuillage roux et brume en automne.
-Cinq fêtes laissent leur trace : le feu d'artifice de Neijoerschdag, le grand
-feu du Buergbrennen, les fanions de la Nationalfeierdag, les guirlandes de la
+Cinq fêtes laissent leur trace : le feu d'artifice de Neijoerschdag, le
+cortège de lampions du Buergbrennen, les fanions de la Nationalfeierdag, les guirlandes de la
 Schueberfouer, les lumières du Chrëschtmaart. Au pied de la carte, après son
 numéro, un petit poinçon gravé rappelle la saison : flocon, fleur, soleil ou
 feuille.
@@ -352,8 +352,8 @@ carnet.
 Ouverte, la carte suit l'inclinaison du téléphone, et sa fenêtre **vit au temps
 de sa saison** : la neige tombe sur les cartes d'hiver, les feuilles sur celles
 d'automne, des pétales au printemps ; l'été, des aigrettes de pissenlit le jour
-et des lucioles le soir. Les fêtes ont leur effet : feux d'artifice, braises du
-Buergbrennen, confettis de la Schueberfouer. Comme une boule à neige, penchez le
+et des lucioles le soir. Les fêtes ont leur effet : feux d'artifice, lampions du
+Buergbrennen qui font venir le printemps, confettis de la Schueberfouer. Comme une boule à neige, penchez le
 téléphone et tout tombe vers le vrai bas ; secouez-le et tout tourbillonne avant
 de retomber. L'animation ne vit que sur la carte ouverte, jamais dans la grille,
 et s'efface si le téléphone demande moins d'animations.

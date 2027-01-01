@@ -30,7 +30,13 @@ class AmbianceTest {
             x.add(cx)
             y.add(cy)
         }
+        // Une translation dans une autre est locale (la fleur au bout de sa
+        // tige) : elle ne dit rien d'une place dans la fenêtre.
+        private var imbrique = 0
+        override fun save(): Int = imbrique++
+        override fun restore() { imbrique-- }
         override fun translate(dx: Float, dy: Float) {
+            if (imbrique > 1) return
             x.add(dx)
             y.add(dy)
         }
@@ -99,15 +105,6 @@ class AmbianceTest {
                 assertTrue("$nom ($bx, $by) sort en y", r.y.all { it > f.top - 40f && it < f.bottom + 40f })
             }
         }
-    }
-
-    @Test
-    fun lesBraisesMontent() {
-        val b: (Ambiance) -> Unit = {}
-        val de = apres(0f, 1f, 1f, Saison.WANTER, b, Fete.BUERGBRENNEN)
-        val a = apres(0f, 1f, 2f, Saison.WANTER, b, Fete.BUERGBRENNEN)
-        val (_, dy) = deplacement(de, a)
-        assertTrue("montée : $dy", dy < -2f)
     }
 
     @Test
