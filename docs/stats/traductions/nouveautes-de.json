@@ -1,5 +1,37 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "83.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Ihre Anzeige füllt sich, während Sie Zuelwuert spielen",
+            "texte": "Bei jedem gesicherten Stern löst sich ein Tropfen vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden."
+          },
+          {
+            "titre": "Jede richtige Antwort ist zu sehen",
+            "texte": "Zwischen zwei Sternen zittert das Rohr und Blasen steigen auf."
+          },
+          {
+            "titre": "Sie sehen, woher Ihre Punkte kommen",
+            "texte": "Am Ende des Spiels fällt jeder Punkt Tropfen für Tropfen in die Anzeige, und Sie lesen, wie viele noch bis zu Ihrer nächsten seltenen Karte fehlen."
+          },
+          {
+            "titre": "Eine volle Anzeige darf man genießen",
+            "texte": "Sie bleibt voll, bis sich Ihr Päckchen öffnet."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme von Zuelwuert nebeneinander, auf Französisch. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom gefundenen Wort zum kleinen Rohr oben auf dem Bildschirm. 2. Der Tropfen ist angekommen, der Stand im Rohr ist in hellem Blau gestiegen. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: die teilweise gefüllte Anzeige, „+3 Punkte“ und „Noch 5 Punkte bis zu einer seltenen Karte“.",
+        "legende": "Ein Tropfen für jeden Stern und am Ende des Spiels die genaue Zahl."
+      }
+    ]
+  },
   "82.0.0": {
     "intro": "",
     "sections": [

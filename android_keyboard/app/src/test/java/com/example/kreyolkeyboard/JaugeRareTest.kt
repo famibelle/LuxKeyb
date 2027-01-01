@@ -126,4 +126,38 @@ class JaugeRareTest {
         Carnet.recompenserLaMaitrise(ctx, "Haus")
         assertEquals(2, JaugeRare.etat(ctx).points)
     }
+
+    /** Au bilan, une goutte par point : ni plus, ni moins. */
+    @Test
+    fun chaquePointAUneSource() {
+        for (niveau in listOf("FACILE", "NORMALE", "DIFFICILE")) for (e in 0..3) {
+            val cle = "zuelwuert_$niveau"
+            assertEquals("$niveau $e", JaugeRare.pointsPour(cle, e), JaugeRare.sources(cle, e).size)
+        }
+        assertEquals(listOf(0, 1, JaugeRare.DU_NIVEAU), JaugeRare.sources("zuelwuert_NORMALE", 2))
+    }
+
+    /** Ce qui se promet pendant la partie est ce qui se versera, plafond du jour compris. */
+    @Test
+    fun laPromesseEstTenue() {
+        for (deja in 0..JaugeRare.PLAFOND_DU_JOUR) for (e in 0..3) {
+            JaugeRare.prefs(ctx).edit().clear().commit()
+            JaugeRare.ajouter(ctx, deja)
+            val cle = "zuelwuert_NORMALE"
+            val promis = JaugeRare.promis(JaugeRare.etat(ctx), cle, e)
+            assertEquals("$deja, $e", promis, JaugeRare.ajouter(ctx, JaugeRare.pointsPour(cle, e)))
+        }
+    }
+
+    @Test
+    fun lesEtapesDuBilan() {
+        fun rempli(avant: JaugeRare.Etat, maintenant: JaugeRare.Etat, n: Int) =
+            JaugeRare.Gain(avant, List(n) { it }, false).etapes(maintenant).map { it.rempli }
+        val e = { p: Int, d: Int -> JaugeRare.Etat(p, d) }
+        assertEquals(listOf(4, 5, 6, 7), rempli(e(4, 0), e(7, 0), 3))
+        assertEquals("pleine, puis le point en trop pour la suivante", listOf(10, 11, 12, 1), rempli(e(10, 0), e(13, 1), 3))
+        assertEquals("pile pleine", listOf(10, 11, 12), rempli(e(10, 0), e(12, 1), 2))
+        assertEquals("la carte attend encore", listOf(11, 12, 12), rempli(e(11, 0), e(13, 0), 2))
+        assertEquals("une carte attendait déjà", listOf(1, 2, 3), rempli(e(13, 0), e(15, 1), 2))
+    }
 }

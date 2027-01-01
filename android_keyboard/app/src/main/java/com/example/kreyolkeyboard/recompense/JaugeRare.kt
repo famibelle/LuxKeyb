@@ -67,6 +67,53 @@ object JaugeRare {
         else -> etoiles
     }
 
+    /** La source d'un point qui ne vient pas d'une étoile, mais du niveau Normal. */
+    const val DU_NIVEAU = -1
+
+    /**
+     * D'où vient chaque point de [pointsPour], dans l'ordre : le rang de son
+     * étoile, ou [DU_NIVEAU]. Au bilan, une goutte par point.
+     */
+    fun sources(cle: String, etoiles: Int): List<Int> {
+        val rangs = (0 until etoiles.coerceAtLeast(0)).toList()
+        return when {
+            rangs.isEmpty() -> rangs
+            cle.endsWith("_DIFFICILE") -> rangs.flatMap { listOf(it, it) }
+            cle.endsWith("_NORMALE") -> rangs + DU_NIVEAU
+            else -> rangs
+        }
+    }
+
+    /**
+     * Ce qu'une partie en cours rapportera si elle se finit, avec les
+     * [etoiles] déjà assurées : jamais plus que ce que le jour accepte encore.
+     */
+    fun promis(etat: Etat, cle: String, etoiles: Int): Int =
+        pointsPour(cle, etoiles).coerceAtMost((PLAFOND_DU_JOUR - etat.duJour).coerceAtLeast(0))
+
+    /**
+     * Ce qu'une partie finie a versé : la jauge d'[avant], et la source de
+     * chaque point compté. [retenus] : le plafond du jour en a laissé de côté.
+     */
+    data class Gain(val avant: Etat, val sources: List<Int>, val retenus: Boolean) {
+
+        /**
+         * Les états de la jauge, du départ au dernier point. [maintenant] est
+         * celui d'après la pochette : si la carte due en est sortie, la jauge
+         * pleine repart du fond pour le point suivant.
+         */
+        fun etapes(maintenant: Etat): List<Etat> {
+            // Une carte attendait déjà sa pochette : elle vient d'être donnée.
+            var donnees = if (avant.prete && maintenant.donnees > avant.donnees) avant.donnees + 1 else avant.donnees
+            val suite = mutableListOf(avant.copy(donnees = donnees))
+            for (i in 1..sources.size) {
+                if (suite.last().prete && donnees < maintenant.donnees) donnees++
+                suite += avant.copy(points = avant.points + i, donnees = donnees)
+            }
+            return suite
+        }
+    }
+
     /** Une grille de Wuertsich, jeu sans étoiles : 1 point en Facile, 2 en Normal, 3 en Difficile. */
     fun pointsDeGrille(niveau: CrosswordDifficulty): Int = niveau.ordinal + 1
 

@@ -53,7 +53,25 @@ jobs:
       with:
         python-version: '3.11'
 
+    # Construire une version avec les données déjà suivies en git, sans rien
+    # télécharger. Demandé par le propriétaire pour la 83.0.0, puis la 83.0.1 : le 1er janvier
+    # 2027, data.public.lu (la source du LOD) ne répondait plus. Ne vaut que
+    # pour la version nommée ici ; la suivante régénère tout comme avant.
+    - name: 📌 Source des données
+      id: source
+      env:
+        VERSION_DONNEES_DU_DEPOT: "83.0.1"
+      run: |
+        VERSION=$(sed -n 's/^## \[\(.*\)\].*/\1/p' android_keyboard/CHANGELOG.md | head -1)
+        if [ "$VERSION" = "$VERSION_DONNEES_DU_DEPOT" ]; then
+          echo "depot=true" >> "$GITHUB_OUTPUT"
+          echo "::notice::v$VERSION : données du dépôt, rien n'est régénéré. Le banc de frappes, qui télécharge ses phrases, est sauté."
+        else
+          echo "depot=false" >> "$GITHUB_OUTPUT"
+        fi
+
     - name: 📦 Generate Fresh Lëtzebuergesch Dictionary
+      if: steps.source.outputs.depot != 'true'
       run: |
         echo "🔄 Régénération du dictionnaire luxembourgeois depuis Hugging Face..."
         # LuxAlign et LETZ sont publics : HF_TOKEN n'est plus requis. Il reste
@@ -513,6 +531,7 @@ jobs:
     # d'entraînement. Le fichier exporté reste dans le répertoire temporaire du
     # runner : rien de ce jeu d'évaluation n'est redistribué.
     - name: ⌨️ Banc de frappes (classement des suggestions)
+      if: steps.source.outputs.depot != 'true'
       run: |
         set -euo pipefail
         python docs/scripts/export_paralux.py "$RUNNER_TEMP/paralux.json"
