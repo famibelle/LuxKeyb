@@ -23,7 +23,6 @@ import android.view.animation.OvershootInterpolator
 import androidx.core.graphics.ColorUtils
 import com.example.kreyolkeyboard.carnet.Pochette
 import com.example.kreyolkeyboard.carnet.Rarete
-import kotlin.math.PI
 import kotlin.math.sin
 
 /**
@@ -35,10 +34,9 @@ import kotlin.math.sin
  * l'écran, et la toucher explique comment elle se remplit. La grande, celle
  * qui éclate, est [com.example.kreyolkeyboard.carnet.SceneJauge].
  *
- * Dans Zuelwuert, elle avance sous les yeux du joueur : [promettre] montre en
- * clair ce que la partie rapportera, [fremir] répond à une bonne réponse qui
- * ne change pas le niveau, [retenir] garde la jauge pleine jusqu'à la
- * pochette. Au bilan, [poser] et [verser] la conduisent point par point.
+ * Pendant la partie, [JaugeEnJeu] la conduit : [promettre] montre en clair ce
+ * que la partie rapportera, [recevoir] prend la goutte d'un mot qui ne change
+ * pas le niveau, [retenir] garde la jauge pleine jusqu'à la pochette. Au bilan, [poser] et [verser] la conduisent point par point.
  */
 class PetitTube(context: Context) : View(context) {
 
@@ -58,15 +56,18 @@ class PetitTube(context: Context) : View(context) {
     private var promesse: ValueAnimator? = null
     /** Le nombre de cartes données quand la jauge a été retenue, ou `null`. */
     private var retenue: Int? = null
+    /** La partie est comptée, mais sa dernière goutte vole encore : le niveau l'attend. */
+    private var attend = false
     /** Vrai au bilan : le tube suit son appelant, plus la jauge. */
     private var conduit = false
 
-    // Ce qui bouge dans le tube : la vague et les bulles, le balancement, la goutte qui tombe.
+    // Ce qui bouge dans le tube : la vague et les bulles, la goutte qui tombe.
     private var remous: ValueAnimator? = null
     private var chute: ValueAnimator? = null
+    /** Ce que fera la goutte qui tombe, une fois au fond. */
+    private var auFond: (() -> Unit)? = null
     private var force = 0f
     private var instant = 0f
-    private var penche = 0f
     private var goutte: Float? = null
     private val onde = Path()
     private val pointille = DashPathEffect(floatArrayOf(3.6f, 2.4f), 0f)
@@ -121,24 +122,34 @@ class PetitTube(context: Context) : View(context) {
         }
     }
 
-    /** Une bonne réponse entre deux étoiles : le tube frémit, une bulle monte, le niveau reste. */
-    fun fremir() {
-        if (Pochette.animationsReduites(context)) return
-        remuer(0.45f, balance = true)
+    /**
+     * Une goutte arrive sans rien ajouter à la promesse : elle tombe, le
+     * liquide remue. [verser] : la partie est comptée, le vrai niveau monte.
+     */
+    fun recevoir(verser: Boolean = false) {
+        tomber(maxOf(promis, niveau)) {
+            if (verser && attend) {
+                attend = false
+                relire(true)
+            }
+        }
     }
 
     /**
      * La partie se finit : la jauge garde son tube même si la carte due est
      * donnée entre-temps. Sans cela, la pochette se prépare en fond et le tube
-     * repart du fond avant qu'on l'ait vu plein.
+     * repart du fond avant qu'on l'ait vu plein. [attendre] : une goutte vole
+     * encore, le niveau montera quand elle tombera ([recevoir]).
      */
-    fun retenir() {
+    fun retenir(attendre: Boolean = false) {
         retenue = etat.donnees
+        attend = attendre
     }
 
     /** La pochette est refermée : la jauge dit de nouveau où elle en est, sans bouger. */
     fun relacher() {
         retenue = null
+        attend = false
         relire(false)
     }
 
@@ -174,7 +185,10 @@ class PetitTube(context: Context) : View(context) {
 
     /** La goutte entre par la boule et tombe jusqu'à [surface] ; le tube saute et le liquide remue. */
     private fun tomber(surface: Float, fin: () -> Unit) {
+        // Deux gouttes coup sur coup : ce que la première apportait n'est pas perdu.
         chute?.cancel()
+        auFond?.also { auFond = null }?.invoke()
+        auFond = fin
         pivotX = width / 2f
         pivotY = height.toFloat()
         animate().cancel()
@@ -187,14 +201,14 @@ class PetitTube(context: Context) : View(context) {
             addUpdateListener { goutte = it.animatedValue as Float; invalidate() }
             alaFin {
                 goutte = null
-                remuer(1f, balance = false)
-                fin()
+                remuer(1f)
+                auFond?.also { auFond = null }?.invoke()
             }
             start()
         }
     }
 
-    private fun remuer(elan: Float, balance: Boolean) {
+    private fun remuer(elan: Float) {
         remous?.cancel()
         remous = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = REMOUS
@@ -202,9 +216,6 @@ class PetitTube(context: Context) : View(context) {
             addUpdateListener {
                 instant = it.animatedValue as Float
                 force = elan * (1 - instant) * (1 - instant)
-                // Le balancement tient dans le premier tiers.
-                val b = (instant * 3).coerceAtMost(1f)
-                penche = if (balance) (sin(b * PI * 4) * 4 * (1 - b)).toFloat() else 0f
                 invalidate()
             }
             start()
@@ -227,7 +238,7 @@ class PetitTube(context: Context) : View(context) {
     }
 
     private fun relire(anime: Boolean) {
-        if (conduit) return
+        if (conduit || attend) return
         val avant = etat
         etat = etatVu()
         contentDescription = JaugeRare.texteNu(context, etat)
@@ -254,7 +265,6 @@ class PetitTube(context: Context) : View(context) {
         canvas.save()
         canvas.translate((width - 64 * e) / 2, (height - 100 * e) / 2)
         canvas.scale(e, e)
-        canvas.rotate(penche, 32f, 98f)
         val metal = if (etat.palier == Rarete.TRES_RARE) OR else ARGENT
         val pleine = etat.prete && niveau >= JaugeRare.SEUIL
         if (pleine) {

@@ -367,19 +367,32 @@ récompense, c'est de revenir et de maîtriser ses mots, pas d'être déjà fort
   clignotement ; animations coupées, la scène est une image fixe.
 
 - **Elle avance pendant la partie** (demandé par le propriétaire le 1er janvier 2027,
-  d'abord dans Zuelwuert) : quand une étoile est assurée, une goutte part du mot et le
-  niveau **promis** monte, en clair sous un trait pointillé ; entre deux étoiles, le tube
-  frémit sans changer de niveau. La promesse est toujours tenue si la partie se finit : le
-  nombre de bonnes réponses ne redescend pas, et le plafond du jour est déjà retiré. Au
-  plafond, rien n'est promis et rien ne bouge. Le vrai niveau ne monte qu'à la fin, et un
-  tube plein le reste jusqu'à la pochette.
+  d'abord dans Zuelwuert, puis dans les neuf jeux) : **chaque mot trouvé** envoie une
+  goutte dans le tube. Dans la première version, seules les étoiles assurées en
+  envoyaient une, trois par manche au plus : sur son téléphone, le propriétaire ne l'a
+  jamais vue.
+  La goutte dit « ce mot compte » ; le niveau **promis**, en clair sous un trait
+  pointillé, ne monte que si la partie rapporte un point de plus. Il ne montre jamais
+  plus que ce qui sera versé, plafond du jour déjà retiré. Au plafond, rien n'est promis
+  et rien ne bouge. Le vrai niveau ne monte qu'à la fin, quand la dernière goutte est
+  tombée, et un tube plein le reste jusqu'à la pochette.
+
+  | Jeux | Ce qui est promis en route |
+  |---|---|
+  | Wuertlück, Zuelwuert, Wuertmix, Ouerwuert | les points des étoiles déjà assurées |
+  | Kräizwuert, Wuertplaz, Fuedem | la part de la première étoile, la seule qu'une grille finie donne toujours ; le reste vient avec le dernier mot |
+  | Wuertsich | la part des points de la grille |
+  | Wuertriet | rien : un seul mot, une seule goutte, à la fin |
+
+  Un mot retrouvé après un essai ne compte pas pour les étoiles dans Wuertlück,
+  Zuelwuert et Ouerwuert : il n'envoie pas de goutte.
 - **Le bilan dit d'où viennent les points** : une goutte par point, de chaque étoile puis
   de la pastille du niveau (« Normal » ajoute 1), pendant que « Encore N points »
   diminue. Au plafond : « Points du jour : 15 sur 15. La jauge reprend demain. »
 
-Code : `recompense/JaugeRare.kt`, `recompense/PetitTube.kt`, `carnet/SceneJauge.kt`,
+Code : `recompense/JaugeRare.kt`, `recompense/JaugeEnJeu.kt`, `recompense/PetitTube.kt`, `carnet/SceneJauge.kt`,
 `carnet/JaugeDuBilan.kt`, `Surprise.choisirDuPalier` ; `JaugeRareTest`,
-`JaugeVisibleTest`, `JaugeZuelwuertTest`.
+`JaugeVisibleTest`, `JaugeZuelwuertTest`, `JaugeDansLesJeuxTest`.
 
 ### Trois niveaux dans tous les jeux (81.1.0)
 
