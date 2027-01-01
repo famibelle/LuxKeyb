@@ -6,14 +6,20 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.ClipDrawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityManager
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -44,6 +50,7 @@ import com.example.kreyolkeyboard.recompense.JaugeRare
 import com.example.kreyolkeyboard.recompense.JaugeCombo
 import com.example.kreyolkeyboard.stt.ReseauDictee
 import com.example.kreyolkeyboard.table.BarreDeNiveaux
+import com.example.kreyolkeyboard.table.BoutonQuiSeRemplit
 import com.example.kreyolkeyboard.table.Gerbe
 import com.example.kreyolkeyboard.table.Glisser
 import com.example.kreyolkeyboard.table.Perles
@@ -85,6 +92,10 @@ class OuerwuertFragment : Fragment() {
         var bouquet = 0
         var enAttente = false
         var demande = 0
+        /** Le mot touché dans la phrase trouvée ou sa traduction. */
+        var touche: MotTouche? = null
+        /** Les secondes passées sur la phrase trouvée, sur [SECONDES]. */
+        var secondes = 0
     }
 
     private val memoire by lazy { ViewModelProvider(this)[Partie::class.java] }
@@ -108,9 +119,12 @@ class OuerwuertFragment : Fragment() {
     private lateinit var panneauTraduction: LinearLayout
     private lateinit var tvLangue: TextView
     private lateinit var tvTraduction: TextView
+    /** La traduction dont les mots se touchent ; [tvTraduction] sinon. */
+    private lateinit var motsTraduits: RangsDeMots
     private lateinit var tvMessage: TextView
     private lateinit var choix: RangsDeMots
     private lateinit var btnSuite: Button
+    private lateinit var fondSuite: BoutonQuiSeRemplit
     private lateinit var btnPasser: Button
 
     private var pochette: View? = null
@@ -126,6 +140,9 @@ class OuerwuertFragment : Fragment() {
     private var remplissage: ClipDrawable? = null
     /** La case que vise la tuile qu'on glisse, ou -1. */
     private var visee = -1
+
+    private val horloge = Handler(Looper.getMainLooper())
+    private val tic = Runnable { battre() }
 
     private val couleurJeu = JeuCarte.OUERWUERT.couleur
     private val vert = Color.parseColor(Encres.VERT)
@@ -191,6 +208,10 @@ class OuerwuertFragment : Fragment() {
             setTextColor(Color.parseColor(TableDeJeu.ENCRE))
             setLineSpacing(0f, 1.15f)
         }
+        motsTraduits = RangsDeMots(ctx, 0, centre = false).apply {
+            // Le premier mot s'aligne sur « En français » malgré sa marge.
+            layoutParams = pleineLargeur().apply { marginStart = -dp(4f) }
+        }
         panneauTraduction = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
@@ -200,6 +221,8 @@ class OuerwuertFragment : Fragment() {
             setPadding(dp(12f), dp(10f), dp(12f), dp(12f))
             addView(tvLangue)
             addView(tvTraduction)
+            addView(motsTraduits)
+            clipToPadding = false
         }
         carte = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
@@ -238,6 +261,8 @@ class OuerwuertFragment : Fragment() {
             visibility = View.GONE
             setOnClickListener { if (memoire.finie) nouvellePartie() else continuer() }
         }
+        fondSuite = BoutonQuiSeRemplit(btnSuite, couleurJeu)
+        btnSuite.background = fondSuite
         colonne.addView(btnSuite)
         btnPasser = TableDeJeu.boutonContour(
             ctx, TableDeJeu.sansEmoji(getString(R.string.sa_passer)), couleurJeu
@@ -371,6 +396,8 @@ class OuerwuertFragment : Fragment() {
         memoire.ecoutee = false
         memoire.sonManque = false
         memoire.annonces = emptyList()
+        memoire.touche = null
+        memoire.secondes = 0
         peindre()
         jauge.montrer(memoire.combo, anime = false)
         rootView?.smoothScrollTo(0, 0)
@@ -423,17 +450,8 @@ class OuerwuertFragment : Fragment() {
             setTextColor(Color.parseColor(TableDeJeu.ENCRE))
         })
 
-        tvMessage.setTextColor(when {
-            c.montree -> Color.parseColor(TableDeJeu.ENCRE)
-            juste -> vert
-            else -> Color.parseColor(Encres.ORANGE)
-        })
-        tvMessage.text = when {
-            c.montree -> getString(R.string.ouerwuert_montree)
-            juste -> getString(R.string.ouerwuert_bravo)
-            c.malPlacees.isNotEmpty() -> getString(R.string.ouerwuert_presque)
-            else -> ""
-        }
+        poserLesMotsTraduits(c)
+        eclairer()
 
         choix.visibility = if (juste) View.GONE else View.VISIBLE
         choix.removeAllViews()
@@ -449,6 +467,202 @@ class OuerwuertFragment : Fragment() {
         btnPasser.visibility = if (juste) View.GONE else View.VISIBLE
         btnSuite.text = if (memoire.rang + 1 < total) getString(R.string.pause_phrase_suivante)
             else TableDeJeu.sansEmoji(getString(R.string.sa_voir_le_resultat))
+        peindreLeCompte()
+    }
+
+    // --- Les mots qui se répondent -----------------------------------------
+
+    /** Les liens de la phrase affichée ; aucun avant la réponse, ils la donneraient. */
+    private fun liens(): List<Lien> {
+        val c = memoire.chantier ?: return emptyList()
+        if (!c.juste) return emptyList()
+        val langue = c.phrase.traduction(getString(R.string.langue_traductions))?.first
+        return c.phrase.liens[langue].orEmpty()
+    }
+
+    private fun morceaux(p: Phrase) =
+        LiensDeMots.morceaux(p.traduction(getString(R.string.langue_traductions))?.second.orEmpty())
+
+    /** Chaque mot de la traduction devient touchable ; « l' » reste collé à « armoire ». */
+    private fun poserLesMotsTraduits(c: Chantier) {
+        val ctx = context ?: return
+        val relies = liens().isNotEmpty()
+        tvTraduction.visibility = if (relies) View.GONE else View.VISIBLE
+        motsTraduits.visibility = if (relies) View.VISIBLE else View.GONE
+        motsTraduits.removeAllViews()
+        if (!relies) return
+        var groupe: LinearLayout? = null
+        morceaux(c.phrase).forEachIndexed { i, m ->
+            val parent = groupe?.takeIf { m.colle } ?: LinearLayout(ctx).also { motsTraduits.addView(it); groupe = it }
+            parent.addView(TextView(ctx).apply {
+                text = m.texte
+                textSize = 16f
+                gravity = Gravity.CENTER
+                minHeight = dp(40f)
+                setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                setOnClickListener { toucher(MotTouche(false, i)) }
+            })
+        }
+    }
+
+    private fun vuesTraduites() = (0 until motsTraduits.childCount).flatMap { g ->
+        (motsTraduits.getChildAt(g) as ViewGroup).let { mots -> (0 until mots.childCount).map { mots.getChildAt(it) as TextView } }
+    }
+
+    private fun toucher(mot: MotTouche) {
+        memoire.touche = mot.takeIf { it != memoire.touche }
+        // On regarde la phrase : elle ne part pas sous les yeux du joueur.
+        relancerLeCompte()
+        eclairer()
+    }
+
+    /** Éclaire le mot touché et ses équivalents, et le dit sous la phrase. */
+    private fun eclairer() {
+        val ctx = context ?: return
+        val c = memoire.chantier ?: return
+        val liens = liens()
+        val touche = memoire.touche.takeIf { liens.isNotEmpty() }
+        val lien = touche?.let { LiensDeMots.lien(liens, it) }
+        if (liens.isNotEmpty()) {
+            c.phrase.mots.indices.forEach { i ->
+                val seul = lien == null && touche == MotTouche(true, i)
+                habiller(ctx, ligne.getChildAt(i) as Button, c.montree, touche != null, lien != null && i in lien.mots, seul)
+            }
+            vuesTraduites().forEachIndexed { i, v ->
+                val seul = lien == null && touche == MotTouche(false, i)
+                val allume = lien != null && i in lien.traduits
+                v.isSelected = allume || seul
+                val groupe = v.parent as ViewGroup
+                val rang = groupe.indexOfChild(v)
+                val suivi = rang < groupe.childCount - 1
+                v.background = when {
+                    seul -> InsetDrawable(pointille(ctx), 0, dp(5f), 0, dp(5f))
+                    // « Aujourd'hui » compte deux morceaux : éclairés ensemble, ils ne font qu'un.
+                    allume -> surligne(rang > 0 && i - 1 in lien!!.traduits, suivi && i + 1 in lien!!.traduits)
+                    else -> null
+                }
+                // Un fond peut reprendre le rembourrage : on le redonne.
+                v.setPadding(if (rang > 0) 0 else dp(4f), 0, if (suivi) 0 else dp(4f), 0)
+            }
+        }
+        peindreLeMessage(c, liens.isNotEmpty(), touche, lien)
+    }
+
+    /** La tuile du mot [allume], celle qui n'a pas d'équivalent ([seul]), ou celles qui s'effacent. */
+    private fun habiller(ctx: Context, v: Button, montree: Boolean, choix: Boolean, allume: Boolean, seul: Boolean) {
+        v.isSelected = allume || seul
+        v.background = when {
+            seul -> pointille(ctx)
+            choix && !allume -> TableDeJeu.tuile(ctx, Color.parseColor(if (montree) "#FAF1DE" else "#DCEBDD"))
+            montree -> TableDeJeu.bois(ctx)
+            else -> TableDeJeu.tuile(ctx, vert)
+        }
+        v.setTextColor(when {
+            seul -> Color.parseColor(TableDeJeu.ENCRE)
+            montree -> Color.parseColor(TableDeJeu.ENCRE_BOIS)
+            choix && !allume -> Color.parseColor("#2F5B32")
+            else -> Color.WHITE
+        })
+        v.foreground = if (allume) GradientDrawable().apply {
+            cornerRadius = dp(8f).toFloat()
+            setStroke(dp(2.5f), Color.parseColor(TableDeJeu.ENCRE))
+        } else null
+        v.setPadding(dp(12f), dp(4f), dp(12f), dp(7f))
+    }
+
+    /** Le fond d'un mot éclairé de la traduction, droit du côté où il en touche un autre. */
+    private fun surligne(colleAvant: Boolean, colleApres: Boolean): LayerDrawable {
+        val r = dp(6f).toFloat()
+        val g = if (colleAvant) 0f else r
+        val d = if (colleApres) 0f else r
+        fun fond(couleur: Int) = GradientDrawable().apply {
+            cornerRadii = floatArrayOf(g, g, d, d, d, d, g, g)
+            setColor(couleur)
+        }
+        return LayerDrawable(arrayOf(fond(vert), fond(Color.parseColor("#7FE08A")))).apply {
+            setLayerInset(0, 0, dp(5f), 0, dp(5f))
+            setLayerInset(1, 0, dp(5f), 0, dp(7f))
+        }
+    }
+
+    private fun pointille(ctx: Context) = GradientDrawable().apply {
+        cornerRadius = TableDeJeu.dp(ctx, 6f).toFloat()
+        setColor(Color.WHITE)
+        setStroke(dp(1.5f), Color.parseColor(TableDeJeu.ENCRE_ATTENUEE), dp(5f).toFloat(), dp(3f).toFloat())
+    }
+
+    private fun peindreLeMessage(c: Chantier, relies: Boolean, touche: MotTouche?, lien: Lien?) {
+        val encre = Color.parseColor(TableDeJeu.ENCRE)
+        tvMessage.setTextColor(when {
+            touche != null -> if (lien == null) encre else vert
+            c.montree -> encre
+            c.juste -> vert
+            else -> Color.parseColor(Encres.ORANGE)
+        })
+        // La phrase trouvée porte sa majuscule, comme à l'écran.
+        val mots = c.phrase.mots.mapIndexed { i, m -> if (i == 0) m.replaceFirstChar { it.uppercaseChar() } else m }
+        val titre = when {
+            touche != null -> {
+                val traduits = morceaux(c.phrase).map { it.mot }
+                if (lien != null) LiensDeMots.citer(mots, lien.mots) + " = " + LiensDeMots.citer(traduits, lien.traduits)
+                else if (touche.dansLaPhrase) mots[touche.rang] else traduits[touche.rang]
+            }
+            c.montree -> getString(R.string.ouerwuert_montree)
+            c.juste -> getString(R.string.ouerwuert_bravo)
+            c.malPlacees.isNotEmpty() -> getString(R.string.ouerwuert_presque)
+            else -> ""
+        }
+        if (!relies) {
+            tvMessage.text = titre
+            return
+        }
+        val aide = getString(when {
+            touche == null -> R.string.ouerwuert_toucher_un_mot
+            lien == null -> R.string.ouerwuert_sans_equivalent
+            else -> R.string.ouerwuert_toucher_un_autre
+        })
+        tvMessage.text = SpannableStringBuilder("$titre\n$aide").apply {
+            val debut = titre.length + 1
+            setSpan(RelativeSizeSpan(14f / 16f), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            setSpan(ForegroundColorSpan(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE)), debut, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+    }
+
+    // --- La phrase suivante, toute seule -------------------------------------
+
+    /**
+     * La phrase trouvée laisse la place au bout de [SECONDES]. Pas la
+     * dernière, qui ouvre les cartes, ni avec un lecteur d'écran, qui a
+     * besoin de son temps.
+     */
+    private fun compteEnCours(): Boolean {
+        if (memoire.chantier?.juste != true || memoire.enAttente || memoire.finie) return false
+        if (memoire.rang + 1 >= memoire.phrases.size) return false
+        val acces = context?.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
+        return acces?.isTouchExplorationEnabled != true
+    }
+
+    private fun relancerLeCompte() {
+        memoire.secondes = 0
+        reprendreLeCompte()
+    }
+
+    private fun reprendreLeCompte() {
+        horloge.removeCallbacks(tic)
+        if (isResumed && compteEnCours()) horloge.postDelayed(tic, 1_000)
+        peindreLeCompte()
+    }
+
+    private fun battre() {
+        val vue = rootView ?: return
+        if (!isResumed || !compteEnCours()) return
+        // Les règles ouvertes ou un son qui se charge arrêtent le compte.
+        if (vue.hasWindowFocus() && chargement == null) memoire.secondes++
+        if (memoire.secondes >= SECONDES) continuer() else reprendreLeCompte()
+    }
+
+    private fun peindreLeCompte() {
+        if (rootView != null) fondSuite.montrer(memoire.secondes, if (compteEnCours()) SECONDES else 0)
     }
 
     /** Le bouton 🔊, ou la traduction quand la phrase ne peut pas s'entendre. */
@@ -558,6 +772,7 @@ class OuerwuertFragment : Fragment() {
                         setTextColor(Color.WHITE)
                     }
                     isClickable = false
+                    if (liens().isNotEmpty()) setOnClickListener { toucher(MotTouche(true, i)) }
                 }
                 i in c.malPlacees -> {
                     background = TableDeJeu.tuile(
@@ -594,6 +809,7 @@ class OuerwuertFragment : Fragment() {
             if (isAdded && rootView != null && phrase === p) {
                 memoire.ecoutee = true
                 peindreLeSon()
+                relancerLeCompte()
             }
         }
     }
@@ -709,6 +925,7 @@ class OuerwuertFragment : Fragment() {
         jauge.montrer(memoire.combo, anime = false)
         Sensations.jouer(tapis, Sensations.Geste.ESSAI_RATE)
         peindre()
+        relancerLeCompte()
     }
 
     private fun reprendreLeMot(i: Int) {
@@ -736,6 +953,7 @@ class OuerwuertFragment : Fragment() {
             }
         }
         peindre()
+        relancerLeCompte()
         jauge.montrer(memoire.combo, anime(ctx), memoire.annonces)
         Sensations.jouer(tapis, geste)
         feter(ctx, memoire.combo.points - avant)
@@ -805,6 +1023,7 @@ class OuerwuertFragment : Fragment() {
         marquerLeNiveau()
         jauge.montrer(memoire.combo, anime = false)
         btnSuite.visibility = View.GONE
+        peindreLeCompte()
         Sensations.jouer(tapis, Sensations.Geste.GRILLE_FINIE)
         enleverPochette()
         Pochette.ouvrir(
@@ -884,11 +1103,15 @@ class OuerwuertFragment : Fragment() {
             enLigne = it
             if (reseau != null && rootView != null) peindreLeSon()
         }.also { enLigne = it.disponible(); it.ecouter() }
-        if (rootView != null) peindreLeSon()
+        if (rootView != null) {
+            peindreLeSon()
+            reprendreLeCompte()
+        }
     }
 
     override fun onPause() {
         super.onPause()
+        horloge.removeCallbacks(tic)
         couperLeSon()
         reseau?.arreter()
         reseau = null
@@ -907,5 +1130,8 @@ class OuerwuertFragment : Fragment() {
          * de Sazmix ; renommer la clé effacerait les étoiles déjà gagnées.
          */
         const val PREFIXE = "sazmix"
+
+        /** Le temps de relire une phrase trouvée avant la suivante. */
+        const val SECONDES = 20
     }
 }
