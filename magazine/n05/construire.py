@@ -3,7 +3,7 @@
 
     python3 magazine/fabriquer.py n05
 
-Toutes les phrases luxembourgeoises viennent du LOD, au mot près. Les jeux sont dans serie_enfants.py, les bêtes dans foret.py."""
+Toutes les phrases luxembourgeoises viennent du LOD, au mot près. Les jeux sont dans serie_enfants.py, les animaux dans foret.py."""
 import sys
 from pathlib import Path
 ICI = Path(__file__).resolve().parent
@@ -97,7 +97,7 @@ pages.append(pas_a_pas('Dessine un hérisson', ETP, ['#9A6A42', '#E3BE8C', '#3A2
 
 # 12 le tableau de feuilles
 pages.append(fabrique('Un tableau de feuilles', 'À chaque dessin, dis le mot luxembourgeois !', [('Blat', 'des feuilles tombées, de toutes les formes'), ('Pabeier', 'une grande feuille blanche'), ('Schéier', 'à bouts ronds'), ('Pech', 'un rouleau')],
-    [f'Ramasse des feuilles par terre : une grande {o12("Blat")}, des petites, des rondes. Laisse celles des arbres !', "Glisse-les dans un gros livre, entre deux essuie-tout. Attends une semaine. Oui, c'est long.", f'Pose-les sur le {o12("Pabeier")}. Un ventre, deux ailes, une queue : quelle bête vois-tu ?', f'Fixe chaque feuille avec du {o12("Pech")}. Il faut couper ? Prends les {o12("Schéier")}.', 'Dessine les pattes et le nez au feutre. Donne un nom à ta bête, et accroche-la !'],
+    [f'Ramasse des feuilles par terre : une grande {o12("Blat")}, des petites, des rondes. Laisse celles des arbres !', "Glisse-les dans un gros livre, entre deux essuie-tout. Attends une semaine. Oui, c'est long.", f'Pose-les sur le {o12("Pabeier")}. Un ventre, deux ailes, une queue : quel animal vois-tu ?', f'Fixe chaque feuille avec du {o12("Pech")}. Il faut couper ? Prends les {o12("Schéier")}.', 'Dessine les pattes et le nez au feutre. Donne un nom à ton animal, et accroche-le !'],
     coche('La chasse au trésor, en forêt', ['Blat', 'Dännebam', 'Far', 'Schleek', 'Spann', 'Vull']) + boite(142, 214, 56, 64, f"<h3>Pas touche !</h3><p style='margin:0'>{ph('pléck dee Champignon net, en ass gëfteg!')} Ne cueille pas ce champignon, il est toxique ! Regarde, et garde les mains dans les poches.</p>", 'enc', 'font-size:12.4pt;line-height:1.26')))
 
 # 13 à ne pas manquer

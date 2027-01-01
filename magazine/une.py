@@ -2,7 +2,7 @@
 
 Une feuille de couleur, celle du numéro, est posée sur un paysage des cartes. Elle porte le titre et
 les accroches ; sous son bord découpé, un seul grand sujet en papier. Ni plaque, ni gemme, ni cadre.
-Les bêtes n'ont pas d'œil (demande du propriétaire).
+Les animaux n'ont pas d'œil (demande du propriétaire).
 """
 import base64, re
 from commun import *
