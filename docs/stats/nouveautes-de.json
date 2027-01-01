@@ -1,9 +1,51 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.2.0",
+ "derniere_version": "84.2.1",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.2.1",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Sazmix heißt jetzt Ouerwuert",
+       "texte": "Auf Luxemburgisch bedeutet „Ouer“ „Ohr“ und „Wuert“ „Wort“. Das Spiel ändert sich nicht, und Sie behalten die Karten und Sterne, die Sie darin gewonnen haben."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Datenschutz",
+     "points": [
+      {
+       "titre": "Die Datenschutzerklärung ist auf dem neuesten Stand",
+       "texte": "Sie nennt die Taste 🔊 in der Wiederholung und in Ouerwuert und sagt, dass die auf Ihrem Telefon gespeicherten Aufnahmen höchstens 10 MB belegen. Es wird nichts Neues erfasst."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ouerwuert_8421.webp",
+     "alt": "Drei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+     "legende": "Dasselbe Spiel unter seinem neuen Namen."
+    }
+   ],
+   "image": "Screenshots/lux_ouerwuert_8421.webp",
+   "image_alt": "Drei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+   "image_legende": "Dasselbe Spiel unter seinem neuen Namen.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.1"
+  },
   {
    "version": "84.2.0",
    "date": "2027-01-01",
@@ -237,48 +279,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
-  },
-  {
-   "version": "83.0.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Ihre Anzeige füllt sich, während Sie Zuelwuert spielen",
-       "texte": "Bei jedem gesicherten Stern löst sich ein Tropfen vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden."
-      },
-      {
-       "titre": "Jede richtige Antwort ist zu sehen",
-       "texte": "Zwischen zwei Sternen zittert das Rohr und Blasen steigen auf."
-      },
-      {
-       "titre": "Sie sehen, woher Ihre Punkte kommen",
-       "texte": "Am Ende des Spiels fällt jeder Punkt Tropfen für Tropfen in die Anzeige, und Sie lesen, wie viele noch bis zu Ihrer nächsten seltenen Karte fehlen."
-      },
-      {
-       "titre": "Eine volle Anzeige darf man genießen",
-       "texte": "Sie bleibt voll, bis sich Ihr Päckchen öffnet."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-     "alt": "Animation von Zuelwuert, auf Französisch, rechts das kleine Rohr in Großaufnahme. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom Wort zum Rohr, und der Stand steigt in hellem Blau. 2. Sechste richtige Antwort: Das Rohr zittert und Blasen steigen auf. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: Drei Tropfen fallen nacheinander in die Anzeige, und der Text wechselt von „Noch 8 Punkte bis zu einer seltenen Karte“ zu „Noch 5 Punkte“.",
-     "legende": "Ein Tropfen für jeden Stern, dann ein Tropfen für jeden Punkt am Ende des Spiels."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-   "image_alt": "Animation von Zuelwuert, auf Französisch, rechts das kleine Rohr in Großaufnahme. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom Wort zum Rohr, und der Stand steigt in hellem Blau. 2. Sechste richtige Antwort: Das Rohr zittert und Blasen steigen auf. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: Drei Tropfen fallen nacheinander in die Anzeige, und der Text wechselt von „Noch 8 Punkte bis zu einer seltenen Karte“ zu „Noch 5 Punkte“.",
-   "image_legende": "Ein Tropfen für jeden Stern, dann ein Tropfen für jeden Punkt am Ende des Spiels.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
   }
  ]
 }

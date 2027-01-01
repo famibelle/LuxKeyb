@@ -1,9 +1,51 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.2.0",
+ "derniere_version": "84.2.1",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.2.1",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "Sazmix is now called Ouerwuert",
+       "texte": "In Luxembourgish, “Ouer” means “ear” and “Wuert” means “word”. The game does not change, and you keep the cards and stars you have won in it."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Privacy",
+     "points": [
+      {
+       "titre": "The privacy policy is up to date",
+       "texte": "It mentions the 🔊 button in the review and in Ouerwuert, and says that the sounds kept on your phone take up 10 MB at most. Nothing new is collected."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ouerwuert_8421.webp",
+     "alt": "Three Ouerwuert screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+     "legende": "The same game, under its new name."
+    }
+   ],
+   "image": "Screenshots/lux_ouerwuert_8421.webp",
+   "image_alt": "Three Ouerwuert screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+   "image_legende": "The same game, under its new name.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.1"
+  },
   {
    "version": "84.2.0",
    "date": "2027-01-01",
@@ -237,48 +279,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
-  },
-  {
-   "version": "83.0.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Your gauge fills up while you play Zuelwuert",
-       "texte": "Each time you secure a star, a drop leaves the word and falls into the small tube at the top of the screen. The light blue shows the points you will earn by finishing the game."
-      },
-      {
-       "titre": "Every right answer shows",
-       "texte": "Between two stars, the tube quivers and bubbles rise."
-      },
-      {
-       "titre": "You can see where your points come from",
-       "texte": "At the end of the game, each point falls into the gauge drop by drop, and you can read how many are still missing before your next rare card."
-      },
-      {
-       "titre": "A full gauge is there to be enjoyed",
-       "texte": "It stays full until your pack opens."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-     "alt": "Animation of Zuelwuert, in French, with a close-up of the small tube on the right. 1. Fifth right answer: a blue drop rises from the word to the tube, and the level goes up in light blue. 2. Sixth right answer: the tube quivers and bubbles rise. 3. The end of the game, 9 out of 10 and two stars: three drops fall into the gauge one by one, and the text goes from “8 more points until a rare card” to “5 more points”.",
-     "legende": "A drop for every star, then a drop for every point at the end of the game."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-   "image_alt": "Animation of Zuelwuert, in French, with a close-up of the small tube on the right. 1. Fifth right answer: a blue drop rises from the word to the tube, and the level goes up in light blue. 2. Sixth right answer: the tube quivers and bubbles rise. 3. The end of the game, 9 out of 10 and two stars: three drops fall into the gauge one by one, and the text goes from “8 more points until a rare card” to “5 more points”.",
-   "image_legende": "A drop for every star, then a drop for every point at the end of the game.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
   }
  ]
 }

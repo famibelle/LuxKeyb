@@ -16318,8 +16318,8 @@ class SettingsActivity : AppCompatActivity() {
                 "#00796B") { ChasseCroiseFragment() },
             Jeu("🧵", "Fuedem", R.string.fuedem_resume,
                 "#455A64") { com.example.kreyolkeyboard.fuedem.FuedemFragment() },
-            Jeu("🎧", "Sazmix", R.string.sazmix_resume,
-                "#6D6A00") { com.example.kreyolkeyboard.sazmix.SazmixFragment() }
+            Jeu("🎧", "Ouerwuert", R.string.ouerwuert_resume,
+                "#6D6A00") { com.example.kreyolkeyboard.ouerwuert.OuerwuertFragment() }
         )
 
         /**
