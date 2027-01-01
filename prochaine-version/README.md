@@ -13,8 +13,10 @@ publie la version aussitôt.
 | `30-partage-carte` | `main` (PR #42) | oui | animée |
 | `40-aide-icone` | `claude/modest-babbage-y8b863` | oui | sans |
 
-La secousse par saison n'y est pas : elle est entrée dans `main` avec sa propre
-version, la 84.4.0. Les deux branches restantes se fusionnent sans conflit.
+La secousse par saison (84.4.0) et le bouton « Passer » d'Ouerwuert (84.5.0) n'y
+sont pas : ils sont entrés dans `main` avec leur propre version. Le partage d'une
+carte y était déjà : ces versions le livrent sans l'annoncer, la fiche `30`
+l'annoncera. Les deux branches restantes se fusionnent sans conflit.
 
 À savoir :
 
