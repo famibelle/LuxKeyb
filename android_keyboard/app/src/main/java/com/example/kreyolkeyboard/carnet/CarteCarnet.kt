@@ -364,7 +364,7 @@ object CarteCarnet {
         Motif(c.carte.forme, c.rarete, Ornement.FENETRE, c.blason, Souvenir.de(c.carte.premiereFois))
             .apply {
                 profondeur = !Pochette.animationsReduites(context)
-                cortegeVivant = profondeur
+                sceneVivante = profondeur
             }
             .rendreIci(largeurPx / Ornement.LARGEUR)
         // En dernier : la carte s'ouvre sans lui s'il le faut.

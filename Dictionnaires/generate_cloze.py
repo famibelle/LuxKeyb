@@ -129,6 +129,45 @@ CARACTERES_INTERDITS = set('0123456789()[]{}«»“”„"/\\|<>=+*#@_;%§€$')
 # (« EGS ») — une image se devine mal dans une phrase isolée.
 MARQUES_ECARTEES = {"VULG", "PEJ", "VEREELZT", "EGS"}
 
+# Phrases que le LOD ne marque pas, mais que le jeu ne montre pas non plus : il
+# est ouvert aux enfants (Medhi, 1er janvier 2027). Ouerwuert lit les mêmes.
+PHRASES_ECARTEES = (
+    # Sexe.
+    "Ech erwächen all Muere mat engem Stänner.",
+    "D'Mier ass vum Hengscht gedeckt ginn.",
+    "Si zwee haten eng intim Relatioun.",
+    "D'Sécherheetsbeamten hunn de Flitzer vum Terrain begleet.",
+    "Ech hunn um Bal eng flott Gaus kenne geléiert.",
+    # Grossier ou insultant.
+    "Ech si mam Vëlo op d'Schnëss gaangen.",
+    "Eisem Noper seng Kanner si richteg Schwäin!",
+    "Dee Sänger huet eng versoffe Stëmm.",
+    "Et kann een deen Intebinnes wierklech näischt ustellen!",
+    "Déi al Vulleschäich am Guichet war alt erëm granzeg!",
+    # Intime, violent, ou qui prend parti.
+    "Mäi Grousspapp krut e kënschtlechen Ausgang gemaach.",
+    "Bei enger Attack op e Geldtransporter si Leit ëmkomm.",
+    "Wéi kann eng Partei nëmmen esou réckstänneg Iddie vertrieden?",
+    # Alcool et tabac.
+    "Mäi Bopi drénkt all Owend eng Drëpp.",
+    "Ech géif nawell e klengen Gin als Aperitif drénken.",
+    "Nom Iesse maachen ech ëmmer eng Zigarett un.",
+    # Religion.
+    "De Bibeltext ass an der Priedegt ausgeluecht ginn.",
+    "Als Anglikanerin gehéiert eis Nopesch dem Chrëschtentum un.",
+    # Daté.
+    "De CovidCheck gëtt an der Entrée vum Restaurant gemaach.",
+)
+
+# Traductions françaises fausses dans le corpus du ZLS ; l'allemand et l'anglais
+# y sont justes.
+TRADUCTIONS_CORRIGEES = {
+    "Dëse Weekend gëtt de Buedem an der Kiche geschruppt!":
+        "Ce weekend, on va frotter le sol de la cuisine\u00a0!",
+    "De grousse Brudder huet op seng kleng Geschwëster opgepasst.":
+        "Le frère aîné a gardé ses petits frères et sœurs.",
+}
+
 # Bornes de rang LOD (celui du vivier), les mêmes que Kräizwuert et Wuertmix.
 RANG_COMMUN = 3000
 RANG_MAX = 9000
@@ -343,6 +382,8 @@ def construire_questions(exemples, mots, rangs, genres, ecartes, traduites, acce
     print("\n✂️  DÉCOUPAGE DES PHRASES À TROUS")
     print("-" * 45)
     questions, rejets = [], Counter()
+    ecartees = {cle_de_comparaison(p) for p in PHRASES_ECARTEES}
+    corrigees = {cle_de_comparaison(p): t for p, t in TRADUCTIONS_CORRIGEES.items()}
     for lemme, phrase, vedettes, vedette in exemples:
         info = mots[lemme]
         if info["nature"] not in NATURES or len(lemme) < LONGUEUR_MIN[info["nature"]] \
@@ -373,7 +414,13 @@ def construire_questions(exemples, mots, rangs, genres, ecartes, traduites, acce
         if any(c in CARACTERES_INTERDITS for c in phrase):
             rejets["chiffres ou incises"] += 1
             continue
-        traductions = traduites[cle_de_comparaison(phrase)]
+        cle = cle_de_comparaison(phrase)
+        if cle in ecartees:
+            rejets["phrase écartée à la main"] += 1
+            continue
+        traductions = traduites[cle]
+        if cle in corrigees:
+            traductions = {**traductions, "fr": corrigees[cle]}
         clair = sens_dans_la_traduction(acceptions.get(lemme, ""), traductions["fr"])
         if (not vedette or lemme.lower() in exacts) and not clair:
             rejets["sens absent de la traduction"] += 1

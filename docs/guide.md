@@ -304,7 +304,7 @@ portent des rivets, les rares et les très rares un rang de perles.
 **La saison dit quand vous l'avez gagnée.** Neige et toits blancs en hiver,
 fleurs au printemps, lumière chaude en été, feuillage roux et brume en automne.
 Cinq fêtes laissent leur trace : le feu d'artifice de Neijoerschdag, le
-cortège de lampions du Buergbrennen, les fanions de la Nationalfeierdag, les guirlandes de la
+cortège de lampions du Buergbrennen, les fanions et le feu d'artifice de la Nationalfeierdag, les guirlandes de la
 Schueberfouer, les lumières du Chrëschtmaart. Au pied de la carte, après son
 numéro, un petit poinçon gravé rappelle la saison : flocon, fleur, soleil ou
 feuille.
