@@ -563,7 +563,8 @@ object Paysages {
             c.save()
             c.translate(k[1], k[2])
             c.scale(k[0], k[0])
-            Cortege(heure.rang >= 2).peindre(c, printemps, Cortege.boite(k, largeurPx.toFloat(), hauteurPx.toFloat()), Cortege.FIGE)
+            Cortege(heure.rang >= 2, lieu).peindre(c, printemps,
+                Cortege.boite(k, largeurPx.toFloat(), hauteurPx.toFloat()), Cortege.FIGE)
             c.restore()
             printemps?.recycle()
         }

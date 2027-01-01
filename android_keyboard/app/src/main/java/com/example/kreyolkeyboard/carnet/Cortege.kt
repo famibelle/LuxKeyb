@@ -29,10 +29,22 @@ import kotlin.math.sin
  * Un seul dessin : [Paysages.rendu] le fige à mi-chemin sur les vignettes, le
  * partage et l'impression, [CortegeVivant] l'anime sur la carte ouverte.
  *
+ * Là où l'eau va d'un bord à l'autre ([surLEau]), le cortège traverse en
+ * bateau, et ce sont des fleurs flottantes qui le suivent.
+ *
  * Tout est dans la boîte du paysage (100 × 66), que l'appelant a posée sur son
  * canevas. Une instance par rendu : les vignettes se peignent sur plusieurs fils.
  */
-internal class Cortege(private val nuit: Boolean) {
+internal class Cortege(private val nuit: Boolean, lieu: Lieu? = null) {
+
+    private val enBateau = lieu != null && surLEau(lieu)
+
+    /** L'eau libre, là où une rive entre dans le chemin des barques : elles en sortent comme d'une coulisse. */
+    private val eauLibre: Path? = if (lieu != Lieu.ESCH_SAUER) null else Path().apply {
+        // Le bord du buisson, puis la ligne d'eau de la grève : celle de
+        // `eschSauer`, 37.5 + (x + 2) × 0.85.
+        moveTo(9f, -4f); lineTo(9f, 46.9f); lineTo(36.2f, 70f); lineTo(110f, 70f); lineTo(110f, -4f); close()
+    }
 
     /** Où l'on en est. [chemin] : l'abscisse du premier marcheur, qui ne fait que croître. */
     class Instant(
@@ -65,18 +77,33 @@ internal class Cortege(private val nuit: Boolean) {
         val front = instant.chemin - RETARD
         if (printemps != null) reveler(c, printemps, boite, front)
         flotter(c, instant, front)
+        if (eauLibre != null) {
+            c.save()
+            c.clipPath(eauLibre)
+        }
         for (i in 0 until FLEURS) {
             val x = 2f + i * 96f / (FLEURS - 1) + tirage(i) * 2f
             val pousse = ((front - x) / POUSSE).coerceIn(0f, 1f)
-            if (pousse > 0f) perceNeige(c, x, 61f + tirage(i + 7) * 2.4f, (6f + tirage(i + 3) * 2.6f) * lisse(pousse),
+            if (pousse <= 0f) continue
+            if (enBateau) fleurFlottante(c, x, 61.3f + tirage(i + 7) * 3.4f, lisse(pousse), i, instant.temps)
+            else perceNeige(c, x, 61f + tirage(i + 7) * 2.4f, (6f + tirage(i + 3) * 2.6f) * lisse(pousse),
                 lisse((pousse - 0.45f) / 0.55f),
                 (0.05f + 0.25f * instant.elan) * sin(instant.temps * 2.2f + i * 0.9f))
+        }
+        if (enBateau) {
+            for (b in 0 until MARCHEURS / PAR_BATEAU) bateau(c, b, instant)
+            if (eauLibre != null) c.restore()
+            return
         }
         for (i in 0 until MARCHEURS) {
             var x = instant.chemin - i * ECART
             // Sorti à droite, chacun revient par la gauche à son rang.
             if (x > 110f) x = (x + 30f) % TOUR - 30f
-            if (x > -7f && x < 107f) marcheur(c, x, 60.5f + (i % 2) * 0.6f, i, instant)
+            if (x > -7f && x < 107f) {
+                // Le pas : les jambes se croisent, le corps monte et descend un peu.
+                val pas = sin(instant.temps * 5.5f + i * 1.9f)
+                marcheur(c, x, 60.5f + (i % 2) * 0.6f - abs(pas) * 0.2f, i, pas, instant)
+            }
         }
     }
 
@@ -189,16 +216,83 @@ internal class Cortege(private val nuit: Boolean) {
         p.color = couleur
     }
 
-    /** Le marcheur [i], manteau, bonnet et écharpe en papier, son lampion au bout d'un bâton. */
-    private fun marcheur(c: Canvas, x: Float, sol: Float, i: Int, instant: Instant) {
+    /**
+     * Le bateau [b] et ses [PAR_BATEAU] passagers : une barque de bois en
+     * papier, qui tangue à peine, et les lumières des lampions dans l'eau.
+     */
+    private fun bateau(c: Canvas, b: Int, instant: Instant) {
+        var x = instant.chemin - b * ECART_BATEAUX
+        if (x > 140f) x = (x + 20f) % 160f - 20f
+        val arriere = x - (PAR_BATEAU - 1) * BANC - 5f
+        val avant = x + 8f
+        if (arriere > 104f || avant < -4f) return
+        for (k in 0 until PAR_BATEAU) {
+            val i = b * PAR_BATEAU + k
+            c.save()
+            c.translate(x - k * BANC + TAILLES[i] * 0.5f, LIGNE_D_EAU + 2.2f)
+            c.scale(4.2f, 1.5f)
+            lumiere.shader = halos[i % halos.size]
+            lumiere.alpha = (255 * ((if (nuit) 0.6f else 0.28f) * (1f + 0.5f * instant.elan))).toInt().coerceAtMost(255)
+            c.drawRect(-1f, -1f, 1f, 1f, lumiere)
+            c.restore()
+        }
+        c.save()
+        val milieu = (arriere + avant) / 2f
+        c.rotate((0.9f + 2.2f * instant.elan) * sin(instant.temps * 1.5f + b * 2f), milieu, LIGNE_D_EAU)
+        c.translate(0f, 0.25f * sin(instant.temps * 1.9f + b))
+        for (k in 0 until PAR_BATEAU) marcheur(c, x - k * BANC, LIGNE_D_EAU, b * PAR_BATEAU + k, 0f, instant)
+        // La coque devant les jambes, l'étrave relevée.
+        val bord = LIGNE_D_EAU - 2.2f
+        trace.rewind()
+        trace.moveTo(arriere, bord - 0.5f)
+        trace.quadTo(milieu, bord + 0.9f, avant, bord - 1.2f)
+        trace.quadTo(avant - 1.6f, LIGNE_D_EAU + 0.9f, avant - 5f, LIGNE_D_EAU + 1.2f)
+        trace.lineTo(arriere + 2.4f, LIGNE_D_EAU + 1.2f)
+        trace.quadTo(arriere + 0.5f, LIGNE_D_EAU + 0.6f, arriere, bord - 0.5f)
+        trace.close()
+        p.style = Paint.Style.FILL
+        p.color = if (b % 2 == 0) 0xFF8A4B2A.toInt() else 0xFF2F6A78.toInt()
+        c.drawPath(trace, p)
+        trait(KRAFT_CLAIR, 0.3f)
+        c.drawPath(trace, p)
+        trait(0x66FFF2D8, 0.35f)
+        trace.rewind()
+        trace.moveTo(arriere + 1.2f, bord + 1f)
+        trace.quadTo(milieu, bord + 2.2f, avant - 2f, bord + 0.5f)
+        c.drawPath(trace, p)
+        c.restore()
+        // L'eau que la coque pousse.
+        trait(0xB3FFFFFF.toInt(), 0.28f)
+        c.drawLine(arriere - 5f, LIGNE_D_EAU + 1.3f, arriere + 1f, LIGNE_D_EAU + 1.1f, p)
+        c.drawLine(arriere + 4f, LIGNE_D_EAU + 1.9f, avant - 9f, LIGNE_D_EAU + 1.9f, p)
+        c.drawLine(avant - 5f, LIGNE_D_EAU + 1.2f, avant + 1f, LIGNE_D_EAU + 1.5f, p)
+        p.style = Paint.Style.FILL
+    }
+
+    /** Une fleur de cerisier tombée sur l'eau, vue de biais, qui monte et descend. */
+    private fun fleurFlottante(c: Canvas, x: Float, y: Float, taille: Float, i: Int, temps: Float) {
+        c.save()
+        c.translate(x, y + 0.2f * sin(temps * 1.7f + i))
+        c.scale(taille, taille * 0.5f)
+        p.style = Paint.Style.FILL
+        for (k in 0 until 5) {
+            val a = (k * 0.4f + i) * PI.toFloat()
+            p.color = if (i % 3 == 0) 0xFFFFFFFF.toInt() else 0xFFFF9EC8.toInt()
+            c.drawCircle(cos(a) * 0.75f, sin(a) * 0.75f, 0.62f, p)
+        }
+        p.color = 0xFFF4B62A.toInt()
+        c.drawCircle(0f, 0f, 0.4f, p)
+        c.restore()
+    }
+
+    /** Le marcheur [i], manteau, bonnet et écharpe en papier, son lampion au bout d'un bâton. [pas] : de -1 à 1, l'écart des jambes. */
+    private fun marcheur(c: Canvas, x: Float, y: Float, i: Int, pas: Float, instant: Instant) {
         val h = TAILLES[i]
         val ton = i % halos.size
         val manteau = MANTEAUX[i % MANTEAUX.size]
-        val pas = instant.temps * 5.5f + i * 1.9f
-        val y = sol - abs(sin(pas)) * 0.2f
 
         trait(0xFF33241F.toInt(), h * 0.1f)
-        for (m in COTES) c.drawLine(x, y - h * 0.3f, x + sin(pas) * m * h * 0.13f, y, p)
+        for (m in COTES) c.drawLine(x, y - h * 0.3f, x + (if (enBateau) 0.5f else pas) * m * h * 0.13f, y, p)
 
         trace.rewind()
         trace.moveTo(x - h * 0.19f, y - h * 0.2f)
@@ -290,6 +384,11 @@ internal class Cortege(private val nuit: Boolean) {
         private const val MARCHEURS = 6
         private const val ECART = 12f
         private const val TOUR = 145f
+        private const val PAR_BATEAU = 3
+        /** D'un passager à l'autre, et d'une étrave à l'autre. */
+        private const val BANC = 8f
+        private const val ECART_BATEAUX = 38f
+        private const val LIGNE_D_EAU = 60.5f
         private const val DEGRES = 180f / PI.toFloat()
 
         private const val KRAFT_CLAIR = 0xFFC89A62.toInt()
@@ -310,6 +409,15 @@ internal class Cortege(private val nuit: Boolean) {
         private fun tirage(i: Int): Float = (sin(i * 127.1f + 3.7f) * 437.585f).mod(1f)
 
         private fun lisse(v: Float): Float = v.coerceIn(0f, 1f).let { it * it * (3f - 2f * it) }
+
+        /**
+         * Les lieux où l'eau prend toute la largeur au premier plan, sans rive
+         * où marcher. Les autres lieux d'eau ont un quai ou une berge devant.
+         */
+        fun surLEau(lieu: Lieu): Boolean = when (lieu) {
+            Lieu.MELLERDALL, Lieu.OURDALL, Lieu.ESCH_SAUER, Lieu.HAFF_REIMECH -> true
+            else -> false
+        }
 
         /** La fenêtre de [l] × [h] dans la boîte du paysage, selon son [cadrage] ([Paysages.cadrage]). */
         fun boite(cadrage: FloatArray, l: Float, h: Float) = RectF(

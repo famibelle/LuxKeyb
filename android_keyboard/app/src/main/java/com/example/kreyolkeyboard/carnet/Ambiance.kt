@@ -648,17 +648,18 @@ private class Lucioles(zone: RectF, graine: Int) : Ambiance(zone, graine) {
  * bas quand on penche la carte ; une secousse les balance, avive leur lumière
  * et soulève les pétales.
  */
-internal class CortegeVivant(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, graine) {
+internal class CortegeVivant(zone: RectF, graine: Int, private val nuit: Boolean) : Ambiance(zone, graine) {
 
     /**
      * Où est la boîte du paysage sur la carte (son coin et son échelle, en
      * unités de carte), la fenêtre dans cette boîte, et le décor de printemps,
      * `null` tant qu'il n'est pas rendu.
      */
-    class Decor(val x: Float, val y: Float, val echelle: Float, val boite: RectF, val printemps: () -> android.graphics.Bitmap?)
+    class Decor(val x: Float, val y: Float, val echelle: Float, val boite: RectF,
+                val lieu: Lieu?, val printemps: () -> android.graphics.Bitmap?)
 
-    private val cortege = Cortege(nuit)
-    private var decor = Decor(zone.left, zone.top, largeur / 100f, RectF()) { null }
+    private var cortege = Cortege(nuit)
+    private var decor = Decor(zone.left, zone.top, largeur / 100f, RectF(), null) { null }
     private var temps = 0f
     private var chemin = Cortege.DEPART
     private var ardeur = 0f
@@ -668,6 +669,7 @@ internal class CortegeVivant(zone: RectF, graine: Int, nuit: Boolean) : Ambiance
 
     override fun installer(decor: Decor) {
         this.decor = decor
+        cortege = Cortege(nuit, decor.lieu)
     }
 
     override fun orienter(basX: Float, basY: Float) {

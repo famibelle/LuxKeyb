@@ -6030,7 +6030,7 @@ class Motif(
         if (!enCortege) return null
         return CortegeVivant.Decor(
             visible.left + cadrage[1], visible.top + cadrage[2], cadrage[0],
-            Cortege.boite(cadrage, visible.width(), visible.height())
+            Cortege.boite(cadrage, visible.width(), visible.height()), lieu
         ) { printemps }
     }
 

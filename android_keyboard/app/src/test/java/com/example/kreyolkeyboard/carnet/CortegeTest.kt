@@ -25,10 +25,10 @@ class CortegeTest {
         lieu, Heure.de(Rarete.COMMUN, null), null, 236, 152, s, Paysages.Facture.GOUACHE, cortegeVivant = vivant)!!
 
     /** Le décor tout blanc, le printemps tout vert : où en est-il après [secondes] ? */
-    private fun avancee(secondes: Float): Bitmap {
+    private fun avancee(secondes: Float, enBateau: Boolean = false): Bitmap {
         val a = CortegeVivant(android.graphics.RectF(0f, 0f, 200f, 132f), 1, false)
         val vert = Bitmap.createBitmap(200, 132, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.GREEN) }
-        a.installer(CortegeVivant.Decor(0f, 0f, 2f, android.graphics.RectF(0f, 0f, 100f, 66f)) { vert })
+        a.installer(CortegeVivant.Decor(0f, 0f, 2f, android.graphics.RectF(0f, 0f, 100f, 66f), if (enBateau) Lieu.MELLERDALL else null) { vert })
         var t = 0f
         while (t < secondes) { a.avancer(0.05f); t += 0.05f }
         return Bitmap.createBitmap(200, 132, Bitmap.Config.ARGB_8888).also {
@@ -53,6 +53,19 @@ class CortegeTest {
         assertTrue("l'hiver devant", !verdi(milieu, 185))
         // Et il reste, quand le cortège est passé puis repassé.
         for (t in floatArrayOf(25f, 60f)) for (x in intArrayOf(15, 100, 185)) assertTrue("$t s, $x", verdi(avancee(t), x))
+    }
+
+    /** Sur l'eau aussi, et les bateaux repassent sans s'arrêter hors de la fenêtre. */
+    @Test
+    fun enBateauLePrintempsSuitAussi() {
+        assertTrue(!verdi(avancee(0f, true), 185))
+        assertTrue(verdi(avancee(10f, true), 40))
+        // La coque de la première barque, à son premier puis à son deuxième passage.
+        for (t in floatArrayOf(6f, 38f)) {
+            val b = avancee(t, enBateau = true)
+            val coque = (0 until 200).count { Color.red(b.getPixel(it, 121)) in 120..150 && Color.blue(b.getPixel(it, 121)) < 60 }
+            assertTrue("$t s : pas de coque ($coque)", coque > 20)
+        }
     }
 
     @Test
