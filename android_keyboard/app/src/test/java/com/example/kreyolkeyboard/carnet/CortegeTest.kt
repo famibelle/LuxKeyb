@@ -22,13 +22,13 @@ class CortegeTest {
     private val fete = Souvenir(Saison.WANTER, Fete.BUERGBRENNEN)
 
     private fun image(lieu: Lieu, s: Souvenir, vivant: Boolean): Bitmap = Paysages.image(
-        lieu, Heure.de(Rarete.COMMUN, null), null, 236, 152, s, Paysages.Facture.GOUACHE, cortegeVivant = vivant)!!
+        lieu, Heure.de(Rarete.COMMUN, null), null, 236, 152, s, Paysages.Facture.GOUACHE, sceneVivante = vivant)!!
 
     /** Le décor tout blanc, le printemps tout vert : où en est-il après [secondes] ? */
     private fun avancee(secondes: Float, enBateau: Boolean = false): Bitmap {
         val a = CortegeVivant(android.graphics.RectF(0f, 0f, 200f, 132f), 1, false)
         val vert = Bitmap.createBitmap(200, 132, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.GREEN) }
-        a.installer(CortegeVivant.Decor(0f, 0f, 2f, android.graphics.RectF(0f, 0f, 100f, 66f), if (enBateau) Lieu.MELLERDALL else null) { vert })
+        a.installer(DecorVivant(0f, 0f, 2f, android.graphics.RectF(0f, 0f, 100f, 66f), if (enBateau) Lieu.MELLERDALL else null) { vert })
         var t = 0f
         while (t < secondes) { a.avancer(0.05f); t += 0.05f }
         return Bitmap.createBitmap(200, 132, Bitmap.Config.ARGB_8888).also {

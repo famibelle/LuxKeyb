@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [84.6.0] - 2027-01-01
+
+### ✨ Améliorations
+
+- **Le Nouvel An et la Fête nationale ont de vrais feux d'artifice** : sur les cartes gagnées ces jours-là, les fusées montent et éclatent derrière les toits et les collines. Elles sont en or et blanc au Nouvel An, et en rouge, blanc et bleu pour la Fête nationale.
+- **Secouez la carte pour lancer le bouquet final** : et penchez votre téléphone, les étincelles retombent de ce côté.
+- **Des confettis là où le ciel se cache** : dans une grotte ou une gorge, ils tombent devant la roche, et la nuit la lueur du feu l'éclaire.
+
 ## [84.5.0] - 2027-01-01
 
 ### ✨ Améliorations

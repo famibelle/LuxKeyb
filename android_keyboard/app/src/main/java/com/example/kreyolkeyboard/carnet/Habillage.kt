@@ -28,9 +28,9 @@ import kotlin.math.sin
  *   les toits ; le printemps verdit et sème des fleurs ; l'été réchauffe ;
  *   l'automne roussit le feuillage par taches ;
  * - **le dessus** passe devant : flocons, pétales, oiseaux, brume et
- *   feuilles, puis la fête du jour s'il y en a une (feu d'artifice, fanions
+ *   feuilles, puis la fête du jour s'il y en a une (fanions
  *   aux couleurs du drapeau, guirlandes de la Fouer, lumières du marché de
- *   Noël, feu du Buergbrennen).
+ *   Noël).
  *
  * ## La végétation se reconnaît à la palette de l'heure
  *
@@ -74,7 +74,7 @@ internal object Habillage {
         b.setPixels(px, 0, w, 0, 0, w, h)
         val c = Canvas(b)
         dessus(c, w.toFloat(), h.toFloat(), u, heure, s.saison, alea, fleurs)
-        s.fete?.let { fete(c, w, h, u, heure, it, alea) }
+        s.fete?.let { fete(c, w, h, u, it) }
     }
 
     /**
@@ -489,18 +489,14 @@ internal object Habillage {
 
     // ------------------------------------------------------------ les fêtes
 
-    private fun fete(c: Canvas, w: Int, h: Int, u: Float, P: Heure, f: Fete, alea: Paysages.Alea) {
+    private fun fete(c: Canvas, w: Int, h: Int, u: Float, f: Fete) {
         val W = w.toFloat()
         val H = h.toFloat()
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        val soir = P.rang >= 2
         when (f) {
-            Fete.NEIJOERSCHDAG -> feuDArtifice(c, W, H, u, alea, true)
-            Fete.NATIONALFEIERDAG -> {
-                if (soir) feuDArtifice(c, W, H, u, alea, true)
-                val drapeau = intArrayOf(0xFFED2939.toInt(), 0xFFFFFFFF.toInt(), 0xFF00A1DE.toInt())
-                chainette(c, p, W, u, H * 0.07f, 14f * u) { x, y, j -> fanion(c, p, x, y, 6f * u, 14f * u, drapeau[j % 3]) }
-            }
+            // Leur feu d'artifice passe après les couleurs du décor : voir [Feux].
+            Fete.NEIJOERSCHDAG -> Unit
+            Fete.NATIONALFEIERDAG -> fanionsDuDrapeau(c, W, H, u)
             Fete.SCHUEBERFOUER -> {
                 val coul = intArrayOf(0xFFD6453A.toInt(), 0xFFE9B02F.toInt(), 0xFF2F9C95.toInt(),
                     0xFF5A6FD1.toInt(), 0xFFD4569A.toInt(), 0xFF3F9A4F.toInt())
@@ -522,6 +518,19 @@ internal object Habillage {
             // Son cortège passe après les couleurs du décor : voir [Cortege].
             Fete.BUERGBRENNEN -> Unit
         }
+    }
+
+    /**
+     * Ajoute à [calque] les fanions de la Fête nationale, pour qu'ils restent
+     * devant le feu d'artifice avec le lieu : voir [Paysages.rendu].
+     */
+    fun tendreLesFanions(calque: Bitmap, k: FloatArray) =
+        fanionsDuDrapeau(Canvas(calque), calque.width.toFloat(), calque.height.toFloat(), k[0] / PIXELS_MAQUETTE_PAR_UNITE)
+
+    private fun fanionsDuDrapeau(c: Canvas, W: Float, H: Float, u: Float) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        val drapeau = intArrayOf(0xFFED2939.toInt(), 0xFFFFFFFF.toInt(), 0xFF00A1DE.toInt())
+        chainette(c, p, W, u, H * 0.07f, 14f * u) { x, y, j -> fanion(c, p, x, y, 6f * u, 14f * u, drapeau[j % 3]) }
     }
 
     /** Un fanion triangulaire, pointe en bas. */
@@ -551,40 +560,6 @@ internal object Habillage {
             val y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + fleche * 2f) + t * t * y0
             dessin(x, y, (x / pas).roundToInt())
             x += pas
-        }
-    }
-
-    private fun feuDArtifice(c: Canvas, W: Float, H: Float, u: Float, alea: Paysages.Alea, fort: Boolean) {
-        val couleurs = intArrayOf(0xFF5A7A, 0xFFD45A, 0x7AE0FF, 0xB98CFF, 0x8CFFB0, 0xFFFFFF)
-        val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        p.xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
-        val gerbes = arrayOf(floatArrayOf(0.22f, 0.2f, 44f), floatArrayOf(0.55f, 0.12f, 56f), floatArrayOf(0.82f, 0.24f, 38f))
-        gerbes.forEachIndexed { j, (fx, fy, rayon) ->
-            val cx = fx * W; val cy = fy * H; val R = rayon * u
-            val col = couleurs[(j * 2 + 1) % couleurs.size]
-            val opaque = (0xFF shl 24) or col
-            val a = (if (fort) 0.9f else 0.5f)
-            for (k in 0 until 28) {
-                val ang = k / 28f * PI.toFloat() * 2f + alea() * 0.1f
-                val r = R * (0.75f + alea() * 0.3f)
-                val ex = cx + cos(ang) * r; val ey = cy + sin(ang) * r
-                p.style = Paint.Style.STROKE
-                p.strokeWidth = 1.3f * u
-                p.color = 0xFF000000.toInt()
-                p.alpha = (a * 255f).roundToInt()
-                p.shader = LinearGradient(cx, cy, ex, ey, 0x00FFFFFF, opaque, Shader.TileMode.CLAMP)
-                c.drawLine(cx + cos(ang) * r * 0.25f, cy + sin(ang) * r * 0.25f, ex, ey, p)
-                p.shader = null
-                p.style = Paint.Style.FILL
-                p.color = opaque
-                p.alpha = (a * 255f).roundToInt()
-                c.drawCircle(ex, ey + 2f * u, 1.6f * u, p)
-            }
-            p.color = 0xFF000000.toInt()
-            p.alpha = ((if (fort) 0.25f else 0.12f) * 255f).roundToInt()
-            p.shader = RadialGradient(cx, cy, R * 1.2f, opaque, 0x00000000, Shader.TileMode.CLAMP)
-            c.drawRect(cx - R * 1.3f, cy - R * 1.3f, cx + R * 1.3f, cy + R * 1.3f, p)
-            p.shader = null
         }
     }
 
