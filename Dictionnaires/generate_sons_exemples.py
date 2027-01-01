@@ -51,6 +51,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from lod_source import sources_hors_ligne
 from zls_source import cle_de_comparaison
 
 if sys.platform.startswith('win'):
@@ -79,7 +80,7 @@ def normaliser(texte):
 
 def index_csv(hors_ligne):
     """Le contenu de `iwwersiicht.csv`, la ressource la plus récente."""
-    if not hors_ligne:
+    if not (hors_ligne or sources_hors_ligne()):
         try:
             with urllib.request.urlopen(API, timeout=60) as r:
                 jeu = json.load(r)

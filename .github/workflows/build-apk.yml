@@ -53,43 +53,50 @@ jobs:
       with:
         python-version: '3.11'
 
-    # Toutes les sources sont téléchargées d'abord. Si l'une d'elles est en
-    # panne (data.public.lu le 1er janvier 2027), la version se construit avec
-    # les données suivies en git, toutes ensemble, et le résumé du run le dit.
-    # Une erreur de nos scripts, elle, arrête toujours le build. Les données
-    # fraîches reviennent d'elles-mêmes dès que les sources répondent.
+    # Les sources sont téléchargées une fois par jour (heure de Luxembourg) ;
+    # les autres builds de la journée reprennent ce cache, sans réseau. Si un
+    # site est en panne, le dernier cache sert, puis, à défaut, les données
+    # suivies en git. L'ordre est dans Dictionnaires/preparer_sources.sh. Pour
+    # retélécharger le jour même : supprimer le cache « sources-… » du jour
+    # dans l'onglet Actions, Caches.
+    - name: 📅 Clé du cache des sources
+      id: jour
+      run: echo "cle=sources-$(TZ=Europe/Luxembourg date +%F)" >> "$GITHUB_OUTPUT"
+
+    - name: 💾 Cache des sources (reprise)
+      id: cache-sources
+      uses: actions/cache/restore@v5
+      with:
+        path: |
+          Dictionnaires/luxemburgish_data/lod
+          Dictionnaires/zls_data
+          ~/.cache/huggingface
+        key: ${{ steps.jour.outputs.cle }}
+        restore-keys: sources-
+
     - name: 📌 Source des données
       id: source
       timeout-minutes: 30
+      env:
+        CLE_DU_JOUR: ${{ steps.jour.outputs.cle }}
+        CLE_TROUVEE: ${{ steps.cache-sources.outputs.cache-matched-key }}
       run: |
-        # GitHub lance « bash -e » sans pipefail : sans lui, le code de sortie
-        # lu plus bas serait celui de tee, toujours 0, et la panne passerait
-        # inaperçue (run 53193453377).
-        set -o pipefail
         python -m pip install --upgrade pip
         pip install datasets huggingface_hub
         cd Dictionnaires
-        python -m unittest test_precharger_sources
+        python -m unittest test_precharger_sources test_preparer_sources
+        ./preparer_sources.sh
 
-        CODE=0
-        # 20 minutes au plus : un site qui traîne sans échouer est en panne.
-        timeout --kill-after=30 1200 python precharger_sources.py 2>&1 | tee "$RUNNER_TEMP/sources.log" || CODE=${PIPESTATUS[0]}
-        case "$CODE" in
-          0)
-            echo "depot=false" >> "$GITHUB_OUTPUT"
-            ;;
-          75|124|137)
-            RAISON=$(grep '^❌' "$RUNNER_TEMP/sources.log" | tail -1 || true)
-            MESSAGE="${RAISON:-❌ Les sources ne répondent pas en 20 minutes.} Construit avec les données du dépôt : rien n'est régénéré, le banc de frappes est sauté."
-            echo "depot=true" >> "$GITHUB_OUTPUT"
-            echo "::warning title=Données du dépôt::$MESSAGE"
-            echo "$MESSAGE" >> "$GITHUB_STEP_SUMMARY"
-            ;;
-          *)
-            echo "::error::Le préchargement des sources a échoué (code $CODE) : ce n'est pas une panne, voir l'erreur ci-dessus."
-            exit 1
-            ;;
-        esac
+    - name: 💾 Cache des sources (enregistrement)
+      if: steps.source.outputs.frais == 'true'
+      continue-on-error: true
+      uses: actions/cache/save@v5
+      with:
+        path: |
+          Dictionnaires/luxemburgish_data/lod
+          Dictionnaires/zls_data
+          ~/.cache/huggingface
+        key: ${{ steps.jour.outputs.cle }}
 
     - name: 📦 Generate Fresh Lëtzebuergesch Dictionary
       if: steps.source.outputs.depot != 'true'
