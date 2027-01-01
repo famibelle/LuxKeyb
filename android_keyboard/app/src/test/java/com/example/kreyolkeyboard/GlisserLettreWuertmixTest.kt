@@ -71,7 +71,21 @@ class GlisserLettreWuertmixTest {
         attendre(300)
     }
 
-    private fun attendre(ms: Long) = looper.idleFor(Duration.ofMillis(ms))
+    /**
+     * Avance de [ms] exactement : `idleFor` déborde quand une animation
+     * tourne, et le mot suivant arriverait trop tôt (voir TableWuertmixTest).
+     */
+    private fun attendre(ms: Long) {
+        val fin = SystemClock.uptimeMillis() + ms
+        var garde = 0
+        while (garde++ < 20_000) {
+            val prochaine = looper.nextScheduledTaskTime.toMillis()
+            if (prochaine == 0L || prochaine > fin) break
+            looper.runOneTask()
+        }
+        val reste = fin - SystemClock.uptimeMillis()
+        if (reste > 0) org.robolectric.shadows.ShadowSystemClock.advanceBy(Duration.ofMillis(reste))
+    }
 
     private fun capturer(nom: String) {
         if (dossier == null || System.getProperty("planche.carnet") == null) return

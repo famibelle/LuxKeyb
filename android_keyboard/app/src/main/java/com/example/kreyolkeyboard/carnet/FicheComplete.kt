@@ -428,7 +428,7 @@ object FicheComplete {
      */
     internal fun jouerMot(
         ctx: Context, idLod: String, bouton: View, surDebut: () -> Unit = {}, surEchec: () -> Unit = {}
-    ) = jouer(ctx, adresseSon(idLod), bouton, surEchec, surDebut)
+    ) = jouer(ctx, adresseSon(idLod), bouton, surEchec, surDebut = surDebut)
 
     /** Vrai si le mot de l'article [idLod] se réécoute sans réseau. */
     internal fun motGarde(ctx: Context, idLod: String) = CacheSons.connu(ctx, adresseSon(idLod))
