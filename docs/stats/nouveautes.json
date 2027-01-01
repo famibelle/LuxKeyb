@@ -1,9 +1,47 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.5.0",
+ "derniere_version": "84.6.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.6.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Le Nouvel An et la Fête nationale ont de vrais feux d'artifice",
+       "texte": "Sur les cartes gagnées ces jours-là, les fusées montent et éclatent derrière les toits et les collines. Elles sont en or et blanc au Nouvel An, et en rouge, blanc et bleu pour la Fête nationale."
+      },
+      {
+       "titre": "Secouez la carte pour lancer le bouquet final",
+       "texte": "Et penchez votre téléphone, les étincelles retombent de ce côté."
+      },
+      {
+       "titre": "Des confettis là où le ciel se cache",
+       "texte": "Dans une grotte ou une gorge, ils tombent devant la roche, et la nuit la lueur du feu l'éclaire."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_feux_artifice_8460.webp",
+     "alt": "Deux animations de carte côte à côte, la nuit. 1. Au Nouvel An, des fusées or et blanches éclatent derrière les toits enneigés du Grund. 2. À la Fête nationale, des fusées rouges, blanches, bleues et or éclatent au-dessus de la Moselle, derrière des fanions aux couleurs du drapeau.",
+     "legende": "À gauche, le Nouvel An. À droite, la Fête nationale."
+    }
+   ],
+   "image": "Screenshots/lux_feux_artifice_8460.webp",
+   "image_alt": "Deux animations de carte côte à côte, la nuit. 1. Au Nouvel An, des fusées or et blanches éclatent derrière les toits enneigés du Grund. 2. À la Fête nationale, des fusées rouges, blanches, bleues et or éclatent au-dessus de la Moselle, derrière des fanions aux couleurs du drapeau.",
+   "image_legende": "À gauche, le Nouvel An. À droite, la Fête nationale.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.6.0"
+  },
   {
    "version": "84.5.0",
    "date": "2027-01-01",
@@ -217,44 +255,6 @@
    "image_alt": "Deux animations de la carte du voyage, côte à côte. 1. Près d'Ansebuerg, une buse serre les ailes, rapetisse et disparaît dans la forêt, puis remonte un peu plus loin. 2. Près de Mamer, une buse se couche sur l'aile et se laisse porter vers la droite, puis vers la gauche.",
    "image_legende": "À gauche, la buse plonge et remonte. À droite, elle suit le vent quand on penche le téléphone.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
-  },
-  {
-   "version": "84.1.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Au Buergbrennen, le printemps arrive avec les lampions",
-       "texte": "Sur les cartes gagnées ce jour-là (le 14 février cette année), des promeneurs traversent le décor d'hiver, un lampion de papier à la main. Derrière eux, la neige fond et les perce-neige sortent de terre."
-      },
-      {
-       "titre": "Sur l'eau, le cortège prend la barque",
-       "texte": "À Esch-sur-Sûre, au Mullerthal et au Haff Réimech, les lampions brillent dans l'eau, et des fleurs flottent derrière les barques."
-      },
-      {
-       "titre": "Jouez avec les lampions",
-       "texte": "Secouez le téléphone, ils se balancent et les pétales s'envolent. Penchez-le, ils penchent avec lui."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
-     "alt": "Animation de deux cartes, côte à côte. 1. « Mamm » au Napoleonsgaart : des promeneurs avancent de gauche à droite avec des lampions rouges, jaunes, bleus et verts. Derrière eux, la neige laisse place à une prairie fleurie et à des perce-neige. 2. « Schnéi » à Esch-sur-Sûre : deux barques portent des passagers et leurs lampions sur le lac, et les arbres de la rive retrouvent leurs feuilles à leur passage.",
-     "legende": "Devant le cortège, c'est encore l'hiver. Derrière lui, c'est le printemps."
-    }
-   ],
-   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
-   "image_alt": "Animation de deux cartes, côte à côte. 1. « Mamm » au Napoleonsgaart : des promeneurs avancent de gauche à droite avec des lampions rouges, jaunes, bleus et verts. Derrière eux, la neige laisse place à une prairie fleurie et à des perce-neige. 2. « Schnéi » à Esch-sur-Sûre : deux barques portent des passagers et leurs lampions sur le lac, et les arbres de la rive retrouvent leurs feuilles à leur passage.",
-   "image_legende": "Devant le cortège, c'est encore l'hiver. Derrière lui, c'est le printemps.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
   }
  ]
 }

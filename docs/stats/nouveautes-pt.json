@@ -1,9 +1,47 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.5.0",
+ "derniere_version": "84.6.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.6.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "O Ano Novo e o Dia Nacional têm um verdadeiro fogo de artifício",
+       "texte": "Nas cartas ganhas nesses dias, os foguetes sobem e rebentam atrás dos telhados e das colinas. São dourados e brancos no Ano Novo, e vermelhos, brancos e azuis no Dia Nacional."
+      },
+      {
+       "titre": "Agite a carta para lançar o ramalhete final",
+       "texte": "E incline o telemóvel: as faíscas caem para esse lado."
+      },
+      {
+       "titre": "Confetes onde o céu se esconde",
+       "texte": "Numa gruta ou num desfiladeiro, caem diante da rocha e, à noite, o clarão do fogo ilumina-a."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_feux_artifice_8460.webp",
+     "alt": "Duas animações de cartas lado a lado, à noite. 1. No Ano Novo, foguetes dourados e brancos rebentam atrás dos telhados com neve do Grund. 2. No Dia Nacional, foguetes vermelhos, brancos, azuis e dourados rebentam por cima do Mosela, atrás de bandeirolas com as cores da bandeira.",
+     "legende": "À esquerda, o Ano Novo. À direita, o Dia Nacional."
+    }
+   ],
+   "image": "Screenshots/lux_feux_artifice_8460.webp",
+   "image_alt": "Duas animações de cartas lado a lado, à noite. 1. No Ano Novo, foguetes dourados e brancos rebentam atrás dos telhados com neve do Grund. 2. No Dia Nacional, foguetes vermelhos, brancos, azuis e dourados rebentam por cima do Mosela, atrás de bandeirolas com as cores da bandeira.",
+   "image_legende": "À esquerda, o Ano Novo. À direita, o Dia Nacional.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.6.0"
+  },
   {
    "version": "84.5.0",
    "date": "2027-01-01",
@@ -217,44 +255,6 @@
    "image_alt": "Duas animações do mapa da viagem, lado a lado. 1. Perto de Ansebuerg, um bútio fecha as asas, fica mais pequeno e desaparece na floresta, e depois volta a subir um pouco mais adiante. 2. Perto de Mamer, um bútio inclina-se sobre a asa e deixa-se levar para a direita, depois para a esquerda.",
    "image_legende": "À esquerda, o bútio mergulha e volta a subir. À direita, segue o vento quando se inclina o telemóvel.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
-  },
-  {
-   "version": "84.1.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "No Buergbrennen, a primavera chega com as lanternas",
-       "texte": "Nas cartas ganhas nesse dia (14 de fevereiro este ano), várias pessoas atravessam a paisagem de inverno com uma lanterna de papel na mão. Atrás delas, a neve derrete e nascem as campainhas-brancas."
-      },
-      {
-       "titre": "Na água, o cortejo vai de barco",
-       "texte": "Em Esch-sur-Sûre, no Mëllerdall e no Haff Réimech, as lanternas brilham na água e há flores a flutuar atrás dos barcos."
-      },
-      {
-       "titre": "Brinque com as lanternas",
-       "texte": "Agite o telemóvel: elas balançam e as pétalas levantam voo. Incline-o: elas inclinam-se com ele."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
-     "alt": "Animação de duas cartas, lado a lado. 1. « Mamm » no Napoleonsgaart: várias pessoas caminham da esquerda para a direita com lanternas vermelhas, amarelas, azuis e verdes. Atrás delas, a neve dá lugar a um prado florido e a campainhas-brancas. 2. « Schnéi » em Esch-sur-Sûre: dois barcos levam passageiros e as suas lanternas pelo lago, e as árvores da margem recuperam as folhas à sua passagem.",
-     "legende": "À frente do cortejo, ainda é inverno. Atrás dele, é primavera."
-    }
-   ],
-   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
-   "image_alt": "Animação de duas cartas, lado a lado. 1. « Mamm » no Napoleonsgaart: várias pessoas caminham da esquerda para a direita com lanternas vermelhas, amarelas, azuis e verdes. Atrás delas, a neve dá lugar a um prado florido e a campainhas-brancas. 2. « Schnéi » em Esch-sur-Sûre: dois barcos levam passageiros e as suas lanternas pelo lago, e as árvores da margem recuperam as folhas à sua passagem.",
-   "image_legende": "À frente do cortejo, ainda é inverno. Atrás dele, é primavera.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
   }
  ]
 }

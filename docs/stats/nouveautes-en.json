@@ -1,9 +1,47 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.5.0",
+ "derniere_version": "84.6.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.6.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "New Year and National Day have real fireworks",
+       "texte": "On the cards you win on those days, rockets climb and burst behind the roofs and the hills. They are gold and white at New Year, and red, white and blue for National Day."
+      },
+      {
+       "titre": "Shake the card to launch the grand finale",
+       "texte": "And tilt your phone: the sparks fall to that side."
+      },
+      {
+       "titre": "Confetti where the sky is hidden",
+       "texte": "In a cave or a gorge, it falls in front of the rock, and at night the glow of the fireworks lights it up."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_feux_artifice_8460.webp",
+     "alt": "Two card animations side by side, at night. 1. At New Year, gold and white rockets burst behind the snowy roofs of the Grund. 2. On National Day, red, white, blue and gold rockets burst above the Moselle, behind bunting in the colours of the flag.",
+     "legende": "On the left, New Year. On the right, National Day."
+    }
+   ],
+   "image": "Screenshots/lux_feux_artifice_8460.webp",
+   "image_alt": "Two card animations side by side, at night. 1. At New Year, gold and white rockets burst behind the snowy roofs of the Grund. 2. On National Day, red, white, blue and gold rockets burst above the Moselle, behind bunting in the colours of the flag.",
+   "image_legende": "On the left, New Year. On the right, National Day.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.6.0"
+  },
   {
    "version": "84.5.0",
    "date": "2027-01-01",
@@ -217,44 +255,6 @@
    "image_alt": "Two animations of the journey map, side by side. 1. Near Ansebuerg, a buzzard folds its wings, grows smaller and disappears into the forest, then climbs back up a little further on. 2. Near Mamer, a buzzard leans on its wing and drifts to the right, then to the left.",
    "image_legende": "On the left, the buzzard dives and climbs back up. On the right, it follows the wind when you tilt the phone.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
-  },
-  {
-   "version": "84.1.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "At Buergbrennen, spring arrives with the lanterns",
-       "texte": "On the cards won that day (14 February this year), people stroll across the winter scene, each carrying a paper lantern. Behind them, the snow melts and snowdrops come up."
-      },
-      {
-       "titre": "On the water, the procession takes the boat",
-       "texte": "In Esch-Sauer, in the Mëllerdall and at Haff Réimech, the lanterns shine in the water and flowers float behind the boats."
-      },
-      {
-       "titre": "Play with the lanterns",
-       "texte": "Shake the phone: they swing and the petals fly up. Tilt it: they tilt too."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
-     "alt": "Animation of two cards, side by side. 1. “Mamm” at Napoleonsgaart: people walk from left to right with red, yellow, blue and green lanterns. Behind them, the snow gives way to a meadow in bloom and to snowdrops. 2. “Schnéi” in Esch-Sauer: two boats carry passengers and their lanterns across the lake, and the trees on the shore get their leaves back as they pass.",
-     "legende": "Ahead of the procession, it is still winter. Behind it, it is spring."
-    }
-   ],
-   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
-   "image_alt": "Animation of two cards, side by side. 1. “Mamm” at Napoleonsgaart: people walk from left to right with red, yellow, blue and green lanterns. Behind them, the snow gives way to a meadow in bloom and to snowdrops. 2. “Schnéi” in Esch-Sauer: two boats carry passengers and their lanterns across the lake, and the trees on the shore get their leaves back as they pass.",
-   "image_legende": "Ahead of the procession, it is still winter. Behind it, it is spring.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
   }
  ]
 }
