@@ -9,6 +9,24 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [83.1.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **Passez du jour à la nuit d'un toucher** : sur la carte de votre voyage, touchez la lune et il fait jour, touchez le soleil et la nuit tombe. La carte retrouve ensuite la vraie heure au prochain lever ou à la prochaine tombée du jour.
+- **La lune de ce soir est sur votre carte** : croissant, quartier ou pleine lune, l'icône montre la lune telle qu'elle est aujourd'hui.
+
+### ✨ Améliorations
+
+- **Des nuits plus claires** : la forêt, les rivières et les noms des lieux se voient bien, même le soir.
+- **Les neuf ponts enjambent bien leur rivière** : les cours d'eau ont été redessinés pour passer droit dessous.
+- **L'eau coule pour de vrai** : le courant suit chaque boucle, sous les arbres et sous les ponts. Le lac du Stauséi est plus grand, et la cascade du Schéissendëmpel a maintenant ses rochers et son bassin.
+- **De vrais bateaux** : la péniche de la Moselle a ses cales en bois, sa cabine et son drapeau, et le bateau du Stauséi fait le tour du lac.
+
+### 🐛 Corrections
+
+- **Les vers luisants restent à leur place** : la nuit, ils ne sautent plus d'un endroit à l'autre.
+
 ## [83.0.1] - 2027-01-01
 
 ### ✨ Améliorations
