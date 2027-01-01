@@ -1,9 +1,33 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.0.0",
+ "derniere_version": "83.0.1",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "83.0.1",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The “Leitner box” is now called the “Review box”",
+       "texte": "Its name tells you straight away what it is for. Your cards and compartments stay the same."
+      },
+      {
+       "titre": "The help explains the method",
+       "texte": "The cards you know well come back less and less often."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
+  },
   {
    "version": "83.0.0",
    "date": "2027-01-01",
@@ -233,48 +257,6 @@
    "image_alt": "Three screens side by side. 1. The end of a game of Fuedem, three stars, and a bar that is almost full: “3 more points until a rare card”. 2. A pack opened on a rare card with a silver frame, Monolog, monologue. 3. A pack opened on a very rare card with a gold frame, Skrupel, scruple.",
    "image_legende": "The gauge fills up with every game, then the rare card arrives in your pack.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
-  },
-  {
-   "version": "80.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "Fuedem: “Easy” no longer asks for rare words",
-       "texte": "Nearly all the words to find are the ones you learn first, and a few everyday words fill up the slate."
-      },
-      {
-       "titre": "Fuedem now has three real levels",
-       "texte": "“Normal” opens up to everyday words, and “Hard” is the only one to ask for rare words."
-      },
-      {
-       "titre": "A six-letter slate can appear on “Easy”",
-       "texte": "It leaves room to hide more words you know."
-      },
-      {
-       "titre": "Your finds always count",
-       "texte": "If you link a rare word that was not asked for, it still joins your collection."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
-     "alt": "Three Fuedem screens side by side, almost finished: only the longest word is left. 1. On Easy, six letters on the slate; och, Ochs and Sonn have been found. 2. On Normal, six letters; rau, aner, Raum and Mauer have been found. 3. On Hard, seven letters; rar, Rent, Tape, Trap and Pater have been found.",
-     "legende": "Fuedem on Easy, Normal and Hard. Can you find the last word on each slate?"
-    }
-   ],
-   "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
-   "image_alt": "Three Fuedem screens side by side, almost finished: only the longest word is left. 1. On Easy, six letters on the slate; och, Ochs and Sonn have been found. 2. On Normal, six letters; rau, aner, Raum and Mauer have been found. 3. On Hard, seven letters; rar, Rent, Tape, Trap and Pater have been found.",
-   "image_legende": "Fuedem on Easy, Normal and Hard. Can you find the last word on each slate?",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
   }
  ]
 }
