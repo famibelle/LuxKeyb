@@ -1,0 +1,25 @@
+{
+  "branche": "main",
+  "points": [
+    {
+      "section": "corrections",
+      "fr": {
+        "titre": "Des phrases pour tous les âges",
+        "texte": "nous avons retiré de Wuertlück et d'Ouerwuert des phrases qui n'avaient pas leur place dans un jeu, et corrigé deux traductions."
+      },
+      "en": {
+        "titre": "Sentences for all ages",
+        "texte": "We removed sentences from Wuertlück and Ouerwuert that had no place in a game, and corrected two French translations."
+      },
+      "de": {
+        "titre": "Sätze für jedes Alter",
+        "texte": "Wir haben aus Wuertlück und Ouerwuert Sätze entfernt, die nicht in ein Spiel gehören, und zwei französische Übersetzungen korrigiert."
+      },
+      "pt": {
+        "titre": "Frases para todas as idades",
+        "texte": "Retirámos do Wuertlück e do Ouerwuert frases que não tinham lugar num jogo e corrigimos duas traduções francesas."
+      }
+    }
+  ],
+  "images": []
+}
