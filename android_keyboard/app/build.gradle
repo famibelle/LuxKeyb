@@ -179,12 +179,6 @@ android {
             // activités laissent derrière elles ne s'accumule plus d'un bout
             // à l'autre de la suite, qui grossit à chaque version.
             forkEvery = 40
-            // Robolectric télécharge lui-même l'Android simulé, depuis Maven
-            // Central, et sans second essai : le 1er janvier 2027, la 84.0.0 y a
-            // échoué deux fois. Le miroir de Maven Central tenu par Google sert
-            // les mêmes fichiers.
-            systemProperty 'robolectric.dependency.repo.id', 'miroir-maven-central'
-            systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2'
             if (project.hasProperty('planche')) systemProperty 'planche', project.property('planche')
             if (project.hasProperty('plancheCartes')) systemProperty 'planche.cartes', 'oui'
             if (project.hasProperty('plancheSaisons')) systemProperty 'planche.saisons', 'oui'
