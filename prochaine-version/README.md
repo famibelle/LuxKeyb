@@ -73,8 +73,8 @@ python prochaine-version/assembler.py verifier
 
 ## Le jour de la version
 
-1. Sur une branche partie de `main`, fusionner les branches du tableau, puis
-   `git apply prochaine-version/apres-fusion.patch`.
+1. Sur une branche partie de `main`, fusionner les branches qui
+   restent, avec leurs retouches.
 2. Lancer toute la suite : `./gradlew testDebugUnitTest --rerun`.
 3. `python prochaine-version/assembler.py version X.Y.Z` écrit le CHANGELOG et
    `build.gradle`. Une entrée du même numéro venue d'une branche est remplacée.
