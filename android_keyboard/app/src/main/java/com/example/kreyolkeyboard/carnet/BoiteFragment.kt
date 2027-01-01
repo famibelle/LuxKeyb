@@ -73,6 +73,8 @@ class BoiteFragment : Fragment(), com.example.kreyolkeyboard.SettingsActivity.Je
         var paquet: List<ContenuCarte> = emptyList()
         var monteesParLeClavier: List<String> = emptyList()
         var session: SessionWidderhuelen? = null
+        /** L'article du LOD qui prononce chaque carte du paquet : voir [SonDuMot]. */
+        var sons: Map<String, String> = emptyMap()
     }
 
     private val seance by lazy {
@@ -330,9 +332,13 @@ class BoiteFragment : Fragment(), com.example.kreyolkeyboard.SettingsActivity.Je
             acquisesAuClavier.forEach { Carnet.recompenserLaMaitrise(ctx, it) }
             val aDemander = file.filter { it.forme !in ecrites }
                 .map { CarteCarnet.contenu(ctx, it) }
+            val sons = aDemander.mapNotNull { c ->
+                SonDuMot.article(ctx, c.carte.forme)?.let { c.carte.forme to it }
+            }.toMap()
             principal.post {
                 if (!isAdded) return@post
                 boite.isEnabled = true
+                seance.sons = sons
                 seance.paquet = aDemander
                 seance.monteesParLeClavier = ecrites.toList()
                 seance.session = SessionWidderhuelen(aDemander).apply { acquises += acquisesAuClavier }
@@ -362,7 +368,8 @@ class BoiteFragment : Fragment(), com.example.kreyolkeyboard.SettingsActivity.Je
                 seance.monteesParLeClavier = emptyList()
                 if (isAdded) chargerEnFond()
             },
-            session = seance.session ?: SessionWidderhuelen(seance.paquet)
+            session = seance.session ?: SessionWidderhuelen(seance.paquet),
+            sons = seance.sons
         ).ouvrir()
     }
 
@@ -490,6 +497,7 @@ class BoiteFragment : Fragment(), com.example.kreyolkeyboard.SettingsActivity.Je
         (activity as? com.example.kreyolkeyboard.SettingsActivity)?.let {
             if (it.jeuAuClavier === this) it.jeuAuClavier = null
         }
+        FicheComplete.couperLeSon()
         super.onPause()
     }
 

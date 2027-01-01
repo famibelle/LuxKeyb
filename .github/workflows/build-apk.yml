@@ -54,13 +54,13 @@ jobs:
         python-version: '3.11'
 
     # Construire une version avec les données déjà suivies en git, sans rien
-    # télécharger. Demandé par le propriétaire pour la 83.0.0, puis la 83.0.1 : le 1er janvier
+    # télécharger. Demandé par le propriétaire pour la 83.0.0, la 83.0.1, puis la 84.0.0 : le 1er janvier
     # 2027, data.public.lu (la source du LOD) ne répondait plus. Ne vaut que
     # pour la version nommée ici ; la suivante régénère tout comme avant.
     - name: 📌 Source des données
       id: source
       env:
-        VERSION_DONNEES_DU_DEPOT: "83.0.1"
+        VERSION_DONNEES_DU_DEPOT: "84.0.0"
       run: |
         VERSION=$(sed -n 's/^## \[\(.*\)\].*/\1/p' android_keyboard/CHANGELOG.md | head -1)
         if [ "$VERSION" = "$VERSION_DONNEES_DU_DEPOT" ]; then

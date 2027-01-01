@@ -24,7 +24,7 @@ import org.json.JSONObject
  * - [ENLUMINURES] : les dessins dont un mot sort d'un jeu dans les quatre
  *   langues de glose, lus dans `luxemburgish_series.json`
  *   (`Dictionnaires/generate_series.py`, qui fait la preuve) ;
- * - [JEUX] : une carte de chacun des huit jeux ;
+ * - [JEUX] : une carte de chacun des neuf jeux ;
  * - [PAYSAGES] : chaque lieu des cartes à chacune de ses heures, en grille
  *   de 9 × 3 : trois lieux par champ (et pour la ville des mots sans champ),
  *   le premier aux quatre raretés, les deux autres sans la nuit (voir

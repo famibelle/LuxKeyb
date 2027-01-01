@@ -175,7 +175,7 @@
     <string name="serie_niveau_a1_theme">Level A1 · %1$s</string>
     <string name="serie_niveau_a2">Level A2</string>
     <string name="serie_niveau_a2_theme">Level A2 · %1$s</string>
-    <string name="serie_jeux">The eight games</string>
+    <string name="serie_jeux">The nine games</string>
     <string name="serie_paysages">The landscapes</string>
     <string name="series_resume">%1$d of %2$d places filled. Each series is complete when every place holds a card.</string>
     <string name="serie_progression">%1$d / %2$d</string>
@@ -226,7 +226,7 @@
     <string name="album_carte_precedente">Previous card</string>
     <string name="album_carte_suivante">Next card</string>
     <string name="carnet_vide">The collection is empty.</string>
-    <string name="carnet_vide_explication">Every word you win in one of the eight games becomes a card and is added here. Find a word, guess one, write one: your first card is one game away.</string>
+    <string name="carnet_vide_explication">Every word you win in one of the nine games becomes a card and is added here. Find a word, guess one, write one: your first card is one game away.</string>
     <string name="carnet_mots_dans">%1$s in %2$s</string>
     <plurals name="mots">
         <item quantity="one">%d word</item>
@@ -341,7 +341,7 @@
     <string name="sa_rejouer_2">Play %1$s again</string>
     <string name="sa_votre_dernier_jeu">Your last game</string>
     <string name="sa_choisir_un_jeu">Choose a game</string>
-    <string name="sa_sept_jeux_pour_apprendre_les">Eight games to learn words</string>
+    <string name="sa_sept_jeux_pour_apprendre_les">Nine games to learn words</string>
     <string name="sa_en_francais_3">in English: %1$s</string>
     <string name="sa_fini_le_trait_rouge_sous">"🔤  No more red lines under your words"</string>
     <string name="sa_la_correction_orthographique_est_coupee">Spell checking is turned off in Android. Turn it back on so your Luxembourgish words are recognised everywhere.</string>
@@ -459,7 +459,7 @@
     <string name="sa_le_bouton_en_bas_gauche">The “123” button at the bottom left of the keyboard switches to numbers and common symbols. Basic punctuation (comma, full stop, apostrophe) stays available directly on the letter keyboard.</string>
     <string name="sa_mode_chiffres_et_symboles">Numbers and symbols mode</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Vocabulary games</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Eight games, gathered in the Spiller tab, help you practise Luxembourgish while having fun:\n\n• 🎲 Wuertsich: find the words hidden in a grid.\n• 🔤 Wuertmix: put the letters of a word back in order.\n• 🟩 Wuertriet: guess a 5-letter word in 6 tries.\n• 📝 Wuertlück: complete a real sentence that is missing a word.\n• 🔢 Zuelwuert: write out the numbers from 0 to 100 in words.\n• 🧩 Kräizwuert: a crossword, with clues in English.\n• 🔡 Wuertplaz: fit the listed words into an empty grid, with no clues at all.\n• 🧵 Fuedem: join the letters set in a circle to write the hidden words.\n\nEvery word you win goes into your collection, and the 📚 Review box brings it back at longer and longer intervals, until it is learnt. It follows the Leitner method: the cards you know well come back less and less often.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Nine games, gathered in the Spiller tab, help you practise Luxembourgish while having fun:\n\n• 🎲 Wuertsich: find the words hidden in a grid.\n• 🔤 Wuertmix: put the letters of a word back in order.\n• 🟩 Wuertriet: guess a 5-letter word in 6 tries.\n• 📝 Wuertlück: complete a real sentence that is missing a word.\n• 🔢 Zuelwuert: write out the numbers from 0 to 100 in words.\n• 🧩 Kräizwuert: a crossword, with clues in English.\n• 🔡 Wuertplaz: fit the listed words into an empty grid, with no clues at all.\n• 🧵 Fuedem: join the letters set in a circle to write the hidden words.\n• 🎧 Sazmix: listen to a sentence, then put its words back in order.\n\nEvery word you win goes into your collection, and the 📚 Review box brings it back at longer and longer intervals, until it is learnt. It follows the Leitner method: the cards you know well come back less and less often.</string>
     <string name="sa_les_cartes_du_carnet">🃏 The collection cards</string>
     <string name="sa_chaque_mot_gagne_dans_un">Every word won in a game becomes a card, kept in “Mäi Carnet” (Spiller tab). Tap a card to open it full size; tap beside it, or flick it up or down, to close it.\n\nThe images below go through the “Waasser” (water) card part by part: each number points to the explanation after the image.</string>
     <string name="sa_le_haut_de_la_carte_2">The top of the card</string>
@@ -516,7 +516,7 @@
     <string name="titre_serie_complete">Complete series</string>
     <string name="titre_serie_complete_cond">Complete a series</string>
     <string name="titre_tour_des_jeux">Round of the games</string>
-    <string name="titre_tour_des_jeux_cond">A card won in each of the eight games</string>
+    <string name="titre_tour_des_jeux_cond">A card won in each of the nine games</string>
     <string name="titre_cadeau">Gift received</string>
     <string name="titre_cadeau_cond">Receive a card from another phone</string>
     <string name="titre_papier">Paper card</string>
@@ -684,10 +684,10 @@
     <string name="sa_ecrivez_les_mots_dans_la">Write the words in the grid, from their meaning</string>
     <string name="sa_casez_les_mots_donnes_dans">Fit the given words into the empty grid</string>
     <string name="sa_tous_les_jeux">"‹  All games"</string>
-    <string name="sa_huit_facons_de_travailler_son">Nine ways to practise your Luxembourgish. The Review box gives you access to the cards you\'ve studied. The vocabulary games give you the translation of the words, at a moment when it doesn\'t give the answer away; Zuelwuert is about spelling numbers, Kräizwuert is the only one where you write the words yourself, and Wuertplaz the only one you can play without knowing the language. They all feed the same collection.</string>
+    <string name="sa_huit_facons_de_travailler_son">Ten ways to practise your Luxembourgish. The Review box gives you access to the cards you\'ve studied. The vocabulary games give you the translation of the words, at a moment when it doesn\'t give the answer away; Zuelwuert is about spelling numbers, Kräizwuert is the only one where you write the words yourself, and Wuertplaz the only one you can play without knowing the language. They all feed the same collection.</string>
     <string name="sa_ouvrir">"Open  ›"</string>
     <string name="sa_les_mots_que_vous_gagnez">The words you win become cards.</string>
-    <string name="sa_les_sept_jeux_versent">All eight games feed into it.</string>
+    <string name="sa_les_sept_jeux_versent">All nine games feed into it.</string>
     <string name="sa_jeux">"   %1$s/%2$s games"</string>
     <string name="sa_guide">"📖  Guide"</string>
     <string name="sa_propos">"ℹ️  About"</string>
@@ -1093,7 +1093,7 @@
     <string name="visite_reglages_titre">Keyboard settings</string>
     <string name="visite_reglages_texte">Tap the gear: key sound and vibration, theme, letter layout, suggestions. Everything is set here, not in the phone settings.</string>
     <string name="visite_jeux_titre">Spiller, the games</string>
-    <string name="visite_jeux_texte">Eight little games to learn Luxembourgish words: word search, crosswords, fill-in-the-blank sentences, numbers… Tap a game to play it.</string>
+    <string name="visite_jeux_texte">Nine little games to learn Luxembourgish words: word search, crosswords, fill-in-the-blank sentences, numbers… Tap a game to play it.</string>
     <string name="visite_carnet_titre">Mäi Carnet, your cards</string>
     <string name="visite_carnet_texte">Every word you find in a game becomes a card, kept here. Tap “Open”: a tour of the cards is waiting for you there.</string>
     <string name="visite_dico_titre">Wierderbuch, the dictionary</string>
@@ -1271,6 +1271,17 @@
     <string name="reveil_note_bas_activer">Android then shows a warning: it is the same for every keyboard.</string>
     <string name="reveil_action_activer">Switch it on</string>
     <string name="sa_configuration_du_clavier">Keyboard setup</string>
+
+    <!-- Sazmix : une phrase écoutée, à remettre dans l'ordre. -->
+    <string name="sazmix_resume">Listen to a sentence and put its words back in order</string>
+    <string name="sazmix_regles">Listen to the sentence, then tap its words one by one: they line up from left to right. Tap a word you have placed to take it back.\n\nOnce every place is filled, the sentence checks itself. Words in orange are not in their place: take them back and try again. A mistake costs nothing, but only a sentence right the first time counts towards the score and the stars.\n\nThe first word has lost its capital letter, so that it doesn\'t give itself away. Nouns keep theirs.\n\nThe recordings are not in the app: they are fetched from the lod.lu dictionary when you tap 🔊. Without a connection, the translation takes their place and the game goes on.\n\nEach sentence you put back together adds one of its words to your collection.\n\n“Saz” means “sentence”.</string>
+    <string name="sazmix_consigne">Listen to the sentence, then put its words back in order.</string>
+    <string name="sazmix_consigne_sans_son">Put the words in order, using the translation.</string>
+    <string name="sazmix_progression">Sentence %1$d / %2$d</string>
+    <string name="sazmix_bravo">Well done, that\'s the sentence!</string>
+    <string name="sazmix_presque">Almost: the words in orange are not in their place.</string>
+    <string name="sazmix_place_libre">Free place</string>
+    <string name="sazmix_bilan_essais">%1$d of %2$d right the first time, and all of them put back together.</string>
 
     <!-- Fuedem : des lettres en rond, reliées d'un trait. -->
     <string name="fuedem_resume">Join the letters to write the hidden words</string>

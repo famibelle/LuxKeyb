@@ -1,0 +1,114 @@
+package com.example.kreyolkeyboard.sazmix
+
+import android.content.Context
+import com.example.kreyolkeyboard.cloze.ClozeDifficulty
+import com.example.kreyolkeyboard.cloze.ClozeQuestion
+import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import kotlin.random.Random
+
+/** Ce qui décide dans Sazmix, sans écran : les phrases retenues, et la phrase qui se refait. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class SazmixTest {
+
+    private val ctx: Context get() = RuntimeEnvironment.getApplication()
+
+    private fun phrase(vararg mots: String) =
+        Phrase(mots.toList(), ".", mots[1], mapOf("fr" to "Une phrase."), "abc")
+
+    @Test
+    fun `le premier mot ne se trahit pas, et un nom garde sa majuscule`() {
+        val connus = setOf("deng", "Salz", "Gréngen", "gréngen")
+        val f = { m: String -> SazmixData.sansMajuscule(m) { it in connus } }
+        assertEquals("deng", f("Deng"))
+        assertEquals("Salz", f("Salz"))
+        assertEquals("d'Kanner", f("D'Kanner"))
+        assertEquals("am", f("Am"))
+        assertNull("le dictionnaire ne tranche pas", f("Gréngen"))
+        assertNull("mot inconnu", f("Dovu"))
+    }
+
+    @Test
+    fun `une virgule, une phrase trop longue ou sans son ne se jouent pas`() {
+        fun q(s: String, son: String? = "abc") =
+            ClozeQuestion(s, "mir", listOf("mir"), ClozeDifficulty.values()[0], "", mapOf("fr" to "x"), son)
+        val p = { q: ClozeQuestion -> SazmixData.phrase(q) { it == "haut" } }
+        val bonne = p(q("Haut schaffe ___ am Gaart."))!!
+        assertEquals(listOf("haut", "schaffe", "mir", "am", "Gaart"), bonne.mots)
+        assertEquals(".", bonne.fin)
+        assertEquals("mir", bonne.reponse)
+        assertNull(p(q("Haut, schaffe ___ am Gaart.")))
+        assertNull(p(q("Haut schaffe ___ am Gaart.", son = null)))
+        assertNull(p(q("Haut ___ am Gaart.")))
+        assertNull(p(q("Haut schaffe ___ am Gaart an a a a a a.")))
+    }
+
+    @Test
+    fun `les phrases livrees suffisent a chaque niveau`() {
+        val toutes = SazmixData.charger(ctx)
+        CrosswordDifficulty.values().forEach { niveau ->
+            val n = toutes.count { it.niveau == niveau }
+            assertTrue("$niveau : $n phrases", n >= 150)
+        }
+        toutes.forEach {
+            assertTrue(it.mots.size in 5..9)
+            assertTrue(it.mots.all(String::isNotBlank))
+            assertTrue(it.son.isNotBlank())
+            // Le mot de la carte est bien dans la phrase.
+            assertTrue("${it.reponse} dans ${it.mots}", it.mots.any { m -> m.contains(it.reponse, ignoreCase = true) })
+        }
+    }
+
+    @Test
+    fun `une partie prend d'abord les phrases qui s'entendent, et les melange`() {
+        val toutes = (1..40).map { phrase("a$it", "b", "c", "d", "e").copy(son = "s$it") }
+        val gardees = setOf("s3", "s17", "s29")
+        val partie = SazmixData.tirer(toutes, CrosswordDifficulty.FACILE, Random(1)) { it.son in gardees }
+        assertEquals(10, partie.size)
+        assertEquals(10, partie.map { it.son }.toSet().size)
+        assertTrue(partie.map { it.son }.containsAll(gardees))
+        partie.forEach {
+            assertEquals(it.mots.indices.toList(), it.melange.sorted())
+            assertNotEquals("déjà dans l'ordre", it.mots, it.melange.map { i -> it.mots[i] })
+        }
+        assertTrue(SazmixData.tirer(toutes, CrosswordDifficulty.DIFFICILE).isEmpty())
+    }
+
+    @Test
+    fun `seuls les mots mal places se signalent, et on corrige sans recommencer`() {
+        val c = Chantier(phrase("mir", "ginn", "haut", "an", "d'Stad"))
+        listOf(0, 2, 1, 3).forEach { assertTrue(c.poser(it) >= 0) }
+        assertEquals("rien avant la fin", emptySet<Int>(), c.malPlacees)
+        c.poser(4)
+        assertFalse(c.juste)
+        assertTrue(c.ratee)
+        assertEquals(setOf(1, 2), c.malPlacees)
+        assertTrue(c.reprendre(1)); assertTrue(c.reprendre(2))
+        assertEquals("le trou de gauche d'abord", 1, c.poser(1))
+        c.poser(2)
+        assertTrue(c.juste)
+        assertTrue("la faute reste comptée", c.ratee)
+        assertFalse("finie, elle ne bouge plus", c.reprendre(0))
+    }
+
+    @Test
+    fun `deux mots identiques se valent`() {
+        val c = Chantier(phrase("an", "du", "an", "ech", "och"))
+        listOf(2, 1, 0, 3, 4).forEach { c.poser(it) }
+        assertTrue(c.juste)
+        assertFalse(c.ratee)
+    }
+
+    @Test
+    fun `une tuile ne se pose pas deux fois`() {
+        val c = Chantier(phrase("a", "b", "c", "d", "e"))
+        assertEquals(0, c.poser(3))
+        assertEquals(-1, c.poser(3))
+    }
+}
