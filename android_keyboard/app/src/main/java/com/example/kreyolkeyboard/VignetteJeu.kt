@@ -33,7 +33,7 @@ class VignetteJeu(
     private val fond: Int
 ) : View(context) {
 
-    enum class Scene { LEITNER, WUERTSICH, WUERTMIX, WUERTRIET, WUERTLUECK, ZUELWUERT, KRAIZWUERT, WUERTPLAZ, FUEDEM }
+    enum class Scene { LEITNER, WUERTSICH, WUERTMIX, WUERTRIET, WUERTLUECK, ZUELWUERT, KRAIZWUERT, WUERTPLAZ, FUEDEM, SAZMIX }
 
     companion object {
         private const val REF_L = 476f
@@ -50,6 +50,7 @@ class VignetteJeu(
             "Kräizwuert" -> Scene.KRAIZWUERT
             "Wuertplaz" -> Scene.WUERTPLAZ
             "Fuedem" -> Scene.FUEDEM
+            "Sazmix" -> Scene.SAZMIX
             else -> null
         }
     }
@@ -101,6 +102,7 @@ class VignetteJeu(
             Scene.KRAIZWUERT -> kraizwuert(canvas)
             Scene.WUERTPLAZ -> wuertplaz(canvas)
             Scene.FUEDEM -> fuedem(canvas)
+            Scene.SAZMIX -> sazmix(canvas)
         }
         canvas.restore()
 
@@ -289,5 +291,28 @@ class VignetteJeu(
             c.drawCircle(x, y, 33f, p)
             lettre(c, s, x, y, 40f, encreBois)
         }
+    }
+
+    /** L'onde d'une voix, et trois mots en bois dont un de travers : la phrase à remettre. */
+    private fun sazmix(c: Canvas) {
+        val hauteurs = listOf(18f, 34f, 56f, 40f, 72f, 50f, 78f, 44f, 62f, 30f, 46f, 22f)
+        p.color = Color.WHITE
+        hauteurs.forEachIndexed { i, h ->
+            val x = 106f + i * 24f
+            c.drawRoundRect(x - 5f, 56f - h / 2, x + 5f, 56f + h / 2, 5f, 5f, p)
+        }
+        fun mot(s: String, x: Float, y: Float, l: Float, angle: Float) {
+            c.save()
+            c.rotate(angle, x, y)
+            p.color = boisBord
+            c.drawRoundRect(x - l / 2, y - 27, x + l / 2, y + 33, 12f, 12f, p)
+            p.color = bois
+            c.drawRoundRect(x - l / 2, y - 27, x + l / 2, y + 27, 12f, 12f, p)
+            lettre(c, s, x, y, 32f, encreBois)
+            c.restore()
+        }
+        mot("mir", 104f, 146f, 96f, 0f)
+        mot("schwätzen", 246f, 142f, 172f, -5f)
+        mot("haut", 390f, 146f, 100f, 0f)
     }
 }

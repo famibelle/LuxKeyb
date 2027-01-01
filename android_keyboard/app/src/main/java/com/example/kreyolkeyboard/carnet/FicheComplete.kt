@@ -408,10 +408,12 @@ object FicheComplete {
 
     /**
      * Lit la phrase d'exemple [id] pour un jeu. [surDebut] n'est appelé que
-     * quand le son commence vraiment : une écoute qui échoue ne coûte rien.
+     * quand le son commence vraiment : une écoute qui échoue ne coûte rien,
+     * et passe par [surEchec].
      */
-    internal fun jouerPhrase(ctx: Context, id: String, bouton: View, surDebut: () -> Unit) =
-        jouer(ctx, adresseSonExemple(id), bouton, surDebut = surDebut)
+    internal fun jouerPhrase(
+        ctx: Context, id: String, bouton: View, surEchec: () -> Unit = {}, surDebut: () -> Unit
+    ) = jouer(ctx, adresseSonExemple(id), bouton, surEchec, surDebut)
 
     /** Lit le mot de l'article [idLod] ; [surEchec] si le son ne vient pas. */
     internal fun jouerMot(ctx: Context, idLod: String, bouton: View, surEchec: () -> Unit = {}) =

@@ -1880,7 +1880,7 @@ class SettingsActivity : AppCompatActivity() {
      * dictionnaire et ses exemples, ce qui figerait l'onglet à chaque retour.
      */
     /**
-     * La bande des jeux de l'accueil : les huit vignettes, à faire défiler,
+     * La bande des jeux de l'accueil : les neuf vignettes, à faire défiler,
      * le niveau du jour en tête.
      *
      * Elle donne à l'accueil ce que le hub a déjà : de quoi reconnaître un
@@ -16317,7 +16317,9 @@ class SettingsActivity : AppCompatActivity() {
             Jeu("🔡", "Wuertplaz", R.string.sa_casez_les_mots_donnes_dans,
                 "#00796B") { ChasseCroiseFragment() },
             Jeu("🧵", "Fuedem", R.string.fuedem_resume,
-                "#455A64") { com.example.kreyolkeyboard.fuedem.FuedemFragment() }
+                "#455A64") { com.example.kreyolkeyboard.fuedem.FuedemFragment() },
+            Jeu("🎧", "Sazmix", R.string.sazmix_resume,
+                "#6D6A00") { com.example.kreyolkeyboard.sazmix.SazmixFragment() }
         )
 
         /**
@@ -16455,9 +16457,9 @@ class SettingsActivity : AppCompatActivity() {
             // poussé les derniers hors de l'écran, là où on ne les découvre
             // plus. Un nombre impair de jeux laisse le dernier occuper toute
             // la ligne — c'est voulu, il est ainsi le plus visible.
-            // Trois sur une tablette couchée, pour neuf cartes : à quatre, la
+            // Cinq sur une tablette couchée, pour dix cartes : à trois, la
             // dernière resterait seule et prendrait l'écran entier.
-            val parLigne = if (DeuxColonnes.actives(activity)) 3 else 2
+            val parLigne = if (DeuxColonnes.actives(activity)) 5 else 2
             jeux.chunked(parLigne).forEach { paire ->
                 colonne.addView(LinearLayout(activity).apply {
                     orientation = LinearLayout.HORIZONTAL
