@@ -2,7 +2,7 @@
 
 **Date d'entrée en vigueur :** 19 septembre 2025  
 **Dernière mise à jour :** 1er janvier 2027  
-**Version :** 3.9 (le 🔊 arrive dans la révision et dans le jeu Ouerwuert)  
+**Version :** 4.0 (le 🔊 arrive dans le jeu Wuertmix)  
 **Application :** Lëtzebuergesch Clavier  
 **Nom du package :** com.potomitan.luxkeyboard
 
@@ -48,7 +48,7 @@
 
 ### ✅ Résumé de la Collecte de Données
 
-**Nous, éditeur de l'application, ne recevons aucune donnée personnelle.** Ce que vous tapez n'est ni collecté, ni partagé, ni transmis. **Une seule donnée quitte le téléphone : votre voix, quand vous utilisez la dictée.** Elle part directement vers l'Université du Luxembourg pour être transcrite, sans passer par nous (voir [🎙️ La dictée vocale](#dictee-vocale)). Le bouton 🔊 du carnet, de la révision et des jeux Wuertlück et Ouerwuert télécharge des enregistrements publics sur lod.lu, sans rien envoyer de vous (voir [🔊 Les enregistrements du dictionnaire](#sons-lod)).
+**Nous, éditeur de l'application, ne recevons aucune donnée personnelle.** Ce que vous tapez n'est ni collecté, ni partagé, ni transmis. **Une seule donnée quitte le téléphone : votre voix, quand vous utilisez la dictée.** Elle part directement vers l'Université du Luxembourg pour être transcrite, sans passer par nous (voir [🎙️ La dictée vocale](#dictee-vocale)). Le bouton 🔊 du carnet, de la révision et des jeux Wuertlück, Ouerwuert et Wuertmix télécharge des enregistrements publics sur lod.lu, sans rien envoyer de vous (voir [🔊 Les enregistrements du dictionnaire](#sons-lod)).
 
 | Catégorie de Données | Collectée ? | Partagée ? | Objectif | Détails |
 |----------------------|-------------|------------|----------|---------|
@@ -75,7 +75,7 @@
 - **Chiffrement au repos :** Non applicable (aucun stockage de données sur nos serveurs)
 - **Suppression des données :** Non applicable (aucune donnée collectée à supprimer)
 - **Privacy by Design :** L'architecture de l'app empêche toute collecte de données par conception
-- **Fonctionnement hors ligne :** La frappe, les suggestions, le correcteur et les jeux fonctionnent sans Internet. Seules la dictée vocale et la première écoute d'un 🔊, dans le carnet, la révision ou les jeux Wuertlück et Ouerwuert, en ont besoin
+- **Fonctionnement hors ligne :** La frappe, les suggestions, le correcteur et les jeux fonctionnent sans Internet. Seules la dictée vocale et la première écoute d'un 🔊, dans le carnet, la révision ou les jeux Wuertlück, Ouerwuert et Wuertmix, en ont besoin
 - **Aucun suivi tiers :** Pas d'analytics, pas de SDK publicitaires
 - **Aucun serveur backend :** Nous n'avons aucune infrastructure collectant ou stockant des données utilisateur. La dictée est traitée par le serveur de l'Université du Luxembourg, pas par un serveur à nous
 - **Sandbox Android :** L'app fonctionne dans le bac à sable Android avec permissions restreintes
@@ -83,7 +83,7 @@
 
 ### 🛡️ Services et SDK Tiers
 
-**Nous n'utilisons que deux services extérieurs, chacun pour une seule fonction : LuxASR, de l'Université du Luxembourg, pour la dictée vocale, et lod.lu pour le 🔊 du carnet, de la révision et des jeux Wuertlück et Ouerwuert, qui ne reçoit que la demande d'un enregistrement.** LuxASR ne reçoit que votre voix, et seulement quand vous appuyez sur le micro. Aucun autre service tiers n'est utilisé. Spécifiquement :
+**Nous n'utilisons que deux services extérieurs, chacun pour une seule fonction : LuxASR, de l'Université du Luxembourg, pour la dictée vocale, et lod.lu pour le 🔊 du carnet, de la révision et des jeux Wuertlück, Ouerwuert et Wuertmix, qui ne reçoit que la demande d'un enregistrement.** LuxASR ne reçoit que votre voix, et seulement quand vous appuyez sur le micro. Aucun autre service tiers n'est utilisé. Spécifiquement :
 
 - ❌ Pas de services d'analytics (Google Analytics, Firebase Analytics, etc.)
 - ❌ Pas de réseaux publicitaires (AdMob, Facebook Audience Network, etc.)
@@ -244,7 +244,7 @@ Les données suivantes existent **uniquement sur votre appareil** et ne sont **j
 <a id="sons-lod"></a>
 ## 🔊 Les enregistrements du dictionnaire (lod.lu)
 
-Dans la fiche d'un mot du carnet, le bouton 🔊 fait entendre le mot ou une phrase d'exemple. Dans la révision à l'écoute, il fait entendre le mot à retrouver. Dans le jeu Wuertlück, il lit la phrase à compléter ; dans le jeu Ouerwuert, celle à remettre dans l'ordre. Ce sont les enregistrements du Lëtzebuerger Online Dictionnaire (LOD), le dictionnaire officiel du Zenter fir d'Lëtzebuerger Sprooch.
+Dans la fiche d'un mot du carnet, le bouton 🔊 fait entendre le mot ou une phrase d'exemple. Dans la révision à l'écoute, il fait entendre le mot à retrouver. Dans le jeu Wuertlück, il lit la phrase à compléter ; dans le jeu Ouerwuert, celle à remettre dans l'ordre. Dans le jeu Wuertmix, il fait entendre le mot à remettre dans l'ordre. Ce sont les enregistrements du Lëtzebuerger Online Dictionnaire (LOD), le dictionnaire officiel du Zenter fir d'Lëtzebuerger Sprooch.
 
 ### Ce qui est demandé
 
@@ -364,7 +364,7 @@ Notre app demande les autorisations Android suivantes. Voici exactement pourquoi
 ### 5️⃣ INTERNET et ACCESS_NETWORK_STATE (Automatiques, sans invite)
 
 **Ce qu'elles font :** INTERNET ouvre la connexion de la dictée et télécharge les enregistrements du 🔊 ; ACCESS_NETWORK_STATE dit si un réseau est disponible  
-**Pourquoi nous en avons besoin :** Pour la dictée vocale et le 🔊 du carnet, de la révision et des jeux Wuertlück et Ouerwuert. Sans réseau, le micro apparaît barré et un 🔊 pas encore écouté apparaît grisé dans le carnet, ou disparaît dans les jeux, au lieu de vous faire attendre pour rien  
+**Pourquoi nous en avons besoin :** Pour la dictée vocale et le 🔊 du carnet, de la révision et des jeux Wuertlück, Ouerwuert et Wuertmix. Sans réseau, le micro apparaît barré et un 🔊 pas encore écouté apparaît grisé dans le carnet, ou disparaît dans les jeux, au lieu de vous faire attendre pour rien  
 **Impact sur la vie privée :** Deux connexions possibles, toutes deux après un geste de votre part : `luxasr.uni.lu` quand vous dictez, `lod.lu` quand vous touchez le 🔊 d'un son pas encore écouté. Ni la frappe, ni les suggestions, ni le correcteur n'utilisent le réseau, et les jeux ne s'en servent que pour ce 🔊  
 **Ce qu'elles NE PEUVENT PAS faire :** Envoyer ce que vous tapez : le code qui gère la frappe ne contient aucun envoi réseau, ce que le code source public permet de vérifier  
 **Contrôle utilisateur :** Ne pas utiliser la dictée ni le 🔊 suffit : aucune connexion n'est alors ouverte  
@@ -393,7 +393,7 @@ Nous ne demandons **intentionnellement pas** les autorisations courantes suivant
 - **READ_CALL_LOG :** Pas d'historique d'appels
 - **BLUETOOTH / NFC :** Pas de collecte de données sans fil
 
-**À propos de l'autorisation INTERNET :** les versions précédentes ne la demandaient pas du tout. Elle est arrivée avec la dictée vocale ; elle sert aussi, depuis la version 43.0.0, au 🔊 du carnet, puis à celui du jeu Wuertlück, et maintenant à ceux de la révision et du jeu Ouerwuert. Ce que vous tapez ne passe jamais par le réseau.
+**À propos de l'autorisation INTERNET :** les versions précédentes ne la demandaient pas du tout. Elle est arrivée avec la dictée vocale ; elle sert aussi, depuis la version 43.0.0, au 🔊 du carnet, puis à celui du jeu Wuertlück, à ceux de la révision et du jeu Ouerwuert, et maintenant à celui du jeu Wuertmix. Ce que vous tapez ne passe jamais par le réseau.
 
 ---
 
@@ -401,7 +401,7 @@ Nous ne demandons **intentionnellement pas** les autorisations courantes suivant
 
 ### Partage avec des Tiers :
 
-**Nous partageons ZÉRO donnée avec des tiers** car nous collectons zéro donnée. La seule chose qui quitte votre téléphone est votre voix, quand vous dictez, et elle va directement à l'Université du Luxembourg pour être transcrite (voir [🎙️ La dictée vocale](#dictee-vocale)). Le 🔊 du carnet, de la révision et des jeux Wuertlück et Ouerwuert, lui, ne fait que télécharger des enregistrements publics sur lod.lu (voir [🔊 Les enregistrements du dictionnaire](#sons-lod)).
+**Nous partageons ZÉRO donnée avec des tiers** car nous collectons zéro donnée. La seule chose qui quitte votre téléphone est votre voix, quand vous dictez, et elle va directement à l'Université du Luxembourg pour être transcrite (voir [🎙️ La dictée vocale](#dictee-vocale)). Le 🔊 du carnet, de la révision et des jeux Wuertlück, Ouerwuert et Wuertmix, lui, ne fait que télécharger des enregistrements publics sur lod.lu (voir [🔊 Les enregistrements du dictionnaire](#sons-lod)).
 
 La newsletter du site est à part : si vous vous y inscrivez, votre adresse e-mail est gardée par Brevo pour vous l'envoyer (voir [📰 La newsletter du site](#-la-newsletter-du-site)).
 
@@ -706,7 +706,7 @@ Nous pouvons mettre à jour cette politique pour refléter :
 
 ### Contrôle de Version :
 
-1. **Numéro de Version :** Chaque mise à jour incrémente la version (Actuelle : **3.9**)
+1. **Numéro de Version :** Chaque mise à jour incrémente la version (Actuelle : **4.0**)
 2. **Date d'Entrée en Vigueur :** Mise à jour en haut de ce document
 3. **Historique des Changements :** Disponible sur notre dépôt GitHub
 4. **Changements Importants :** Seront mis en évidence dans les annonces de mise à jour
@@ -725,6 +725,9 @@ Nous pouvons mettre à jour cette politique pour refléter :
 - Option de réviser les changements avant d'accepter
 
 ### Historique des Changements :
+
+**Version 4.0 (1er janvier 2027) :**
+- Le bouton 🔊 sert aussi dans le jeu Wuertmix, pour écouter le mot à remettre dans l'ordre : même service (lod.lu), même demande, seulement quand vous touchez 🔊
 
 **Version 3.9 (1er janvier 2027) :**
 - Le bouton 🔊 sert aussi dans la révision et dans le jeu Ouerwuert (d'abord nommé Sazmix) : même service (lod.lu), même demande, seulement quand vous touchez 🔊
@@ -915,7 +918,7 @@ Nous nous engageons aux plus hauts standards de confidentialité :
 - 🔒 **Zéro collecte de données :** Nous ne collectons, ne stockons ni ne partageons AUCUNE donnée personnelle
 - 📱 **Frappe 100% hors ligne :** Ce que vous tapez ne quitte jamais votre téléphone
 - 🎙️ **Dictée vocale facultative :** Quand vous appuyez sur le micro, votre voix part à l'Université du Luxembourg pour être transcrite, puis est effacée
-- 🔊 **Écouter un mot :** Le bouton 🔊 du carnet, de la révision et des jeux Wuertlück et Ouerwuert télécharge l'enregistrement sur lod.lu, sans rien envoyer de vous, et le garde pour le réécouter hors ligne
+- 🔊 **Écouter un mot :** Le bouton 🔊 du carnet, de la révision et des jeux Wuertlück, Ouerwuert et Wuertmix télécharge l'enregistrement sur lod.lu, sans rien envoyer de vous, et le garde pour le réécouter hors ligne
 - 🚫 **Aucun suivi :** Pas d'analytics, pas de pubs, pas de SDK tiers
 - 🎓 **App éducative :** Construite pour promouvoir l'apprentissage du luxembourgeois
 - 🆓 **Complètement gratuite :** Pas d'achats intégrés, pas de fonctionnalités premium
