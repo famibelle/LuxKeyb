@@ -1,14 +1,8 @@
 package com.example.kreyolkeyboard.carnet
 
 import android.graphics.Canvas
-import android.graphics.LinearGradient
 import android.graphics.Paint
-import android.graphics.Path
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffXfermode
-import android.graphics.RadialGradient
 import android.graphics.RectF
-import android.graphics.Shader
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -66,11 +60,8 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
     /** Une secousse de force [force], dans ]0, 1]. */
     open fun secouer(force: Float) = Unit
 
-    /**
-     * La place du bûcher dans le décor, en unités de carte, et la taille
-     * [pixel] d'un pixel de la maquette des feux : voir [Motif.foyer].
-     */
-    open fun allumer(x: Float, y: Float, pixel: Float) = Unit
+    /** La place du feu dans le décor, en unités de carte : voir [Motif.foyer]. */
+    internal open fun allumer(place: GrandFeu.Place) = Unit
 
     /** Fait avancer l'ambiance de [dt] secondes. */
     abstract fun avancer(dt: Float)
@@ -650,13 +641,9 @@ private class Lucioles(zone: RectF, graine: Int) : Ambiance(zone, graine) {
 }
 
 /**
- * Le grand feu du Buergbrennen : des flammes qui ondulent, une lueur qui
- * palpite, et des braises qui partent du bûcher et pâlissent en montant.
- *
- * Il prend la place des flammes que [Habillage] peint sur les images figées,
- * avec leurs couleurs et leurs proportions : la vignette et la carte ouverte
- * montrent le même feu. Jusqu'en 82.0.0 elles restaient peintes ici aussi, et
- * des braises semées dans toute la fenêtre passaient devant un feu immobile.
+ * Le grand feu du Buergbrennen, vivant : les flammes de [GrandFeu] ondulent,
+ * la lueur palpite, des braises partent du bûcher et pâlissent en montant.
+ * Là où le lieu n'a pas de place pour un feu, la lueur et les braises seules.
  *
  * Le feu est planté dans le décor : ses flammes montent vers le haut de la
  * carte, et se couchent un peu du côté du vrai haut quand on la penche. Une
@@ -665,19 +652,13 @@ private class Lucioles(zone: RectF, graine: Int) : Ambiance(zone, graine) {
  */
 private class Brasier(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, graine) {
 
-    /** Le pied du bûcher, et un pixel de la maquette des feux, en unités de carte. */
-    private var x0 = zone.left + largeur * 0.16f
-    private var y0 = zone.top + hauteur * 0.7f
-    private var e = 0.5f
+    private val feu = GrandFeu(nuit)
+    private var place = GrandFeu.Place(zone.left + largeur * 0.16f, zone.top + hauteur * 0.85f, 2.3f)
 
     private var temps = hasard() * 20f
     private var ardeur = 0f
     private var vent = 0f
     private var ventVise = 0f
-
-    private val haut = FloatArray(FLAMMES) { 42f + hasard() * 38f }
-    private val phase = FloatArray(FLAMMES) { hasard() * 6.28f }
-    private val cadence = FloatArray(FLAMMES) { 0.85f + hasard() * 0.4f }
 
     private val x = FloatArray(BRAISES)
     private val y = FloatArray(BRAISES)
@@ -685,20 +666,7 @@ private class Brasier(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, 
     private val vy = FloatArray(BRAISES)
     private val age = FloatArray(BRAISES)
     private val vie = FloatArray(BRAISES)
-    private val rayon = FloatArray(BRAISES) { 0.45f + hasard() * 0.6f }
-
-    /** La même force que la lueur peinte : en plein jour elle blanchirait le ciel. */
-    private val lueur = if (nuit) 0.75f else 0.34f
-
-    private val flamme = Path()
-    private val degradeFlamme = LinearGradient(
-        0f, 0f, 0f, -1f, intArrayOf(0xFFFFF05A.toInt(), 0xFFFF9A14.toInt(), 0x00DC280A),
-        floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP
-    )
-    private val halo = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        shader = RadialGradient(0f, 0f, 1f, 0xFFFF9C38.toInt(), 0x00FF5A14, Shader.TileMode.CLAMP)
-        xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
-    }
+    private val rayon = FloatArray(BRAISES) { 0.4f + hasard() * 0.5f }
 
     init {
         semer()
@@ -716,18 +684,18 @@ private class Brasier(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, 
     }
 
     private fun naitre(i: Int, elan: Float) {
-        x[i] = x0 + (hasard() - 0.5f) * 26f * e
-        y[i] = y0 - hasard() * 24f * e
-        vx[i] = (hasard() - 0.5f) * 7f * elan
-        vy[i] = -(13f + hasard() * 13f) * elan
+        val e = place.taille
+        // Hors cadre, elles entrent par le bord en dérivant vers la scène.
+        x[i] = place.x + if (place.lueurSeule) hasard() * 9f * e else (hasard() - 0.5f) * 5f * e
+        y[i] = place.y - (1f + hasard() * 4f) * e
+        vx[i] = ((hasard() - 0.5f) * 6f + if (place.lueurSeule) 3f else 0f) * elan
+        vy[i] = -(10f + hasard() * 11f) * elan
         age[i] = 0f
-        vie[i] = 2.2f + hasard() * 2.2f
+        vie[i] = 2.2f + hasard() * 2f
     }
 
-    override fun allumer(x: Float, y: Float, pixel: Float) {
-        x0 = x
-        y0 = y
-        e = pixel
+    override fun allumer(place: GrandFeu.Place) {
+        this.place = place
         semer()
     }
 
@@ -755,44 +723,16 @@ private class Brasier(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, 
     }
 
     override fun dessiner(c: Canvas, p: Paint) {
-        val pouls = 0.86f + 0.09f * sin(temps * 2.1f) + 0.05f * sin(temps * 5.3f + 1f)
-        halo.alpha = (255 * (lueur * pouls * (1f + 0.3f * ardeur)).coerceAtMost(1f)).toInt()
-        val r = 120f * e * (1f + 0.15f * ardeur)
+        val pouls = (0.88f + 0.08f * sin(temps * 2.1f) + 0.04f * sin(temps * 5.3f + 1f)) * (1f + 0.3f * ardeur)
         c.save()
-        c.translate(x0, y0 - 20f * e)
-        c.scale(r, r)
-        c.drawRect(-1f, -1f, 1f, 1f, halo)
+        c.translate(place.x, place.y)
+        c.scale(place.taille, place.taille)
+        feu.lueur(c, pouls, if (place.lueurSeule) 30f else 19f)
+        if (!place.lueurSeule) feu.peindre(c, temps, ardeur, vent)
         c.restore()
 
-        p.style = Paint.Style.FILL
-        p.alpha = 255
-        p.shader = degradeFlamme
-        for (k in 0 until FLAMMES) {
-            val t = temps * cadence[k]
-            // Deux ondes sans rapport simple : la hauteur ne bat pas la mesure.
-            val onde = 0.16f * sin(t * 5.1f + phase[k]) + 0.1f * sin(t * 8.7f + phase[k] * 2.3f)
-            val h = haut[k] * e * (1f + onde) * (1f + 0.45f * ardeur)
-            c.save()
-            c.translate(x0 + (k - (FLAMMES - 1) / 2f) * 7f * e, y0)
-            c.scale(10f * e, h)
-            // La flamme dans une boîte de 2 × 1, le ventre et la pointe
-            // décalés d'un temps : l'ondulation monte le long d'elle.
-            val ventre = 0.28f * sin(t * 4.3f + phase[k]) + vent * 0.35f
-            val pointe = 0.75f * sin(t * 4.3f + phase[k] - 1.3f) + vent * 1.3f
-            flamme.rewind()
-            flamme.moveTo(-1f, 0f)
-            flamme.quadTo(-0.6f + ventre, -0.6f, pointe, -1f)
-            flamme.quadTo(0.6f + ventre, -0.6f, 1f, 0f)
-            flamme.close()
-            c.drawPath(flamme, p)
-            c.restore()
-        }
         p.shader = null
-
-        // Le bûcher, sombre, sous les flammes.
-        p.color = BUCHER
-        c.drawOval(x0 - 14f * e, y0 - 2.5f * e, x0 + 14f * e, y0 + 5.5f * e, p)
-
+        p.style = Paint.Style.FILL
         for (i in 0 until BRAISES) {
             val reste = (1f - age[i] / vie[i]).coerceIn(0f, 1f)
             // Elle s'allume en quittant les flammes : pleine dès le bûcher,
@@ -801,7 +741,7 @@ private class Brasier(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, 
             val a = (255 * reste * prise * (0.7f + 0.3f * sin(temps * 6f + i * 2.1f))).toInt().coerceIn(0, 255)
             p.color = HALO
             p.alpha = a / 3
-            c.drawCircle(x[i], y[i], rayon[i] * 2.4f, p)
+            c.drawCircle(x[i], y[i], rayon[i] * 2.2f, p)
             p.color = if (i % 3 == 0) JAUNE else ORANGE
             p.alpha = a
             c.drawCircle(x[i], y[i], rayon[i], p)
@@ -810,9 +750,7 @@ private class Brasier(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, 
     }
 
     private companion object {
-        const val FLAMMES = 7
-        const val BRAISES = 26
-        const val BUCHER = 0xFF3A2A20.toInt()
+        const val BRAISES = 22
         const val HALO = 0xFFFF7043.toInt()
         const val ORANGE = 0xFFFFA726.toInt()
         const val JAUNE = 0xFFFFF176.toInt()

@@ -5400,8 +5400,6 @@ class CarteOrnee(
 
     /** Ce qui bouge dans la fenêtre : voir [Ambiance]. Réservé au lecteur et à la pochette. */
     private var ambiance: Ambiance? = null
-    /** Vrai quand l'ambiance sait où est le bûcher du lieu : voir [Motif.foyer]. */
-    private var foyerPose = false
     private var instantPrecedent = 0L
 
     /**
@@ -5515,6 +5513,7 @@ class CarteOrnee(
         // L'été, l'heure de la carte choisit : aigrettes le jour, lucioles
         // le soir et la nuit, les heures des deux paliers hauts.
         ambiance = Ambiance.pour(souvenir, zone, mot.hashCode(), nuit = rarete.ordinal >= Rarete.RARE.ordinal)
+        motif.foyer()?.let { ambiance?.allumer(it) }
         oublierLesCouches()
         if (isAttachedToWindow) armerSecousse()
         return this
@@ -5576,10 +5575,6 @@ class CarteOrnee(
         val dt = if (instantPrecedent == 0L) 0f
         else ((maintenant - instantPrecedent) / 1e9f).coerceAtMost(0.05f)
         instantPrecedent = maintenant
-        if (!foyerPose) motif.foyer(u)?.let {
-            a.allumer(it[0], it[1], it[2])
-            foyerPose = true
-        }
         a.orienter(basX, basY)
         a.avancer(dt)
         canvas.save()
@@ -6026,18 +6021,15 @@ class Motif(
     var feuVivant = false
 
     /**
-     * Le pied du bûcher, en unités de carte, et la taille d'un pixel de la
-     * maquette des feux ; `null` tant que le lieu n'est pas rendu, et pour
-     * toute carte sans feu vivant. [echelle] comme pour [peindre].
+     * Où brûle le feu vivant, en unités de carte, sa taille comprise (une
+     * unité de la boîte du paysage) ; `null` pour toute carte sans lui.
      */
-    fun foyer(echelle: Float): FloatArray? {
+    internal fun foyer(): GrandFeu.Place? {
         if (!feuVivant || souvenir?.fete != Fete.BUERGBRENNEN) return null
-        val l = (visible.width() * echelle).toInt()
-        val h = (visible.height() * echelle).toInt()
-        val f = Paysages.foyer(lieu, heure, teinteChamp, l, h, souvenir, facture) ?: return null
-        return floatArrayOf(
-            visible.left + f[0] * visible.width(), visible.top + f[1] * visible.height(),
-            cadrage[0] / Habillage.PIXELS_MAQUETTE_PAR_UNITE
+        val f = GrandFeu.place(lieu)
+        return GrandFeu.Place(
+            visible.left + cadrage[1] + f.x * cadrage[0], visible.top + cadrage[2] + f.y * cadrage[0],
+            f.taille * cadrage[0], f.lueurSeule
         )
     }
 

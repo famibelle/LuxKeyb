@@ -3,8 +3,6 @@ package com.example.kreyolkeyboard.carnet
 import android.app.Application
 import android.graphics.Bitmap
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,33 +26,20 @@ class BrasierTest {
     private fun image(lieu: Lieu, s: Souvenir, vivant: Boolean): Bitmap = Paysages.image(
         lieu, Heure.de(Rarete.COMMUN, null), null, l, h, s, Paysages.Facture.GOUACHE, feuVivant = vivant)!!
 
-    private fun foyer(lieu: Lieu, s: Souvenir) =
-        Paysages.foyer(lieu, Heure.de(Rarete.COMMUN, null), null, l, h, s, Paysages.Facture.GOUACHE)
-
+    /** Partout : le feu (ou sa lueur) est peint sur l'image figée, et seulement là. */
     @Test
     fun leFeuPeintSeffaceSousLeFeuVivant() {
-        for (lieu in listOf(Lieu.ANSEBUERG, Lieu.MUSEL)) {
+        for (lieu in Lieu.values()) {
             // Dans cet ordre : le cache ne doit pas confondre les deux rendus.
             val peint = image(lieu, feu, vivant = false)
             val nu = image(lieu, feu, vivant = true)
-            val f = foyer(lieu, feu)
-            assertNotNull("$lieu : pas de foyer", f)
-            assertTrue("$lieu : ${f!!.toList()}", f[0] in 0.05f..0.45f && f[1] in 0.1f..0.76f)
-            // Une flamme, un peu au-dessus du bûcher.
-            val x = (f[0] * l).toInt()
-            val y = (f[1] * h).toInt() - 6
-            assertTrue("$lieu : le feu peint est resté", peint.getPixel(x, y) != nu.getPixel(x, y))
+            val f = GrandFeu.place(lieu)
+            val k = Paysages.cadrage(l.toFloat(), h.toFloat())
+            val x = (k[1] + f.x * k[0]).toInt()
+            val y = (k[2] + (f.y - 3f * f.taille) * k[0]).toInt()
+            assertTrue("$lieu : hors de la fenêtre ($x, $y)", x in 0 until l && y in 0 until h)
+            assertTrue("$lieu : un seul rendu pour les deux", peint.getPixel(x, y) != nu.getPixel(x, y))
             assertTrue("$lieu : image figée sans feu", image(lieu, feu, vivant = false).sameAs(peint))
-        }
-    }
-
-    /** Partout, le feu vivant brûle dans la fenêtre, même là où rien ne laisse voir le ciel. */
-    @Test
-    fun leFeuVivantBruleDansLaFenetreDeChaqueLieu() {
-        for (lieu in Lieu.values()) {
-            image(lieu, feu, vivant = true)
-            val f = foyer(lieu, feu)!!
-            assertTrue("$lieu : ${f.toList()}", f[0] in 0.05f..0.45f && f[1] in 0.06f..0.95f)
         }
     }
 
@@ -63,6 +48,5 @@ class BrasierTest {
     fun lesAutresFetesGardentLeurDecor() {
         val noel = Souvenir(Saison.WANTER, Fete.CHRESCHTMAART)
         assertEquals(image(Lieu.MUSEL, noel, vivant = false), image(Lieu.MUSEL, noel, vivant = true))
-        assertNull(foyer(Lieu.MUSEL, noel))
     }
 }

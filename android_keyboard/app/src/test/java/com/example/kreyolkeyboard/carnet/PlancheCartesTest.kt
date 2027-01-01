@@ -234,6 +234,7 @@ class PlancheCartesTest {
     @Test
     fun feu() {
         assumeTrue(dossier != null && System.getProperty("planche.feu") != null)
+        dossier!!.mkdirs()
         val zone = Ornement.FENETRE
         val visible = android.graphics.RectF(zone.left, zone.top, zone.right, Ornement.PLAQUE.top + 4f)
         val echelle = 3f
@@ -260,10 +261,20 @@ class PlancheCartesTest {
             val motif = Motif("Bréck", Rarete.COMMUN, zone, blason(lieu), souvenir).apply { profondeur = true; feuVivant = true }
             val fond = image { motif.peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false, avecSujet = false) }
             val a = Ambiance.pour(souvenir, visible, 1)!!
-            val f = motif.foyer(echelle)!!
-            a.allumer(f[0], f[1], f[2])
+            a.allumer(motif.foyer()!!)
             lieu.name to image { it.drawBitmap(fond, null, visible, null); a.dessiner(it, pinceau) }
         }, 6, File(dossier, "planche_feu_lieux.png"), reduire = 2)
+        // Et la vignette de la grille, dont les côtés sont rognés.
+        val zv = Ornement.FENETRE_VIGNETTE
+        planche(Lieu.values().map { lieu ->
+            val b = Bitmap.createBitmap((zv.width() * 1.5f).toInt(), (zv.height() * 1.5f).toInt(), Bitmap.Config.ARGB_8888)
+            val c = Canvas(b)
+            c.scale(1.5f, 1.5f)
+            c.translate(-zv.left, -zv.top)
+            Motif("Bréck", Rarete.TRES_RARE, zv, blason(lieu), souvenir).peindre(c, pinceau, 0f,
+                android.graphics.Path().apply { addRect(zv, android.graphics.Path.Direction.CW) }, 1.5f, avecIris = false)
+            lieu.name to b
+        }, 6, File(dossier, "planche_feu_vignettes.png"), reduire = 1)
         for (lieu in lieux) for (rarete in listOf(Rarete.COMMUN, Rarete.TRES_RARE)) {
             val nom = "${lieu.name.lowercase()}_${rarete.name.lowercase()}"
             val sortie = File(dossier, "feu/$nom").apply { mkdirs() }
@@ -272,7 +283,7 @@ class PlancheCartesTest {
             val motif = Motif("Bréck", rarete, zone, blason(lieu), souvenir).apply { profondeur = true; feuVivant = true }
             val fond = image { motif.peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false, avecSujet = false) }
             val a = Ambiance.pour(souvenir, visible, "Bréck".hashCode(), rarete.ordinal >= Rarete.RARE.ordinal)!!
-            motif.foyer(echelle)!!.let { a.allumer(it[0], it[1], it[2]) }
+            a.allumer(motif.foyer()!!)
             a.orienter(0f, 1f)
             for (k in 0 until 100) {
                 if (k == 60) a.secouer(1f)
