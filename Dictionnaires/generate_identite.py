@@ -49,7 +49,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
-from lod_source import ATTRIBUTION, telecharger_source
+from lod_source import ATTRIBUTION, gloses_choisies, telecharger_source
 
 if sys.platform.startswith('win'):
     import codecs
@@ -203,6 +203,10 @@ def lire_articles(xml_articles, eligibles, dictionnaire):
                 mot = texte(cible, "translation")
                 if langue in LANGUES and mot:
                     traductions[langue] = mot
+            for langue in traductions:
+                choisies = gloses_choisies(identifiant, langue)
+                if choisies:
+                    traductions[langue] = ", ".join(choisies)
             if traductions:
                 fiche["t"] = "|".join(traductions.get(l, "") for l in LANGUES)
                 break

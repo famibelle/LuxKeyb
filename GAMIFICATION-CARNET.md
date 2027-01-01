@@ -216,8 +216,13 @@ Un bouton « Partager » sur la carte ouverte, et non sur les vignettes.
   dossier) et passe l'URI en `ClipData`. Le commentaire sur Android 14 explique
   pourquoi ce dernier point n'est pas optionnel. On extrait cette fonction plutôt
   que d'en écrire une seconde.
-- **Le texte** : le mot, son sens, et le lien Play Store avec un `utm_source`
-  propre (`utm_medium=carte`). Il est dans la langue de l'interface.
+- **Le texte** : le mot, son sens, et le lien court `https://luxkeyb.lu/carte`,
+  dans la langue de l'interface. Le mot sert aussi d'objet à l'e-mail et de nom
+  à l'image.
+- **Le lien court** est la page `docs/carte.html`, qui renvoie vers Google Play
+  en portant le suivi : `utm_source=card_share`, `utm_medium=carte`,
+  `utm_campaign=partage`. Le suivi se change donc sans publier l'application,
+  mais la page doit rester en ligne : les cartes déjà envoyées y mènent.
 - **Rien n'est collecté.** C'est l'utilisateur qui déclenche l'envoi, et la carte
   ne porte que des données de dictionnaire. Le LOD et le corpus ZLS sont en CC0 :
   la phrase et sa traduction peuvent figurer sur l'image.
