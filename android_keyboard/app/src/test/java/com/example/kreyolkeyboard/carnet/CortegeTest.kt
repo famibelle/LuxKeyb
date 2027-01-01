@@ -79,6 +79,17 @@ class CortegeTest {
         }
     }
 
+    /** Une passerelle barre le lac de l'Ourdall : pas de barque, une berge, et pour cette fête seulement. */
+    @Test
+    fun aLOurdallOnMarcheSurLaBerge() {
+        assertTrue(!Cortege.surLEau(Lieu.OURDALL))
+        val ordinaire = image(Lieu.OURDALL, Souvenir(Saison.FREIJOER, null), vivant = true)
+        val cortege = image(Lieu.OURDALL, Paysages.PRINTEMPS, vivant = true)
+        val (a, b) = listOf(ordinaire, cortege).map { it.getPixel(40, 146) }
+        assertTrue("l'eau des autres cartes", Color.blue(a) > Color.red(a) + 40)
+        assertTrue("la berge du cortège", Color.blue(b) < Color.red(b) + 10)
+    }
+
     @Test
     fun lesAutresFetesGardentLeurDecor() {
         val noel = Souvenir(Saison.WANTER, Fete.CHRESCHTMAART)

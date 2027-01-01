@@ -356,7 +356,7 @@ object Paysages {
     fun image(lieu: Lieu, heure: Heure, teinte: Float?, largeurPx: Int, hauteurPx: Int,
               souvenir: Souvenir? = null, facture: Facture = Facture.VIGNETTE, cortegeVivant: Boolean = false): Bitmap? {
         if (largeurPx <= 0 || hauteurPx <= 0) return null
-        val vivant = cortegeVivant && souvenir?.fete == Fete.BUERGBRENNEN
+        val vivant = cortegeVivant && (souvenir?.fete == Fete.BUERGBRENNEN || souvenir === PRINTEMPS)
         val cle = cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture) + if (vivant) SANS_CORTEGE else ""
         CACHE.get(cle)?.let { if (!it.isRecycled) return it }
         val bitmap = rendu(lieu, heure, largeurPx, hauteurPx, souvenir, facture, vivant) ?: return null
@@ -367,7 +367,11 @@ object Paysages {
     /** Le décor que le cortège du Buergbrennen fait apparaître. */
     val PRINTEMPS = Souvenir(Saison.FREIJOER, null)
 
-    /** La marque, dans la clé du cache, d'un Buergbrennen dont le cortège vit ([CortegeVivant]). */
+    /**
+     * La marque, dans la clé du cache, d'un décor fait pour le cortège vivant
+     * ([CortegeVivant]) : son hiver sans cortège figé, et son [PRINTEMPS], qui
+     * n'est pas toujours celui des cartes de printemps ([Peintre.berge]).
+     */
     private const val SANS_CORTEGE = "_sanscortege"
 
     /** Le lieu à plat, hors du cache : pour qui n'en garde qu'un dérivé ([FondDuLieu]). */
@@ -551,7 +555,7 @@ object Paysages {
         cc.scale(k[0], k[0])
         val releve = Bitmap.createBitmap(largeurPx, hauteurPx, Bitmap.Config.ALPHA_8)
         dessiner(cc, lieu, heure, ciel = false, facture = facture, echelle = k[0], releve = aLEchelle(releve, k),
-            saison = souvenir.saison)
+            saison = souvenir.saison, berge = cortegeVivant || souvenir.fete == Fete.BUERGBRENNEN)
         c.drawBitmap(calque, 0f, 0f, null)
         Habillage.appliquer(bitmap, calque, lieu, heure, souvenir, k, releve)
         calque.recycle()
@@ -559,7 +563,7 @@ object Paysages {
         if (PAPIER && facture == Facture.GOUACHE) Grain.poser(bitmap)
         raviver(bitmap)
         if (souvenir.fete == Fete.BUERGBRENNEN && !cortegeVivant) {
-            val printemps = rendu(lieu, heure, largeurPx, hauteurPx, PRINTEMPS, facture)
+            val printemps = rendu(lieu, heure, largeurPx, hauteurPx, PRINTEMPS, facture, cortegeVivant = true)
             c.save()
             c.translate(k[1], k[2])
             c.scale(k[0], k[0])
@@ -2416,8 +2420,9 @@ object Paysages {
 
     fun dessiner(c: Canvas, lieu: Lieu, heure: Heure, ciel: Boolean = true, lieuAussi: Boolean = true,
                  seul: Int = -1, sol: Sol = Sol.AVEC, facture: Facture = Facture.VIGNETTE, echelle: Float = 1f,
-                 releve: Canvas? = null, vivant: Boolean = false, fils: Canvas? = null, saison: Saison? = null) {
-        val p = Peintre(c, heure, seul, sol, facture, echelle, releve, vivant, fils, saison)
+                 releve: Canvas? = null, vivant: Boolean = false, fils: Canvas? = null, saison: Saison? = null,
+                 berge: Boolean = false) {
+        val p = Peintre(c, heure, seul, sol, facture, echelle, releve, vivant, fils, saison, berge)
         if (ciel) { if (PAPIER) p.cielPapier() else if (facture == Facture.GOUACHE) p.cielPeint() else p.ciel() }
         if (!lieuAussi) return
         when (lieu) {
@@ -2662,7 +2667,13 @@ object Paysages {
          * change de matière avec elle la lit (la charmille d'Ansebuerg,
          * qui roussit feuille par feuille, voir [ansebuerg]).
          */
-        val saison: Saison? = null
+        val saison: Saison? = null,
+        /**
+         * Vrai pour le cortège du Buergbrennen : un lieu dont une terre ou un
+         * ouvrage barre l'eau du premier plan y reçoit une berge, où marcher
+         * ([ourdall]). Les autres cartes gardent leur décor.
+         */
+        val berge: Boolean = false
     ) {
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
         val BAS = HAUTEUR
@@ -9245,6 +9256,7 @@ object Paysages {
                 rect(-2f + r() * 78f, yy, 4f + r() * (6f + t * 14f), 0.3f + t * 0.3f, brillance, 0.7f)
             }
             plan(2)
+            if (berge) solNaturel(SolNaturel.BERGE)  // la rive où la promenade prend terre
             poser(DEVANT)
             // ---- Le caillebotis. Il entre par le coin bas droit et
             // traverse **en biais** vers le fond.

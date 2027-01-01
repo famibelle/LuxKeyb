@@ -6045,7 +6045,7 @@ class Motif(
         val h = (visible.height() * echelle).toInt()
         printemps?.takeIf { it.width == l && it.height == h && !it.isRecycled }?.let { return it }
         return try {
-            Paysages.image(lieu, heure, teinteChamp, l, h, Paysages.PRINTEMPS, facture)
+            Paysages.image(lieu, heure, teinteChamp, l, h, Paysages.PRINTEMPS, facture, cortegeVivant = true)
         } catch (e: OutOfMemoryError) {
             null
         }

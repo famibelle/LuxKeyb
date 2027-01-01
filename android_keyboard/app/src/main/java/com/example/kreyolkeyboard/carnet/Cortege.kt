@@ -412,10 +412,12 @@ internal class Cortege(private val nuit: Boolean, lieu: Lieu? = null) {
 
         /**
          * Les lieux où l'eau prend toute la largeur au premier plan, sans rive
-         * où marcher. Les autres lieux d'eau ont un quai ou une berge devant.
+         * où marcher, et sans rien qui barre la route d'une barque. Les autres
+         * lieux d'eau ont un quai ou une berge devant ; l'Ourdall, que sa
+         * passerelle traverse, en reçoit une pour la fête ([Paysages.dessiner]).
          */
         fun surLEau(lieu: Lieu): Boolean = when (lieu) {
-            Lieu.MELLERDALL, Lieu.OURDALL, Lieu.ESCH_SAUER, Lieu.HAFF_REIMECH -> true
+            Lieu.MELLERDALL, Lieu.ESCH_SAUER, Lieu.HAFF_REIMECH -> true
             else -> false
         }
 
