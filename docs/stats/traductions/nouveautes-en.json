@@ -65,6 +65,12 @@
           }
         ]
       }
+    ],
+    "images": [
+      {
+        "alt": "Three Sazmix screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+        "legende": "Listen to the sentence, then put its words back in order."
+      }
     ]
   },
   "83.1.0": {
