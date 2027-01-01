@@ -30,6 +30,7 @@ Deux choses à ne pas refaire autrement :
 
 import io
 import json
+import os
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -37,6 +38,15 @@ import zipfile
 from pathlib import Path
 
 DOSSIER_CACHE = Path(__file__).resolve().parent / "luxemburgish_data" / "lod"
+
+
+def sources_hors_ligne():
+    """Vrai quand le build a déjà toutes ses sources : plus rien n'est téléchargé.
+
+    `preparer_sources.sh` pose cette variable une fois le cache rempli.
+    """
+    return os.environ.get("SOURCES_HORS_LIGNE") == "1"
+
 
 API_DATASETS = "https://data.public.lu/api/1/datasets/{slug}/"
 
@@ -79,7 +89,7 @@ def telecharger_source(cle, hors_ligne=False, verbeux=True):
             print(f"   📁 cache : {cache.name} ({taille:.1f} Mo)")
         return cache.read_bytes()
 
-    if hors_ligne:
+    if hors_ligne or sources_hors_ligne():
         raise RuntimeError(
             f"{source['fichier']} absent du cache et mode hors ligne demandé")
 

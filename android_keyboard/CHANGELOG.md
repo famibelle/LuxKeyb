@@ -9,6 +9,17 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [84.2.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **Sur la carte du voyage, la buse plonge** : quand elle approche du nom d'un lieu, elle serre les ailes et pique vers la forêt. Un peu plus loin, elle remonte à grands coups d'aile.
+- **Penchez votre téléphone, le vent se lève** : à gauche ou à droite, la buse se couche sur l'aile et se laisse porter. L'hirondelle et le papillon suivent un peu, eux aussi.
+
+### ✨ Améliorations
+
+- **Les autres animaux s'effacent en douceur** : ils ne disparaissent plus d'un coup devant les noms des lieux.
+
 ## [84.1.0] - 2027-01-01
 
 ### ✨ Nouveautés

@@ -1,9 +1,55 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.1.0",
+ "derniere_version": "84.2.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.2.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Sur la carte du voyage, la buse plonge",
+       "texte": "Quand elle approche du nom d'un lieu, elle serre les ailes et pique vers la forêt. Un peu plus loin, elle remonte à grands coups d'aile."
+      },
+      {
+       "titre": "Penchez votre téléphone, le vent se lève",
+       "texte": "À gauche ou à droite, la buse se couche sur l'aile et se laisse porter. L'hirondelle et le papillon suivent un peu, eux aussi."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Les autres animaux s'effacent en douceur",
+       "texte": "Ils ne disparaissent plus d'un coup devant les noms des lieux."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buse_vent_8420.webp",
+     "alt": "Deux animations de la carte du voyage, côte à côte. 1. Près d'Ansebuerg, une buse serre les ailes, rapetisse et disparaît dans la forêt, puis remonte un peu plus loin. 2. Près de Mamer, une buse se couche sur l'aile et se laisse porter vers la droite, puis vers la gauche.",
+     "legende": "À gauche, la buse plonge et remonte. À droite, elle suit le vent quand on penche le téléphone."
+    }
+   ],
+   "image": "Screenshots/lux_buse_vent_8420.webp",
+   "image_alt": "Deux animations de la carte du voyage, côte à côte. 1. Près d'Ansebuerg, une buse serre les ailes, rapetisse et disparaît dans la forêt, puis remonte un peu plus loin. 2. Près de Mamer, une buse se couche sur l'aile et se laisse porter vers la droite, puis vers la gauche.",
+   "image_legende": "À gauche, la buse plonge et remonte. À droite, elle suit le vent quand on penche le téléphone.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
+  },
   {
    "version": "84.1.0",
    "date": "2027-01-01",
@@ -233,56 +279,6 @@
    "image_alt": "Animation de Zuelwuert, avec le petit tube en gros plan à droite. 1. Cinquième bonne réponse : une goutte bleue monte du mot jusqu’au tube, et son niveau monte en bleu clair. 2. Sixième bonne réponse : le tube frémit et des bulles montent. 3. Le bilan, 9 sur 10 et deux étoiles : trois gouttes tombent une à une dans la jauge, et le texte passe de « Encore 8 points avant une carte rare » à « Encore 5 points ».",
    "image_legende": "Une goutte à chaque étoile, puis une goutte par point à la fin de la partie.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
-  },
-  {
-   "version": "82.0.0",
-   "date": "2026-12-29",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Écoutez la phrase dans Wuertlück",
-       "texte": "Un mot vous échappe ? Touchez 🔊, une vraie voix lit la phrase entière, avec le mot que vous cherchez. Il vaut alors 1 point, votre série vous attend, et vous gagnez quand même sa carte."
-      },
-      {
-       "titre": "Réécoutez autant que vous voulez",
-       "texte": "Une fois la bonne réponse trouvée, 🔊 est gratuit et le compte à rebours s'arrête. Vous le retrouvez aussi en fin de manche, à côté des phrases à relire."
-      },
-      {
-       "titre": "Avec ou sans connexion",
-       "texte": "La première écoute d'une phrase demande une connexion ; ensuite, elle se réécoute sans réseau, tant que le téléphone la garde. Sans connexion, le bouton se cache pour les autres phrases."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "La case de la phrase s'affiche en entier",
-       "texte": "Quand le mot manquant tombait sur la dernière ligne, le bas de sa case était coupé."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
-     "alt": "Trois écrans de Wuertlück côte à côte. 1. Une phrase dont un mot manque, quatre mots proposés, et dessous le bouton « 🔊 Écouter : le mot vaudra 1 point ». 2. Après l'écoute, le bouton devient « 🔊 Réécouter la phrase ». 3. Le mot trouvé, Schockela, en vert dans la phrase, le bouton « 🔊 Écouter » à côté, et la traduction en français dessous.",
-     "legende": "Un mot vous échappe ? Écoutez la phrase, puis retrouvez-le."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
-   "image_alt": "Trois écrans de Wuertlück côte à côte. 1. Une phrase dont un mot manque, quatre mots proposés, et dessous le bouton « 🔊 Écouter : le mot vaudra 1 point ». 2. Après l'écoute, le bouton devient « 🔊 Réécouter la phrase ». 3. Le mot trouvé, Schockela, en vert dans la phrase, le bouton « 🔊 Écouter » à côté, et la traduction en français dessous.",
-   "image_legende": "Un mot vous échappe ? Écoutez la phrase, puis retrouvez-le.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v82.0.0"
   }
  ]
 }

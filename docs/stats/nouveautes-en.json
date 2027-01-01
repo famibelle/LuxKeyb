@@ -1,9 +1,55 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.1.0",
+ "derniere_version": "84.2.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.2.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "On the map of your journey, the buzzard dives",
+       "texte": "When it comes close to a place name, it folds its wings and dives towards the forest. A little further on, it climbs back up with strong wingbeats."
+      },
+      {
+       "titre": "Tilt your phone and the wind picks up",
+       "texte": "To the left or to the right, the buzzard leans on its wing and lets itself be carried. The swallow and the butterfly follow a little too."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The other animals fade out gently",
+       "texte": "They no longer vanish all at once in front of place names."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buse_vent_8420.webp",
+     "alt": "Two animations of the journey map, side by side. 1. Near Ansebuerg, a buzzard folds its wings, grows smaller and disappears into the forest, then climbs back up a little further on. 2. Near Mamer, a buzzard leans on its wing and drifts to the right, then to the left.",
+     "legende": "On the left, the buzzard dives and climbs back up. On the right, it follows the wind when you tilt the phone."
+    }
+   ],
+   "image": "Screenshots/lux_buse_vent_8420.webp",
+   "image_alt": "Two animations of the journey map, side by side. 1. Near Ansebuerg, a buzzard folds its wings, grows smaller and disappears into the forest, then climbs back up a little further on. 2. Near Mamer, a buzzard leans on its wing and drifts to the right, then to the left.",
+   "image_legende": "On the left, the buzzard dives and climbs back up. On the right, it follows the wind when you tilt the phone.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
+  },
   {
    "version": "84.1.0",
    "date": "2027-01-01",
@@ -233,56 +279,6 @@
    "image_alt": "Animation of Zuelwuert, in French, with a close-up of the small tube on the right. 1. Fifth right answer: a blue drop rises from the word to the tube, and the level goes up in light blue. 2. Sixth right answer: the tube quivers and bubbles rise. 3. The end of the game, 9 out of 10 and two stars: three drops fall into the gauge one by one, and the text goes from “8 more points until a rare card” to “5 more points”.",
    "image_legende": "A drop for every star, then a drop for every point at the end of the game.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
-  },
-  {
-   "version": "82.0.0",
-   "date": "2026-12-29",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Listen to the sentence in Wuertlück",
-       "texte": "Is a word escaping you? Touch 🔊 and a real voice reads the whole sentence, including the word you are looking for. It is then worth 1 point, your streak waits for you, and you still win its card."
-      },
-      {
-       "titre": "Listen again as often as you like",
-       "texte": "Once you have found the right answer, 🔊 is free and the countdown stops. You will also find it at the end of the round, next to the sentences to read again."
-      },
-      {
-       "titre": "With or without a connection",
-       "texte": "The first time you play a sentence, you need a connection; after that, it plays without one, for as long as the phone keeps it. Without a connection, the button hides for the other sentences."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The gap in the sentence shows in full",
-       "texte": "When the missing word fell on the last line, the bottom of its box was cut off."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
-     "alt": "Three Wuertlück screens side by side, in French. 1. A sentence with a missing word, four words to choose from, and below them the button “🔊 Listen: the word will be worth 1 point”. 2. After listening, the button becomes “🔊 Listen again”. 3. The word that was found, Schockela, in green in the sentence, with the “🔊 Listen” button beside it and the French translation below.",
-     "legende": "Is a word escaping you? Listen to the sentence, then find it."
-    }
-   ],
-   "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
-   "image_alt": "Three Wuertlück screens side by side, in French. 1. A sentence with a missing word, four words to choose from, and below them the button “🔊 Listen: the word will be worth 1 point”. 2. After listening, the button becomes “🔊 Listen again”. 3. The word that was found, Schockela, in green in the sentence, with the “🔊 Listen” button beside it and the French translation below.",
-   "image_legende": "Is a word escaping you? Listen to the sentence, then find it.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v82.0.0"
   }
  ]
 }

@@ -40,6 +40,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from lod_source import sources_hors_ligne
+
 RACINE = Path(__file__).resolve().parent
 DOSSIER_CACHE = RACINE / "zls_data"
 SLUG = "meisproochegen-iwwersetzungskorpus-fir-dletzebuergescht"
@@ -65,12 +67,13 @@ def _ressource_la_plus_recente():
 
 def telecharger(hors_ligne=False):
     """L'archive du corpus, mise en cache hors du dépôt."""
+    hors_ligne = hors_ligne or sources_hors_ligne()
     DOSSIER_CACHE.mkdir(parents=True, exist_ok=True)
     caches = sorted(DOSSIER_CACHE.glob("*.zip"))
     if caches and hors_ligne:
         return caches[-1]
     if hors_ligne:
-        raise SystemExit(f"❌ cache absent dans {DOSSIER_CACHE} et --hors-ligne demandé")
+        raise RuntimeError(f"cache absent dans {DOSSIER_CACHE} et --hors-ligne demandé")
     try:
         ressource = _ressource_la_plus_recente()
     except (OSError, ValueError):

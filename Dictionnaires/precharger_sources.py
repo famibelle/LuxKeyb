@@ -2,11 +2,13 @@
 # -*- coding: utf-8 -*-
 """Télécharge d'avance toutes les sources du dictionnaire, ou dit laquelle manque.
 
-    python precharger_sources.py
+    python precharger_sources.py [--essais N]
 
-Première étape du build : si data.public.lu ou Hugging Face est en panne, la
-version se construit avec les données déjà suivies dans le dépôt au lieu
-d'échouer (demande du propriétaire, 2027-01-01 : quatre versions avaient buté
+Avec SOURCES_HORS_LIGNE=1, ne télécharge rien et vérifie que le cache est complet.
+
+Lancé par `preparer_sources.sh`, première étape du build : si data.public.lu ou
+Hugging Face est en panne, la version se construit avec le dernier cache, ou à
+défaut avec les données déjà suivies dans le dépôt, au lieu d'échouer (demande du propriétaire, 2027-01-01 : quatre versions avaient buté
 sur une panne de data.public.lu). Tout se décide ici, **avant** de régénérer :
 les actifs dérivent les uns des autres, et un téléchargement qui échouerait à
 mi-chemin mêlerait des fichiers neufs et anciens.
@@ -18,6 +20,7 @@ ou ne rend pas ce qu'on attend d'elle. Tout autre code est une erreur de
 programme, et doit arrêter le build : elle n'a rien d'une panne.
 """
 
+import argparse
 import sys
 import time
 
@@ -71,7 +74,9 @@ def precharger(liste, essais=ESSAIS, pause=PAUSE):
 
 
 def main():
-    manque = precharger(sources())
+    options = argparse.ArgumentParser()
+    options.add_argument("--essais", type=int, default=ESSAIS)
+    manque = precharger(sources(), essais=options.parse_args().essais)
     if manque is None:
         print("Toutes les sources sont là.")
         return 0
