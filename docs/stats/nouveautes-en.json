@@ -60,14 +60,14 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
-     "alt": "Three Zuelwuert screens side by side, in French. 1. Fifth right answer: a blue drop rises from the word towards the small tube at the top of the screen. 2. The drop has landed and the level in the tube has risen in light blue. 3. The end of the game, 9 out of 10 and two stars: the gauge partly filled, “+3 points” and “5 more points until a rare card”.",
-     "legende": "A drop for every star, and the exact count at the end of the game."
+     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+     "alt": "Animation of Zuelwuert, in French, with a close-up of the small tube on the right. 1. Fifth right answer: a blue drop rises from the word to the tube, and the level goes up in light blue. 2. Sixth right answer: the tube quivers and bubbles rise. 3. The end of the game, 9 out of 10 and two stars: three drops fall into the gauge one by one, and the text goes from “8 more points until a rare card” to “5 more points”.",
+     "legende": "A drop for every star, then a drop for every point at the end of the game."
     }
    ],
-   "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
-   "image_alt": "Three Zuelwuert screens side by side, in French. 1. Fifth right answer: a blue drop rises from the word towards the small tube at the top of the screen. 2. The drop has landed and the level in the tube has risen in light blue. 3. The end of the game, 9 out of 10 and two stars: the gauge partly filled, “+3 points” and “5 more points until a rare card”.",
-   "image_legende": "A drop for every star, and the exact count at the end of the game.",
+   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+   "image_alt": "Animation of Zuelwuert, in French, with a close-up of the small tube on the right. 1. Fifth right answer: a blue drop rises from the word to the tube, and the level goes up in light blue. 2. Sixth right answer: the tube quivers and bubbles rise. 3. The end of the game, 9 out of 10 and two stars: three drops fall into the gauge one by one, and the text goes from “8 more points until a rare card” to “5 more points”.",
+   "image_legende": "A drop for every star, then a drop for every point at the end of the game.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
   },
   {

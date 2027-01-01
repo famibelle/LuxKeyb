@@ -45,8 +45,8 @@
     ],
     "images": [
       {
-        "alt": "Três ecrãs de Zuelwuert lado a lado, em francês. 1. Quinta resposta certa: uma gota azul sobe da palavra encontrada para o pequeno tubo no topo do ecrã. 2. A gota chegou e o nível do tubo subiu em azul-claro. 3. O fim do jogo, 9 em 10 e duas estrelas: a barra cheia em parte, «+3 pontos» e «Faltam 5 pontos para uma carta rara».",
-        "legende": "Uma gota por cada estrela e a conta certa no fim do jogo."
+        "alt": "Animação de Zuelwuert, em francês, com o pequeno tubo em grande plano à direita. 1. Quinta resposta certa: uma gota azul sobe da palavra até ao tubo, e o nível sobe em azul-claro. 2. Sexta resposta certa: o tubo estremece e sobem bolhas. 3. O fim do jogo, 9 em 10 e duas estrelas: três gotas caem uma a uma na barra, e o texto passa de «Faltam 8 pontos para uma carta rara» a «Faltam 5 pontos».",
+        "legende": "Uma gota por cada estrela, depois uma gota por cada ponto no fim do jogo."
       }
     ]
   },
