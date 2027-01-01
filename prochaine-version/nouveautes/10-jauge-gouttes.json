@@ -1,23 +1,23 @@
 {
-  "branche": "claude/upbeat-cray-4va064",
+  "branche": "main",
   "points": [
     {
       "section": "nouveautes",
       "fr": {
         "titre": "Une goutte pour chaque mot trouvé, dans tous les jeux",
-        "texte": "une goutte bleue quitte le mot et tombe dans le petit tube, en haut de l'écran. Le bleu clair montre les points que vous aurez en finissant la partie. Dans Wuertlück, Zuelwuert et Ouerwuert, il faut trouver du premier coup."
+        "texte": "une goutte bleue quitte le mot et tombe dans le petit tube, en haut de l'écran. Le bleu clair montre les points que vous aurez en finissant la partie. Dans Wuertlück, Zuelwuert et Ouerwuert, la goutte ne part que si vous trouvez du premier coup."
       },
       "en": {
         "titre": "A drop for every word you find, in every game",
-        "texte": "A blue drop leaves the word and falls into the small tube at the top of the screen. The light blue shows the points you will earn by finishing the game. In Wuertlück, Zuelwuert and Ouerwuert, you need to get it right first time."
+        "texte": "A blue drop leaves the word and falls into the small tube at the top of the screen. The light blue shows the points you will earn by finishing the game. In Wuertlück, Zuelwuert and Ouerwuert, the drop only falls if you get it right first time."
       },
       "de": {
         "titre": "Ein Tropfen für jedes gefundene Wort, in allen Spielen",
-        "texte": "Ein blauer Tropfen löst sich vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden. In Wuertlück, Zuelwuert und Ouerwuert zählt der erste Versuch."
+        "texte": "Ein blauer Tropfen löst sich vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden. In Wuertlück, Zuelwuert und Ouerwuert löst sich der Tropfen nur, wenn Sie es beim ersten Versuch schaffen."
       },
       "pt": {
         "titre": "Uma gota por cada palavra encontrada, em todos os jogos",
-        "texte": "Uma gota azul sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo. No Wuertlück, no Zuelwuert e no Ouerwuert, é preciso acertar à primeira."
+        "texte": "Uma gota azul sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo. No Wuertlück, no Zuelwuert e no Ouerwuert, a gota só cai se acertar à primeira."
       }
     },
     {
@@ -37,25 +37,6 @@
       "pt": {
         "titre": "Os seus pontos contam-se gota a gota",
         "texte": "No fim de cada jogo, caem um a um na barra, e pode ler quantos faltam para a sua próxima carta rara."
-      }
-    },
-    {
-      "section": "ameliorations",
-      "fr": {
-        "titre": "Une goutte qu'on ne peut plus manquer",
-        "texte": "plus grande, elle se pose un instant sur le mot avant de s'envoler vers le tube."
-      },
-      "en": {
-        "titre": "A drop you can't miss",
-        "texte": "It is bigger, and rests on the word for a moment before flying to the tube."
-      },
-      "de": {
-        "titre": "Ein Tropfen, der ins Auge fällt",
-        "texte": "Er ist größer und ruht einen Moment auf dem Wort, bevor er zum Rohr fliegt."
-      },
-      "pt": {
-        "titre": "Uma gota que salta à vista",
-        "texte": "É maior e pousa um instante na palavra antes de voar para o tubo."
       }
     }
   ],

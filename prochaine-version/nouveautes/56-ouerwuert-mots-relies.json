@@ -4,19 +4,19 @@
     {
       "section": "nouveautes",
       "fr": {
-        "titre": "Ouerwuert vous montre qui dit quoi",
+        "titre": "Touchez un mot, sa traduction s'éclaire",
         "texte": "une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans la traduction. Touchez un mot français, et le mot luxembourgeois s'éclaire à son tour. Les mots se répondent quand l'application est en français, en luxembourgeois ou en portugais."
       },
       "en": {
-        "titre": "Ouerwuert shows you which word is which",
+        "titre": "Tap a word and its translation lights up",
         "texte": "Once you have found the sentence, tap a word: its match lights up in the French translation, and the other way round. This works when the app is in French, Luxembourgish or Portuguese."
       },
       "de": {
-        "titre": "Ouerwuert zeigt, welches Wort was bedeutet",
+        "titre": "Tippen Sie auf ein Wort, und seine Übersetzung leuchtet auf",
         "texte": "Haben Sie den Satz gefunden, tippen Sie auf ein Wort: Seine Entsprechung leuchtet in der französischen Übersetzung auf, und umgekehrt. Das geht, wenn die App auf Französisch, Luxemburgisch oder Portugiesisch eingestellt ist."
       },
       "pt": {
-        "titre": "O Ouerwuert mostra que palavra diz o quê",
+        "titre": "Toque numa palavra e a tradução ilumina-se",
         "texte": "Depois de encontrar a frase, toque numa palavra: a equivalente ilumina-se na tradução francesa, e vice-versa. Funciona quando a aplicação está em francês, luxemburguês ou português."
       }
     },
@@ -28,11 +28,11 @@
       },
       "en": {
         "titre": "The next sentence comes by itself",
-        "texte": "After you find a sentence in Ouerwuert, you have 20 seconds to read it again. Listening to it again restarts the count."
+        "texte": "After you find a sentence in Ouerwuert, you have 20 seconds to read it again. Tapping a word or listening to the sentence again restarts the count."
       },
       "de": {
         "titre": "Der nächste Satz kommt von selbst",
-        "texte": "Nach einem gefundenen Satz in Ouerwuert haben Sie 20 Sekunden, um ihn noch einmal zu lesen. Wenn Sie ihn erneut anhören, beginnt die Zeit von vorn."
+        "texte": "Nach einem gefundenen Satz in Ouerwuert haben Sie 20 Sekunden, um ihn noch einmal zu lesen. Wenn Sie ein Wort antippen oder den Satz erneut anhören, beginnt die Zeit von vorn."
       },
       "pt": {
         "titre": "A frase seguinte chega sozinha",
