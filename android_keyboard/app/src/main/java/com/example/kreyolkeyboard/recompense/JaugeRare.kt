@@ -88,8 +88,27 @@ object JaugeRare {
      * Ce qu'une partie en cours rapportera si elle se finit, avec les
      * [etoiles] déjà assurées : jamais plus que ce que le jour accepte encore.
      */
-    fun promis(etat: Etat, cle: String, etoiles: Int): Int =
-        pointsPour(cle, etoiles).coerceAtMost((PLAFOND_DU_JOUR - etat.duJour).coerceAtLeast(0))
+    fun promis(etat: Etat, cle: String, etoiles: Int): Int = plafonner(etat, pointsPour(cle, etoiles))
+
+    /** [points], dans la limite de ce que le jour accepte encore. */
+    fun plafonner(etat: Etat, points: Int): Int =
+        points.coerceIn(0, (PLAFOND_DU_JOUR - etat.duJour).coerceAtLeast(0))
+
+    /**
+     * Ce que promet une grille où [trouves] mots sur [total] sont trouvés :
+     * sa part de la seule étoile qu'une grille finie donne toujours. Les
+     * autres dépendent des fautes à venir, et arrivent avec le dernier mot.
+     */
+    fun promisDeGrille(cle: String, trouves: Int, total: Int): Int = part(pointsPour(cle, 1), trouves, total)
+
+    /** La part de [points] acquise à [trouves] mots sur [total]. */
+    fun part(points: Int, trouves: Int, total: Int): Int = if (total <= 0) 0 else points * trouves / total
+
+    /** Ce qu'une partie va verser, à partir de [etat] ; [sources] dit d'où vient chaque point. */
+    fun gain(etat: Etat, sources: List<Int>): Gain {
+        val comptes = plafonner(etat, sources.size)
+        return Gain(etat, sources.take(comptes), retenus = comptes < sources.size)
+    }
 
     /**
      * Ce qu'une partie finie a versé : la jauge d'[avant], et la source de

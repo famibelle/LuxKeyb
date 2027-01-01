@@ -495,6 +495,9 @@ class TableOuerwuertTest {
     fun laPhraseSuivanteArriveSeule() {
         ouvrir(); poserDesPhrasesReliees(2)
         jouerJuste()
+        // La goutte tombe d'abord : ses images avancent l'horloge du test, et fausseraient le compte.
+        attendre(3_000)
+        appeler("relancerLeCompte")
         attendre(5_000)
         assertEquals(0.25f, fond.part, 0.06f)
         attendre(9_000)

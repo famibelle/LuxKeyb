@@ -9,12 +9,12 @@ publie la version aussitôt.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
-| `10-jauge-gouttes` | `claude/upbeat-cray-4va064` | oui, à relire par Medhi | animée |
+| `10-jauge-gouttes` | `main` (5a019df3) | oui, français validé par Medhi | animée |
 | `30-partage-carte` | `main` (PR #42) | oui | animée |
 | `40-aide-icone` | `claude/modest-babbage-y8b863` | oui | sans |
 | `50-voyage` | `main` (b819245b) | oui, français validé par Medhi | animée |
 | `55-ouerwuert-glisser` | `main` (PR #44) | oui, français validé par Medhi | animée |
-| `56-ouerwuert-mots-relies` | `main` (PR #45) | oui, à relire par Medhi | animée |
+| `56-ouerwuert-mots-relies` | `main` (PR #45) | oui, français validé par Medhi | animée |
 | `60-phrases` | `main` (589316fe, 18a7f4f8) | oui, français validé par Medhi | sans |
 
 La secousse par saison (84.4.0), le bouton « Passer » d'Ouerwuert (84.5.0) et les
@@ -22,12 +22,10 @@ feux d'artifice (84.6.0) n'y sont pas : ils sont entrés dans `main` avec leur p
 carte y était déjà : ces versions le livrent sans l'annoncer, la fiche `30`
 l'annoncera.
 
-Restent à fusionner : `claude/upbeat-cray-4va064`, `claude/modest-babbage-y8b863` et
-`claude/kind-johnson-v8bj12` (sans fiche encore). La session du voyage les a essayées
-ensemble dans la nuit du 1er au 2 janvier 2027 : aucun conflit, suite verte avec les
-retouches ci-dessous. `kind-johnson` a avancé depuis (6c4b10e5) : essai à refaire.
-La goutte de la jauge avance l'horloge d'un test d'Ouerwuert : appliquer
-`apres-fusion.patch` une fois les branches réunies.
+Restent à fusionner : `claude/modest-babbage-y8b863` et `claude/kind-johnson-v8bj12`
+(sans fiche encore). La session du voyage les a essayées avec le reste dans la nuit du
+1er au 2 janvier 2027 : aucun conflit, suite verte avec les retouches ci-dessous.
+`kind-johnson` a avancé depuis (6c4b10e5) : essai à refaire.
 
 Numéro proposé : **85.0.0**. Une pièce commune à tous les jeux monte le premier
 nombre d'un cran, une seule fois, quel que soit le nombre de jeux touchés.

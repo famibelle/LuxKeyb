@@ -45,6 +45,8 @@ import com.example.kreyolkeyboard.cloze.ClozeData
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.recompense.Combo
 import com.example.kreyolkeyboard.recompense.Etoiles
+import com.example.kreyolkeyboard.recompense.JaugeEnJeu
+import com.example.kreyolkeyboard.recompense.JaugeRare
 import com.example.kreyolkeyboard.recompense.JaugeCombo
 import com.example.kreyolkeyboard.stt.ReseauDictee
 import com.example.kreyolkeyboard.table.BarreDeNiveaux
@@ -85,6 +87,8 @@ class OuerwuertFragment : Fragment() {
         var bilanFerme = false
         var etoiles = 0
         var record = false
+        /** Ce que la partie finie a versé dans la jauge des cartes rares. */
+        var gain: JaugeRare.Gain? = null
         var bouquet = 0
         var enAttente = false
         var demande = 0
@@ -104,6 +108,7 @@ class OuerwuertFragment : Fragment() {
     private lateinit var tvScore: TextView
     private lateinit var perles: Perles
     private lateinit var jauge: JaugeCombo
+    private lateinit var jaugeRare: JaugeEnJeu
     private lateinit var tapis: LinearLayout
     /** Le tapis des tuiles : [tapis] lui-même, sauf sur une tablette couchée. */
     private lateinit var tapisChoix: LinearLayout
@@ -158,12 +163,14 @@ class OuerwuertFragment : Fragment() {
         }
 
         boutonCarnet = Pochette.bouton(this, couleurJeu, petit = true)
-        colonne.addView(TableDeJeu.enTete(
+        val barreDuHaut = TableDeJeu.enTete(
             ctx, "🎧 Ouerwuert", couleurJeu, boutonCarnet,
             regles = { TableDeJeu.montrerRegles(ctx, texteDesRegles()) },
             nouvelle = { nouvellePartie() },
             retour = SettingsActivity.retourAuHub(this)
-        ))
+        )
+        jaugeRare = JaugeEnJeu(this, barreDuHaut)
+        colonne.addView(barreDuHaut)
 
         barreNiveaux = BarreDeNiveaux.creer(ctx) { niveau ->
             if (niveau != memoire.difficulte || memoire.finie) {
@@ -365,7 +372,9 @@ class OuerwuertFragment : Fragment() {
             finie = false
             bilanFerme = false
             bouquet = 0
+            gain = null
         }
+        jaugeRare.nouvelle()
         Pochette.rafraichir(boutonCarnet, requireContext())
         if (tirees.isEmpty()) {
             // Un actif absent se dit : pas de phrases de secours, qui feraient
@@ -397,6 +406,7 @@ class OuerwuertFragment : Fragment() {
     private fun reprendre() {
         marquerLeNiveau()
         Pochette.rafraichir(boutonCarnet, requireContext())
+        if (!memoire.finie) jaugeRare.reprendre(pointsPromis())
         peindre()
         jauge.montrer(memoire.combo, anime = false, annonces = memoire.annonces)
         if (memoire.finie) {
@@ -947,7 +957,15 @@ class OuerwuertFragment : Fragment() {
         jauge.montrer(memoire.combo, anime(ctx), memoire.annonces)
         Sensations.jouer(tapis, geste)
         feter(ctx, memoire.combo.points - avant)
+        if (duPremierCoup) jaugeRare.avancer(pointsPromis(), Gerbe.ENVOL) {
+            Gerbe.boite((0 until ligne.childCount - 1).map { ligne.getChildAt(it) })
+        }
     }
+
+    /** Ce que la partie promet à la jauge des cartes rares, avec les étoiles déjà assurées. */
+    private fun pointsPromis() = JaugeRare.pointsPour(
+        BarreDeNiveaux.cle(PREFIXE, memoire.difficulte), Etoiles.pour(memoire.score, memoire.phrases.size)
+    )
 
     /** Un autre mot de la phrase, que sa carte saura traduire sous cette forme. */
     private fun carteEnPlus(ctx: Context, p: Phrase): String? = Combo.carteEnPlus(
@@ -998,7 +1016,10 @@ class OuerwuertFragment : Fragment() {
         memoire.bouquet = Etoiles.bouquet(memoire.combo.serie)
         memoire.combo = memoire.combo.copy(points = memoire.combo.points + memoire.bouquet)
         memoire.etoiles = Etoiles.pour(memoire.score, partie.size)
-        memoire.record = Etoiles.noter(ctx, BarreDeNiveaux.cle(PREFIXE, memoire.difficulte), memoire.etoiles)
+        val cle = BarreDeNiveaux.cle(PREFIXE, memoire.difficulte)
+        memoire.gain = jaugeRare.finir(JaugeRare.sources(cle, memoire.etoiles)) {
+            memoire.record = Etoiles.noter(ctx, cle, memoire.etoiles)
+        }
         marquerLeNiveau()
         jauge.montrer(memoire.combo, anime = false)
         btnSuite.visibility = View.GONE
@@ -1022,6 +1043,7 @@ class OuerwuertFragment : Fragment() {
         val total = memoire.phrases.size
         val reconstituees = memoire.etats.count { it != Perles.Etat.A_VENIR }
         fermerLeBilan()
+        jaugeRare.relacher()
         proposerDeRejouer()
         val lignes = mutableListOf(when {
             score == total -> getString(R.string.score_sans_faute, score, total)
@@ -1048,6 +1070,8 @@ class OuerwuertFragment : Fragment() {
             ),
             badgeRecord = true,
             confettis = memoire.etoiles >= 1,
+            gain = memoire.gain,
+            gainNiveau = getString(memoire.difficulte.label),
             rejouer = { if (isAdded) nouvellePartie() }
         )
         bilan = dialogue
