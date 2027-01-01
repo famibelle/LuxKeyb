@@ -75,7 +75,7 @@ class CacheSonsTest {
     @Test
     fun leTresGrandCacheTientDansLePlafond() {
         val dir = tmp.newFolder()
-        // 700 sons de 40 Ko : 28 Mo, au-dessus des 20 Mo.
+        // 700 sons de 40 Ko : 28 Mo, au-dessus des 10 Mo.
         repeat(700) { fichier(dir, "s$it", 40 * 1024, 1_000_000L + it * 1000L) }
         CacheSons.elaguer(dir, CacheSons.PLAFOND)
         val reste = dir.listFiles()!!

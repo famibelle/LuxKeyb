@@ -1,9 +1,75 @@
 {
- "genere_le": "2026-12-29",
- "derniere_version": "82.0.0",
- "derniere_date": "2026-12-29",
+ "genere_le": "2027-01-01",
+ "derniere_version": "83.0.1",
+ "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "83.0.1",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The “Leitner box” is now called the “Review box”",
+       "texte": "Its name tells you straight away what it is for. Your cards and compartments stay the same."
+      },
+      {
+       "titre": "The help explains the method",
+       "texte": "The cards you know well come back less and less often."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
+  },
+  {
+   "version": "83.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Your gauge fills up while you play Zuelwuert",
+       "texte": "Each time you secure a star, a drop leaves the word and falls into the small tube at the top of the screen. The light blue shows the points you will earn by finishing the game."
+      },
+      {
+       "titre": "Every right answer shows",
+       "texte": "Between two stars, the tube quivers and bubbles rise."
+      },
+      {
+       "titre": "You can see where your points come from",
+       "texte": "At the end of the game, each point falls into the gauge drop by drop, and you can read how many are still missing before your next rare card."
+      },
+      {
+       "titre": "A full gauge is there to be enjoyed",
+       "texte": "It stays full until your pack opens."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+     "alt": "Animation of Zuelwuert, in French, with a close-up of the small tube on the right. 1. Fifth right answer: a blue drop rises from the word to the tube, and the level goes up in light blue. 2. Sixth right answer: the tube quivers and bubbles rise. 3. The end of the game, 9 out of 10 and two stars: three drops fall into the gauge one by one, and the text goes from “8 more points until a rare card” to “5 more points”.",
+     "legende": "A drop for every star, then a drop for every point at the end of the game."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+   "image_alt": "Animation of Zuelwuert, in French, with a close-up of the small tube on the right. 1. Fifth right answer: a blue drop rises from the word to the tube, and the level goes up in light blue. 2. Sixth right answer: the tube quivers and bubbles rise. 3. The end of the game, 9 out of 10 and two stars: three drops fall into the gauge one by one, and the text goes from “8 more points until a rare card” to “5 more points”.",
+   "image_legende": "A drop for every star, then a drop for every point at the end of the game.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
+  },
   {
    "version": "82.0.0",
    "date": "2026-12-29",
@@ -191,90 +257,6 @@
    "image_alt": "Three screens side by side. 1. The end of a game of Fuedem, three stars, and a bar that is almost full: “3 more points until a rare card”. 2. A pack opened on a rare card with a silver frame, Monolog, monologue. 3. A pack opened on a very rare card with a gold frame, Skrupel, scruple.",
    "image_legende": "The gauge fills up with every game, then the rare card arrives in your pack.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
-  },
-  {
-   "version": "80.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "Fuedem: “Easy” no longer asks for rare words",
-       "texte": "Nearly all the words to find are the ones you learn first, and a few everyday words fill up the slate."
-      },
-      {
-       "titre": "Fuedem now has three real levels",
-       "texte": "“Normal” opens up to everyday words, and “Hard” is the only one to ask for rare words."
-      },
-      {
-       "titre": "A six-letter slate can appear on “Easy”",
-       "texte": "It leaves room to hide more words you know."
-      },
-      {
-       "titre": "Your finds always count",
-       "texte": "If you link a rare word that was not asked for, it still joins your collection."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
-     "alt": "Three Fuedem screens side by side, almost finished: only the longest word is left. 1. On Easy, six letters on the slate; och, Ochs and Sonn have been found. 2. On Normal, six letters; rau, aner, Raum and Mauer have been found. 3. On Hard, seven letters; rar, Rent, Tape, Trap and Pater have been found.",
-     "legende": "Fuedem on Easy, Normal and Hard. Can you find the last word on each slate?"
-    }
-   ],
-   "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
-   "image_alt": "Three Fuedem screens side by side, almost finished: only the longest word is left. 1. On Easy, six letters on the slate; och, Ochs and Sonn have been found. 2. On Normal, six letters; rau, aner, Raum and Mauer have been found. 3. On Hard, seven letters; rar, Rent, Tape, Trap and Pater have been found.",
-   "image_legende": "Fuedem on Easy, Normal and Hard. Can you find the last word on each slate?",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
-  },
-  {
-   "version": "79.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "Kräizwuert and Wuertplaz: “Easy” really is easy",
-       "texte": "About eight words out of ten are the ones you learn first."
-      },
-      {
-       "titre": "In these two games, each level prepares you for the next",
-       "texte": "“Normal” adds everyday words, “Hard” keeps a few simple words and slips in some rarer ones."
-      },
-      {
-       "titre": "Their rare cards are won on “Hard”",
-       "texte": "That is where they now hide."
-      },
-      {
-       "titre": "The other games stay the same",
-       "texte": "You will find the same words in them as before."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
-     "alt": "Three Wuertplaz screens side by side, each with an empty grid and the list of words to place. 1. On Easy, seven words, including Bus, Kand and kleng. 2. On Normal, ten words, including Schal, Gare and Taxi. 3. On Hard, thirteen words, including Geld, but also Gilet, Tratt and Lira.",
-     "legende": "Wuertplaz on Easy, Normal and Hard."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
-   "image_alt": "Three Wuertplaz screens side by side, each with an empty grid and the list of words to place. 1. On Easy, seven words, including Bus, Kand and kleng. 2. On Normal, ten words, including Schal, Gare and Taxi. 3. On Hard, thirteen words, including Geld, but also Gilet, Tratt and Lira.",
-   "image_legende": "Wuertplaz on Easy, Normal and Hard.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
   }
  ]
 }

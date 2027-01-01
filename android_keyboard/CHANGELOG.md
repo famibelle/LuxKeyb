@@ -9,6 +9,53 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [84.1.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **Au Buergbrennen, le printemps arrive avec les lampions** : sur les cartes gagnées ce jour-là (le 14 février cette année), des promeneurs traversent le décor d'hiver, un lampion de papier à la main. Derrière eux, la neige fond et les perce-neige sortent de terre.
+- **Sur l'eau, le cortège prend la barque** : à Esch-sur-Sûre, au Mullerthal et au Haff Réimech, les lampions brillent dans l'eau, et des fleurs flottent derrière les barques.
+- **Jouez avec les lampions** : secouez le téléphone, ils se balancent et les pétales s'envolent. Penchez-le, ils penchent avec lui.
+
+## [84.0.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **Un nouveau jeu, Sazmix** : écoutez une vraie phrase en luxembourgeois, puis touchez ses mots pour les remettre dans l'ordre. Il y a dix phrases par partie, de 5 à 9 mots selon le niveau.
+- **On corrige sans tout recommencer** : si la phrase n'est pas encore bonne, les mots mal placés passent en orange. Reprenez-les, les autres restent à leur place.
+- **Une carte pour chaque phrase réussie** : sa traduction s'affiche, et un de ses mots rejoint votre carnet.
+- **Révisez à l'oreille** : dans la Boîte de révision, touchez 🔊 en haut de l'écran. Le mot se fait entendre au lieu de s'écrire, et c'est à vous de retrouver son sens.
+
+### ✨ Améliorations
+
+- **Sazmix se joue aussi sans connexion** : quand la phrase ne peut pas s'entendre, sa traduction la remplace.
+- **Moins de place sur votre téléphone** : les sons déjà écoutés, gardés pour se réentendre sans réseau, prennent 10 Mo au plus, au lieu de 20.
+
+## [83.1.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **Passez du jour à la nuit d'un toucher** : sur la carte de votre voyage, touchez la lune et il fait jour, touchez le soleil et la nuit tombe. La carte retrouve ensuite la vraie heure au prochain lever ou à la prochaine tombée du jour.
+- **La lune de ce soir est sur votre carte** : croissant, quartier ou pleine lune, l'icône montre la lune telle qu'elle est aujourd'hui.
+
+### ✨ Améliorations
+
+- **Des nuits plus claires** : la forêt, les rivières et les noms des lieux se voient bien, même le soir.
+- **Les neuf ponts enjambent bien leur rivière** : les cours d'eau ont été redessinés pour passer droit dessous.
+- **L'eau coule pour de vrai** : le courant suit chaque boucle, sous les arbres et sous les ponts. Le lac du Stauséi est plus grand, et la cascade du Schéissendëmpel a maintenant ses rochers et son bassin.
+- **De vrais bateaux** : la péniche de la Moselle a ses cales en bois, sa cabine et son drapeau, et le bateau du Stauséi fait le tour du lac.
+
+### 🐛 Corrections
+
+- **Les vers luisants restent à leur place** : la nuit, ils ne sautent plus d'un endroit à l'autre.
+
+## [83.0.1] - 2027-01-01
+
+### ✨ Améliorations
+
+- **La « Boîte de Leitner » s'appelle maintenant « Boîte de révision »** : son nom dit tout de suite à quoi elle sert. Vos cartes et vos casiers ne changent pas.
+- **L'aide explique la méthode** : les cartes que vous savez bien reviennent de moins en moins souvent.
+
 ## [83.0.0] - 2027-01-01
 
 ### ✨ Nouveautés
@@ -121,7 +168,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### ✨ Nouveautés
 
-- **Chaque bête a sa saison sur la carte du voyage** : l'hirondelle s'en va au début d'octobre et revient en avril, le machaon et la demoiselle ne volent que de mai à septembre. La buse et le martin-pêcheur, eux, restent toute l'année : l'hiver n'est jamais vide.
+- **Chaque animal a sa saison sur la carte du voyage** : l'hirondelle s'en va au début d'octobre et revient en avril, le machaon et la demoiselle ne volent que de mai à septembre. La buse et le martin-pêcheur, eux, restent toute l'année : l'hiver n'est jamais vide.
 - **Les grues traversent la carte à l'automne** : du 10 octobre au 25 novembre, une volée passe en formation dans le ciel, de temps en temps, et s'en va.
 - **Les vers luisants éclairent les nuits de mai à septembre** : le reste de l'année, ce sont les lanternes et les fenêtres allumées qui éclairent la carte.
 
@@ -139,7 +186,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### ✨ Nouveautés
 
-- **Cinq bêtes du pays sur la carte du voyage** : une par région, chacune chez elle. La buse tourne au-dessus des champs du Guttland, le martin-pêcheur file au ras de la rivière du Mëllerdall puis va se poser, la demoiselle tient sa place en l'air au bord du Stauséi, le machaon monte et descend sur les coteaux de la Moselle, l'hirondelle sabre l'air au-dessus du Minett et des toits de la ville. La nuit, elles dorment.
+- **Cinq animaux du pays sur la carte du voyage** : un par région, chacun chez lui. La buse tourne au-dessus des champs du Guttland, le martin-pêcheur file au ras de la rivière du Mëllerdall puis va se poser, la demoiselle tient sa place en l'air au bord du Stauséi, le machaon monte et descend sur les coteaux de la Moselle, l'hirondelle sabre l'air au-dessus du Minett et des toits de la ville. La nuit, ils dorment.
 - **La forêt est enfin une forêt** : dense, la canopée fermée, comme celles d'ici. Le sentier, l'eau et les noms de lieux gardent leur place au clair.
 
 ## [78.0.0] - 2026-12-28

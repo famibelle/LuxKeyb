@@ -4,7 +4,7 @@ import com.example.kreyolkeyboard.carnet.Saison
 import java.util.Calendar
 
 /**
- * Le calendrier de la carte : quelle bête vole aujourd'hui.
+ * Le calendrier de la carte : quel animal vole aujourd'hui.
  *
  * Chaque espèce a sa saison, et elle est connue : c'est ce qui sépare une
  * carte vivante d'un décor. L'hirondelle part en octobre et revient en avril,
@@ -21,8 +21,8 @@ import java.util.Calendar
  */
 internal object Calendrier {
 
-    /** Les bêtes de la carte, et leur saison. */
-    enum class Bete {
+    /** Les animaux de la carte, et leur saison. */
+    enum class Animal {
         /** La buse variable (*Bussar*) : sédentaire, visible toute l'année. */
         BUSE,
 
@@ -77,15 +77,15 @@ internal object Calendrier {
         else -> Saison.HIERSCHT
     }
 
-    /** Cette bête vole-t-elle aujourd'hui ? */
-    fun vole(bete: Bete): Boolean {
+    /** Cet animal vole-t-il aujourd'hui ? */
+    fun vole(animal: Animal): Boolean {
         val m = mois()
         val j = jour()
-        return when (bete) {
-            Bete.BUSE, Bete.AISVULL -> true
-            Bete.SCHMUEWEL -> m in 4..9 || (m == 10 && j <= 10)
-            Bete.PAIPERLEK, Bete.JOFFER, Bete.VER_LUISANT -> m in 5..9
-            Bete.KRANECH -> (m == 10 && j >= 10) || (m == 11 && j <= 25)
+        return when (animal) {
+            Animal.BUSE, Animal.AISVULL -> true
+            Animal.SCHMUEWEL -> m in 4..9 || (m == 10 && j <= 10)
+            Animal.PAIPERLEK, Animal.JOFFER, Animal.VER_LUISANT -> m in 5..9
+            Animal.KRANECH -> (m == 10 && j >= 10) || (m == 11 && j <= 25)
         }
     }
 }

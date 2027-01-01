@@ -53,17 +53,17 @@ import android.graphics.RectF
  *
  * Chaque silhouette tient dans un **carré de cent unités centré sur
  * l'origine**, et [chemin] la met à l'échelle de la fenêtre. Ce qui se pose
- * (une bête, un bâtiment, un véhicule) touche le sol à y = 47 ; ce qui vole,
+ * (un animal, un bâtiment, un véhicule) touche le sol à y = 47 ; ce qui vole,
  * nage ou flotte (un oiseau, un poisson, un symbole) est centré.
  *
  * La silhouette est **pleine** : aucun trait intérieur, tout le détail est
  * dans le contour, comme dans les banques d'images qui ont servi de modèle.
  * Un trou ne reste que s'il dessine quelque chose (les vitres du bus, le
  * « ! » du panneau, la porte d'une maison) ; le générateur comble les autres,
- * l'œil d'une bête ou une pastille de couleur. Le remplissage est en
+ * l'œil d'un animal ou une pastille de couleur. Le remplissage est en
  * `EVEN_ODD`, ce qui suffit à creuser ces trous.
  *
- * **Un profil regarde à droite.** Tout ce qui a une tête ou un nez, bête ou
+ * **Un profil regarde à droite.** Tout ce qui a une tête ou un nez, animal ou
  * véhicule, regarde ou roule vers la droite (propriétaire, 2026-10-30) : le
  * générateur retourne les silhouettes qui regardaient à gauche. Un meuble de
  * face n'est pas concerné.

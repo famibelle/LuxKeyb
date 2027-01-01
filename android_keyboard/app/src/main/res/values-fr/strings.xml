@@ -171,7 +171,7 @@
     <string name="serie_niveau_a1_theme">Niveau A1 · %1$s</string>
     <string name="serie_niveau_a2">Niveau A2</string>
     <string name="serie_niveau_a2_theme">Niveau A2 · %1$s</string>
-    <string name="serie_jeux">Les huit jeux</string>
+    <string name="serie_jeux">Les neuf jeux</string>
     <string name="serie_paysages">Les paysages</string>
     <string name="series_resume">%1$d emplacements remplis sur %2$d. Une série est complète quand chaque emplacement porte sa carte.</string>
     <string name="serie_progression">%1$d / %2$d</string>
@@ -222,7 +222,7 @@
     <string name="album_carte_precedente">Carte précédente</string>
     <string name="album_carte_suivante">Carte suivante</string>
     <string name="carnet_vide">Le carnet est vide.</string>
-    <string name="carnet_vide_explication">Chaque mot gagné dans l\'un des huit jeux devient une carte et vient s\'ajouter ici. Trouvez un mot, devinez-en un, écrivez-en un : la première carte est à une partie d\'ici.</string>
+    <string name="carnet_vide_explication">Chaque mot gagné dans l\'un des neuf jeux devient une carte et vient s\'ajouter ici. Trouvez un mot, devinez-en un, écrivez-en un : la première carte est à une partie d\'ici.</string>
     <string name="carnet_mots_dans">%1$s dans %2$s</string>
     <plurals name="mots">
         <item quantity="one">%d mot</item>
@@ -337,7 +337,7 @@
     <string name="sa_rejouer_2">Rejouer à %1$s</string>
     <string name="sa_votre_dernier_jeu">Votre dernier jeu</string>
     <string name="sa_choisir_un_jeu">Choisir un jeu</string>
-    <string name="sa_sept_jeux_pour_apprendre_les">Huit jeux pour apprendre les mots</string>
+    <string name="sa_sept_jeux_pour_apprendre_les">Neuf jeux pour apprendre les mots</string>
     <string name="sa_en_francais_3">en français : %1$s</string>
     <string name="sa_fini_le_trait_rouge_sous">"🔤  Fini le trait rouge sous vos mots"</string>
     <string name="sa_la_correction_orthographique_est_coupee">La correction orthographique est désactivée dans Android. Réactivez-la pour que vos mots luxembourgeois soient reconnus partout.</string>
@@ -455,7 +455,7 @@
     <string name="sa_le_bouton_en_bas_gauche">Le bouton « 123 » en bas à gauche du clavier bascule vers les chiffres et symboles usuels. La ponctuation de base (virgule, point, apostrophe) reste accessible directement sur le clavier alphabétique.</string>
     <string name="sa_mode_chiffres_et_symboles">Mode chiffres et symboles</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Jeux de vocabulaire</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Huit jeux, réunis dans l\'onglet Spiller, font travailler le luxembourgeois en s\'amusant :\n\n• 🎲 Wuertsich : retrouver les mots cachés dans une grille.\n• 🔤 Wuertmix : remettre les lettres d\'un mot dans l\'ordre.\n• 🟩 Wuertriet : deviner un mot de 5 lettres en 6 essais.\n• 📝 Wuertlück : compléter une vraie phrase à laquelle il manque un mot.\n• 🔢 Zuelwuert : écrire en lettres les nombres de 0 à 100.\n• 🧩 Kräizwuert : des mots croisés, avec les définitions en français.\n• 🔡 Wuertplaz : caser dans une grille vide les mots donnés en liste, sans aucune définition.\n• 🧵 Fuedem : relier d\'un trait des lettres posées en rond pour écrire les mots cachés.\n\nChaque mot gagné rejoint votre carnet, et la 📚 Boîte de Leitner vous le fait réviser à intervalles de plus en plus longs, jusqu\'à ce qu\'il soit acquis.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Neuf jeux, réunis dans l\'onglet Spiller, font travailler le luxembourgeois en s\'amusant :\n\n• 🎲 Wuertsich : retrouver les mots cachés dans une grille.\n• 🔤 Wuertmix : remettre les lettres d\'un mot dans l\'ordre.\n• 🟩 Wuertriet : deviner un mot de 5 lettres en 6 essais.\n• 📝 Wuertlück : compléter une vraie phrase à laquelle il manque un mot.\n• 🔢 Zuelwuert : écrire en lettres les nombres de 0 à 100.\n• 🧩 Kräizwuert : des mots croisés, avec les définitions en français.\n• 🔡 Wuertplaz : caser dans une grille vide les mots donnés en liste, sans aucune définition.\n• 🧵 Fuedem : relier d\'un trait des lettres posées en rond pour écrire les mots cachés.\n• 🎧 Sazmix : écouter une phrase, puis remettre ses mots dans l\'ordre.\n\nChaque mot gagné rejoint votre carnet, et la 📚 Boîte de révision vous le fait revoir à intervalles de plus en plus longs, jusqu\'à ce qu\'il soit acquis. Elle suit la méthode de Leitner : les cartes bien sues reviennent de moins en moins souvent.</string>
     <string name="sa_les_cartes_du_carnet">🃏 Les cartes du carnet</string>
     <string name="sa_chaque_mot_gagne_dans_un">Chaque mot gagné dans un jeu devient une carte, rangée dans « Mäi Carnet » (onglet Spiller). Touchez une carte pour l\'ouvrir en grand ; touchez à côté, ou chassez-la d\'un glissé vers le haut ou le bas, pour la refermer.\n\nLes images ci-dessous détaillent la carte « Waasser » (l\'eau), partie par partie : chaque numéro renvoie à l\'explication qui suit l\'image.</string>
     <string name="sa_le_haut_de_la_carte_2">Le haut de la carte</string>
@@ -466,10 +466,10 @@
     <string name="sa_la_ligne_de_nature_ce">5. La ligne de nature : ce qu\'est le mot selon le dictionnaire officiel du ZLS (« Nom neutre », « Verbe », « Adjectif »…), puis le jeu où vous l\'avez gagné.\n\n6. Le sens, en gras : la traduction française du mot.\n\n7. La phrase en italique : un exemple du mot en situation, tiré du dictionnaire officiel. Pour un nombre, c\'est sa décomposition.\n\n8. La ligne plus petite : la traduction française de cette phrase, seulement quand le ZLS l\'a publiée. Sinon, la carte affiche à la place « Même famille : » et les autres formes du mot (pluriel, conjugaisons…).</string>
     <string name="sa_le_bas_de_la_carte_2">Le bas de la carte</string>
     <string name="sa_le_bas_de_la_carte">🛡️ Le bas de la carte</string>
-    <string name="sa_ecu_vues_combien_de_fois">9. L\'écu VUES : combien de fois vous avez gagné ce mot, tous jeux confondus.\n\n10. Le médaillon : le jeu qui vous a donné la carte, reconnaissable à son emblème et à sa couleur, et nommé sur le pourtour.\n\n11. L\'écu NIVEAU : six cases, une par casier de la Boîte de Leitner. Une case se remplit à chaque révision réussie, et les six sont pleines quand le mot est acquis.\n\n12. Le numéro de la carte dans votre collection, suivi d\'un petit poinçon qui marque la saison où vous l\'avez gagnée.\n\n13. La rareté et le rang : d\'une à cinq étoiles pleines (plus il y en a, plus la carte est rare), le palier en toutes lettres, puis la place du mot dans le LOD, des premiers mots à apprendre aux plus rares (« Commun · 12ᵉ » pour « Waasser »), ou « hors LOD » si le dictionnaire ne le connaît pas.</string>
+    <string name="sa_ecu_vues_combien_de_fois">9. L\'écu VUES : combien de fois vous avez gagné ce mot, tous jeux confondus.\n\n10. Le médaillon : le jeu qui vous a donné la carte, reconnaissable à son emblème et à sa couleur, et nommé sur le pourtour.\n\n11. L\'écu NIVEAU : six cases, une par casier de la Boîte de révision. Une case se remplit à chaque révision réussie, et les six sont pleines quand le mot est acquis.\n\n12. Le numéro de la carte dans votre collection, suivi d\'un petit poinçon qui marque la saison où vous l\'avez gagnée.\n\n13. La rareté et le rang : d\'une à cinq étoiles pleines (plus il y en a, plus la carte est rare), le palier en toutes lettres, puis la place du mot dans le LOD, des premiers mots à apprendre aux plus rares (« Commun · 12ᵉ » pour « Waasser »), ou « hors LOD » si le dictionnaire ne le connaît pas.</string>
     <string name="sa_la_petite_carte_dans_la">La petite carte, dans la grille du carnet</string>
     <string name="sa_dans_la_grille_du_carnet">🗂️ Dans la grille du carnet</string>
-    <string name="sa_la_petite_carte_ne_garde">La petite carte ne garde que l\'essentiel pour choisir laquelle ouvrir :\n\nA. Le mot.\n\nB. L\'emoji du ou des jeux où vous l\'avez gagné, puis le début du sens.\n\nC. Six traits, un par casier de la Boîte de Leitner : ils se remplissent à mesure que la carte progresse. Ici, « Waasser » en a franchi un.</string>
+    <string name="sa_la_petite_carte_ne_garde">La petite carte ne garde que l\'essentiel pour choisir laquelle ouvrir :\n\nA. Le mot.\n\nB. L\'emoji du ou des jeux où vous l\'avez gagné, puis le début du sens.\n\nC. Six traits, un par casier de la Boîte de révision : ils se remplissent à mesure que la carte progresse. Ici, « Waasser » en a franchi un.</string>
     <string name="sa_progression">🏆 Progression</string>
     <string name="sa_chaque_mot_que_vous_tapez">Chaque mot que vous tapez fait progresser votre maîtrise du lëtzebuergesch, visible dans l\'onglet « Mäi Lëtzebuergesch ». Huit niveaux jalonnent le parcours : 🌍 Ufänger, 🌱 Klengen, 🔥 Fléisseg, 💎 Geschéit, 🦊 Renert, 🦁 Roude Léiw, 👑 Sproochekënner et 🧙 Sproochemeeschter.</string>
     <string name="sa_questions_frequentes">❓ Questions fréquentes</string>
@@ -512,7 +512,7 @@
     <string name="titre_serie_complete">Série complète</string>
     <string name="titre_serie_complete_cond">Compléter une série</string>
     <string name="titre_tour_des_jeux">Tour des jeux</string>
-    <string name="titre_tour_des_jeux_cond">Une carte gagnée dans chacun des huit jeux</string>
+    <string name="titre_tour_des_jeux_cond">Une carte gagnée dans chacun des neuf jeux</string>
     <string name="titre_cadeau">Cadeau reçu</string>
     <string name="titre_cadeau_cond">Recevoir une carte d\'un autre téléphone</string>
     <string name="titre_papier">Carte en papier</string>
@@ -680,10 +680,10 @@
     <string name="sa_ecrivez_les_mots_dans_la">Écrivez les mots dans la grille, d\'après leur sens</string>
     <string name="sa_casez_les_mots_donnes_dans">Casez les mots donnés dans la grille vide</string>
     <string name="sa_tous_les_jeux">"‹  Tous les jeux"</string>
-    <string name="sa_huit_facons_de_travailler_son">Neuf façons de travailler son luxembourgeois. La Boîte de Leitner donne accès à vos cartes étudiées. Les jeux de vocabulaire donnent la traduction française des mots, au moment où elle ne livre pas la réponse ; Zuelwuert porte sur l\'écriture des nombres, Kräizwuert est le seul où l\'on écrit soi-même les mots, et Wuertplaz le seul qui se joue sans connaître la langue. Tous versent au même carnet.</string>
+    <string name="sa_huit_facons_de_travailler_son">Dix façons de travailler son luxembourgeois. La Boîte de révision donne accès à vos cartes étudiées. Les jeux de vocabulaire donnent la traduction française des mots, au moment où elle ne livre pas la réponse ; Zuelwuert porte sur l\'écriture des nombres, Kräizwuert est le seul où l\'on écrit soi-même les mots, et Wuertplaz le seul qui se joue sans connaître la langue. Tous versent au même carnet.</string>
     <string name="sa_ouvrir">"Ouvrir  ›"</string>
     <string name="sa_les_mots_que_vous_gagnez">Les mots que vous gagnez deviennent des cartes.</string>
-    <string name="sa_les_sept_jeux_versent">Les huit jeux y versent.</string>
+    <string name="sa_les_sept_jeux_versent">Les neuf jeux y versent.</string>
     <string name="sa_jeux">"   %1$s/%2$s jeux"</string>
     <string name="sa_guide">"📖  Guide"</string>
     <string name="sa_propos">"ℹ️  À propos"</string>
@@ -729,7 +729,7 @@
         <item>Glissez le doigt le long de la barre d\'espace pour promener le curseur lettre par lettre : plus besoin de viser entre deux caractères pour corriger un mot.</item>
         <item>Le panneau emoji s\'ouvre sur ceux que vous venez d\'employer : les 30 derniers vous attendent dans le premier onglet.</item>
     </string-array>
-    <string name="jeu_leitner">Boîte de Leitner</string>
+    <string name="jeu_leitner">Boîte de révision</string>
     <string name="score_sans_faute">Sans faute : %1$d sur %2$d !</string>
     <string name="score_aucune">Aucune bonne réponse cette fois. Une autre manche ?</string>
     <string name="wuertplaz_terminee_a11y">Grille terminée, %1$d mots placés, %2$s.</string>
@@ -1084,7 +1084,7 @@
     <string name="visite_reglages_titre">Les réglages du clavier</string>
     <string name="visite_reglages_texte">Touchez la roue dentée : le son et la vibration des touches, le thème, la disposition des lettres, les suggestions. Tout se règle ici, et non dans les réglages du téléphone.</string>
     <string name="visite_jeux_titre">Spiller, les jeux</string>
-    <string name="visite_jeux_texte">Huit petits jeux pour apprendre des mots luxembourgeois : mots mêlés, mots croisés, phrases à trous, nombres… Touchez un jeu pour y jouer.</string>
+    <string name="visite_jeux_texte">Neuf petits jeux pour apprendre des mots luxembourgeois : mots mêlés, mots croisés, phrases à trous, nombres… Touchez un jeu pour y jouer.</string>
     <string name="visite_carnet_titre">Mäi Carnet, vos cartes</string>
     <string name="visite_carnet_texte">Chaque mot trouvé dans un jeu devient une carte, rangée ici. Touchez « Ouvrir » : une visite des cartes vous y attend.</string>
     <string name="visite_dico_titre">Wierderbuch, le dictionnaire</string>
@@ -1214,6 +1214,11 @@
     <string name="chemin_mini">Tout le voyage</string>
     <string name="chemin_mini_ici">Revenir à l\'étape en cours</string>
     <string name="chemin_trouvailles">Cartes cachées : %1$d trouvées sur %2$d</string>
+    <string name="chemin_ciel_vers_jour">Passer la carte en mode jour</string>
+    <string name="chemin_ciel_vers_nuit">Passer la carte en mode nuit</string>
+    <string name="chemin_ciel_jour_jusqua">Mode jour jusqu\'à %1$s</string>
+    <string name="chemin_ciel_nuit_jusqua">Mode nuit jusqu\'à %1$s</string>
+    <string name="chemin_ciel_heure">La carte suit de nouveau l\'heure</string>
     <string name="chemin_progres">Niveau %1$d sur %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Des niveaux à travers le pays, une région par monde.</string>
     <string name="chemin_retour">‹  Mon voyage</string>
@@ -1257,6 +1262,17 @@
     <string name="reveil_note_bas_activer">Android affiche alors un avertissement : il est le même pour tous les claviers.</string>
     <string name="reveil_action_activer">L\'activer</string>
     <string name="sa_configuration_du_clavier">Configuration du clavier</string>
+
+    <!-- Sazmix : une phrase écoutée, à remettre dans l'ordre. -->
+    <string name="sazmix_resume">Écoutez une phrase et remettez ses mots dans l\'ordre</string>
+    <string name="sazmix_regles">Écoutez la phrase, puis touchez ses mots un à un : ils se rangent de gauche à droite. Touchez un mot posé pour le reprendre.\n\nQuand toutes les places sont prises, la phrase se vérifie toute seule. Les mots en orange ne sont pas à leur place : reprenez-les et essayez encore. Une erreur ne coûte rien, mais seule une phrase juste du premier coup compte pour le score et les étoiles.\n\nLe premier mot a perdu sa majuscule, pour ne pas se trahir. Les noms gardent la leur.\n\nLes enregistrements ne sont pas dans l\'application : ils viennent du dictionnaire lod.lu quand vous touchez 🔊. Sans connexion, la traduction les remplace et le jeu continue.\n\nChaque phrase reconstituée ajoute un de ses mots à votre carnet.\n\n« Saz » veut dire « phrase ».</string>
+    <string name="sazmix_consigne">Écoutez la phrase, puis remettez ses mots dans l\'ordre.</string>
+    <string name="sazmix_consigne_sans_son">Remettez les mots dans l\'ordre, d\'après la traduction.</string>
+    <string name="sazmix_progression">Phrase %1$d / %2$d</string>
+    <string name="sazmix_bravo">Bravo, c\'est la bonne phrase !</string>
+    <string name="sazmix_presque">Presque : les mots en orange ne sont pas à leur place.</string>
+    <string name="sazmix_place_libre">Place libre</string>
+    <string name="sazmix_bilan_essais">%1$d sur %2$d du premier coup, et toutes reconstituées.</string>
 
     <!-- Fuedem : des lettres en rond, reliées d'un trait. -->
     <string name="fuedem_resume">Reliez les lettres pour écrire les mots cachés</string>
@@ -1303,7 +1319,7 @@
     <string name="jauge_gagne_rare">Vos parties vous ont fait gagner une carte rare.</string>
     <string name="jauge_gagne_tres_rare">Vos parties vous ont fait gagner une carte très rare.</string>
     <string name="pochette_grace_a_la_jauge">Gagnée grâce à votre jauge</string>
-    <string name="jauge_regle">Chaque partie finie remplit la jauge, quel que soit le niveau :\n\n• Facile : 1 point par étoile\n• Normal : 1 point par étoile, plus 1\n• Difficile : 2 points par étoile\n• Wuertsich : 1, 2 ou 3 points par grille finie, selon le niveau\n• Un mot acquis dans la Boîte de Leitner : 2 points\n\nTous les %1$d points, la carte surprise de votre pochette est une carte rare. Une fois sur %2$d, elle est très rare.\n\nLa jauge ne redescend jamais, même si vous arrêtez de jouer un moment. Elle prend jusqu\'à %3$d points par jour.</string>
+    <string name="jauge_regle">Chaque partie finie remplit la jauge, quel que soit le niveau :\n\n• Facile : 1 point par étoile\n• Normal : 1 point par étoile, plus 1\n• Difficile : 2 points par étoile\n• Wuertsich : 1, 2 ou 3 points par grille finie, selon le niveau\n• Un mot acquis dans la Boîte de révision : 2 points\n\nTous les %1$d points, la carte surprise de votre pochette est une carte rare. Une fois sur %2$d, elle est très rare.\n\nLa jauge ne redescend jamais, même si vous arrêtez de jouer un moment. Elle prend jusqu\'à %3$d points par jour.</string>
     <string name="jauge_du_jour">Points du jour : %1$d sur %2$d.</string>
     <plurals name="jauge_gain">
         <item quantity="one">+%1$d point</item>

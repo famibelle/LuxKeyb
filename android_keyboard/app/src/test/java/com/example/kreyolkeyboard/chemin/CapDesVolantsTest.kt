@@ -13,19 +13,19 @@ import org.robolectric.annotation.GraphicsMode
 import kotlin.math.abs
 
 /**
- * Les bêtes volent-elles la tête la première ?
+ * Les animaux volent-ils la tête la première ?
  *
- * La question n'est pas rhétorique : elles ont volé un quart de tour de
+ * La question n'est pas rhétorique : ils ont volé un quart de tour de
  * travers pendant une version entière, parce que la rotation à leur donner
  * avait été corrigée « à l'œil » sur une planche où rien ne disait dans quel
- * sens elles allaient. Un oiseau de profil, posé sur une forêt, se lit très
+ * sens ils allaient. Un oiseau de profil, posé sur une forêt, se lit très
  * bien de travers.
  *
  * Le test enlève l'œil du circuit : il pose un martin-pêcheur dans quatre
  * directions connues, cherche les pixels de son bec, qui est de la seule
  * couleur presque noire du dessin, et vérifie que le bec est bien du côté où
- * la bête va. Toutes les bêtes partagent la convention ([Volants.cap], tête
- * vers les x croissants) : celle-ci répond pour les autres.
+ * l'animal va. Tous les animaux partagent la convention ([Volants.cap], tête
+ * vers les x croissants) : celui-ci répond pour les autres.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "fr-w411dp-h923dp-xhdpi")
@@ -33,7 +33,7 @@ import kotlin.math.abs
 class CapDesVolantsTest {
 
     @Test
-    fun lesBetesVolentLaTetePremiere() {
+    fun lesAnimauxVolentLaTetePremiere() {
         val d = RuntimeEnvironment.getApplication().resources.displayMetrics.density
         val volants = Volants(d)
         val cx = 100f
@@ -72,7 +72,7 @@ class CapDesVolantsTest {
             val travers = abs((becX - cx) * dy - (becY - cy) * dx)
             assertTrue(
                 "$nom : le bec est à ${becX - cx}, ${becY - cy} du corps, " +
-                    "donc la bête ne vole pas la tête la première",
+                    "donc l'animal ne vole pas la tête la première",
                 devant > 6f && travers < devant / 2f
             )
         }

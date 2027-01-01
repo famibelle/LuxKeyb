@@ -1,5 +1,55 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "83.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "A «Caixa de Leitner» chama-se agora «Caixa de revisão»",
+            "texte": "O nome diz logo para que serve. As suas cartas e os compartimentos não mudam."
+          },
+          {
+            "titre": "A ajuda explica o método",
+            "texte": "As cartas que sabe bem voltam cada vez menos vezes."
+          }
+        ]
+      }
+    ]
+  },
+  "83.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A sua barra avança enquanto joga Zuelwuert",
+            "texte": "Por cada estrela garantida, uma gota sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo."
+          },
+          {
+            "titre": "Cada resposta certa vê-se",
+            "texte": "Entre duas estrelas, o tubo estremece e sobem bolhas."
+          },
+          {
+            "titre": "Vê de onde vêm os seus pontos",
+            "texte": "No fim do jogo, cada ponto cai gota a gota na barra, e pode ler quantos faltam para a sua próxima carta rara."
+          },
+          {
+            "titre": "Uma barra cheia é para saborear",
+            "texte": "Fica cheia até o seu pacote se abrir."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animação de Zuelwuert, em francês, com o pequeno tubo em grande plano à direita. 1. Quinta resposta certa: uma gota azul sobe da palavra até ao tubo, e o nível sobe em azul-claro. 2. Sexta resposta certa: o tubo estremece e sobem bolhas. 3. O fim do jogo, 9 em 10 e duas estrelas: três gotas caem uma a uma na barra, e o texto passa de «Faltam 8 pontos para uma carta rara» a «Faltam 5 pontos».",
+        "legende": "Uma gota por cada estrela, depois uma gota por cada ponto no fim do jogo."
+      }
+    ]
+  },
   "82.0.0": {
     "intro": "",
     "sections": [

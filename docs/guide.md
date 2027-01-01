@@ -1,6 +1,6 @@
 ---
 title: "Guide d'installation et d'utilisation : de Lëtzebuerger Clavier"
-description: "Comment installer, activer et utiliser de Lëtzebuerger Clavier : installation guidée, diacritiques, suggestions, majuscules automatiques des noms, dictionnaire Wierderbuch, les sept jeux, le carnet de cartes (paysages, saisons, séries, partage et échange) et sa Boîte de Leitner, et la FAQ."
+description: "Comment installer, activer et utiliser de Lëtzebuerger Clavier : installation guidée, diacritiques, suggestions, majuscules automatiques des noms, dictionnaire Wierderbuch, les sept jeux, le carnet de cartes (paysages, saisons, séries, partage et échange) et sa Boîte de révision, et la FAQ."
 lang: fr
 ---
 
@@ -200,7 +200,7 @@ Au-delà du clavier lui-même, l'application tient en quatre destinations :
 |---|---|
 | 🚀 **Démarrage** | Les étapes d'installation, le champ d'essai, et — tout en bas — ce guide et la page « À propos » |
 | 📊 **Mäi Lëtzebuergesch** | Votre niveau, le mot du jour, vos mots les plus employés et ceux qu'il vous reste à découvrir |
-| 🎮 **Spiller** | Le carnet de cartes, la Boîte de Leitner, puis les sept jeux |
+| 🎮 **Spiller** | Le carnet de cartes, la Boîte de révision, puis les sept jeux |
 | 📖 **Wierderbuch** | Le dictionnaire luxembourgeois–français |
 
 ## Progression et jeux
@@ -303,8 +303,8 @@ portent des rivets, les rares et les très rares un rang de perles.
 
 **La saison dit quand vous l'avez gagnée.** Neige et toits blancs en hiver,
 fleurs au printemps, lumière chaude en été, feuillage roux et brume en automne.
-Cinq fêtes laissent leur trace : le feu d'artifice de Neijoerschdag, le grand
-feu du Buergbrennen, les fanions de la Nationalfeierdag, les guirlandes de la
+Cinq fêtes laissent leur trace : le feu d'artifice de Neijoerschdag, le
+cortège de lampions du Buergbrennen, les fanions de la Nationalfeierdag, les guirlandes de la
 Schueberfouer, les lumières du Chrëschtmaart. Au pied de la carte, après son
 numéro, un petit poinçon gravé rappelle la saison : flocon, fleur, soleil ou
 feuille.
@@ -319,7 +319,7 @@ dictionnaire officiel (« Nom masculin », « Verbe »…) ; le sens français ;
 phrase d'exemple du dictionnaire officiel, avec sa traduction quand le ZLS l'a
 publiée, sinon les autres formes de la même famille. En bas, l'écu **VUES**
 (combien de fois vous avez gagné ce mot), le médaillon du jeu qui l'a donnée,
-l'écu **NIVEAU** (son casier dans la Boîte de Leitner, de 1 à 6), et son rang
+l'écu **NIVEAU** (son casier dans la Boîte de révision, de 1 à 6), et son rang
 parmi les mots les plus fréquents de la langue.
 
 Un mot gagné dans deux jeux reste **une seule carte** et porte les deux emojis :
@@ -352,8 +352,8 @@ carnet.
 Ouverte, la carte suit l'inclinaison du téléphone, et sa fenêtre **vit au temps
 de sa saison** : la neige tombe sur les cartes d'hiver, les feuilles sur celles
 d'automne, des pétales au printemps ; l'été, des aigrettes de pissenlit le jour
-et des lucioles le soir. Les fêtes ont leur effet : feux d'artifice, braises du
-Buergbrennen, confettis de la Schueberfouer. Comme une boule à neige, penchez le
+et des lucioles le soir. Les fêtes ont leur effet : feux d'artifice, lampions du
+Buergbrennen qui font venir le printemps, confettis de la Schueberfouer. Comme une boule à neige, penchez le
 téléphone et tout tombe vers le vrai bas ; secouez-le et tout tourbillonne avant
 de retomber. L'animation ne vit que sur la carte ouverte, jamais dans la grille,
 et s'efface si le téléphone demande moins d'animations.
@@ -365,7 +365,7 @@ et s'efface si le téléphone demande moins d'animations.
 ### Trier, ranger, compléter
 
 Le carnet se range de cinq façons : **Récent**, **A → Z**, **Rareté**,
-**Étagère**, qui classe les cartes par casier de la Boîte de Leitner, et
+**Étagère**, qui classe les cartes par casier de la Boîte de révision, et
 **Séries**. Il **se filtre aussi par jeu** ; les filtres n'apparaissent qu'à
 mesure que les jeux donnent des cartes.
 
@@ -420,10 +420,10 @@ téléphones doivent avoir la version 42.2.0 ou une plus récente.
   <br><sub>Le vol de la carte est une illustration : dans l'application, elle quitte un carnet et s'ouvre dans l'autre. L'image de l'appareil photo est reconstituée.</sub>
 </div>
 
-## La Boîte de Leitner : les cartes reviennent vous voir
+## La Boîte de révision : les cartes reviennent vous voir
 
 Une collection qu'on ne rouvre jamais est une étagère à trophées. Le carnet est
-donc aussi une **méthode de révision**, la boîte de Leitner, celle des fiches
+donc aussi une **méthode de révision**, celle de Leitner, avec ses fiches
 cartonnées qu'on range dans des casiers de plus en plus espacés.
 
 Chaque carte occupe un **casier**, de 1 à 6. Une bonne réponse la fait monter

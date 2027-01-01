@@ -1,4 +1,4 @@
-"""La forêt en papier découpé : f(x, y, taille), centrés. Même dessin que jardin.py et ferme.py. Jamais d'yeux sur les bêtes."""
+"""La forêt en papier découpé : f(x, y, taille), centrés. Même dessin que jardin.py et ferme.py. Jamais d'yeux sur les animaux."""
 from manger import objet, reflet
 from personnages import pose, plat, fil
 from fete import rond

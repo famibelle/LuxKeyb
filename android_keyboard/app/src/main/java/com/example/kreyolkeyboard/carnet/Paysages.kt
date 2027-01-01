@@ -354,14 +354,25 @@ object Paysages {
      * fois, et deux cartes gagnées le même hiver partagent toujours leur rendu.
      */
     fun image(lieu: Lieu, heure: Heure, teinte: Float?, largeurPx: Int, hauteurPx: Int,
-              souvenir: Souvenir? = null, facture: Facture = Facture.VIGNETTE): Bitmap? {
+              souvenir: Souvenir? = null, facture: Facture = Facture.VIGNETTE, cortegeVivant: Boolean = false): Bitmap? {
         if (largeurPx <= 0 || hauteurPx <= 0) return null
-        val cle = cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture)
+        val vivant = cortegeVivant && (souvenir?.fete == Fete.BUERGBRENNEN || souvenir === PRINTEMPS)
+        val cle = cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture) + if (vivant) SANS_CORTEGE else ""
         CACHE.get(cle)?.let { if (!it.isRecycled) return it }
-        val bitmap = rendu(lieu, heure, largeurPx, hauteurPx, souvenir, facture) ?: return null
+        val bitmap = rendu(lieu, heure, largeurPx, hauteurPx, souvenir, facture, vivant) ?: return null
         CACHE.put(cle, bitmap)
         return bitmap
     }
+
+    /** Le décor que le cortège du Buergbrennen fait apparaître. */
+    val PRINTEMPS = Souvenir(Saison.FREIJOER, null)
+
+    /**
+     * La marque, dans la clé du cache, d'un décor fait pour le cortège vivant
+     * ([CortegeVivant]) : son hiver sans cortège figé, et son [PRINTEMPS], qui
+     * n'est pas toujours celui des cartes de printemps ([Peintre.berge]).
+     */
+    private const val SANS_CORTEGE = "_sanscortege"
 
     /** Le lieu à plat, hors du cache : pour qui n'en garde qu'un dérivé ([FondDuLieu]). */
     internal fun rendreHorsCache(lieu: Lieu, heure: Heure, largeurPx: Int, hauteurPx: Int, facture: Facture): Bitmap? =
@@ -518,7 +529,7 @@ object Paysages {
 
     /** Un rendu hors cache, que l'appelant garde pour lui. */
     fun rendu(lieu: Lieu, heure: Heure, largeurPx: Int, hauteurPx: Int, souvenir: Souvenir? = null,
-              facture: Facture = Facture.VIGNETTE): Bitmap? {
+              facture: Facture = Facture.VIGNETTE, cortegeVivant: Boolean = false): Bitmap? {
         if (largeurPx <= 0 || hauteurPx <= 0) return null
         val bitmap = Bitmap.createBitmap(largeurPx, hauteurPx, Bitmap.Config.ARGB_8888)
         val c = Canvas(bitmap)
@@ -544,13 +555,23 @@ object Paysages {
         cc.scale(k[0], k[0])
         val releve = Bitmap.createBitmap(largeurPx, hauteurPx, Bitmap.Config.ALPHA_8)
         dessiner(cc, lieu, heure, ciel = false, facture = facture, echelle = k[0], releve = aLEchelle(releve, k),
-            saison = souvenir.saison)
+            saison = souvenir.saison, berge = cortegeVivant || souvenir.fete == Fete.BUERGBRENNEN)
         c.drawBitmap(calque, 0f, 0f, null)
         Habillage.appliquer(bitmap, calque, lieu, heure, souvenir, k, releve)
         calque.recycle()
         releve.recycle()
         if (PAPIER && facture == Facture.GOUACHE) Grain.poser(bitmap)
         raviver(bitmap)
+        if (souvenir.fete == Fete.BUERGBRENNEN && !cortegeVivant) {
+            val printemps = rendu(lieu, heure, largeurPx, hauteurPx, PRINTEMPS, facture, cortegeVivant = true)
+            c.save()
+            c.translate(k[1], k[2])
+            c.scale(k[0], k[0])
+            Cortege(heure.rang >= 2, lieu).peindre(c, printemps,
+                Cortege.boite(k, largeurPx.toFloat(), hauteurPx.toFloat()), Cortege.FIGE)
+            c.restore()
+            printemps?.recycle()
+        }
         return bitmap
     }
 
@@ -601,7 +622,7 @@ object Paysages {
      * peint ici, une fois : pencher la carte ne coûte rien de plus.
      *
      * `null` pour une carte gagnée un jour de fête, qui garde son rendu à
-     * plat, sans nuages : les feux, les braises et les lumières s'ajoutent à
+     * plat, sans nuages : les feux, les lampions et les lumières s'ajoutent à
      * la lumière du paysage entier, et ne se répartissent pas en calques.
      */
     fun plans(lieu: Lieu, heure: Heure, teinte: Float?, largeurPx: Int, hauteurPx: Int,
@@ -1700,7 +1721,7 @@ object Paysages {
     /**
      * La taille de ces quatre-là. Elle est écrite ici parce que la [Vie] les
      * redessine à chaque trame quand la carte est ouverte : les deux tracés
-     * doivent donner la même bête, sinon le troupeau change de taille dès
+     * doivent donner le même mouton, sinon le troupeau change de taille dès
      * qu'on prend la carte en main.
      */
     internal const val MOUTON_PROCHE = 1.45f
@@ -2399,8 +2420,9 @@ object Paysages {
 
     fun dessiner(c: Canvas, lieu: Lieu, heure: Heure, ciel: Boolean = true, lieuAussi: Boolean = true,
                  seul: Int = -1, sol: Sol = Sol.AVEC, facture: Facture = Facture.VIGNETTE, echelle: Float = 1f,
-                 releve: Canvas? = null, vivant: Boolean = false, fils: Canvas? = null, saison: Saison? = null) {
-        val p = Peintre(c, heure, seul, sol, facture, echelle, releve, vivant, fils, saison)
+                 releve: Canvas? = null, vivant: Boolean = false, fils: Canvas? = null, saison: Saison? = null,
+                 berge: Boolean = false) {
+        val p = Peintre(c, heure, seul, sol, facture, echelle, releve, vivant, fils, saison, berge)
         if (ciel) { if (PAPIER) p.cielPapier() else if (facture == Facture.GOUACHE) p.cielPeint() else p.ciel() }
         if (!lieuAussi) return
         when (lieu) {
@@ -2645,7 +2667,13 @@ object Paysages {
          * change de matière avec elle la lit (la charmille d'Ansebuerg,
          * qui roussit feuille par feuille, voir [ansebuerg]).
          */
-        val saison: Saison? = null
+        val saison: Saison? = null,
+        /**
+         * Vrai pour le cortège du Buergbrennen : un lieu dont une terre ou un
+         * ouvrage barre l'eau du premier plan y reçoit une berge, où marcher
+         * ([ourdall]). Les autres cartes gardent leur décor.
+         */
+        val berge: Boolean = false
     ) {
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
         val BAS = HAUTEUR
@@ -8956,7 +8984,7 @@ object Paysages {
          * Blanc à tête noire et à quatre pattes noires, et la laine lui fait
          * un dos bosselé : c'est ce qui le distingue d'un galet pâle posé sur
          * l'herbe, qui est ce qu'il était. Quatre pattes et non deux, parce
-         * qu'une bête de profil en montre toujours au moins trois.
+         * qu'un animal de profil en montre toujours au moins trois.
          */
         fun mouton(x: Float, y: Float, s: Float, broute: Float, versDroite: Boolean = true) {
             val laine = duJour(0xFFF1ECE0.toInt())
@@ -9228,6 +9256,7 @@ object Paysages {
                 rect(-2f + r() * 78f, yy, 4f + r() * (6f + t * 14f), 0.3f + t * 0.3f, brillance, 0.7f)
             }
             plan(2)
+            if (berge) solNaturel(SolNaturel.BERGE)  // la rive où la promenade prend terre
             poser(DEVANT)
             // ---- Le caillebotis. Il entre par le coin bas droit et
             // traverse **en biais** vers le fond.
@@ -9625,7 +9654,7 @@ object Paysages {
          *    un à un et espacés, ils donnaient une fermeture éclair posée sur
          *    le pré. C'est la pièce la plus sombre de la carte, et c'est elle
          *    qui tient le fond.
-         * 2. **Le troupeau est nombreux et serré.** Des dizaines de bêtes
+         * 2. **Le troupeau est nombreux et serré.** Des dizaines de moutons
          *    éparpillées sur tout le pré, de plus en plus petites et de plus
          *    en plus tassées contre la lisière. Quatre moutons sur une prairie
          *    vide, c'est une illustration de livre d'enfant ; ce pré-là est

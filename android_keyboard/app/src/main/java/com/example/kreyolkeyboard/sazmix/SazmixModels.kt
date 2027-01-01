@@ -1,0 +1,151 @@
+package com.example.kreyolkeyboard.sazmix
+
+import android.content.Context
+import com.example.kreyolkeyboard.TranslationDictionary
+import com.example.kreyolkeyboard.cloze.ClozeData
+import com.example.kreyolkeyboard.cloze.ClozeQuestion
+import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
+import kotlin.random.Random
+
+/**
+ * Une phrase à remettre dans l'ordre.
+ *
+ * Elle vient des phrases de Wuertlück : vraies, traduites, et enregistrées
+ * par le LOD. Le jeu n'ajoute donc aucune donnée à l'appli.
+ */
+data class Phrase(
+    /** Les mots dans l'ordre, le premier sans la majuscule qui le trahirait. */
+    val mots: List<String>,
+    /** Le signe qui la ferme : il reste écrit, il ne se place pas. */
+    val fin: String,
+    /** Le mot que la phrase illustre : c'est lui qui devient une carte. */
+    val reponse: String,
+    val traductions: Map<String, String>,
+    /** L'enregistrement de la phrase sur lod.lu. */
+    val son: String,
+    /** L'ordre des tuiles sur la table. */
+    val melange: List<Int> = mots.indices.toList()
+) {
+    val niveau: CrosswordDifficulty get() = when {
+        mots.size <= 7 -> CrosswordDifficulty.FACILE
+        mots.size == 8 -> CrosswordDifficulty.NORMALE
+        else -> CrosswordDifficulty.DIFFICILE
+    }
+
+    /** La traduction dans la langue [voulue], sinon en français : la langue et le texte. */
+    fun traduction(voulue: String): Pair<String, String>? =
+        listOf(voulue, "fr").firstOrNull { !traductions[it].isNullOrBlank() }?.let { it to traductions.getValue(it) }
+}
+
+object SazmixData {
+
+    const val PHRASES_PAR_PARTIE = 10
+    private val LONGUEURS = 5..9
+
+    /** Des mots, puis un signe : une virgule au milieu dirait où va son mot. */
+    private val FORME = Regex("([\\p{L}'’\\- ]+)([.!?])")
+
+    /** Les contractions que le dictionnaire n'a pas comme articles ; jamais des noms. */
+    private val CONTRACTIONS = setOf("Am", "Nom", "Beim", "Vum", "Zum", "Um", "Fum")
+
+    /**
+     * Le premier mot tel qu'il s'écrirait au milieu de la phrase : « Deng »
+     * devient « deng », « Salz » reste « Salz ». `null` si le dictionnaire ne
+     * tranche pas : mieux vaut une phrase de moins qu'un nom sans majuscule.
+     */
+    fun sansMajuscule(mot: String, connu: (String) -> Boolean): String? {
+        val bas = mot.replaceFirstChar { it.lowercaseChar() }
+        return when {
+            mot.startsWith("D'") || mot.startsWith("D’") || mot in CONTRACTIONS -> bas
+            bas == mot -> mot
+            connu(bas) && !connu(mot) -> bas
+            connu(mot) && !connu(bas) -> mot
+            else -> null
+        }
+    }
+
+    /** La phrase de [q], ou `null` si elle ne se prête pas au jeu. */
+    fun phrase(q: ClozeQuestion, connu: (String) -> Boolean): Phrase? {
+        val son = q.son ?: return null
+        val (corps, fin) = FORME.matchEntire(q.completed.trim())?.destructured ?: return null
+        val mots = corps.trim().split(Regex(" +"))
+        if (mots.size !in LONGUEURS || q.traductions["fr"].isNullOrBlank()) return null
+        val premier = sansMajuscule(mots[0], connu) ?: return null
+        return Phrase(listOf(premier) + mots.drop(1), fin, q.answer, q.traductions, son)
+    }
+
+    private var toutes: List<Phrase>? = null
+
+    /** Toutes les phrases du jeu. Lit des actifs : hors du fil principal. */
+    @Synchronized
+    fun charger(context: Context): List<Phrase> = toutes ?: ClozeData.loadQuestions(context)
+        .mapNotNull { q -> phrase(q) { TranslationDictionary.articleLod(context, it) != null } }
+        .distinctBy { it.mots }
+        .also { toutes = it }
+
+    /**
+     * Une partie : au hasard, celles qui [sEntendent] d'abord. Avec un réseau
+     * elles s'entendent toutes ; sans, ce sont celles déjà gardées.
+     */
+    fun tirer(
+        phrases: List<Phrase>,
+        niveau: CrosswordDifficulty,
+        hasard: Random = Random.Default,
+        sEntendent: (Phrase) -> Boolean = { true }
+    ): List<Phrase> = phrases.filter { it.niveau == niveau }.shuffled(hasard)
+        .sortedByDescending(sEntendent)
+        .take(PHRASES_PAR_PARTIE)
+        .shuffled(hasard)
+        .map { it.copy(melange = melanger(it.mots, hasard)) }
+
+    /** Un ordre des tuiles qui n'est pas déjà la phrase. */
+    fun melanger(mots: List<String>, hasard: Random): List<Int> {
+        var ordre: List<Int>
+        do ordre = mots.indices.shuffled(hasard) while (ordre.map { mots[it] } == mots)
+        return ordre
+    }
+}
+
+/** La phrase en train de se reconstruire. Sans vue, pour être testée. */
+class Chantier(val phrase: Phrase) {
+
+    /** La tuile posée dans chaque case, ou `null`. */
+    private val cases = arrayOfNulls<Int>(phrase.mots.size)
+
+    /** Les cases vues fausses à la dernière vérification, tant qu'on n'y touche pas. */
+    private val fausses = mutableSetOf<Int>()
+
+    /** Vrai dès qu'une phrase complète était fausse. */
+    var ratee = false
+        private set
+
+    val posees: List<Int?> get() = cases.toList()
+    val malPlacees: Set<Int> get() = fausses
+    val pleine: Boolean get() = cases.none { it == null }
+
+    /** Deux mots identiques se valent : on compare les mots, pas les tuiles. */
+    val juste: Boolean get() = cases.indices.all { estJuste(it) }
+
+    private fun estJuste(i: Int) = cases[i]?.let { phrase.mots[it] } == phrase.mots[i]
+
+    /** Pose [tuile] dans la première case libre. Rend la case, ou -1. */
+    fun poser(tuile: Int): Int {
+        val libre = cases.indexOfFirst { it == null }
+        if (libre < 0 || tuile in cases) return -1
+        cases[libre] = tuile
+        if (pleine) {
+            fausses.clear()
+            fausses += cases.indices.filterNot { estJuste(it) }
+            if (fausses.isNotEmpty()) ratee = true
+        }
+        return libre
+    }
+
+    /** Reprend la tuile de la case [i]. Rien une fois la phrase juste. */
+    fun reprendre(i: Int): Boolean {
+        if (juste || cases[i] == null) return false
+        cases[i] = null
+        fausses -= i
+        return true
+    }
+}

@@ -96,11 +96,15 @@ internal object Nuit {
      * nuit sans que rien ne le dise. Il ne coûte pas de calque : sur une
      * couleur unie, il se réduit à une autre couleur unie. Aucun décalage
      * dans la matrice, donc le noir des ombres reste noir.
+     *
+     * « Nuit claire » (choix du propriétaire sur maquette, 2027-01-01) : à
+     * 0,26 / 0,39 / 0,49, la première version était trop sombre, et la neige,
+     * l'eau et la forêt s'y confondaient.
      */
     val filtre = ColorMatrixColorFilter(
         ColorMatrix().apply {
             setSaturation(0.72f)
-            postConcat(ColorMatrix().apply { setScale(0.26f, 0.39f, 0.49f, 1f) })
+            postConcat(ColorMatrix().apply { setScale(0.45f, 0.56f, 0.68f, 1f) })
         }
     )
 
@@ -117,6 +121,8 @@ internal object Nuit {
     val lune = Color.parseColor("#E6EEF5")
     /** Un jalon fermé la nuit : éteint, mais son cadenas se lit encore. */
     val creux = Color.parseColor("#7C8790")
+    /** Une étoile gagnée : l'or du jour, éclairci pour la nuit. */
+    val etoile = Color.parseColor("#F2C94C")
     /** Une étoile encore à prendre : la grise du jour disparaîtrait. */
     val etoileVide = Color.parseColor("#B9B2A4")
 }
