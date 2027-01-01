@@ -112,7 +112,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### ✨ Nouveautés
 
-- **Chaque bête a sa saison sur la carte du voyage** : l'hirondelle s'en va au début d'octobre et revient en avril, le machaon et la demoiselle ne volent que de mai à septembre. La buse et le martin-pêcheur, eux, restent toute l'année : l'hiver n'est jamais vide.
+- **Chaque animal a sa saison sur la carte du voyage** : l'hirondelle s'en va au début d'octobre et revient en avril, le machaon et la demoiselle ne volent que de mai à septembre. La buse et le martin-pêcheur, eux, restent toute l'année : l'hiver n'est jamais vide.
 - **Les grues traversent la carte à l'automne** : du 10 octobre au 25 novembre, une volée passe en formation dans le ciel, de temps en temps, et s'en va.
 - **Les vers luisants éclairent les nuits de mai à septembre** : le reste de l'année, ce sont les lanternes et les fenêtres allumées qui éclairent la carte.
 
@@ -130,7 +130,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### ✨ Nouveautés
 
-- **Cinq bêtes du pays sur la carte du voyage** : une par région, chacune chez elle. La buse tourne au-dessus des champs du Guttland, le martin-pêcheur file au ras de la rivière du Mëllerdall puis va se poser, la demoiselle tient sa place en l'air au bord du Stauséi, le machaon monte et descend sur les coteaux de la Moselle, l'hirondelle sabre l'air au-dessus du Minett et des toits de la ville. La nuit, elles dorment.
+- **Cinq animaux du pays sur la carte du voyage** : un par région, chacun chez lui. La buse tourne au-dessus des champs du Guttland, le martin-pêcheur file au ras de la rivière du Mëllerdall puis va se poser, la demoiselle tient sa place en l'air au bord du Stauséi, le machaon monte et descend sur les coteaux de la Moselle, l'hirondelle sabre l'air au-dessus du Minett et des toits de la ville. La nuit, ils dorment.
 - **La forêt est enfin une forêt** : dense, la canopée fermée, comme celles d'ici. Le sentier, l'eau et les noms de lieux gardent leur place au clair.
 
 ## [78.0.0] - 2026-12-28

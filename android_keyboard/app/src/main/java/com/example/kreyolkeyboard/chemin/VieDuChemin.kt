@@ -146,11 +146,11 @@ internal class VieDuChemin(context: Context) : View(context) {
                 4 -> cheminee(canvas, carte)
                 5 -> tram(canvas, carte)
             }
-            // Les bêtes du jour dorment la nuit, et les vers luisants
+            // Les animaux du jour dorment la nuit, et les vers luisants
             // prennent leur place. Pas sur les trottoirs de la ville :
             // elle a ses fenêtres et son tram.
             if (!nuit) faune(canvas, carte, ordinal, haut, bas)
-            if (nuit && ordinal != 5 && Calendrier.vole(Calendrier.Bete.VER_LUISANT)) {
+            if (nuit && ordinal != 5 && Calendrier.vole(Calendrier.Animal.VER_LUISANT)) {
                 versLuisants(canvas, carte, ordinal, haut, bas)
             }
         }
@@ -463,7 +463,7 @@ internal class VieDuChemin(context: Context) : View(context) {
         trait.alpha = 255
     }
 
-    // ---- Les bêtes du jour
+    // ---- Les animaux du jour
 
     /**
      * Une espèce par région, chacune de chez nous, chacune dans son milieu
@@ -484,13 +484,13 @@ internal class VieDuChemin(context: Context) : View(context) {
         when (ordinal) {
             0 -> buses(canvas, carte, haut, bas)
             1 -> martinPecheur(canvas, carte, haut, bas)
-            2 -> if (Calendrier.vole(Calendrier.Bete.JOFFER)) {
+            2 -> if (Calendrier.vole(Calendrier.Animal.JOFFER)) {
                 demoiselles(canvas, carte, haut, bas)
             }
-            3 -> if (Calendrier.vole(Calendrier.Bete.PAIPERLEK)) {
+            3 -> if (Calendrier.vole(Calendrier.Animal.PAIPERLEK)) {
                 machaons(canvas, carte, haut, bas)
             }
-            4, 5 -> if (Calendrier.vole(Calendrier.Bete.SCHMUEWEL)) {
+            4, 5 -> if (Calendrier.vole(Calendrier.Animal.SCHMUEWEL)) {
                 hirondelles(canvas, carte, ordinal, haut, bas)
             }
         }
@@ -504,7 +504,7 @@ internal class VieDuChemin(context: Context) : View(context) {
      * Elle passe **dans le ciel** : elle ne suit pas le défilement de la
      * carte, parce qu'on ne fait pas défiler le ciel en faisant glisser le
      * sol. C'est aussi pour cela qu'elle est dessinée hors du repère de la
-     * carte, et la seule bête dans ce cas.
+     * carte, et le seul animal dans ce cas.
      *
      * De jour seulement : les grues migrent aussi de nuit, mais une volée
      * grise sur une carte éteinte n'est plus une volée, c'est une tache. Rien
@@ -512,7 +512,7 @@ internal class VieDuChemin(context: Context) : View(context) {
      * comme derrière un nuage, et la formation se referme aussitôt.
      */
     private fun grues(canvas: Canvas, carte: VueChemin, haut: Float) {
-        if (nuit || !Calendrier.vole(Calendrier.Bete.KRANECH)) return
+        if (nuit || !Calendrier.vole(Calendrier.Animal.KRANECH)) return
         val cycle = temps % 120f
         if (cycle > 22f) return
         val u = cycle / 22f
