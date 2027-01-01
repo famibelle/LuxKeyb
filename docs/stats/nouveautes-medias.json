@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "84.6.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_feux_artifice_8460.webp",
+        "alt": "Deux animations de carte côte à côte, la nuit. 1. Au Nouvel An, des fusées or et blanches éclatent derrière les toits enneigés du Grund. 2. À la Fête nationale, des fusées rouges, blanches, bleues et or éclatent au-dessus de la Moselle, derrière des fanions aux couleurs du drapeau.",
+        "legende": "À gauche, le Nouvel An. À droite, la Fête nationale."
+      }
+    ]
+  },
   "84.5.0": {
     "images": [
       {

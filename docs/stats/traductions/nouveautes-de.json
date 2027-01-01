@@ -1,5 +1,33 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "84.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Neujahr und Nationalfeiertag haben ein echtes Feuerwerk",
+            "texte": "Auf den Karten, die Sie an diesen Tagen gewinnen, steigen Raketen auf und platzen hinter den Dächern und Hügeln. An Neujahr sind sie gold und weiß, am Nationalfeiertag rot, weiß und blau."
+          },
+          {
+            "titre": "Schütteln Sie die Karte für das große Finale",
+            "texte": "Und neigen Sie Ihr Telefon: Die Funken fallen zu dieser Seite."
+          },
+          {
+            "titre": "Konfetti, wo der Himmel verborgen ist",
+            "texte": "In einer Höhle oder einer Schlucht fällt es vor dem Felsen, und nachts erhellt ihn der Schein des Feuerwerks."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Kartenanimationen nebeneinander, bei Nacht. 1. An Neujahr platzen goldene und weiße Raketen hinter den verschneiten Dächern des Grund. 2. Am Nationalfeiertag platzen rote, weiße, blaue und goldene Raketen über der Mosel, hinter Wimpeln in den Farben der Flagge.",
+        "legende": "Links Neujahr, rechts der Nationalfeiertag."
+      }
+    ]
+  },
   "84.5.0": {
     "intro": "",
     "sections": [

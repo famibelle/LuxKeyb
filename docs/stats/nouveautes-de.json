@@ -1,9 +1,47 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.5.0",
+ "derniere_version": "84.6.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.6.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Neujahr und Nationalfeiertag haben ein echtes Feuerwerk",
+       "texte": "Auf den Karten, die Sie an diesen Tagen gewinnen, steigen Raketen auf und platzen hinter den Dächern und Hügeln. An Neujahr sind sie gold und weiß, am Nationalfeiertag rot, weiß und blau."
+      },
+      {
+       "titre": "Schütteln Sie die Karte für das große Finale",
+       "texte": "Und neigen Sie Ihr Telefon: Die Funken fallen zu dieser Seite."
+      },
+      {
+       "titre": "Konfetti, wo der Himmel verborgen ist",
+       "texte": "In einer Höhle oder einer Schlucht fällt es vor dem Felsen, und nachts erhellt ihn der Schein des Feuerwerks."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_feux_artifice_8460.webp",
+     "alt": "Zwei Kartenanimationen nebeneinander, bei Nacht. 1. An Neujahr platzen goldene und weiße Raketen hinter den verschneiten Dächern des Grund. 2. Am Nationalfeiertag platzen rote, weiße, blaue und goldene Raketen über der Mosel, hinter Wimpeln in den Farben der Flagge.",
+     "legende": "Links Neujahr, rechts der Nationalfeiertag."
+    }
+   ],
+   "image": "Screenshots/lux_feux_artifice_8460.webp",
+   "image_alt": "Zwei Kartenanimationen nebeneinander, bei Nacht. 1. An Neujahr platzen goldene und weiße Raketen hinter den verschneiten Dächern des Grund. 2. Am Nationalfeiertag platzen rote, weiße, blaue und goldene Raketen über der Mosel, hinter Wimpeln in den Farben der Flagge.",
+   "image_legende": "Links Neujahr, rechts der Nationalfeiertag.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.6.0"
+  },
   {
    "version": "84.5.0",
    "date": "2027-01-01",
@@ -217,44 +255,6 @@
    "image_alt": "Zwei Animationen der Reisekarte nebeneinander. 1. Bei Ansebuerg legt ein Bussard die Flügel an, wird kleiner und verschwindet im Wald, dann steigt er ein Stück weiter wieder auf. 2. Bei Mamer legt sich ein Bussard auf den Flügel und lässt sich nach rechts tragen, dann nach links.",
    "image_legende": "Links stürzt sich der Bussard hinab und steigt wieder auf. Rechts folgt er dem Wind, wenn man das Telefon neigt.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
-  },
-  {
-   "version": "84.1.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Am Buergbrennen kommt der Frühling mit den Laternen",
-       "texte": "Auf den Karten, die Sie an diesem Tag gewinnen (dieses Jahr am 14. Februar), ziehen Spaziergänger mit Papierlaternen durch die Winterlandschaft. Hinter ihnen schmilzt der Schnee, und Schneeglöckchen sprießen."
-      },
-      {
-       "titre": "Auf dem Wasser fährt der Umzug im Boot",
-       "texte": "In Esch-Sauer, im Mëllerdall und am Haff Réimech leuchten die Laternen im Wasser, und hinter den Booten treiben Blüten."
-      },
-      {
-       "titre": "Spielen Sie mit den Laternen",
-       "texte": "Schütteln Sie das Telefon, dann schaukeln die Laternen und die Blütenblätter fliegen auf. Neigen Sie es, dann neigen sie sich mit."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
-     "alt": "Animation von zwei Karten nebeneinander. 1. „Mamm“ am Napoleonsgaart: Spaziergänger gehen von links nach rechts mit roten, gelben, blauen und grünen Laternen. Hinter ihnen weicht der Schnee einer blühenden Wiese und Schneeglöckchen. 2. „Schnéi“ in Esch-Sauer: Zwei Boote tragen Fahrgäste und ihre Laternen über den See, und die Bäume am Ufer werden wieder grün, wenn sie vorbeifahren.",
-     "legende": "Vor dem Umzug ist noch Winter. Hinter ihm ist Frühling."
-    }
-   ],
-   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
-   "image_alt": "Animation von zwei Karten nebeneinander. 1. „Mamm“ am Napoleonsgaart: Spaziergänger gehen von links nach rechts mit roten, gelben, blauen und grünen Laternen. Hinter ihnen weicht der Schnee einer blühenden Wiese und Schneeglöckchen. 2. „Schnéi“ in Esch-Sauer: Zwei Boote tragen Fahrgäste und ihre Laternen über den See, und die Bäume am Ufer werden wieder grün, wenn sie vorbeifahren.",
-   "image_legende": "Vor dem Umzug ist noch Winter. Hinter ihm ist Frühling.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
   }
  ]
 }
