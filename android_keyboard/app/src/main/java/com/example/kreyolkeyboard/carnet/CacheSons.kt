@@ -66,8 +66,11 @@ object CacheSons {
      * Télécharge [adresse] dans le cache, puis fait de la place. À appeler
      * hors du fil principal. Rend le fichier, ou null si le son n'a pas pu
      * être récupéré (pas de réseau, erreur du serveur, fichier trop lourd).
+     *
+     * [progres] reçoit la part déjà venue, de 0 à 1, sur le fil appelant. Il
+     * n'est pas appelé si le serveur n'annonce pas la taille du fichier.
      */
-    fun telecharger(ctx: Context, adresse: String): File? {
+    fun telecharger(ctx: Context, adresse: String, progres: (Float) -> Unit = {}): File? {
         val dir = dossier(ctx).apply { mkdirs() }
         val f = File(dir, nom(adresse))
         val tmp = File(dir, f.name + ".part")
@@ -81,6 +84,7 @@ object CacheSons {
             cnx.setRequestProperty("User-Agent", AGENT)
             try {
                 if (cnx.responseCode != HttpURLConnection.HTTP_OK) return null
+                val attendu = cnx.contentLength
                 cnx.inputStream.use { entree ->
                     tmp.outputStream().use { sortie ->
                         val tampon = ByteArray(16 * 1024)
@@ -91,6 +95,7 @@ object CacheSons {
                             total += n
                             if (total > TAILLE_MAX_SON) return null
                             sortie.write(tampon, 0, n)
+                            if (attendu > 0) progres((total.toFloat() / attendu).coerceAtMost(1f))
                         }
                     }
                 }

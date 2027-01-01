@@ -117,9 +117,13 @@ class CacheSonsTest {
         val srv = serveur(corps, agent)
         try {
             val adresse = "http://127.0.0.1:${srv.address.port}/uploads/examples/AAC/2f/test.m4a"
-            val f = CacheSons.telecharger(ctx, adresse)
+            val parts = mutableListOf<Float>()
+            val f = CacheSons.telecharger(ctx, adresse) { parts += it }
             assertNotNull(f)
             assertTrue(f!!.readBytes().contentEquals(corps))
+            // La barre de chargement avance, et finit pleine.
+            assertTrue("$parts", parts.size > 1 && parts == parts.sorted())
+            assertEquals(1f, parts.last(), 0f)
             // Ni la version d'Android ni le modèle du téléphone.
             assertEquals(CacheSons.AGENT, agent[0])
             assertTrue(CacheSons.connu(ctx, adresse))

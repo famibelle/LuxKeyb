@@ -362,13 +362,17 @@ object FicheComplete {
      * Lit [adresse] : depuis le téléphone si le son a déjà été écouté
      * ([CacheSons]), sinon après l'avoir téléchargé de lod.lu et gardé.
      * [bouton] pâlit le temps du chargement ; un nouveau toucher, ici ou sur
-     * un autre 🔊, coupe le son en cours.
+     * un autre 🔊, coupe le son en cours. Avec [surProgres], le bouton ne
+     * pâlit pas : l'appelant y montre lui-même la part déjà chargée (de 0 à
+     * 1, sur le fil principal), ou `null` si un autre son a pris la place.
+     * Rien n'est appelé si le son est déjà là.
      */
     private fun jouer(
         ctx: Context,
         adresse: String,
         bouton: View,
         surEchec: () -> Unit = {},
+        surProgres: ((Float?) -> Unit)? = null,
         surDebut: () -> Unit = {}
     ) {
         lecteur?.release()
@@ -376,7 +380,7 @@ object FicheComplete {
         val numero = ++demande
         val local = CacheSons.present(ctx, adresse)
         if (local != null) {
-            lire(ctx, local, bouton, surEchec, surDebut)
+            lire(ctx, local, bouton, surProgres == null, surEchec, surDebut)
             return
         }
         if (!enLigne(ctx)) {
@@ -385,14 +389,16 @@ object FicheComplete {
             surEchec()
             return
         }
-        bouton.alpha = 0.5f
+        if (surProgres == null) bouton.alpha = 0.5f else surProgres(0f)
         val app = ctx.applicationContext
         val principal = Handler(Looper.getMainLooper())
         Thread {
-            val f = CacheSons.telecharger(app, adresse)
+            val f = CacheSons.telecharger(app, adresse) { part ->
+                if (surProgres != null) principal.post { if (numero == demande) surProgres(part) }
+            }
             principal.post {
                 if (numero != demande) {
-                    bouton.alpha = 1f
+                    if (surProgres == null) bouton.alpha = 1f else surProgres(null)
                     return@post
                 }
                 if (f == null) {
@@ -400,7 +406,7 @@ object FicheComplete {
                     erreurSon(ctx)
                     surEchec()
                 } else {
-                    lire(ctx, f, bouton, surEchec, surDebut)
+                    lire(ctx, f, bouton, surProgres == null, surEchec, surDebut)
                 }
             }
         }.start()
@@ -409,11 +415,12 @@ object FicheComplete {
     /**
      * Lit la phrase d'exemple [id] pour un jeu. [surDebut] n'est appelé que
      * quand le son commence vraiment : une écoute qui échoue ne coûte rien,
-     * et passe par [surEchec].
+     * et passe par [surEchec]. [surProgres] suit le chargement (voir [jouer]).
      */
     internal fun jouerPhrase(
-        ctx: Context, id: String, bouton: View, surEchec: () -> Unit = {}, surDebut: () -> Unit
-    ) = jouer(ctx, adresseSonExemple(id), bouton, surEchec, surDebut)
+        ctx: Context, id: String, bouton: View, surEchec: () -> Unit = {},
+        surProgres: ((Float?) -> Unit)? = null, surDebut: () -> Unit
+    ) = jouer(ctx, adresseSonExemple(id), bouton, surEchec, surProgres, surDebut)
 
     /** Lit le mot de l'article [idLod] ; [surEchec] si le son ne vient pas. */
     internal fun jouerMot(ctx: Context, idLod: String, bouton: View, surEchec: () -> Unit = {}) =
@@ -436,9 +443,11 @@ object FicheComplete {
     internal fun erreurSon(ctx: Context) =
         android.widget.Toast.makeText(ctx, R.string.fiche_ecouter_erreur, android.widget.Toast.LENGTH_SHORT).show()
 
-    /** Lit le fichier [f] du cache. */
-    private fun lire(ctx: Context, f: java.io.File, bouton: View, surEchec: () -> Unit, surDebut: () -> Unit) {
-        bouton.alpha = 0.5f
+    /** Lit le fichier [f] du cache. [palir] : [bouton] pâlit le temps de la préparation. */
+    private fun lire(
+        ctx: Context, f: java.io.File, bouton: View, palir: Boolean, surEchec: () -> Unit, surDebut: () -> Unit
+    ) {
+        if (palir) bouton.alpha = 0.5f
         lecteur = runCatching {
             android.media.MediaPlayer().apply {
                 setAudioAttributes(
