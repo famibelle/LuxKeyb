@@ -128,6 +128,50 @@ class OuerwuertTest {
     }
 
     @Test
+    fun `un mot se pose dans la case choisie, et s'echange`() {
+        val c = Chantier(phrase("mir", "ginn", "haut", "an", "d'Stad"))
+        assertTrue(c.poserDans(3, 3))
+        assertEquals(listOf(null, null, null, 3, null), c.posees)
+        assertFalse("déjà là", c.poserDans(3, 3))
+        assertFalse("hors de la phrase", c.poserDans(0, 5))
+        assertTrue("vers une case vide", c.poserDans(3, 0))
+        assertEquals(listOf(3, null, null, null, null), c.posees)
+        c.poserDans(0, 0)
+        assertEquals("l'autre retourne sur la table", listOf(0, null, null, null, null), c.posees)
+        c.poserDans(1, 1); c.poserDans(0, 1)
+        assertEquals("échangés", listOf(1, 0, null, null, null), c.posees)
+        c.poserDans(0, 0)
+        listOf(2, 3, 4).forEach { c.poser(it) }
+        assertTrue(c.juste)
+        assertFalse(c.ratee)
+        assertFalse("finie, elle ne bouge plus", c.poserDans(0, 1))
+    }
+
+    @Test
+    fun `un echange qui range un mot n'est pas un essai rate`() {
+        val c = Chantier(phrase("a", "b", "c", "d", "e", "f"))
+        listOf(1, 0, 3, 2, 5, 4).forEach { c.poser(it) }
+        assertEquals(6, c.malPlacees.size)
+        c.poserDans(0, 0); c.poserDans(2, 2)
+        assertEquals(setOf(4, 5), c.malPlacees)
+        assertFalse(c.montree)
+        c.poserDans(4, 4)
+        assertTrue(c.juste)
+        assertFalse(c.montree)
+        assertTrue("la première faute reste comptée", c.ratee)
+    }
+
+    @Test
+    fun `des echanges au hasard restent des essais`() {
+        val c = Chantier(phrase("a", "b", "c", "d"))
+        listOf(1, 0, 3, 2).forEach { c.poser(it) }
+        c.poserDans(1, 2)
+        assertFalse(c.montree)
+        c.poserDans(0, 3)
+        assertTrue(c.montree)
+    }
+
+    @Test
     fun `une phrase trouvee au dernier essai reste au joueur`() {
         val c = Chantier(phrase("mir", "ginn", "haut"))
         listOf(1, 0, 2).forEach { c.poser(it) }
