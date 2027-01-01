@@ -31,7 +31,7 @@ l'annoncera. Les deux branches restantes se fusionnent sans conflit.
 | Nouveauté | Où | Publication prévue par sa session |
 |---|---|---|
 | Feux d'artifice, Nouvel An compris | « Passages dans l'eau de la vidéo », pas encore poussé | oui, ce soir |
-| Le voyage : Ouerwuert y entre, Kräizwuert arrive plus tard | « Positionnement du jeu dans la planche », en cours | non, attend l'accord de Medhi |
+| Le voyage : Ouerwuert y entre, Kräizwuert arrive plus tard | `claude/epic-mayer-buf33t`, poussé ; un petit commit peut suivre (Zuelwuert au niveau 3) | non, dans la version groupée |
 | Plus d'ancien lion (échéance Google du 5 janvier) | `claude/modest-babbage-y8b863` | oui, à 3 h le 2 janvier |
 | Wuertmix : les expressions de plusieurs mots se lisent d'un coup d'œil | `claude/gallant-bell-k3gr0k`, démarre à 3 h le 2 janvier | non |
 
@@ -42,6 +42,16 @@ l'annoncera. Les deux branches restantes se fusionnent sans conflit.
 - Écrire les fiches du voyage et de Wuertmix une fois leur code poussé.
 - Proposé, sans réponse : au bilan, la fenêtre s'élargit pendant les confettis
   puis se resserre d'un coup (« Publication de la version 83.0.0 »).
+
+### Textes du voyage : brouillon, à valider par Medhi avant d'en faire la fiche `50`
+
+Section améliorations, écrits par la session du voyage. Traductions après accord.
+
+- **Un voyage plus doux pour commencer** : Kräizwuert, où l'on écrit les mots de
+  mémoire, n'arrive plus qu'au niveau 23 du voyage. Le niveau 2 est maintenant une
+  partie de Wuertplaz, qui se joue sans connaître un mot de luxembourgeois.
+- **Ouerwuert entre dans le voyage** : dès le niveau 7, des phrases à écouter et à
+  remettre dans l'ordre. Sans connexion, la traduction remplace le son.
 
 ## Ajouter une nouveauté
 
