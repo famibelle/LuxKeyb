@@ -10,58 +10,73 @@ const { sin, cos, PI, min, max, abs } = Math;
 const ARDOISE = ['#5F6B78', '#6C7784', '#566370', '#76808A'];
 const ENDUITS = ['#E9E3DA', '#DDBFB4', '#C9D2D6', '#E6D3B3', '#C98F76', '#C3CDBB', '#EFEAE2'];
 
-/** Les bords du plateau : le Bock en proue à gauche, puis la Corniche. */
-const ROCHER = [[268, -30], [256, 20], [248, 62], [236, 74], [206, 76], [180, 84], [168, 96], [175, 111], [200, 119], [226, 124], [246, 140], [262, 172], [272, 210], [277, 255], [286, 305], [306, 348], [340, 380], [376, 396], [420, 402], [480, 404], [560, 404], [560, -30]];
-const CORNICHE = ROCHER.slice(10, 19), BAS_DU_ROCHER = ROCHER.slice(6, 19);
-/** Une ligne adoucie qui passe par les points. */
-const doux = (p, bout) => { const g = O.g; bout ? g.lineTo(p[0][0], p[0][1]) : g.moveTo(p[0][0], p[0][1]); for (let i = 0; i < p.length - 1; i++) { const a = p[max(0, i - 1)], b = p[i], c = p[i + 1], d = p[min(p.length - 1, i + 2)]; g.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]) } };
-const surLigne = (p, pas, f) => { let r = pas / 2; for (let i = 1; i < p.length; i++) { const [x, y] = p[i - 1], dx = p[i][0] - x, dy = p[i][1] - y, l = Math.hypot(dx, dy); for (; r < l; r += pas) f(x + dx * r / l, y + dy * r / l, dx / l, dy / l, r + i * 99); r -= l } };
-const dansLeRocher = (x, y) => { let d = false; for (let i = 0, j = ROCHER.length - 1; i < ROCHER.length; j = i++) { const [a, b] = ROCHER[i], [c, e] = ROCHER[j]; if (b > y !== e > y && x < (c - a) * (y - b) / (e - b) + a) d = !d } return d };
-const HAUT = 32; // la hauteur de la falaise
-
-function rocher() {
-  const g = O.g, forme = dy => { g.save(); g.translate(0, dy); g.beginPath(); doux(ROCHER); g.closePath(); g.fill(); g.restore() };
-  g.fillStyle = css('#3F2E14', .13); g.save(); g.translate(-3, 4); forme(HAUT); g.restore();
-  // Les lits de grès, du pied à la crête.
-  for (let d = HAUT; d > 0; d--) { const k = d / HAUT; g.fillStyle = css(k > .86 ? '#8C8069' : k > .6 ? (d % 5 ? '#B7A88D' : '#9F9078') : k > .3 ? (d % 4 ? '#C6B89E' : '#AFA085') : '#D2C6AF'); forme(d) }
-  // Joints montants, niches des casemates et pied moussu.
-  g.lineCap = 'round';
-  surLigne(BAS_DU_ROCHER, 6, (x, y, tx, ty, k) => { const a = alea(floor(k), 811), h = 5 + a * 9; g.strokeStyle = css('#8C7D65', .6); g.lineWidth = .9; ligne(x, y + 7 + a * 6, x + (a - .5) * 3, y + 7 + a * 6 + h) });
-  surLigne([[175, 111], [200, 119], [226, 124], [246, 140], [262, 172]], 11, (x, y, tx, ty, k) => { const Y = y + 12 + alea(floor(k), 812) * 4; g.fillStyle = css('#4A3F33'); g.beginPath(); g.arc(x, Y, 2.1, PI, 0); g.lineTo(x + 2.1, Y + 3.4); g.lineTo(x - 2.1, Y + 3.4); g.fill(); if (O.nuit) lumiere(x, Y + 1, .9) });
-  // Le dessus : les pavés clairs de la ville, l'herbe du Bock.
-  g.fillStyle = css(O.ete ? '#DED6CB' : '#E4E0DA'); forme(0);
-  g.save(); g.beginPath(); doux(ROCHER); g.closePath(); g.clip();
-  g.fillStyle = css(O.ete ? '#AFC79A' : '#D5D8CC'); g.beginPath(); g.ellipse(194, 98, 40, 23, 0, 0, 7); g.fill();
-  g.restore();
-}
 const floor = Math.floor;
+/** Une ligne adoucie qui passe par les points, en petits segments : la crête,
+    le mur, le parapet et le chemin suivent tous la même. */
+const lisse = (p, ferme) => {
+  const n = p.length, q = i => ferme ? p[(i + n) % n] : p[max(0, min(n - 1, i))], s = [];
+  for (let i = 0; i < (ferme ? n : n - 1); i++) for (let k = 0; k < 10; k++) { const u = k / 10, [a, b, c, d] = [q(i - 1), q(i), q(i + 1), q(i + 2)], f = j => .5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u ** 3); s.push([f(0), f(1)]) }
+  return ferme ? s : [...s, p[n - 1]];
+};
+const surLigne = (p, pas, f) => { let r = pas / 2, k = 0; for (let i = 1; i < p.length; i++) { const [x, y] = p[i - 1], dx = p[i][0] - x, dy = p[i][1] - y, l = Math.hypot(dx, dy); for (; r < l; r += pas) f(x + dx * r / l, y + dy * r / l, dx / l, dy / l, k++); r -= l } };
+const trace = p => { const g = O.g; g.beginPath(); for (const q of p) g.lineTo(q[0], q[1]) };
+/** Le bord du plateau, du haut de la carte à la Corniche, et le Bock, seul
+    sur son éperon : le pont du Château enjambe l'entaille entre les deux. */
+const BORD = lisse([[266, -40], [259, 20], [253, 60], [251, 86], [251, 108], [255, 138], [262, 172], [270, 210], [277, 255], [287, 305], [307, 348], [340, 380], [378, 396], [424, 402], [470, 403]]);
+const PLATEAU = [...BORD, [470, -40]];
+const BOCK = lisse([[224, 86], [205, 80], [185, 84], [173, 96], [179, 110], [202, 118], [224, 117], [226, 102]], true);
+/** La Corniche commence au pont ; PENTE est le fruit du mur, qui le montre de trois quarts. */
+const CORNICHE = BORD.filter(q => q[1] > 104), HAUT = 32, PENTE = -.34, PONT = 99;
+const dansForme = (F, x, y) => { let d = false; for (let i = 0, j = F.length - 1; i < F.length; j = i++) { const [a, b] = F[i], [c, e] = F[j]; if (b > y !== e > y && x < (c - a) * (y - b) / (e - b) + a) d = !d } return d };
+const dansLeRocher = (x, y) => dansForme(PLATEAU, x, y) || dansForme(BOCK, x, y);
+/** L'abscisse du bord à cette hauteur : les rangées de maisons s'y calent. */
+const bordA = y => BORD.find(q => q[1] >= y)[0];
 
-/** Le chemin de la Corniche : sa chaussée, son parapet, ses arcades. */
+/** Une masse de grès : ses lits du pied à la crête, puis son dessus. */
+function masse(F, dessus, pente) {
+  const g = O.g, pose = d => { g.save(); g.translate(d * pente, d); trace(F); g.closePath(); g.fill(); g.restore() };
+  g.fillStyle = css('#3F2E14', .13); g.save(); g.translate(-4, 4); pose(HAUT); g.restore();
+  for (let d = HAUT; d > 0; d -= .5) { const k = d / HAUT, j = floor(d); g.fillStyle = css(k > .88 ? '#8C8069' : j % 6 === 0 ? '#A39479' : ['#CDC0A8', '#C4B69C', '#BCAD92'][floor(k * 2.99)]); pose(d) }
+  g.fillStyle = css(dessus); pose(0);
+}
+/** Ce qui est taillé dans le mur : on dessine à plat, x le long du bord, y vers le pied. */
+const surMur = (p, pas, pente, f) => surLigne(p, pas, (x, y, tx, ty, k) => { const g = O.g; if (abs(tx) < .42) return; g.save(); g.transform(tx, ty, pente, 1, x, y); f(k); g.restore() });
+function rocher() {
+  const g = O.g;
+  masse(PLATEAU, O.ete ? '#DED6CB' : '#E4E0DA', PENTE); masse(BOCK, O.ete ? '#AFC79A' : '#D5D8CC', 0);
+  // Les ouvertures des casemates, dans le rocher du Bock.
+  surMur(BOCK.slice(34, 58), 10, 0, k => { g.fillStyle = css('#4A3F33'); g.beginPath(); g.arc(0, 13, 2, PI, 0); g.lineTo(2, 17); g.lineTo(-2, 17); g.fill(); if (O.nuit) lumiere(0, 14.5, .9) });
+}
+/** La Corniche : le mur et ses arcades, le chemin posé sur sa crête, le parapet au bord. */
 function corniche() {
-  const g = O.g, trait = (c, l, dx, dy) => { g.save(); g.translate(dx, dy); g.beginPath(); doux(CORNICHE); g.strokeStyle = css(c); g.lineWidth = l; g.lineCap = 'round'; g.stroke(); g.restore() };
-  surLigne(CORNICHE.slice(1), 9, (x, y) => { g.fillStyle = css('#857660'); g.beginPath(); g.arc(x - 1, y + 8, 2.6, PI, 0); g.lineTo(x + 1.6, y + 14); g.lineTo(x - 3.6, y + 14); g.fill() });
-  trait('#B09F86', 11, 5, -4); trait('#F3EADB', 8.5, 5, -4);
-  trait('#8C7D67', 3.4, 0, 1.4); trait('#D9CCB6', 2.6, 0, 0);
-  // Les arbres et les bancs de la promenade.
-  surLigne(CORNICHE, 27, (x, y, tx, ty, k) => { if (O.nuit) lumiere(x + 1, y - 3, 1.5); else { g.fillStyle = css('#8A5A34'); tourne(x + 4, y - 3, Math.atan2(ty, tx), () => g.fillRect(-2.6, -.9, 5.2, 1.8)) } });
+  const g = O.g;
+  surMur(CORNICHE, 9, PENTE, () => { g.fillStyle = css('#857660'); g.beginPath(); g.arc(0, 10, 2.9, PI, 0); g.lineTo(2.9, 22); g.lineTo(-2.9, 22); g.fill(); g.fillStyle = css('#5F5342', .5); g.fillRect(-2.9, 10, 1.3, 12) });
+  // Un seul chemin : il sort du Bock, passe le pont et tourne sur le rempart.
+  const dedans = []; surLigne(CORNICHE, 3, (x, y, tx, ty) => dedans.push([x + ty * 6.4, y - tx * 6.4]));
+  const chemin = [...lisse([[203, PONT + 4], [214, PONT + 1], [236, PONT], [250, PONT], [256.5, PONT + 4], dedans[2]]), ...dedans.slice(3)];
+  for (const [c, l] of [['#B09F86', 11.4], ['#F3EADB', 9.4]]) { trace(chemin); g.strokeStyle = css(c); g.lineWidth = l; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke() }
+  for (const [c, l, d] of [['#8C7D67', 3, .9], ['#E2D6C1', 2.4, 0]]) { g.save(); g.translate(0, d); trace(CORNICHE); g.strokeStyle = css(c); g.lineCap = 'butt'; g.lineWidth = l; g.stroke(); g.restore() }
+  // Les bancs de la promenade, ou ses lanternes la nuit.
+  surLigne(dedans, 27, (x, y, tx, ty) => { if (O.nuit) lumiere(x, y, 1.5); else { g.fillStyle = css('#8A5A34'); tourne(x + ty * 2.6, y - tx * 2.6, Math.atan2(ty, tx), () => g.fillRect(-2.6, -.8, 5.2, 1.6)) } });
 }
-/** Le pont du Château, en grès rouge, qui relie le Bock à la ville. */
+/** Le pont du Château, en grès rouge, d'aplomb entre le Bock et la ville. */
 function pontDuChateau() {
-  const g = O.g; tourne(233, 99, .1, () => {
-    // Deux étages d'arches dans l'entaille du rocher, et le tablier au-dessus.
-    g.fillStyle = css('#A4604F'); g.fillRect(-15, 6, 30, 50); g.fillStyle = css('#8A4D3F'); g.fillRect(-15, 6, 2, 50); g.fillRect(13, 6, 2, 50);
-    g.fillStyle = css('#4B2F29'); for (const [x, y, r, h] of [[-8.6, 17, 2.7, 6], [0, 17, 2.7, 6], [8.6, 17, 2.7, 6], [0, 38, 7, 19]]) { g.beginPath(); g.arc(x, y, r, PI, 0); g.lineTo(x + r, y + h); g.lineTo(x - r, y + h); g.fill() }
-    g.strokeStyle = css('#C68471'); g.lineWidth = 1; ligne(-15, 27, 15, 27);
-    g.fillStyle = css('#3F2E14', .16); boite(-18, -5, 20, 9, 1); g.fillStyle = css('#E9DFD0'); g.fillRect(-19, -6, 38, 12); g.fillStyle = css('#B9705D'); g.fillRect(-19, -8, 38, 2.6); g.fillRect(-19, 5, 38, 3);
-  });
+  const g = O.g, a = 222, b = 254, m = (a + b) / 2, h = PONT + 6, pied = 142;
+  g.fillStyle = css('#3F2E14', .15); g.fillRect(a - 2, pied - 1, b - a + 2, 4);
+  g.fillStyle = css('#A4604F'); g.fillRect(a, h, b - a, pied - h); g.fillStyle = css('#8A4D3F'); g.fillRect(a, h, 1.6, pied - h); g.fillRect(b - 1.6, h, 1.6, pied - h);
+  const arche = (x, y, r, bas) => { g.fillStyle = css('#C68471'); g.beginPath(); g.arc(x, y, r + 1.1, PI, 0); g.lineTo(x + r + 1.1, bas); g.lineTo(x - r - 1.1, bas); g.fill(); g.fillStyle = css('#4B2F29'); g.beginPath(); g.arc(x, y, r, PI, 0); g.lineTo(x + r, bas); g.lineTo(x - r, bas); g.fill() };
+  for (const d of [-9.6, 0, 9.6]) arche(m + d, h + 7, 2.9, h + 13); for (const d of [-7.6, 7.6]) arche(m + d, h + 24, 5, pied);
+  g.strokeStyle = css('#C68471'); g.lineWidth = 1; g.lineCap = 'butt'; ligne(a, h + 15.5, b, h + 15.5);
 }
+/** Les garde-corps du pont, par-dessus le chemin. */
+function gardeCorps() { const g = O.g; g.fillStyle = css('#B9705D'); g.fillRect(224, PONT - 7.2, 27, 2.2); g.fillRect(222, PONT + 4.4, 30, 2.8); g.fillStyle = css('#D39A88'); g.fillRect(222, PONT + 4.4, 30, .9) }
 /** La Huelen Zant, la tour ruinée au bout du Bock, et ses vieux murs. */
 function ruine() {
-  const g = O.g; g.save(); g.translate(2, -12); g.fillStyle = css('#3F2E14', .15); boite(176, 108, 190, 116, 2);
+  const g = O.g; g.save(); g.translate(8, -13); g.fillStyle = css('#3F2E14', .15); boite(176, 108, 190, 116, 2);
   g.fillStyle = css('#B5A78E'); g.beginPath(); [[175, 113], [175, 97], [178, 93], [180, 99], [183, 95], [186, 103], [186, 113]].forEach(p => g.lineTo(...p)); g.fill();
   g.fillStyle = css('#96876E'); g.beginPath(); [[182, 113], [182, 97], [183, 95], [186, 103], [186, 113]].forEach(p => g.lineTo(...p)); g.fill();
   g.fillStyle = css('#4A3F33'); boite(177, 102, 180, 107, 1.5);
-  g.strokeStyle = css('#A99A80'); g.lineWidth = 2.6; g.lineCap = 'butt'; g.beginPath(); [[196, 120], [209, 123], [209, 114], [217, 112]].forEach(p => g.lineTo(...p)); g.stroke(); g.restore();
+  g.restore();
 }
 
 const fenetre = (x, y, l, h, k) => { const g = O.g, on = O.nuit && alea(floor(k * 7 + x * 3 + y), 820) > .38; g.fillStyle = on ? vrai('#FFD27A') : css('#4F5F6B'); g.fillRect(x - l / 2, y - h, l, h) };
@@ -126,12 +141,12 @@ function place() {
 /** Les maisons, posées du fond vers l'avant avec les monuments. */
 const QUARTIER = (() => {
   const q = [], m = (x, y, l, h, p, k) => q.push([y, () => bati(x, y, l, h, p, ENDUITS[k % 7], ARDOISE[k % 4], k, { lucarnes: l > 15 ? 2 : l > 12 ? 1 : 0 })]);
-  let k = 50; const rang = (y, a, b, h = 13, p = 10) => { let x = a; while (x < b - 8) { let l = 12 + alea(k, 830) * 8; if (b - x - l < 9) l = b - x; m(x + l / 2, y + (alea(k, 831) - .5) * 2 + (y > 390 ? 5 * sin(x / 30 + y) : 0), l, h + alea(k, 832) * 4, p + alea(k, 833) * 2, k++); x += l + .4 } };
-  rang(2, 272, 424); rang(26, 264, 288); q.push([27, () => bati(331, 27, 54, 15, 11, '#E4D9C6', '#5F6B78', 21, { etages: 2, baies: 11, lucarnes: 5, nu: 1 })]);
-  rang(54, 258, 286); rang(82, 256, 286); rang(110, 256, 297); rang(27, 360, 424); rang(56, 376, 424); rang(84, 376, 424); rang(112, 360, 424); rang(141, 362, 424);
-  q.push([142, () => palais(331, 142)]); rang(138, 262, 300); rang(184, 284, 424, 11, 9);
+  let k = 50; const rue = (y, b) => rang(y, max(bordA(y), bordA(y - 22)) + (y > 100 ? 17 : 6), b); const rang = (y, a, b, h = 13, p = 10) => { let x = a; while (x < b - 8) { let l = 12 + alea(k, 830) * 8; if (b - x - l < 9) l = b - x; m(x + l / 2, y, l, h + alea(k, 832) * 4, p + alea(k, 833) * 2, k++); x += l + .4 } };
+  rue(2, 424); rue(26, 288); q.push([27, () => bati(331, 27, 54, 15, 11, '#E4D9C6', '#5F6B78', 21, { etages: 2, baies: 11, lucarnes: 5, nu: 1 })]);
+  rue(54, 286); rue(82, 286); rue(110, 297); rang(27, 360, 424); rang(56, 376, 424); rang(84, 376, 424); rang(112, 360, 424); rang(141, 362, 424);
+  q.push([142, () => palais(331, 142)]); rue(138, 300); rue(184, 424);
   q.push([212, () => { bati(303, 212, 24, 11, 11, '#E8DCCB', '#5F6B78', 61, { etages: 1, baies: 4, nu: 1 }); tour(292, 213, 6.4, 20, 9, '#E8DCCB', '#4E5A66', true) }]);
-  rang(213, 372, 424, 12, 10); rang(239, 374, 424, 12, 10); rang(264, 374, 424, 12, 10); q.push([262, () => cathedrale(334, 262)]); rang(301, 300, 424, 12, 10); rang(327, 312, 424, 12, 10); rang(352, 328, 424, 12, 10);
+  rang(213, 372, 424, 12, 10); rang(239, 374, 424, 12, 10); rang(264, 374, 424, 12, 10); q.push([262, () => cathedrale(334, 262)]); rue(301, 424); rue(327, 424); rue(352, 424);
   // En bas : l'abbaye de Neimënster, le Grund le long de l'Alzette.
   q.push([352, () => { bati(131, 352, 42, 12, 12, '#E9DFCE', '#5A6672', 71, { etages: 2, baies: 9, lucarnes: 3, nu: 1 }); tour(110, 352, 7, 21, 27, '#E9DFCE') }]);
   rang(418, 100, 186, 12, 10); rang(447, 92, 204, 13, 10); rang(476, 114, 222, 13, 10); rang(506, 146, 228, 13, 10); rang(537, 166, 232, 13, 9);
@@ -142,10 +157,10 @@ const QUARTIER = (() => {
 function arbres(v) {
   for (let k = 0; k < 420; k++) {
     const x = alea(k, 840) * 430 - 10, y = -10 + k / 420 * 850, r = 7 + alea(k, 841) * 9;
-    if (abs(x - xSentier(y)) < r + 22 || dansLEau(v, x, y, r) || dansLeRocher(x, y + 3) || dansLeRocher(x, y - HAUT * .8)) continue;
+    if (abs(x - xSentier(y)) < r + 22 || dansLEau(v, x, y, r) || dansLeRocher(x, y + 3) || dansLeRocher(x - HAUT * PENTE, y - HAUT) || dansLeRocher(x - r - HAUT * PENTE * .5 + r * 1.6, y - HAUT * .5)) continue;
     if (y > 20 && y < 84 && x < 205 && x > 150) continue;
     if (x > 84 && x < 240 && y > 385 && y < 552) continue; if (x > 98 && x < 168 && y > 312 && y < 372) continue;
-    if (x > 218 && x < 252 && y > 130 && y < 172) continue;
+    if (x > 205 && x < 258 && y > 90 && y < 172) continue;
     const pied = y < 440 && x > 180; if (!pied && alea(k, 842) > (y > 560 ? .5 : .6)) continue;
     touffe(x, y, r, 30 + k % 6, k);
   }
@@ -155,7 +170,7 @@ const BOURG = [[30, 640, 1], [52, 664, 2], [84, 636, 3], [335, 660, 4], [360, 69
 
 return {
   peindre(v) {
-    arbres(v); rocher(); pontDuChateau(); ruine(); corniche(); place();
+    arbres(v); rocher(); pontDuChateau(); ruine(); corniche(); gardeCorps(); place();
     for (const [, f] of [...QUARTIER, ...BOURG.filter(b => !dansLEau(v, b[0], b[1] - 8, 11)).map(([x, y, k]) => [y, () => bati(x, y, 15 + k, 12, 10, ENDUITS[k], ARDOISE[k % 4], 90 + k, { lucarnes: 1 })])].sort((a, b) => a[0] - b[0])) f();
     // Les tilleuls de la place, devant ses façades.
     for (const [x, y] of [[295, 40], [295, 55], [295, 70], [367, 40], [367, 55], [367, 70], [309, 81], [353, 81]]) touffe(x, y, 4.6, 33, floor(x + y) % 12);
@@ -170,7 +185,7 @@ return {
   noms() {
     const g = O.g; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = 'italic 700 10.5px Roboto,Arial,sans-serif'; g.lineJoin = 'round';
     for (const [n, x, y] of [['Plëss', 331, 94], ['Palais', 331, 154], ['Kathedral', 334, 274], ['Bock', 200, 70]]) { g.strokeStyle = O.nuit ? vrai('#1B2A38', .9) : css('#FBF8F3', .95); g.lineWidth = 3.4; g.strokeText(n, x, y); g.fillStyle = O.nuit ? vrai('#F3EBD8') : '#3A2F22'; g.fillText(n, x, y) }
-    tourne(264, 232, 1.42, () => { g.strokeStyle = O.nuit ? vrai('#1B2A38', .9) : css('#FBF8F3', .95); g.lineWidth = 3.4; g.strokeText('Corniche', 0, 0); g.fillStyle = O.nuit ? vrai('#F3EBD8') : '#3A2F22'; g.fillText('Corniche', 0, 0) });
+    tourne(256, 262, 1.4, () => { g.strokeStyle = O.nuit ? vrai('#1B2A38', .9) : css('#FBF8F3', .95); g.lineWidth = 3.4; g.strokeText('Corniche', 0, 0); g.fillStyle = O.nuit ? vrai('#F3EBD8') : '#3A2F22'; g.fillText('Corniche', 0, 0) });
   }
 };
 };
