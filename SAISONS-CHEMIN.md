@@ -84,11 +84,33 @@ le sentier pâli, un liseré de glace au bord de l'eau. Trois points de vigilanc
 - **La neige ne tombe pas partout pareil** : l'Éislek et le Minett blanchissent
   avant la Musel. Un degré de neige par région, pas un interrupteur global.
 
-### 3.5 Les feuilles que la secousse emporte
+### 3.5 Ce que la secousse fait tomber
 
-`VieDuChemin.feuilles` existe déjà : un coup sec sur le téléphone lève une
-volée de feuilles. Elles prennent la couleur de la saison, et en hiver ce sont
-des flocons, au printemps des pétales. Gratuit : seule la teinte change.
+**Écrit le 2026-12-28** (`chemin/Secousse.kt`), d'après la maquette
+`maquettes/secousse-saisons.html` : une animation par saison, et non plus la
+même volée de feuilles teintée autrement.
+
+- **Fréijoer** : un arbre sur sept environ est en fleur ; ceux-là lâchent leurs
+  pétales, puis des fleurs s'ouvrent une à une au bord du sentier.
+- **Summer** : un coup de vent traverse les cimes, des machaons en sortent parmi
+  les aigrettes. La nuit, la lumière des vers luisants remonte le sentier : ils
+  s'allument sans bouger.
+- **Hierscht** : les feuilles tombent de la couleur de leur arbre et font un
+  tapis, que la secousse suivante soulève.
+- **Wanter** : la neige glisse des cimes par paquets et revient en dix secondes.
+  Elle tombe aussi en mars ou en novembre, s'il en reste sur les arbres.
+
+Les règles à garder : tout ce qui tombe vient d'un arbre visible
+(`VueChemin.houppiers`), rien ne se pose sur un jalon, un nom ou l'eau, jamais
+plus de 150 choses à la fois, et la carte elle-même ne se redessine pas à chaque
+trame (la neige revient en six paliers, sur la seule couche de la forêt).
+
+**Reprise le 2027-01-01**, avec la ville haute et le vent : les arbres de la
+vallée répondent comme les autres, aucune fleur ne pousse sur un toit ni sur le
+rocher, et ce qui vole part du côté où l'on penche le téléphone, comme la buse.
+Les toits et les huit tilleuls de la Plëss gardent leur neige : la faire tomber
+obligerait à repeindre cent maisons. **Reste à mesurer** : la fluidité sur le
+A21s, l'hiver surtout.
 
 ### 3.6 Les bêtes, qui ont un calendrier vrai
 

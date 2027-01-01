@@ -31,6 +31,11 @@ internal object Saisons {
     /** La jeune pousse du printemps, jaune avant d'être verte. */
     private val POUSSE = Color.parseColor("#DCEBA6")
 
+    /** Les arbres en fleur : cerisier, pommier, et l'entre-deux. */
+    private val FLEURS = intArrayOf(
+        Color.parseColor("#FBF3EE"), Color.parseColor("#EFBFCD"), Color.parseColor("#F7DFE5")
+    )
+
     /** Les trois façons de virer en automne, plus celle de ne pas virer. */
     private val OR = Color.parseColor("#E8B93F")
     private val CUIVRE = Color.parseColor("#CE8534")
@@ -98,6 +103,18 @@ internal object Saisons {
         if (ecart > 2f) ecart = 4f - ecart
         return (1f - ecart).coerceAtLeast(0f)
     }
+
+    /** Combien de printemps il y a aujourd'hui : 1 au 15 avril, 0 au 15 janvier et au 15 juillet. */
+    fun printemps(): Float = (1f - kotlin.math.abs(rang() / 3f - 1f)).coerceAtLeast(0f)
+
+    /**
+     * Un houppier en fleur, pour qui l'est au printemps : le blanc du cerisier
+     * ou le rose du pommier, selon [graine]. [couleur] est celle qu'il aurait
+     * sans cela, et la floraison y monte puis s'y fond avec les jours.
+     */
+    fun floraison(couleur: Int, graine: Float): Int = fondu(
+        couleur, FLEURS[(graine * FLEURS.size).toInt().coerceIn(0, FLEURS.size - 1)], printemps() * 0.92f
+    )
 
     /** Combien de neige sur la région d'indice [region], de 0 à 1. */
     fun neige(region: Int): Float =
