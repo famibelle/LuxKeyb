@@ -62,6 +62,10 @@ jobs:
       id: source
       timeout-minutes: 30
       run: |
+        # GitHub lance « bash -e » sans pipefail : sans lui, le code de sortie
+        # lu plus bas serait celui de tee, toujours 0, et la panne passerait
+        # inaperçue (run 53193453377).
+        set -o pipefail
         python -m pip install --upgrade pip
         pip install datasets huggingface_hub
         cd Dictionnaires
