@@ -276,4 +276,64 @@ class TableOuerwuertTest {
         jouerJuste()
         capturer("8_difficile_juste")
     }
+
+    /** Après trois essais ratés, la phrase s'affiche : ni carte ni point, et on avance. */
+    @Test
+    fun troisEssaisRatesMontrentLaPhrase() {
+        ouvrir(); poserLesPhrases(2)
+        listOf("mir", "haut", "schwätzen", "iwwer", "deng", "nei", "Aarbecht").forEach { toucher(it) }
+        repeat(2) {
+            assertEquals(View.VISIBLE, champ<View>("btnPasser").visibility)
+            enfants("ligne")[1].performClick(); enfants("ligne")[2].performClick()
+            attendre(50)
+            toucher("haut"); toucher("schwätzen")
+        }
+        assertEquals("Voici la phrase, dans l'ordre.", texte("tvMessage"))
+        assertEquals(listOf("Mir", "schwätzen", "haut", "iwwer", "deng", "nei", "Aarbecht"),
+            enfants("ligne").filterIsInstance<Button>().map { it.text.toString() })
+        assertEquals(View.VISIBLE, champ<View>("panneauTraduction").visibility)
+        assertEquals(View.GONE, champ<View>("btnPasser").visibility)
+        assertEquals(0, Carnet.taille(ctx))
+        capturer("C_montree")
+        champ<View>("btnSuite").performClick(); attendre(100)
+        assertEquals(1, memoire.rang)
+    }
+
+    /** « Passer » : la série s'arrête, la phrase suivante se joue, et le bilan compte juste. */
+    @Test
+    fun passerUnePhrase() {
+        ouvrir(); poserLesPhrases(3)
+        jouerJuste()
+        assertEquals(View.GONE, champ<View>("btnPasser").visibility)
+        champ<View>("btnSuite").performClick(); attendre(50)
+        toucher("mir")
+        capturer("B_passer")
+        assertTrue("48 dp au moins", champ<View>("btnPasser").height >= 96)
+        repeat(2) {
+            champ<View>("btnPasser").performClick(); attendre(50)
+            assertTrue(memoire.chantier!!.montree)
+            assertEquals(0, memoire.combo.serie)
+            champ<View>("btnSuite").performClick(); attendre(50)
+        }
+        assertTrue(memoire.finie)
+        assertEquals(1, memoire.score)
+        assertEquals(setOf("schwätzen"), memoire.gagnes)
+        assertEquals(0, Etoiles.record(ctx, "sazmix_FACILE"))
+        appeler("montrerLeBilan"); attendre(4_000)
+        fun textes(v: View): List<String> = (v as? TextView)?.let { listOf(it.text.toString()) }
+            ?: (v as? ViewGroup)?.let { g -> (0 until g.childCount).flatMap { textes(g.getChildAt(it)) } }.orEmpty()
+        val lus = textes((ShadowDialog.getLatestDialog() as AlertDialog).window!!.decorView).map { it.replace('\u00a0', ' ') }
+        assertTrue("$lus", "Du premier coup : 1. Reconstituées : 1 sur 3." in lus)
+    }
+
+    /** Toutes les phrases passées : la partie finit quand même, sans carte. */
+    @Test
+    fun toutPasserFinitLaPartie() {
+        ouvrir(); poserLesPhrases(2)
+        repeat(2) { champ<View>("btnPasser").performClick(); champ<View>("btnSuite").performClick(); attendre(50) }
+        assertTrue(memoire.finie)
+        attendre(2_000)
+        assertEquals(0, Carnet.taille(ctx))
+        assertTrue((ShadowDialog.getLatestDialog() as AlertDialog).isShowing)
+    }
 }
