@@ -1,4 +1,4 @@
-package com.example.kreyolkeyboard.sazmix
+package com.example.kreyolkeyboard.ouerwuert
 
 import android.content.Context
 import android.graphics.Color
@@ -43,7 +43,7 @@ import com.example.kreyolkeyboard.table.Perles
 import com.example.kreyolkeyboard.table.TableDeJeu
 
 /**
- * Fragment « Sazmix » : on écoute une phrase, puis on remet ses mots dans
+ * Fragment « Ouerwuert » : on écoute une phrase, puis on remet ses mots dans
  * l'ordre en touchant des tuiles de bois.
  *
  * L'ordre des mots luxembourgeois est souple : c'est la voix qui dit lequel
@@ -51,7 +51,7 @@ import com.example.kreyolkeyboard.table.TableDeJeu
  * le jeu ne dépende jamais d'une connexion. Le son ne part qu'au toucher de
  * 🔊, comme partout ailleurs (politique de confidentialité).
  */
-class SazmixFragment : Fragment() {
+class OuerwuertFragment : Fragment() {
 
     /** Ce qui doit survivre à une rotation : la partie, pas l'écran. */
     class Partie : ViewModel() {
@@ -106,7 +106,7 @@ class SazmixFragment : Fragment() {
     private var reseau: ReseauDictee? = null
     private var enLigne = true
 
-    private val couleurJeu = JeuCarte.SAZMIX.couleur
+    private val couleurJeu = JeuCarte.OUERWUERT.couleur
     private val vert = Color.parseColor(Encres.VERT)
 
     private fun dp(v: Float): Int = TableDeJeu.dp(requireContext(), v)
@@ -123,7 +123,7 @@ class SazmixFragment : Fragment() {
 
         boutonCarnet = Pochette.bouton(this, couleurJeu, petit = true)
         colonne.addView(TableDeJeu.enTete(
-            ctx, "🎧 Sazmix", couleurJeu, boutonCarnet,
+            ctx, "🎧 Ouerwuert", couleurJeu, boutonCarnet,
             regles = { TableDeJeu.montrerRegles(ctx, texteDesRegles()) },
             nouvelle = { nouvellePartie() },
             retour = SettingsActivity.retourAuHub(this)
@@ -218,11 +218,11 @@ class SazmixFragment : Fragment() {
             )
             setBackgroundColor(Color.parseColor(TableDeJeu.PAPIER))
             addView(colonne)
-            this@SazmixFragment.rootView = this
+            this@OuerwuertFragment.rootView = this
             // Comme les autres jeux : ce post() peut passer après un
             // changement d'onglet, le fragment n'étant plus attaché.
             post {
-                if (isAdded && this@SazmixFragment.rootView != null) {
+                if (isAdded && this@OuerwuertFragment.rootView != null) {
                     if (memoire.chantier == null || memoire.enAttente) nouvellePartie() else reprendre()
                 }
             }
@@ -247,7 +247,7 @@ class SazmixFragment : Fragment() {
     )
 
     private fun texteDesRegles(): String =
-        getString(R.string.sazmix_regles) +
+        getString(R.string.ouerwuert_regles) +
             "\n\n" + getString(R.string.combo_regle) +
             "\n\n" + getString(R.string.etoiles_regle) +
             "\n\n" + getString(R.string.sa_phrases_extraites_des_corpus) +
@@ -274,7 +274,7 @@ class SazmixFragment : Fragment() {
         val reseauLa = enLigne
         val principal = Handler(Looper.getMainLooper())
         Thread {
-            val tirees = SazmixData.tirer(SazmixData.charger(fond), niveau) {
+            val tirees = OuerwuertData.tirer(OuerwuertData.charger(fond), niveau) {
                 reseauLa || FicheComplete.phraseGardee(fond, it.son)
             }
             // Le sens du mot se lit dès la première phrase juste.
@@ -353,7 +353,7 @@ class SazmixFragment : Fragment() {
         tapisChoix.visibility = View.VISIBLE
 
         val total = memoire.phrases.size
-        tvProgres.text = getString(R.string.sazmix_progression, memoire.rang + 1, total)
+        tvProgres.text = getString(R.string.ouerwuert_progression, memoire.rang + 1, total)
         tvScore.text = "${memoire.score} / $total"
         perles.montrer(
             memoire.etats + List(total - memoire.etats.size) { Perles.Etat.A_VENIR },
@@ -374,8 +374,8 @@ class SazmixFragment : Fragment() {
 
         tvMessage.setTextColor(if (juste) vert else Color.parseColor(Encres.ORANGE))
         tvMessage.text = when {
-            juste -> getString(R.string.sazmix_bravo)
-            c.malPlacees.isNotEmpty() -> getString(R.string.sazmix_presque)
+            juste -> getString(R.string.ouerwuert_bravo)
+            c.malPlacees.isNotEmpty() -> getString(R.string.ouerwuert_presque)
             else -> ""
         }
 
@@ -411,7 +411,7 @@ class SazmixFragment : Fragment() {
             setStroke(dp(1.5f), couleurJeu)
         }
         btnEcouter.minimumHeight = dp(if (plein) 56f else 48f)
-        tvConsigne.text = getString(if (entend) R.string.sazmix_consigne else R.string.sazmix_consigne_sans_son)
+        tvConsigne.text = getString(if (entend) R.string.ouerwuert_consigne else R.string.ouerwuert_consigne_sans_son)
         val traduction = c.phrase.traduction(getString(R.string.langue_traductions))
         panneauTraduction.visibility = if (traduction != null && (c.juste || !entend)) View.VISIBLE else View.GONE
         if (traduction != null) {
@@ -440,7 +440,7 @@ class SazmixFragment : Fragment() {
     private fun caseVide(ctx: Context) = View(ctx).apply {
         layoutParams = ViewGroup.LayoutParams(dp(56f), dp(48f))
         background = TableDeJeu.creux(ctx)
-        contentDescription = getString(R.string.sazmix_place_libre)
+        contentDescription = getString(R.string.ouerwuert_place_libre)
     }
 
     private fun motPose(ctx: Context, c: Chantier, i: Int, tuile: Int, juste: Boolean): View {
@@ -566,7 +566,7 @@ class SazmixFragment : Fragment() {
     }
 
     private fun encarter(ctx: Context, mot: String) {
-        if (Carnet.ajouter(ctx, mot, JeuCarte.SAZMIX)) memoire.neuves.add(mot)
+        if (Carnet.ajouter(ctx, mot, JeuCarte.OUERWUERT)) memoire.neuves.add(mot)
         memoire.gagnes.add(mot)
         Pochette.rafraichir(boutonCarnet, ctx)
     }
@@ -598,7 +598,7 @@ class SazmixFragment : Fragment() {
         enleverPochette()
         Pochette.ouvrir(
             fragment = this,
-            jeu = JeuCarte.SAZMIX,
+            jeu = JeuCarte.OUERWUERT,
             formes = memoire.gagnes.toList(),
             neuves = HashSet(memoire.neuves),
             encoreValide = { memoire.phrases === partie },
@@ -616,7 +616,7 @@ class SazmixFragment : Fragment() {
         val lignes = mutableListOf(when {
             score == total -> getString(R.string.score_sans_faute, score, total)
             score * 2 >= total -> resources.getQuantityString(R.plurals.score_bonnes_reponses, score, score, total)
-            else -> getString(R.string.sazmix_bilan_essais, score, total)
+            else -> getString(R.string.ouerwuert_bilan_essais, score, total)
         })
         if (memoire.bouquet > 0) lignes += resources.getQuantityString(
             R.plurals.bouquet_final, memoire.bouquet, memoire.combo.serie, memoire.bouquet
@@ -686,7 +686,10 @@ class SazmixFragment : Fragment() {
     }
 
     private companion object {
-        /** La clé des étoiles : « sazmix_FACILE ». */
+        /**
+         * La clé des étoiles : « sazmix_FACILE ». Le jeu est sorti sous le nom
+         * de Sazmix ; renommer la clé effacerait les étoiles déjà gagnées.
+         */
         const val PREFIXE = "sazmix"
     }
 }
