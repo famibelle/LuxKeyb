@@ -1186,29 +1186,54 @@ class VueChemin(context: Context) : View(context) {
      * Rien n'y vole et rien n'y ondule. Un animal qui passe sur un nom de
      * lieu le rend illisible une seconde sur deux, et une eau qui scintille
      * sous un panneau donne l'impression que le panneau tremble.
+     *
+     * [marge] est la place que prend, autour de son centre, ce qu'on veut
+     * poser là : une aile couvre un nom aussi bien qu'un corps.
      */
-    fun poseSurLaCarte(x: Float, y: Float): Boolean {
+    fun poseSurLaCarte(x: Float, y: Float, marge: Float = 0f): Boolean {
         val i = ((height - margeBas - y) / pas).toInt()
         for (k in (i - 1)..(i + 1)) {
             if (k < 0 || k >= niveaux.size) continue
             val cy = centreY(k)
             val dx = x - centreX(k)
-            // Le jeton, puis les étoiles et l'étiquette du nom. La boîte
-            // de l'étiquette couvre le plus long des noms du voyage
-            // (« Schéissendëmpel ») et rien de plus : à un quart d'écran de
-            // demi-largeur, elle interdisait la moitié de la carte et le
-            // martin-pêcheur ne sortait jamais.
-            if (dx * dx + (y - cy) * (y - cy) < (rayon * 1.2f) * (rayon * 1.2f)) return true
-            if (y > cy + rayon && y < cy + rayon + 42f * d &&
-                kotlin.math.abs(dx) < width * 0.16f
+            // Le jeton, puis les étoiles et l'étiquette du nom, à la largeur
+            // de **ce** nom. La boîte a longtemps été celle du plus long
+            // (« Schéissendëmpel ») : autour de « Mamer », les oiseaux
+            // disparaissaient en plein ciel.
+            val r = rayon * 1.2f + marge
+            if (dx * dx + (y - cy) * (y - cy) < r * r) return true
+            if (y > cy && y < cy + rayon + 42f * d + marge &&
+                kotlin.math.abs(dx) < demiNom(k) + marge
             ) return true
         }
         for (ordinal in Chemin.Monde.values().indices) {
-            if (kotlin.math.abs(y - yDuPanneau(ordinal)) < 20f * d &&
-                kotlin.math.abs(x - width / 2f) < width * 0.42f
+            if (kotlin.math.abs(y - yDuPanneau(ordinal)) < 20f * d + marge &&
+                kotlin.math.abs(x - width / 2f) < width * 0.42f + marge
             ) return true
         }
         return false
+    }
+
+    private var demiNoms = FloatArray(0)
+    private var largeurDesNoms = 0
+
+    /**
+     * La demi-largeur de l'étiquette du niveau [i], mesurée une fois par
+     * largeur d'écran. En gras, comme celle du jalon en cours : la boîte ne
+     * change pas quand on passe à l'étape suivante.
+     */
+    private fun demiNom(i: Int): Float {
+        if (largeurDesNoms != width) {
+            val mesure = TextPaint(nom).apply { typeface = Typeface.DEFAULT_BOLD }
+            demiNoms = FloatArray(niveaux.size) { k ->
+                val coupe = TextUtils.ellipsize(
+                    niveaux[k].lieu, mesure, width * 0.44f, TextUtils.TruncateAt.END
+                )
+                mesure.measureText(coupe, 0, coupe.length) / 2 + 7f * d
+            }
+            largeurDesNoms = width
+        }
+        return demiNoms[i]
     }
 
     /** Où passe le sentier à la hauteur [y]. */
