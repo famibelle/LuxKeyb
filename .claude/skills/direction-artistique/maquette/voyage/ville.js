@@ -1,18 +1,18 @@
 /* La ville haute de la région Stad, pour la maquette du voyage : palais, place
-   d'Armes, cathédrale, Bock, Corniche et tram. Se branche sur voyage.js par
+   d'Armes, cathédrale, Bock et Corniche. Se branche sur voyage.js par
    `v.ville = Ville(Voyage.outils)`. Les ordonnées sont comptées du haut de la
    carte, en dp ; un bâtiment est posé par le milieu et le pied de sa façade,
    que l'on voit un peu, sous son toit. */
 'use strict';
 const Ville = O => {
 const { css, vrai, rond, boite, ligne, tourne, lumiere, touffe, alea, xSentier, dansLEau, neige } = O;
-const { sin, cos, PI, min, max, abs } = Math, RAIL = 387;
+const { sin, cos, PI, min, max, abs } = Math;
 const ARDOISE = ['#5F6B78', '#6C7784', '#566370', '#76808A'];
 const ENDUITS = ['#E9E3DA', '#DDBFB4', '#C9D2D6', '#E6D3B3', '#C98F76', '#C3CDBB', '#EFEAE2'];
 
 /** Les bords du plateau : le Bock en proue à gauche, puis la Corniche. */
-const ROCHER = [[268, -30], [256, 20], [248, 62], [236, 74], [206, 76], [180, 84], [168, 96], [175, 111], [200, 119], [226, 124], [246, 140], [262, 172], [272, 210], [277, 255], [286, 305], [306, 348], [340, 380], [376, 396], [420, 400], [420, -30]];
-const CORNICHE = ROCHER.slice(10, 18), BAS_DU_ROCHER = ROCHER.slice(6, 19);
+const ROCHER = [[268, -30], [256, 20], [248, 62], [236, 74], [206, 76], [180, 84], [168, 96], [175, 111], [200, 119], [226, 124], [246, 140], [262, 172], [272, 210], [277, 255], [286, 305], [306, 348], [340, 380], [376, 396], [420, 402], [480, 404], [560, 404], [560, -30]];
+const CORNICHE = ROCHER.slice(10, 19), BAS_DU_ROCHER = ROCHER.slice(6, 19);
 /** Une ligne adoucie qui passe par les points. */
 const doux = (p, bout) => { const g = O.g; bout ? g.lineTo(p[0][0], p[0][1]) : g.moveTo(p[0][0], p[0][1]); for (let i = 0; i < p.length - 1; i++) { const a = p[max(0, i - 1)], b = p[i], c = p[i + 1], d = p[min(p.length - 1, i + 2)]; g.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]) } };
 const surLigne = (p, pas, f) => { let r = pas / 2; for (let i = 1; i < p.length; i++) { const [x, y] = p[i - 1], dx = p[i][0] - x, dy = p[i][1] - y, l = Math.hypot(dx, dy); for (; r < l; r += pas) f(x + dx * r / l, y + dy * r / l, dx / l, dy / l, r + i * 99); r -= l } };
@@ -123,29 +123,15 @@ function place() {
   g.fillStyle = css('#5E8A7D'); g.beginPath(); g.moveTo(X - 11, Y - 7); g.quadraticCurveTo(X, Y - 2.5, X + 11, Y - 7); g.lineTo(X + 1.4, Y - 15); g.lineTo(X - 1.4, Y - 15); g.fill(); g.fillStyle = css('#FFFFFF', .25); g.beginPath(); g.moveTo(X - 11, Y - 7); g.lineTo(X - 1.4, Y - 15); g.lineTo(X - 2, Y - 5); g.fill(); g.fillStyle = css('#D9AE3C'); rond(X, Y - 16, 1.2);
   if (O.nuit) lumiere(X, Y - 3, 2);
 }
-/** Les rails du boulevard, et le pont Adolphe qui les emmène au-dessus de la Pétrusse. */
-const VOIE = [[RAIL, -30], [RAIL, 60], [RAIL, 200], [RAIL, 340], [RAIL, 470], [RAIL, 520], [396, 560], [440, 590]];
-function voie() {
-  const g = O.g, t = (c, l, dx = 0) => { g.save(); g.translate(dx, 0); g.beginPath(); doux(VOIE); g.strokeStyle = css(c); g.lineWidth = l; g.lineCap = 'butt'; g.stroke(); g.restore() };
-  // Le pont, avec ses piles claires et son ombre sur la vallée.
-  g.fillStyle = css('#3F2E14', .18); g.fillRect(RAIL - 8, 396, 26, 92);
-  t('#BDB5A8', 20); t('#D0CABF', 17);
-  g.fillStyle = css('#E8DFCF'); g.fillRect(RAIL - 11.5, 392, 23, 92); g.fillStyle = css('#B7A78C'); g.fillRect(RAIL - 11.5, 392, 2.6, 92); g.fillRect(RAIL + 8.9, 392, 2.6, 92);
-  g.fillStyle = css('#CDBFA6'); for (let y = 398; y < 482; y += 14) { g.fillRect(RAIL - 13.5, y, 3, 5); g.fillRect(RAIL + 10.5, y, 3, 5) }
-  for (const d of [-5.6, -2.4, 2.4, 5.6]) t('#857E75', .8, d);
-  // L'arrêt, à la hauteur de la cathédrale.
-  g.fillStyle = css('#EFEAE2'); boite(RAIL - 13, 226, RAIL - 9, 272, 1.5); g.fillStyle = css('#5B7F92', .8); boite(RAIL - 13.4, 232, RAIL - 9.6, 250, 1);
-}
-
 /** Les maisons, posées du fond vers l'avant avec les monuments. */
 const QUARTIER = (() => {
   const q = [], m = (x, y, l, h, p, k) => q.push([y, () => bati(x, y, l, h, p, ENDUITS[k % 7], ARDOISE[k % 4], k, { lucarnes: l > 15 ? 2 : l > 12 ? 1 : 0 })]);
   let k = 50; const rang = (y, a, b, h = 13, p = 10) => { let x = a; while (x < b - 8) { let l = 12 + alea(k, 830) * 8; if (b - x - l < 9) l = b - x; m(x + l / 2, y + (alea(k, 831) - .5) * 2 + (y > 390 ? 5 * sin(x / 30 + y) : 0), l, h + alea(k, 832) * 4, p + alea(k, 833) * 2, k++); x += l + .4 } };
-  rang(2, 272, 374); rang(26, 264, 288); q.push([27, () => bati(331, 27, 54, 15, 11, '#E4D9C6', '#5F6B78', 21, { etages: 2, baies: 11, lucarnes: 5, nu: 1 })]);
-  rang(54, 258, 286); rang(82, 256, 286); rang(110, 256, 297); rang(110, 358, 374, 12, 8);
-  q.push([142, () => palais(331, 142)]); rang(138, 262, 300); rang(184, 284, 374, 11, 9);
+  rang(2, 272, 424); rang(26, 264, 288); q.push([27, () => bati(331, 27, 54, 15, 11, '#E4D9C6', '#5F6B78', 21, { etages: 2, baies: 11, lucarnes: 5, nu: 1 })]);
+  rang(54, 258, 286); rang(82, 256, 286); rang(110, 256, 297); rang(27, 360, 424); rang(56, 376, 424); rang(84, 376, 424); rang(112, 360, 424); rang(141, 362, 424);
+  q.push([142, () => palais(331, 142)]); rang(138, 262, 300); rang(184, 284, 424, 11, 9);
   q.push([212, () => { bati(303, 212, 24, 11, 11, '#E8DCCB', '#5F6B78', 61, { etages: 1, baies: 4, nu: 1 }); tour(292, 213, 6.4, 20, 9, '#E8DCCB', '#4E5A66', true) }]);
-  q.push([262, () => cathedrale(334, 262)]); rang(301, 300, 374, 12, 10); rang(327, 312, 374, 12, 10); rang(352, 328, 374, 12, 10);
+  rang(213, 372, 424, 12, 10); rang(239, 374, 424, 12, 10); rang(264, 374, 424, 12, 10); q.push([262, () => cathedrale(334, 262)]); rang(301, 300, 424, 12, 10); rang(327, 312, 424, 12, 10); rang(352, 328, 424, 12, 10);
   // En bas : l'abbaye de Neimënster, le Grund le long de l'Alzette.
   q.push([352, () => { bati(131, 352, 42, 12, 12, '#E9DFCE', '#5A6672', 71, { etages: 2, baies: 9, lucarnes: 3, nu: 1 }); tour(110, 352, 7, 21, 27, '#E9DFCE') }]);
   rang(418, 100, 186, 12, 10); rang(447, 92, 204, 13, 10); rang(476, 114, 222, 13, 10); rang(506, 146, 228, 13, 10); rang(537, 166, 232, 13, 9);
@@ -159,7 +145,7 @@ function arbres(v) {
     if (abs(x - xSentier(y)) < r + 22 || dansLEau(v, x, y, r) || dansLeRocher(x, y + 3) || dansLeRocher(x, y - HAUT * .8)) continue;
     if (y > 20 && y < 84 && x < 205 && x > 150) continue;
     if (x > 84 && x < 240 && y > 385 && y < 552) continue; if (x > 98 && x < 168 && y > 312 && y < 372) continue;
-    if (abs(x - RAIL) < r + 13 && y > 385) continue; if (x > 218 && x < 252 && y > 130 && y < 172) continue;
+    if (x > 218 && x < 252 && y > 130 && y < 172) continue;
     const pied = y < 440 && x > 180; if (!pied && alea(k, 842) > (y > 560 ? .5 : .6)) continue;
     touffe(x, y, r, 30 + k % 6, k);
   }
@@ -169,26 +155,14 @@ const BOURG = [[30, 640, 1], [52, 664, 2], [84, 636, 3], [335, 660, 4], [360, 69
 
 return {
   peindre(v) {
-    arbres(v); rocher(); voie(); pontDuChateau(); ruine(); corniche(); place();
+    arbres(v); rocher(); pontDuChateau(); ruine(); corniche(); place();
     for (const [, f] of [...QUARTIER, ...BOURG.filter(b => !dansLEau(v, b[0], b[1] - 8, 11)).map(([x, y, k]) => [y, () => bati(x, y, 15 + k, 12, 10, ENDUITS[k], ARDOISE[k % 4], 90 + k, { lucarnes: 1 })])].sort((a, b) => a[0] - b[0])) f();
     // Les tilleuls de la place, devant ses façades.
     for (const [x, y] of [[295, 40], [295, 55], [295, 70], [367, 40], [367, 55], [367, 70], [309, 81], [353, 81]]) touffe(x, y, 4.6, 33, floor(x + y) % 12);
   },
-  /** Le tram en trois caisses, le drapeau du palais. */
+  /** Le drapeau du palais. */
   vif(t) {
-    const g = O.g, c = (t % 26) / 26, u = c < .42 ? c / .42 : c < .54 ? 1 : 1 + (c - .54) / .46, f = u <= 1 ? 1 - (1 - u) ** 2 : 1 + (u - 1) ** 2, s = f <= 1 ? -50 + f * 312 : 262 + (f - 1) * 330;
-    const en = s => s < 500 ? [RAIL + 4, s] : [RAIL + 4 + ((s - 500) / 60) ** 2 * 16, s];
-    for (let k = 2; k >= 0; k--) {
-      const a = en(s - k * 17), b = en(s - k * 17 - 15.4); tourne((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(a[1] - b[1], a[0] - b[0]) + PI / 2, () => {
-        const q = 7.7; g.fillStyle = css('#3F2E14', .2); boite(-3.6, -q + 2, 5.6, q + 2, 2);
-        g.fillStyle = css('#33404A'); g.fillRect(-2.6, -q - 1.2, 5.2, 2 * q + 2.4);
-        g.fillStyle = css('#FAFAFA'); g.beginPath(); g.roundRect(-4, -q, 8, 2 * q, k === 0 ? [4, 4, 1, 1] : k === 2 ? [1, 1, 4, 4] : 1); g.fill();
-        g.fillStyle = css('#ED2939'); g.fillRect(-4, -q + 4.4, 1.3, 2 * q - 8.8); g.fillStyle = css('#00A1DE'); g.fillRect(2.7, -q + 4.4, 1.3, 2 * q - 8.8);
-        g.fillStyle = css('#C5CCD1'); boite(-1.9, -4, 1.9, 4, .8);
-        g.fillStyle = O.nuit ? vrai('#FFD27A') : css('#33505F'); if (k === 0) boite(-2.9, -q + 1.1, 2.9, -q + 3.3, 1); if (k === 2) boite(-2.9, q - 3.3, 2.9, q - 1.1, 1);
-      });
-    }
-    if (O.nuit) { const a = en(s + 1); lumiere(a[0], a[1], 1.3, '#E6EEF5') }
+    const g = O.g;
     // Le drapeau : rouge, blanc, bleu ciel.
     g.strokeStyle = css('#6E6558'); g.lineWidth = .9; g.lineCap = 'butt'; ligne(331, 111, 331, 96);
     for (let j = 0; j < 3; j++) { g.fillStyle = css(['#ED2939', '#FFFFFF', '#00A1DE'][j]); g.beginPath(); for (let i = 0; i <= 6; i++) g.lineTo(331.4 + i * 2, 96.4 + j * 2.5 + sin(t * 3 - i * .8) * i * .14); for (let i = 6; i >= 0; i--) g.lineTo(331.4 + i * 2, 98.95 + j * 2.5 + sin(t * 3 - i * .8) * i * .14); g.fill() }

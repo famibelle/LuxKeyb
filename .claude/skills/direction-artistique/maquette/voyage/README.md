@@ -28,7 +28,8 @@ l'appli qui fait foi. `EauxDuCheminTest` garde les ponts d'équerre de 320 à
 ## La ville haute (`stad.html`, `ville.js`)
 
 Demandée par le propriétaire le 1er janvier 2027 pour la région Stad : le
-palais, la place d'Armes, la cathédrale, le Bock, la Corniche et le tram. Les
-six étapes, la route et les ponts ne bougent pas ; seule l'Alzette se resserre
-au pied du rocher (cours `ville` dans `voyage.js`). Maquette seulement : rien
+palais, la place d'Armes, la cathédrale, le Bock et la Corniche (le tram,
+essayé, a été retiré à sa demande ; celui de la Rout Bréck reste). Les six
+étapes, la route et les ponts ne bougent pas ; seule l'Alzette se resserre au
+pied du rocher (cours `ville` dans `voyage.js`). Maquette seulement : rien
 n'est dans l'appli, et le propriétaire ne l'a pas encore validée.
