@@ -1,5 +1,67 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "84.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Sazmix is now called Ouerwuert",
+            "texte": "In Luxembourgish, “Ouer” means “ear” and “Wuert” means “word”. The game does not change, and you keep the cards and stars you have won in it."
+          }
+        ]
+      },
+      {
+        "titre": "Privacy",
+        "points": [
+          {
+            "titre": "The privacy policy is up to date",
+            "texte": "It mentions the 🔊 button in the review and in Ouerwuert, and says that the sounds kept on your phone take up 10 MB at most. Nothing new is collected."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Three Ouerwuert screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+        "legende": "The same game, under its new name."
+      }
+    ]
+  },
+  "84.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "On the map of your journey, the buzzard dives",
+            "texte": "When it comes close to a place name, it folds its wings and dives towards the forest. A little further on, it climbs back up with strong wingbeats."
+          },
+          {
+            "titre": "Tilt your phone and the wind picks up",
+            "texte": "To the left or to the right, the buzzard leans on its wing and lets itself be carried. The swallow and the butterfly follow a little too."
+          }
+        ]
+      },
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The other animals fade out gently",
+            "texte": "They no longer vanish all at once in front of place names."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two animations of the journey map, side by side. 1. Near Ansebuerg, a buzzard folds its wings, grows smaller and disappears into the forest, then climbs back up a little further on. 2. Near Mamer, a buzzard leans on its wing and drifts to the right, then to the left.",
+        "legende": "On the left, the buzzard dives and climbs back up. On the right, it follows the wind when you tilt the phone."
+      }
+    ]
+  },
   "84.1.0": {
     "intro": "",
     "sections": [

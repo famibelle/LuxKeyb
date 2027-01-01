@@ -1,5 +1,23 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "84.2.1": {
+    "images": [
+      {
+        "image": "Screenshots/lux_ouerwuert_8421.webp",
+        "alt": "Trois écrans de Ouerwuert côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
+        "legende": "Le même jeu, sous son nouveau nom."
+      }
+    ]
+  },
+  "84.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_buse_vent_8420.webp",
+        "alt": "Deux animations de la carte du voyage, côte à côte. 1. Près d'Ansebuerg, une buse serre les ailes, rapetisse et disparaît dans la forêt, puis remonte un peu plus loin. 2. Près de Mamer, une buse se couche sur l'aile et se laisse porter vers la droite, puis vers la gauche.",
+        "legende": "À gauche, la buse plonge et remonte. À droite, elle suit le vent quand on penche le téléphone."
+      }
+    ]
+  },
   "84.1.0": {
     "images": [
       {

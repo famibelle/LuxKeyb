@@ -1,5 +1,67 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "84.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "O Sazmix chama-se agora Ouerwuert",
+            "texte": "Em luxemburguês, «Ouer» quer dizer «ouvido» e «Wuert» quer dizer «palavra». O jogo não muda, e guarda as cartas e as estrelas que nele ganhou."
+          }
+        ]
+      },
+      {
+        "titre": "Privacidade",
+        "points": [
+          {
+            "titre": "A política de privacidade está atualizada",
+            "texte": "Menciona o botão 🔊 da revisão e do Ouerwuert, e diz que os sons guardados no seu telemóvel ocupam no máximo 10 MB. Nada de novo é recolhido."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três ecrãs do Ouerwuert lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+        "legende": "O mesmo jogo, com o seu novo nome."
+      }
+    ]
+  },
+  "84.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "No mapa da sua viagem, o bútio mergulha",
+            "texte": "Quando se aproxima do nome de um lugar, fecha as asas e mergulha em direção à floresta. Um pouco mais adiante, volta a subir com fortes batidas de asas."
+          },
+          {
+            "titre": "Incline o telemóvel e o vento levanta-se",
+            "texte": "Para a esquerda ou para a direita, o bútio inclina-se sobre a asa e deixa-se levar. A andorinha e a borboleta também acompanham um pouco."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Os outros animais desvanecem-se suavemente",
+            "texte": "Já não desaparecem de repente diante dos nomes dos lugares."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Duas animações do mapa da viagem, lado a lado. 1. Perto de Ansebuerg, um bútio fecha as asas, fica mais pequeno e desaparece na floresta, e depois volta a subir um pouco mais adiante. 2. Perto de Mamer, um bútio inclina-se sobre a asa e deixa-se levar para a direita, depois para a esquerda.",
+        "legende": "À esquerda, o bútio mergulha e volta a subir. À direita, segue o vento quando se inclina o telemóvel."
+      }
+    ]
+  },
   "84.1.0": {
     "intro": "",
     "sections": [

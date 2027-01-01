@@ -455,7 +455,7 @@
     <string name="sa_le_bouton_en_bas_gauche">De Knäppchen „123“ ënne lénks op der Tastatur wiesselt op d\'Zifferen an déi üblech Symboler. Déi wichtegst Zeechesetzung (Komma, Punkt, Apostroph) bleift direkt op der Buschtawetastatur.</string>
     <string name="sa_mode_chiffres_et_symboles">Modus Zifferen a Symboler</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Wuertschatzspiller</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Néng Spiller am Tab Spiller loossen Iech d\'Lëtzebuergescht op eng lëschteg Manéier trainéieren:\n\n• 🎲 Wuertsich: d\'Wierder fannen, déi an engem Gitter verstoppt sinn.\n• 🔤 Wuertmix: d\'Buschtawe vun engem Wuert an déi richteg Reiefolleg bréngen.\n• 🟩 Wuertriet: e Wuert mat 5 Buschtawen a 6 Versich roden.\n• 📝 Wuertlück: e richtege Saz ergänzen, an deem e Wuert feelt.\n• 🔢 Zuelwuert: d\'Zuelen vun 0 bis 100 a Buschtawe schreiwen.\n• 🧩 Kräizwuert: e Kräizwuerträtsel, mat den Definitiounen op Franséisch.\n• 🔡 Wuertplaz: déi Wierder vun enger Lëscht an en eidelt Gitter setzen, ganz ouni Definitioun.\n• 🧵 Fuedem: Buschtawen, déi am Krees leien, verbannen, fir déi verstoppte Wierder ze schreiwen.\n• 🎧 Sazmix: e Saz lauschteren an duerno seng Wierder an déi richteg Reiefolleg bréngen.\n\nAll gewonnent Wuert kënnt an Äre Carnet, an d\'📚 Widderhuel-Këscht léisst Iech et a méi a méi laangen Ofstänn widderhuelen, bis Dir et kënnt. Si follegt der Leitner-Method: Kaarten, déi Dir gutt kënnt, kommen ëmmer méi seelen zréck.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Néng Spiller am Tab Spiller loossen Iech d\'Lëtzebuergescht op eng lëschteg Manéier trainéieren:\n\n• 🎲 Wuertsich: d\'Wierder fannen, déi an engem Gitter verstoppt sinn.\n• 🔤 Wuertmix: d\'Buschtawe vun engem Wuert an déi richteg Reiefolleg bréngen.\n• 🟩 Wuertriet: e Wuert mat 5 Buschtawen a 6 Versich roden.\n• 📝 Wuertlück: e richtege Saz ergänzen, an deem e Wuert feelt.\n• 🔢 Zuelwuert: d\'Zuelen vun 0 bis 100 a Buschtawe schreiwen.\n• 🧩 Kräizwuert: e Kräizwuerträtsel, mat den Definitiounen op Franséisch.\n• 🔡 Wuertplaz: déi Wierder vun enger Lëscht an en eidelt Gitter setzen, ganz ouni Definitioun.\n• 🧵 Fuedem: Buschtawen, déi am Krees leien, verbannen, fir déi verstoppte Wierder ze schreiwen.\n• 🎧 Ouerwuert: e Saz lauschteren an duerno seng Wierder an déi richteg Reiefolleg bréngen.\n\nAll gewonnent Wuert kënnt an Äre Carnet, an d\'📚 Widderhuel-Këscht léisst Iech et a méi a méi laangen Ofstänn widderhuelen, bis Dir et kënnt. Si follegt der Leitner-Method: Kaarten, déi Dir gutt kënnt, kommen ëmmer méi seelen zréck.</string>
     <string name="sa_les_cartes_du_carnet">🃏 D\'Kaarte vum Carnet</string>
     <string name="sa_chaque_mot_gagne_dans_un">All Wuert, dat Dir an engem Spill gewannt, gëtt eng Kaart a kënnt an „Mäi Carnet“ (Tab Spiller). Tippt op eng Kaart, fir se grouss opzemaachen; tippt niewendrun oder wëscht se no uewen oder no ënnen ewech, fir se zouzemaachen.\n\nD\'Biller hei ënnendrënner erklären d\'Kaart „Waasser“ Stéck fir Stéck: All Nummer verweist op d\'Erklärung nom Bild.</string>
     <string name="sa_le_haut_de_la_carte_2">Den ieweschten Deel vun der Kaart</string>
@@ -1263,16 +1263,16 @@
     <string name="reveil_action_activer">Aktivéieren</string>
     <string name="sa_configuration_du_clavier">Tastatur ariichten</string>
 
-    <!-- Sazmix : une phrase écoutée, à remettre dans l'ordre. -->
-    <string name="sazmix_resume">Lauschtert e Saz a bréngt seng Wierder an d\'Rei</string>
-    <string name="sazmix_regles">Lauschtert de Saz an tippt duerno seng Wierder een nom aneren un: Si leeë sech vu lénks no riets. Tippt e geluegt Wuert un, fir et zréckzehuelen.\n\nWann all Plaze besat sinn, gëtt de Saz vum selwe gepréift. Déi orange Wierder sinn net op hirer Plaz: Huelt se zréck a probéiert nach eng Kéier. E Feeler kascht näischt, mee nëmmen e Saz, dee beim éischte Versuch stëmmt, zielt fir de Score an d\'Stären.\n\nDat éischt Wuert huet säi grousse Buschtaf verluer, fir sech net ze verroden. D\'Nimm behalen hiren.\n\nD\'Opname sinn net an der App: Si kommen aus dem Dictionnaire lod.lu, wann Dir op 🔊 tippt. Ouni Verbindung ersetzt d\'Iwwersetzung se, an d\'Spill geet weider.\n\nAll Saz, deen Dir zesummesetzt, bréngt ee vu senge Wierder an Äre Carnet.</string>
-    <string name="sazmix_consigne">Lauschtert de Saz a bréngt duerno seng Wierder an déi richteg Reiefolleg.</string>
-    <string name="sazmix_consigne_sans_son">Bréngt d\'Wierder an déi richteg Reiefolleg, no der Iwwersetzung.</string>
-    <string name="sazmix_progression">Saz %1$d / %2$d</string>
-    <string name="sazmix_bravo">Bravo, dat ass de richtege Saz!</string>
-    <string name="sazmix_presque">Bal: Déi orange Wierder sinn net op hirer Plaz.</string>
-    <string name="sazmix_place_libre">Fräi Plaz</string>
-    <string name="sazmix_bilan_essais">%1$d op %2$d beim éischte Versuch, an all zesummegesat.</string>
+    <!-- Ouerwuert : une phrase écoutée, à remettre dans l'ordre. -->
+    <string name="ouerwuert_resume">Lauschtert e Saz a bréngt seng Wierder an d\'Rei</string>
+    <string name="ouerwuert_regles">Lauschtert de Saz an tippt duerno seng Wierder een nom aneren un: Si leeë sech vu lénks no riets. Tippt e geluegt Wuert un, fir et zréckzehuelen.\n\nWann all Plaze besat sinn, gëtt de Saz vum selwe gepréift. Déi orange Wierder sinn net op hirer Plaz: Huelt se zréck a probéiert nach eng Kéier. E Feeler kascht näischt, mee nëmmen e Saz, dee beim éischte Versuch stëmmt, zielt fir de Score an d\'Stären.\n\nDat éischt Wuert huet säi grousse Buschtaf verluer, fir sech net ze verroden. D\'Nimm behalen hiren.\n\nD\'Opname sinn net an der App: Si kommen aus dem Dictionnaire lod.lu, wann Dir op 🔊 tippt. Ouni Verbindung ersetzt d\'Iwwersetzung se, an d\'Spill geet weider.\n\nAll Saz, deen Dir zesummesetzt, bréngt ee vu senge Wierder an Äre Carnet.</string>
+    <string name="ouerwuert_consigne">Lauschtert de Saz a bréngt duerno seng Wierder an déi richteg Reiefolleg.</string>
+    <string name="ouerwuert_consigne_sans_son">Bréngt d\'Wierder an déi richteg Reiefolleg, no der Iwwersetzung.</string>
+    <string name="ouerwuert_progression">Saz %1$d / %2$d</string>
+    <string name="ouerwuert_bravo">Bravo, dat ass de richtege Saz!</string>
+    <string name="ouerwuert_presque">Bal: Déi orange Wierder sinn net op hirer Plaz.</string>
+    <string name="ouerwuert_place_libre">Fräi Plaz</string>
+    <string name="ouerwuert_bilan_essais">%1$d op %2$d beim éischte Versuch, an all zesummegesat.</string>
 
     <!-- Fuedem : des lettres en rond, reliées d'un trait. -->
     <string name="fuedem_resume">Verbannt d\'Buschtawen, fir déi verstoppte Wierder ze schreiwen</string>

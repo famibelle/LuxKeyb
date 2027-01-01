@@ -33,7 +33,7 @@ class VignetteJeu(
     private val fond: Int
 ) : View(context) {
 
-    enum class Scene { LEITNER, WUERTSICH, WUERTMIX, WUERTRIET, WUERTLUECK, ZUELWUERT, KRAIZWUERT, WUERTPLAZ, FUEDEM, SAZMIX }
+    enum class Scene { LEITNER, WUERTSICH, WUERTMIX, WUERTRIET, WUERTLUECK, ZUELWUERT, KRAIZWUERT, WUERTPLAZ, FUEDEM, OUERWUERT }
 
     companion object {
         private const val REF_L = 476f
@@ -50,7 +50,7 @@ class VignetteJeu(
             "Kräizwuert" -> Scene.KRAIZWUERT
             "Wuertplaz" -> Scene.WUERTPLAZ
             "Fuedem" -> Scene.FUEDEM
-            "Sazmix" -> Scene.SAZMIX
+            "Ouerwuert" -> Scene.OUERWUERT
             else -> null
         }
     }
@@ -102,7 +102,7 @@ class VignetteJeu(
             Scene.KRAIZWUERT -> kraizwuert(canvas)
             Scene.WUERTPLAZ -> wuertplaz(canvas)
             Scene.FUEDEM -> fuedem(canvas)
-            Scene.SAZMIX -> sazmix(canvas)
+            Scene.OUERWUERT -> ouerwuert(canvas)
         }
         canvas.restore()
 
@@ -294,7 +294,7 @@ class VignetteJeu(
     }
 
     /** L'onde d'une voix, et trois mots en bois dont un de travers : la phrase à remettre. */
-    private fun sazmix(c: Canvas) {
+    private fun ouerwuert(c: Canvas) {
         val hauteurs = listOf(18f, 34f, 56f, 40f, 72f, 50f, 78f, 44f, 62f, 30f, 46f, 22f)
         p.color = Color.WHITE
         hauteurs.forEachIndexed { i, h ->
