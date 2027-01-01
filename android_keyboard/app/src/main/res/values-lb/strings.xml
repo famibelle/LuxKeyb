@@ -1266,7 +1266,7 @@
 
     <!-- Ouerwuert : une phrase écoutée, à remettre dans l'ordre. -->
     <string name="ouerwuert_resume">Lauschtert e Saz a bréngt seng Wierder an d\'Rei</string>
-    <string name="ouerwuert_regles">Lauschtert de Saz an tippt duerno seng Wierder een nom aneren un: Si leeë sech vu lénks no riets. Dir kënnt e Wuert och mam Fanger op déi Plaz zéien, déi Dir wëllt. Fir e geluegt Wuert z\'ersetzen, zitt en anert drop. Tippt e geluegt Wuert un, fir et zréckzehuelen.\n\nWann all Plaze besat sinn, gëtt de Saz vum selwe gepréift. Déi orange Wierder sinn net op hirer Plaz: Huelt se zréck a probéiert nach eng Kéier. E Feeler kascht näischt, mee nëmmen e Saz, dee beim éischte Versuch stëmmt, zielt fir de Score an d\'Stären.\n\nNo dräi falsche Versich gëtt de Saz gewisen. Dir kënnt en och iwwersprangen, wéini Dir wëllt: Da gëtt en och gewisen, an duerno geet et mam nächste weider. E Saz, dee gewise gëtt, bréngt keng Kaart, an Är Serie vu richtegen Äntwerte fänkt nees bei null un.\n\nDat éischt Wuert huet säi grousse Buschtaf verluer, fir sech net ze verroden. D\'Nimm behalen hiren.\n\nD\'Opname sinn net an der App: Si kommen aus dem Dictionnaire lod.lu, wann Dir op 🔊 tippt. Ouni Verbindung ersetzt d\'Iwwersetzung se, an d\'Spill geet weider.\n\nAll Saz, deen Dir zesummesetzt, bréngt ee vu senge Wierder an Äre Carnet.</string>
+    <string name="ouerwuert_regles">Lauschtert de Saz an tippt duerno seng Wierder een nom aneren un: Si leeë sech vu lénks no riets. Dir kënnt e Wuert och mam Fanger op déi Plaz zéien, déi Dir wëllt. Fir e geluegt Wuert z\'ersetzen, zitt en anert drop. Tippt e geluegt Wuert un, fir et zréckzehuelen.\n\nWann all Plaze besat sinn, gëtt de Saz vum selwe gepréift. Déi orange Wierder sinn net op hirer Plaz: Huelt se zréck a probéiert nach eng Kéier. E Feeler kascht näischt, mee nëmmen e Saz, dee beim éischte Versuch stëmmt, zielt fir de Score an d\'Stären.\n\nNo dräi falsche Versich gëtt de Saz gewisen. Dir kënnt en och iwwersprangen, wéini Dir wëllt: Da gëtt en och gewisen, an duerno geet et mam nächste weider. E Saz, dee gewise gëtt, bréngt keng Kaart, an Är Serie vu richtegen Äntwerte fänkt nees bei null un.\n\nOp Liicht gesitt Dir d\'Wierder direkt, an Dir kënnt d\'Iwwersetzung weisen, ier Dir spillt. Op Normal erschéngen d\'Wierder, wann d\'Stëmm ufänkt. Op Schwéier och, an eent dovun ass net am Saz. Ouni Verbindung gesitt Dir d\'Wierder an d\'Iwwersetzung op alle Niveauen.\n\nDat éischt Wuert huet säi grousse Buschtaf verluer, fir sech net ze verroden. D\'Nimm behalen hiren.\n\nD\'Opname sinn net an der App: Si kommen aus dem Dictionnaire lod.lu, wann Dir op 🔊 tippt. Ouni Verbindung ersetzt d\'Iwwersetzung se, an d\'Spill geet weider.\n\nAll Saz, deen Dir zesummesetzt, bréngt ee vu senge Wierder an Äre Carnet.</string>
     <string name="ouerwuert_consigne">Lauschtert de Saz a bréngt duerno seng Wierder an déi richteg Reiefolleg.</string>
     <string name="ouerwuert_consigne_sans_son">Bréngt d\'Wierder an déi richteg Reiefolleg, no der Iwwersetzung.</string>
     <string name="ouerwuert_progression">Saz %1$d / %2$d</string>
@@ -1276,6 +1276,11 @@
     <string name="ouerwuert_bilan_essais">%1$d op %2$d beim éischte Versuch, an all zesummegesat.</string>
     <string name="ouerwuert_bilan_passees">Beim éischte Versuch: %1$d. Zesummegesat: %2$d vun %3$d.</string>
     <string name="ouerwuert_montree">Hei ass de Saz, an der richteger Reiefolleg.</string>
+    <string name="ouerwuert_consigne_cachee">Lauschtert de Saz: Duerno erschéngen seng Wierder.</string>
+    <string name="ouerwuert_mot_en_trop">Ee Wuert ass zevill: Loosst et leien.</string>
+    <string name="ouerwuert_mot_cache">Verstoppt Wuert</string>
+    <string name="ouerwuert_ecoutez_d_abord">Tippt fir d\'éischt op 🔊, fir de Saz ze lauschteren.</string>
+    <string name="ouerwuert_voir_traduction">D\'Iwwersetzung weisen</string>
 
     <!-- Fuedem : des lettres en rond, reliées d'un trait. -->
     <string name="fuedem_resume">Verbannt d\'Buschtawen, fir déi verstoppte Wierder ze schreiwen</string>

@@ -24,8 +24,13 @@ data class Phrase(
     /** L'enregistrement de la phrase sur lod.lu. */
     val son: String,
     /** L'ordre des tuiles sur la table. */
-    val melange: List<Int> = mots.indices.toList()
+    val melange: List<Int> = mots.indices.toList(),
+    /** En difficile, un mot venu d'une autre phrase, à ne pas poser. */
+    val intrus: String? = null
 ) {
+    /** Les mots sur la table : ceux de la phrase, puis l'intrus. */
+    val tuiles: List<String> get() = mots + listOfNotNull(intrus)
+
     val niveau: CrosswordDifficulty get() = when {
         mots.size <= 7 -> CrosswordDifficulty.FACILE
         mots.size == 8 -> CrosswordDifficulty.NORMALE
@@ -96,7 +101,22 @@ object OuerwuertData {
         .sortedByDescending(sEntendent)
         .take(PHRASES_PAR_PARTIE)
         .shuffled(hasard)
-        .map { it.copy(melange = melanger(it.mots, hasard)) }
+        .map { p ->
+            val jouee = if (niveau == CrosswordDifficulty.DIFFICILE) p.copy(intrus = intrus(p, phrases, hasard)) else p
+            jouee.copy(melange = melanger(jouee.tuiles, hasard))
+        }
+
+    /**
+     * Un mot d'une autre phrase, pour [p]. Ni un mot court, ni un mot qui
+     * commence comme l'un des siens : « mer » pour « mir » ou « grouss » pour
+     * « grousse » iraient aussi bien, et sans réseau rien ne trancherait.
+     */
+    fun intrus(p: Phrase, phrases: List<Phrase>, hasard: Random): String? {
+        fun debut(mot: String) = mot.lowercase().substringAfter('\'').substringAfter('’').take(3)
+        val siens = p.mots.map(::debut).toSet()
+        return phrases.shuffled(hasard).asSequence().flatMap { it.mots.shuffled(hasard) }
+            .firstOrNull { it.length >= 4 && debut(it) !in siens }
+    }
 
     /** Un ordre des tuiles qui n'est pas déjà la phrase. */
     fun melanger(mots: List<String>, hasard: Random): List<Int> {
@@ -132,7 +152,7 @@ class Chantier(val phrase: Phrase) {
     /** Deux mots identiques se valent : on compare les mots, pas les tuiles. */
     val juste: Boolean get() = cases.indices.all { estJuste(it) }
 
-    private fun estJuste(i: Int) = cases[i]?.let { phrase.mots[it] } == phrase.mots[i]
+    private fun estJuste(i: Int) = cases[i]?.let { phrase.tuiles[it] } == phrase.mots[i]
 
     /** Pose [tuile] dans la première case libre. Rend la case, ou -1. */
     fun poser(tuile: Int): Int {
@@ -149,7 +169,7 @@ class Chantier(val phrase: Phrase) {
      * retourne sur la table. Rend `false` si rien n'a bougé.
      */
     fun poserDans(tuile: Int, case: Int): Boolean {
-        if (juste || tuile !in phrase.mots.indices || case !in cases.indices || cases[case] == tuile) return false
+        if (juste || tuile !in phrase.tuiles.indices || case !in cases.indices || cases[case] == tuile) return false
         val origine = cases.indexOf(tuile)
         val etaitPleine = pleine
         val avant = fausses.size
