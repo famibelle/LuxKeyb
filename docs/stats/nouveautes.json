@@ -1,9 +1,89 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.2.0",
+ "derniere_version": "84.3.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.3.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "La ville haute est sur la carte de votre voyage",
+       "texte": "Tout en haut, après la Rout Bréck, retrouvez la place d'Armes et ses terrasses, le palais grand-ducal et son drapeau qui flotte, la cathédrale et le rocher du Bock."
+      },
+      {
+       "titre": "Le chemin de la Corniche suit le rempart",
+       "texte": "Il domine toute la vallée. En bas, l'abbaye de Neimënster et les maisons du Grund bordent l'Alzette."
+      },
+      {
+       "titre": "La ville change avec l'heure et la saison",
+       "texte": "La nuit, les fenêtres, les vitraux de la cathédrale et les lampes de la Corniche s'allument. L'hiver, la neige se pose sur les toits."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ville_haute_8430.webp",
+     "alt": "Deux fois l'écran « Mon voyage », au même endroit, tout en haut de la carte. 1. À gauche, un jour d'été : la ville haute sur son rocher, avec la place d'Armes et ses parasols, le palais et son drapeau, la cathédrale et le Bock. Le chemin de la Corniche suit le rempart, et l'Alzette coule en bas, près de l'abbaye et des maisons du Grund. 2. À droite, une nuit d'hiver : la neige est sur les toits, les fenêtres et les lampes de la Corniche sont allumées.",
+     "legende": "La ville haute, un jour d'été et une nuit d'hiver."
+    }
+   ],
+   "image": "Screenshots/lux_ville_haute_8430.webp",
+   "image_alt": "Deux fois l'écran « Mon voyage », au même endroit, tout en haut de la carte. 1. À gauche, un jour d'été : la ville haute sur son rocher, avec la place d'Armes et ses parasols, le palais et son drapeau, la cathédrale et le Bock. Le chemin de la Corniche suit le rempart, et l'Alzette coule en bas, près de l'abbaye et des maisons du Grund. 2. À droite, une nuit d'hiver : la neige est sur les toits, les fenêtres et les lampes de la Corniche sont allumées.",
+   "image_legende": "La ville haute, un jour d'été et une nuit d'hiver.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
+  },
+  {
+   "version": "84.2.1",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Sazmix s'appelle maintenant Ouerwuert",
+       "texte": "En luxembourgeois, « Ouer » veut dire « oreille » et « Wuert », « mot ». Le jeu ne change pas, et vous gardez les cartes et les étoiles que vous y avez gagnées."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Confidentialité",
+     "points": [
+      {
+       "titre": "La politique de confidentialité est à jour",
+       "texte": "Elle cite le bouton 🔊 de la révision et d'Ouerwuert, et dit que les sons gardés sur votre téléphone prennent 10 Mo au plus. Rien de nouveau n'est collecté."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ouerwuert_8421.webp",
+     "alt": "Trois écrans de Ouerwuert côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
+     "legende": "Le même jeu, sous son nouveau nom."
+    }
+   ],
+   "image": "Screenshots/lux_ouerwuert_8421.webp",
+   "image_alt": "Trois écrans de Ouerwuert côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
+   "image_legende": "Le même jeu, sous son nouveau nom.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.1"
+  },
   {
    "version": "84.2.0",
    "date": "2027-01-01",
@@ -213,72 +293,6 @@
    "image": "Screenshots/lux_chemin_ciel_8310.webp",
    "image_alt": "Deux fois l'écran « Mon voyage », au même endroit, un soir de janvier. 1. À gauche, la nuit : une icône de demi-lune sous le titre, la forêt et les rivières en bleu, le reflet de la lune sur le lac du Stauséi. 2. À droite, après avoir touché la lune : un soleil la remplace, avec le message « Mode jour jusqu'à 07:50 », et le même paysage apparaît en plein jour, enneigé, avec un petit bateau sur le lac et un pont de bois en travers de la rivière.",
    "image_legende": "Touchez la lune, il fait jour ; touchez le soleil, la nuit tombe."
-  },
-  {
-   "version": "83.0.1",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "La « Boîte de Leitner » s'appelle maintenant « Boîte de révision »",
-       "texte": "Son nom dit tout de suite à quoi elle sert. Vos cartes et vos casiers ne changent pas."
-      },
-      {
-       "titre": "L'aide explique la méthode",
-       "texte": "Les cartes que vous savez bien reviennent de moins en moins souvent."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
-  },
-  {
-   "version": "83.0.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Votre jauge avance pendant que vous jouez à Zuelwuert",
-       "texte": "À chaque étoile assurée, une goutte part du mot et tombe dans le petit tube en haut de l'écran. Le bleu clair montre les points que vous gagnerez en finissant la partie."
-      },
-      {
-       "titre": "Chaque bonne réponse compte à l'œil",
-       "texte": "Entre deux étoiles, le tube frémit et des bulles montent."
-      },
-      {
-       "titre": "Vous voyez d'où viennent vos points",
-       "texte": "À la fin de la partie, chaque point tombe goutte à goutte dans la jauge, et vous lisez combien il en manque avant votre prochaine carte rare."
-      },
-      {
-       "titre": "Une jauge pleine se savoure",
-       "texte": "Elle reste pleine jusqu'à l'ouverture de votre pochette."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-     "alt": "Animation de Zuelwuert, avec le petit tube en gros plan à droite. 1. Cinquième bonne réponse : une goutte bleue monte du mot jusqu’au tube, et son niveau monte en bleu clair. 2. Sixième bonne réponse : le tube frémit et des bulles montent. 3. Le bilan, 9 sur 10 et deux étoiles : trois gouttes tombent une à une dans la jauge, et le texte passe de « Encore 8 points avant une carte rare » à « Encore 5 points ».",
-     "legende": "Une goutte à chaque étoile, puis une goutte par point à la fin de la partie."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-   "image_alt": "Animation de Zuelwuert, avec le petit tube en gros plan à droite. 1. Cinquième bonne réponse : une goutte bleue monte du mot jusqu’au tube, et son niveau monte en bleu clair. 2. Sixième bonne réponse : le tube frémit et des bulles montent. 3. Le bilan, 9 sur 10 et deux étoiles : trois gouttes tombent une à une dans la jauge, et le texte passe de « Encore 8 points avant une carte rare » à « Encore 5 points ».",
-   "image_legende": "Une goutte à chaque étoile, puis une goutte par point à la fin de la partie.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
   }
  ]
 }

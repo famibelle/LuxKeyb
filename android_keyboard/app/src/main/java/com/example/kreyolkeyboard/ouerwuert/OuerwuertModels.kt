@@ -1,4 +1,4 @@
-package com.example.kreyolkeyboard.sazmix
+package com.example.kreyolkeyboard.ouerwuert
 
 import android.content.Context
 import com.example.kreyolkeyboard.TranslationDictionary
@@ -37,7 +37,7 @@ data class Phrase(
         listOf(voulue, "fr").firstOrNull { !traductions[it].isNullOrBlank() }?.let { it to traductions.getValue(it) }
 }
 
-object SazmixData {
+object OuerwuertData {
 
     const val PHRASES_PAR_PARTIE = 10
     private val LONGUEURS = 5..9

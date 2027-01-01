@@ -88,10 +88,11 @@ enum class JeuCarte(
     FUEDEM("fu", "Fuedem", "🧵", 0xFF455A64.toInt()),
 
     /**
-     * Sazmix, une phrase écoutée à remettre dans l'ordre. À la fin pour la
-     * même raison. Le blanc se lit à 5,66:1 sur son olive.
+     * Ouerwuert (« mot de l'oreille »), une phrase écoutée à remettre dans
+     * l'ordre. À la fin pour la même raison ; « sm » vient de Sazmix, son
+     * premier nom, et reste celui des cartes déjà gagnées. Le blanc se lit à 5,66:1 sur son olive.
      */
-    SAZMIX("sm", "Sazmix", "🎧", 0xFF6D6A00.toInt());
+    OUERWUERT("sm", "Ouerwuert", "🎧", 0xFF6D6A00.toInt());
 
     /**
      * Le nom affiché. Les neuf jeux gardent leur nom luxembourgeois dans toutes

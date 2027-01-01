@@ -1,5 +1,62 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "84.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A cidade alta está no mapa da sua viagem",
+            "texte": "Mesmo no topo, depois da Rout Bréck, encontre a Place d’Armes e as suas esplanadas, o palácio grão-ducal com a sua bandeira ao vento, a catedral e o rochedo do Bock."
+          },
+          {
+            "titre": "O caminho da Corniche segue a muralha",
+            "texte": "Domina todo o vale. Em baixo, a abadia de Neimënster e as casas do Grund ladeiam o Alzette."
+          },
+          {
+            "titre": "A cidade muda com a hora e a estação",
+            "texte": "À noite, acendem-se as janelas, os vitrais da catedral e os candeeiros da Corniche. No inverno, a neve pousa nos telhados."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Duas vezes o ecrã « Mon voyage », no mesmo lugar, mesmo no topo do mapa. 1. À esquerda, um dia de verão: a cidade alta sobre o seu rochedo, com a Place d’Armes e os seus guarda-sóis, o palácio e a sua bandeira, a catedral e o Bock. O caminho da Corniche segue a muralha, e o Alzette corre em baixo, perto da abadia e das casas do Grund. 2. À direita, uma noite de inverno: há neve nos telhados, e as janelas e os candeeiros da Corniche estão acesos.",
+        "legende": "A cidade alta, num dia de verão e numa noite de inverno."
+      }
+    ]
+  },
+  "84.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "O Sazmix chama-se agora Ouerwuert",
+            "texte": "Em luxemburguês, «Ouer» quer dizer «ouvido» e «Wuert» quer dizer «palavra». O jogo não muda, e guarda as cartas e as estrelas que nele ganhou."
+          }
+        ]
+      },
+      {
+        "titre": "Privacidade",
+        "points": [
+          {
+            "titre": "A política de privacidade está atualizada",
+            "texte": "Menciona o botão 🔊 da revisão e do Ouerwuert, e diz que os sons guardados no seu telemóvel ocupam no máximo 10 MB. Nada de novo é recolhido."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três ecrãs do Ouerwuert lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+        "legende": "O mesmo jogo, com o seu novo nome."
+      }
+    ]
+  },
   "84.2.0": {
     "intro": "",
     "sections": [

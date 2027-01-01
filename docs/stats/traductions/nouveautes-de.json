@@ -1,5 +1,62 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "84.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Die Oberstadt ist auf der Karte Ihrer Reise",
+            "texte": "Ganz oben, nach der Rout Bréck, finden Sie die Place d’Armes mit ihren Terrassen, den großherzoglichen Palast mit seiner wehenden Fahne, die Kathedrale und den Bockfelsen."
+          },
+          {
+            "titre": "Der Corniche-Weg folgt der Festungsmauer",
+            "texte": "Er überblickt das ganze Tal. Unten säumen die Abtei Neimënster und die Häuser des Grund die Alzette."
+          },
+          {
+            "titre": "Die Stadt verändert sich mit der Uhrzeit und der Jahreszeit",
+            "texte": "Nachts leuchten die Fenster, die Glasfenster der Kathedrale und die Lampen der Corniche. Im Winter legt sich Schnee auf die Dächer."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zweimal der Bildschirm „Mon voyage“ an derselben Stelle, ganz oben auf der Karte. 1. Links ein Sommertag: die Oberstadt auf ihrem Felsen, mit der Place d’Armes und ihren Sonnenschirmen, dem Palast und seiner Fahne, der Kathedrale und dem Bock. Der Corniche-Weg folgt der Festungsmauer, und unten fließt die Alzette an der Abtei und den Häusern des Grund vorbei. 2. Rechts eine Winternacht: Schnee liegt auf den Dächern, die Fenster und die Lampen der Corniche leuchten.",
+        "legende": "Die Oberstadt, an einem Sommertag und in einer Winternacht."
+      }
+    ]
+  },
+  "84.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Sazmix heißt jetzt Ouerwuert",
+            "texte": "Auf Luxemburgisch bedeutet „Ouer“ „Ohr“ und „Wuert“ „Wort“. Das Spiel ändert sich nicht, und Sie behalten die Karten und Sterne, die Sie darin gewonnen haben."
+          }
+        ]
+      },
+      {
+        "titre": "Datenschutz",
+        "points": [
+          {
+            "titre": "Die Datenschutzerklärung ist auf dem neuesten Stand",
+            "texte": "Sie nennt die Taste 🔊 in der Wiederholung und in Ouerwuert und sagt, dass die auf Ihrem Telefon gespeicherten Aufnahmen höchstens 10 MB belegen. Es wird nichts Neues erfasst."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+        "legende": "Dasselbe Spiel unter seinem neuen Namen."
+      }
+    ]
+  },
   "84.2.0": {
     "intro": "",
     "sections": [

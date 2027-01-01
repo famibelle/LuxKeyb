@@ -2584,7 +2584,7 @@ object Ornement {
                 c.drawCircle(cx + 5f, cy + 3.5f, 2.4f, p)
             }
             // Des mots en ordre sur une ligne, et l'onde de la voix au-dessus.
-            JeuCarte.SAZMIX -> {
+            JeuCarte.OUERWUERT -> {
                 p.strokeWidth = 1.3f
                 trait(-5f, -3.6f, -5f, -1.6f)
                 trait(-2.5f, -5.6f, -2.5f, 0.4f)

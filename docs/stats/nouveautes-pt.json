@@ -1,9 +1,89 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.2.0",
+ "derniere_version": "84.3.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.3.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A cidade alta está no mapa da sua viagem",
+       "texte": "Mesmo no topo, depois da Rout Bréck, encontre a Place d’Armes e as suas esplanadas, o palácio grão-ducal com a sua bandeira ao vento, a catedral e o rochedo do Bock."
+      },
+      {
+       "titre": "O caminho da Corniche segue a muralha",
+       "texte": "Domina todo o vale. Em baixo, a abadia de Neimënster e as casas do Grund ladeiam o Alzette."
+      },
+      {
+       "titre": "A cidade muda com a hora e a estação",
+       "texte": "À noite, acendem-se as janelas, os vitrais da catedral e os candeeiros da Corniche. No inverno, a neve pousa nos telhados."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ville_haute_8430.webp",
+     "alt": "Duas vezes o ecrã « Mon voyage », no mesmo lugar, mesmo no topo do mapa. 1. À esquerda, um dia de verão: a cidade alta sobre o seu rochedo, com a Place d’Armes e os seus guarda-sóis, o palácio e a sua bandeira, a catedral e o Bock. O caminho da Corniche segue a muralha, e o Alzette corre em baixo, perto da abadia e das casas do Grund. 2. À direita, uma noite de inverno: há neve nos telhados, e as janelas e os candeeiros da Corniche estão acesos.",
+     "legende": "A cidade alta, num dia de verão e numa noite de inverno."
+    }
+   ],
+   "image": "Screenshots/lux_ville_haute_8430.webp",
+   "image_alt": "Duas vezes o ecrã « Mon voyage », no mesmo lugar, mesmo no topo do mapa. 1. À esquerda, um dia de verão: a cidade alta sobre o seu rochedo, com a Place d’Armes e os seus guarda-sóis, o palácio e a sua bandeira, a catedral e o Bock. O caminho da Corniche segue a muralha, e o Alzette corre em baixo, perto da abadia e das casas do Grund. 2. À direita, uma noite de inverno: há neve nos telhados, e as janelas e os candeeiros da Corniche estão acesos.",
+   "image_legende": "A cidade alta, num dia de verão e numa noite de inverno.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
+  },
+  {
+   "version": "84.2.1",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "O Sazmix chama-se agora Ouerwuert",
+       "texte": "Em luxemburguês, «Ouer» quer dizer «ouvido» e «Wuert» quer dizer «palavra». O jogo não muda, e guarda as cartas e as estrelas que nele ganhou."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Privacidade",
+     "points": [
+      {
+       "titre": "A política de privacidade está atualizada",
+       "texte": "Menciona o botão 🔊 da revisão e do Ouerwuert, e diz que os sons guardados no seu telemóvel ocupam no máximo 10 MB. Nada de novo é recolhido."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ouerwuert_8421.webp",
+     "alt": "Três ecrãs do Ouerwuert lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+     "legende": "O mesmo jogo, com o seu novo nome."
+    }
+   ],
+   "image": "Screenshots/lux_ouerwuert_8421.webp",
+   "image_alt": "Três ecrãs do Ouerwuert lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+   "image_legende": "O mesmo jogo, com o seu novo nome.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.1"
+  },
   {
    "version": "84.2.0",
    "date": "2027-01-01",
@@ -213,72 +293,6 @@
    "image": "Screenshots/lux_chemin_ciel_8310.webp",
    "image_alt": "Duas vezes o ecrã «Mon voyage» (A minha viagem), em francês, no mesmo lugar, numa noite de janeiro. 1. À esquerda, a noite: um ícone de meia-lua por baixo do título, a floresta e os rios em azul, o reflexo da lua no lago do Stauséi. 2. À direita, depois de tocar na lua: um sol ocupa o seu lugar, com a mensagem «Modo dia até às 07:50», e a mesma paisagem aparece de dia, coberta de neve, com um pequeno barco no lago e uma ponte de madeira sobre o rio.",
    "image_legende": "Toque na lua e faz-se dia; toque no sol e cai a noite."
-  },
-  {
-   "version": "83.0.1",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "A «Caixa de Leitner» chama-se agora «Caixa de revisão»",
-       "texte": "O nome diz logo para que serve. As suas cartas e os compartimentos não mudam."
-      },
-      {
-       "titre": "A ajuda explica o método",
-       "texte": "As cartas que sabe bem voltam cada vez menos vezes."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
-  },
-  {
-   "version": "83.0.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A sua barra avança enquanto joga Zuelwuert",
-       "texte": "Por cada estrela garantida, uma gota sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo."
-      },
-      {
-       "titre": "Cada resposta certa vê-se",
-       "texte": "Entre duas estrelas, o tubo estremece e sobem bolhas."
-      },
-      {
-       "titre": "Vê de onde vêm os seus pontos",
-       "texte": "No fim do jogo, cada ponto cai gota a gota na barra, e pode ler quantos faltam para a sua próxima carta rara."
-      },
-      {
-       "titre": "Uma barra cheia é para saborear",
-       "texte": "Fica cheia até o seu pacote se abrir."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-     "alt": "Animação de Zuelwuert, em francês, com o pequeno tubo em grande plano à direita. 1. Quinta resposta certa: uma gota azul sobe da palavra até ao tubo, e o nível sobe em azul-claro. 2. Sexta resposta certa: o tubo estremece e sobem bolhas. 3. O fim do jogo, 9 em 10 e duas estrelas: três gotas caem uma a uma na barra, e o texto passa de «Faltam 8 pontos para uma carta rara» a «Faltam 5 pontos».",
-     "legende": "Uma gota por cada estrela, depois uma gota por cada ponto no fim do jogo."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-   "image_alt": "Animação de Zuelwuert, em francês, com o pequeno tubo em grande plano à direita. 1. Quinta resposta certa: uma gota azul sobe da palavra até ao tubo, e o nível sobe em azul-claro. 2. Sexta resposta certa: o tubo estremece e sobem bolhas. 3. O fim do jogo, 9 em 10 e duas estrelas: três gotas caem uma a uma na barra, e o texto passa de «Faltam 8 pontos para uma carta rara» a «Faltam 5 pontos».",
-   "image_legende": "Uma gota por cada estrela, depois uma gota por cada ponto no fim do jogo.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
   }
  ]
 }
