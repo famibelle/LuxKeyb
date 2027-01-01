@@ -34,6 +34,7 @@ import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.carnet.Pochette
 import com.example.kreyolkeyboard.carnet.Sensations
 import com.example.kreyolkeyboard.carnet.SonDuMot
+import com.example.kreyolkeyboard.chemin.Chemin
 import com.example.kreyolkeyboard.cloze.ClozeData
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.recompense.Combo
@@ -130,6 +131,9 @@ class OuerwuertFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         val ctx = requireContext()
+        // Un niveau du chemin s'ouvre à sa difficulté.
+        if (savedInstanceState == null) Chemin.difficulteDemandee(ctx, PREFIXE)
+            ?.let { memoire.difficulte = CrosswordDifficulty.fromLevel(it) }
         val colonne = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16f), dp(4f), dp(16f), dp(16f))
