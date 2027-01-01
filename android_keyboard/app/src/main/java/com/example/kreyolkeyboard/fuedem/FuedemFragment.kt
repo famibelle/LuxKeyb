@@ -35,6 +35,8 @@ import com.example.kreyolkeyboard.carnet.Pochette
 import com.example.kreyolkeyboard.carnet.Sensations
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.recompense.Etoiles
+import com.example.kreyolkeyboard.recompense.JaugeEnJeu
+import com.example.kreyolkeyboard.recompense.JaugeRare
 import com.example.kreyolkeyboard.table.Gerbe
 import com.example.kreyolkeyboard.table.Perles
 import com.example.kreyolkeyboard.table.TableDeJeu
@@ -64,6 +66,8 @@ class FuedemFragment : Fragment() {
         /** Ce que la roue finie a valu, et si c'est un record. */
         var etoiles = 0
         var record = false
+        /** Ce que la roue finie a versé dans la jauge des cartes rares. */
+        var gain: JaugeRare.Gain? = null
     }
 
     private val memoire by lazy { ViewModelProvider(this)[Partie::class.java] }
@@ -71,6 +75,7 @@ class FuedemFragment : Fragment() {
 
     private var rootView: ScrollView? = null
     private lateinit var boutonCarnet: TextView
+    private lateinit var jaugeRare: JaugeEnJeu
     private lateinit var tvProgres: TextView
     private lateinit var perles: Perles
     private lateinit var tvEnPlus: TextView
@@ -111,6 +116,7 @@ class FuedemFragment : Fragment() {
             nouvelle = { nouvelleRoue() },
             retour = SettingsActivity.retourAuHub(this)
         )
+        jaugeRare = JaugeEnJeu(this, enTete)
         colonne.addView(enTete)
 
         tvProgres = compteur(ctx)
@@ -316,6 +322,8 @@ class FuedemFragment : Fragment() {
         memoire.finie = false
         memoire.bilanFerme = false
         memoire.neuves.clear()
+        memoire.gain = null
+        jaugeRare.nouvelle()
         if (tiree == null) {
             // Un dictionnaire absent se dit : pas de mots de secours, qui
             // feraient passer une livraison cassée pour un jeu.
@@ -333,6 +341,7 @@ class FuedemFragment : Fragment() {
 
     private fun reprendre() {
         installer()
+        if (!memoire.finie) session?.let { jaugeRare.reprendre(pointsPromis(it)) }
         if (memoire.finie) {
             // La pochette ne se rouvre pas : ses cartes sont au carnet.
             if (memoire.bilanFerme) proposerDeRejouer() else montrerLeBilan()
@@ -544,6 +553,7 @@ class FuedemFragment : Fragment() {
                 dire(Gerbe.motEtSens(mot, sens, vert))
                 Sensations.jouer(roue, Sensations.Geste.MOT_TROUVE)
                 feter(mot)
+                jaugeRare.avancer(pointsPromis(s)) { cases[mot]?.let { Gerbe.boite(it) } }
                 if (s.finie) terminer()
             }
             FuedemSession.Verdict.EN_PLUS -> {
@@ -581,6 +591,10 @@ class FuedemFragment : Fragment() {
         val boite = Gerbe.boite(lettres) ?: return
         Gerbe.lancer(hote, boite.centerX(), boite.centerY(), Gerbe.couleursJuste(couleurJeu))
     }
+
+    /** Ce que la roue promet à la jauge des cartes rares, avec les mots déjà reliés. */
+    private fun pointsPromis(s: FuedemSession) =
+        JaugeRare.promisDeGrille(cleEtoiles(memoire.difficulte), s.trouves.size, s.roue.cibles.size)
 
     private fun melanger() {
         val s = session ?: return
@@ -626,7 +640,10 @@ class FuedemFragment : Fragment() {
         // Des étoiles seulement si un mot demandé a été relié : une grille que
         // les indices ont écrite seuls n'en vaut pas.
         memoire.etoiles = if (s.trouves.isEmpty()) 0 else Etoiles.pourFautes(s.indices)
-        memoire.record = Etoiles.noter(requireContext(), cleEtoiles(memoire.difficulte), memoire.etoiles)
+        val cle = cleEtoiles(memoire.difficulte)
+        memoire.gain = jaugeRare.finir(JaugeRare.sources(cle, memoire.etoiles)) {
+            memoire.record = Etoiles.noter(requireContext(), cle, memoire.etoiles)
+        }
         marquerLeNiveau()
         Sensations.jouer(roue, Sensations.Geste.GRILLE_FINIE)
         enleverPochette()
@@ -647,6 +664,7 @@ class FuedemFragment : Fragment() {
         val n = s.trouves.size
         val enPlus = s.enPlus.size
         fermerLeBilan()
+        jaugeRare.relacher()
         proposerDeRejouer()
         val dialogue = BilanPartie.montrer(
             context = ctx,
@@ -670,6 +688,8 @@ class FuedemFragment : Fragment() {
             ),
             badgeRecord = true,
             confettis = memoire.etoiles >= 1,
+            gain = memoire.gain,
+            gainNiveau = getString(memoire.difficulte.label),
             rejouer = { if (isAdded) nouvelleRoue() }
         )
         bilan = dialogue

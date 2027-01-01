@@ -1,0 +1,83 @@
+{
+  "branche": "main (PR #42)",
+  "points": [
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Une carte partagée arrive bien présentée",
+        "texte": "votre e-mail a déjà son objet, « Ma carte luxembourgeoise : weiderhin », et l'image porte le nom du mot."
+      },
+      "en": {
+        "titre": "A shared card arrives nicely presented",
+        "texte": "Your email already has its subject, “My Luxembourgish card: weiderhin”, and the picture is named after the word."
+      },
+      "de": {
+        "titre": "Eine geteilte Karte kommt schön an",
+        "texte": "Ihre E-Mail hat schon ihren Betreff, „Meine luxemburgische Karte: weiderhin“, und das Bild trägt den Namen des Wortes."
+      },
+      "pt": {
+        "titre": "Uma carta partilhada chega bem apresentada",
+        "texte": "O seu e-mail já tem assunto, «A minha carta luxemburguesa: weiderhin», e a imagem tem o nome da palavra."
+      }
+    },
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Un lien court pour inviter vos proches",
+        "texte": "l'adresse luxkeyb.lu/carte mène droit au clavier sur Google Play."
+      },
+      "en": {
+        "titre": "A short link to invite your friends and family",
+        "texte": "luxkeyb.lu/carte leads straight to the keyboard on Google Play."
+      },
+      "de": {
+        "titre": "Ein kurzer Link, um Ihre Lieben einzuladen",
+        "texte": "luxkeyb.lu/carte führt direkt zur Tastatur bei Google Play."
+      },
+      "pt": {
+        "titre": "Um link curto para convidar os seus",
+        "texte": "luxkeyb.lu/carte leva diretamente ao teclado no Google Play."
+      }
+    },
+    {
+      "section": "corrections",
+      "fr": {
+        "titre": "« weiderhin » se traduit par « toujours, encore »",
+        "texte": "« toujours » tout seul pouvait se lire « tout le temps »."
+      },
+      "en": {
+        "titre": "The French translation of “weiderhin” is clearer",
+        "texte": "It now reads “toujours, encore” (still). “Toujours” on its own could be read as “always”."
+      },
+      "de": {
+        "titre": "Die französische Übersetzung von „weiderhin“ ist klarer",
+        "texte": "Sie lautet jetzt „toujours, encore“ (weiterhin). „Toujours“ allein konnte man als „immer“ lesen."
+      },
+      "pt": {
+        "titre": "A tradução francesa de «weiderhin» está mais clara",
+        "texte": "Agora é «toujours, encore» (ainda). «Toujours» sozinho podia ler-se como «sempre»."
+      }
+    }
+  ],
+  "images": [
+    {
+      "image": "Screenshots/lux_partage_carte.webp",
+      "fr": {
+        "alt": "Animation en deux temps. 1. À gauche, la carte « weiderhin », traduite « toujours, encore », et le bouton « 📤 Partager », qu'un doigt touche. 2. À droite, un nouveau message s'ouvre, déjà rempli : l'objet « Ma carte luxembourgeoise : weiderhin », l'image weiderhin.png, puis le texte et le lien luxkeyb.lu/carte. Un surligneur jaune passe sur l'objet, l'image et le lien.",
+        "legende": "L'objet, l'image et le lien sont prêts, il ne reste qu'à envoyer."
+      },
+      "en": {
+        "alt": "Animation in two steps, with the app in French. 1. Left, the card “weiderhin” and the “📤 Partager” (Share) button, tapped by a finger. 2. Right, a new message opens, already filled in: the subject, the picture weiderhin.png, then the text and the link luxkeyb.lu/carte. A yellow highlighter passes over the subject, the picture and the link.",
+        "legende": "Subject, picture and link are ready: all you have to do is send."
+      },
+      "de": {
+        "alt": "Animation in zwei Schritten, mit der App auf Französisch. 1. Links die Karte „weiderhin“ und die Schaltfläche „📤 Partager“ (Teilen), auf die ein Finger tippt. 2. Rechts öffnet sich eine neue, schon ausgefüllte Nachricht: der Betreff, das Bild weiderhin.png, dann der Text und der Link luxkeyb.lu/carte. Ein gelber Textmarker fährt über Betreff, Bild und Link.",
+        "legende": "Betreff, Bild und Link sind fertig, Sie müssen nur noch senden."
+      },
+      "pt": {
+        "alt": "Animação em dois passos, com a aplicação em francês. 1. À esquerda, a carta «weiderhin» e o botão «📤 Partager» (Partilhar), tocado por um dedo. 2. À direita, abre-se uma mensagem nova, já preenchida: o assunto, a imagem weiderhin.png, depois o texto e o link luxkeyb.lu/carte. Um marcador amarelo passa sobre o assunto, a imagem e o link.",
+        "legende": "Assunto, imagem e link estão prontos: só falta enviar."
+      }
+    }
+  ]
+}

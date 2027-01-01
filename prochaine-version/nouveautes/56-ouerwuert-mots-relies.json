@@ -1,0 +1,64 @@
+{
+  "branche": "main (PR #45)",
+  "points": [
+    {
+      "section": "nouveautes",
+      "fr": {
+        "titre": "Ouerwuert vous montre qui dit quoi",
+        "texte": "une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans la traduction. Touchez un mot français, et le mot luxembourgeois s'éclaire à son tour. Les mots se répondent quand l'application est en français, en luxembourgeois ou en portugais."
+      },
+      "en": {
+        "titre": "Ouerwuert shows you which word is which",
+        "texte": "Once you have found the sentence, tap a word: its match lights up in the French translation, and the other way round. This works when the app is in French, Luxembourgish or Portuguese."
+      },
+      "de": {
+        "titre": "Ouerwuert zeigt, welches Wort was bedeutet",
+        "texte": "Haben Sie den Satz gefunden, tippen Sie auf ein Wort: Seine Entsprechung leuchtet in der französischen Übersetzung auf, und umgekehrt. Das geht, wenn die App auf Französisch, Luxemburgisch oder Portugiesisch eingestellt ist."
+      },
+      "pt": {
+        "titre": "O Ouerwuert mostra que palavra diz o quê",
+        "texte": "Depois de encontrar a frase, toque numa palavra: a equivalente ilumina-se na tradução francesa, e vice-versa. Funciona quando a aplicação está em francês, luxemburguês ou português."
+      }
+    },
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "La phrase suivante arrive toute seule",
+        "texte": "après une phrase trouvée dans Ouerwuert, vous avez 20 secondes pour la relire. Toucher un mot ou réécouter la phrase relance le compte."
+      },
+      "en": {
+        "titre": "The next sentence comes by itself",
+        "texte": "After you find a sentence in Ouerwuert, you have 20 seconds to read it again. Listening to it again restarts the count."
+      },
+      "de": {
+        "titre": "Der nächste Satz kommt von selbst",
+        "texte": "Nach einem gefundenen Satz in Ouerwuert haben Sie 20 Sekunden, um ihn noch einmal zu lesen. Wenn Sie ihn erneut anhören, beginnt die Zeit von vorn."
+      },
+      "pt": {
+        "titre": "A frase seguinte chega sozinha",
+        "texte": "Depois de encontrar uma frase no Ouerwuert, tem 20 segundos para a reler. Tocar numa palavra ou voltar a ouvir a frase recomeça a contagem."
+      }
+    }
+  ],
+  "images": [
+    {
+      "image": "Screenshots/lux_ouerwuert_mots_relies.webp",
+      "fr": {
+        "alt": "Ouerwuert, une fois la phrase trouvée : « Hien huet vill Freed u senger Aarbecht. », et dessous sa traduction, « Il prend beaucoup de plaisir à son travail. » Un doigt touche « Freed », et « plaisir » s'éclaire. Il touche « beaucoup », et « vill » s'éclaire. Il touche « Aarbecht », et « travail » s'éclaire. Le bouton « Phrase suivante » se remplit peu à peu et compte à rebours depuis 20 secondes.",
+        "legende": "Touchez un mot, son équivalent s'éclaire dans l'autre langue."
+      },
+      "en": {
+        "alt": "Ouerwuert, with the app in French, once the sentence has been found: “Hien huet vill Freed u senger Aarbecht.”, and below it the French translation, meaning “He takes great pleasure in his work.” A finger taps “Freed” and “plaisir” (pleasure) lights up. It taps “beaucoup” and “vill” (much) lights up. It taps “Aarbecht” and “travail” (work) lights up. The button for the next sentence slowly fills up, counting down from 20 seconds.",
+        "legende": "Tap a word and its match lights up in the other language."
+      },
+      "de": {
+        "alt": "Ouerwuert, App auf Französisch, nachdem der Satz gefunden ist: „Hien huet vill Freed u senger Aarbecht.“, darunter die französische Übersetzung, auf Deutsch: Er hat viel Freude an seiner Arbeit. Ein Finger tippt auf „Freed“, und „plaisir“ (Freude) leuchtet auf. Er tippt auf „beaucoup“, und „vill“ (viel) leuchtet auf. Er tippt auf „Aarbecht“, und „travail“ (Arbeit) leuchtet auf. Die Taste für den nächsten Satz füllt sich nach und nach und zählt von 20 Sekunden herunter.",
+        "legende": "Tippen Sie auf ein Wort, und seine Entsprechung leuchtet in der anderen Sprache auf."
+      },
+      "pt": {
+        "alt": "Ouerwuert, com a aplicação em francês, depois de encontrada a frase: «Hien huet vill Freed u senger Aarbecht.», e por baixo a tradução francesa, que significa: ele tem muito prazer no seu trabalho. Um dedo toca em «Freed», e «plaisir» (prazer) ilumina-se. Toca em «beaucoup», e «vill» (muito) ilumina-se. Toca em «Aarbecht», e «travail» (trabalho) ilumina-se. O botão da frase seguinte enche-se aos poucos e conta para trás a partir de 20 segundos.",
+        "legende": "Toque numa palavra, e a equivalente ilumina-se na outra língua."
+      }
+    }
+  ]
+}

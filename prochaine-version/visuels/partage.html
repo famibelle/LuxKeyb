@@ -1,0 +1,23 @@
+<!doctype html><html lang="fr"><meta charset="utf-8">
+<!-- Montage : la carte vient du vrai rendu (PartageCarte.dessiner), la messagerie est dessinée, sans marque. -->
+<style>
+*{box-sizing:border-box;margin:0}body{width:680px;height:512px;background:#E9E1D3;font-family:Roboto,"Noto Sans",Arial,sans-serif;color:#1C2624;position:relative;overflow:hidden}
+#carte{position:absolute;left:28px;top:36px;width:288px;border-radius:14px;box-shadow:0 8px 22px #0005}
+#btn{position:absolute;left:92px;top:424px;width:160px;height:52px;border-radius:26px;background:#C8102E;color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center}
+#doigt{position:absolute;left:180px;top:452px;width:46px;height:46px;border-radius:50%;background:#1c262455;border:2px solid #fff;opacity:0}
+#mail{position:absolute;left:344px;top:36px;width:308px;height:440px;background:#fff;border-radius:16px;box-shadow:0 8px 22px #0004;overflow:hidden;opacity:0}
+#mail header{background:#003876;color:#fff;padding:16px 18px;font-size:20px;font-weight:700}
+.l{padding:13px 18px;border-bottom:1px solid #dde3e8;font-size:16px;line-height:1.35}.l small{display:block;color:#5d6b75;font-size:13px}
+.pj{display:flex;gap:12px;align-items:center}.pj img{width:40px;height:50px;object-fit:cover;border-radius:4px}
+#txt{padding:16px 18px;font-size:16px;line-height:1.5}#lien{color:#003876;text-decoration:underline;font-weight:700}
+.m{border-radius:5px;padding:1px 3px;margin:0 -3px;transition:none}.on{background:#FFE27A}
+</style>
+<img id="carte" src="CARTE"><div id="btn">📤 Partager</div><div id="doigt"></div>
+<div id="mail"><header>Nouveau message</header>
+<div class="l"><small>Objet</small><span class="m" id="o">Ma carte luxembourgeoise : weiderhin</span></div>
+<div class="l pj"><img src="CARTE"><span class="m" id="i">weiderhin.png</span></div>
+<div id="txt">J'ai gagné la carte « weiderhin » (toujours, encore) avec le clavier luxembourgeois.<br><br>Télécharge-le gratuitement :<br><span class="m" id="lien">https://luxkeyb.lu/carte</span><br><br>#LëtzebuergeschClavier</div></div>
+<script>
+function etat(d,m,sur){doigt.style.opacity=d;btn.style.transform=d>0.9?'scale(.94)':'';mail.style.opacity=m;mail.style.transform=`translateY(${(1-m)*40}px)`;for(const x of ['o','i','lien'])document.getElementById(x).classList.toggle('on',x===sur)}
+etat(0,0,'')
+</script></html>

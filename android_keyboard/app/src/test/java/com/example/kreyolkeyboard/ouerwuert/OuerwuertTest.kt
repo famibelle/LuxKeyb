@@ -205,4 +205,44 @@ class OuerwuertTest {
         assertTrue(c.montree)
         assertEquals(listOf(0, 1, 2), c.posees)
     }
+
+    @Test
+    fun `chaque phrase a ses mots relies au francais`() {
+        OuerwuertData.charger(ctx).forEach { p ->
+            val liens = p.liens["fr"].orEmpty()
+            assertTrue("sans liens : ${p.mots}", liens.isNotEmpty())
+            liens.forEach { assertTrue("${p.mots}", it.mots.isNotEmpty() && it.traduits.isNotEmpty()) }
+            // Un mot n'est que dans un lien : sinon le toucher en choisirait un au hasard.
+            listOf(liens.flatMap { it.mots }, liens.flatMap { it.traduits }).forEach {
+                assertEquals("${p.mots}", it.size, it.toSet().size)
+            }
+            assertTrue("trop peu de liens : ${p.mots}", liens.sumOf { it.mots.size } * 2 >= p.mots.size)
+        }
+    }
+
+    @Test
+    fun `la traduction se decoupe sans rien perdre`() {
+        OuerwuertData.charger(ctx).forEach { p ->
+            val texte = p.traductions.getValue("fr")
+            val refait = LiensDeMots.morceaux(texte).joinToString("") { (if (it.colle) "" else " ") + it.texte }
+            fun nu(t: String) = t.filterNot { it.isWhitespace() }
+            assertEquals(nu(texte), nu(refait))
+        }
+        val m = LiensDeMots.morceaux("Où est-il ? « L'armoire » !")
+        assertEquals(listOf("Où", "est-il ?", "« L'", "armoire » !"), m.map { it.texte })
+        assertEquals(listOf(false, false, false, true), m.map { it.colle })
+        assertEquals(listOf("Où", "est-il", "L'", "armoire"), m.map { it.mot })
+    }
+
+    @Test
+    fun `un groupe se lit, se retrouve et se cite`() {
+        val liens = LiensDeMots.lire("0.0 156.1", 7, 2)
+        assertEquals(Lien(setOf(1, 5, 6), setOf(1)), LiensDeMots.lien(liens, MotTouche(true, 5)))
+        assertEquals(Lien(setOf(1, 5, 6), setOf(1)), LiensDeMots.lien(liens, MotTouche(false, 1)))
+        assertNull(LiensDeMots.lien(liens, MotTouche(true, 2)))
+        val mots = listOf("ech", "hunn", "de", "Kaffi", "moies", "am", "léifsten")
+        assertEquals("hunn … am léifsten", LiensDeMots.citer(mots, setOf(1, 5, 6)))
+        assertEquals("l'eau", LiensDeMots.citer(listOf("l'", "eau"), setOf(0, 1)))
+        assertEquals("un rang de trop", emptyList<Lien>(), LiensDeMots.lire("0.0 7.1", 7, 2))
+    }
 }
