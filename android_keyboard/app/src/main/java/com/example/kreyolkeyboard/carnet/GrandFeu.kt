@@ -11,7 +11,7 @@ import android.graphics.Shader
 import kotlin.math.sin
 
 /**
- * Le grand feu du Buergbrennen : un bûcher de bois surmonté de sa croix, des
+ * Le grand feu du Buergbrennen : un bûcher de bois, des
  * flammes qui partent du bois, et quelques personnes autour.
  *
  * Un seul dessin pour tout le monde : [Habillage] le fige dans le décor des
@@ -70,13 +70,9 @@ internal class GrandFeu(nuit: Boolean) {
         c.drawOval(-6f, -0.7f, 6f, 1f, p)
 
         langues(c, DERRIERE, feuDerriere, temps, ardeur, vent)
-        // La croix de la tradition, habillée de paille et prise dans les
-        // flammes : nue et plus haute qu'elles, on ne voyait qu'elle. Puis les
-        // bûches, chacune en papier : la tranche de kraft déborde du bois.
-        for (kraft in booleanArrayOf(true, false)) {
-            baton(c, 0f, -1f, 0f, -8.2f, 1f, kraft, PAILLE)
-            baton(c, -1.5f, -6.9f, 1.5f, -6.9f, 1f, kraft, PAILLE)
-        }
+        // Les bûches, chacune en papier : la tranche de kraft déborde du bois.
+        // Pas de croix au sommet (propriétaire, 2027-01-01) : en feu, elle peut
+        // évoquer tout autre chose que le Buergbrennen.
         for (i in BUCHES.indices step 5) {
             val bois = if (i % 2 == 0) 0xFF6B4226.toInt() else 0xFF55331F.toInt()
             for (kraft in booleanArrayOf(true, false))
@@ -151,8 +147,6 @@ internal class GrandFeu(nuit: Boolean) {
     companion object {
         /** L'instant des images figées : des langues toutes différentes. */
         const val INSTANT_FIGE = 1.7f
-
-        private const val PAILLE = 0xFF9A6A2C.toInt()
 
         private val DERRIERE = floatArrayOf(
             -3.3f, 1.4f, 6.6f, 0.4f, 3.3f, 1.4f, 6.2f, 1.3f, -1.7f, 1.7f, 9.6f, 2.1f, 1.8f, 1.7f, 9f, 5.2f, 0f, 2f, 11.6f, 3.7f)
