@@ -9,6 +9,7 @@ import com.example.kreyolkeyboard.SettingsActivity
 import com.example.kreyolkeyboard.VisiteGuidee
 import com.example.kreyolkeyboard.carnet.Sensations
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
+import com.example.kreyolkeyboard.ouerwuert.OuerwuertFragment
 import com.example.kreyolkeyboard.recompense.Etoiles
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -53,18 +54,31 @@ class CaptureCheminTest {
     private fun appeler(objet: Any, nom: String) =
         objet.javaClass.getDeclaredMethod(nom).apply { isAccessible = true }.invoke(objet)
 
+    /** Ouerwuert au douzième niveau, en normal : pas la difficulté qu'il prend seul. */
     @Test
-    fun parcours() {
+    fun parcours() = parcourir(12, "1_onglet.png") { jeu ->
+        assertTrue(jeu is OuerwuertFragment)
+        (appeler(appeler(jeu, "getMemoire")!!, "getDifficulte") as CrosswordDifficulty).level
+    }
+
+    @Test
+    fun parcoursDeKraizwuert() = parcourir(30, "1_onglet_kraizwuert.png") { jeu ->
+        assertTrue(jeu is SettingsActivity.CrosswordFragment)
+        (appeler(jeu, "getDifficulte") as CrosswordDifficulty).level
+    }
+
+    /** Joue le niveau [numero] depuis le voyage ; [difficulteDe] vérifie le jeu et rend sa difficulté. */
+    private fun parcourir(numero: Int, image: String, difficulteDe: (Any) -> Int) {
         val ctx = RuntimeEnvironment.getApplication()
         ctx.getSharedPreferences(VisiteGuidee.PREFS, Context.MODE_PRIVATE).edit()
             .putBoolean(VisiteGuidee.VISITE_CARNET, true).commit()
         ctx.getSharedPreferences("chemin", Context.MODE_PRIVATE).edit().clear().commit()
-        // Onze niveaux déjà joués : on en est au douzième.
-        val gagnees = listOf(3, 2, 3, 1, 3, 2, 3, 3, 2, 1, 2)
+        // Les niveaux d'avant sont joués : on en est à celui-ci.
+        val gagnees = List(numero - 1) { 1 + it % 3 }
         val prefsChemin = ctx.getSharedPreferences("chemin", Context.MODE_PRIVATE).edit()
         gagnees.forEachIndexed { i, e -> prefsChemin.putInt("n_${i + 1}", e) }
         prefsChemin.commit()
-        assertEquals(12, Chemin.actuel(ctx))
+        assertEquals(numero, Chemin.actuel(ctx))
 
         val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
         // Le voyage est la page de « Mäi Lëtzebuergesch », sans rien
@@ -76,13 +90,11 @@ class CaptureCheminTest {
         val decor = activite.window.decorView
         val vueChemin = onglet.childFragmentManager.fragments
             .filterIsInstance<CheminFragment>().single()
-        capturer(decor, "1_onglet.png")
+        capturer(decor, image)
 
-        // Un niveau de Kräizwuert, lancé depuis le voyage : il demande son
-        // jeu dans Spiller, et le retour est fléché vers cet onglet.
-        val niveau = Chemin.NIVEAUX.first {
-            it.jeu == Chemin.JeuDuChemin.KRAIZWUERT && it.numero <= 12
-        }
+        // Le niveau, lancé depuis le voyage : il demande son jeu dans
+        // Spiller, et le retour est fléché vers cet onglet.
+        val niveau = Chemin.niveau(numero)!!
         vueChemin.javaClass.getDeclaredMethod("choisir", Int::class.java).apply { isAccessible = true }
             .invoke(vueChemin, niveau.numero)
         appeler(vueChemin, "jouer")
@@ -97,10 +109,7 @@ class CaptureCheminTest {
         val hub = activite.supportFragmentManager.fragments
             .filterIsInstance<SettingsActivity.GamesFragment>().first()
         val jeu = hub.childFragmentManager.fragments.single()
-        assertTrue(jeu is SettingsActivity.CrosswordFragment)
-        val difficulte = jeu.javaClass.getDeclaredMethod("getDifficulte").apply { isAccessible = true }
-            .invoke(jeu) as CrosswordDifficulty
-        assertEquals(niveau.palier.ordinal + 1, difficulte.level)
+        assertEquals(niveau.palier.ordinal + 1, difficulteDe(jeu))
 
         // La partie note trois étoiles : elles vont au niveau.
         Etoiles.noter(ctx, niveau.cle, 3)

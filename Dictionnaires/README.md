@@ -28,6 +28,12 @@ LOD atteste et que le corpus ignore (`luxemburgish_lod_forms.json`), et
 `generate_translations.py` glose les deux ensembles — d'où son rang. Tous
 acceptent `--strict`, que la CI utilise.
 
+Après `generate_cloze.py`, lancer `python generate_ouerwuert_liens.py` : il relie
+les mots des phrases d'Ouerwuert à leur traduction française, d'après
+`ouerwuert_liens_fr.tsv`, écrit à la main. Il s'arrête si une phrase ou sa
+traduction a changé, et dit laquelle : ses liens sont à refaire. Une phrase
+nouvelle se joue sans liens, et `OuerwuertTest` la signale.
+
 C'est tout ! Le pipeline fait **TOUT** automatiquement :
 
 - ✅ Récupération des données Hugging Face (transcriptions gouvernementales)

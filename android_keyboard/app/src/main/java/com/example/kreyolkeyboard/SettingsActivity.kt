@@ -82,6 +82,7 @@ import com.example.kreyolkeyboard.crossword.Encouragements
 import com.example.kreyolkeyboard.crossword.Fanfare
 import com.example.kreyolkeyboard.chemin.CheminEnJeu
 import com.example.kreyolkeyboard.recompense.BonusSurprise
+import com.example.kreyolkeyboard.recompense.JaugeEnJeu
 import com.example.kreyolkeyboard.recompense.JaugeRare
 import com.example.kreyolkeyboard.recompense.Combo
 import com.example.kreyolkeyboard.recompense.EncoreUnCoup
@@ -6656,6 +6657,8 @@ class SettingsActivity : AppCompatActivity() {
             var tracesJustes = 0
             /** Les points de la grille en cours ; [score] les cumule d'une grille à l'autre. */
             var pointsGrille = 0
+            /** Ce que la partie finie a versé dans la jauge des cartes rares. */
+            var gain: JaugeRare.Gain? = null
         }
 
         companion object {
@@ -6695,6 +6698,7 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var barreMots: ProgressBar
         private lateinit var boutonCarnet: TextView
         private lateinit var btnIndice: TextView
+        private lateinit var jaugeRare: JaugeEnJeu
         private var pastilleBonus: View? = null
 
         /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
@@ -6744,6 +6748,7 @@ class SettingsActivity : AppCompatActivity() {
                         nouvelle = { generateNewPuzzle() },
                         retour = retourAuHub(this@WordSearchFragment)
                     )
+                    jaugeRare = JaugeEnJeu(this@WordSearchFragment, enTete)
                     addView(enTete)
 
                     ligneDifficulte = BarreDeNiveaux.creer(activity) { niveau ->
@@ -6919,6 +6924,7 @@ class SettingsActivity : AppCompatActivity() {
                             // Après une rotation : la même grille, ses mots
                             // trouvés, le même score.
                             displayPuzzle(enCours)
+                            if (wordsFound < enCours.words.size) jaugeRare.reprendre(pointsPromis())
                             Pochette.rafraichir(boutonCarnet, activity)
                             updateScore(0)
                         }
@@ -6961,6 +6967,8 @@ class SettingsActivity : AppCompatActivity() {
                 wordsFound = 0
                 gagnes.clear()
                 neuves.clear()
+                memoire.gain = null
+                jaugeRare.nouvelle()
                 enleverPochette()
                 Pochette.rafraichir(boutonCarnet, activity)
                 updateScore(0)
@@ -7089,6 +7097,8 @@ class SettingsActivity : AppCompatActivity() {
             val points = word.length * 10 / (if (rang in memoire.indices) 2 else 1)
             updateScore(points)
             val bonus = bonusSurprise(trouve?.canonical, points)
+            // La goutte part après l'étiquette et les points, du même mot.
+            if (trouve != null) jaugeRare.avancer(pointsPromis(), com.example.kreyolkeyboard.table.Gerbe.ENVOL) { boiteDuMot(trouve) }
             // Un seul son pour le mot, au cran le plus haut (64.0.0) : le
             // bonus est un grand moment. La grille finie vibre en plus, sans
             // son : la pochette qui s'ouvre a les siens.
@@ -7124,10 +7134,18 @@ class SettingsActivity : AppCompatActivity() {
 
             if (wordsFound == currentPuzzle?.words?.size) {
                 // Pas d'étoiles dans ce jeu : la grille finie vaut ses points selon le niveau.
-                context?.let { JaugeRare.ajouter(it, JaugeRare.pointsDeGrille(memoire.difficulte)) }
+                val gagnes = JaugeRare.pointsDeGrille(memoire.difficulte)
+                memoire.gain = jaugeRare.finir(List(gagnes) { JaugeRare.DU_NIVEAU }) {
+                    context?.let { JaugeRare.ajouter(it, gagnes) }
+                }
                 ouvrirPochette()
             }
         }
+
+        /** Ce que la partie promet à la jauge des cartes rares, si elle se finit. */
+        private fun pointsPromis() = JaugeRare.part(
+            JaugeRare.pointsDeGrille(memoire.difficulte), wordsFound, currentPuzzle?.words?.size ?: 0
+        )
 
         /** La boîte d'un mot dans la fenêtre, de sa première à sa dernière case. */
         private fun boiteDuMot(mot: WordSearchWord): android.graphics.RectF? {
@@ -7253,6 +7271,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun montrerLeBilan() {
             val ctx = context ?: return
             val grille = currentPuzzle ?: return
+            jaugeRare.relacher()
             val total = grille.words.size
             // Les tracés comptés par la grille ; un mot donné autrement (une
             // reprise après rotation) compte comme un tracé juste.
@@ -7273,6 +7292,8 @@ class SettingsActivity : AppCompatActivity() {
                     BilanPartie.Case("$wordsFound / $total", getString(R.string.bilan_mots))
                 ),
                 confettis = true,
+                gain = memoire.gain,
+                gainNiveau = getString(memoire.difficulte.label),
                 rejouer = { generateNewPuzzle() }
             )
         }
@@ -7415,6 +7436,8 @@ class SettingsActivity : AppCompatActivity() {
             var serieMax = 0
             /** Le mot en cours est trouvé : le suivant va venir. */
             var trouve = false
+            /** Ce que la partie finie a versé dans la jauge des cartes rares. */
+            var gain: JaugeRare.Gain? = null
         }
 
         private val memoire by lazy {
@@ -7446,6 +7469,7 @@ class SettingsActivity : AppCompatActivity() {
             set(valeur) { memoire.difficulte = valeur }
 
         private lateinit var boutonCarnet: TextView
+        private lateinit var jaugeRare: JaugeEnJeu
 
         /** Les mots remis dans l'ordre pendant la manche. Un mot passé n'y est pas. */
         private val gagnes get() = memoire.gagnes
@@ -7497,7 +7521,7 @@ class SettingsActivity : AppCompatActivity() {
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
                         nouvelle = { startNewGame() },
                         retour = retourAuHub(this@WordScrambleFragment)
-                    ))
+                    ).also { jaugeRare = JaugeEnJeu(this@WordScrambleFragment, it) })
 
                     ligneDifficulte = BarreDeNiveaux.creer(activity) { niveau ->
                         difficulte = niveau
@@ -7708,6 +7732,7 @@ class SettingsActivity : AppCompatActivity() {
                             Pochette.rafraichir(boutonCarnet, requireContext())
                             jaugeCombo.montrer(combo, anime = false, annonces = memoire.annonces)
                             montrerRecord()
+                            if (!memoire.finComptee) jaugeRare.reprendre(pointsPromis())
                             if (currentWordIndex < gameWords.size) {
                                 afficherMot()
                                 if (memoire.trouve) programmerAvance()
@@ -7729,6 +7754,8 @@ class SettingsActivity : AppCompatActivity() {
             combo = Combo.Etat()
             memoire.annonces = emptyList()
             memoire.finComptee = false
+            memoire.gain = null
+            jaugeRare.nouvelle()
             memoire.ratees = 0
             memoire.serieMax = 0
             memoire.trouve = false
@@ -8174,8 +8201,12 @@ class SettingsActivity : AppCompatActivity() {
                 tvTranslation.visibility = View.VISIBLE
             }
             recompenser(combo.points - avant)
+            jaugeRare.avancer(pointsPromis(), com.example.kreyolkeyboard.table.Gerbe.ENVOL) { JaugeEnJeu.boite(gridAnswer) }
             programmerAvance()
         }
+
+        /** Ce que la partie promet à la jauge des cartes rares, si elle se finit. */
+        private fun pointsPromis() = JaugeRare.pointsPour(cleEtoiles, Etoiles.pour(wordsCorrect, gameWords.size))
 
         /** La bulle du mot trouvé : le mot en bleu gras, puis son sens. */
         private fun bulleDuMot(glose: String): CharSequence =
@@ -8346,6 +8377,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun montrerLeBilan() {
+            jaugeRare.relacher()
             val ctx = requireContext()
             val lignes = mutableListOf(getString(R.string.sa_score_final_mots_reussis, score, wordsCorrect, gameWords.size))
             if (memoire.bouquet > 0) lignes += resources.getQuantityString(
@@ -8376,6 +8408,8 @@ class SettingsActivity : AppCompatActivity() {
                 cases = cases,
                 badgeRecord = true,
                 confettis = memoire.etoiles >= 1,
+                gain = memoire.gain,
+                gainNiveau = getString(difficulte.label),
                 rejouer = { startNewGame() }
             )
         }
@@ -8395,7 +8429,10 @@ class SettingsActivity : AppCompatActivity() {
             memoire.bouquet = Etoiles.bouquet(combo.serie)
             combo = combo.copy(points = combo.points + memoire.bouquet)
             memoire.etoiles = Etoiles.pour(wordsCorrect, gameWords.size)
-            memoire.record = Etoiles.noter(ctx, cleEtoiles, memoire.etoiles)
+            val cle = cleEtoiles
+            memoire.gain = jaugeRare.finir(JaugeRare.sources(cle, memoire.etoiles)) {
+                memoire.record = Etoiles.noter(ctx, cle, memoire.etoiles)
+            }
             jaugeCombo.montrer(combo, anime = false)
             montrerRecord()
         }
@@ -8568,6 +8605,8 @@ class SettingsActivity : AppCompatActivity() {
             var brillant = false
             /** L'indice de la partie est pris : la première lettre est donnée. */
             var indicePris = false
+            /** Ce que la partie finie a versé dans la jauge des cartes rares. */
+            var gain: JaugeRare.Gain? = null
         }
 
         companion object {
@@ -8592,6 +8631,7 @@ class SettingsActivity : AppCompatActivity() {
         private val letterBestState get() = memoire.letterBestState
 
         private lateinit var boutonCarnet: TextView
+        private lateinit var jaugeRare: JaugeEnJeu
         private var pochette: View? = null
 
         /** Les rouleaux de la rangée qui vient d'être jouée, tant qu'ils tournent. */
@@ -8632,7 +8672,7 @@ class SettingsActivity : AppCompatActivity() {
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
                         nouvelle = { startNewGame() },
                         retour = retourAuHub(this@WuertrietFragment)
-                    ))
+                    ).also { jaugeRare = JaugeEnJeu(this@WuertrietFragment, it) })
 
                     ligneDifficulte = BarreDeNiveaux.creer(activity) { niveau ->
                         memoire.difficulte = niveau
@@ -9089,6 +9129,8 @@ class SettingsActivity : AppCompatActivity() {
             gameOver = false
             memoire.finEnAttente = null
             memoire.finComptee = false
+            memoire.gain = null
+            jaugeRare.nouvelle()
             memoire.brillant = false
             memoire.indicePris = false
             majSerie()
@@ -9363,6 +9405,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun montrerLeBilan(won: Boolean) {
+            jaugeRare.relacher()
             val ctx = requireContext()
             // Le mot n'a été montré à personne pendant la partie : la fin est
             // le seul moment où sa traduction peut être donnée sans livrer la
@@ -9399,6 +9442,8 @@ class SettingsActivity : AppCompatActivity() {
                 cases = cases,
                 badgeRecord = true,
                 confettis = won && memoire.etoiles >= 1,
+                gain = memoire.gain,
+                gainNiveau = getString(memoire.difficulte.label),
                 rejouer = { startNewGame() }
             )
         }
@@ -9423,7 +9468,12 @@ class SettingsActivity : AppCompatActivity() {
             memoire.finComptee = true
             memoire.etoiles = Etoiles.pourEssais(currentAttempt, won)
             memoire.serie = Etoiles.noterSerie(ctx, cleSerie, won)
-            Etoiles.noter(ctx, BarreDeNiveaux.cle(cleSerie, memoire.difficulte), memoire.etoiles)
+            val cle = BarreDeNiveaux.cle(cleSerie, memoire.difficulte)
+            // Un seul mot par partie : une seule goutte, et le niveau monte avec elle.
+            if (won) jaugeRare.avancer(0) { gridBoard.getChildAt(currentAttempt - 1)?.let { JaugeEnJeu.boite(it) } }
+            memoire.gain = jaugeRare.finir(JaugeRare.sources(cle, memoire.etoiles)) {
+                Etoiles.noter(ctx, cle, memoire.etoiles)
+            }
             memoire.brillant = won && BonusSurprise.tirerBrillantSeul(hasard) && Carnet.faireBriller(ctx, forme)
             majSerie()
             return true
@@ -9556,6 +9606,8 @@ class SettingsActivity : AppCompatActivity() {
             var rattrapage: List<String> = emptyList()
             /** La fin de manche est comptée : étoiles, record et bouquet final. */
             var finComptee = false
+            /** Ce que la partie finie a versé dans la jauge des cartes rares. */
+            var gain: JaugeRare.Gain? = null
             var etoiles = 0
             var bouquet = 0
             var record = false
@@ -9602,6 +9654,7 @@ class SettingsActivity : AppCompatActivity() {
             set(valeur) { memoire.combo = valeur }
 
         private lateinit var boutonCarnet: TextView
+        private lateinit var jaugeRare: JaugeEnJeu
 
         /** Les mots retrouvés dans la phrase pendant la manche. */
         private val gagnes get() = memoire.gagnes
@@ -9655,7 +9708,7 @@ class SettingsActivity : AppCompatActivity() {
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
                         nouvelle = { startNewRound() },
                         retour = retourAuHub(this@ClozeFragment)
-                    ))
+                    ).also { jaugeRare = JaugeEnJeu(this@ClozeFragment, it) })
 
                     // Choix de la difficulté : elle porte sur la fréquence du
                     // mot masqué, pas sur le nombre de propositions. Trois
@@ -10007,6 +10060,8 @@ class SettingsActivity : AppCompatActivity() {
             memoire.etape = EncoreUnCoup.Etape.MANCHE
             memoire.encoreJoue = false
             memoire.finComptee = false
+            memoire.gain = null
+            jaugeRare.nouvelle()
             memoire.joker = false
             memoire.retirees = emptyList()
             memoire.essais.clear()
@@ -10047,6 +10102,7 @@ class SettingsActivity : AppCompatActivity() {
             val tempsArrete = memoire.tempsArrete
             val motTouche = memoire.motTouche
             highlightDifficulty()
+            if (!memoire.finComptee) jaugeRare.reprendre(pointsPromis())
             when (memoire.etape) {
                 EncoreUnCoup.Etape.OFFRE -> {
                     jaugeCombo.montrer(combo, anime = false)
@@ -10101,6 +10157,9 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun cleEtoiles(niveau: ClozeDifficulty) = "wuertlueck_" + niveau.name
 
+        /** Ce que la partie promet à la jauge des cartes rares, si elle se finit. */
+        private fun pointsPromis() = JaugeRare.pointsPour(cleEtoiles(difficulty), Etoiles.pour(score, round.size))
+
         /**
          * Compte la fin de manche une seule fois, même après une rotation :
          * le bouquet final s'ajoute aux points, les étoiles et le record
@@ -10113,7 +10172,10 @@ class SettingsActivity : AppCompatActivity() {
             memoire.bouquet = Etoiles.bouquet(combo.serie)
             combo = combo.copy(points = combo.points + memoire.bouquet)
             memoire.etoiles = Etoiles.pour(score, round.size)
-            memoire.record = Etoiles.noter(ctx, cleEtoiles(difficulty), memoire.etoiles)
+            val cle = cleEtoiles(difficulty)
+            memoire.gain = jaugeRare.finir(JaugeRare.sources(cle, memoire.etoiles)) {
+                memoire.record = Etoiles.noter(ctx, cle, memoire.etoiles)
+            }
             jaugeCombo.montrer(combo, anime = false)
             highlightDifficulty()
         }
@@ -10663,6 +10725,7 @@ class SettingsActivity : AppCompatActivity() {
 
             montrerVerdict(position)
             recompenser(combo.points - pointsAvant)
+            jaugeRare.avancer(pointsPromis(), com.example.kreyolkeyboard.table.Gerbe.ENVOL) { boiteDuTrou() }
             majJoker()
             programmerAvance()
         }
@@ -11272,6 +11335,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun montrerLeBilan() {
+            jaugeRare.relacher()
             val total = round.size
             val message = when {
                 score == total -> getString(R.string.score_sans_faute, score, total)
@@ -11309,6 +11373,8 @@ class SettingsActivity : AppCompatActivity() {
                 cases = cases,
                 badgeRecord = true,
                 confettis = memoire.etoiles >= 1,
+                gain = memoire.gain,
+                gainNiveau = getString(difficulty.label),
                 relire = { relireLesPhrases(manche) }
             )
         }
@@ -11439,7 +11505,7 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var btnJoker: Button
         private var pastilleBonus: View? = null
         /** La jauge des cartes rares, dans l'en-tête. */
-        private lateinit var tube: com.example.kreyolkeyboard.recompense.PetitTube
+        private lateinit var jaugeRare: JaugeEnJeu
 
         /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
         internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
@@ -11565,14 +11631,7 @@ class SettingsActivity : AppCompatActivity() {
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
                         nouvelle = { startNewRound() },
                         retour = retourAuHub(this@ZuelenFragment)
-                    ).apply {
-                        // La jauge des cartes rares avance pendant la manche :
-                        // graduée, et libre de sauter au-dessus de l'en-tête.
-                        tube = (0 until childCount).map { getChildAt(it) }
-                            .filterIsInstance<com.example.kreyolkeyboard.recompense.PetitTube>().first()
-                        tube.graduation = 3
-                        clipChildren = false
-                    })
+                    ).also { jaugeRare = JaugeEnJeu(this@ZuelenFragment, it) })
                     clipChildren = false
                     clipToPadding = false
 
@@ -11839,8 +11898,7 @@ class SettingsActivity : AppCompatActivity() {
             memoire.serieMax = 0
             memoire.ratees = 0
             memoire.gain = null
-            tube.relacher()
-            tube.promettre(0, anime = false)
+            jaugeRare.nouvelle()
             annulerAvance()
             jaugeCombo.montrer(combo, anime = false)
             Fanfare.retirer(pastilleBonus)
@@ -11863,7 +11921,7 @@ class SettingsActivity : AppCompatActivity() {
             val retirees = memoire.retirees
             val essais = memoire.essais.toList()
             highlightDifficulty()
-            if (!memoire.finComptee) tube.promettre(pointsPromis(requireContext()), anime = false)
+            if (!memoire.finComptee) jaugeRare.reprendre(pointsPromis())
             renderQuestion(anime = false)
             memoire.retirees = retirees
             memoire.essais += essais
@@ -11895,33 +11953,8 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun cleEtoiles(niveau: ZuelenDifficulty) = "zuelwuert_" + niveau.name
 
-        /** Les points que la manche rapportera à la jauge, avec les étoiles déjà assurées. */
-        private fun pointsPromis(ctx: android.content.Context): Int = JaugeRare.promis(
-            JaugeRare.etat(ctx), cleEtoiles(difficulty), Etoiles.pour(score, round.size)
-        )
-
-        /**
-         * La jauge répond à une bonne réponse : une goutte part du mot quand
-         * une étoile vient d'être assurée, et le niveau promis monte ; sinon
-         * le tube frémit. Au plafond du jour, rien ne bouge : rien n'est promis.
-         */
-        private fun avancerLaJauge(hote: ViewGroup?, boite: android.graphics.RectF?, avant: Int, apres: Int) {
-            if (!isAdded || memoire.finComptee) return
-            when {
-                apres > avant -> {
-                    // Hors de l'écran (page défilée), la goutte n'aurait nulle part où tomber.
-                    val visible = tube.getGlobalVisibleRect(android.graphics.Rect())
-                    if (hote == null || boite == null || !visible) tube.promettre(apres, anime = false)
-                    else {
-                        val manche = round
-                        com.example.kreyolkeyboard.table.Gerbe.goutte(hote, boite, tube, tube.couleur) {
-                            if (isAdded && round === manche && !memoire.finComptee) tube.promettre(apres, anime = true)
-                        }
-                    }
-                }
-                !JaugeRare.etat(requireContext()).journeePleine -> tube.fremir()
-            }
-        }
+        /** Ce que la partie promet à la jauge des cartes rares, si elle se finit. */
+        private fun pointsPromis() = JaugeRare.pointsPour(cleEtoiles(difficulty), Etoiles.pour(score, round.size))
 
         /** Compte la fin de manche une seule fois : bouquet final, étoiles, record, jauge. */
         private fun compterLaFin() {
@@ -11932,12 +11965,9 @@ class SettingsActivity : AppCompatActivity() {
             combo = combo.copy(points = combo.points + memoire.bouquet)
             memoire.etoiles = Etoiles.pour(score, round.size)
             val cle = cleEtoiles(difficulty)
-            val avant = JaugeRare.etat(ctx)
-            val sources = JaugeRare.sources(cle, memoire.etoiles)
-            val comptes = JaugeRare.promis(avant, cle, memoire.etoiles)
-            memoire.gain = JaugeRare.Gain(avant, sources.take(comptes), retenus = comptes < sources.size)
-            tube.retenir()
-            memoire.record = Etoiles.noter(ctx, cle, memoire.etoiles)
+            memoire.gain = jaugeRare.finir(JaugeRare.sources(cle, memoire.etoiles)) {
+                memoire.record = Etoiles.noter(ctx, cle, memoire.etoiles)
+            }
             jaugeCombo.montrer(combo, anime = false)
             highlightDifficulty()
         }
@@ -12240,19 +12270,12 @@ class SettingsActivity : AppCompatActivity() {
         /**
          * La récompense en images d'une bonne réponse du premier coup
          * (71.1.0, comme Wuertlück) : une gerbe jaillit de la fente et les
-         * points gagnés s'envolent vers le combo ; puis la jauge des cartes
-         * rares répond, de [promisAvant] à ce que la manche promet désormais.
-         * En animations réduites, seul son niveau change, d'un coup.
+         * points gagnés s'envolent vers le combo. Rien en animations réduites.
          */
-        private fun recompenser(points: Int, promisAvant: Int) {
+        private fun recompenser(points: Int) {
             val ctx = context ?: return
-            val promis = pointsPromis(ctx)
-            if (Pochette.animationsReduites(ctx)) {
-                tube.promettre(promis, anime = false)
-                return
-            }
+            if (Pochette.animationsReduites(ctx)) return
             val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
-            val manche = round
             fente.post {
                 if (!isAdded) return@post
                 val boite = boiteDeLaFente() ?: return@post
@@ -12260,10 +12283,7 @@ class SettingsActivity : AppCompatActivity() {
                     hote, boite.centerX(), boite.centerY(),
                     com.example.kreyolkeyboard.table.Gerbe.couleursJuste(couleurJeu)
                 )
-                // L'un après l'autre : d'abord les points, ensuite la jauge.
-                com.example.kreyolkeyboard.table.Gerbe.envoler(hote, "+$points", boite, jaugeCombo.vuePoints) {
-                    if (round === manche) avancerLaJauge(hote, boite, promisAvant, promis)
-                }
+                com.example.kreyolkeyboard.table.Gerbe.envoler(hote, "+$points", boite, jaugeCombo.vuePoints)
             }
         }
 
@@ -12301,7 +12321,6 @@ class SettingsActivity : AppCompatActivity() {
                 return
             }
             memoire.perles[questionIndex] = com.example.kreyolkeyboard.table.Perles.Etat.JUSTE
-            val promisAvant = pointsPromis(requireContext())
             score++
             tvScore.text = "$score / ${round.size}"
             encarter(choix.texte, question.nombre)
@@ -12312,7 +12331,9 @@ class SettingsActivity : AppCompatActivity() {
             view?.let { Sensations.jouer(it, geste, (combo.serie - 1).toFloat()) }
 
             montrerVerdict(position)
-            recompenser(combo.points - pointsAvant, promisAvant)
+            recompenser(combo.points - pointsAvant)
+            // L'un après l'autre : d'abord les points, ensuite la jauge.
+            jaugeRare.avancer(pointsPromis(), com.example.kreyolkeyboard.table.Gerbe.ENVOL) { boiteDeLaFente() }
             majJoker()
             programmerAvance()
         }
@@ -12533,8 +12554,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun montrerLeBilan() {
-            tube.relacher()
-            tube.promettre(0, anime = false)
+            jaugeRare.relacher()
             val total = round.size
             val message = when {
                 score == total -> getString(R.string.score_sans_faute, score, total)
@@ -12702,6 +12722,8 @@ class SettingsActivity : AppCompatActivity() {
             val motsRates = mutableSetOf<Int>()
             /** La fin de grille est comptée : étoiles et record, une seule fois. */
             var finComptee = false
+            /** Ce que la partie finie a versé dans la jauge des cartes rares. */
+            var gain: JaugeRare.Gain? = null
             var etoiles = 0
             var record = false
             /**
@@ -12758,6 +12780,7 @@ class SettingsActivity : AppCompatActivity() {
         private val resolus get() = memoire.resolus
 
         private lateinit var boutonCarnet: TextView
+        private lateinit var jaugeRare: JaugeEnJeu
 
         /** Emplacements dont le mot est entré au carnet pour la première fois. */
         private val cartesNeuves get() = memoire.cartesNeuves
@@ -12839,6 +12862,7 @@ class SettingsActivity : AppCompatActivity() {
                         nouvelle = { nouvelleGrille() },
                         retour = retourAuHub(this@CrosswordFragment)
                     )
+                    jaugeRare = JaugeEnJeu(this@CrosswordFragment, entete)
                     addView(entete)
 
                     ligneDifficulte = TableDeJeu.segments(activity)
@@ -13204,6 +13228,8 @@ class SettingsActivity : AppCompatActivity() {
             memoire.sansFaute = true
             memoire.motsRates.clear()
             memoire.finComptee = false
+            memoire.gain = null
+            jaugeRare.nouvelle()
             memoire.rangs.clear()
             memoire.indicesRestants = INDICES
             rangerFanfare()
@@ -13243,6 +13269,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun reprendre() {
             val activity = requireActivity() as SettingsActivity
             val partie = session ?: return nouvelleGrille()
+            if (!partie.termine()) jaugeRare.reprendre(pointsPromis(partie.grid))
             Pochette.rafraichir(boutonCarnet, activity)
             surlignerDifficulte()
             construireGrille(activity, partie.grid)
@@ -13264,13 +13291,20 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun cleEtoiles(niveau: CrosswordDifficulty) = "kraizwuert_" + niveau.name
 
+        /** Ce que la partie promet à la jauge des cartes rares, si elle se finit. */
+        private fun pointsPromis(grille: CrosswordGrid) =
+            JaugeRare.promisDeGrille(cleEtoiles(difficulte), resolus.size, grille.words.size)
+
         /** Compte la grille finie une seule fois : étoiles et record. Une solution affichée ne compte pas. */
         private fun compterLaFin() {
             if (memoire.finComptee || solutionMontree) return
             val ctx = context ?: return
             memoire.finComptee = true
             memoire.etoiles = Etoiles.pourFautes(memoire.motsRates.size)
-            memoire.record = Etoiles.noter(ctx, cleEtoiles(difficulte), memoire.etoiles)
+            val cle = cleEtoiles(difficulte)
+            memoire.gain = jaugeRare.finir(JaugeRare.sources(cle, memoire.etoiles)) {
+                memoire.record = Etoiles.noter(ctx, cle, memoire.etoiles)
+            }
             surlignerDifficulte()
         }
 
@@ -13494,6 +13528,10 @@ class SettingsActivity : AppCompatActivity() {
                 val anime = activity?.let { !Pochette.animationsReduites(it) } ?: false
                 nouveaux.forEach { Fanfare.vague(casesDu(grille.words[it]), anime) }
                 if (anime && !partie.termine()) celebrer(nouveaux.first())
+                // Une goutte par mot, l'une après l'autre quand un coup en finit plusieurs.
+                if (!solutionMontree) nouveaux.forEachIndexed { i, mot ->
+                    jaugeRare.avancer(pointsPromis(grille), i * JaugeEnJeu.ECART) { boiteDuMot(grille.words[mot]) }
+                }
             }
             // Un mot achevé rend la main au suivant : sans cela le pavé continue
             // d'écrire dans un mot déjà juste, et le joueur doit viser une case
@@ -13801,6 +13839,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun montrerLeBilan() {
             val partie = session ?: return
             if (solutionMontree) return
+            jaugeRare.relacher()
             val grille = partie.grid
             val ctx = requireContext()
             val total = grille.words.size
@@ -13824,6 +13863,8 @@ class SettingsActivity : AppCompatActivity() {
                 cases = cases,
                 badgeRecord = true,
                 confettis = memoire.etoiles >= 1,
+                gain = memoire.gain,
+                gainNiveau = getString(difficulte.label),
                 rejouer = { nouvelleGrille() }
             )
         }
@@ -13864,6 +13905,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun montrerLaSolution() {
             val partie = session ?: return
             solutionMontree = true
+            jaugeRare.nouvelle()
             partie.reveler()
             resolus.addAll(partie.grid.words.indices)
             rafraichir()
@@ -14022,6 +14064,7 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var conteneurMots: LinearLayout
         private lateinit var titreGagnes: TextView
         private lateinit var boutonCarnet: TextView
+        private lateinit var jaugeRare: JaugeEnJeu
         private lateinit var conteneurGagnes: LinearLayout
         private lateinit var ligneDifficulte: LinearLayout
 
@@ -14043,6 +14086,8 @@ class SettingsActivity : AppCompatActivity() {
             var serieMax = 0
             var etoiles = 0
             var record = false
+            /** Ce que la partie finie a versé dans la jauge des cartes rares. */
+            var gain: JaugeRare.Gain? = null
         }
 
         companion object {
@@ -14165,6 +14210,7 @@ class SettingsActivity : AppCompatActivity() {
                         nouvelle = { nouvelleGrille() },
                         retour = retourAuHub(this@ChasseCroiseFragment)
                     )
+                    jaugeRare = JaugeEnJeu(this@ChasseCroiseFragment, entete)
                     addView(entete)
 
                     ligneDifficulte = TableDeJeu.segments(activity)
@@ -14350,6 +14396,8 @@ class SettingsActivity : AppCompatActivity() {
             memoire.serieMax = 0
             memoire.etoiles = 0
             memoire.record = false
+            memoire.gain = null
+            jaugeRare.nouvelle()
             enVol = false
             viseeCases = emptySet()
             Fanfare.retirer(pastilleBonus)
@@ -14394,6 +14442,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun reprendre() {
             val activity = requireActivity() as SettingsActivity
             val partie = session ?: return nouvelleGrille()
+            if (!partie.termine()) jaugeRare.reprendre(pointsPromis(partie.grid))
             surlignerDifficulte()
             majBoutonCarnet()
             construireGrille(activity, partie.grid)
@@ -14415,6 +14464,10 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun cleEtoiles(niveau: CrosswordDifficulty) = "wuertplaz_" + niveau.name
+
+        /** Ce que la partie promet à la jauge des cartes rares, si elle se finit. */
+        private fun pointsPromis(grille: CrosswordGrid) =
+            JaugeRare.promisDeGrille(cleEtoiles(difficulte), resolus.size, grille.words.size)
 
         /**
          * Le brillant des mots qui viennent d'être verrouillés : 1 chance sur
@@ -14822,6 +14875,10 @@ class SettingsActivity : AppCompatActivity() {
             }
             encarter(nouveaux)
             val brillant = tirerBrillant(nouveaux)
+            // Une goutte par mot, l'une après l'autre quand un coup en gagne plusieurs.
+            nouveaux.forEachIndexed { i, mot ->
+                jaugeRare.avancer(pointsPromis(grille), i * JaugeEnJeu.ECART) { boiteDuMot(grille.words[mot]) }
+            }
             viseeCases = emptySet()
             rafraichir()
 
@@ -14840,7 +14897,11 @@ class SettingsActivity : AppCompatActivity() {
                         retraits <= 2 -> 2 to getString(R.string.sa_bien_joue)
                         else -> 1 to getString(R.string.sa_grille_bouclee)
                     }
-                    val record = context?.let { Etoiles.noter(it, cleEtoiles(difficulte), etoiles) } ?: false
+                    val cle = cleEtoiles(difficulte)
+                    var record = false
+                    memoire.gain = jaugeRare.finir(JaugeRare.sources(cle, etoiles)) {
+                        record = context?.let { Etoiles.noter(it, cle, etoiles) } ?: false
+                    }
                     memoire.etoiles = etoiles
                     memoire.record = record
                     surlignerDifficulte()
@@ -14977,6 +15038,7 @@ class SettingsActivity : AppCompatActivity() {
          */
         private fun montrerLeBilan() {
             val partie = session ?: return
+            jaugeRare.relacher()
             val grille = partie.grid
             val total = grille.words.size
             val cases = listOf(
@@ -14996,6 +15058,8 @@ class SettingsActivity : AppCompatActivity() {
                 cases = cases,
                 badgeRecord = true,
                 confettis = memoire.etoiles >= 1,
+                gain = memoire.gain,
+                gainNiveau = getString(difficulte.label),
                 rejouer = { nouvelleGrille() }
             )
         }
@@ -15266,6 +15330,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun montrerLaSolution() {
             val partie = session ?: return
             partie.reveler()
+            jaugeRare.nouvelle()
             resolus.addAll(partie.grid.words.indices)
             rafraichir()
             annoncer(

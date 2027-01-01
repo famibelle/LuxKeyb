@@ -24,7 +24,9 @@ data class Phrase(
     /** L'enregistrement de la phrase sur lod.lu. */
     val son: String,
     /** L'ordre des tuiles sur la table. */
-    val melange: List<Int> = mots.indices.toList()
+    val melange: List<Int> = mots.indices.toList(),
+    /** Les mots qui se répondent, par langue de traduction. Une langue peut manquer. */
+    val liens: Map<String, List<Lien>> = emptyMap()
 ) {
     val niveau: CrosswordDifficulty get() = when {
         mots.size <= 7 -> CrosswordDifficulty.FACILE
@@ -78,10 +80,22 @@ object OuerwuertData {
 
     /** Toutes les phrases du jeu. Lit des actifs : hors du fil principal. */
     @Synchronized
-    fun charger(context: Context): List<Phrase> = toutes ?: ClozeData.loadQuestions(context)
-        .mapNotNull { q -> phrase(q) { TranslationDictionary.articleLod(context, it) != null } }
-        .distinctBy { it.mots }
-        .also { toutes = it }
+    fun charger(context: Context): List<Phrase> = toutes ?: run {
+        val codes = LiensDeMots.charger(context)
+        ClozeData.loadQuestions(context)
+            .mapNotNull { q -> phrase(q) { TranslationDictionary.articleLod(context, it) != null } }
+            .distinctBy { it.mots }
+            .map { relier(it, codes) }
+            .also { toutes = it }
+    }
+
+    private fun relier(p: Phrase, codes: Map<String, Map<String, String>>) = p.copy(
+        liens = codes.mapNotNull { (langue, parSon) ->
+            val code = parSon[p.son] ?: return@mapNotNull null
+            val texte = p.traductions[langue] ?: return@mapNotNull null
+            langue to LiensDeMots.lire(code, p.mots.size, LiensDeMots.morceaux(texte).size)
+        }.toMap()
+    )
 
     /**
      * Une partie : au hasard, celles qui [sEntendent] d'abord. Avec un réseau
@@ -139,12 +153,36 @@ class Chantier(val phrase: Phrase) {
         val libre = cases.indexOfFirst { it == null }
         if (libre < 0 || tuile in cases) return -1
         cases[libre] = tuile
-        if (pleine) {
-            fausses.clear()
-            fausses += cases.indices.filterNot { estJuste(it) }
-            if (fausses.isNotEmpty() && ++erreurs >= ESSAIS) montrer()
-        }
+        verifier()
         return libre
+    }
+
+    /**
+     * Pose [tuile] dans la [case] choisie, qu'elle vienne de la table ou
+     * d'une autre case. Le mot qui s'y trouvait prend la place laissée, ou
+     * retourne sur la table. Rend `false` si rien n'a bougé.
+     */
+    fun poserDans(tuile: Int, case: Int): Boolean {
+        if (juste || tuile !in phrase.mots.indices || case !in cases.indices || cases[case] == tuile) return false
+        val origine = cases.indexOf(tuile)
+        val etaitPleine = pleine
+        val avant = fausses.size
+        if (origine >= 0) cases[origine] = cases[case]
+        cases[case] = tuile
+        fausses -= setOf(origine, case)
+        // Dans une phrase pleine, chaque échange la vérifie : celui qui range
+        // un mot de plus n'est pas un essai raté, sinon corriger deux paires
+        // de mots coûterait deux essais.
+        verifier { !etaitPleine || fausses.size >= avant }
+        return true
+    }
+
+    /** Une phrase pleine se vérifie seule ; [compte] dit si une faute est un essai de plus. */
+    private fun verifier(compte: () -> Boolean = { true }) {
+        if (!pleine) return
+        fausses.clear()
+        fausses += cases.indices.filterNot { estJuste(it) }
+        if (fausses.isNotEmpty() && compte() && ++erreurs >= ESSAIS) montrer()
     }
 
     /** Range les mots à la place du joueur. Rien si la phrase est déjà juste. */

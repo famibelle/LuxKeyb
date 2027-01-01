@@ -1,0 +1,64 @@
+{
+  "branche": "claude/epic-mayer-buf33t",
+  "points": [
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Un voyage plus doux pour commencer",
+        "texte": "Kräizwuert, où l'on écrit les mots de mémoire, n'arrive plus qu'au niveau 23 du voyage. Le niveau 2 est maintenant une partie de Wuertplaz, qui se joue sans connaître un mot de luxembourgeois."
+      },
+      "en": {
+        "titre": "A gentler start to the journey",
+        "texte": "Kräizwuert, where you write words from memory, now only appears at level 23 of the journey. Level 2 is now a game of Wuertplaz, which you can play without knowing a word of Luxembourgish."
+      },
+      "de": {
+        "titre": "Ein sanfterer Start in die Reise",
+        "texte": "Kräizwuert, bei dem man die Wörter aus dem Gedächtnis schreibt, kommt jetzt erst in Level 23 der Reise. Level 2 ist nun eine Partie Wuertplaz, die man spielen kann, ohne ein Wort Luxemburgisch zu kennen."
+      },
+      "pt": {
+        "titre": "Uma viagem mais suave no início",
+        "texte": "O Kräizwuert, em que se escrevem as palavras de memória, só aparece agora no nível 23 da viagem. O nível 2 passa a ser uma partida de Wuertplaz, que se joga sem saber uma palavra de luxemburguês."
+      }
+    },
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Ouerwuert entre dans le voyage",
+        "texte": "dès le niveau 7, des phrases à écouter et à remettre dans l'ordre. Sans connexion, la traduction remplace le son."
+      },
+      "en": {
+        "titre": "Ouerwuert joins the journey",
+        "texte": "From level 7, sentences to listen to and put back in order. Without a connection, the translation replaces the sound."
+      },
+      "de": {
+        "titre": "Ouerwuert kommt in die Reise",
+        "texte": "Ab Level 7 gibt es Sätze zum Anhören und Ordnen. Ohne Verbindung ersetzt die Übersetzung den Ton."
+      },
+      "pt": {
+        "titre": "O Ouerwuert entra na viagem",
+        "texte": "A partir do nível 7, há frases para ouvir e pôr por ordem. Sem ligação, a tradução substitui o som."
+      }
+    }
+  ],
+  "images": [
+    {
+      "image": "Screenshots/lux_voyage_ouerwuert.webp",
+      "fr": {
+        "alt": "Deux écrans « Mon voyage » côte à côte. 1. À gauche, le niveau 2, à Huelmes, avec sa fiche « Wuertplaz · Facile ». 2. À droite, le niveau 7, à Iechternach : un doigt touche « Jouer », Ouerwuert s'ouvre, les mots se posent un à un et la phrase « Am Hierscht falen d'Blieder vun de Beem. » passe au vert, avec sa traduction : « En automne, les feuilles tombent des arbres. » Puis, de retour sur la carte, « Niveau 7 réussi ! », et le niveau 8 est ouvert.",
+        "legende": "À gauche, le niveau 2 se joue avec Wuertplaz. À droite, Ouerwuert vous attend au niveau 7."
+      },
+      "en": {
+        "alt": "Two “Mon voyage” (my journey) screens side by side, with the app in French. 1. On the left, level 2, at Huelmes, with its card “Wuertplaz · Facile” (easy). 2. On the right, level 7, at Iechternach: a finger taps “Jouer” (play), Ouerwuert opens, the words are placed one by one and the sentence “Am Hierscht falen d'Blieder vun de Beem.” turns green, with its French translation: in autumn, the leaves fall from the trees. Back on the map, a badge says level 7 is complete, and level 8 is open.",
+        "legende": "On the left, you play level 2 with Wuertplaz. On the right, Ouerwuert awaits you at level 7."
+      },
+      "de": {
+        "alt": "Zwei Bildschirme „Mon voyage“ (meine Reise) nebeneinander, App auf Französisch. 1. Links Level 2, in Huelmes, mit der Karte „Wuertplaz · Facile“ (leicht). 2. Rechts Level 7, in Iechternach: Ein Finger tippt auf „Jouer“ (spielen), Ouerwuert öffnet sich, die Wörter werden nacheinander gelegt, und der Satz „Am Hierscht falen d'Blieder vun de Beem.“ wird grün, mit seiner französischen Übersetzung: Im Herbst fallen die Blätter von den Bäumen. Zurück auf der Karte meldet ein Schild, dass Level 7 geschafft ist, und Level 8 ist offen.",
+        "legende": "Links spielen Sie Level 2 mit Wuertplaz. Rechts erwartet Sie Ouerwuert in Level 7."
+      },
+      "pt": {
+        "alt": "Dois ecrãs «Mon voyage» (a minha viagem) lado a lado, com a aplicação em francês. 1. À esquerda, o nível 2, em Huelmes, com a ficha «Wuertplaz · Facile» (fácil). 2. À direita, o nível 7, em Iechternach: um dedo toca em «Jouer» (jogar), o Ouerwuert abre-se, as palavras colocam-se uma a uma e a frase «Am Hierscht falen d'Blieder vun de Beem.» fica verde, com a tradução francesa: no outono, as folhas caem das árvores. De volta ao mapa, uma placa indica que o nível 7 foi concluído, e o nível 8 está aberto.",
+        "legende": "À esquerda, o nível 2 joga-se com o Wuertplaz. À direita, o Ouerwuert espera por si no nível 7."
+      }
+    }
+  ]
+}

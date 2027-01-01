@@ -7,6 +7,11 @@ import android.view.ViewGroup
 /** Des mots à la suite, qui passent à la ligne comme dans un texte. */
 class RangsDeMots(context: Context, private val ecart: Int, private val centre: Boolean) : ViewGroup(context) {
 
+    init {
+        // Un mot qu'on glisse sort de sa rangée.
+        clipChildren = false
+    }
+
     private fun rangs(largeur: Int): List<List<View>> {
         val rangs = mutableListOf<MutableList<View>>()
         var x = 0

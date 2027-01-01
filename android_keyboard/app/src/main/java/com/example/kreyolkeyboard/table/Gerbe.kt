@@ -251,8 +251,9 @@ object Gerbe {
 
     /**
      * Une goutte de la jauge des cartes rares : elle perle au-dessus de
-     * [depart] (boîte en coordonnées de fenêtre), puis file en arc jusqu'à la
-     * boule du tube [arrivee]. [fin] suit, même si l'écran a disparu.
+     * [depart] (boîte en coordonnées de fenêtre), s'y tient le temps d'être
+     * vue, puis file en arc jusqu'à la boule du tube [arrivee], hors de
+     * l'écran si la page a défilé. [fin] suit, même si l'écran a disparu.
      */
     fun goutte(hote: ViewGroup, depart: RectF, arrivee: View, couleur: Int, fin: () -> Unit = {}) {
         val d = hote.resources.displayMetrics.density
@@ -265,10 +266,10 @@ object Gerbe {
         // Elle monte en cloche vers l'en-tête, et tombe droit vers le bilan.
         val arc = (if (y1 < y0) -60f else 30f) * d
         val vue = Goutte(hote.context, couleur)
-        hote.addView(vue, FrameLayout.LayoutParams((16 * d).toInt(), (20 * d).toInt(), Gravity.TOP or Gravity.START))
+        hote.addView(vue, FrameLayout.LayoutParams((28 * d).toInt(), (35 * d).toInt(), Gravity.TOP or Gravity.START))
         fun poser(x: Float, y: Float, echelle: Float) {
-            vue.x = x - 8 * d
-            vue.y = y - 10 * d
+            vue.x = x - 14 * d
+            vue.y = y - 17.5f * d
             vue.scaleX = echelle
             vue.scaleY = echelle
         }
@@ -277,13 +278,13 @@ object Gerbe {
             interpolator = LinearInterpolator()
             addUpdateListener {
                 val t = it.animatedValue as Float
-                val perle = (t / 0.24f).coerceAtMost(1f)
-                val u = ((t - 0.24f) / 0.76f).coerceIn(0f, 1f).let { v -> v * v * (3 - 2 * v) }
+                val perle = (t / 0.2f).coerceAtMost(1f)
+                val u = ((t - 0.35f) / 0.65f).coerceIn(0f, 1f).let { v -> v * v * (3 - 2 * v) }
                 vue.alpha = perle
                 poser(
                     x0 + (x1 - x0) * u,
                     y0 + (y1 - y0) * u + arc * sin(PI * u).toFloat() * (1 - u),
-                    0.4f + 0.9f * perle - 0.5f * u
+                    0.4f + 0.8f * perle - 0.6f * u
                 )
             }
             addListener(object : android.animation.AnimatorListenerAdapter() {
@@ -298,7 +299,10 @@ object Gerbe {
     }
 
     /** Le vol d'une goutte, du mot ou de l'étoile jusqu'au tube. */
-    const val GOUTTE = 740L
+    const val GOUTTE = 1_050L
+
+    /** Le temps que met un « +n » à rejoindre le combo ([envoler]) : la goutte part après lui. */
+    const val ENVOL = 840L
 
     /** Une goutte dans la couleur de la carte à venir, cernée de blanc. */
     private class Goutte(ctx: Context, private val couleur: Int) : View(ctx) {

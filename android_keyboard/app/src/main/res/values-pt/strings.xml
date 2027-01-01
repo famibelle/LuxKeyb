@@ -1271,7 +1271,7 @@
 
     <!-- Ouerwuert : une phrase écoutée, à remettre dans l'ordre. -->
     <string name="ouerwuert_resume">Ouça uma frase e ponha as suas palavras por ordem</string>
-    <string name="ouerwuert_regles">Ouça a frase e depois toque nas suas palavras uma a uma: elas alinham-se da esquerda para a direita. Toque numa palavra colocada para a retirar.\n\nQuando todos os lugares estão ocupados, a frase verifica-se sozinha. As palavras a laranja não estão no seu lugar: retire-as e tente outra vez. Um erro não custa nada, mas só uma frase certa à primeira conta para a pontuação e para as estrelas.\n\nDepois de três tentativas erradas, a frase é mostrada. Também pode saltá-la quando quiser: é igualmente mostrada e depois continua com a seguinte. Uma frase mostrada não dá carta, e a sua série de respostas certas recomeça do zero.\n\nA primeira palavra perdeu a maiúscula, para não se denunciar. Os nomes mantêm a sua.\n\nAs gravações não estão na aplicação: vêm do dicionário lod.lu quando toca em 🔊. Sem ligação, a tradução substitui-as e o jogo continua.\n\nCada frase reconstituída acrescenta uma das suas palavras à sua coleção.\n\n«Ouer» quer dizer «ouvido» e «Wuert» quer dizer «palavra».</string>
+    <string name="ouerwuert_regles">Ouça a frase e depois toque nas suas palavras uma a uma: elas alinham-se da esquerda para a direita. Também pode arrastar uma palavra com o dedo até ao lugar que quiser. Para substituir uma palavra colocada, arraste outra para cima dela. Toque numa palavra colocada para a retirar.\n\nQuando todos os lugares estão ocupados, a frase verifica-se sozinha. As palavras a laranja não estão no seu lugar: retire-as e tente outra vez. Um erro não custa nada, mas só uma frase certa à primeira conta para a pontuação e para as estrelas.\n\nDepois de três tentativas erradas, a frase é mostrada. Também pode saltá-la quando quiser: é igualmente mostrada e depois continua com a seguinte. Uma frase mostrada não dá carta, e a sua série de respostas certas recomeça do zero.\n\nQuando a frase está completa, toque numa palavra: a sua correspondência ilumina-se na outra língua. A frase seguinte chega sozinha ao fim de 20 segundos, e tocar numa palavra recomeça a contagem.\n\nA primeira palavra perdeu a maiúscula, para não se denunciar. Os nomes mantêm a sua.\n\nAs gravações não estão na aplicação: vêm do dicionário lod.lu quando toca em 🔊. Sem ligação, a tradução substitui-as e o jogo continua.\n\nCada frase reconstituída acrescenta uma das suas palavras à sua coleção.\n\n«Ouer» quer dizer «ouvido» e «Wuert» quer dizer «palavra».</string>
     <string name="ouerwuert_consigne">Ouça a frase e depois ponha as suas palavras por ordem.</string>
     <string name="ouerwuert_consigne_sans_son">Ponha as palavras por ordem, a partir da tradução.</string>
     <string name="ouerwuert_progression">Frase %1$d / %2$d</string>
@@ -1281,6 +1281,9 @@
     <string name="ouerwuert_bilan_essais">%1$d em %2$d à primeira, e todas reconstituídas.</string>
     <string name="ouerwuert_bilan_passees">À primeira: %1$d. Reconstituídas: %2$d em %3$d.</string>
     <string name="ouerwuert_montree">Aqui está a frase, por ordem.</string>
+    <string name="ouerwuert_toucher_un_mot">Toque numa palavra para ver a sua correspondência.</string>
+    <string name="ouerwuert_toucher_un_autre">Toque noutra palavra para comparar.</string>
+    <string name="ouerwuert_sans_equivalent">Sem correspondência direta nesta frase.</string>
 
     <!-- Fuedem : des lettres en rond, reliées d'un trait. -->
     <string name="fuedem_resume">Ligue as letras para escrever as palavras escondidas</string>
