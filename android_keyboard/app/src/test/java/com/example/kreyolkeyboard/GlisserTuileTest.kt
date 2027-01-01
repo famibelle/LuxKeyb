@@ -112,7 +112,10 @@ class GlisserTuileTest {
         assertNotNull("le trou a une place à l'écran", trou)
 
         // Lâchée loin du trou : elle revient, rien n'est jugé.
-        glisser(tuiles[fausse], trou!!.centerX(), trou.bottom + 400f)
+        // Dans l'autre moitié de l'écran : selon la phrase tirée, la tuile peut
+        // se trouver juste sous le trou, et un geste sur place est un toucher.
+        val ailleurs = decor.width * if (centre(tuiles[fausse]).first < decor.width / 2f) 0.75f else 0.25f
+        glisser(tuiles[fausse], ailleurs, trou!!.bottom + 400f)
         looper.idleFor(Duration.ofMillis(600))
         assertFalse(repondu())
         assertEquals(0f, tuiles[fausse].translationX, 0.5f)
