@@ -67,11 +67,11 @@ figcaption{font-weight:500}figcaption span{display:block;font-weight:400;color:v
  </div></div>
 </div></header>
 
-<section><div class="large"><div class="dit"><h2>Les ponts franchissent l'eau d'équerre</h2><p>Chaque pont suit la route, et la rivière fait un coude pour passer dessous à angle droit. Les ponts s'écartent aussi des jetons et des noms de lieux. Le mur du barrage est redressé de la même façon.</p></div>
+<section><div class="large"><div class="dit"><h2>Neuf ponts, tous d'équerre</h2><p>Chaque pont suit la route, et la rivière fait un coude pour passer dessous à angle droit. Les ponts s'écartent aussi des jetons et des noms de lieux. Le mur du barrage est redressé de la même façon.</p></div>
  <h3>Klierf et Esch-Sauer</h3><div class="rang" data-paire="sauer"></div>
- <h3>Wollefsschlucht et Schéissendëmpel : un seul pont au lieu de deux</h3><div class="rang" data-paire="wollef"></div>
- <h3>Neimënster et Gëlle Fra : le pont du haut ne menait nulle part, il disparaît</h3><div class="rang" data-paire="stad"></div>
- <h3>Huelmes, à toi de choisir</h3><div class="rang trois" id="huelmes"></div>
+ <h3>Wollefsschlucht et Schéissendëmpel : les deux ponts, de part et d'autre du jeton 11</h3><div class="rang" data-paire="wollef"></div>
+ <h3>Neimënster et Gëlle Fra : les trois ponts, et la route continue sous celui du haut</h3><div class="rang" data-paire="stad"></div>
+ <h3>Huelmes</h3><div class="rang" id="huelmes"></div>
 </div></section>
 
 <section><div class="large"><div class="dit"><h2>Une vraie péniche, dans le sens du fleuve</h2><p>Étrave en pointe, cales en bois, timonerie vitrée et pavillon à l'arrière. Elle suit la courbe de la Moselle à vitesse constante et laisse un sillage en V. La vue accompagne le bateau.</p></div>
@@ -91,10 +91,8 @@ figcaption{font-weight:500}figcaption span{display:block;font-weight:400;color:v
  <div class="dit"><h3>Et après un appui ?</h3><p>Je propose que ton choix tienne jusqu'au prochain lever ou à la prochaine tombée du jour. Ensuite, la carte suit de nouveau l'heure. Ainsi, personne ne reste bloqué de nuit en plein midi.</p></div></div></section>
 
 <section class="questions"><div class="large"><h2>Ce que tu as à trancher</h2><ol>
- <li>À Huelmes : rivière déplacée avec un pont, ou aucun pont ?<span>Mon conseil : la rivière déplacée.</span></li>
  <li>Quelle clarté pour la nuit ?<span>Mon conseil : la nuit claire.</span></li>
- <li>Le retour à l'heure réelle au prochain lever ou à la prochaine tombée du jour te convient-il ?</li>
- <li>Passer de neuf ponts à six te va-t-il ?<span>Un à Huelmes, un au Mëllerdall, deux dans l'Éislek et deux en ville. Sans pont à Huelmes, il en reste cinq.</span></li></ol></div></section>
+ <li>Le retour à l'heure réelle au prochain lever ou à la prochaine tombée du jour te convient-il ?</li></ol></div></section>
 
 <section><div class="large"><div class="dit"><h2>La planche entière, telle qu'elle est aujourd'hui</h2><p>C'est le vrai rendu de l'appli, en hiver et de jour, avec 18 étapes faites. Le voyage part du bas à gauche et finit en haut à droite.</p></div>
  <div class="scroll"><img src="planche-actuelle.webp" alt="La route entière du voyage en quatre colonnes, de Miersch à la Gëlle Fra" loading="lazy"></div>
@@ -112,14 +110,14 @@ function peindre(s, t) {
 // Une vue : x à gauche et rang du haut, largeur et hauteur en dp.
 const PAIRES = {
   sauer: [{ x: 90, u: 15.15, l: 300, h: 400 }, ['Les ponts penchent à l\'envers', 'À Klierf, le pont barre la route'], ['Les ponts suivent la route', 'L\'eau passe dessous à angle droit']],
-  wollef: [{ x: 0, u: 11.75, l: 300, h: 290 }, ['L\'eau traverse en biais', 'Un pont est caché sous le jeton'], ['Un pont bien visible', 'Entre les deux lieux, loin des noms']],
-  stad: [{ x: 20, u: 35.56, l: 320, h: 400 }, ['Trois ponts', 'Celui du haut n\'a pas de route'], ['Un pont d\'équerre', 'L\'Alzette longe ensuite la ville']],
+  wollef: [{ x: 0, u: 11.6, l: 330, h: 400 }, ['L\'eau traverse en biais', 'Un pont est caché sous le jeton'], ['Deux ponts bien visibles', 'L\'eau fait une boucle et passe deux fois']],
+  stad: [{ x: 20, u: 35.56, l: 320, h: 400 }, ['Trois ponts', 'Celui du haut n\'a pas de route'], ['Trois ponts d\'équerre', 'L\'Alzette serpente entre les lieux']],
   bateau: [{ x: 250, l: 150, h: 130, suit: true }, ['Le sparadrap', 'Il penche à l\'inverse du fleuve'], ['La péniche', 'L\'étrave est dans le courant']],
   lac: [{ x: 90, u: 17.75, l: 321, h: 440 }, ['Des tirets qui filent', 'Ils s\'étirent et sortent dans le coude'], ['Des rides sur place', 'Le courant reprend sous le mur']],
   cascade: [{ x: 0, xAp: 150, u: 11.42, l: 250, h: 165 }, ['De l\'écume sur la forêt', 'Des barres toujours à plat'], ['Une chute entre les rochers', 'En travers du courant, à découvert']]
 };
 document.querySelectorAll('[data-paire]').forEach(d => { const [o, av, ap] = PAIRES[d.dataset.paire]; [av, ap].forEach((t, k) => { d.insertAdjacentHTML('beforeend', `<figure class="${k ? 'ap' : 'av'}"><canvas aria-label="${t[0]}"></canvas><figcaption>${k ? 'Proposé' : 'Aujourd\'hui'} : ${t[0].charAt(0).toLowerCase() + t[0].slice(1)}<span>${t[1]}</span></figcaption></figure>`); scene(d.lastElementChild.firstElementChild, { ...o, x: k && o.xAp || o.x, v: { apres: !!k, faits: 18 } }) }) });
-[['av', 'Aujourd\'hui', 'L\'eau longe la route et se cache sous le jeton', { }], ['ap', 'Rivière déplacée', 'Un vrai pont, entre Ansebuerg et Useldeng', { apres: true }], ['ap', 'Sans pont', 'L\'eau reste à droite de la route', { apres: true, huelmes: 'sans' }]].forEach(([c, a, b, v]) => { const d = $('#huelmes'); d.insertAdjacentHTML('beforeend', `<figure class="${c}"><canvas aria-label="${a}"></canvas><figcaption>${a}<span>${b}</span></figcaption></figure>`); scene(d.lastElementChild.firstElementChild, { x: 60, u: 3.25, l: 351, h: 460, v: { faits: 18, ...v } }) });
+[['av', 'Aujourd\'hui', 'L\'eau longe la route et se cache sous le jeton', { }], ['ap', 'Proposé', 'Un vrai pont, entre Ansebuerg et Useldeng', { apres: true }]].forEach(([c, a, b, v]) => { const d = $('#huelmes'); d.insertAdjacentHTML('beforeend', `<figure class="${c}"><canvas aria-label="${a}"></canvas><figcaption>${a}<span>${b}</span></figcaption></figure>`); scene(d.lastElementChild.firstElementChild, { x: 60, u: 3.25, l: 351, h: 460, v: { faits: 18, ...v } }) });
 
 // La lune : sa phase à partir de la date, part éclairée à droite quand elle croît.
 // L'écart entre la lune et le soleil, avec ses principales inégalités (Meeus).

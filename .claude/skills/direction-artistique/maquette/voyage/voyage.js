@@ -72,9 +72,9 @@ const nouvelles = huelmes => ({
   0: huelmes === 'sans'
     ? [[1.2, 5.35], [.93, 5.0], [.70, 4.3], [.72, 3.6], [.90, 2.85], [.925, 1.9], [.90, 1.1], [.83, .35], [.93, -.2], [1.2, -.5]]
     : [[1.2, 5.35], [.93, 5.0], [.70, 4.3], [.76, 3.5], [.80, 2.95], { pont: 2.45 }, [.40, 2.0], [.42, 1.3], [.27, .6], [.10, .1], [-.2, -.25]],
-  1: [[1.2, 11.42], [.97, 11.38], [.76, 11.12], [.60, 10.72], { pont: 10.4 }, [.13, 10.2], [.10, 9.75], [.24, 9.15], [.42, 8.5], [.40, 7.7], [.20, 6.9], [.16, 6.3], [-.2, 5.75]],
+  1: [[1.2, 11.42], [.97, 11.38], [.76, 11.12], [.60, 10.72], { pont: 10.4 }, [.12, 10.18], [.07, 9.7], [.11, 9.2], [.25, 8.98], { pont: 9.37 }, [.62, 9.62], [.82, 9.4], [.92, 8.8], [.90, 7.9], [.91, 7.1], [1.2, 6.5]],
   2: [[1.2, 17.35], [.95, 17.25], [.78, 16.8], [.70, 16.1], [.74, 15.4], [.70, 14.82], { pont: 14.45 }, [.37, 14.05], [.27, 13.5], [.36, 12.85], { pont: 12.5 }, [.80, 12.22], [.86, 11.9], [1.0, 11.62], [1.2, 11.52]],
-  5: [[1.2, 35.9], [.92, 35.5], [.70, 35.0], [.66, 34.4], [.60, 33.8], { pont: 33.45 }, [.22, 33.05], [.16, 32.4], [.33, 31.7], [.38, 31.0], { pont: 30.5 }, [.80, 30.2], [.92, 29.85], [1.2, 29.6]]
+  5: [[1.2, 35.3], [.85, 35.42], { pont: 35.37 }, [.13, 35.2], [.08, 34.8], [.14, 34.45], { pont: 34.35 }, [.52, 34.36], [.68, 34.1], [.60, 33.72], { pont: 33.45 }, [.22, 33.05], [.16, 32.4], [.33, 31.7], [.38, 31.0], { pont: 30.5 }, [.80, 30.2], [.92, 29.85], [1.2, 29.6]]
 });
 function tracer(noeuds) {
   const P = noeuds.map(n => {
@@ -271,6 +271,11 @@ function troncon(i) { g.beginPath(); const a = cy(i), b = cy(i + 1); g.moveTo(cx
 const surTroncon = (i, t) => { const m = 1 - t, a = cx(i), b = cx(i + 1), ya = cy(i), yb = cy(i + 1), ym = (ya + yb) / 2; let dx = 6 * m * t * (b - a), dy = 3 * m * m * (ym - ya) + 3 * t * t * (yb - ym); const l = hypot(dx, dy); return [a * (m ** 3 + 3 * m * m * t) + b * (3 * m * t * t + t ** 3), ya * m ** 3 + ym * (3 * m * m * t + 3 * m * t * t) + yb * t ** 3, dx / l, dy / l] };
 function sentier(v, y0, y1) {
   g.lineCap = 'round';
+  // La route continue au-delà de la Gëlle Fra : le dernier pont mène quelque part.
+  if (v.apres && y0 < cy(35)) {
+    const x = cx(35), bout = (c, e, d = 0) => { g.strokeStyle = c; g.lineWidth = e; ligne(x, cy(35) + d, x, -20 + d) }, ok = v.faits >= N;
+    bout(css(OMBRE, .1), 20, 2.5); bout(css(ok ? '#A8824F' : '#BFB49E'), 18); bout(css(ok ? '#C9A273' : '#D7CDBA'), 15);
+  }
   for (let i = 0; i < N - 1; i++) {
     if (cy(i) < y0 - PAS || cy(i + 1) > y1 + PAS) continue;
     const ok = i < v.faits;
@@ -506,7 +511,7 @@ function controle(huelmes) {
   const m = monde(huelmes), r = [];
   for (const k in m.r) {
     const e = m.r[k], o = +k; let a = null; const c = [];
-    e.pts.forEach((p, i) => { if (p[1] < cy(35) || p[1] > cy(0)) { a = null; return } const s = p[0] - xSentier(p[1]); if (a !== null && a > 0 !== s > 0) c.push(i * 2); a = s });
+    e.pts.forEach((p, i) => { if (p[1] < 0 || p[1] > cy(0)) { a = null; return } const s = p[0] - xSentier(p[1]); if (a !== null && a > 0 !== s > 0) c.push(i * 2); a = s });
     const J = min(...[...Array(N)].map((_, i) => e.proche(cx(i), cy(i)).dist)) - LARGEURS[o] / 2 - R;
     r.push({ region: REGIONS[o], ponts: e.ponts.length, croisements: c.length, degagementJeton: +J.toFixed(1), angles: e.ponts.map(p => { const q = e.en(p.s); return +(Math.acos(abs(q.tx * p.route[0] + q.ty * p.route[1])) * 180 / PI).toFixed(1) }), rangs: e.ponts.map(p => +((H - BAS - p.y) / PAS).toFixed(2)) });
   }

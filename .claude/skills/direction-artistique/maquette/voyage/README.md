@@ -12,5 +12,6 @@ lune et le soleil à toucher, puis chaque point en avant / après.
   jetons (`node -e "console.log(require('./voyage.js').controle('avec'))"`).
 - `planche-actuelle.webp` : le vrai rendu de l'appli (Robolectric, hiver, jour).
 
-Rien n'est encore dans l'appli. À trancher par le propriétaire : le pont de
-Huelmes, la clarté de la nuit, le retour à l'heure réelle, le nombre de ponts.
+Rien n'est encore dans l'appli. Décidé par le propriétaire le 1er janvier 2027 :
+les neuf ponts restent (la route se prolonge au-dessus de la Gëlle Fra pour le
+dernier). À trancher : la clarté de la nuit et le retour à l'heure réelle.
