@@ -14,7 +14,7 @@ import java.io.BufferedReader
 import java.io.InputStreamReader
 
 /**
- * Les neuf jeux, du point de vue du carnet.
+ * Les huit jeux, du point de vue du carnet.
  *
  * Une carte porte **le ou les jeux où elle a été gagnée**, et c'est la seule
  * chose que le carnet sait de sa provenance. L'identifiant court est ce qui
@@ -85,16 +85,10 @@ enum class JeuCarte(
      * identifiants, et l'ordre de cette liste est celui des compteurs. Le
      * blanc se lit à 7,24:1 sur son ardoise.
      */
-    FUEDEM("fu", "Fuedem", "🧵", 0xFF455A64.toInt()),
+    FUEDEM("fu", "Fuedem", "🧵", 0xFF455A64.toInt());
 
     /**
-     * Le neuvième jeu, celui qu'on joue à l'oreille. La terre cuite n'est
-     * portée par aucun autre, et le blanc s'y lit à 7,02:1.
-     */
-    OUERWUERT("ow", "Ouerwuert", "👂", 0xFFA1330A.toInt());
-
-    /**
-     * Le nom affiché. Les neuf jeux gardent leur nom luxembourgeois dans toutes
+     * Le nom affiché. Les huit jeux gardent leur nom luxembourgeois dans toutes
      * les langues ; la bienvenue et le cadeau, qui ne sont pas des jeux, se
      * traduisent.
      */
@@ -125,7 +119,7 @@ enum class JeuCarte(
         private val PAR_ID = values().associateBy { it.id }
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
-        /** Les neuf vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
+        /** Les huit vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
         val JEUX: List<JeuCarte> = values().filter { it !in setOf(ACCUEIL, CADEAU, PAPIER, AVENT, MOT_DU_JOUR, SURPRISE, VOYAGE) }
     }
 }

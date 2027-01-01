@@ -2583,15 +2583,6 @@ object Ornement {
                 c.drawCircle(cx, cy - 4.5f, 2.4f, p)
                 c.drawCircle(cx + 5f, cy + 3.5f, 2.4f, p)
             }
-            // Un point qui sonne : trois ondes de plus en plus larges.
-            JeuCarte.OUERWUERT -> {
-                p.strokeWidth = 1.6f
-                for (r in listOf(4f, 7.4f, 10.8f)) {
-                    c.drawArc(RectF(cx - 5f - r, cy - r, cx - 5f + r, cy + r), -48f, 96f, false, p)
-                }
-                p.style = Paint.Style.FILL
-                c.drawCircle(cx - 5f, cy, 2.2f, p)
-            }
             // Une bulle de parole : on dit bonjour.
             JeuCarte.ACCUEIL -> {
                 p.strokeWidth = 1.3f

@@ -171,7 +171,7 @@
     <string name="serie_niveau_a1_theme">Nível A1 · %1$s</string>
     <string name="serie_niveau_a2">Nível A2</string>
     <string name="serie_niveau_a2_theme">Nível A2 · %1$s</string>
-    <string name="serie_jeux">Os nove jogos</string>
+    <string name="serie_jeux">Os oito jogos</string>
     <string name="serie_paysages">As paisagens</string>
     <string name="series_resume">%1$d de %2$d lugares preenchidos. Uma série fica completa quando cada lugar tem a sua carta.</string>
     <string name="serie_progression">%1$d / %2$d</string>
@@ -222,7 +222,7 @@
     <string name="album_carte_precedente">Carta anterior</string>
     <string name="album_carte_suivante">Carta seguinte</string>
     <string name="carnet_vide">A coleção está vazia.</string>
-    <string name="carnet_vide_explication">Cada palavra ganha num dos nove jogos torna-se uma carta e é acrescentada aqui. Encontre uma palavra, adivinhe uma, escreva uma: a primeira carta está a um jogo de distância.</string>
+    <string name="carnet_vide_explication">Cada palavra ganha num dos oito jogos torna-se uma carta e é acrescentada aqui. Encontre uma palavra, adivinhe uma, escreva uma: a primeira carta está a um jogo de distância.</string>
     <string name="carnet_mots_dans">%1$s em %2$s</string>
     <plurals name="mots">
         <item quantity="one">%d palavra</item>
@@ -337,7 +337,7 @@
     <string name="sa_rejouer_2">Jogar outra vez %1$s</string>
     <string name="sa_votre_dernier_jeu">O seu último jogo</string>
     <string name="sa_choisir_un_jeu">Escolher um jogo</string>
-    <string name="sa_sept_jeux_pour_apprendre_les">Nove jogos para aprender palavras</string>
+    <string name="sa_sept_jeux_pour_apprendre_les">Oito jogos para aprender palavras</string>
     <string name="sa_en_francais_3">em português: %1$s</string>
     <string name="sa_fini_le_trait_rouge_sous">"🔤  Acabou o traço vermelho debaixo das suas palavras"</string>
     <string name="sa_la_correction_orthographique_est_coupee">A correção ortográfica está desligada no Android. Volte a ligá-la para que as suas palavras luxemburguesas sejam reconhecidas em todo o lado.</string>
@@ -455,7 +455,7 @@
     <string name="sa_le_bouton_en_bas_gauche">O botão «123» no canto inferior esquerdo do teclado muda para os números e símbolos habituais. A pontuação básica (vírgula, ponto, apóstrofo) continua acessível diretamente no teclado de letras.</string>
     <string name="sa_mode_chiffres_et_symboles">Modo de números e símbolos</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Jogos de vocabulário</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Nove jogos, reunidos no separador Spiller, põem o luxemburguês a trabalhar de forma divertida:\n\n• 🎲 Wuertsich: encontrar as palavras escondidas numa grelha.\n• 🔤 Wuertmix: pôr por ordem as letras de uma palavra.\n• 🟩 Wuertriet: adivinhar uma palavra de 5 letras em 6 tentativas.\n• 📝 Wuertlück: completar uma frase verdadeira a que falta uma palavra.\n• 🔢 Zuelwuert: escrever por extenso os números de 0 a 100.\n• 🧩 Kräizwuert: palavras cruzadas, com as definições em português.\n• 🔡 Wuertplaz: encaixar numa grelha vazia as palavras dadas numa lista, sem nenhuma definição.\n• 🧵 Fuedem: ligar com um traço as letras dispostas em círculo para escrever as palavras escondidas.\n• 👂 Ouerwuert: ouvir uma frase e depois pôr as palavras por ordem.\n\nCada palavra ganha entra na sua coleção, e a 📚 Caixa de Leitner fá-lo revê-la a intervalos cada vez mais longos, até ficar aprendida.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Oito jogos, reunidos no separador Spiller, põem o luxemburguês a trabalhar de forma divertida:\n\n• 🎲 Wuertsich: encontrar as palavras escondidas numa grelha.\n• 🔤 Wuertmix: pôr por ordem as letras de uma palavra.\n• 🟩 Wuertriet: adivinhar uma palavra de 5 letras em 6 tentativas.\n• 📝 Wuertlück: completar uma frase verdadeira a que falta uma palavra.\n• 🔢 Zuelwuert: escrever por extenso os números de 0 a 100.\n• 🧩 Kräizwuert: palavras cruzadas, com as definições em português.\n• 🔡 Wuertplaz: encaixar numa grelha vazia as palavras dadas numa lista, sem nenhuma definição.\n• 🧵 Fuedem: ligar com um traço as letras dispostas em círculo para escrever as palavras escondidas.\n\nCada palavra ganha entra na sua coleção, e a 📚 Caixa de Leitner fá-lo revê-la a intervalos cada vez mais longos, até ficar aprendida.</string>
     <string name="sa_les_cartes_du_carnet">🃏 As cartas da coleção</string>
     <string name="sa_chaque_mot_gagne_dans_un">Cada palavra ganha num jogo torna-se uma carta, guardada em «Mäi Carnet» (separador Spiller). Toque numa carta para a abrir em grande; toque ao lado, ou afaste-a deslizando para cima ou para baixo, para a fechar.\n\nAs imagens abaixo explicam a carta «Waasser» (a água) parte a parte: cada número remete para a explicação a seguir à imagem.</string>
     <string name="sa_le_haut_de_la_carte_2">A parte de cima da carta</string>
@@ -512,7 +512,7 @@
     <string name="titre_serie_complete">Série completa</string>
     <string name="titre_serie_complete_cond">Completar uma série</string>
     <string name="titre_tour_des_jeux">Volta aos jogos</string>
-    <string name="titre_tour_des_jeux_cond">Uma carta ganha em cada um dos nove jogos</string>
+    <string name="titre_tour_des_jeux_cond">Uma carta ganha em cada um dos oito jogos</string>
     <string name="titre_cadeau">Presente recebido</string>
     <string name="titre_cadeau_cond">Receber uma carta de outro telemóvel</string>
     <string name="titre_papier">Carta de papel</string>
@@ -683,7 +683,7 @@
     <string name="sa_huit_facons_de_travailler_son">Nove maneiras de praticar o seu luxemburguês. A Caixa de Leitner dá acesso às cartas que estudou. Os jogos de vocabulário dão a tradução das palavras, no momento em que ela não revela a resposta; o Zuelwuert trata da escrita dos números, o Kräizwuert é o único em que se escrevem as palavras, e o Wuertplaz o único que se joga sem saber a língua. Todos alimentam a mesma coleção.</string>
     <string name="sa_ouvrir">"Abrir  ›"</string>
     <string name="sa_les_mots_que_vous_gagnez">As palavras que ganha tornam-se cartas.</string>
-    <string name="sa_les_sept_jeux_versent">Os nove jogos alimentam-na.</string>
+    <string name="sa_les_sept_jeux_versent">Os oito jogos alimentam-na.</string>
     <string name="sa_jeux">"   %1$s/%2$s jogos"</string>
     <string name="sa_guide">"📖  Guia"</string>
     <string name="sa_propos">"ℹ️  Acerca de"</string>
@@ -1084,7 +1084,7 @@
     <string name="visite_reglages_titre">Definições do teclado</string>
     <string name="visite_reglages_texte">Toque na roda dentada: som e vibração das teclas, tema, disposição das letras, sugestões. Tudo se define aqui, e não nas definições do telemóvel.</string>
     <string name="visite_jeux_titre">Spiller, os jogos</string>
-    <string name="visite_jeux_texte">Nove pequenos jogos para aprender palavras em luxemburguês: sopa de letras, palavras cruzadas, frases com lacunas, frases para ouvir, números… Toque num jogo para jogar.</string>
+    <string name="visite_jeux_texte">Oito pequenos jogos para aprender palavras em luxemburguês: sopa de letras, palavras cruzadas, frases com lacunas, números… Toque num jogo para jogar.</string>
     <string name="visite_carnet_titre">Mäi Carnet, as suas cartas</string>
     <string name="visite_carnet_texte">Cada palavra encontrada num jogo torna-se uma carta, guardada aqui. Toque em «Abrir»: espera-o lá uma visita às cartas.</string>
     <string name="visite_dico_titre">Wierderbuch, o dicionário</string>
@@ -1236,7 +1236,7 @@
 
     <string name="sa_correcteur">CORRETOR</string>
     <string name="accueil_jouer">JOGAR</string>
-    <string name="accueil_tous_les_jeux">os 9 jogos ›</string>
+    <string name="accueil_tous_les_jeux">os 8 jogos ›</string>
     <string name="spiller_accroche">Cada partida ganha dá uma carta.</string>
     <string name="spiller_les_jeux">OS NOVE JOGOS</string>
     <!-- Le clavier endormi (74.2.0) -->
@@ -1310,32 +1310,4 @@
         <item quantity="other">+%1$d pontos</item>
     </plurals>
     <string name="jauge_reprend_demain">A barra volta a encher amanhã.</string>
-
-    <!-- Ouerwuert : on entend une phrase, on la reconstruit. -->
-    <string name="ouerwuert_resume">Ouça uma frase e depois ponha as palavras por ordem</string>
-    <string name="ouerwuert_regles">Toque no botão grande para ouvir uma frase dita por uma voz luxemburguesa. As palavras viram-se: ponha-as na ordem em que as ouviu. Toque numa palavra ou arraste-a, e ela ocupa o primeiro lugar livre; toque-lhe de novo para a retirar.\n\nOuça as vezes que quiser, nunca custa nada. Quando a frase estiver completa, toque em Validar. As palavras no lugar certo ficam, as outras voltam à mesa.</string>
-    <string name="ouerwuert_regle_points" formatted="false">Pontos: 3 se a frase estiver certa à primeira, 2 à segunda tentativa, 1 à terceira. Depois, a frase é mostrada e passa à seguinte. Cada frase reconstruída dá-lhe a carta de uma das suas palavras.\n\nEstrelas: uma a partir de metade dos pontos, duas a partir de 80 %, três com todos os pontos.</string>
-    <string name="ouerwuert_regle_sons">Os sons: uma partida tem dez frases. São carregadas no início, com uma ligação, e depois joga sem rede. Sem ligação, o jogo usa frases que já ouviu.</string>
-    <string name="ouerwuert_preparation">As frases estão a chegar…</string>
-    <string name="ouerwuert_panne">Não foi possível carregar as frases. Verifique a ligação e tente outra vez.</string>
-    <string name="ouerwuert_touchez">Toque no botão para ouvir a frase</string>
-    <string name="ouerwuert_posez">Ponha as palavras por ordem.\nOuça as vezes que quiser.</string>
-    <string name="ouerwuert_volume">O som do telefone está desligado. Aumente o volume e toque outra vez.</string>
-    <string name="ouerwuert_rien_en_place">Ainda não. Ouça outra vez e volte a pôr as palavras.</string>
-    <plurals name="ouerwuert_en_place">
-        <item quantity="one">Quase! %d palavra está no lugar. Ouça outra vez.</item>
-        <item quantity="other">Quase! %d palavras estão no lugar. Ouça outra vez.</item>
-    </plurals>
-    <string name="ouerwuert_du_premier_coup">✓ Certo à primeira! %1$s</string>
-    <string name="ouerwuert_retrouvee">✓ Frase reconstruída: %1$s</string>
-    <string name="ouerwuert_montree">Aqui está a frase. Ouça-a outra vez enquanto a lê.</string>
-    <string name="ouerwuert_tuile_juste">%1$s, no lugar certo</string>
-    <string name="ouerwuert_tuile_reprendre">%1$s, tocar para retirar</string>
-    <string name="ouerwuert_bilan">Ver o resultado</string>
-    <string name="ouerwuert_reecouter">🔊 Ouvir as frases outra vez</string>
-    <plurals name="ouerwuert_bilan_message">
-        <item quantity="one">%1$d frase em %2$d certa à primeira.</item>
-        <item quantity="other">%1$d frases em %2$d certas à primeira.</item>
-    </plurals>
-    <string name="ouerwuert_case_premier_coup">À primeira</string>
 </resources>

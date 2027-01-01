@@ -69,8 +69,7 @@ class JaugeVisibleTest {
             "wuertsich" to { SettingsActivity.WordSearchFragment() }, "wuertmix" to { SettingsActivity.WordScrambleFragment() },
             "wuertriet" to { SettingsActivity.WuertrietFragment() }, "wuertluck" to { SettingsActivity.ClozeFragment() },
             "zuelwuert" to { SettingsActivity.ZuelenFragment() }, "kraizwuert" to { SettingsActivity.CrosswordFragment() },
-            "wuertplaz" to { SettingsActivity.ChasseCroiseFragment() }, "fuedem" to { FuedemFragment() },
-            "ouerwuert" to { com.example.kreyolkeyboard.ouerwuert.OuerwuertFragment() }
+            "wuertplaz" to { SettingsActivity.ChasseCroiseFragment() }, "fuedem" to { FuedemFragment() }
         )
         JaugeRare.ajouter(ctx, 5)
         // Un carnet bien garni : la puce est au plus large.
@@ -93,8 +92,8 @@ class JaugeVisibleTest {
         assertEquals("aucun nom de jeu coupé", emptyList<String>(), coupes)
     }
 
-    @Test fun lesNeufJeux() = chaqueJeuMontreSaJauge("fr")
-    @Test @Config(qualifiers = "de-w360dp-h800dp-xhdpi") fun lesNeufJeuxEnAllemand() = chaqueJeuMontreSaJauge("de")
+    @Test fun lesHuitJeux() = chaqueJeuMontreSaJauge("fr")
+    @Test @Config(qualifiers = "de-w360dp-h800dp-xhdpi") fun lesHuitJeuxEnAllemand() = chaqueJeuMontreSaJauge("de")
 
     @Test
     fun lePetitTubeSuitLaJaugeSansQuitterLaPartie() {

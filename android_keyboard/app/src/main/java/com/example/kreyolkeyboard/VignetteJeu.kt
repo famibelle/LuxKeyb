@@ -33,7 +33,7 @@ class VignetteJeu(
     private val fond: Int
 ) : View(context) {
 
-    enum class Scene { LEITNER, WUERTSICH, WUERTMIX, WUERTRIET, WUERTLUECK, ZUELWUERT, KRAIZWUERT, WUERTPLAZ, FUEDEM, OUERWUERT }
+    enum class Scene { LEITNER, WUERTSICH, WUERTMIX, WUERTRIET, WUERTLUECK, ZUELWUERT, KRAIZWUERT, WUERTPLAZ, FUEDEM }
 
     companion object {
         private const val REF_L = 476f
@@ -50,7 +50,6 @@ class VignetteJeu(
             "Kräizwuert" -> Scene.KRAIZWUERT
             "Wuertplaz" -> Scene.WUERTPLAZ
             "Fuedem" -> Scene.FUEDEM
-            "Ouerwuert" -> Scene.OUERWUERT
             else -> null
         }
     }
@@ -102,7 +101,6 @@ class VignetteJeu(
             Scene.KRAIZWUERT -> kraizwuert(canvas)
             Scene.WUERTPLAZ -> wuertplaz(canvas)
             Scene.FUEDEM -> fuedem(canvas)
-            Scene.OUERWUERT -> ouerwuert(canvas)
         }
         canvas.restore()
 
@@ -264,27 +262,6 @@ class VignetteJeu(
         rect(c, REF_L - 250, REF_H - 108, REF_L - 20, REF_H - 40, 12f, bois)
         lettre(c, "WAASSER", REF_L - 135, REF_H - 74, 34f, encreBois)
         c.restore()
-    }
-
-    /** Ouerwuert : un haut-parleur, ses ondes, et les mots qui en sortent. */
-    private fun ouerwuert(c: Canvas) {
-        p.color = Color.WHITE
-        c.drawRect(30f, 70f, 62f, 126f, p)
-        c.drawPath(Path().apply { moveTo(62f, 70f); lineTo(108f, 34f); lineTo(108f, 162f); lineTo(62f, 126f); close() }, p)
-        p.style = Paint.Style.STROKE
-        p.strokeWidth = 11f
-        p.strokeCap = Paint.Cap.ROUND
-        for (r in listOf(36f, 64f)) c.drawArc(RectF(112f - r, 98f - r, 112f + r, 98f + r), -46f, 92f, false, p)
-        p.style = Paint.Style.FILL
-        p.strokeCap = Paint.Cap.BUTT
-        for ((mot, x, y) in listOf(Triple("Ech", 200f, 24f), Triple("héieren", 262f, 76f), Triple("Iech", 322f, 128f))) {
-            val l = 30f + mot.length * 20f
-            p.color = boisBord
-            c.drawRoundRect(x, y + 5, x + l, y + 47, 9f, 9f, p)
-            p.color = bois
-            c.drawRoundRect(x, y, x + l, y + 42, 9f, 9f, p)
-            lettre(c, mot, x + l / 2, y + 21, 30f, encreBois)
-        }
     }
 
     /** L'ardoise de Fuedem : des lettres de bois, et le fil qui les relie. */
