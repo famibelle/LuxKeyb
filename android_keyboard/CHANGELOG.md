@@ -9,6 +9,15 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [83.0.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **Votre jauge avance pendant que vous jouez à Zuelwuert** : à chaque étoile assurée, une goutte part du mot et tombe dans le petit tube en haut de l'écran. Le bleu clair montre les points que vous gagnerez en finissant la partie.
+- **Chaque bonne réponse compte à l'œil** : entre deux étoiles, le tube frémit et des bulles montent.
+- **Vous voyez d'où viennent vos points** : à la fin de la partie, chaque point tombe goutte à goutte dans la jauge, et vous lisez combien il en manque avant votre prochaine carte rare.
+- **Une jauge pleine se savoure** : elle reste pleine jusqu'à l'ouverture de votre pochette.
+
 ## [82.0.0] - 2026-12-29
 
 ### ✨ Nouveautés
