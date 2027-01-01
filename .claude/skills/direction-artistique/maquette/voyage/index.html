@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Mon voyage, maquettes de la carte</title>
+<meta name="claude:search" content="Maquettes interactives de la carte du voyage d'une application de clavier luxembourgeois : ponts, rivières, péniche, cascade, clarté de la nuit, bouton lune et soleil. On fait défiler la carte dans un téléphone, on passe du jour à la nuit et on compare chaque point entre aujourd'hui et la proposition.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1a29);--ink:light-dark(#16212e,#eef3f8);--doux:light-dark(#4d5a69,#b3c0ce);--trait:light-dark(#d5dde6,#2c3e52);--nuit:#003876;--rouge:#ed2939;--ciel:#00a1de;--lien:light-dark(#003876,#8fd3f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Roboto,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,36px)}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:66ch}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ciel);outline-offset:3px}
+.large{max-width:1180px;margin:auto;padding:0 20px}
+.tete{background:var(--nuit);color:#fff}
+.tete .large{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center;padding-block:40px}
+.mot{display:grid;gap:22px}.mot p{color:#d9e6f4}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;background:none;font-weight:500}
+.choix button[aria-pressed=true]{background:#fff;color:#003876;border-color:#fff}
+section .choix button{color:var(--lien)}section .choix button[aria-pressed=true]{background:var(--nuit);color:#fff;border-color:var(--nuit)}
+.tete h3{margin-bottom:8px}
+.tel{background:#0b1420;border-radius:42px;padding:11px;width:100%;max-width:400px;margin:auto}
+.ecran{position:relative;border-radius:32px;overflow:hidden;height:min(740px,82vh);background:#f3efe6}
+.defile{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}.defile::-webkit-scrollbar{display:none}
+.ecran canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fondu{transition:opacity .7s ease;opacity:0}
+.pastille{position:absolute;background:#fbf8f3;color:#1c1c1c;box-shadow:0 3px 8px #0000002e;display:flex;align-items:center;transition:background .6s,color .6s;border:0;z-index:2}
+.nuit .pastille{background:#1b2a38;color:#f3ebd8}
+.titre{left:12px;top:12px;padding:8px 14px;border-radius:14px;gap:12px;font:700 20px/1.2 Roboto,sans-serif;pointer-events:none}.titre small{font-size:15px;opacity:.75}
+.etoiles{right:12px;top:12px;height:40px;padding:0 14px;border-radius:20px;font-weight:700;pointer-events:none}
+#astre{left:12px;top:64px;width:52px;height:52px;border-radius:50%;padding:0;overflow:hidden;justify-content:center}
+#astre svg{position:absolute;inset:6px;width:40px;height:40px;transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .5s}
+#astre .soleil{transform:translateY(50px) rotate(-120deg);opacity:0}#astre .lune{transform:none}
+.ecran:not(.nuit) #astre .soleil{transform:none;opacity:1}.ecran:not(.nuit) #astre .lune{transform:translateY(-50px) rotate(60deg);opacity:0}
+#mot{left:12px;right:12px;bottom:16px;padding:12px 16px;border-radius:16px;font-size:15px;line-height:1.35;opacity:0;transform:translateY(12px);transition:.35s;pointer-events:none}#mot.vu{opacity:1;transform:none}
+section{padding-block:64px;border-top:1px solid var(--trait)}
+section>.large{display:grid;gap:26px}
+.dit{display:grid;gap:10px}.dit p{color:var(--doux)}
+.rang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.rang.trois{grid-template-columns:repeat(3,minmax(0,1fr))}.rang.quatre{grid-template-columns:repeat(4,minmax(0,1fr))}
+figure{margin:0;display:grid;gap:8px;align-content:start}
+figure canvas{width:100%;display:block;border-radius:14px;background:#efeae0}
+figcaption{font-weight:500}figcaption span{display:block;font-weight:400;color:var(--doux);font-size:15px}
+.av figcaption::before,.ap figcaption::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:var(--rouge)}.ap figcaption::before{background:var(--ciel)}
+.cran{border:0;background:none;padding:0;text-align:left;display:grid;gap:8px;align-content:start}.cran canvas{width:100%;display:block;border-radius:14px;border:4px solid transparent}.cran[aria-pressed=true] canvas{border-color:var(--ciel)}.cran b{font-weight:500}.cran small{display:block;font-size:15px;color:var(--doux)}
+.phases{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;background:#1b2a38;color:#f3ebd8;border-radius:16px;padding:20px 14px}.phases div{text-align:center;font-size:14px;line-height:1.3}.phases svg{width:44px;height:44px;display:block;margin:0 auto 8px}
+.questions{background:var(--nuit);color:#fff;border:0}.questions ol{margin:0;padding-left:22px;display:grid;gap:16px;max-width:70ch}.questions li::marker{font-weight:700}.questions span{display:block;color:#d9e6f4}
+.scroll{overflow-x:auto}.scroll img{display:block;width:max(100%,900px);border-radius:12px}
+@media(max-width:900px){.tete .large{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media(max-width:700px){.rang.trois{grid-template-columns:repeat(2,minmax(0,1fr))}.rang.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{grid-template-columns:repeat(4,minmax(0,1fr))}section{padding-block:44px}.rang{gap:10px}figcaption,.cran{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="tete"><div class="large">
+ <div class="mot">
+  <h1>Mon voyage : la carte corrigée</h1>
+  <p>Fais défiler la carte et touche la lune, sous le titre : elle laisse sa place au soleil et la carte passe de jour. Touche le soleil pour revenir à la nuit.</p>
+  <div><h3>Version</h3><div class="choix" id="version"><button id="v-av" aria-pressed="false">Aujourd'hui</button><button id="v-ap" aria-pressed="true">Proposé</button></div></div>
+  <div><h3>Aller à</h3><div class="choix" id="lieux"></div></div>
+ </div>
+ <div class="tel"><div class="ecran nuit" id="ecran">
+  <div class="defile" id="defile" tabindex="0" aria-label="La carte du voyage, à faire défiler"><div id="cale"></div></div>
+  <canvas id="carte"></canvas><canvas id="fondu"></canvas>
+  <div class="pastille titre">Mon voyage <small>18 / 36</small></div><div class="pastille etoiles">★ 41</div>
+  <button class="pastille" id="astre"></button><div class="pastille" id="mot" role="status"></div>
+ </div></div>
+</div></header>
+
+<section><div class="large"><div class="dit"><h2>Les ponts franchissent l'eau d'équerre</h2><p>Chaque pont suit la route, et la rivière fait un coude pour passer dessous à angle droit. Les ponts s'écartent aussi des jetons et des noms de lieux. Le mur du barrage est redressé de la même façon.</p></div>
+ <h3>Klierf et Esch-Sauer</h3><div class="rang" data-paire="sauer"></div>
+ <h3>Wollefsschlucht et Schéissendëmpel : un seul pont au lieu de deux</h3><div class="rang" data-paire="wollef"></div>
+ <h3>Neimënster et Gëlle Fra : le pont du haut ne menait nulle part, il disparaît</h3><div class="rang" data-paire="stad"></div>
+ <h3>Huelmes, à toi de choisir</h3><div class="rang trois" id="huelmes"></div>
+</div></section>
+
+<section><div class="large"><div class="dit"><h2>Une vraie péniche, dans le sens du fleuve</h2><p>Étrave en pointe, cales en bois, timonerie vitrée et pavillon à l'arrière. Elle suit la courbe de la Moselle à vitesse constante et laisse un sillage en V. La vue accompagne le bateau.</p></div>
+ <div class="rang" data-paire="bateau"></div></div></section>
+
+<section><div class="large"><div class="dit"><h2>Un lac calme, une rivière qui coule</h2><p>Les reflets sont des filets fins qui épousent les coudes sans s'étirer. Sur le Stauséi, l'eau ne court plus : elle se ride sur place, et le bateau vire de bord au lieu de reculer. L'angle cassé du haut a disparu.</p></div>
+ <div class="rang" data-paire="lac"></div></div></section>
+
+<section><div class="large"><div class="dit"><h2>Plus rien de blanc sur les arbres</h2><p>La rive est dégagée, et tout ce qui vit sur l'eau passe sous les feuillages et sous les ponts. La cascade du Schéissendëmpel tombe entre des blocs de grès, en travers du courant, dans une petite vasque.</p></div>
+ <div class="rang" data-paire="cascade"></div></div></section>
+
+<section><div class="large"><div class="dit"><h2>La nuit, trois clartés au choix</h2><p>Touche une vignette : le téléphone du haut prend cette nuit-là. Mon conseil est la nuit claire, où la neige, l'eau et la forêt se distinguent et où les lanternes restent bien allumées.</p></div>
+ <div class="rang quatre" id="crans"></div></div></section>
+
+<section><div class="large"><div class="dit"><h2>La lune du soir est la vraie</h2><p>Sa phase est calculée à partir de la date, sans réseau. Ce soir, 1er janvier 2027, c'est un <span id="phase"></span>. Voici comment l'icône change au fil du mois.</p></div>
+ <div class="phases" id="phases"></div>
+ <div class="dit"><h3>Et après un appui ?</h3><p>Je propose que ton choix tienne jusqu'au prochain lever ou à la prochaine tombée du jour. Ensuite, la carte suit de nouveau l'heure. Ainsi, personne ne reste bloqué de nuit en plein midi.</p></div></div></section>
+
+<section class="questions"><div class="large"><h2>Ce que tu as à trancher</h2><ol>
+ <li>À Huelmes : rivière déplacée avec un pont, ou aucun pont ?<span>Mon conseil : la rivière déplacée.</span></li>
+ <li>Quelle clarté pour la nuit ?<span>Mon conseil : la nuit claire.</span></li>
+ <li>Le retour à l'heure réelle au prochain lever ou à la prochaine tombée du jour te convient-il ?</li>
+ <li>Passer de neuf ponts à six te va-t-il ?<span>Un à Huelmes, un au Mëllerdall, deux dans l'Éislek et deux en ville. Sans pont à Huelmes, il en reste cinq.</span></li></ol></div></section>
+
+<section><div class="large"><div class="dit"><h2>La planche entière, telle qu'elle est aujourd'hui</h2><p>C'est le vrai rendu de l'appli, en hiver et de jour, avec 18 étapes faites. Le voyage part du bas à gauche et finit en haut à droite.</p></div>
+ <div class="scroll"><img src="planche-actuelle.webp" alt="La route entière du voyage en quatre colonnes, de Miersch à la Gëlle Fra" loading="lazy"></div>
+ <p class="dit">Les maquettes reprennent les cotes et les couleurs de l'appli. Les animaux, la fumée de Belval et les cartes cachées n'y sont pas dessinés, mais ils restent dans l'appli.</p></div></section>
+
+<script src="voyage.js"></script>
+<script>{
+const V = Voyage, $ = s => document.querySelector(s), calme = matchMedia('(prefers-reduced-motion:reduce)').matches, scenes = [], dpr = Math.min(2, devicePixelRatio || 1);
+const vues = new IntersectionObserver(es => es.forEach(e => { const s = scenes.find(s => s.c === e.target); s.vue = e.isIntersecting; if (s.vue && calme) peindre(s, 6) }), { rootMargin: '80px' });
+function scene(c, o) { const s = { c, ...o }; c.style.aspectRatio = `${o.l}/${o.h}`; c.setAttribute('role', 'img'); scenes.push(s); vues.observe(c); return s }
+function peindre(s, t) {
+  const w = Math.round(s.c.clientWidth * dpr); if (!w) return; const h = Math.round(w * s.h / s.l); if (s.c.width !== w || s.c.height !== h) { s.c.width = w; s.c.height = h }
+  const ech = w / s.l; s.v.qualite = Math.min(4, Math.ceil(ech)); V.dessiner(s.c, s.v, t, s.x, s.suit ? V.yBateau(s.v.apres, t) - s.h / 2 : V.yRang(s.u), ech);
+}
+// Une vue : x à gauche et rang du haut, largeur et hauteur en dp.
+const PAIRES = {
+  sauer: [{ x: 90, u: 15.15, l: 300, h: 400 }, ['Les ponts penchent à l\'envers', 'À Klierf, le pont barre la route'], ['Les ponts suivent la route', 'L\'eau passe dessous à angle droit']],
+  wollef: [{ x: 0, u: 11.75, l: 300, h: 290 }, ['L\'eau traverse en biais', 'Un pont est caché sous le jeton'], ['Un pont bien visible', 'Entre les deux lieux, loin des noms']],
+  stad: [{ x: 20, u: 35.56, l: 320, h: 400 }, ['Trois ponts', 'Celui du haut n\'a pas de route'], ['Un pont d\'équerre', 'L\'Alzette longe ensuite la ville']],
+  bateau: [{ x: 250, l: 150, h: 130, suit: true }, ['Le sparadrap', 'Il penche à l\'inverse du fleuve'], ['La péniche', 'L\'étrave est dans le courant']],
+  lac: [{ x: 90, u: 17.75, l: 321, h: 440 }, ['Des tirets qui filent', 'Ils s\'étirent et sortent dans le coude'], ['Des rides sur place', 'Le courant reprend sous le mur']],
+  cascade: [{ x: 0, xAp: 150, u: 11.42, l: 250, h: 165 }, ['De l\'écume sur la forêt', 'Des barres toujours à plat'], ['Une chute entre les rochers', 'En travers du courant, à découvert']]
+};
+document.querySelectorAll('[data-paire]').forEach(d => { const [o, av, ap] = PAIRES[d.dataset.paire]; [av, ap].forEach((t, k) => { d.insertAdjacentHTML('beforeend', `<figure class="${k ? 'ap' : 'av'}"><canvas aria-label="${t[0]}"></canvas><figcaption>${k ? 'Proposé' : 'Aujourd\'hui'} : ${t[0].charAt(0).toLowerCase() + t[0].slice(1)}<span>${t[1]}</span></figcaption></figure>`); scene(d.lastElementChild.firstElementChild, { ...o, x: k && o.xAp || o.x, v: { apres: !!k, faits: 18 } }) }) });
+[['av', 'Aujourd\'hui', 'L\'eau longe la route et se cache sous le jeton', { }], ['ap', 'Rivière déplacée', 'Un vrai pont, entre Ansebuerg et Useldeng', { apres: true }], ['ap', 'Sans pont', 'L\'eau reste à droite de la route', { apres: true, huelmes: 'sans' }]].forEach(([c, a, b, v]) => { const d = $('#huelmes'); d.insertAdjacentHTML('beforeend', `<figure class="${c}"><canvas aria-label="${a}"></canvas><figcaption>${a}<span>${b}</span></figcaption></figure>`); scene(d.lastElementChild.firstElementChild, { x: 60, u: 3.25, l: 351, h: 460, v: { faits: 18, ...v } }) });
+
+// La lune : sa phase à partir de la date, part éclairée à droite quand elle croît.
+// L'écart entre la lune et le soleil, avec ses principales inégalités (Meeus).
+const phase = d => { const T = (d / 864e5 + 2440587.5 - 2451545) / 36525, r = Math.PI / 180, D = 297.8502 + 445267.1114 * T, S = 357.5291 + 35999.0503 * T, L = 134.9634 + 477198.8676 * T, e = D + 6.289 * Math.sin(L * r) - 2.1 * Math.sin(S * r) + 1.274 * Math.sin((2 * D - L) * r) + .658 * Math.sin(2 * D * r); return (e / 360 % 1 + 1) % 1 };
+const NOMS = ['nouvelle lune', 'premier croissant', 'premier quartier', 'gibbeuse croissante', 'pleine lune', 'gibbeuse décroissante', 'dernier quartier', 'dernier croissant'];
+function lune(p) { const k = Math.cos(p * 2 * Math.PI), d = p < .5, rx = Math.abs(k) * 15; return `<svg viewBox="0 0 40 40" class="lune" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#3b4f63"/><path d="M20 5A15 15 0 0 ${d ? 1 : 0} 20 35A${rx} 15 0 0 ${(k > 0) === d ? 0 : 1} 20 5Z" fill="#f4ecd2"/><g fill="#b9ad8c" opacity=".38"><circle cx="15" cy="15" r="2.6"/><circle cx="24" cy="23" r="3.2"/><circle cx="17" cy="27" r="1.8"/><circle cx="25" cy="13" r="1.6"/></g><circle cx="20" cy="20" r="15" fill="none" stroke="#8da0b2" stroke-width="1"/></svg>` }
+const soleil = `<svg viewBox="0 0 40 40" class="soleil" aria-hidden="true"><g stroke="#C77700" stroke-width="2.8" stroke-linecap="round">${[...Array(8)].map((_, i) => `<path d="M20 3.5V7.5" transform="rotate(${i * 45} 20 20)"/>`).join('')}</g><circle cx="20" cy="20" r="9" fill="#FFB81C" stroke="#C77700" stroke-width="1.6"/></svg>`;
+const p0 = phase(Date.UTC(2027, 0, 1, 18, 45)), ecl = Math.round((1 - Math.cos(p0 * 2 * Math.PI)) * 50);
+$('#phase').textContent = `${NOMS[Math.round(p0 * 8) % 8]}, éclairé à ${ecl} % environ`;
+$('#phases').innerHTML = NOMS.map((n, i) => `<div>${lune(i / 8 + (i % 4 ? 0 : .0001))}${n[0].toUpperCase() + n.slice(1)}</div>`).join('');
+$('#astre').innerHTML = lune(p0) + soleil;
+
+// Le téléphone
+const etat = { nuit: true, apres: true, cran: 'b' }, ecran = $('#ecran'), def = $('#defile'), carte = $('#carte'), fondu = $('#fondu'); let t0 = 6, minuterie;
+const vTel = () => ({ apres: etat.apres, faits: 18, cran: etat.nuit ? (etat.apres ? etat.cran : 'actuel') : null, qualite: 2 });
+function telephone(t) {
+  const w = Math.round(ecran.clientWidth * dpr), h = Math.round(ecran.clientHeight * dpr); if (carte.width !== w || carte.height !== h) { carte.width = w; carte.height = h; $('#cale').style.height = V.H * ecran.clientWidth / V.W + 'px' }
+  V.dessiner(carte, vTel(), t, 0, def.scrollTop * V.W / ecran.clientWidth, w / V.W);
+}
+function changer(f) { fondu.width = carte.width; fondu.height = carte.height; fondu.getContext('2d').drawImage(carte, 0, 0); fondu.style.transition = 'none'; fondu.style.opacity = 1; f(); ecran.classList.toggle('nuit', etat.nuit); $('#astre').setAttribute('aria-label', etat.nuit ? 'Il fait nuit sur la carte. Passer en mode jour' : 'Il fait jour sur la carte. Passer en mode nuit'); telephone(t0); void fondu.offsetWidth; fondu.style.transition = ''; fondu.style.opacity = 0 }
+const dire = m => { const e = $('#mot'); e.textContent = m; e.classList.add('vu'); clearTimeout(minuterie); minuterie = setTimeout(() => e.classList.remove('vu'), 3600) };
+$('#astre').onclick = () => { changer(() => etat.nuit = !etat.nuit); dire(etat.nuit ? 'Mode nuit : la carte suit de nouveau l\'heure.' : 'Mode jour, jusqu\'au lever du jour à 7 h 48.') };
+const version = a => { changer(() => etat.apres = a); $('#v-av').setAttribute('aria-pressed', !a); $('#v-ap').setAttribute('aria-pressed', a) };
+$('#v-av').onclick = () => version(false); $('#v-ap').onclick = () => version(true);
+const aller = u => def.scrollTo({ top: V.yRang(u) * ecran.clientWidth / V.W - ecran.clientHeight / 2, behavior: calme ? 'auto' : 'smooth' });
+[['Ansebuerg', 2.4], ['Schéissendëmpel', 10.8], ['Klierf', 12.7], ['Stauséi', 15.3], ['Moselle', 20.5], ['Rout Bréck', 30.6]].forEach(([n, u], i) => { const b = document.createElement('button'); b.id = 'l-' + i; b.textContent = n; b.onclick = () => aller(u); $('#lieux').append(b) });
+def.onscroll = () => calme && telephone(6);
+
+[['actuel', 'Aujourd\'hui', 'La plus sombre'], ['a', 'Nuit douce', 'Un cran de plus'], ['b', 'Nuit claire', 'Mon conseil'], ['c', 'Pleine lune', 'La plus lumineuse']].forEach(([k, a, b]) => { const e = document.createElement('button'); e.className = 'cran'; e.id = 'cran-' + k; e.setAttribute('aria-pressed', k === etat.cran); e.innerHTML = `<canvas aria-label="${a}"></canvas><span><b>${a}</b><small>${b}</small></span>`; $('#crans').append(e); scene(e.firstElementChild, { x: 130, u: 18.6, l: 250, h: 400, v: { apres: true, faits: 18, cran: k } }); e.onclick = () => { document.querySelectorAll('.cran').forEach(c => c.setAttribute('aria-pressed', c === e)); changer(() => { etat.cran = k; etat.nuit = true }) } });
+
+addEventListener('resize', () => calme && (telephone(6), scenes.forEach(s => s.vue && peindre(s, 6))));
+telephone(6); def.scrollTop = V.yRang(15.2) * ecran.clientWidth / V.W - ecran.clientHeight / 2; telephone(6);
+$('#astre').setAttribute('aria-label', 'Il fait nuit sur la carte. Passer en mode jour');
+let telVu = true; new IntersectionObserver(e => telVu = e[0].isIntersecting).observe(ecran);
+if (!calme) { const d0 = performance.now(); let dernier = 0; const trame = n => { requestAnimationFrame(trame); if (n - dernier < 30) return; dernier = n; t0 = 6 + (n - d0) / 1000; if (telVu) telephone(t0); scenes.forEach(s => s.vue && peindre(s, t0)) }; requestAnimationFrame(trame) }
+}</script></body></html>
