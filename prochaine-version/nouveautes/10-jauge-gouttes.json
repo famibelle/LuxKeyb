@@ -1,0 +1,83 @@
+{
+  "branche": "claude/upbeat-cray-4va064",
+  "points": [
+    {
+      "section": "nouveautes",
+      "fr": {
+        "titre": "Une goutte pour chaque mot trouvé, dans tous les jeux",
+        "texte": "une goutte bleue quitte le mot et tombe dans le petit tube, en haut de l'écran. Le bleu clair montre les points que vous aurez en finissant la partie. Dans Wuertlück, Zuelwuert et Ouerwuert, il faut trouver du premier coup."
+      },
+      "en": {
+        "titre": "A drop for every word you find, in every game",
+        "texte": "A blue drop leaves the word and falls into the small tube at the top of the screen. The light blue shows the points you will earn by finishing the game. In Wuertlück, Zuelwuert and Ouerwuert, you need to get it right first time."
+      },
+      "de": {
+        "titre": "Ein Tropfen für jedes gefundene Wort, in allen Spielen",
+        "texte": "Ein blauer Tropfen löst sich vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden. In Wuertlück, Zuelwuert und Ouerwuert zählt der erste Versuch."
+      },
+      "pt": {
+        "titre": "Uma gota por cada palavra encontrada, em todos os jogos",
+        "texte": "Uma gota azul sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo. No Wuertlück, no Zuelwuert e no Ouerwuert, é preciso acertar à primeira."
+      }
+    },
+    {
+      "section": "nouveautes",
+      "fr": {
+        "titre": "Vos points se comptent goutte à goutte",
+        "texte": "à la fin de chaque partie, ils tombent un à un dans la jauge, et vous lisez combien il en manque avant votre prochaine carte rare."
+      },
+      "en": {
+        "titre": "Your points are counted drop by drop",
+        "texte": "At the end of every game, they fall into the gauge one by one, and you can read how many are still missing before your next rare card."
+      },
+      "de": {
+        "titre": "Ihre Punkte werden Tropfen für Tropfen gezählt",
+        "texte": "Am Ende jedes Spiels fallen sie einzeln in die Anzeige, und Sie lesen, wie viele noch bis zu Ihrer nächsten seltenen Karte fehlen."
+      },
+      "pt": {
+        "titre": "Os seus pontos contam-se gota a gota",
+        "texte": "No fim de cada jogo, caem um a um na barra, e pode ler quantos faltam para a sua próxima carta rara."
+      }
+    },
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Une goutte qu'on ne peut plus manquer",
+        "texte": "plus grande, elle se pose un instant sur le mot avant de s'envoler vers le tube."
+      },
+      "en": {
+        "titre": "A drop you can't miss",
+        "texte": "It is bigger, and rests on the word for a moment before flying to the tube."
+      },
+      "de": {
+        "titre": "Ein Tropfen, der ins Auge fällt",
+        "texte": "Er ist größer und ruht einen Moment auf dem Wort, bevor er zum Rohr fliegt."
+      },
+      "pt": {
+        "titre": "Uma gota que salta à vista",
+        "texte": "É maior e pousa um instante na palavra antes de voar para o tubo."
+      }
+    }
+  ],
+  "images": [
+    {
+      "image": "Screenshots/lux_goutte_tous_les_jeux.webp",
+      "fr": {
+        "alt": "Trois jeux côte à côte, avec le petit tube en haut de chaque écran. 1. Wuertlück : un doigt touche le mot qui manque, le mot se pose en vert dans la phrase, et une goutte bleue s'en détache et monte jusqu'au tube. 2. Wuertmix : les lettres se rangent une à une, et la goutte part du mot trouvé. 3. Wuertplaz : un mot se pose dans la grille, et chaque mot trouvé envoie sa goutte. À la dernière goutte, le niveau bleu monte dans chaque tube.",
+        "legende": "Un mot trouvé, une goutte : ici dans Wuertlück, Wuertmix et Wuertplaz."
+      },
+      "en": {
+        "alt": "Three games side by side, with the small tube at the top of each screen. 1. Wuertlück: a finger taps the missing word, the word settles in green in the sentence, and a blue drop leaves it and rises to the tube. 2. Wuertmix: the letters line up one by one, and the drop leaves the word that was found. 3. Wuertplaz: a word is placed in the grid, and every word found sends its drop. With the last drop, the blue level goes up in each tube.",
+        "legende": "One word found, one drop: here in Wuertlück, Wuertmix and Wuertplaz."
+      },
+      "de": {
+        "alt": "Drei Spiele nebeneinander, mit dem kleinen Rohr oben auf jedem Bildschirm. 1. Wuertlück: Ein Finger tippt auf das fehlende Wort, es setzt sich grün in den Satz, und ein blauer Tropfen löst sich und steigt zum Rohr. 2. Wuertmix: Die Buchstaben ordnen sich nacheinander, und der Tropfen löst sich vom gefundenen Wort. 3. Wuertplaz: Ein Wort wird ins Gitter gelegt, und jedes gefundene Wort schickt seinen Tropfen. Beim letzten Tropfen steigt der blaue Stand in jedem Rohr.",
+        "legende": "Ein Wort gefunden, ein Tropfen: hier in Wuertlück, Wuertmix und Wuertplaz."
+      },
+      "pt": {
+        "alt": "Três jogos lado a lado, com o pequeno tubo no topo de cada ecrã. 1. Wuertlück: um dedo toca na palavra que falta, ela fica a verde na frase, e uma gota azul solta-se e sobe até ao tubo. 2. Wuertmix: as letras arrumam-se uma a uma, e a gota sai da palavra encontrada. 3. Wuertplaz: uma palavra é colocada na grelha, e cada palavra encontrada envia a sua gota. Com a última gota, o nível azul sobe em cada tubo.",
+        "legende": "Uma palavra encontrada, uma gota: aqui no Wuertlück, no Wuertmix e no Wuertplaz."
+      }
+    }
+  ]
+}

@@ -3,9 +3,12 @@
 
     python monter.py partage <dossier des images de partage.js>
     python monter.py voyage <dossier de la planche>
+    python monter.py jauge <dossier de la planche>
+    python monter.py ouerwuert <dossier de la planche>
 
 Le voyage vient de FilmVoyageTest.kt, à copier le temps du rendu dans les tests
-de l'appli (paquet chemin), sur une base qui a claude/epic-mayer-buf33t.
+de l'appli (paquet chemin), sur une base qui a claude/epic-mayer-buf33t. La jauge
+et Ouerwuert viennent de FilmJaugeEtOuerwuertTest.kt (paquet carnet).
 """
 import sys
 from pathlib import Path
@@ -68,4 +71,47 @@ def voyage(dossier):
     ecrire("lux_voyage_ouerwuert.webp", images, durees, 82)
 
 
-{"partage": partage, "voyage": voyage}[sys.argv[1]](sys.argv[2])
+def cote_a_cote(dossier, scenes, nom, larg, qualite):
+    """Plusieurs écrans filmés à 64 ms l'image, joués ensemble ; le plus court attend les autres."""
+    marge, pas = 16, 64
+    films = []
+    for scene in scenes:
+        ecrans = []
+        for f in sorted((Path(dossier) / "film" / scene).glob("*.png")):
+            im = Image.open(f).convert("RGB")
+            # La pochette assombrit tout l'écran : le film s'arrête juste avant.
+            if sum(im.getpixel((2, im.height // 2))) < 400:
+                break
+            ecrans.append(im.resize((larg, round(im.height * larg / im.width)), Image.LANCZOS))
+        films.append(ecrans)
+        print(scene, len(ecrans), "images")
+    haut = films[0][0].height
+    masque = Image.new("L", (larg * 2, haut * 2), 0)
+    ImageDraw.Draw(masque).rounded_rectangle((0, 0, larg * 2 - 1, haut * 2 - 1), 40, fill=255)
+    masque = masque.resize((larg, haut), Image.LANCZOS)
+    images, durees = [], []
+    for k in range(max(map(len, films))):
+        cadre = Image.new("RGB", (len(films) * (larg + marge) + marge, haut + 2 * marge), "#E9E1D3")
+        for i, film in enumerate(films):
+            cadre.paste(film[min(k, len(film) - 1)], (marge + i * (larg + marge), marge), masque)
+        # Une image identique à la précédente l'allonge, sans rien peser.
+        if images and images[-1].tobytes() == cadre.tobytes():
+            durees[-1] += pas
+        else:
+            images.append(cadre)
+            durees.append(pas)
+    durees[-1] += 1200
+    ecrire(nom, images, durees, qualite)
+
+
+def jauge(dossier):
+    cote_a_cote(dossier, ("jauge_wuertluck", "jauge_wuertmix", "jauge_wuertplaz"),
+                "lux_goutte_tous_les_jeux.webp", 330, 55)
+
+
+def ouerwuert(dossier):
+    cote_a_cote(dossier, ("ouerwuert_glisser", "ouerwuert_repondre"),
+                "lux_ouerwuert_mots_relies.webp", 420, 62)
+
+
+{"partage": partage, "voyage": voyage, "jauge": jauge, "ouerwuert": ouerwuert}[sys.argv[1]](sys.argv[2])

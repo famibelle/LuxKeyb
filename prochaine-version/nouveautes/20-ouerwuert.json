@@ -1,0 +1,102 @@
+{
+  "branche": "claude/project-thread-x3ly98 (PR #45, qui contient la #44)",
+  "points": [
+    {
+      "section": "nouveautes",
+      "fr": {
+        "titre": "Ouerwuert vous montre qui dit quoi",
+        "texte": "une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans la traduction. Touchez un mot français, et le mot luxembourgeois s'éclaire à son tour. Les mots se répondent quand l'application est en français, en luxembourgeois ou en portugais."
+      },
+      "en": {
+        "titre": "Ouerwuert shows you which word is which",
+        "texte": "Once you have found the sentence, tap a word: its match lights up in the French translation, and the other way round. This works when the app is in French, Luxembourgish or Portuguese."
+      },
+      "de": {
+        "titre": "Ouerwuert zeigt, welches Wort was bedeutet",
+        "texte": "Haben Sie den Satz gefunden, tippen Sie auf ein Wort: Seine Entsprechung leuchtet in der französischen Übersetzung auf, und umgekehrt. Das geht, wenn die App auf Französisch, Luxemburgisch oder Portugiesisch eingestellt ist."
+      },
+      "pt": {
+        "titre": "O Ouerwuert mostra que palavra diz o quê",
+        "texte": "Depois de encontrar a frase, toque numa palavra: a equivalente ilumina-se na tradução francesa, e vice-versa. Funciona quando a aplicação está em francês, luxemburguês ou português."
+      }
+    },
+    {
+      "section": "nouveautes",
+      "fr": {
+        "titre": "Glissez les mots à leur place",
+        "texte": "dans Ouerwuert, posez un mot du doigt dans la case de votre choix, ou échangez deux mots déjà posés. Les toucher un à un marche toujours."
+      },
+      "en": {
+        "titre": "Drag words into place",
+        "texte": "In Ouerwuert, drop a word into the space you want, or swap two words you have already placed. Tapping them one by one still works."
+      },
+      "de": {
+        "titre": "Ziehen Sie die Wörter an ihren Platz",
+        "texte": "In Ouerwuert legen Sie ein Wort mit dem Finger auf den gewünschten Platz oder tauschen zwei gelegte Wörter. Sie nacheinander anzutippen, geht weiterhin."
+      },
+      "pt": {
+        "titre": "Arraste as palavras para o lugar certo",
+        "texte": "No Ouerwuert, pouse uma palavra com o dedo no lugar que quiser, ou troque duas palavras já colocadas. Tocar nelas uma a uma continua a funcionar."
+      }
+    },
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "La phrase suivante arrive toute seule",
+        "texte": "après une phrase trouvée dans Ouerwuert, vous avez 20 secondes pour la relire. Toucher un mot ou réécouter la phrase relance le compte."
+      },
+      "en": {
+        "titre": "The next sentence comes by itself",
+        "texte": "After you find a sentence in Ouerwuert, you have 20 seconds to read it again. Listening to it again restarts the count."
+      },
+      "de": {
+        "titre": "Der nächste Satz kommt von selbst",
+        "texte": "Nach einem gefundenen Satz in Ouerwuert haben Sie 20 Sekunden, um ihn noch einmal zu lesen. Wenn Sie ihn erneut anhören, beginnt die Zeit von vorn."
+      },
+      "pt": {
+        "titre": "A frase seguinte chega sozinha",
+        "texte": "Depois de encontrar uma frase no Ouerwuert, tem 20 segundos para a reler. Tocar numa palavra ou voltar a ouvir a frase recomeça a contagem."
+      }
+    },
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Vous voyez le son arriver",
+        "texte": "quand la connexion est lente, le bouton d'écoute d'Ouerwuert se remplit pendant le chargement."
+      },
+      "en": {
+        "titre": "See the sound loading",
+        "texte": "When your connection is slow, the listen button in Ouerwuert fills up while the sound loads."
+      },
+      "de": {
+        "titre": "Sie sehen, wie der Ton lädt",
+        "texte": "Bei langsamer Verbindung füllt sich die Anhören-Taste in Ouerwuert, während der Ton lädt."
+      },
+      "pt": {
+        "titre": "Veja o som a chegar",
+        "texte": "Quando a ligação é lenta, o botão de ouvir do Ouerwuert enche-se enquanto o som carrega."
+      }
+    }
+  ],
+  "images": [
+    {
+      "image": "Screenshots/lux_ouerwuert_mots_relies.webp",
+      "fr": {
+        "alt": "Deux écrans d'Ouerwuert côte à côte. 1. À gauche, un doigt glisse « Aarbecht » puis « Freed » dans leurs cases, touche les autres mots, et la phrase « Hien huet vill Freed u senger Aarbecht. » passe au vert. 2. À droite, la phrase et sa traduction, « Il prend beaucoup de plaisir à son travail. » : toucher « Freed » éclaire « plaisir », toucher « beaucoup » éclaire « vill », toucher « Aarbecht » éclaire « travail ». Le bouton « Phrase suivante » se remplit peu à peu et compte à rebours depuis 20 secondes.",
+        "legende": "À gauche, on glisse les mots. À droite, on en touche un et son équivalent s'éclaire."
+      },
+      "en": {
+        "alt": "Two Ouerwuert screens side by side, with the app in French. 1. On the left, a finger drags “Aarbecht” (work), then “Freed” (pleasure) into place, taps the other words, and the sentence “Hien huet vill Freed u senger Aarbecht.” turns green. 2. On the right, the sentence and its French translation, meaning “He takes great pleasure in his work.”: tapping “Freed” lights up “plaisir”, tapping “beaucoup” lights up “vill”, tapping “Aarbecht” lights up “travail”. The button for the next sentence slowly fills up, counting down from 20 seconds.",
+        "legende": "On the left, drag the words. On the right, tap one and its match lights up."
+      },
+      "de": {
+        "alt": "Zwei Bildschirme von Ouerwuert nebeneinander, App auf Französisch. 1. Links zieht ein Finger „Aarbecht“ (Arbeit), dann „Freed“ (Freude) an ihren Platz, tippt die anderen Wörter an, und der Satz „Hien huet vill Freed u senger Aarbecht.“ wird grün. 2. Rechts der Satz und seine französische Übersetzung, auf Deutsch: Er hat viel Freude an seiner Arbeit. Ein Tippen auf „Freed“ lässt „plaisir“ aufleuchten, auf „beaucoup“ „vill“ und auf „Aarbecht“ „travail“. Die Taste für den nächsten Satz füllt sich nach und nach, ab 20 Sekunden rückwärts.",
+        "legende": "Links zieht man die Wörter. Rechts tippt man eines an, und seine Entsprechung leuchtet auf."
+      },
+      "pt": {
+        "alt": "Dois ecrãs do Ouerwuert lado a lado, com a aplicação em francês. 1. À esquerda, um dedo arrasta «Aarbecht» (trabalho) e depois «Freed» (prazer) para o seu lugar, toca nas outras palavras, e a frase «Hien huet vill Freed u senger Aarbecht.» fica verde. 2. À direita, a frase e a tradução francesa, que significa: ele tem muito prazer no seu trabalho. Tocar em «Freed» ilumina «plaisir», tocar em «beaucoup» ilumina «vill», tocar em «Aarbecht» ilumina «travail». O botão da frase seguinte enche-se aos poucos, a contar de 20 segundos para trás.",
+        "legende": "À esquerda, arrastam-se as palavras. À direita, toca-se numa e a equivalente ilumina-se."
+      }
+    }
+  ]
+}

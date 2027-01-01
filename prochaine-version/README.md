@@ -9,6 +9,8 @@ publie la version aussitôt.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
+| `10-jauge-gouttes` | `claude/upbeat-cray-4va064` | oui, à relire par Medhi | animée |
+| `20-ouerwuert` | `claude/project-thread-x3ly98` (PR #45, qui contient la #44) | oui, à relire par Medhi | animée |
 | `30-partage-carte` | `main` (PR #42) | oui | animée |
 | `40-aide-icone` | `claude/modest-babbage-y8b863` | oui | sans |
 | `50-voyage` | `claude/epic-mayer-buf33t` | oui, français validé par Medhi | animée |
@@ -17,7 +19,15 @@ publie la version aussitôt.
 La secousse par saison (84.4.0), le bouton « Passer » d'Ouerwuert (84.5.0) et les
 feux d'artifice (84.6.0) n'y sont pas : ils sont entrés dans `main` avec leur propre version. Le partage d'une
 carte y était déjà : ces versions le livrent sans l'annoncer, la fiche `30`
-l'annoncera. Les deux branches restantes se fusionnent sans conflit.
+l'annoncera.
+
+Les quatre branches du tableau ont été fusionnées ensemble, pour essai, le
+1er janvier 2027 : un seul conflit, `50-voyage.json` (garder celle d'ici). La
+jauge touche les neuf jeux et la goutte avance l'horloge d'un test d'Ouerwuert :
+appliquer `apres-fusion.patch` une fois les deux branches réunies.
+
+Numéro proposé : **85.0.0**. Une pièce commune à tous les jeux monte le premier
+nombre d'un cran, une seule fois, quel que soit le nombre de jeux touchés.
 
 À savoir :
 
@@ -55,7 +65,8 @@ python prochaine-version/assembler.py verifier
 
 ## Le jour de la version
 
-1. Sur une branche partie de `main`, fusionner les branches du tableau.
+1. Sur une branche partie de `main`, fusionner les branches du tableau, puis
+   `git apply prochaine-version/apres-fusion.patch`.
 2. Lancer toute la suite : `./gradlew testDebugUnitTest --rerun`.
 3. `python prochaine-version/assembler.py version X.Y.Z` écrit le CHANGELOG et
    `build.gradle`. Une entrée du même numéro venue d'une branche est remplacée.
@@ -65,4 +76,5 @@ python prochaine-version/assembler.py verifier
 6. Supprimer les fiches publiées. Le reste suit la skill `publierVersion`
    (suivi du build, AAB pour la Play Console).
 
-`visuels/` contient de quoi refaire les animations du partage et du voyage.
+`visuels/` contient de quoi refaire toutes les animations : partage, voyage,
+jauge et Ouerwuert.
