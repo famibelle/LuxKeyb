@@ -185,6 +185,7 @@ android {
             if (project.hasProperty('plancheVif')) systemProperty 'planche.vif', 'oui'
             if (project.hasProperty('plancheSecousse')) systemProperty 'planche.secousse', 'oui'
             if (project.hasProperty('plancheCortege')) systemProperty 'planche.cortege', 'oui'
+            if (project.hasProperty('plancheFeux')) systemProperty 'planche.feux', 'oui'
             if (project.hasProperty('plancheAlbum')) systemProperty 'planche.album', 'oui'
             if (project.hasProperty('plancheCarnet')) systemProperty 'planche.carnet', 'oui'
             if (project.hasProperty('plancheEchange')) systemProperty 'planche.echange', 'oui'

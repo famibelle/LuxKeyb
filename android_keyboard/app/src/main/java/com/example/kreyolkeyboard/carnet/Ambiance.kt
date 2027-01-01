@@ -8,6 +8,7 @@ import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.exp
+import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -60,8 +61,8 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
     /** Une secousse de force [force], dans ]0, 1]. */
     open fun secouer(force: Float) = Unit
 
-    /** Le décor du cortège du Buergbrennen : voir [Motif.decorDuCortege]. */
-    internal open fun installer(decor: CortegeVivant.Decor) = Unit
+    /** Le décor d'une fête qui se joue : voir [Motif.decorDeLaScene]. */
+    internal open fun installer(decor: DecorVivant) = Unit
 
     /** Fait avancer l'ambiance de [dt] secondes. */
     abstract fun avancer(dt: Float)
@@ -83,7 +84,7 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
         fun pour(souvenir: Souvenir?, zone: RectF, graine: Int, nuit: Boolean = false): Ambiance? =
             when (souvenir?.fete) {
                 Fete.NEIJOERSCHDAG -> FeuxDArtifice(zone, graine, FeuxDArtifice.NOUVEL_AN)
-                Fete.NATIONALFEIERDAG -> FeuxDArtifice(zone, graine, FeuxDArtifice.DRAPEAU)
+                Fete.NATIONALFEIERDAG -> FeuxVivants(zone, graine, nuit)
                 Fete.BUERGBRENNEN -> CortegeVivant(zone, graine, nuit)
                 Fete.SCHUEBERFOUER -> Tournoyants(zone, graine, Tournoyants.CONFETTIS)
                 Fete.CHRESCHTMAART -> Ensemble(Lumieres(zone, graine), Neige(zone, graine))
@@ -641,6 +642,109 @@ private class Lucioles(zone: RectF, graine: Int) : Ambiance(zone, graine) {
 }
 
 /**
+ * Où est la boîte du paysage sur la carte ([x], [y] et [echelle], en unités
+ * de carte), la fenêtre dans cette boîte, et le [second] décor de la scène,
+ * `null` tant qu'il n'est pas rendu : voir [Motif.decorDeLaScene].
+ */
+internal class DecorVivant(val x: Float, val y: Float, val echelle: Float, val boite: RectF,
+                           val lieu: Lieu?, val second: () -> android.graphics.Bitmap?)
+
+/**
+ * Le feu d'artifice de la Fête nationale, vivant : une fusée toutes les
+ * secondes et quart environ, qui éclate là où le lieu laisse du ciel. Les
+ * étincelles retombent vers le vrai bas, et une secousse tire le bouquet.
+ */
+internal class FeuxVivants(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, graine) {
+
+    private val feux = Feux(nuit)
+    private var decor = DecorVivant(zone.left, zone.top, largeur / 100f, RectF(0f, 0f, 100f, hauteur * 100f / largeur), null) { null }
+    private var ciel: Feux.Ciel? = null
+    private val fusees = ArrayList<Feux.Fusee>()
+    private var temps = 0f
+    private var prochaine = 0f
+    private var tir = 0
+    private var bouquet = 0
+    private var basX = 0f
+    private var basY = 1f
+    private var viseX = 0f
+    private var viseY = 1f
+    private var glisseX = 0f
+    private var glisseY = 0f
+
+    override fun installer(decor: DecorVivant) {
+        this.decor = decor
+        ciel = null
+    }
+
+    override fun orienter(basX: Float, basY: Float) {
+        val m = sqrt(basX * basX + basY * basY).coerceAtMost(1f)
+        viseX = basX
+        // À plat, les étincelles retombent quand même, doucement.
+        viseY = basY + 0.35f * (1f - m)
+    }
+
+    override fun secouer(force: Float) {
+        if (bouquet > 0) return
+        bouquet = BOUQUET
+        prochaine = min(prochaine, temps)
+    }
+
+    private fun lancer(places: List<FloatArray>) {
+        // Le drapeau d'abord, et souvent ; jamais deux fois de suite au même endroit.
+        val (sorte, ton) = PROGRAMME[tir % PROGRAMME.size]
+        val e = places[(tir * 2 + tir / places.size) % places.size]
+        fusees += Feux.Fusee(prochaine, e[0] + (hasard() - 0.5f) * 5f, e[1] + (hasard() - 0.5f) * 4f,
+            (if (sorte == Feux.Sorte.DRAPEAU) 18f else 15f) + hasard() * 4f, sorte, ton, (hasard() * 997f).toInt())
+        tir++
+        if (bouquet > 0) {
+            bouquet--
+            // Assez espacées pour que leurs lueurs ne clignotent jamais.
+            prochaine += 0.42f
+        } else {
+            prochaine += 1.1f + hasard() * 0.45f
+        }
+    }
+
+    override fun avancer(dt: Float) {
+        temps += dt
+        val k = (dt * 5f).coerceAtMost(1f)
+        basX += (viseX - basX) * k
+        basY += (viseY - basY) * k
+        // Le bouquet fait aussi pleuvoir les confettis plus vite.
+        val chute = CHUTE * dt * if (bouquet > 0) 2.5f else 1f
+        glisseX += basX * chute
+        glisseY += basY * chute
+        fusees.removeAll { it.finie(temps) }
+        val places = ciel?.places ?: return
+        while (prochaine <= temps) lancer(places)
+    }
+
+    override fun dessiner(c: Canvas, p: Paint) {
+        val devant = decor.second()
+        if (devant == null) return
+        val ici = ciel ?: Feux.ciel(devant, decor.boite).also {
+            ciel = it
+            // La carte s'ouvre sur une première fusée déjà en l'air.
+            prochaine = temps - Feux.MONTEE * 0.6f
+        }
+        c.save()
+        c.translate(decor.x, decor.y)
+        c.scale(decor.echelle, decor.echelle)
+        feux.peindre(c, ici, devant, decor.boite, temps, fusees, basX, basY, glisseX, glisseY)
+        c.restore()
+    }
+
+    private companion object {
+        const val BOUQUET = 6
+        const val CHUTE = 9f
+        val PROGRAMME = arrayOf(
+            Feux.Sorte.DRAPEAU to Feux.BLANC, Feux.Sorte.PIVOINE to Feux.ROUGE, Feux.Sorte.SAULE to Feux.OR,
+            Feux.Sorte.PIVOINE to Feux.BLEU, Feux.Sorte.DRAPEAU to Feux.BLANC, Feux.Sorte.PIVOINE to Feux.BLANC,
+            Feux.Sorte.PIVOINE to Feux.ROUGE)
+    }
+}
+
+/**
  * Le cortège du Buergbrennen, vivant : il avance, et le printemps avec lui.
  *
  * La traversée prend une vingtaine de secondes. L'hiver ne revient pas : le
@@ -650,16 +754,8 @@ private class Lucioles(zone: RectF, graine: Int) : Ambiance(zone, graine) {
  */
 internal class CortegeVivant(zone: RectF, graine: Int, private val nuit: Boolean) : Ambiance(zone, graine) {
 
-    /**
-     * Où est la boîte du paysage sur la carte (son coin et son échelle, en
-     * unités de carte), la fenêtre dans cette boîte, et le décor de printemps,
-     * `null` tant qu'il n'est pas rendu.
-     */
-    class Decor(val x: Float, val y: Float, val echelle: Float, val boite: RectF,
-                val lieu: Lieu?, val printemps: () -> android.graphics.Bitmap?)
-
     private var cortege = Cortege(nuit)
-    private var decor = Decor(zone.left, zone.top, largeur / 100f, RectF(), null) { null }
+    private var decor = DecorVivant(zone.left, zone.top, largeur / 100f, RectF(), null) { null }
     private var temps = 0f
     private var chemin = Cortege.DEPART
     private var ardeur = 0f
@@ -667,7 +763,7 @@ internal class CortegeVivant(zone: RectF, graine: Int, private val nuit: Boolean
     private var penche = 0f
     private var pencheVise = 0f
 
-    override fun installer(decor: Decor) {
+    override fun installer(decor: DecorVivant) {
         this.decor = decor
         cortege = Cortege(nuit, decor.lieu)
     }
@@ -694,7 +790,7 @@ internal class CortegeVivant(zone: RectF, graine: Int, private val nuit: Boolean
         c.save()
         c.translate(decor.x, decor.y)
         c.scale(decor.echelle, decor.echelle)
-        cortege.peindre(c, decor.printemps(), decor.boite, Cortege.Instant(temps, chemin, elan, penche))
+        cortege.peindre(c, decor.second(), decor.boite, Cortege.Instant(temps, chemin, elan, penche))
         c.restore()
     }
 }
@@ -836,9 +932,6 @@ private class FeuxDArtifice(zone: RectF, graine: Int, private val couleurs: IntA
 
         /** Or et blanc pour le Nouvel An. */
         val NOUVEL_AN = intArrayOf(0xFFFFD54F.toInt(), 0xFFFFFFFF.toInt(), 0xFFFFB300.toInt())
-
-        /** Les couleurs du drapeau pour la Fête nationale : rouge, blanc, bleu clair. */
-        val DRAPEAU = intArrayOf(0xFFED2939.toInt(), 0xFFFFFFFF.toInt(), 0xFF00A1DE.toInt())
     }
 }
 

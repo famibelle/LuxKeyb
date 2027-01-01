@@ -354,25 +354,53 @@ object Paysages {
      * fois, et deux cartes gagnées le même hiver partagent toujours leur rendu.
      */
     fun image(lieu: Lieu, heure: Heure, teinte: Float?, largeurPx: Int, hauteurPx: Int,
-              souvenir: Souvenir? = null, facture: Facture = Facture.VIGNETTE, cortegeVivant: Boolean = false): Bitmap? {
+              souvenir: Souvenir? = null, facture: Facture = Facture.VIGNETTE, sceneVivante: Boolean = false): Bitmap? {
         if (largeurPx <= 0 || hauteurPx <= 0) return null
-        val vivant = cortegeVivant && (souvenir?.fete == Fete.BUERGBRENNEN || souvenir === PRINTEMPS)
-        val cle = cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture) + if (vivant) SANS_CORTEGE else ""
+        val vivant = sceneVivante && (aUneScene(souvenir) || souvenir === PRINTEMPS)
+        val cle = cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture) + if (vivant) SANS_SCENE else ""
         CACHE.get(cle)?.let { if (!it.isRecycled) return it }
-        val bitmap = rendu(lieu, heure, largeurPx, hauteurPx, souvenir, facture, vivant) ?: return null
+        val bitmap = rendu(lieu, heure, largeurPx, hauteurPx, souvenir, facture, vivant) { CACHE.put(cle + MARQUE_DEVANT, it) }
+            ?: return null
         CACHE.put(cle, bitmap)
         return bitmap
+    }
+
+    /**
+     * Les fêtes qui se jouent sur la carte ouverte, avec un second décor : le
+     * cortège du Buergbrennen et son [PRINTEMPS], le feu d'artifice de la Fête
+     * nationale et son [premierPlan].
+     */
+    fun aUneScene(souvenir: Souvenir?): Boolean =
+        souvenir?.fete == Fete.BUERGBRENNEN || souvenir?.fete == Fete.NATIONALFEIERDAG
+
+    /**
+     * Le lieu de la Fête nationale et ses fanions, sans le ciel : ce qui passe
+     * devant le feu d'artifice. Rendu avec [image], et gardé à côté d'elle.
+     */
+    fun premierPlan(lieu: Lieu, heure: Heure, teinte: Float?, largeurPx: Int, hauteurPx: Int,
+                    souvenir: Souvenir, facture: Facture): Bitmap? {
+        if (largeurPx <= 0 || hauteurPx <= 0) return null
+        val cle = cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture) + SANS_SCENE
+        CACHE.get(cle + MARQUE_DEVANT)?.let { if (!it.isRecycled) return it }
+        var devant: Bitmap? = null
+        val fond = rendu(lieu, heure, largeurPx, hauteurPx, souvenir, facture, sceneVivante = true) { devant = it }
+        fond?.let { CACHE.put(cle, it) }
+        devant?.let { CACHE.put(cle + MARQUE_DEVANT, it) }
+        return devant
     }
 
     /** Le décor que le cortège du Buergbrennen fait apparaître. */
     val PRINTEMPS = Souvenir(Saison.FREIJOER, null)
 
     /**
-     * La marque, dans la clé du cache, d'un décor fait pour le cortège vivant
-     * ([CortegeVivant]) : son hiver sans cortège figé, et son [PRINTEMPS], qui
+     * La marque, dans la clé du cache, d'un décor fait pour une scène vivante
+     * ([aUneScene]) : sans cortège ni feu figés. Et celle du [PRINTEMPS], qui
      * n'est pas toujours celui des cartes de printemps ([Peintre.berge]).
      */
-    private const val SANS_CORTEGE = "_sanscortege"
+    private const val SANS_SCENE = "_sansscene"
+
+    /** La marque du [premierPlan], après celle du décor. */
+    private const val MARQUE_DEVANT = "_devant"
 
     /** Le lieu à plat, hors du cache : pour qui n'en garde qu'un dérivé ([FondDuLieu]). */
     internal fun rendreHorsCache(lieu: Lieu, heure: Heure, largeurPx: Int, hauteurPx: Int, facture: Facture): Bitmap? =
@@ -527,9 +555,14 @@ object Paysages {
         }
     }
 
-    /** Un rendu hors cache, que l'appelant garde pour lui. */
+    /**
+     * Un rendu hors cache, que l'appelant garde pour lui. Avec [sceneVivante],
+     * la scène de la fête n'y est pas peinte, et [devant] reçoit le premier
+     * plan de la Fête nationale.
+     */
     fun rendu(lieu: Lieu, heure: Heure, largeurPx: Int, hauteurPx: Int, souvenir: Souvenir? = null,
-              facture: Facture = Facture.VIGNETTE, cortegeVivant: Boolean = false): Bitmap? {
+              facture: Facture = Facture.VIGNETTE, sceneVivante: Boolean = false,
+              devant: ((Bitmap) -> Unit)? = null): Bitmap? {
         if (largeurPx <= 0 || hauteurPx <= 0) return null
         val bitmap = Bitmap.createBitmap(largeurPx, hauteurPx, Bitmap.Config.ARGB_8888)
         val c = Canvas(bitmap)
@@ -555,15 +588,31 @@ object Paysages {
         cc.scale(k[0], k[0])
         val releve = Bitmap.createBitmap(largeurPx, hauteurPx, Bitmap.Config.ALPHA_8)
         dessiner(cc, lieu, heure, ciel = false, facture = facture, echelle = k[0], releve = aLEchelle(releve, k),
-            saison = souvenir.saison, berge = cortegeVivant || souvenir.fete == Fete.BUERGBRENNEN)
+            saison = souvenir.saison, berge = souvenir.fete == Fete.BUERGBRENNEN || (sceneVivante && souvenir === PRINTEMPS))
         c.drawBitmap(calque, 0f, 0f, null)
         Habillage.appliquer(bitmap, calque, lieu, heure, souvenir, k, releve)
-        calque.recycle()
         releve.recycle()
         if (PAPIER && facture == Facture.GOUACHE) Grain.poser(bitmap)
         raviver(bitmap)
-        if (souvenir.fete == Fete.BUERGBRENNEN && !cortegeVivant) {
-            val printemps = rendu(lieu, heure, largeurPx, hauteurPx, PRINTEMPS, facture, cortegeVivant = true)
+        if (souvenir.fete == Fete.NATIONALFEIERDAG) {
+            // Le calque garde la forme du lieu et prend les couleurs finies.
+            Habillage.tendreLesFanions(calque, k)
+            Canvas(calque).drawBitmap(bitmap, 0f, 0f, Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN) })
+            if (sceneVivante) {
+                devant?.invoke(calque)
+                return bitmap
+            }
+            val boite = Cortege.boite(k, largeurPx.toFloat(), hauteurPx.toFloat())
+            val ciel = Feux.ciel(calque, boite)
+            c.save()
+            c.translate(k[1], k[2])
+            c.scale(k[0], k[0])
+            Feux(heure.rang >= 2).peindre(c, ciel, calque, boite, Feux.INSTANT_FIGE, Feux.bouquetFige(ciel))
+            c.restore()
+        }
+        calque.recycle()
+        if (souvenir.fete == Fete.BUERGBRENNEN && !sceneVivante) {
+            val printemps = rendu(lieu, heure, largeurPx, hauteurPx, PRINTEMPS, facture, sceneVivante = true)
             c.save()
             c.translate(k[1], k[2])
             c.scale(k[0], k[0])
