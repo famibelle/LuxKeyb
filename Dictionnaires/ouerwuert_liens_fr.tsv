@@ -20,7 +20,7 @@ ec47512936e3622d3a5450026058667e	Mat dengem Auto däerfs de nëmme bläifräie B
 76e02469dc1cc6de76aa8614eb6e78ac	Déi dach deng schéi rout Blus haut un	Mets donc ta jolie blouse rouge aujourd'hui !	07.0 1.1 2.2 3.3 4.5 5.4 6.67
 1847829b0308b039b92aafdabdfba961	Säin äiskale Bléck mécht de Leit Angscht	Son regard glacial fait peur aux gens.	0.0 1.2 2.1 3.3 4.5 5.6 6.4
 8d1b36dd8ed442089b6253e39d520dab	Bei dësem Bäcker kritt een och sonndes frëscht Brout	Chez ce boulanger, on peut acheter du pain frais même le dimanche.	0.0 1.1 2.2 3.45 4.3 5.9 6.ab 7.8 8.7
-ba31fae35b16ec3cab60ded39bcf41d9	De grousse Brudder huet op seng kleng Geschwëster opgepasst	Le frère aîné a gardé sa petite sœur.	0.0 1.2 2.1 3.3 48.4 5.5 6.6 7.7
+ba31fae35b16ec3cab60ded39bcf41d9	De grousse Brudder huet op seng kleng Geschwëster opgepasst	Le frère aîné a gardé ses petits frères et sœurs.	0.0 1.2 2.1 3.3 48.4 5.5 6.6 7.789
 fa9b1692aecb5f64e45151903e02149d	Den Zänndokter huet mer eng Bréck agesat	Le dentiste m'a posé un bridge.	0.0 1.1 2.3 3.2 4.5 5.6 6.4
 89caf88e9f0fb342115fb0393de6c2ab	Mäi Mann ësst mueres am léifsten e Bréitchen	Le matin, mon mari mange un petit pain de préférence.	0.2 1.3 2.4 3.01 45.89 6.5 7.67
 8e9d953b6b43a834aac293151b9d98e9	Déi nei Ausgab vum Buch ass scho vergraff	La nouvelle édition du livre est déjà épuisée.	0.0 1.1 2.2 3.3 4.4 5.5 6.6 7.7
@@ -67,7 +67,6 @@ acb0ec7bcfedd12bf7bcddec6e395a1f	Dee Stopp passt perfekt op dës Fläsch	Ce bouc
 266454771aef60bc41eb0a36d92c3ba7	Mir hu mengem Papp Brëtelle fir de Gebuertsdag geschenkt	Nous avons offert des bretelles à mon père pour son anniversaire.	0.0 1.1 2.56 3.7 4.4 5.8 6.9 7.a 8.2
 707c377a75c09b0ebd6088d16e23898f	Déi rout Punkten am Gesiicht komme vun enger Allergie	Les boutons rouges sur le visage sont dus à une allergie.	0.0 1.2 2.1 3.34 4.5 56.678 7.9 8.a
 f947a2a01b42bef008b9173688178be5	Muer gëtt et bis zwee Grad ënner null	Demain, il fera jusqu’à deux degrés en dessous de zéro.	0.0 1.2 2.1 3.34 4.5 5.6 6.789 7.a
-33af950539863749f80f4b709dd9fcb6	Mäi Grousspapp krut e kënschtlechen Ausgang gemaach	Mon grand-père a eu un orifice artificiel.	0.0 1.1 26.23 3.4 4.6 5.5
 f2834ef2fc35fbdd9a3bd47fe9b8db32	Eis Famill ass enk mat dëser Géigend verbonnen	Notre famille est étroitement liée à cette région.	0.0 1.1 2.2 3.3 4.5 5.6 6.7 7.4
 fdca5ecb5eaac6971b1f3997ff9383e8	All eis Deegwuere ginn op der Hand gemaach	Toutes nos pâtes sont faites à la main.	0.0 1.1 2.2 3.3 4.5 5.6 6.7 7.4
 f083a41f9045298da054e8c8a47253fa	Mir hu kee grafft Salz méi am Haus	Nous n’avons plus de gros sel à la maison.	0.0 1.2 25.134 3.5 4.6 6.78 7.9
@@ -112,7 +111,6 @@ a283fe13115847448304ea323328541c	All Kand krut e schéine roude Loftballon gesch
 ece72d9d4843d6219466fcb5d4809746	De Papp kënnt grad vun der Nuecht	Le père rentre tout juste du service de nuit.	0.0 1.1 2.2 3.34 45.5 6.678
 767e95e79f40b98228cf5dc08a37624d	Mir wiisst ëmmer e Buuscht op der Nues	J’ai toujours un poil qui pousse sur le nez.	0.0 1.6 2.2 3.3 4.4 5.7 6.8 7.9
 56b71362c9164fa23116732ef082caee	Mir haten dëst Joer e kalen a verreenten Oktober	Nous avons eu un octobre froid et pluvieux cette année.	0.0 1.12 2.8 3.9 4.3 5.5 6.6 7.7 8.4
-1a58538723241502636d842667348c6f	Mäi Bopi drénkt all Owend eng Drëpp	Mon grand-père boit une eau-de-vie tous les soirs.	0.0 1.1 2.2 3.56 4.7 5.3 6.4
 71026f8ce658597edf996451207ebf31	Mäi Papp ësst keng Schmier ouni Botter	Mon père ne mange pas de tartine sans beurre.	0.0 1.1 2.3 3.245 4.6 5.7 6.8
 72a0f8d91c95af9642de66294957853f	Eng Bipap-Maschinn hëlleft dem Patient ootmen	Un ventilateur BIPAP aide le patient à respirer.	0.0 1.12 2.3 3.4 4.5 5.67
 b59f225f611555caaa35b57174b85fa1	Nom Patt si mer all zesummen iesse gaangen	Après le pot, nous sommes tous allés manger ensemble.	0.01 1.2 2.4 3.3 4.5 5.8 6.7 7.6
@@ -132,7 +130,6 @@ e827aac91cd40f12a416a9e5f3b08a6a	Du muss dee Saz am iwwerdroene Sënn verstoen	I
 efc8ce6f83738056ab25171564e08502	Deng brong Schong passen net bei däi Kostüm	Tes chaussures marron ne vont pas avec ton costume.	0.0 1.2 2.1 3.4 4.35 5.6 6.7 7.8
 2c5d636a380351dbd1cade8e128b04b7	Hien huet seng Schong an engem Joer ausgelaatscht	Il a complètement usé ses chaussures en un an.	0.0 1.1 2.4 3.5 4.6 5.7 6.8 7.23
 9348e4764ca29d2ca1ebbafd6e135f99	Mäi beschte Kolleeg sëtzt an der Schoul niewent mir	Mon meilleur copain est assis à côté de moi à l’école.	0.0 1.1 2.2 3.34 4.9 5.a 6.b 7.567 8.8
-f74d04859f916acf841d822238f8d0db	Eisem Noper seng Kanner si richteg Schwäin	Les enfants de notre voisin sont de vrais sagouins !	0.3 1.4 2.2 3.1 4.5 5.7 6.8
 0f27089c44ba770510a8e1487c66e5f8	Meng Schwëster ass zënter Kuerzem Inspektesch bei der Police	Ma sœur est récemment devenue inspectrice de police.	0.0 1.1 2.24 34.3 5.5 67.6 8.7
 630280ab1893059ce5c78db1f24107e0	Mir brauchen en neie Stänner fir eise Sonneprabbeli	Nous avons besoin d’un nouveau pied pour notre parasol.	0.0 1.123 2.4 3.5 4.6 5.7 6.8 7.9
 7909213afb30890918c210120a136e92	Mir gefält deem Auteur seng Sprooch besonnesch gutt	J’apprécie particulièrement le style de cet auteur.	0.0 17.1 2.6 3.7 4.5 5.4 6.2
@@ -180,7 +177,6 @@ deeb93fa436808ccd19ee4561ee9de96	Ech kafe mäi Kraidertéi ëmmer an der Apdikt	
 93f40d64ecebbb88444b45d2b1064450	Den Apel fält net wäit vum Bam	La pomme ne tombe jamais loin de l’arbre.	0.0 1.1 2.3 3.24 4.5 5.67 6.8
 d1267fac8d022ea118511ed75b58e155	Ech schneiden ëmmer en Apel a meng Andéiwenzalot	Je coupe toujours une pomme dans ma salade d’endives.	0.0 1.1 2.2 3.3 4.4 5.5 6.6 7.789
 ed5da285e4013c614fde36caf32841eb	Ech drénke mäin Aperitif am léifste mat Äis	J'aime bien boire mon apéritif avec des glaçons.	0.0 1.3 2.4 3.5 45.12 6.6 7.8
-bc177a29566cf61fc9b40f6ace8e03bf	Ech géif nawell e klengen Gin als Aperitif drénken	Je prendrais bien un petit gin comme apéritif.	0.0 18.1 2.2 3.3 4.4 5.5 6.6 7.7
 b9b6dc227a535d8b23822a6a3080c515	Ech hunn en Artikel iwwer deen ale Goethe geschriwwen	J’ai écrit un article sur le vieux Goethe.	0.0 1.1 2.3 3.4 4.5 5.6 6.7 7.8 8.2
 cd2c7ae864f1f132c5ad63ba172fd22f	An eiser Klass ass eng gutt Atmosphär	Il y a une bonne ambiance dans notre classe.	0.6 1.7 2.8 3.012 4.3 5.4 6.5
 a60f8a1b4cf5aa40894fe2bef58bccd9	Den ale Mann ass un enger Attack gestuerwen	Le vieil homme est mort d'un infarctus.	0.0 1.1 2.2 3.3 4.5 5.6 6.7 7.4
@@ -226,7 +222,6 @@ e29fb774781010f31b5a947255ad1384	Ech hunn déi lescht Deeg richteg geakert	J’a
 69ed0ffdfdd17f393378199128018827	Ech loosse mech net ënner Drock setzen	Je ne me laisse pas mettre sous pression.	0.0 1.3 2.2 3.14 4.6 5.7 6.5
 d6d8940341a8620929290c4651f5fe96	Den Dësch steet am Fong vum Sall	La table est au fond de la salle.	0.0 1.1 2.2 3.3 4.4 5.56 6.7
 8b5607424c941c29b938ee96fa2718ed	An der zweeter Hallschent huet eis Ekipp egaliséiert	Notre équipe a égalisé à la deuxième période.	0.4 1.5 2.6 3.7 4.2 5.0 6.1 7.3
-eea2d27761166f91be61bc3f7a796f9a	De CovidCheck gëtt an der Entrée vum Restaurant gemaach	Le CovidCheck est effectué à l’entrée du restaurant.	0.0 1.1 2.2 3.4 4.5 5.6 6.7 7.8 8.3
 04ae5eda6e55ec7fb18a0fedfb68c6a5	Mir hu muer eng grouss Etapp virun eis	Une grande étape nous attend demain.	07.3 16.4 2.5 3.0 4.1 5.2
 589696aa390190c4467e97cf47b3cd07	Dee Film ass vun enger Trivialitéit sonnergläichen	Ce film est d'une trivialité sans pareille !	0.0 1.1 2.2 3.3 4.4 5.5 6.67
 a4548d47e9cd490a9d3f91d1adf41e64	Ech setze kee Fouss an dat schmuddelegt Lokal	Je ne mettrai pas les pieds dans ce local crade.	0.0 1.2 2.134 3.5 4.6 5.7 6.9 7.8
@@ -245,7 +240,6 @@ a3464805a114e8156fd7121ac2332379	Gewalt fënnt een an alle Schichte vun der Gese
 02197968eebc5e5dc36041300b759cc8	Den iwwerdriwwene Gebrauch vu Medikamenter schuet der Gesondheet	L'usage excessif de médicaments nuit à la santé.	0.0 1.2 2.1 3.3 4.4 5.5 6.67 7.8
 17a99f21dbc90a5ca83a324962cb4f67	Meng Gripp huet fënnef Woche laang geschleeft	Ma grippe a traîné pendant cinq semaines.	0.0 1.1 2.2 3.5 4.6 5.4 6.3
 ccce16d570dbafd9059bc29a65115617	Fir seng Gréisst huet dee Jong extreem laang Äerm	Par rapport à sa taille, ce garçon a des bras extrêmement longs.	0.012 1.3 2.4 3.7 4.5 5.6 6.a 7.b 8.9
-841a50a2f115c9ef5d235448bd45164e	Déi al Vulleschäich am Guichet war alt erëm granzeg	L'épouvantail au guichet était à nouveau de mauvais poil !	0.0 2.1 3.2 4.3 5.4 67.56 8.789
 296c55ac0a6a524004397272970a2f25	Deen Handel ass mat kengem Risk verbonnen	Cette affaire ne comporte aucun risque.	0.0 1.1 236.3 4.4 5.5
 3c8b36970ffe8537889fc927489902f9	Wat huet dat Haus eng elle Fassad	La façade de cette maison est vraiment laide !	0.6 2.3 3.4 4.0 5.7 6.1
 ae26e6df37f3e8e0bd9e4bb0d769d1ce	Fir meng Hochzäit dinn ech e schluetwäisst Hiem un	Pour mon mariage, je mets une chemise blanche.	0.0 1.1 2.2 38.4 4.3 5.5 6.7 7.6
@@ -343,9 +337,7 @@ c709eaae14297988d20652a986055a1a	Et ass kee Spruddel méi an der Limonad	Il n’
 39579808cae6213bb60b06f2c310fd57	Ech hunn dee Stouss Dossieren elo just gesënnert	Je viens de trier cette pile de dossiers.	0.0 2.4 3.5 4.67 56.12 7.3
 4865fdc354c30b40ae5cdcd4ef69f528	Huel der e Stull a setz dech bei eis	Prends une chaise et installe-toi avec nous !	01.0 2.1 3.2 4.3 56.4 7.5 8.6
 57afbce122aa52caa9fc9378fe3c746f	Mat dengem Gefréckels fäls de nach vum Stull	Avec tes gesticulations, tu vas finir par tomber de ta chaise !	0.0 1.1 2.2 35.4567 4.3 6.89 7.a
-95b56534073557703e810063c7a56f8d	Ech erwächen all Muere mat engem Stänner	Je me réveille tous les matins avec la gaule.	0.0 1.12 23.345 4.6 5.7 6.8
 a3f92064f26590a300f8eb3ad0bf8ccc	Virun der Post steet e Stänner fir Vëloen	Il y a un râtelier à vélos devant la poste.	0.7 1.8 2.9 3.012 4.3 5.4 6.5 7.6
-e6e578838232b24410570e74401ad4ad	Dee Sänger huet eng versoffe Stëmm	Ce chanteur a une voix d’ivrogne.	0.0 1.1 2.2 3.3 4.56 5.4
 6766907c4639ba1bedd2b9fa262647bf	Am Summer doen ech gär faarweg Bermudashorten un	En été, j'aime porter des bermudas colorés.	0.0 1.1 27.4 3.2 4.3 5.7 6.56
 a90db7f3bbf996d28d38077f2a9ded96	Hatt huet gëschter am Supermarché zwou Friséeë kaaft	Elle a acheté deux chicorées frisées au supermarché hier.	0.0 1.1 2.8 3.6 4.7 5.3 6.45 7.2
 a8455d1e311775aa56c08c3ea01d7af9	Vun där anerer Säit ass net vill ze erwaarden	Il n'y a pas grand-chose à espérer de leur part.	0.8 1.9 3.a 4.23 56.145 7.6 8.7
@@ -366,7 +358,6 @@ c688ea981aec26233c228f03b41ada6e	Op allgemenge Wonsch spille mer elo eng Walz	À
 15612682197783375b42b6d5da8587e3	Ech krut vill Steng an de Wee gehäit	On m'a mis beaucoup de bâtons dans les roues.	0.1 1.2 2.4 3.6 4.7 5.8 6.9 7.3
 1c391ff9720d9efe1944ac3b3e0f46d8	Meng Agentin huet déi perfekt Wunneng fir mech fonnt	Mon agente a trouvé l’appartement parfait pour moi !	0.0 1.1 2.2 3.4 4.6 5.5 6.7 7.8 8.3
 8b29e04ca291240ef8bc145321c3e2af	Hien ass um hënneschte Wupp vu senger Klass	Il est le dernier de sa classe.	0.0 1.1 2.2 34.3 5.4 6.5 7.6
-273ed542bbb90b4b441b265e951bad18	Nom Iesse maachen ech ëmmer eng Zigarett un	Après le repas, j’allume toujours une cigarette.	0.01 1.2 27.4 3.3 4.5 5.6 6.7
 d66984437ce6a316d7555d4e359bf1b0	Fir dëse Cocktail brauch een eng Zitroun	Pour ce cocktail, on a besoin d’un citron.	0.0 1.1 2.2 3.456 4.3 5.7 6.8
 d0f819b04a84f9159c1ed2e3685033b0	Ech maachen ëmmer dräi Läffelen Zocker a mäi Kaffi	J'ajoute toujours trois cuillères de sucre à mon café.	0.0 1.1 2.2 3.3 4.4 5.6 6.7 7.8 8.9
 e7944918f1f21021df44b3c7745e009b	De Mëtteg gëtt et Zong mat bronger Zooss	À midi, il y aura de la langue à la sauce brune.	01.01 2.34 3.2 4.7 5.8 6.b 7.9a
@@ -386,7 +377,6 @@ e960b59633aadefab32de797af81dedb	Ech kann deng politesch Astellung leider net de
 218a55d2336c340cec733e44bc8ce7ee	Op ville Plagë kann een Jetskie stonneweis lounen	Sur de nombreuses plages, on peut louer des jet-skis ponctuellement.	0.0 1.12 2.3 3.5 4.4 5.78 6.9 7.6
 e6931fb9a1674ba4a2f021c0910e6a3a	Mir musse Kontakt mat der Ambassade ophuelen	Il faut que nous contactions l'ambassade.	0.3 1.012 26.4 4.5 5.6
 f73d4899711cb80491a2a29bb2fc41b3	De Wels kann een op vill verschidde Manéiere preparéieren	Il y a beaucoup de façons différentes de préparer le silure.	0.9 1.a 2.0 4.7 5.34 6.6 7.5 8.8
-c9b5b2ffbb9a64190a7a8da894e5cfc9	Wéi kann eng Partei nëmmen esou réckstänneg Iddie vertrieden	Comment un parti peut-il promouvoir des idées aussi réactionnaires ?	0.0 1.3 2.1 3.2 5.7 6.8 7.56 8.4
 719f84a9c6933d4723299c1d0de1328f	Ech muss heiansdo sonndes oder op engem Feierdag schaffen	Je dois parfois travailler le dimanche ou les jours fériés.	0.0 1.1 2.2 3.45 4.6 67.789 8.3
 70d410ea0415aa1cd5ff7aaad7104dae	Ech wollt nach ëmmer mat Kanner schaffen	J'ai toujours voulu travailler avec des enfants.	0.0 1.13 23.2 4.5 5.67 6.4
 0bff026f07c73ec6f6cfabe2c499bce3	Ënner deene Konditioune kann ech net schaffen	Je ne peux pas travailler dans ces conditions !	0.5 1.6 2.7 3.2 4.0 5.13 6.4
@@ -428,7 +418,6 @@ da83434a93509393c610fd5cfbc7677b	Seng Applikatioun ass mat enger Primm belount g
 e9dd597d0c2a5c8894236459329ee125	Si war laang Zäit Assistentin bei engem renomméierte Professer	Elle a été longtemps assistante auprès d’un professeur renommé.	0.0 1.12 23.3 4.4 5.5 6.67 7.9 8.8
 f269c80baa288ffadb7e48ef25e32f64	Bei deenen neie Fotoapparate geet d'Astellung automatesch	Sur ces nouveaux appareils photo, le réglage se fait automatiquement.	0.0 1.1 2.2 3.34 4.78 5.56 6.9
 421f65b34863925dcb087932d94700bd	Aus deem schmächtege Kärelchen ass e richtegen Athleet ginn	Ce petit gars frêle est devenu un vrai athlète.	1.0 2.3 3.12 4.4 5.6 6.7 7.8 8.5
-360e741a6f821e9118146076a589223a	Bei enger Attack op e Geldtransporter si Leit ëmkomm	Une attaque contre un véhicule de transport de fonds a fait des morts.	1.0 2.1 3.2 4.3 5.45678 678.9abc
 c587353fbc37d603db86909d75956f3b	De Riedner huet den Auditoire mat sengen Argumenter iwwerzeegt	L'orateur a convaincu l'auditoire avec ses arguments.	0.0 1.1 2.2 3.4 4.5 5.6 6.7 7.8 8.3
 e2d98813ce99ba8a7f438fc9633ad38d	Den Ausgang vum Labyrinth ass schwéier ze fannen	La sortie du labyrinthe est difficile à trouver.	0.0 1.1 2.2 3.3 4.4 5.5 6.6 7.7
 49b86a0d8550db219d4bf3430f799f4a	D'Hénger hunn en neien Auslaf gebaut kritt	Les poules ont reçu un nouvel enclos.	0.01 1.2 2.4 3.5 4.6 56.3
@@ -446,7 +435,6 @@ b44c66c40a85d45ab7c58e540c39e8a9	Am Wanter ass de Baseng eidel	En hiver, le bass
 1579865b8663a921440178c715b81dd0	Ech si schonn zënter Méint a medezinescher Behandlung	Je suis sous traitement médical depuis des mois.	0.0 1.1 3.5 4.67 5.2 6.4 7.3
 c47e9e429e6ef978a63ac18022fa47b8	Ech si vun enger Bei gepickt ginn	J’ai été piqué par une abeille.	0.0 1.1 2.4 3.5 4.6 5.3 6.2
 236395818fe4c2d739e13a6f074258b2	D'Besatzung vun dësem Passagéierschëff wiesselt all sechs Méint	L’équipage de ce paquebot change tous les six mois.	0.01 1.2 2.3 3.4 4.5 5.67 6.8 7.9
-f379328e32e736c2150463095524af1f	De Bibeltext ass an der Priedegt ausgeluecht ginn	Le texte biblique a été commenté dans le sermon.	0.0 1.12 2.3 3.6 4.7 5.8 6.5 7.4
 faaa0d47d4e43207c275576d1bb423ca	Den Organisateur vum Festival konnt e positive Bilan zéien	L'organisateur du festival a pu dresser un bilan positif.	0.0 1.1 2.2 3.3 4.45 5.7 6.9 7.8 8.6
 a2b1e622a437f513ec12d3b433538dda	De Kach mécht de Biscuit fir seng Desserte selwer	Le chef réalise lui-même le biscuit pour ses desserts.	0.0 1.1 2.2 3.4 4.5 5.6 6.7 7.8 8.3
 bb883a2ffa5a832c97f156e8ff8f508a	Nom Hierschtstuerm war keen eenzegt Blat méi um Bam	La tempête d'automne a arraché toutes les feuilles de l'arbre.	0.0 1.123 2.4 34.67 5.8 7.9a 8.b
@@ -503,7 +491,6 @@ e1aa05ba6189e61e56325cb3ebd12ec4	Dee klenge Ree war eng agreabel Erfrëschung	Ce
 2d3efa97b4db14f5d00eb6fd1c56def9	D'Firma stécht an enger akuter ekonomescher Kris	La firme se trouve dans une crise économique aiguë.	0.01 1.23 2.4 3.5 4.8 5.7 6.6
 4c6e08b74ac0eca7e3f9bb2e4b6c2910	De Kach leet d'Fleesch op de Grill	Le cuisinier met la viande sur le barbecue.	0.0 1.1 2.2 3.34 4.5 5.6 6.7
 568d3b7d9d54042052acab45a1c9a24a	Mir sinn dëst Joer mam Fliger an d'Vakanz geflunn	Cette année, nous avons pris l’avion pour partir en vacances.	0.2 1.3 2.0 3.1 4.5 5.6 6.7 7.9a 8.8
-2c9a7bb974aa2ff85c84475b994f748a	D'Sécherheetsbeamten hunn de Flitzer vum Terrain begleet	Les agents de sécurité ont évacué le streaker du terrain.	0.0123 1.4 2.6 3.7 4.8 5.9 6.5
 070456754c59f6fa473f701dab59b78d	De Wiewer verschafft de Fluess zu Léngent	Le tisseur transforme le lin en toile.	0.0 1.1 2.2 3.3 4.4 5.5 6.6
 c40b353c0f952bebd66a7dffdc768484	Um Flouer steet de Fluess voll an der Bléi	À la campagne, le lin est en pleine floraison.	0.01 1.2 2.5 3.3 4.4 56.67 8.8
 a3b3a172aeab22c988797bc5d34c5ddb	Du hues d'Dokument an engem falsche Format gespäichert	Tu as enregistré le document au mauvais format.	0.0 1.1 2.34 34.5 5.6 6.7 7.2
@@ -521,7 +508,6 @@ b24c8610695c5ffcf4f4d5aabab4b587	D'Jonge spillen de ganzen Dag Fussball	Les gar�
 3a09dd8add5fca20a9f09f0122de1a5c	Laanscht d'Mauer vun eisem Gaart bléien elauter Veilercher	Il y a beaucoup de violettes en fleurs le long du mur de notre jardin.	0.89a 1.b 2.c 3.d 4.e 5.67 6.34 7.5
 470b159f7511cf152220949ce43fea4b	Den éischte Gang vum Kommiounsiesse war eng gutt Brittzopp	Le premier plat du repas de communion était un excellent consommé.	0.0 1.1 2.2 3.3 4.456 5.7 6.8 7.9 8.a
 02ef68ff67b5b3dd4d52dd8a6c86de88	Op mengem Auto sinn dräi Joer Garantie	Ma voiture a trois ans de garantie.	1.0 2.1 3.2 4.3 5.4 6.6
-93d119c69c0b716efac42df209129608	Ech hunn um Bal eng flott Gaus kenne geléiert	Au bal, j'ai fait la connaissance d'une belle meuf.	0.2 1.3 2.0 3.1 4.8 5.9 6.a 78.456
 8a5553d5cc44dbb4dc78e33eb12c6590	Dës Architektur entsprécht dem Geescht vun der Zäit	Cette architecture correspond à l’esprit du temps.	0.0 1.1 2.2 3.34 4.5 56.6 7.7
 390d41fd0f58aa5ca8f1445c3b0f6aae	Du kanns d'Geméis an der Mikrowell entdeeën	Tu peux décongeler les légumes au micro-ondes.	0.0 1.1 2.34 34.5 5.6 6.2
 06ccd790e2bcc30fc2fdb1007f201afd	Déi jonk Musekerin konnt kee mat hirem Gespills begeeschteren	La jeune musicienne n’a pu enthousiasmer personne avec son jeu.	0.0 1.1 2.2 3.45 4.37 5.8 6.9 7.a 8.6
@@ -583,14 +569,12 @@ fe8368735210b225598a9af3befc7d56	Meng Mamm zerwéiert d'Eeërkrockette meeschten
 ac72a98cf80c6cc70633d4710f01aa15	Dës Woch geet eis Arméi an d'Manöver	Cette semaine, notre armée part en manœuvres.	0.0 1.1 2.4 3.2 4.3 56.56
 0fcdf9c6e756167a8328d39d11df4319	Ech sammele grad Material fir e Buch iwwer d'Eisebunn	Je rassemble du matériel pour un livre sur la société des chemins de fer.	0.0 1.1 3.23 4.4 5.5 6.6 7.7 8.89abcd
 51dc1b79ecad0d20d0fa905d240fbfb2	A ville Groussstied gëtt et e Metro	Dans de nombreuses grandes villes, il y a un métro.	0.0 1.12 2.34 3.7 4.56 5.8 6.9
-5924a53671aa8f7a72e0c6990ed93d34	D'Mier ass vum Hengscht gedeckt ginn	La jument a été saillie par l’étalon.	0.01 1.2 2.56 3.7 4.4 5.3
 c30a4e7a72189a8b8dd83f1abb044217	De Beamten ass un en anere Ministère attachéiert ginn	Le fonctionnaire a été rattaché à un autre ministère.	0.0 1.1 2.23 3.5 4.6 5.7 6.8 7.4
 753acce09d6c9061fae6dbba0e3861a1	Ech sinn am Mäerz op d'Welt komm	Je suis né au mois de mars.	0.0 1.1 2.34 3.6 456.2
 c4e5a3d0c3ed3277cc7fc337d16e8e41	D'Frell fänks de am beschte mat der Méck	Le mieux, c’est de pêcher la truite à la mouche.	0.67 1.5 34.013 5.8 6.9 7.a
 b65dee33663f82cbd96c0b2be6f222e5	Fir eis Chrëschtdekoratioun ware mer Mëspel sichen	Nous avons été chercher du gui pour notre décoration de Noël.	0.6 1.7 2.89a 3.12 4.0 5.45 6.3
 4b6b6a50bf8396e281624a7e9a49fbef	Ech hu léiwer frëschen Orangëjus ewéi Nektar	Je préfère le jus d’orange frais au nectar.	0.0 12.1 3.6 4.2345 5.7 6.8
 2ec54c102bb7049141c97153bc5746a6	Schlo den Nol mam Hummer an d'Briet	Plante le clou dans la planche avec le marteau !	0.0 1.1 2.2 3.67 4.8 5.3 6.45
-5929727c472215fbe94a30d37e788c32	Als Anglikanerin gehéiert eis Nopesch dem Chrëschtentum un	Notre voisine, qui est anglicane, est de confession chrétienne.	0.3 1.4 27.56 3.0 4.1 6.78
 4477618eff20900abee2d7b5cd932b76	D'Nopesch huet de Mueren am Gaart Zalot repikéiert	Ce matin, la voisine a repiqué des salades dans le jardin.	0.23 1.4 2.0 3.1 4.89 5.a 6.67 7.5
 e6d7355a5adfdc56c08d8175a630876c	Am November falen d'Temperaturen dacks ënner de Gefréierpunkt	En novembre, les températures descendent souvent en dessous du point de congélation.	0.0 1.1 2.4 3.23 4.5 5.678 7.9ab
 2c04716799e2bf3b5bb813777a15cb56	Hatt huet vun Eekel seng Nues gerompelt	Elle a plissé le nez de dégoût.	0.0 1.1 2.5 3.6 4.3 5.4 6.2
@@ -638,7 +622,6 @@ d8c7ca7a5441df51ebb50858bc6e8bd2	An eng Paella gehéiert eng Pouz Safran	Dans un
 9ff04fe7c67fcf07eb6c71962e017d8c	Beim zwielefte Schlag vun der Kierchenauer ass et Mëtteg	Au douzième coup de l'horloge d'église, il est midi.	0.0 1.1 2.2 3.3 4.4 5.567 6.9 7.8 8.a
 ed7951ce050c11cca76f73db161ead63	Zwee Kanner hunn der Braut d'Schleef gedroen	Deux enfants ont porté la traîne de la mariée.	0.0 1.1 2.2 3.67 4.8 5.45 6.3
 d5769ff39b0e8f3ac4201d1d12030f6a	Wat fir eng Zooss zerwéiers du bei enger Schlei	De quelle sauce accompagnes-tu la tanche ?	012.01 3.2 45.3 7.4 8.5
-0bbc3e890ae69a497da8b009a711db6b	Ech si mam Vëlo op d'Schnëss gaangen	Je me suis cassé la gueule à vélo.	0.0 1.2 2.6 3.7 456.345
 054a1e41fbcc14092ae0b144728922da	D'Riewe ginn an der Bléi mat Schwiewel gesprëtzt	Les vignes sont pulvérisées de soufre pendant la floraison.	0.01 1.2 2.6 3.7 4.8 5.4 6.5 7.3
 be585dd7c9728d527a1a9663d28c26ba	Uewen um Vulkan huet et staark no Schwiewel geroch	Au sommet du volcan, il y avait une forte odeur de soufre.	01.012 2.3 3.6 4.45 5.8 6.a 7.b 8.9
 12916a32255bb7ffb9b54e8f4ebf9c89	D'Restauranten um Mëttelmier bidden dacks gebroden Tranchë Schwäertfësch un	Les restaurants méditerranéens proposent souvent du pavé d’espadon grillé.	0.01 12.2 38.3 4.4 5.9 6.6 7.78
@@ -706,7 +689,6 @@ dc5526395fc7444edf1baf139edd89c1	Mäi Pass ass nach zwee Joer gülteg	Mon passep
 711cecec8417f8767766bf8c931f3e09	Firwat laachen déi esou hysteeresch	Pourquoi rient-ils de manière si hystérique ?	0.0 12.1 3.234 4.5
 5fa2aea036a5c329158fc4375d1b7b53	Wéi kann ech déi Donnéeën an eis Datebank importéieren	Comment puis-je importer ces données dans notre base de données ?	0.0 12.1 3.3 4.4 5.5 6.6 7.789 8.2
 b45ada22afbfa2ab18d5cf96ad0aca09	Mir sinn indirekt mat Iech Famill	Nous avons un lien de parenté indirect avec vous.	0.0 1.1 2.6 3.7 4.8 5.2345
-d18ca6aa1cf158ea90814d833df6e284	Si zwee haten eng intim Relatioun	Ils avaient une relation intime tous les deux.	0.0 1.567 2.1 3.2 4.4 5.3
 78cf491d6b3132ffdbf1eea9c25fee22	D'Iessen am Restaurant war korrekt	Le repas au restaurant était correct.	0.01 1.2 2.3 3.4 4.5
 6bcc668fec2b97c6d835307c423b9568	Ech wéilt net an enger Groussstad liewen	Je ne voudrais pas vivre dans une grande ville.	0.0 1.2 2.13 3.5 4.6 5.78 6.4
 f77ec57a3c2fddaebc254da242c7c751	Ech analyséieren dëst Gedicht op seng metresch Elementer	J’analyse les éléments métriques de ce poème.	0.0 1.1 2.6 3.7 6.4 7.23
@@ -725,7 +707,6 @@ c6afcd9d778c72855390a12ce0246f05	Déi Show war spektakulär opgezunn	Ce spectacl
 c4591c9eafcbd670b5b8cd4cd40333fa	Mir däerfen dat verschotert Kand net esou streng behandelen	Nous ne devons pas traiter cet enfant intimidé de manière aussi sévère.	0.0 1.2 2.5 3.7 4.6 5.13 6.a 7.b 8.4
 25d80977c181697d2c8ee53d17ac3fbe	Am Fréijoer héiers de d'Mouke beim Weier tonken	Au printemps, tu entends les grenouilles coasser près de l’étang.	0.0 1.1 2.3 3.2 4.45 5.78 6.9a 7.6
 abca9152eff66bd7767c6ed772fd94a9	Den Nopeschbouf wollt keng Sue fir seng Hëllef unhuelen	Le fils du voisin ne voulait pas accepter d’argent pour son aide.	0.0 1.123 2.5 3.468 4.9 5.a 6.b 7.c 8.7
-386440718bb2ecf7390e8931d722defc	Et kann een deen Intebinnes wierklech näischt ustellen	On ne peut vraiment rien demander à ce crétin !	1.2 2.0 3.7 4.8 5.3 6.14 7.5
 b46fc196df394ce5cebb86ecfe315c12	D'Post léisst all hir Leitungen ënnerierdesch verleeën	La poste fait poser toutes ses lignes sous terre.	0.01 1.2 2.4 3.5 4.6 5.78 6.3
 d0cbbdf0d1ad1f93fc4a080c44bf8181	Ech verlaangen eng konkreet Äntwert op meng Fro	J'exige une réponse claire à ma question !	0.0 1.1 2.2 3.4 4.3 5.5 6.6 7.7
 151bdc3440eb82e40c157ba694749a29	Ech hunn en Éil an der Baach gesinn	J’ai aperçu une anguille dans le ruisseau.	0.0 1.1 2.3 3.4 4.5 5.6 6.7 7.2

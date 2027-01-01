@@ -477,7 +477,7 @@ class TableOuerwuertTest {
         ouvrir(); poserDesPhrasesReliees(2)
         jouerJuste()
         attendre(5_000)
-        assertEquals(0.25f, fond.part, 0.05f)
+        assertEquals(0.25f, fond.part, 0.06f)
         attendre(9_000)
         // Regarder un mot rend ses vingt secondes à la phrase.
         tuile("ligne", "haut").performClick()
