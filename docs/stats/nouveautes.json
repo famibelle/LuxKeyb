@@ -30,6 +30,16 @@
      "tableau": null
     }
    ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+     "alt": "Animation de deux cartes, côte à côte. 1. « Mamm » au Napoleonsgaart : des promeneurs avancent de gauche à droite avec des lampions rouges, jaunes, bleus et verts. Derrière eux, la neige laisse place à une prairie fleurie et à des perce-neige. 2. « Schnéi » à Esch-sur-Sûre : deux barques portent des passagers et leurs lampions sur le lac, et les arbres de la rive retrouvent leurs feuilles à leur passage.",
+     "legende": "Devant le cortège, c'est encore l'hiver. Derrière lui, c'est le printemps."
+    }
+   ],
+   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+   "image_alt": "Animation de deux cartes, côte à côte. 1. « Mamm » au Napoleonsgaart : des promeneurs avancent de gauche à droite avec des lampions rouges, jaunes, bleus et verts. Derrière eux, la neige laisse place à une prairie fleurie et à des perce-neige. 2. « Schnéi » à Esch-sur-Sûre : deux barques portent des passagers et leurs lampions sur le lac, et les arbres de la rive retrouvent leurs feuilles à leur passage.",
+   "image_legende": "Devant le cortège, c'est encore l'hiver. Derrière lui, c'est le printemps.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
   },
   {

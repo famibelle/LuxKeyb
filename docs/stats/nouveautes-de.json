@@ -11,25 +11,35 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Neu",
+     "titre": "Neuheiten",
      "points": [
       {
-       "titre": "Zum Buergbrennen kommt der Frühling mit den Laternen",
-       "texte": "Auf den Karten, die Sie an diesem Tag gewinnen (dieses Jahr am 14. Februar), ziehen Spaziergänger mit einer Papierlaterne in der Hand durch die Winterlandschaft. Hinter ihnen schmilzt der Schnee, und die Schneeglöckchen kommen aus der Erde."
+       "titre": "Am Buergbrennen kommt der Frühling mit den Laternen",
+       "texte": "Auf den Karten, die Sie an diesem Tag gewinnen (dieses Jahr am 14. Februar), ziehen Spaziergänger mit Papierlaternen durch die Winterlandschaft. Hinter ihnen schmilzt der Schnee, und Schneeglöckchen sprießen."
       },
       {
-       "titre": "Auf dem Wasser nimmt der Zug das Boot",
-       "texte": "In Esch-Sauer, im Mullerthal und im Haff Réimech leuchten die Laternen im Wasser, und hinter den Booten schwimmen Blumen."
+       "titre": "Auf dem Wasser fährt der Umzug im Boot",
+       "texte": "In Esch-Sauer, im Mëllerdall und am Haff Réimech leuchten die Laternen im Wasser, und hinter den Booten treiben Blüten."
       },
       {
        "titre": "Spielen Sie mit den Laternen",
-       "texte": "Schütteln Sie das Telefon: Sie schaukeln, und die Blütenblätter fliegen davon. Neigen Sie es: Sie neigen sich mit."
+       "texte": "Schütteln Sie das Telefon, dann schaukeln die Laternen und die Blütenblätter fliegen auf. Neigen Sie es, dann neigen sie sich mit."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+     "alt": "Animation von zwei Karten nebeneinander. 1. „Mamm“ am Napoleonsgaart: Spaziergänger gehen von links nach rechts mit roten, gelben, blauen und grünen Laternen. Hinter ihnen weicht der Schnee einer blühenden Wiese und Schneeglöckchen. 2. „Schnéi“ in Esch-Sauer: Zwei Boote tragen Fahrgäste und ihre Laternen über den See, und die Bäume am Ufer werden wieder grün, wenn sie vorbeifahren.",
+     "legende": "Vor dem Umzug ist noch Winter. Hinter ihm ist Frühling."
+    }
+   ],
+   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+   "image_alt": "Animation von zwei Karten nebeneinander. 1. „Mamm“ am Napoleonsgaart: Spaziergänger gehen von links nach rechts mit roten, gelben, blauen und grünen Laternen. Hinter ihnen weicht der Schnee einer blühenden Wiese und Schneeglöckchen. 2. „Schnéi“ in Esch-Sauer: Zwei Boote tragen Fahrgäste und ihre Laternen über den See, und die Bäume am Ufer werden wieder grün, wenn sie vorbeifahren.",
+   "image_legende": "Vor dem Umzug ist noch Winter. Hinter ihm ist Frühling.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
   },
   {
@@ -39,23 +49,23 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Neu",
+     "titre": "Neuheiten",
      "points": [
       {
        "titre": "Ein neues Spiel, Sazmix",
-       "texte": "Hören Sie einen echten Satz auf Luxemburgisch und tippen Sie dann seine Wörter an, um sie in die richtige Reihenfolge zu bringen. Eine Partie hat zehn Sätze mit 5 bis 9 Wörtern, je nach Stufe."
+       "texte": "Hören Sie einen echten Satz auf Luxemburgisch und tippen Sie dann seine Wörter in der richtigen Reihenfolge an. Ein Spiel hat zehn Sätze, je nach Niveau mit 5 bis 9 Wörtern."
       },
       {
-       "titre": "Verbessern, ohne neu anzufangen",
-       "texte": "Stimmt der Satz noch nicht, werden die falsch gesetzten Wörter orange. Nehmen Sie sie zurück, die anderen bleiben an ihrem Platz."
+       "titre": "Verbessern, ohne ganz von vorn anzufangen",
+       "texte": "Stimmt der Satz noch nicht, werden die falsch gesetzten Wörter orange. Nehmen Sie diese zurück, die anderen bleiben an ihrem Platz."
       },
       {
-       "titre": "Eine Karte für jeden gelösten Satz",
-       "texte": "Seine Übersetzung erscheint, und eines seiner Wörter kommt in Ihre Sammlung."
+       "titre": "Eine Karte für jeden richtigen Satz",
+       "texte": "Die Übersetzung erscheint, und eines der Wörter kommt in Ihr Heft."
       },
       {
-       "titre": "Wiederholen nach Gehör",
-       "texte": "Tippen Sie in der Lernkartei oben auf 🔊. Das Wort wird gesprochen statt geschrieben, und Sie finden seine Bedeutung."
+       "titre": "Wiederholen Sie nach Gehör",
+       "texte": "Tippen Sie in der Lernkartei oben auf dem Bildschirm auf 🔊. Das Wort wird gesprochen statt geschrieben, und Sie finden seine Bedeutung."
       }
      ],
      "texte": "",
@@ -67,11 +77,11 @@
      "points": [
       {
        "titre": "Sazmix geht auch ohne Verbindung",
-       "texte": "Wenn der Satz nicht zu hören ist, tritt seine Übersetzung an seine Stelle."
+       "texte": "Wenn der Satz nicht abgespielt werden kann, steht seine Übersetzung an seiner Stelle."
       },
       {
        "titre": "Weniger Platz auf Ihrem Telefon",
-       "texte": "Die schon gehörten Aufnahmen, die zum erneuten Anhören ohne Netz gespeichert bleiben, belegen höchstens 10 MB statt 20."
+       "texte": "Schon gehörte Töne, die für später ohne Netz aufbewahrt werden, brauchen höchstens 10 MB statt 20."
       }
      ],
      "texte": "",
@@ -96,15 +106,15 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Neu",
+     "titre": "Neuheiten",
      "points": [
       {
        "titre": "Mit einem Tippen vom Tag zur Nacht",
-       "texte": "Tippen Sie auf der Karte Ihrer Reise auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und es wird Nacht. Beim nächsten Sonnenaufgang oder Einbruch der Nacht folgt die Karte wieder der echten Uhrzeit."
+       "texte": "Tippen Sie auf der Karte Ihrer Reise auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und es wird Nacht. Beim nächsten Sonnenaufgang oder Einbruch der Dunkelheit zeigt die Karte wieder die echte Tageszeit."
       },
       {
        "titre": "Der Mond von heute Abend steht auf Ihrer Karte",
-       "texte": "Ob Sichel, Halbmond oder Vollmond: Das Symbol zeigt den Mond, wie er heute aussieht."
+       "texte": "Sichel, Halbmond oder Vollmond: Das Symbol zeigt den Mond so, wie er heute ist."
       }
      ],
      "texte": "",
@@ -116,19 +126,19 @@
      "points": [
       {
        "titre": "Hellere Nächte",
-       "texte": "Der Wald, die Flüsse und die Ortsnamen sind auch abends gut zu sehen."
+       "texte": "Der Wald, die Flüsse und die Ortsnamen sind gut zu sehen, auch am Abend."
       },
       {
-       "titre": "Die neun Brücken überspannen ihren Fluss richtig",
+       "titre": "Die neun Brücken führen richtig über ihren Fluss",
        "texte": "Die Wasserläufe wurden neu gezeichnet und fließen nun gerade darunter hindurch."
       },
       {
        "titre": "Das Wasser fließt wirklich",
-       "texte": "Die Strömung folgt jeder Biegung, unter den Bäumen und unter den Brücken. Der Stauséi ist größer, und der Wasserfall Schéissendëmpel hat jetzt seine Felsen und sein Becken."
+       "texte": "Die Strömung folgt jeder Schleife, unter den Bäumen und unter den Brücken. Der Stauséi ist größer, und der Wasserfall Schéissendëmpel hat jetzt seine Felsen und sein Becken."
       },
       {
-       "titre": "Echte Schiffe",
-       "texte": "Der Lastkahn auf der Mosel hat seine Ladeluken aus Holz, seine Kajüte und seine Flagge, und das Schiff auf dem Stauséi fährt um den See."
+       "titre": "Echte Boote",
+       "texte": "Der Lastkahn auf der Mosel hat seine Laderäume aus Holz, seine Kabine und seine Flagge, und das Boot auf dem Stauséi fährt rund um den See."
       }
      ],
      "texte": "",

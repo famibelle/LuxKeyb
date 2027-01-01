@@ -15,21 +15,31 @@
      "points": [
       {
        "titre": "At Buergbrennen, spring arrives with the lanterns",
-       "texte": "On cards won that day (14 February this year), walkers cross the winter scene with a paper lantern in hand. Behind them the snow melts and the snowdrops come up."
+       "texte": "On the cards won that day (14 February this year), people stroll across the winter scene, each carrying a paper lantern. Behind them, the snow melts and snowdrops come up."
       },
       {
        "titre": "On the water, the procession takes the boat",
-       "texte": "In Esch-sur-Sûre, in the Mullerthal and at Haff Réimech, the lanterns shine in the water and flowers float behind the boats."
+       "texte": "In Esch-Sauer, in the Mëllerdall and at Haff Réimech, the lanterns shine in the water and flowers float behind the boats."
       },
       {
        "titre": "Play with the lanterns",
-       "texte": "Shake your phone: they sway and the petals fly away. Tilt it: they tilt with it."
+       "texte": "Shake the phone: they swing and the petals fly up. Tilt it: they tilt too."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+     "alt": "Animation of two cards, side by side. 1. “Mamm” at Napoleonsgaart: people walk from left to right with red, yellow, blue and green lanterns. Behind them, the snow gives way to a meadow in bloom and to snowdrops. 2. “Schnéi” in Esch-Sauer: two boats carry passengers and their lanterns across the lake, and the trees on the shore get their leaves back as they pass.",
+     "legende": "Ahead of the procession, it is still winter. Behind it, it is spring."
+    }
+   ],
+   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+   "image_alt": "Animation of two cards, side by side. 1. “Mamm” at Napoleonsgaart: people walk from left to right with red, yellow, blue and green lanterns. Behind them, the snow gives way to a meadow in bloom and to snowdrops. 2. “Schnéi” in Esch-Sauer: two boats carry passengers and their lanterns across the lake, and the trees on the shore get their leaves back as they pass.",
+   "image_legende": "Ahead of the procession, it is still winter. Behind it, it is spring.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
   },
   {
@@ -46,16 +56,16 @@
        "texte": "Listen to a real sentence in Luxembourgish, then tap its words to put them back in order. There are ten sentences per game, from 5 to 9 words depending on the level."
       },
       {
-       "titre": "You correct without starting over",
-       "texte": "If the sentence is not right yet, the misplaced words turn orange. Take them back; the others stay where they are."
+       "titre": "Correct without starting all over",
+       "texte": "If the sentence is not right yet, the misplaced words turn orange. Take those back; the others stay where they are."
       },
       {
        "titre": "A card for every sentence you get right",
-       "texte": "Its translation appears, and one of its words joins your collection."
+       "texte": "Its translation appears, and one of its words joins your notebook."
       },
       {
        "titre": "Review by ear",
-       "texte": "In the Review box, tap 🔊 at the top of the screen. The word is spoken instead of written, and it is up to you to remember what it means."
+       "texte": "In the Review box, tap 🔊 at the top of the screen. The word is spoken instead of written, and it is up to you to find its meaning."
       }
      ],
      "texte": "",
@@ -66,12 +76,12 @@
      "titre": "Improvements",
      "points": [
       {
-       "titre": "Sazmix can be played without a connection too",
+       "titre": "Sazmix also works offline",
        "texte": "When the sentence cannot be heard, its translation takes its place."
       },
       {
        "titre": "Less space on your phone",
-       "texte": "The sounds you have already listened to, kept so you can hear them again offline, now take up 10 MB at most, instead of 20."
+       "texte": "Sounds you have already played, kept so you can hear them again offline, take up 10 MB at most instead of 20."
       }
      ],
      "texte": "",
@@ -100,11 +110,11 @@
      "points": [
       {
        "titre": "Switch from day to night with a tap",
-       "texte": "On the map of your journey, tap the moon and it becomes day, tap the sun and night falls. The map then goes back to the real time at the next sunrise or nightfall."
+       "texte": "On the map of your journey, tap the moon and it is day, tap the sun and night falls. The map returns to the real time at the next sunrise or nightfall."
       },
       {
-       "titre": "Tonight's moon is on your map",
-       "texte": "Crescent, quarter or full moon, the icon shows the moon as it is today."
+       "titre": "Tonight’s moon is on your map",
+       "texte": "Crescent, quarter or full moon: the icon shows the moon as it is today."
       }
      ],
      "texte": "",
@@ -119,8 +129,8 @@
        "texte": "The forest, the rivers and the place names are easy to see, even in the evening."
       },
       {
-       "titre": "The nine bridges really span their river",
-       "texte": "The watercourses have been redrawn to run straight underneath."
+       "titre": "The nine bridges properly span their rivers",
+       "texte": "The rivers have been redrawn to run straight underneath."
       },
       {
        "titre": "The water really flows",
@@ -128,7 +138,7 @@
       },
       {
        "titre": "Real boats",
-       "texte": "The barge on the Moselle has its wooden hatches, its cabin and its flag, and the Stauséi boat goes round the lake."
+       "texte": "The Moselle barge has its wooden holds, its cabin and its flag, and the Stauséi boat sails around the lake."
       }
      ],
      "texte": "",
@@ -139,8 +149,8 @@
      "titre": "Fixes",
      "points": [
       {
-       "titre": "The fireflies stay where they are",
-       "texte": "At night, they no longer jump from one place to another."
+       "titre": "The glow-worms stay where they are",
+       "texte": "At night, they no longer jump from one spot to another."
       }
      ],
      "texte": "",

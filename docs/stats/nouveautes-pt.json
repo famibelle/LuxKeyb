@@ -15,21 +15,31 @@
      "points": [
       {
        "titre": "No Buergbrennen, a primavera chega com as lanternas",
-       "texte": "Nas cartas ganhas nesse dia (14 de fevereiro este ano), pessoas atravessam o cenário de inverno com uma lanterna de papel na mão. Atrás delas, a neve derrete e as campainhas-de-inverno saem da terra."
+       "texte": "Nas cartas ganhas nesse dia (14 de fevereiro este ano), várias pessoas atravessam a paisagem de inverno com uma lanterna de papel na mão. Atrás delas, a neve derrete e nascem as campainhas-brancas."
       },
       {
        "titre": "Na água, o cortejo vai de barco",
-       "texte": "Em Esch-sur-Sûre, no Mullerthal e no Haff Réimech, as lanternas brilham na água e há flores a flutuar atrás dos barcos."
+       "texte": "Em Esch-sur-Sûre, no Mëllerdall e no Haff Réimech, as lanternas brilham na água e há flores a flutuar atrás dos barcos."
       },
       {
        "titre": "Brinque com as lanternas",
-       "texte": "Sacuda o telemóvel: elas balançam e as pétalas voam. Incline-o: elas inclinam-se com ele."
+       "texte": "Agite o telemóvel: elas balançam e as pétalas levantam voo. Incline-o: elas inclinam-se com ele."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+     "alt": "Animação de duas cartas, lado a lado. 1. « Mamm » no Napoleonsgaart: várias pessoas caminham da esquerda para a direita com lanternas vermelhas, amarelas, azuis e verdes. Atrás delas, a neve dá lugar a um prado florido e a campainhas-brancas. 2. « Schnéi » em Esch-sur-Sûre: dois barcos levam passageiros e as suas lanternas pelo lago, e as árvores da margem recuperam as folhas à sua passagem.",
+     "legende": "À frente do cortejo, ainda é inverno. Atrás dele, é primavera."
+    }
+   ],
+   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+   "image_alt": "Animação de duas cartas, lado a lado. 1. « Mamm » no Napoleonsgaart: várias pessoas caminham da esquerda para a direita com lanternas vermelhas, amarelas, azuis e verdes. Atrás delas, a neve dá lugar a um prado florido e a campainhas-brancas. 2. « Schnéi » em Esch-sur-Sûre: dois barcos levam passageiros e as suas lanternas pelo lago, e as árvores da margem recuperam as folhas à sua passagem.",
+   "image_legende": "À frente do cortejo, ainda é inverno. Atrás dele, é primavera.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
   },
   {
@@ -43,19 +53,19 @@
      "points": [
       {
        "titre": "Um novo jogo, Sazmix",
-       "texte": "Ouça uma frase verdadeira em luxemburguês e depois toque nas suas palavras para as pôr por ordem. Há dez frases por partida, de 5 a 9 palavras conforme o nível."
+       "texte": "Ouça uma frase verdadeira em luxemburguês e depois toque nas suas palavras para as pôr por ordem. Há dez frases por jogo, de 5 a 9 palavras consoante o nível."
       },
       {
-       "titre": "Corrige-se sem recomeçar tudo",
-       "texte": "Se a frase ainda não está certa, as palavras fora do lugar ficam a laranja. Retire-as; as outras ficam onde estão."
+       "titre": "Corrigir sem recomeçar tudo",
+       "texte": "Se a frase ainda não estiver certa, as palavras fora do lugar ficam cor de laranja. Retire essas; as outras ficam onde estão."
       },
       {
        "titre": "Uma carta por cada frase certa",
-       "texte": "A tradução aparece e uma das palavras da frase entra na sua coleção."
+       "texte": "A tradução aparece e uma das palavras entra no seu caderno."
       },
       {
        "titre": "Reveja de ouvido",
-       "texte": "Na Caixa de revisão, toque em 🔊 no topo do ecrã. A palavra ouve-se em vez de se ler, e cabe-lhe encontrar o seu sentido."
+       "texte": "Na Caixa de revisão, toque em 🔊 no topo do ecrã. A palavra ouve-se em vez de aparecer escrita, e cabe-lhe encontrar o seu sentido."
       }
      ],
      "texte": "",
@@ -66,12 +76,12 @@
      "titre": "Melhorias",
      "points": [
       {
-       "titre": "O Sazmix também se joga sem ligação",
-       "texte": "Quando a frase não se pode ouvir, a tradução substitui-a."
+       "titre": "Sazmix também se joga sem ligação",
+       "texte": "Quando não é possível ouvir a frase, a tradução toma o seu lugar."
       },
       {
        "titre": "Menos espaço no seu telemóvel",
-       "texte": "Os sons já ouvidos, guardados para se ouvirem de novo sem rede, ocupam no máximo 10 MB, em vez de 20."
+       "texte": "Os sons já ouvidos, guardados para os voltar a ouvir sem rede, ocupam no máximo 10 MB, em vez de 20."
       }
      ],
      "texte": "",
@@ -100,11 +110,11 @@
      "points": [
       {
        "titre": "Passe do dia à noite com um toque",
-       "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta depois à hora verdadeira no próximo nascer do sol ou ao próximo anoitecer."
+       "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta à hora verdadeira no próximo nascer do sol ou ao próximo anoitecer."
       },
       {
        "titre": "A lua desta noite está no seu mapa",
-       "texte": "Crescente, quarto ou lua cheia, o ícone mostra a lua tal como está hoje."
+       "texte": "Crescente, quarto ou lua cheia: o ícone mostra a lua tal como está hoje."
       }
      ],
      "texte": "",
@@ -119,15 +129,15 @@
        "texte": "A floresta, os rios e os nomes dos lugares veem-se bem, mesmo à noite."
       },
       {
-       "titre": "As nove pontes atravessam bem o seu rio",
-       "texte": "Os cursos de água foram redesenhados para passarem a direito por baixo."
+       "titre": "As nove pontes passam bem por cima do seu rio",
+       "texte": "Os cursos de água foram redesenhados para passar a direito por baixo."
       },
       {
-       "titre": "A água corre de verdade",
-       "texte": "A corrente segue cada curva, debaixo das árvores e das pontes. O lago do Stauséi é maior, e a cascata do Schéissendëmpel já tem as suas rochas e a sua bacia."
+       "titre": "A água corre mesmo",
+       "texte": "A corrente segue cada curva, por baixo das árvores e das pontes. O lago do Stauséi está maior, e a cascata do Schéissendëmpel tem agora as suas rochas e a sua bacia."
       },
       {
-       "titre": "Barcos de verdade",
+       "titre": "Barcos a sério",
        "texte": "A barcaça do Mosela tem os seus porões de madeira, a sua cabina e a sua bandeira, e o barco do Stauséi dá a volta ao lago."
       }
      ],

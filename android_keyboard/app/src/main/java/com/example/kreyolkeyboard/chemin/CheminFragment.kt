@@ -638,11 +638,13 @@ class CheminFragment : Fragment() {
         majTout()
         poserLHeure()
         feter()
+        vie?.leverLeVent()
     }
 
     /** Rien ne veille quand l'écran n'est plus là. */
     override fun onPause() {
         super.onPause()
+        vie?.coucherLeVent()
         defilement?.removeCallbacks(bascule)
     }
 

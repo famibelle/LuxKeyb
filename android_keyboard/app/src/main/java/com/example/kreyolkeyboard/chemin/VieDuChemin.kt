@@ -123,7 +123,46 @@ internal class VieDuChemin(context: Context) : View(context) {
 
     private val feuilles = ArrayList<Feuille>()
 
+    /** Ce que la secousse fait prendre de hauteur : [elan], sans son à-coup. */
+    private var envol = 0f
+
+    private val vent = Vent()
+
+    /**
+     * L'inclinaison du téléphone, telle que la donne `Posture` : négative
+     * quand le bord droit descend. Une planche la pose sans capteur.
+     */
+    internal var roulis = 0f
+
+    private val buses = Array(2) { VolDeLaBuse(d) }
+    private val presences = Presences(1 + 3 + 2 + 4 + 9)
+
+    /** La place à laisser autour d'un nom, selon qui vole. */
+    private val prisPourUneBuse = Occupe { x, y ->
+        carte?.poseSurLaCarte(x, y, VolDeLaBuse.MARGE * d) ?: false
+    }
+
     // ---- Le temps qui passe
+
+    /** [dt] secondes de plus : le temps, l'eau, le vent, et ce que la secousse a levé. */
+    internal fun avancer(dt: Float) {
+        temps += dt
+        course += dt * (1f + elan * 3.5f)
+        elan = (elan - dt * 0.9f).coerceAtLeast(0f)
+        envol += (elan - envol) * (dt * 8f).coerceAtMost(1f)
+        vent.avancer(roulis, dt)
+        avancerLesFeuilles(dt)
+    }
+
+    /**
+     * La clarté de l'animal [qui] : 1 en vol, 0 derrière un nom, et un court
+     * fondu entre les deux. [libre] dit s'il est visible tant de secondes
+     * avant ou après maintenant. Animations coupées, pas de demi-mesure : un
+     * animal à moitié effacé sur une carte immobile a l'air d'un défaut.
+     */
+    private inline fun clarte(qui: Int, fondu: Float, libre: (Float) -> Boolean): Float =
+        if (reduites) (if (libre(0f)) 1f else 0f)
+        else presences.suivre(qui, Presences.clarte(fondu, libre), temps)
 
     override fun onDraw(canvas: Canvas) {
         val carte = carte ?: return
@@ -133,10 +172,7 @@ internal class VieDuChemin(context: Context) : View(context) {
             val dt = if (instantPrecedent == 0L) 0f
                 else ((maintenant - instantPrecedent) / 1e9f).coerceAtMost(0.05f)
             instantPrecedent = maintenant
-            temps += dt
-            course += dt * (1f + elan * 3.5f)
-            elan = (elan - dt * 0.9f).coerceAtLeast(0f)
-            avancerLesFeuilles(dt)
+            avancer(dt)
         } else instantPrecedent = 0L
 
         val haut = defilement().toFloat() - cale
@@ -239,12 +275,12 @@ internal class VieDuChemin(context: Context) : View(context) {
             for (k in 0 until 5) {
                 val graine = fixe(i, 1920 + k)
                 val y = cy - pas * (0.12f + 0.72f * fixe(i, 1930 + k)) +
-                    Volants.errance(temps * 0.5f, graine + 0.37f) * 6f * d - elan * 16f * d
+                    Volants.errance(temps * 0.5f, graine + 0.37f) * 6f * d - envol * 16f * d
                 val cote = if (k % 2 == 0) 1f else -1f
                 val x = carte.xDuChemin(y) + cote * (26f + 46f * fixe(i, 1940 + k)) * d +
                     Volants.errance(temps * 0.6f, graine) * 8f * d
                 if (x < 12f * d || x > width - 12f * d) continue
-                if (carte.poseSurLaCarte(x, y)) continue
+                if (carte.poseSurLaCarte(x, y, 6f * d)) continue
                 // Un ver luisant ne brille pas sur l'eau : il est dans
                 // l'herbe du talus.
                 if (carte.surLEau(x, y, 6f * d)) continue
@@ -271,9 +307,14 @@ internal class VieDuChemin(context: Context) : View(context) {
      * Minett et des toits de la ville.
      *
      * Aucune ne passe sur un jalon, sur un nom de lieu ni sur un panneau de
-     * région : elle disparaît derrière, comme un oiseau derrière une
-     * pancarte. C'est `poseSurLaCarte` qui le dit, et c'est la même règle
-     * que pour les vers luisants et pour l'eau qui scintille.
+     * région. C'est `poseSurLaCarte` qui le dit, et c'est la même règle que
+     * pour les vers luisants. La buse plonge avant d'y arriver
+     * ([VolDeLaBuse]) ; les autres s'effacent en un quart de seconde et
+     * reviennent de même ([Presences]) : aucun ne s'éteint d'un coup.
+     *
+     * Le téléphone penché, l'air part de ce côté ([Vent]) : la buse se couche
+     * et son cercle dérive, l'hirondelle et le machaon cèdent un peu. Le
+     * martin-pêcheur tient sa rivière, la demoiselle sa rive.
      */
     private fun faune(canvas: Canvas, carte: VueChemin, ordinal: Int, haut: Float, bas: Float) {
         when (ordinal) {
@@ -303,7 +344,7 @@ internal class VieDuChemin(context: Context) : View(context) {
      *
      * De jour seulement : les grues migrent aussi de nuit, mais une volée
      * grise sur une carte éteinte n'est plus une volée, c'est une tache. Rien
-     * ne passe non plus sur un nom de lieu : l'oiseau disparaît derrière,
+     * ne passe non plus sur un nom de lieu : l'oiseau s'efface un instant,
      * comme derrière un nuage, et la formation se referme aussitôt.
      */
     private fun grues(canvas: Canvas, carte: VueChemin, haut: Float) {
@@ -327,13 +368,25 @@ internal class VieDuChemin(context: Context) : View(context) {
             // avec le flottement qui empêche le V d'être un dessin.
             // Le V est largement ouvert, presque cinquante degrés de
             // demi-angle : plus serré, la formation se lit comme une file.
-            val recul = rang * 20f * d + Volants.errance(temps * 0.7f, k * 0.31f) * 5f * d
-            val ecart = aile * rang * 23f * d + Volants.errance(temps * 0.6f, k * 0.53f) * 4f * d
-            val x = teteX - avantX * recul - avantY * ecart
-            val y = teteY - avantY * recul + avantX * ecart
+            fun fx(t: Float): Float {
+                val recul = rang * 20f * d + Volants.errance(t * 0.7f, k * 0.31f) * 5f * d
+                val ecart = aile * rang * 23f * d + Volants.errance(t * 0.6f, k * 0.53f) * 4f * d
+                return teteX + dx * (t - temps) / 22f - avantX * recul - avantY * ecart
+            }
+            fun fy(t: Float): Float {
+                val recul = rang * 20f * d + Volants.errance(t * 0.7f, k * 0.31f) * 5f * d
+                val ecart = aile * rang * 23f * d + Volants.errance(t * 0.6f, k * 0.53f) * 4f * d
+                return teteY + dy * (t - temps) / 22f - avantY * recul + avantX * ecart
+            }
+            val x = fx(temps)
+            val y = fy(temps)
             if (x < -40f * d || x > width + 40f * d) continue
-            if (carte.poseSurLaCarte(x, y + haut)) continue
-            volants.grue(canvas, x, y, cap, temps, k * 0.42f)
+            val clarte = clarte(GRUES + k, FONDU) { dt ->
+                !carte.poseSurLaCarte(fx(temps + dt), fy(temps + dt) + haut, 8f * d)
+            }
+            volants.voiler(canvas, x, y, clarte) {
+                volants.grue(canvas, x, y, cap, temps, k * 0.42f)
+            }
         }
     }
 
@@ -345,14 +398,25 @@ internal class VieDuChemin(context: Context) : View(context) {
      */
     private fun martinPecheur(canvas: Canvas, carte: VueChemin, haut: Float, bas: Float) {
         val cycle = temps % 13f
-        if (cycle > 4.6f) return
+        if (cycle > TRAVERSEE) return
         val fil = carte.eaux.fils.getValue(1)
-        fil.lire(cycle / 4.6f * fil.longueur, 0f, point)
-        val x = point[0] - elan * 14f * d
+        val clarte = clarte(AISVULL, 0.14f) { dt ->
+            // Il sort d'un arbre et rentre dans un autre : les deux bouts de
+            // sa course s'effacent comme le reste.
+            val quand = cycle + dt
+            if (quand < 0f || quand > TRAVERSEE) false
+            else {
+                fil.lire(quand / TRAVERSEE * fil.longueur, 0f, point)
+                !carte.poseSurLaCarte(point[0] - envol * 14f * d, point[1], 6f * d)
+            }
+        }
+        fil.lire(cycle / TRAVERSEE * fil.longueur, 0f, point)
+        val x = point[0] - envol * 14f * d
         val y = point[1]
         if (y < haut - 30f * d || y > bas + 30f * d) return
-        if (carte.poseSurLaCarte(x, y)) return
-        volants.martinPecheur(canvas, x, y, Volants.cap(point[2], point[3]), temps)
+        volants.voiler(canvas, x, y, clarte) {
+            volants.martinPecheur(canvas, x, y, Volants.cap(point[2], point[3]), temps)
+        }
     }
 
     /**
@@ -375,12 +439,16 @@ internal class VieDuChemin(context: Context) : View(context) {
             val hauteur = point[1]
             fun fx(t: Float) = rive + Volants.errance(t * 1.7f, k * 0.37f) * 11f * d
             fun fy(t: Float) = hauteur + Volants.errance(t * 2.1f, k * 0.71f + 0.3f) * 9f * d -
-                elan * 22f * d
+                envol * 22f * d
             val x = fx(temps)
             val y = fy(temps)
-            if (carte.poseSurLaCarte(x, y)) continue
+            val clarte = clarte(JOFFER + k, FONDU) { dt ->
+                !carte.poseSurLaCarte(fx(temps + dt), fy(temps + dt), 8f * d)
+            }
             val avant = temps - 0.09f
-            volants.demoiselle(canvas, x, y, Volants.cap(x - fx(avant), y - fy(avant)), temps)
+            volants.voiler(canvas, x, y, clarte) {
+                volants.demoiselle(canvas, x, y, Volants.cap(x - fx(avant), y - fy(avant)), temps)
+            }
         }
     }
 
@@ -398,14 +466,18 @@ internal class VieDuChemin(context: Context) : View(context) {
             if (base < haut - pas || base > bas + pas) continue
             val cote = if (k % 2 == 0) -1f else 1f
             val ancre = carte.xDuChemin(base) + cote * pas * 0.33f
-            fun fx(t: Float) = ancre + Volants.errance(t * 0.5f, k * 0.43f) * 30f * d
+            fun fx(t: Float) = ancre + Volants.errance(t * 0.5f, k * 0.43f) * 30f * d + brise(t, 14f)
             fun fy(t: Float) = base + Volants.errance(t * 0.62f, k * 0.43f + 0.5f) * 22f * d +
-                sin((t * 2.2f + k).toDouble()).toFloat() * 6f * d - elan * 26f * d
+                sin((t * 2.2f + k).toDouble()).toFloat() * 6f * d - envol * 26f * d
             val x = fx(temps)
             val y = fy(temps)
-            if (x < 14f * d || x > width - 14f * d || carte.poseSurLaCarte(x, y)) continue
+            val clarte = clarte(PAIPERLEK + k, FONDU) { dt ->
+                dansLeCiel(carte, fx(temps + dt), fy(temps + dt), 8f * d)
+            }
             val avant = temps - 0.1f
-            volants.machaon(canvas, x, y, Volants.cap(x - fx(avant), y - fy(avant)), temps)
+            volants.voiler(canvas, x, y, clarte) {
+                volants.machaon(canvas, x, y, Volants.cap(x - fx(avant), y - fy(avant)), temps)
+            }
         }
     }
 
@@ -426,12 +498,15 @@ internal class VieDuChemin(context: Context) : View(context) {
             val cx = carte.xDuChemin(cy)
             val phase = k * 2.1f + ordinal * 0.7f
             val vitesse = 1.05f + k * 0.12f
-            fun fx(t: Float) = cx + sin((t * vitesse + phase).toDouble()).toFloat() * pas * 0.42f
+            fun fx(t: Float) = cx + sin((t * vitesse + phase).toDouble()).toFloat() * pas * 0.42f +
+                brise(t, 10f)
             fun fy(t: Float) = cy + sin((t * vitesse * 2f + phase).toDouble()).toFloat() * pas * 0.26f -
-                elan * 30f * d
+                envol * 30f * d
             val x = fx(temps)
             val y = fy(temps)
-            if (x < 14f * d || x > width - 14f * d || carte.poseSurLaCarte(x, y)) continue
+            val clarte = clarte(SCHMUEWEL + (ordinal - 4) * 2 + k, FONDU) { dt ->
+                dansLeCiel(carte, fx(temps + dt), fy(temps + dt), 9f * d)
+            }
             val avant = temps - 0.07f
             val apres = temps + 0.07f
             val capAvant = Volants.cap(x - fx(avant), y - fy(avant))
@@ -439,29 +514,57 @@ internal class VieDuChemin(context: Context) : View(context) {
             // Le roulis suit le virage : ce que le cap gagne en un dixième de
             // seconde, posé entre -1 et 1.
             val virage = ((capApres - capAvant) % 360f + 540f) % 360f - 180f
-            volants.hirondelle(canvas, x, y, capAvant, (virage / 20f).coerceIn(-1f, 1f), temps)
+            volants.voiler(canvas, x, y, clarte) {
+                volants.hirondelle(
+                    canvas, x, y, capAvant, (virage / 20f).coerceIn(-1f, 1f), temps
+                )
+            }
         }
     }
 
+    /** Ni sur un nom, ni à moitié hors de l'écran. */
+    private fun dansLeCiel(carte: VueChemin, x: Float, y: Float, marge: Float): Boolean =
+        x >= 14f * d && x <= width - 14f * d && !carte.poseSurLaCarte(x, y, marge)
+
+    /** Ce que le vent prend à un animal léger, [force] dp au plus. */
+    private fun brise(t: Float, force: Float): Float =
+        (vent.derive + vent.vitesse * (t - temps)) * force * d
+
     /**
      * Les buses du Guttland : deux rapaces qui tournent lentement au-dessus
-     * des champs. La secousse les fait monter et battre des ailes.
+     * des champs. La secousse les fait monter et battre des ailes, le vent
+     * déplace leur cercle, et un nom sur leur route les fait plonger.
      */
     private fun buses(canvas: Canvas, carte: VueChemin, haut: Float, bas: Float) {
         val pas = carte.hauteurDuPas
         for (k in 0 until 2) {
-            val tour = temps * (0.22f + k * 0.05f) + k * 2.4f
             val centreYv = carte.centreY(2 + k * 2)
             if (centreYv < haut - pas || centreYv > bas + pas) continue
             val rayon = pas * (0.30f + k * 0.08f)
-            val x = carte.xDuChemin(centreYv) + cos(tour.toDouble()).toFloat() * rayon * 1.5f
-            val y = centreYv + sin(tour.toDouble()).toFloat() * rayon - elan * pas * 0.35f
-            if (carte.poseSurLaCarte(x, y)) continue
-            // La tangente du cercle : elle regarde là où elle va.
-            val cap = Volants.cap(
-                -sin(tour.toDouble()).toFloat() * 1.5f, cos(tour.toDouble()).toFloat()
-            )
-            volants.buse(canvas, x, y, cap, temps, elan)
+            val centreXv = carte.xDuChemin(centreYv)
+            val buse = buses[k]
+            buse.cercle(centreXv, centreYv, rayon * 1.5f, rayon, 0.22f + k * 0.05f, k * 2.4f)
+            if (reduites) buse.figer(temps, prisPourUneBuse)
+            else {
+                // Le vent l'emporte moins loin quand le bord de l'écran est
+                // près : elle sortirait de la carte.
+                val cote = if (vent.derive > 0f) width - centreXv else centreXv
+                val place = (cote - rayon * 1.5f - 22f * d).coerceIn(0f, VolDeLaBuse.DERIVE * d)
+                buse.avancer(
+                    temps, vent.derive * place, vent.vitesse * place, envol * pas * 0.35f,
+                    prisPourUneBuse
+                )
+            }
+            // Elle se couche du côté où l'air part : en travers de sa route,
+            // c'est l'aile de ce côté-là qui descend.
+            val roulis = -sin(Math.toRadians(buse.cap.toDouble())).toFloat() *
+                vent.souffle * (1f - buse.pli)
+            volants.voiler(canvas, buse.x, buse.y, buse.opacite) {
+                volants.buse(
+                    canvas, buse.x, buse.y, buse.cap, temps, maxOf(elan, buse.coup),
+                    roulis, buse.pli, buse.altitude
+                )
+            }
         }
     }
 
@@ -771,7 +874,40 @@ internal class VieDuChemin(context: Context) : View(context) {
         capteurs = m
     }
 
+    /**
+     * Le vent ne se lève que sous les yeux : l'inclinaison s'écoute quand la
+     * carte est à l'écran, et le capteur se tait dès qu'on la quitte.
+     */
+    private val posture = com.example.kreyolkeyboard.carnet.Posture(this, 0.5f)
+    private var girouette: SensorManager? = null
+
+    private val ecouteDuVent = object : SensorEventListener {
+        override fun onSensorChanged(e: SensorEvent) {
+            posture.echantillon(e.values)
+            roulis = posture.roulis
+        }
+
+        override fun onAccuracyChanged(capteur: Sensor?, precision: Int) = Unit
+    }
+
+    fun leverLeVent() {
+        if (reduites || girouette != null) return
+        val m = context.getSystemService(Context.SENSOR_SERVICE) as? SensorManager ?: return
+        val capteur = m.getDefaultSensor(Sensor.TYPE_GRAVITY)
+            ?: m.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) ?: return
+        m.registerListener(ecouteDuVent, capteur, SensorManager.SENSOR_DELAY_UI)
+        girouette = m
+    }
+
+    fun coucherLeVent() {
+        girouette?.unregisterListener(ecouteDuVent)
+        girouette = null
+        posture.oublier()
+        roulis = 0f
+    }
+
     override fun onDetachedFromWindow() {
+        coucherLeVent()
         capteurs?.unregisterListener(ecoute)
         capteurs = null
         super.onDetachedFromWindow()
@@ -820,5 +956,18 @@ internal class VieDuChemin(context: Context) : View(context) {
     private companion object {
         /** Le même seuil que la carte ouverte du carnet. */
         const val SEUIL_SECOUSSE = 12f
+
+        /** Le temps que met un animal à s'effacer devant un nom, en secondes. */
+        const val FONDU = 0.25f
+
+        /** La descente du martin-pêcheur, en secondes. */
+        const val TRAVERSEE = 4.6f
+
+        /** La place de chacun dans [presences]. */
+        const val AISVULL = 0
+        const val JOFFER = 1
+        const val PAIPERLEK = 4
+        const val SCHMUEWEL = 6
+        const val GRUES = 10
     }
 }
