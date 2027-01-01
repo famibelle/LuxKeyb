@@ -85,7 +85,7 @@
     <string name="cat_nom_fn_court">Subst. f. oder n.</string>
     <string name="cat_mot">Wuert</string>
     <string name="cat_salutation">Begréissung</string>
-    <string name="boite_description">Widderhuelungskëscht, siwe Fächer, %1$s</string>
+    <string name="boite_description">Widderhuel-Këscht, siwe Fächer, %1$s</string>
     <string name="boite_tout_acquis">Alles geléiert</string>
     <string name="boite_a_jour">Alles erlidegt</string>
     <string name="boite_demain">muer</string>
@@ -455,7 +455,7 @@
     <string name="sa_le_bouton_en_bas_gauche">De Knäppchen „123“ ënne lénks op der Tastatur wiesselt op d\'Zifferen an déi üblech Symboler. Déi wichtegst Zeechesetzung (Komma, Punkt, Apostroph) bleift direkt op der Buschtawetastatur.</string>
     <string name="sa_mode_chiffres_et_symboles">Modus Zifferen a Symboler</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Wuertschatzspiller</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Aacht Spiller am Tab Spiller loossen Iech d\'Lëtzebuergescht op eng lëschteg Manéier trainéieren:\n\n• 🎲 Wuertsich: d\'Wierder fannen, déi an engem Gitter verstoppt sinn.\n• 🔤 Wuertmix: d\'Buschtawe vun engem Wuert an déi richteg Reiefolleg bréngen.\n• 🟩 Wuertriet: e Wuert mat 5 Buschtawen a 6 Versich roden.\n• 📝 Wuertlück: e richtege Saz ergänzen, an deem e Wuert feelt.\n• 🔢 Zuelwuert: d\'Zuelen vun 0 bis 100 a Buschtawe schreiwen.\n• 🧩 Kräizwuert: e Kräizwuerträtsel, mat den Definitiounen op Franséisch.\n• 🔡 Wuertplaz: déi Wierder vun enger Lëscht an en eidelt Gitter setzen, ganz ouni Definitioun.\n• 🧵 Fuedem: Buschtawen, déi am Krees leien, verbannen, fir déi verstoppte Wierder ze schreiwen.\n\nAll gewonnent Wuert kënnt an Äre Carnet, an d\'📚 Leitner-Këscht léisst Iech et a méi a méi laangen Ofstänn widderhuelen, bis Dir et kënnt.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Aacht Spiller am Tab Spiller loossen Iech d\'Lëtzebuergescht op eng lëschteg Manéier trainéieren:\n\n• 🎲 Wuertsich: d\'Wierder fannen, déi an engem Gitter verstoppt sinn.\n• 🔤 Wuertmix: d\'Buschtawe vun engem Wuert an déi richteg Reiefolleg bréngen.\n• 🟩 Wuertriet: e Wuert mat 5 Buschtawen a 6 Versich roden.\n• 📝 Wuertlück: e richtege Saz ergänzen, an deem e Wuert feelt.\n• 🔢 Zuelwuert: d\'Zuelen vun 0 bis 100 a Buschtawe schreiwen.\n• 🧩 Kräizwuert: e Kräizwuerträtsel, mat den Definitiounen op Franséisch.\n• 🔡 Wuertplaz: déi Wierder vun enger Lëscht an en eidelt Gitter setzen, ganz ouni Definitioun.\n• 🧵 Fuedem: Buschtawen, déi am Krees leien, verbannen, fir déi verstoppte Wierder ze schreiwen.\n\nAll gewonnent Wuert kënnt an Äre Carnet, an d\'📚 Widderhuel-Këscht léisst Iech et a méi a méi laangen Ofstänn widderhuelen, bis Dir et kënnt. Si follegt der Leitner-Method: Kaarten, déi Dir gutt kënnt, kommen ëmmer méi seelen zréck.</string>
     <string name="sa_les_cartes_du_carnet">🃏 D\'Kaarte vum Carnet</string>
     <string name="sa_chaque_mot_gagne_dans_un">All Wuert, dat Dir an engem Spill gewannt, gëtt eng Kaart a kënnt an „Mäi Carnet“ (Tab Spiller). Tippt op eng Kaart, fir se grouss opzemaachen; tippt niewendrun oder wëscht se no uewen oder no ënnen ewech, fir se zouzemaachen.\n\nD\'Biller hei ënnendrënner erklären d\'Kaart „Waasser“ Stéck fir Stéck: All Nummer verweist op d\'Erklärung nom Bild.</string>
     <string name="sa_le_haut_de_la_carte_2">Den ieweschten Deel vun der Kaart</string>
@@ -466,10 +466,10 @@
     <string name="sa_la_ligne_de_nature_ce">5. D\'Zeil mat der Wuertaart: wat d\'Wuert laut dem offiziellen Dictionnaire vum ZLS ass („Sächlecht Substantiv“, „Verb“, „Adjektiv“…), an duerno d\'Spill, an deem Dir et gewonnen hutt.\n\n6. D\'Bedeitung, fett: déi franséisch Iwwersetzung vum Wuert.\n\n7. De Saz an Italic: e Beispill fir d\'Wuert am Gebrauch, aus dem offizielle Dictionnaire. Bei enger Zuel ass et hir Zerleeung.\n\n8. Déi méi kleng Zeil: déi franséisch Iwwersetzung vun deem Saz, just wann den ZLS eng publizéiert huet. Soss weist d\'Kaart amplaz „Selwecht Famill:“ an déi aner Forme vum Wuert (Plural, Konjugatiounen…).</string>
     <string name="sa_le_bas_de_la_carte_2">Den ënneschten Deel vun der Kaart</string>
     <string name="sa_le_bas_de_la_carte">🛡️ Den ënneschten Deel vun der Kaart</string>
-    <string name="sa_ecu_vues_combien_de_fois">9. D\'Wope GESINN: wéi dacks Dir dëst Wuert gewonnen hutt, iwwer all Spiller.\n\n10. De Medaillon: d\'Spill, dat Iech d\'Kaart ginn huet, un hirem Emblem an hirer Faarf ze erkennen, an hiren Numm ronderëm.\n\n11. D\'Wope NIVEAU: sechs Felder, eent fir all Fach vun der Leitner-Këscht. All gelongen Widderhuelung fëllt e Feld, an all sechs si voll, wann d\'Wuert geléiert ass.\n\n12. D\'Nummer vun der Kaart an Ärer Sammlung, mat engem klenge Stempel, deen d\'Joreszäit weist, wou Dir se gewonnen hutt.\n\n13. Seelenheet a Rang: een bis fënnef voll Stären (wat der méi sinn, wat d\'Kaart méi seelen ass), d\'Stuf a Wierder, dann d\'Plaz vum Wuert am LOD, vun den éischte Wierder, déi ee léiert, bis zu de seelensten („Heefeg · 12.“ fir „Waasser“), oder „net am LOD“, wann den Dictionnaire et net kennt.</string>
+    <string name="sa_ecu_vues_combien_de_fois">9. D\'Wope GESINN: wéi dacks Dir dëst Wuert gewonnen hutt, iwwer all Spiller.\n\n10. De Medaillon: d\'Spill, dat Iech d\'Kaart ginn huet, un hirem Emblem an hirer Faarf ze erkennen, an hiren Numm ronderëm.\n\n11. D\'Wope NIVEAU: sechs Felder, eent fir all Fach vun der Widderhuel-Këscht. All gelongen Widderhuelung fëllt e Feld, an all sechs si voll, wann d\'Wuert geléiert ass.\n\n12. D\'Nummer vun der Kaart an Ärer Sammlung, mat engem klenge Stempel, deen d\'Joreszäit weist, wou Dir se gewonnen hutt.\n\n13. Seelenheet a Rang: een bis fënnef voll Stären (wat der méi sinn, wat d\'Kaart méi seelen ass), d\'Stuf a Wierder, dann d\'Plaz vum Wuert am LOD, vun den éischte Wierder, déi ee léiert, bis zu de seelensten („Heefeg · 12.“ fir „Waasser“), oder „net am LOD“, wann den Dictionnaire et net kennt.</string>
     <string name="sa_la_petite_carte_dans_la">Déi kleng Kaart, am Gitter vum Carnet</string>
     <string name="sa_dans_la_grille_du_carnet">🗂️ Am Gitter vum Carnet</string>
-    <string name="sa_la_petite_carte_ne_garde">Déi kleng Kaart weist just dat Wichtegst, fir ze wielen, wéi eng een opmécht:\n\nA. D\'Wuert.\n\nB. D\'Emoji vum Spill oder vun de Spiller, an deenen Dir et gewonnen hutt, an duerno den Ufank vun der Bedeitung.\n\nC. Sechs Stréch, ee pro Fach vun der Leitner-Këscht: Si fëllen sech, sou wéi d\'Kaart weiderkënnt. Hei huet „Waasser“ der eent hannert sech.</string>
+    <string name="sa_la_petite_carte_ne_garde">Déi kleng Kaart weist just dat Wichtegst, fir ze wielen, wéi eng een opmécht:\n\nA. D\'Wuert.\n\nB. D\'Emoji vum Spill oder vun de Spiller, an deenen Dir et gewonnen hutt, an duerno den Ufank vun der Bedeitung.\n\nC. Sechs Stréch, ee pro Fach vun der Widderhuel-Këscht: Si fëllen sech, sou wéi d\'Kaart weiderkënnt. Hei huet „Waasser“ der eent hannert sech.</string>
     <string name="sa_progression">🏆 Fortschrëtt</string>
     <string name="sa_chaque_mot_que_vous_tapez">All Wuert, dat Dir tippt, bréngt Är Beherrschung vum Lëtzebuergesche weider, ze gesinn am Tab „Mäi Lëtzebuergesch“. Aacht Niveauen markéieren de Wee: 🌍 Ufänger, 🌱 Klengen, 🔥 Fléisseg, 💎 Geschéit, 🦊 Renert, 🦁 Roude Léiw, 👑 Sproochekënner an 🧙 Sproochemeeschter.</string>
     <string name="sa_questions_frequentes">❓ Heefeg Froen</string>
@@ -680,7 +680,7 @@
     <string name="sa_ecrivez_les_mots_dans_la">Schreift d\'Wierder no hirer Bedeitung an d\'Gitter</string>
     <string name="sa_casez_les_mots_donnes_dans">Setzt déi virginn Wierder an dat eidelt Gitter</string>
     <string name="sa_tous_les_jeux">"‹  All d\'Spiller"</string>
-    <string name="sa_huit_facons_de_travailler_son">Néng Manéieren, Äert Lëtzebuergesch ze trainéieren. D\'Leitner-Këscht mécht Är geléiert Kaarten op. D\'Wuertschatzspiller ginn déi franséisch Iwwersetzung vun de Wierder, am Moment, wou se d\'Äntwert net verréit; Zuelwuert dréint sech ëm d\'Schreiwe vun Zuelen, Kräizwuert ass dat eenzegt, an deem een d\'Wierder selwer schreift, a Wuertplaz dat eenzegt, dat een ouni d\'Sprooch ze kënne spille kann. All fëllen deeselwechte Carnet.</string>
+    <string name="sa_huit_facons_de_travailler_son">Néng Manéieren, Äert Lëtzebuergesch ze trainéieren. D\'Widderhuel-Këscht mécht Är geléiert Kaarten op. D\'Wuertschatzspiller ginn déi franséisch Iwwersetzung vun de Wierder, am Moment, wou se d\'Äntwert net verréit; Zuelwuert dréint sech ëm d\'Schreiwe vun Zuelen, Kräizwuert ass dat eenzegt, an deem een d\'Wierder selwer schreift, a Wuertplaz dat eenzegt, dat een ouni d\'Sprooch ze kënne spille kann. All fëllen deeselwechte Carnet.</string>
     <string name="sa_ouvrir">"Opmaachen  ›"</string>
     <string name="sa_les_mots_que_vous_gagnez">D\'Wierder, déi Dir gewannt, gi Kaarten.</string>
     <string name="sa_les_sept_jeux_versent">All aacht Spiller fëllen en.</string>
@@ -729,7 +729,7 @@
         <item>Rëtscht mam Fanger iwwer d\'Espace-Tast, fir de Cursor Buschtaf fir Buschtaf ze beweegen: Dir musst net méi tëscht zwee Zeechen zilen, fir e Wuert ze verbesseren.</item>
         <item>D\'Emoji-Panel geet mat deenen op, déi Dir grad benotzt hutt: Déi lescht 30 waarden am éischten Tab op Iech.</item>
     </string-array>
-    <string name="jeu_leitner">Leitner-Këscht</string>
+    <string name="jeu_leitner">Widderhuel-Këscht</string>
     <string name="score_sans_faute">Ouni Feeler: %1$d vun %2$d!</string>
     <string name="score_aucune">Dës Kéier keng richteg Äntwert. Nach eng Ronn?</string>
     <string name="wuertplaz_terminee_a11y">Gitter fäerdeg, %1$d Wierder gesat, %2$s.</string>
@@ -1303,6 +1303,6 @@
     <string name="jauge_gagne_rare">Är Spiller hunn Iech eng seele Kaart bruecht.</string>
     <string name="jauge_gagne_tres_rare">Är Spiller hunn Iech eng ganz seele Kaart bruecht.</string>
     <string name="pochette_grace_a_la_jauge">Dank Ärer Jauge gewonnen</string>
-    <string name="jauge_regle">All fäerdegt Spill fëllt d\'Jauge, egal op wéi engem Niveau:\n\n• Liicht: 1 Punkt pro Stär\n• Normal: 1 Punkt pro Stär, plus 1\n• Schwéier: 2 Punkte pro Stär\n• Wuertsich: 1, 2 oder 3 Punkte pro fäerdegt Gitter, jee no Niveau\n• E Wuert, dat Dir an der Leitner-Këscht geléiert hutt: 2 Punkten\n\nAll %1$d Punkten ass d\'Iwwerraschungskaart an Ärem Kaartepak eng seele Kaart. All %2$d. Kéier ass se ganz seelen.\n\nD\'Jauge geet ni erof, och wann Dir eng Zäitche net spillt. Si hëlt bis zu %3$d Punkten den Dag.</string>
+    <string name="jauge_regle">All fäerdegt Spill fëllt d\'Jauge, egal op wéi engem Niveau:\n\n• Liicht: 1 Punkt pro Stär\n• Normal: 1 Punkt pro Stär, plus 1\n• Schwéier: 2 Punkte pro Stär\n• Wuertsich: 1, 2 oder 3 Punkte pro fäerdegt Gitter, jee no Niveau\n• E Wuert, dat Dir an der Widderhuel-Këscht geléiert hutt: 2 Punkten\n\nAll %1$d Punkten ass d\'Iwwerraschungskaart an Ärem Kaartepak eng seele Kaart. All %2$d. Kéier ass se ganz seelen.\n\nD\'Jauge geet ni erof, och wann Dir eng Zäitche net spillt. Si hëlt bis zu %3$d Punkten den Dag.</string>
     <string name="jauge_du_jour">Punkten haut: %1$d / %2$d.</string>
 </resources>

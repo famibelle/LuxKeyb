@@ -248,7 +248,7 @@ through the Internet.
   </figure>
 </div>
 
-The cards then come back on their own, through the **Leitner box**: six boxes, one
+The cards then come back on their own, through the **Review box**: six boxes, one
 day, three days, a week, two weeks, a month, three months, then the word is
 learnt and leaves the queue. You flip the card, grade yourself, and it moves up
 a box, or goes back to the first one if you did not know it.
