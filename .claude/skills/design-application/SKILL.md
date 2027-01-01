@@ -125,6 +125,8 @@ couleur, reprise dans son en-tête, ses boutons et la provenance des cartes :
 | Zuelwuert | 🔢 | `#00897B` |
 | Kräizwuert | 🧩 | `#C2185B` |
 | Wuertplaz | 🔡 | `#00796B` |
+| Fuedem | 🧵 | `#455A64` |
+| Ouerwuert | 👂 | `#A1330A` |
 | *Bienvenue / Cadeau / Papier* | 👋 🎁 🃏 | `#ED2939` / `#B8860B` / `#6D4C41` |
 
 Un nouveau jeu prend une couleur **qu'aucun autre n'a**. Sa couleur porte

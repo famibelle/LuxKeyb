@@ -243,6 +243,7 @@ class SettingsActivity : AppCompatActivity() {
             WuertrietFragment::class.java,
             ClozeFragment::class.java,
             ZuelenFragment::class.java,
+            com.example.kreyolkeyboard.ouerwuert.OuerwuertFragment::class.java,
         )
 
         const val PRIVACY_POLICY_URL = "https://famibelle.github.io/LuxKeyb/privacy/privacy-policy.html"
@@ -1917,7 +1918,10 @@ class SettingsActivity : AppCompatActivity() {
             c.niveau(c.actuel(this))?.jeu?.nom
         }
         val dernier = accueilPrefs().getString(PREF_DERNIER_JEU_NOM, null)
-        val tous = JeuCarte.JEUX.map { it.nom }
+        // Ouerwuert se retire quand il n'y a rien à entendre (voir `jouable`).
+        val tous = JeuCarte.JEUX
+            .filter { it != JeuCarte.OUERWUERT || com.example.kreyolkeyboard.ouerwuert.OuerwuertData.jouable(this) }
+            .map { it.nom }
         val ordre = (listOfNotNull(duChemin, dernier).filter { it in tous } + tous).distinct()
 
         val rangee = LinearLayout(this).apply {
@@ -16317,8 +16321,35 @@ class SettingsActivity : AppCompatActivity() {
             Jeu("🔡", "Wuertplaz", R.string.sa_casez_les_mots_donnes_dans,
                 "#00796B") { ChasseCroiseFragment() },
             Jeu("🧵", "Fuedem", R.string.fuedem_resume,
-                "#455A64") { com.example.kreyolkeyboard.fuedem.FuedemFragment() }
+                "#455A64") { com.example.kreyolkeyboard.fuedem.FuedemFragment() },
+            Jeu("👂", JeuCarte.OUERWUERT.nom, R.string.ouerwuert_resume,
+                "#A1330A") { com.example.kreyolkeyboard.ouerwuert.OuerwuertFragment() }
         )
+
+        /** Ouerwuert est-il dans la grille ? Sans réseau ni sons gardés, il n'y a rien à entendre. */
+        private var ouerwuertPropose = true
+
+        /** Le réseau qui va et vient ajoute ou retire Ouerwuert de la grille. */
+        private var reseau: com.example.kreyolkeyboard.stt.ReseauDictee? = null
+
+        private fun suivreOuerwuert() {
+            val activite = activity as? SettingsActivity ?: return
+            val ancienne = grilleChoix ?: return
+            val colonne = rootView ?: return
+            if (com.example.kreyolkeyboard.ouerwuert.OuerwuertData.jouable(activite) == ouerwuertPropose) return
+            val neuve = construireGrilleChoix(activite).apply { visibility = ancienne.visibility }
+            val place = colonne.indexOfChild(ancienne)
+            colonne.removeViewAt(place)
+            colonne.addView(neuve, place)
+            neuve.scrollY = ancienne.scrollY
+            grilleChoix = neuve
+        }
+
+        override fun onPause() {
+            super.onPause()
+            reseau?.arreter()
+            reseau = null
+        }
 
         /**
          * Le chemin des niveaux s'ouvre dans le même cadre qu'un jeu, mais par
@@ -16455,10 +16486,12 @@ class SettingsActivity : AppCompatActivity() {
             // poussé les derniers hors de l'écran, là où on ne les découvre
             // plus. Un nombre impair de jeux laisse le dernier occuper toute
             // la ligne — c'est voulu, il est ainsi le plus visible.
-            // Trois sur une tablette couchée, pour neuf cartes : à quatre, la
-            // dernière resterait seule et prendrait l'écran entier.
-            val parLigne = if (DeuxColonnes.actives(activity)) 3 else 2
-            jeux.chunked(parLigne).forEach { paire ->
+            // Cinq sur une tablette couchée, pour dix cartes (neuf sans
+            // Ouerwuert) : à trois, la dernière resterait seule et prendrait
+            // l'écran entier.
+            val parLigne = if (DeuxColonnes.actives(activity)) 5 else 2
+            ouerwuertPropose = com.example.kreyolkeyboard.ouerwuert.OuerwuertData.jouable(activity)
+            jeux.filter { it.nom != JeuCarte.OUERWUERT.nom || ouerwuertPropose }.chunked(parLigne).forEach { paire ->
                 colonne.addView(LinearLayout(activity).apply {
                     orientation = LinearLayout.HORIZONTAL
                     layoutParams = LinearLayout.LayoutParams(
@@ -16693,6 +16726,8 @@ class SettingsActivity : AppCompatActivity() {
         override fun onResume() {
             super.onResume()
             majBanniereCarnet()
+            suivreOuerwuert()
+            reseau = com.example.kreyolkeyboard.stt.ReseauDictee(requireContext()) { suivreOuerwuert() }.apply { ecouter() }
             // Un jeu demandé depuis l'accueil (« Reprendre », « Réviser »)
             val activite = activity as? SettingsActivity ?: return
             activite.jeuDemande?.let { nom ->

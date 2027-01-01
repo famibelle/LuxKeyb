@@ -171,7 +171,7 @@
     <string name="serie_niveau_a1_theme">Niveau A1 · %1$s</string>
     <string name="serie_niveau_a2">Niveau A2</string>
     <string name="serie_niveau_a2_theme">Niveau A2 · %1$s</string>
-    <string name="serie_jeux">Die acht Spiele</string>
+    <string name="serie_jeux">Die neun Spiele</string>
     <string name="serie_paysages">Die Landschaften</string>
     <string name="series_resume">%1$d von %2$d Plätzen belegt. Eine Serie ist vollständig, wenn jeder Platz seine Karte hat.</string>
     <string name="serie_progression">%1$d / %2$d</string>
@@ -222,7 +222,7 @@
     <string name="album_carte_precedente">Vorherige Karte</string>
     <string name="album_carte_suivante">Nächste Karte</string>
     <string name="carnet_vide">Die Sammlung ist leer.</string>
-    <string name="carnet_vide_explication">Jedes Wort, das Sie in einem der acht Spiele gewinnen, wird zu einer Karte und landet hier. Ein Wort finden, eines erraten, eines schreiben: Die erste Karte ist nur ein Spiel entfernt.</string>
+    <string name="carnet_vide_explication">Jedes Wort, das Sie in einem der neun Spiele gewinnen, wird zu einer Karte und landet hier. Ein Wort finden, eines erraten, eines schreiben: Die erste Karte ist nur ein Spiel entfernt.</string>
     <string name="carnet_mots_dans">%1$s in %2$s</string>
     <plurals name="mots">
         <item quantity="one">%d Wort</item>
@@ -337,7 +337,7 @@
     <string name="sa_rejouer_2">%1$s erneut spielen</string>
     <string name="sa_votre_dernier_jeu">Ihr letztes Spiel</string>
     <string name="sa_choisir_un_jeu">Ein Spiel wählen</string>
-    <string name="sa_sept_jeux_pour_apprendre_les">Acht Spiele, um Wörter zu lernen</string>
+    <string name="sa_sept_jeux_pour_apprendre_les">Neun Spiele, um Wörter zu lernen</string>
     <string name="sa_en_francais_3">auf Deutsch: %1$s</string>
     <string name="sa_fini_le_trait_rouge_sous">"🔤  Schluss mit roten Linien unter Ihren Wörtern"</string>
     <string name="sa_la_correction_orthographique_est_coupee">Die Rechtschreibprüfung ist in Android ausgeschaltet. Schalten Sie sie wieder ein, damit Ihre luxemburgischen Wörter überall erkannt werden.</string>
@@ -455,7 +455,7 @@
     <string name="sa_le_bouton_en_bas_gauche">Die Schaltfläche „123“ unten links auf der Tastatur wechselt zu Zahlen und gängigen Symbolen. Die Grundzeichensetzung (Komma, Punkt, Apostroph) bleibt direkt auf der Buchstabentastatur erreichbar.</string>
     <string name="sa_mode_chiffres_et_symboles">Zahlen- und Symbolmodus</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Wortschatzspiele</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Acht Spiele im Tab Spiller trainieren Ihr Luxemburgisch auf spielerische Weise:\n\n• 🎲 Wuertsich: die in einem Raster versteckten Wörter finden.\n• 🔤 Wuertmix: die Buchstaben eines Wortes in die richtige Reihenfolge bringen.\n• 🟩 Wuertriet: ein Wort mit 5 Buchstaben in 6 Versuchen erraten.\n• 📝 Wuertlück: einen echten Satz ergänzen, in dem ein Wort fehlt.\n• 🔢 Zuelwuert: die Zahlen von 0 bis 100 in Buchstaben schreiben.\n• 🧩 Kräizwuert: ein Kreuzworträtsel mit Hinweisen auf Deutsch.\n• 🔡 Wuertplaz: die aufgelisteten Wörter in ein leeres Raster einsetzen, ganz ohne Hinweise.\n• 🧵 Fuedem: im Kreis liegende Buchstaben zu den versteckten Wörtern verbinden.\n\nJedes gewonnene Wort kommt in Ihre Sammlung, und die 📚 Lernkartei lässt es Sie in immer längeren Abständen wiederholen, bis es sitzt.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Neun Spiele im Tab Spiller trainieren Ihr Luxemburgisch auf spielerische Weise:\n\n• 🎲 Wuertsich: die in einem Raster versteckten Wörter finden.\n• 🔤 Wuertmix: die Buchstaben eines Wortes in die richtige Reihenfolge bringen.\n• 🟩 Wuertriet: ein Wort mit 5 Buchstaben in 6 Versuchen erraten.\n• 📝 Wuertlück: einen echten Satz ergänzen, in dem ein Wort fehlt.\n• 🔢 Zuelwuert: die Zahlen von 0 bis 100 in Buchstaben schreiben.\n• 🧩 Kräizwuert: ein Kreuzworträtsel mit Hinweisen auf Deutsch.\n• 🔡 Wuertplaz: die aufgelisteten Wörter in ein leeres Raster einsetzen, ganz ohne Hinweise.\n• 🧵 Fuedem: im Kreis liegende Buchstaben zu den versteckten Wörtern verbinden.\n• 👂 Ouerwuert: einen Satz anhören und dann seine Wörter in die richtige Reihenfolge bringen.\n\nJedes gewonnene Wort kommt in Ihre Sammlung, und die 📚 Lernkartei lässt es Sie in immer längeren Abständen wiederholen, bis es sitzt.</string>
     <string name="sa_les_cartes_du_carnet">🃏 Die Sammelkarten</string>
     <string name="sa_chaque_mot_gagne_dans_un">Jedes in einem Spiel gewonnene Wort wird zu einer Karte und kommt in „Mäi Carnet“ (Tab Spiller). Tippen Sie auf eine Karte, um sie groß zu öffnen; tippen Sie daneben oder wischen Sie sie nach oben oder unten weg, um sie zu schließen.\n\nDie Bilder unten erklären die Karte „Waasser“ (Wasser) Teil für Teil: Jede Nummer verweist auf die Erklärung nach dem Bild.</string>
     <string name="sa_le_haut_de_la_carte_2">Der obere Teil der Karte</string>
@@ -512,7 +512,7 @@
     <string name="titre_serie_complete">Vollständige Serie</string>
     <string name="titre_serie_complete_cond">Eine Serie vervollständigen</string>
     <string name="titre_tour_des_jeux">Rundgang durch die Spiele</string>
-    <string name="titre_tour_des_jeux_cond">Eine Karte in jedem der acht Spiele gewonnen</string>
+    <string name="titre_tour_des_jeux_cond">Eine Karte in jedem der neun Spiele gewonnen</string>
     <string name="titre_cadeau">Geschenk erhalten</string>
     <string name="titre_cadeau_cond">Eine Karte von einem anderen Handy erhalten</string>
     <string name="titre_papier">Papierkarte</string>
@@ -683,7 +683,7 @@
     <string name="sa_huit_facons_de_travailler_son">Neun Arten, Ihr Luxemburgisch zu trainieren. Die Lernkartei öffnet Ihre gelernten Karten. Die Wortschatzspiele geben die Übersetzung der Wörter, in dem Moment, in dem sie die Antwort nicht verrät; Zuelwuert dreht sich um das Schreiben von Zahlen, Kräizwuert ist das einzige, in dem man die Wörter selbst schreibt, und Wuertplaz das einzige, das man ohne Kenntnis der Sprache spielen kann. Alle füllen dieselbe Sammlung.</string>
     <string name="sa_ouvrir">"Öffnen  ›"</string>
     <string name="sa_les_mots_que_vous_gagnez">Die Wörter, die Sie gewinnen, werden zu Karten.</string>
-    <string name="sa_les_sept_jeux_versent">Alle acht Spiele füllen sie.</string>
+    <string name="sa_les_sept_jeux_versent">Alle neun Spiele füllen sie.</string>
     <string name="sa_jeux">"   %1$s/%2$s Spiele"</string>
     <string name="sa_guide">"📖  Anleitung"</string>
     <string name="sa_propos">"ℹ️  Über die App"</string>
@@ -1084,7 +1084,7 @@
     <string name="visite_reglages_titre">Tastatureinstellungen</string>
     <string name="visite_reglages_texte">Tippen Sie auf das Zahnrad: Ton und Vibration der Tasten, Design, Tastenanordnung, Vorschläge. Alles wird hier eingestellt, nicht in den Einstellungen des Telefons.</string>
     <string name="visite_jeux_titre">Spiller, die Spiele</string>
-    <string name="visite_jeux_texte">Acht kleine Spiele, um luxemburgische Wörter zu lernen: Wortsuche, Kreuzworträtsel, Lückensätze, Zahlen… Tippen Sie auf ein Spiel, um es zu spielen.</string>
+    <string name="visite_jeux_texte">Neun kleine Spiele, um luxemburgische Wörter zu lernen: Wortsuche, Kreuzworträtsel, Lückensätze, Hörsätze, Zahlen… Tippen Sie auf ein Spiel, um es zu spielen.</string>
     <string name="visite_carnet_titre">Mäi Carnet, Ihre Karten</string>
     <string name="visite_carnet_texte">Jedes Wort, das Sie in einem Spiel finden, wird eine Karte und kommt hierher. Tippen Sie auf „Öffnen“: Dort wartet ein Rundgang durch die Karten auf Sie.</string>
     <string name="visite_dico_titre">Wierderbuch, das Wörterbuch</string>
@@ -1236,7 +1236,7 @@
 
     <string name="sa_correcteur">KORREKTUR</string>
     <string name="accueil_jouer">SPIELEN</string>
-    <string name="accueil_tous_les_jeux">alle 8 Spiele ›</string>
+    <string name="accueil_tous_les_jeux">alle 9 Spiele ›</string>
     <string name="spiller_accroche">Jede gewonnene Partie bringt eine Karte.</string>
     <string name="spiller_les_jeux">DIE NEUN SPIELE</string>
     <!-- Le clavier endormi (74.2.0) -->
@@ -1310,4 +1310,32 @@
         <item quantity="other">+%1$d Punkte</item>
     </plurals>
     <string name="jauge_reprend_demain">Die Anzeige füllt sich morgen weiter.</string>
+
+    <!-- Ouerwuert : on entend une phrase, on la reconstruit. -->
+    <string name="ouerwuert_resume">Hören Sie einen Satz und ordnen Sie dann seine Wörter</string>
+    <string name="ouerwuert_regles">Tippen Sie auf die große Taste, um einen Satz von einer luxemburgischen Stimme zu hören. Seine Wörter drehen sich um: Legen Sie sie in die Reihenfolge, in der Sie sie gehört haben. Tippen Sie ein Wort an oder ziehen Sie es, und es nimmt den nächsten freien Platz ein; tippen Sie es noch einmal an, um es zurückzunehmen.\n\nHören Sie so oft, wie Sie möchten, das kostet nie etwas. Wenn der Satz vollständig ist, tippen Sie auf Prüfen. Die Wörter am richtigen Platz bleiben liegen, die anderen kommen zurück auf den Tisch.</string>
+    <string name="ouerwuert_regle_points" formatted="false">Punkte: 3, wenn der Satz auf Anhieb stimmt, 2 beim zweiten Versuch, 1 beim dritten. Danach wird der Satz gezeigt und es geht weiter. Jeder zusammengesetzte Satz bringt Ihnen die Karte eines seiner Wörter.\n\nSterne: einer ab der Hälfte der Punkte, zwei ab 80 %, drei mit allen Punkten.</string>
+    <string name="ouerwuert_regle_sons">Aufnahmen: Eine Partie hat zehn Sätze. Sie werden zu Beginn mit einer Verbindung geladen, danach spielen Sie ohne Netz. Ohne Verbindung nimmt das Spiel Sätze, die Sie schon gehört haben.</string>
+    <string name="ouerwuert_preparation">Die Sätze kommen…</string>
+    <string name="ouerwuert_panne">Die Sätze konnten nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es noch einmal.</string>
+    <string name="ouerwuert_touchez">Tippen Sie auf die Taste, um den Satz zu hören</string>
+    <string name="ouerwuert_posez">Legen Sie die Wörter in die richtige Reihenfolge.\nHören Sie so oft, wie Sie möchten.</string>
+    <string name="ouerwuert_volume">Ihr Telefon ist stumm. Erhöhen Sie die Lautstärke und tippen Sie noch einmal.</string>
+    <string name="ouerwuert_rien_en_place">Noch nicht. Hören Sie noch einmal und legen Sie die Wörter neu.</string>
+    <plurals name="ouerwuert_en_place">
+        <item quantity="one">Fast! %d Wort liegt richtig. Hören Sie noch einmal.</item>
+        <item quantity="other">Fast! %d Wörter liegen richtig. Hören Sie noch einmal.</item>
+    </plurals>
+    <string name="ouerwuert_du_premier_coup">✓ Auf Anhieb richtig! %1$s</string>
+    <string name="ouerwuert_retrouvee">✓ Satz zusammengesetzt: %1$s</string>
+    <string name="ouerwuert_montree">Hier ist der Satz. Hören Sie ihn noch einmal und lesen Sie mit.</string>
+    <string name="ouerwuert_tuile_juste">%1$s, am richtigen Platz</string>
+    <string name="ouerwuert_tuile_reprendre">%1$s, antippen, um es zurückzunehmen</string>
+    <string name="ouerwuert_bilan">Ergebnis ansehen</string>
+    <string name="ouerwuert_reecouter">🔊 Sätze noch einmal hören</string>
+    <plurals name="ouerwuert_bilan_message">
+        <item quantity="one">%1$d Satz von %2$d auf Anhieb richtig.</item>
+        <item quantity="other">%1$d Sätze von %2$d auf Anhieb richtig.</item>
+    </plurals>
+    <string name="ouerwuert_case_premier_coup">Auf Anhieb</string>
 </resources>
