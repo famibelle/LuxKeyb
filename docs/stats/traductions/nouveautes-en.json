@@ -1,5 +1,57 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "84.6.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "New Year and National Day have real fireworks",
+            "texte": "On the cards you win on those days, rockets climb and burst behind the roofs and the hills. They are gold and white at New Year, and red, white and blue for National Day."
+          },
+          {
+            "titre": "Shake the card to launch the grand finale",
+            "texte": "And tilt your phone: the sparks fall to that side."
+          },
+          {
+            "titre": "Confetti where the sky is hidden",
+            "texte": "In a cave or a gorge, it falls in front of the rock, and at night the glow of the fireworks lights it up."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two card animations side by side, at night. 1. At New Year, gold and white rockets burst behind the snowy roofs of the Grund. 2. On National Day, red, white, blue and gold rockets burst above the Moselle, behind bunting in the colours of the flag.",
+        "legende": "On the left, New Year. On the right, National Day."
+      }
+    ]
+  },
+  "84.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "In Ouerwuert, a sentence no longer holds you up",
+            "texte": "After three wrong tries, it puts itself back in order and its translation appears."
+          },
+          {
+            "titre": "Move on to the next sentence whenever you like",
+            "texte": "Tap “Skip” below the words. The right sentence is shown first, then you carry on with the game."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two Ouerwuert screens side by side, in French. 1. A sentence in progress: the first word, “mir”, is in place, six words wait on their wooden tiles, and the “Skip” button is at the very bottom. 2. The sentence shown in order, “Mir schwätzen haut iwwer deng nei Aarbecht.”, with its translation, the message “Here is the sentence, in order.” and the button for the next sentence.",
+        "legende": "A sentence that is too hard shows itself, and the game goes on."
+      }
+    ]
+  },
   "84.4.0": {
     "intro": "",
     "sections": [

@@ -234,13 +234,24 @@ class PlancheCartesTest {
     @Test
     fun cortege() {
         assumeTrue(dossier != null && System.getProperty("planche.cortege") != null)
+        scene("cortege", Souvenir.du(2027, 2, 14))
+    }
+
+    /** De même pour les feux d'artifice de la Fête nationale et du Nouvel An, avec `-PplancheFeux`. */
+    @Test
+    fun feux() {
+        assumeTrue(dossier != null && System.getProperty("planche.feux") != null)
+        scene("feux", Souvenir.du(2027, 6, 23))
+        scene("nouvelan", Souvenir.du(2027, 1, 1))
+    }
+
+    private fun scene(titre: String, souvenir: Souvenir) {
         dossier!!.mkdirs()
         val zone = Ornement.FENETRE
         val visible = android.graphics.RectF(zone.left, zone.top, zone.right, Ornement.PLAQUE.top + 4f)
         val echelle = 3f
         val decoupe = android.graphics.Path().apply { addRect(visible, android.graphics.Path.Direction.CW) }
         val pinceau = Paint(Paint.ANTI_ALIAS_FLAG)
-        val souvenir = Souvenir.du(2027, 2, 14)
         val lieux = System.getProperty("planche.lieux")?.takeIf { it.isNotBlank() }?.let { lieuxChoisis() }
             ?: listOf(Lieu.MELLERDALL, Lieu.MUSEL)
         fun image(dessin: (Canvas) -> Unit): Bitmap {
@@ -259,7 +270,7 @@ class PlancheCartesTest {
         planche(Lieu.values().map { lieu ->
             lieu.name to image { Motif("Bréck", Rarete.COMMUN, zone, blason(lieu), souvenir)
                 .peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false) }
-        }, 6, File(dossier, "planche_cortege_lieux.png"), reduire = 2)
+        }, 6, File(dossier, "planche_${titre}_lieux.png"), reduire = 2)
         // Et la vignette de la grille, dont les côtés sont rognés.
         val zv = Ornement.FENETRE_VIGNETTE
         planche(Lieu.values().map { lieu ->
@@ -270,16 +281,16 @@ class PlancheCartesTest {
             Motif("Bréck", Rarete.TRES_RARE, zv, blason(lieu), souvenir).peindre(c, pinceau, 0f,
                 android.graphics.Path().apply { addRect(zv, android.graphics.Path.Direction.CW) }, 1.5f, avecIris = false)
             lieu.name to b
-        }, 6, File(dossier, "planche_cortege_vignettes.png"), reduire = 1)
+        }, 6, File(dossier, "planche_${titre}_vignettes.png"), reduire = 1)
         for (lieu in lieux) for (rarete in listOf(Rarete.COMMUN, Rarete.TRES_RARE)) {
             val nom = "${lieu.name.lowercase()}_${rarete.name.lowercase()}"
-            val sortie = File(dossier, "cortege/$nom").apply { mkdirs() }
+            val sortie = File(dossier, "$titre/$nom").apply { mkdirs() }
             ecrire(image { Motif("Bréck", rarete, zone, blason(lieu), souvenir)
-                .peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false) }, File(dossier, "cortege_fige_$nom.png"))
-            val motif = Motif("Bréck", rarete, zone, blason(lieu), souvenir).apply { profondeur = true; cortegeVivant = true; garderPrintemps(echelle) }
+                .peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false) }, File(dossier, "${titre}_fige_$nom.png"))
+            val motif = Motif("Bréck", rarete, zone, blason(lieu), souvenir).apply { profondeur = true; sceneVivante = true; garderSecondDecor(echelle) }
             val fond = image { motif.peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false, avecSujet = false) }
             val a = Ambiance.pour(souvenir, visible, "Bréck".hashCode(), rarete.ordinal >= Rarete.RARE.ordinal)!!
-            a.installer(motif.decorDuCortege()!!)
+            a.installer(motif.decorDeLaScene()!!)
             a.orienter(0f, 1f)
             for (k in 0 until 330) {
                 if (k == 150) a.secouer(1f)

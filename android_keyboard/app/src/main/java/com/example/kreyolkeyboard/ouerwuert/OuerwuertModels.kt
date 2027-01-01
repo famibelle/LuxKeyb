@@ -139,12 +139,36 @@ class Chantier(val phrase: Phrase) {
         val libre = cases.indexOfFirst { it == null }
         if (libre < 0 || tuile in cases) return -1
         cases[libre] = tuile
-        if (pleine) {
-            fausses.clear()
-            fausses += cases.indices.filterNot { estJuste(it) }
-            if (fausses.isNotEmpty() && ++erreurs >= ESSAIS) montrer()
-        }
+        verifier()
         return libre
+    }
+
+    /**
+     * Pose [tuile] dans la [case] choisie, qu'elle vienne de la table ou
+     * d'une autre case. Le mot qui s'y trouvait prend la place laissée, ou
+     * retourne sur la table. Rend `false` si rien n'a bougé.
+     */
+    fun poserDans(tuile: Int, case: Int): Boolean {
+        if (juste || tuile !in phrase.mots.indices || case !in cases.indices || cases[case] == tuile) return false
+        val origine = cases.indexOf(tuile)
+        val etaitPleine = pleine
+        val avant = fausses.size
+        if (origine >= 0) cases[origine] = cases[case]
+        cases[case] = tuile
+        fausses -= setOf(origine, case)
+        // Dans une phrase pleine, chaque échange la vérifie : celui qui range
+        // un mot de plus n'est pas un essai raté, sinon corriger deux paires
+        // de mots coûterait deux essais.
+        verifier { !etaitPleine || fausses.size >= avant }
+        return true
+    }
+
+    /** Une phrase pleine se vérifie seule ; [compte] dit si une faute est un essai de plus. */
+    private fun verifier(compte: () -> Boolean = { true }) {
+        if (!pleine) return
+        fausses.clear()
+        fausses += cases.indices.filterNot { estJuste(it) }
+        if (fausses.isNotEmpty() && compte() && ++erreurs >= ESSAIS) montrer()
     }
 
     /** Range les mots à la place du joueur. Rien si la phrase est déjà juste. */

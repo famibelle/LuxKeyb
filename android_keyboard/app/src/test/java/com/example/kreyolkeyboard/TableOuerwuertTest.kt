@@ -8,6 +8,7 @@ import android.graphics.Color
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Looper
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -135,6 +136,77 @@ class TableOuerwuertTest {
         attendre(50)
     }
 
+    private fun tuile(groupe: String, mot: String) =
+        enfants(groupe).first { it.visibility == View.VISIBLE && (it as? Button)?.text == mot }
+
+    private fun centre(v: View) = IntArray(2).also { v.getLocationOnScreen(it) }
+        .let { it[0] + v.width / 2f to it[1] + v.height / 2f }
+
+    /** Glisse [v] jusqu'au point [vers] ; [avant] regarde l'écran avant de lâcher. */
+    private fun glisser(v: View, vers: Pair<Float, Float>, avant: () -> Unit = {}) {
+        val (x, y) = centre(v)
+        fun geste(action: Int, rx: Float, ry: Float) {
+            // Comme le système : le geste entre par la fenêtre.
+            val e = MotionEvent.obtain(0, 0, action, rx, ry, 0)
+            activite.window.decorView.dispatchTouchEvent(e)
+            e.recycle()
+        }
+        geste(MotionEvent.ACTION_DOWN, x, y)
+        geste(MotionEvent.ACTION_MOVE, (x + vers.first) / 2, (y + vers.second) / 2)
+        geste(MotionEvent.ACTION_MOVE, vers.first, vers.second)
+        avant()
+        geste(MotionEvent.ACTION_UP, vers.first, vers.second)
+        attendre(400)
+    }
+
+    /** Un mot va où on le lâche, change de case, s'échange, et revient. */
+    @Test
+    fun onGlisseUnMotDansLaCaseVoulue() {
+        ouvrir(); poserLesPhrases()
+        glisser(tuile("choix", "iwwer"), centre(enfants("ligne")[3])) {
+            assertNotNull("la case visée se montre", enfants("ligne")[3].foreground)
+            capturer("D_glisser")
+        }
+        assertEquals(3, memoire.chantier!!.posees.indexOf(3))
+        glisser(tuile("choix", "haut"), centre(enfants("ligne")[0]))
+        glisser(tuile("ligne", "haut"), centre(enfants("ligne")[3]))
+        assertEquals("échangés", listOf(3, null, null, 2, null, null, null), memoire.chantier!!.posees)
+        // Lâché à côté, rien ne bouge ; lâché parmi les tuiles, il y retourne.
+        glisser(tuile("ligne", "iwwer"), centre(champ("btnEcouter")))
+        assertEquals(listOf(3, null, null, 2, null, null, null), memoire.chantier!!.posees)
+        assertEquals(0f, tuile("ligne", "iwwer").translationY, 0f)
+        glisser(tuile("ligne", "iwwer"), centre(champ("choix"))) { capturer("E_rendre") }
+        assertEquals(listOf(null, null, null, 2, null, null, null), memoire.chantier!!.posees)
+        assertEquals(6, enfants("choix").count { it.visibility == View.VISIBLE })
+        // Toute la phrase au doigt, d'un trait.
+        glisser(tuile("ligne", "haut"), centre(enfants("ligne")[2]))
+        memoire.chantier!!.phrase.mots.forEachIndexed { i, mot ->
+            if (i != 2) glisser(tuile("choix", mot), centre(enfants("ligne")[i]))
+        }
+        assertEquals(1, memoire.score)
+    }
+
+    /** Sur un réseau lent, le bouton se remplit ; un autre toucher ne relance rien. */
+    @Test
+    fun leBoutonMontreLeChargementDuSon() {
+        ouvrir(); poserLesPhrases()
+        val bouton = champ<Button>("btnEcouter")
+        val hauteur = bouton.height
+        appeler("suivreLeChargement", 0f)
+        val niveau = { champ<android.graphics.drawable.ClipDrawable>("remplissage").level }
+        assertEquals("🔊 Chargement…", bouton.text.toString())
+        assertTrue("un filet dès le toucher", niveau() in 1..1_000)
+        appeler("suivreLeChargement", 0.6f); attendre(300)
+        assertEquals(6_000, niveau())
+        assertEquals("rien ne saute", hauteur, bouton.height)
+        capturer("F_chargement")
+        val essai = champ<Int>("essaiSon")
+        bouton.performClick(); attendre(50)
+        assertEquals(essai, champ<Int>("essaiSon"))
+        appeler("couperLeSon")
+        assertEquals("🔊 Écouter la phrase", bouton.text.toString())
+    }
+
     private fun jouerJuste() = memoire.chantier!!.phrase.mots.forEach { toucher(it) }
 
     @Test
@@ -238,6 +310,8 @@ class TableOuerwuertTest {
         toucher("mir")
         fun x(nom: String) = IntArray(2).also { champ<View>(nom).getLocationInWindow(it) }[0]
         assertTrue(x("choix") > x("ligne") + champ<View>("ligne").width)
+        glisser(tuile("choix", "deng"), centre(enfants("ligne")[4]))
+        assertEquals("d'une colonne à l'autre", 4, memoire.chantier!!.posees[4])
         capturer("A_tablette")
     }
 
