@@ -1217,6 +1217,10 @@
     <string name="niveaux_regle">Levels: Easy mostly keeps the words you learn first, Normal adds everyday words, Hard brings in rarer ones.</string>
     <string name="wuertmix_regle">Put the letters in order: the word checks itself as soon as its last letter is placed. If it isn\'t right, the letters go back, with no penalty, and you try again. The next word comes on its own; tap the mat to call it sooner.</string>
     <string name="wuertmix_glisser_regle">You can also drag a letter with your finger to the space you want, move it to another one, or take it out of the word to put it back.</string>
+    <string name="wuertmix_ecouter_prix">🔊 -%1$d pts</string>
+    <string name="wuertmix_ecouter_prix_dit">Listen: this word will score %1$d points instead of %2$d</string>
+    <string name="wuertmix_ecouter_compte">🔊 Word played: 1 point</string>
+    <string name="wuertmix_ecouter_regle">Listen: 🔊 says the word you are looking for. That word then scores %1$d points instead of %2$d, and 1 combo point, with no surprise bonus. Your streak stays where it is, and you still win the card. Listen to it again as often as you like. Once the word is found, listening is free. The first time you play a word, you need a connection; after that, it plays without one. Expressions have no recording.</string>
     <string name="wuertriet_indice_donne">💡 The word starts with %1$s.</string>
     <string name="wuertriet_indice_regle">The hint: one per game. It gives the first letter of the word, in green among the letters played, and writes it at the start of the current row.</string>
     <string name="chemin_titre">My journey</string>

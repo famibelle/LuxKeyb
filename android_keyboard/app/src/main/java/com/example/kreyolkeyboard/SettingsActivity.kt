@@ -7347,6 +7347,13 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var btnSkip: Button
         private lateinit var btnHint: Button
         private lateinit var btnClear: Button
+        /** Le 🔊 du mot cherché : une aide payante, libre une fois le mot trouvé. */
+        private lateinit var btnEcouter: Button
+        /** L'article du LOD dont le son dit le mot en cours, ou `null` (une expression n'en a pas). */
+        private var sonDuMot: String? = null
+        /** Y a-t-il un réseau ? Suivi tant que l'écran est là, pour le 🔊. */
+        private var reseau: com.example.kreyolkeyboard.stt.ReseauDictee? = null
+        private var enLigne = true
         /** Une perle par mot de la manche (71.4.0, comme Zuelwuert). */
         private lateinit var perles: com.example.kreyolkeyboard.table.Perles
         /** Le bleu de Wuertmix. */
@@ -7401,6 +7408,8 @@ class SettingsActivity : AppCompatActivity() {
             val perles = mutableListOf<com.example.kreyolkeyboard.table.Perles.Etat>()
             /** Le mot en cours a connu un essai faux ou un indice. */
             var essaiSurMot = false
+            /** Le mot en cours a été écouté avant d'être trouvé : il vaut moins. */
+            var ecoute = false
             /** Les réponses complètes qui n'étaient pas le mot. */
             var ratees = 0
             var serieMax = 0
@@ -7556,10 +7565,6 @@ class SettingsActivity : AppCompatActivity() {
                         // consigne elle-même : sans elle, remettre des lettres
                         // dans l'ordre se joue par permutations, pas par le sens.
                         tvTranslation = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { bottomMargin = dp(14f) }
                             textSize = 18f
                             setTextColor(Color.parseColor(TableDeJeu.ENCRE))
                             setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
@@ -7570,7 +7575,33 @@ class SettingsActivity : AppCompatActivity() {
                             elevation = dp(1f).toFloat()
                             visibility = View.GONE
                         }
-                        addView(tvTranslation)
+                        btnEcouter = TableDeJeu.boutonJoker(activity).apply {
+                            minWidth = dp(48f)
+                            minimumWidth = dp(48f)
+                            visibility = View.GONE
+                            setOnClickListener { ecouterLeMot() }
+                        }
+                        // La bulle à gauche, le 🔊 au bout de la ligne ; la
+                        // hauteur ne change pas quand il paraît ou s'en va.
+                        addView(LinearLayout(activity).apply {
+                            orientation = LinearLayout.HORIZONTAL
+                            gravity = Gravity.CENTER_VERTICAL
+                            minimumHeight = dp(48f)
+                            clipChildren = false
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { bottomMargin = dp(10f) }
+                            addView(FrameLayout(activity).apply {
+                                clipChildren = false
+                                addView(tvTranslation, FrameLayout.LayoutParams(
+                                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT
+                                ))
+                            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+                            addView(btnEcouter, LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { marginStart = dp(8f) })
+                        })
 
                         // La réponse : des creux, les lettres données d'avance gravées dedans.
                         gridAnswer = GridView(activity).apply {
@@ -7702,6 +7733,7 @@ class SettingsActivity : AppCompatActivity() {
             memoire.serieMax = 0
             memoire.trouve = false
             memoire.essaiSurMot = false
+            memoire.ecoute = false
             memoire.perles.clear()
             annulerAvance()
             enSecousse = false
@@ -7728,6 +7760,8 @@ class SettingsActivity : AppCompatActivity() {
         }
         
         private fun loadNextWord() {
+            // Le son du mot précédent ne déborde pas sur celui-ci.
+            com.example.kreyolkeyboard.carnet.FicheComplete.couperLeSon()
             if (currentWordIndex >= gameWords.size) {
                 endGame()
                 return
@@ -7736,6 +7770,7 @@ class SettingsActivity : AppCompatActivity() {
             currentWord = gameWords[currentWordIndex]
             memoire.trouve = false
             memoire.essaiSurMot = false
+            memoire.ecoute = false
 
             // Les cases données d'avance (la première et la dernière lettre,
             // l'espace et la ponctuation d'une expression) sont posées ; le
@@ -7827,6 +7862,7 @@ class SettingsActivity : AppCompatActivity() {
             tvWordNumber.text = getString(R.string.sa_mot, currentWordIndex + 1, gameWords.size)
             tvScore.text = getString(R.string.sa_score, score)
             majPerles()
+            chercherLeSon()
 
             val glose = TranslationDictionary.traduire(requireContext(), currentWord)
             if (glose != null) {
@@ -7840,6 +7876,76 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         
+        /** Cherche l'enregistrement qui dit le mot en cours ; la table se lit hors du fil principal. */
+        private fun chercherLeSon() {
+            sonDuMot = null
+            majEcouter()
+            val ctx = context?.applicationContext ?: return
+            val vue = rootView ?: return
+            val mot = currentWord
+            Thread {
+                val article = com.example.kreyolkeyboard.carnet.SonDuMot.article(ctx, mot)
+                vue.post {
+                    if (isAdded && rootView === vue && currentWord == mot) {
+                        sonDuMot = article
+                        majEcouter()
+                    }
+                }
+            }.start()
+        }
+
+        /**
+         * Le 🔊 du mot : son prix tant qu'il n'est pas payé, puis le seul
+         * haut-parleur. Sans réseau, un mot jamais écouté ne peut pas se
+         * lire : pas de bouton.
+         */
+        private fun majEcouter() {
+            val ctx = context ?: return
+            val son = sonDuMot
+            val possible = son != null &&
+                (enLigne || com.example.kreyolkeyboard.carnet.FicheComplete.motGarde(ctx, son))
+            btnEcouter.visibility = if (possible) View.VISIBLE else View.GONE
+            if (!possible) return
+            val payant = !memoire.trouve && !memoire.ecoute
+            btnEcouter.text = if (payant) getString(R.string.wuertmix_ecouter_prix, POINTS_MOT - POINTS_MOT_ECOUTE) else "🔊"
+            btnEcouter.contentDescription =
+                if (payant) getString(R.string.wuertmix_ecouter_prix_dit, POINTS_MOT_ECOUTE, POINTS_MOT)
+                else getString(R.string.fiche_ecouter)
+            btnEcouter.alpha = 1f
+            TableDeJeu.peindreJoker(btnEcouter, true, couleurJeu)
+        }
+
+        /**
+         * Le 🔊 touché. Le mot se paie quand son enregistrement commence, et
+         * pas au toucher : une écoute qui échoue ne coûte rien. Une fois le
+         * mot trouvé, l'écoute est libre et le suivant attend qu'elle parte.
+         */
+        private fun ecouterLeMot() {
+            val ctx = context ?: return
+            val son = sonDuMot ?: return
+            val manche = gameWords
+            val rang = currentWordIndex
+            if (memoire.trouve) annulerAvance()
+            val suite = {
+                if (isAdded && rootView != null && gameWords === manche && currentWordIndex == rang) {
+                    if (memoire.trouve) programmerAvance()
+                    true
+                } else false
+            }
+            com.example.kreyolkeyboard.carnet.FicheComplete.jouerMot(
+                ctx, son, btnEcouter,
+                surDebut = {
+                    if (suite() && !memoire.trouve && !memoire.ecoute) {
+                        memoire.ecoute = true
+                        // Comme avec un indice, la perle dira que le mot a été aidé.
+                        memoire.essaiSurMot = true
+                        majEcouter()
+                    }
+                },
+                surEchec = { suite() }
+            )
+        }
+
         /**
          * La réponse telle que la grille la montre : une case par caractère
          * affiché, un blanc pour finir la rangée d'un mot court. L'espace d'une
@@ -7863,6 +7969,7 @@ class SettingsActivity : AppCompatActivity() {
         private fun texteDesRegles(): String =
             getString(R.string.wuertmix_regle) +
                 "\n\n" + getString(R.string.wuertmix_glisser_regle) +
+                "\n\n" + getString(R.string.wuertmix_ecouter_regle, POINTS_MOT_ECOUTE, POINTS_MOT) +
                 "\n\n" + getString(R.string.niveaux_regle) +
                 "\n\n" + getString(R.string.combo_regle_mots) +
                 "\n\n" + getString(R.string.bonus_regle_mots) +
@@ -8033,7 +8140,7 @@ class SettingsActivity : AppCompatActivity() {
                 return
             }
 
-            score += 100
+            score += if (memoire.ecoute) POINTS_MOT_ECOUTE else POINTS_MOT
             encarter(currentWord)
             wordsCorrect++
             val avant = combo.points
@@ -8059,6 +8166,7 @@ class SettingsActivity : AppCompatActivity() {
                 else com.example.kreyolkeyboard.table.Perles.Etat.JUSTE
             memoire.trouve = true
             answerAdapter?.juste = true
+            majEcouter()
             tvScore.text = getString(R.string.sa_score, score)
             majPerles()
             TranslationDictionary.traduire(requireContext(), currentWord)?.let {
@@ -8302,6 +8410,15 @@ class SettingsActivity : AppCompatActivity() {
          */
         private fun compterCombo(forme: String, juste: Boolean): Sensations.Geste {
             val ctx = context ?: return Sensations.Geste.ESSAI_RATE
+            // Trouvé à l'oreille, comme dans Wuertlück : un point, la série
+            // attend, et pas de bonus surprise.
+            if (juste && memoire.ecoute) {
+                combo = combo.apresEcoute()
+                memoire.annonces = listOf(getString(R.string.wuertmix_ecouter_compte))
+                jaugeCombo.montrer(combo, !Pochette.animationsReduites(ctx), memoire.annonces)
+                Fanfare.retirer(pastilleBonus)
+                return Sensations.Geste.MOT_TROUVE
+            }
             combo = combo.apres(juste)
             val anime = !Pochette.animationsReduites(ctx)
             val annonces = mutableListOf<String>()
@@ -8355,6 +8472,35 @@ class SettingsActivity : AppCompatActivity() {
             pochette = null
         }
         
+        // L'appli passe derrière une autre : le son se tait, et le mot trouvé
+        // attend le retour.
+        override fun onPause() {
+            super.onPause()
+            annulerAvance()
+            com.example.kreyolkeyboard.carnet.FicheComplete.couperLeSon()
+            reseau?.arreter()
+            reseau = null
+        }
+
+        override fun onResume() {
+            super.onResume()
+            // Le 🔊 suit le réseau sous les yeux du joueur, comme dans Wuertlück.
+            reseau = com.example.kreyolkeyboard.stt.ReseauDictee(requireContext()) {
+                enLigne = it
+                if (reseau != null && rootView != null) majEcouter()
+            }.also { enLigne = it.disponible(); it.ecouter() }
+            if (rootView != null) {
+                majEcouter()
+                if (memoire.trouve && currentWordIndex < gameWords.size) programmerAvance()
+            }
+        }
+
+        private companion object {
+            /** Ce que rapporte un mot trouvé, et un mot trouvé après l'avoir écouté. */
+            const val POINTS_MOT = 100
+            const val POINTS_MOT_ECOUTE = 50
+        }
+
         override fun onDestroyView() {
             super.onDestroyView()
             annulerAvance()

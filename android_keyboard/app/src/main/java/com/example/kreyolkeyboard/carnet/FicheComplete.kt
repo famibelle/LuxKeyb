@@ -415,9 +415,16 @@ object FicheComplete {
         ctx: Context, id: String, bouton: View, surEchec: () -> Unit = {}, surDebut: () -> Unit
     ) = jouer(ctx, adresseSonExemple(id), bouton, surEchec, surDebut)
 
-    /** Lit le mot de l'article [idLod] ; [surEchec] si le son ne vient pas. */
-    internal fun jouerMot(ctx: Context, idLod: String, bouton: View, surEchec: () -> Unit = {}) =
-        jouer(ctx, adresseSon(idLod), bouton, surEchec)
+    /**
+     * Lit le mot de l'article [idLod] ; [surDebut] quand le son commence
+     * vraiment, [surEchec] s'il ne vient pas.
+     */
+    internal fun jouerMot(
+        ctx: Context, idLod: String, bouton: View, surDebut: () -> Unit = {}, surEchec: () -> Unit = {}
+    ) = jouer(ctx, adresseSon(idLod), bouton, surEchec, surDebut)
+
+    /** Vrai si le mot de l'article [idLod] se réécoute sans réseau. */
+    internal fun motGarde(ctx: Context, idLod: String) = CacheSons.connu(ctx, adresseSon(idLod))
 
     /** Vrai si le mot de l'article [idLod] peut s'entendre : déjà gardé, ou un réseau. */
     internal fun motAudible(ctx: Context, idLod: String) =
