@@ -1,9 +1,37 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.0.0",
+ "derniere_version": "84.1.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.1.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "At Buergbrennen, spring arrives with the lanterns",
+       "texte": "On cards won that day (14 February this year), walkers cross the winter scene with a paper lantern in hand. Behind them the snow melts and the snowdrops come up."
+      },
+      {
+       "titre": "On the water, the procession takes the boat",
+       "texte": "In Esch-sur-Sûre, in the Mullerthal and at Haff Réimech, the lanterns shine in the water and flowers float behind the boats."
+      },
+      {
+       "titre": "Play with the lanterns",
+       "texte": "Shake your phone: they sway and the petals fly away. Tilt it: they tilt with it."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
+  },
   {
    "version": "84.0.0",
    "date": "2027-01-01",
@@ -59,8 +87,7 @@
    ],
    "image": "Screenshots/lux_sazmix_8400.webp",
    "image_alt": "Three Sazmix screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
-   "image_legende": "Listen to the sentence, then put its words back in order.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.0.0"
+   "image_legende": "Listen to the sentence, then put its words back in order."
   },
   {
    "version": "83.1.0",
@@ -236,56 +263,6 @@
    "image_alt": "Three Wuertlück screens side by side, in French. 1. A sentence with a missing word, four words to choose from, and below them the button “🔊 Listen: the word will be worth 1 point”. 2. After listening, the button becomes “🔊 Listen again”. 3. The word that was found, Schockela, in green in the sentence, with the “🔊 Listen” button beside it and the French translation below.",
    "image_legende": "Is a word escaping you? Listen to the sentence, then find it.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v82.0.0"
-  },
-  {
-   "version": "81.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The gauge bursts and your card comes out",
-       "texte": "When your games have earned you a rare card, a glass tube fills up, shakes, then its top bursts and sets the card free. Touch the screen if you would rather see it straight away."
-      },
-      {
-       "titre": "Your gauge in sight while you play",
-       "texte": "A small tube at the top of every game shows how far along you are. Touch it to find out how many points are missing."
-      },
-      {
-       "titre": "Silver or gold",
-       "texte": "The base of the tube announces your next card. Silver and ★ for a rare card, gold and ✦ for a very rare one."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The name of the game shows in full",
-       "texte": "On small screens it was cut off at the top of the game. The collection button is shorter there, with 📔 and the number of your cards."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_jauge_eclate_8120.webp",
-     "alt": "Four screens side by side. 1. A game of Wuertlück: a small glass tube, almost half full, next to the name of the game. 2. The large tube, full of blue: the ball at its top is cracking, with the words “It's about to burst…”. 3. The top has burst and a card comes out, face down: “Gauge full! Your games have earned you a rare card.” 4. The card turned over, Monolog, with its silver border.",
-     "legende": "The tube rises, shakes, bursts, and out comes your rare card."
-    }
-   ],
-   "image": "Screenshots/lux_jauge_eclate_8120.webp",
-   "image_alt": "Four screens side by side. 1. A game of Wuertlück: a small glass tube, almost half full, next to the name of the game. 2. The large tube, full of blue: the ball at its top is cracking, with the words “It's about to burst…”. 3. The top has burst and a card comes out, face down: “Gauge full! Your games have earned you a rare card.” 4. The card turned over, Monolog, with its silver border.",
-   "image_legende": "The tube rises, shakes, bursts, and out comes your rare card.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
   }
  ]
 }

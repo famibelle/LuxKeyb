@@ -1,9 +1,37 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.0.0",
+ "derniere_version": "84.1.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.1.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Zum Buergbrennen kommt der Frühling mit den Laternen",
+       "texte": "Auf den Karten, die Sie an diesem Tag gewinnen (dieses Jahr am 14. Februar), ziehen Spaziergänger mit einer Papierlaterne in der Hand durch die Winterlandschaft. Hinter ihnen schmilzt der Schnee, und die Schneeglöckchen kommen aus der Erde."
+      },
+      {
+       "titre": "Auf dem Wasser nimmt der Zug das Boot",
+       "texte": "In Esch-Sauer, im Mullerthal und im Haff Réimech leuchten die Laternen im Wasser, und hinter den Booten schwimmen Blumen."
+      },
+      {
+       "titre": "Spielen Sie mit den Laternen",
+       "texte": "Schütteln Sie das Telefon: Sie schaukeln, und die Blütenblätter fliegen davon. Neigen Sie es: Sie neigen sich mit."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
+  },
   {
    "version": "84.0.0",
    "date": "2027-01-01",
@@ -59,8 +87,7 @@
    ],
    "image": "Screenshots/lux_sazmix_8400.webp",
    "image_alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
-   "image_legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.0.0"
+   "image_legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge."
   },
   {
    "version": "83.1.0",
@@ -236,56 +263,6 @@
    "image_alt": "Drei Bildschirme von Wuertlück nebeneinander, auf Französisch. 1. Ein Satz, in dem ein Wort fehlt, vier Wörter zur Auswahl und darunter die Taste „🔊 Anhören: Das Wort zählt dann 1 Punkt“. 2. Nach dem Anhören heißt die Taste „🔊 Satz noch einmal anhören“. 3. Das gefundene Wort, Schockela, grün im Satz, daneben die Taste „🔊 Anhören“ und darunter die französische Übersetzung.",
    "image_legende": "Ein Wort fällt Ihnen nicht ein? Hören Sie den Satz, dann finden Sie es.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v82.0.0"
-  },
-  {
-   "version": "81.2.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Die Anzeige platzt und die Karte kommt heraus",
-       "texte": "Wenn Ihre Spiele Ihnen eine seltene Karte eingebracht haben, füllt sich ein Glasrohr, zittert, dann platzt seine Spitze und gibt die Karte frei. Tippen Sie auf den Bildschirm, wenn Sie sie lieber gleich sehen möchten."
-      },
-      {
-       "titre": "Ihre Anzeige im Blick, während Sie spielen",
-       "texte": "Ein kleines Rohr oben in jedem Spiel zeigt, wie weit Sie sind. Tippen Sie darauf, um zu erfahren, wie viele Punkte fehlen."
-      },
-      {
-       "titre": "Silber oder Gold",
-       "texte": "Der Sockel des Rohrs kündigt die nächste Karte an. Silber und ★ für eine seltene Karte, Gold und ✦ für eine sehr seltene."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Der Name des Spiels ist ganz zu lesen",
-       "texte": "Auf kleinen Bildschirmen war er oben im Spiel abgeschnitten. Die Taste der Sammlung ist dort kürzer, mit 📔 und der Zahl Ihrer Karten."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_jauge_eclate_8120.webp",
-     "alt": "Vier Bildschirme nebeneinander. 1. Eine Partie Wuertlück: ein kleines Glasrohr, fast halb voll, neben dem Namen des Spiels. 2. Das große Rohr, voll und blau: Die Kugel an seiner Spitze bekommt Risse, dazu „Gleich platzt es…“. 3. Die Spitze ist geplatzt, eine Karte kommt verdeckt heraus: „Anzeige voll! Ihre Spiele haben Ihnen eine seltene Karte eingebracht.“ 4. Die umgedrehte Karte, Monolog, mit silbernem Rand.",
-     "legende": "Das Rohr füllt sich, zittert, platzt, und Ihre seltene Karte kommt heraus."
-    }
-   ],
-   "image": "Screenshots/lux_jauge_eclate_8120.webp",
-   "image_alt": "Vier Bildschirme nebeneinander. 1. Eine Partie Wuertlück: ein kleines Glasrohr, fast halb voll, neben dem Namen des Spiels. 2. Das große Rohr, voll und blau: Die Kugel an seiner Spitze bekommt Risse, dazu „Gleich platzt es…“. 3. Die Spitze ist geplatzt, eine Karte kommt verdeckt heraus: „Anzeige voll! Ihre Spiele haben Ihnen eine seltene Karte eingebracht.“ 4. Die umgedrehte Karte, Monolog, mit silbernem Rand.",
-   "image_legende": "Das Rohr füllt sich, zittert, platzt, und Ihre seltene Karte kommt heraus.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
   }
  ]
 }

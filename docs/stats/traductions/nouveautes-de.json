@@ -1,5 +1,27 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "84.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neu",
+        "points": [
+          {
+            "titre": "Zum Buergbrennen kommt der Frühling mit den Laternen",
+            "texte": "Auf den Karten, die Sie an diesem Tag gewinnen (dieses Jahr am 14. Februar), ziehen Spaziergänger mit einer Papierlaterne in der Hand durch die Winterlandschaft. Hinter ihnen schmilzt der Schnee, und die Schneeglöckchen kommen aus der Erde."
+          },
+          {
+            "titre": "Auf dem Wasser nimmt der Zug das Boot",
+            "texte": "In Esch-Sauer, im Mullerthal und im Haff Réimech leuchten die Laternen im Wasser, und hinter den Booten schwimmen Blumen."
+          },
+          {
+            "titre": "Spielen Sie mit den Laternen",
+            "texte": "Schütteln Sie das Telefon: Sie schaukeln, und die Blütenblätter fliegen davon. Neigen Sie es: Sie neigen sich mit."
+          }
+        ]
+      }
+    ]
+  },
   "84.0.0": {
     "intro": "",
     "sections": [
