@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [84.1.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **Au Buergbrennen, le printemps arrive avec les lampions** : sur les cartes gagnées ce jour-là (le 14 février cette année), des promeneurs traversent le décor d'hiver, un lampion de papier à la main. Derrière eux, la neige fond et les perce-neige sortent de terre.
+- **Sur l'eau, le cortège prend la barque** : à Esch-sur-Sûre, au Mullerthal et au Haff Réimech, les lampions brillent dans l'eau, et des fleurs flottent derrière les barques.
+- **Jouez avec les lampions** : secouez le téléphone, ils se balancent et les pétales s'envolent. Penchez-le, ils penchent avec lui.
+
 ## [84.0.0] - 2027-01-01
 
 ### ✨ Nouveautés
