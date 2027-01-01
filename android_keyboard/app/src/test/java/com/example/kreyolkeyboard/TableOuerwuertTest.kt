@@ -14,6 +14,7 @@ import android.widget.Button
 import android.widget.TextView
 import com.example.kreyolkeyboard.carnet.Carnet
 import com.example.kreyolkeyboard.carnet.JeuCarte
+import com.example.kreyolkeyboard.chemin.Chemin
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.recompense.Etoiles
 import com.example.kreyolkeyboard.ouerwuert.Phrase
@@ -183,6 +184,24 @@ class TableOuerwuertTest {
         capturer("5_sans_reseau")
         jouerJuste()
         assertEquals(1, memoire.score)
+    }
+
+    /** Un niveau du voyage se joue et se gagne sans connexion, avec ses vraies phrases. */
+    @Test
+    fun unNiveauDuVoyageSeGagneSansReseau() {
+        val niveau = Chemin.NIVEAUX.first {
+            it.jeu == Chemin.JeuDuChemin.OUERWUERT && it.palier == Chemin.Palier.NORMALE
+        }
+        ctx.getSharedPreferences("chemin", Context.MODE_PRIVATE).edit().clear()
+            .putInt("n_${niveau.numero - 1}", 1).commit()
+        Chemin.lancer(ctx, niveau.numero)
+        ouvrir(reseau = false)
+        assertEquals(CrosswordDifficulty.NORMALE, memoire.difficulte)
+        assertEquals(View.GONE, champ<View>("btnEcouter").visibility)
+        repeat(memoire.phrases.size) { jouerJuste(); champ<View>("btnSuite").performClick(); attendre(50) }
+        assertTrue(memoire.finie)
+        assertEquals(3, Chemin.etoiles(ctx, niveau.numero))
+        Chemin.quitter(ctx)
     }
 
     /** Le son ne vient pas au toucher : la phrase reste jouable, sans rien perdre. */

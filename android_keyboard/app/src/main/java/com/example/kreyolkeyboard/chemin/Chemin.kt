@@ -64,7 +64,9 @@ object Chemin {
         KRAIZWUERT("Kräizwuert", "kraizwuert"),
         ZUELWUERT("Zuelwuert", "zuelwuert"),
         WUERTPLAZ("Wuertplaz", "wuertplaz"),
-        WUERTMIX("Wuertmix", "wuertmix")
+        WUERTMIX("Wuertmix", "wuertmix"),
+        // Le début de clé garde l'ancien nom du jeu, Sazmix.
+        OUERWUERT("Ouerwuert", "sazmix")
     }
 
     /** Les difficultés, dans l'ordre des trois boutons de chaque jeu. */
@@ -111,6 +113,30 @@ object Chemin {
         )
     }
 
+    /**
+     * Le jeu de chaque niveau, rang par rang, jamais deux fois le même de
+     * suite. L'ordre est écrit et non tiré d'une rotation : il suit ce que
+     * chaque jeu demande de savoir.
+     *
+     * Wuertplaz se joue sans connaître un mot : il ouvre la route. Ouerwuert,
+     * des phrases à l'oreille, attend la deuxième région. Kräizwuert est le
+     * seul où l'on écrit les mots de mémoire, accents compris : il n'arrive
+     * que dans la quatrième, d'abord en facile, et ferme le voyage.
+     */
+    private val JEUX: List<List<JeuDuChemin>> = run {
+        val l = JeuDuChemin.WUERTLUECK; val z = JeuDuChemin.ZUELWUERT
+        val p = JeuDuChemin.WUERTPLAZ; val m = JeuDuChemin.WUERTMIX
+        val o = JeuDuChemin.OUERWUERT; val k = JeuDuChemin.KRAIZWUERT
+        listOf(
+            listOf(l, p, z, p, m, l),
+            listOf(o, p, m, l, z, o),
+            listOf(m, l, o, z, p, m),
+            listOf(o, z, p, m, k, o),
+            listOf(p, m, l, o, z, k),
+            listOf(l, o, z, p, m, k)
+        )
+    }
+
     /** Les mots à trouver dans le thème d'un niveau. */
     const val OBJECTIF = 3
 
@@ -125,8 +151,7 @@ object Chemin {
     private val THEMES = mapOf(
         5 to "famille", 6 to "famille", 9 to "meteo", 10 to "metiers",
         13 to "repas", 14 to "loisirs", 18 to "loisirs", 22 to "sante",
-        23 to "temps", 26 to "transports", 27 to "sante", 31 to "calendrier",
-        35 to "ecole", 36 to "metiers"
+        26 to "transports", 27 to "temps", 31 to "calendrier", 35 to "ecole"
     )
 
     val NIVEAUX: List<Niveau> = Monde.values().flatMapIndexed { m, monde ->
@@ -136,9 +161,7 @@ object Chemin {
                 numero = i + 1,
                 monde = monde,
                 lieu = LIEUX[m][rang],
-                // Les jeux tournent ; le décalage par monde évite qu'un monde
-                // commence toujours par le même.
-                jeu = JeuDuChemin.values()[(i + m) % JeuDuChemin.values().size],
+                jeu = JEUX[m][rang],
                 palier = PALIERS[m][rang],
                 pourSouffler = rang == RANG_SOUFFLE,
                 theme = THEMES[i + 1]

@@ -51,6 +51,20 @@ class CheminTest {
     }
 
     @Test
+    fun `Kraizwuert, ou l on ecrit de memoire, attend la quatrieme region et commence en facile`() {
+        val k = Chemin.NIVEAUX.filter { it.jeu == Chemin.JeuDuChemin.KRAIZWUERT }
+        assertTrue("niveau ${k.first().numero}", k.first().monde >= Chemin.Monde.MUSEL)
+        assertEquals(Chemin.Palier.FACILE, k.first().palier)
+    }
+
+    @Test
+    fun `Ouerwuert commence en facile apres la premiere region`() {
+        val o = Chemin.NIVEAUX.first { it.jeu == Chemin.JeuDuChemin.OUERWUERT }
+        assertTrue("niveau ${o.numero}", o.monde > Chemin.Monde.GUTTLAND)
+        assertEquals(Chemin.Palier.FACILE, o.palier)
+    }
+
+    @Test
     fun `les cles sont celles que les jeux notent`() {
         val k = Chemin.NIVEAUX.first { it.jeu == Chemin.JeuDuChemin.KRAIZWUERT && it.palier == Chemin.Palier.NORMALE }
         assertEquals("kraizwuert_NORMALE", k.cle)
