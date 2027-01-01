@@ -72,6 +72,22 @@ SOURCES_LOD = {
     },
 }
 
+# Les gloses choisies à la main, par article du LOD puis par langue, quand la
+# seule traduction du dictionnaire se lit de travers hors de son contexte.
+# « toujours » pour « weiderhin » s'entend « tout le temps », alors que le mot
+# veut dire « encore, toujours » au sens de continuer (still, weiterhin).
+# Elles remplacent toutes les gloses de l'article dans cette langue, et elles
+# seules : les autres langues gardent celles du LOD.
+GLOSES_CHOISIES = {
+    "WEIDERHIN1": {"fr": ["toujours", "encore"]},
+}
+
+
+def gloses_choisies(identifiant, langue):
+    """La liste de gloses choisie pour cet article dans cette langue, ou None."""
+    return GLOSES_CHOISIES.get(identifiant, {}).get(langue)
+
+
 ATTRIBUTION = [
     "Lëtzebuerger Online Dictionnaire (LOD) — Zenter fir d'Lëtzebuerger Sprooch",
     "https://lod.lu · data.public.lu · licence CC0 1.0",
