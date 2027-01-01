@@ -1,5 +1,46 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "84.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Agite o telemóvel e o mapa da sua viagem responde à estação",
+            "texte": "No inverno, a neve desliza das árvores e volta a branqueá-las em cerca de dez segundos."
+          },
+          {
+            "titre": "Na primavera, há árvores em flor",
+            "texte": "Agite: as pétalas voam, e abrem-se flores uma a uma ao longo do caminho."
+          },
+          {
+            "titre": "No verão, o vento atravessa a floresta",
+            "texte": "Saem borboletas das árvores, entre as sementes de dente-de-leão. À noite, a luz dos pirilampos sobe pelo caminho."
+          },
+          {
+            "titre": "No outono, cada árvore perde folhas da sua cor",
+            "texte": "Pousam no chão, e o abanão seguinte volta a levantá-las."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "O vento também leva tudo o que voa",
+            "texte": "Incline o telemóvel, e as folhas, as pétalas e os flocos vão para esse lado."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animação do mapa da viagem, no mesmo lugar, nas quatro estações, quando se agita o telemóvel. 1. Em cima à esquerda, a primavera: as árvores cor-de-rosa e brancas largam as pétalas, depois abrem-se flores à beira do caminho. 2. Em cima à direita, o verão: o vento aclara as árvores e delas saem borboletas amarelas. 3. Em baixo à esquerda, o outono: folhas douradas e ruivas rodopiam e depois pousam. 4. Em baixo à direita, o inverno: a neve desliza das árvores e depois volta.",
+        "legende": "Um abanão, quatro estações: pétalas, borboletas, folhas e neve."
+      }
+    ]
+  },
   "84.3.0": {
     "intro": "",
     "sections": [

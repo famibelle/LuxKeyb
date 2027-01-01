@@ -1,5 +1,46 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "84.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Schütteln Sie das Telefon, und die Karte Ihrer Reise antwortet mit der Jahreszeit",
+            "texte": "Im Winter rutscht der Schnee von den Bäumen und färbt sie nach etwa zehn Sekunden wieder weiß."
+          },
+          {
+            "titre": "Im Frühling stehen einige Bäume in Blüte",
+            "texte": "Schütteln Sie: Ihre Blütenblätter fliegen davon, und am Weg öffnet sich eine Blume nach der anderen."
+          },
+          {
+            "titre": "Im Sommer zieht der Wind durch den Wald",
+            "texte": "Schmetterlinge kommen aus den Bäumen, mitten unter Löwenzahnsamen. Nachts wandert das Licht der Glühwürmchen den Weg hinauf."
+          },
+          {
+            "titre": "Im Herbst verliert jeder Baum Blätter in seiner Farbe",
+            "texte": "Sie legen sich auf den Boden, und beim nächsten Schütteln wirbeln sie wieder auf."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Der Wind trägt auch alles, was fliegt",
+            "texte": "Neigen Sie das Telefon, und Blätter, Blütenblätter und Schneeflocken ziehen zu dieser Seite."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation der Reisekarte an derselben Stelle in den vier Jahreszeiten, wenn man das Telefon schüttelt. 1. Oben links der Frühling: Die rosa und weißen Bäume verlieren ihre Blütenblätter, dann öffnen sich Blumen am Weg. 2. Oben rechts der Sommer: Der Wind hellt die Bäume auf, gelbe Schmetterlinge fliegen heraus. 3. Unten links der Herbst: Goldene und rotbraune Blätter wirbeln auf und legen sich dann. 4. Unten rechts der Winter: Der Schnee rutscht von den Bäumen und kehrt dann zurück.",
+        "legende": "Einmal schütteln, vier Jahreszeiten: Blütenblätter, Schmetterlinge, Blätter und Schnee."
+      }
+    ]
+  },
   "84.3.0": {
     "intro": "",
     "sections": [

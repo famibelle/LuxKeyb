@@ -1,9 +1,63 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.3.0",
+ "derniere_version": "84.4.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.4.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Schütteln Sie das Telefon, und die Karte Ihrer Reise antwortet mit der Jahreszeit",
+       "texte": "Im Winter rutscht der Schnee von den Bäumen und färbt sie nach etwa zehn Sekunden wieder weiß."
+      },
+      {
+       "titre": "Im Frühling stehen einige Bäume in Blüte",
+       "texte": "Schütteln Sie: Ihre Blütenblätter fliegen davon, und am Weg öffnet sich eine Blume nach der anderen."
+      },
+      {
+       "titre": "Im Sommer zieht der Wind durch den Wald",
+       "texte": "Schmetterlinge kommen aus den Bäumen, mitten unter Löwenzahnsamen. Nachts wandert das Licht der Glühwürmchen den Weg hinauf."
+      },
+      {
+       "titre": "Im Herbst verliert jeder Baum Blätter in seiner Farbe",
+       "texte": "Sie legen sich auf den Boden, und beim nächsten Schütteln wirbeln sie wieder auf."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Der Wind trägt auch alles, was fliegt",
+       "texte": "Neigen Sie das Telefon, und Blätter, Blütenblätter und Schneeflocken ziehen zu dieser Seite."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_secousse_saisons_8440.webp",
+     "alt": "Animation der Reisekarte an derselben Stelle in den vier Jahreszeiten, wenn man das Telefon schüttelt. 1. Oben links der Frühling: Die rosa und weißen Bäume verlieren ihre Blütenblätter, dann öffnen sich Blumen am Weg. 2. Oben rechts der Sommer: Der Wind hellt die Bäume auf, gelbe Schmetterlinge fliegen heraus. 3. Unten links der Herbst: Goldene und rotbraune Blätter wirbeln auf und legen sich dann. 4. Unten rechts der Winter: Der Schnee rutscht von den Bäumen und kehrt dann zurück.",
+     "legende": "Einmal schütteln, vier Jahreszeiten: Blütenblätter, Schmetterlinge, Blätter und Schnee."
+    }
+   ],
+   "image": "Screenshots/lux_secousse_saisons_8440.webp",
+   "image_alt": "Animation der Reisekarte an derselben Stelle in den vier Jahreszeiten, wenn man das Telefon schüttelt. 1. Oben links der Frühling: Die rosa und weißen Bäume verlieren ihre Blütenblätter, dann öffnen sich Blumen am Weg. 2. Oben rechts der Sommer: Der Wind hellt die Bäume auf, gelbe Schmetterlinge fliegen heraus. 3. Unten links der Herbst: Goldene und rotbraune Blätter wirbeln auf und legen sich dann. 4. Unten rechts der Winter: Der Schnee rutscht von den Bäumen und kehrt dann zurück.",
+   "image_legende": "Einmal schütteln, vier Jahreszeiten: Blütenblätter, Schmetterlinge, Blätter und Schnee.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
+  },
   {
    "version": "84.3.0",
    "date": "2027-01-01",
@@ -224,75 +278,6 @@
    "image": "Screenshots/lux_sazmix_8400.webp",
    "image_alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
    "image_legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge."
-  },
-  {
-   "version": "83.1.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Mit einem Tippen vom Tag zur Nacht",
-       "texte": "Tippen Sie auf der Karte Ihrer Reise auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und es wird Nacht. Beim nächsten Sonnenaufgang oder Einbruch der Dunkelheit zeigt die Karte wieder die echte Tageszeit."
-      },
-      {
-       "titre": "Der Mond von heute Abend steht auf Ihrer Karte",
-       "texte": "Sichel, Halbmond oder Vollmond: Das Symbol zeigt den Mond so, wie er heute ist."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Hellere Nächte",
-       "texte": "Der Wald, die Flüsse und die Ortsnamen sind gut zu sehen, auch am Abend."
-      },
-      {
-       "titre": "Die neun Brücken führen richtig über ihren Fluss",
-       "texte": "Die Wasserläufe wurden neu gezeichnet und fließen nun gerade darunter hindurch."
-      },
-      {
-       "titre": "Das Wasser fließt wirklich",
-       "texte": "Die Strömung folgt jeder Schleife, unter den Bäumen und unter den Brücken. Der Stauséi ist größer, und der Wasserfall Schéissendëmpel hat jetzt seine Felsen und sein Becken."
-      },
-      {
-       "titre": "Echte Boote",
-       "texte": "Der Lastkahn auf der Mosel hat seine Laderäume aus Holz, seine Kabine und seine Flagge, und das Boot auf dem Stauséi fährt rund um den See."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Die Glühwürmchen bleiben an ihrem Platz",
-       "texte": "Nachts springen sie nicht mehr von einer Stelle zur anderen."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_ciel_8310.webp",
-     "alt": "Zweimal der Bildschirm „Mon voyage“ (Meine Reise), auf Französisch, an derselben Stelle, an einem Januarabend. 1. Links die Nacht: ein Halbmond-Symbol unter dem Titel, Wald und Flüsse in Blau, der Mond spiegelt sich im Stausee. 2. Rechts, nach dem Tippen auf den Mond: Eine Sonne nimmt seinen Platz ein, mit der Meldung „Tagmodus bis 07:50“, und dieselbe Landschaft erscheint bei Tag, verschneit, mit einem kleinen Boot auf dem See und einer Holzbrücke über dem Fluss.",
-     "legende": "Tippen Sie auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_ciel_8310.webp",
-   "image_alt": "Zweimal der Bildschirm „Mon voyage“ (Meine Reise), auf Französisch, an derselben Stelle, an einem Januarabend. 1. Links die Nacht: ein Halbmond-Symbol unter dem Titel, Wald und Flüsse in Blau, der Mond spiegelt sich im Stausee. 2. Rechts, nach dem Tippen auf den Mond: Eine Sonne nimmt seinen Platz ein, mit der Meldung „Tagmodus bis 07:50“, und dieselbe Landschaft erscheint bei Tag, verschneit, mit einem kleinen Boot auf dem See und einer Holzbrücke über dem Fluss.",
-   "image_legende": "Tippen Sie auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an."
   }
  ]
 }

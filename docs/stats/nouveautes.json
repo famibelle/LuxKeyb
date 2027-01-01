@@ -1,9 +1,63 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.3.0",
+ "derniere_version": "84.4.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.4.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Secouez le téléphone, la carte de votre voyage répond à la saison",
+       "texte": "L'hiver, la neige glisse des arbres, puis les blanchit de nouveau en une dizaine de secondes."
+      },
+      {
+       "titre": "Au printemps, des arbres sont en fleur",
+       "texte": "Secouez, leurs pétales s'envolent, et des fleurs s'ouvrent une à une le long du sentier."
+      },
+      {
+       "titre": "L'été, le vent traverse la forêt",
+       "texte": "Des papillons sortent des arbres, parmi les graines de pissenlit. La nuit, la lumière des vers luisants remonte le sentier."
+      },
+      {
+       "titre": "En automne, chaque arbre perd des feuilles de sa couleur",
+       "texte": "Elles se posent sur le sol, et la secousse suivante les soulève."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Le vent emporte aussi ce qui vole",
+       "texte": "Penchez le téléphone, et les feuilles, les pétales et les flocons partent de ce côté."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_secousse_saisons_8440.webp",
+     "alt": "Animation de la carte du voyage, au même endroit, aux quatre saisons, quand on secoue le téléphone. 1. En haut à gauche, le printemps : les arbres roses et blancs lâchent leurs pétales, puis des fleurs s'ouvrent au bord du sentier. 2. En haut à droite, l'été : le vent éclaircit les arbres, des papillons jaunes en sortent. 3. En bas à gauche, l'automne : des feuilles dorées et rousses tourbillonnent, puis se posent. 4. En bas à droite, l'hiver : la neige glisse des arbres, puis revient.",
+     "legende": "Une secousse, quatre saisons : pétales, papillons, feuilles et neige."
+    }
+   ],
+   "image": "Screenshots/lux_secousse_saisons_8440.webp",
+   "image_alt": "Animation de la carte du voyage, au même endroit, aux quatre saisons, quand on secoue le téléphone. 1. En haut à gauche, le printemps : les arbres roses et blancs lâchent leurs pétales, puis des fleurs s'ouvrent au bord du sentier. 2. En haut à droite, l'été : le vent éclaircit les arbres, des papillons jaunes en sortent. 3. En bas à gauche, l'automne : des feuilles dorées et rousses tourbillonnent, puis se posent. 4. En bas à droite, l'hiver : la neige glisse des arbres, puis revient.",
+   "image_legende": "Une secousse, quatre saisons : pétales, papillons, feuilles et neige.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
+  },
   {
    "version": "84.3.0",
    "date": "2027-01-01",
@@ -224,75 +278,6 @@
    "image": "Screenshots/lux_sazmix_8400.webp",
    "image_alt": "Trois écrans de Sazmix côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
    "image_legende": "Écoutez la phrase, puis remettez ses mots dans l'ordre."
-  },
-  {
-   "version": "83.1.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Passez du jour à la nuit d'un toucher",
-       "texte": "Sur la carte de votre voyage, touchez la lune et il fait jour, touchez le soleil et la nuit tombe. La carte retrouve ensuite la vraie heure au prochain lever ou à la prochaine tombée du jour."
-      },
-      {
-       "titre": "La lune de ce soir est sur votre carte",
-       "texte": "Croissant, quartier ou pleine lune, l'icône montre la lune telle qu'elle est aujourd'hui."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Des nuits plus claires",
-       "texte": "La forêt, les rivières et les noms des lieux se voient bien, même le soir."
-      },
-      {
-       "titre": "Les neuf ponts enjambent bien leur rivière",
-       "texte": "Les cours d'eau ont été redessinés pour passer droit dessous."
-      },
-      {
-       "titre": "L'eau coule pour de vrai",
-       "texte": "Le courant suit chaque boucle, sous les arbres et sous les ponts. Le lac du Stauséi est plus grand, et la cascade du Schéissendëmpel a maintenant ses rochers et son bassin."
-      },
-      {
-       "titre": "De vrais bateaux",
-       "texte": "La péniche de la Moselle a ses cales en bois, sa cabine et son drapeau, et le bateau du Stauséi fait le tour du lac."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🐛",
-     "titre": "Corrections",
-     "points": [
-      {
-       "titre": "Les vers luisants restent à leur place",
-       "texte": "La nuit, ils ne sautent plus d'un endroit à l'autre."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_chemin_ciel_8310.webp",
-     "alt": "Deux fois l'écran « Mon voyage », au même endroit, un soir de janvier. 1. À gauche, la nuit : une icône de demi-lune sous le titre, la forêt et les rivières en bleu, le reflet de la lune sur le lac du Stauséi. 2. À droite, après avoir touché la lune : un soleil la remplace, avec le message « Mode jour jusqu'à 07:50 », et le même paysage apparaît en plein jour, enneigé, avec un petit bateau sur le lac et un pont de bois en travers de la rivière.",
-     "legende": "Touchez la lune, il fait jour ; touchez le soleil, la nuit tombe."
-    }
-   ],
-   "image": "Screenshots/lux_chemin_ciel_8310.webp",
-   "image_alt": "Deux fois l'écran « Mon voyage », au même endroit, un soir de janvier. 1. À gauche, la nuit : une icône de demi-lune sous le titre, la forêt et les rivières en bleu, le reflet de la lune sur le lac du Stauséi. 2. À droite, après avoir touché la lune : un soleil la remplace, avec le message « Mode jour jusqu'à 07:50 », et le même paysage apparaît en plein jour, enneigé, avec un petit bateau sur le lac et un pont de bois en travers de la rivière.",
-   "image_legende": "Touchez la lune, il fait jour ; touchez le soleil, la nuit tombe."
   }
  ]
 }

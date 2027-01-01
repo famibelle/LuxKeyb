@@ -108,6 +108,18 @@ internal object Nuit {
         }
     )
 
+    /**
+     * Le même clair de lune, moins profond, pour ce qui s'envole : pétales,
+     * feuilles et flocons sont au-dessus des arbres, donc en pleine lune.
+     * Sous [filtre], une volée de nuit ne se voyait pas.
+     */
+    val filtreDuCiel = ColorMatrixColorFilter(
+        ColorMatrix().apply {
+            setSaturation(0.8f)
+            postConcat(ColorMatrix().apply { setScale(0.58f, 0.68f, 0.82f, 1f) })
+        }
+    )
+
     /** Le papier des étiquettes et leur encre : clair sur sombre, la nuit. */
     val papier = Color.parseColor("#1B2A38")
     val encre = Color.parseColor("#F3EBD8")

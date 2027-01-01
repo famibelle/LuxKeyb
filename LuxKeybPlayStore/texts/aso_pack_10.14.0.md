@@ -76,6 +76,7 @@ donnée n'était encore accumulée :
 | `SettingsActivity.shareActivationSuccess()` | `activation_share` | `launch_lu` |
 | Bouton « partager l'application », `shareApp()` | `in_app_share` | `launch_lu` |
 | Partage d'une carte de niveau, `shareLevelCard()` | `level_share` | `launch_lu` |
+| Partage d'une carte du carnet, `PartageCarte`, par `luxkeyb.lu/carte` (`utm_medium=carte`) | `card_share` | `partage` (`launch_lu` jusqu'à la 83.0.1) |
 
 La source du partage d'activation est passée de `in_app_share` à
 `activation_share` : les deux partageaient le même nom et ne se
