@@ -104,7 +104,7 @@ object Chemin {
     private val PALIERS: List<List<Palier>> = run {
         val f = Palier.FACILE; val n = Palier.NORMALE; val d = Palier.DIFFICILE
         listOf(
-            listOf(f, f, n, n, f, n),
+            listOf(f, f, f, n, f, n),
             listOf(f, n, n, d, f, n),
             listOf(n, n, d, d, f, n),
             listOf(n, n, d, d, f, n),

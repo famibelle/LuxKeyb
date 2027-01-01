@@ -65,6 +65,11 @@ class CheminTest {
     }
 
     @Test
+    fun `les trois premiers niveaux sont faciles`() {
+        Chemin.NIVEAUX.take(3).forEach { assertEquals("niveau ${it.numero}", Chemin.Palier.FACILE, it.palier) }
+    }
+
+    @Test
     fun `les cles sont celles que les jeux notent`() {
         val k = Chemin.NIVEAUX.first { it.jeu == Chemin.JeuDuChemin.KRAIZWUERT && it.palier == Chemin.Palier.NORMALE }
         assertEquals("kraizwuert_NORMALE", k.cle)

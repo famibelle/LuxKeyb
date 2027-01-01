@@ -1,0 +1,44 @@
+{
+  "branche": "claude/epic-mayer-buf33t",
+  "points": [
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Un voyage plus doux pour commencer",
+        "texte": "Kräizwuert, où l'on écrit les mots de mémoire, n'arrive plus qu'au niveau 23 du voyage. Le niveau 2 est maintenant une partie de Wuertplaz, qui se joue sans connaître un mot de luxembourgeois."
+      },
+      "en": {
+        "titre": "A gentler start to your journey",
+        "texte": "Kräizwuert, where you write the words from memory, now only appears at level 23 of the journey. Level 2 is now a game of Wuertplaz, which you can play without knowing a word of Luxembourgish."
+      },
+      "de": {
+        "titre": "Ein sanfterer Start in die Reise",
+        "texte": "Kräizwuert, bei dem man die Wörter aus dem Gedächtnis schreibt, kommt erst auf Stufe 23 der Reise. Stufe 2 ist jetzt eine Partie Wuertplaz, die man spielen kann, ohne ein Wort Luxemburgisch zu kennen."
+      },
+      "pt": {
+        "titre": "Um começo de viagem mais suave",
+        "texte": "Kräizwuert, em que se escrevem as palavras de memória, só aparece agora no nível 23 da viagem. O nível 2 é agora uma partida de Wuertplaz, que se joga sem conhecer uma palavra de luxemburguês."
+      }
+    },
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Ouerwuert entre dans le voyage",
+        "texte": "dès le niveau 7, des phrases à écouter et à remettre dans l'ordre. Sans connexion, la traduction remplace le son."
+      },
+      "en": {
+        "titre": "Ouerwuert joins the journey",
+        "texte": "From level 7, there are sentences to listen to and put back in order. Without a connection, the translation takes the place of the sound."
+      },
+      "de": {
+        "titre": "Ouerwuert kommt auf die Reise",
+        "texte": "Ab Stufe 7 gibt es Sätze zum Anhören, deren Wörter man wieder in die richtige Reihenfolge bringt. Ohne Verbindung ersetzt die Übersetzung den Ton."
+      },
+      "pt": {
+        "titre": "Ouerwuert entra na viagem",
+        "texte": "A partir do nível 7, há frases para ouvir e voltar a pôr por ordem. Sem ligação, a tradução substitui o som."
+      }
+    }
+  ],
+  "images": []
+}
