@@ -257,7 +257,7 @@ class ExemplesAssetTest {
         val ecartees = Regex("PHRASES_ECARTEES = \\((.*?)\n\\)", RegexOption.DOT_MATCHES_ALL)
             .find(script)!!.groupValues[1].lines().map { it.trim() }
             .filter { it.startsWith("\"") }.map { cle(it.removeSuffix(",").trim('"')) }.toSet()
-        assertTrue("liste illisible : ${ecartees.size}", ecartees.size >= 26)
+        assertTrue("liste illisible : ${ecartees.size}", ecartees.size >= 30)
         val exemples = exemples()
         exemples.keys().forEach { mot ->
             val phrases = exemples.getJSONArray(mot)

@@ -133,6 +133,8 @@ MARQUES_ECARTEES = {"VULG", "PEJ", "VEREELZT", "EGS"}
 # est ouvert aux enfants (Medhi, 1er janvier 2027). Ouerwuert lit les mêmes.
 PHRASES_ECARTEES = (
     # Sexe.
+    "Mäin neie Lover ass e richtegen Hengscht.",
+    "Well seng Fra net schwanger gëtt, léisst de Mann elo säi Sperma ënnersichen.",
     "Bréngs de deng nei Gaus mat op de Gebuertsdag?",
     "Ech froe mech, wat dat jonkt Dickelchen un deem ale Kärel do fënnt?",
     "Däi Slip markéiert ënner där enker Box.",
@@ -143,6 +145,8 @@ PHRASES_ECARTEES = (
     "D'Sécherheetsbeamten hunn de Flitzer vum Terrain begleet.",
     "Ech hunn um Bal eng flott Gaus kenne geléiert.",
     # Grossier ou insultant.
+    "Du Intebinnes hues schonn nees d'Salz mam Zocker verwiesselt!",
+    "An där Famill ass ee méi versoff(en) ewéi deen aneren.",
     "Elo ass d'Sau einfach heemgaang, ouni seng Rechnung ze bezuelen!",
     "Ech si mam Vëlo op d'Schnëss gaangen.",
     "Eisem Noper seng Kanner si richteg Schwäin!",
