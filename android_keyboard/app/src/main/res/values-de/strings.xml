@@ -1305,4 +1305,9 @@
     <string name="pochette_grace_a_la_jauge">Dank Ihrer Anzeige gewonnen</string>
     <string name="jauge_regle">Jedes beendete Spiel füllt die Anzeige, egal auf welcher Stufe:\n\n• Leicht: 1 Punkt pro Stern\n• Normal: 1 Punkt pro Stern, plus 1\n• Schwer: 2 Punkte pro Stern\n• Wuertsich: 1, 2 oder 3 Punkte pro fertigem Raster, je nach Stufe\n• Ein in der Lernkartei gelerntes Wort: 2 Punkte\n\nAlle %1$d Punkte ist die Überraschungskarte in Ihrem Päckchen eine seltene Karte. Jedes %2$d. Mal ist sie sehr selten.\n\nDie Anzeige sinkt nie, auch wenn Sie eine Weile nicht spielen. Sie nimmt bis zu %3$d Punkte am Tag auf.</string>
     <string name="jauge_du_jour">Punkte heute: %1$d von %2$d.</string>
+    <plurals name="jauge_gain">
+        <item quantity="one">+%1$d Punkt</item>
+        <item quantity="other">+%1$d Punkte</item>
+    </plurals>
+    <string name="jauge_reprend_demain">Die Anzeige füllt sich morgen weiter.</string>
 </resources>

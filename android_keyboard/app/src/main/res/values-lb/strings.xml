@@ -1305,4 +1305,9 @@
     <string name="pochette_grace_a_la_jauge">Dank Ärer Jauge gewonnen</string>
     <string name="jauge_regle">All fäerdegt Spill fëllt d\'Jauge, egal op wéi engem Niveau:\n\n• Liicht: 1 Punkt pro Stär\n• Normal: 1 Punkt pro Stär, plus 1\n• Schwéier: 2 Punkte pro Stär\n• Wuertsich: 1, 2 oder 3 Punkte pro fäerdegt Gitter, jee no Niveau\n• E Wuert, dat Dir an der Widderhuel-Këscht geléiert hutt: 2 Punkten\n\nAll %1$d Punkten ass d\'Iwwerraschungskaart an Ärem Kaartepak eng seele Kaart. All %2$d. Kéier ass se ganz seelen.\n\nD\'Jauge geet ni erof, och wann Dir eng Zäitche net spillt. Si hëlt bis zu %3$d Punkten den Dag.</string>
     <string name="jauge_du_jour">Punkten haut: %1$d / %2$d.</string>
+    <plurals name="jauge_gain">
+        <item quantity="one">+%1$d Punkt</item>
+        <item quantity="other">+%1$d Punkten</item>
+    </plurals>
+    <string name="jauge_reprend_demain">D\'Jauge fëllt sech muer weider.</string>
 </resources>
