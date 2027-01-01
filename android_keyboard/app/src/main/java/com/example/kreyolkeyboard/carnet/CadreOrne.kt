@@ -5400,6 +5400,8 @@ class CarteOrnee(
 
     /** Ce qui bouge dans la fenêtre : voir [Ambiance]. Réservé au lecteur et à la pochette. */
     private var ambiance: Ambiance? = null
+    /** Vrai quand l'ambiance sait où est le bûcher du lieu : voir [Motif.foyer]. */
+    private var foyerPose = false
     private var instantPrecedent = 0L
 
     /**
@@ -5507,6 +5509,7 @@ class CarteOrnee(
     fun avecAmbiance(): CarteOrnee {
         if (vignette || Pochette.animationsReduites(context)) return this
         motif.profondeur = true
+        motif.feuVivant = true
         motif.lumiereVivante = true
         val zone = RectF(fenetre.left, fenetre.top, fenetre.right, min(fenetre.bottom, Ornement.PLAQUE.top + 4f))
         // L'été, l'heure de la carte choisit : aigrettes le jour, lucioles
@@ -5573,6 +5576,10 @@ class CarteOrnee(
         val dt = if (instantPrecedent == 0L) 0f
         else ((maintenant - instantPrecedent) / 1e9f).coerceAtMost(0.05f)
         instantPrecedent = maintenant
+        if (!foyerPose) motif.foyer(u)?.let {
+            a.allumer(it[0], it[1], it[2])
+            foyerPose = true
+        }
         a.orienter(basX, basY)
         a.avancer(dt)
         canvas.save()
@@ -6009,6 +6016,31 @@ class Motif(
      * [Paysages.plans]. À poser avant [preparer].
      */
     var profondeur = false
+
+    /**
+     * Vrai pour la carte ouverte qui vit : au Buergbrennen, le lieu se rend
+     * sans ses flammes peintes, que [Brasier] anime par-dessus. Pas pour le
+     * partage ni l'impression, des images figées qui gardent leur feu peint.
+     * À poser avant [preparer].
+     */
+    var feuVivant = false
+
+    /**
+     * Le pied du bûcher, en unités de carte, et la taille d'un pixel de la
+     * maquette des feux ; `null` tant que le lieu n'est pas rendu, et pour
+     * toute carte sans feu vivant. [echelle] comme pour [peindre].
+     */
+    fun foyer(echelle: Float): FloatArray? {
+        if (!feuVivant || souvenir?.fete != Fete.BUERGBRENNEN) return null
+        val l = (visible.width() * echelle).toInt()
+        val h = (visible.height() * echelle).toInt()
+        val f = Paysages.foyer(lieu, heure, teinteChamp, l, h, souvenir, facture) ?: return null
+        return floatArrayOf(
+            visible.left + f[0] * visible.width(), visible.top + f[1] * visible.height(),
+            cadrage[0] / Habillage.PIXELS_MAQUETTE_PAR_UNITE
+        )
+    }
+
     private var plans: Array<Bitmap>? = null
     private var plansManques = false
     private val ouPlan = RectF()
@@ -6083,7 +6115,7 @@ class Motif(
         val l = (visible.width() * echelle).toInt()
         val h = (visible.height() * echelle).toInt()
         return try {
-            Paysages.image(lieu, heure, teinteChamp, l, h, souvenir, facture)
+            Paysages.image(lieu, heure, teinteChamp, l, h, souvenir, facture, feuVivant)
         } catch (e: OutOfMemoryError) {
             null
         }
@@ -6091,7 +6123,7 @@ class Motif(
 
     /** Le lieu rendu à [l] × [h], ou `null` s'il est en route vers une vignette. */
     private fun lieuAPeindre(l: Int, h: Int): Bitmap? {
-        val signal = surPaysage ?: return Paysages.image(lieu, heure, teinteChamp, l, h, souvenir, facture)
+        val signal = surPaysage ?: return Paysages.image(lieu, heure, teinteChamp, l, h, souvenir, facture, feuVivant)
         Paysages.enCache(lieu, heure, teinteChamp, l, h, souvenir)?.let { return it }
         val taille = "${l}x$h"
         if (demande == taille) return null

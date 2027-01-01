@@ -110,6 +110,14 @@ class AmbianceTest {
         assertTrue("montée : $dy", dy < -2f)
     }
 
+    /** Les braises naissent au bûcher, là où le décor le dit, pas dans toute la fenêtre. */
+    @Test
+    fun lesBraisesPartentDuBucher() {
+        val r = apres(0f, 1f, 6f, Saison.WANTER, { it.allumer(100f, 150f, 0.5f) }, Fete.BUERGBRENNEN)
+        assertTrue("loin du bûcher", r.x.all { abs(it - 100f) < 45f })
+        assertTrue("sous le bûcher", r.y.all { it <= 150f })
+    }
+
     @Test
     fun lesFeuillesSuiventLaMemeBouleANeige() {
         val h = Saison.HIERSCHT

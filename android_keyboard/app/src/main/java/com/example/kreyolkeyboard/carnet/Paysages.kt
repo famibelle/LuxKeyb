@@ -354,14 +354,33 @@ object Paysages {
      * fois, et deux cartes gagnées le même hiver partagent toujours leur rendu.
      */
     fun image(lieu: Lieu, heure: Heure, teinte: Float?, largeurPx: Int, hauteurPx: Int,
-              souvenir: Souvenir? = null, facture: Facture = Facture.VIGNETTE): Bitmap? {
+              souvenir: Souvenir? = null, facture: Facture = Facture.VIGNETTE, feuVivant: Boolean = false): Bitmap? {
         if (largeurPx <= 0 || hauteurPx <= 0) return null
-        val cle = cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture)
+        val vivant = feuVivant && souvenir?.fete == Fete.BUERGBRENNEN
+        val cle = cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture) + if (vivant) SANS_FLAMMES else ""
         CACHE.get(cle)?.let { if (!it.isRecycled) return it }
-        val bitmap = rendu(lieu, heure, largeurPx, hauteurPx, souvenir, facture) ?: return null
+        val foyer = if (vivant) FloatArray(2) else null
+        val bitmap = rendu(lieu, heure, largeurPx, hauteurPx, souvenir, facture, foyer) ?: return null
+        // Le foyer avant l'image : qui trouve l'une trouve l'autre.
+        if (foyer != null) FOYERS[cle] = foyer
         CACHE.put(cle, bitmap)
         return bitmap
     }
+
+    /**
+     * La place du bûcher du Buergbrennen, en parts de la largeur et de la
+     * hauteur, sur le lieu que [image] a rendu sans ses flammes (`feuVivant`)
+     * à cette taille, ou `null` s'il ne l'a pas été.
+     */
+    fun foyer(lieu: Lieu, heure: Heure, teinte: Float?, largeurPx: Int, hauteurPx: Int,
+              souvenir: Souvenir?, facture: Facture): FloatArray? =
+        FOYERS[cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture) + SANS_FLAMMES]
+
+    /** La marque, dans la clé du cache, d'un Buergbrennen dont le feu vit ([Brasier]). */
+    private const val SANS_FLAMMES = "_sansflammes"
+
+    /** Deux nombres par lieu rendu sans flammes : gardés même quand le cache évince l'image. */
+    private val FOYERS = java.util.concurrent.ConcurrentHashMap<String, FloatArray>()
 
     /** Le lieu à plat, hors du cache : pour qui n'en garde qu'un dérivé ([FondDuLieu]). */
     internal fun rendreHorsCache(lieu: Lieu, heure: Heure, largeurPx: Int, hauteurPx: Int, facture: Facture): Bitmap? =
@@ -518,7 +537,7 @@ object Paysages {
 
     /** Un rendu hors cache, que l'appelant garde pour lui. */
     fun rendu(lieu: Lieu, heure: Heure, largeurPx: Int, hauteurPx: Int, souvenir: Souvenir? = null,
-              facture: Facture = Facture.VIGNETTE): Bitmap? {
+              facture: Facture = Facture.VIGNETTE, foyer: FloatArray? = null): Bitmap? {
         if (largeurPx <= 0 || hauteurPx <= 0) return null
         val bitmap = Bitmap.createBitmap(largeurPx, hauteurPx, Bitmap.Config.ARGB_8888)
         val c = Canvas(bitmap)
@@ -546,7 +565,7 @@ object Paysages {
         dessiner(cc, lieu, heure, ciel = false, facture = facture, echelle = k[0], releve = aLEchelle(releve, k),
             saison = souvenir.saison)
         c.drawBitmap(calque, 0f, 0f, null)
-        Habillage.appliquer(bitmap, calque, lieu, heure, souvenir, k, releve)
+        Habillage.appliquer(bitmap, calque, lieu, heure, souvenir, k, releve, foyer)
         calque.recycle()
         releve.recycle()
         if (PAPIER && facture == Facture.GOUACHE) Grain.poser(bitmap)

@@ -226,6 +226,67 @@ class PlancheCartesTest {
     }
 
     /**
+     * Le grand feu du Buergbrennen, tel que la carte ouverte l'anime, secoué
+     * au bout de quatre secondes : `feu/<lieu>_<rareté>/image_NNN.png`, quinze
+     * images par seconde, et `feu_fige_…png`, le feu peint des images figées,
+     * pour comparer. Ne tourne qu'avec `-PplancheFeu`.
+     */
+    @Test
+    fun feu() {
+        assumeTrue(dossier != null && System.getProperty("planche.feu") != null)
+        val zone = Ornement.FENETRE
+        val visible = android.graphics.RectF(zone.left, zone.top, zone.right, Ornement.PLAQUE.top + 4f)
+        val echelle = 3f
+        val decoupe = android.graphics.Path().apply { addRect(visible, android.graphics.Path.Direction.CW) }
+        val pinceau = Paint(Paint.ANTI_ALIAS_FLAG)
+        val souvenir = Souvenir.du(2027, 2, 14)
+        val lieux = System.getProperty("planche.lieux")?.takeIf { it.isNotBlank() }?.let { lieuxChoisis() }
+            ?: listOf(Lieu.MELLERDALL, Lieu.MUSEL)
+        fun image(dessin: (Canvas) -> Unit): Bitmap {
+            val b = Bitmap.createBitmap((visible.width() * echelle).toInt(), (visible.height() * echelle).toInt(),
+                Bitmap.Config.ARGB_8888)
+            val c = Canvas(b)
+            c.scale(echelle, echelle)
+            c.translate(-visible.left, -visible.top)
+            dessin(c)
+            return b
+        }
+        fun ecrire(b: Bitmap, f: File) {
+            f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            b.recycle()
+        }
+        // Où brûle le feu dans chaque lieu : une image par lieu, à l'heure de la commune.
+        planche(Lieu.values().map { lieu ->
+            val motif = Motif("Bréck", Rarete.COMMUN, zone, blason(lieu), souvenir).apply { profondeur = true; feuVivant = true }
+            val fond = image { motif.peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false, avecSujet = false) }
+            val a = Ambiance.pour(souvenir, visible, 1)!!
+            val f = motif.foyer(echelle)!!
+            a.allumer(f[0], f[1], f[2])
+            lieu.name to image { it.drawBitmap(fond, null, visible, null); a.dessiner(it, pinceau) }
+        }, 6, File(dossier, "planche_feu_lieux.png"), reduire = 2)
+        for (lieu in lieux) for (rarete in listOf(Rarete.COMMUN, Rarete.TRES_RARE)) {
+            val nom = "${lieu.name.lowercase()}_${rarete.name.lowercase()}"
+            val sortie = File(dossier, "feu/$nom").apply { mkdirs() }
+            ecrire(image { Motif("Bréck", rarete, zone, blason(lieu), souvenir)
+                .peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false) }, File(dossier, "feu_fige_$nom.png"))
+            val motif = Motif("Bréck", rarete, zone, blason(lieu), souvenir).apply { profondeur = true; feuVivant = true }
+            val fond = image { motif.peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false, avecSujet = false) }
+            val a = Ambiance.pour(souvenir, visible, "Bréck".hashCode(), rarete.ordinal >= Rarete.RARE.ordinal)!!
+            motif.foyer(echelle)!!.let { a.allumer(it[0], it[1], it[2]) }
+            a.orienter(0f, 1f)
+            for (k in 0 until 100) {
+                if (k == 60) a.secouer(1f)
+                repeat(2) { a.avancer(1f / 30f) }
+                ecrire(image {
+                    it.drawBitmap(fond, null, visible, null)
+                    a.dessiner(it, pinceau)
+                    motif.dessusDuLieu(it, pinceau, 0f, decoupe, avecSujet = true, avecIris = false)
+                }, File(sortie, "image_%03d.png".format(k)))
+            }
+        }
+    }
+
+    /**
      * Les trois pièces rondes de la carte ouverte, à trois inclinaisons : la
      * perle du nombre de lettres, l'agrafe de la clef de voûte et le
      * médaillon de provenance. C'est la planche de contrôle du volume : une

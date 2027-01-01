@@ -49,7 +49,7 @@ import kotlin.math.sin
 internal object Habillage {
 
     private const val SEUIL_MASQUE = 100
-    private const val PIXELS_MAQUETTE_PAR_UNITE = 4.8f
+    const val PIXELS_MAQUETTE_PAR_UNITE = 4.8f
     private const val BITS_TABLE = 13
     private const val TABLE = 1 shl BITS_TABLE
 
@@ -58,9 +58,13 @@ internal object Habillage {
      * seul, sur fond transparent : là où son alpha est plein, il y a une
      * colline, un toit, une berge, et c'est ce qui pose la neige sur les
      * crêtes sans fleurir le ciel.
+     *
+     * [foyer] : pour la carte ouverte du Buergbrennen, dont le feu vit (voir
+     * [Brasier]). Il reçoit la place du bûcher, en parts de la largeur et de
+     * la hauteur, et les flammes ne sont pas peintes. Sans lui, elles le sont.
      */
     fun appliquer(b: Bitmap, calque: Bitmap, lieu: Lieu, heure: Heure, s: Souvenir, k: FloatArray,
-                  releve: Bitmap? = null) {
+                  releve: Bitmap? = null, foyer: FloatArray? = null) {
         val w = b.width
         val h = b.height
         val u = k[0] / PIXELS_MAQUETTE_PAR_UNITE
@@ -74,7 +78,7 @@ internal object Habillage {
         b.setPixels(px, 0, w, 0, 0, w, h)
         val c = Canvas(b)
         dessus(c, w.toFloat(), h.toFloat(), u, heure, s.saison, alea, fleurs)
-        s.fete?.let { fete(c, w, h, u, heure, it, mk, alea) }
+        s.fete?.let { fete(c, w, h, u, heure, it, mk, alea, lieu, foyer) }
     }
 
     /**
@@ -489,7 +493,8 @@ internal object Habillage {
 
     // ------------------------------------------------------------ les fêtes
 
-    private fun fete(c: Canvas, w: Int, h: Int, u: Float, P: Heure, f: Fete, mk: IntArray, alea: Paysages.Alea) {
+    private fun fete(c: Canvas, w: Int, h: Int, u: Float, P: Heure, f: Fete, mk: IntArray, alea: Paysages.Alea,
+                     lieu: Lieu, foyer: FloatArray?) {
         val W = w.toFloat()
         val H = h.toFloat()
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -519,7 +524,7 @@ internal object Habillage {
                     c.drawCircle(x, y + 3f * u, 1.8f * u, p)
                 }
             }
-            Fete.BUERGBRENNEN -> buergbrennen(c, p, w, h, u, P, mk, alea)
+            Fete.BUERGBRENNEN -> buergbrennen(c, p, w, h, u, P, mk, alea, lieu, foyer)
         }
     }
 
@@ -587,8 +592,26 @@ internal object Habillage {
         }
     }
 
+    /**
+     * Le pied du feu vivant là où le lieu couvre la fenêtre jusqu'en haut
+     * (falaises, sous-bois, porte) : sans crête sous le ciel, le bûcher se
+     * posait au bord haut et le feu brûlait hors de la fenêtre. En parts de
+     * la largeur et de la hauteur, à l'œil sur `planche_feu_lieux.png`. Les
+     * images figées ont toujours ce défaut.
+     */
+    private val BUCHERS_AU_SOL = mapOf(
+        Lieu.MELLERDALL to floatArrayOf(0.11f, 0.67f),
+        Lieu.BREEDEWEE to floatArrayOf(0.13f, 0.92f),
+        Lieu.BAERDREF to floatArrayOf(0.14f, 0.91f),
+        Lieu.FELSMILLEN to floatArrayOf(0.14f, 0.83f),
+        Lieu.HOHLLAY to floatArrayOf(0.14f, 0.84f),
+        Lieu.WOLLEFSSCHLUCHT to floatArrayOf(0.14f, 0.89f)
+    )
+    private val BUCHER_AU_SOL = floatArrayOf(0.14f, 0.86f)
+
     /** Le grand feu du premier dimanche de carême, sur la ligne d'horizon, à gauche. */
-    private fun buergbrennen(c: Canvas, p: Paint, w: Int, h: Int, u: Float, P: Heure, mk: IntArray, alea: Paysages.Alea) {
+    private fun buergbrennen(c: Canvas, p: Paint, w: Int, h: Int, u: Float, P: Heure, mk: IntArray, alea: Paysages.Alea,
+                             lieu: Lieu, foyer: FloatArray?) {
         val W = w.toFloat(); val H = h.toFloat()
         // Le feu se pose sur l'horizon du tiers gauche, au point le plus bas de
         // la ligne de crête sans descendre sous les trois quarts : un feu
@@ -613,6 +636,15 @@ internal object Habillage {
         p.style = Paint.Style.FILL
         p.shader = LinearGradient(0f, H, 0f, 0f, argb(0.22f * lueur, 255, 120, 40), argb(0f, 255, 120, 40), Shader.TileMode.CLAMP)
         c.drawRect(0f, 0f, W, H, p)
+        if (foyer != null) {
+            // Le feu vient vivant par-dessus : seule reste la lueur du sol.
+            val auSol = if (y0 < H * 0.05f) BUCHERS_AU_SOL[lieu] ?: BUCHER_AU_SOL else null
+            foyer[0] = auSol?.get(0) ?: (x0 / W)
+            foyer[1] = auSol?.get(1) ?: (y0 / H)
+            p.shader = null
+            p.xfermode = null
+            return
+        }
         p.shader = RadialGradient(x0, y0 - 20f * u, 120f * u, argb(0.75f * lueur, 255, 170, 60), argb(0f, 255, 90, 20), Shader.TileMode.CLAMP)
         c.drawRect(x0 - 130f * u, y0 - 150f * u, x0 + 130f * u, y0 + 110f * u, p)
         // Les flammes en mélange normal : additives, elles viraient au blanc
