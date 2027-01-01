@@ -1305,4 +1305,9 @@
     <string name="pochette_grace_a_la_jauge">Gagnée grâce à votre jauge</string>
     <string name="jauge_regle">Chaque partie finie remplit la jauge, quel que soit le niveau :\n\n• Facile : 1 point par étoile\n• Normal : 1 point par étoile, plus 1\n• Difficile : 2 points par étoile\n• Wuertsich : 1, 2 ou 3 points par grille finie, selon le niveau\n• Un mot acquis dans la Boîte de Leitner : 2 points\n\nTous les %1$d points, la carte surprise de votre pochette est une carte rare. Une fois sur %2$d, elle est très rare.\n\nLa jauge ne redescend jamais, même si vous arrêtez de jouer un moment. Elle prend jusqu\'à %3$d points par jour.</string>
     <string name="jauge_du_jour">Points du jour : %1$d sur %2$d.</string>
+    <plurals name="jauge_gain">
+        <item quantity="one">+%1$d point</item>
+        <item quantity="other">+%1$d points</item>
+    </plurals>
+    <string name="jauge_reprend_demain">La jauge reprend demain.</string>
 </resources>

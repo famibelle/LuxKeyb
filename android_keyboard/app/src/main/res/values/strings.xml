@@ -1314,4 +1314,9 @@
     <string name="pochette_grace_a_la_jauge">Won with your gauge</string>
     <string name="jauge_regle">Every game you finish fills the gauge, whatever the level:\n\n• Easy: 1 point per star\n• Normal: 1 point per star, plus 1\n• Hard: 2 points per star\n• Wuertsich: 1, 2 or 3 points per finished grid, depending on the level\n• A word fully learned in the Leitner box: 2 points\n\nEvery %1$d points, the surprise card in your pack is a rare one. One time in %2$d, it is very rare.\n\nThe gauge never goes down, even if you stop playing for a while. It takes up to %3$d points a day.</string>
     <string name="jauge_du_jour">Points today: %1$d of %2$d.</string>
+    <plurals name="jauge_gain">
+        <item quantity="one">+%1$d point</item>
+        <item quantity="other">+%1$d points</item>
+    </plurals>
+    <string name="jauge_reprend_demain">The gauge starts filling again tomorrow.</string>
 </resources>

@@ -361,8 +361,20 @@ récompense, c'est de revenir et de maîtriser ses mots, pas d'être déjà fort
   joueur voit que ses parties l'ont gagnée, et non la chance. Pas de
   clignotement ; animations coupées, la scène est une image fixe.
 
+- **Elle avance pendant la partie** (demandé par le propriétaire le 1er janvier 2027,
+  d'abord dans Zuelwuert) : quand une étoile est assurée, une goutte part du mot et le
+  niveau **promis** monte, en clair sous un trait pointillé ; entre deux étoiles, le tube
+  frémit sans changer de niveau. La promesse est toujours tenue si la partie se finit : le
+  nombre de bonnes réponses ne redescend pas, et le plafond du jour est déjà retiré. Au
+  plafond, rien n'est promis et rien ne bouge. Le vrai niveau ne monte qu'à la fin, et un
+  tube plein le reste jusqu'à la pochette.
+- **Le bilan dit d'où viennent les points** : une goutte par point, de chaque étoile puis
+  de la pastille du niveau (« Normal » ajoute 1), pendant que « Encore N points »
+  diminue. Au plafond : « Points du jour : 15 sur 15. La jauge reprend demain. »
+
 Code : `recompense/JaugeRare.kt`, `recompense/PetitTube.kt`, `carnet/SceneJauge.kt`,
-`Surprise.choisirDuPalier` ; `JaugeRareTest`, `JaugeVisibleTest`.
+`carnet/JaugeDuBilan.kt`, `Surprise.choisirDuPalier` ; `JaugeRareTest`,
+`JaugeVisibleTest`, `JaugeZuelwuertTest`.
 
 ### Trois niveaux dans tous les jeux (81.1.0)
 

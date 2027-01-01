@@ -1305,4 +1305,9 @@
     <string name="pochette_grace_a_la_jauge">Ganha graças à sua barra</string>
     <string name="jauge_regle">Cada jogo terminado enche a barra, seja qual for o nível:\n\n• Fácil: 1 ponto por estrela\n• Normal: 1 ponto por estrela, mais 1\n• Difícil: 2 pontos por estrela\n• Wuertsich: 1, 2 ou 3 pontos por grelha terminada, conforme o nível\n• Uma palavra aprendida na Caixa de Leitner: 2 pontos\n\nA cada %1$d pontos, a carta surpresa do seu pacote é uma carta rara. Uma vez em cada %2$d, é muito rara.\n\nA barra nunca desce, mesmo que pare de jogar durante algum tempo. Recebe até %3$d pontos por dia.</string>
     <string name="jauge_du_jour">Pontos de hoje: %1$d de %2$d.</string>
+    <plurals name="jauge_gain">
+        <item quantity="one">+%1$d ponto</item>
+        <item quantity="other">+%1$d pontos</item>
+    </plurals>
+    <string name="jauge_reprend_demain">A barra volta a encher amanhã.</string>
 </resources>
