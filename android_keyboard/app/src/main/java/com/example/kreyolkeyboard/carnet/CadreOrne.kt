@@ -5507,13 +5507,13 @@ class CarteOrnee(
     fun avecAmbiance(): CarteOrnee {
         if (vignette || Pochette.animationsReduites(context)) return this
         motif.profondeur = true
-        motif.feuVivant = true
+        motif.cortegeVivant = true
         motif.lumiereVivante = true
         val zone = RectF(fenetre.left, fenetre.top, fenetre.right, min(fenetre.bottom, Ornement.PLAQUE.top + 4f))
         // L'été, l'heure de la carte choisit : aigrettes le jour, lucioles
         // le soir et la nuit, les heures des deux paliers hauts.
         ambiance = Ambiance.pour(souvenir, zone, mot.hashCode(), nuit = rarete.ordinal >= Rarete.RARE.ordinal)
-        motif.foyer()?.let { ambiance?.allumer(it) }
+        motif.decorDuCortege()?.let { ambiance?.installer(it) }
         oublierLesCouches()
         if (isAttachedToWindow) armerSecousse()
         return this
@@ -5575,6 +5575,7 @@ class CarteOrnee(
         val dt = if (instantPrecedent == 0L) 0f
         else ((maintenant - instantPrecedent) / 1e9f).coerceAtMost(0.05f)
         instantPrecedent = maintenant
+        motif.garderPrintemps(u)
         a.orienter(basX, basY)
         a.avancer(dt)
         canvas.save()
@@ -5978,7 +5979,7 @@ class Motif(
     rarete: Rarete,
     private val zone: RectF,
     blason: Blasonnement = Blasonnement.AUCUN,
-    private val souvenir: Souvenir? = null,
+    souvenir: Souvenir? = null,
     /**
      * Pour une vignette : de quoi se redessiner quand son paysage, rendu en
      * arrière-plan, arrive (voir [Paysages.demander]). Sans lui, le rendu est
@@ -5987,6 +5988,9 @@ class Motif(
     private val surPaysage: (() -> Unit)? = null
 ) {
 
+    /** Le Buergbrennen tombe parfois en mars : son cortège part toujours de l'hiver. */
+    private val souvenir: Souvenir? =
+        if (souvenir?.fete == Fete.BUERGBRENNEN) souvenir.copy(saison = Saison.WANTER) else souvenir
     private val teinteChamp: Float? = blason.champ?.hue
     private val lieu = Lieu.de(blason)
     private val heure = Heure.de(rarete, teinteChamp)
@@ -6014,23 +6018,42 @@ class Motif(
 
     /**
      * Vrai pour la carte ouverte qui vit : au Buergbrennen, le lieu se rend
-     * sans ses flammes peintes, que [Brasier] anime par-dessus. Pas pour le
-     * partage ni l'impression, des images figées qui gardent leur feu peint.
-     * À poser avant [preparer].
+     * alors sans son cortège, que [CortegeVivant] anime par-dessus. Pas pour
+     * le partage ni l'impression, des images figées. À poser avant [preparer].
      */
-    var feuVivant = false
+    var cortegeVivant = false
+    private val enCortege: Boolean get() = cortegeVivant && souvenir?.fete == Fete.BUERGBRENNEN
+    private var printemps: Bitmap? = null
+
+    /** La place du cortège sur la carte, ou `null` pour toute carte sans lui. */
+    internal fun decorDuCortege(): CortegeVivant.Decor? {
+        if (!enCortege) return null
+        return CortegeVivant.Decor(
+            visible.left + cadrage[1], visible.top + cadrage[2], cadrage[0],
+            Cortege.boite(cadrage, visible.width(), visible.height())
+        ) { printemps }
+    }
 
     /**
-     * Où brûle le feu vivant, en unités de carte, sa taille comprise (une
-     * unité de la boîte du paysage) ; `null` pour toute carte sans lui.
+     * Rend à l'échelle [echelle] le printemps que le cortège découvre, ou
+     * rien pour une autre carte. Comme le lieu : d'avance sur un fil de fond
+     * ([preparer]), sinon à la première image.
      */
-    internal fun foyer(): GrandFeu.Place? {
-        if (!feuVivant || souvenir?.fete != Fete.BUERGBRENNEN) return null
-        val f = GrandFeu.place(lieu)
-        return GrandFeu.Place(
-            visible.left + cadrage[1] + f.x * cadrage[0], visible.top + cadrage[2] + f.y * cadrage[0],
-            f.taille * cadrage[0], f.lueurSeule
-        )
+    fun rendrePrintemps(echelle: Float): Bitmap? {
+        if (!enCortege) return null
+        val l = (visible.width() * echelle).toInt()
+        val h = (visible.height() * echelle).toInt()
+        printemps?.takeIf { it.width == l && it.height == h && !it.isRecycled }?.let { return it }
+        return try {
+            Paysages.image(lieu, heure, teinteChamp, l, h, Paysages.PRINTEMPS, facture)
+        } catch (e: OutOfMemoryError) {
+            null
+        }
+    }
+
+    /** Le printemps prêt à cette échelle, gardé par la carte : voir [rendrePrintemps]. */
+    fun garderPrintemps(echelle: Float) {
+        printemps = rendrePrintemps(echelle)
     }
 
     private var plans: Array<Bitmap>? = null
@@ -6055,7 +6078,9 @@ class Motif(
         Thread({
             val etages = if (profondeur) rendrePlans(echelle) else null
             val image = if (etages == null) rendreLieu(echelle) else null
+            val fleuri = rendrePrintemps(echelle)
             principal.post {
+                if (fleuri != null) printemps = fleuri
                 if (etages != null) plans = etages
                 if (image != null) rendu = image
                 pret()
@@ -6081,6 +6106,7 @@ class Motif(
     fun rendreIci(echelle: Float) {
         if (profondeur && rendrePlans(echelle) != null) return
         rendreLieu(echelle)
+        rendrePrintemps(echelle)
     }
 
     /**
@@ -6107,7 +6133,7 @@ class Motif(
         val l = (visible.width() * echelle).toInt()
         val h = (visible.height() * echelle).toInt()
         return try {
-            Paysages.image(lieu, heure, teinteChamp, l, h, souvenir, facture, feuVivant)
+            Paysages.image(lieu, heure, teinteChamp, l, h, souvenir, facture, cortegeVivant)
         } catch (e: OutOfMemoryError) {
             null
         }
@@ -6115,7 +6141,7 @@ class Motif(
 
     /** Le lieu rendu à [l] × [h], ou `null` s'il est en route vers une vignette. */
     private fun lieuAPeindre(l: Int, h: Int): Bitmap? {
-        val signal = surPaysage ?: return Paysages.image(lieu, heure, teinteChamp, l, h, souvenir, facture, feuVivant)
+        val signal = surPaysage ?: return Paysages.image(lieu, heure, teinteChamp, l, h, souvenir, facture, cortegeVivant)
         Paysages.enCache(lieu, heure, teinteChamp, l, h, souvenir)?.let { return it }
         val taille = "${l}x$h"
         if (demande == taille) return null

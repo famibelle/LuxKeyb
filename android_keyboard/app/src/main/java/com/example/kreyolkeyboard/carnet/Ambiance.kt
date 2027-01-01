@@ -60,8 +60,8 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
     /** Une secousse de force [force], dans ]0, 1]. */
     open fun secouer(force: Float) = Unit
 
-    /** La place du feu dans le décor, en unités de carte : voir [Motif.foyer]. */
-    internal open fun allumer(place: GrandFeu.Place) = Unit
+    /** Le décor du cortège du Buergbrennen : voir [Motif.decorDuCortege]. */
+    internal open fun installer(decor: CortegeVivant.Decor) = Unit
 
     /** Fait avancer l'ambiance de [dt] secondes. */
     abstract fun avancer(dt: Float)
@@ -84,7 +84,7 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
             when (souvenir?.fete) {
                 Fete.NEIJOERSCHDAG -> FeuxDArtifice(zone, graine, FeuxDArtifice.NOUVEL_AN)
                 Fete.NATIONALFEIERDAG -> FeuxDArtifice(zone, graine, FeuxDArtifice.DRAPEAU)
-                Fete.BUERGBRENNEN -> Brasier(zone, graine, nuit)
+                Fete.BUERGBRENNEN -> CortegeVivant(zone, graine, nuit)
                 Fete.SCHUEBERFOUER -> Tournoyants(zone, graine, Tournoyants.CONFETTIS)
                 Fete.CHRESCHTMAART -> Ensemble(Lumieres(zone, graine), Neige(zone, graine))
                 null -> when (souvenir?.saison) {
@@ -641,119 +641,59 @@ private class Lucioles(zone: RectF, graine: Int) : Ambiance(zone, graine) {
 }
 
 /**
- * Le grand feu du Buergbrennen, vivant : les flammes de [GrandFeu] ondulent,
- * la lueur palpite, des braises partent du bûcher et pâlissent en montant.
- * Là où le lieu n'a pas de place pour un feu, la lueur et les braises seules.
+ * Le cortège du Buergbrennen, vivant : il avance, et le printemps avec lui.
  *
- * Le feu est planté dans le décor : ses flammes montent vers le haut de la
- * carte, et se couchent un peu du côté du vrai haut quand on la penche. Une
- * secousse le ravive : il grandit, s'éclaire et jette des braises, puis se
- * calme en deux secondes environ.
+ * La traversée prend une vingtaine de secondes. L'hiver ne revient pas : le
+ * décor reste fleuri, et le cortège repasse. Les lampions pendent vers le vrai
+ * bas quand on penche la carte ; une secousse les balance, avive leur lumière
+ * et soulève les pétales.
  */
-private class Brasier(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, graine) {
+internal class CortegeVivant(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, graine) {
 
-    private val feu = GrandFeu(nuit)
-    private var place = GrandFeu.Place(zone.left + largeur * 0.16f, zone.top + hauteur * 0.85f, 2.3f)
+    /**
+     * Où est la boîte du paysage sur la carte (son coin et son échelle, en
+     * unités de carte), la fenêtre dans cette boîte, et le décor de printemps,
+     * `null` tant qu'il n'est pas rendu.
+     */
+    class Decor(val x: Float, val y: Float, val echelle: Float, val boite: RectF, val printemps: () -> android.graphics.Bitmap?)
 
-    private var temps = hasard() * 20f
+    private val cortege = Cortege(nuit)
+    private var decor = Decor(zone.left, zone.top, largeur / 100f, RectF()) { null }
+    private var temps = 0f
+    private var chemin = Cortege.DEPART
     private var ardeur = 0f
-    private var vent = 0f
-    private var ventVise = 0f
+    private var elan = 0f
+    private var penche = 0f
+    private var pencheVise = 0f
 
-    private val x = FloatArray(BRAISES)
-    private val y = FloatArray(BRAISES)
-    private val vx = FloatArray(BRAISES)
-    private val vy = FloatArray(BRAISES)
-    private val age = FloatArray(BRAISES)
-    private val vie = FloatArray(BRAISES)
-    private val rayon = FloatArray(BRAISES) { 0.4f + hasard() * 0.5f }
-
-    init {
-        semer()
-    }
-
-    /** Les braises déjà en route, à tous les âges : la carte s'ouvre sur un feu pris. */
-    private fun semer() {
-        for (i in 0 until BRAISES) {
-            naitre(i, 1f)
-            val a = hasard() * vie[i]
-            age[i] = a
-            x[i] += vx[i] * a
-            y[i] += vy[i] * a
-        }
-    }
-
-    private fun naitre(i: Int, elan: Float) {
-        val e = place.taille
-        // Hors cadre, elles entrent par le bord en dérivant vers la scène.
-        x[i] = place.x + if (place.lueurSeule) hasard() * 9f * e else (hasard() - 0.5f) * 5f * e
-        y[i] = place.y - (1f + hasard() * 4f) * e
-        vx[i] = ((hasard() - 0.5f) * 6f + if (place.lueurSeule) 3f else 0f) * elan
-        vy[i] = -(10f + hasard() * 11f) * elan
-        age[i] = 0f
-        vie[i] = 2.2f + hasard() * 2f
-    }
-
-    override fun allumer(place: GrandFeu.Place) {
-        this.place = place
-        semer()
+    override fun installer(decor: Decor) {
+        this.decor = decor
     }
 
     override fun orienter(basX: Float, basY: Float) {
-        ventVise = -basX.coerceIn(-1f, 1f)
+        pencheVise = basX.coerceIn(-1f, 1f)
     }
 
     override fun secouer(force: Float) {
-        val f = force.coerceIn(0f, 1f)
-        // Une secousse dure plusieurs échantillons : sa gerbe ne part qu'une fois.
-        if (ardeur < 0.5f * f) for (i in 0 until BRAISES step 2) naitre(i, 1f + 0.9f * f)
-        ardeur = maxOf(ardeur, f)
+        ardeur = maxOf(ardeur, force.coerceIn(0f, 1f))
     }
 
     override fun avancer(dt: Float) {
         temps += dt
-        ardeur *= exp(-dt * 1.3f)
-        vent += (ventVise - vent) * (dt * 3f).coerceAtMost(1f)
-        for (i in 0 until BRAISES) {
-            age[i] += dt
-            if (age[i] >= vie[i]) naitre(i, 1f + 0.5f * ardeur)
-            x[i] += (vx[i] + vent * 5f + sin(temps * 2.3f + i * 1.7f) * 2.5f) * dt
-            y[i] += vy[i] * dt
-        }
+        chemin += Cortege.PAS * dt
+        ardeur *= exp(-dt * 1.1f)
+        // L'élan monte vite mais sans saut : les pétales s'envolent, ils ne
+        // changent pas de place.
+        elan += (ardeur - elan) * (dt * 7f).coerceAtMost(1f)
+        penche += (pencheVise - penche) * (dt * 4f).coerceAtMost(1f)
     }
 
     override fun dessiner(c: Canvas, p: Paint) {
-        val pouls = (0.88f + 0.08f * sin(temps * 2.1f) + 0.04f * sin(temps * 5.3f + 1f)) * (1f + 0.3f * ardeur)
         c.save()
-        c.translate(place.x, place.y)
-        c.scale(place.taille, place.taille)
-        feu.lueur(c, pouls, if (place.lueurSeule) 30f else 19f)
-        if (!place.lueurSeule) feu.peindre(c, temps, ardeur, vent)
+        c.translate(decor.x, decor.y)
+        c.scale(decor.echelle, decor.echelle)
+        cortege.peindre(c, decor.printemps(), decor.boite, Cortege.Instant(temps, chemin, elan, penche))
         c.restore()
-
-        p.shader = null
-        p.style = Paint.Style.FILL
-        for (i in 0 until BRAISES) {
-            val reste = (1f - age[i] / vie[i]).coerceIn(0f, 1f)
-            // Elle s'allume en quittant les flammes : pleine dès le bûcher,
-            // elle y faisait des bulles.
-            val prise = (age[i] / 0.7f).coerceAtMost(1f)
-            val a = (255 * reste * prise * (0.7f + 0.3f * sin(temps * 6f + i * 2.1f))).toInt().coerceIn(0, 255)
-            p.color = HALO
-            p.alpha = a / 3
-            c.drawCircle(x[i], y[i], rayon[i] * 2.2f, p)
-            p.color = if (i % 3 == 0) JAUNE else ORANGE
-            p.alpha = a
-            c.drawCircle(x[i], y[i], rayon[i], p)
-        }
-        p.alpha = 255
-    }
-
-    private companion object {
-        const val BRAISES = 22
-        const val HALO = 0xFFFF7043.toInt()
-        const val ORANGE = 0xFFFFA726.toInt()
-        const val JAUNE = 0xFFFFF176.toInt()
     }
 }
 

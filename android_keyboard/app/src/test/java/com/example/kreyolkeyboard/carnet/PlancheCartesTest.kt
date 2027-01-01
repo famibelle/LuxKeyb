@@ -226,14 +226,14 @@ class PlancheCartesTest {
     }
 
     /**
-     * Le grand feu du Buergbrennen, tel que la carte ouverte l'anime, secoué
-     * au bout de quatre secondes : `feu/<lieu>_<rareté>/image_NNN.png`, quinze
-     * images par seconde, et `feu_fige_…png`, le feu peint des images figées,
-     * pour comparer. Ne tourne qu'avec `-PplancheFeu`.
+     * Le cortège du Buergbrennen, tel que la carte ouverte l'anime, secoué au
+     * bout de dix secondes : `cortege/<lieu>_<rareté>/image_NNN.png`, quinze
+     * images par seconde ; `cortege_fige_…png`, celui des images figées ; et
+     * deux planches de tous les lieux. Ne tourne qu'avec `-PplancheCortege`.
      */
     @Test
-    fun feu() {
-        assumeTrue(dossier != null && System.getProperty("planche.feu") != null)
+    fun cortege() {
+        assumeTrue(dossier != null && System.getProperty("planche.cortege") != null)
         dossier!!.mkdirs()
         val zone = Ornement.FENETRE
         val visible = android.graphics.RectF(zone.left, zone.top, zone.right, Ornement.PLAQUE.top + 4f)
@@ -256,14 +256,10 @@ class PlancheCartesTest {
             f.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
             b.recycle()
         }
-        // Où brûle le feu dans chaque lieu : une image par lieu, à l'heure de la commune.
         planche(Lieu.values().map { lieu ->
-            val motif = Motif("Bréck", Rarete.COMMUN, zone, blason(lieu), souvenir).apply { profondeur = true; feuVivant = true }
-            val fond = image { motif.peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false, avecSujet = false) }
-            val a = Ambiance.pour(souvenir, visible, 1)!!
-            a.allumer(motif.foyer()!!)
-            lieu.name to image { it.drawBitmap(fond, null, visible, null); a.dessiner(it, pinceau) }
-        }, 6, File(dossier, "planche_feu_lieux.png"), reduire = 2)
+            lieu.name to image { Motif("Bréck", Rarete.COMMUN, zone, blason(lieu), souvenir)
+                .peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false) }
+        }, 6, File(dossier, "planche_cortege_lieux.png"), reduire = 2)
         // Et la vignette de la grille, dont les côtés sont rognés.
         val zv = Ornement.FENETRE_VIGNETTE
         planche(Lieu.values().map { lieu ->
@@ -274,19 +270,19 @@ class PlancheCartesTest {
             Motif("Bréck", Rarete.TRES_RARE, zv, blason(lieu), souvenir).peindre(c, pinceau, 0f,
                 android.graphics.Path().apply { addRect(zv, android.graphics.Path.Direction.CW) }, 1.5f, avecIris = false)
             lieu.name to b
-        }, 6, File(dossier, "planche_feu_vignettes.png"), reduire = 1)
+        }, 6, File(dossier, "planche_cortege_vignettes.png"), reduire = 1)
         for (lieu in lieux) for (rarete in listOf(Rarete.COMMUN, Rarete.TRES_RARE)) {
             val nom = "${lieu.name.lowercase()}_${rarete.name.lowercase()}"
-            val sortie = File(dossier, "feu/$nom").apply { mkdirs() }
+            val sortie = File(dossier, "cortege/$nom").apply { mkdirs() }
             ecrire(image { Motif("Bréck", rarete, zone, blason(lieu), souvenir)
-                .peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false) }, File(dossier, "feu_fige_$nom.png"))
-            val motif = Motif("Bréck", rarete, zone, blason(lieu), souvenir).apply { profondeur = true; feuVivant = true }
+                .peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false) }, File(dossier, "cortege_fige_$nom.png"))
+            val motif = Motif("Bréck", rarete, zone, blason(lieu), souvenir).apply { profondeur = true; cortegeVivant = true; garderPrintemps(echelle) }
             val fond = image { motif.peindre(it, pinceau, 0f, decoupe, echelle, avecIris = false, avecSujet = false) }
             val a = Ambiance.pour(souvenir, visible, "Bréck".hashCode(), rarete.ordinal >= Rarete.RARE.ordinal)!!
-            a.allumer(motif.foyer()!!)
+            a.installer(motif.decorDuCortege()!!)
             a.orienter(0f, 1f)
-            for (k in 0 until 100) {
-                if (k == 60) a.secouer(1f)
+            for (k in 0 until 330) {
+                if (k == 150) a.secouer(1f)
                 repeat(2) { a.avancer(1f / 30f) }
                 ecrire(image {
                     it.drawBitmap(fond, null, visible, null)

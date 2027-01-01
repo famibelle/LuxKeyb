@@ -58,12 +58,9 @@ internal object Habillage {
      * seul, sur fond transparent : là où son alpha est plein, il y a une
      * colline, un toit, une berge, et c'est ce qui pose la neige sur les
      * crêtes sans fleurir le ciel.
-     *
-     * [feuVivant] : pour la carte ouverte du Buergbrennen, dont le feu
-     * s'anime par-dessus ([Brasier]) ; il n'est alors pas peint.
      */
     fun appliquer(b: Bitmap, calque: Bitmap, lieu: Lieu, heure: Heure, s: Souvenir, k: FloatArray,
-                  releve: Bitmap? = null, feuVivant: Boolean = false) {
+                  releve: Bitmap? = null) {
         val w = b.width
         val h = b.height
         val u = k[0] / PIXELS_MAQUETTE_PAR_UNITE
@@ -77,7 +74,7 @@ internal object Habillage {
         b.setPixels(px, 0, w, 0, 0, w, h)
         val c = Canvas(b)
         dessus(c, w.toFloat(), h.toFloat(), u, heure, s.saison, alea, fleurs)
-        s.fete?.let { fete(c, w, h, u, heure, it, alea, lieu, k, feuVivant) }
+        s.fete?.let { fete(c, w, h, u, heure, it, alea) }
     }
 
     /**
@@ -492,8 +489,7 @@ internal object Habillage {
 
     // ------------------------------------------------------------ les fêtes
 
-    private fun fete(c: Canvas, w: Int, h: Int, u: Float, P: Heure, f: Fete, alea: Paysages.Alea,
-                     lieu: Lieu, k: FloatArray, feuVivant: Boolean) {
+    private fun fete(c: Canvas, w: Int, h: Int, u: Float, P: Heure, f: Fete, alea: Paysages.Alea) {
         val W = w.toFloat()
         val H = h.toFloat()
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -523,7 +519,8 @@ internal object Habillage {
                     c.drawCircle(x, y + 3f * u, 1.8f * u, p)
                 }
             }
-            Fete.BUERGBRENNEN -> buergbrennen(c, p, W, H, P, alea, lieu, k, feuVivant)
+            // Son cortège passe après les couleurs du décor : voir [Cortege].
+            Fete.BUERGBRENNEN -> Unit
         }
     }
 
@@ -589,35 +586,6 @@ internal object Habillage {
             c.drawRect(cx - R * 1.3f, cy - R * 1.3f, cx + R * 1.3f, cy + R * 1.3f, p)
             p.shader = null
         }
-    }
-
-    /**
-     * Le grand feu du premier dimanche de carême, là où le lieu a de la place
-     * pour lui ([GrandFeu.place]). [k] : le cadrage de la boîte du paysage.
-     * [feuVivant] : la carte ouverte l'anime ([Brasier]), seule la lueur du
-     * sol se peint ici.
-     */
-    private fun buergbrennen(c: Canvas, p: Paint, W: Float, H: Float, P: Heure, alea: Paysages.Alea,
-                             lieu: Lieu, k: FloatArray, feuVivant: Boolean) {
-        // En plein jour le halo additif blanchit un ciel déjà clair : il ne
-        // garde sa force que le soir et la nuit.
-        val nuit = P.rang >= 2
-        p.xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
-        p.style = Paint.Style.FILL
-        p.shader = LinearGradient(0f, H, 0f, 0f, argb(if (nuit) 0.22f else 0.1f, 255, 120, 40), argb(0f, 255, 120, 40), Shader.TileMode.CLAMP)
-        c.drawRect(0f, 0f, W, H, p)
-        p.shader = null
-        p.xfermode = null
-        if (feuVivant) return
-        val place = GrandFeu.place(lieu)
-        val feu = GrandFeu(nuit)
-        c.save()
-        c.translate(k[1] + place.x * k[0], k[2] + place.y * k[0])
-        c.scale(place.taille * k[0], place.taille * k[0])
-        feu.lueur(c, 1f, if (place.lueurSeule) 30f else 19f)
-        if (!place.lueurSeule) feu.peindre(c, GrandFeu.INSTANT_FIGE)
-        feu.braisesFigees(c, alea, place.lueurSeule)
-        c.restore()
     }
 
     // ------------------------------------------------------------ outils

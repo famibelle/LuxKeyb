@@ -354,18 +354,21 @@ object Paysages {
      * fois, et deux cartes gagnées le même hiver partagent toujours leur rendu.
      */
     fun image(lieu: Lieu, heure: Heure, teinte: Float?, largeurPx: Int, hauteurPx: Int,
-              souvenir: Souvenir? = null, facture: Facture = Facture.VIGNETTE, feuVivant: Boolean = false): Bitmap? {
+              souvenir: Souvenir? = null, facture: Facture = Facture.VIGNETTE, cortegeVivant: Boolean = false): Bitmap? {
         if (largeurPx <= 0 || hauteurPx <= 0) return null
-        val vivant = feuVivant && souvenir?.fete == Fete.BUERGBRENNEN
-        val cle = cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture) + if (vivant) SANS_FLAMMES else ""
+        val vivant = cortegeVivant && souvenir?.fete == Fete.BUERGBRENNEN
+        val cle = cle(lieu, heure, teinte, largeurPx, hauteurPx, souvenir, facture) + if (vivant) SANS_CORTEGE else ""
         CACHE.get(cle)?.let { if (!it.isRecycled) return it }
         val bitmap = rendu(lieu, heure, largeurPx, hauteurPx, souvenir, facture, vivant) ?: return null
         CACHE.put(cle, bitmap)
         return bitmap
     }
 
-    /** La marque, dans la clé du cache, d'un Buergbrennen dont le feu vit ([Brasier]). */
-    private const val SANS_FLAMMES = "_sansflammes"
+    /** Le décor que le cortège du Buergbrennen fait apparaître. */
+    val PRINTEMPS = Souvenir(Saison.FREIJOER, null)
+
+    /** La marque, dans la clé du cache, d'un Buergbrennen dont le cortège vit ([CortegeVivant]). */
+    private const val SANS_CORTEGE = "_sanscortege"
 
     /** Le lieu à plat, hors du cache : pour qui n'en garde qu'un dérivé ([FondDuLieu]). */
     internal fun rendreHorsCache(lieu: Lieu, heure: Heure, largeurPx: Int, hauteurPx: Int, facture: Facture): Bitmap? =
@@ -522,7 +525,7 @@ object Paysages {
 
     /** Un rendu hors cache, que l'appelant garde pour lui. */
     fun rendu(lieu: Lieu, heure: Heure, largeurPx: Int, hauteurPx: Int, souvenir: Souvenir? = null,
-              facture: Facture = Facture.VIGNETTE, feuVivant: Boolean = false): Bitmap? {
+              facture: Facture = Facture.VIGNETTE, cortegeVivant: Boolean = false): Bitmap? {
         if (largeurPx <= 0 || hauteurPx <= 0) return null
         val bitmap = Bitmap.createBitmap(largeurPx, hauteurPx, Bitmap.Config.ARGB_8888)
         val c = Canvas(bitmap)
@@ -550,11 +553,20 @@ object Paysages {
         dessiner(cc, lieu, heure, ciel = false, facture = facture, echelle = k[0], releve = aLEchelle(releve, k),
             saison = souvenir.saison)
         c.drawBitmap(calque, 0f, 0f, null)
-        Habillage.appliquer(bitmap, calque, lieu, heure, souvenir, k, releve, feuVivant)
+        Habillage.appliquer(bitmap, calque, lieu, heure, souvenir, k, releve)
         calque.recycle()
         releve.recycle()
         if (PAPIER && facture == Facture.GOUACHE) Grain.poser(bitmap)
         raviver(bitmap)
+        if (souvenir.fete == Fete.BUERGBRENNEN && !cortegeVivant) {
+            val printemps = rendu(lieu, heure, largeurPx, hauteurPx, PRINTEMPS, facture)
+            c.save()
+            c.translate(k[1], k[2])
+            c.scale(k[0], k[0])
+            Cortege(heure.rang >= 2).peindre(c, printemps, Cortege.boite(k, largeurPx.toFloat(), hauteurPx.toFloat()), Cortege.FIGE)
+            c.restore()
+            printemps?.recycle()
+        }
         return bitmap
     }
 
@@ -605,7 +617,7 @@ object Paysages {
      * peint ici, une fois : pencher la carte ne coûte rien de plus.
      *
      * `null` pour une carte gagnée un jour de fête, qui garde son rendu à
-     * plat, sans nuages : les feux, les braises et les lumières s'ajoutent à
+     * plat, sans nuages : les feux, les lampions et les lumières s'ajoutent à
      * la lumière du paysage entier, et ne se répartissent pas en calques.
      */
     fun plans(lieu: Lieu, heure: Heure, teinte: Float?, largeurPx: Int, hauteurPx: Int,
