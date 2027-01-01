@@ -26,6 +26,23 @@ l'annoncera. Les deux branches restantes se fusionnent sans conflit.
 - `claude/epic-edison-9f21eq`, `claude/eloquent-mendel-fl4fzi` et
   `claude/dreamy-clarke-2pb4ik` n'apportent plus rien par rapport à `main`.
 
+## En cours dans d'autres sessions (1er janvier 2027, 23 h 05)
+
+| Nouveauté | Où | Publication prévue par sa session |
+|---|---|---|
+| Feux d'artifice, Nouvel An compris | « Passages dans l'eau de la vidéo », pas encore poussé | oui, ce soir |
+| Le voyage : Ouerwuert y entre, Kräizwuert arrive plus tard | « Positionnement du jeu dans la planche », en cours | non, attend l'accord de Medhi |
+| Plus d'ancien lion (échéance Google du 5 janvier) | `claude/modest-babbage-y8b863` | oui, à 3 h le 2 janvier |
+| Wuertmix : les expressions de plusieurs mots se lisent d'un coup d'œil | `claude/gallant-bell-k3gr0k`, démarre à 3 h le 2 janvier | non |
+
+- La fiche `20` ne parle que de la Fête nationale. La session des feux écrit ses
+  propres textes, Nouvel An compris, et sa propre animation : les prendre à la
+  place, ou supprimer la fiche si la version sort à part.
+- De même, supprimer la fiche `40` si la correction du lion sort à 3 h.
+- Écrire les fiches du voyage et de Wuertmix une fois leur code poussé.
+- Proposé, sans réponse : au bilan, la fenêtre s'élargit pendant les confettis
+  puis se resserre d'un coup (« Publication de la version 83.0.0 »).
+
 ## Ajouter une nouveauté
 
 Copier une fiche de `nouveautes/`, la numéroter selon sa place, écrire les
