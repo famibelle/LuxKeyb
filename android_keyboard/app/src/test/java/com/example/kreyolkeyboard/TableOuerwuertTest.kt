@@ -17,7 +17,10 @@ import com.example.kreyolkeyboard.carnet.Carnet
 import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.recompense.Etoiles
+import com.example.kreyolkeyboard.ouerwuert.LiensDeMots
+import com.example.kreyolkeyboard.ouerwuert.MotTouche
 import com.example.kreyolkeyboard.ouerwuert.Phrase
+import com.example.kreyolkeyboard.table.BoutonQuiSeRemplit
 import com.example.kreyolkeyboard.ouerwuert.OuerwuertFragment
 import org.junit.After
 import org.junit.Assert.*
@@ -75,7 +78,7 @@ class TableOuerwuertTest {
         shadowOf(capacites).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
         shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, capacites)
         if (!reseau) couperLeReseau()
-        controleur = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        controleur = Robolectric.buildActivity(SettingsActivity::class.java).setup().windowFocusChanged(true)
         fragment = OuerwuertFragment()
         activite.supportFragmentManager.beginTransaction()
             .add(android.R.id.content, fragment, "ouerwuert").commitNow()
@@ -409,5 +412,130 @@ class TableOuerwuertTest {
         attendre(2_000)
         assertEquals(0, Carnet.taille(ctx))
         assertTrue((ShadowDialog.getLatestDialog() as AlertDialog).isShowing)
+    }
+
+    /** « haut » répond à « Aujourd'hui », deux mots au découpage ; « de » n'a pas d'équivalent. */
+    private fun poserDesPhrasesReliees(n: Int = 3) {
+        val fr = "Aujourd'hui, nous parlons de ton nouveau travail."
+        val une = Phrase(
+            listOf("mir", "schwätzen", "haut", "iwwer", "deng", "nei", "Aarbecht"), ".", "schwätzen", mapOf("fr" to fr),
+            "0".repeat(32), listOf(4, 1, 6, 0, 3, 5, 2),
+            mapOf("fr" to LiensDeMots.lire("2.01 0.2 1.3 4.5 5.6 6.7", 7, LiensDeMots.morceaux(fr).size))
+        )
+        memoire.enAttente = false
+        appeler("commencer", List(n) { une.copy() })
+        attendre(100)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun traduits() = appeler("vuesTraduites") as List<TextView>
+    private fun allumes() = enfants("ligne").filter { it.isSelected }.map { (it as Button).text.toString() } to
+        traduits().filter { it.isSelected }.map { it.text.toString() }
+    private fun message() = texte("tvMessage").replace('\u00a0', ' ')
+    private val fond get() = champ<BoutonQuiSeRemplit>("fondSuite")
+
+    /** Un mot touché, d'un côté ou de l'autre, éclaire son équivalent. */
+    @Test
+    fun lesMotsSeRepondent() {
+        ouvrir(); poserDesPhrasesReliees()
+        jouerJuste()
+        assertEquals("Bravo, c'est la bonne phrase !\nTouchez un mot pour voir son équivalent.", message())
+        assertEquals(View.GONE, champ<View>("tvTraduction").visibility)
+        capturer("G_reliee")
+        val haut = tuile("ligne", "haut")
+        haut.performClick()
+        assertEquals(listOf("haut") to listOf("Aujourd'", "hui,"), allumes())
+        assertEquals("haut = Aujourd'hui\nTouchez un autre mot pour comparer.", message())
+        capturer("H_mot_luxembourgeois")
+        traduits().first { it.text == "travail." }.performClick()
+        assertEquals(listOf("Aarbecht") to listOf("travail."), allumes())
+        capturer("I_mot_francais")
+        tuile("ligne", "iwwer").performClick()
+        assertEquals(listOf("iwwer") to emptyList<String>(), allumes())
+        assertEquals("iwwer\nPas d'équivalent direct dans cette phrase.", message())
+        capturer("J_sans_equivalent")
+        traduits().first { it.text == "de" }.performClick()
+        assertEquals(emptyList<String>() to listOf("de"), allumes())
+        // Retoucher le même mot l'éteint.
+        traduits().first { it.text == "de" }.performClick()
+        assertEquals(emptyList<String>() to emptyList<String>(), allumes())
+        assertSame("les tuiles ne se refont pas sous le doigt", haut, tuile("ligne", "haut"))
+    }
+
+    /** Avant la réponse, la traduction affichée sans réseau ne relie rien. */
+    @Test
+    fun avantLaReponseRienNeSeRelie() {
+        ouvrir(reseau = false); poserDesPhrasesReliees()
+        assertEquals(View.VISIBLE, champ<View>("tvTraduction").visibility)
+        assertEquals(0, champ<ViewGroup>("motsTraduits").childCount)
+        attendre(25_000)
+        assertEquals("rien ne part sans la réponse", 0, memoire.rang)
+    }
+
+    @Test
+    fun laPhraseSuivanteArriveSeule() {
+        ouvrir(); poserDesPhrasesReliees(2)
+        jouerJuste()
+        attendre(5_000)
+        assertEquals(0.25f, fond.part, 0.05f)
+        attendre(9_000)
+        // Regarder un mot rend ses vingt secondes à la phrase.
+        tuile("ligne", "haut").performClick()
+        assertEquals(0f, fond.part, 0f)
+        attendre(12_500)
+        capturer("L_compte")
+        // Les règles ouvertes, le compte attend.
+        controleur.windowFocusChanged(false)
+        val arretees = memoire.secondes
+        attendre(30_000)
+        assertEquals(arretees, memoire.secondes)
+        assertEquals(0, memoire.rang)
+        controleur.windowFocusChanged(true)
+        attendre((20 - arretees) * 1_000L + 300)
+        assertEquals(1, memoire.rang)
+        assertNull(memoire.touche)
+        assertEquals(0, memoire.secondes)
+        // La dernière ouvre les cartes : elle attend le joueur.
+        jouerJuste()
+        attendre(30_000)
+        assertEquals(1, memoire.rang)
+        assertFalse(memoire.finie)
+        assertEquals(0f, fond.part, 0f)
+    }
+
+    /** L'écran quitté, le compte s'arrête ; une rotation garde le mot touché et les secondes. */
+    @Test
+    fun leCompteAttendLeRetour() {
+        ouvrir(); poserDesPhrasesReliees()
+        jouerJuste()
+        tuile("ligne", "haut").performClick()
+        attendre(6_500)
+        controleur.pause(); attendre(40_000)
+        assertEquals(0, memoire.rang)
+        assertEquals(6, memoire.secondes)
+        controleur.resume()
+        activite.supportFragmentManager.apply {
+            beginTransaction().detach(fragment).commitNow()
+            beginTransaction().attach(fragment).commitNow()
+        }
+        attendre(300)
+        assertEquals(MotTouche(true, 2), memoire.touche)
+        assertEquals(listOf("haut") to listOf("Aujourd'", "hui,"), allumes())
+        assertEquals(6, memoire.secondes)
+        attendre(14_500)
+        assertEquals(1, memoire.rang)
+    }
+
+    /** Une phrase montrée reste en bois, et ses mots se touchent aussi. */
+    @Test
+    @Config(fontScale = 2f)
+    fun unePhrasePasseeSeTouche() {
+        ouvrir(); poserDesPhrasesReliees()
+        champ<View>("btnPasser").performClick(); attendre(50)
+        tuile("ligne", "haut").performClick()
+        assertEquals(listOf("haut") to listOf("Aujourd'", "hui,"), allumes())
+        attendre(4_000)
+        traduits().forEach { assertTrue(it.text.toString(), it.width > 0 && it.right <= (it.parent as View).width) }
+        capturer("K_passee_grande_police")
     }
 }
