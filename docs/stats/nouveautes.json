@@ -1,9 +1,43 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.4.0",
+ "derniere_version": "84.5.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.5.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Dans Ouerwuert, une phrase ne vous bloque plus",
+       "texte": "Après trois essais ratés, elle se remet toute seule dans l'ordre, et sa traduction s'affiche."
+      },
+      {
+       "titre": "Passez à la phrase suivante quand vous voulez",
+       "texte": "Touchez « Passer » sous les mots. La bonne phrase s'affiche d'abord, puis vous continuez la partie."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ouerwuert_8450.webp",
+     "alt": "Deux écrans d'Ouerwuert côte à côte. 1. Une phrase en cours : le premier mot, « mir », est posé, six mots attendent sur leurs tuiles de bois, et le bouton « Passer » est tout en bas. 2. La phrase affichée dans l'ordre, « Mir schwätzen haut iwwer deng nei Aarbecht. », avec sa traduction, le message « Voici la phrase, dans l'ordre. » et le bouton « Phrase suivante ».",
+     "legende": "Une phrase trop difficile se montre, et la partie continue."
+    }
+   ],
+   "image": "Screenshots/lux_ouerwuert_8450.webp",
+   "image_alt": "Deux écrans d'Ouerwuert côte à côte. 1. Une phrase en cours : le premier mot, « mir », est posé, six mots attendent sur leurs tuiles de bois, et le bouton « Passer » est tout en bas. 2. La phrase affichée dans l'ordre, « Mir schwätzen haut iwwer deng nei Aarbecht. », avec sa traduction, le message « Voici la phrase, dans l'ordre. » et le bouton « Phrase suivante ».",
+   "image_legende": "Une phrase trop difficile se montre, et la partie continue.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.5.0"
+  },
   {
    "version": "84.4.0",
    "date": "2027-01-01",
@@ -221,63 +255,6 @@
    "image_alt": "Animation de deux cartes, côte à côte. 1. « Mamm » au Napoleonsgaart : des promeneurs avancent de gauche à droite avec des lampions rouges, jaunes, bleus et verts. Derrière eux, la neige laisse place à une prairie fleurie et à des perce-neige. 2. « Schnéi » à Esch-sur-Sûre : deux barques portent des passagers et leurs lampions sur le lac, et les arbres de la rive retrouvent leurs feuilles à leur passage.",
    "image_legende": "Devant le cortège, c'est encore l'hiver. Derrière lui, c'est le printemps.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
-  },
-  {
-   "version": "84.0.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Un nouveau jeu, Sazmix",
-       "texte": "Écoutez une vraie phrase en luxembourgeois, puis touchez ses mots pour les remettre dans l'ordre. Il y a dix phrases par partie, de 5 à 9 mots selon le niveau."
-      },
-      {
-       "titre": "On corrige sans tout recommencer",
-       "texte": "Si la phrase n'est pas encore bonne, les mots mal placés passent en orange. Reprenez-les, les autres restent à leur place."
-      },
-      {
-       "titre": "Une carte pour chaque phrase réussie",
-       "texte": "Sa traduction s'affiche, et un de ses mots rejoint votre carnet."
-      },
-      {
-       "titre": "Révisez à l'oreille",
-       "texte": "Dans la Boîte de révision, touchez 🔊 en haut de l'écran. Le mot se fait entendre au lieu de s'écrire, et c'est à vous de retrouver son sens."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Sazmix se joue aussi sans connexion",
-       "texte": "Quand la phrase ne peut pas s'entendre, sa traduction la remplace."
-      },
-      {
-       "titre": "Moins de place sur votre téléphone",
-       "texte": "Les sons déjà écoutés, gardés pour se réentendre sans réseau, prennent 10 Mo au plus, au lieu de 20."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sazmix_8400.webp",
-     "alt": "Trois écrans de Sazmix côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
-     "legende": "Écoutez la phrase, puis remettez ses mots dans l'ordre."
-    }
-   ],
-   "image": "Screenshots/lux_sazmix_8400.webp",
-   "image_alt": "Trois écrans de Sazmix côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
-   "image_legende": "Écoutez la phrase, puis remettez ses mots dans l'ordre."
   }
  ]
 }

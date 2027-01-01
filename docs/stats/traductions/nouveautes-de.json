@@ -1,5 +1,29 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "84.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "In Ouerwuert hält Sie kein Satz mehr auf",
+            "texte": "Nach drei falschen Versuchen ordnet er sich von selbst, und seine Übersetzung erscheint."
+          },
+          {
+            "titre": "Gehen Sie zum nächsten Satz, wann Sie möchten",
+            "texte": "Tippen Sie unter den Wörtern auf „Überspringen“. Zuerst wird der richtige Satz gezeigt, dann geht das Spiel weiter."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Ein angefangener Satz: Das erste Wort, „mir“, liegt an seinem Platz, sechs Wörter warten auf ihren Holzplättchen, und die Taste „Überspringen“ ist ganz unten. 2. Der Satz in der richtigen Reihenfolge, „Mir schwätzen haut iwwer deng nei Aarbecht.“, mit seiner Übersetzung, dem Hinweis „Hier ist der Satz in der richtigen Reihenfolge.“ und der Taste für den nächsten Satz.",
+        "legende": "Ein zu schwerer Satz zeigt sich, und das Spiel geht weiter."
+      }
+    ]
+  },
   "84.4.0": {
     "intro": "",
     "sections": [
