@@ -1,9 +1,43 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.4.0",
+ "derniere_version": "84.5.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.5.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "In Ouerwuert hält Sie kein Satz mehr auf",
+       "texte": "Nach drei falschen Versuchen ordnet er sich von selbst, und seine Übersetzung erscheint."
+      },
+      {
+       "titre": "Gehen Sie zum nächsten Satz, wann Sie möchten",
+       "texte": "Tippen Sie unter den Wörtern auf „Überspringen“. Zuerst wird der richtige Satz gezeigt, dann geht das Spiel weiter."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ouerwuert_8450.webp",
+     "alt": "Zwei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Ein angefangener Satz: Das erste Wort, „mir“, liegt an seinem Platz, sechs Wörter warten auf ihren Holzplättchen, und die Taste „Überspringen“ ist ganz unten. 2. Der Satz in der richtigen Reihenfolge, „Mir schwätzen haut iwwer deng nei Aarbecht.“, mit seiner Übersetzung, dem Hinweis „Hier ist der Satz in der richtigen Reihenfolge.“ und der Taste für den nächsten Satz.",
+     "legende": "Ein zu schwerer Satz zeigt sich, und das Spiel geht weiter."
+    }
+   ],
+   "image": "Screenshots/lux_ouerwuert_8450.webp",
+   "image_alt": "Zwei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Ein angefangener Satz: Das erste Wort, „mir“, liegt an seinem Platz, sechs Wörter warten auf ihren Holzplättchen, und die Taste „Überspringen“ ist ganz unten. 2. Der Satz in der richtigen Reihenfolge, „Mir schwätzen haut iwwer deng nei Aarbecht.“, mit seiner Übersetzung, dem Hinweis „Hier ist der Satz in der richtigen Reihenfolge.“ und der Taste für den nächsten Satz.",
+   "image_legende": "Ein zu schwerer Satz zeigt sich, und das Spiel geht weiter.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.5.0"
+  },
   {
    "version": "84.4.0",
    "date": "2027-01-01",
@@ -221,63 +255,6 @@
    "image_alt": "Animation von zwei Karten nebeneinander. 1. „Mamm“ am Napoleonsgaart: Spaziergänger gehen von links nach rechts mit roten, gelben, blauen und grünen Laternen. Hinter ihnen weicht der Schnee einer blühenden Wiese und Schneeglöckchen. 2. „Schnéi“ in Esch-Sauer: Zwei Boote tragen Fahrgäste und ihre Laternen über den See, und die Bäume am Ufer werden wieder grün, wenn sie vorbeifahren.",
    "image_legende": "Vor dem Umzug ist noch Winter. Hinter ihm ist Frühling.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
-  },
-  {
-   "version": "84.0.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Ein neues Spiel, Sazmix",
-       "texte": "Hören Sie einen echten Satz auf Luxemburgisch und tippen Sie dann seine Wörter in der richtigen Reihenfolge an. Ein Spiel hat zehn Sätze, je nach Niveau mit 5 bis 9 Wörtern."
-      },
-      {
-       "titre": "Verbessern, ohne ganz von vorn anzufangen",
-       "texte": "Stimmt der Satz noch nicht, werden die falsch gesetzten Wörter orange. Nehmen Sie diese zurück, die anderen bleiben an ihrem Platz."
-      },
-      {
-       "titre": "Eine Karte für jeden richtigen Satz",
-       "texte": "Die Übersetzung erscheint, und eines der Wörter kommt in Ihr Heft."
-      },
-      {
-       "titre": "Wiederholen Sie nach Gehör",
-       "texte": "Tippen Sie in der Lernkartei oben auf dem Bildschirm auf 🔊. Das Wort wird gesprochen statt geschrieben, und Sie finden seine Bedeutung."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Sazmix geht auch ohne Verbindung",
-       "texte": "Wenn der Satz nicht abgespielt werden kann, steht seine Übersetzung an seiner Stelle."
-      },
-      {
-       "titre": "Weniger Platz auf Ihrem Telefon",
-       "texte": "Schon gehörte Töne, die für später ohne Netz aufbewahrt werden, brauchen höchstens 10 MB statt 20."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_sazmix_8400.webp",
-     "alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
-     "legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge."
-    }
-   ],
-   "image": "Screenshots/lux_sazmix_8400.webp",
-   "image_alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
-   "image_legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge."
   }
  ]
 }

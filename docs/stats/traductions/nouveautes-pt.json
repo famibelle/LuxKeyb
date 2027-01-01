@@ -1,5 +1,29 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "84.5.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "No Ouerwuert, uma frase já não o bloqueia",
+            "texte": "Depois de três tentativas erradas, ela põe-se sozinha por ordem e aparece a tradução."
+          },
+          {
+            "titre": "Passe à frase seguinte quando quiser",
+            "texte": "Toque em «Saltar» por baixo das palavras. A frase certa é mostrada primeiro e depois continua o jogo."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Dois ecrãs do Ouerwuert lado a lado, em francês. 1. Uma frase em curso: a primeira palavra, «mir», está colocada, seis palavras esperam nas suas peças de madeira, e o botão «Saltar» está mesmo em baixo. 2. A frase mostrada por ordem, «Mir schwätzen haut iwwer deng nei Aarbecht.», com a tradução, a mensagem «Aqui está a frase, por ordem.» e o botão para a frase seguinte.",
+        "legende": "Uma frase demasiado difícil mostra-se, e o jogo continua."
+      }
+    ]
+  },
   "84.4.0": {
     "intro": "",
     "sections": [
