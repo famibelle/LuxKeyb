@@ -184,6 +184,29 @@ class OuerwuertTest {
     }
 
     @Test
+    fun `l'intrus vient d'ailleurs et ne ressemble a aucun mot de la phrase`() {
+        val toutes = OuerwuertData.charger(ctx)
+        val partie = (1..20).flatMap { OuerwuertData.tirer(toutes, CrosswordDifficulty.DIFFICILE, Random(it)) }
+        partie.forEach { p ->
+            val intrus = p.intrus!!
+            assertTrue(intrus.length >= 4)
+            assertTrue("$intrus dans ${p.mots}", p.mots.none { it.take(3).equals(intrus.take(3), ignoreCase = true) })
+            assertEquals(p.tuiles.indices.toList(), p.melange.sorted())
+        }
+        assertTrue(OuerwuertData.tirer(toutes, CrosswordDifficulty.NORMALE).all { it.intrus == null })
+    }
+
+    @Test
+    fun `l'intrus pose rend la phrase fausse, et le troisieme essai l'ecarte`() {
+        val c = Chantier(phrase("mir", "ginn", "haut").copy(intrus = "Kaffi"))
+        listOf(0, 1, 3).forEach { c.poser(it) }
+        assertEquals(setOf(2), c.malPlacees)
+        repeat(2) { c.reprendre(2); c.poser(3) }
+        assertTrue(c.montree)
+        assertEquals(listOf(0, 1, 2), c.posees)
+    }
+
+    @Test
     fun `chaque phrase a ses mots relies au francais`() {
         OuerwuertData.charger(ctx).forEach { p ->
             val liens = p.liens["fr"].orEmpty()
