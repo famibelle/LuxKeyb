@@ -9,6 +9,14 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [84.3.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **La ville haute est sur la carte de votre voyage** : tout en haut, après la Rout Bréck, retrouvez la place d'Armes et ses terrasses, le palais grand-ducal et son drapeau qui flotte, la cathédrale et le rocher du Bock.
+- **Le chemin de la Corniche suit le rempart** : il domine toute la vallée. En bas, l'abbaye de Neimënster et les maisons du Grund bordent l'Alzette.
+- **La ville change avec l'heure et la saison** : la nuit, les fenêtres, les vitraux de la cathédrale et les lampes de la Corniche s'allument. L'hiver, la neige se pose sur les toits.
+
 ## [84.2.1] - 2027-01-01
 
 ### ✨ Améliorations
