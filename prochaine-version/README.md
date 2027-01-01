@@ -9,12 +9,12 @@ publie la version aussitôt.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
-| `10-jauge-gouttes` | `claude/upbeat-cray-4va064` | oui, à relire par Medhi | animée |
+| `10-jauge-gouttes` | `claude/upbeat-cray-4va064` | oui, français validé par Medhi | animée |
 | `30-partage-carte` | `main` (PR #42) | oui | animée |
 | `40-aide-icone` | `claude/modest-babbage-y8b863` | oui | sans |
 | `50-voyage` | `main` (b819245b) | oui, français validé par Medhi | animée |
 | `55-ouerwuert-glisser` | `main` (PR #44) | oui, français validé par Medhi | animée |
-| `56-ouerwuert-mots-relies` | `main` (PR #45) | oui, à relire par Medhi | animée |
+| `56-ouerwuert-mots-relies` | `main` (PR #45) | oui, français validé par Medhi | animée |
 | `60-phrases` | `main` (589316fe, 18a7f4f8) | oui, français validé par Medhi | sans |
 
 La secousse par saison (84.4.0), le bouton « Passer » d'Ouerwuert (84.5.0) et les
