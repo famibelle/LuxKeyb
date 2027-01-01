@@ -1,0 +1,64 @@
+{
+  "branche": "claude/keen-carson-m43hfq",
+  "points": [
+    {
+      "section": "nouveautes",
+      "fr": {
+        "titre": "À la Fête nationale, un vrai feu d'artifice",
+        "texte": "sur les cartes gagnées les 22 et 23 juin, des fusées rouges, blanches, bleues et or montent et éclatent derrière le lieu. Le soir, leur lueur éclaire le paysage."
+      },
+      "en": {
+        "titre": "Real fireworks for National Day",
+        "texte": "On the cards won on 22 and 23 June, red, white, blue and gold rockets rise and burst behind the scene. In the evening, their glow lights up the landscape."
+      },
+      "de": {
+        "titre": "Ein echtes Feuerwerk zum Nationalfeiertag",
+        "texte": "Auf den Karten, die Sie am 22. und 23. Juni gewinnen, steigen rote, weiße, blaue und goldene Raketen auf und zerplatzen hinter dem Ort. Abends erhellt ihr Schein die Landschaft."
+      },
+      "pt": {
+        "titre": "No Dia Nacional, um verdadeiro fogo de artifício",
+        "texte": "Nas cartas ganhas a 22 e 23 de junho, foguetes vermelhos, brancos, azuis e dourados sobem e rebentam atrás do lugar. À noite, o seu clarão ilumina a paisagem."
+      }
+    },
+    {
+      "section": "nouveautes",
+      "fr": {
+        "titre": "Secouez la carte, le bouquet part",
+        "texte": "les fusées s'enchaînent dans le ciel. Dans une grotte ou une gorge, où l'on ne voit pas le ciel, des confettis aux couleurs du drapeau tombent à la place."
+      },
+      "en": {
+        "titre": "Shake the card to set off the grand finale",
+        "texte": "The rockets follow one another across the sky. In a cave or a gorge, where the sky is hidden, confetti in the colours of the flag falls instead."
+      },
+      "de": {
+        "titre": "Schütteln Sie die Karte, und das große Finale beginnt",
+        "texte": "Eine Rakete nach der anderen steigt in den Himmel. In einer Höhle oder Schlucht, wo man den Himmel nicht sieht, fällt stattdessen Konfetti in den Farben der Flagge."
+      },
+      "pt": {
+        "titre": "Agite a carta e começa o grande final",
+        "texte": "Os foguetes sucedem-se no céu. Numa gruta ou num desfiladeiro, onde não se vê o céu, caem confetes com as cores da bandeira."
+      }
+    }
+  ],
+  "images": [
+    {
+      "image": "Screenshots/lux_feu_artifice.webp",
+      "fr": {
+        "alt": "Animation de la même carte de la Fête nationale, devant la Gëlle Fra, sous une guirlande de fanions rouges, blancs et bleus. 1. À gauche, le jour : des gerbes de couleur éclatent dans un ciel jaune pâle. 2. À droite, la nuit : les fusées montent, éclatent derrière le monument et leur lueur teinte le ciel. Quand on secoue le téléphone, elles s'enchaînent.",
+        "legende": "Le feu d'artifice de la Fête nationale, le jour et la nuit."
+      },
+      "en": {
+        "alt": "Animation of the same National Day card, in front of the Gëlle Fra, under a string of red, white and blue pennants. 1. Left, by day: bursts of colour open in a pale yellow sky. 2. Right, by night: the rockets rise, burst behind the monument and their glow tints the sky. When you shake the phone, they follow one another.",
+        "legende": "The National Day fireworks, by day and by night."
+      },
+      "de": {
+        "alt": "Animation derselben Karte zum Nationalfeiertag, vor der Gëlle Fra, unter einer Girlande aus roten, weißen und blauen Wimpeln. 1. Links am Tag: Farbige Garben öffnen sich in einem blassgelben Himmel. 2. Rechts in der Nacht: Die Raketen steigen auf, zerplatzen hinter dem Denkmal, und ihr Schein färbt den Himmel. Schüttelt man das Telefon, folgt eine auf die andere.",
+        "legende": "Das Feuerwerk zum Nationalfeiertag, bei Tag und bei Nacht."
+      },
+      "pt": {
+        "alt": "Animação da mesma carta do Dia Nacional, em frente à Gëlle Fra, sob uma grinalda de bandeirolas vermelhas, brancas e azuis. 1. À esquerda, de dia: abrem-se clarões de cor num céu amarelo-claro. 2. À direita, de noite: os foguetes sobem, rebentam atrás do monumento e o seu clarão tinge o céu. Quando se agita o telemóvel, sucedem-se.",
+        "legende": "O fogo de artifício do Dia Nacional, de dia e de noite."
+      }
+    }
+  ]
+}

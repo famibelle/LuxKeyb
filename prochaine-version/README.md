@@ -1,0 +1,51 @@
+# La prochaine version, prête à assembler
+
+Une version regroupera les nouveautés en cours dans plusieurs branches. Ce
+dossier garde leurs textes, leurs traductions et leurs images jusqu'à ce
+moment, **hors du CHANGELOG** : sur `main`, une entrée de CHANGELOG sans tag
+publie la version aussitôt.
+
+## Ce qu'elle contient (relevé du 1er janvier 2027)
+
+| Fiche | Branche | Textes fr, en, de, pt | Image |
+|---|---|---|---|
+| `20-feu-artifice` | `claude/keen-carson-m43hfq` | oui | animée |
+| `30-partage-carte` | `main` (PR #42) | oui | animée |
+| `40-aide-icone` | `claude/modest-babbage-y8b863` | oui | sans |
+
+La secousse par saison n'y est pas : elle est entrée dans `main` avec sa propre
+version, la 84.4.0. Les deux branches restantes se fusionnent sans conflit.
+
+À savoir :
+
+- Une branche qui porte déjà une entrée de CHANGELOG à un nouveau numéro publie
+  cette version dès sa fusion dans `main`. Passer par une branche commune.
+- `claude/modele-economique-piliers` n'a que des documents internes, rien à annoncer.
+- `claude/epic-edison-9f21eq`, `claude/eloquent-mendel-fl4fzi` et
+  `claude/dreamy-clarke-2pb4ik` n'apportent plus rien par rapport à `main`.
+
+## Ajouter une nouveauté
+
+Copier une fiche de `nouveautes/`, la numéroter selon sa place, écrire les
+textes en français, anglais, allemand et portugais, et poser l'image dans
+`docs/Screenshots/`. `section` vaut `nouveautes`, `ameliorations`,
+`corrections` ou `confidentialite`. Le texte français suit un deux-points : il
+commence par une minuscule. Puis :
+
+```bash
+python prochaine-version/assembler.py verifier
+```
+
+## Le jour de la version
+
+1. Sur une branche partie de `main`, fusionner les branches du tableau.
+2. Lancer toute la suite : `./gradlew testDebugUnitTest --rerun`.
+3. `python prochaine-version/assembler.py version X.Y.Z` écrit le CHANGELOG et
+   `build.gradle`. Une entrée du même numéro venue d'une branche est remplacée.
+4. Relire, faire valider par Medhi, puis pousser sur `main` : la version se publie.
+5. Une fois la release en ligne :
+   `python prochaine-version/assembler.py page X.Y.Z`, puis un commit `docs(nouveautes)`.
+6. Supprimer les fiches publiées. Le reste suit la skill `publierVersion`
+   (suivi du build, AAB pour la Play Console).
+
+`visuels/` contient de quoi refaire les animations du partage et du feu d'artifice.
