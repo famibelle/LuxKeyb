@@ -1214,6 +1214,11 @@
     <string name="chemin_mini">Tout le voyage</string>
     <string name="chemin_mini_ici">Revenir à l\'étape en cours</string>
     <string name="chemin_trouvailles">Cartes cachées : %1$d trouvées sur %2$d</string>
+    <string name="chemin_ciel_vers_jour">Passer la carte en mode jour</string>
+    <string name="chemin_ciel_vers_nuit">Passer la carte en mode nuit</string>
+    <string name="chemin_ciel_jour_jusqua">Mode jour jusqu\'à %1$s</string>
+    <string name="chemin_ciel_nuit_jusqua">Mode nuit jusqu\'à %1$s</string>
+    <string name="chemin_ciel_heure">La carte suit de nouveau l\'heure</string>
     <string name="chemin_progres">Niveau %1$d sur %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Des niveaux à travers le pays, une région par monde.</string>
     <string name="chemin_retour">‹  Mon voyage</string>

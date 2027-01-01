@@ -71,6 +71,12 @@ class CheminFragment : Fragment() {
     private var cadreCarte: View? = null
     /** « Tout le voyage » : la route entière en une bande, au bord droit. */
     private var mini: MiniCarte? = null
+    /** La lune ou le soleil, sous le titre : un appui passe de l'un à l'autre. */
+    private var pastilleCiel: PastilleDuCiel? = null
+    /** Jusqu'à quand le choix tient, dit quelques secondes à côté de la pastille. */
+    private var tvCiel: TextView? = null
+    /** Le voile qui se ferme et se rouvre quand la carte change de ciel. */
+    private var voile: View? = null
     /** Le nom de la région que le doigt parcourt sur la bande. */
     private var tvRegion: TextView? = null
     /** Le bas des étoiles et des trouvailles : la bande commence dessous. */
@@ -128,9 +134,8 @@ class CheminFragment : Fragment() {
             isVerticalScrollBarEnabled = false
             clipToPadding = false
             setPadding(0, dp(58f), 0, dp(140f))
-            addView(vue)
         }
-        // Ce qui bouge est posé par-dessus, dans la même fenêtre : la carte
+        // Ce qui bouge a ses propres couches, dans la même fenêtre : la carte
         // elle-même ne se redessine pas pour faire avancer une péniche.
         vie = VieDuChemin(ctx).apply {
             carte = vue
@@ -142,9 +147,13 @@ class CheminFragment : Fragment() {
                 android.widget.FrameLayout.LayoutParams.MATCH_PARENT
             )
         }
+        defilement?.addView(vue!!.empiler(vie!!))
         // Animations coupées, la couche ne se redessine pas d'elle-même : il
         // faut la prévenir quand la carte glisse sous elle.
-        defilement?.viewTreeObserver?.addOnScrollChangedListener { vie?.invalidate() }
+        defilement?.viewTreeObserver?.addOnScrollChangedListener {
+            vie?.invalidate()
+            vie?.couches?.forEach { it.invalidate() }
+        }
         defilement?.setOnScrollChangeListener { _, _, _, _, _ -> majFenetreDeLaMini() }
         cadreCarte = android.widget.FrameLayout(ctx).apply {
             layoutParams = android.widget.FrameLayout.LayoutParams(
@@ -156,6 +165,13 @@ class CheminFragment : Fragment() {
             addView(vie)
         }
         cadre.addView(cadreCarte)
+        voile = View(ctx).apply {
+            setBackgroundColor(Nuit.fond)
+            alpha = 0f
+            visibility = View.GONE
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        cadre.addView(voile)
 
         // L'étiquette du titre, posée en haut à gauche et non au milieu : au
         // milieu elle couvrirait le panneau de région que la route peint
@@ -269,6 +285,7 @@ class CheminFragment : Fragment() {
             if (gauche != avant) etiquette?.post { ajusterTitre() }
         }
 
+        poserLeCiel(cadre, d)
         cadre.addView(ficheEtape(ctx, d, ::dp))
         poserLaMini(cadre, d)
 
@@ -307,6 +324,80 @@ class CheminFragment : Fragment() {
         }
         e.requestLayout()
     }
+
+    /**
+     * La pastille du ciel, sous le titre, et le mot qui la suit.
+     *
+     * Elle descend avec l'étiquette du titre, dont la hauteur dépend de la
+     * taille de police du téléphone.
+     */
+    private fun poserLeCiel(cadre: android.widget.FrameLayout, d: Float) {
+        val ctx = cadre.context
+        fun place(l: Int, gauche: Float) = android.widget.FrameLayout.LayoutParams(l, l).apply {
+            gravity = Gravity.TOP or Gravity.START
+            marginStart = (gauche * d).toInt()
+        }
+        pastilleCiel = PastilleDuCiel(ctx).apply {
+            background = com.example.kreyolkeyboard.Matiere.pilule(
+                ctx, com.example.kreyolkeyboard.Matiere.PAPIER, 24f
+            )
+            elevation = 6f * d
+            isFocusable = true
+            setOnClickListener { changerDeCiel() }
+        }
+        cadre.addView(pastilleCiel, place((48f * d).toInt(), 12f))
+        tvCiel = TextView(ctx).apply {
+            textSize = 14f
+            setPadding((12f * d).toInt(), (6f * d).toInt(), (12f * d).toInt(), (6f * d).toInt())
+            background = com.example.kreyolkeyboard.Matiere.pilule(
+                ctx, com.example.kreyolkeyboard.Matiere.PAPIER, 14f
+            )
+            elevation = 6f * d
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            visibility = View.GONE
+        }
+        cadre.addView(tvCiel, place(android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, 68f).apply {
+            // La bande du voyage tient le bord droit.
+            marginEnd = (68f * d).toInt()
+        })
+        val caler = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val haut = (etiquette?.bottom ?: 0) + 8f * d
+            pastilleCiel?.translationY = haut
+            tvCiel?.let { it.translationY = haut + (48f * d - it.height) / 2f }
+        }
+        etiquette?.addOnLayoutChangeListener(caler)
+        tvCiel?.addOnLayoutChangeListener(caler)
+    }
+
+    /** La lune touchée fait le jour, le soleil touché fait la nuit ([Ciel]). */
+    private fun changerDeCiel() {
+        val ctx = context ?: return
+        val fin = Ciel.basculer(ctx)
+        val nuit = Ciel.ilFaitNuit(ctx)
+        vue?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
+        tvCiel?.apply {
+            text = if (fin == null) getString(R.string.chemin_ciel_heure) else getString(
+                if (nuit) R.string.chemin_ciel_nuit_jusqua else R.string.chemin_ciel_jour_jusqua,
+                android.text.format.DateFormat.getTimeFormat(ctx).format(java.util.Date(fin))
+            )
+            visibility = View.VISIBLE
+            removeCallbacks(taireLeCiel)
+            postDelayed(taireLeCiel, 3_500L)
+        }
+        pastilleCiel?.poser(nuit, true)
+        val v = voile
+        if (v == null || Pochette.animationsReduites(ctx)) { poserLHeure(); return }
+        // Le voile se ferme, la carte change dessous, et il se rouvre : fondre
+        // les deux cartes l'une dans l'autre les redessinerait à chaque image.
+        v.animate().cancel()
+        v.visibility = View.VISIBLE
+        v.animate().alpha(0.85f).setDuration(220L).withEndAction {
+            poserLHeure()
+            v.animate().alpha(0f).setDuration(380L).withEndAction { v.visibility = View.GONE }.start()
+        }.start()
+    }
+
+    private val taireLeCiel = Runnable { tvCiel?.visibility = View.GONE }
 
     /**
      * Pose la bande [MiniCarte] entre les étoiles et la fiche, et le nom de
@@ -556,13 +647,18 @@ class CheminFragment : Fragment() {
     }
 
     /**
-     * Le jour ou la nuit, à l'heure du téléphone ([Nuit]), et le rendez-vous
+     * Le jour ou la nuit, à l'heure du téléphone ou au choix de qui regarde
+     * ([Ciel]), et le rendez-vous
      * suivant : la carte s'assombrit sous les yeux de qui la regarde à la
      * tombée du jour, sans attendre qu'il revienne.
      */
     private fun poserLHeure() {
-        val nuit = Nuit.ilFaitNuit()
+        val nuit = Ciel.ilFaitNuit(context ?: return)
         vue?.nuit = nuit
+        pastilleCiel?.poser(nuit, true)
+        pastilleCiel?.contentDescription = getString(
+            if (nuit) R.string.chemin_ciel_vers_jour else R.string.chemin_ciel_vers_nuit
+        )
         vie?.nuit = nuit
         mini?.nuit = nuit
         // Le pré se voit aux deux bouts de la route : du vert tendre au bout
@@ -576,11 +672,11 @@ class CheminFragment : Fragment() {
             com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE)
         val attenuee = if (nuit) Nuit.encreAttenuee else
             com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE)
-        for (feuille in listOf(etiquette, fiche, tvTotal, btnChiffres, tvTrouvailles, tvRegion)) {
+        for (feuille in listOf(etiquette, fiche, tvTotal, btnChiffres, tvTrouvailles, tvRegion, pastilleCiel, tvCiel)) {
             (feuille?.background as? GradientDrawable)?.setColor(papier)
         }
         btnChiffres?.setColorFilter(encre)
-        for (t in listOf(tvTitre, tvTotal, tvTrouvailles, tvNomJeu, tvRegion)) t?.setTextColor(encre)
+        for (t in listOf(tvTitre, tvTotal, tvTrouvailles, tvNomJeu, tvRegion, tvCiel)) t?.setTextColor(encre)
         for (t in listOf(tvEtapes, tvObjectif)) t?.setTextColor(attenuee)
         defilement?.removeCallbacks(bascule)
         defilement?.postDelayed(bascule, Nuit.avantLaBascule() + 500L)
@@ -820,6 +916,11 @@ class CheminFragment : Fragment() {
         glissement = null
         mini = null
         tvRegion = null
+        voile?.animate()?.cancel()
+        voile = null
+        tvCiel?.removeCallbacks(taireLeCiel)
+        tvCiel = null
+        pastilleCiel = null
         colonneDroite = null
         vue = null
         vie = null

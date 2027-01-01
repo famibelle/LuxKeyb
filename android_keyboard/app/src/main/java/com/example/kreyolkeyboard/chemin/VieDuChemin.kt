@@ -27,8 +27,14 @@ import kotlin.math.sqrt
  * redemander soixante fois par seconde pour faire avancer une péniche serait
  * payer la forêt entière à chaque image. Ici ne vivent qu'une poignée de
  * silhouettes, qui demandent à la carte où passent la route et l'eau
- * ([VueChemin.xDuChemin], [VueChemin.xDeLaRiviere]) au lieu de refaire ses
- * calculs pour leur compte.
+ * ([VueChemin.xDuChemin], [VueChemin.eaux]) au lieu de refaire ses calculs
+ * pour leur compte.
+ *
+ * **Tout n'est pas par-dessus** : ce qui vit sur l'eau se peint sous les
+ * arbres et les ponts, le tram sous les jalons, dans deux couches minces
+ * glissées dans la carte ([VueChemin.empiler]). Cette vue-ci tient l'horloge
+ * de toutes et ne dessine elle-même que ce qui vole, la fumée, les feuilles
+ * et les cachettes.
  *
  * **Une animation par région, et chacune dit son endroit** : les buses qui
  * planent au-dessus du Guttland, l'écume du Schéissendëmpel dans le
@@ -49,6 +55,9 @@ internal class VieDuChemin(context: Context) : View(context) {
     /** La carte sous la couche, qui donne la géométrie. */
     var carte: VueChemin? = null
 
+    /** Les deux couches glissées dans la carte : l'eau vive, puis le tram. */
+    var couches: List<View> = emptyList()
+
     /** De combien la carte est remontée dans sa fenêtre. */
     var defilement: () -> Int = { 0 }
 
@@ -65,13 +74,16 @@ internal class VieDuChemin(context: Context) : View(context) {
     /** Ce qui reste de la dernière secousse, de 1 à 0. */
     private var elan = 0f
 
+    /** Le temps de l'eau : il court plus vite un instant après une secousse. */
+    private var course = 0f
+
     /**
      * La nuit ([Nuit]) : les buses dorment, des vers luisants s'allument dans
      * l'herbe, la lune court sur l'eau, et ce qui travaille la nuit garde ses
      * lumières (le tram, le haut fourneau, la péniche).
      */
     var nuit = false
-        set(valeur) { if (field != valeur) { field = valeur; invalidate() } }
+        set(valeur) { if (field != valeur) { field = valeur; invalidate(); couches.forEach { it.invalidate() } } }
 
     /** Les cachettes déjà vidées : elles ne brillent plus. */
     var trouvailles: Set<String> = emptySet()
@@ -90,11 +102,9 @@ internal class VieDuChemin(context: Context) : View(context) {
     /** Ce qui éclaire : jamais sous le clair de lune. */
     private val feu = Paint(Paint.ANTI_ALIAS_FLAG)
     private val volants = Volants(resources.displayMetrics.density)
+    private val vieDeLEau = VieDeLEau(resources.displayMetrics.density)
+    private val point = FloatArray(4)
 
-    private val eauVive = Color.parseColor("#E7F3F8")
-    private val ecume = Color.parseColor("#F4FAFC")
-    private val coque = Color.parseColor("#5D4037")
-    private val pont = Color.parseColor("#D8CFC0")
     private val cabine = Color.parseColor("#FAFAFA")
     private val rouge = Color.parseColor("#ED2939")
     private val fumee = Color.parseColor("#B9B2A8")
@@ -124,6 +134,7 @@ internal class VieDuChemin(context: Context) : View(context) {
                 else ((maintenant - instantPrecedent) / 1e9f).coerceAtMost(0.05f)
             instantPrecedent = maintenant
             temps += dt
+            course += dt * (1f + elan * 3.5f)
             elan = (elan - dt * 0.9f).coerceAtLeast(0f)
             avancerLesFeuilles(dt)
         } else instantPrecedent = 0L
@@ -136,16 +147,7 @@ internal class VieDuChemin(context: Context) : View(context) {
         for (ordinal in 0 until 6) {
             val (hautRegion, basRegion) = carte.bornesDeLaRegion(ordinal)
             if (basRegion < haut || hautRegion > bas) continue
-            scintillement(canvas, carte, ordinal, haut, bas)
-            when (ordinal) {
-                // Le reste travaille aussi la nuit ; le bateau de promenade
-                // du Stauséi, lui, est rentré au ponton.
-                1 -> cascade(canvas, carte)
-                2 -> lacEtBarrage(canvas, carte)
-                3 -> peniche(canvas, carte)
-                4 -> cheminee(canvas, carte)
-                5 -> tram(canvas, carte)
-            }
+            if (ordinal == 4) cheminee(canvas, carte)
             // Les bêtes du jour dorment la nuit, et les vers luisants
             // prennent leur place. Pas sur les trottoirs de la ville :
             // elle a ses fenêtres et son tram.
@@ -163,7 +165,28 @@ internal class VieDuChemin(context: Context) : View(context) {
         // pas avec elle.
         grues(canvas, carte, haut)
 
-        if (anime) postInvalidateOnAnimation()
+        if (anime) {
+            postInvalidateOnAnimation()
+            couches.forEach { it.postInvalidateOnAnimation() }
+        }
+    }
+
+    /** L'eau vive, dans sa couche : entre le lit des rivières et la forêt. */
+    fun peindreLEau(canvas: Canvas) {
+        val carte = carte ?: return
+        val haut = defilement().toFloat() - cale
+        vieDeLEau.dessiner(canvas, carte.eaux, temps, course, nuit, haut, haut + height)
+    }
+
+    /** Le tram, dans la sienne : sur le pont, sous les jalons et leurs noms. */
+    fun peindreLeTram(canvas: Canvas) {
+        val carte = carte ?: return
+        val haut = defilement().toFloat() - cale
+        val (hautRegion, basRegion) = carte.bornesDeLaRegion(5)
+        if (basRegion < haut || hautRegion > haut + height) return
+        clairDeLune(nuit)
+        tram(canvas, carte)
+        clairDeLune(false)
     }
 
     /** Une petite lumière chaude et son halo, hors du clair de lune. */
@@ -187,7 +210,8 @@ internal class VieDuChemin(context: Context) : View(context) {
      * 58 dp trop haut, ce qui ne se voyait pas sur une rivière verticale,
      * mais mettait les vers luisants dans l'eau et sur les noms de lieux.
      */
-    private val cale: Float get() = (carte?.top ?: 0).toFloat()
+    private val cale: Float
+        get() = carte?.let { it.top + ((it.parent as? View)?.top ?: 0) }?.toFloat() ?: 0f
 
     /** Pose ou retire le clair de lune sur les pinceaux de la couche. */
     private fun clairDeLune(pose: Boolean) {
@@ -213,254 +237,25 @@ internal class VieDuChemin(context: Context) : View(context) {
             val cy = carte.centreY(i)
             if (cy < haut - pas || cy > bas + pas) continue
             for (k in 0 until 5) {
-                val graine = alea(i, 1920 + k)
-                val y = cy - pas * (0.12f + 0.72f * alea(i, 1930 + k)) +
+                val graine = fixe(i, 1920 + k)
+                val y = cy - pas * (0.12f + 0.72f * fixe(i, 1930 + k)) +
                     Volants.errance(temps * 0.5f, graine + 0.37f) * 6f * d - elan * 16f * d
                 val cote = if (k % 2 == 0) 1f else -1f
-                val x = carte.xDuChemin(y) + cote * (26f + 46f * alea(i, 1940 + k)) * d +
+                val x = carte.xDuChemin(y) + cote * (26f + 46f * fixe(i, 1940 + k)) * d +
                     Volants.errance(temps * 0.6f, graine) * 8f * d
                 if (x < 12f * d || x > width - 12f * d) continue
                 if (carte.poseSurLaCarte(x, y)) continue
                 // Un ver luisant ne brille pas sur l'eau : il est dans
                 // l'herbe du talus.
-                val riviere = carte.xDeLaRiviere(ordinal, y)
-                if (riviere != null &&
-                    kotlin.math.abs(x - riviere) < carte.largeurDeLaRiviere(ordinal) * 0.7f + 6f * d
-                ) continue
+                if (carte.surLEau(x, y, 6f * d)) continue
                 // Une lueur qui monte, tient longtemps, puis s'éteint : une
                 // quinzaine de secondes, et chacun à son heure.
-                val periode = 11f + 6f * alea(i, 1950 + k)
+                val periode = 11f + 6f * fixe(i, 1950 + k)
                 val eclat = Volants.pulsation(((temps / periode) + graine) % 1f) *
                     (0.78f + 0.22f * sin((temps * 0.9f + graine * 6.28f).toDouble()).toFloat())
                 volants.verLuisant(canvas, x, y, maxOf(eclat, elan))
             }
         }
-    }
-
-    // ---- L'eau
-
-    /**
-     * Le courant : de courts éclats clairs qui descendent la rivière. Ils ne
-     * sont semés que sur la portion visible, et toujours aux mêmes endroits
-     * du cours, de sorte que le défilement ne les fasse pas sauter.
-     */
-    private fun scintillement(canvas: Canvas, carte: VueChemin, ordinal: Int, haut: Float, bas: Float) {
-        val largeur = carte.largeurDeLaRiviere(ordinal)
-        if (largeur <= 0f) return
-        val (hautRegion, basRegion) = carte.bornesDeLaRegion(ordinal)
-        val pas = carte.hauteurDuPas
-        val vitesse = pas * (0.26f + elan * 0.9f)
-        val ecart = pas * 0.42f
-        val debut = maxOf(hautRegion, haut - ecart)
-        val fin = minOf(basRegion, bas + ecart)
-        // Le rang du premier éclat sous le haut de la fenêtre : l'éclat n
-        // descend de `vitesse`, donc son ordonnée ne dépend que de n et du
-        // temps, jamais de la fenêtre.
-        var n = Math.floor(((debut + temps * vitesse) / ecart).toDouble()).toInt()
-        // La nuit, c'est la lune qui court sur l'eau : les mêmes éclats, plus
-        // clairs et hors du clair de lune, puisqu'ils en sont la cause.
-        val p = if (nuit) feu else trait
-        if (nuit) {
-            p.style = Paint.Style.STROKE
-            p.strokeCap = Paint.Cap.ROUND
-        }
-        p.color = if (nuit) Nuit.lune else eauVive
-        p.strokeWidth = largeur * 0.26f
-        while (true) {
-            val y = n * ecart - temps * vitesse
-            if (y > fin) break
-            n++
-            if (y < debut) continue
-            val x = carte.xDeLaRiviere(ordinal, y) ?: continue
-            val x2 = carte.xDeLaRiviere(ordinal, y + 9f * d) ?: continue
-            val cote = if (n % 2 == 0) 0.18f else -0.16f
-            // Sous un panneau de région, l'eau ne bouge pas : le panneau
-            // paraîtrait trembler.
-            if (carte.poseSurLaCarte(x + largeur * cote, y)) continue
-            // La lune se pose moins fort que le soleil ne frappe : à 190 les
-            // éclats faisaient des tirets de marquage au sol sur la Moselle.
-            p.alpha = ((if (nuit) 135 else 150) * ondulation(y)).toInt().coerceIn(0, 255)
-            canvas.drawLine(
-                x + largeur * cote, y, x2 + largeur * cote, y + 9f * d, p
-            )
-        }
-        p.alpha = 255
-        // `feu` sert ailleurs à remplir : il repart comme il est venu.
-        if (nuit) p.style = Paint.Style.FILL
-    }
-
-    /** Une pulsation lente, pour qu'un éclat naisse et s'éteigne. */
-    private fun ondulation(y: Float): Float =
-        0.45f + 0.55f * sin((y * 0.013f + temps * 2.1f).toDouble()).toFloat() * 0.5f + 0.27f
-
-    /**
-     * L'écume du Schéissendëmpel, la cascade du Mëllerdall : trois nappes
-     * blanches qui se gonflent tour à tour sur l'Ernz, et les gouttes qui
-     * partent avec le courant.
-     */
-    private fun cascade(canvas: Canvas, carte: VueChemin) {
-        val y = cascadeDeLErnz(carte) ?: return
-        val x = carte.xDeLaRiviere(1, y) ?: return
-        val largeur = carte.largeurDeLaRiviere(1)
-        // Le seuil de la chute, puis l'écume qui bouillonne dessous.
-        pinceau.color = ecume
-        pinceau.alpha = 235
-        canvas.drawRoundRect(
-            RectF(x - largeur * 0.95f, y - 4f * d, x + largeur * 0.95f, y + 0.5f * d),
-            2f * d, 2f * d, pinceau
-        )
-        for (k in 0 until 3) {
-            val phase = temps * 1.7f + k * 2.1f
-            val gonfle = 0.6f + 0.4f * sin(phase.toDouble()).toFloat()
-            pinceau.alpha = (120 + 110 * gonfle).toInt().coerceIn(0, 255)
-            canvas.drawOval(
-                RectF(
-                    x - largeur * (0.8f + 0.5f * gonfle), y + k * 6f * d + 2f * d,
-                    x + largeur * (0.8f + 0.5f * gonfle), y + k * 6f * d + 7f * d
-                ), pinceau
-            )
-        }
-        // Les gouttes, emportées vers l'aval.
-        for (k in 0 until 5) {
-            val avance = ((temps * 0.5f + k * 0.2f) % 1f)
-            val yg = y + avance * carte.hauteurDuPas * 0.5f
-            val xg = carte.xDeLaRiviere(1, yg) ?: continue
-            val dx = ((k % 3) - 1) * largeur * 0.22f
-            if (surUnJeton(carte, 1, xg + dx, yg)) continue
-            pinceau.alpha = ((1f - avance) * 190).toInt().coerceIn(0, 255)
-            canvas.drawCircle(xg + dx, yg, (1.4f + k % 2) * d, pinceau)
-        }
-        pinceau.alpha = 255
-    }
-
-    private var cascadeConnue = 0f
-    private var cascadeMesureeEn = 0
-
-    /**
-     * Où poser l'écume : sur l'Ernz, au plus loin de la route, dans les
-     * parages du Schéissendëmpel. Prendre la hauteur du jalon lui-même
-     * mettrait la cascade sur son numéro, là où la rivière passe derrière.
-     */
-    private fun cascadeDeLErnz(carte: VueChemin): Float? {
-        if (cascadeMesureeEn == carte.height && cascadeConnue != 0f) return cascadeConnue
-        val centre = carte.centreY(11)
-        val pas = carte.hauteurDuPas
-        // Le bon endroit est dégagé du jalon, et encore à l'écran : au bord
-        // d'une région la rivière sort par le côté, et son abscisse part
-        // alors très loin de la carte.
-        var distance = Float.MAX_VALUE
-        var trouve = 0f
-        var k = 0
-        while (k <= 80) {
-            val y = centre - pas * 1.1f + pas * 2.2f * k / 80f
-            k++
-            val riviere = carte.xDeLaRiviere(1, y) ?: continue
-            if (riviere < width * 0.12f || riviere > width * 0.88f) continue
-            if (abs(carte.xDuChemin(y) - riviere) < carte.rayonDuJeton * 1.5f) continue
-            val loin = abs(y - centre)
-            if (loin < distance) { distance = loin; trouve = y }
-        }
-        cascadeMesureeEn = carte.height
-        cascadeConnue = trouve
-        return trouve
-    }
-
-    /**
-     * Le Stauséi : le bateau de promenade qui va d'une rive à l'autre, son
-     * sillage derrière lui, et le trop-plein qui bouillonne au pied du mur.
-     */
-    private fun lacEtBarrage(canvas: Canvas, carte: VueChemin) {
-        val (yMur, longueur) = carte.barrageDeLaRegion(2) ?: return
-        // Le bateau de promenade remonte la retenue et redescend, sans jamais
-        // toucher le mur ; la nuit, il est rentré au ponton.
-        if (nuit) {
-            tropPlein(canvas, carte, yMur)
-            return
-        }
-        val va = (sin((temps * 0.17f).toDouble()).toFloat() + 1f) / 2f
-        val y = yMur - longueur * (0.18f + 0.6f * va)
-        val x = carte.xDeLaRiviere(2, y) ?: return
-        val devant = carte.xDeLaRiviere(2, y - 6f * d) ?: x
-        // Le repère tourné a son +y vers l'aval ; le bateau remonte tant que
-        // sa vitesse est positive, c'est-à-dire tant que le cosinus l'est, et
-        // sa poupe est alors du côté de l'aval.
-        val amont = cos((temps * 0.17f).toDouble()).toFloat() > 0f
-        val poupe = if (amont) 1f else -1f
-        canvas.save()
-        canvas.translate(x, y)
-        canvas.rotate(Math.toDegrees(kotlin.math.atan2((x - devant).toDouble(), 6.0 * d)).toFloat())
-        sillage(canvas, 7f * d, poupe)
-        pinceau.color = pont
-        canvas.drawRoundRect(RectF(-3.5f * d, -7f * d, 3.5f * d, 7f * d), 3f * d, 3f * d, pinceau)
-        pinceau.color = cabine
-        canvas.drawRoundRect(
-            RectF(-2.2f * d, -2.5f * d + poupe * 1.6f * d, 2.2f * d, 2.5f * d + poupe * 1.6f * d),
-            1.2f * d, 1.2f * d, pinceau
-        )
-        canvas.restore()
-
-        tropPlein(canvas, carte, yMur)
-    }
-
-    /** Le trop-plein du barrage : des bouillons qui descendent sous le mur. */
-    private fun tropPlein(canvas: Canvas, carte: VueChemin, yMur: Float) {
-        pinceau.color = ecume
-        for (k in 0 until 6) {
-            val avance = ((temps * 0.6f + k * 0.17f) % 1f)
-            val yb = yMur + 6f * d + avance * carte.hauteurDuPas * 0.35f
-            val xb = carte.xDeLaRiviere(2, yb) ?: continue
-            val dx = (((k * 7) % 5) - 2) * 2.4f * d
-            if (surUnJeton(carte, 2, xb + dx, yb)) continue
-            pinceau.alpha = ((1f - avance) * 210).toInt().coerceIn(0, 255)
-            canvas.drawCircle(xb + dx, yb, (2.6f - avance * 1.4f) * d, pinceau)
-        }
-        pinceau.alpha = 255
-    }
-
-    /** La péniche de la Moselle, qui descend le fleuve sans se presser. */
-    private fun peniche(canvas: Canvas, carte: VueChemin) {
-        val (hautRegion, basRegion) = carte.bornesDeLaRegion(3)
-        val course = basRegion - hautRegion
-        if (course <= 0f) return
-        val y = hautRegion + ((temps * carte.hauteurDuPas * 0.12f) % course)
-        val x = carte.xDeLaRiviere(3, y) ?: return
-        val devant = carte.xDeLaRiviere(3, y + 10f * d) ?: x
-        canvas.save()
-        canvas.translate(x, y)
-        // Le repère tourné a son +y vers l'aval, c'est-à-dire vers l'avant :
-        // la timonerie va donc derrière, et le sillage derrière elle.
-        canvas.rotate(Math.toDegrees(kotlin.math.atan2((devant - x).toDouble(), 10.0 * d)).toFloat())
-        sillage(canvas, 17f * d, -1f)
-        pinceau.color = coque
-        canvas.drawRoundRect(RectF(-5f * d, -17f * d, 5f * d, 17f * d), 4f * d, 4f * d, pinceau)
-        pinceau.color = pont
-        canvas.drawRect(-3.4f * d, -8f * d, 3.4f * d, 12f * d, pinceau)
-        pinceau.color = cabine
-        canvas.drawRoundRect(RectF(-3f * d, -15f * d, 3f * d, -9f * d), 1.4f * d, 1.4f * d, pinceau)
-        // Une péniche navigue de nuit, feu de mât allumé : c'est à ce point
-        // blanc qui descend le fleuve qu'on la suit.
-        if (nuit) {
-            lumiere(canvas, 0f, -12f * d, 1.4f * d, Nuit.lune)
-            lumiere(canvas, 0f, 15f * d, 1.2f * d)
-        }
-        canvas.restore()
-    }
-
-    /**
-     * Le remous que laisse une étrave, dessiné dans le repère déjà tourné du
-     * bateau : [arriere] est la demi-longueur de la coque, [sens] dit de quel
-     * côté est la poupe.
-     */
-    private fun sillage(canvas: Canvas, arriere: Float, sens: Float) {
-        trait.color = ecume
-        trait.strokeWidth = 1.6f * d
-        for (k in 1..3) {
-            val recul = arriere + k * 6f * d
-            val ouvert = (1.8f + k * 1.7f) * d
-            trait.alpha = (130 - k * 30).coerceIn(0, 255)
-            canvas.drawLine(-ouvert, sens * recul, ouvert, sens * recul, trait)
-        }
-        trait.alpha = 255
     }
 
     // ---- Les bêtes du jour
@@ -551,13 +346,13 @@ internal class VieDuChemin(context: Context) : View(context) {
     private fun martinPecheur(canvas: Canvas, carte: VueChemin, haut: Float, bas: Float) {
         val cycle = temps % 13f
         if (cycle > 4.6f) return
-        val (hautRegion, basRegion) = carte.bornesDeLaRegion(1)
-        val y = hautRegion + (cycle / 4.6f) * (basRegion - hautRegion)
+        val fil = carte.eaux.fils.getValue(1)
+        fil.lire(cycle / 4.6f * fil.longueur, 0f, point)
+        val x = point[0] - elan * 14f * d
+        val y = point[1]
         if (y < haut - 30f * d || y > bas + 30f * d) return
-        val x = (carte.xDeLaRiviere(1, y) ?: return) - elan * 14f * d
-        val suivant = carte.xDeLaRiviere(1, y + 12f * d) ?: x
         if (carte.poseSurLaCarte(x, y)) return
-        volants.martinPecheur(canvas, x, y, Volants.cap(suivant - x, 12f * d), temps)
+        volants.martinPecheur(canvas, x, y, Volants.cap(point[2], point[3]), temps)
     }
 
     /**
@@ -573,20 +368,19 @@ internal class VieDuChemin(context: Context) : View(context) {
             val base = carte.centreY(i) - pas * 0.34f
             if (base < haut - pas || base > bas + pas) continue
             val cote = if (k % 2 == 0) 1f else -1f
-            fun fy(t: Float) = base + Volants.errance(t * 2.1f, k * 0.71f + 0.3f) * 9f * d -
+            val fil = carte.eaux.fils.getValue(2)
+            val s = fil.distanceAuPlusPres(carte.xDuChemin(base), base)
+            fil.lire(s, cote * (carte.eaux.demiLargeur(2, s) + (12f + 7f * k) * d), point)
+            val rive = point[0]
+            val hauteur = point[1]
+            fun fx(t: Float) = rive + Volants.errance(t * 1.7f, k * 0.37f) * 11f * d
+            fun fy(t: Float) = hauteur + Volants.errance(t * 2.1f, k * 0.71f + 0.3f) * 9f * d -
                 elan * 22f * d
-            fun fx(t: Float): Float {
-                val riviere = carte.xDeLaRiviere(2, fy(t)) ?: return Float.NaN
-                return riviere + cote * (carte.largeurDeLaRiviere(2) * 0.5f + (12f + 7f * k) * d) +
-                    Volants.errance(t * 1.7f, k * 0.37f) * 11f * d
-            }
             val x = fx(temps)
             val y = fy(temps)
-            if (x.isNaN() || carte.poseSurLaCarte(x, y)) continue
+            if (carte.poseSurLaCarte(x, y)) continue
             val avant = temps - 0.09f
-            val ax = fx(avant)
-            if (ax.isNaN()) continue
-            volants.demoiselle(canvas, x, y, Volants.cap(x - ax, y - fy(avant)), temps)
+            volants.demoiselle(canvas, x, y, Volants.cap(x - fx(avant), y - fy(avant)), temps)
         }
     }
 
@@ -720,7 +514,7 @@ internal class VieDuChemin(context: Context) : View(context) {
      */
     private fun tram(canvas: Canvas, carte: VueChemin) {
         val pas = carte.hauteurDuPas
-        val centre = pontDeLaRoutBreck(carte) ?: return
+        val centre = carte.centreY(0) - Eaux.ROUT_BRECK.toFloat() * pas
         // Un aller-retour en vingt-deux secondes, deux arrêts compris.
         val cycle = (temps % 22f) / 22f
         val va = when {
@@ -742,7 +536,7 @@ internal class VieDuChemin(context: Context) : View(context) {
         val devant = carte.xDuChemin(y - 8f * d)
         canvas.save()
         canvas.translate(x, y)
-        canvas.rotate(Math.toDegrees(kotlin.math.atan2((x - devant).toDouble(), 8.0 * d)).toFloat())
+        canvas.rotate(Math.toDegrees(kotlin.math.atan2((devant - x).toDouble(), 8.0 * d)).toFloat())
         val opacite = (visible * 255).toInt()
         pinceau.color = cabine
         pinceau.alpha = opacite
@@ -768,50 +562,6 @@ internal class VieDuChemin(context: Context) : View(context) {
             feu.alpha = 255
         }
         canvas.restore()
-    }
-
-    private var pontConnu = 0f
-    private var pontMesureEn = 0
-
-    /**
-     * Où la route franchit l'Alzette : c'est là que le tram traverse, et nulle
-     * part ailleurs. La carte ne dit pas où elle a posé ses ponts, mais le
-     * croisement se retrouve en comparant les deux tracés, une fois pour
-     * toutes tant que la carte garde sa taille.
-     */
-    private fun pontDeLaRoutBreck(carte: VueChemin): Float? {
-        if (pontMesureEn == carte.height && pontConnu != 0f) return pontConnu
-        val pas = carte.hauteurDuPas
-        val (hautRegion, basRegion) = carte.bornesDeLaRegion(5)
-        // Le pont est là où la route passe d'une rive à l'autre, donc là où
-        // l'écart entre les deux tracés change de signe. Chercher le moment
-        // où ils sont *proches* ne marche pas : près du bord d'une région,
-        // la rivière sort par le côté et franchit la route d'un seul coup.
-        //
-        // La ville en compte plusieurs : on garde celui de la Rout Bréck,
-        // c'est-à-dire le plus proche de son jalon, parce que c'est ce
-        // pont-là que le tram traverse.
-        var trouve = 0f
-        var degagement = Float.MAX_VALUE
-        var precedent = 0f
-        val pasDeMesure = pas / 40f
-        var y = hautRegion
-        while (y <= basRegion) {
-            val riviere = carte.xDeLaRiviere(5, y)
-            if (riviere != null) {
-                val ecart = carte.xDuChemin(y) - riviere
-                if (precedent != 0f && (ecart > 0f) != (precedent > 0f)) {
-                    val distance = abs(y - carte.centreY(30))
-                    if (distance < degagement) { degagement = distance; trouve = y }
-                }
-                precedent = ecart
-            }
-            y += pasDeMesure
-        }
-        if (trouve == 0f) return null
-        pontMesureEn = carte.height
-        pontConnu = trouve
-        return trouve
     }
 
     /**
@@ -852,15 +602,32 @@ internal class VieDuChemin(context: Context) : View(context) {
             val y = carte.centreY(c.niveau) + c.ecart * pas
             val region = c.niveau / Chemin.PAR_MONDE
             val x = when (c.pose) {
-                Trouvailles.Pose.EAU -> carte.xDeLaRiviere(region, y) ?: continue
+                Trouvailles.Pose.EAU -> surLeFil(carte, region, y) ?: continue
                 Trouvailles.Pose.CHEMIN -> carte.xDuChemin(y) + c.cote * carte.rayonDuJeton * 1.9f
-                Trouvailles.Pose.FORET -> carte.xDuChemin(y) + c.cote * width * 0.26f
+                // Une rivière peut passer par là : la cachette se pose alors
+                // un peu plus près ou un peu plus loin, mais dans les arbres.
+                Trouvailles.Pose.FORET -> floatArrayOf(0.26f, 0.21f, 0.31f, 0.17f, 0.36f)
+                    .map { carte.xDuChemin(y) + c.cote * width * it }
+                    .firstOrNull { !carte.surLEau(it, y, 8f * d) && it in width * 0.09f..width * 0.91f }
+                    ?: continue
             }
             if (x < width * 0.09f || x > width * 0.91f) continue
             if (surUnJeton(carte, region, x, y)) continue
             posees[c.id] = android.graphics.PointF(x, y)
         }
         poseesMesureesEn = carte.height
+    }
+
+    /**
+     * Où la rivière de [region] passe à la hauteur [y] ; si une boucle l'y
+     * fait passer plusieurs fois, là où elle est le plus loin de la route.
+     */
+    private fun surLeFil(carte: VueChemin, region: Int, y: Float): Float? {
+        val fil = carte.eaux.fils[region] ?: return null
+        val route = carte.xDuChemin(y)
+        return (0 until fil.taille)
+            .filter { abs(fil.y(it) - y) <= 2f * d && fil.x(it) in width * 0.09f..width * 0.91f }
+            .maxByOrNull { abs(fil.x(it) - route) }?.let { fil.x(it) }
     }
 
     /**
@@ -960,8 +727,14 @@ internal class VieDuChemin(context: Context) : View(context) {
         invalidate()
     }
 
-    private fun alea(i: Int, j: Int): Float {
-        var h = (i * 73856093) xor (j * 19349663) xor (temps.toRawBits())
+    /** Un tirage qui dépend de l'instant : pour la volée de feuilles d'une secousse. */
+    private fun alea(i: Int, j: Int): Float = tirage(i, j, temps.toRawBits())
+
+    /** Un tirage qui n'en dépend pas : ce qui reste en place le garde d'une image à l'autre. */
+    private fun fixe(i: Int, j: Int): Float = tirage(i, j, 0)
+
+    private fun tirage(i: Int, j: Int, instant: Int): Float {
+        var h = (i * 73856093) xor (j * 19349663) xor instant
         h = h xor (h ushr 13)
         h *= 1274126177
         h = h xor (h ushr 16)

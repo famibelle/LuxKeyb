@@ -12,6 +12,15 @@ lune et le soleil à toucher, puis chaque point en avant / après.
   jetons (`node -e "console.log(require('./voyage.js').controle('avec'))"`).
 - `planche-actuelle.webp` : le vrai rendu de l'appli (Robolectric, hiver, jour).
 
-Rien n'est encore dans l'appli. Décidé par le propriétaire le 1er janvier 2027 :
-les neuf ponts restent (la route se prolonge au-dessus de la Gëlle Fra pour le
-dernier). À trancher : la clarté de la nuit et le retour à l'heure réelle.
+**Dans l'appli depuis le 1er janvier 2027** (branche `claude/carte-voyage`).
+Décidé par le propriétaire : les neuf ponts restent, celui de Huelmes compris,
+tous d'équerre ; la nuit est la « Nuit claire » (0,45 / 0,56 / 0,68) ; après un
+appui sur la lune ou le soleil, la carte revient à l'heure réelle au prochain
+lever ou à la prochaine tombée du jour.
+
+Où vit chaque chose : `Eaux.kt` (le tracé des rivières, les ponts, les
+retenues), `VieDeLEau.kt` (ce qui bouge sur l'eau), `Ciel.kt` (le choix jour ou
+nuit, la phase de la lune, la pastille), `VueChemin.empiler` (l'ordre des
+couches). `voyage.js` a servi à les mettre au point : en cas d'écart, c'est
+l'appli qui fait foi. `EauxDuCheminTest` garde les ponts d'équerre de 320 à
+1280 dp.
