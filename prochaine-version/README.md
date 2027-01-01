@@ -12,7 +12,8 @@ publie la version aussitôt.
 | `30-partage-carte` | `main` (PR #42) | oui | animée |
 | `40-aide-icone` | `claude/modest-babbage-y8b863` | oui | sans |
 | `50-voyage` | `claude/epic-mayer-buf33t` | oui, français validé par Medhi | animée |
-| `60-phrases` | `main` (589316fe) | oui, français validé par Medhi | sans |
+| `55-ouerwuert-glisser` | `main` (PR #44) | oui, français à valider | animée |
+| `60-phrases` | `main` (589316fe, 18a7f4f8) | oui, français validé par Medhi | sans |
 
 La secousse par saison (84.4.0), le bouton « Passer » d'Ouerwuert (84.5.0) et les
 feux d'artifice (84.6.0) n'y sont pas : ils sont entrés dans `main` avec leur propre version. Le partage d'une
@@ -65,4 +66,4 @@ python prochaine-version/assembler.py verifier
 6. Supprimer les fiches publiées. Le reste suit la skill `publierVersion`
    (suivi du build, AAB pour la Play Console).
 
-`visuels/` contient de quoi refaire les animations du partage et du voyage.
+`visuels/` contient de quoi refaire les animations du partage, du voyage et du glisser d'Ouerwuert.
