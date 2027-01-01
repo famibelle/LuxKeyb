@@ -1,5 +1,98 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "84.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Um novo jogo, Sazmix",
+            "texte": "Ouça uma frase verdadeira em luxemburguês e depois toque nas suas palavras para as pôr por ordem. Há dez frases por partida, de 5 a 9 palavras conforme o nível."
+          },
+          {
+            "titre": "Corrige-se sem recomeçar tudo",
+            "texte": "Se a frase ainda não está certa, as palavras fora do lugar ficam a laranja. Retire-as; as outras ficam onde estão."
+          },
+          {
+            "titre": "Uma carta por cada frase certa",
+            "texte": "A tradução aparece e uma das palavras da frase entra na sua coleção."
+          },
+          {
+            "titre": "Reveja de ouvido",
+            "texte": "Na Caixa de revisão, toque em 🔊 no topo do ecrã. A palavra ouve-se em vez de se ler, e cabe-lhe encontrar o seu sentido."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "O Sazmix também se joga sem ligação",
+            "texte": "Quando a frase não se pode ouvir, a tradução substitui-a."
+          },
+          {
+            "titre": "Menos espaço no seu telemóvel",
+            "texte": "Os sons já ouvidos, guardados para se ouvirem de novo sem rede, ocupam no máximo 10 MB, em vez de 20."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três ecrãs do Sazmix lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+        "legende": "Ouça a frase e depois ponha as suas palavras por ordem."
+      }
+    ]
+  },
+  "83.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Passe do dia à noite com um toque",
+            "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta depois à hora verdadeira no próximo nascer do sol ou ao próximo anoitecer."
+          },
+          {
+            "titre": "A lua desta noite está no seu mapa",
+            "texte": "Crescente, quarto ou lua cheia, o ícone mostra a lua tal como está hoje."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Noites mais claras",
+            "texte": "A floresta, os rios e os nomes dos lugares veem-se bem, mesmo à noite."
+          },
+          {
+            "titre": "As nove pontes atravessam bem o seu rio",
+            "texte": "Os cursos de água foram redesenhados para passarem a direito por baixo."
+          },
+          {
+            "titre": "A água corre de verdade",
+            "texte": "A corrente segue cada curva, debaixo das árvores e das pontes. O lago do Stauséi é maior, e a cascata do Schéissendëmpel já tem as suas rochas e a sua bacia."
+          },
+          {
+            "titre": "Barcos de verdade",
+            "texte": "A barcaça do Mosela tem os seus porões de madeira, a sua cabina e a sua bandeira, e o barco do Stauséi dá a volta ao lago."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "Os pirilampos ficam no seu lugar",
+            "texte": "À noite, já não saltam de um sítio para outro."
+          }
+        ]
+      }
+    ]
+  },
   "83.0.1": {
     "intro": "",
     "sections": [

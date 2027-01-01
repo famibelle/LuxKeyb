@@ -1,9 +1,126 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.0.1",
+ "derniere_version": "84.0.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Un nouveau jeu, Sazmix",
+       "texte": "Écoutez une vraie phrase en luxembourgeois, puis touchez ses mots pour les remettre dans l'ordre. Il y a dix phrases par partie, de 5 à 9 mots selon le niveau."
+      },
+      {
+       "titre": "On corrige sans tout recommencer",
+       "texte": "Si la phrase n'est pas encore bonne, les mots mal placés passent en orange. Reprenez-les, les autres restent à leur place."
+      },
+      {
+       "titre": "Une carte pour chaque phrase réussie",
+       "texte": "Sa traduction s'affiche, et un de ses mots rejoint votre carnet."
+      },
+      {
+       "titre": "Révisez à l'oreille",
+       "texte": "Dans la Boîte de révision, touchez 🔊 en haut de l'écran. Le mot se fait entendre au lieu de s'écrire, et c'est à vous de retrouver son sens."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Sazmix se joue aussi sans connexion",
+       "texte": "Quand la phrase ne peut pas s'entendre, sa traduction la remplace."
+      },
+      {
+       "titre": "Moins de place sur votre téléphone",
+       "texte": "Les sons déjà écoutés, gardés pour se réentendre sans réseau, prennent 10 Mo au plus, au lieu de 20."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sazmix_8400.webp",
+     "alt": "Trois écrans de Sazmix côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
+     "legende": "Écoutez la phrase, puis remettez ses mots dans l'ordre."
+    }
+   ],
+   "image": "Screenshots/lux_sazmix_8400.webp",
+   "image_alt": "Trois écrans de Sazmix côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
+   "image_legende": "Écoutez la phrase, puis remettez ses mots dans l'ordre.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.0.0"
+  },
+  {
+   "version": "83.1.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Passez du jour à la nuit d'un toucher",
+       "texte": "Sur la carte de votre voyage, touchez la lune et il fait jour, touchez le soleil et la nuit tombe. La carte retrouve ensuite la vraie heure au prochain lever ou à la prochaine tombée du jour."
+      },
+      {
+       "titre": "La lune de ce soir est sur votre carte",
+       "texte": "Croissant, quartier ou pleine lune, l'icône montre la lune telle qu'elle est aujourd'hui."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Des nuits plus claires",
+       "texte": "La forêt, les rivières et les noms des lieux se voient bien, même le soir."
+      },
+      {
+       "titre": "Les neuf ponts enjambent bien leur rivière",
+       "texte": "Les cours d'eau ont été redessinés pour passer droit dessous."
+      },
+      {
+       "titre": "L'eau coule pour de vrai",
+       "texte": "Le courant suit chaque boucle, sous les arbres et sous les ponts. Le lac du Stauséi est plus grand, et la cascade du Schéissendëmpel a maintenant ses rochers et son bassin."
+      },
+      {
+       "titre": "De vrais bateaux",
+       "texte": "La péniche de la Moselle a ses cales en bois, sa cabine et son drapeau, et le bateau du Stauséi fait le tour du lac."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Les vers luisants restent à leur place",
+       "texte": "La nuit, ils ne sautent plus d'un endroit à l'autre."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "83.0.1",
    "date": "2027-01-01",
@@ -169,94 +286,6 @@
    "image_alt": "Quatre écrans côte à côte. 1. Une partie de Wuertlück : un petit tube de verre, presque à moitié plein, à côté du nom du jeu. 2. Le grand tube, plein de bleu : la boule de son sommet se fendille, avec les mots « Ça va éclater… ». 3. Le sommet a éclaté, une carte en sort, face cachée : « Jauge pleine ! Vos parties vous ont fait gagner une carte rare. » 4. La carte retournée, Monolog, à la bordure d'argent.",
    "image_legende": "Le tube monte, tremble, éclate, et votre carte rare en sort.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
-  },
-  {
-   "version": "81.1.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "« Facile », « Normal », « Difficile » dans tous les jeux",
-       "texte": "Wuertsich, Wuertmix et Wuertriet ont maintenant la même barre que les autres jeux. Vous choisissez votre niveau en haut de l'écran."
-      },
-      {
-       "titre": "Des mots à votre portée",
-       "texte": "Dans ces trois jeux, « Facile » garde les mots qu'on apprend en premier, « Normal » ajoute ceux de tous les jours, et « Difficile » en glisse de plus rares."
-      },
-      {
-       "titre": "Wuertsich grandit avec vous",
-       "texte": "Quatre mots dans une petite grille en « Facile », sept dans une grande en « Difficile », où certains se lisent à l'envers."
-      },
-      {
-       "titre": "Wuertmix, du mot court au mot long",
-       "texte": "Des mots de cinq lettres ou moins en « Facile », jusqu'à dix en « Difficile ». Dans « Mon voyage », ses étapes ont maintenant leur niveau, elles aussi."
-      },
-      {
-       "titre": "Vos étoiles sur chaque bouton",
-       "texte": "Wuertmix et Wuertriet y affichent votre meilleur résultat. Celui que vous aviez dans Wuertmix est gardé, en « Normal »."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-     "alt": "Trois écrans côte à côte, avec la même barre « Facile, Normal, Difficile » en haut. 1. Wuertsich en Facile : une petite grille et quatre mots à trouver. 2. Wuertmix en Facile : un mot court à remettre dans l'ordre. 3. Wuertriet en Difficile, avec trois étoiles déjà gagnées sur le bouton Facile.",
-     "legende": "La même barre de niveaux en haut de tous les jeux."
-    }
-   ],
-   "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-   "image_alt": "Trois écrans côte à côte, avec la même barre « Facile, Normal, Difficile » en haut. 1. Wuertsich en Facile : une petite grille et quatre mots à trouver. 2. Wuertmix en Facile : un mot court à remettre dans l'ordre. 3. Wuertriet en Difficile, avec trois étoiles déjà gagnées sur le bouton Facile.",
-   "image_legende": "La même barre de niveaux en haut de tous les jeux.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
-  },
-  {
-   "version": "81.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Jouez, une carte rare vous attend",
-       "texte": "Chaque partie finie remplit une jauge. Quand elle est pleine, votre prochaine pochette contient une carte rare, et une fois sur quatre une carte très rare."
-      },
-      {
-       "titre": "Tous les niveaux comptent",
-       "texte": "Même en jouant seulement en « Facile », vous gagnez des cartes rares et très rares. « Normal » et « Difficile » remplissent la jauge plus vite."
-      },
-      {
-       "titre": "Apprendre rapporte aussi",
-       "texte": "Un mot acquis dans la Boîte de Leitner fait avancer la jauge."
-      },
-      {
-       "titre": "Rien ne se perd",
-       "texte": "La jauge ne redescend jamais, même après une pause. Vous la voyez à la fin de chaque partie et en haut de votre carnet ; touchez-la pour savoir comment elle se remplit."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-     "alt": "Trois écrans côte à côte. 1. La fin d'une partie de Fuedem, trois étoiles, et une barre presque pleine : « Encore 3 points avant une carte rare ». 2. Une pochette ouverte sur une carte rare au cadre d'argent, Monolog, monologue. 3. Une pochette ouverte sur une carte très rare au cadre d'or, Skrupel, scrupule.",
-     "legende": "La jauge se remplit à chaque partie, puis la carte rare arrive dans votre pochette."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-   "image_alt": "Trois écrans côte à côte. 1. La fin d'une partie de Fuedem, trois étoiles, et une barre presque pleine : « Encore 3 points avant une carte rare ». 2. Une pochette ouverte sur une carte rare au cadre d'argent, Monolog, monologue. 3. Une pochette ouverte sur une carte très rare au cadre d'or, Skrupel, scrupule.",
-   "image_legende": "La jauge se remplit à chaque partie, puis la carte rare arrive dans votre pochette.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
   }
  ]
 }

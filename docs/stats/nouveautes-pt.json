@@ -1,9 +1,126 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.0.1",
+ "derniere_version": "84.0.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Um novo jogo, Sazmix",
+       "texte": "Ouça uma frase verdadeira em luxemburguês e depois toque nas suas palavras para as pôr por ordem. Há dez frases por partida, de 5 a 9 palavras conforme o nível."
+      },
+      {
+       "titre": "Corrige-se sem recomeçar tudo",
+       "texte": "Se a frase ainda não está certa, as palavras fora do lugar ficam a laranja. Retire-as; as outras ficam onde estão."
+      },
+      {
+       "titre": "Uma carta por cada frase certa",
+       "texte": "A tradução aparece e uma das palavras da frase entra na sua coleção."
+      },
+      {
+       "titre": "Reveja de ouvido",
+       "texte": "Na Caixa de revisão, toque em 🔊 no topo do ecrã. A palavra ouve-se em vez de se ler, e cabe-lhe encontrar o seu sentido."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "O Sazmix também se joga sem ligação",
+       "texte": "Quando a frase não se pode ouvir, a tradução substitui-a."
+      },
+      {
+       "titre": "Menos espaço no seu telemóvel",
+       "texte": "Os sons já ouvidos, guardados para se ouvirem de novo sem rede, ocupam no máximo 10 MB, em vez de 20."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sazmix_8400.webp",
+     "alt": "Três ecrãs do Sazmix lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+     "legende": "Ouça a frase e depois ponha as suas palavras por ordem."
+    }
+   ],
+   "image": "Screenshots/lux_sazmix_8400.webp",
+   "image_alt": "Três ecrãs do Sazmix lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+   "image_legende": "Ouça a frase e depois ponha as suas palavras por ordem.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.0.0"
+  },
+  {
+   "version": "83.1.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Passe do dia à noite com um toque",
+       "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta depois à hora verdadeira no próximo nascer do sol ou ao próximo anoitecer."
+      },
+      {
+       "titre": "A lua desta noite está no seu mapa",
+       "texte": "Crescente, quarto ou lua cheia, o ícone mostra a lua tal como está hoje."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Noites mais claras",
+       "texte": "A floresta, os rios e os nomes dos lugares veem-se bem, mesmo à noite."
+      },
+      {
+       "titre": "As nove pontes atravessam bem o seu rio",
+       "texte": "Os cursos de água foram redesenhados para passarem a direito por baixo."
+      },
+      {
+       "titre": "A água corre de verdade",
+       "texte": "A corrente segue cada curva, debaixo das árvores e das pontes. O lago do Stauséi é maior, e a cascata do Schéissendëmpel já tem as suas rochas e a sua bacia."
+      },
+      {
+       "titre": "Barcos de verdade",
+       "texte": "A barcaça do Mosela tem os seus porões de madeira, a sua cabina e a sua bandeira, e o barco do Stauséi dá a volta ao lago."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "Os pirilampos ficam no seu lugar",
+       "texte": "À noite, já não saltam de um sítio para outro."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "83.0.1",
    "date": "2027-01-01",
@@ -169,94 +286,6 @@
    "image_alt": "Quatro ecrãs lado a lado. 1. Um jogo de Wuertlück: um pequeno tubo de vidro, quase meio cheio, ao lado do nome do jogo. 2. O tubo grande, cheio de azul: a bola do topo começa a rachar, com as palavras « Vai rebentar… ». 3. O topo rebentou e sai uma carta, virada para baixo: « Barra cheia! Os seus jogos deram-lhe uma carta rara. » 4. A carta virada, Monolog, com a sua moldura prateada.",
    "image_legende": "O tubo sobe, treme, rebenta, e sai a sua carta rara.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
-  },
-  {
-   "version": "81.1.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "« Fácil », « Normal », « Difícil » em todos os jogos",
-       "texte": "Wuertsich, Wuertmix e Wuertriet têm agora a mesma barra que os outros jogos. Escolhe o seu nível no topo do ecrã."
-      },
-      {
-       "titre": "Palavras ao seu alcance",
-       "texte": "Nestes três jogos, « Fácil » fica com as palavras que se aprendem primeiro, « Normal » junta as do dia a dia e « Difícil » traz algumas mais raras."
-      },
-      {
-       "titre": "O Wuertsich cresce consigo",
-       "texte": "Quatro palavras numa grelha pequena em « Fácil », sete numa grande em « Difícil », onde algumas se leem ao contrário."
-      },
-      {
-       "titre": "Wuertmix, da palavra curta à longa",
-       "texte": "Palavras de cinco letras ou menos em « Fácil », até dez em « Difícil ». Em « A minha viagem », as suas etapas também têm agora o seu nível."
-      },
-      {
-       "titre": "As suas estrelas em cada botão",
-       "texte": "Wuertmix e Wuertriet mostram aí o seu melhor resultado. O que tinha no Wuertmix fica guardado, em « Normal »."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-     "alt": "Três ecrãs lado a lado, com a mesma barra « Fácil, Normal, Difícil » no topo. 1. Wuertsich em Fácil: uma grelha pequena e quatro palavras para encontrar. 2. Wuertmix em Fácil: uma palavra curta para pôr por ordem. 3. Wuertriet em Difícil, com três estrelas já ganhas no botão Fácil.",
-     "legende": "A mesma barra de níveis no topo de todos os jogos."
-    }
-   ],
-   "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-   "image_alt": "Três ecrãs lado a lado, com a mesma barra « Fácil, Normal, Difícil » no topo. 1. Wuertsich em Fácil: uma grelha pequena e quatro palavras para encontrar. 2. Wuertmix em Fácil: uma palavra curta para pôr por ordem. 3. Wuertriet em Difícil, com três estrelas já ganhas no botão Fácil.",
-   "image_legende": "A mesma barra de níveis no topo de todos os jogos.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
-  },
-  {
-   "version": "81.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Jogue, uma carta rara espera por si",
-       "texte": "Cada jogo terminado enche uma barra. Quando está cheia, o seu próximo pacote traz uma carta rara e, uma vez em cada quatro, uma carta muito rara."
-      },
-      {
-       "titre": "Todos os níveis contam",
-       "texte": "Mesmo jogando só em « Fácil », ganha cartas raras e muito raras. « Normal » e « Difícil » enchem a barra mais depressa."
-      },
-      {
-       "titre": "Aprender também conta",
-       "texte": "Uma palavra aprendida na Caixa de Leitner faz avançar a barra."
-      },
-      {
-       "titre": "Nada se perde",
-       "texte": "A barra nunca desce, mesmo depois de uma pausa. Vê-a no fim de cada jogo e no topo da sua coleção; toque nela para saber como se enche."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-     "alt": "Três ecrãs lado a lado. 1. O fim de um jogo de Fuedem, três estrelas e uma barra quase cheia: « Faltam 3 pontos para uma carta rara ». 2. Um pacote aberto numa carta rara com moldura de prata, Monolog, monólogo. 3. Um pacote aberto numa carta muito rara com moldura de ouro, Skrupel, escrúpulo.",
-     "legende": "A barra enche-se a cada jogo, depois a carta rara chega no seu pacote."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-   "image_alt": "Três ecrãs lado a lado. 1. O fim de um jogo de Fuedem, três estrelas e uma barra quase cheia: « Faltam 3 pontos para uma carta rara ». 2. Um pacote aberto numa carta rara com moldura de prata, Monolog, monólogo. 3. Um pacote aberto numa carta muito rara com moldura de ouro, Skrupel, escrúpulo.",
-   "image_legende": "A barra enche-se a cada jogo, depois a carta rara chega no seu pacote.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
   }
  ]
 }

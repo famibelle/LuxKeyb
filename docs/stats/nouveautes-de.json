@@ -1,9 +1,126 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.0.1",
+ "derniere_version": "84.0.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Ein neues Spiel, Sazmix",
+       "texte": "Hören Sie einen echten Satz auf Luxemburgisch und tippen Sie dann seine Wörter an, um sie in die richtige Reihenfolge zu bringen. Eine Partie hat zehn Sätze mit 5 bis 9 Wörtern, je nach Stufe."
+      },
+      {
+       "titre": "Verbessern, ohne neu anzufangen",
+       "texte": "Stimmt der Satz noch nicht, werden die falsch gesetzten Wörter orange. Nehmen Sie sie zurück, die anderen bleiben an ihrem Platz."
+      },
+      {
+       "titre": "Eine Karte für jeden gelösten Satz",
+       "texte": "Seine Übersetzung erscheint, und eines seiner Wörter kommt in Ihre Sammlung."
+      },
+      {
+       "titre": "Wiederholen nach Gehör",
+       "texte": "Tippen Sie in der Lernkartei oben auf 🔊. Das Wort wird gesprochen statt geschrieben, und Sie finden seine Bedeutung."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Sazmix geht auch ohne Verbindung",
+       "texte": "Wenn der Satz nicht zu hören ist, tritt seine Übersetzung an seine Stelle."
+      },
+      {
+       "titre": "Weniger Platz auf Ihrem Telefon",
+       "texte": "Die schon gehörten Aufnahmen, die zum erneuten Anhören ohne Netz gespeichert bleiben, belegen höchstens 10 MB statt 20."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_sazmix_8400.webp",
+     "alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+     "legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge."
+    }
+   ],
+   "image": "Screenshots/lux_sazmix_8400.webp",
+   "image_alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+   "image_legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.0.0"
+  },
+  {
+   "version": "83.1.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neu",
+     "points": [
+      {
+       "titre": "Mit einem Tippen vom Tag zur Nacht",
+       "texte": "Tippen Sie auf der Karte Ihrer Reise auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und es wird Nacht. Beim nächsten Sonnenaufgang oder Einbruch der Nacht folgt die Karte wieder der echten Uhrzeit."
+      },
+      {
+       "titre": "Der Mond von heute Abend steht auf Ihrer Karte",
+       "texte": "Ob Sichel, Halbmond oder Vollmond: Das Symbol zeigt den Mond, wie er heute aussieht."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Hellere Nächte",
+       "texte": "Der Wald, die Flüsse und die Ortsnamen sind auch abends gut zu sehen."
+      },
+      {
+       "titre": "Die neun Brücken überspannen ihren Fluss richtig",
+       "texte": "Die Wasserläufe wurden neu gezeichnet und fließen nun gerade darunter hindurch."
+      },
+      {
+       "titre": "Das Wasser fließt wirklich",
+       "texte": "Die Strömung folgt jeder Biegung, unter den Bäumen und unter den Brücken. Der Stauséi ist größer, und der Wasserfall Schéissendëmpel hat jetzt seine Felsen und sein Becken."
+      },
+      {
+       "titre": "Echte Schiffe",
+       "texte": "Der Lastkahn auf der Mosel hat seine Ladeluken aus Holz, seine Kajüte und seine Flagge, und das Schiff auf dem Stauséi fährt um den See."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Die Glühwürmchen bleiben an ihrem Platz",
+       "texte": "Nachts springen sie nicht mehr von einer Stelle zur anderen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ]
+  },
   {
    "version": "83.0.1",
    "date": "2027-01-01",
@@ -169,94 +286,6 @@
    "image_alt": "Vier Bildschirme nebeneinander. 1. Eine Partie Wuertlück: ein kleines Glasrohr, fast halb voll, neben dem Namen des Spiels. 2. Das große Rohr, voll und blau: Die Kugel an seiner Spitze bekommt Risse, dazu „Gleich platzt es…“. 3. Die Spitze ist geplatzt, eine Karte kommt verdeckt heraus: „Anzeige voll! Ihre Spiele haben Ihnen eine seltene Karte eingebracht.“ 4. Die umgedrehte Karte, Monolog, mit silbernem Rand.",
    "image_legende": "Das Rohr füllt sich, zittert, platzt, und Ihre seltene Karte kommt heraus.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
-  },
-  {
-   "version": "81.1.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "„Leicht“, „Normal“, „Schwer“ in allen Spielen",
-       "texte": "Wuertsich, Wuertmix und Wuertriet haben jetzt dieselbe Leiste wie die anderen Spiele. Sie wählen Ihre Stufe oben auf dem Bildschirm."
-      },
-      {
-       "titre": "Wörter, die zu Ihnen passen",
-       "texte": "In diesen drei Spielen behält „Leicht“ die Wörter, die man zuerst lernt, „Normal“ fügt Alltagswörter hinzu, und „Schwer“ mischt seltenere darunter."
-      },
-      {
-       "titre": "Wuertsich wächst mit Ihnen",
-       "texte": "Vier Wörter in einem kleinen Raster auf „Leicht“, sieben in einem großen auf „Schwer“, wo manche rückwärts stehen."
-      },
-      {
-       "titre": "Wuertmix, vom kurzen zum langen Wort",
-       "texte": "Wörter mit höchstens fünf Buchstaben auf „Leicht“, bis zu zehn auf „Schwer“. In „Meine Reise“ haben seine Etappen jetzt auch ihre Stufe."
-      },
-      {
-       "titre": "Ihre Sterne auf jeder Taste",
-       "texte": "Wuertmix und Wuertriet zeigen dort Ihr bestes Ergebnis. Das aus Wuertmix bleibt erhalten, unter „Normal“."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-     "alt": "Drei Bildschirme nebeneinander, oben jeweils dieselbe Leiste „Leicht, Normal, Schwer“. 1. Wuertsich auf Leicht: ein kleines Raster und vier Wörter. 2. Wuertmix auf Leicht: ein kurzes Wort zum Ordnen. 3. Wuertriet auf Schwer, mit drei schon gewonnenen Sternen auf der Taste Leicht.",
-     "legende": "Dieselbe Stufenleiste oben in allen Spielen."
-    }
-   ],
-   "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-   "image_alt": "Drei Bildschirme nebeneinander, oben jeweils dieselbe Leiste „Leicht, Normal, Schwer“. 1. Wuertsich auf Leicht: ein kleines Raster und vier Wörter. 2. Wuertmix auf Leicht: ein kurzes Wort zum Ordnen. 3. Wuertriet auf Schwer, mit drei schon gewonnenen Sternen auf der Taste Leicht.",
-   "image_legende": "Dieselbe Stufenleiste oben in allen Spielen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
-  },
-  {
-   "version": "81.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Spielen Sie, eine seltene Karte wartet auf Sie",
-       "texte": "Jedes beendete Spiel füllt eine Anzeige. Ist sie voll, steckt in Ihrem nächsten Päckchen eine seltene Karte, und jedes vierte Mal eine sehr seltene."
-      },
-      {
-       "titre": "Alle Stufen zählen",
-       "texte": "Auch wer nur auf „Leicht“ spielt, gewinnt seltene und sehr seltene Karten. „Normal“ und „Schwer“ füllen die Anzeige schneller."
-      },
-      {
-       "titre": "Auch Lernen bringt Punkte",
-       "texte": "Ein in der Lernkartei gelerntes Wort bringt die Anzeige voran."
-      },
-      {
-       "titre": "Nichts geht verloren",
-       "texte": "Die Anzeige sinkt nie, auch nicht nach einer Pause. Sie sehen sie am Ende jedes Spiels und oben in Ihrer Sammlung; tippen Sie darauf, um zu erfahren, wie sie sich füllt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-     "alt": "Drei Bildschirme nebeneinander. 1. Das Ende einer Partie Fuedem, drei Sterne und ein fast voller Balken: „Noch 3 Punkte bis zu einer seltenen Karte“. 2. Ein Päckchen mit einer seltenen Karte im Silberrahmen, Monolog. 3. Ein Päckchen mit einer sehr seltenen Karte im Goldrahmen, Skrupel.",
-     "legende": "Die Anzeige füllt sich mit jedem Spiel, dann steckt die seltene Karte in Ihrem Päckchen."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-   "image_alt": "Drei Bildschirme nebeneinander. 1. Das Ende einer Partie Fuedem, drei Sterne und ein fast voller Balken: „Noch 3 Punkte bis zu einer seltenen Karte“. 2. Ein Päckchen mit einer seltenen Karte im Silberrahmen, Monolog. 3. Ein Päckchen mit einer sehr seltenen Karte im Goldrahmen, Skrupel.",
-   "image_legende": "Die Anzeige füllt sich mit jedem Spiel, dann steckt die seltene Karte in Ihrem Päckchen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
   }
  ]
 }
