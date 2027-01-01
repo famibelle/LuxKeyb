@@ -248,4 +248,22 @@ class ExemplesAssetTest {
             emploie
         )
     }
+
+    /** Les phrases écartées à la main des jeux ne reviennent pas par la fiche d'un mot. */
+    @Test
+    fun lesPhrasesEcarteesDesJeuxNeSontPasSurLesFiches() {
+        fun cle(t: String) = t.lowercase().filter { it.isLetterOrDigit() }
+        val script = File("../../Dictionnaires/generate_cloze.py").readText()
+        val ecartees = Regex("PHRASES_ECARTEES = \\((.*?)\n\\)", RegexOption.DOT_MATCHES_ALL)
+            .find(script)!!.groupValues[1].lines().map { it.trim() }
+            .filter { it.startsWith("\"") }.map { cle(it.removeSuffix(",").trim('"')) }.toSet()
+        assertTrue("liste illisible : ${ecartees.size}", ecartees.size >= 26)
+        val exemples = exemples()
+        exemples.keys().forEach { mot ->
+            val phrases = exemples.getJSONArray(mot)
+            for (i in 0 until phrases.length()) {
+                assertTrue("« $mot » montre encore « ${phrases.getString(i)} »", cle(phrases.getString(i)) !in ecartees)
+            }
+        }
+    }
 }

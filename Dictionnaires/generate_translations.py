@@ -302,6 +302,10 @@ def lire_exemples(xml_articles, traduction_de=None, verbeux=True):
     23 % avec cette règle, 30 % en promouvant tous les sens affichés, ce qui a
     été rejeté pour la raison donnée plus bas.
     """
+    # Les phrases écartées à la main des jeux ne s'affichent pas non plus sur la
+    # fiche d'un mot (Medhi, 2 janvier 2027). Une seule liste, celle de Wuertlück.
+    from generate_cloze import PHRASES_ECARTEES
+    ecartees = {cle_de_comparaison(p) for p in PHRASES_ECARTEES}
     traduction_de = traduction_de or {}
     par_article = {}
     for _, entree in ET.iterparse(io.BytesIO(xml_articles), events=("end",)):
@@ -331,6 +335,8 @@ def lire_exemples(xml_articles, traduction_de=None, verbeux=True):
                 if marques & MARQUES_ECARTEES:
                     continue
                 phrase, vedettes = _phrase(texte)
+                if cle_de_comparaison(phrase) in ecartees:
+                    continue
                 if LONGUEUR_MIN_EXEMPLE <= len(phrase) <= LONGUEUR_MAX_EXEMPLE:
                     phrases.append((rang, phrase, vedettes))
 
