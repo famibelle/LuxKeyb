@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>La ville haute</title>
+<meta name="claude:search" content="Maquette animée de la région Stad de la carte « Mon voyage » de LuxKeyb : la ville haute avec le palais, la place d'Armes, la cathédrale, le Bock, la Corniche et le tram. On passe du jour à la nuit, de l'hiver à l'été, et on compare avec la carte d'aujourd'hui.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#00A1DE;color:#10202B;font:17px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:auto;padding:24px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px;align-items:start}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 12px}
+p{max-width:60ch;margin:0 0 18px}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+button{font:700 16px Roboto,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:23px;border:2px solid #10202B;background:#fff;color:#10202B;cursor:pointer}
+button[aria-pressed=true]{background:#10202B;color:#fff}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+ul{margin:0;padding-left:20px;max-width:60ch}li{margin:0 0 8px}
+canvas{display:block;width:100%;border-radius:22px;background:#EBE8EF}
+figure{margin:0;grid-row:1/3;grid-column:2}main{grid-template-rows:auto 1fr}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:20px}figure{grid-area:auto}.b{margin:0}}
+</style></head><body>
+<main>
+<section>
+<h1>La ville haute</h1>
+<p>Le haut de la carte, région Stad. Les six étapes, la route et les ponts restent où ils sont.</p>
+<div class="b">
+<button id="nuit" aria-pressed="false">Nuit</button>
+<button id="ete" aria-pressed="false">Été</button>
+<button id="noms" aria-pressed="true">Noms des monuments</button>
+<button id="avant" aria-pressed="false">Carte d'aujourd'hui</button>
+</div>
+</section>
+<figure><canvas id="c" role="img" aria-label="La région Stad : la ville haute sur son rocher, à droite de la route du voyage"></canvas></figure>
+<ul>
+<li><b>Le palais</b> : ses deux tourelles, son balcon et le drapeau.</li>
+<li><b>La place d'Armes</b> (Plëss) : le kiosque, les arbres et les terrasses.</li>
+<li><b>La cathédrale</b> : ses trois flèches et ses vitraux.</li>
+<li><b>Le Bock</b> : le rocher, les ouvertures des casemates, la tour ruinée et le pont de grès rouge.</li>
+<li><b>La Corniche</b> : la promenade au bord du rempart, au-dessus de l'Alzette.</li>
+<li><b>Le tram</b> : il longe la ville, s'arrête près de la cathédrale et repart sur le pont Adolphe.</li>
+<li>En bas du rocher : l'abbaye de Neimënster et les maisons du Grund.</li>
+</ul>
+</main>
+<script src="voyage.js"></script><script src="ville.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), c = $('c'), ville = Ville(Voyage.outils), HAUT = 812, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const on = i => $(i).getAttribute('aria-pressed') === 'true';
+let ech = 2, t0 = 4;
+const taille = () => { ech = Math.min(3, c.clientWidth / Voyage.W * (devicePixelRatio || 1)); c.width = Math.round(Voyage.W * ech); c.height = Math.round(HAUT * ech) };
+const peindre = t => { Voyage.saison(on('ete') ? 6 : 11.54); const av = on('avant'); Voyage.dessiner(c, { apres: true, huelmes: av ? 'avec' : 'ville', ville: av ? null : ville, noms: on('noms'), faits: 33, cran: on('nuit') ? 'b' : null, qualite: ech }, t, 0, 0, ech) };
+for (const b of document.querySelectorAll('button')) b.onclick = () => { b.setAttribute('aria-pressed', !on(b.id)); peindre(t0) };
+taille(); addEventListener('resize', () => { taille(); peindre(t0) });
+window.montrer = peindre;
+let d = 0; const tour = m => { if (d) t0 += Math.min(.1, (m - d) / 1000); d = m; peindre(t0); requestAnimationFrame(tour) };
+if (calme) peindre(9); else requestAnimationFrame(tour);
+}
+</script>
+</body></html>
