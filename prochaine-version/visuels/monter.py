@@ -3,20 +3,13 @@
 
     python monter.py partage <dossier des images de partage.js>
     python monter.py voyage <dossier de la planche>
-<<<<<<< HEAD
     python monter.py glisser <dossier de la planche>
-
-Le voyage vient de FilmVoyageTest.kt, à copier le temps du rendu dans les tests
-de l'appli (paquet chemin), sur une base qui a claude/epic-mayer-buf33t. Le glisser d'Ouerwuert vient de
-même de FilmGlisserTest.kt (paquet ouerwuert), sur main.
-=======
     python monter.py jauge <dossier de la planche>
-    python monter.py ouerwuert <dossier de la planche>
+    python monter.py relies <dossier de la planche>
 
-Le voyage vient de FilmVoyageTest.kt, à copier le temps du rendu dans les tests
-de l'appli (paquet chemin), sur une base qui a claude/epic-mayer-buf33t. La jauge
-et Ouerwuert viennent de FilmJaugeEtOuerwuertTest.kt (paquet carnet).
->>>>>>> 2bce0471 (docs(version): la jauge et Ouerwuert ont leur fiche et leur animation)
+Les tests se copient dans ceux de l'appli le temps du rendu : FilmVoyageTest.kt
+(paquet chemin), FilmGlisserTest.kt (paquet ouerwuert), et pour la jauge et les
+mots reliés FilmJaugeEtOuerwuertTest.kt (paquet carnet).
 """
 import sys
 from pathlib import Path
@@ -79,7 +72,6 @@ def voyage(dossier):
     ecrire("lux_voyage_ouerwuert.webp", images, durees, 82)
 
 
-<<<<<<< HEAD
 def glisser(dossier):
     """Ouerwuert : le son se charge, les mots se glissent et s'échangent."""
     d = Path(dossier) / "glisser"
@@ -104,8 +96,6 @@ def glisser(dossier):
     ecrire("lux_ouerwuert_glisser.webp", images, durees, 82)
 
 
-{"partage": partage, "voyage": voyage, "glisser": glisser}[sys.argv[1]](sys.argv[2])
-=======
 def cote_a_cote(dossier, scenes, nom, larg, qualite):
     """Plusieurs écrans filmés à 64 ms l'image, joués ensemble ; le plus court attend les autres."""
     marge, pas = 16, 64
@@ -144,10 +134,8 @@ def jauge(dossier):
                 "lux_goutte_tous_les_jeux.webp", 330, 55)
 
 
-def ouerwuert(dossier):
-    cote_a_cote(dossier, ("ouerwuert_glisser", "ouerwuert_repondre"),
-                "lux_ouerwuert_mots_relies.webp", 420, 62)
+def relies(dossier):
+    cote_a_cote(dossier, ("ouerwuert_repondre",), "lux_ouerwuert_mots_relies.webp", 440, 72)
 
 
-{"partage": partage, "voyage": voyage, "jauge": jauge, "ouerwuert": ouerwuert}[sys.argv[1]](sys.argv[2])
->>>>>>> 2bce0471 (docs(version): la jauge et Ouerwuert ont leur fiche et leur animation)
+{"partage": partage, "voyage": voyage, "glisser": glisser, "jauge": jauge, "relies": relies}[sys.argv[1]](sys.argv[2])

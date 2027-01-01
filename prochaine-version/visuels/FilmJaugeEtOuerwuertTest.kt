@@ -8,8 +8,6 @@ import android.graphics.Paint
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Looper
-import android.os.SystemClock
-import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -47,7 +45,7 @@ import java.util.concurrent.TimeUnit
  * n'est demandé. À copier dans les tests de l'appli, paquet `carnet`, le temps
  * du rendu, sur une base qui a la jauge en jeu et les mots reliés :
  *   ./gradlew testDebugUnitTest --tests '*FilmJaugeEtOuerwuertTest' -Pplanche=<dossier>
- * puis monter.py jauge <dossier> et monter.py ouerwuert <dossier>.
+ * puis monter.py jauge <dossier> et monter.py relies <dossier>.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
@@ -124,28 +122,6 @@ class FilmJaugeEtOuerwuertTest {
         geste()
         avancer(64)
         doigt = null
-    }
-
-    private fun glisser(v: View, vers: View) {
-        val (x, y) = centre(v)
-        val (x2, y2) = centre(vers)
-        fun geste(action: Int, rx: Float, ry: Float) {
-            doigt = rx to ry
-            val t = SystemClock.uptimeMillis()
-            MotionEvent.obtain(t, t, action, rx, ry, 0).let { activite.window.decorView.dispatchTouchEvent(it); it.recycle() }
-        }
-        geste(MotionEvent.ACTION_DOWN, x, y); avancer(192)
-        val n = 14
-        for (i in 1..n) {
-            val f = i / n.toFloat()
-            val s = f * f * (3 - 2 * f)
-            geste(MotionEvent.ACTION_MOVE, x + (x2 - x) * s, y + (y2 - y) * s)
-            avancer(64)
-        }
-        avancer(192)
-        geste(MotionEvent.ACTION_UP, x2, y2)
-        doigt = null
-        avancer(448)
     }
 
     private fun ouvrir(f: Fragment) {
@@ -255,18 +231,7 @@ class FilmJaugeEtOuerwuertTest {
         return m
     }
 
-    /** À gauche du film : des mots glissés à leur place, puis la phrase juste. */
-    @Test
-    fun ouerwuertGlisser() {
-        ouvrirOuerwuert()
-        filmer("ouerwuert_glisser"); avancer(640)
-        glisser(tuile("choix", "Aarbecht"), enfants("ligne")[6])
-        glisser(tuile("choix", "Freed"), enfants("ligne")[3])
-        for (mot in listOf("hien", "huet", "vill", "u", "senger")) { toucher(tuile("choix", mot)); avancer(64) }
-        avancer(4_800)
-    }
-
-    /** À droite : les mots se répondent, et le bouton se remplit. */
+    /** Les mots se répondent, et le bouton se remplit. */
     @Test
     fun ouerwuertRepondre() {
         val m = ouvrirOuerwuert()
