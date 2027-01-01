@@ -150,7 +150,7 @@ class ClozeAssetTest {
         val ecartees = Regex("PHRASES_ECARTEES = \\((.*?)\n\\)", RegexOption.DOT_MATCHES_ALL)
             .find(script)!!.groupValues[1].lines().map { it.trim() }
             .filter { it.startsWith("\"") }.map { it.removeSuffix(",").trim('"') }
-        assertTrue("liste illisible : ${ecartees.size}", ecartees.size >= 19)
+        assertTrue("liste illisible : ${ecartees.size}", ecartees.size >= 26)
         val items = charger().getJSONArray("items")
         val phrases = (0 until items.length()).map {
             items.getJSONObject(it).run { getString("s").replace(marqueur, getString("a")) }
