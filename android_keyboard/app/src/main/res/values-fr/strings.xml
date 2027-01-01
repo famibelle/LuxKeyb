@@ -1207,6 +1207,7 @@
     <string name="wuertplaz_glisser_regle">Vous pouvez aussi glisser un mot du doigt jusqu\'à sa place : les emplacements où il peut aller s\'éclairent en chemin.</string>
     <string name="niveaux_regle">Les niveaux : Facile garde surtout les mots qu\'on apprend en premier, Normal ajoute les mots de tous les jours, Difficile en glisse de plus rares.</string>
     <string name="wuertmix_regle">Remettez les lettres dans l\'ordre : le mot se vérifie seul dès que sa dernière lettre est posée. S\'il n\'est pas juste, les lettres reviennent, sans pénalité, et l\'on réessaie. Le mot suivant arrive seul ; touchez le tapis pour l\'appeler plus tôt.</string>
+    <string name="wuertmix_glisser_regle">Vous pouvez aussi glisser une lettre du doigt jusqu\'à la case de votre choix, la changer de case, ou la sortir du mot pour la reprendre.</string>
     <string name="wuertriet_indice_donne">💡 Le mot commence par %1$s.</string>
     <string name="wuertriet_indice_regle">L\'indice : un par partie. Il donne la première lettre du mot, en vert parmi les lettres jouées, et l\'écrit en tête de la rangée en cours.</string>
     <string name="chemin_titre">Mon voyage</string>

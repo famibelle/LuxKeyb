@@ -1207,6 +1207,7 @@
     <string name="wuertplaz_glisser_regle">Também pode arrastar uma palavra com o dedo até ao seu lugar: os sítios onde cabe acendem-se pelo caminho.</string>
     <string name="niveaux_regle">Os níveis: o Fácil fica sobretudo com as palavras que se aprendem primeiro, o Normal junta as palavras do dia a dia, o Difícil traz algumas mais raras.</string>
     <string name="wuertmix_regle">Ponha as letras por ordem: a palavra verifica-se sozinha assim que a última letra é colocada. Se não estiver certa, as letras voltam, sem penalização, e tenta-se outra vez. A palavra seguinte chega sozinha; toque no tapete para a chamar mais cedo.</string>
+    <string name="wuertmix_glisser_regle">Também pode arrastar uma letra com o dedo até à casa que quiser, mudá-la de casa ou tirá-la da palavra para a devolver.</string>
     <string name="wuertriet_indice_donne">💡 A palavra começa por %1$s.</string>
     <string name="wuertriet_indice_regle">A pista: uma por partida. Dá a primeira letra da palavra, a verde entre as letras jogadas, e escreve-a no início da fila em curso.</string>
     <string name="chemin_titre">A minha viagem</string>

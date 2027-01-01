@@ -1207,6 +1207,7 @@
     <string name="wuertplaz_glisser_regle">Dir kënnt e Wuert och mam Fanger op seng Plaz zéien: d\'Plazen, wou et hikënnt, liichten ënnerwee op.</string>
     <string name="niveaux_regle">D\'Niveauen: Liicht hält virun allem déi Wierder, déi een als éischt léiert, Normal setzt déi alldeeglech Wierder derbäi, a Schwéier bréngt méi seelener.</string>
     <string name="wuertmix_regle">Setzt d\'Buschtawen an déi richteg Reiefolleg: D\'Wuert gëtt eleng iwwerpréift, soubal säi leschte Buschtaf geluecht ass. Ass et net richteg, ginn d\'Buschtawen zréck, ouni Strof, an Dir probéiert nach eng Kéier. Dat nächst Wuert kënnt eleng; tippt op den Teppech, fir et méi fréi ze ruffen.</string>
+    <string name="wuertmix_glisser_regle">Dir kënnt e Buschtaf och mam Fanger op d\'Feld zéien, dat Dir wëllt, en op en anert Feld réckelen oder en aus dem Wuert erauszéien, fir en zréckzeleeën.</string>
     <string name="wuertriet_indice_donne">💡 D\'Wuert fänkt mat %1$s un.</string>
     <string name="wuertriet_indice_regle">Den Hiweis: ee pro Partie. E gëtt den éischte Buschtaf vum Wuert, a Gréng bei de gespillte Buschtawen, a schreift en un den Ufank vun der aktueller Rei.</string>
     <string name="chemin_titre">Meng Rees</string>
