@@ -237,11 +237,12 @@ class PlancheCartesTest {
         scene("cortege", Souvenir.du(2027, 2, 14))
     }
 
-    /** De même pour le feu d'artifice de la Fête nationale, avec `-PplancheFeux`. */
+    /** De même pour les feux d'artifice de la Fête nationale et du Nouvel An, avec `-PplancheFeux`. */
     @Test
     fun feux() {
         assumeTrue(dossier != null && System.getProperty("planche.feux") != null)
         scene("feux", Souvenir.du(2027, 6, 23))
+        scene("nouvelan", Souvenir.du(2027, 1, 1))
     }
 
     private fun scene(titre: String, souvenir: Souvenir) {

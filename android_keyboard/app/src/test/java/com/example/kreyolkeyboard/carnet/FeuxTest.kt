@@ -14,7 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** La Fête nationale : les feux vivent, derrière le lieu, et chaque image n'a que les siens. */
+/** La Fête nationale et le Nouvel An : les feux vivent, derrière le lieu, et chaque image n'a que les siens. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -28,7 +28,7 @@ class FeuxTest {
         Canvas(it).drawRect(0f, haut.toFloat(), 200f, 132f, Paint().apply { color = Color.BLACK })
     }
 
-    private fun vivant(devant: Bitmap, nuit: Boolean = false) = FeuxVivants(RectF(0f, 0f, 200f, 132f), 1, nuit).apply {
+    private fun vivant(devant: Bitmap, nouvelAn: Boolean = false) = FeuxVivants(RectF(0f, 0f, 200f, 132f), 1, false, nouvelAn).apply {
         installer(DecorVivant(0f, 0f, 2f, boite, null) { devant })
     }
 
@@ -81,6 +81,27 @@ class FeuxTest {
         assertTrue("$calme puis $bouquet", bouquet > calme * 1.4f)
     }
 
+    /** Le Nouvel An est en or et blanc : ni rouge ni bleu, sur un fond noir. */
+    @Test
+    fun leNouvelAnEstEnOrEtBlanc() {
+        fun francs(nouvelAn: Boolean): Int {
+            val a = vivant(devant(80), nouvelAn)
+            voir(a)
+            var n = 0
+            repeat(20) {
+                passer(a, 0.4f)
+                val b = voir(a)
+                for (y in 0 until 79) for (x in 0 until 200) {
+                    val c = b.getPixel(x, y)
+                    if (Color.red(c) > 2 * Color.green(c) + 40 || Color.blue(c) > 2 * Color.red(c) + 40) n++
+                }
+            }
+            return n
+        }
+        assertEquals(0, francs(true))
+        assertTrue(francs(false) > 500)
+    }
+
     /** Une grotte : pas de fusée devant la roche, des confettis jusqu'en bas. */
     @Test
     fun sansCielDesConfettis() {
@@ -103,11 +124,13 @@ class FeuxTest {
 
     @Test
     fun lImageFigeeEtLaCarteOuverteNeSeConfondentPas() {
+        for (fete in listOf(fete, Souvenir(Saison.WANTER, Fete.NEIJOERSCHDAG))) {
         fun image(vivant: Boolean) = Paysages.image(
             Lieu.MUSEL, Heure.de(Rarete.COMMUN, null), null, 236, 152, fete, Paysages.Facture.GOUACHE, sceneVivante = vivant)!!
         val fige = image(false)
         val nu = image(true)
         assertTrue("un seul rendu pour les deux", !fige.sameAs(nu))
         assertTrue("image figée perdue", image(false).sameAs(fige))
+        }
     }
 }

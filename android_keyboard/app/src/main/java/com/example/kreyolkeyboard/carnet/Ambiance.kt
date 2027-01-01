@@ -83,7 +83,7 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
          */
         fun pour(souvenir: Souvenir?, zone: RectF, graine: Int, nuit: Boolean = false): Ambiance? =
             when (souvenir?.fete) {
-                Fete.NEIJOERSCHDAG -> FeuxDArtifice(zone, graine, FeuxDArtifice.NOUVEL_AN)
+                Fete.NEIJOERSCHDAG -> FeuxVivants(zone, graine, nuit, nouvelAn = true)
                 Fete.NATIONALFEIERDAG -> FeuxVivants(zone, graine, nuit)
                 Fete.BUERGBRENNEN -> CortegeVivant(zone, graine, nuit)
                 Fete.SCHUEBERFOUER -> Tournoyants(zone, graine, Tournoyants.CONFETTIS)
@@ -650,13 +650,14 @@ internal class DecorVivant(val x: Float, val y: Float, val echelle: Float, val b
                            val lieu: Lieu?, val second: () -> android.graphics.Bitmap?)
 
 /**
- * Le feu d'artifice de la Fête nationale, vivant : une fusée toutes les
+ * Le feu d'artifice de la Fête nationale ou du Nouvel An, vivant : une fusée toutes les
  * secondes et quart environ, qui éclate là où le lieu laisse du ciel. Les
  * étincelles retombent vers le vrai bas, et une secousse tire le bouquet.
  */
-internal class FeuxVivants(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(zone, graine) {
+internal class FeuxVivants(zone: RectF, graine: Int, nuit: Boolean, nouvelAn: Boolean = false) : Ambiance(zone, graine) {
 
-    private val feux = Feux(nuit)
+    private val feux = Feux(nuit, nouvelAn)
+    private val programme = if (nouvelAn) OR_ET_BLANC else DRAPEAU
     private var decor = DecorVivant(zone.left, zone.top, largeur / 100f, RectF(0f, 0f, 100f, hauteur * 100f / largeur), null) { null }
     private var ciel: Feux.Ciel? = null
     private val fusees = ArrayList<Feux.Fusee>()
@@ -690,11 +691,11 @@ internal class FeuxVivants(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(z
     }
 
     private fun lancer(places: List<FloatArray>) {
-        // Le drapeau d'abord, et souvent ; jamais deux fois de suite au même endroit.
-        val (sorte, ton) = PROGRAMME[tir % PROGRAMME.size]
+        // Les couronnes d'abord, et souvent ; jamais deux fois de suite au même endroit.
+        val (sorte, ton) = programme[tir % programme.size]
         val e = places[(tir * 2 + tir / places.size) % places.size]
         fusees += Feux.Fusee(prochaine, e[0] + (hasard() - 0.5f) * 5f, e[1] + (hasard() - 0.5f) * 4f,
-            (if (sorte == Feux.Sorte.DRAPEAU) 18f else 15f) + hasard() * 4f, sorte, ton, (hasard() * 997f).toInt())
+            (if (sorte == Feux.Sorte.COURONNES) 18f else 15f) + hasard() * 4f, sorte, ton, (hasard() * 997f).toInt())
         tir++
         if (bouquet > 0) {
             bouquet--
@@ -737,9 +738,12 @@ internal class FeuxVivants(zone: RectF, graine: Int, nuit: Boolean) : Ambiance(z
     private companion object {
         const val BOUQUET = 6
         const val CHUTE = 9f
-        val PROGRAMME = arrayOf(
-            Feux.Sorte.DRAPEAU to Feux.BLANC, Feux.Sorte.PIVOINE to Feux.ROUGE, Feux.Sorte.SAULE to Feux.OR,
-            Feux.Sorte.PIVOINE to Feux.BLEU, Feux.Sorte.DRAPEAU to Feux.BLANC, Feux.Sorte.PIVOINE to Feux.BLANC,
+        val OR_ET_BLANC = arrayOf(
+            Feux.Sorte.COURONNES to Feux.BLANC, Feux.Sorte.SAULE to Feux.OR, Feux.Sorte.PIVOINE to Feux.BLANC,
+            Feux.Sorte.PIVOINE to Feux.OR)
+        val DRAPEAU = arrayOf(
+            Feux.Sorte.COURONNES to Feux.BLANC, Feux.Sorte.PIVOINE to Feux.ROUGE, Feux.Sorte.SAULE to Feux.OR,
+            Feux.Sorte.PIVOINE to Feux.BLEU, Feux.Sorte.COURONNES to Feux.BLANC, Feux.Sorte.PIVOINE to Feux.BLANC,
             Feux.Sorte.PIVOINE to Feux.ROUGE)
     }
 }
@@ -840,98 +844,6 @@ private class Ensemble(private vararg val parts: Ambiance) : Ambiance(RectF(), 0
     override fun avancer(dt: Float) = parts.forEach { it.avancer(dt) }
     override fun dessiner(c: Canvas, p: Paint) {
         for (a in parts) a.dessiner(c, p)
-    }
-}
-
-/**
- * Des feux d'artifice : une gerbe éclate toutes les secondes et demie environ
- * dans le haut de la fenêtre, ses étincelles retombent vers le vrai bas et
- * s'éteignent. Une secousse en tire une de plus, tout de suite.
- */
-private class FeuxDArtifice(zone: RectF, graine: Int, private val couleurs: IntArray) : Ambiance(zone, graine) {
-
-    private val max = 3 * ETINCELLES
-    private val x = FloatArray(max)
-    private val y = FloatArray(max)
-    private val vx = FloatArray(max)
-    private val vy = FloatArray(max)
-    private val age = FloatArray(max) { VIE }
-    private val teinte = IntArray(max)
-    private var prochaine = 0.4f
-    private var suivante = 0
-    private var basX = 0f
-    private var basY = 1f
-
-    override fun orienter(basX: Float, basY: Float) {
-        val m = sqrt(basX * basX + basY * basY)
-        // À plat, les étincelles retombent quand même, doucement.
-        this.basX = basX
-        this.basY = basY + 0.35f * (1f - m.coerceAtMost(1f))
-    }
-
-    override fun secouer(force: Float) {
-        if (prochaine > 0.25f) prochaine = 0f
-    }
-
-    private fun eclater() {
-        val cx = zone.left + largeur * (0.2f + hasard() * 0.6f)
-        val cy = zone.top + hauteur * (0.18f + hasard() * 0.35f)
-        val couleur = couleurs[(hasard() * couleurs.size).toInt().coerceAtMost(couleurs.size - 1)]
-        val puissance = 22f + hasard() * 14f
-        for (k in 0 until ETINCELLES) {
-            val i = suivante
-            suivante = (suivante + 1) % max
-            val a = k * 2f * PI.toFloat() / ETINCELLES + hasard() * 0.2f
-            val v = puissance * (0.75f + hasard() * 0.25f)
-            x[i] = cx
-            y[i] = cy
-            vx[i] = cos(a) * v
-            vy[i] = sin(a) * v
-            age[i] = 0f
-            teinte[i] = couleur
-        }
-    }
-
-    override fun avancer(dt: Float) {
-        prochaine -= dt
-        if (prochaine <= 0f) {
-            eclater()
-            prochaine = 1.1f + hasard() * 0.8f
-        }
-        val frein = exp(-dt * 1.8f)
-        for (i in 0 until max) {
-            if (age[i] >= VIE) continue
-            age[i] += dt
-            vx[i] = vx[i] * frein + basX * PESANTEUR * dt
-            vy[i] = vy[i] * frein + basY * PESANTEUR * dt
-            x[i] += vx[i] * dt
-            y[i] += vy[i] * dt
-        }
-    }
-
-    override fun dessiner(c: Canvas, p: Paint) {
-        p.shader = null
-        p.style = Paint.Style.FILL
-        for (i in 0 until max) {
-            if (age[i] >= VIE) continue
-            val l = 1f - age[i] / VIE
-            p.color = teinte[i]
-            // Une courte traînée derrière l'étincelle.
-            p.alpha = (110 * l).toInt()
-            c.drawCircle(x[i] - vx[i] * 0.05f, y[i] - vy[i] * 0.05f, 0.55f, p)
-            p.alpha = (255 * l).toInt()
-            c.drawCircle(x[i], y[i], 0.75f, p)
-        }
-        p.alpha = 255
-    }
-
-    companion object {
-        private const val ETINCELLES = 26
-        private const val VIE = 1.4f
-        private const val PESANTEUR = 22f
-
-        /** Or et blanc pour le Nouvel An. */
-        val NOUVEL_AN = intArrayOf(0xFFFFD54F.toInt(), 0xFFFFFFFF.toInt(), 0xFFFFB300.toInt())
     }
 }
 

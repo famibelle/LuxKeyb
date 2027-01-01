@@ -6060,7 +6060,7 @@ class Motif(
         val h = (visible.height() * echelle).toInt()
         secondDecor?.takeIf { it.width == l && it.height == h && !it.isRecycled }?.let { return it }
         return try {
-            if (souvenir?.fete == Fete.NATIONALFEIERDAG)
+            if (souvenir != null && Paysages.aUnFeu(souvenir))
                 Paysages.premierPlan(lieu, heure, teinteChamp, l, h, souvenir, facture)
             else Paysages.image(lieu, heure, teinteChamp, l, h, Paysages.PRINTEMPS, facture, sceneVivante = true)
         } catch (e: OutOfMemoryError) {

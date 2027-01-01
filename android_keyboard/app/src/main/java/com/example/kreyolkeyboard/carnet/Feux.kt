@@ -16,7 +16,8 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * Le feu d'artifice de la Fête nationale, aux couleurs du drapeau.
+ * Le feu d'artifice de la Fête nationale, aux couleurs du drapeau, et celui du
+ * Nouvel An, en or et blanc ([nouvelAn]).
  *
  * Jusqu'au 1er janvier 2027, trois gerbes étaient peintes dans le décor et ne
  * bougeaient jamais ; les vrais feux animés, trop petits, se perdaient dessus.
@@ -28,14 +29,17 @@ import kotlin.math.sqrt
  * nuit, c'est de la lumière, et elle éclaire le paysage ; de jour, où une
  * lumière ne se verrait pas, des traits de couleur pleine. Un lieu sans ciel
  * (une grotte, une gorge) n'a pas de fusées : le feu se devine à sa lueur sur
- * la roche, et des confettis aux couleurs du drapeau tombent.
+ * la roche, et des confettis aux mêmes couleurs tombent.
  *
  * La place de chaque étincelle se calcule depuis l'âge de sa fusée, sans rien
  * garder d'une image à l'autre. Tout est dans la boîte du paysage (100 × 66).
  */
-internal class Feux(private val nuit: Boolean) {
+internal class Feux(private val nuit: Boolean, private val nouvelAn: Boolean = false) {
 
-    enum class Sorte { DRAPEAU, PIVOINE, SAULE }
+    private val couronnes = if (nouvelAn) intArrayOf(OR, BLANC, OR) else intArrayOf(ROUGE, BLANC, BLEU)
+
+    /** [COURONNES] : trois cercles, le drapeau à la Fête nationale, or et blanc au Nouvel An. */
+    enum class Sorte { COURONNES, PIVOINE, SAULE }
 
     /** Une fusée, lancée à l'instant [depart], qui éclate en ([x], [y]) sur [rayon] unités. */
     class Fusee(val depart: Float, val x: Float, val y: Float, val rayon: Float,
@@ -100,7 +104,7 @@ internal class Feux(private val nuit: Boolean) {
             c.save()
             c.translate(x, y)
             c.rotate(i * 47f + temps * 40f * (tirage(i + 300) - 0.5f))
-            p.color = if (face > 0f) TONS[i % 3] else BORDS_CLAIRS[i % 3]
+            p.color = if (face > 0f) TONS[couronnes[i % 3]] else OMBRES[couronnes[i % 3]]
             val demi = 0.9f * vite * (0.2f + 0.8f * kotlin.math.abs(face))
             c.drawRect(-demi, -0.6f * vite, demi, 0.6f * vite, p)
             c.restore()
@@ -136,11 +140,10 @@ internal class Feux(private val nuit: Boolean) {
         p.style = Paint.Style.STROKE
         p.strokeCap = Paint.Cap.ROUND
         when (f.sorte) {
-            Sorte.DRAPEAU -> {
-                // Trois couronnes, dans l'ordre du drapeau vu du dehors.
-                gerbe(c, f, age, 26, 1f, TONS_DU_DRAPEAU[0], basX, basY, couronne = true)
-                gerbe(c, f, age, 20, 0.68f, TONS_DU_DRAPEAU[1], basX, basY, couronne = true)
-                gerbe(c, f, age, 13, 0.36f, TONS_DU_DRAPEAU[2], basX, basY, couronne = true)
+            Sorte.COURONNES -> {
+                gerbe(c, f, age, 26, 1f, couronnes[0], basX, basY, couronne = true)
+                gerbe(c, f, age, 20, 0.68f, couronnes[1], basX, basY, couronne = true)
+                gerbe(c, f, age, 13, 0.36f, couronnes[2], basX, basY, couronne = true)
             }
             Sorte.PIVOINE -> gerbe(c, f, age, ETINCELLES, 1f, f.ton, basX, basY, couronne = false)
             Sorte.SAULE -> gerbe(c, f, age, 34, 1f, OR, basX, basY, couronne = false)
@@ -242,10 +245,9 @@ internal class Feux(private val nuit: Boolean) {
         const val OR = 3
         private val TONS = intArrayOf(0xFFED2939.toInt(), 0xFFFFFFFF.toInt(), 0xFF00A1DE.toInt(), 0xFFFFC233.toInt())
         private val BORDS = intArrayOf(0xFF8E1220.toInt(), 0xFF5B7A99.toInt(), 0xFF00577A.toInt(), 0xFF9A5A00.toInt())
-        /** Le dos des confettis : rouge, blanc et bleu à l'ombre. */
-        private val BORDS_CLAIRS = intArrayOf(0xFFB81C2C.toInt(), 0xFFCBD5E0.toInt(), 0xFF0079AB.toInt())
+        /** Le dos des confettis : les mêmes tons, à l'ombre. */
+        private val OMBRES = intArrayOf(0xFFB81C2C.toInt(), 0xFFCBD5E0.toInt(), 0xFF0079AB.toInt(), 0xFFC98A10.toInt())
         private const val CONFETTIS = 44
-        private val TONS_DU_DRAPEAU = intArrayOf(ROUGE, BLANC, BLEU)
 
         private fun tirage(i: Int): Float = (sin(i * 127.1f + 3.7f) * 437.585f).mod(1f)
 
@@ -296,12 +298,12 @@ internal class Feux(private val nuit: Boolean) {
         const val INSTANT_FIGE = 10f
 
         /** Trois gerbes ouvertes, à des âges différents, et une fusée qui monte. */
-        fun bouquetFige(ciel: Ciel): List<Fusee> {
-            val sortes = arrayOf(Sorte.DRAPEAU to BLANC, Sorte.PIVOINE to ROUGE, Sorte.SAULE to OR)
+        fun bouquetFige(ciel: Ciel, nouvelAn: Boolean): List<Fusee> {
+            val sortes = arrayOf(Sorte.COURONNES to BLANC, Sorte.PIVOINE to (if (nouvelAn) BLANC else ROUGE), Sorte.SAULE to OR)
             val ages = floatArrayOf(0.75f, 0.6f, 1.15f)
             return ciel.places.take(3).mapIndexed { i, e ->
                 Fusee(INSTANT_FIGE - MONTEE - ages[i], e[0], e[1], 19f - 2f * i, sortes[i].first, sortes[i].second, 3 + i)
-            } + ciel.places.drop(3).take(1).map { Fusee(INSTANT_FIGE - 0.6f, it[0], it[1], 16f, Sorte.PIVOINE, BLEU, 9) }
+            } + ciel.places.drop(3).take(1).map { Fusee(INSTANT_FIGE - 0.6f, it[0], it[1], 16f, Sorte.PIVOINE, if (nouvelAn) OR else BLEU, 9) }
         }
     }
 }

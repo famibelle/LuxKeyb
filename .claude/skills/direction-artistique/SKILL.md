@@ -195,7 +195,7 @@ feuilles d'automne). Décisions du propriétaire, du 2026-11-01 :
 du propriétaire, 2026-11-01) : flocons en boule à neige l'hiver, pétales au
 printemps, aigrettes le jour et lucioles le soir l'été, feuilles qui
 tournoient l'automne, oiseaux qui battent lentement des ailes, et les
-ambiances des fêtes (feux d'artifice, confettis, lumières, et pour le Buergbrennen le cortège de lampions que suit le printemps, sans feu ni bûcher, `carnet/Cortege.kt` ; pour la Fête nationale des fusées aux couleurs du drapeau qui éclatent derrière le lieu, et dans une grotte ou une gorge, sans ciel, des confettis et la lueur du feu sur la roche, `carnet/Feux.kt`). Elles
+ambiances des fêtes (feux d'artifice, confettis, lumières, et pour le Buergbrennen le cortège de lampions que suit le printemps, sans feu ni bûcher, `carnet/Cortege.kt` ; pour la Fête nationale des fusées aux couleurs du drapeau, pour le Nouvel An les mêmes en or et blanc, qui éclatent derrière le lieu, et dans une grotte ou une gorge, sans ciel, des confettis et la lueur du feu sur la roche, `carnet/Feux.kt`). Elles
 restent sur la carte ouverte seulement, jamais dans la grille, coupées avec
 les animations du système, et passent devant le décor et derrière la plaque.
 Dans la nouvelle direction (maquette `automne.html`, carte « Bus ») :

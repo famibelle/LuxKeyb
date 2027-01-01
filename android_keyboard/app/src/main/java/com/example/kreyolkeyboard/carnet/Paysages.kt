@@ -367,14 +367,18 @@ object Paysages {
 
     /**
      * Les fêtes qui se jouent sur la carte ouverte, avec un second décor : le
-     * cortège du Buergbrennen et son [PRINTEMPS], le feu d'artifice de la Fête
-     * nationale et son [premierPlan].
+     * cortège du Buergbrennen et son [PRINTEMPS], les fêtes à feu
+     * d'artifice et leur [premierPlan].
      */
     fun aUneScene(souvenir: Souvenir?): Boolean =
-        souvenir?.fete == Fete.BUERGBRENNEN || souvenir?.fete == Fete.NATIONALFEIERDAG
+        souvenir?.fete == Fete.BUERGBRENNEN || aUnFeu(souvenir)
+
+    /** Les fêtes qui ont leur feu d'artifice ([Feux]). */
+    fun aUnFeu(souvenir: Souvenir?): Boolean =
+        souvenir?.fete == Fete.NATIONALFEIERDAG || souvenir?.fete == Fete.NEIJOERSCHDAG
 
     /**
-     * Le lieu de la Fête nationale et ses fanions, sans le ciel : ce qui passe
+     * Le lieu d'une fête à feu d'artifice, sans le ciel : ce qui passe
      * devant le feu d'artifice. Rendu avec [image], et gardé à côté d'elle.
      */
     fun premierPlan(lieu: Lieu, heure: Heure, teinte: Float?, largeurPx: Int, hauteurPx: Int,
@@ -558,7 +562,7 @@ object Paysages {
     /**
      * Un rendu hors cache, que l'appelant garde pour lui. Avec [sceneVivante],
      * la scène de la fête n'y est pas peinte, et [devant] reçoit le premier
-     * plan de la Fête nationale.
+     * plan d'une fête à feu d'artifice.
      */
     fun rendu(lieu: Lieu, heure: Heure, largeurPx: Int, hauteurPx: Int, souvenir: Souvenir? = null,
               facture: Facture = Facture.VIGNETTE, sceneVivante: Boolean = false,
@@ -594,9 +598,10 @@ object Paysages {
         releve.recycle()
         if (PAPIER && facture == Facture.GOUACHE) Grain.poser(bitmap)
         raviver(bitmap)
-        if (souvenir.fete == Fete.NATIONALFEIERDAG) {
+        if (aUnFeu(souvenir)) {
+            val nouvelAn = souvenir.fete == Fete.NEIJOERSCHDAG
             // Le calque garde la forme du lieu et prend les couleurs finies.
-            Habillage.tendreLesFanions(calque, k)
+            if (!nouvelAn) Habillage.tendreLesFanions(calque, k)
             Canvas(calque).drawBitmap(bitmap, 0f, 0f, Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN) })
             if (sceneVivante) {
                 devant?.invoke(calque)
@@ -607,7 +612,7 @@ object Paysages {
             c.save()
             c.translate(k[1], k[2])
             c.scale(k[0], k[0])
-            Feux(heure.rang >= 2).peindre(c, ciel, calque, boite, Feux.INSTANT_FIGE, Feux.bouquetFige(ciel))
+            Feux(heure.rang >= 2, nouvelAn).peindre(c, ciel, calque, boite, Feux.INSTANT_FIGE, Feux.bouquetFige(ciel, nouvelAn))
             c.restore()
         }
         calque.recycle()

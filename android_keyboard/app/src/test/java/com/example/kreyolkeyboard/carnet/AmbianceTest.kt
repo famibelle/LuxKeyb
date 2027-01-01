@@ -88,7 +88,7 @@ class AmbianceTest {
     fun toutResteDansLaFenetreEtSeDessine() {
         val f = fenetre()
         // Le feu d'artifice attend son décor, un vrai bitmap : voir [FeuxTest].
-        for ((nom, fabrique) in toutes().filter { it.first != "${Fete.NATIONALFEIERDAG}" }) {
+        for ((nom, fabrique) in toutes().filter { it.first != "${Fete.NATIONALFEIERDAG}" && it.first != "${Fete.NEIJOERSCHDAG}" }) {
             for ((bx, by) in listOf(0f to 1f, 0.7f to 0.7f, 0f to -1f, -1f to 0f, 0f to 0f)) {
                 val a = fabrique()
                 var t = 0f
