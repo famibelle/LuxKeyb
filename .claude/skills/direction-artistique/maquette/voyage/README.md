@@ -31,5 +31,8 @@ Demandée par le propriétaire le 1er janvier 2027 pour la région Stad : le
 palais, la place d'Armes, la cathédrale, le Bock et la Corniche (le tram,
 essayé, a été retiré à sa demande ; celui de la Rout Bréck reste). Les six
 étapes, la route et les ponts ne bougent pas ; seule l'Alzette se resserre au
-pied du rocher (cours `ville` dans `voyage.js`). Maquette seulement : rien
-n'est dans l'appli, et le propriétaire ne l'a pas encore validée.
+pied du rocher (cours `ville` dans `voyage.js`). Validée par le
+propriétaire le même jour et portée dans l'appli (`chemin/VilleHaute.kt`), qui
+fait foi désormais. `VilleHauteTest` garde la route, les jalons, les noms et
+l'Alzette à découvert de 320 à 1280 dp, et rend la région en images avec
+`-Pplanche=<dossier>`.
