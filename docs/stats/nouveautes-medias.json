@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "84.2.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_buse_vent_8420.webp",
+        "alt": "Deux animations de la carte du voyage, côte à côte. 1. Près d'Ansebuerg, une buse serre les ailes, rapetisse et disparaît dans la forêt, puis remonte un peu plus loin. 2. Près de Mamer, une buse se couche sur l'aile et se laisse porter vers la droite, puis vers la gauche.",
+        "legende": "À gauche, la buse plonge et remonte. À droite, elle suit le vent quand on penche le téléphone."
+      }
+    ]
+  },
   "84.1.0": {
     "images": [
       {
