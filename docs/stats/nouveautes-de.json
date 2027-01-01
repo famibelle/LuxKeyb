@@ -53,15 +53,15 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "Neuheiten",
      "points": [
       {
-       "titre": "Sur la carte du voyage, la buse plonge",
-       "texte": "Quand elle approche du nom d'un lieu, elle serre les ailes et pique vers la forêt. Un peu plus loin, elle remonte à grands coups d'aile."
+       "titre": "Auf der Karte Ihrer Reise stürzt sich der Bussard hinab",
+       "texte": "Nähert er sich einem Ortsnamen, legt er die Flügel an und stößt zum Wald hinab. Ein Stück weiter steigt er mit kräftigen Flügelschlägen wieder auf."
       },
       {
-       "titre": "Penchez votre téléphone, le vent se lève",
-       "texte": "À gauche ou à droite, la buse se couche sur l'aile et se laisse porter. L'hirondelle et le papillon suivent un peu, eux aussi."
+       "titre": "Neigen Sie Ihr Telefon, und Wind kommt auf",
+       "texte": "Nach links oder nach rechts: Der Bussard legt sich auf den Flügel und lässt sich tragen. Auch die Schwalbe und der Schmetterling geben ein wenig nach."
       }
      ],
      "texte": "",
@@ -69,19 +69,28 @@
     },
     {
      "emoji": "✨",
-     "titre": "Améliorations",
+     "titre": "Verbesserungen",
      "points": [
       {
-       "titre": "Les autres animaux s'effacent en douceur",
-       "texte": "Ils ne disparaissent plus d'un coup devant les noms des lieux."
+       "titre": "Die anderen Tiere verblassen sanft",
+       "texte": "Sie verschwinden vor den Ortsnamen nicht mehr schlagartig."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0",
-   "langue": "fr"
+   "images": [
+    {
+     "image": "Screenshots/lux_buse_vent_8420.webp",
+     "alt": "Zwei Animationen der Reisekarte nebeneinander. 1. Bei Ansebuerg legt ein Bussard die Flügel an, wird kleiner und verschwindet im Wald, dann steigt er ein Stück weiter wieder auf. 2. Bei Mamer legt sich ein Bussard auf den Flügel und lässt sich nach rechts tragen, dann nach links.",
+     "legende": "Links stürzt sich der Bussard hinab und steigt wieder auf. Rechts folgt er dem Wind, wenn man das Telefon neigt."
+    }
+   ],
+   "image": "Screenshots/lux_buse_vent_8420.webp",
+   "image_alt": "Zwei Animationen der Reisekarte nebeneinander. 1. Bei Ansebuerg legt ein Bussard die Flügel an, wird kleiner und verschwindet im Wald, dann steigt er ein Stück weiter wieder auf. 2. Bei Mamer legt sich ein Bussard auf den Flügel und lässt sich nach rechts tragen, dann nach links.",
+   "image_legende": "Links stürzt sich der Bussard hinab und steigt wieder auf. Rechts folgt er dem Wind, wenn man das Telefon neigt.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
   },
   {
    "version": "84.1.0",

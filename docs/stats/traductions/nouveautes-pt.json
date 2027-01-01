@@ -29,6 +29,39 @@
       }
     ]
   },
+  "84.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "No mapa da sua viagem, o bútio mergulha",
+            "texte": "Quando se aproxima do nome de um lugar, fecha as asas e mergulha em direção à floresta. Um pouco mais adiante, volta a subir com fortes batidas de asas."
+          },
+          {
+            "titre": "Incline o telemóvel e o vento levanta-se",
+            "texte": "Para a esquerda ou para a direita, o bútio inclina-se sobre a asa e deixa-se levar. A andorinha e a borboleta também acompanham um pouco."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Os outros animais desvanecem-se suavemente",
+            "texte": "Já não desaparecem de repente diante dos nomes dos lugares."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Duas animações do mapa da viagem, lado a lado. 1. Perto de Ansebuerg, um bútio fecha as asas, fica mais pequeno e desaparece na floresta, e depois volta a subir um pouco mais adiante. 2. Perto de Mamer, um bútio inclina-se sobre a asa e deixa-se levar para a direita, depois para a esquerda.",
+        "legende": "À esquerda, o bútio mergulha e volta a subir. À direita, segue o vento quando se inclina o telemóvel."
+      }
+    ]
+  },
   "84.1.0": {
     "intro": "",
     "sections": [

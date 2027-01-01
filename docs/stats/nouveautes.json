@@ -80,6 +80,16 @@
      "tableau": null
     }
    ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buse_vent_8420.webp",
+     "alt": "Deux animations de la carte du voyage, côte à côte. 1. Près d'Ansebuerg, une buse serre les ailes, rapetisse et disparaît dans la forêt, puis remonte un peu plus loin. 2. Près de Mamer, une buse se couche sur l'aile et se laisse porter vers la droite, puis vers la gauche.",
+     "legende": "À gauche, la buse plonge et remonte. À droite, elle suit le vent quand on penche le téléphone."
+    }
+   ],
+   "image": "Screenshots/lux_buse_vent_8420.webp",
+   "image_alt": "Deux animations de la carte du voyage, côte à côte. 1. Près d'Ansebuerg, une buse serre les ailes, rapetisse et disparaît dans la forêt, puis remonte un peu plus loin. 2. Près de Mamer, une buse se couche sur l'aile et se laisse porter vers la droite, puis vers la gauche.",
+   "image_legende": "À gauche, la buse plonge et remonte. À droite, elle suit le vent quand on penche le téléphone.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
   },
   {

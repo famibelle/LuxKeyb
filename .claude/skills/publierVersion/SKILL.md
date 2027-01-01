@@ -66,9 +66,16 @@ Les notes d'une release reprennent **toutes les sections du CHANGELOG plus réce
 
 Conséquence à garder en tête : **tout push sur `main` dont le CHANGELOG annonce une version sans tag publie cette version**. Ne pas pousser une entrée de CHANGELOG avant que la version soit prête.
 
-### Quand lod.lu, data.public.lu ou Hugging Face est en panne
+### D'où viennent les données du build
 
-Rien à faire (depuis le 1er janvier 2027) : le build essaie d'abord de télécharger toutes ses sources (`Dictionnaires/precharger_sources.py`). S'il en manque une, il prend les données du dépôt, toutes ensemble, saute le banc de frappes, et le dit dans un avertissement « Données du dépôt » en tête du run. Le signaler à Medhi, puisque la version n'a pas de données fraîches. Ne plus inscrire de version à la main dans le workflow. Une erreur de nos scripts, elle, fait toujours échouer le build.
+Rien à faire : `Dictionnaires/preparer_sources.sh` choisit, dans cet ordre.
+
+1. **Le cache du jour** : les sources (LOD, ZLS, Hugging Face) sont téléchargées une fois par jour, heure de Luxembourg. Les builds suivants ne touchent plus au réseau.
+2. **Les sites**, au premier build de la journée.
+3. **Le dernier cache**, si un site est en panne : avertissement « Sources du AAAA-MM-JJ » en tête du run, tout est régénéré quand même.
+4. **Les données du dépôt**, sans aucun cache (GitHub efface ceux qui n'ont pas servi depuis 7 jours) : avertissement « Données du dépôt », rien n'est régénéré et le banc de frappes est sauté.
+
+Signaler à Medhi les avertissements 3 et 4, puisque la version n'a pas de données fraîches. Pour reprendre le jour même une source corrigée, supprimer le cache `sources-…` du jour (Actions, Caches) avant de relancer. Ne plus inscrire de version à la main dans le workflow. Une erreur de nos scripts, elle, fait toujours échouer le build.
 
 ### Suivre le build
 

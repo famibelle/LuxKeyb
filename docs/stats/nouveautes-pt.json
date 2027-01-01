@@ -53,15 +53,15 @@
    "sections": [
     {
      "emoji": "✨",
-     "titre": "Nouveautés",
+     "titre": "Novidades",
      "points": [
       {
-       "titre": "Sur la carte du voyage, la buse plonge",
-       "texte": "Quand elle approche du nom d'un lieu, elle serre les ailes et pique vers la forêt. Un peu plus loin, elle remonte à grands coups d'aile."
+       "titre": "No mapa da sua viagem, o bútio mergulha",
+       "texte": "Quando se aproxima do nome de um lugar, fecha as asas e mergulha em direção à floresta. Um pouco mais adiante, volta a subir com fortes batidas de asas."
       },
       {
-       "titre": "Penchez votre téléphone, le vent se lève",
-       "texte": "À gauche ou à droite, la buse se couche sur l'aile et se laisse porter. L'hirondelle et le papillon suivent un peu, eux aussi."
+       "titre": "Incline o telemóvel e o vento levanta-se",
+       "texte": "Para a esquerda ou para a direita, o bútio inclina-se sobre a asa e deixa-se levar. A andorinha e a borboleta também acompanham um pouco."
       }
      ],
      "texte": "",
@@ -69,19 +69,28 @@
     },
     {
      "emoji": "✨",
-     "titre": "Améliorations",
+     "titre": "Melhorias",
      "points": [
       {
-       "titre": "Les autres animaux s'effacent en douceur",
-       "texte": "Ils ne disparaissent plus d'un coup devant les noms des lieux."
+       "titre": "Os outros animais desvanecem-se suavemente",
+       "texte": "Já não desaparecem de repente diante dos nomes dos lugares."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0",
-   "langue": "fr"
+   "images": [
+    {
+     "image": "Screenshots/lux_buse_vent_8420.webp",
+     "alt": "Duas animações do mapa da viagem, lado a lado. 1. Perto de Ansebuerg, um bútio fecha as asas, fica mais pequeno e desaparece na floresta, e depois volta a subir um pouco mais adiante. 2. Perto de Mamer, um bútio inclina-se sobre a asa e deixa-se levar para a direita, depois para a esquerda.",
+     "legende": "À esquerda, o bútio mergulha e volta a subir. À direita, segue o vento quando se inclina o telemóvel."
+    }
+   ],
+   "image": "Screenshots/lux_buse_vent_8420.webp",
+   "image_alt": "Duas animações do mapa da viagem, lado a lado. 1. Perto de Ansebuerg, um bútio fecha as asas, fica mais pequeno e desaparece na floresta, e depois volta a subir um pouco mais adiante. 2. Perto de Mamer, um bútio inclina-se sobre a asa e deixa-se levar para a direita, depois para a esquerda.",
+   "image_legende": "À esquerda, o bútio mergulha e volta a subir. À direita, segue o vento quando se inclina o telemóvel.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
   },
   {
    "version": "84.1.0",
