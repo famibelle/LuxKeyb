@@ -364,18 +364,25 @@ object FicheComplete {
      * [bouton] pâlit le temps du chargement ; un nouveau toucher, ici ou sur
      * un autre 🔊, coupe le son en cours.
      */
-    private fun jouer(ctx: Context, adresse: String, bouton: View, surDebut: () -> Unit = {}) {
+    private fun jouer(
+        ctx: Context,
+        adresse: String,
+        bouton: View,
+        surEchec: () -> Unit = {},
+        surDebut: () -> Unit = {}
+    ) {
         lecteur?.release()
         lecteur = null
         val numero = ++demande
         val local = CacheSons.present(ctx, adresse)
         if (local != null) {
-            lire(ctx, local, bouton, surDebut)
+            lire(ctx, local, bouton, surEchec, surDebut)
             return
         }
         if (!enLigne(ctx)) {
             bouton.alpha = ALPHA_HORS_LIGNE
             erreurSon(ctx)
+            surEchec()
             return
         }
         bouton.alpha = 0.5f
@@ -391,8 +398,9 @@ object FicheComplete {
                 if (f == null) {
                     bouton.alpha = alphaRepos(ctx, adresse)
                     erreurSon(ctx)
+                    surEchec()
                 } else {
-                    lire(ctx, f, bouton, surDebut)
+                    lire(ctx, f, bouton, surEchec, surDebut)
                 }
             }
         }.start()
@@ -400,10 +408,20 @@ object FicheComplete {
 
     /**
      * Lit la phrase d'exemple [id] pour un jeu. [surDebut] n'est appelé que
-     * quand le son commence vraiment : une écoute qui échoue ne coûte rien.
+     * quand le son commence vraiment : une écoute qui échoue ne coûte rien,
+     * et passe par [surEchec].
      */
-    internal fun jouerPhrase(ctx: Context, id: String, bouton: View, surDebut: () -> Unit) =
-        jouer(ctx, adresseSonExemple(id), bouton, surDebut)
+    internal fun jouerPhrase(
+        ctx: Context, id: String, bouton: View, surEchec: () -> Unit = {}, surDebut: () -> Unit
+    ) = jouer(ctx, adresseSonExemple(id), bouton, surEchec, surDebut)
+
+    /** Lit le mot de l'article [idLod] ; [surEchec] si le son ne vient pas. */
+    internal fun jouerMot(ctx: Context, idLod: String, bouton: View, surEchec: () -> Unit = {}) =
+        jouer(ctx, adresseSon(idLod), bouton, surEchec)
+
+    /** Vrai si le mot de l'article [idLod] peut s'entendre : déjà gardé, ou un réseau. */
+    internal fun motAudible(ctx: Context, idLod: String) =
+        CacheSons.connu(ctx, adresseSon(idLod)) || enLigne(ctx)
 
     /** Vrai si la phrase [id] se réécoute sans réseau. */
     internal fun phraseGardee(ctx: Context, id: String) = CacheSons.connu(ctx, adresseSonExemple(id))
@@ -419,7 +437,7 @@ object FicheComplete {
         android.widget.Toast.makeText(ctx, R.string.fiche_ecouter_erreur, android.widget.Toast.LENGTH_SHORT).show()
 
     /** Lit le fichier [f] du cache. */
-    private fun lire(ctx: Context, f: java.io.File, bouton: View, surDebut: () -> Unit) {
+    private fun lire(ctx: Context, f: java.io.File, bouton: View, surEchec: () -> Unit, surDebut: () -> Unit) {
         bouton.alpha = 0.5f
         lecteur = runCatching {
             android.media.MediaPlayer().apply {
@@ -440,12 +458,16 @@ object FicheComplete {
                     // retéléchargé au prochain toucher.
                     f.delete()
                     erreurSon(ctx)
+                    surEchec()
                     true
                 }
                 prepareAsync()
             }
         }.getOrNull()
-        if (lecteur == null) bouton.alpha = 1f
+        if (lecteur == null) {
+            bouton.alpha = 1f
+            surEchec()
+        }
     }
 
     /** Le bouton « 🔊 Écouter », qui lit l'enregistrement de [idLod] sur lod.lu. */

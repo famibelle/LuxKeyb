@@ -1,5 +1,55 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "83.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die „Boîte de Leitner“ heißt auf Französisch jetzt „Boîte de révision“",
+            "texte": "So sagt der Name sofort, wozu sie da ist. Auf Deutsch bleibt es bei „Lernkartei“, und Ihre Karten und Fächer ändern sich nicht."
+          },
+          {
+            "titre": "Die Hilfe erklärt die Methode",
+            "texte": "Karten, die Sie gut können, kommen immer seltener wieder."
+          }
+        ]
+      }
+    ]
+  },
+  "83.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Ihre Anzeige füllt sich, während Sie Zuelwuert spielen",
+            "texte": "Bei jedem gesicherten Stern löst sich ein Tropfen vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden."
+          },
+          {
+            "titre": "Jede richtige Antwort ist zu sehen",
+            "texte": "Zwischen zwei Sternen zittert das Rohr und Blasen steigen auf."
+          },
+          {
+            "titre": "Sie sehen, woher Ihre Punkte kommen",
+            "texte": "Am Ende des Spiels fällt jeder Punkt Tropfen für Tropfen in die Anzeige, und Sie lesen, wie viele noch bis zu Ihrer nächsten seltenen Karte fehlen."
+          },
+          {
+            "titre": "Eine volle Anzeige darf man genießen",
+            "texte": "Sie bleibt voll, bis sich Ihr Päckchen öffnet."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation von Zuelwuert, auf Französisch, rechts das kleine Rohr in Großaufnahme. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom Wort zum Rohr, und der Stand steigt in hellem Blau. 2. Sechste richtige Antwort: Das Rohr zittert und Blasen steigen auf. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: Drei Tropfen fallen nacheinander in die Anzeige, und der Text wechselt von „Noch 8 Punkte bis zu einer seltenen Karte“ zu „Noch 5 Punkte“.",
+        "legende": "Ein Tropfen für jeden Stern, dann ein Tropfen für jeden Punkt am Ende des Spiels."
+      }
+    ]
+  },
   "82.0.0": {
     "intro": "",
     "sections": [

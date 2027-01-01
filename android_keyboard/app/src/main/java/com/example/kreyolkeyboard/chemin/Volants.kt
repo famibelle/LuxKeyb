@@ -10,13 +10,13 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Les petites bêtes volantes de la carte du chemin, reconnaissables à leur
+ * Les petits animaux volants de la carte du chemin, reconnaissables à leur
  * seule silhouette.
  *
  * L'oiseau d'avant était deux traits en accent circonflexe : cela fait un
  * oiseau en général, donc aucun oiseau en particulier. Chez KreyolKeyb, le
  * colibri dessiné de la même manière passait pour une mouche et le
- * propriétaire l'a dit (leur `1b2db8b3`, 27.38.0) ; ici chacune se reconnaît
+ * propriétaire l'a dit (leur `1b2db8b3`, 27.38.0) ; ici chacun se reconnaît
  * sans son nom :
  *
  * - le **Bussar**, la buse variable qui tourne au-dessus des champs du
@@ -41,11 +41,11 @@ import kotlin.math.sin
  * Les six noms sont ceux du LOD, à la lettre.
  *
  * **Les insectes sont grossis.** À l'échelle de la buse, une demoiselle de six
- * centimètres ferait un point et demi. Chacune garde en revanche ses
+ * centimètres ferait un point et demi. Chacun garde en revanche ses
  * proportions propres : le corps de la demoiselle est quatre fois plus long
  * que large, et la queue du machaon reste au bout de son aile arrière.
  *
- * Un liseré de papier cerne les bêtes du jour : sur une forêt de trois verts,
+ * Un liseré de papier cerne les animaux du jour : sur une forêt de trois verts,
  * une silhouette sombre sans contour s'y perd.
  *
  * Rien n'est alloué pendant le dessin : les tracés sont faits une fois.
@@ -487,7 +487,7 @@ internal class Volants(private val d: Float) {
 
     /**
      * Un ver luisant, [eclat] de 0 à 1. Éteint, il ne se dessine pas : dans
-     * le noir on ne voit pas la bête, on voit sa lumière.
+     * le noir on ne voit pas l'animal, on voit sa lumière.
      *
      * Chez nous, c'est la femelle qui brille, et elle ne vole pas : elle
      * allume son dernier anneau dans l'herbe, le long d'un talus, et attend.
@@ -504,7 +504,7 @@ internal class Volants(private val d: Float) {
      * Une aile longue, étroite et **en flèche vers l'arrière** : c'est elle
      * qui sépare l'oiseau de l'avion. Ailes perpendiculaires au corps, cou
      * droit devant et pattes droites derrière font une croix, et une croix
-     * dans le ciel ne se lit pas comme une bête.
+     * dans le ciel ne se lit pas comme un animal.
      *
      * L'épaule à l'origine, le bout vers +Y.
      */
@@ -566,7 +566,7 @@ internal class Volants(private val d: Float) {
         }
         p.style = Paint.Style.FILL
         canvas.drawPath(grueCorps2, p)
-        // Le cou tendu, puis le bec : le tiers de la longueur de la bête.
+        // Le cou tendu, puis le bec : le tiers de la longueur de la grue.
         p.style = Paint.Style.STROKE
         p.strokeWidth = 1.9f
         canvas.drawLine(5f, 0f, 16.4f, 0f, p)
@@ -591,7 +591,7 @@ internal class Volants(private val d: Float) {
     }
 
     companion object {
-        /** L'échelle de chaque bête : la buse fait trente-six points d'envergure. */
+        /** L'échelle de chaque animal : la buse fait trente-six points d'envergure. */
         const val BUSE = 1.05f
         const val AISVULL = 1.0f
         const val SCHMUEWEL = 0.92f
@@ -605,14 +605,14 @@ internal class Volants(private val d: Float) {
             Math.toDegrees(atan2(dy, dx).toDouble()).toFloat()
 
         /**
-         * La rotation à donner à une bête pour qu'elle aille vers
+         * La rotation à donner à un animal pour qu'il aille vers
          * ([dx], [dy]).
          *
-         * Toutes sont dessinées **la tête vers les x croissants**, l'axe que
+         * Tous sont dessinés **la tête vers les x croissants**, l'axe que
          * mesure [angle] : il n'y a donc pas de quart de tour à ajouter, et
-         * une bête qui en reçoit un vole de travers. `CapDesVolantsTest` le
-         * vérifie sur le bec du martin-pêcheur ; une bête nouvelle se dessine
-         * dans le même sens, sans quoi ce test la refuse.
+         * un animal qui en reçoit un vole de travers. `CapDesVolantsTest` le
+         * vérifie sur le bec du martin-pêcheur ; un animal nouveau se dessine
+         * dans le même sens, sans quoi ce test le refuse.
          */
         fun cap(dx: Float, dy: Float): Float = angle(dx, dy)
 

@@ -249,6 +249,88 @@ object Gerbe {
         }
     }
 
+    /**
+     * Une goutte de la jauge des cartes rares : elle perle au-dessus de
+     * [depart] (boîte en coordonnées de fenêtre), puis file en arc jusqu'à la
+     * boule du tube [arrivee]. [fin] suit, même si l'écran a disparu.
+     */
+    fun goutte(hote: ViewGroup, depart: RectF, arrivee: View, couleur: Int, fin: () -> Unit = {}) {
+        val d = hote.resources.displayMetrics.density
+        val h = IntArray(2).also { hote.getLocationInWindow(it) }
+        val a = IntArray(2).also { arrivee.getLocationInWindow(it) }
+        val x0 = depart.centerX() - h[0]
+        val y0 = depart.top - h[1]
+        val x1 = a[0] - h[0] + arrivee.width / 2f
+        val y1 = a[1] - h[1] + arrivee.height * 0.19f
+        // Elle monte en cloche vers l'en-tête, et tombe droit vers le bilan.
+        val arc = (if (y1 < y0) -60f else 30f) * d
+        val vue = Goutte(hote.context, couleur)
+        hote.addView(vue, FrameLayout.LayoutParams((16 * d).toInt(), (20 * d).toInt(), Gravity.TOP or Gravity.START))
+        fun poser(x: Float, y: Float, echelle: Float) {
+            vue.x = x - 8 * d
+            vue.y = y - 10 * d
+            vue.scaleX = echelle
+            vue.scaleY = echelle
+        }
+        ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = GOUTTE
+            interpolator = LinearInterpolator()
+            addUpdateListener {
+                val t = it.animatedValue as Float
+                val perle = (t / 0.24f).coerceAtMost(1f)
+                val u = ((t - 0.24f) / 0.76f).coerceIn(0f, 1f).let { v -> v * v * (3 - 2 * v) }
+                vue.alpha = perle
+                poser(
+                    x0 + (x1 - x0) * u,
+                    y0 + (y1 - y0) * u + arc * sin(PI * u).toFloat() * (1 - u),
+                    0.4f + 0.9f * perle - 0.5f * u
+                )
+            }
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: android.animation.Animator) {
+                    (vue.parent as? ViewGroup)?.removeView(vue)
+                    fin()
+                }
+            })
+            poser(x0, y0, 0.4f)
+            start()
+        }
+    }
+
+    /** Le vol d'une goutte, du mot ou de l'étoile jusqu'au tube. */
+    const val GOUTTE = 740L
+
+    /** Une goutte dans la couleur de la carte à venir, cernée de blanc. */
+    private class Goutte(ctx: Context, private val couleur: Int) : View(ctx) {
+        private val pinceau = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val forme = Path().apply {
+            moveTo(8f, 1f); cubicTo(10f, 6f, 14.5f, 8.5f, 14.5f, 13f)
+            arcTo(RectF(1.5f, 6.5f, 14.5f, 19.5f), 0f, 180f)
+            cubicTo(1.5f, 8.5f, 6f, 6f, 8f, 1f); close()
+        }
+
+        init {
+            isClickable = false
+            importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+            elevation = 14 * resources.displayMetrics.density
+            alpha = 0f
+        }
+
+        override fun onDraw(canvas: Canvas) {
+            canvas.scale(width / 16f, height / 20f)
+            pinceau.style = Paint.Style.FILL
+            pinceau.color = couleur
+            canvas.drawPath(forme, pinceau)
+            pinceau.style = Paint.Style.STROKE
+            pinceau.strokeWidth = 1.2f
+            pinceau.color = Color.WHITE
+            canvas.drawPath(forme, pinceau)
+            pinceau.style = Paint.Style.FILL
+            pinceau.color = 0xB3FFFFFF.toInt()
+            canvas.drawOval(4f, 10.5f, 6.6f, 15.5f, pinceau)
+        }
+    }
+
     /** Fait sauter [vue] d'un cran, comme une encoche de la jauge qui se remplit. */
     fun sauter(vue: View) {
         vue.animate().cancel()

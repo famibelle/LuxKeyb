@@ -1,0 +1,279 @@
+package com.example.kreyolkeyboard
+
+import android.app.AlertDialog
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import com.example.kreyolkeyboard.carnet.Carnet
+import com.example.kreyolkeyboard.carnet.JeuCarte
+import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
+import com.example.kreyolkeyboard.recompense.Etoiles
+import com.example.kreyolkeyboard.sazmix.Phrase
+import com.example.kreyolkeyboard.sazmix.SazmixFragment
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
+import org.robolectric.shadows.ShadowNetworkCapabilities
+import java.io.File
+import java.time.Duration
+
+/**
+ * Sazmix sur la table, joué en touchant les vraies tuiles dans la vraie
+ * activité. Avec `-Pplanche=<dossier>`, il garde les images.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class TableSazmixTest {
+
+    private val dossier: File? = System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { File(it, "sazmix") }
+    private val looper = shadowOf(Looper.getMainLooper())
+    private val ctx: Context get() = RuntimeEnvironment.getApplication()
+    private lateinit var controleur: ActivityController<SettingsActivity>
+    private val activite: SettingsActivity get() = controleur.get()
+    private lateinit var fragment: SazmixFragment
+    private val memoire get() = appeler("getMemoire") as SazmixFragment.Partie
+
+    @Before
+    fun preparer() {
+        ctx.getSharedPreferences(VisiteGuidee.PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean(VisiteGuidee.VISITE_CARNET, true).commit()
+        ctx.getSharedPreferences("etoiles", Context.MODE_PRIVATE).edit().clear().commit()
+        KeyboardPreferences.setSonsCartes(ctx, false)
+        Carnet.vider(ctx)
+    }
+
+    @After
+    fun fin() {
+        controleur.pause().stop().destroy()
+        attendre(100)
+    }
+
+    private fun ouvrir(reseau: Boolean = true) {
+        val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        // Le réseau simulé ne dit pas, de lui-même, qu'il mène à Internet.
+        val capacites = ShadowNetworkCapabilities.newInstance()
+        shadowOf(capacites).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, capacites)
+        if (!reseau) couperLeReseau()
+        controleur = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        fragment = SazmixFragment()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "sazmix").commitNow()
+        attendreLaPartie()
+    }
+
+    private fun couperLeReseau() {
+        val cm = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        shadowOf(cm).setActiveNetworkInfo(null)
+    }
+
+    /** La partie se tire sur un autre fil : on lui laisse le temps, le vrai. */
+    private fun attendreLaPartie() {
+        val limite = System.currentTimeMillis() + 60_000
+        do { attendre(32); Thread.sleep(10) } while (memoire.enAttente && System.currentTimeMillis() < limite)
+        assertFalse("la partie n'est pas arrivée", memoire.enAttente)
+        attendre(300)
+    }
+
+    private fun attendre(ms: Long) = looper.idleFor(Duration.ofMillis(ms))
+
+    private fun appeler(methode: String, vararg arguments: Any?): Any? =
+        SazmixFragment::class.java.declaredMethods
+            .first { it.name == methode && it.parameterTypes.size == arguments.size }
+            .apply { isAccessible = true }.invoke(fragment, *arguments)
+
+    @Suppress("UNCHECKED_CAST")
+    private fun <T> champ(nom: String): T =
+        SazmixFragment::class.java.getDeclaredField(nom).apply { isAccessible = true }.get(fragment) as T
+
+    private fun texte(nom: String) = champ<TextView>(nom).text.toString()
+    private fun enfants(nom: String) = champ<ViewGroup>(nom).let { g -> (0 until g.childCount).map { g.getChildAt(it) } }
+
+    private fun capturer(image: String, v: View = fragment.requireView()) {
+        if (dossier == null) return
+        attendre(1_500)
+        val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
+        Canvas(b).apply { drawColor(Color.WHITE) }.let { v.draw(it) }
+        dossier.mkdirs()
+        File(dossier, "$image.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun poserLesPhrases(n: Int = 10) {
+        val une = Phrase(
+            listOf("mir", "schwätzen", "haut", "iwwer", "deng", "nei", "Aarbecht"), ".", "schwätzen",
+            mapOf("fr" to "Aujourd'hui, nous parlons de ton nouveau travail.", "en" to "x", "de" to "x"),
+            "00000000000000000000000000000000", listOf(4, 1, 6, 0, 3, 5, 2)
+        )
+        memoire.enAttente = false
+        appeler("commencer", List(n) { une.copy() })
+        attendre(100)
+    }
+
+    /** Touche la tuile qui porte [mot]. */
+    private fun toucher(mot: String) {
+        enfants("choix").first { it.visibility == View.VISIBLE && (it as Button).text == mot }.performClick()
+        attendre(50)
+    }
+
+    private fun jouerJuste() = memoire.chantier!!.phrase.mots.forEach { toucher(it) }
+
+    @Test
+    fun onEcouteOnRangeOnCorrige() {
+        ouvrir(); poserLesPhrases()
+        assertEquals("🔊 Écouter la phrase", texte("btnEcouter"))
+        assertEquals(View.GONE, champ<View>("panneauTraduction").visibility)
+        assertEquals("sept places et le point", 8, enfants("ligne").size)
+        capturer("1_debut")
+        assertTrue("48 dp au moins", enfants("choix").all { it.height >= 96 && it.width >= 96 })
+
+        toucher("mir"); toucher("haut")
+        assertEquals("la place de la tuile reste vide", 7, enfants("choix").size)
+        assertEquals(5, enfants("choix").count { it.visibility == View.VISIBLE })
+        memoire.ecoutee = true; appeler("peindreLeSon")
+        assertEquals("🔊 Réécouter la phrase", texte("btnEcouter"))
+        capturer("2_en_cours")
+
+        listOf("schwätzen", "iwwer", "deng", "nei", "Aarbecht").forEach { toucher(it) }
+        assertEquals("Presque : les mots en orange ne sont pas à leur place.", texte("tvMessage").replace('\u00a0', ' '))
+        assertEquals(setOf(1, 2), memoire.chantier!!.malPlacees)
+        assertEquals(0, Carnet.taille(ctx))
+        capturer("3_presque")
+
+        enfants("ligne")[1].performClick(); enfants("ligne")[2].performClick()
+        attendre(50)
+        toucher("schwätzen"); toucher("haut")
+        assertEquals("Bravo, c'est la bonne phrase !", texte("tvMessage").replace('\u00a0', ' '))
+        assertEquals("la majuscule revient", "Mir", (enfants("ligne")[0] as Button).text)
+        assertEquals(View.VISIBLE, champ<View>("panneauTraduction").visibility)
+        assertEquals("après une faute, pas de point", 0, memoire.score)
+        assertEquals("une carte tout de même", setOf(JeuCarte.SAZMIX), Carnet.carte(ctx, "schwätzen")!!.jeux)
+        assertEquals("Phrase suivante", texte("btnSuite"))
+        capturer("4_juste")
+        champ<View>("btnSuite").performClick()
+        attendre(100)
+        assertEquals(1, memoire.rang)
+        assertFalse(memoire.ecoutee)
+    }
+
+    @Test
+    fun sansReseauLaTraductionRemplaceLaVoix() {
+        ouvrir(reseau = false); poserLesPhrases()
+        assertEquals(View.GONE, champ<View>("btnEcouter").visibility)
+        assertEquals(View.VISIBLE, champ<View>("panneauTraduction").visibility)
+        assertEquals("Remettez les mots dans l'ordre, d'après la traduction.", texte("tvConsigne"))
+        capturer("5_sans_reseau")
+        jouerJuste()
+        assertEquals(1, memoire.score)
+    }
+
+    /** Le son ne vient pas au toucher : la phrase reste jouable, sans rien perdre. */
+    @Test
+    fun unSonQuiNeVientPasLaisseLaTraduction() {
+        ouvrir(); poserLesPhrases()
+        toucher("mir")
+        couperLeReseau()
+        champ<View>("btnEcouter").performClick()
+        attendre(100)
+        assertEquals(View.GONE, champ<View>("btnEcouter").visibility)
+        assertEquals(View.VISIBLE, champ<View>("panneauTraduction").visibility)
+        assertFalse(memoire.ecoutee)
+        assertEquals(6, enfants("choix").count { it.visibility == View.VISIBLE })
+    }
+
+    /** Sa vignette du hub et son emblème sur une carte. */
+    @Test
+    fun ilASaPlaceParmiLesJeux() {
+        ouvrir()
+        assertEquals(JeuCarte.JEUX.size, JeuCarte.JEUX.mapNotNull { VignetteJeu.scenePour(it.nom) }.toSet().size)
+        val l = 656
+        val v = VignetteJeu(activite, "Sazmix", VignetteJeu.scenePour("Sazmix")!!, JeuCarte.SAZMIX.couleur)
+        v.measure(View.MeasureSpec.makeMeasureSpec(l, View.MeasureSpec.EXACTLY), 0)
+        v.layout(0, 0, l, v.measuredHeight)
+        capturer("9_vignette", v)
+    }
+
+    /** Tablette couchée : la phrase à gauche, les tuiles à droite. */
+    @Test
+    @Config(qualifiers = "fr-w1280dp-h800dp-land-mdpi")
+    fun surTablette() {
+        ouvrir(); poserLesPhrases()
+        toucher("mir")
+        fun x(nom: String) = IntArray(2).also { champ<View>(nom).getLocationInWindow(it) }[0]
+        assertTrue(x("choix") > x("ligne") + champ<View>("ligne").width)
+        capturer("A_tablette")
+    }
+
+    @Test
+    fun uneRotationGardeLaPhraseEnCours() {
+        ouvrir(); poserLesPhrases()
+        toucher("mir"); toucher("nei")
+        activite.supportFragmentManager.apply {
+            beginTransaction().detach(fragment).commitNow()
+            beginTransaction().attach(fragment).commitNow()
+        }
+        attendre(300)
+        assertEquals(listOf("mir", "nei"), enfants("ligne").filterIsInstance<Button>().map { it.text.toString() })
+        assertEquals(5, enfants("choix").count { it.visibility == View.VISIBLE })
+    }
+
+    @Test
+    fun unePartieSansFauteDonneTroisEtoilesEtUneCarteEnPlus() {
+        ouvrir(); poserLesPhrases(5)
+        repeat(5) {
+            jouerJuste()
+            if (it < 4) { champ<View>("btnSuite").performClick(); attendre(50) }
+        }
+        assertEquals(5, memoire.score)
+        assertEquals("la jauge pleine donne une carte", 2, memoire.gagnes.size)
+        capturer("6_jauge_pleine")
+        champ<View>("btnSuite").performClick()
+        assertTrue(memoire.finie)
+        assertEquals(3, Etoiles.record(ctx, "sazmix_FACILE"))
+        // 1 + 2 + 2 + 3 + 3, puis 5 du bouquet.
+        assertEquals(16, memoire.combo.points)
+        appeler("montrerLeBilan")
+        attendre(4_000)
+        assertTrue((ShadowDialog.getLatestDialog() as AlertDialog).isShowing)
+    }
+
+    /** Neuf mots, avec les vraies phrases : tout tient dans la largeur. */
+    @Test
+    fun leNiveauDifficileTient() {
+        ouvrir()
+        memoire.difficulte = CrosswordDifficulty.DIFFICILE
+        appeler("nouvellePartie")
+        attendreLaPartie()
+        assertEquals(10, memoire.phrases.size)
+        memoire.phrases.indices.forEach { i ->
+            memoire.rang = i
+            appeler("ouvrirLaPhrase")
+            attendre(100)
+            assertEquals(9, enfants("choix").size)
+            (enfants("choix") + enfants("ligne")).forEach {
+                assertTrue("déborde : ${memoire.phrases[i].mots}", it.left >= 0 && it.right <= (it.parent as View).width)
+            }
+        }
+        capturer("7_difficile")
+        jouerJuste()
+        capturer("8_difficile_juste")
+    }
+}

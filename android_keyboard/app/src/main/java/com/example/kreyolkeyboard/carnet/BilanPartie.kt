@@ -85,6 +85,14 @@ object BilanPartie {
          */
         relireTexte: String? = null,
         relireCouleurs: Pair<Int, Int>? = null,
+        /**
+         * Ce que la partie a versé dans la jauge des cartes rares : elle
+         * monte alors sous les yeux, une goutte par point, et passe sous les
+         * cases de chiffres. Sans lui, la ligne dit seulement où elle en est.
+         */
+        gain: JaugeRare.Gain? = null,
+        /** Le nom du niveau, à côté du point qu'il ajoute. */
+        gainNiveau: String? = null,
         rejouer: () -> Unit
     ): AlertDialog {
         val anime = !Pochette.animationsReduites(context)
@@ -94,7 +102,8 @@ object BilanPartie {
         val vue = contenu(
             constructeur.context, message, score, sur, mots, anime, etoiles,
             cases = cases, badgeRecord = badgeRecord && record, relire = relire,
-            relireTexte = relireTexte, relireCouleurs = relireCouleurs
+            relireTexte = relireTexte, relireCouleurs = relireCouleurs,
+            gain = gain, gainNiveau = gainNiveau
         )
         val dialogue = constructeur
             .setTitle(titre)
@@ -104,6 +113,7 @@ object BilanPartie {
             .show()
         faireSonner(vue, score, etoiles, record, anime)
         if (confettis && anime) lancerConfettis(dialogue, vue, score, etoiles ?: 0)
+        if (gain != null && anime) remplirLaJauge(dialogue, vue, score, etoiles ?: 0)
         return dialogue
     }
 
@@ -139,6 +149,20 @@ object BilanPartie {
             }
         }, instant)
     }
+
+    /** Les gouttes partent quand la dernière étoile s'est posée et que les confettis retombent. */
+    private fun remplirLaJauge(dialogue: AlertDialog, vue: View, score: Int?, etoiles: Int) {
+        val instant = (instantsDesEtoiles(score, etoiles, anime = true).lastOrNull() ?: 0L) + 700L
+        vue.postDelayed({
+            val hote = dialogue.window?.decorView?.findViewById<android.view.ViewGroup>(android.R.id.content)
+            if (!dialogue.isShowing || hote == null || !vue.isAttachedToWindow) return@postDelayed
+            val rang = vue.findViewWithTag<android.view.ViewGroup>(RANG_ETOILES)
+            vue.findViewWithTag<JaugeDuBilan>(JaugeDuBilan.TAG)
+                ?.jouer(hote, rang?.let { r -> (0 until r.childCount).map { r.getChildAt(it) } }.orEmpty())
+        }, instant)
+    }
+
+    private const val RANG_ETOILES = "rang_etoiles"
 
     /**
      * Les sons du bilan (60.0.0) : une note par étoile, au moment où elle
@@ -178,7 +202,9 @@ object BilanPartie {
         badgeRecord: Boolean = false,
         relire: (() -> Unit)? = null,
         relireTexte: String? = null,
-        relireCouleurs: Pair<Int, Int>? = null
+        relireCouleurs: Pair<Int, Int>? = null,
+        gain: JaugeRare.Gain? = null,
+        gainNiveau: String? = null
     ): View {
         val d = context.resources.displayMetrics.density
         val principale = couleurDuTheme(context, android.R.attr.textColorPrimary, Color.parseColor("#37474F"))
@@ -192,6 +218,7 @@ object BilanPartie {
         // le compteur s'arrête. Voir [com.example.kreyolkeyboard.recompense.Etoiles].
         if (etoiles != null) {
             val rang = LinearLayout(context).apply {
+                tag = RANG_ETOILES
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER
                 contentDescription = context.resources.getQuantityString(
@@ -263,6 +290,13 @@ object BilanPartie {
             }
         }
 
+        // Sous les chiffres et non tout en bas : les gouttes se suivent sans faire défiler.
+        if (gain != null) colonne.addView(
+            JaugeDuBilan(context, gain, gainNiveau, principale, sombre(principale), anime), LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = (14 * d).toInt() }
+        )
+
         colonne.addView(TextView(context).apply {
             text = message
             textSize = 16f
@@ -295,7 +329,7 @@ object BilanPartie {
             ).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = (14 * d).toInt() })
         }
 
-        colonne.addView(ligneDeLaJauge(context, principale), LinearLayout.LayoutParams(
+        if (gain == null) colonne.addView(ligneDeLaJauge(context, principale), LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply { topMargin = (14 * d).toInt() })
 

@@ -2583,6 +2583,19 @@ object Ornement {
                 c.drawCircle(cx, cy - 4.5f, 2.4f, p)
                 c.drawCircle(cx + 5f, cy + 3.5f, 2.4f, p)
             }
+            // Des mots en ordre sur une ligne, et l'onde de la voix au-dessus.
+            JeuCarte.SAZMIX -> {
+                p.strokeWidth = 1.3f
+                trait(-5f, -3.6f, -5f, -1.6f)
+                trait(-2.5f, -5.6f, -2.5f, 0.4f)
+                trait(0f, -7f, 0f, 1.8f)
+                trait(2.5f, -5f, 2.5f, -0.2f)
+                trait(5f, -3.6f, 5f, -1.6f)
+                p.style = Paint.Style.FILL
+                c.drawRoundRect(cx - 7f, cy + 3.6f, cx - 3f, cy + 6.6f, 1f, 1f, p)
+                c.drawRoundRect(cx - 2f, cy + 3.6f, cx + 3f, cy + 6.6f, 1f, 1f, p)
+                c.drawRoundRect(cx + 4f, cy + 3.6f, cx + 7f, cy + 6.6f, 1f, 1f, p)
+            }
             // Une bulle de parole : on dit bonjour.
             JeuCarte.ACCUEIL -> {
                 p.strokeWidth = 1.3f

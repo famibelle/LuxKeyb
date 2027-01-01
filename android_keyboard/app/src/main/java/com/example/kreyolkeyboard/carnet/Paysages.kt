@@ -1721,7 +1721,7 @@ object Paysages {
     /**
      * La taille de ces quatre-là. Elle est écrite ici parce que la [Vie] les
      * redessine à chaque trame quand la carte est ouverte : les deux tracés
-     * doivent donner la même bête, sinon le troupeau change de taille dès
+     * doivent donner le même mouton, sinon le troupeau change de taille dès
      * qu'on prend la carte en main.
      */
     internal const val MOUTON_PROCHE = 1.45f
@@ -8984,7 +8984,7 @@ object Paysages {
          * Blanc à tête noire et à quatre pattes noires, et la laine lui fait
          * un dos bosselé : c'est ce qui le distingue d'un galet pâle posé sur
          * l'herbe, qui est ce qu'il était. Quatre pattes et non deux, parce
-         * qu'une bête de profil en montre toujours au moins trois.
+         * qu'un animal de profil en montre toujours au moins trois.
          */
         fun mouton(x: Float, y: Float, s: Float, broute: Float, versDroite: Boolean = true) {
             val laine = duJour(0xFFF1ECE0.toInt())
@@ -9654,7 +9654,7 @@ object Paysages {
          *    un à un et espacés, ils donnaient une fermeture éclair posée sur
          *    le pré. C'est la pièce la plus sombre de la carte, et c'est elle
          *    qui tient le fond.
-         * 2. **Le troupeau est nombreux et serré.** Des dizaines de bêtes
+         * 2. **Le troupeau est nombreux et serré.** Des dizaines de moutons
          *    éparpillées sur tout le pré, de plus en plus petites et de plus
          *    en plus tassées contre la lisière. Quatre moutons sur une prairie
          *    vide, c'est une illustration de livre d'enfant ; ce pré-là est

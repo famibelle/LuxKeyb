@@ -3,7 +3,7 @@
 
     python3 magazine/fabriquer.py n04
 
-Toutes les phrases luxembourgeoises viennent du LOD, au mot près. Les jeux sont dans serie_enfants.py, les bêtes dans ferme.py."""
+Toutes les phrases luxembourgeoises viennent du LOD, au mot près. Les jeux sont dans serie_enfants.py, les animaux dans ferme.py."""
 import sys
 from pathlib import Path
 ICI = Path(__file__).resolve().parent

@@ -1880,7 +1880,7 @@ class SettingsActivity : AppCompatActivity() {
      * dictionnaire et ses exemples, ce qui figerait l'onglet à chaque retour.
      */
     /**
-     * La bande des jeux de l'accueil : les huit vignettes, à faire défiler,
+     * La bande des jeux de l'accueil : les neuf vignettes, à faire défiler,
      * le niveau du jour en tête.
      *
      * Elle donne à l'accueil ce que le hub a déjà : de quoi reconnaître un
@@ -11165,6 +11165,8 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var jaugeCombo: JaugeCombo
         private lateinit var btnJoker: Button
         private var pastilleBonus: View? = null
+        /** La jauge des cartes rares, dans l'en-tête. */
+        private lateinit var tube: com.example.kreyolkeyboard.recompense.PetitTube
 
         /** Le hasard du bonus surprise ; les captures le remplacent par un tirage écrit d'avance. */
         internal var hasard: kotlin.random.Random = kotlin.random.Random.Default
@@ -11208,6 +11210,8 @@ class SettingsActivity : AppCompatActivity() {
             /** La plus longue série de la manche, et les tuiles posées à tort, pour le bilan. */
             var serieMax = 0
             var ratees = 0
+            /** Ce que la manche finie a versé dans la jauge des cartes rares. */
+            var gain: JaugeRare.Gain? = null
         }
 
         private val memoire by lazy {
@@ -11288,7 +11292,16 @@ class SettingsActivity : AppCompatActivity() {
                         regles = { TableDeJeu.montrerRegles(activity, texteDesRegles()) },
                         nouvelle = { startNewRound() },
                         retour = retourAuHub(this@ZuelenFragment)
-                    ))
+                    ).apply {
+                        // La jauge des cartes rares avance pendant la manche :
+                        // graduée, et libre de sauter au-dessus de l'en-tête.
+                        tube = (0 until childCount).map { getChildAt(it) }
+                            .filterIsInstance<com.example.kreyolkeyboard.recompense.PetitTube>().first()
+                        tube.graduation = 3
+                        clipChildren = false
+                    })
+                    clipChildren = false
+                    clipToPadding = false
 
                     // La difficulté porte sur les tables tirées, sur la finesse
                     // des leurres, et — au niveau le plus dur — sur le fait que
@@ -11552,6 +11565,9 @@ class SettingsActivity : AppCompatActivity() {
             repeat(round.size) { memoire.perles += com.example.kreyolkeyboard.table.Perles.Etat.A_VENIR }
             memoire.serieMax = 0
             memoire.ratees = 0
+            memoire.gain = null
+            tube.relacher()
+            tube.promettre(0, anime = false)
             annulerAvance()
             jaugeCombo.montrer(combo, anime = false)
             Fanfare.retirer(pastilleBonus)
@@ -11574,6 +11590,7 @@ class SettingsActivity : AppCompatActivity() {
             val retirees = memoire.retirees
             val essais = memoire.essais.toList()
             highlightDifficulty()
+            if (!memoire.finComptee) tube.promettre(pointsPromis(requireContext()), anime = false)
             renderQuestion(anime = false)
             memoire.retirees = retirees
             memoire.essais += essais
@@ -11605,7 +11622,35 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun cleEtoiles(niveau: ZuelenDifficulty) = "zuelwuert_" + niveau.name
 
-        /** Compte la fin de manche une seule fois : bouquet final, étoiles, record. */
+        /** Les points que la manche rapportera à la jauge, avec les étoiles déjà assurées. */
+        private fun pointsPromis(ctx: android.content.Context): Int = JaugeRare.promis(
+            JaugeRare.etat(ctx), cleEtoiles(difficulty), Etoiles.pour(score, round.size)
+        )
+
+        /**
+         * La jauge répond à une bonne réponse : une goutte part du mot quand
+         * une étoile vient d'être assurée, et le niveau promis monte ; sinon
+         * le tube frémit. Au plafond du jour, rien ne bouge : rien n'est promis.
+         */
+        private fun avancerLaJauge(hote: ViewGroup?, boite: android.graphics.RectF?, avant: Int, apres: Int) {
+            if (!isAdded || memoire.finComptee) return
+            when {
+                apres > avant -> {
+                    // Hors de l'écran (page défilée), la goutte n'aurait nulle part où tomber.
+                    val visible = tube.getGlobalVisibleRect(android.graphics.Rect())
+                    if (hote == null || boite == null || !visible) tube.promettre(apres, anime = false)
+                    else {
+                        val manche = round
+                        com.example.kreyolkeyboard.table.Gerbe.goutte(hote, boite, tube, tube.couleur) {
+                            if (isAdded && round === manche && !memoire.finComptee) tube.promettre(apres, anime = true)
+                        }
+                    }
+                }
+                !JaugeRare.etat(requireContext()).journeePleine -> tube.fremir()
+            }
+        }
+
+        /** Compte la fin de manche une seule fois : bouquet final, étoiles, record, jauge. */
         private fun compterLaFin() {
             if (memoire.finComptee) return
             val ctx = context ?: return
@@ -11613,7 +11658,13 @@ class SettingsActivity : AppCompatActivity() {
             memoire.bouquet = Etoiles.bouquet(combo.serie)
             combo = combo.copy(points = combo.points + memoire.bouquet)
             memoire.etoiles = Etoiles.pour(score, round.size)
-            memoire.record = Etoiles.noter(ctx, cleEtoiles(difficulty), memoire.etoiles)
+            val cle = cleEtoiles(difficulty)
+            val avant = JaugeRare.etat(ctx)
+            val sources = JaugeRare.sources(cle, memoire.etoiles)
+            val comptes = JaugeRare.promis(avant, cle, memoire.etoiles)
+            memoire.gain = JaugeRare.Gain(avant, sources.take(comptes), retenus = comptes < sources.size)
+            tube.retenir()
+            memoire.record = Etoiles.noter(ctx, cle, memoire.etoiles)
             jaugeCombo.montrer(combo, anime = false)
             highlightDifficulty()
         }
@@ -11916,12 +11967,19 @@ class SettingsActivity : AppCompatActivity() {
         /**
          * La récompense en images d'une bonne réponse du premier coup
          * (71.1.0, comme Wuertlück) : une gerbe jaillit de la fente et les
-         * points gagnés s'envolent vers la jauge. Rien en animations réduites.
+         * points gagnés s'envolent vers le combo ; puis la jauge des cartes
+         * rares répond, de [promisAvant] à ce que la manche promet désormais.
+         * En animations réduites, seul son niveau change, d'un coup.
          */
-        private fun recompenser(points: Int) {
+        private fun recompenser(points: Int, promisAvant: Int) {
             val ctx = context ?: return
-            if (Pochette.animationsReduites(ctx)) return
+            val promis = pointsPromis(ctx)
+            if (Pochette.animationsReduites(ctx)) {
+                tube.promettre(promis, anime = false)
+                return
+            }
             val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            val manche = round
             fente.post {
                 if (!isAdded) return@post
                 val boite = boiteDeLaFente() ?: return@post
@@ -11929,7 +11987,10 @@ class SettingsActivity : AppCompatActivity() {
                     hote, boite.centerX(), boite.centerY(),
                     com.example.kreyolkeyboard.table.Gerbe.couleursJuste(couleurJeu)
                 )
-                if (points > 0) com.example.kreyolkeyboard.table.Gerbe.envoler(hote, "+$points", boite, jaugeCombo.vuePoints)
+                // L'un après l'autre : d'abord les points, ensuite la jauge.
+                com.example.kreyolkeyboard.table.Gerbe.envoler(hote, "+$points", boite, jaugeCombo.vuePoints) {
+                    if (round === manche) avancerLaJauge(hote, boite, promisAvant, promis)
+                }
             }
         }
 
@@ -11967,6 +12028,7 @@ class SettingsActivity : AppCompatActivity() {
                 return
             }
             memoire.perles[questionIndex] = com.example.kreyolkeyboard.table.Perles.Etat.JUSTE
+            val promisAvant = pointsPromis(requireContext())
             score++
             tvScore.text = "$score / ${round.size}"
             encarter(choix.texte, question.nombre)
@@ -11977,7 +12039,7 @@ class SettingsActivity : AppCompatActivity() {
             view?.let { Sensations.jouer(it, geste, (combo.serie - 1).toFloat()) }
 
             montrerVerdict(position)
-            recompenser(combo.points - pointsAvant)
+            recompenser(combo.points - pointsAvant, promisAvant)
             majJoker()
             programmerAvance()
         }
@@ -12198,6 +12260,8 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun montrerLeBilan() {
+            tube.relacher()
+            tube.promettre(0, anime = false)
             val total = round.size
             val message = when {
                 score == total -> getString(R.string.score_sans_faute, score, total)
@@ -12239,6 +12303,8 @@ class SettingsActivity : AppCompatActivity() {
                 // La sarcelle du jeu sur un dialogue clair (6,61:1), une
                 // sarcelle pâle sur un dialogue sombre (5,39:1 sur #424242).
                 relireCouleurs = couleurJeu to Color.parseColor("#80CBC4"),
+                gain = memoire.gain,
+                gainNiveau = getString(difficulty.label),
                 rejouer = { startNewRound() }
             )
         }
@@ -16251,7 +16317,9 @@ class SettingsActivity : AppCompatActivity() {
             Jeu("🔡", "Wuertplaz", R.string.sa_casez_les_mots_donnes_dans,
                 "#00796B") { ChasseCroiseFragment() },
             Jeu("🧵", "Fuedem", R.string.fuedem_resume,
-                "#455A64") { com.example.kreyolkeyboard.fuedem.FuedemFragment() }
+                "#455A64") { com.example.kreyolkeyboard.fuedem.FuedemFragment() },
+            Jeu("🎧", "Sazmix", R.string.sazmix_resume,
+                "#6D6A00") { com.example.kreyolkeyboard.sazmix.SazmixFragment() }
         )
 
         /**
@@ -16389,9 +16457,9 @@ class SettingsActivity : AppCompatActivity() {
             // poussé les derniers hors de l'écran, là où on ne les découvre
             // plus. Un nombre impair de jeux laisse le dernier occuper toute
             // la ligne — c'est voulu, il est ainsi le plus visible.
-            // Trois sur une tablette couchée, pour neuf cartes : à quatre, la
+            // Cinq sur une tablette couchée, pour dix cartes : à trois, la
             // dernière resterait seule et prendrait l'écran entier.
-            val parLigne = if (DeuxColonnes.actives(activity)) 3 else 2
+            val parLigne = if (DeuxColonnes.actives(activity)) 5 else 2
             jeux.chunked(parLigne).forEach { paire ->
                 colonne.addView(LinearLayout(activity).apply {
                     orientation = LinearLayout.HORIZONTAL

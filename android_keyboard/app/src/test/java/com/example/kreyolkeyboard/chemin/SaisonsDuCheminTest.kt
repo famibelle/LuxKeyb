@@ -114,7 +114,11 @@ class SaisonsDuCheminTest {
         for ((mois, nom) in listOf(1 to "hiver", 4 to "printemps", 7 to "été", 10 to "automne")) {
             leJour(mois, 15)
             val (_, image) = carte(15)
-            val dominante = teintes(image).maxByOrNull { it.value }!!.key
+            // La forêt, et elle seule : l'eau est du même bleu toute l'année,
+            // et le sol pâle ne change presque pas du printemps à l'été. À ce
+            // niveau, le Stauséi et ses rives prennent plus d'écran qu'elle.
+            val dominante = teintes(image).filterKeys { !proches(it, EAU) && !pale(it) }
+                .maxByOrNull { it.value }!!.key
             assertTrue(
                 "$nom : la carte a la même dominante qu'une saison déjà vue",
                 vus.none { proches(it, dominante) }
@@ -134,6 +138,10 @@ class SaisonsDuCheminTest {
         }
         assertTrue("l'automne n'a que $rouxDAutomne famille(s) de roux", rouxDAutomne >= 3)
     }
+
+    private val EAU = Color.parseColor("#9BC3D9")
+
+    private fun pale(c: Int) = minOf(Color.red(c), Color.green(c), Color.blue(c)) > 200
 
     private fun proches(a: Int, b: Int): Boolean =
         kotlin.math.abs(Color.red(a) - Color.red(b)) < 12 &&

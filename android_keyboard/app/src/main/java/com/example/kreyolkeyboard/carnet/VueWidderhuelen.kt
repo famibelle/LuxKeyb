@@ -56,6 +56,14 @@ import kotlin.math.hypot
  * 23.0.0, les boîtes 2 et plus faisaient taper le mot sur un pavé, dans la
  * phrase du LOD trouée : c'est retiré, la révision reste une flashcard.
  *
+ * ## À l'écoute
+ *
+ * Le 🔊 de l'en-tête remplace le mot écrit par son enregistrement : on le
+ * touche, on entend le mot, on cherche son sens. Le son ne part qu'au toucher,
+ * jamais tout seul : la politique de confidentialité promet que lod.lu n'est
+ * contacté qu'à ce moment-là. Une carte sans son, ou sans réseau pour le
+ * chercher, garde son mot écrit : la révision ne dépend jamais d'une connexion.
+ *
  * La carte révélée est celle du carnet ([CarteCarnet.complete]), pas un recto
  * écrit pour l'occasion. C'est la même carte que le joueur a gagnée, avec sa
  * glose, sa phrase, sa famille et sa rareté : la révision montre la
@@ -72,7 +80,9 @@ class VueWidderhuelen(
      * La session à poursuivre. Neuve par défaut ; après une rotation, celle
      * que l'écran gardait, pour reprendre à la même carte et au même score.
      */
-    private val session: SessionWidderhuelen = SessionWidderhuelen(paquet)
+    private val session: SessionWidderhuelen = SessionWidderhuelen(paquet),
+    /** Forme → article du LOD qui la prononce. Une forme absente n'a pas de son. */
+    private val sons: Map<String, String> = emptyMap()
 ) {
 
     private val ctx: Context = hote.context
@@ -103,6 +113,11 @@ class VueWidderhuelen(
         orientation = LinearLayout.VERTICAL
     }
     private lateinit var tvProgres: TextView
+
+    private val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    /** Le mot s'entend au lieu de se lire. Gardé d'une session à l'autre. */
+    private var aLEcoute = prefs.getBoolean(CLE_ECOUTE, false)
 
     private var dos: DosRevision? = null
 
@@ -180,6 +195,7 @@ class VueWidderhuelen(
     }
 
     private fun fermer() {
+        FicheComplete.couperLeSon()
         racine.animate().alpha(0f).setDuration(160).withEndAction {
             hote.removeView(racine)
             surFin()
@@ -204,6 +220,7 @@ class VueWidderhuelen(
             textSize = 14f
             setTextColor(0xFFE8E0FF.toInt())
         }
+        if (sons.isNotEmpty()) addView(interrupteurEcoute())
         addView(tvProgres)
         addView(TextView(ctx).apply {
             text = "✕"
@@ -215,6 +232,34 @@ class VueWidderhuelen(
             // répondue est notée à la réponse, pas au bilan.
             setOnClickListener { fermer() }
         })
+    }
+
+    /** Le 🔊 de l'en-tête : plein quand les mots s'entendent, effacé quand ils se lisent. */
+    private fun interrupteurEcoute() = TextView(ctx).apply {
+        text = "🔊"
+        textSize = 18f
+        gravity = Gravity.CENTER
+        contentDescription = ctx.getString(R.string.fiche_ecouter)
+        layoutParams = LinearLayout.LayoutParams(dp(48f), dp(36f)).apply { rightMargin = dp(10f) }
+        fun peindre() {
+            isSelected = aLEcoute
+            alpha = if (aLEcoute) 1f else 0.55f
+            background = GradientDrawable().apply {
+                cornerRadius = 18f * d
+                if (aLEcoute) setColor(Color.WHITE) else setStroke(dp(1.5f), Color.WHITE)
+            }
+        }
+        peindre()
+        setOnClickListener {
+            aLEcoute = !aLEcoute
+            prefs.edit().putBoolean(CLE_ECOUTE, aLEcoute).apply()
+            peindre()
+            // Une carte déjà retournée reste telle quelle : le choix vaut pour la suivante.
+            if (dos != null) {
+                FicheComplete.couperLeSon()
+                afficherQuestion()
+            }
+        }
     }
 
     // ------------------------------------------------------------------ états
@@ -234,8 +279,10 @@ class VueWidderhuelen(
         )
         // Le mot ne prend **pas** la couleur de son jeu : sur un dos, elle
         // trahirait la provenance de la carte, et le paquet mélange les sept.
+        val son = sons[q.mot]?.takeIf { aLEcoute && FicheComplete.motAudible(ctx, it) }
         carton.posee(
-            bloc(q.mot, 32f, ENCRE, gras = true).apply { maxLines = 2 },
+            if (son != null) enonceSonore(q, son)
+            else bloc(q.mot, 32f, ENCRE, gras = true).apply { maxLines = 2 },
             Ornement.ENONCE_DOS
         )
 
@@ -257,6 +304,34 @@ class VueWidderhuelen(
         bas.addView(bouton(ctx.getString(R.string.revision_retourner), Carnet.COULEUR) { retourner() })
         retournementAuPouce(carton, retourner)
     }
+
+    /**
+     * L'énoncé à l'oreille : un grand 🔊 à la place du mot. Si le son ne vient
+     * pas, le mot s'écrit à sa place, et la question reste possible.
+     */
+    @SuppressLint("ClickableViewAccessibility")
+    private fun enonceSonore(q: QuestionRevision, idLod: String): TextView =
+        bloc("🔊", 72f, ENCRE, gras = false).apply {
+            contentDescription = ctx.getString(R.string.fiche_ecouter)
+            // Comme le carton : sans cela, le pager des onglets prend le geste.
+            setOnTouchListener { v, e ->
+                if (e.actionMasked == MotionEvent.ACTION_DOWN) v.parent?.requestDisallowInterceptTouchEvent(true)
+                false
+            }
+            setOnClickListener {
+                FicheComplete.jouerMot(ctx, idLod, this) {
+                    setOnClickListener(null)
+                    isClickable = false
+                    alpha = 1f
+                    contentDescription = null
+                    text = q.mot
+                    setTypeface(null, Typeface.BOLD)
+                    maxLines = 2
+                    tag = floatArrayOf(32f, 0f)
+                    requestLayout()
+                }
+            }
+        }
 
     /**
      * Le retournement au pouce, sur le carton lui-même.
@@ -336,6 +411,8 @@ class VueWidderhuelen(
                             width = 0; weight = 1f; rightMargin = dp(6f)
                         }
                     })
+                    // Entre les deux, et non au-dessus : la scène garde sa hauteur.
+                    sons[q.mot]?.let { addView(reecouter(it)) }
                     addView(bouton(ctx.getString(R.string.revision_je_savais), 0xFF2E7D32.toInt()) { noter(q, Verdict.EXACT) }.apply {
                         (layoutParams as LinearLayout.LayoutParams).apply {
                             width = 0; weight = 1f; leftMargin = dp(6f)
@@ -413,6 +490,7 @@ class VueWidderhuelen(
         // Deux notes qui montent, ou une note seule : jamais un buzzer, jamais
         // une chute. Celui qui révise se trompe la moitié du temps par
         // construction, le son ne doit pas le lui reprocher.
+        FicheComplete.couperLeSon()
         val acquise = session.repondre(verdict == Verdict.EXACT) && surNotation(q.mot, verdict)
         Sensations.jouer(
             scene,
@@ -587,7 +665,26 @@ class VueWidderhuelen(
         setOnClickListener { if (isEnabled) action() }
     }
 
+    /** Le 🔊 d'une carte retournée : le mot s'entend, qu'on l'ait lu ou écouté. */
+    private fun reecouter(idLod: String) = TextView(ctx).apply {
+        layoutParams = LinearLayout.LayoutParams(dp(52f), LinearLayout.LayoutParams.MATCH_PARENT)
+        text = "🔊"
+        textSize = 17f
+        gravity = Gravity.CENTER
+        contentDescription = ctx.getString(R.string.fiche_ecouter)
+        background = GradientDrawable().apply {
+            cornerRadius = 24f * d
+            setColor(Color.WHITE)
+            setStroke(dp(1.5f), Carnet.COULEUR)
+        }
+        alpha = if (FicheComplete.motAudible(ctx, idLod)) 1f else 0.35f
+        setOnClickListener { FicheComplete.jouerMot(ctx, idLod, this) }
+    }
+
     private companion object {
+        const val PREFS = "revision"
+        const val CLE_ECOUTE = "a_l_ecoute"
+
         const val ENCRE = 0xFF1B1610.toInt()
 
         /** La part de la largeur de la carte qu'un balayage doit parcourir. */

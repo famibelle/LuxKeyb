@@ -257,7 +257,7 @@ pela Internet.
   </figure>
 </div>
 
-Depois, as cartas voltam sozinhas, através da **Caixa de Leitner**: seis
+Depois, as cartas voltam sozinhas, através da **Caixa de revisão**: seis
 compartimentos, um dia, três dias, uma semana, duas semanas, um mês, três
 meses, e a palavra fica aprendida e sai da fila. Vira a carta, dá-se uma nota e
 ela avança um compartimento ou, se não sabia, volta ao primeiro.

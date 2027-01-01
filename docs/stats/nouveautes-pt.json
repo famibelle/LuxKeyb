@@ -1,9 +1,75 @@
 {
- "genere_le": "2026-12-29",
- "derniere_version": "82.0.0",
- "derniere_date": "2026-12-29",
+ "genere_le": "2027-01-01",
+ "derniere_version": "83.0.1",
+ "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "83.0.1",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "A «Caixa de Leitner» chama-se agora «Caixa de revisão»",
+       "texte": "O nome diz logo para que serve. As suas cartas e os compartimentos não mudam."
+      },
+      {
+       "titre": "A ajuda explica o método",
+       "texte": "As cartas que sabe bem voltam cada vez menos vezes."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
+  },
+  {
+   "version": "83.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "A sua barra avança enquanto joga Zuelwuert",
+       "texte": "Por cada estrela garantida, uma gota sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo."
+      },
+      {
+       "titre": "Cada resposta certa vê-se",
+       "texte": "Entre duas estrelas, o tubo estremece e sobem bolhas."
+      },
+      {
+       "titre": "Vê de onde vêm os seus pontos",
+       "texte": "No fim do jogo, cada ponto cai gota a gota na barra, e pode ler quantos faltam para a sua próxima carta rara."
+      },
+      {
+       "titre": "Uma barra cheia é para saborear",
+       "texte": "Fica cheia até o seu pacote se abrir."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+     "alt": "Animação de Zuelwuert, em francês, com o pequeno tubo em grande plano à direita. 1. Quinta resposta certa: uma gota azul sobe da palavra até ao tubo, e o nível sobe em azul-claro. 2. Sexta resposta certa: o tubo estremece e sobem bolhas. 3. O fim do jogo, 9 em 10 e duas estrelas: três gotas caem uma a uma na barra, e o texto passa de «Faltam 8 pontos para uma carta rara» a «Faltam 5 pontos».",
+     "legende": "Uma gota por cada estrela, depois uma gota por cada ponto no fim do jogo."
+    }
+   ],
+   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+   "image_alt": "Animação de Zuelwuert, em francês, com o pequeno tubo em grande plano à direita. 1. Quinta resposta certa: uma gota azul sobe da palavra até ao tubo, e o nível sobe em azul-claro. 2. Sexta resposta certa: o tubo estremece e sobem bolhas. 3. O fim do jogo, 9 em 10 e duas estrelas: três gotas caem uma a uma na barra, e o texto passa de «Faltam 8 pontos para uma carta rara» a «Faltam 5 pontos».",
+   "image_legende": "Uma gota por cada estrela, depois uma gota por cada ponto no fim do jogo.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
+  },
   {
    "version": "82.0.0",
    "date": "2026-12-29",
@@ -191,90 +257,6 @@
    "image_alt": "Três ecrãs lado a lado. 1. O fim de um jogo de Fuedem, três estrelas e uma barra quase cheia: « Faltam 3 pontos para uma carta rara ». 2. Um pacote aberto numa carta rara com moldura de prata, Monolog, monólogo. 3. Um pacote aberto numa carta muito rara com moldura de ouro, Skrupel, escrúpulo.",
    "image_legende": "A barra enche-se a cada jogo, depois a carta rara chega no seu pacote.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
-  },
-  {
-   "version": "80.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Fuedem: « Fácil » já não pede palavras raras",
-       "texte": "Quase todas as palavras a encontrar são as que se aprendem primeiro, e algumas palavras do dia a dia completam a ardósia."
-      },
-      {
-       "titre": "Fuedem tem agora três verdadeiros níveis",
-       "texte": "« Normal » abre-se às palavras do dia a dia, e « Difícil » é o único a pedir palavras raras."
-      },
-      {
-       "titre": "Uma ardósia de seis letras pode aparecer em « Fácil »",
-       "texte": "Permite esconder mais palavras que conhece."
-      },
-      {
-       "titre": "O que encontra conta sempre",
-       "texte": "Se ligar uma palavra rara que não era pedida, ela entra na mesma na sua coleção."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
-     "alt": "Três ecrãs de Fuedem lado a lado, quase terminados: falta a palavra mais comprida. 1. Em Fácil, seis letras na ardósia; och, Ochs e Sonn estão encontradas. 2. Em Normal, seis letras; rau, aner, Raum e Mauer estão encontradas. 3. Em Difícil, sete letras; rar, Rent, Tape, Trap e Pater estão encontradas.",
-     "legende": "Fuedem em Fácil, Normal e Difícil. Consegue encontrar a última palavra de cada ardósia?"
-    }
-   ],
-   "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
-   "image_alt": "Três ecrãs de Fuedem lado a lado, quase terminados: falta a palavra mais comprida. 1. Em Fácil, seis letras na ardósia; och, Ochs e Sonn estão encontradas. 2. Em Normal, seis letras; rau, aner, Raum e Mauer estão encontradas. 3. Em Difícil, sete letras; rar, Rent, Tape, Trap e Pater estão encontradas.",
-   "image_legende": "Fuedem em Fácil, Normal e Difícil. Consegue encontrar a última palavra de cada ardósia?",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
-  },
-  {
-   "version": "79.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Kräizwuert e Wuertplaz: « Fácil » é mesmo fácil",
-       "texte": "Cerca de oito em cada dez palavras são as que se aprendem primeiro."
-      },
-      {
-       "titre": "Nestes dois jogos, cada nível prepara o seguinte",
-       "texte": "« Normal » junta as palavras do dia a dia, « Difícil » guarda algumas palavras simples e acrescenta outras mais raras."
-      },
-      {
-       "titre": "As suas cartas raras ganham-se em « Difícil »",
-       "texte": "É aí que agora se escondem."
-      },
-      {
-       "titre": "Os outros jogos não mudam",
-       "texte": "Encontra neles as mesmas palavras que antes."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
-     "alt": "Três ecrãs de Wuertplaz lado a lado, cada um com uma grelha vazia e a lista das palavras a colocar. 1. Em Fácil, sete palavras, entre elas Bus, Kand e kleng. 2. Em Normal, dez palavras, entre elas Schal, Gare e Taxi. 3. Em Difícil, treze palavras, entre elas Geld, mas também Gilet, Tratt e Lira.",
-     "legende": "Wuertplaz em Fácil, Normal e Difícil."
-    }
-   ],
-   "image": "Screenshots/lux_wuertplaz_niveaux_7900.webp",
-   "image_alt": "Três ecrãs de Wuertplaz lado a lado, cada um com uma grelha vazia e a lista das palavras a colocar. 1. Em Fácil, sete palavras, entre elas Bus, Kand e kleng. 2. Em Normal, dez palavras, entre elas Schal, Gare e Taxi. 3. Em Difícil, treze palavras, entre elas Geld, mas também Gilet, Tratt e Lira.",
-   "image_legende": "Wuertplaz em Fácil, Normal e Difícil.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v79.0.0"
   }
  ]
 }

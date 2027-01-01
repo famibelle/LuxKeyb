@@ -1,4 +1,4 @@
-"""Le jardin et ses bêtes en papier découpé : f(x, y, taille), centrés. Même dessin que manger.py. Jamais d'yeux sur les bêtes."""
+"""Le jardin et ses animaux en papier découpé : f(x, y, taille), centrés. Même dessin que manger.py. Jamais d'yeux sur les animaux."""
 import math
 from manger import objet, reflet
 from personnages import pose, plat, fil

@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "83.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+        "alt": "Animation de Zuelwuert, avec le petit tube en gros plan à droite. 1. Cinquième bonne réponse : une goutte bleue monte du mot jusqu’au tube, et son niveau monte en bleu clair. 2. Sixième bonne réponse : le tube frémit et des bulles montent. 3. Le bilan, 9 sur 10 et deux étoiles : trois gouttes tombent une à une dans la jauge, et le texte passe de « Encore 8 points avant une carte rare » à « Encore 5 points ».",
+        "legende": "Une goutte à chaque étoile, puis une goutte par point à la fin de la partie."
+      }
+    ]
+  },
   "82.0.0": {
     "images": [
       {
@@ -104,7 +113,7 @@
       {
         "image": "Screenshots/lux_chemin_faune_7810.webp",
         "alt": "À gauche, la carte du voyage dans une forêt dense : le sentier clair serpente entre des arbres dont les houppiers se touchent, les étapes 2 à 6 portent leurs étoiles, une rivière descend à droite, et une buse plane près de l'étape 3. À droite, cinq gros plans : une buse aux ailes largement ouvertes, un martin-pêcheur bleu au long bec, une demoiselle verte aux ailes bleutées près d'un pont, un machaon jaune bordé de noir, une hirondelle bleu nuit à la queue fourchue.",
-        "legende": "Chaque région a sa bête, et la forêt s'est refermée."
+        "legende": "Chaque région a son animal, et la forêt s'est refermée."
       }
     ]
   },

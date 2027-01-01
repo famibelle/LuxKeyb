@@ -26,7 +26,7 @@ pages.append(couverture(('#FFC72E', '#C41627', '#3A1A08'), 'Enfants', 'Le magazi
 
 # 2 bienvenue
 c = sol(34, 286, 17, 2) + J.herisson(34, 277, 30) + sol(76, 287, 9, 1.4) + J.pot(76, 281, 15) + J.tulipe(76, 268, 19) + sol(108, 287, 12, 2) + J.escargot(108, 280, 24) + sol(142, 288, 12, 2) + J.arrosoir(142, 275, 32, inv=True)
-pages.append(bienvenue('ansebuerg_commun', c, f"<p>Le 20 mars, c'est le printemps ! Les bourgeons s'ouvrent, les bêtes se réveillent. {ph('am Fréijoer lieft d' + chr(39) + 'Natur nees op')} Au printemps, la nature revit.</p><p><b class='mt'>Am Gaart</b>, c'est « au jardin ». Pas de jardin ? Un pot sur la fenêtre suffit !</p>",
+pages.append(bienvenue('ansebuerg_commun', c, f"<p>Le 20 mars, c'est le printemps ! Les bourgeons s'ouvrent, les animaux se réveillent. {ph('am Fréijoer lieft d' + chr(39) + 'Natur nees op')} Au printemps, la nature revit.</p><p><b class='mt'>Am Gaart</b>, c'est « au jardin ». Pas de jardin ? Un pot sur la fenêtre suffit !</p>",
     [(3, "Le labyrinthe de l'abeille", 'crayon', CIEL), (4, 'Au jardin', 'oeil', SAPIN), (6, 'La carte du numéro', 'oeil', VIOLET), (7, 'Les sept différences', 'oeil', ROUGE), (8, 'Compte dans la serre', 'crayon', SAPIN), (9, 'Six étiquettes à découper', 'ciseaux', ORANGE), (11, 'Dessine un papillon', 'crayon', BRUN),
      (12, 'Fais pousser un tournesol', 'oeil', NUIT), (13, 'À ne pas manquer', 'cartes', ROUGE), (14, 'Jo ou Nee ? Et les solutions', 'crayon', SAPIN), (15, 'Les mots croisés en images', 'crayon', CIEL), (16, 'Pour les parents, et un jeu pour toi', 'oeil', GRIS)]))
 
@@ -46,7 +46,7 @@ c += ''.join(J.tulipe(x, y, 38, c=k) for x, y, k in ((98, 229, '#E23B4E'), (115,
 c += J.tournesol(240, 170, 88) + pose(rond(318, 184, 34, 24), '#3F8F3A') + pose(rond(300, 192, 20, 16), '#4FA046') + pose(rond(340, 193, 20, 15), '#4FA046') + J.coccinelle(318, 172, 22) + ombre_(384, 189, 23) + J.herisson(384, 175, 46)
 c += ''.join(A.salade(x, y, 21) for x, y in ((234, 243), (254, 243))) + ''.join(A.carotte(x, 248, 26) for x in (288, 299, 310)) + ombre_(346, 226, 14) + J.seau(346, 212, 30) + ombre_(396, 260, 10) + J.pelle(396, 237, 46) + ombre_(346, 263, 14) + J.escargot(346, 254, 28)
 pages += imagier('Au jardin', 'Montre un dessin et dis son nom à voix haute.', c, dict(Bam=(48, 214), Nascht=(48, 128), Vull=(114, 172), Päiperlek=(156, 113), Sonn=(182, 95), Tulp=(115, 255), Géisskan=(180, 257), Sonneblumm=(240, 212), Himmelsdéierchen=(316, 184), Kéiseker=(384, 193), Eemer=(346, 228), Schëpp=(392, 261), Zalot=(244, 256), Muert=(299, 262), Schleek=(346, 266)),
-    "<b>À toi !</b> Quelle bête as-tu déjà vue en vrai ? Et quel mot est le plus long ?", f"{ph('kuck, du hues en Himmelsdéierchen um Aarm sëtzen!')}<br>Regarde, tu as une coccinelle sur le bras !")
+    "<b>À toi !</b> Quel animal as-tu déjà vu en vrai ? Et quel mot est le plus long ?", f"{ph('kuck, du hues en Himmelsdéierchen um Aarm sëtzen!')}<br>Regarde, tu as une coccinelle sur le bras !")
 
 # 6 la carte
 carte_du_numero('Rief', '(pied de) vigne', 'crossword', {3: 1})
@@ -87,7 +87,7 @@ def etiquettes(dos):
 pages.append(tete('Six étiquettes de jardin', '') + etapes(['Colorie les dessins', "Colle la feuille sur du carton fin", 'Découpe les six étiquettes', 'Plante la pointe dans la terre']) + plein(etiquettes(False))
     + boite(12, 232, 186, 38, f'<h3>Et maintenant, on plante ?</h3><p style="margin:0">{ph("ass et net nach ze kal, fir Tomaten ze setzen?")} Ne fait-il pas encore trop froid pour planter des tomates ?<br>Si ! Les tomates attendent le mois de mai. Les carottes, elles, peuvent commencer.</p>', 'enc', 'font-size:12.6pt;line-height:1.28'))
 pages.append(tete('Et au dos, en couleurs', 'Tu ne veux pas colorier ? Prends les étiquettes de ce côté.') + plein(etiquettes(True))
-    + boite(12, 232, 186, 38, f'<h3>Une bête aime trop la salade</h3><p style="margin:0">{ph("d" + chr(39) + "Schleeken hu mer déi ganz Schnëttzalot am Gaart gefriess")} Les escargots ont mangé toute ma salade !<br>{ph("de Schleek zitt d" + chr(39) + "Haren an, wann een se upéckt")} Quand on touche ses cornes, l\'escargot les rentre.</p>', 'enc', 'font-size:12.6pt;line-height:1.28'))
+    + boite(12, 232, 186, 38, f'<h3>Un animal aime trop la salade</h3><p style="margin:0">{ph("d" + chr(39) + "Schleeken hu mer déi ganz Schnëttzalot am Gaart gefriess")} Les escargots ont mangé toute ma salade !<br>{ph("de Schleek zitt d" + chr(39) + "Haren an, wann een se upéckt")} Quand on touche ses cornes, l\'escargot les rentre.</p>', 'enc', 'font-size:12.6pt;line-height:1.28'))
 
 # 11 dessin pas à pas : un papillon sur une fleur
 for a, f in (('Kierper', 'corps'), ('Kapp', 'tête'), ('Füler', 'antenne'), ('Flillek', 'aile'), ('Punkt', 'point'), ('Blumm', 'fleur')): assert f in trouve(TRAD, a)

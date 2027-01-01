@@ -171,7 +171,7 @@
     <string name="serie_niveau_a1_theme">Niveau A1 · %1$s</string>
     <string name="serie_niveau_a2">Niveau A2</string>
     <string name="serie_niveau_a2_theme">Niveau A2 · %1$s</string>
-    <string name="serie_jeux">Die acht Spiele</string>
+    <string name="serie_jeux">Die neun Spiele</string>
     <string name="serie_paysages">Die Landschaften</string>
     <string name="series_resume">%1$d von %2$d Plätzen belegt. Eine Serie ist vollständig, wenn jeder Platz seine Karte hat.</string>
     <string name="serie_progression">%1$d / %2$d</string>
@@ -222,7 +222,7 @@
     <string name="album_carte_precedente">Vorherige Karte</string>
     <string name="album_carte_suivante">Nächste Karte</string>
     <string name="carnet_vide">Die Sammlung ist leer.</string>
-    <string name="carnet_vide_explication">Jedes Wort, das Sie in einem der acht Spiele gewinnen, wird zu einer Karte und landet hier. Ein Wort finden, eines erraten, eines schreiben: Die erste Karte ist nur ein Spiel entfernt.</string>
+    <string name="carnet_vide_explication">Jedes Wort, das Sie in einem der neun Spiele gewinnen, wird zu einer Karte und landet hier. Ein Wort finden, eines erraten, eines schreiben: Die erste Karte ist nur ein Spiel entfernt.</string>
     <string name="carnet_mots_dans">%1$s in %2$s</string>
     <plurals name="mots">
         <item quantity="one">%d Wort</item>
@@ -337,7 +337,7 @@
     <string name="sa_rejouer_2">%1$s erneut spielen</string>
     <string name="sa_votre_dernier_jeu">Ihr letztes Spiel</string>
     <string name="sa_choisir_un_jeu">Ein Spiel wählen</string>
-    <string name="sa_sept_jeux_pour_apprendre_les">Acht Spiele, um Wörter zu lernen</string>
+    <string name="sa_sept_jeux_pour_apprendre_les">Neun Spiele, um Wörter zu lernen</string>
     <string name="sa_en_francais_3">auf Deutsch: %1$s</string>
     <string name="sa_fini_le_trait_rouge_sous">"🔤  Schluss mit roten Linien unter Ihren Wörtern"</string>
     <string name="sa_la_correction_orthographique_est_coupee">Die Rechtschreibprüfung ist in Android ausgeschaltet. Schalten Sie sie wieder ein, damit Ihre luxemburgischen Wörter überall erkannt werden.</string>
@@ -455,7 +455,7 @@
     <string name="sa_le_bouton_en_bas_gauche">Die Schaltfläche „123“ unten links auf der Tastatur wechselt zu Zahlen und gängigen Symbolen. Die Grundzeichensetzung (Komma, Punkt, Apostroph) bleibt direkt auf der Buchstabentastatur erreichbar.</string>
     <string name="sa_mode_chiffres_et_symboles">Zahlen- und Symbolmodus</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Wortschatzspiele</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Acht Spiele im Tab Spiller trainieren Ihr Luxemburgisch auf spielerische Weise:\n\n• 🎲 Wuertsich: die in einem Raster versteckten Wörter finden.\n• 🔤 Wuertmix: die Buchstaben eines Wortes in die richtige Reihenfolge bringen.\n• 🟩 Wuertriet: ein Wort mit 5 Buchstaben in 6 Versuchen erraten.\n• 📝 Wuertlück: einen echten Satz ergänzen, in dem ein Wort fehlt.\n• 🔢 Zuelwuert: die Zahlen von 0 bis 100 in Buchstaben schreiben.\n• 🧩 Kräizwuert: ein Kreuzworträtsel mit Hinweisen auf Deutsch.\n• 🔡 Wuertplaz: die aufgelisteten Wörter in ein leeres Raster einsetzen, ganz ohne Hinweise.\n• 🧵 Fuedem: im Kreis liegende Buchstaben zu den versteckten Wörtern verbinden.\n\nJedes gewonnene Wort kommt in Ihre Sammlung, und die 📚 Lernkartei lässt es Sie in immer längeren Abständen wiederholen, bis es sitzt.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Neun Spiele im Tab Spiller trainieren Ihr Luxemburgisch auf spielerische Weise:\n\n• 🎲 Wuertsich: die in einem Raster versteckten Wörter finden.\n• 🔤 Wuertmix: die Buchstaben eines Wortes in die richtige Reihenfolge bringen.\n• 🟩 Wuertriet: ein Wort mit 5 Buchstaben in 6 Versuchen erraten.\n• 📝 Wuertlück: einen echten Satz ergänzen, in dem ein Wort fehlt.\n• 🔢 Zuelwuert: die Zahlen von 0 bis 100 in Buchstaben schreiben.\n• 🧩 Kräizwuert: ein Kreuzworträtsel mit Hinweisen auf Deutsch.\n• 🔡 Wuertplaz: die aufgelisteten Wörter in ein leeres Raster einsetzen, ganz ohne Hinweise.\n• 🧵 Fuedem: im Kreis liegende Buchstaben zu den versteckten Wörtern verbinden.\n• 🎧 Sazmix: einen Satz anhören und dann seine Wörter in die richtige Reihenfolge bringen.\n\nJedes gewonnene Wort kommt in Ihre Sammlung, und die 📚 Lernkartei lässt es Sie in immer längeren Abständen wiederholen, bis es sitzt. Sie folgt der Leitner-Methode: Karten, die Sie gut können, kommen immer seltener wieder.</string>
     <string name="sa_les_cartes_du_carnet">🃏 Die Sammelkarten</string>
     <string name="sa_chaque_mot_gagne_dans_un">Jedes in einem Spiel gewonnene Wort wird zu einer Karte und kommt in „Mäi Carnet“ (Tab Spiller). Tippen Sie auf eine Karte, um sie groß zu öffnen; tippen Sie daneben oder wischen Sie sie nach oben oder unten weg, um sie zu schließen.\n\nDie Bilder unten erklären die Karte „Waasser“ (Wasser) Teil für Teil: Jede Nummer verweist auf die Erklärung nach dem Bild.</string>
     <string name="sa_le_haut_de_la_carte_2">Der obere Teil der Karte</string>
@@ -512,7 +512,7 @@
     <string name="titre_serie_complete">Vollständige Serie</string>
     <string name="titre_serie_complete_cond">Eine Serie vervollständigen</string>
     <string name="titre_tour_des_jeux">Rundgang durch die Spiele</string>
-    <string name="titre_tour_des_jeux_cond">Eine Karte in jedem der acht Spiele gewonnen</string>
+    <string name="titre_tour_des_jeux_cond">Eine Karte in jedem der neun Spiele gewonnen</string>
     <string name="titre_cadeau">Geschenk erhalten</string>
     <string name="titre_cadeau_cond">Eine Karte von einem anderen Handy erhalten</string>
     <string name="titre_papier">Papierkarte</string>
@@ -680,10 +680,10 @@
     <string name="sa_ecrivez_les_mots_dans_la">Schreiben Sie die Wörter anhand ihrer Bedeutung ins Raster</string>
     <string name="sa_casez_les_mots_donnes_dans">Setzen Sie die vorgegebenen Wörter ins leere Raster</string>
     <string name="sa_tous_les_jeux">"‹  Alle Spiele"</string>
-    <string name="sa_huit_facons_de_travailler_son">Neun Arten, Ihr Luxemburgisch zu trainieren. Die Lernkartei öffnet Ihre gelernten Karten. Die Wortschatzspiele geben die Übersetzung der Wörter, in dem Moment, in dem sie die Antwort nicht verrät; Zuelwuert dreht sich um das Schreiben von Zahlen, Kräizwuert ist das einzige, in dem man die Wörter selbst schreibt, und Wuertplaz das einzige, das man ohne Kenntnis der Sprache spielen kann. Alle füllen dieselbe Sammlung.</string>
+    <string name="sa_huit_facons_de_travailler_son">Zehn Arten, Ihr Luxemburgisch zu trainieren. Die Lernkartei öffnet Ihre gelernten Karten. Die Wortschatzspiele geben die Übersetzung der Wörter, in dem Moment, in dem sie die Antwort nicht verrät; Zuelwuert dreht sich um das Schreiben von Zahlen, Kräizwuert ist das einzige, in dem man die Wörter selbst schreibt, und Wuertplaz das einzige, das man ohne Kenntnis der Sprache spielen kann. Alle füllen dieselbe Sammlung.</string>
     <string name="sa_ouvrir">"Öffnen  ›"</string>
     <string name="sa_les_mots_que_vous_gagnez">Die Wörter, die Sie gewinnen, werden zu Karten.</string>
-    <string name="sa_les_sept_jeux_versent">Alle acht Spiele füllen sie.</string>
+    <string name="sa_les_sept_jeux_versent">Alle neun Spiele füllen sie.</string>
     <string name="sa_jeux">"   %1$s/%2$s Spiele"</string>
     <string name="sa_guide">"📖  Anleitung"</string>
     <string name="sa_propos">"ℹ️  Über die App"</string>
@@ -1084,7 +1084,7 @@
     <string name="visite_reglages_titre">Tastatureinstellungen</string>
     <string name="visite_reglages_texte">Tippen Sie auf das Zahnrad: Ton und Vibration der Tasten, Design, Tastenanordnung, Vorschläge. Alles wird hier eingestellt, nicht in den Einstellungen des Telefons.</string>
     <string name="visite_jeux_titre">Spiller, die Spiele</string>
-    <string name="visite_jeux_texte">Acht kleine Spiele, um luxemburgische Wörter zu lernen: Wortsuche, Kreuzworträtsel, Lückensätze, Zahlen… Tippen Sie auf ein Spiel, um es zu spielen.</string>
+    <string name="visite_jeux_texte">Neun kleine Spiele, um luxemburgische Wörter zu lernen: Wortsuche, Kreuzworträtsel, Lückensätze, Zahlen… Tippen Sie auf ein Spiel, um es zu spielen.</string>
     <string name="visite_carnet_titre">Mäi Carnet, Ihre Karten</string>
     <string name="visite_carnet_texte">Jedes Wort, das Sie in einem Spiel finden, wird eine Karte und kommt hierher. Tippen Sie auf „Öffnen“: Dort wartet ein Rundgang durch die Karten auf Sie.</string>
     <string name="visite_dico_titre">Wierderbuch, das Wörterbuch</string>
@@ -1214,6 +1214,11 @@
     <string name="chemin_mini">Die ganze Reise</string>
     <string name="chemin_mini_ici">Zurück zur aktuellen Etappe</string>
     <string name="chemin_trouvailles">Versteckte Karten: %1$d von %2$d gefunden</string>
+    <string name="chemin_ciel_vers_jour">Karte auf Tagmodus umstellen</string>
+    <string name="chemin_ciel_vers_nuit">Karte auf Nachtmodus umstellen</string>
+    <string name="chemin_ciel_jour_jusqua">Tagmodus bis %1$s</string>
+    <string name="chemin_ciel_nuit_jusqua">Nachtmodus bis %1$s</string>
+    <string name="chemin_ciel_heure">Die Karte richtet sich wieder nach der Uhrzeit</string>
     <string name="chemin_progres">Level %1$d von %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Level quer durchs Land, eine Region pro Welt.</string>
     <string name="chemin_retour">‹  Meine Reise</string>
@@ -1257,6 +1262,17 @@
     <string name="reveil_note_bas_activer">Android zeigt dann eine Warnung: Sie ist für alle Tastaturen gleich.</string>
     <string name="reveil_action_activer">Aktivieren</string>
     <string name="sa_configuration_du_clavier">Tastatur einrichten</string>
+
+    <!-- Sazmix : une phrase écoutée, à remettre dans l'ordre. -->
+    <string name="sazmix_resume">Hören Sie einen Satz und ordnen Sie seine Wörter</string>
+    <string name="sazmix_regles">Hören Sie den Satz und tippen Sie dann seine Wörter nacheinander an: Sie reihen sich von links nach rechts auf. Tippen Sie ein gelegtes Wort an, um es zurückzunehmen.\n\nSind alle Plätze besetzt, prüft sich der Satz von selbst. Die orangen Wörter sind nicht an ihrem Platz: Nehmen Sie sie zurück und versuchen Sie es noch einmal. Ein Fehler kostet nichts, aber nur ein Satz, der beim ersten Versuch stimmt, zählt für das Ergebnis und die Sterne.\n\nDas erste Wort hat seinen Großbuchstaben verloren, um sich nicht zu verraten. Substantive behalten ihren.\n\nDie Aufnahmen sind nicht in der App: Sie kommen aus dem Wörterbuch lod.lu, wenn Sie auf 🔊 tippen. Ohne Verbindung tritt die Übersetzung an ihre Stelle, und das Spiel geht weiter.\n\nJeder zusammengesetzte Satz bringt eines seiner Wörter in Ihre Sammlung.\n\n„Saz“ bedeutet „Satz“.</string>
+    <string name="sazmix_consigne">Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge.</string>
+    <string name="sazmix_consigne_sans_son">Bringen Sie die Wörter anhand der Übersetzung in die richtige Reihenfolge.</string>
+    <string name="sazmix_progression">Satz %1$d / %2$d</string>
+    <string name="sazmix_bravo">Bravo, das ist der richtige Satz!</string>
+    <string name="sazmix_presque">Fast: Die orangen Wörter sind nicht an ihrem Platz.</string>
+    <string name="sazmix_place_libre">Freier Platz</string>
+    <string name="sazmix_bilan_essais">%1$d von %2$d beim ersten Versuch, und alle zusammengesetzt.</string>
 
     <!-- Fuedem : des lettres en rond, reliées d'un trait. -->
     <string name="fuedem_resume">Verbinden Sie die Buchstaben zu den versteckten Wörtern</string>
@@ -1305,4 +1321,9 @@
     <string name="pochette_grace_a_la_jauge">Dank Ihrer Anzeige gewonnen</string>
     <string name="jauge_regle">Jedes beendete Spiel füllt die Anzeige, egal auf welcher Stufe:\n\n• Leicht: 1 Punkt pro Stern\n• Normal: 1 Punkt pro Stern, plus 1\n• Schwer: 2 Punkte pro Stern\n• Wuertsich: 1, 2 oder 3 Punkte pro fertigem Raster, je nach Stufe\n• Ein in der Lernkartei gelerntes Wort: 2 Punkte\n\nAlle %1$d Punkte ist die Überraschungskarte in Ihrem Päckchen eine seltene Karte. Jedes %2$d. Mal ist sie sehr selten.\n\nDie Anzeige sinkt nie, auch wenn Sie eine Weile nicht spielen. Sie nimmt bis zu %3$d Punkte am Tag auf.</string>
     <string name="jauge_du_jour">Punkte heute: %1$d von %2$d.</string>
+    <plurals name="jauge_gain">
+        <item quantity="one">+%1$d Punkt</item>
+        <item quantity="other">+%1$d Punkte</item>
+    </plurals>
+    <string name="jauge_reprend_demain">Die Anzeige füllt sich morgen weiter.</string>
 </resources>
