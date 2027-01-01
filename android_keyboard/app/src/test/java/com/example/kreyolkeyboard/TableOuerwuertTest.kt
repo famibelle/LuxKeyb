@@ -211,6 +211,8 @@ class TableOuerwuertTest {
         assertEquals("🔊 Écouter la phrase", bouton.text.toString())
     }
 
+    private fun laVoixCommence() { memoire.ecoutee = true; appeler("peindreLeSon"); attendre(600) }
+
     private fun jouerJuste() = memoire.chantier!!.phrase.mots.forEach { toucher(it) }
 
     @Test
@@ -364,7 +366,9 @@ class TableOuerwuertTest {
             memoire.rang = i
             appeler("ouvrirLaPhrase")
             attendre(100)
-            assertEquals(9, enfants("choix").size)
+            assertTrue("les mots attendent la voix", enfants("choix").all { (it as Button).text == "?" })
+            laVoixCommence()
+            assertEquals("neuf mots et l'intrus", 10, enfants("choix").size)
             (enfants("choix") + enfants("ligne")).forEach {
                 assertTrue("déborde : ${memoire.phrases[i].mots}", it.left >= 0 && it.right <= (it.parent as View).width)
             }
@@ -432,6 +436,85 @@ class TableOuerwuertTest {
         attendre(2_000)
         assertEquals(0, Carnet.taille(ctx))
         assertTrue((ShadowDialog.getLatestDialog() as AlertDialog).isShowing)
+    }
+
+    /** Facile : les mots se lisent tout de suite, et la traduction s'affiche sans rien coûter. */
+    @Test
+    fun enFacileLaTraductionSeDemande() {
+        ouvrir(); poserLesPhrases()
+        assertEquals(View.VISIBLE, champ<View>("btnTraduction").visibility)
+        assertTrue("48 dp au moins", champ<View>("btnTraduction").height >= 96)
+        capturer("P_facile")
+        champ<View>("btnTraduction").performClick(); attendre(50)
+        assertEquals(View.VISIBLE, champ<View>("panneauTraduction").visibility)
+        assertEquals(View.GONE, champ<View>("btnTraduction").visibility)
+        capturer("Q_facile_traduction")
+        jouerJuste()
+        assertEquals(1, memoire.score)
+        champ<View>("btnSuite").performClick(); attendre(50)
+        assertEquals("à redemander", View.GONE, champ<View>("panneauTraduction").visibility)
+    }
+
+    /** Normal : rien à lire avant d'avoir écouté, et rien ne se recache ensuite. */
+    @Test
+    fun enNormalLesMotsAttendentLaVoix() {
+        ouvrir(); memoire.difficulte = CrosswordDifficulty.NORMALE; poserLesPhrases()
+        appeler("marquerLeNiveau")
+        assertEquals(View.GONE, champ<View>("btnTraduction").visibility)
+        val dos = enfants("choix")
+        assertEquals(7, dos.size)
+        assertEquals("leur largeur ne dit rien", 1, dos.map { it.width }.toSet().size)
+        capturer("R_normal_cache")
+        dos[0].performClick(); attendre(50)
+        assertEquals("rien ne se pose", 0, memoire.chantier!!.posees.count { it != null })
+        assertEquals("Touchez d'abord 🔊 pour écouter la phrase.", texte("tvMessage"))
+        laVoixCommence()
+        assertEquals("", texte("tvMessage"))
+        assertEquals(1f, enfants("choix").last().scaleX, 0f)
+        capturer("S_normal_montre")
+        toucher("mir")
+        appeler("couperLeSon"); memoire.ecoutee = false; appeler("peindre")
+        assertEquals("vus une fois, ils restent", 6, enfants("choix").count { it.visibility == View.VISIBLE && (it as Button).text != "?" })
+    }
+
+    /** « Passer » marche aussi avant d'avoir écouté. */
+    @Test
+    fun onPasseUnePhraseSansLEcouter() {
+        ouvrir(); memoire.difficulte = CrosswordDifficulty.NORMALE; poserLesPhrases()
+        champ<View>("btnPasser").performClick(); attendre(50)
+        assertEquals("Mir", (enfants("ligne")[0] as Button).text)
+        champ<View>("btnSuite").performClick(); attendre(50)
+        assertEquals("la suivante se cache", "?", (enfants("choix")[0] as Button).text)
+    }
+
+    /** Le son ne vient pas, ou le réseau tombe : les mots se montrent, avec la traduction. */
+    @Test
+    fun sansVoixLesMotsSeMontrent() {
+        ouvrir(); memoire.difficulte = CrosswordDifficulty.NORMALE; poserLesPhrases()
+        couperLeReseau()
+        champ<View>("btnEcouter").performClick(); attendre(600)
+        assertEquals(View.VISIBLE, champ<View>("panneauTraduction").visibility)
+        jouerJuste()
+        assertEquals(1, memoire.score)
+    }
+
+    /** Difficile : l'intrus se pose, se signale, et se remplace. */
+    @Test
+    fun enDifficileUnMotEstEnTrop() {
+        ouvrir(); memoire.difficulte = CrosswordDifficulty.DIFFICILE; poserLesPhrases()
+        memoire.phrases = memoire.phrases.map { it.copy(intrus = "Kaffi", melange = listOf(4, 1, 7, 6, 0, 3, 5, 2)) }
+        appeler("marquerLeNiveau"); appeler("ouvrirLaPhrase"); attendre(100)
+        assertEquals(8, enfants("choix").size)
+        laVoixCommence()
+        assertEquals("Écoutez la phrase, puis remettez ses mots dans l'ordre. Un mot est en trop : laissez-le de côté.",
+            texte("tvConsigne").replace('\u00a0', ' '))
+        capturer("T_difficile")
+        listOf("mir", "schwätzen", "haut", "iwwer", "deng", "nei", "Kaffi").forEach { toucher(it) }
+        assertEquals(setOf(6), memoire.chantier!!.malPlacees)
+        capturer("U_difficile_presque")
+        glisser(tuile("choix", "Aarbecht"), centre(enfants("ligne")[6]))
+        assertTrue(memoire.chantier!!.juste)
+        assertEquals("après une faute", 0, memoire.score)
     }
 
     /** « haut » répond à « Aujourd'hui », deux mots au découpage ; « de » n'a pas d'équivalent. */

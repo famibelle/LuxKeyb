@@ -5,19 +5,19 @@
       "section": "nouveautes",
       "fr": {
         "titre": "Ouerwuert vous montre qui dit quoi",
-        "texte": "une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans la traduction. Touchez un mot français, et le mot luxembourgeois s'éclaire à son tour. Les mots se répondent quand l'application est en français, en luxembourgeois ou en portugais."
+        "texte": "une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans la traduction. Touchez un mot de la traduction, et le mot luxembourgeois s'éclaire à son tour. Les mots se répondent en français, en allemand et en anglais."
       },
       "en": {
         "titre": "Ouerwuert shows you which word is which",
-        "texte": "Once you have found the sentence, tap a word: its match lights up in the French translation, and the other way round. This works when the app is in French, Luxembourgish or Portuguese."
+        "texte": "Once you have found the sentence, tap a word: its match lights up in the translation, and the other way round. This works in English, French and German."
       },
       "de": {
         "titre": "Ouerwuert zeigt, welches Wort was bedeutet",
-        "texte": "Haben Sie den Satz gefunden, tippen Sie auf ein Wort: Seine Entsprechung leuchtet in der französischen Übersetzung auf, und umgekehrt. Das geht, wenn die App auf Französisch, Luxemburgisch oder Portugiesisch eingestellt ist."
+        "texte": "Haben Sie den Satz gefunden, tippen Sie auf ein Wort: Seine Entsprechung leuchtet in der Übersetzung auf, und umgekehrt. Das geht auf Deutsch, Französisch und Englisch."
       },
       "pt": {
         "titre": "O Ouerwuert mostra que palavra diz o quê",
-        "texte": "Depois de encontrar a frase, toque numa palavra: a equivalente ilumina-se na tradução francesa, e vice-versa. Funciona quando a aplicação está em francês, luxemburguês ou português."
+        "texte": "Depois de encontrar a frase, toque numa palavra: a equivalente ilumina-se na tradução francesa, e vice-versa. Com a aplicação em inglês ou em alemão, a tradução aparece nessa língua."
       }
     },
     {

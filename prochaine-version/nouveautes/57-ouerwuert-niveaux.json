@@ -1,0 +1,45 @@
+{
+  "branche": "main (claude/eloquent-mendel-fl4fzi)",
+  "points": [
+    {
+      "section": "nouveautes",
+      "fr": {
+        "titre": "Ouerwuert s'adapte à votre niveau",
+        "texte": "en Facile, lisez les mots et affichez la traduction avant de jouer. En Normal, les mots apparaissent quand la voix commence. En Difficile, un mot de plus se glisse parmi les autres : à vous de ne pas le poser."
+      },
+      "en": {
+        "titre": "Ouerwuert adapts to your level",
+        "texte": "In Easy, read the words and display the translation before you play. In Normal, the words appear when the voice starts. In Hard, one extra word slips in among the others: it is up to you to leave it out."
+      },
+      "de": {
+        "titre": "Ouerwuert passt sich Ihrem Niveau an",
+        "texte": "Auf Leicht lesen Sie die Wörter und zeigen die Übersetzung an, bevor Sie spielen. Auf Normal erscheinen die Wörter, sobald die Stimme beginnt. Auf Schwer mischt sich ein Wort zu viel unter die anderen: Lassen Sie es liegen."
+      },
+      "pt": {
+        "titre": "O Ouerwuert adapta-se ao seu nível",
+        "texte": "No Fácil, leia as palavras e mostre a tradução antes de jogar. No Normal, as palavras aparecem quando a voz começa. No Difícil, há uma palavra a mais entre as outras: cabe-lhe a si deixá-la de lado."
+      }
+    }
+  ],
+  "images": [
+    {
+      "image": "Screenshots/lux_ouerwuert_niveaux.webp",
+      "fr": {
+        "alt": "Trois écrans d'Ouerwuert côte à côte. 1. Facile : les mots sont lisibles sur leurs tuiles de bois, et la traduction, « Aujourd'hui, nous parlons de ton nouveau travail. », est affichée sous les places vides. 2. Normal : sept tuiles vertes portent un point d'interrogation, et la consigne dit « Écoutez la phrase : ses mots apparaîtront ensuite. » 3. Difficile, après l'écoute : huit mots pour sept places, dont « Kaffi », le mot en trop.",
+        "legende": "Facile, Normal, Difficile : trois façons de jouer."
+      },
+      "en": {
+        "alt": "Three Ouerwuert screens side by side, in French. 1. Easy: the words can be read on their wooden tiles, and the translation, meaning “Today we are talking about your new job.”, is shown below the empty places. 2. Normal: seven green tiles carry a question mark, and the instruction says to listen to the sentence, whose words will then appear. 3. Hard, after listening: eight words for seven places, including “Kaffi” (coffee), the extra word.",
+        "legende": "Easy, Normal, Hard: three ways to play."
+      },
+      "de": {
+        "alt": "Drei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Leicht: Die Wörter sind auf ihren Holzplättchen lesbar, und unter den leeren Plätzen steht die Übersetzung, auf Deutsch: Heute sprechen wir über deine neue Arbeit. 2. Normal: Sieben grüne Plättchen tragen ein Fragezeichen, und die Anweisung sagt, dass die Wörter nach dem Anhören erscheinen. 3. Schwer, nach dem Anhören: acht Wörter für sieben Plätze, darunter „Kaffi“ (Kaffee), das Wort zu viel.",
+        "legende": "Leicht, Normal, Schwer: drei Arten zu spielen."
+      },
+      "pt": {
+        "alt": "Três ecrãs do Ouerwuert lado a lado, em francês. 1. Fácil: as palavras leem-se nas suas peças de madeira, e a tradução, que significa «Hoje falamos do teu novo trabalho.», está por baixo dos lugares vazios. 2. Normal: sete peças verdes têm um ponto de interrogação, e a instrução diz que as palavras aparecem depois de ouvir a frase. 3. Difícil, depois de ouvir: oito palavras para sete lugares, entre elas «Kaffi» (café), a palavra a mais.",
+        "legende": "Fácil, Normal, Difícil: três maneiras de jogar."
+      }
+    }
+  ]
+}
