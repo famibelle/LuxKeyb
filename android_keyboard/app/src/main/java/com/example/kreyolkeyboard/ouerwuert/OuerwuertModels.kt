@@ -24,7 +24,9 @@ data class Phrase(
     /** L'enregistrement de la phrase sur lod.lu. */
     val son: String,
     /** L'ordre des tuiles sur la table. */
-    val melange: List<Int> = mots.indices.toList()
+    val melange: List<Int> = mots.indices.toList(),
+    /** Les mots qui se répondent, par langue de traduction. Une langue peut manquer. */
+    val liens: Map<String, List<Lien>> = emptyMap()
 ) {
     val niveau: CrosswordDifficulty get() = when {
         mots.size <= 7 -> CrosswordDifficulty.FACILE
@@ -78,10 +80,22 @@ object OuerwuertData {
 
     /** Toutes les phrases du jeu. Lit des actifs : hors du fil principal. */
     @Synchronized
-    fun charger(context: Context): List<Phrase> = toutes ?: ClozeData.loadQuestions(context)
-        .mapNotNull { q -> phrase(q) { TranslationDictionary.articleLod(context, it) != null } }
-        .distinctBy { it.mots }
-        .also { toutes = it }
+    fun charger(context: Context): List<Phrase> = toutes ?: run {
+        val codes = LiensDeMots.charger(context)
+        ClozeData.loadQuestions(context)
+            .mapNotNull { q -> phrase(q) { TranslationDictionary.articleLod(context, it) != null } }
+            .distinctBy { it.mots }
+            .map { relier(it, codes) }
+            .also { toutes = it }
+    }
+
+    private fun relier(p: Phrase, codes: Map<String, Map<String, String>>) = p.copy(
+        liens = codes.mapNotNull { (langue, parSon) ->
+            val code = parSon[p.son] ?: return@mapNotNull null
+            val texte = p.traductions[langue] ?: return@mapNotNull null
+            langue to LiensDeMots.lire(code, p.mots.size, LiensDeMots.morceaux(texte).size)
+        }.toMap()
+    )
 
     /**
      * Une partie : au hasard, celles qui [sEntendent] d'abord. Avec un réseau
