@@ -66,6 +66,10 @@ Les notes d'une release reprennent **toutes les sections du CHANGELOG plus réce
 
 Conséquence à garder en tête : **tout push sur `main` dont le CHANGELOG annonce une version sans tag publie cette version**. Ne pas pousser une entrée de CHANGELOG avant que la version soit prête.
 
+### Quand lod.lu, data.public.lu ou Hugging Face est en panne
+
+Rien à faire (depuis le 1er janvier 2027) : le build essaie d'abord de télécharger toutes ses sources (`Dictionnaires/precharger_sources.py`). S'il en manque une, il prend les données du dépôt, toutes ensemble, saute le banc de frappes, et le dit dans un avertissement « Données du dépôt » en tête du run. Le signaler à Medhi, puisque la version n'a pas de données fraîches. Ne plus inscrire de version à la main dans le workflow. Une erreur de nos scripts, elle, fait toujours échouer le build.
+
 ### Suivre le build
 
 Lancer en arrière-plan et être prévenu à la fin (le run met une quinzaine de minutes) :
