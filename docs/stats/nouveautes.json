@@ -1,9 +1,33 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.0.0",
+ "derniere_version": "83.0.1",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "83.0.1",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "La « Boîte de Leitner » s'appelle maintenant « Boîte de révision »",
+       "texte": "Son nom dit tout de suite à quoi elle sert. Vos cartes et vos casiers ne changent pas."
+      },
+      {
+       "titre": "L'aide explique la méthode",
+       "texte": "Les cartes que vous savez bien reviennent de moins en moins souvent."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
+  },
   {
    "version": "83.0.0",
    "date": "2027-01-01",
@@ -233,48 +257,6 @@
    "image_alt": "Trois écrans côte à côte. 1. La fin d'une partie de Fuedem, trois étoiles, et une barre presque pleine : « Encore 3 points avant une carte rare ». 2. Une pochette ouverte sur une carte rare au cadre d'argent, Monolog, monologue. 3. Une pochette ouverte sur une carte très rare au cadre d'or, Skrupel, scrupule.",
    "image_legende": "La jauge se remplit à chaque partie, puis la carte rare arrive dans votre pochette.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
-  },
-  {
-   "version": "80.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Fuedem : « Facile » ne demande plus de mots rares",
-       "texte": "Presque tous les mots à trouver sont ceux qu'on apprend en premier, et quelques mots de tous les jours complètent l'ardoise."
-      },
-      {
-       "titre": "Fuedem suit trois vrais niveaux",
-       "texte": "« Normal » s'ouvre aux mots de tous les jours, et « Difficile » est le seul à demander des mots rares."
-      },
-      {
-       "titre": "Une ardoise de six lettres peut apparaître en « Facile »",
-       "texte": "Elle permet de cacher plus de mots que vous connaissez."
-      },
-      {
-       "titre": "Vos trouvailles comptent toujours",
-       "texte": "Si vous reliez un mot rare qui n'était pas demandé, il rejoint quand même votre carnet."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
-     "alt": "Trois écrans de Fuedem côte à côte, presque finis : il reste le mot le plus long. 1. En Facile, six lettres sur l'ardoise ; och, Ochs et Sonn sont trouvés. 2. En Normal, six lettres ; rau, aner, Raum et Mauer sont trouvés. 3. En Difficile, sept lettres ; rar, Rent, Tape, Trap et Pater sont trouvés.",
-     "legende": "Fuedem en Facile, en Normal et en Difficile. Trouverez-vous le dernier mot de chaque ardoise ?"
-    }
-   ],
-   "image": "Screenshots/lux_fuedem_niveaux_8000.webp",
-   "image_alt": "Trois écrans de Fuedem côte à côte, presque finis : il reste le mot le plus long. 1. En Facile, six lettres sur l'ardoise ; och, Ochs et Sonn sont trouvés. 2. En Normal, six lettres ; rau, aner, Raum et Mauer sont trouvés. 3. En Difficile, sept lettres ; rar, Rent, Tape, Trap et Pater sont trouvés.",
-   "image_legende": "Fuedem en Facile, en Normal et en Difficile. Trouverez-vous le dernier mot de chaque ardoise ?",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v80.0.0"
   }
  ]
 }

@@ -385,7 +385,7 @@ passage en production, pas un premier envoi.
 
 4. ~~**Les huit captures du Store**~~ Refaites le 2026-09-22 : barre à quatre
    onglets, cuvette de suggestions, Wierderbuch, sept jeux, carnet et Boîte de
-   Leitner. À refaire à nouveau au prochain changement d'interface visible.
+   révision. À refaire à nouveau au prochain changement d'interface visible.
 
 5. ~~**Relire les chiffres de la description**~~ Sans objet depuis le
    2026-10-04 : la description ne cite plus de chiffres d'actifs ni de taille.

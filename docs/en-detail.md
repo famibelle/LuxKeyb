@@ -258,7 +258,7 @@ cartes : voir la [règle du jeu](regle-du-jeu.html).
   </figure>
 </div>
 
-Ces cartes reviennent ensuite d'elles-mêmes, par la **Boîte de Leitner** : six casiers,
+Ces cartes reviennent ensuite d'elles-mêmes, par la **Boîte de révision** : six casiers,
 un jour, trois jours, une semaine, deux semaines, un mois, trois mois, puis le
 mot est acquis et sort de la file. Vous retournez la carte, vous vous notez, et
 elle avance d'un casier, ou revient au premier si vous ne saviez pas.
