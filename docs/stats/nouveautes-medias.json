@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "83.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_ciel_8310.webp",
+        "alt": "Deux fois l'écran « Mon voyage », au même endroit, un soir de janvier. 1. À gauche, la nuit : une icône de demi-lune sous le titre, la forêt et les rivières en bleu, le reflet de la lune sur le lac du Stauséi. 2. À droite, après avoir touché la lune : un soleil la remplace, avec le message « Mode jour jusqu'à 07:50 », et le même paysage apparaît en plein jour, enneigé, avec un petit bateau sur le lac et un pont de bois en travers de la rivière.",
+        "legende": "Touchez la lune, il fait jour ; touchez le soleil, la nuit tombe."
+      }
+    ]
+  },
   "83.0.0": {
     "images": [
       {

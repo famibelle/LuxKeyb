@@ -1,5 +1,59 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "83.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Passe do dia à noite com um toque",
+            "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta à hora real no próximo nascer do sol ou no próximo cair da noite."
+          },
+          {
+            "titre": "A lua desta noite está no seu mapa",
+            "texte": "Crescente, quarto ou lua cheia, o ícone mostra a lua tal como está hoje."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Noites mais claras",
+            "texte": "A floresta, os rios e os nomes dos lugares veem-se bem, mesmo à noite."
+          },
+          {
+            "titre": "As nove pontes atravessam bem o seu rio",
+            "texte": "Os cursos de água foram redesenhados para passarem a direito por baixo delas."
+          },
+          {
+            "titre": "A água corre de verdade",
+            "texte": "A corrente segue cada curva, debaixo das árvores e das pontes. O lago do Stauséi é maior, e a cascata do Schéissendëmpel tem agora as suas rochas e a sua bacia."
+          },
+          {
+            "titre": "Barcos a sério",
+            "texte": "A barcaça do Mosela tem os seus porões de madeira, a sua cabina e a sua bandeira, e o barco do Stauséi dá a volta ao lago."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "Os pirilampos ficam no seu lugar",
+            "texte": "À noite, já não saltam de um sítio para outro."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Duas vezes o ecrã «Mon voyage» (A minha viagem), em francês, no mesmo lugar, numa noite de janeiro. 1. À esquerda, a noite: um ícone de meia-lua por baixo do título, a floresta e os rios em azul, o reflexo da lua no lago do Stauséi. 2. À direita, depois de tocar na lua: um sol ocupa o seu lugar, com a mensagem «Modo dia até às 07:50», e a mesma paisagem aparece de dia, coberta de neve, com um pequeno barco no lago e uma ponte de madeira sobre o rio.",
+        "legende": "Toque na lua e faz-se dia; toque no sol e cai a noite."
+      }
+    ]
+  },
   "83.0.1": {
     "intro": "",
     "sections": [

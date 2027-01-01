@@ -1,9 +1,79 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.0.1",
+ "derniere_version": "83.1.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "83.1.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "Passez du jour à la nuit d'un toucher",
+       "texte": "Sur la carte de votre voyage, touchez la lune et il fait jour, touchez le soleil et la nuit tombe. La carte retrouve ensuite la vraie heure au prochain lever ou à la prochaine tombée du jour."
+      },
+      {
+       "titre": "La lune de ce soir est sur votre carte",
+       "texte": "Croissant, quartier ou pleine lune, l'icône montre la lune telle qu'elle est aujourd'hui."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Des nuits plus claires",
+       "texte": "La forêt, les rivières et les noms des lieux se voient bien, même le soir."
+      },
+      {
+       "titre": "Les neuf ponts enjambent bien leur rivière",
+       "texte": "Les cours d'eau ont été redessinés pour passer droit dessous."
+      },
+      {
+       "titre": "L'eau coule pour de vrai",
+       "texte": "Le courant suit chaque boucle, sous les arbres et sous les ponts. Le lac du Stauséi est plus grand, et la cascade du Schéissendëmpel a maintenant ses rochers et son bassin."
+      },
+      {
+       "titre": "De vrais bateaux",
+       "texte": "La péniche de la Moselle a ses cales en bois, sa cabine et son drapeau, et le bateau du Stauséi fait le tour du lac."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Les vers luisants restent à leur place",
+       "texte": "La nuit, ils ne sautent plus d'un endroit à l'autre."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_ciel_8310.webp",
+     "alt": "Deux fois l'écran « Mon voyage », au même endroit, un soir de janvier. 1. À gauche, la nuit : une icône de demi-lune sous le titre, la forêt et les rivières en bleu, le reflet de la lune sur le lac du Stauséi. 2. À droite, après avoir touché la lune : un soleil la remplace, avec le message « Mode jour jusqu'à 07:50 », et le même paysage apparaît en plein jour, enneigé, avec un petit bateau sur le lac et un pont de bois en travers de la rivière.",
+     "legende": "Touchez la lune, il fait jour ; touchez le soleil, la nuit tombe."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_ciel_8310.webp",
+   "image_alt": "Deux fois l'écran « Mon voyage », au même endroit, un soir de janvier. 1. À gauche, la nuit : une icône de demi-lune sous le titre, la forêt et les rivières en bleu, le reflet de la lune sur le lac du Stauséi. 2. À droite, après avoir touché la lune : un soleil la remplace, avec le message « Mode jour jusqu'à 07:50 », et le même paysage apparaît en plein jour, enneigé, avec un petit bateau sur le lac et un pont de bois en travers de la rivière.",
+   "image_legende": "Touchez la lune, il fait jour ; touchez le soleil, la nuit tombe.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.1.0"
+  },
   {
    "version": "83.0.1",
    "date": "2027-01-01",
@@ -215,48 +285,6 @@
    "image_alt": "Trois écrans côte à côte, avec la même barre « Facile, Normal, Difficile » en haut. 1. Wuertsich en Facile : une petite grille et quatre mots à trouver. 2. Wuertmix en Facile : un mot court à remettre dans l'ordre. 3. Wuertriet en Difficile, avec trois étoiles déjà gagnées sur le bouton Facile.",
    "image_legende": "La même barre de niveaux en haut de tous les jeux.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
-  },
-  {
-   "version": "81.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Jouez, une carte rare vous attend",
-       "texte": "Chaque partie finie remplit une jauge. Quand elle est pleine, votre prochaine pochette contient une carte rare, et une fois sur quatre une carte très rare."
-      },
-      {
-       "titre": "Tous les niveaux comptent",
-       "texte": "Même en jouant seulement en « Facile », vous gagnez des cartes rares et très rares. « Normal » et « Difficile » remplissent la jauge plus vite."
-      },
-      {
-       "titre": "Apprendre rapporte aussi",
-       "texte": "Un mot acquis dans la Boîte de Leitner fait avancer la jauge."
-      },
-      {
-       "titre": "Rien ne se perd",
-       "texte": "La jauge ne redescend jamais, même après une pause. Vous la voyez à la fin de chaque partie et en haut de votre carnet ; touchez-la pour savoir comment elle se remplit."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-     "alt": "Trois écrans côte à côte. 1. La fin d'une partie de Fuedem, trois étoiles, et une barre presque pleine : « Encore 3 points avant une carte rare ». 2. Une pochette ouverte sur une carte rare au cadre d'argent, Monolog, monologue. 3. Une pochette ouverte sur une carte très rare au cadre d'or, Skrupel, scrupule.",
-     "legende": "La jauge se remplit à chaque partie, puis la carte rare arrive dans votre pochette."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-   "image_alt": "Trois écrans côte à côte. 1. La fin d'une partie de Fuedem, trois étoiles, et une barre presque pleine : « Encore 3 points avant une carte rare ». 2. Une pochette ouverte sur une carte rare au cadre d'argent, Monolog, monologue. 3. Une pochette ouverte sur une carte très rare au cadre d'or, Skrupel, scrupule.",
-   "image_legende": "La jauge se remplit à chaque partie, puis la carte rare arrive dans votre pochette.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
   }
  ]
 }

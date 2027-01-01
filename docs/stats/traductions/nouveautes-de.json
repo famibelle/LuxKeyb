@@ -1,5 +1,59 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "83.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Mit einem Tippen vom Tag zur Nacht",
+            "texte": "Tippen Sie auf der Karte Ihrer Reise auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an. Beim nächsten Sonnenaufgang oder Einbruch der Nacht richtet sich die Karte wieder nach der echten Uhrzeit."
+          },
+          {
+            "titre": "Der Mond von heute Abend steht auf Ihrer Karte",
+            "texte": "Sichel, Halbmond oder Vollmond: Das Symbol zeigt den Mond so, wie er heute ist."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Hellere Nächte",
+            "texte": "Der Wald, die Flüsse und die Ortsnamen sind auch am Abend gut zu sehen."
+          },
+          {
+            "titre": "Die neun Brücken überqueren ihren Fluss jetzt richtig",
+            "texte": "Die Wasserläufe wurden neu gezeichnet, damit sie gerade darunter hindurchfließen."
+          },
+          {
+            "titre": "Das Wasser fließt wirklich",
+            "texte": "Die Strömung folgt jeder Schleife, unter den Bäumen und unter den Brücken. Der Stausee ist größer, und der Wasserfall Schéissendëmpel hat jetzt seine Felsen und sein Becken."
+          },
+          {
+            "titre": "Richtige Schiffe",
+            "texte": "Der Lastkahn auf der Mosel hat seine Laderäume aus Holz, seine Kabine und seine Flagge, und das Boot auf dem Stausee fährt um den See."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Glühwürmchen bleiben an ihrem Platz",
+            "texte": "Nachts springen sie nicht mehr von einer Stelle zur anderen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zweimal der Bildschirm „Mon voyage“ (Meine Reise), auf Französisch, an derselben Stelle, an einem Januarabend. 1. Links die Nacht: ein Halbmond-Symbol unter dem Titel, Wald und Flüsse in Blau, der Mond spiegelt sich im Stausee. 2. Rechts, nach dem Tippen auf den Mond: Eine Sonne nimmt seinen Platz ein, mit der Meldung „Tagmodus bis 07:50“, und dieselbe Landschaft erscheint bei Tag, verschneit, mit einem kleinen Boot auf dem See und einer Holzbrücke über dem Fluss.",
+        "legende": "Tippen Sie auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an."
+      }
+    ]
+  },
   "83.0.1": {
     "intro": "",
     "sections": [

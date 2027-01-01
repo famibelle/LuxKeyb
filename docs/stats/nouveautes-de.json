@@ -1,9 +1,79 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.0.1",
+ "derniere_version": "83.1.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "83.1.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Mit einem Tippen vom Tag zur Nacht",
+       "texte": "Tippen Sie auf der Karte Ihrer Reise auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an. Beim nächsten Sonnenaufgang oder Einbruch der Nacht richtet sich die Karte wieder nach der echten Uhrzeit."
+      },
+      {
+       "titre": "Der Mond von heute Abend steht auf Ihrer Karte",
+       "texte": "Sichel, Halbmond oder Vollmond: Das Symbol zeigt den Mond so, wie er heute ist."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Hellere Nächte",
+       "texte": "Der Wald, die Flüsse und die Ortsnamen sind auch am Abend gut zu sehen."
+      },
+      {
+       "titre": "Die neun Brücken überqueren ihren Fluss jetzt richtig",
+       "texte": "Die Wasserläufe wurden neu gezeichnet, damit sie gerade darunter hindurchfließen."
+      },
+      {
+       "titre": "Das Wasser fließt wirklich",
+       "texte": "Die Strömung folgt jeder Schleife, unter den Bäumen und unter den Brücken. Der Stausee ist größer, und der Wasserfall Schéissendëmpel hat jetzt seine Felsen und sein Becken."
+      },
+      {
+       "titre": "Richtige Schiffe",
+       "texte": "Der Lastkahn auf der Mosel hat seine Laderäume aus Holz, seine Kabine und seine Flagge, und das Boot auf dem Stausee fährt um den See."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Die Glühwürmchen bleiben an ihrem Platz",
+       "texte": "Nachts springen sie nicht mehr von einer Stelle zur anderen."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_ciel_8310.webp",
+     "alt": "Zweimal der Bildschirm „Mon voyage“ (Meine Reise), auf Französisch, an derselben Stelle, an einem Januarabend. 1. Links die Nacht: ein Halbmond-Symbol unter dem Titel, Wald und Flüsse in Blau, der Mond spiegelt sich im Stausee. 2. Rechts, nach dem Tippen auf den Mond: Eine Sonne nimmt seinen Platz ein, mit der Meldung „Tagmodus bis 07:50“, und dieselbe Landschaft erscheint bei Tag, verschneit, mit einem kleinen Boot auf dem See und einer Holzbrücke über dem Fluss.",
+     "legende": "Tippen Sie auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_ciel_8310.webp",
+   "image_alt": "Zweimal der Bildschirm „Mon voyage“ (Meine Reise), auf Französisch, an derselben Stelle, an einem Januarabend. 1. Links die Nacht: ein Halbmond-Symbol unter dem Titel, Wald und Flüsse in Blau, der Mond spiegelt sich im Stausee. 2. Rechts, nach dem Tippen auf den Mond: Eine Sonne nimmt seinen Platz ein, mit der Meldung „Tagmodus bis 07:50“, und dieselbe Landschaft erscheint bei Tag, verschneit, mit einem kleinen Boot auf dem See und einer Holzbrücke über dem Fluss.",
+   "image_legende": "Tippen Sie auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.1.0"
+  },
   {
    "version": "83.0.1",
    "date": "2027-01-01",
@@ -215,48 +285,6 @@
    "image_alt": "Drei Bildschirme nebeneinander, oben jeweils dieselbe Leiste „Leicht, Normal, Schwer“. 1. Wuertsich auf Leicht: ein kleines Raster und vier Wörter. 2. Wuertmix auf Leicht: ein kurzes Wort zum Ordnen. 3. Wuertriet auf Schwer, mit drei schon gewonnenen Sternen auf der Taste Leicht.",
    "image_legende": "Dieselbe Stufenleiste oben in allen Spielen.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
-  },
-  {
-   "version": "81.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Spielen Sie, eine seltene Karte wartet auf Sie",
-       "texte": "Jedes beendete Spiel füllt eine Anzeige. Ist sie voll, steckt in Ihrem nächsten Päckchen eine seltene Karte, und jedes vierte Mal eine sehr seltene."
-      },
-      {
-       "titre": "Alle Stufen zählen",
-       "texte": "Auch wer nur auf „Leicht“ spielt, gewinnt seltene und sehr seltene Karten. „Normal“ und „Schwer“ füllen die Anzeige schneller."
-      },
-      {
-       "titre": "Auch Lernen bringt Punkte",
-       "texte": "Ein in der Lernkartei gelerntes Wort bringt die Anzeige voran."
-      },
-      {
-       "titre": "Nichts geht verloren",
-       "texte": "Die Anzeige sinkt nie, auch nicht nach einer Pause. Sie sehen sie am Ende jedes Spiels und oben in Ihrer Sammlung; tippen Sie darauf, um zu erfahren, wie sie sich füllt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-     "alt": "Drei Bildschirme nebeneinander. 1. Das Ende einer Partie Fuedem, drei Sterne und ein fast voller Balken: „Noch 3 Punkte bis zu einer seltenen Karte“. 2. Ein Päckchen mit einer seltenen Karte im Silberrahmen, Monolog. 3. Ein Päckchen mit einer sehr seltenen Karte im Goldrahmen, Skrupel.",
-     "legende": "Die Anzeige füllt sich mit jedem Spiel, dann steckt die seltene Karte in Ihrem Päckchen."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-   "image_alt": "Drei Bildschirme nebeneinander. 1. Das Ende einer Partie Fuedem, drei Sterne und ein fast voller Balken: „Noch 3 Punkte bis zu einer seltenen Karte“. 2. Ein Päckchen mit einer seltenen Karte im Silberrahmen, Monolog. 3. Ein Päckchen mit einer sehr seltenen Karte im Goldrahmen, Skrupel.",
-   "image_legende": "Die Anzeige füllt sich mit jedem Spiel, dann steckt die seltene Karte in Ihrem Päckchen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
   }
  ]
 }

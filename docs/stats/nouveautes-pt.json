@@ -1,9 +1,79 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.0.1",
+ "derniere_version": "83.1.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "83.1.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Passe do dia à noite com um toque",
+       "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta à hora real no próximo nascer do sol ou no próximo cair da noite."
+      },
+      {
+       "titre": "A lua desta noite está no seu mapa",
+       "texte": "Crescente, quarto ou lua cheia, o ícone mostra a lua tal como está hoje."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Noites mais claras",
+       "texte": "A floresta, os rios e os nomes dos lugares veem-se bem, mesmo à noite."
+      },
+      {
+       "titre": "As nove pontes atravessam bem o seu rio",
+       "texte": "Os cursos de água foram redesenhados para passarem a direito por baixo delas."
+      },
+      {
+       "titre": "A água corre de verdade",
+       "texte": "A corrente segue cada curva, debaixo das árvores e das pontes. O lago do Stauséi é maior, e a cascata do Schéissendëmpel tem agora as suas rochas e a sua bacia."
+      },
+      {
+       "titre": "Barcos a sério",
+       "texte": "A barcaça do Mosela tem os seus porões de madeira, a sua cabina e a sua bandeira, e o barco do Stauséi dá a volta ao lago."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "Os pirilampos ficam no seu lugar",
+       "texte": "À noite, já não saltam de um sítio para outro."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_chemin_ciel_8310.webp",
+     "alt": "Duas vezes o ecrã «Mon voyage» (A minha viagem), em francês, no mesmo lugar, numa noite de janeiro. 1. À esquerda, a noite: um ícone de meia-lua por baixo do título, a floresta e os rios em azul, o reflexo da lua no lago do Stauséi. 2. À direita, depois de tocar na lua: um sol ocupa o seu lugar, com a mensagem «Modo dia até às 07:50», e a mesma paisagem aparece de dia, coberta de neve, com um pequeno barco no lago e uma ponte de madeira sobre o rio.",
+     "legende": "Toque na lua e faz-se dia; toque no sol e cai a noite."
+    }
+   ],
+   "image": "Screenshots/lux_chemin_ciel_8310.webp",
+   "image_alt": "Duas vezes o ecrã «Mon voyage» (A minha viagem), em francês, no mesmo lugar, numa noite de janeiro. 1. À esquerda, a noite: um ícone de meia-lua por baixo do título, a floresta e os rios em azul, o reflexo da lua no lago do Stauséi. 2. À direita, depois de tocar na lua: um sol ocupa o seu lugar, com a mensagem «Modo dia até às 07:50», e a mesma paisagem aparece de dia, coberta de neve, com um pequeno barco no lago e uma ponte de madeira sobre o rio.",
+   "image_legende": "Toque na lua e faz-se dia; toque no sol e cai a noite.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.1.0"
+  },
   {
    "version": "83.0.1",
    "date": "2027-01-01",
@@ -215,48 +285,6 @@
    "image_alt": "Três ecrãs lado a lado, com a mesma barra « Fácil, Normal, Difícil » no topo. 1. Wuertsich em Fácil: uma grelha pequena e quatro palavras para encontrar. 2. Wuertmix em Fácil: uma palavra curta para pôr por ordem. 3. Wuertriet em Difícil, com três estrelas já ganhas no botão Fácil.",
    "image_legende": "A mesma barra de níveis no topo de todos os jogos.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
-  },
-  {
-   "version": "81.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Jogue, uma carta rara espera por si",
-       "texte": "Cada jogo terminado enche uma barra. Quando está cheia, o seu próximo pacote traz uma carta rara e, uma vez em cada quatro, uma carta muito rara."
-      },
-      {
-       "titre": "Todos os níveis contam",
-       "texte": "Mesmo jogando só em « Fácil », ganha cartas raras e muito raras. « Normal » e « Difícil » enchem a barra mais depressa."
-      },
-      {
-       "titre": "Aprender também conta",
-       "texte": "Uma palavra aprendida na Caixa de Leitner faz avançar a barra."
-      },
-      {
-       "titre": "Nada se perde",
-       "texte": "A barra nunca desce, mesmo depois de uma pausa. Vê-a no fim de cada jogo e no topo da sua coleção; toque nela para saber como se enche."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-     "alt": "Três ecrãs lado a lado. 1. O fim de um jogo de Fuedem, três estrelas e uma barra quase cheia: « Faltam 3 pontos para uma carta rara ». 2. Um pacote aberto numa carta rara com moldura de prata, Monolog, monólogo. 3. Um pacote aberto numa carta muito rara com moldura de ouro, Skrupel, escrúpulo.",
-     "legende": "A barra enche-se a cada jogo, depois a carta rara chega no seu pacote."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-   "image_alt": "Três ecrãs lado a lado. 1. O fim de um jogo de Fuedem, três estrelas e uma barra quase cheia: « Faltam 3 pontos para uma carta rara ». 2. Um pacote aberto numa carta rara com moldura de prata, Monolog, monólogo. 3. Um pacote aberto numa carta muito rara com moldura de ouro, Skrupel, escrúpulo.",
-   "image_legende": "A barra enche-se a cada jogo, depois a carta rara chega no seu pacote.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
   }
  ]
 }
