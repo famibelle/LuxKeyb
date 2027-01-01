@@ -100,6 +100,7 @@ class OuerwuertFragment : Fragment() {
     private lateinit var tvMessage: TextView
     private lateinit var choix: RangsDeMots
     private lateinit var btnSuite: Button
+    private lateinit var btnPasser: Button
 
     private var pochette: View? = null
     private var bilan: android.app.Dialog? = null
@@ -210,6 +211,14 @@ class OuerwuertFragment : Fragment() {
             setOnClickListener { if (memoire.finie) nouvellePartie() else continuer() }
         }
         colonne.addView(btnSuite)
+        btnPasser = TableDeJeu.boutonContour(
+            ctx, TableDeJeu.sansEmoji(getString(R.string.sa_passer)), couleurJeu
+        ).apply {
+            layoutParams = pleineLargeur()
+            visibility = View.GONE
+            setOnClickListener { passer() }
+        }
+        colonne.addView(btnPasser)
         if (deuxColonnes) DeuxColonnes.repartir(colonne, enHaut = entete, aGauche = listOf(tapis))
 
         return ScrollView(ctx).apply {
@@ -270,6 +279,7 @@ class OuerwuertFragment : Fragment() {
         tapis.visibility = View.INVISIBLE
         tapisChoix.visibility = View.INVISIBLE
         btnSuite.visibility = View.GONE
+        btnPasser.visibility = View.GONE
         val fond = ctx.applicatifDansLaLangue()
         val reseauLa = enLigne
         val principal = Handler(Looper.getMainLooper())
@@ -372,8 +382,13 @@ class OuerwuertFragment : Fragment() {
             setTextColor(Color.parseColor(TableDeJeu.ENCRE))
         })
 
-        tvMessage.setTextColor(if (juste) vert else Color.parseColor(Encres.ORANGE))
+        tvMessage.setTextColor(when {
+            c.montree -> Color.parseColor(TableDeJeu.ENCRE)
+            juste -> vert
+            else -> Color.parseColor(Encres.ORANGE)
+        })
         tvMessage.text = when {
+            c.montree -> getString(R.string.ouerwuert_montree)
             juste -> getString(R.string.ouerwuert_bravo)
             c.malPlacees.isNotEmpty() -> getString(R.string.ouerwuert_presque)
             else -> ""
@@ -390,6 +405,7 @@ class OuerwuertFragment : Fragment() {
         }
 
         btnSuite.visibility = if (juste && !memoire.finie) View.VISIBLE else View.GONE
+        btnPasser.visibility = if (juste) View.GONE else View.VISIBLE
         btnSuite.text = if (memoire.rang + 1 < total) getString(R.string.pause_phrase_suivante)
             else TableDeJeu.sansEmoji(getString(R.string.sa_voir_le_resultat))
     }
@@ -450,8 +466,11 @@ class OuerwuertFragment : Fragment() {
                 juste -> {
                     // La phrase retrouvée s'écrit comme il faut, majuscule comprise.
                     if (i == 0) text = mot.replaceFirstChar { it.uppercaseChar() }
-                    background = TableDeJeu.tuile(ctx, vert)
-                    setTextColor(Color.WHITE)
+                    // Le vert est au joueur : une phrase affichée reste en bois.
+                    if (!c.montree) {
+                        background = TableDeJeu.tuile(ctx, vert)
+                        setTextColor(Color.WHITE)
+                    }
                     isClickable = false
                 }
                 i in c.malPlacees -> {
@@ -493,6 +512,7 @@ class OuerwuertFragment : Fragment() {
         val case = c.poser(tuile)
         if (case < 0) return
         when {
+            c.montree -> montrerLaPhrase()
             c.juste -> gagner(ctx, c)
             c.pleine -> {
                 // Une seule erreur compte par phrase, et elle n'ôte rien.
@@ -509,6 +529,24 @@ class OuerwuertFragment : Fragment() {
                 if (anime(ctx)) Gerbe.sauter(ligne.getChildAt(case))
             }
         }
+    }
+
+    /** Le joueur préfère une autre phrase : celle-ci s'affiche d'abord, avec son sens. */
+    private fun passer() {
+        val c = memoire.chantier ?: return
+        if (memoire.enAttente || c.juste) return
+        c.montrer()
+        montrerLaPhrase()
+    }
+
+    /** Ni carte ni point ; la série s'arrête, comme pour un mot passé dans Wuertmix. */
+    private fun montrerLaPhrase() {
+        // Une perle vide : la phrase n'a pas été reconstituée.
+        memoire.etats += Perles.Etat.A_VENIR
+        memoire.combo = memoire.combo.apres(false)
+        jauge.montrer(memoire.combo, anime = false)
+        Sensations.jouer(tapis, Sensations.Geste.ESSAI_RATE)
+        peindre()
     }
 
     private fun reprendreLeMot(i: Int) {
@@ -611,11 +649,13 @@ class OuerwuertFragment : Fragment() {
         val ctx = context ?: return
         val score = memoire.score
         val total = memoire.phrases.size
+        val reconstituees = memoire.etats.count { it != Perles.Etat.A_VENIR }
         fermerLeBilan()
         proposerDeRejouer()
         val lignes = mutableListOf(when {
             score == total -> getString(R.string.score_sans_faute, score, total)
             score * 2 >= total -> resources.getQuantityString(R.plurals.score_bonnes_reponses, score, score, total)
+            reconstituees < total -> getString(R.string.ouerwuert_bilan_passees, score, reconstituees, total)
             else -> getString(R.string.ouerwuert_bilan_essais, score, total)
         })
         if (memoire.bouquet > 0) lignes += resources.getQuantityString(

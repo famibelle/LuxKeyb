@@ -111,4 +111,31 @@ class OuerwuertTest {
         assertEquals(0, c.poser(3))
         assertEquals(-1, c.poser(3))
     }
+
+    @Test
+    fun `au troisieme essai rate, la phrase s'affiche`() {
+        val c = Chantier(phrase("mir", "ginn", "haut"))
+        listOf(1, 0, 2).forEach { c.poser(it) }
+        repeat(2) {
+            assertFalse(c.montree)
+            c.reprendre(0); c.reprendre(1)
+            c.poser(1); c.poser(0)
+        }
+        assertTrue(c.montree)
+        assertEquals(listOf(0, 1, 2), c.posees)
+        assertEquals(emptySet<Int>(), c.malPlacees)
+        assertFalse("elle ne bouge plus", c.reprendre(0))
+    }
+
+    @Test
+    fun `une phrase trouvee au dernier essai reste au joueur`() {
+        val c = Chantier(phrase("mir", "ginn", "haut"))
+        listOf(1, 0, 2).forEach { c.poser(it) }
+        c.reprendre(0); c.reprendre(1); c.poser(1); c.poser(0)
+        c.reprendre(0); c.reprendre(1); c.poser(0); c.poser(1)
+        assertTrue(c.juste)
+        assertFalse(c.montree)
+        c.montrer()
+        assertFalse("on ne passe pas une phrase trouvée", c.montree)
+    }
 }
