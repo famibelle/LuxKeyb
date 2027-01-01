@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [84.5.0] - 2027-01-01
+
+### ✨ Améliorations
+
+- **Dans Ouerwuert, une phrase ne vous bloque plus** : après trois essais ratés, elle se remet toute seule dans l'ordre, et sa traduction s'affiche.
+- **Passez à la phrase suivante quand vous voulez** : touchez « Passer » sous les mots. La bonne phrase s'affiche d'abord, puis vous continuez la partie.
+
 ## [84.4.0] - 2027-01-01
 
 ### ✨ Nouveautés

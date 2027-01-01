@@ -115,8 +115,14 @@ class Chantier(val phrase: Phrase) {
     /** Les cases vues fausses à la dernière vérification, tant qu'on n'y touche pas. */
     private val fausses = mutableSetOf<Int>()
 
+    /** Le nombre de fois où la phrase complète était fausse. */
+    private var erreurs = 0
+
     /** Vrai dès qu'une phrase complète était fausse. */
-    var ratee = false
+    val ratee: Boolean get() = erreurs > 0
+
+    /** La phrase s'est affichée d'elle-même : après [ESSAIS] erreurs, ou parce qu'on l'a passée. */
+    var montree = false
         private set
 
     val posees: List<Int?> get() = cases.toList()
@@ -136,9 +142,17 @@ class Chantier(val phrase: Phrase) {
         if (pleine) {
             fausses.clear()
             fausses += cases.indices.filterNot { estJuste(it) }
-            if (fausses.isNotEmpty()) ratee = true
+            if (fausses.isNotEmpty() && ++erreurs >= ESSAIS) montrer()
         }
         return libre
+    }
+
+    /** Range les mots à la place du joueur. Rien si la phrase est déjà juste. */
+    fun montrer() {
+        if (juste) return
+        montree = true
+        fausses.clear()
+        cases.indices.forEach { cases[it] = it }
     }
 
     /** Reprend la tuile de la case [i]. Rien une fois la phrase juste. */
@@ -147,5 +161,10 @@ class Chantier(val phrase: Phrase) {
         cases[i] = null
         fausses -= i
         return true
+    }
+
+    companion object {
+        /** Les essais avant que la phrase ne s'affiche. */
+        const val ESSAIS = 3
     }
 }
