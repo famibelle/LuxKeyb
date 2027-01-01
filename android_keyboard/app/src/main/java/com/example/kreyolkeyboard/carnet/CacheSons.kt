@@ -14,8 +14,8 @@ import java.net.URL
  * envoyé de plus que l'adresse du son, sans cookie ni modèle du téléphone
  * ([AGENT]) : voir la section 🔊 de la politique de confidentialité.
  *
- * La place est bornée : [PLAFOND] octets au plus (un son pèse 30 à 60 Ko,
- * soit quelques centaines de sons). Au-delà, les sons écoutés le moins
+ * La place est bornée : [PLAFOND] octets au plus (en moyenne 22 Ko
+ * pour un mot et 32 Ko pour une phrase, mesurés le 2027-01-01). Au-delà, les sons écoutés le moins
  * récemment partent les premiers : une lecture remet la date du fichier à
  * maintenant. Le dossier est dans `cacheDir`, qu'Android peut aussi vider
  * s'il manque de place, et que « Vider le cache » des réglages efface.
@@ -26,8 +26,8 @@ import java.net.URL
  */
 object CacheSons {
 
-    /** 20 Mo : de quoi garder 400 à 600 sons. */
-    const val PLAFOND = 20L * 1024 * 1024
+    /** 10 Mo : de quoi garder environ 450 mots, ou 300 phrases. */
+    const val PLAFOND = 10L * 1024 * 1024
 
     /** Un son plus lourd n'est pas un enregistrement du LOD : on le refuse. */
     const val TAILLE_MAX_SON = 2L * 1024 * 1024
