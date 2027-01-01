@@ -3,12 +3,13 @@
 
     python monter.py partage <dossier des images de partage.js>
     python monter.py voyage <dossier de la planche>
+    python monter.py glisser <dossier de la planche>
     python monter.py jauge <dossier de la planche>
-    python monter.py ouerwuert <dossier de la planche>
+    python monter.py relies <dossier de la planche>
 
-Le voyage vient de FilmVoyageTest.kt, à copier le temps du rendu dans les tests
-de l'appli (paquet chemin), sur une base qui a claude/epic-mayer-buf33t. La jauge
-et Ouerwuert viennent de FilmJaugeEtOuerwuertTest.kt (paquet carnet).
+Les tests se copient dans ceux de l'appli le temps du rendu : FilmVoyageTest.kt
+(paquet chemin), FilmGlisserTest.kt (paquet ouerwuert), et pour la jauge et les
+mots reliés FilmJaugeEtOuerwuertTest.kt (paquet carnet).
 """
 import sys
 from pathlib import Path
@@ -71,6 +72,30 @@ def voyage(dossier):
     ecrire("lux_voyage_ouerwuert.webp", images, durees, 82)
 
 
+def glisser(dossier):
+    """Ouerwuert : le son se charge, les mots se glissent et s'échangent."""
+    d = Path(dossier) / "glisser"
+    larg, haut, marge = 440, 978, 16
+    masque = Image.new("L", (larg * 2, haut * 2), 0)
+    ImageDraw.Draw(masque).rounded_rectangle((0, 0, larg * 2 - 1, haut * 2 - 1), 48, fill=255)
+    masque = masque.resize((larg, haut), Image.LANCZOS)
+    images, durees = [], []
+    for f in sorted(d.glob("*.png")):
+        im = Image.open(f).convert("RGBA")
+        touche = f.with_suffix(".txt")
+        if touche.exists():
+            x, y = map(int, touche.read_text().split())
+            voile = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            ImageDraw.Draw(voile).ellipse((x - 42, y - 42, x + 42, y + 42),
+                                          fill=(40, 40, 40, 90), outline=(255, 255, 255, 230), width=5)
+            im = Image.alpha_composite(im, voile)
+        cadre = Image.new("RGB", (larg + 2 * marge, haut + 2 * marge), "#E9E1D3")
+        cadre.paste(im.convert("RGB").resize((larg, haut), Image.LANCZOS), (marge, marge), masque)
+        images.append(cadre)
+        durees.append(int(f.stem.split("_")[1]))
+    ecrire("lux_ouerwuert_glisser.webp", images, durees, 82)
+
+
 def cote_a_cote(dossier, scenes, nom, larg, qualite):
     """Plusieurs écrans filmés à 64 ms l'image, joués ensemble ; le plus court attend les autres."""
     marge, pas = 16, 64
@@ -109,9 +134,8 @@ def jauge(dossier):
                 "lux_goutte_tous_les_jeux.webp", 330, 55)
 
 
-def ouerwuert(dossier):
-    cote_a_cote(dossier, ("ouerwuert_glisser", "ouerwuert_repondre"),
-                "lux_ouerwuert_mots_relies.webp", 420, 62)
+def relies(dossier):
+    cote_a_cote(dossier, ("ouerwuert_repondre",), "lux_ouerwuert_mots_relies.webp", 440, 72)
 
 
-{"partage": partage, "voyage": voyage, "jauge": jauge, "ouerwuert": ouerwuert}[sys.argv[1]](sys.argv[2])
+{"partage": partage, "voyage": voyage, "glisser": glisser, "jauge": jauge, "relies": relies}[sys.argv[1]](sys.argv[2])

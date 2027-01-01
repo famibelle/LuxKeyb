@@ -10,21 +10,22 @@ publie la version aussitôt.
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
 | `10-jauge-gouttes` | `claude/upbeat-cray-4va064` | oui, à relire par Medhi | animée |
-| `20-ouerwuert` | `claude/project-thread-x3ly98` (PR #45, qui contient la #44) | oui, à relire par Medhi | animée |
 | `30-partage-carte` | `main` (PR #42) | oui | animée |
 | `40-aide-icone` | `claude/modest-babbage-y8b863` | oui | sans |
-| `50-voyage` | `claude/epic-mayer-buf33t` | oui, français validé par Medhi | animée |
-| `60-phrases` | `main` (589316fe) | oui, français validé par Medhi | sans |
+| `50-voyage` | `main` (b819245b) | oui, français validé par Medhi | animée |
+| `55-ouerwuert-glisser` | `main` (PR #44) | oui, français validé par Medhi | animée |
+| `56-ouerwuert-mots-relies` | `claude/project-thread-x3ly98` (PR #45) | oui, à relire par Medhi | animée |
+| `60-phrases` | `main` (589316fe, 18a7f4f8) | oui, français validé par Medhi | sans |
 
 La secousse par saison (84.4.0), le bouton « Passer » d'Ouerwuert (84.5.0) et les
 feux d'artifice (84.6.0) n'y sont pas : ils sont entrés dans `main` avec leur propre version. Le partage d'une
 carte y était déjà : ces versions le livrent sans l'annoncer, la fiche `30`
 l'annoncera.
 
-Les quatre branches du tableau ont été fusionnées ensemble, pour essai, le
-1er janvier 2027 : un seul conflit, `50-voyage.json` (garder celle d'ici). La
-jauge touche les neuf jeux et la goutte avance l'horloge d'un test d'Ouerwuert :
-appliquer `apres-fusion.patch` une fois les deux branches réunies.
+Restent à fusionner : `claude/upbeat-cray-4va064`, `claude/project-thread-x3ly98`
+et `claude/modest-babbage-y8b863`. Essayées ensemble, sans conflit, le 1er janvier
+2027. La goutte de la jauge avance l'horloge d'un test d'Ouerwuert : appliquer
+`apres-fusion.patch` une fois les branches réunies.
 
 Numéro proposé : **85.0.0**. Une pièce commune à tous les jeux monte le premier
 nombre d'un cran, une seule fois, quel que soit le nombre de jeux touchés.
@@ -45,8 +46,6 @@ nombre d'un cran, une seule fois, quel que soit le nombre de jeux touchés.
 | Wuertmix : les expressions de plusieurs mots se lisent d'un coup d'œil | `claude/gallant-bell-k3gr0k`, démarre à 3 h le 2 janvier | non |
 
 - Supprimer la fiche `40` si la correction du lion sort à 3 h.
-- La branche du voyage a sa propre `50-voyage.json`, sans image : en cas de conflit,
-  garder celle d'ici. Son allemand dit « Level », comme l'application.
 - Écrire la fiche de Wuertmix une fois son code poussé.
 - Proposé, sans réponse : au bilan, la fenêtre s'élargit pendant les confettis
   puis se resserre d'un coup (« Publication de la version 83.0.0 »).
@@ -77,4 +76,4 @@ python prochaine-version/assembler.py verifier
    (suivi du build, AAB pour la Play Console).
 
 `visuels/` contient de quoi refaire toutes les animations : partage, voyage,
-jauge et Ouerwuert.
+glisser et mots reliés d'Ouerwuert, jauge.

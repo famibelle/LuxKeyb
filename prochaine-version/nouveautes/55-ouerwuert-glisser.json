@@ -1,0 +1,64 @@
+{
+  "branche": "main",
+  "points": [
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Ouerwuert se joue aussi en glissant",
+        "texte": "faites glisser un mot du doigt jusqu'à la place de votre choix. Glissé sur un mot déjà posé, il prend sa place. Toucher les mots un à un marche toujours."
+      },
+      "en": {
+        "titre": "Ouerwuert can now be played by dragging",
+        "texte": "Drag a word to the place you want. Dragged onto a word you have already placed, it takes that word's place. Tapping the words one by one still works."
+      },
+      "de": {
+        "titre": "Ouerwuert spielt man jetzt auch durch Ziehen",
+        "texte": "Ziehen Sie ein Wort mit dem Finger an den gewünschten Platz. Auf ein schon gelegtes Wort gezogen, nimmt es dessen Platz ein. Die Wörter nacheinander anzutippen geht weiterhin."
+      },
+      "pt": {
+        "titre": "O Ouerwuert também se joga a arrastar",
+        "texte": "Arraste uma palavra com o dedo até ao lugar que quiser. Arrastada para cima de uma palavra já colocada, fica com o lugar dela. Tocar nas palavras uma a uma continua a funcionar."
+      }
+    },
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Le son d'Ouerwuert se charge sous vos yeux",
+        "texte": "après un toucher sur « Écouter la phrase », le bouton se remplit jusqu'à ce que le son soit prêt."
+      },
+      "en": {
+        "titre": "Watch the sound load in Ouerwuert",
+        "texte": "After you tap “Listen to the sentence”, the button fills up until the sound is ready."
+      },
+      "de": {
+        "titre": "In Ouerwuert sehen Sie den Ton laden",
+        "texte": "Nach dem Tippen auf „Satz anhören“ füllt sich die Schaltfläche, bis der Ton bereit ist."
+      },
+      "pt": {
+        "titre": "Veja o som a carregar no Ouerwuert",
+        "texte": "Depois de tocar em « Ouvir a frase », o botão vai-se enchendo até o som estar pronto."
+      }
+    }
+  ],
+  "images": [
+    {
+      "image": "Screenshots/lux_ouerwuert_glisser.webp",
+      "fr": {
+        "alt": "Une phrase d'Ouerwuert. Un doigt touche « Écouter la phrase », et le bouton se remplit pendant le chargement. Le doigt glisse ensuite « falen », puis « Hierscht », jusqu'à leur place. « Hierscht », glissé sur « falen », échange sa place avec lui. Une fois tous les mots posés, la phrase « Am Hierscht falen d'Blieder vun de Beem. » passe au vert, avec sa traduction : « En automne, les feuilles tombent des arbres. »",
+        "legende": "Glissez un mot posé sur un autre : ils échangent leurs places."
+      },
+      "en": {
+        "alt": "A sentence in Ouerwuert, with the app in French. A finger taps “Écouter la phrase” (listen to the sentence) and the button fills up while the sound loads. The finger then drags “falen” and “Hierscht” to their places. Dragged onto “falen”, “Hierscht” swaps places with it. Once every word is placed, the sentence “Am Hierscht falen d'Blieder vun de Beem.” turns green, with its French translation: in autumn, the leaves fall from the trees.",
+        "legende": "Drag one placed word onto another and they swap places."
+      },
+      "de": {
+        "alt": "Ein Satz in Ouerwuert, App auf Französisch. Ein Finger tippt auf „Écouter la phrase“ (Satz anhören), und die Schaltfläche füllt sich, während der Ton lädt. Dann zieht der Finger „falen“ und „Hierscht“ an ihren Platz. Auf „falen“ gezogen, tauscht „Hierscht“ mit ihm den Platz. Sind alle Wörter gelegt, wird der Satz „Am Hierscht falen d'Blieder vun de Beem.“ grün, mit seiner französischen Übersetzung: Im Herbst fallen die Blätter von den Bäumen.",
+        "legende": "Ziehen Sie ein gelegtes Wort auf ein anderes: Sie tauschen die Plätze."
+      },
+      "pt": {
+        "alt": "Uma frase do Ouerwuert, com a aplicação em francês. Um dedo toca em «Écouter la phrase» (ouvir a frase) e o botão enche-se enquanto o som carrega. Depois, o dedo arrasta «falen» e «Hierscht» até ao seu lugar. Arrastada para cima de «falen», «Hierscht» troca de lugar com ela. Com todas as palavras colocadas, a frase «Am Hierscht falen d'Blieder vun de Beem.» fica verde, com a tradução francesa: no outono, as folhas caem das árvores.",
+        "legende": "Arraste uma palavra colocada para cima de outra: trocam de lugar."
+      }
+    }
+  ]
+}
