@@ -1,9 +1,51 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.2.0",
+ "derniere_version": "84.2.1",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.2.1",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "O Sazmix chama-se agora Ouerwuert",
+       "texte": "Em luxemburguês, «Ouer» quer dizer «ouvido» e «Wuert» quer dizer «palavra». O jogo não muda, e guarda as cartas e as estrelas que nele ganhou."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Privacidade",
+     "points": [
+      {
+       "titre": "A política de privacidade está atualizada",
+       "texte": "Menciona o botão 🔊 da revisão e do Ouerwuert, e diz que os sons guardados no seu telemóvel ocupam no máximo 10 MB. Nada de novo é recolhido."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ouerwuert_8421.webp",
+     "alt": "Três ecrãs do Ouerwuert lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+     "legende": "O mesmo jogo, com o seu novo nome."
+    }
+   ],
+   "image": "Screenshots/lux_ouerwuert_8421.webp",
+   "image_alt": "Três ecrãs do Ouerwuert lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+   "image_legende": "O mesmo jogo, com o seu novo nome.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.1"
+  },
   {
    "version": "84.2.0",
    "date": "2027-01-01",
@@ -227,48 +269,6 @@
     }
    ],
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
-  },
-  {
-   "version": "83.0.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A sua barra avança enquanto joga Zuelwuert",
-       "texte": "Por cada estrela garantida, uma gota sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo."
-      },
-      {
-       "titre": "Cada resposta certa vê-se",
-       "texte": "Entre duas estrelas, o tubo estremece e sobem bolhas."
-      },
-      {
-       "titre": "Vê de onde vêm os seus pontos",
-       "texte": "No fim do jogo, cada ponto cai gota a gota na barra, e pode ler quantos faltam para a sua próxima carta rara."
-      },
-      {
-       "titre": "Uma barra cheia é para saborear",
-       "texte": "Fica cheia até o seu pacote se abrir."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-     "alt": "Animação de Zuelwuert, em francês, com o pequeno tubo em grande plano à direita. 1. Quinta resposta certa: uma gota azul sobe da palavra até ao tubo, e o nível sobe em azul-claro. 2. Sexta resposta certa: o tubo estremece e sobem bolhas. 3. O fim do jogo, 9 em 10 e duas estrelas: três gotas caem uma a uma na barra, e o texto passa de «Faltam 8 pontos para uma carta rara» a «Faltam 5 pontos».",
-     "legende": "Uma gota por cada estrela, depois uma gota por cada ponto no fim do jogo."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-   "image_alt": "Animação de Zuelwuert, em francês, com o pequeno tubo em grande plano à direita. 1. Quinta resposta certa: uma gota azul sobe da palavra até ao tubo, e o nível sobe em azul-claro. 2. Sexta resposta certa: o tubo estremece e sobem bolhas. 3. O fim do jogo, 9 em 10 e duas estrelas: três gotas caem uma a uma na barra, e o texto passa de «Faltam 8 pontos para uma carta rara» a «Faltam 5 pontos».",
-   "image_legende": "Uma gota por cada estrela, depois uma gota por cada ponto no fim do jogo.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
   }
  ]
 }

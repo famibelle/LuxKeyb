@@ -1,5 +1,34 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "84.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Sazmix heißt jetzt Ouerwuert",
+            "texte": "Auf Luxemburgisch bedeutet „Ouer“ „Ohr“ und „Wuert“ „Wort“. Das Spiel ändert sich nicht, und Sie behalten die Karten und Sterne, die Sie darin gewonnen haben."
+          }
+        ]
+      },
+      {
+        "titre": "Datenschutz",
+        "points": [
+          {
+            "titre": "Die Datenschutzerklärung ist auf dem neuesten Stand",
+            "texte": "Sie nennt die Taste 🔊 in der Wiederholung und in Ouerwuert und sagt, dass die auf Ihrem Telefon gespeicherten Aufnahmen höchstens 10 MB belegen. Es wird nichts Neues erfasst."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+        "legende": "Dasselbe Spiel unter seinem neuen Namen."
+      }
+    ]
+  },
   "84.2.0": {
     "intro": "",
     "sections": [
