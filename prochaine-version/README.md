@@ -9,7 +9,7 @@ publie la version aussitôt.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
-| `10-jauge-gouttes` | `claude/upbeat-cray-4va064` | oui, français validé par Medhi | animée |
+| `10-jauge-gouttes` | `main` (5a019df3) | oui, français validé par Medhi | animée |
 | `30-partage-carte` | `main` (PR #42) | oui | animée |
 | `40-aide-icone` | `claude/modest-babbage-y8b863` | oui | sans |
 | `50-voyage` | `main` (b819245b) | oui, français validé par Medhi | animée |
@@ -22,8 +22,7 @@ feux d'artifice (84.6.0) n'y sont pas : ils sont entrés dans `main` avec leur p
 carte y était déjà : ces versions le livrent sans l'annoncer, la fiche `30`
 l'annoncera.
 
-Restent à fusionner : `claude/upbeat-cray-4va064` et
-`claude/modest-babbage-y8b863`. Essayées ensemble, sans conflit, le 1er janvier 2027.
+Reste à fusionner : `claude/modest-babbage-y8b863`, sans conflit le 1er janvier 2027.
 
 Numéro proposé : **85.0.0**. Une pièce commune à tous les jeux monte le premier
 nombre d'un cran, une seule fois, quel que soit le nombre de jeux touchés.
