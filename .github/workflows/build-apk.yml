@@ -54,16 +54,18 @@ jobs:
         python-version: '3.11'
 
     # Construire une version avec les données déjà suivies en git, sans rien
-    # télécharger. Demandé par le propriétaire pour la 83.0.0, la 83.0.1, la 84.0.0, puis la 84.1.0 : le 1er janvier
-    # 2027, data.public.lu (la source du LOD) ne répondait plus. Ne vaut que
-    # pour la version nommée ici ; la suivante régénère tout comme avant.
+    # télécharger. Demandé par le propriétaire pour la 83.0.0, la 83.0.1, la 84.0.0,
+    # la 84.1.0, puis la 84.2.0 : le 1er janvier 2027, data.public.lu (la source
+    # du LOD) ne répondait plus. Ne vaut que pour les versions nommées ici ; la
+    # suivante régénère tout comme avant. La 84.1.0 reste dans la liste pour
+    # les builds de main d'ici à la 84.2.0.
     - name: 📌 Source des données
       id: source
       env:
-        VERSION_DONNEES_DU_DEPOT: "84.1.0"
+        VERSIONS_DONNEES_DU_DEPOT: "84.1.0 84.2.0"
       run: |
         VERSION=$(sed -n 's/^## \[\(.*\)\].*/\1/p' android_keyboard/CHANGELOG.md | head -1)
-        if [ "$VERSION" = "$VERSION_DONNEES_DU_DEPOT" ]; then
+        if [[ -n "$VERSION" && " $VERSIONS_DONNEES_DU_DEPOT " == *" $VERSION "* ]]; then
           echo "depot=true" >> "$GITHUB_OUTPUT"
           echo "::notice::v$VERSION : données du dépôt, rien n'est régénéré. Le banc de frappes, qui télécharge ses phrases, est sauté."
         else
