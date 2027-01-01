@@ -74,7 +74,7 @@ internal object Habillage {
         b.setPixels(px, 0, w, 0, 0, w, h)
         val c = Canvas(b)
         dessus(c, w.toFloat(), h.toFloat(), u, heure, s.saison, alea, fleurs)
-        s.fete?.let { fete(c, w, h, u, heure, it, mk, alea) }
+        s.fete?.let { fete(c, w, h, u, heure, it, alea) }
     }
 
     /**
@@ -489,7 +489,7 @@ internal object Habillage {
 
     // ------------------------------------------------------------ les fêtes
 
-    private fun fete(c: Canvas, w: Int, h: Int, u: Float, P: Heure, f: Fete, mk: IntArray, alea: Paysages.Alea) {
+    private fun fete(c: Canvas, w: Int, h: Int, u: Float, P: Heure, f: Fete, alea: Paysages.Alea) {
         val W = w.toFloat()
         val H = h.toFloat()
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -519,7 +519,8 @@ internal object Habillage {
                     c.drawCircle(x, y + 3f * u, 1.8f * u, p)
                 }
             }
-            Fete.BUERGBRENNEN -> buergbrennen(c, p, w, h, u, P, mk, alea)
+            // Son cortège passe après les couleurs du décor : voir [Cortege].
+            Fete.BUERGBRENNEN -> Unit
         }
     }
 
@@ -585,62 +586,6 @@ internal object Habillage {
             c.drawRect(cx - R * 1.3f, cy - R * 1.3f, cx + R * 1.3f, cy + R * 1.3f, p)
             p.shader = null
         }
-    }
-
-    /** Le grand feu du premier dimanche de carême, sur la ligne d'horizon, à gauche. */
-    private fun buergbrennen(c: Canvas, p: Paint, w: Int, h: Int, u: Float, P: Heure, mk: IntArray, alea: Paysages.Alea) {
-        val W = w.toFloat(); val H = h.toFloat()
-        // Le feu se pose sur l'horizon du tiers gauche, au point le plus bas de
-        // la ligne de crête sans descendre sous les trois quarts : un feu
-        // posé à une abscisse fixe tombait au Mëllerdall sur le haut d'un
-        // rocher, et flottait devant la paroi une fois abaissé.
-        var xi = (W * 0.16f).roundToInt().coerceIn(0, w - 1)
-        var y0 = -1f
-        val pas = max(1, w / 120)
-        var x = (W * 0.08f).toInt()
-        while (x < (W * 0.42f).toInt()) {
-            var y = 0
-            while (y < h && !objet(mk, y * w + x)) y++
-            if (y < H * 0.75f && y > y0) { y0 = y.toFloat(); xi = x }
-            x += pas
-        }
-        if (y0 < 0f) y0 = H * 0.5f
-        // En plein jour le halo additif blanchit un ciel déjà clair : il ne
-        // garde sa force que le soir et la nuit.
-        val lueur = if (P.rang >= 2) 1f else 0.45f
-        val x0 = xi.toFloat()
-        p.xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
-        p.style = Paint.Style.FILL
-        p.shader = LinearGradient(0f, H, 0f, 0f, argb(0.22f * lueur, 255, 120, 40), argb(0f, 255, 120, 40), Shader.TileMode.CLAMP)
-        c.drawRect(0f, 0f, W, H, p)
-        p.shader = RadialGradient(x0, y0 - 20f * u, 120f * u, argb(0.75f * lueur, 255, 170, 60), argb(0f, 255, 90, 20), Shader.TileMode.CLAMP)
-        c.drawRect(x0 - 130f * u, y0 - 150f * u, x0 + 130f * u, y0 + 110f * u, p)
-        // Les flammes en mélange normal : additives, elles viraient au blanc
-        // sur un ciel de matin et le feu disparaissait.
-        p.xfermode = null
-        for (k in 0 until 7) {
-            val dx = (k - 3) * 7f * u
-            val hh = (42f + alea() * 38f) * u
-            p.shader = LinearGradient(0f, y0, 0f, y0 - hh,
-                intArrayOf(0xFFFFF2B0.toInt(), 0xFFFF9A2A.toInt(), argb(0f, 220, 40, 10)),
-                floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP)
-            val flamme = Path()
-            flamme.moveTo(x0 + dx - 10f * u, y0)
-            flamme.quadTo(x0 + dx - 6f * u, y0 - hh * 0.6f, x0 + dx + (alea() * 4f - 2f) * u, y0 - hh)
-            flamme.quadTo(x0 + dx + 6f * u, y0 - hh * 0.6f, x0 + dx + 10f * u, y0)
-            c.drawPath(flamme, p)
-        }
-        p.shader = null
-        // Le bûcher, sombre, sous les flammes.
-        p.color = 0xFF3A2A20.toInt()
-        ellipse(c, p, x0, y0 + 1.5f * u, 14f * u, 4f * u, 0f)
-        p.color = argb(0.9f, 255, 210, 120)
-        repeat(30) {
-            val x = x0 + (alea() - 0.5f) * 50f * u
-            val y = y0 - 20f * u - alea() * 70f * u
-            c.drawCircle(x, y, (0.6f + alea()) * u, p)
-        }
-        p.xfermode = null
     }
 
     // ------------------------------------------------------------ outils

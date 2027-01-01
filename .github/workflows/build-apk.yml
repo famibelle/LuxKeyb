@@ -54,13 +54,13 @@ jobs:
         python-version: '3.11'
 
     # Construire une version avec les données déjà suivies en git, sans rien
-    # télécharger. Demandé par le propriétaire pour la 83.0.0, la 83.0.1, puis la 84.0.0 : le 1er janvier
+    # télécharger. Demandé par le propriétaire pour la 83.0.0, la 83.0.1, la 84.0.0, puis la 84.1.0 : le 1er janvier
     # 2027, data.public.lu (la source du LOD) ne répondait plus. Ne vaut que
     # pour la version nommée ici ; la suivante régénère tout comme avant.
     - name: 📌 Source des données
       id: source
       env:
-        VERSION_DONNEES_DU_DEPOT: "84.0.0"
+        VERSION_DONNEES_DU_DEPOT: "84.1.0"
       run: |
         VERSION=$(sed -n 's/^## \[\(.*\)\].*/\1/p' android_keyboard/CHANGELOG.md | head -1)
         if [ "$VERSION" = "$VERSION_DONNEES_DU_DEPOT" ]; then
@@ -622,6 +622,13 @@ jobs:
         path: android_keyboard/app/src/main/assets/
 
     - name: 🧪 Run Unit Tests
+      env:
+        # Robolectric télécharge son Android au lancement des tests. Maven
+        # Central le lui a refusé le 1er janvier 2027 et a fait échouer la
+        # 84.0.0 : il le prend au miroir de Maven Central que tient Google.
+        JAVA_TOOL_OPTIONS: >-
+          -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
+          -Drobolectric.dependency.repo.id=miroir
       run: cd android_keyboard && gradle testDebugUnitTest --no-daemon
 
     - name: 📤 Upload Test Report

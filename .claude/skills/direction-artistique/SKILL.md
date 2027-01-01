@@ -195,7 +195,7 @@ feuilles d'automne). Décisions du propriétaire, du 2026-11-01 :
 du propriétaire, 2026-11-01) : flocons en boule à neige l'hiver, pétales au
 printemps, aigrettes le jour et lucioles le soir l'été, feuilles qui
 tournoient l'automne, oiseaux qui battent lentement des ailes, et les
-ambiances des fêtes (feux d'artifice, braises, confettis, lumières). Elles
+ambiances des fêtes (feux d'artifice, confettis, lumières, et pour le Buergbrennen le cortège de lampions que suit le printemps, sans feu ni bûcher, `carnet/Cortege.kt`). Elles
 restent sur la carte ouverte seulement, jamais dans la grille, coupées avec
 les animations du système, et passent devant le décor et derrière la plaque.
 Dans la nouvelle direction (maquette `automne.html`, carte « Bus ») :
@@ -203,7 +203,7 @@ Dans la nouvelle direction (maquette `automne.html`, carte « Bus ») :
 - ce qui est matière devient **papier peint à la gouache** dans les couleurs
   vives : feuilles, pétales, flocons, aigrettes, confettis, chacun avec son
   liseré de kraft, sa nervure ou son trait, et une petite ombre ; ce qui est
-  lumière (lucioles, braises, lumières, feux d'artifice) reste de la lumière ;
+  lumière (lucioles, lampions, lumières, feux d'artifice) reste de la lumière ;
 - **les oiseaux montent sur le carton des nuages**, et glissent avec lui
   quand on penche ; toujours des silhouettes qui battent lentement des ailes
   sur place ;

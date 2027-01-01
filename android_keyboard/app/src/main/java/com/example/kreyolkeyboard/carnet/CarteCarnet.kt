@@ -362,7 +362,10 @@ object CarteCarnet {
         Ornement.metal(context, c.rarete, largeurPx, vignette = false)
         Ornement.rayons(c.rarete, largeurPx, vignette = false)
         Motif(c.carte.forme, c.rarete, Ornement.FENETRE, c.blason, Souvenir.de(c.carte.premiereFois))
-            .apply { profondeur = !Pochette.animationsReduites(context) }
+            .apply {
+                profondeur = !Pochette.animationsReduites(context)
+                cortegeVivant = profondeur
+            }
             .rendreIci(largeurPx / Ornement.LARGEUR)
         // En dernier : la carte s'ouvre sans lui s'il le faut.
         FondDuLieu.image(

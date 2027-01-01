@@ -60,6 +60,9 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
     /** Une secousse de force [force], dans ]0, 1]. */
     open fun secouer(force: Float) = Unit
 
+    /** Le décor du cortège du Buergbrennen : voir [Motif.decorDuCortege]. */
+    internal open fun installer(decor: CortegeVivant.Decor) = Unit
+
     /** Fait avancer l'ambiance de [dt] secondes. */
     abstract fun avancer(dt: Float)
 
@@ -81,7 +84,7 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
             when (souvenir?.fete) {
                 Fete.NEIJOERSCHDAG -> FeuxDArtifice(zone, graine, FeuxDArtifice.NOUVEL_AN)
                 Fete.NATIONALFEIERDAG -> FeuxDArtifice(zone, graine, FeuxDArtifice.DRAPEAU)
-                Fete.BUERGBRENNEN -> Braises(zone, graine)
+                Fete.BUERGBRENNEN -> CortegeVivant(zone, graine, nuit)
                 Fete.SCHUEBERFOUER -> Tournoyants(zone, graine, Tournoyants.CONFETTIS)
                 Fete.CHRESCHTMAART -> Ensemble(Lumieres(zone, graine), Neige(zone, graine))
                 null -> when (souvenir?.saison) {
@@ -638,32 +641,61 @@ private class Lucioles(zone: RectF, graine: Int) : Ambiance(zone, graine) {
 }
 
 /**
- * Les braises du Buergbrennen : elles montent du bas de la fenêtre, contre la
- * pesanteur, en vacillant, et pâlissent en montant. C'est la même boule à
- * neige, à l'envers : une vitesse négative fait remonter vers le haut vrai.
+ * Le cortège du Buergbrennen, vivant : il avance, et le printemps avec lui.
+ *
+ * La traversée prend une vingtaine de secondes. L'hiver ne revient pas : le
+ * décor reste fleuri, et le cortège repasse. Les lampions pendent vers le vrai
+ * bas quand on penche la carte ; une secousse les balance, avive leur lumière
+ * et soulève les pétales.
  */
-private class Braises(zone: RectF, graine: Int) :
-    Chute(zone, graine, 26, -16f, -7f, 1f, 3f, 1.5f, 3.2f) {
+internal class CortegeVivant(zone: RectF, graine: Int, private val nuit: Boolean) : Ambiance(zone, graine) {
 
-    private val r = FloatArray(n) { 0.45f + profondeur[it] * 0.75f }
+    /**
+     * Où est la boîte du paysage sur la carte (son coin et son échelle, en
+     * unités de carte), la fenêtre dans cette boîte, et le décor de printemps,
+     * `null` tant qu'il n'est pas rendu.
+     */
+    class Decor(val x: Float, val y: Float, val echelle: Float, val boite: RectF,
+                val lieu: Lieu?, val printemps: () -> android.graphics.Bitmap?)
 
-    override fun dessinerUn(c: Canvas, p: Paint, i: Int, fx: Float, fy: Float) {
-        // Plus pâle en haut de la fenêtre, et vacillante.
-        val hauteurRelative = ((fy - zone.top) / hauteur).coerceIn(0f, 1f)
-        val vacille = 0.7f + 0.3f * oscillation(i)
-        val a = (255 * (0.25f + 0.75f * hauteurRelative) * vacille).toInt().coerceIn(0, 255)
-        p.color = HALO
-        p.alpha = a / 3
-        c.drawCircle(fx, fy, r[i] * 2.4f, p)
-        p.color = if (i % 3 == 0) JAUNE else ORANGE
-        p.alpha = a
-        c.drawCircle(fx, fy, r[i], p)
+    private var cortege = Cortege(nuit)
+    private var decor = Decor(zone.left, zone.top, largeur / 100f, RectF(), null) { null }
+    private var temps = 0f
+    private var chemin = Cortege.DEPART
+    private var ardeur = 0f
+    private var elan = 0f
+    private var penche = 0f
+    private var pencheVise = 0f
+
+    override fun installer(decor: Decor) {
+        this.decor = decor
+        cortege = Cortege(nuit, decor.lieu)
     }
 
-    private companion object {
-        const val HALO = 0xFFFF7043.toInt()
-        const val ORANGE = 0xFFFFA726.toInt()
-        const val JAUNE = 0xFFFFF176.toInt()
+    override fun orienter(basX: Float, basY: Float) {
+        pencheVise = basX.coerceIn(-1f, 1f)
+    }
+
+    override fun secouer(force: Float) {
+        ardeur = maxOf(ardeur, force.coerceIn(0f, 1f))
+    }
+
+    override fun avancer(dt: Float) {
+        temps += dt
+        chemin += Cortege.PAS * dt
+        ardeur *= exp(-dt * 1.1f)
+        // L'élan monte vite mais sans saut : les pétales s'envolent, ils ne
+        // changent pas de place.
+        elan += (ardeur - elan) * (dt * 7f).coerceAtMost(1f)
+        penche += (pencheVise - penche) * (dt * 4f).coerceAtMost(1f)
+    }
+
+    override fun dessiner(c: Canvas, p: Paint) {
+        c.save()
+        c.translate(decor.x, decor.y)
+        c.scale(decor.echelle, decor.echelle)
+        cortege.peindre(c, decor.printemps(), decor.boite, Cortege.Instant(temps, chemin, elan, penche))
+        c.restore()
     }
 }
 
