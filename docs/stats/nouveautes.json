@@ -1,9 +1,47 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.2.1",
+ "derniere_version": "84.3.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.3.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Nouveautés",
+     "points": [
+      {
+       "titre": "La ville haute est sur la carte de votre voyage",
+       "texte": "Tout en haut, après la Rout Bréck, retrouvez la place d'Armes et ses terrasses, le palais grand-ducal et son drapeau qui flotte, la cathédrale et le rocher du Bock."
+      },
+      {
+       "titre": "Le chemin de la Corniche suit le rempart",
+       "texte": "Il domine toute la vallée. En bas, l'abbaye de Neimënster et les maisons du Grund bordent l'Alzette."
+      },
+      {
+       "titre": "La ville change avec l'heure et la saison",
+       "texte": "La nuit, les fenêtres, les vitraux de la cathédrale et les lampes de la Corniche s'allument. L'hiver, la neige se pose sur les toits."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ville_haute_8430.webp",
+     "alt": "Deux fois l'écran « Mon voyage », au même endroit, tout en haut de la carte. 1. À gauche, un jour d'été : la ville haute sur son rocher, avec la place d'Armes et ses parasols, le palais et son drapeau, la cathédrale et le Bock. Le chemin de la Corniche suit le rempart, et l'Alzette coule en bas, près de l'abbaye et des maisons du Grund. 2. À droite, une nuit d'hiver : la neige est sur les toits, les fenêtres et les lampes de la Corniche sont allumées.",
+     "legende": "La ville haute, un jour d'été et une nuit d'hiver."
+    }
+   ],
+   "image": "Screenshots/lux_ville_haute_8430.webp",
+   "image_alt": "Deux fois l'écran « Mon voyage », au même endroit, tout en haut de la carte. 1. À gauche, un jour d'été : la ville haute sur son rocher, avec la place d'Armes et ses parasols, le palais et son drapeau, la cathédrale et le Bock. Le chemin de la Corniche suit le rempart, et l'Alzette coule en bas, près de l'abbaye et des maisons du Grund. 2. À droite, une nuit d'hiver : la neige est sur les toits, les fenêtres et les lampes de la Corniche sont allumées.",
+   "image_legende": "La ville haute, un jour d'été et une nuit d'hiver.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
+  },
   {
    "version": "84.2.1",
    "date": "2027-01-01",
@@ -244,31 +282,17 @@
      "texte": "",
      "tableau": null
     }
-   ]
-  },
-  {
-   "version": "83.0.1",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
+   ],
+   "images": [
     {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "La « Boîte de Leitner » s'appelle maintenant « Boîte de révision »",
-       "texte": "Son nom dit tout de suite à quoi elle sert. Vos cartes et vos casiers ne changent pas."
-      },
-      {
-       "titre": "L'aide explique la méthode",
-       "texte": "Les cartes que vous savez bien reviennent de moins en moins souvent."
-      }
-     ],
-     "texte": "",
-     "tableau": null
+     "image": "Screenshots/lux_chemin_ciel_8310.webp",
+     "alt": "Deux fois l'écran « Mon voyage », au même endroit, un soir de janvier. 1. À gauche, la nuit : une icône de demi-lune sous le titre, la forêt et les rivières en bleu, le reflet de la lune sur le lac du Stauséi. 2. À droite, après avoir touché la lune : un soleil la remplace, avec le message « Mode jour jusqu'à 07:50 », et le même paysage apparaît en plein jour, enneigé, avec un petit bateau sur le lac et un pont de bois en travers de la rivière.",
+     "legende": "Touchez la lune, il fait jour ; touchez le soleil, la nuit tombe."
     }
    ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
+   "image": "Screenshots/lux_chemin_ciel_8310.webp",
+   "image_alt": "Deux fois l'écran « Mon voyage », au même endroit, un soir de janvier. 1. À gauche, la nuit : une icône de demi-lune sous le titre, la forêt et les rivières en bleu, le reflet de la lune sur le lac du Stauséi. 2. À droite, après avoir touché la lune : un soleil la remplace, avec le message « Mode jour jusqu'à 07:50 », et le même paysage apparaît en plein jour, enneigé, avec un petit bateau sur le lac et un pont de bois en travers de la rivière.",
+   "image_legende": "Touchez la lune, il fait jour ; touchez le soleil, la nuit tombe."
   }
  ]
 }

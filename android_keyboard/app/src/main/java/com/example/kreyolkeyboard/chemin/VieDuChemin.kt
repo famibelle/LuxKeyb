@@ -214,13 +214,17 @@ internal class VieDuChemin(context: Context) : View(context) {
         vieDeLEau.dessiner(canvas, carte.eaux, temps, course, nuit, haut, haut + height)
     }
 
-    /** Le tram, dans la sienne : sur le pont, sous les jalons et leurs noms. */
+    /** Le tram, dans la sienne, sous les jalons et leurs noms ; et le drapeau du palais. */
     fun peindreLeTram(canvas: Canvas) {
         val carte = carte ?: return
         val haut = defilement().toFloat() - cale
         val (hautRegion, basRegion) = carte.bornesDeLaRegion(5)
         if (basRegion < haut || hautRegion > haut + height) return
         clairDeLune(nuit)
+        canvas.save()
+        canvas.scale(d, d)
+        carte.ville.drapeau(canvas, temps, pinceau)
+        canvas.restore()
         tram(canvas, carte)
         clairDeLune(false)
     }

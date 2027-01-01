@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "84.3.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_ville_haute_8430.webp",
+        "alt": "Deux fois l'écran « Mon voyage », au même endroit, tout en haut de la carte. 1. À gauche, un jour d'été : la ville haute sur son rocher, avec la place d'Armes et ses parasols, le palais et son drapeau, la cathédrale et le Bock. Le chemin de la Corniche suit le rempart, et l'Alzette coule en bas, près de l'abbaye et des maisons du Grund. 2. À droite, une nuit d'hiver : la neige est sur les toits, les fenêtres et les lampes de la Corniche sont allumées.",
+        "legende": "La ville haute, un jour d'été et une nuit d'hiver."
+      }
+    ]
+  },
   "84.2.1": {
     "images": [
       {
@@ -33,6 +42,15 @@
         "image": "Screenshots/lux_sazmix_8400.webp",
         "alt": "Trois écrans de Sazmix côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
         "legende": "Écoutez la phrase, puis remettez ses mots dans l'ordre."
+      }
+    ]
+  },
+  "83.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_chemin_ciel_8310.webp",
+        "alt": "Deux fois l'écran « Mon voyage », au même endroit, un soir de janvier. 1. À gauche, la nuit : une icône de demi-lune sous le titre, la forêt et les rivières en bleu, le reflet de la lune sur le lac du Stauséi. 2. À droite, après avoir touché la lune : un soleil la remplace, avec le message « Mode jour jusqu'à 07:50 », et le même paysage apparaît en plein jour, enneigé, avec un petit bateau sur le lac et un pont de bois en travers de la rivière.",
+        "legende": "Touchez la lune, il fait jour ; touchez le soleil, la nuit tombe."
       }
     ]
   },

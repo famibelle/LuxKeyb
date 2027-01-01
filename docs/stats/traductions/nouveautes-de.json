@@ -1,5 +1,33 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "84.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Die Oberstadt ist auf der Karte Ihrer Reise",
+            "texte": "Ganz oben, nach der Rout Bréck, finden Sie die Place d’Armes mit ihren Terrassen, den großherzoglichen Palast mit seiner wehenden Fahne, die Kathedrale und den Bockfelsen."
+          },
+          {
+            "titre": "Der Corniche-Weg folgt der Festungsmauer",
+            "texte": "Er überblickt das ganze Tal. Unten säumen die Abtei Neimënster und die Häuser des Grund die Alzette."
+          },
+          {
+            "titre": "Die Stadt verändert sich mit der Uhrzeit und der Jahreszeit",
+            "texte": "Nachts leuchten die Fenster, die Glasfenster der Kathedrale und die Lampen der Corniche. Im Winter legt sich Schnee auf die Dächer."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zweimal der Bildschirm „Mon voyage“ an derselben Stelle, ganz oben auf der Karte. 1. Links ein Sommertag: die Oberstadt auf ihrem Felsen, mit der Place d’Armes und ihren Sonnenschirmen, dem Palast und seiner Fahne, der Kathedrale und dem Bock. Der Corniche-Weg folgt der Festungsmauer, und unten fließt die Alzette an der Abtei und den Häusern des Grund vorbei. 2. Rechts eine Winternacht: Schnee liegt auf den Dächern, die Fenster und die Lampen der Corniche leuchten.",
+        "legende": "Die Oberstadt, an einem Sommertag und in einer Winternacht."
+      }
+    ]
+  },
   "84.2.1": {
     "intro": "",
     "sections": [
@@ -180,6 +208,12 @@
             "texte": "Nachts springen sie nicht mehr von einer Stelle zur anderen."
           }
         ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zweimal der Bildschirm „Mon voyage“ (Meine Reise), auf Französisch, an derselben Stelle, an einem Januarabend. 1. Links die Nacht: ein Halbmond-Symbol unter dem Titel, Wald und Flüsse in Blau, der Mond spiegelt sich im Stausee. 2. Rechts, nach dem Tippen auf den Mond: Eine Sonne nimmt seinen Platz ein, mit der Meldung „Tagmodus bis 07:50“, und dieselbe Landschaft erscheint bei Tag, verschneit, mit einem kleinen Boot auf dem See und einer Holzbrücke über dem Fluss.",
+        "legende": "Tippen Sie auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an."
       }
     ]
   },

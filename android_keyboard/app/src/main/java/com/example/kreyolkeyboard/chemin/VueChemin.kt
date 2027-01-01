@@ -40,7 +40,7 @@ import kotlin.math.sin
  * **En trois couches** (2027-01-01), parce que l'eau qui bouge doit passer
  * sous les arbres et sous les ponts, et le tram sous les jalons : le sol et
  * l'eau ([peindreLeSol]), la forêt, la route et les ponts ([peindreLeDecor]),
- * puis les jalons et les panneaux, que cette vue-ci dessine et qui reçoivent
+ * la ville haute dans sa propre couche ([VilleHaute]), puis les jalons et les panneaux, que cette vue-ci dessine et qui reçoivent
  * le doigt. [empiler] les range dans l'ordre, avec [VieDuChemin] au milieu.
  */
 class VueChemin(context: Context) : View(context) {
@@ -117,11 +117,10 @@ class VueChemin(context: Context) : View(context) {
      * est en vignes et la ville en toits, et c'est à cela qu'on reconnaît
      * l'endroit avant même d'en lire le nom.
      */
-    private enum class Couvert { FORET, VIGNE, VILLE }
+    private enum class Couvert { FORET, VIGNE }
 
     private fun couvert(monde: Chemin.Monde) = when (monde) {
         Chemin.Monde.MUSEL -> Couvert.VIGNE
-        Chemin.Monde.STAD -> Couvert.VILLE
         else -> Couvert.FORET
     }
 
@@ -152,11 +151,6 @@ class VueChemin(context: Context) : View(context) {
     private val beton = Color.parseColor("#D5D2CA")
     private val betonClair = Color.parseColor("#EDEAE3")
     private val betonOmbre = Color.parseColor("#B3AFA5")
-
-    /** Les toits de la ville, et la terre cuite qui s'y glisse. */
-    private val toits = intArrayOf(
-        0xFFDCD2C6.toInt(), 0xFFC8BCAC.toInt(), 0xFFB3A390.toInt(), 0xFFC17B5A.toInt()
-    )
 
     /** Le couvert du niveau d'indice [i] et ses trois teintes. */
     private fun feuillages(i: Int): IntArray =
@@ -243,9 +237,49 @@ class VueChemin(context: Context) : View(context) {
     private val sol = Couche(context, ::peindreLeSol)
     private val decor = Couche(context, ::peindreLeDecor)
 
+    /**
+     * La ville haute, gardée en texture : elle a cent maisons, et l'eau qui
+     * bouge dessous ferait sinon repeindre leurs fenêtres à chaque image.
+     */
+    private val cite = Couche(context, ::peindreLaVille).apply { setLayerType(LAYER_TYPE_HARDWARE, null) }
+
+    private var villeConnue: VilleHaute? = null
+    private var villeMesureeEn = 0
+
+    internal val ville: VilleHaute
+        get() {
+            villeConnue?.let { if (villeMesureeEn == width) return it }
+            villeMesureeEn = width
+            val alzette = eaux.fils.getValue(Chemin.Monde.STAD.ordinal)
+            return VilleHaute(
+                width / d, { xDuSentier(it * d) / d },
+                // Au pied du Grund, la rivière ne passe qu'une fois à chaque hauteur.
+                { y -> (0 until alzette.taille).minByOrNull { kotlin.math.abs(alzette.y(it) - y * d) }!!.let { alzette.x(it) / d } },
+                { x, y, r -> dansLEau(x * d, y * d, r * d) }
+            ).also { villeConnue = it }
+        }
+
+    private fun peindreLaVille(canvas: Canvas) {
+        if (width == 0) return
+        Saisons.rafraichir()
+        clairDeLune(nuit)
+        canvas.save()
+        canvas.scale(d, d)
+        // Les noms suivent la taille de police du téléphone, sans déborder de leur rue.
+        ville.dessiner(canvas, nuit, 10.5f * (sp / d).coerceIn(0.9f, 1.2f)) { x, y, r, k ->
+            canvas.save()
+            canvas.scale(1 / d, 1 / d)
+            touffe(canvas, x * d, y * d, r * d, STAD_PREMIER, k)
+            canvas.restore()
+        }
+        canvas.restore()
+        clairDeLune(false)
+    }
+
     private fun redessiner() {
         sol.invalidate()
         decor.invalidate()
+        cite.invalidate()
         invalidate()
     }
 
@@ -262,7 +296,11 @@ class VueChemin(context: Context) : View(context) {
         val eau = Couche(context) { vie.peindreLEau(it) }
         val route = Couche(context) { vie.peindreLeTram(it) }
         vie.couches = listOf(eau, route)
-        for (couche in listOf(sol, eau, decor, route)) addView(couche, plein())
+        for (couche in listOf(sol, eau, decor)) addView(couche, plein())
+        addView(cite, android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT, (VilleHaute.PROFONDEUR * d).toInt()
+        ))
+        addView(route, plein())
         addView(this@VueChemin, android.widget.FrameLayout.LayoutParams(
             android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
             android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
@@ -713,7 +751,8 @@ class VueChemin(context: Context) : View(context) {
      */
     private fun dessinerForet(canvas: Canvas) {
         val vue = canvas.clipBounds
-        for (i in niveaux.indices) {
+        arbresDeLaVille(canvas, vue.top.toFloat(), vue.bottom.toFloat())
+        for (i in 0 until STAD_PREMIER) {
             val y = centreY(i)
             if (y < vue.top - pas * 1.5f || y > vue.bottom + pas * 1.5f) continue
             val x = centreX(i)
@@ -752,14 +791,10 @@ class VueChemin(context: Context) : View(context) {
                 if (dansLEau(cx, cy, r)) continue
                 when (couvert(niveaux[i].monde)) {
                     Couvert.FORET -> Unit
-                    // Un arbre sur quatre reste, dans la vigne comme en ville :
-                    // ni l'une ni l'autre n'est rase.
+                    // Un arbre sur quatre reste : la vigne n'est pas rase.
                     Couvert.VIGNE ->
                         if (k % 4 == 0) touffe(canvas, cx, cy, r * 0.8f, i, k)
                         else rangDeVigne(canvas, cx, cy, r, i, k)
-                    Couvert.VILLE ->
-                        if (k % 4 == 0) touffe(canvas, cx, cy, r * 0.7f, i, k)
-                        else maison(canvas, cx, cy, r, i, k)
                 }
             }
         }
@@ -837,32 +872,23 @@ class VueChemin(context: Context) : View(context) {
     }
 
     /**
-     * Un toit de la ville, vu d'en haut : un rectangle arrondi et son ombre.
-     * Une maison sur cinq est en terre cuite, pour que la ville ne soit pas
-     * grise d'un bout à l'autre.
+     * Les arbres de la vallée, autour de la ville haute : ils laissent libres
+     * la route, l'eau, le rocher et les maisons ([VilleHaute.occupe]).
      */
-    private fun maison(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
-        val l = r * (0.5f + alea(i, 240 + k) * 0.5f)
-        val h = r * (0.4f + alea(i, 250 + k) * 0.45f)
-        val boite = RectF(cx - l, cy - h, cx + l, cy + h)
-        bosquet.color = ombreFeuillage
-        canvas.drawRoundRect(
-            RectF(boite.left + 1.5f * d, boite.top + 3f * d, boite.right + 1.5f * d, boite.bottom + 3f * d),
-            3f * d, 3f * d, bosquet
-        )
-        // La terre cuite est rare : une ville entière en tuiles rouges se
-        // lirait comme un toit unique.
-        val t = alea(i, 260 + k)
-        bosquet.color = toits[if (t > 0.88f) 3 else (t * 3f).toInt().coerceIn(0, 2)]
-        canvas.drawRoundRect(boite, 3f * d, 3f * d, bosquet)
-        // Le faîtage, une ligne claire au milieu du toit.
-        bosquet.color = 0x22FFFFFF
-        canvas.drawRect(boite.left, cy - 0.9f * d, boite.right, cy + 0.9f * d, bosquet)
-        // La nuit, deux maisons sur trois ont une lampe au bord du toit : vue
-        // d'en haut, une fenêtre ne se voit pas, la lumière qu'elle jette sur
-        // la rue, oui.
-        if (nuit && alea(i, 270 + k) > 0.33f) {
-            lumiere(canvas, cx + (alea(i, 280 + k) - 0.5f) * l, boite.bottom + 1.2f * d, 1.7f * d)
+    private fun arbresDeLaVille(canvas: Canvas, haut: Float, bas: Float) {
+        val fin = bande(Chemin.Monde.STAD.ordinal).second
+        if (haut > fin + pas) return
+        val ville = ville
+        val n = (420 * width / (411f * d)).toInt()
+        for (k in 0 until n) {
+            val x = -10f * d + alea(k, 840) * (width + 20f * d)
+            val y = -10f * d + (fin + 20f * d) * k / n
+            val r = (7f + alea(k, 841) * 9f) * d
+            if (y < haut - pas || y > bas + pas) continue
+            if (alea(k, 842) > 0.58f) continue
+            if (kotlin.math.abs(x - xDuSentier(y)) < r + 22f * d) continue
+            if (ville.occupe(x / d, y / d, r / d) || dansLEau(x, y, r)) continue
+            touffe(canvas, x, y, r, STAD_PREMIER + k % Chemin.PAR_MONDE, k)
         }
     }
 
@@ -1258,6 +1284,11 @@ class VueChemin(context: Context) : View(context) {
             }
         }
         return false
+    }
+
+    private companion object {
+        /** L'indice du premier niveau de la ville. */
+        val STAD_PREMIER = Chemin.Monde.STAD.ordinal * Chemin.PAR_MONDE
     }
 
     override fun performClick(): Boolean = super.performClick()

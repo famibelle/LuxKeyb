@@ -1,9 +1,47 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "84.2.1",
+ "derniere_version": "84.3.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "84.3.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The upper town is on the map of your journey",
+       "texte": "At the very top, after the Rout Bréck, find the Place d’Armes and its café terraces, the Grand Ducal Palace with its flag flying, the cathedral and the Bock rock."
+      },
+      {
+       "titre": "The Corniche path follows the rampart",
+       "texte": "It overlooks the whole valley. Below, Neimënster Abbey and the houses of the Grund line the Alzette."
+      },
+      {
+       "titre": "The town changes with the hour and the season",
+       "texte": "At night, the windows, the stained glass of the cathedral and the lamps of the Corniche light up. In winter, snow settles on the roofs."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ville_haute_8430.webp",
+     "alt": "The “Mon voyage” screen twice, at the same spot, at the very top of the map. 1. On the left, a summer day: the upper town on its rock, with the Place d’Armes and its parasols, the palace and its flag, the cathedral and the Bock. The Corniche path follows the rampart, and the Alzette flows below, near the abbey and the houses of the Grund. 2. On the right, a winter night: there is snow on the roofs, and the windows and the lamps of the Corniche are lit.",
+     "legende": "The upper town, on a summer day and on a winter night."
+    }
+   ],
+   "image": "Screenshots/lux_ville_haute_8430.webp",
+   "image_alt": "The “Mon voyage” screen twice, at the same spot, at the very top of the map. 1. On the left, a summer day: the upper town on its rock, with the Place d’Armes and its parasols, the palace and its flag, the cathedral and the Bock. The Corniche path follows the rampart, and the Alzette flows below, near the abbey and the houses of the Grund. 2. On the right, a winter night: there is snow on the roofs, and the windows and the lamps of the Corniche are lit.",
+   "image_legende": "The upper town, on a summer day and on a winter night.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
+  },
   {
    "version": "84.2.1",
    "date": "2027-01-01",
@@ -244,31 +282,17 @@
      "texte": "",
      "tableau": null
     }
-   ]
-  },
-  {
-   "version": "83.0.1",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
+   ],
+   "images": [
     {
-     "emoji": "✨",
-     "titre": "Improvements",
-     "points": [
-      {
-       "titre": "The “Leitner box” is now called the “Review box”",
-       "texte": "Its name tells you straight away what it is for. Your cards and compartments stay the same."
-      },
-      {
-       "titre": "The help explains the method",
-       "texte": "The cards you know well come back less and less often."
-      }
-     ],
-     "texte": "",
-     "tableau": null
+     "image": "Screenshots/lux_chemin_ciel_8310.webp",
+     "alt": "The “Mon voyage” screen (My journey) twice, in French, at the same place, on a January evening. 1. On the left, night: a half-moon icon under the title, the forest and rivers in blue, the moon reflected in the Stauséi lake. 2. On the right, after tapping the moon: a sun takes its place, with the message “Day mode until 07:50”, and the same landscape appears in daylight, covered in snow, with a small boat on the lake and a wooden bridge across the river.",
+     "legende": "Tap the moon and it is day; tap the sun and night falls."
     }
    ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
+   "image": "Screenshots/lux_chemin_ciel_8310.webp",
+   "image_alt": "The “Mon voyage” screen (My journey) twice, in French, at the same place, on a January evening. 1. On the left, night: a half-moon icon under the title, the forest and rivers in blue, the moon reflected in the Stauséi lake. 2. On the right, after tapping the moon: a sun takes its place, with the message “Day mode until 07:50”, and the same landscape appears in daylight, covered in snow, with a small boat on the lake and a wooden bridge across the river.",
+   "image_legende": "Tap the moon and it is day; tap the sun and night falls."
   }
  ]
 }
