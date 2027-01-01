@@ -60,14 +60,14 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
-     "alt": "Trois écrans de Zuelwuert côte à côte. 1. Cinquième bonne réponse : une goutte bleue monte du mot trouvé vers le petit tube en haut de l’écran. 2. La goutte est arrivée, le niveau du tube est monté en bleu clair. 3. Le bilan de la partie, 9 sur 10 et deux étoiles : la jauge remplie en partie, « +3 points » et « Encore 5 points avant une carte rare ».",
-     "legende": "Une goutte à chaque étoile, et le compte exact à la fin de la partie."
+     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+     "alt": "Animation de Zuelwuert, avec le petit tube en gros plan à droite. 1. Cinquième bonne réponse : une goutte bleue monte du mot jusqu’au tube, et son niveau monte en bleu clair. 2. Sixième bonne réponse : le tube frémit et des bulles montent. 3. Le bilan, 9 sur 10 et deux étoiles : trois gouttes tombent une à une dans la jauge, et le texte passe de « Encore 8 points avant une carte rare » à « Encore 5 points ».",
+     "legende": "Une goutte à chaque étoile, puis une goutte par point à la fin de la partie."
     }
    ],
-   "image": "Screenshots/lux_zuelwuert_jauge_8300.webp",
-   "image_alt": "Trois écrans de Zuelwuert côte à côte. 1. Cinquième bonne réponse : une goutte bleue monte du mot trouvé vers le petit tube en haut de l’écran. 2. La goutte est arrivée, le niveau du tube est monté en bleu clair. 3. Le bilan de la partie, 9 sur 10 et deux étoiles : la jauge remplie en partie, « +3 points » et « Encore 5 points avant une carte rare ».",
-   "image_legende": "Une goutte à chaque étoile, et le compte exact à la fin de la partie.",
+   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
+   "image_alt": "Animation de Zuelwuert, avec le petit tube en gros plan à droite. 1. Cinquième bonne réponse : une goutte bleue monte du mot jusqu’au tube, et son niveau monte en bleu clair. 2. Sixième bonne réponse : le tube frémit et des bulles montent. 3. Le bilan, 9 sur 10 et deux étoiles : trois gouttes tombent une à une dans la jauge, et le texte passe de « Encore 8 points avant une carte rare » à « Encore 5 points ».",
+   "image_legende": "Une goutte à chaque étoile, puis une goutte par point à la fin de la partie.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
   },
   {
