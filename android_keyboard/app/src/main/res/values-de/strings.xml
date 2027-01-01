@@ -1214,6 +1214,11 @@
     <string name="chemin_mini">Die ganze Reise</string>
     <string name="chemin_mini_ici">Zurück zur aktuellen Etappe</string>
     <string name="chemin_trouvailles">Versteckte Karten: %1$d von %2$d gefunden</string>
+    <string name="chemin_ciel_vers_jour">Karte auf Tagmodus umstellen</string>
+    <string name="chemin_ciel_vers_nuit">Karte auf Nachtmodus umstellen</string>
+    <string name="chemin_ciel_jour_jusqua">Tagmodus bis %1$s</string>
+    <string name="chemin_ciel_nuit_jusqua">Nachtmodus bis %1$s</string>
+    <string name="chemin_ciel_heure">Die Karte richtet sich wieder nach der Uhrzeit</string>
     <string name="chemin_progres">Level %1$d von %2$d · ★ %3$d</string>
     <string name="chemin_accroche">Level quer durchs Land, eine Region pro Welt.</string>
     <string name="chemin_retour">‹  Meine Reise</string>

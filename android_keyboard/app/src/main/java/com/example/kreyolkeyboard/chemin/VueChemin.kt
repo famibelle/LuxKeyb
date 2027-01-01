@@ -36,6 +36,12 @@ import kotlin.math.sin
  * Le premier niveau est en bas, comme une route qu'on monte ; le fragment
  * fait défiler jusqu'au niveau en cours. La vue ne lit **rien** dans les
  * préférences : tout lui est posé dans [etat].
+ *
+ * **En trois couches** (2027-01-01), parce que l'eau qui bouge doit passer
+ * sous les arbres et sous les ponts, et le tram sous les jalons : le sol et
+ * l'eau ([peindreLeSol]), la forêt, la route et les ponts ([peindreLeDecor]),
+ * puis les jalons et les panneaux, que cette vue-ci dessine et qui reçoivent
+ * le doigt. [empiler] les range dans l'ordre, avec [VieDuChemin] au milieu.
  */
 class VueChemin(context: Context) : View(context) {
 
@@ -50,7 +56,7 @@ class VueChemin(context: Context) : View(context) {
     )
 
     var etat: Etat? = null
-        set(valeur) { field = valeur; invalidate() }
+        set(valeur) { field = valeur; redessiner() }
 
     /** Appelé avec le numéro du niveau touché. */
     var surNiveau: ((Int) -> Unit)? = null
@@ -62,7 +68,7 @@ class VueChemin(context: Context) : View(context) {
      * jamais filtré.
      */
     internal var nuit = false
-        set(valeur) { if (field != valeur) { field = valeur; invalidate() } }
+        set(valeur) { if (field != valeur) { field = valeur; redessiner() } }
 
     private val d = resources.displayMetrics.density
     private val sp = resources.displayMetrics.scaledDensity
@@ -199,19 +205,68 @@ class VueChemin(context: Context) : View(context) {
 
     override fun onDraw(canvas: Canvas) {
         val e = etat ?: return
+        clairDeLune(nuit)
+        niveaux.indices.forEach { dessinerNiveau(canvas, e, it) }
+        dessinerPanneaux(canvas, e)
+        clairDeLune(false)
+    }
+
+    /** Ce qui est sous l'eau vive : le papier des régions, les rivières, les lacs. */
+    private fun peindreLeSol(canvas: Canvas) {
         // La date se lit une fois par trame, et toutes les couleurs de la
         // saison en découlent.
         Saisons.rafraichir()
         clairDeLune(nuit)
         dessinerRegions(canvas)
         dessinerEaux(canvas)
+        clairDeLune(false)
+    }
+
+    /** Ce qui est au-dessus : la forêt, la route, les ponts et les lanternes. */
+    private fun peindreLeDecor(canvas: Canvas) {
+        val e = etat ?: return
+        Saisons.rafraichir()
+        clairDeLune(nuit)
         dessinerForet(canvas)
         dessinerSentier(canvas, e)
         dessinerPonts(canvas, e)
         if (nuit) dessinerLanternes(canvas, e)
-        niveaux.indices.forEach { dessinerNiveau(canvas, e, it) }
-        dessinerPanneaux(canvas, e)
         clairDeLune(false)
+    }
+
+    /** Une couche de la carte, à sa taille, qui ne se touche pas et ne se lit pas. */
+    private class Couche(context: Context, private val peindre: (Canvas) -> Unit) : View(context) {
+        init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }
+        override fun onDraw(canvas: Canvas) = peindre(canvas)
+    }
+
+    private val sol = Couche(context, ::peindreLeSol)
+    private val decor = Couche(context, ::peindreLeDecor)
+
+    private fun redessiner() {
+        sol.invalidate()
+        decor.invalidate()
+        invalidate()
+    }
+
+    /**
+     * La pile entière, à poser dans le défilement : le sol, l'eau vive, la
+     * forêt et la route, le tram, puis les jalons. Seules les deux couches de
+     * [vie] se redessinent à l'image.
+     */
+    internal fun empiler(vie: VieDuChemin): View = android.widget.FrameLayout(context).apply {
+        val plein = { android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+        ) }
+        val eau = Couche(context) { vie.peindreLEau(it) }
+        val route = Couche(context) { vie.peindreLeTram(it) }
+        vie.couches = listOf(eau, route)
+        for (couche in listOf(sol, eau, decor, route)) addView(couche, plein())
+        addView(this@VueChemin, android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+        ))
     }
 
     /** Pose ou retire le clair de lune sur les pinceaux de la carte. */
@@ -275,37 +330,22 @@ class VueChemin(context: Context) : View(context) {
         }
     }
 
-    /**
-     * Les eaux du pays, région par région, et les ponts qui les franchissent.
-     *
-     * Une rivière descend sa région en serpentant, indépendante du sentier :
-     * c'est l'eau qui était là d'abord. Là où les deux se croisent, un pont
-     * de bois est posé, et il l'est **par le croisement**, non par une liste
-     * d'étapes : la route et la rivière peuvent bouger, le pont suivra.
-     *
-     * Les deux bouts de chaque rivière sortent par le côté de la carte : une
-     * rivière qui commence et s'arrête net dans un pré ne se lit pas comme de
-     * l'eau. Le Minett n'en a pas, il a son étang de mine ; le Guttland a
-     * l'Eisch, le Mëllerdall son Ernz, l'Éislek la Sûre et son lac, la Musel
-     * son fleuve et les étangs du Haff Réimech, la ville son Alzette.
-     */
-    private class Riviere(
-        /** Où l'eau coule, en largeurs d'écran, et de combien elle serpente. */
-        val base: Float,
-        val amplitude: Float,
-        /** La longueur d'une boucle, en niveaux. */
-        val periode: Float,
-        val largeur: Float,
-        val phase: Float = 0f
-    )
+    private var eauxConnues: Eaux? = null
+    private var eauxMesureesEn = 0L
 
-    private val rivieres = mapOf(
-        0 to Riviere(0.76f, 0.11f, 2.3f, 7f, 0.4f),
-        1 to Riviere(0.26f, 0.13f, 2.7f, 8f, 1.9f),
-        2 to Riviere(0.64f, 0.17f, 3.1f, 14f, 0.8f),
-        3 to Riviere(0.84f, 0.07f, 5.0f, 22f, 2.6f),
-        5 to Riviere(0.44f, 0.17f, 2.1f, 11f, 1.2f)
-    )
+    /**
+     * Les rivières, les barrages et les ponts ([Eaux]), calculés une fois
+     * pour toutes tant que la carte garde sa taille.
+     */
+    internal val eaux: Eaux
+        get() {
+            val cle = (width.toLong() shl 32) or height.toLong()
+            eauxConnues?.let { if (eauxMesureesEn == cle) return it }
+            eauxMesureesEn = cle
+            return Eaux(
+                width.toFloat(), height.toFloat(), d, pas, { height - margeBas - it * pas }, ::xDuSentier
+            ).also { eauxConnues = it }
+        }
 
     /** Un plan d'eau posé près d'un jalon : son indice, son rayon, son écart. */
     private class Lac(
@@ -323,40 +363,6 @@ class VueChemin(context: Context) : View(context) {
         Lac(29, 28f, 0.31f)    // l'étang de l'Ellergronn
     )
 
-    /**
-     * Un barrage du pays : le mur en travers de la rivière, et l'eau qui
-     * s'accumule derrière lui.
-     *
-     * Ce sont les deux que tout le monde connaît : le barrage d'Esch-sur-Sûre,
-     * qui fait le Stauséi, et celui de l'Our à Veianen. Le lac n'est pas posé
-     * à côté du sentier comme une mare : il est tenu par son mur, qu'on voit
-     * fermer la vallée, parce que c'est ainsi qu'on les reconnaît d'en haut.
-     */
-    private class Barrage(val niveau: Int, val retenue: Float, val longueur: Float)
-
-    private val barrages = listOf(
-        Barrage(15, 54f, 2.1f),   // Esch-sur-Sûre, le Stauséi
-        Barrage(12, 30f, 1.2f)    // l'Our à Veianen
-    )
-
-    /** Où passe la rivière de la région [r] à la hauteur [y]. */
-    private fun xDeLEau(y: Float, e: Riviere, haut: Float, bas: Float): Float {
-        val t = (bas - y) / pas
-        var x = width * (e.base + e.amplitude * sin(t / e.periode * 6.2832f + e.phase))
-        // Les deux bouts s'en vont par le côté le plus proche.
-        val marge = 0.9f * pas
-        val d = minOf((bas - y) / marge, (y - haut) / marge).coerceIn(0f, 1f)
-        if (d < 1f) {
-            val sortie = if (x < width / 2f) -0.22f * width else 1.22f * width
-            val k = (1f - d) * (1f - d)
-            x += (sortie - x) * k
-        }
-        return x
-    }
-
-    /** La rivière de la région d'indice [r], ou `null`. */
-    private fun riviereDe(r: Int): Riviere? = rivieres[r]
-
     /** Le centre d'un lac, une fois connu de quel côté le sentier le laisse. */
     private fun centreDuLac(lac: Lac): Pair<Float, Float> {
         val x = centreX(lac.niveau)
@@ -366,36 +372,24 @@ class VueChemin(context: Context) : View(context) {
 
     private fun dessinerEaux(canvas: Canvas) {
         val vue = canvas.clipBounds
-        Chemin.Monde.values().forEach { monde ->
-            val e = riviereDe(monde.ordinal) ?: return@forEach
-            val (haut, bas) = bande(monde.ordinal)
-            if (bas < vue.top - pas || haut > vue.bottom + pas) return@forEach
+        val eaux = eaux
+        val unBarrage = eaux.bas(2) > vue.top - pas && eaux.haut(2) < vue.bottom + pas
+        val laChute = eaux.bas(1) > vue.top - pas && eaux.haut(1) < vue.bottom + pas
+        // Les rives des lacs d'abord, sous la rivière : posées après elle, leur
+        // liseré la barrait d'un arc là où elle entre et sort.
+        if (unBarrage) eaux.retenues.forEach { plan(canvas, eaux.nappe(2, it.mur - it.longueur, it.mur, 2.5f * d), eauBord, 128) }
+        if (laChute) plan(canvas, eaux.nappe(1, eaux.cascade, eaux.cascade + 46f * d, 2.5f * d), eauBord, 110)
+        for ((region, fil) in eaux.fils) {
+            if (eaux.bas(region) < vue.top - pas || eaux.haut(region) > vue.bottom + pas) continue
             val chemin = Path()
-            val depart = minOf(bas, vue.bottom + 2f * pas)
-            val arrivee = maxOf(haut, vue.top - 2f * pas)
-            var y = depart
-            chemin.moveTo(xDeLEau(y, e, haut, bas), y)
-            while (y > arrivee) {
-                y = maxOf(y - 6f * d, arrivee)
-                chemin.lineTo(xDeLEau(y, e, haut, bas), y)
-            }
-            canvas.save()
-            canvas.clipRect(0f, haut, width.toFloat(), bas)
-            peindreEau(canvas, chemin, e.largeur * d)
-            canvas.restore()
+            chemin.moveTo(fil.x(0), fil.y(0))
+            for (i in 1 until fil.taille) chemin.lineTo(fil.x(i), fil.y(i))
+            peindreEau(canvas, chemin, eaux.largeurDe(region))
         }
-        barrages.forEach { b ->
-            val ordinal = (b.niveau / Chemin.PAR_MONDE).coerceIn(0, Chemin.Monde.values().size - 1)
-            val riviere = riviereDe(ordinal) ?: return@forEach
-            val (haut, bas) = bande(ordinal)
-            val yMur = centreY(b.niveau) + pas * 0.08f
-            if (yMur < vue.top - pas * 3 || yMur > vue.bottom + pas * 3) return@forEach
-            canvas.save()
-            canvas.clipRect(0f, haut, width.toFloat(), bas)
-            retenue(canvas, b, riviere, haut, bas, yMur)
-            canvas.restore()
-            mur(canvas, b, riviere, haut, bas, yMur)
+        if (unBarrage) {
+            eaux.retenues.forEach { barrage(canvas, eaux, it) }
         }
+        if (laChute) seuil(canvas, eaux)
         lacs.forEach { lac ->
             val (cx, cy) = centreDuLac(lac)
             if (cy < vue.top - pas * 2 || cy > vue.bottom + pas * 2) return@forEach
@@ -431,57 +425,42 @@ class VueChemin(context: Context) : View(context) {
         }
     }
 
-    /**
-     * L'eau retenue derrière un barrage : la rivière élargie, qui suit ses
-     * méandres et se referme en amont. Un ovale posé là aurait été un étang.
-     */
-    private fun retenue(
-        canvas: Canvas, b: Barrage, e: Riviere, haut: Float, bas: Float, yMur: Float
-    ) {
-        val longueur = b.longueur * pas
-        val r = b.retenue * d
-        val n = 24
-        val gauche = Path()
-        val droite = ArrayList<Pair<Float, Float>>(n + 1)
-        for (j in 0..n) {
-            val t = j / n.toFloat()
-            val y = yMur - t * longueur
-            // Large au pied du mur, fine là où la vallée se referme.
-            val demi = r * kotlin.math.sqrt((1f - t).coerceAtLeast(0f)) *
-                (0.55f + 0.45f * sin((1f - t) * 3.14f))
-            val x = xDeLEau(y, e, haut, bas)
-            if (j == 0) gauche.moveTo(x - demi, y) else gauche.lineTo(x - demi, y)
-            droite.add((x + demi) to y)
-        }
-        for (j in droite.indices.reversed()) gauche.lineTo(droite[j].first, droite[j].second)
-        gauche.close()
-        bosquet.color = eauBord
-        bosquet.alpha = 100
-        canvas.drawPath(gauche, bosquet)
+    private fun plan(canvas: Canvas, contour: Path, teinte: Int, opacite: Int) {
+        bosquet.color = teinte
+        bosquet.alpha = opacite
+        canvas.drawPath(contour, bosquet)
         bosquet.alpha = 255
-        canvas.save()
-        canvas.translate(0f, 2f * d)
-        canvas.scale(0.95f, 0.99f, xDeLEau(yMur - longueur / 2, e, haut, bas), yMur - longueur / 2)
-        bosquet.color = eau
-        canvas.drawPath(gauche, bosquet)
-        canvas.restore()
+    }
+
+    /**
+     * Un barrage : l'eau retenue, puis le mur d'équerre en travers.
+     *
+     * Ce sont les deux que tout le monde connaît : celui d'Esch-sur-Sûre, qui
+     * fait le Stauséi, et celui de l'Our à Veianen. Le lac n'est pas posé à
+     * côté du sentier comme une mare : c'est la rivière élargie, tenue par son
+     * mur, et c'est ainsi qu'on les reconnaît d'en haut.
+     */
+    private fun barrage(canvas: Canvas, eaux: Eaux, b: Retenue) {
+        val fil = eaux.fils.getValue(2)
+        val p = FloatArray(4)
+        fil.lire(b.mur, 0f, p)
+        val x = p[0]; val y = p[1]; val tx = p[2]; val ty = p[3]
+        plan(canvas, eaux.nappe(2, b.mur - b.longueur, b.mur, 0f), eau, 255)
+        mur(
+            canvas, x, y, Math.toDegrees(kotlin.math.atan2(ty, tx).toDouble()).toFloat() - 90f,
+            eaux.demiRetenue(b, 0f) + 7f * d
+        )
     }
 
     /**
      * Le mur du barrage, en travers de la vallée : son ombre portée dans
      * l'eau, le béton, la crête claire et les contreforts.
      */
-    private fun mur(
-        canvas: Canvas, b: Barrage, e: Riviere, haut: Float, bas: Float, yMur: Float
-    ) {
-        val x = xDeLEau(yMur, e, haut, bas)
-        val dx = xDeLEau(yMur - 8f * d, e, haut, bas) - xDeLEau(yMur + 8f * d, e, haut, bas)
-        val angle = Math.toDegrees(kotlin.math.atan2(dx.toDouble(), 16.0 * d)).toFloat()
-        val demiLarge = b.retenue * d * 0.78f + 6f * d
+    private fun mur(canvas: Canvas, x: Float, y: Float, angle: Float, demiLarge: Float) {
         val epaisseur = 7f * d
         canvas.save()
-        canvas.translate(x, yMur)
-        canvas.rotate(-angle)
+        canvas.translate(x, y)
+        canvas.rotate(angle)
         jeton.color = ombreFeuillage
         canvas.drawRoundRect(
             RectF(-demiLarge, -epaisseur + 2.5f * d, demiLarge, epaisseur + 2.5f * d),
@@ -521,43 +500,47 @@ class VueChemin(context: Context) : View(context) {
     }
 
     /**
-     * Les ponts : partout où une rivière et le sentier se croisent, un tablier
-     * de bois posé en travers de l'eau, avec ses planches et ses deux
-     * garde-corps.
+     * Le seuil du Schéissendëmpel : la vasque au pied de la chute, et les
+     * blocs de grès qui la partagent. La chute elle-même bouge ([VieDeLEau]).
      */
+    private fun seuil(canvas: Canvas, eaux: Eaux) {
+        val fil = eaux.fils.getValue(1)
+        val p = FloatArray(4)
+        plan(canvas, eaux.nappe(1, eaux.cascade, eaux.cascade + 46f * d, 0f), eau, 255)
+        // Chaque bloc : son écart au fil, son rayon, et de combien il avance.
+        blocsDeGres.forEachIndexed { j, (lateral, rayon, avance) ->
+            fil.lire(eaux.cascade + avance * d, lateral * d, p)
+            val x = p[0]; val y = p[1]; val r = rayon * d
+            bosquet.color = 0x804E4A42.toInt()
+            canvas.drawCircle(x + d, y + 2f * d, r, bosquet)
+            bosquet.color = gres[j % gres.size]
+            canvas.drawCircle(x, y, r, bosquet)
+            bosquet.color = 0x8C7D7465.toInt()
+            canvas.drawOval(x - r * 0.8f, y + r * 0.1f, x + r * 0.8f, y + r * 0.85f, bosquet)
+            // La neige tient sur la pierre comme sur les arbres de la région.
+            val neige = Saisons.neige(1)
+            if (neige >= 0.08f) {
+                bosquet.color = blancDeNeige
+                bosquet.alpha = (neige * 255f).toInt().coerceIn(0, 217)
+                canvas.drawOval(x - r * 0.75f, y - r * 0.95f, x + r * 0.7f, y, bosquet)
+                bosquet.alpha = 255
+            }
+        }
+    }
+
+    private val blocsDeGres = listOf(
+        Triple(-25f, 5.5f, 5f), Triple(-19f, 7.2f, -1f), Triple(-4.2f, 4.3f, -2f),
+        Triple(4.6f, 4.6f, -1f), Triple(17.5f, 7.4f, -2f), Triple(24f, 5.4f, 4f)
+    )
+    private val gres = intArrayOf(0xFFA79C88.toInt(), 0xFF948A78.toInt(), 0xFFB5AA96.toInt())
+
+    /** Les neuf ponts, là où [Eaux] fait passer la rivière sous la route. */
     private fun dessinerPonts(canvas: Canvas, e: Etat) {
         val vue = canvas.clipBounds
-        Chemin.Monde.values().forEach { monde ->
-            val riviere = riviereDe(monde.ordinal) ?: return@forEach
-            val (haut, bas) = bande(monde.ordinal)
-            if (bas < vue.top - pas || haut > vue.bottom + pas) return@forEach
-            // Tous les croisements d'abord, puis les ponts : là où la route
-            // et l'eau se recoupent deux fois de suite, c'est un seul ouvrage
-            // qui les franchit, et non deux passerelles collées l'une à l'autre.
-            val croisements = ArrayList<Float>()
-            val arrivee = maxOf(haut, vue.top - 2f * pas)
-            var y = minOf(bas, vue.bottom + 2f * pas)
-            var avant = xDeLEau(y, riviere, haut, bas) - xDuSentier(y)
-            while (y > arrivee) {
-                y -= 4f * d
-                val ecart = xDeLEau(y, riviere, haut, bas) - xDuSentier(y)
-                if ((avant > 0f) != (ecart > 0f)) croisements.add(y)
-                avant = ecart
-            }
-            var j = 0
-            while (j < croisements.size) {
-                var k = j
-                while (k + 1 < croisements.size &&
-                    croisements[k] - croisements[k + 1] < pas * 0.5f
-                ) k++
-                val debut = croisements[j]
-                val fin = croisements[k]
-                pont(
-                    canvas, (debut + fin) / 2f, riviere.largeur * d,
-                    (debut - fin) / 2f, passe(e, (debut + fin) / 2f)
-                )
-                j = k + 1
-            }
+        val eaux = eaux
+        for ((region, fil) in eaux.fils) for (p in fil.ponts) {
+            if (p.y < vue.top - pas || p.y > vue.bottom + pas) continue
+            pont(canvas, p, eaux.largeurDe(region), passe(e, p.y))
         }
     }
 
@@ -567,31 +550,20 @@ class VueChemin(context: Context) : View(context) {
         return e.etoiles[i] > 0
     }
 
-    private fun pont(canvas: Canvas, y: Float, largeurEau: Float, portee: Float, passe: Boolean) {
-        val x = xDuSentier(y)
-        // L'inclinaison du sentier à cet endroit : le tablier se pose en
-        // travers de la route, pas en travers de l'écran.
-        val dx = xDuSentier(y - 10f * d) - xDuSentier(y + 10f * d)
-        val angle = Math.toDegrees(kotlin.math.atan2(dx.toDouble(), 20.0 * d)).toFloat()
+    /**
+     * Un tablier de bois posé **dans le sens de la route**, avec ses planches
+     * et ses deux garde-corps, et son ombre sur l'eau.
+     */
+    private fun pont(canvas: Canvas, p: Pont, largeurEau: Float, passe: Boolean) {
         val demiLarge = sentier / 2 + 5f * d
-        // Un pont qui tombe sous un jeton dépasse de part et d'autre, sinon
-        // le jalon le cache en entier : c'est le cas de la Rout Bréck.
-        val proche = niveaux.indices.minOf { kotlin.math.abs(y - centreY(it)) }
-        // La portée est mesurée à la verticale, le tablier se pose le long de
-        // la route : en biais, il lui faut d'autant plus de longueur.
-        val deBiais = portee / kotlin.math.cos(Math.toRadians(angle.toDouble()))
-            .toFloat().coerceAtLeast(0.4f)
-        val demiLong = maxOf(
-            largeurEau / 2 + 11f * d,
-            deBiais + 10f * d,
-            if (proche < rayon * 1.6f) rayon + 15f * d else 0f
-        )
+        val demiLong = largeurEau / 2 + 11f * d
         canvas.save()
-        canvas.translate(x, y)
-        canvas.rotate(-angle)
-        jeton.color = ombreFeuillage
+        canvas.translate(p.x, p.y)
+        canvas.rotate(Math.toDegrees(kotlin.math.atan2(p.versX, -p.versY).toDouble()).toFloat())
+        jeton.color = 0x423F2E14
         canvas.drawRoundRect(
-            RectF(-demiLarge, -demiLong + 3f * d, demiLarge, demiLong + 3f * d), 3f * d, 3f * d, jeton
+            RectF(-demiLarge - d, -demiLong + 3f * d, demiLarge + 3f * d, demiLong + 3f * d),
+            3f * d, 3f * d, jeton
         )
         jeton.color = if (passe) bois else creux
         canvas.drawRoundRect(RectF(-demiLarge, -demiLong, demiLarge, demiLong), 3f * d, 3f * d, jeton)
@@ -599,10 +571,10 @@ class VueChemin(context: Context) : View(context) {
         trait.color = boisBord
         trait.alpha = 120
         trait.strokeWidth = 1.2f * d
-        var p = -demiLong + 5f * d
-        while (p < demiLong - 2f * d) {
-            canvas.drawLine(-demiLarge, p, demiLarge, p, trait)
-            p += 6f * d
+        var planche = -demiLong + 5f * d
+        while (planche < demiLong - 2f * d) {
+            canvas.drawLine(-demiLarge, planche, demiLarge, planche, trait)
+            planche += 6f * d
         }
         trait.alpha = 255
         // Les deux garde-corps.
@@ -626,6 +598,7 @@ class VueChemin(context: Context) : View(context) {
      */
     private fun dessinerSentier(canvas: Canvas, e: Etat) {
         val vue = canvas.clipBounds
+        if (vue.top < centreY(niveaux.size - 1)) laSuiteDeLaRoute(canvas, e)
         for (i in 0 until niveaux.size - 1) {
             val y0 = centreY(i); val y1 = centreY(i + 1)
             if (maxOf(y0, y1) < vue.top - pas || minOf(y0, y1) > vue.bottom + pas) continue
@@ -687,12 +660,34 @@ class VueChemin(context: Context) : View(context) {
                 val ecart = sentier * 0.5f + (5f + alea(i, 170 + k) * 5f) * d
                 val fx = pos[0] + tan[1] * ecart * cote
                 val fy = pos[1] - tan[0] * ecart * cote
+                if (dansLEau(fx, fy, d)) continue
                 val rf = (4f + alea(i, 180 + k) * 3.5f) * d
                 canvas.drawCircle(fx, fy, rf, bosquet)
                 canvas.drawCircle(fx + rf * 0.8f * cote, fy - rf * 0.5f, rf * 0.7f, bosquet)
                 canvas.drawCircle(fx - rf * 0.3f * cote, fy + rf * 0.8f, rf * 0.6f, bosquet)
             }
         }
+    }
+
+    /**
+     * La route continue au-delà de la Gëlle Fra, jusqu'au bord de la carte :
+     * c'est là qu'est le neuvième pont, et un pont mène quelque part.
+     */
+    private fun laSuiteDeLaRoute(canvas: Canvas, e: Etat) {
+        val dernier = niveaux.size - 1
+        val x = centreX(dernier)
+        val y = centreY(dernier)
+        val passe = e.etoiles[dernier] > 0
+        val bout = -sentier
+        voie.color = ombreFeuillage
+        voie.strokeWidth = sentier + 5f * d
+        canvas.drawLine(x, y + 2.5f * d, x, bout, voie)
+        voie.color = if (passe) terreBord else terreEndormieBord
+        voie.strokeWidth = sentier + 3f * d
+        canvas.drawLine(x, y, x, bout, voie)
+        voie.color = if (passe) terre else terreEndormie
+        voie.strokeWidth = sentier
+        canvas.drawLine(x, y, x, bout, voie)
     }
 
     /** La courbe d'un niveau au suivant, celle que suivait le pointillé. */
@@ -816,13 +811,18 @@ class VueChemin(context: Context) : View(context) {
         val y0 = cy - demi * ecart * pente
         val x1 = cx + demi * ecart
         val y1 = cy + demi * ecart * pente
-        // Le fil de palissage, sous les ceps.
-        voie.color = teintes[2]
-        voie.alpha = 70
-        voie.strokeWidth = 1.4f * d
-        canvas.drawLine(x0, y0, x1, y1, voie)
-        voie.alpha = 255
+        // Le fil de palissage, sous les ceps. Un rang qui arrive à la rivière
+        // s'arrête sur la rive, et son fil avec lui.
+        val auSec = BooleanArray(ceps) { !dansLEau(x0 + it * ecart, y0 + it * ecart * pente, r * 0.2f) }
+        if (auSec.all { it }) {
+            voie.color = teintes[2]
+            voie.alpha = 70
+            voie.strokeWidth = 1.4f * d
+            canvas.drawLine(x0, y0, x1, y1, voie)
+            voie.alpha = 255
+        }
         for (j in 0 until ceps) {
+            if (!auSec[j]) continue
             val x = x0 + j * ecart
             val y = y0 + j * ecart * pente
             val rc = r * (0.17f + alea(i, 220 + k * 10 + j) * 0.06f)
@@ -868,25 +868,7 @@ class VueChemin(context: Context) : View(context) {
 
     /** Un arbre ne pousse pas dans la rivière ni au milieu d'un lac. */
     private fun dansLEau(cx: Float, cy: Float, r: Float): Boolean {
-        val ordinal = (((height - margeBas - cy) / pas).toInt() / Chemin.PAR_MONDE)
-            .coerceIn(0, Chemin.Monde.values().size - 1)
-        riviereDe(ordinal)?.let { riviere ->
-            val (haut, bas) = bande(ordinal)
-            if (kotlin.math.abs(cx - xDeLEau(cy, riviere, haut, bas)) < r * 0.7f + riviere.largeur * d / 2)
-                return true
-        }
-        barrages.forEach { b ->
-            val ordinal = (b.niveau / Chemin.PAR_MONDE).coerceIn(0, Chemin.Monde.values().size - 1)
-            val riviere = riviereDe(ordinal) ?: return@forEach
-            val (haut, bas) = bande(ordinal)
-            val yMur = centreY(b.niveau) + pas * 0.08f
-            val t = (yMur - cy) / (b.longueur * pas)
-            if (t in 0f..1f) {
-                val demi = b.retenue * d * kotlin.math.sqrt(1f - t) *
-                    (0.55f + 0.45f * sin((1f - t) * 3.14f))
-                if (kotlin.math.abs(cx - xDeLEau(cy, riviere, haut, bas)) < demi + r * 0.6f) return true
-            }
-        }
+        if (eaux.touche(cx, cy, r)) return true
         lacs.forEach { lac ->
             val (lx, ly) = centreDuLac(lac)
             val dx = (cx - lx) / (lac.rayon * d)
@@ -1091,7 +1073,7 @@ class VueChemin(context: Context) : View(context) {
             val gauche = x - largeur / 2
             val base = y + r + 13f * d
             texte.textAlign = Paint.Align.LEFT
-            texte.color = Color.parseColor("#C8A020")
+            texte.color = if (nuit) Nuit.etoile else Color.parseColor("#C8A020")
             canvas.drawText(plein, gauche, base, texte)
             texte.color = if (nuit) Nuit.etoileVide else Color.parseColor("#8D8577")
             canvas.drawText(vide, gauche + texte.measureText(plein), base, texte)
@@ -1232,20 +1214,8 @@ class VueChemin(context: Context) : View(context) {
     /** Où passe le sentier à la hauteur [y]. */
     fun xDuChemin(y: Float): Float = xDuSentier(y)
 
-    /** Où passe la rivière de la région [ordinal] à la hauteur [y], ou `null`. */
-    fun xDeLaRiviere(ordinal: Int, y: Float): Float? {
-        val e = riviereDe(ordinal) ?: return null
-        val (haut, bas) = bande(ordinal)
-        return xDeLEau(y, e, haut, bas)
-    }
-
-    /** La largeur de cette rivière, en pixels, ou 0. */
-    fun largeurDeLaRiviere(ordinal: Int): Float = (riviereDe(ordinal)?.largeur ?: 0f) * d
-
-    /** La hauteur du mur du barrage de la région et la longueur de sa retenue. */
-    fun barrageDeLaRegion(ordinal: Int): Pair<Float, Float>? =
-        barrages.firstOrNull { it.niveau / Chemin.PAR_MONDE == ordinal }
-            ?.let { (centreY(it.niveau) + pas * 0.08f) to (it.longueur * pas) }
+    /** Un rond de rayon [r] posé là toucherait-il l'eau ? */
+    internal fun surLEau(x: Float, y: Float, r: Float): Boolean = dansLEau(x, y, r)
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
