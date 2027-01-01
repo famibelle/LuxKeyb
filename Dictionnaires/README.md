@@ -20,7 +20,7 @@ python generate_translations.py # gloses, APRÈS generate_lod_forms.py
 ```
 
 Les trois derniers ne reconstruisent rien : ils **lisent** les actifs que le
-pipeline vient d'écrire. `generate_cloze.py` en tire 1 600 phrases à trous
+pipeline vient d'écrire. `generate_cloze.py` en tire jusqu'à 1 600 phrases à trous
 (`luxemburgish_cloze.json`), toutes prises parmi les exemples du LOD que le
 ZLS a traduits en français, allemand et anglais ; le lancer avant produirait un jeu calé sur
 l'ancien modèle. `generate_lod_forms.py` en soustrait les 85 000 formes que le
