@@ -11,7 +11,7 @@ publie la version aussitôt.
 |---|---|---|---|
 | `30-partage-carte` | `main` (PR #42) | oui | animée |
 | `40-aide-icone` | `claude/modest-babbage-y8b863` | oui | sans |
-| `50-voyage` | `claude/epic-mayer-buf33t` | oui, français validé par Medhi | animée |
+| `50-voyage` | `main` (b819245b) | oui, français validé par Medhi | animée |
 | `55-ouerwuert-glisser` | `main` (PR #44) | oui, français validé par Medhi | animée |
 | `60-phrases` | `main` (589316fe, 18a7f4f8) | oui, français validé par Medhi | sans |
 
