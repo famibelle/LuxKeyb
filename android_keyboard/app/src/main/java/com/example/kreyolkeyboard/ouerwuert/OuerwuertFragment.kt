@@ -480,8 +480,9 @@ class OuerwuertFragment : Fragment() {
         return c.phrase.liens[langue].orEmpty()
     }
 
-    private fun morceaux(p: Phrase) =
-        LiensDeMots.morceaux(p.traduction(getString(R.string.langue_traductions))?.second.orEmpty())
+    private fun morceaux(p: Phrase): List<Morceau> =
+        p.traduction(getString(R.string.langue_traductions))
+            ?.let { (langue, texte) -> LiensDeMots.morceaux(texte, langue) }.orEmpty()
 
     /** Chaque mot de la traduction devient touchable ; « l' » reste collé à « armoire ». */
     private fun poserLesMotsTraduits(c: Chantier) {

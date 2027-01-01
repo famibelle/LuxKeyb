@@ -19,6 +19,7 @@ import com.example.kreyolkeyboard.chemin.Chemin
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.recompense.Etoiles
 import com.example.kreyolkeyboard.ouerwuert.LiensDeMots
+import com.example.kreyolkeyboard.ouerwuert.OuerwuertData
 import com.example.kreyolkeyboard.ouerwuert.MotTouche
 import com.example.kreyolkeyboard.ouerwuert.Phrase
 import com.example.kreyolkeyboard.table.BoutonQuiSeRemplit
@@ -439,7 +440,7 @@ class TableOuerwuertTest {
         val une = Phrase(
             listOf("mir", "schwätzen", "haut", "iwwer", "deng", "nei", "Aarbecht"), ".", "schwätzen", mapOf("fr" to fr),
             "0".repeat(32), listOf(4, 1, 6, 0, 3, 5, 2),
-            mapOf("fr" to LiensDeMots.lire("2.01 0.2 1.3 4.5 5.6 6.7", 7, LiensDeMots.morceaux(fr).size))
+            mapOf("fr" to LiensDeMots.lire("2.01 0.2 1.3 4.5 5.6 6.7", 7, LiensDeMots.morceaux(fr, "fr").size))
         )
         memoire.enAttente = false
         appeler("commencer", List(n) { une.copy() })
@@ -479,6 +480,35 @@ class TableOuerwuertTest {
         traduits().first { it.text == "de" }.performClick()
         assertEquals(emptyList<String>() to emptyList<String>(), allumes())
         assertSame("les tuiles ne se refont pas sous le doigt", haut, tuile("ligne", "haut"))
+    }
+
+    /** « Ech hunn de Goût vum Schof net gär », telle qu'elle est livrée, dans la langue du téléphone. */
+    private fun toucherUnePhraseLivree(image: String) {
+        ouvrir()
+        val p = OuerwuertData.charger(ctx).first { it.son == "47ca51e545d18f64b16ad6847f0885f6" }
+        memoire.enAttente = false
+        appeler("commencer", List(2) { p.copy(melange = p.mots.indices.reversed().toList()) })
+        attendre(100)
+        jouerJuste()
+        tuile("ligne", "gär").performClick()
+        capturer(image)
+    }
+
+    @Test
+    @Config(qualifiers = "en-w360dp-h800dp-xhdpi")
+    fun lesMotsSeRepondentEnAnglais() {
+        toucherUnePhraseLivree("M_anglais")
+        assertEquals(listOf("hunn", "gär") to listOf("like"), allumes())
+        assertEquals("hunn … gär = like\nTap another word to compare.", message())
+        tuile("ligne", "net").performClick()
+        assertEquals(listOf("net") to listOf("don’t"), allumes())
+    }
+
+    @Test
+    @Config(qualifiers = "de-w360dp-h800dp-xhdpi")
+    fun lesMotsSeRepondentEnAllemand() {
+        toucherUnePhraseLivree("N_allemand")
+        assertEquals(listOf("hunn", "Goût", "gär") to listOf("schmeckt"), allumes())
     }
 
     /** Avant la réponse, la traduction affichée sans réseau ne relie rien. */
