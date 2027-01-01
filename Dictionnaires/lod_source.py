@@ -30,6 +30,7 @@ Deux choses à ne pas refaire autrement :
 
 import io
 import json
+import os
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -37,6 +38,15 @@ import zipfile
 from pathlib import Path
 
 DOSSIER_CACHE = Path(__file__).resolve().parent / "luxemburgish_data" / "lod"
+
+
+def sources_hors_ligne():
+    """Vrai quand le build a déjà toutes ses sources : plus rien n'est téléchargé.
+
+    `preparer_sources.sh` pose cette variable une fois le cache rempli.
+    """
+    return os.environ.get("SOURCES_HORS_LIGNE") == "1"
+
 
 API_DATASETS = "https://data.public.lu/api/1/datasets/{slug}/"
 
@@ -62,6 +72,22 @@ SOURCES_LOD = {
     },
 }
 
+# Les gloses choisies à la main, par article du LOD puis par langue, quand la
+# seule traduction du dictionnaire se lit de travers hors de son contexte.
+# « toujours » pour « weiderhin » s'entend « tout le temps », alors que le mot
+# veut dire « encore, toujours » au sens de continuer (still, weiterhin).
+# Elles remplacent toutes les gloses de l'article dans cette langue, et elles
+# seules : les autres langues gardent celles du LOD.
+GLOSES_CHOISIES = {
+    "WEIDERHIN1": {"fr": ["toujours", "encore"]},
+}
+
+
+def gloses_choisies(identifiant, langue):
+    """La liste de gloses choisie pour cet article dans cette langue, ou None."""
+    return GLOSES_CHOISIES.get(identifiant, {}).get(langue)
+
+
 ATTRIBUTION = [
     "Lëtzebuerger Online Dictionnaire (LOD) — Zenter fir d'Lëtzebuerger Sprooch",
     "https://lod.lu · data.public.lu · licence CC0 1.0",
@@ -79,7 +105,7 @@ def telecharger_source(cle, hors_ligne=False, verbeux=True):
             print(f"   📁 cache : {cache.name} ({taille:.1f} Mo)")
         return cache.read_bytes()
 
-    if hors_ligne:
+    if hors_ligne or sources_hors_ligne():
         raise RuntimeError(
             f"{source['fichier']} absent du cache et mode hors ligne demandé")
 

@@ -16,6 +16,7 @@ import androidx.core.content.FileProvider
 import com.example.kreyolkeyboard.R
 import java.io.File
 import java.io.FileOutputStream
+import java.text.Normalizer
 
 /**
  * Partager une carte : la carte entière en image, et le lien de l'application.
@@ -44,9 +45,7 @@ object PartageCarte {
     fun partager(context: Context, contenu: ContenuCarte) {
         try {
             val image = dessiner(context, contenu)
-            val dossier = File(context.cacheDir, "images").apply { mkdirs() }
-            // Un seul fichier, réécrit : le cache n'accumule pas une image par carte.
-            val fichier = File(dossier, "carte_lux.png")
+            val fichier = preparerFichier(File(context.cacheDir, "images"), contenu.carte.forme)
             FileOutputStream(fichier).use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
             image.recycle()
             val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", fichier)
@@ -54,12 +53,16 @@ object PartageCarte {
             val message = context.getString(
                 R.string.carte_partage_message,
                 contenu.carte.forme,
-                contenu.glose.ifEmpty { "…" },
-                context.packageName
+                contenu.glose.ifEmpty { "…" }
             )
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "image/png"
                 putExtra(Intent.EXTRA_STREAM, uri)
+                // L'objet, pour les messageries : sans lui, l'e-mail part sans titre.
+                putExtra(
+                    Intent.EXTRA_SUBJECT,
+                    context.getString(R.string.carte_partage_objet, contenu.carte.forme)
+                )
                 putExtra(Intent.EXTRA_TEXT, message)
                 clipData = ClipData.newUri(context.contentResolver, fichier.name, uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -72,6 +75,27 @@ object PartageCarte {
             Log.e(TAG, "Partage impossible: ${e.message}", e)
         }
     }
+
+    /**
+     * Le fichier de l'image, au nom du mot : c'est lui que montre une pièce
+     * jointe. Il a son propre dossier, vidé à chaque partage : le cache
+     * n'accumule pas une image par carte, et la carte de niveau et l'image
+     * d'impression, rangées à côté, ne sont pas touchées.
+     */
+    internal fun preparerFichier(images: File, forme: String): File {
+        val dossier = File(images, "cartes").apply { mkdirs() }
+        dossier.listFiles()?.forEach { it.delete() }
+        // Le nom unique d'avant, resté dans le cache des installations existantes.
+        File(images, "carte_lux.png").delete()
+        return File(dossier, nomFichier(forme))
+    }
+
+    /** « weiderhin.png » ; ni espace, ni apostrophe, ni barre oblique, les accents restent. */
+    internal fun nomFichier(forme: String): String =
+        Normalizer.normalize(forme, Normalizer.Form.NFC)
+            .replace(Regex("[^\\p{L}\\p{N}]+"), "-")
+            .trim('-')
+            .ifEmpty { "carte" } + ".png"
 
     /**
      * L'image : la carte posée sur le fond du carnet, le nom de l'application

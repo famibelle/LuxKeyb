@@ -1,5 +1,263 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "84.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Schütteln Sie das Telefon, und die Karte Ihrer Reise antwortet mit der Jahreszeit",
+            "texte": "Im Winter rutscht der Schnee von den Bäumen und färbt sie nach etwa zehn Sekunden wieder weiß."
+          },
+          {
+            "titre": "Im Frühling stehen einige Bäume in Blüte",
+            "texte": "Schütteln Sie: Ihre Blütenblätter fliegen davon, und am Weg öffnet sich eine Blume nach der anderen."
+          },
+          {
+            "titre": "Im Sommer zieht der Wind durch den Wald",
+            "texte": "Schmetterlinge kommen aus den Bäumen, mitten unter Löwenzahnsamen. Nachts wandert das Licht der Glühwürmchen den Weg hinauf."
+          },
+          {
+            "titre": "Im Herbst verliert jeder Baum Blätter in seiner Farbe",
+            "texte": "Sie legen sich auf den Boden, und beim nächsten Schütteln wirbeln sie wieder auf."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Der Wind trägt auch alles, was fliegt",
+            "texte": "Neigen Sie das Telefon, und Blätter, Blütenblätter und Schneeflocken ziehen zu dieser Seite."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation der Reisekarte an derselben Stelle in den vier Jahreszeiten, wenn man das Telefon schüttelt. 1. Oben links der Frühling: Die rosa und weißen Bäume verlieren ihre Blütenblätter, dann öffnen sich Blumen am Weg. 2. Oben rechts der Sommer: Der Wind hellt die Bäume auf, gelbe Schmetterlinge fliegen heraus. 3. Unten links der Herbst: Goldene und rotbraune Blätter wirbeln auf und legen sich dann. 4. Unten rechts der Winter: Der Schnee rutscht von den Bäumen und kehrt dann zurück.",
+        "legende": "Einmal schütteln, vier Jahreszeiten: Blütenblätter, Schmetterlinge, Blätter und Schnee."
+      }
+    ]
+  },
+  "84.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Die Oberstadt ist auf der Karte Ihrer Reise",
+            "texte": "Ganz oben, nach der Rout Bréck, finden Sie die Place d’Armes mit ihren Terrassen, den großherzoglichen Palast mit seiner wehenden Fahne, die Kathedrale und den Bockfelsen."
+          },
+          {
+            "titre": "Der Corniche-Weg folgt der Festungsmauer",
+            "texte": "Er überblickt das ganze Tal. Unten säumen die Abtei Neimënster und die Häuser des Grund die Alzette."
+          },
+          {
+            "titre": "Die Stadt verändert sich mit der Uhrzeit und der Jahreszeit",
+            "texte": "Nachts leuchten die Fenster, die Glasfenster der Kathedrale und die Lampen der Corniche. Im Winter legt sich Schnee auf die Dächer."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zweimal der Bildschirm „Mon voyage“ an derselben Stelle, ganz oben auf der Karte. 1. Links ein Sommertag: die Oberstadt auf ihrem Felsen, mit der Place d’Armes und ihren Sonnenschirmen, dem Palast und seiner Fahne, der Kathedrale und dem Bock. Der Corniche-Weg folgt der Festungsmauer, und unten fließt die Alzette an der Abtei und den Häusern des Grund vorbei. 2. Rechts eine Winternacht: Schnee liegt auf den Dächern, die Fenster und die Lampen der Corniche leuchten.",
+        "legende": "Die Oberstadt, an einem Sommertag und in einer Winternacht."
+      }
+    ]
+  },
+  "84.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Sazmix heißt jetzt Ouerwuert",
+            "texte": "Auf Luxemburgisch bedeutet „Ouer“ „Ohr“ und „Wuert“ „Wort“. Das Spiel ändert sich nicht, und Sie behalten die Karten und Sterne, die Sie darin gewonnen haben."
+          }
+        ]
+      },
+      {
+        "titre": "Datenschutz",
+        "points": [
+          {
+            "titre": "Die Datenschutzerklärung ist auf dem neuesten Stand",
+            "texte": "Sie nennt die Taste 🔊 in der Wiederholung und in Ouerwuert und sagt, dass die auf Ihrem Telefon gespeicherten Aufnahmen höchstens 10 MB belegen. Es wird nichts Neues erfasst."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+        "legende": "Dasselbe Spiel unter seinem neuen Namen."
+      }
+    ]
+  },
+  "84.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Auf der Karte Ihrer Reise stürzt sich der Bussard hinab",
+            "texte": "Nähert er sich einem Ortsnamen, legt er die Flügel an und stößt zum Wald hinab. Ein Stück weiter steigt er mit kräftigen Flügelschlägen wieder auf."
+          },
+          {
+            "titre": "Neigen Sie Ihr Telefon, und Wind kommt auf",
+            "texte": "Nach links oder nach rechts: Der Bussard legt sich auf den Flügel und lässt sich tragen. Auch die Schwalbe und der Schmetterling geben ein wenig nach."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die anderen Tiere verblassen sanft",
+            "texte": "Sie verschwinden vor den Ortsnamen nicht mehr schlagartig."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zwei Animationen der Reisekarte nebeneinander. 1. Bei Ansebuerg legt ein Bussard die Flügel an, wird kleiner und verschwindet im Wald, dann steigt er ein Stück weiter wieder auf. 2. Bei Mamer legt sich ein Bussard auf den Flügel und lässt sich nach rechts tragen, dann nach links.",
+        "legende": "Links stürzt sich der Bussard hinab und steigt wieder auf. Rechts folgt er dem Wind, wenn man das Telefon neigt."
+      }
+    ]
+  },
+  "84.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Am Buergbrennen kommt der Frühling mit den Laternen",
+            "texte": "Auf den Karten, die Sie an diesem Tag gewinnen (dieses Jahr am 14. Februar), ziehen Spaziergänger mit Papierlaternen durch die Winterlandschaft. Hinter ihnen schmilzt der Schnee, und Schneeglöckchen sprießen."
+          },
+          {
+            "titre": "Auf dem Wasser fährt der Umzug im Boot",
+            "texte": "In Esch-Sauer, im Mëllerdall und am Haff Réimech leuchten die Laternen im Wasser, und hinter den Booten treiben Blüten."
+          },
+          {
+            "titre": "Spielen Sie mit den Laternen",
+            "texte": "Schütteln Sie das Telefon, dann schaukeln die Laternen und die Blütenblätter fliegen auf. Neigen Sie es, dann neigen sie sich mit."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation von zwei Karten nebeneinander. 1. „Mamm“ am Napoleonsgaart: Spaziergänger gehen von links nach rechts mit roten, gelben, blauen und grünen Laternen. Hinter ihnen weicht der Schnee einer blühenden Wiese und Schneeglöckchen. 2. „Schnéi“ in Esch-Sauer: Zwei Boote tragen Fahrgäste und ihre Laternen über den See, und die Bäume am Ufer werden wieder grün, wenn sie vorbeifahren.",
+        "legende": "Vor dem Umzug ist noch Winter. Hinter ihm ist Frühling."
+      }
+    ]
+  },
+  "84.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Ein neues Spiel, Sazmix",
+            "texte": "Hören Sie einen echten Satz auf Luxemburgisch und tippen Sie dann seine Wörter in der richtigen Reihenfolge an. Ein Spiel hat zehn Sätze, je nach Niveau mit 5 bis 9 Wörtern."
+          },
+          {
+            "titre": "Verbessern, ohne ganz von vorn anzufangen",
+            "texte": "Stimmt der Satz noch nicht, werden die falsch gesetzten Wörter orange. Nehmen Sie diese zurück, die anderen bleiben an ihrem Platz."
+          },
+          {
+            "titre": "Eine Karte für jeden richtigen Satz",
+            "texte": "Die Übersetzung erscheint, und eines der Wörter kommt in Ihr Heft."
+          },
+          {
+            "titre": "Wiederholen Sie nach Gehör",
+            "texte": "Tippen Sie in der Lernkartei oben auf dem Bildschirm auf 🔊. Das Wort wird gesprochen statt geschrieben, und Sie finden seine Bedeutung."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Sazmix geht auch ohne Verbindung",
+            "texte": "Wenn der Satz nicht abgespielt werden kann, steht seine Übersetzung an seiner Stelle."
+          },
+          {
+            "titre": "Weniger Platz auf Ihrem Telefon",
+            "texte": "Schon gehörte Töne, die für später ohne Netz aufbewahrt werden, brauchen höchstens 10 MB statt 20."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+        "legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge."
+      }
+    ]
+  },
+  "83.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Mit einem Tippen vom Tag zur Nacht",
+            "texte": "Tippen Sie auf der Karte Ihrer Reise auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und es wird Nacht. Beim nächsten Sonnenaufgang oder Einbruch der Dunkelheit zeigt die Karte wieder die echte Tageszeit."
+          },
+          {
+            "titre": "Der Mond von heute Abend steht auf Ihrer Karte",
+            "texte": "Sichel, Halbmond oder Vollmond: Das Symbol zeigt den Mond so, wie er heute ist."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Hellere Nächte",
+            "texte": "Der Wald, die Flüsse und die Ortsnamen sind gut zu sehen, auch am Abend."
+          },
+          {
+            "titre": "Die neun Brücken führen richtig über ihren Fluss",
+            "texte": "Die Wasserläufe wurden neu gezeichnet und fließen nun gerade darunter hindurch."
+          },
+          {
+            "titre": "Das Wasser fließt wirklich",
+            "texte": "Die Strömung folgt jeder Schleife, unter den Bäumen und unter den Brücken. Der Stauséi ist größer, und der Wasserfall Schéissendëmpel hat jetzt seine Felsen und sein Becken."
+          },
+          {
+            "titre": "Echte Boote",
+            "texte": "Der Lastkahn auf der Mosel hat seine Laderäume aus Holz, seine Kabine und seine Flagge, und das Boot auf dem Stauséi fährt rund um den See."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die Glühwürmchen bleiben an ihrem Platz",
+            "texte": "Nachts springen sie nicht mehr von einer Stelle zur anderen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Zweimal der Bildschirm „Mon voyage“ (Meine Reise), auf Französisch, an derselben Stelle, an einem Januarabend. 1. Links die Nacht: ein Halbmond-Symbol unter dem Titel, Wald und Flüsse in Blau, der Mond spiegelt sich im Stausee. 2. Rechts, nach dem Tippen auf den Mond: Eine Sonne nimmt seinen Platz ein, mit der Meldung „Tagmodus bis 07:50“, und dieselbe Landschaft erscheint bei Tag, verschneit, mit einem kleinen Boot auf dem See und einer Holzbrücke über dem Fluss.",
+        "legende": "Tippen Sie auf den Mond, und es wird Tag; tippen Sie auf die Sonne, und die Nacht bricht an."
+      }
+    ]
+  },
   "83.0.1": {
     "intro": "",
     "sections": [

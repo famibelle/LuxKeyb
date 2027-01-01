@@ -9,6 +9,48 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [84.4.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **Secouez le téléphone, la carte de votre voyage répond à la saison** : l'hiver, la neige glisse des arbres, puis les blanchit de nouveau en une dizaine de secondes.
+- **Au printemps, des arbres sont en fleur** : secouez, leurs pétales s'envolent, et des fleurs s'ouvrent une à une le long du sentier.
+- **L'été, le vent traverse la forêt** : des papillons sortent des arbres, parmi les graines de pissenlit. La nuit, la lumière des vers luisants remonte le sentier.
+- **En automne, chaque arbre perd des feuilles de sa couleur** : elles se posent sur le sol, et la secousse suivante les soulève.
+
+### ✨ Améliorations
+
+- **Le vent emporte aussi ce qui vole** : penchez le téléphone, et les feuilles, les pétales et les flocons partent de ce côté.
+
+## [84.3.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **La ville haute est sur la carte de votre voyage** : tout en haut, après la Rout Bréck, retrouvez la place d'Armes et ses terrasses, le palais grand-ducal et son drapeau qui flotte, la cathédrale et le rocher du Bock.
+- **Le chemin de la Corniche suit le rempart** : il domine toute la vallée. En bas, l'abbaye de Neimënster et les maisons du Grund bordent l'Alzette.
+- **La ville change avec l'heure et la saison** : la nuit, les fenêtres, les vitraux de la cathédrale et les lampes de la Corniche s'allument. L'hiver, la neige se pose sur les toits.
+
+## [84.2.1] - 2027-01-01
+
+### ✨ Améliorations
+
+- **Sazmix s'appelle maintenant Ouerwuert** : en luxembourgeois, « Ouer » veut dire « oreille » et « Wuert », « mot ». Le jeu ne change pas, et vous gardez les cartes et les étoiles que vous y avez gagnées.
+
+### 🔒 Confidentialité
+
+- **La politique de confidentialité est à jour** : elle cite le bouton 🔊 de la révision et d'Ouerwuert, et dit que les sons gardés sur votre téléphone prennent 10 Mo au plus. Rien de nouveau n'est collecté.
+
+## [84.2.0] - 2027-01-01
+
+### ✨ Nouveautés
+
+- **Sur la carte du voyage, la buse plonge** : quand elle approche du nom d'un lieu, elle serre les ailes et pique vers la forêt. Un peu plus loin, elle remonte à grands coups d'aile.
+- **Penchez votre téléphone, le vent se lève** : à gauche ou à droite, la buse se couche sur l'aile et se laisse porter. L'hirondelle et le papillon suivent un peu, eux aussi.
+
+### ✨ Améliorations
+
+- **Les autres animaux s'effacent en douceur** : ils ne disparaissent plus d'un coup devant les noms des lieux.
+
 ## [84.1.0] - 2027-01-01
 
 ### ✨ Nouveautés

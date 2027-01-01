@@ -1,5 +1,263 @@
 {
   "_comment": "Tradução portuguesa de nouveautes.html, por versão. Mantida à mão: generate_nouveautes.py junta-a em stats/nouveautes-pt.json. Cada versão segue a francesa do CHANGELOG: as mesmas secções, o mesmo número de pontos, pela mesma ordem; o título de uma secção pode faltar quando _sections o traduz. Uma versão que falte aqui, ou que já não tenha a forma da francesa, aparece em francês com um aviso. O texto é HTML: escapar < e &.",
+  "84.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Agite o telemóvel e o mapa da sua viagem responde à estação",
+            "texte": "No inverno, a neve desliza das árvores e volta a branqueá-las em cerca de dez segundos."
+          },
+          {
+            "titre": "Na primavera, há árvores em flor",
+            "texte": "Agite: as pétalas voam, e abrem-se flores uma a uma ao longo do caminho."
+          },
+          {
+            "titre": "No verão, o vento atravessa a floresta",
+            "texte": "Saem borboletas das árvores, entre as sementes de dente-de-leão. À noite, a luz dos pirilampos sobe pelo caminho."
+          },
+          {
+            "titre": "No outono, cada árvore perde folhas da sua cor",
+            "texte": "Pousam no chão, e o abanão seguinte volta a levantá-las."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "O vento também leva tudo o que voa",
+            "texte": "Incline o telemóvel, e as folhas, as pétalas e os flocos vão para esse lado."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animação do mapa da viagem, no mesmo lugar, nas quatro estações, quando se agita o telemóvel. 1. Em cima à esquerda, a primavera: as árvores cor-de-rosa e brancas largam as pétalas, depois abrem-se flores à beira do caminho. 2. Em cima à direita, o verão: o vento aclara as árvores e delas saem borboletas amarelas. 3. Em baixo à esquerda, o outono: folhas douradas e ruivas rodopiam e depois pousam. 4. Em baixo à direita, o inverno: a neve desliza das árvores e depois volta.",
+        "legende": "Um abanão, quatro estações: pétalas, borboletas, folhas e neve."
+      }
+    ]
+  },
+  "84.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "A cidade alta está no mapa da sua viagem",
+            "texte": "Mesmo no topo, depois da Rout Bréck, encontre a Place d’Armes e as suas esplanadas, o palácio grão-ducal com a sua bandeira ao vento, a catedral e o rochedo do Bock."
+          },
+          {
+            "titre": "O caminho da Corniche segue a muralha",
+            "texte": "Domina todo o vale. Em baixo, a abadia de Neimënster e as casas do Grund ladeiam o Alzette."
+          },
+          {
+            "titre": "A cidade muda com a hora e a estação",
+            "texte": "À noite, acendem-se as janelas, os vitrais da catedral e os candeeiros da Corniche. No inverno, a neve pousa nos telhados."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Duas vezes o ecrã « Mon voyage », no mesmo lugar, mesmo no topo do mapa. 1. À esquerda, um dia de verão: a cidade alta sobre o seu rochedo, com a Place d’Armes e os seus guarda-sóis, o palácio e a sua bandeira, a catedral e o Bock. O caminho da Corniche segue a muralha, e o Alzette corre em baixo, perto da abadia e das casas do Grund. 2. À direita, uma noite de inverno: há neve nos telhados, e as janelas e os candeeiros da Corniche estão acesos.",
+        "legende": "A cidade alta, num dia de verão e numa noite de inverno."
+      }
+    ]
+  },
+  "84.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "O Sazmix chama-se agora Ouerwuert",
+            "texte": "Em luxemburguês, «Ouer» quer dizer «ouvido» e «Wuert» quer dizer «palavra». O jogo não muda, e guarda as cartas e as estrelas que nele ganhou."
+          }
+        ]
+      },
+      {
+        "titre": "Privacidade",
+        "points": [
+          {
+            "titre": "A política de privacidade está atualizada",
+            "texte": "Menciona o botão 🔊 da revisão e do Ouerwuert, e diz que os sons guardados no seu telemóvel ocupam no máximo 10 MB. Nada de novo é recolhido."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três ecrãs do Ouerwuert lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+        "legende": "O mesmo jogo, com o seu novo nome."
+      }
+    ]
+  },
+  "84.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "No mapa da sua viagem, o bútio mergulha",
+            "texte": "Quando se aproxima do nome de um lugar, fecha as asas e mergulha em direção à floresta. Um pouco mais adiante, volta a subir com fortes batidas de asas."
+          },
+          {
+            "titre": "Incline o telemóvel e o vento levanta-se",
+            "texte": "Para a esquerda ou para a direita, o bútio inclina-se sobre a asa e deixa-se levar. A andorinha e a borboleta também acompanham um pouco."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Os outros animais desvanecem-se suavemente",
+            "texte": "Já não desaparecem de repente diante dos nomes dos lugares."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Duas animações do mapa da viagem, lado a lado. 1. Perto de Ansebuerg, um bútio fecha as asas, fica mais pequeno e desaparece na floresta, e depois volta a subir um pouco mais adiante. 2. Perto de Mamer, um bútio inclina-se sobre a asa e deixa-se levar para a direita, depois para a esquerda.",
+        "legende": "À esquerda, o bútio mergulha e volta a subir. À direita, segue o vento quando se inclina o telemóvel."
+      }
+    ]
+  },
+  "84.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "No Buergbrennen, a primavera chega com as lanternas",
+            "texte": "Nas cartas ganhas nesse dia (14 de fevereiro este ano), várias pessoas atravessam a paisagem de inverno com uma lanterna de papel na mão. Atrás delas, a neve derrete e nascem as campainhas-brancas."
+          },
+          {
+            "titre": "Na água, o cortejo vai de barco",
+            "texte": "Em Esch-sur-Sûre, no Mëllerdall e no Haff Réimech, as lanternas brilham na água e há flores a flutuar atrás dos barcos."
+          },
+          {
+            "titre": "Brinque com as lanternas",
+            "texte": "Agite o telemóvel: elas balançam e as pétalas levantam voo. Incline-o: elas inclinam-se com ele."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animação de duas cartas, lado a lado. 1. « Mamm » no Napoleonsgaart: várias pessoas caminham da esquerda para a direita com lanternas vermelhas, amarelas, azuis e verdes. Atrás delas, a neve dá lugar a um prado florido e a campainhas-brancas. 2. « Schnéi » em Esch-sur-Sûre: dois barcos levam passageiros e as suas lanternas pelo lago, e as árvores da margem recuperam as folhas à sua passagem.",
+        "legende": "À frente do cortejo, ainda é inverno. Atrás dele, é primavera."
+      }
+    ]
+  },
+  "84.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Um novo jogo, Sazmix",
+            "texte": "Ouça uma frase verdadeira em luxemburguês e depois toque nas suas palavras para as pôr por ordem. Há dez frases por jogo, de 5 a 9 palavras consoante o nível."
+          },
+          {
+            "titre": "Corrigir sem recomeçar tudo",
+            "texte": "Se a frase ainda não estiver certa, as palavras fora do lugar ficam cor de laranja. Retire essas; as outras ficam onde estão."
+          },
+          {
+            "titre": "Uma carta por cada frase certa",
+            "texte": "A tradução aparece e uma das palavras entra no seu caderno."
+          },
+          {
+            "titre": "Reveja de ouvido",
+            "texte": "Na Caixa de revisão, toque em 🔊 no topo do ecrã. A palavra ouve-se em vez de aparecer escrita, e cabe-lhe encontrar o seu sentido."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Sazmix também se joga sem ligação",
+            "texte": "Quando não é possível ouvir a frase, a tradução toma o seu lugar."
+          },
+          {
+            "titre": "Menos espaço no seu telemóvel",
+            "texte": "Os sons já ouvidos, guardados para os voltar a ouvir sem rede, ocupam no máximo 10 MB, em vez de 20."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Três ecrãs do Sazmix lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
+        "legende": "Ouça a frase e depois ponha as suas palavras por ordem."
+      }
+    ]
+  },
+  "83.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Novidades",
+        "points": [
+          {
+            "titre": "Passe do dia à noite com um toque",
+            "texte": "No mapa da sua viagem, toque na lua e faz-se dia, toque no sol e cai a noite. O mapa volta à hora verdadeira no próximo nascer do sol ou ao próximo anoitecer."
+          },
+          {
+            "titre": "A lua desta noite está no seu mapa",
+            "texte": "Crescente, quarto ou lua cheia: o ícone mostra a lua tal como está hoje."
+          }
+        ]
+      },
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "Noites mais claras",
+            "texte": "A floresta, os rios e os nomes dos lugares veem-se bem, mesmo à noite."
+          },
+          {
+            "titre": "As nove pontes passam bem por cima do seu rio",
+            "texte": "Os cursos de água foram redesenhados para passar a direito por baixo."
+          },
+          {
+            "titre": "A água corre mesmo",
+            "texte": "A corrente segue cada curva, por baixo das árvores e das pontes. O lago do Stauséi está maior, e a cascata do Schéissendëmpel tem agora as suas rochas e a sua bacia."
+          },
+          {
+            "titre": "Barcos a sério",
+            "texte": "A barcaça do Mosela tem os seus porões de madeira, a sua cabina e a sua bandeira, e o barco do Stauséi dá a volta ao lago."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "Os pirilampos ficam no seu lugar",
+            "texte": "À noite, já não saltam de um sítio para outro."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Duas vezes o ecrã «Mon voyage» (A minha viagem), em francês, no mesmo lugar, numa noite de janeiro. 1. À esquerda, a noite: um ícone de meia-lua por baixo do título, a floresta e os rios em azul, o reflexo da lua no lago do Stauséi. 2. À direita, depois de tocar na lua: um sol ocupa o seu lugar, com a mensagem «Modo dia até às 07:50», e a mesma paisagem aparece de dia, coberta de neve, com um pequeno barco no lago e uma ponte de madeira sobre o rio.",
+        "legende": "Toque na lua e faz-se dia; toque no sol e cai a noite."
+      }
+    ]
+  },
   "83.0.1": {
     "intro": "",
     "sections": [

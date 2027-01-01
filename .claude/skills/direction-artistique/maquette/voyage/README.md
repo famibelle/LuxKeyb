@@ -24,3 +24,15 @@ nuit, la phase de la lune, la pastille), `VueChemin.empiler` (l'ordre des
 couches). `voyage.js` a servi à les mettre au point : en cas d'écart, c'est
 l'appli qui fait foi. `EauxDuCheminTest` garde les ponts d'équerre de 320 à
 1280 dp.
+
+## La ville haute (`stad.html`, `ville.js`)
+
+Demandée par le propriétaire le 1er janvier 2027 pour la région Stad : le
+palais, la place d'Armes, la cathédrale, le Bock et la Corniche (le tram,
+essayé, a été retiré à sa demande ; celui de la Rout Bréck reste). Les six
+étapes, la route et les ponts ne bougent pas ; seule l'Alzette se resserre au
+pied du rocher (cours `ville` dans `voyage.js`). Validée par le
+propriétaire le même jour et portée dans l'appli (`chemin/VilleHaute.kt`), qui
+fait foi désormais. `VilleHauteTest` garde la route, les jalons, les noms et
+l'Alzette à découvert de 320 à 1280 dp, et rend la région en images avec
+`-Pplanche=<dossier>`.

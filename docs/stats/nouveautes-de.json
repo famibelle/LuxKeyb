@@ -1,11 +1,103 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.0.1",
+ "derniere_version": "84.4.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
   {
-   "version": "83.0.1",
+   "version": "84.4.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Schütteln Sie das Telefon, und die Karte Ihrer Reise antwortet mit der Jahreszeit",
+       "texte": "Im Winter rutscht der Schnee von den Bäumen und färbt sie nach etwa zehn Sekunden wieder weiß."
+      },
+      {
+       "titre": "Im Frühling stehen einige Bäume in Blüte",
+       "texte": "Schütteln Sie: Ihre Blütenblätter fliegen davon, und am Weg öffnet sich eine Blume nach der anderen."
+      },
+      {
+       "titre": "Im Sommer zieht der Wind durch den Wald",
+       "texte": "Schmetterlinge kommen aus den Bäumen, mitten unter Löwenzahnsamen. Nachts wandert das Licht der Glühwürmchen den Weg hinauf."
+      },
+      {
+       "titre": "Im Herbst verliert jeder Baum Blätter in seiner Farbe",
+       "texte": "Sie legen sich auf den Boden, und beim nächsten Schütteln wirbeln sie wieder auf."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Der Wind trägt auch alles, was fliegt",
+       "texte": "Neigen Sie das Telefon, und Blätter, Blütenblätter und Schneeflocken ziehen zu dieser Seite."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_secousse_saisons_8440.webp",
+     "alt": "Animation der Reisekarte an derselben Stelle in den vier Jahreszeiten, wenn man das Telefon schüttelt. 1. Oben links der Frühling: Die rosa und weißen Bäume verlieren ihre Blütenblätter, dann öffnen sich Blumen am Weg. 2. Oben rechts der Sommer: Der Wind hellt die Bäume auf, gelbe Schmetterlinge fliegen heraus. 3. Unten links der Herbst: Goldene und rotbraune Blätter wirbeln auf und legen sich dann. 4. Unten rechts der Winter: Der Schnee rutscht von den Bäumen und kehrt dann zurück.",
+     "legende": "Einmal schütteln, vier Jahreszeiten: Blütenblätter, Schmetterlinge, Blätter und Schnee."
+    }
+   ],
+   "image": "Screenshots/lux_secousse_saisons_8440.webp",
+   "image_alt": "Animation der Reisekarte an derselben Stelle in den vier Jahreszeiten, wenn man das Telefon schüttelt. 1. Oben links der Frühling: Die rosa und weißen Bäume verlieren ihre Blütenblätter, dann öffnen sich Blumen am Weg. 2. Oben rechts der Sommer: Der Wind hellt die Bäume auf, gelbe Schmetterlinge fliegen heraus. 3. Unten links der Herbst: Goldene und rotbraune Blätter wirbeln auf und legen sich dann. 4. Unten rechts der Winter: Der Schnee rutscht von den Bäumen und kehrt dann zurück.",
+   "image_legende": "Einmal schütteln, vier Jahreszeiten: Blütenblätter, Schmetterlinge, Blätter und Schnee.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
+  },
+  {
+   "version": "84.3.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Die Oberstadt ist auf der Karte Ihrer Reise",
+       "texte": "Ganz oben, nach der Rout Bréck, finden Sie die Place d’Armes mit ihren Terrassen, den großherzoglichen Palast mit seiner wehenden Fahne, die Kathedrale und den Bockfelsen."
+      },
+      {
+       "titre": "Der Corniche-Weg folgt der Festungsmauer",
+       "texte": "Er überblickt das ganze Tal. Unten säumen die Abtei Neimënster und die Häuser des Grund die Alzette."
+      },
+      {
+       "titre": "Die Stadt verändert sich mit der Uhrzeit und der Jahreszeit",
+       "texte": "Nachts leuchten die Fenster, die Glasfenster der Kathedrale und die Lampen der Corniche. Im Winter legt sich Schnee auf die Dächer."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ville_haute_8430.webp",
+     "alt": "Zweimal der Bildschirm „Mon voyage“ an derselben Stelle, ganz oben auf der Karte. 1. Links ein Sommertag: die Oberstadt auf ihrem Felsen, mit der Place d’Armes und ihren Sonnenschirmen, dem Palast und seiner Fahne, der Kathedrale und dem Bock. Der Corniche-Weg folgt der Festungsmauer, und unten fließt die Alzette an der Abtei und den Häusern des Grund vorbei. 2. Rechts eine Winternacht: Schnee liegt auf den Dächern, die Fenster und die Lampen der Corniche leuchten.",
+     "legende": "Die Oberstadt, an einem Sommertag und in einer Winternacht."
+    }
+   ],
+   "image": "Screenshots/lux_ville_haute_8430.webp",
+   "image_alt": "Zweimal der Bildschirm „Mon voyage“ an derselben Stelle, ganz oben auf der Karte. 1. Links ein Sommertag: die Oberstadt auf ihrem Felsen, mit der Place d’Armes und ihren Sonnenschirmen, dem Palast und seiner Fahne, der Kathedrale und dem Bock. Der Corniche-Weg folgt der Festungsmauer, und unten fließt die Alzette an der Abtei und den Häusern des Grund vorbei. 2. Rechts eine Winternacht: Schnee liegt auf den Dächern, die Fenster und die Lampen der Corniche leuchten.",
+   "image_legende": "Die Oberstadt, an einem Sommertag und in einer Winternacht.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
+  },
+  {
+   "version": "84.2.1",
    "date": "2027-01-01",
    "intro": "",
    "sections": [
@@ -14,22 +106,40 @@
      "titre": "Verbesserungen",
      "points": [
       {
-       "titre": "Die „Boîte de Leitner“ heißt auf Französisch jetzt „Boîte de révision“",
-       "texte": "So sagt der Name sofort, wozu sie da ist. Auf Deutsch bleibt es bei „Lernkartei“, und Ihre Karten und Fächer ändern sich nicht."
-      },
+       "titre": "Sazmix heißt jetzt Ouerwuert",
+       "texte": "Auf Luxemburgisch bedeutet „Ouer“ „Ohr“ und „Wuert“ „Wort“. Das Spiel ändert sich nicht, und Sie behalten die Karten und Sterne, die Sie darin gewonnen haben."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Datenschutz",
+     "points": [
       {
-       "titre": "Die Hilfe erklärt die Methode",
-       "texte": "Karten, die Sie gut können, kommen immer seltener wieder."
+       "titre": "Die Datenschutzerklärung ist auf dem neuesten Stand",
+       "texte": "Sie nennt die Taste 🔊 in der Wiederholung und in Ouerwuert und sagt, dass die auf Ihrem Telefon gespeicherten Aufnahmen höchstens 10 MB belegen. Es wird nichts Neues erfasst."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
+   "images": [
+    {
+     "image": "Screenshots/lux_ouerwuert_8421.webp",
+     "alt": "Drei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+     "legende": "Dasselbe Spiel unter seinem neuen Namen."
+    }
+   ],
+   "image": "Screenshots/lux_ouerwuert_8421.webp",
+   "image_alt": "Drei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+   "image_legende": "Dasselbe Spiel unter seinem neuen Namen.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.1"
   },
   {
-   "version": "83.0.0",
+   "version": "84.2.0",
    "date": "2027-01-01",
    "intro": "",
    "sections": [
@@ -38,70 +148,24 @@
      "titre": "Neuheiten",
      "points": [
       {
-       "titre": "Ihre Anzeige füllt sich, während Sie Zuelwuert spielen",
-       "texte": "Bei jedem gesicherten Stern löst sich ein Tropfen vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden."
+       "titre": "Auf der Karte Ihrer Reise stürzt sich der Bussard hinab",
+       "texte": "Nähert er sich einem Ortsnamen, legt er die Flügel an und stößt zum Wald hinab. Ein Stück weiter steigt er mit kräftigen Flügelschlägen wieder auf."
       },
       {
-       "titre": "Jede richtige Antwort ist zu sehen",
-       "texte": "Zwischen zwei Sternen zittert das Rohr und Blasen steigen auf."
-      },
-      {
-       "titre": "Sie sehen, woher Ihre Punkte kommen",
-       "texte": "Am Ende des Spiels fällt jeder Punkt Tropfen für Tropfen in die Anzeige, und Sie lesen, wie viele noch bis zu Ihrer nächsten seltenen Karte fehlen."
-      },
-      {
-       "titre": "Eine volle Anzeige darf man genießen",
-       "texte": "Sie bleibt voll, bis sich Ihr Päckchen öffnet."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-     "alt": "Animation von Zuelwuert, auf Französisch, rechts das kleine Rohr in Großaufnahme. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom Wort zum Rohr, und der Stand steigt in hellem Blau. 2. Sechste richtige Antwort: Das Rohr zittert und Blasen steigen auf. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: Drei Tropfen fallen nacheinander in die Anzeige, und der Text wechselt von „Noch 8 Punkte bis zu einer seltenen Karte“ zu „Noch 5 Punkte“.",
-     "legende": "Ein Tropfen für jeden Stern, dann ein Tropfen für jeden Punkt am Ende des Spiels."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-   "image_alt": "Animation von Zuelwuert, auf Französisch, rechts das kleine Rohr in Großaufnahme. 1. Fünfte richtige Antwort: Ein blauer Tropfen steigt vom Wort zum Rohr, und der Stand steigt in hellem Blau. 2. Sechste richtige Antwort: Das Rohr zittert und Blasen steigen auf. 3. Das Ende des Spiels, 9 von 10 und zwei Sterne: Drei Tropfen fallen nacheinander in die Anzeige, und der Text wechselt von „Noch 8 Punkte bis zu einer seltenen Karte“ zu „Noch 5 Punkte“.",
-   "image_legende": "Ein Tropfen für jeden Stern, dann ein Tropfen für jeden Punkt am Ende des Spiels.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
-  },
-  {
-   "version": "82.0.0",
-   "date": "2026-12-29",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Hören Sie den Satz in Wuertlück",
-       "texte": "Ein Wort fällt Ihnen nicht ein? Tippen Sie auf 🔊, und eine echte Stimme liest den ganzen Satz vor, auch das gesuchte Wort. Es zählt dann 1 Punkt, Ihre Serie wartet auf Sie, und die Karte gewinnen Sie trotzdem."
-      },
-      {
-       "titre": "Hören Sie ihn so oft Sie möchten",
-       "texte": "Sobald die richtige Antwort gefunden ist, ist 🔊 kostenlos und der Countdown hält an. Sie finden es auch am Ende der Runde, neben den Sätzen zum Nachlesen."
-      },
-      {
-       "titre": "Mit oder ohne Verbindung",
-       "texte": "Beim ersten Anhören eines Satzes ist eine Verbindung nötig; danach geht es auch ohne Netz, solange das Handy ihn behält. Ohne Verbindung verschwindet die Taste bei den anderen Sätzen."
+       "titre": "Neigen Sie Ihr Telefon, und Wind kommt auf",
+       "texte": "Nach links oder nach rechts: Der Bussard legt sich auf den Flügel und lässt sich tragen. Auch die Schwalbe und der Schmetterling geben ein wenig nach."
       }
      ],
      "texte": "",
      "tableau": null
     },
     {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
+     "emoji": "✨",
+     "titre": "Verbesserungen",
      "points": [
       {
-       "titre": "Die Lücke im Satz ist ganz zu sehen",
-       "texte": "Wenn das fehlende Wort in der letzten Zeile stand, war der untere Rand des Feldes abgeschnitten."
+       "titre": "Die anderen Tiere verblassen sanft",
+       "texte": "Sie verschwinden vor den Ortsnamen nicht mehr schlagartig."
       }
      ],
      "texte": "",
@@ -110,19 +174,19 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
-     "alt": "Drei Bildschirme von Wuertlück nebeneinander, auf Französisch. 1. Ein Satz, in dem ein Wort fehlt, vier Wörter zur Auswahl und darunter die Taste „🔊 Anhören: Das Wort zählt dann 1 Punkt“. 2. Nach dem Anhören heißt die Taste „🔊 Satz noch einmal anhören“. 3. Das gefundene Wort, Schockela, grün im Satz, daneben die Taste „🔊 Anhören“ und darunter die französische Übersetzung.",
-     "legende": "Ein Wort fällt Ihnen nicht ein? Hören Sie den Satz, dann finden Sie es."
+     "image": "Screenshots/lux_buse_vent_8420.webp",
+     "alt": "Zwei Animationen der Reisekarte nebeneinander. 1. Bei Ansebuerg legt ein Bussard die Flügel an, wird kleiner und verschwindet im Wald, dann steigt er ein Stück weiter wieder auf. 2. Bei Mamer legt sich ein Bussard auf den Flügel und lässt sich nach rechts tragen, dann nach links.",
+     "legende": "Links stürzt sich der Bussard hinab und steigt wieder auf. Rechts folgt er dem Wind, wenn man das Telefon neigt."
     }
    ],
-   "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
-   "image_alt": "Drei Bildschirme von Wuertlück nebeneinander, auf Französisch. 1. Ein Satz, in dem ein Wort fehlt, vier Wörter zur Auswahl und darunter die Taste „🔊 Anhören: Das Wort zählt dann 1 Punkt“. 2. Nach dem Anhören heißt die Taste „🔊 Satz noch einmal anhören“. 3. Das gefundene Wort, Schockela, grün im Satz, daneben die Taste „🔊 Anhören“ und darunter die französische Übersetzung.",
-   "image_legende": "Ein Wort fällt Ihnen nicht ein? Hören Sie den Satz, dann finden Sie es.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v82.0.0"
+   "image": "Screenshots/lux_buse_vent_8420.webp",
+   "image_alt": "Zwei Animationen der Reisekarte nebeneinander. 1. Bei Ansebuerg legt ein Bussard die Flügel an, wird kleiner und verschwindet im Wald, dann steigt er ein Stück weiter wieder auf. 2. Bei Mamer legt sich ein Bussard auf den Flügel und lässt sich nach rechts tragen, dann nach links.",
+   "image_legende": "Links stürzt sich der Bussard hinab und steigt wieder auf. Rechts folgt er dem Wind, wenn man das Telefon neigt.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
   },
   {
-   "version": "81.2.0",
-   "date": "2026-12-28",
+   "version": "84.1.0",
+   "date": "2027-01-01",
    "intro": "",
    "sections": [
     {
@@ -130,74 +194,74 @@
      "titre": "Neuheiten",
      "points": [
       {
-       "titre": "Die Anzeige platzt und die Karte kommt heraus",
-       "texte": "Wenn Ihre Spiele Ihnen eine seltene Karte eingebracht haben, füllt sich ein Glasrohr, zittert, dann platzt seine Spitze und gibt die Karte frei. Tippen Sie auf den Bildschirm, wenn Sie sie lieber gleich sehen möchten."
+       "titre": "Am Buergbrennen kommt der Frühling mit den Laternen",
+       "texte": "Auf den Karten, die Sie an diesem Tag gewinnen (dieses Jahr am 14. Februar), ziehen Spaziergänger mit Papierlaternen durch die Winterlandschaft. Hinter ihnen schmilzt der Schnee, und Schneeglöckchen sprießen."
       },
       {
-       "titre": "Ihre Anzeige im Blick, während Sie spielen",
-       "texte": "Ein kleines Rohr oben in jedem Spiel zeigt, wie weit Sie sind. Tippen Sie darauf, um zu erfahren, wie viele Punkte fehlen."
+       "titre": "Auf dem Wasser fährt der Umzug im Boot",
+       "texte": "In Esch-Sauer, im Mëllerdall und am Haff Réimech leuchten die Laternen im Wasser, und hinter den Booten treiben Blüten."
       },
       {
-       "titre": "Silber oder Gold",
-       "texte": "Der Sockel des Rohrs kündigt die nächste Karte an. Silber und ★ für eine seltene Karte, Gold und ✦ für eine sehr seltene."
+       "titre": "Spielen Sie mit den Laternen",
+       "texte": "Schütteln Sie das Telefon, dann schaukeln die Laternen und die Blütenblätter fliegen auf. Neigen Sie es, dann neigen sie sich mit."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+     "alt": "Animation von zwei Karten nebeneinander. 1. „Mamm“ am Napoleonsgaart: Spaziergänger gehen von links nach rechts mit roten, gelben, blauen und grünen Laternen. Hinter ihnen weicht der Schnee einer blühenden Wiese und Schneeglöckchen. 2. „Schnéi“ in Esch-Sauer: Zwei Boote tragen Fahrgäste und ihre Laternen über den See, und die Bäume am Ufer werden wieder grün, wenn sie vorbeifahren.",
+     "legende": "Vor dem Umzug ist noch Winter. Hinter ihm ist Frühling."
+    }
+   ],
+   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+   "image_alt": "Animation von zwei Karten nebeneinander. 1. „Mamm“ am Napoleonsgaart: Spaziergänger gehen von links nach rechts mit roten, gelben, blauen und grünen Laternen. Hinter ihnen weicht der Schnee einer blühenden Wiese und Schneeglöckchen. 2. „Schnéi“ in Esch-Sauer: Zwei Boote tragen Fahrgäste und ihre Laternen über den See, und die Bäume am Ufer werden wieder grün, wenn sie vorbeifahren.",
+   "image_legende": "Vor dem Umzug ist noch Winter. Hinter ihm ist Frühling.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
+  },
+  {
+   "version": "84.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Neuheiten",
+     "points": [
+      {
+       "titre": "Ein neues Spiel, Sazmix",
+       "texte": "Hören Sie einen echten Satz auf Luxemburgisch und tippen Sie dann seine Wörter in der richtigen Reihenfolge an. Ein Spiel hat zehn Sätze, je nach Niveau mit 5 bis 9 Wörtern."
+      },
+      {
+       "titre": "Verbessern, ohne ganz von vorn anzufangen",
+       "texte": "Stimmt der Satz noch nicht, werden die falsch gesetzten Wörter orange. Nehmen Sie diese zurück, die anderen bleiben an ihrem Platz."
+      },
+      {
+       "titre": "Eine Karte für jeden richtigen Satz",
+       "texte": "Die Übersetzung erscheint, und eines der Wörter kommt in Ihr Heft."
+      },
+      {
+       "titre": "Wiederholen Sie nach Gehör",
+       "texte": "Tippen Sie in der Lernkartei oben auf dem Bildschirm auf 🔊. Das Wort wird gesprochen statt geschrieben, und Sie finden seine Bedeutung."
       }
      ],
      "texte": "",
      "tableau": null
     },
     {
-     "emoji": "🐛",
-     "titre": "Korrekturen",
-     "points": [
-      {
-       "titre": "Der Name des Spiels ist ganz zu lesen",
-       "texte": "Auf kleinen Bildschirmen war er oben im Spiel abgeschnitten. Die Taste der Sammlung ist dort kürzer, mit 📔 und der Zahl Ihrer Karten."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_jauge_eclate_8120.webp",
-     "alt": "Vier Bildschirme nebeneinander. 1. Eine Partie Wuertlück: ein kleines Glasrohr, fast halb voll, neben dem Namen des Spiels. 2. Das große Rohr, voll und blau: Die Kugel an seiner Spitze bekommt Risse, dazu „Gleich platzt es…“. 3. Die Spitze ist geplatzt, eine Karte kommt verdeckt heraus: „Anzeige voll! Ihre Spiele haben Ihnen eine seltene Karte eingebracht.“ 4. Die umgedrehte Karte, Monolog, mit silbernem Rand.",
-     "legende": "Das Rohr füllt sich, zittert, platzt, und Ihre seltene Karte kommt heraus."
-    }
-   ],
-   "image": "Screenshots/lux_jauge_eclate_8120.webp",
-   "image_alt": "Vier Bildschirme nebeneinander. 1. Eine Partie Wuertlück: ein kleines Glasrohr, fast halb voll, neben dem Namen des Spiels. 2. Das große Rohr, voll und blau: Die Kugel an seiner Spitze bekommt Risse, dazu „Gleich platzt es…“. 3. Die Spitze ist geplatzt, eine Karte kommt verdeckt heraus: „Anzeige voll! Ihre Spiele haben Ihnen eine seltene Karte eingebracht.“ 4. Die umgedrehte Karte, Monolog, mit silbernem Rand.",
-   "image_legende": "Das Rohr füllt sich, zittert, platzt, und Ihre seltene Karte kommt heraus.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
-  },
-  {
-   "version": "81.1.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
      "emoji": "✨",
-     "titre": "Neuheiten",
+     "titre": "Verbesserungen",
      "points": [
       {
-       "titre": "„Leicht“, „Normal“, „Schwer“ in allen Spielen",
-       "texte": "Wuertsich, Wuertmix und Wuertriet haben jetzt dieselbe Leiste wie die anderen Spiele. Sie wählen Ihre Stufe oben auf dem Bildschirm."
+       "titre": "Sazmix geht auch ohne Verbindung",
+       "texte": "Wenn der Satz nicht abgespielt werden kann, steht seine Übersetzung an seiner Stelle."
       },
       {
-       "titre": "Wörter, die zu Ihnen passen",
-       "texte": "In diesen drei Spielen behält „Leicht“ die Wörter, die man zuerst lernt, „Normal“ fügt Alltagswörter hinzu, und „Schwer“ mischt seltenere darunter."
-      },
-      {
-       "titre": "Wuertsich wächst mit Ihnen",
-       "texte": "Vier Wörter in einem kleinen Raster auf „Leicht“, sieben in einem großen auf „Schwer“, wo manche rückwärts stehen."
-      },
-      {
-       "titre": "Wuertmix, vom kurzen zum langen Wort",
-       "texte": "Wörter mit höchstens fünf Buchstaben auf „Leicht“, bis zu zehn auf „Schwer“. In „Meine Reise“ haben seine Etappen jetzt auch ihre Stufe."
-      },
-      {
-       "titre": "Ihre Sterne auf jeder Taste",
-       "texte": "Wuertmix und Wuertriet zeigen dort Ihr bestes Ergebnis. Das aus Wuertmix bleibt erhalten, unter „Normal“."
+       "titre": "Weniger Platz auf Ihrem Telefon",
+       "texte": "Schon gehörte Töne, die für später ohne Netz aufbewahrt werden, brauchen höchstens 10 MB statt 20."
       }
      ],
      "texte": "",
@@ -206,57 +270,14 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-     "alt": "Drei Bildschirme nebeneinander, oben jeweils dieselbe Leiste „Leicht, Normal, Schwer“. 1. Wuertsich auf Leicht: ein kleines Raster und vier Wörter. 2. Wuertmix auf Leicht: ein kurzes Wort zum Ordnen. 3. Wuertriet auf Schwer, mit drei schon gewonnenen Sternen auf der Taste Leicht.",
-     "legende": "Dieselbe Stufenleiste oben in allen Spielen."
+     "image": "Screenshots/lux_sazmix_8400.webp",
+     "alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+     "legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge."
     }
    ],
-   "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-   "image_alt": "Drei Bildschirme nebeneinander, oben jeweils dieselbe Leiste „Leicht, Normal, Schwer“. 1. Wuertsich auf Leicht: ein kleines Raster und vier Wörter. 2. Wuertmix auf Leicht: ein kurzes Wort zum Ordnen. 3. Wuertriet auf Schwer, mit drei schon gewonnenen Sternen auf der Taste Leicht.",
-   "image_legende": "Dieselbe Stufenleiste oben in allen Spielen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
-  },
-  {
-   "version": "81.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Spielen Sie, eine seltene Karte wartet auf Sie",
-       "texte": "Jedes beendete Spiel füllt eine Anzeige. Ist sie voll, steckt in Ihrem nächsten Päckchen eine seltene Karte, und jedes vierte Mal eine sehr seltene."
-      },
-      {
-       "titre": "Alle Stufen zählen",
-       "texte": "Auch wer nur auf „Leicht“ spielt, gewinnt seltene und sehr seltene Karten. „Normal“ und „Schwer“ füllen die Anzeige schneller."
-      },
-      {
-       "titre": "Auch Lernen bringt Punkte",
-       "texte": "Ein in der Lernkartei gelerntes Wort bringt die Anzeige voran."
-      },
-      {
-       "titre": "Nichts geht verloren",
-       "texte": "Die Anzeige sinkt nie, auch nicht nach einer Pause. Sie sehen sie am Ende jedes Spiels und oben in Ihrer Sammlung; tippen Sie darauf, um zu erfahren, wie sie sich füllt."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-     "alt": "Drei Bildschirme nebeneinander. 1. Das Ende einer Partie Fuedem, drei Sterne und ein fast voller Balken: „Noch 3 Punkte bis zu einer seltenen Karte“. 2. Ein Päckchen mit einer seltenen Karte im Silberrahmen, Monolog. 3. Ein Päckchen mit einer sehr seltenen Karte im Goldrahmen, Skrupel.",
-     "legende": "Die Anzeige füllt sich mit jedem Spiel, dann steckt die seltene Karte in Ihrem Päckchen."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-   "image_alt": "Drei Bildschirme nebeneinander. 1. Das Ende einer Partie Fuedem, drei Sterne und ein fast voller Balken: „Noch 3 Punkte bis zu einer seltenen Karte“. 2. Ein Päckchen mit einer seltenen Karte im Silberrahmen, Monolog. 3. Ein Päckchen mit einer sehr seltenen Karte im Goldrahmen, Skrupel.",
-   "image_legende": "Die Anzeige füllt sich mit jedem Spiel, dann steckt die seltene Karte in Ihrem Päckchen.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
+   "image": "Screenshots/lux_sazmix_8400.webp",
+   "image_alt": "Drei Bildschirme von Sazmix nebeneinander, auf Französisch. 1. Die Taste „🔊 Satz anhören“, sieben leere Plätze und sieben Wörter auf Holzplättchen. 2. Alle Wörter liegen; „haut“ und „schwätzen“ sind vertauscht und orange, mit dem Hinweis, dass die orangen Wörter nicht an ihrem Platz sind. 3. Der richtige Satz „Mir schwätzen haut iwwer deng nei Aarbecht.“ in Grün, mit seiner französischen Übersetzung.",
+   "image_legende": "Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge."
   }
  ]
 }

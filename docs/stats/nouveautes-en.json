@@ -1,11 +1,103 @@
 {
  "genere_le": "2027-01-01",
- "derniere_version": "83.0.1",
+ "derniere_version": "84.4.0",
  "derniere_date": "2027-01-01",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
   {
-   "version": "83.0.1",
+   "version": "84.4.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "Shake your phone and the map of your journey answers with the season",
+       "texte": "In winter, the snow slides off the trees, then whitens them again in about ten seconds."
+      },
+      {
+       "titre": "In spring, some trees are in blossom",
+       "texte": "Shake the phone: their petals fly away, and flowers open one by one along the path."
+      },
+      {
+       "titre": "In summer, the wind crosses the forest",
+       "texte": "Butterflies come out of the trees, among the dandelion seeds. At night, the light of the glow-worms travels up the path."
+      },
+      {
+       "titre": "In autumn, each tree sheds leaves of its own colour",
+       "texte": "They settle on the ground, and the next shake lifts them again."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "The wind also carries whatever is flying",
+       "texte": "Tilt your phone, and the leaves, petals and snowflakes drift to that side."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_secousse_saisons_8440.webp",
+     "alt": "Animation of the journey map, at the same spot, in the four seasons, when you shake the phone. 1. Top left, spring: the pink and white trees drop their petals, then flowers open along the path. 2. Top right, summer: the wind lightens the trees and yellow butterflies come out. 3. Bottom left, autumn: golden and russet leaves swirl, then settle. 4. Bottom right, winter: the snow slides off the trees, then returns.",
+     "legende": "One shake, four seasons: petals, butterflies, leaves and snow."
+    }
+   ],
+   "image": "Screenshots/lux_secousse_saisons_8440.webp",
+   "image_alt": "Animation of the journey map, at the same spot, in the four seasons, when you shake the phone. 1. Top left, spring: the pink and white trees drop their petals, then flowers open along the path. 2. Top right, summer: the wind lightens the trees and yellow butterflies come out. 3. Bottom left, autumn: golden and russet leaves swirl, then settle. 4. Bottom right, winter: the snow slides off the trees, then returns.",
+   "image_legende": "One shake, four seasons: petals, butterflies, leaves and snow.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
+  },
+  {
+   "version": "84.3.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "The upper town is on the map of your journey",
+       "texte": "At the very top, after the Rout Bréck, find the Place d’Armes and its café terraces, the Grand Ducal Palace with its flag flying, the cathedral and the Bock rock."
+      },
+      {
+       "titre": "The Corniche path follows the rampart",
+       "texte": "It overlooks the whole valley. Below, Neimënster Abbey and the houses of the Grund line the Alzette."
+      },
+      {
+       "titre": "The town changes with the hour and the season",
+       "texte": "At night, the windows, the stained glass of the cathedral and the lamps of the Corniche light up. In winter, snow settles on the roofs."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_ville_haute_8430.webp",
+     "alt": "The “Mon voyage” screen twice, at the same spot, at the very top of the map. 1. On the left, a summer day: the upper town on its rock, with the Place d’Armes and its parasols, the palace and its flag, the cathedral and the Bock. The Corniche path follows the rampart, and the Alzette flows below, near the abbey and the houses of the Grund. 2. On the right, a winter night: there is snow on the roofs, and the windows and the lamps of the Corniche are lit.",
+     "legende": "The upper town, on a summer day and on a winter night."
+    }
+   ],
+   "image": "Screenshots/lux_ville_haute_8430.webp",
+   "image_alt": "The “Mon voyage” screen twice, at the same spot, at the very top of the map. 1. On the left, a summer day: the upper town on its rock, with the Place d’Armes and its parasols, the palace and its flag, the cathedral and the Bock. The Corniche path follows the rampart, and the Alzette flows below, near the abbey and the houses of the Grund. 2. On the right, a winter night: there is snow on the roofs, and the windows and the lamps of the Corniche are lit.",
+   "image_legende": "The upper town, on a summer day and on a winter night.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
+  },
+  {
+   "version": "84.2.1",
    "date": "2027-01-01",
    "intro": "",
    "sections": [
@@ -14,22 +106,40 @@
      "titre": "Improvements",
      "points": [
       {
-       "titre": "The “Leitner box” is now called the “Review box”",
-       "texte": "Its name tells you straight away what it is for. Your cards and compartments stay the same."
-      },
+       "titre": "Sazmix is now called Ouerwuert",
+       "texte": "In Luxembourgish, “Ouer” means “ear” and “Wuert” means “word”. The game does not change, and you keep the cards and stars you have won in it."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🔒",
+     "titre": "Privacy",
+     "points": [
       {
-       "titre": "The help explains the method",
-       "texte": "The cards you know well come back less and less often."
+       "titre": "The privacy policy is up to date",
+       "texte": "It mentions the 🔊 button in the review and in Ouerwuert, and says that the sounds kept on your phone take up 10 MB at most. Nothing new is collected."
       }
      ],
      "texte": "",
      "tableau": null
     }
    ],
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.1"
+   "images": [
+    {
+     "image": "Screenshots/lux_ouerwuert_8421.webp",
+     "alt": "Three Ouerwuert screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+     "legende": "The same game, under its new name."
+    }
+   ],
+   "image": "Screenshots/lux_ouerwuert_8421.webp",
+   "image_alt": "Three Ouerwuert screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+   "image_legende": "The same game, under its new name.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.1"
   },
   {
-   "version": "83.0.0",
+   "version": "84.2.0",
    "date": "2027-01-01",
    "intro": "",
    "sections": [
@@ -38,70 +148,24 @@
      "titre": "New",
      "points": [
       {
-       "titre": "Your gauge fills up while you play Zuelwuert",
-       "texte": "Each time you secure a star, a drop leaves the word and falls into the small tube at the top of the screen. The light blue shows the points you will earn by finishing the game."
+       "titre": "On the map of your journey, the buzzard dives",
+       "texte": "When it comes close to a place name, it folds its wings and dives towards the forest. A little further on, it climbs back up with strong wingbeats."
       },
       {
-       "titre": "Every right answer shows",
-       "texte": "Between two stars, the tube quivers and bubbles rise."
-      },
-      {
-       "titre": "You can see where your points come from",
-       "texte": "At the end of the game, each point falls into the gauge drop by drop, and you can read how many are still missing before your next rare card."
-      },
-      {
-       "titre": "A full gauge is there to be enjoyed",
-       "texte": "It stays full until your pack opens."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-     "alt": "Animation of Zuelwuert, in French, with a close-up of the small tube on the right. 1. Fifth right answer: a blue drop rises from the word to the tube, and the level goes up in light blue. 2. Sixth right answer: the tube quivers and bubbles rise. 3. The end of the game, 9 out of 10 and two stars: three drops fall into the gauge one by one, and the text goes from “8 more points until a rare card” to “5 more points”.",
-     "legende": "A drop for every star, then a drop for every point at the end of the game."
-    }
-   ],
-   "image": "Screenshots/lux_zuelwuert_jauge_8300.gif",
-   "image_alt": "Animation of Zuelwuert, in French, with a close-up of the small tube on the right. 1. Fifth right answer: a blue drop rises from the word to the tube, and the level goes up in light blue. 2. Sixth right answer: the tube quivers and bubbles rise. 3. The end of the game, 9 out of 10 and two stars: three drops fall into the gauge one by one, and the text goes from “8 more points until a rare card” to “5 more points”.",
-   "image_legende": "A drop for every star, then a drop for every point at the end of the game.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v83.0.0"
-  },
-  {
-   "version": "82.0.0",
-   "date": "2026-12-29",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Listen to the sentence in Wuertlück",
-       "texte": "Is a word escaping you? Touch 🔊 and a real voice reads the whole sentence, including the word you are looking for. It is then worth 1 point, your streak waits for you, and you still win its card."
-      },
-      {
-       "titre": "Listen again as often as you like",
-       "texte": "Once you have found the right answer, 🔊 is free and the countdown stops. You will also find it at the end of the round, next to the sentences to read again."
-      },
-      {
-       "titre": "With or without a connection",
-       "texte": "The first time you play a sentence, you need a connection; after that, it plays without one, for as long as the phone keeps it. Without a connection, the button hides for the other sentences."
+       "titre": "Tilt your phone and the wind picks up",
+       "texte": "To the left or to the right, the buzzard leans on its wing and lets itself be carried. The swallow and the butterfly follow a little too."
       }
      ],
      "texte": "",
      "tableau": null
     },
     {
-     "emoji": "🐛",
-     "titre": "Fixes",
+     "emoji": "✨",
+     "titre": "Improvements",
      "points": [
       {
-       "titre": "The gap in the sentence shows in full",
-       "texte": "When the missing word fell on the last line, the bottom of its box was cut off."
+       "titre": "The other animals fade out gently",
+       "texte": "They no longer vanish all at once in front of place names."
       }
      ],
      "texte": "",
@@ -110,19 +174,19 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
-     "alt": "Three Wuertlück screens side by side, in French. 1. A sentence with a missing word, four words to choose from, and below them the button “🔊 Listen: the word will be worth 1 point”. 2. After listening, the button becomes “🔊 Listen again”. 3. The word that was found, Schockela, in green in the sentence, with the “🔊 Listen” button beside it and the French translation below.",
-     "legende": "Is a word escaping you? Listen to the sentence, then find it."
+     "image": "Screenshots/lux_buse_vent_8420.webp",
+     "alt": "Two animations of the journey map, side by side. 1. Near Ansebuerg, a buzzard folds its wings, grows smaller and disappears into the forest, then climbs back up a little further on. 2. Near Mamer, a buzzard leans on its wing and drifts to the right, then to the left.",
+     "legende": "On the left, the buzzard dives and climbs back up. On the right, it follows the wind when you tilt the phone."
     }
    ],
-   "image": "Screenshots/lux_wuertlueck_ecouter_8200.webp",
-   "image_alt": "Three Wuertlück screens side by side, in French. 1. A sentence with a missing word, four words to choose from, and below them the button “🔊 Listen: the word will be worth 1 point”. 2. After listening, the button becomes “🔊 Listen again”. 3. The word that was found, Schockela, in green in the sentence, with the “🔊 Listen” button beside it and the French translation below.",
-   "image_legende": "Is a word escaping you? Listen to the sentence, then find it.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v82.0.0"
+   "image": "Screenshots/lux_buse_vent_8420.webp",
+   "image_alt": "Two animations of the journey map, side by side. 1. Near Ansebuerg, a buzzard folds its wings, grows smaller and disappears into the forest, then climbs back up a little further on. 2. Near Mamer, a buzzard leans on its wing and drifts to the right, then to the left.",
+   "image_legende": "On the left, the buzzard dives and climbs back up. On the right, it follows the wind when you tilt the phone.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
   },
   {
-   "version": "81.2.0",
-   "date": "2026-12-28",
+   "version": "84.1.0",
+   "date": "2027-01-01",
    "intro": "",
    "sections": [
     {
@@ -130,74 +194,74 @@
      "titre": "New",
      "points": [
       {
-       "titre": "The gauge bursts and your card comes out",
-       "texte": "When your games have earned you a rare card, a glass tube fills up, shakes, then its top bursts and sets the card free. Touch the screen if you would rather see it straight away."
+       "titre": "At Buergbrennen, spring arrives with the lanterns",
+       "texte": "On the cards won that day (14 February this year), people stroll across the winter scene, each carrying a paper lantern. Behind them, the snow melts and snowdrops come up."
       },
       {
-       "titre": "Your gauge in sight while you play",
-       "texte": "A small tube at the top of every game shows how far along you are. Touch it to find out how many points are missing."
+       "titre": "On the water, the procession takes the boat",
+       "texte": "In Esch-Sauer, in the Mëllerdall and at Haff Réimech, the lanterns shine in the water and flowers float behind the boats."
       },
       {
-       "titre": "Silver or gold",
-       "texte": "The base of the tube announces your next card. Silver and ★ for a rare card, gold and ✦ for a very rare one."
+       "titre": "Play with the lanterns",
+       "texte": "Shake the phone: they swing and the petals fly up. Tilt it: they tilt too."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+     "alt": "Animation of two cards, side by side. 1. “Mamm” at Napoleonsgaart: people walk from left to right with red, yellow, blue and green lanterns. Behind them, the snow gives way to a meadow in bloom and to snowdrops. 2. “Schnéi” in Esch-Sauer: two boats carry passengers and their lanterns across the lake, and the trees on the shore get their leaves back as they pass.",
+     "legende": "Ahead of the procession, it is still winter. Behind it, it is spring."
+    }
+   ],
+   "image": "Screenshots/lux_buergbrennen_lampions_8410.webp",
+   "image_alt": "Animation of two cards, side by side. 1. “Mamm” at Napoleonsgaart: people walk from left to right with red, yellow, blue and green lanterns. Behind them, the snow gives way to a meadow in bloom and to snowdrops. 2. “Schnéi” in Esch-Sauer: two boats carry passengers and their lanterns across the lake, and the trees on the shore get their leaves back as they pass.",
+   "image_legende": "Ahead of the procession, it is still winter. Behind it, it is spring.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.1.0"
+  },
+  {
+   "version": "84.0.0",
+   "date": "2027-01-01",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "New",
+     "points": [
+      {
+       "titre": "A new game, Sazmix",
+       "texte": "Listen to a real sentence in Luxembourgish, then tap its words to put them back in order. There are ten sentences per game, from 5 to 9 words depending on the level."
+      },
+      {
+       "titre": "Correct without starting all over",
+       "texte": "If the sentence is not right yet, the misplaced words turn orange. Take those back; the others stay where they are."
+      },
+      {
+       "titre": "A card for every sentence you get right",
+       "texte": "Its translation appears, and one of its words joins your notebook."
+      },
+      {
+       "titre": "Review by ear",
+       "texte": "In the Review box, tap 🔊 at the top of the screen. The word is spoken instead of written, and it is up to you to find its meaning."
       }
      ],
      "texte": "",
      "tableau": null
     },
     {
-     "emoji": "🐛",
-     "titre": "Fixes",
-     "points": [
-      {
-       "titre": "The name of the game shows in full",
-       "texte": "On small screens it was cut off at the top of the game. The collection button is shorter there, with 📔 and the number of your cards."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_jauge_eclate_8120.webp",
-     "alt": "Four screens side by side. 1. A game of Wuertlück: a small glass tube, almost half full, next to the name of the game. 2. The large tube, full of blue: the ball at its top is cracking, with the words “It's about to burst…”. 3. The top has burst and a card comes out, face down: “Gauge full! Your games have earned you a rare card.” 4. The card turned over, Monolog, with its silver border.",
-     "legende": "The tube rises, shakes, bursts, and out comes your rare card."
-    }
-   ],
-   "image": "Screenshots/lux_jauge_eclate_8120.webp",
-   "image_alt": "Four screens side by side. 1. A game of Wuertlück: a small glass tube, almost half full, next to the name of the game. 2. The large tube, full of blue: the ball at its top is cracking, with the words “It's about to burst…”. 3. The top has burst and a card comes out, face down: “Gauge full! Your games have earned you a rare card.” 4. The card turned over, Monolog, with its silver border.",
-   "image_legende": "The tube rises, shakes, bursts, and out comes your rare card.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.2.0"
-  },
-  {
-   "version": "81.1.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
      "emoji": "✨",
-     "titre": "New",
+     "titre": "Improvements",
      "points": [
       {
-       "titre": "“Easy”, “Normal”, “Hard” in every game",
-       "texte": "Wuertsich, Wuertmix and Wuertriet now have the same bar as the other games. You choose your level at the top of the screen."
+       "titre": "Sazmix also works offline",
+       "texte": "When the sentence cannot be heard, its translation takes its place."
       },
       {
-       "titre": "Words within your reach",
-       "texte": "In these three games, “Easy” keeps the words you learn first, “Normal” adds everyday ones, and “Hard” brings in rarer ones."
-      },
-      {
-       "titre": "Wuertsich grows with you",
-       "texte": "Four words in a small grid on “Easy”, seven in a large one on “Hard”, where some read backwards."
-      },
-      {
-       "titre": "Wuertmix, from short words to long ones",
-       "texte": "Words of five letters or fewer on “Easy”, up to ten on “Hard”. In “My journey”, its stages now have their level too."
-      },
-      {
-       "titre": "Your stars on every button",
-       "texte": "Wuertmix and Wuertriet show your best result there. The one you had in Wuertmix is kept, under “Normal”."
+       "titre": "Less space on your phone",
+       "texte": "Sounds you have already played, kept so you can hear them again offline, take up 10 MB at most instead of 20."
       }
      ],
      "texte": "",
@@ -206,57 +270,14 @@
    ],
    "images": [
     {
-     "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-     "alt": "Three screens side by side, with the same “Easy, Normal, Hard” bar at the top. 1. Wuertsich on Easy: a small grid and four words to find. 2. Wuertmix on Easy: a short word to put back in order. 3. Wuertriet on Hard, with three stars already won on the Easy button.",
-     "legende": "The same level bar at the top of every game."
+     "image": "Screenshots/lux_sazmix_8400.webp",
+     "alt": "Three Sazmix screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+     "legende": "Listen to the sentence, then put its words back in order."
     }
    ],
-   "image": "Screenshots/lux_niveaux_tous_les_jeux_8110.webp",
-   "image_alt": "Three screens side by side, with the same “Easy, Normal, Hard” bar at the top. 1. Wuertsich on Easy: a small grid and four words to find. 2. Wuertmix on Easy: a short word to put back in order. 3. Wuertriet on Hard, with three stars already won on the Easy button.",
-   "image_legende": "The same level bar at the top of every game.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.1.0"
-  },
-  {
-   "version": "81.0.0",
-   "date": "2026-12-28",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "Play, and a rare card is waiting for you",
-       "texte": "Every game you finish fills a gauge. When it is full, your next pack holds a rare card, and one time in four a very rare card."
-      },
-      {
-       "titre": "Every level counts",
-       "texte": "Even if you only play on “Easy”, you win rare and very rare cards. “Normal” and “Hard” fill the gauge faster."
-      },
-      {
-       "titre": "Learning pays too",
-       "texte": "A word fully learned in the Leitner box moves the gauge forward."
-      },
-      {
-       "titre": "Nothing is lost",
-       "texte": "The gauge never goes down, even after a break. You see it at the end of every game and at the top of your collection; touch it to find out how it fills up."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-     "alt": "Three screens side by side. 1. The end of a game of Fuedem, three stars, and a bar that is almost full: “3 more points until a rare card”. 2. A pack opened on a rare card with a silver frame, Monolog, monologue. 3. A pack opened on a very rare card with a gold frame, Skrupel, scruple.",
-     "legende": "The gauge fills up with every game, then the rare card arrives in your pack."
-    }
-   ],
-   "image": "Screenshots/lux_cartes_rares_jauge_8100.webp",
-   "image_alt": "Three screens side by side. 1. The end of a game of Fuedem, three stars, and a bar that is almost full: “3 more points until a rare card”. 2. A pack opened on a rare card with a silver frame, Monolog, monologue. 3. A pack opened on a very rare card with a gold frame, Skrupel, scruple.",
-   "image_legende": "The gauge fills up with every game, then the rare card arrives in your pack.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v81.0.0"
+   "image": "Screenshots/lux_sazmix_8400.webp",
+   "image_alt": "Three Sazmix screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+   "image_legende": "Listen to the sentence, then put its words back in order."
   }
  ]
 }

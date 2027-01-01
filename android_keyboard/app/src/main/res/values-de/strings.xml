@@ -455,7 +455,7 @@
     <string name="sa_le_bouton_en_bas_gauche">Die Schaltfläche „123“ unten links auf der Tastatur wechselt zu Zahlen und gängigen Symbolen. Die Grundzeichensetzung (Komma, Punkt, Apostroph) bleibt direkt auf der Buchstabentastatur erreichbar.</string>
     <string name="sa_mode_chiffres_et_symboles">Zahlen- und Symbolmodus</string>
     <string name="sa_jeux_de_vocabulaire">🎮 Wortschatzspiele</string>
-    <string name="sa_sept_jeux_reunis_dans_onglet">Neun Spiele im Tab Spiller trainieren Ihr Luxemburgisch auf spielerische Weise:\n\n• 🎲 Wuertsich: die in einem Raster versteckten Wörter finden.\n• 🔤 Wuertmix: die Buchstaben eines Wortes in die richtige Reihenfolge bringen.\n• 🟩 Wuertriet: ein Wort mit 5 Buchstaben in 6 Versuchen erraten.\n• 📝 Wuertlück: einen echten Satz ergänzen, in dem ein Wort fehlt.\n• 🔢 Zuelwuert: die Zahlen von 0 bis 100 in Buchstaben schreiben.\n• 🧩 Kräizwuert: ein Kreuzworträtsel mit Hinweisen auf Deutsch.\n• 🔡 Wuertplaz: die aufgelisteten Wörter in ein leeres Raster einsetzen, ganz ohne Hinweise.\n• 🧵 Fuedem: im Kreis liegende Buchstaben zu den versteckten Wörtern verbinden.\n• 🎧 Sazmix: einen Satz anhören und dann seine Wörter in die richtige Reihenfolge bringen.\n\nJedes gewonnene Wort kommt in Ihre Sammlung, und die 📚 Lernkartei lässt es Sie in immer längeren Abständen wiederholen, bis es sitzt. Sie folgt der Leitner-Methode: Karten, die Sie gut können, kommen immer seltener wieder.</string>
+    <string name="sa_sept_jeux_reunis_dans_onglet">Neun Spiele im Tab Spiller trainieren Ihr Luxemburgisch auf spielerische Weise:\n\n• 🎲 Wuertsich: die in einem Raster versteckten Wörter finden.\n• 🔤 Wuertmix: die Buchstaben eines Wortes in die richtige Reihenfolge bringen.\n• 🟩 Wuertriet: ein Wort mit 5 Buchstaben in 6 Versuchen erraten.\n• 📝 Wuertlück: einen echten Satz ergänzen, in dem ein Wort fehlt.\n• 🔢 Zuelwuert: die Zahlen von 0 bis 100 in Buchstaben schreiben.\n• 🧩 Kräizwuert: ein Kreuzworträtsel mit Hinweisen auf Deutsch.\n• 🔡 Wuertplaz: die aufgelisteten Wörter in ein leeres Raster einsetzen, ganz ohne Hinweise.\n• 🧵 Fuedem: im Kreis liegende Buchstaben zu den versteckten Wörtern verbinden.\n• 🎧 Ouerwuert: einen Satz anhören und dann seine Wörter in die richtige Reihenfolge bringen.\n\nJedes gewonnene Wort kommt in Ihre Sammlung, und die 📚 Lernkartei lässt es Sie in immer längeren Abständen wiederholen, bis es sitzt. Sie folgt der Leitner-Methode: Karten, die Sie gut können, kommen immer seltener wieder.</string>
     <string name="sa_les_cartes_du_carnet">🃏 Die Sammelkarten</string>
     <string name="sa_chaque_mot_gagne_dans_un">Jedes in einem Spiel gewonnene Wort wird zu einer Karte und kommt in „Mäi Carnet“ (Tab Spiller). Tippen Sie auf eine Karte, um sie groß zu öffnen; tippen Sie daneben oder wischen Sie sie nach oben oder unten weg, um sie zu schließen.\n\nDie Bilder unten erklären die Karte „Waasser“ (Wasser) Teil für Teil: Jede Nummer verweist auf die Erklärung nach dem Bild.</string>
     <string name="sa_le_haut_de_la_carte_2">Der obere Teil der Karte</string>
@@ -968,7 +968,8 @@
     <string name="camera_reglages_message">Um den Code zu scannen, erlauben Sie die Kamera in den Einstellungen des Telefons.</string>
     <string name="camera_reglages_ok">Einstellungen öffnen</string>
     <string name="reception_impossible">Diese Karte gibt es in der Tastatur nicht.</string>
-    <string name="carte_partage_message">Ich habe die Karte „%1$s“ (%2$s) mit der luxemburgischen Tastatur gewonnen.\n\nKostenlos herunterladen:\nhttps://play.google.com/store/apps/details?id=%3$s&amp;referrer=utm_source%%3Dcard_share%%26utm_campaign%%3Dlaunch_lu\n\n#LëtzebuergeschClavier</string>
+    <string name="carte_partage_objet">Meine luxemburgische Karte: %1$s</string>
+    <string name="carte_partage_message">Ich habe die Karte „%1$s“ (%2$s) mit der luxemburgischen Tastatur gewonnen.\n\nKostenlos herunterladen:\nhttps://luxkeyb.lu/carte\n\n#LëtzebuergeschClavier</string>
 
     <!-- Dictée vocale luxembourgeoise, par le service LuxASR de l'Université du Luxembourg -->
     <string name="stt_mic_description">Spracheingabe</string>
@@ -1263,16 +1264,16 @@
     <string name="reveil_action_activer">Aktivieren</string>
     <string name="sa_configuration_du_clavier">Tastatur einrichten</string>
 
-    <!-- Sazmix : une phrase écoutée, à remettre dans l'ordre. -->
-    <string name="sazmix_resume">Hören Sie einen Satz und ordnen Sie seine Wörter</string>
-    <string name="sazmix_regles">Hören Sie den Satz und tippen Sie dann seine Wörter nacheinander an: Sie reihen sich von links nach rechts auf. Tippen Sie ein gelegtes Wort an, um es zurückzunehmen.\n\nSind alle Plätze besetzt, prüft sich der Satz von selbst. Die orangen Wörter sind nicht an ihrem Platz: Nehmen Sie sie zurück und versuchen Sie es noch einmal. Ein Fehler kostet nichts, aber nur ein Satz, der beim ersten Versuch stimmt, zählt für das Ergebnis und die Sterne.\n\nDas erste Wort hat seinen Großbuchstaben verloren, um sich nicht zu verraten. Substantive behalten ihren.\n\nDie Aufnahmen sind nicht in der App: Sie kommen aus dem Wörterbuch lod.lu, wenn Sie auf 🔊 tippen. Ohne Verbindung tritt die Übersetzung an ihre Stelle, und das Spiel geht weiter.\n\nJeder zusammengesetzte Satz bringt eines seiner Wörter in Ihre Sammlung.\n\n„Saz“ bedeutet „Satz“.</string>
-    <string name="sazmix_consigne">Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge.</string>
-    <string name="sazmix_consigne_sans_son">Bringen Sie die Wörter anhand der Übersetzung in die richtige Reihenfolge.</string>
-    <string name="sazmix_progression">Satz %1$d / %2$d</string>
-    <string name="sazmix_bravo">Bravo, das ist der richtige Satz!</string>
-    <string name="sazmix_presque">Fast: Die orangen Wörter sind nicht an ihrem Platz.</string>
-    <string name="sazmix_place_libre">Freier Platz</string>
-    <string name="sazmix_bilan_essais">%1$d von %2$d beim ersten Versuch, und alle zusammengesetzt.</string>
+    <!-- Ouerwuert : une phrase écoutée, à remettre dans l'ordre. -->
+    <string name="ouerwuert_resume">Hören Sie einen Satz und ordnen Sie seine Wörter</string>
+    <string name="ouerwuert_regles">Hören Sie den Satz und tippen Sie dann seine Wörter nacheinander an: Sie reihen sich von links nach rechts auf. Tippen Sie ein gelegtes Wort an, um es zurückzunehmen.\n\nSind alle Plätze besetzt, prüft sich der Satz von selbst. Die orangen Wörter sind nicht an ihrem Platz: Nehmen Sie sie zurück und versuchen Sie es noch einmal. Ein Fehler kostet nichts, aber nur ein Satz, der beim ersten Versuch stimmt, zählt für das Ergebnis und die Sterne.\n\nDas erste Wort hat seinen Großbuchstaben verloren, um sich nicht zu verraten. Substantive behalten ihren.\n\nDie Aufnahmen sind nicht in der App: Sie kommen aus dem Wörterbuch lod.lu, wenn Sie auf 🔊 tippen. Ohne Verbindung tritt die Übersetzung an ihre Stelle, und das Spiel geht weiter.\n\nJeder zusammengesetzte Satz bringt eines seiner Wörter in Ihre Sammlung.\n\n„Ouer“ bedeutet „Ohr“ und „Wuert“ bedeutet „Wort“.</string>
+    <string name="ouerwuert_consigne">Hören Sie den Satz und bringen Sie dann seine Wörter in die richtige Reihenfolge.</string>
+    <string name="ouerwuert_consigne_sans_son">Bringen Sie die Wörter anhand der Übersetzung in die richtige Reihenfolge.</string>
+    <string name="ouerwuert_progression">Satz %1$d / %2$d</string>
+    <string name="ouerwuert_bravo">Bravo, das ist der richtige Satz!</string>
+    <string name="ouerwuert_presque">Fast: Die orangen Wörter sind nicht an ihrem Platz.</string>
+    <string name="ouerwuert_place_libre">Freier Platz</string>
+    <string name="ouerwuert_bilan_essais">%1$d von %2$d beim ersten Versuch, und alle zusammengesetzt.</string>
 
     <!-- Fuedem : des lettres en rond, reliées d'un trait. -->
     <string name="fuedem_resume">Verbinden Sie die Buchstaben zu den versteckten Wörtern</string>

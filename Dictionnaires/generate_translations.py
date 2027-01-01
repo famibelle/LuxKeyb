@@ -58,7 +58,7 @@ from collections import OrderedDict
 from datetime import datetime
 from pathlib import Path
 
-from lod_source import ATTRIBUTION, telecharger_source
+from lod_source import ATTRIBUTION, gloses_choisies, telecharger_source
 import zls_source
 from zls_source import cle_de_comparaison
 
@@ -187,6 +187,7 @@ def lire_traductions(xml_articles, verbeux=True, langue="fr"):
         for _, glose in sorted(acceptions, key=lambda a: a[0]):
             if glose not in gloses:
                 gloses.append(glose)
+        gloses = gloses_choisies(identifiant, langue) or gloses
         if identifiant and gloses:
             par_article[identifiant] = (lemme, nom_propre, gloses)
         entree.clear()

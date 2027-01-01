@@ -18,9 +18,9 @@ const regionDe = y => borne(floor(floor((H - BAS - y) / PAS) / 6), 0, 5);
 const rgb = h => [1, 3, 5].map(j => parseInt(h.slice(j, j + 2), 16));
 const fondu = (a, b, t) => { t = borne(t, 0, 1); return a.map((v, j) => floor(v + (b[j] - v) * t)) };
 const C = Object.fromEntries(Object.entries({ POUSSE: '#DCEBA6', OR: '#E8B93F', CUIVRE: '#CE8534', ROUILLE: '#AE5330', RESINEUX: '#3C5E49', BOISNU: '#9D9380', TAPIS: '#A5703A', GEL: '#B8B4A8', HERBE: '#E6F0D4', CHAUME: '#EADCC0', NEIGE: '#F6F4F0' }).map(([k, v]) => [k, rgb(v)]));
-const RANG = 11.54; // le 1er janvier
+let RANG = 11.54; // le 1er janvier
 const melange = (...q) => { const u = RANG / 3, i = floor(u) % 4; return fondu(q[i], q[(i + 1) % 4], u - floor(u)) };
-let ecartH = RANG / 3; if (ecartH > 2) ecartH = 4 - ecartH;
+let ecartH; const saison = r => { RANG = r; ecartH = r / 3; if (ecartH > 2) ecartH = 4 - ecartH }; saison(RANG);
 const neige = o => max(0, 1 - ecartH) * [.82, .92, 1, .66, 1, .78][o];
 const feuillage = (e, g) => melange(g < .22 ? fondu(e, C.RESINEUX, .72) : fondu(e, C.BOISNU, .78), fondu(e, C.POUSSE, .42), e, fondu(e, g < .2 ? e : g < .46 ? C.OR : g < .74 ? C.CUIVRE : C.ROUILLE, .8));
 const lit = e => melange(fondu(e, C.GEL, .72), fondu(e, C.POUSSE, .3), e, fondu(e, C.TAPIS, .58));
@@ -74,7 +74,11 @@ const nouvelles = huelmes => ({
     : [[1.2, 5.35], [.93, 5.0], [.70, 4.3], [.76, 3.5], [.80, 2.95], { pont: 2.45 }, [.40, 2.0], [.42, 1.3], [.27, .6], [.10, .1], [-.2, -.25]],
   1: [[1.2, 11.42], [.97, 11.38], [.76, 11.12], [.60, 10.72], { pont: 10.4 }, [.12, 10.18], [.07, 9.7], [.11, 9.2], [.25, 8.98], { pont: 9.37 }, [.62, 9.62], [.82, 9.4], [.92, 8.8], [.90, 7.9], [.91, 7.1], [1.2, 6.5]],
   2: [[1.2, 17.35], [.95, 17.25], [.78, 16.8], [.70, 16.1], [.74, 15.4], [.70, 14.82], { pont: 14.45 }, [.37, 14.05], [.27, 13.5], [.36, 12.85], { pont: 12.5 }, [.80, 12.22], [.86, 11.9], [1.0, 11.62], [1.2, 11.52]],
-  5: [[1.2, 35.3], [.85, 35.42], { pont: 35.37 }, [.13, 35.2], [.08, 34.8], [.14, 34.45], { pont: 34.35 }, [.52, 34.36], [.68, 34.1], [.60, 33.72], { pont: 33.45 }, [.22, 33.05], [.16, 32.4], [.33, 31.7], [.38, 31.0], { pont: 30.5 }, [.80, 30.2], [.92, 29.85], [1.2, 29.6]]
+  // Avec la ville haute, l'Alzette entre par le haut et sa boucle se resserre
+  // au pied du rocher ; les ponts ne bougent pas.
+  5: [...(huelmes === 'ville'
+    ? [[.60, 36.1], [.53, 35.58], { pont: 35.37 }, [.13, 35.2], [.08, 34.8], [.14, 34.45], { pont: 34.35 }, [.47, 34.3], [.575, 34.02], [.53, 33.72], { pont: 33.45 }]
+    : [[1.2, 35.3], [.85, 35.42], { pont: 35.37 }, [.13, 35.2], [.08, 34.8], [.14, 34.45], { pont: 34.35 }, [.52, 34.36], [.68, 34.1], [.60, 33.72], { pont: 33.45 }]), [.22, 33.05], [.16, 32.4], [.33, 31.7], [.38, 31.0], { pont: 30.5 }, [.80, 30.2], [.92, 29.85], [1.2, 29.6]]
 });
 function tracer(noeuds) {
   const P = noeuds.map(n => {
@@ -195,7 +199,7 @@ function maison(x, y, r, i, k) {
   if (filtre && alea(i, 270 + k) > .33) lumiere(x + (alea(i, 280 + k) - .5) * l, y + h + 1.2, 1.7);
 }
 function vegetation(v, y0, y1) {
-  for (let i = 0; i < N; i++) {
+  for (let i = 0; i < (v.ville ? 30 : N); i++) {
     const y = cy(i); if (y < y0 - PAS * 1.5 || y > y1 + PAS * 1.5) continue;
     const c = COUVERT[floor(i / 6)], x = cx(i);
     if (c === 'F') { foret(v, i); continue }
@@ -350,14 +354,14 @@ function panneaux(v) {
 // ---- Les couches fixes, par tuiles : ce qui est sous l'eau vive, et dessus
 const TUILE = 402, tuiles = new Map();
 function tuile(v, couche, j, ech) {
-  const cle = [v.apres ? v.huelmes : 'av', v.faits, v.cran || 'jour', couche, j, ech].join();
+  const cle = [v.apres ? v.huelmes : 'av', v.faits, !!v.ville, v.noms, RANG, v.cran || 'jour', couche, j, ech].join();
   let c = tuiles.get(cle); if (c) { tuiles.delete(cle); tuiles.set(cle, c); return c }
   c = document.createElement('canvas'); c.width = W * ech; c.height = TUILE * ech;
   const avant = [g, filtre]; g = c.getContext('2d'); filtre = v.cran ? CRANS[v.cran] : null;
   const y0 = j * TUILE, y1 = y0 + TUILE; g.scale(ech, ech); g.translate(0, -y0);
   if (couche === 'dessous' || couche === 'tout') { for (let o = 0; o < 6; o++) { const [h, b] = bande(o); g.fillStyle = css(sol(PAPIERS[o])); g.fillRect(0, h, W, b - h + 1) } eaux(v, y0, y1) }
-  if (couche === 'dessus' || couche === 'tout') { vegetation(v, y0, y1); sentier(v, y0, y1); ponts(v, y0, y1); if (filtre) lanternes(v) }
-  if (couche === 'jalons' || couche === 'tout') { for (let i = 0; i < N; i++) if (abs(cy(i) - (y0 + y1) / 2) < TUILE / 2 + 90) jalon(v, i); panneaux(v) }
+  if (couche === 'dessus' || couche === 'tout') { vegetation(v, y0, y1); if (v.ville && y0 < cy(29)) v.ville.peindre(v); sentier(v, y0, y1); ponts(v, y0, y1); if (filtre) lanternes(v) }
+  if (couche === 'jalons' || couche === 'tout') { for (let i = 0; i < N; i++) if (abs(cy(i) - (y0 + y1) / 2) < TUILE / 2 + 90) jalon(v, i); panneaux(v); if (v.ville && v.noms && y0 < cy(29)) v.ville.noms() }
   [g, filtre] = avant; tuiles.set(cle, c); if (tuiles.size > 70) tuiles.delete(tuiles.keys().next().value); return c;
 }
 
@@ -502,7 +506,7 @@ function dessiner(toile, v, t, x0, y0, ech) {
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, l, h);
   const poser = couche => { c.setTransform(1, 0, 0, 1, 0, 0); for (let j = max(0, floor(y0 / TUILE)); j * TUILE < min(H, y0 + hd); j++) c.drawImage(tuile(v, couche, j, E), -x0 * ech, Math.round((j * TUILE - y0) * ech), W * ech, TUILE * ech + .5) };
   const vif = () => c.setTransform(ech, 0, 0, ech, -x0 * ech, -y0 * ech);
-  if (v.apres) { poser('dessous'); vif(); g = c; vieApres(v, t, y0, y0 + hd); poser('dessus'); vif(); g = c; tram(t, y0, y0 + hd, 1, xSentier, yRang(30.5)); poser('jalons') }
+  if (v.apres) { poser('dessous'); vif(); g = c; vieApres(v, t, y0, y0 + hd); poser('dessus'); vif(); g = c; tram(t, y0, y0 + hd, 1, xSentier, yRang(30.5)); if (v.ville && y0 < cy(29)) v.ville.vif(t); poser('jalons') }
   else { poser('tout'); vif(); g = c; vieAvant(v, t, y0, y0 + hd) }
 }
 
@@ -517,6 +521,8 @@ function controle(huelmes) {
   }
   return r;
 }
-return { yBateau, W, H, PAS, R, N, cx, cy, yRang, dessiner, controle, monde, CRANS, LIEUX };
+/** Ce qu'un décor à part (ville.js) emprunte au moteur. */
+const outils = { css, vrai, rond, boite, ligne, tourne, lumiere, touffe, alea, xSentier, dansLEau, neige, get g() { return g }, get nuit() { return !!filtre }, get ete() { return neige(5) < .08 } };
+return { outils, saison, yBateau, W, H, PAS, R, N, cx, cy, yRang, dessiner, controle, monde, CRANS, LIEUX };
 })();
 if (typeof module !== 'undefined') module.exports = Voyage;

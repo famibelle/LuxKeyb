@@ -150,10 +150,11 @@ internal class Eaux(
             1.0 a 11.62, 1.2 a 11.52
         ),
         3 to moselle(),
-        // L'Alzette, sous les ponts de la ville.
+        // L'Alzette, sous les ponts de la ville. Elle vient du haut de la
+        // carte et se resserre au pied du rocher de la [VilleHaute].
         5 to tracer(
-            1.2 a 35.3, .85 a 35.42, pont(35.37), .13 a 35.2, .08 a 34.8, .14 a 34.45, pont(34.35),
-            .52 a 34.36, .68 a 34.1, .60 a 33.72, pont(33.45), .22 a 33.05, .16 a 32.4, .33 a 31.7,
+            .60 a 36.1, .53 a 35.58, pont(35.37), .13 a 35.2, .08 a 34.8, .14 a 34.45, pont(34.35),
+            .47 a 34.3, .575 a 34.02, .53 a 33.72, pont(33.45), .22 a 33.05, .16 a 32.4, .33 a 31.7,
             .38 a 31.0, pont(ROUT_BRECK), .80 a 30.2, .92 a 29.85, 1.2 a 29.6
         )
     )

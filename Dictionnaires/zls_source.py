@@ -40,6 +40,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from lod_source import sources_hors_ligne
+
 RACINE = Path(__file__).resolve().parent
 DOSSIER_CACHE = RACINE / "zls_data"
 SLUG = "meisproochegen-iwwersetzungskorpus-fir-dletzebuergescht"
@@ -65,18 +67,30 @@ def _ressource_la_plus_recente():
 
 def telecharger(hors_ligne=False):
     """L'archive du corpus, mise en cache hors du dépôt."""
+    hors_ligne = hors_ligne or sources_hors_ligne()
     DOSSIER_CACHE.mkdir(parents=True, exist_ok=True)
     caches = sorted(DOSSIER_CACHE.glob("*.zip"))
     if caches and hors_ligne:
         return caches[-1]
     if hors_ligne:
-        raise SystemExit(f"❌ cache absent dans {DOSSIER_CACHE} et --hors-ligne demandé")
-    ressource = _ressource_la_plus_recente()
+        raise RuntimeError(f"cache absent dans {DOSSIER_CACHE} et --hors-ligne demandé")
+    try:
+        ressource = _ressource_la_plus_recente()
+    except (OSError, ValueError):
+        # Le site est tombé depuis le dernier téléchargement : le cache vaut.
+        if caches:
+            print(f"   ⚠️  data.public.lu indisponible : cache {caches[-1].name}")
+            return caches[-1]
+        raise
     horodatage = (ressource.get("created_at") or "")[:10].replace("-", "")
     chemin = DOSSIER_CACHE / f"lu-fr-de-en-{horodatage}.zip"
     if chemin.exists():
         return chemin
-    urllib.request.urlretrieve(ressource["url"], chemin)
+    # Renommé une fois complet : une archive coupée en route ne doit pas
+    # rester en cache et passer pour la bonne.
+    partiel = chemin.with_suffix(".partiel")
+    urllib.request.urlretrieve(ressource["url"], partiel)
+    partiel.replace(chemin)
     return chemin
 
 

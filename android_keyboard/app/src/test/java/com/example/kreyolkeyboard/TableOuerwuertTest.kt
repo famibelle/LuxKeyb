@@ -16,8 +16,8 @@ import com.example.kreyolkeyboard.carnet.Carnet
 import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.recompense.Etoiles
-import com.example.kreyolkeyboard.sazmix.Phrase
-import com.example.kreyolkeyboard.sazmix.SazmixFragment
+import com.example.kreyolkeyboard.ouerwuert.Phrase
+import com.example.kreyolkeyboard.ouerwuert.OuerwuertFragment
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -36,21 +36,21 @@ import java.io.File
 import java.time.Duration
 
 /**
- * Sazmix sur la table, joué en touchant les vraies tuiles dans la vraie
+ * Ouerwuert sur la table, joué en touchant les vraies tuiles dans la vraie
  * activité. Avec `-Pplanche=<dossier>`, il garde les images.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-class TableSazmixTest {
+class TableOuerwuertTest {
 
-    private val dossier: File? = System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { File(it, "sazmix") }
+    private val dossier: File? = System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { File(it, "ouerwuert") }
     private val looper = shadowOf(Looper.getMainLooper())
     private val ctx: Context get() = RuntimeEnvironment.getApplication()
     private lateinit var controleur: ActivityController<SettingsActivity>
     private val activite: SettingsActivity get() = controleur.get()
-    private lateinit var fragment: SazmixFragment
-    private val memoire get() = appeler("getMemoire") as SazmixFragment.Partie
+    private lateinit var fragment: OuerwuertFragment
+    private val memoire get() = appeler("getMemoire") as OuerwuertFragment.Partie
 
     @Before
     fun preparer() {
@@ -75,9 +75,9 @@ class TableSazmixTest {
         shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, capacites)
         if (!reseau) couperLeReseau()
         controleur = Robolectric.buildActivity(SettingsActivity::class.java).setup()
-        fragment = SazmixFragment()
+        fragment = OuerwuertFragment()
         activite.supportFragmentManager.beginTransaction()
-            .add(android.R.id.content, fragment, "sazmix").commitNow()
+            .add(android.R.id.content, fragment, "ouerwuert").commitNow()
         attendreLaPartie()
     }
 
@@ -97,13 +97,13 @@ class TableSazmixTest {
     private fun attendre(ms: Long) = looper.idleFor(Duration.ofMillis(ms))
 
     private fun appeler(methode: String, vararg arguments: Any?): Any? =
-        SazmixFragment::class.java.declaredMethods
+        OuerwuertFragment::class.java.declaredMethods
             .first { it.name == methode && it.parameterTypes.size == arguments.size }
             .apply { isAccessible = true }.invoke(fragment, *arguments)
 
     @Suppress("UNCHECKED_CAST")
     private fun <T> champ(nom: String): T =
-        SazmixFragment::class.java.getDeclaredField(nom).apply { isAccessible = true }.get(fragment) as T
+        OuerwuertFragment::class.java.getDeclaredField(nom).apply { isAccessible = true }.get(fragment) as T
 
     private fun texte(nom: String) = champ<TextView>(nom).text.toString()
     private fun enfants(nom: String) = champ<ViewGroup>(nom).let { g -> (0 until g.childCount).map { g.getChildAt(it) } }
@@ -165,7 +165,7 @@ class TableSazmixTest {
         assertEquals("la majuscule revient", "Mir", (enfants("ligne")[0] as Button).text)
         assertEquals(View.VISIBLE, champ<View>("panneauTraduction").visibility)
         assertEquals("après une faute, pas de point", 0, memoire.score)
-        assertEquals("une carte tout de même", setOf(JeuCarte.SAZMIX), Carnet.carte(ctx, "schwätzen")!!.jeux)
+        assertEquals("une carte tout de même", setOf(JeuCarte.OUERWUERT), Carnet.carte(ctx, "schwätzen")!!.jeux)
         assertEquals("Phrase suivante", texte("btnSuite"))
         capturer("4_juste")
         champ<View>("btnSuite").performClick()
@@ -205,7 +205,7 @@ class TableSazmixTest {
         ouvrir()
         assertEquals(JeuCarte.JEUX.size, JeuCarte.JEUX.mapNotNull { VignetteJeu.scenePour(it.nom) }.toSet().size)
         val l = 656
-        val v = VignetteJeu(activite, "Sazmix", VignetteJeu.scenePour("Sazmix")!!, JeuCarte.SAZMIX.couleur)
+        val v = VignetteJeu(activite, "Ouerwuert", VignetteJeu.scenePour("Ouerwuert")!!, JeuCarte.OUERWUERT.couleur)
         v.measure(View.MeasureSpec.makeMeasureSpec(l, View.MeasureSpec.EXACTLY), 0)
         v.layout(0, 0, l, v.measuredHeight)
         capturer("9_vignette", v)

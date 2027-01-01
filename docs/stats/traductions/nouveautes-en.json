@@ -1,5 +1,263 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "84.4.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Shake your phone and the map of your journey answers with the season",
+            "texte": "In winter, the snow slides off the trees, then whitens them again in about ten seconds."
+          },
+          {
+            "titre": "In spring, some trees are in blossom",
+            "texte": "Shake the phone: their petals fly away, and flowers open one by one along the path."
+          },
+          {
+            "titre": "In summer, the wind crosses the forest",
+            "texte": "Butterflies come out of the trees, among the dandelion seeds. At night, the light of the glow-worms travels up the path."
+          },
+          {
+            "titre": "In autumn, each tree sheds leaves of its own colour",
+            "texte": "They settle on the ground, and the next shake lifts them again."
+          }
+        ]
+      },
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The wind also carries whatever is flying",
+            "texte": "Tilt your phone, and the leaves, petals and snowflakes drift to that side."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation of the journey map, at the same spot, in the four seasons, when you shake the phone. 1. Top left, spring: the pink and white trees drop their petals, then flowers open along the path. 2. Top right, summer: the wind lightens the trees and yellow butterflies come out. 3. Bottom left, autumn: golden and russet leaves swirl, then settle. 4. Bottom right, winter: the snow slides off the trees, then returns.",
+        "legende": "One shake, four seasons: petals, butterflies, leaves and snow."
+      }
+    ]
+  },
+  "84.3.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "The upper town is on the map of your journey",
+            "texte": "At the very top, after the Rout Bréck, find the Place d’Armes and its café terraces, the Grand Ducal Palace with its flag flying, the cathedral and the Bock rock."
+          },
+          {
+            "titre": "The Corniche path follows the rampart",
+            "texte": "It overlooks the whole valley. Below, Neimënster Abbey and the houses of the Grund line the Alzette."
+          },
+          {
+            "titre": "The town changes with the hour and the season",
+            "texte": "At night, the windows, the stained glass of the cathedral and the lamps of the Corniche light up. In winter, snow settles on the roofs."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The “Mon voyage” screen twice, at the same spot, at the very top of the map. 1. On the left, a summer day: the upper town on its rock, with the Place d’Armes and its parasols, the palace and its flag, the cathedral and the Bock. The Corniche path follows the rampart, and the Alzette flows below, near the abbey and the houses of the Grund. 2. On the right, a winter night: there is snow on the roofs, and the windows and the lamps of the Corniche are lit.",
+        "legende": "The upper town, on a summer day and on a winter night."
+      }
+    ]
+  },
+  "84.2.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Sazmix is now called Ouerwuert",
+            "texte": "In Luxembourgish, “Ouer” means “ear” and “Wuert” means “word”. The game does not change, and you keep the cards and stars you have won in it."
+          }
+        ]
+      },
+      {
+        "titre": "Privacy",
+        "points": [
+          {
+            "titre": "The privacy policy is up to date",
+            "texte": "It mentions the 🔊 button in the review and in Ouerwuert, and says that the sounds kept on your phone take up 10 MB at most. Nothing new is collected."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Three Ouerwuert screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+        "legende": "The same game, under its new name."
+      }
+    ]
+  },
+  "84.2.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "On the map of your journey, the buzzard dives",
+            "texte": "When it comes close to a place name, it folds its wings and dives towards the forest. A little further on, it climbs back up with strong wingbeats."
+          },
+          {
+            "titre": "Tilt your phone and the wind picks up",
+            "texte": "To the left or to the right, the buzzard leans on its wing and lets itself be carried. The swallow and the butterfly follow a little too."
+          }
+        ]
+      },
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "The other animals fade out gently",
+            "texte": "They no longer vanish all at once in front of place names."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Two animations of the journey map, side by side. 1. Near Ansebuerg, a buzzard folds its wings, grows smaller and disappears into the forest, then climbs back up a little further on. 2. Near Mamer, a buzzard leans on its wing and drifts to the right, then to the left.",
+        "legende": "On the left, the buzzard dives and climbs back up. On the right, it follows the wind when you tilt the phone."
+      }
+    ]
+  },
+  "84.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "At Buergbrennen, spring arrives with the lanterns",
+            "texte": "On the cards won that day (14 February this year), people stroll across the winter scene, each carrying a paper lantern. Behind them, the snow melts and snowdrops come up."
+          },
+          {
+            "titre": "On the water, the procession takes the boat",
+            "texte": "In Esch-Sauer, in the Mëllerdall and at Haff Réimech, the lanterns shine in the water and flowers float behind the boats."
+          },
+          {
+            "titre": "Play with the lanterns",
+            "texte": "Shake the phone: they swing and the petals fly up. Tilt it: they tilt too."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Animation of two cards, side by side. 1. “Mamm” at Napoleonsgaart: people walk from left to right with red, yellow, blue and green lanterns. Behind them, the snow gives way to a meadow in bloom and to snowdrops. 2. “Schnéi” in Esch-Sauer: two boats carry passengers and their lanterns across the lake, and the trees on the shore get their leaves back as they pass.",
+        "legende": "Ahead of the procession, it is still winter. Behind it, it is spring."
+      }
+    ]
+  },
+  "84.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "A new game, Sazmix",
+            "texte": "Listen to a real sentence in Luxembourgish, then tap its words to put them back in order. There are ten sentences per game, from 5 to 9 words depending on the level."
+          },
+          {
+            "titre": "Correct without starting all over",
+            "texte": "If the sentence is not right yet, the misplaced words turn orange. Take those back; the others stay where they are."
+          },
+          {
+            "titre": "A card for every sentence you get right",
+            "texte": "Its translation appears, and one of its words joins your notebook."
+          },
+          {
+            "titre": "Review by ear",
+            "texte": "In the Review box, tap 🔊 at the top of the screen. The word is spoken instead of written, and it is up to you to find its meaning."
+          }
+        ]
+      },
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Sazmix also works offline",
+            "texte": "When the sentence cannot be heard, its translation takes its place."
+          },
+          {
+            "titre": "Less space on your phone",
+            "texte": "Sounds you have already played, kept so you can hear them again offline, take up 10 MB at most instead of 20."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Three Sazmix screens side by side, in French. 1. The “🔊 Listen to the sentence” button, seven empty places and seven words on wooden tiles. 2. All the words are placed; “haut” and “schwätzen”, swapped, are in orange, with a message saying that the orange words are not in their place. 3. The right sentence, “Mir schwätzen haut iwwer deng nei Aarbecht.”, in green, with its French translation.",
+        "legende": "Listen to the sentence, then put its words back in order."
+      }
+    ]
+  },
+  "83.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "Switch from day to night with a tap",
+            "texte": "On the map of your journey, tap the moon and it is day, tap the sun and night falls. The map returns to the real time at the next sunrise or nightfall."
+          },
+          {
+            "titre": "Tonight’s moon is on your map",
+            "texte": "Crescent, quarter or full moon: the icon shows the moon as it is today."
+          }
+        ]
+      },
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Brighter nights",
+            "texte": "The forest, the rivers and the place names are easy to see, even in the evening."
+          },
+          {
+            "titre": "The nine bridges properly span their rivers",
+            "texte": "The rivers have been redrawn to run straight underneath."
+          },
+          {
+            "titre": "The water really flows",
+            "texte": "The current follows every bend, under the trees and under the bridges. The Stauséi lake is bigger, and the Schéissendëmpel waterfall now has its rocks and its pool."
+          },
+          {
+            "titre": "Real boats",
+            "texte": "The Moselle barge has its wooden holds, its cabin and its flag, and the Stauséi boat sails around the lake."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The glow-worms stay where they are",
+            "texte": "At night, they no longer jump from one spot to another."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The “Mon voyage” screen (My journey) twice, in French, at the same place, on a January evening. 1. On the left, night: a half-moon icon under the title, the forest and rivers in blue, the moon reflected in the Stauséi lake. 2. On the right, after tapping the moon: a sun takes its place, with the message “Day mode until 07:50”, and the same landscape appears in daylight, covered in snow, with a small boat on the lake and a wooden bridge across the river.",
+        "legende": "Tap the moon and it is day; tap the sun and night falls."
+      }
+    ]
+  },
   "83.0.1": {
     "intro": "",
     "sections": [

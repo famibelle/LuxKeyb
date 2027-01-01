@@ -40,7 +40,7 @@ import kotlin.math.sin
  * **En trois couches** (2027-01-01), parce que l'eau qui bouge doit passer
  * sous les arbres et sous les ponts, et le tram sous les jalons : le sol et
  * l'eau ([peindreLeSol]), la forêt, la route et les ponts ([peindreLeDecor]),
- * puis les jalons et les panneaux, que cette vue-ci dessine et qui reçoivent
+ * la ville haute dans sa propre couche ([VilleHaute]), puis les jalons et les panneaux, que cette vue-ci dessine et qui reçoivent
  * le doigt. [empiler] les range dans l'ordre, avec [VieDuChemin] au milieu.
  */
 class VueChemin(context: Context) : View(context) {
@@ -117,11 +117,10 @@ class VueChemin(context: Context) : View(context) {
      * est en vignes et la ville en toits, et c'est à cela qu'on reconnaît
      * l'endroit avant même d'en lire le nom.
      */
-    private enum class Couvert { FORET, VIGNE, VILLE }
+    private enum class Couvert { FORET, VIGNE }
 
     private fun couvert(monde: Chemin.Monde) = when (monde) {
         Chemin.Monde.MUSEL -> Couvert.VIGNE
-        Chemin.Monde.STAD -> Couvert.VILLE
         else -> Couvert.FORET
     }
 
@@ -152,11 +151,6 @@ class VueChemin(context: Context) : View(context) {
     private val beton = Color.parseColor("#D5D2CA")
     private val betonClair = Color.parseColor("#EDEAE3")
     private val betonOmbre = Color.parseColor("#B3AFA5")
-
-    /** Les toits de la ville, et la terre cuite qui s'y glisse. */
-    private val toits = intArrayOf(
-        0xFFDCD2C6.toInt(), 0xFFC8BCAC.toInt(), 0xFFB3A390.toInt(), 0xFFC17B5A.toInt()
-    )
 
     /** Le couvert du niveau d'indice [i] et ses trois teintes. */
     private fun feuillages(i: Int): IntArray =
@@ -243,9 +237,49 @@ class VueChemin(context: Context) : View(context) {
     private val sol = Couche(context, ::peindreLeSol)
     private val decor = Couche(context, ::peindreLeDecor)
 
+    /**
+     * La ville haute, gardée en texture : elle a cent maisons, et l'eau qui
+     * bouge dessous ferait sinon repeindre leurs fenêtres à chaque image.
+     */
+    private val cite = Couche(context, ::peindreLaVille).apply { setLayerType(LAYER_TYPE_HARDWARE, null) }
+
+    private var villeConnue: VilleHaute? = null
+    private var villeMesureeEn = 0
+
+    internal val ville: VilleHaute
+        get() {
+            villeConnue?.let { if (villeMesureeEn == width) return it }
+            villeMesureeEn = width
+            val alzette = eaux.fils.getValue(Chemin.Monde.STAD.ordinal)
+            return VilleHaute(
+                width / d, { xDuSentier(it * d) / d },
+                // Au pied du Grund, la rivière ne passe qu'une fois à chaque hauteur.
+                { y -> (0 until alzette.taille).minByOrNull { kotlin.math.abs(alzette.y(it) - y * d) }!!.let { alzette.x(it) / d } },
+                { x, y, r -> dansLEau(x * d, y * d, r * d) }
+            ).also { villeConnue = it }
+        }
+
+    private fun peindreLaVille(canvas: Canvas) {
+        if (width == 0) return
+        Saisons.rafraichir()
+        clairDeLune(nuit)
+        canvas.save()
+        canvas.scale(d, d)
+        // Les noms suivent la taille de police du téléphone, sans déborder de leur rue.
+        ville.dessiner(canvas, nuit, 10.5f * (sp / d).coerceIn(0.9f, 1.2f)) { x, y, r, k ->
+            canvas.save()
+            canvas.scale(1 / d, 1 / d)
+            touffe(canvas, x * d, y * d, r * d, STAD_PREMIER, k)
+            canvas.restore()
+        }
+        canvas.restore()
+        clairDeLune(false)
+    }
+
     private fun redessiner() {
         sol.invalidate()
         decor.invalidate()
+        cite.invalidate()
         invalidate()
     }
 
@@ -262,7 +296,11 @@ class VueChemin(context: Context) : View(context) {
         val eau = Couche(context) { vie.peindreLEau(it) }
         val route = Couche(context) { vie.peindreLeTram(it) }
         vie.couches = listOf(eau, route)
-        for (couche in listOf(sol, eau, decor, route)) addView(couche, plein())
+        for (couche in listOf(sol, eau, decor)) addView(couche, plein())
+        addView(cite, android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT, (VilleHaute.PROFONDEUR * d).toInt()
+        ))
+        addView(route, plein())
         addView(this@VueChemin, android.widget.FrameLayout.LayoutParams(
             android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
             android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
@@ -713,55 +751,65 @@ class VueChemin(context: Context) : View(context) {
      */
     private fun dessinerForet(canvas: Canvas) {
         val vue = canvas.clipBounds
-        for (i in niveaux.indices) {
+        arbresDeLaVille(vue.top.toFloat(), vue.bottom.toFloat()) { x, y, r, k ->
+            touffe(canvas, x, y, r, STAD_PREMIER + k % Chemin.PAR_MONDE, k)
+        }
+        for (i in 0 until STAD_PREMIER) {
             val y = centreY(i)
             if (y < vue.top - pas * 1.5f || y > vue.bottom + pas * 1.5f) continue
-            val x = centreX(i)
             if (couvert(niveaux[i].monde) == Couvert.FORET) {
                 foretDense(canvas, i, y)
                 continue
             }
-            for (k in 0 until 12) {
-                // Huit touffes serrées aux deux bords, en deux rangs qui se
-                // recouvrent pour que la forêt s'y ferme, six au large.
-                val bord = k < 8
-                val gauche = if (bord) k % 2 == 0 else x > width / 2f
-                val cx: Float
-                val r: Float
-                if (bord) {
-                    // Le rang du dehors déborde de l'écran : une forêt qui
-                    // s'arrête net sur une touffe entière se lit comme un
-                    // bosquet posé là.
-                    val dehors = k < 4
-                    val marge = if (dehors) width * (-0.04f + alea(i, k) * 0.06f)
-                        else width * (0.09f + alea(i, k) * 0.07f)
-                    cx = if (gauche) marge else width - marge
-                    r = (if (dehors) 22f + alea(i, 30 + k) * 14f else 14f + alea(i, 30 + k) * 11f) * d
-                } else {
-                    // Du côté où le sentier s'éloigne du bord, il reste une
-                    // clairière : c'est là que la forêt revient vers le mot.
-                    val ecart = width * (0.22f + alea(i, 20 + k) * 0.16f)
-                    cx = if (gauche) x - ecart else x + ecart
-                    r = (12f + alea(i, 30 + k) * 14f) * d
-                }
-                val cy = y - pas * (0.5f - alea(i, 10 + k))
-                if (cx < -width * 0.15f || cx > width * 1.15f) continue
-                // Le couloir du sentier reste dégagé : un houppier qui tombe
-                // dessus efface la route et le nom du lieu avec elle.
-                if (kotlin.math.abs(cx - xDuSentier(cy)) < r + sentier / 2 + 30f * d) continue
-                if (dansLEau(cx, cy, r)) continue
+            lisiere(i, y) { cx, cy, r, k ->
                 when (couvert(niveaux[i].monde)) {
                     Couvert.FORET -> Unit
-                    // Un arbre sur quatre reste, dans la vigne comme en ville :
-                    // ni l'une ni l'autre n'est rase.
+                    // Un arbre sur quatre reste : la vigne n'est pas rase.
                     Couvert.VIGNE ->
                         if (k % 4 == 0) touffe(canvas, cx, cy, r * 0.8f, i, k)
                         else rangDeVigne(canvas, cx, cy, r, i, k)
-                    Couvert.VILLE ->
-                        if (k % 4 == 0) touffe(canvas, cx, cy, r * 0.7f, i, k)
-                        else maison(canvas, cx, cy, r, i, k)
                 }
             }
+        }
+    }
+
+    /**
+     * Les places de ce qui borde le sentier hors des forêts denses : arbres,
+     * rangs de vigne ou maisons. Le dessin et la secousse ([houppiers]) y
+     * passent tous les deux, pour ne jamais se contredire.
+     */
+    private inline fun lisiere(i: Int, y: Float, pose: (Float, Float, Float, Int) -> Unit) {
+        val x = centreX(i)
+        for (k in 0 until 12) {
+            // Huit touffes serrées aux deux bords, en deux rangs qui se
+            // recouvrent pour que la forêt s'y ferme, six au large.
+            val bord = k < 8
+            val gauche = if (bord) k % 2 == 0 else x > width / 2f
+            val cx: Float
+            val r: Float
+            if (bord) {
+                // Le rang du dehors déborde de l'écran : une forêt qui
+                // s'arrête net sur une touffe entière se lit comme un
+                // bosquet posé là.
+                val dehors = k < 4
+                val marge = if (dehors) width * (-0.04f + alea(i, k) * 0.06f)
+                    else width * (0.09f + alea(i, k) * 0.07f)
+                cx = if (gauche) marge else width - marge
+                r = (if (dehors) 22f + alea(i, 30 + k) * 14f else 14f + alea(i, 30 + k) * 11f) * d
+            } else {
+                // Du côté où le sentier s'éloigne du bord, il reste une
+                // clairière : c'est là que la forêt revient vers le mot.
+                val ecart = width * (0.22f + alea(i, 20 + k) * 0.16f)
+                cx = if (gauche) x - ecart else x + ecart
+                r = (12f + alea(i, 30 + k) * 14f) * d
+            }
+            val cy = y - pas * (0.5f - alea(i, 10 + k))
+            if (cx < -width * 0.15f || cx > width * 1.15f) continue
+            // Le couloir du sentier reste dégagé : un houppier qui tombe
+            // dessus efface la route et le nom du lieu avec elle.
+            if (kotlin.math.abs(cx - xDuSentier(cy)) < r + sentier / 2 + 30f * d) continue
+            if (dansLEau(cx, cy, r)) continue
+            pose(cx, cy, r, k)
         }
     }
 
@@ -837,32 +885,24 @@ class VueChemin(context: Context) : View(context) {
     }
 
     /**
-     * Un toit de la ville, vu d'en haut : un rectangle arrondi et son ombre.
-     * Une maison sur cinq est en terre cuite, pour que la ville ne soit pas
-     * grise d'un bout à l'autre.
+     * Les arbres de la vallée, autour de la ville haute : ils laissent libres
+     * la route, l'eau, le rocher et les maisons ([VilleHaute.occupe]). Le dessin
+     * et la secousse y passent tous les deux, comme pour [lisiere].
      */
-    private fun maison(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
-        val l = r * (0.5f + alea(i, 240 + k) * 0.5f)
-        val h = r * (0.4f + alea(i, 250 + k) * 0.45f)
-        val boite = RectF(cx - l, cy - h, cx + l, cy + h)
-        bosquet.color = ombreFeuillage
-        canvas.drawRoundRect(
-            RectF(boite.left + 1.5f * d, boite.top + 3f * d, boite.right + 1.5f * d, boite.bottom + 3f * d),
-            3f * d, 3f * d, bosquet
-        )
-        // La terre cuite est rare : une ville entière en tuiles rouges se
-        // lirait comme un toit unique.
-        val t = alea(i, 260 + k)
-        bosquet.color = toits[if (t > 0.88f) 3 else (t * 3f).toInt().coerceIn(0, 2)]
-        canvas.drawRoundRect(boite, 3f * d, 3f * d, bosquet)
-        // Le faîtage, une ligne claire au milieu du toit.
-        bosquet.color = 0x22FFFFFF
-        canvas.drawRect(boite.left, cy - 0.9f * d, boite.right, cy + 0.9f * d, bosquet)
-        // La nuit, deux maisons sur trois ont une lampe au bord du toit : vue
-        // d'en haut, une fenêtre ne se voit pas, la lumière qu'elle jette sur
-        // la rue, oui.
-        if (nuit && alea(i, 270 + k) > 0.33f) {
-            lumiere(canvas, cx + (alea(i, 280 + k) - 0.5f) * l, boite.bottom + 1.2f * d, 1.7f * d)
+    private inline fun arbresDeLaVille(haut: Float, bas: Float, pose: (Float, Float, Float, Int) -> Unit) {
+        val fin = bande(Chemin.Monde.STAD.ordinal).second
+        if (haut > fin + pas) return
+        val ville = ville
+        val n = (420 * width / (411f * d)).toInt()
+        for (k in 0 until n) {
+            val x = -10f * d + alea(k, 840) * (width + 20f * d)
+            val y = -10f * d + (fin + 20f * d) * k / n
+            val r = (7f + alea(k, 841) * 9f) * d
+            if (y < haut - pas || y > bas + pas) continue
+            if (alea(k, 842) > 0.58f) continue
+            if (kotlin.math.abs(x - xDuSentier(y)) < r + 22f * d) continue
+            if (ville.occupe(x / d, y / d, r / d) || dansLEau(x, y, r)) continue
+            pose(x, y, r, k)
         }
     }
 
@@ -894,8 +934,8 @@ class VueChemin(context: Context) : View(context) {
      * l'eau, et ce que la couche du dessus doit pouvoir montrer.
      */
     private fun foretDense(canvas: Canvas, i: Int, y: Float) {
-        val colonnes = 9
-        val rangs = 4
+        val colonnes = COLONNES
+        val rangs = RANGS
         // Le sous-bois d'abord : sans lui, le sol clair se voit entre les
         // houppiers et la forêt redevient un verger. Une touffe sur deux
         // suffit, large, puisqu'il ne s'agit que de teindre le dessous.
@@ -911,14 +951,19 @@ class VueChemin(context: Context) : View(context) {
                 canvas.drawCircle(cx, cy, r * 1.9f, bosquet)
             }
         }
-        for (c in 0 until colonnes) {
-            for (rang in 0 until rangs) {
-                val k = c * rangs + rang
-                val cx = foretX(i, c, colonnes, k)
-                val cy = foretY(i, y, rang, rangs, k)
+        cimes(i, y) { cx, cy, r, k -> touffe(canvas, cx, cy, r, i, k) }
+    }
+
+    /** Les places des houppiers d'une forêt dense, dans l'ordre du dessin. */
+    private inline fun cimes(i: Int, y: Float, pose: (Float, Float, Float, Int) -> Unit) {
+        for (c in 0 until COLONNES) {
+            for (rang in 0 until RANGS) {
+                val k = c * RANGS + rang
+                val cx = foretX(i, c, COLONNES, k)
+                val cy = foretY(i, y, rang, RANGS, k)
                 val r = (15f + alea(i, 600 + k) * 13f) * d
                 if (degage(cx, cy, r)) continue
-                touffe(canvas, cx, cy, r, i, k)
+                pose(cx, cy, r, k)
             }
         }
     }
@@ -950,12 +995,7 @@ class VueChemin(context: Context) : View(context) {
     private fun touffe(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
         bosquet.color = ombreFeuillage
         canvas.drawCircle(cx + 1.5f * d, cy + 3f * d, r, bosquet)
-        // La saison tient dans ce seul tirage : c'est lui qui décide si ce
-        // houppier-ci vire à l'or quand son voisin résiste encore.
-        val graine = alea(i, 170 + k)
-        bosquet.color = Saisons.feuillage(
-            feuillages(i)[((alea(i, 100 + k) * 3f).toInt()).coerceIn(0, 2)], graine
-        )
+        bosquet.color = teinteDuHouppier(i, k)
         // Un houppier n'est pas un rond : légèrement ovale, et chacun dans son
         // sens, sinon la forêt se lit comme une rangée de pois.
         val large = 1f + (alea(i, 190 + k) - 0.5f) * 0.5f
@@ -972,15 +1012,113 @@ class VueChemin(context: Context) : View(context) {
     }
 
     /**
+     * La couleur du jour du houppier [k] du niveau [i].
+     *
+     * La saison tient dans un seul tirage : c'est lui qui décide si ce
+     * houppier-ci vire à l'or quand son voisin résiste encore.
+     */
+    private fun teinteDuHouppier(i: Int, k: Int): Int {
+        val couleur = Saisons.feuillage(
+            feuillages(i)[((alea(i, 100 + k) * 3f).toInt()).coerceIn(0, 2)], alea(i, 170 + k)
+        )
+        return if (enFleur(i, k)) Saisons.floraison(couleur, alea(i, 740 + k)) else couleur
+    }
+
+    /**
+     * Un arbre sur sept fleurit au printemps, et jamais un résineux : ce sont
+     * eux, et eux seuls, qui lâchent des pétales à la secousse.
+     */
+    private fun enFleur(i: Int, k: Int): Boolean =
+        alea(i, 170 + k) >= 0.22f && alea(i, 700 + k) < 0.18f && Saisons.printemps() > 0.12f
+
+    // ---- Ce que la secousse demande à la forêt
+
+    /** Un houppier tel qu'il est dessiné : sa place, sa couleur, ce qu'il porte. */
+    internal class Houppier(
+        val x: Float, val y: Float, val r: Float, val teinte: Int,
+        val enFleur: Boolean, val enneige: Boolean, val cle: Int
+    )
+
+    /**
+     * Les arbres dont le pied est entre [haut] et [bas]. La vigne compte pour
+     * ses feuilles, la ville pour les arbres de sa vallée : ses toits et les
+     * huit tilleuls de la place gardent leur neige, pour ne pas repeindre
+     * cent maisons.
+     */
+    internal fun houppiers(haut: Float, bas: Float): List<Houppier> {
+        Saisons.rafraichir()
+        val vus = ArrayList<Houppier>()
+        fun noter(cx: Float, cy: Float, r: Float, i: Int, k: Int, arbre: Boolean) {
+            if (cy < haut || cy > bas) return
+            vus.add(
+                Houppier(
+                    cx, cy, r, teinteDuHouppier(i, k), arbre && enFleur(i, k),
+                    arbre && Saisons.neige(i / Chemin.PAR_MONDE) >= NEIGE_VISIBLE, i * CLE + k
+                )
+            )
+        }
+        arbresDeLaVille(haut, bas) { x, y, r, k ->
+            noter(x, y, r, STAD_PREMIER + k % Chemin.PAR_MONDE, k, true)
+        }
+        for (i in 0 until STAD_PREMIER) {
+            val y = centreY(i)
+            if (y < haut - pas || y > bas + pas * 1.5f) continue
+            if (couvert(niveaux[i].monde) == Couvert.FORET) {
+                cimes(i, y) { cx, cy, r, k -> noter(cx, cy, r, i, k, true) }
+            } else lisiere(i, y) { cx, cy, r, k ->
+                if (k % 4 == 0) noter(cx, cy, r * 0.8f, i, k, true)
+                else noter(cx, cy, r * 0.6f, i, k, false)
+            }
+        }
+        return vus
+    }
+
+    /** Les houppiers dont la secousse a fait tomber la neige. */
+    private val deneiges = HashSet<Int>()
+
+    /** Ce que la neige a repris sur eux, de 0 (nus) à 1 (comme avant). */
+    private var repriseDeNeige = 1f
+
+    /** Sont-ils plus de moitié nus ? Alors il n'y a plus rien à en faire tomber. */
+    internal fun estDeneige(cle: Int): Boolean = repriseDeNeige < 0.5f && cle in deneiges
+
+    internal val nombreDeDeneiges: Int get() = deneiges.size
+
+    /** Fait tomber la neige de ces houppiers-là : leur couche se redessine une fois. */
+    internal fun deneiger(cles: Collection<Int>) {
+        if (cles.isEmpty()) return
+        if (repriseDeNeige >= 0.5f) deneiges.clear()
+        deneiges.addAll(cles)
+        repriseDeNeige = 0f
+        decor.invalidate()
+    }
+
+    /**
+     * La neige qui revient. **Par paliers**, et c'est voulu : chaque palier
+     * redessine la forêt et la route, qu'on ne peut pas se permettre à chaque
+     * trame. La ville haute, le sol et les jalons, eux, ne bougent pas.
+     */
+    internal fun reneiger(part: Float) {
+        if (deneiges.isEmpty()) return
+        val palier = (part.coerceIn(0f, 1f) * PALIERS_DE_NEIGE).toInt() / PALIERS_DE_NEIGE.toFloat()
+        if (palier == repriseDeNeige) return
+        repriseDeNeige = palier
+        if (palier >= 1f) deneiges.clear()
+        decor.invalidate()
+    }
+
+    /**
      * La neige posée sur le dessus d'un houppier : une calotte, pas un
      * repeint. Elle ne couvre que la moitié haute, parce que la neige tombe
      * d'en haut et que c'est ce décalage qui la distingue d'un arbre blanc.
      */
     private fun neigeSur(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
         val neige = Saisons.neige(i / Chemin.PAR_MONDE)
-        if (neige < 0.08f) return
+        if (neige < NEIGE_VISIBLE) return
+        val part = if (i * CLE + k in deneiges) repriseDeNeige else 1f
+        if (part <= 0f) return
         bosquet.color = blancDeNeige
-        bosquet.alpha = (neige * 205f * (0.72f + alea(i, 310 + k) * 0.28f)).toInt().coerceIn(0, 255)
+        bosquet.alpha = (part * neige * 205f * (0.72f + alea(i, 310 + k) * 0.28f)).toInt().coerceIn(0, 255)
         val large = 1f + (alea(i, 190 + k) - 0.5f) * 0.5f
         canvas.drawOval(
             cx - r * large * 0.86f, cy - r / large,
@@ -1186,33 +1324,62 @@ class VueChemin(context: Context) : View(context) {
      * Rien n'y vole et rien n'y ondule. Un animal qui passe sur un nom de
      * lieu le rend illisible une seconde sur deux, et une eau qui scintille
      * sous un panneau donne l'impression que le panneau tremble.
+     *
+     * [marge] est la place que prend, autour de son centre, ce qu'on veut
+     * poser là : une aile couvre un nom aussi bien qu'un corps.
      */
-    fun poseSurLaCarte(x: Float, y: Float): Boolean {
+    fun poseSurLaCarte(x: Float, y: Float, marge: Float = 0f): Boolean {
         val i = ((height - margeBas - y) / pas).toInt()
         for (k in (i - 1)..(i + 1)) {
             if (k < 0 || k >= niveaux.size) continue
             val cy = centreY(k)
             val dx = x - centreX(k)
-            // Le jeton, puis les étoiles et l'étiquette du nom. La boîte
-            // de l'étiquette couvre le plus long des noms du voyage
-            // (« Schéissendëmpel ») et rien de plus : à un quart d'écran de
-            // demi-largeur, elle interdisait la moitié de la carte et le
-            // martin-pêcheur ne sortait jamais.
-            if (dx * dx + (y - cy) * (y - cy) < (rayon * 1.2f) * (rayon * 1.2f)) return true
-            if (y > cy + rayon && y < cy + rayon + 42f * d &&
-                kotlin.math.abs(dx) < width * 0.16f
+            // Le jeton, puis les étoiles et l'étiquette du nom, à la largeur
+            // de **ce** nom. La boîte a longtemps été celle du plus long
+            // (« Schéissendëmpel ») : autour de « Mamer », les oiseaux
+            // disparaissaient en plein ciel.
+            val r = rayon * 1.2f + marge
+            if (dx * dx + (y - cy) * (y - cy) < r * r) return true
+            if (y > cy && y < cy + rayon + 42f * d + marge &&
+                kotlin.math.abs(dx) < demiNom(k) + marge
             ) return true
         }
         for (ordinal in Chemin.Monde.values().indices) {
-            if (kotlin.math.abs(y - yDuPanneau(ordinal)) < 20f * d &&
-                kotlin.math.abs(x - width / 2f) < width * 0.42f
+            if (kotlin.math.abs(y - yDuPanneau(ordinal)) < 20f * d + marge &&
+                kotlin.math.abs(x - width / 2f) < width * 0.42f + marge
             ) return true
         }
         return false
     }
 
+    private var demiNoms = FloatArray(0)
+    private var largeurDesNoms = 0
+
+    /**
+     * La demi-largeur de l'étiquette du niveau [i], mesurée une fois par
+     * largeur d'écran. En gras, comme celle du jalon en cours : la boîte ne
+     * change pas quand on passe à l'étape suivante.
+     */
+    private fun demiNom(i: Int): Float {
+        if (largeurDesNoms != width) {
+            val mesure = TextPaint(nom).apply { typeface = Typeface.DEFAULT_BOLD }
+            demiNoms = FloatArray(niveaux.size) { k ->
+                val coupe = TextUtils.ellipsize(
+                    niveaux[k].lieu, mesure, width * 0.44f, TextUtils.TruncateAt.END
+                )
+                mesure.measureText(coupe, 0, coupe.length) / 2 + 7f * d
+            }
+            largeurDesNoms = width
+        }
+        return demiNoms[i]
+    }
+
     /** Où passe le sentier à la hauteur [y]. */
     fun xDuChemin(y: Float): Float = xDuSentier(y)
+
+    /** Un rond de rayon [r] posé là toucherait-il la ville haute, son rocher ou le Grund ? */
+    internal fun surLaVille(x: Float, y: Float, r: Float): Boolean =
+        y < VilleHaute.PROFONDEUR * d && ville.occupe(x / d, y / d, r / d)
 
     /** Un rond de rayon [r] posé là toucherait-il l'eau ? */
     internal fun surLEau(x: Float, y: Float, r: Float): Boolean = dansLEau(x, y, r)
@@ -1233,6 +1400,23 @@ class VueChemin(context: Context) : View(context) {
             }
         }
         return false
+    }
+
+    private companion object {
+        /** L'indice du premier niveau de la ville. */
+        val STAD_PREMIER = Chemin.Monde.STAD.ordinal * Chemin.PAR_MONDE
+
+        /** La grille de la forêt dense, par niveau. */
+        const val COLONNES = 9
+        const val RANGS = 4
+
+        /** Un houppier se nomme par son niveau et son rang : 36 en forêt, un millier en ville. */
+        const val CLE = 4096
+
+        /** En dessous, la neige d'une région ne se dessine pas. */
+        const val NEIGE_VISIBLE = 0.08f
+
+        const val PALIERS_DE_NEIGE = 6
     }
 
     override fun performClick(): Boolean = super.performClick()
