@@ -129,6 +129,68 @@ CARACTERES_INTERDITS = set('0123456789()[]{}«»“”„"/\\|<>=+*#@_;%§€$')
 # (« EGS ») — une image se devine mal dans une phrase isolée.
 MARQUES_ECARTEES = {"VULG", "PEJ", "VEREELZT", "EGS"}
 
+# Phrases que le LOD ne marque pas, mais que le jeu ne montre pas non plus : il
+# est ouvert aux enfants (Medhi, 1er janvier 2027). Ouerwuert lit les mêmes.
+PHRASES_ECARTEES = (
+    # Sexe.
+    "Bréngs de deng nei Gaus mat op de Gebuertsdag?",
+    "Ech froe mech, wat dat jonkt Dickelchen un deem ale Kärel do fënnt?",
+    "Däi Slip markéiert ënner där enker Box.",
+    "Eisem Stéier säi Sperma gëtt dacks an der kënschtlecher Besamung agesat.",
+    "Ech erwächen all Muere mat engem Stänner.",
+    "D'Mier ass vum Hengscht gedeckt ginn.",
+    "Si zwee haten eng intim Relatioun.",
+    "D'Sécherheetsbeamten hunn de Flitzer vum Terrain begleet.",
+    "Ech hunn um Bal eng flott Gaus kenne geléiert.",
+    # Grossier ou insultant.
+    "Elo ass d'Sau einfach heemgaang, ouni seng Rechnung ze bezuelen!",
+    "Ech si mam Vëlo op d'Schnëss gaangen.",
+    "Eisem Noper seng Kanner si richteg Schwäin!",
+    "Dee Sänger huet eng versoffe Stëmm.",
+    "Et kann een deen Intebinnes wierklech näischt ustellen!",
+    "Déi al Vulleschäich am Guichet war alt erëm granzeg!",
+    # Intime, violent, ou qui prend parti.
+    "Déi liewensmidd Persoun konnt am leschten Ament vun hirem fatalen Akt ofgehale ginn.",
+    "Engem leschte Bilan no hu fënnef Leit d'Explosioun net iwwerlieft.",
+    "Mäi Grousspapp krut e kënschtlechen Ausgang gemaach.",
+    "Bei enger Attack op e Geldtransporter si Leit ëmkomm.",
+    "Wéi kann eng Partei nëmmen esou réckstänneg Iddie vertrieden?",
+    # Alcool et tabac.
+    "Mäi Bopi drénkt all Owend eng Drëpp.",
+    "Ech géif nawell e klengen Gin als Aperitif drénken.",
+    "Nom Iesse maachen ech ëmmer eng Zigarett un.",
+    # Religion.
+    "De Bibeltext ass an der Priedegt ausgeluecht ginn.",
+    "Als Anglikanerin gehéiert eis Nopesch dem Chrëschtentum un.",
+    # Daté.
+    "De CovidCheck gëtt an der Entrée vum Restaurant gemaach.",
+)
+
+# Traductions françaises fausses ou mal écrites dans le corpus du ZLS ; l'allemand et l'anglais
+# y sont justes.
+TRADUCTIONS_CORRIGEES = {
+    "Dëse Weekend gëtt de Buedem an der Kiche geschruppt!":
+        "Ce weekend, on va frotter le sol de la cuisine\u00a0!",
+    "De grousse Brudder huet op seng kleng Geschwëster opgepasst.":
+        "Le frère aîné a gardé ses petits frères et sœurs.",
+    "Well Päischtméindeg fräi ass, profitéiere vill Leit vum verlängerte Weekend fir fortzefueren.":
+        "Comme le lundi de Pentecôte est férié, beaucoup de gens profitent du week-end prolongé pour partir.",
+    "Ech wousst net, datt seng Elteren net méi géife liewen.":
+        "Je ne savais pas que ses parents n'étaient plus en vie.",
+    "Fir méi attraktiv eriwwerzekommen, hunn ech e puer Informatiounen a mengem Profil gefaked.":
+        "Pour me mettre plus en valeur, j'ai bidonné quelques informations sur mon profil.",
+    "De Bäcker huet mech de Moie mat engem frëndleche Bonjour begréisst.":
+        "Ce matin, le boulanger m'a salué d'un aimable bonjour.",
+    "Ech weess net, wat eis Butsch huet, mee se gëtt keng Mëllech méi.":
+        "Je ne sais pas ce qu’a notre chèvre, mais elle ne donne plus de lait.",
+    "Vum nächste Mount u kréien d'Employéë méi an der Pai.":
+        "À partir du mois prochain, les salaires des employés vont augmenter.",
+    "D'Äppelter bléien am Mee an hir Friichte si gewéinlech am September zeideg.":
+        "Les pommiers fleurissent en mai et leurs fruits mûrissent généralement en septembre.",
+    "An der Klinick souzen d'Leit um Couloir ze waarden, fir un d'Rei ze kommen.":
+        "À l’hôpital, les gens attendaient leur tour assis dans le couloir.",
+}
+
 # Bornes de rang LOD (celui du vivier), les mêmes que Kräizwuert et Wuertmix.
 RANG_COMMUN = 3000
 RANG_MAX = 9000
@@ -343,6 +405,8 @@ def construire_questions(exemples, mots, rangs, genres, ecartes, traduites, acce
     print("\n✂️  DÉCOUPAGE DES PHRASES À TROUS")
     print("-" * 45)
     questions, rejets = [], Counter()
+    ecartees = {cle_de_comparaison(p) for p in PHRASES_ECARTEES}
+    corrigees = {cle_de_comparaison(p): t for p, t in TRADUCTIONS_CORRIGEES.items()}
     for lemme, phrase, vedettes, vedette in exemples:
         info = mots[lemme]
         if info["nature"] not in NATURES or len(lemme) < LONGUEUR_MIN[info["nature"]] \
@@ -373,7 +437,13 @@ def construire_questions(exemples, mots, rangs, genres, ecartes, traduites, acce
         if any(c in CARACTERES_INTERDITS for c in phrase):
             rejets["chiffres ou incises"] += 1
             continue
-        traductions = traduites[cle_de_comparaison(phrase)]
+        cle = cle_de_comparaison(phrase)
+        if cle in ecartees:
+            rejets["phrase écartée à la main"] += 1
+            continue
+        traductions = traduites[cle]
+        if cle in corrigees:
+            traductions = {**traductions, "fr": corrigees[cle]}
         clair = sens_dans_la_traduction(acceptions.get(lemme, ""), traductions["fr"])
         if (not vedette or lemme.lower() in exacts) and not clair:
             rejets["sens absent de la traduction"] += 1

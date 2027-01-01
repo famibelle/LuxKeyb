@@ -143,6 +143,21 @@ class ClozeAssetTest {
         }
     }
 
+    /** Wuertlück et Ouerwuert sont ouverts aux enfants : la liste écartée à la main n'y revient pas. */
+    @Test
+    fun `les phrases ecartees a la main ne reviennent pas`() {
+        val script = File("../../Dictionnaires/generate_cloze.py").readText()
+        val ecartees = Regex("PHRASES_ECARTEES = \\((.*?)\n\\)", RegexOption.DOT_MATCHES_ALL)
+            .find(script)!!.groupValues[1].lines().map { it.trim() }
+            .filter { it.startsWith("\"") }.map { it.removeSuffix(",").trim('"') }
+        assertTrue("liste illisible : ${ecartees.size}", ecartees.size >= 26)
+        val items = charger().getJSONArray("items")
+        val phrases = (0 until items.length()).map {
+            items.getJSONObject(it).run { getString("s").replace(marqueur, getString("a")) }
+        }.toSet()
+        assertEquals(emptyList<String>(), ecartees.filter { it in phrases })
+    }
+
     @Test
     fun `aucune phrase n'est proposee deux fois`() {
         val items = charger().getJSONArray("items")
