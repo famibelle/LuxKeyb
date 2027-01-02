@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "85.0.1": {
+    "images": [
+      {
+        "image": "Screenshots/lux_wuertmix_expressions.webp",
+        "alt": "Wuertmix, avec l'expression « an der Mëtt » à trouver, qui veut dire « au milieu ». À gauche, avant : ses trois mots occupent trois lignes, calées à gauche. À droite, maintenant : ils se suivent sur une ligne, chacun dans son cadre blanc, et les lettres à poser sont centrées dessous.",
+        "legende": "À gauche, avant. À droite, maintenant : trois mots, trois cadres."
+      }
+    ]
+  },
   "85.0.0": {
     "images": [
       {

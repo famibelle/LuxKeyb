@@ -7,6 +7,30 @@
     "Rapidité": "Rapidez",
     "Confidentialité": "Privacidade"
   },
+  "85.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "No Wuertmix, uma expressão lê-se num relance",
+            "texte": "«an der Mëtt» cabe agora numa só linha quando o ecrã é suficientemente largo. Cada palavra tem o seu próprio fundo branco, com um espaço bem visível entre as palavras: vê logo quantas há para encontrar."
+          },
+          {
+            "titre": "As letras ficam bem centradas",
+            "texte": "No Wuertmix, as casas a preencher e as letras a colocar alinham-se no meio do ecrã."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertmix em francês, com a expressão «an der Mëtt» por encontrar, que significa «no meio». À esquerda, antes: as três palavras ocupam três linhas, encostadas à esquerda. À direita, agora: seguem-se numa linha, cada uma na sua moldura branca, com as letras a colocar centradas por baixo.",
+        "legende": "À esquerda, antes. À direita, agora: três palavras, três molduras."
+      }
+    ]
+  },
   "85.0.0": {
     "intro": "",
     "sections": [

@@ -44,15 +44,14 @@ private fun case(context: Context): Pair<FrameLayout, TextView> {
 
 /**
  * Une case de la réponse plus étroite que la tuile de 52 dp (un mot de six
- * lettres et plus tient sur une rangée, 71.4.1) : elle garde la proportion
- * de la tuile, et sa lettre la moitié de sa largeur.
+ * lettres et plus tient sur une rangée, 71.4.1, une expression aussi si elle
+ * peut) : sa lettre suit sa largeur. [GrilleDeTuiles] donne sa hauteur.
  */
 private fun ajuster(cadre: FrameLayout, lettre: TextView, parent: ViewGroup?) {
-    val largeur = (parent as? android.widget.GridView)?.columnWidth ?: return
-    val d = cadre.resources.displayMetrics.density
-    if (largeur <= 0 || largeur >= 52 * d) return
-    cadre.layoutParams.height = minOf((HAUTEUR_CASE * d).toInt(), (largeur * 60f / 52f).toInt())
-    lettre.textSize = (largeur / d) * 0.5f
+    val largeur = (parent as? GrilleDeTuiles)?.largeurCase ?: return
+    if (largeur >= MiseEnPage.CASE) return
+    // En dp : la police agrandie du téléphone sortirait la lettre de sa case.
+    lettre.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, largeur * 0.56f)
 }
 
 /** L'angle de la tuile à la place [position] du mélange. */
@@ -146,8 +145,6 @@ class AnswerLettersAdapter(
         ajuster(cadre, lettre, parent)
         val letter = letters[position]
         when {
-            // Le blanc qui finit la rangée d'un mot court, dans une expression.
-            letter == ' ' -> lettre.text = ""
             // Donnée d'avance : gravée dans le creux (6,57:1).
             letter != null && position in donnees -> {
                 cadre.background = TableDeJeu.creux(context)

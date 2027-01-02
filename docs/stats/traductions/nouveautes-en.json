@@ -7,6 +7,30 @@
     "Rapidité": "Speed",
     "Confidentialité": "Privacy"
   },
+  "85.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "In Wuertmix, you can read a phrase at a glance",
+            "texte": "“an der Mëtt” now fits on a single line when the screen is wide enough. Each word has its own white background, with a clear space between the words, so you can see right away how many there are to find."
+          },
+          {
+            "titre": "The letters are neatly centred",
+            "texte": "In Wuertmix, the spaces to fill and the letters to place line up in the middle of the screen."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertmix in French, with the expression “an der Mëtt” to find, meaning “in the middle”. On the left, before: its three words take up three lines, pushed to the left. On the right, now: they follow one another on one line, each in its white frame, with the letters to place centred below.",
+        "legende": "Left, before. Right, now: three words, three frames."
+      }
+    ]
+  },
   "85.0.0": {
     "intro": "",
     "sections": [

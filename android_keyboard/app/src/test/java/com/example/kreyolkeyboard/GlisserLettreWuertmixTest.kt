@@ -64,7 +64,7 @@ class GlisserLettreWuertmixTest {
             .invoke(fragment) as SettingsActivity.WordScrambleFragment.Partie
         melange = classe.getDeclaredField("gridScrambled").apply { isAccessible = true }.get(fragment) as GridView
         reponse = classe.getDeclaredField("gridAnswer").apply { isAccessible = true }.get(fragment) as GridView
-        // « Gudden Owend » : deux rangées, G et D donnés d'avance.
+        // « Gudden Owend » : deux mots, G et D donnés d'avance.
         memoire.gameWords = listOf("Gudden Owend", "Haus")
         memoire.currentWordIndex = 0
         classe.getDeclaredMethod("loadNextWord").apply { isAccessible = true }.invoke(fragment)
@@ -133,13 +133,13 @@ class GlisserLettreWuertmixTest {
     @Test
     fun glisserDeplacerEchangerRetirer() {
         val l = memoire.scrambledLetters
-        // Première rangée « Gudden » (cases 0 à 5), puis « Owend » (6 à 10) ;
+        // Le mot « Gudden » (cases 0 à 5), puis « Owend » (6 à 10) ;
         // le caractère 7 du mot, « O », est à la case 6.
         glisser(melange.getChildAt(0), reponse.getChildAt(3), "1_vise.png")
         assertEquals("dans la case choisie, pas la première libre", l[0], memoire.currentAnswer[3])
         assertNull(memoire.currentAnswer[1])
         glisser(melange.getChildAt(7), reponse.getChildAt(6))
-        assertEquals("la seconde rangée", l[7], memoire.currentAnswer[7])
+        assertEquals("le second mot", l[7], memoire.currentAnswer[7])
 
         // Le toucher remplit toujours la première case libre.
         toucher(melange.getChildAt(1))
@@ -182,7 +182,7 @@ class GlisserLettreWuertmixTest {
     fun leMotGlisseSeVerifieSeul() {
         // Les lettres dans l'ordre inverse des cases.
         val mot = memoire.currentWord
-        val cases = com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(mot).first
+        val cases = com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(mot)
         for (i in mot.indices.reversed().filter { memoire.currentAnswer[it] == null }) {
             val p = memoire.scrambledLetters.indices.first {
                 it !in memoire.origines.values && memoire.scrambledLetters[it] == mot[i]

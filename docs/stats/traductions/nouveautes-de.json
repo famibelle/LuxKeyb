@@ -7,6 +7,30 @@
     "Rapidité": "Geschwindigkeit",
     "Confidentialité": "Datenschutz"
   },
+  "85.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "In Wuertmix lesen Sie einen Ausdruck auf einen Blick",
+            "texte": "„an der Mëtt“ passt jetzt in eine einzige Zeile, wenn der Bildschirm breit genug ist. Jedes Wort hat seinen eigenen weißen Hintergrund, mit einem deutlichen Abstand zwischen den Wörtern: Sie sehen sofort, wie viele zu finden sind."
+          },
+          {
+            "titre": "Die Buchstaben stehen schön in der Mitte",
+            "texte": "In Wuertmix sind die leeren Felder und die Buchstaben zum Einsetzen in der Bildschirmmitte ausgerichtet."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Wuertmix auf Französisch, gesucht ist der Ausdruck „an der Mëtt“, auf Deutsch: in der Mitte. Links, vorher: Die drei Wörter stehen linksbündig in drei Zeilen. Rechts, jetzt: Sie stehen in einer Zeile, jedes in seinem weißen Rahmen, und die Buchstaben zum Legen sind darunter zentriert.",
+        "legende": "Links vorher, rechts jetzt: drei Wörter, drei Rahmen."
+      }
+    ]
+  },
   "85.0.0": {
     "intro": "",
     "sections": [
