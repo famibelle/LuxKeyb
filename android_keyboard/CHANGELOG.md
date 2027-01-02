@@ -9,6 +9,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [85.0.1] - 2027-01-02
+
+### 🐛 Corrections
+
+- **Dans Wuertmix, une expression se lit d'un coup d'œil** : « an der Mëtt » tient maintenant sur une seule ligne quand l'écran est assez large. Chaque mot a son propre fond blanc, avec un espace bien visible entre les mots : vous savez tout de suite combien il y en a à trouver.
+- **Les lettres sont bien centrées** : dans Wuertmix, les cases à remplir et les lettres à poser s'alignent au milieu de l'écran.
+
 ## [85.0.0] - 2027-01-02
 
 ### ✨ Nouveautés
