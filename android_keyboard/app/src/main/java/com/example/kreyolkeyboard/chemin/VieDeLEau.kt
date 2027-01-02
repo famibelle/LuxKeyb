@@ -39,10 +39,44 @@ internal class VieDeLEau(private val d: Float) {
     private var nuit = false
     private var haut = 0f
     private var bas = 0f
+    private var vent = 0f
+    private var houle = 0f
+
+    // Où sont les bateaux, et depuis quand ils ont corné.
+    private var xPeniche = -9999f
+    private var yPeniche = -9999f
+    private var xBateau = -9999f
+    private var yBateau = -9999f
+    private var corneDeLaPeniche = Float.MAX_VALUE
+    private var corneDuBateau = Float.MAX_VALUE
+
+    fun avancer(dt: Float) {
+        if (corneDeLaPeniche < CORNE) corneDeLaPeniche += dt
+        if (corneDuBateau < CORNE) corneDuBateau += dt
+    }
+
+    fun surLaPeniche(x: Float, y: Float) = abs(x - xPeniche) < 20f * d && abs(y - yPeniche) < 30f * d
+    fun surLeBateau(x: Float, y: Float) = hypot(x - xBateau, y - yBateau) < 22f * d
+
+    /** Un coup de corne : une bouffée de vapeur, et l'eau qui en frémit. */
+    fun corner(peniche: Boolean) { if (peniche) corneDeLaPeniche = 0f else corneDuBateau = 0f }
+
+    /** La vapeur de la corne, en repère de la carte : elle part avec le vent. */
+    private fun vapeur(canvas: Canvas, x: Float, y: Float, age: Float) {
+        for (k in 0 until 5) {
+            val a = (age - k * .16f) / 1.3f
+            if (a <= 0f || a >= 1f) continue
+            canvas.drawCircle(
+                x + (sin(k * 2.3f) * 3f * a + vent * 16f * a) * d, y - (4f + 20f * a) * d,
+                (2.4f + 6f * a) * d, chose(blanc, (1f - a) * .95f)
+            )
+        }
+    }
 
     // De quoi lire le fil sans rien allouer à l'image.
     private val p = FloatArray(4)
     private val q = FloatArray(4)
+    private val lu = FloatArray(4)
     private val bords = FloatArray(36)
 
     private val ecume = Color.parseColor("#F4FAFC")
@@ -66,11 +100,15 @@ internal class VieDeLEau(private val d: Float) {
      * Peint ce qui se voit entre [haut] et [bas].
      *
      * [temps] est celui des bateaux ; [course] celui de l'eau, qui va plus
-     * vite un instant quand on secoue le téléphone.
+     * vite un instant quand on secoue le téléphone. Le [vent] (de -1 à 1)
+     * pousse les bateaux et les couche ; la [houle] (de 0 à 1) les fait tanguer.
      */
     fun dessiner(
-        canvas: Canvas, eaux: Eaux, temps: Float, course: Float, nuit: Boolean, haut: Float, bas: Float
+        canvas: Canvas, eaux: Eaux, temps: Float, course: Float, nuit: Boolean, haut: Float, bas: Float,
+        vent: Float = 0f, houle: Float = 0f
     ) {
+        this.vent = vent
+        this.houle = houle
         this.nuit = nuit
         this.haut = haut
         this.bas = bas
@@ -248,7 +286,10 @@ internal class VieDeLEau(private val d: Float) {
     private fun promenade(canvas: Canvas, eaux: Eaux, fil: Fil, r: Retenue, temps: Float) {
         fun en(a: Float, sortie: FloatArray) {
             val t = .42f - .24f * cos(a)
-            val lateral = (eaux.demiRetenue(r, t) - 9f * d) * .55f * sin(a)
+            val large = eaux.demiRetenue(r, t) - 9f * d
+            // Le vent le pousse de côté, sans jamais l'échouer.
+            fil.lire(r.mur - t * r.longueur, 0f, sortie)
+            val lateral = large * (.55f * sin(a) - .35f * vent * sortie[3])
             fil.lire(r.mur - t * r.longueur, lateral, sortie)
         }
         val a = temps * .11f
@@ -257,15 +298,37 @@ internal class VieDeLEau(private val d: Float) {
         sillage(canvas, 7f, .7f, 4f) { recul, sortie -> en(a - recul * .016f, sortie) }
         en(a, p)
         en(a + .03f, q)
+        xBateau = p[0]
+        yBateau = p[1]
+        if (corneDuBateau < CORNE) for (k in 0 until 3) {
+            val age = (corneDuBateau - k * .35f) / 1.5f
+            if (age <= 0f || age >= 1f) continue
+            trait.color = eclat((1f - age) * .8f).color
+            trait.strokeWidth = 1.2f * d
+            canvas.drawCircle(xBateau, yBateau, (8f + 12f * age) * d, trait)
+        }
+        val cap = cap(q[0] - p[0], q[1] - p[1])
         canvas.save()
         canvas.translate(p[0], p[1])
-        canvas.rotate(cap(q[0] - p[0], q[1] - p[1]))
+        canvas.rotate(cap + tangage(temps, 8f) + vent * 7f)
+        giter(canvas, cap)
         ombre(canvas, 3.8f, 9f)
         carene(3.8f, 9f, 0f, 0f)
         canvas.drawPath(forme, chose(blanc))
         bloc(canvas, -2.5f, -3f, 2.5f, 6f, 1.2f, vitre)
         bloc(canvas, -1.9f, -2.2f, 1.9f, -.6f, .6f, toile)
         canvas.restore()
+        if (corneDuBateau < CORNE) vapeur(canvas, xBateau, yBateau, corneDuBateau)
+    }
+
+    /** Ce que la houle fait balancer un bateau, en degrés. */
+    private fun tangage(temps: Float, force: Float) = sin(temps * 5.2f) * houle * force
+
+    /** La gîte : vu d'en haut, un bateau couché est plus étroit, et il penche du côté du vent. */
+    private fun giter(canvas: Canvas, cap: Float) {
+        val travers = vent * cos(Math.toRadians(cap.toDouble())).toFloat()
+        canvas.translate(travers * 1.2f * d, 0f)
+        canvas.scale(1f - .2f * abs(travers), 1f)
     }
 
     // ---- La péniche
@@ -282,16 +345,27 @@ internal class VieDeLEau(private val d: Float) {
         // Aux deux bouts, elle est encore hors de l'écran : elle n'y paraît
         // pas, sans quoi elle se poserait sur place en attendant d'entrer.
         if (s < demi * d || s > fil.longueur - demi * d) return
-        fil.lire(s + demi * d, 0f, p)
-        fil.lire(s - demi * d, 0f, q)
+        // Le vent la pousse vers une rive, sans la sortir du chenal.
+        fil.lire(s, 0f, p)
+        val derive = -vent * p[3] * 3.4f * d
+        fil.lire(s + demi * d, derive, p)
+        fil.lire(s - demi * d, derive, q)
         if (!visible(p[1], 90f)) return
         val x = (p[0] + q[0]) / 2f
         val y = (p[1] + q[1]) / 2f
+        xPeniche = x
+        yPeniche = y
         val cap = cap(p[0] - q[0], p[1] - q[1])
-        sillage(canvas, demi - 3f, .85f, 5.5f) { recul, sortie -> fil.lire(s - recul * d, 0f, sortie) }
+        if (houle > 0f) vagues(canvas, fil, s, temps)
+        if (corneDeLaPeniche < CORNE) for (k in 0 until 3) for (bout in -1..1 step 2) {
+            val age = (corneDeLaPeniche - k * .35f) / 1.5f
+            if (age > 0f && age < 1f) vague(canvas, fil, s + bout * (demi + 2f + 26f * age) * d, bout * 3f, (1f - age) * .9f)
+        }
+        sillage(canvas, demi - 3f, .85f, 5.5f) { recul, sortie -> fil.lire(s - recul * d, derive, sortie) }
         canvas.save()
         canvas.translate(x, y)
-        canvas.rotate(cap)
+        canvas.rotate(cap + tangage(temps, 3.4f) + vent * 4f)
+        giter(canvas, cap)
         ombre(canvas, 5.6f, demi)
         carene(5.6f, demi, 0f, 0f)
         canvas.drawPath(forme, chose(coque))
@@ -324,6 +398,32 @@ internal class VieDeLEau(private val d: Float) {
             feu(canvas, 0f, 19f * d, d, Nuit.lampe)
         }
         canvas.restore()
+        // La corne est sur la timonerie, à la poupe.
+        if (corneDeLaPeniche < CORNE) vapeur(canvas, x + (q[0] - x) * .7f, y + (q[1] - y) * .7f, corneDeLaPeniche)
+    }
+
+    /** Les vagues que la secousse lève sur la Moselle, autour de la péniche. */
+    private fun vagues(canvas: Canvas, fil: Fil, s: Float, temps: Float) {
+        for (k in -9..9) {
+            val age = (temps * .9f + alea(k + 20, 790)) % 1f
+            vague(canvas, fil, s + (k * 13f + age * 9f) * d, 3.4f, houle * sin(PI.toFloat() * age))
+        }
+    }
+
+    /** Une crête en travers du fleuve, à la distance [s] : bombée de [bombe] dp, d'une rive à l'autre ou presque. */
+    private fun vague(canvas: Canvas, fil: Fil, s: Float, bombe: Float, force: Float) {
+        if (s < 0f || s > fil.longueur) return
+        fil.lire(s, 0f, lu)
+        if (!visible(lu[1])) return
+        val demi = 8.4f * d
+        val nx = -lu[3] * demi
+        val ny = lu[2] * demi
+        forme.rewind()
+        forme.moveTo(lu[0] - nx, lu[1] - ny)
+        forme.quadTo(lu[0] + lu[2] * bombe * 2f * d, lu[1] + lu[3] * bombe * 2f * d, lu[0] + nx, lu[1] + ny)
+        trait.color = eclat(force.coerceIn(0f, 1f) * .85f).color
+        trait.strokeWidth = 1.6f * d
+        canvas.drawPath(forme, trait)
     }
 
     /** L'angle qui tourne l'étrave, dessinée vers le haut, dans le sens donné. */
@@ -445,5 +545,10 @@ internal class VieDeLEau(private val d: Float) {
             fil.lire(s + (24f + a * 34f) * d, (alea(k, 780) - .5f) * 17f * (1f - a * .7f) * d, p)
             canvas.drawCircle(p[0], p[1], (1.5f - a * .7f) * d, mousse((1f - a) * .7f))
         }
+    }
+
+    private companion object {
+        /** Un coup de corne, en secondes. */
+        const val CORNE = 2.3f
     }
 }

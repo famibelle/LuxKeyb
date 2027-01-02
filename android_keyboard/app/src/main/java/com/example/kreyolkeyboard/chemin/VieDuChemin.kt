@@ -108,11 +108,10 @@ internal class VieDuChemin(context: Context) : View(context) {
 
     private val cabine = Color.parseColor("#FAFAFA")
     private val rouge = Color.parseColor("#ED2939")
-    private val bordDuTram = Color.parseColor("#7C858C")
-    private val vitre = Color.parseColor("#31505F")
-    private val soufflet = Color.parseColor("#3F464B")
-    private val boite = RectF()
     private val fumee = Color.parseColor("#B9B2A8")
+    private val braise = intArrayOf(
+        Color.parseColor("#FFD54A"), Color.parseColor("#FF9A1F"), Color.parseColor("#F0601A"), Color.parseColor("#C93A1E")
+    )
     private val acier = Color.parseColor("#7A6A5C")
 
     /** Ce que la secousse fait tomber des arbres, selon la saison. */
@@ -122,6 +121,12 @@ internal class VieDuChemin(context: Context) : View(context) {
     private var envol = 0f
 
     private val vent = Vent()
+
+    internal val tram = Tram(d)
+
+    /** Ce qu'il reste de houle sur la Moselle, et l'âge de la dernière gerbe du haut fourneau. */
+    private var houle = 0f
+    private var gerbe = Float.MAX_VALUE
 
     /**
      * L'inclinaison du téléphone, telle que la donne `Posture` : négative
@@ -146,6 +151,10 @@ internal class VieDuChemin(context: Context) : View(context) {
         elan = (elan - dt * 0.9f).coerceAtLeast(0f)
         envol += (elan - envol) * (dt * 8f).coerceAtMost(1f)
         vent.avancer(roulis, dt)
+        houle = (houle - dt * .25f).coerceAtLeast(0f)
+        if (gerbe < DUREE_GERBE) gerbe += dt
+        vieDeLEau.avancer(dt)
+        carte?.let { tram.avancer(dt, vent.souffle, it.rails.longueur) }
         carte?.let { secousse.avancer(dt, it, vent.souffle) }
     }
 
@@ -208,7 +217,7 @@ internal class VieDuChemin(context: Context) : View(context) {
     fun peindreLEau(canvas: Canvas) {
         val carte = carte ?: return
         val haut = defilement().toFloat() - cale
-        vieDeLEau.dessiner(canvas, carte.eaux, temps, course, nuit, haut, haut + height)
+        vieDeLEau.dessiner(canvas, carte.eaux, temps, course, nuit, haut, haut + height, vent.derive, houle)
     }
 
     /** Le tram, dans la sienne, sous les jalons et leurs noms ; et le drapeau du palais. */
@@ -222,7 +231,7 @@ internal class VieDuChemin(context: Context) : View(context) {
         canvas.scale(d, d)
         carte.ville.drapeau(canvas, temps, pinceau)
         canvas.restore()
-        tram(canvas, carte)
+        tram.dessiner(canvas, carte.rails, nuit)
         clairDeLune(false)
     }
 
@@ -605,118 +614,82 @@ internal class VieDuChemin(context: Context) : View(context) {
         pinceau.color = fumee
         for (k in 0 until 7) {
             val avance = ((temps * 0.2f + k / 7f) % 1f)
-            val y = yPied - 23f * d - avance * carte.hauteurDuPas * 0.5f
-            val x = xPied + sin((avance * 3.6f + k).toDouble()).toFloat() * 9f * d * avance
+            // Penché, le téléphone couche le panache, d'autant plus qu'il est haut.
+            val y = yPied - 23f * d - avance * carte.hauteurDuPas * (0.5f - 0.2f * abs(vent.derive))
+            val x = xPied + sin((avance * 3.6f + k).toDouble()).toFloat() * 9f * d * avance +
+                vent.derive * avance * avance * 46f * d
             pinceau.alpha = ((1f - avance * 0.9f) * (if (nuit) 90 else 185)).toInt().coerceIn(0, 255)
             canvas.drawCircle(x, y, (3.5f + avance * 10f) * d, pinceau)
         }
         pinceau.alpha = 255
+        if (gerbe < DUREE_GERBE) etincelles(canvas, xPied, yPied - 22f * d)
     }
 
     /**
-     * Le tram sur la Rout Bréck : une rame de quatre voitures qui suit ses
-     * rails ([VueChemin.rails]), entre par un bord de l'écran, passe le
-     * pont, sort par l'autre bord et revient.
-     *
-     * Il ne quitte jamais la ville, et la ville haute n'en a pas : celui-ci
-     * suffit. Chaque voiture se pose par ses deux bouts, si bien que la rame
-     * plie dans la courbe. D'une seule pièce, blanche et ronde, elle passait
-     * pour un bateau sur le pont (remarque du propriétaire, 2027-01-02).
+     * La coulée : une gerbe qui jaillit du gueulard, retombe et s'éteint, du
+     * blanc au rouge. Rien n'est gardé, tout se lit dans l'âge de la gerbe.
      */
-    private fun tram(canvas: Canvas, carte: VueChemin) {
-        val rails = carte.rails
-        val demi = DEMI_RAME * d
-        val course = rails.longueur - 2f * demi
-        // La même allure sur un téléphone et sur une tablette, et quelques
-        // secondes d'absence à chaque bout. Il part déjà engagé sur la voie :
-        // animations coupées, il serait sinon resté hors de l'écran.
-        val traversee = course / (ALLURE_DU_TRAM * d)
-        val t = (temps + traversee * .28f) % (2f * (traversee + ABSENCE_DU_TRAM))
-        val sens = if (t < traversee + ABSENCE_DU_TRAM) 1f else -1f
-        val va = (if (sens > 0f) t else t - traversee - ABSENCE_DU_TRAM) / traversee
-        if (va > 1f) return
-        val milieu = demi + course * (if (sens > 0f) va else 1f - va)
-
-        // Les soufflets d'abord : ils passent sous les caisses.
-        trait.color = soufflet
-        trait.strokeWidth = 5f * d
-        trait.strokeCap = Paint.Cap.BUTT
-        rails.lire(milieu - demi + VOITURE / 2f * d, 0f, point)
-        var x = point[0]
-        var y = point[1]
-        for (k in 1 until VOITURES) {
-            rails.lire(milieu - demi + VOITURE / 2f * d + k * PAS_DES_VOITURES * d, 0f, point)
-            canvas.drawLine(x, y, point[0], point[1], trait)
-            x = point[0]
-            y = point[1]
-        }
-        trait.strokeCap = Paint.Cap.ROUND
-        for (k in 0 until VOITURES) {
-            val s = milieu + sens * (demi - (VOITURE / 2f + k * PAS_DES_VOITURES) * d)
-            rails.lire(s - sens * 3.5f * d, 0f, point)
-            val ax = point[0]
-            val ay = point[1]
-            rails.lire(s + sens * 3.5f * d, 0f, point)
-            canvas.save()
-            canvas.translate((ax + point[0]) / 2f, (ay + point[1]) / 2f)
-            canvas.rotate(
-                Math.toDegrees(kotlin.math.atan2((point[0] - ax).toDouble(), (ay - point[1]).toDouble())).toFloat()
-            )
-            voiture(canvas, k)
-            canvas.restore()
-        }
-    }
-
-    /** La voiture [k] de la rame, vue d'en haut, l'avant vers le haut ; 0 est la tête. */
-    private fun voiture(canvas: Canvas, k: Int) {
-        val tete = k == 0
-        val queue = k == VOITURES - 1
-        caisse(canvas, 4.8f, 5f, tete, queue, bordDuTram)
-        caisse(canvas, 4f, 4.4f, tete, queue, cabine)
-        // Le filet rouge court le long du toit, jamais en travers.
-        pave(canvas, -3.5f, -3.4f, -2.7f, 3.4f, rouge)
-        pave(canvas, 2.7f, -3.4f, 3.5f, 3.4f, rouge)
-        if (tete) pave(canvas, -2.4f, -3.7f, 2.4f, -2f, vitre)
-        if (queue) pave(canvas, -2.4f, 2f, 2.4f, 3.7f, vitre)
-        if (k == 1) {
-            // Le pantographe, replié sur son toit.
-            pave(canvas, -1.4f, -2.6f, 1.4f, -1.8f, soufflet)
-            pave(canvas, -.4f, -2.6f, .4f, 2f, soufflet)
-        }
-        // Il roule jusqu'à minuit passé, toutes ses fenêtres allumées.
-        if (!nuit) return
+    private fun etincelles(canvas: Canvas, x0: Float, y0: Float) {
         feu.style = Paint.Style.FILL
-        feu.color = Nuit.lampe
-        feu.alpha = 60
-        boite.set(-6f * d, -5.6f * d, 6f * d, 5.6f * d)
-        canvas.drawRoundRect(boite, 3f * d, 3f * d, feu)
-        feu.alpha = 235
-        for (cote in -1..1 step 2) for (f in -1..1) {
-            val cx = cote * 4.1f * d
-            canvas.drawRect(cx - .6f * d, (f * 2.8f - 1f) * d, cx + .6f * d, (f * 2.8f + 1f) * d, feu)
+        val eclat = (1f - gerbe / .9f).coerceIn(0f, 1f)
+        feu.color = braise[1]
+        feu.alpha = (90 * eclat).toInt()
+        canvas.drawCircle(x0, y0, (10f + 8f * eclat) * d, feu)
+        for (k in 0 until 34) {
+            val age = gerbe - .9f * fixe(k, 2001)
+            val vie = .7f + .7f * fixe(k, 2002)
+            if (age < 0f || age > vie) continue
+            val angle = (fixe(k, 2003) - .5f) * 1.9f
+            val v = (46f + 44f * fixe(k, 2004)) * d
+            val vx = sin(angle) * v + vent.derive * 30f * d
+            val vy = -kotlin.math.cos(angle) * v
+            val x = x0 + vx * age
+            val y = y0 + vy * age + 52f * d * age * age
+            val f = age / vie
+            feu.color = braise[(f * braise.size).toInt().coerceAtMost(braise.size - 1)]
+            feu.alpha = (255 * (1f - f * f)).toInt()
+            feu.strokeWidth = (2f - f) * d
+            feu.strokeCap = Paint.Cap.ROUND
+            canvas.drawLine(x, y, x - vx * .05f, y - (vy + 104f * d * age) * .05f, feu)
         }
         feu.alpha = 255
-        if (tete) for (cote in -1..1 step 2) lumiere(canvas, cote * 1.8f * d, -4.4f * d, .7f * d)
     }
 
-    /** Une caisse du tram, ronde au seul bout qui termine la rame. */
-    private fun caisse(canvas: Canvas, large: Float, long: Float, tete: Boolean, queue: Boolean, couleur: Int) {
-        pinceau.color = couleur
-        boite.set(-large * d, -long * d, large * d, long * d)
-        canvas.drawRoundRect(boite, 2.6f * d, 2.6f * d, pinceau)
-        if (!tete) {
-            boite.set(-large * d, -long * d, large * d, 0f)
-            canvas.drawRoundRect(boite, .6f * d, .6f * d, pinceau)
+    // ---- Le doigt sur ce qui vit
+
+    private enum class Objet { TRAM, PENICHE, BATEAU, FOURNEAU }
+
+    /**
+     * Ce qu'il y a à toucher là. Les jalons passent d'abord, avec toute la
+     * place qu'ils prennent sous le doigt : on n'ouvre jamais un niveau de
+     * travers, et on n'en manque pas un.
+     */
+    private fun objetSous(carte: VueChemin, x: Float, y: Float): Objet? {
+        if (reduites) return null
+        for (i in Chemin.NIVEAUX.indices) {
+            val dx = carte.centreX(i) - x
+            val dy = carte.centreY(i) - y
+            if (dx * dx + dy * dy < carte.rayonDuJeton * carte.rayonDuJeton * 2.9f) return null
         }
-        if (!queue) {
-            boite.set(-large * d, 0f, large * d, long * d)
-            canvas.drawRoundRect(boite, .6f * d, .6f * d, pinceau)
+        val pied = carte.centreY(24) - carte.hauteurDuPas * 0.06f
+        return when {
+            tram.sous(carte.rails, x, y, 18f * d) -> Objet.TRAM
+            vieDeLEau.surLaPeniche(x, y) -> Objet.PENICHE
+            vieDeLEau.surLeBateau(x, y) -> Objet.BATEAU
+            abs(carte.xDuChemin(pied) + carte.hauteurDuPas * 0.32f - x) < 20f * d &&
+                y > pied - 34f * d && y < pied + 14f * d -> Objet.FOURNEAU
+            else -> null
         }
     }
 
-    private fun pave(canvas: Canvas, g: Float, h: Float, dr: Float, b: Float, couleur: Int) {
-        pinceau.color = couleur
-        canvas.drawRect(g * d, h * d, dr * d, b * d, pinceau)
+    private fun toucher(objet: Objet) {
+        when (objet) {
+            Objet.TRAM -> tram.toucher()
+            Objet.PENICHE -> vieDeLEau.corner(true)
+            Objet.BATEAU -> vieDeLEau.corner(false)
+            Objet.FOURNEAU -> gerbe = 0f
+        }
+        invalidate()
     }
 
     /**
@@ -835,6 +808,8 @@ internal class VieDuChemin(context: Context) : View(context) {
         if (reduites) return
         val carte = carte ?: return
         elan = maxOf(elan, force)
+        houle = maxOf(houle, .5f + force / 2f)
+        if (gerbe > 1.5f) gerbe = 0f
         val haut = defilement().toFloat() - cale
         secousse.secouer(force, carte, haut, haut + height, nuit, temps)
         invalidate()
@@ -919,6 +894,7 @@ internal class VieDuChemin(context: Context) : View(context) {
     }
 
     private var viseeEnCours: Trouvailles.Cachette? = null
+    private var objetEnCours: Objet? = null
     private var viseeDepart = 0f
 
     /**
@@ -927,7 +903,8 @@ internal class VieDuChemin(context: Context) : View(context) {
      * La couche est posée **par-dessus** le défilement : lui prendre le geste
      * à chaque contact bloquerait la carte entière. On ne le prend donc que
      * dans le disque d'une cachette encore pleine, et un glissement l'annule,
-     * pour qu'un départ de défilement malheureux ne donne pas une carte.
+     * pour qu'un départ de défilement malheureux ne donne pas une carte. De
+     * même pour ce qui vit ([objetSous]) : le tram, les bateaux, le fourneau.
      */
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: android.view.MotionEvent): Boolean {
@@ -940,22 +917,24 @@ internal class VieDuChemin(context: Context) : View(context) {
                     c.id !in trouvailles && posees[c.id]?.let { p ->
                         abs(p.x - event.x) < portee && abs(p.y - y) < portee
                     } == true
-                } ?: return false
+                }
                 viseeEnCours = visee
+                objetEnCours = if (visee == null) objetSous(carte, event.x, y) else null
                 viseeDepart = event.y
-                return true
+                return visee != null || objetEnCours != null
             }
             android.view.MotionEvent.ACTION_MOVE ->
-                if (abs(event.y - viseeDepart) > 16f * d) viseeEnCours = null
+                if (abs(event.y - viseeDepart) > 16f * d) { viseeEnCours = null; objetEnCours = null }
             android.view.MotionEvent.ACTION_UP -> {
+                objetEnCours?.let { toucher(it); objetEnCours = null; return true }
                 val visee = viseeEnCours ?: return false
                 viseeEnCours = null
                 surTrouvaille?.invoke(visee)
                 return true
             }
-            android.view.MotionEvent.ACTION_CANCEL -> viseeEnCours = null
+            android.view.MotionEvent.ACTION_CANCEL -> { viseeEnCours = null; objetEnCours = null }
         }
-        return viseeEnCours != null
+        return viseeEnCours != null || objetEnCours != null
     }
 
     private companion object {
@@ -968,15 +947,8 @@ internal class VieDuChemin(context: Context) : View(context) {
         /** La descente du martin-pêcheur, en secondes. */
         const val TRAVERSEE = 4.6f
 
-        /** Le tram : ce qu'il parcourt en une seconde (dp), et ce qu'il reste au dehors (s). */
-        const val ALLURE_DU_TRAM = 24f
-        const val ABSENCE_DU_TRAM = 3f
-
-        /** La rame du tram, en dp : elle tient tout entière hors de l'écran. */
-        const val VOITURES = 4
-        const val VOITURE = 10f
-        const val PAS_DES_VOITURES = 11f
-        const val DEMI_RAME = ((VOITURES - 1) * PAS_DES_VOITURES + VOITURE) / 2f
+        /** Une gerbe du haut fourneau, en secondes. */
+        const val DUREE_GERBE = 2.4f
 
         /** La place de chacun dans [presences]. */
         const val AISVULL = 0
