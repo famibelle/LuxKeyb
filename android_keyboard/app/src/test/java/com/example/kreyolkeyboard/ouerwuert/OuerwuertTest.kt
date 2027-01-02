@@ -19,6 +19,9 @@ class OuerwuertTest {
 
     private val ctx: Context get() = RuntimeEnvironment.getApplication()
 
+    /** Celles dont les mots sont reliés ; le portugais montre la traduction française. */
+    private val LANGUES = listOf("fr", "de", "en")
+
     private fun phrase(vararg mots: String) =
         Phrase(mots.toList(), ".", mots[1], mapOf("fr" to "Une phrase."), "abc")
 
@@ -207,31 +210,35 @@ class OuerwuertTest {
     }
 
     @Test
-    fun `chaque phrase a ses mots relies au francais`() {
-        OuerwuertData.charger(ctx).forEach { p ->
-            val liens = p.liens["fr"].orEmpty()
-            assertTrue("sans liens : ${p.mots}", liens.isNotEmpty())
+    fun `chaque phrase a ses mots relies dans les trois langues`() {
+        for (p in OuerwuertData.charger(ctx)) for (langue in LANGUES) {
+            val liens = p.liens[langue].orEmpty()
+            assertTrue("sans liens, $langue : ${p.mots}", liens.isNotEmpty())
             liens.forEach { assertTrue("${p.mots}", it.mots.isNotEmpty() && it.traduits.isNotEmpty()) }
             // Un mot n'est que dans un lien : sinon le toucher en choisirait un au hasard.
             listOf(liens.flatMap { it.mots }, liens.flatMap { it.traduits }).forEach {
                 assertEquals("${p.mots}", it.size, it.toSet().size)
             }
-            assertTrue("trop peu de liens : ${p.mots}", liens.sumOf { it.mots.size } * 2 >= p.mots.size)
+            assertTrue("trop peu de liens, $langue : ${p.mots}", liens.sumOf { it.mots.size } * 2 >= p.mots.size)
         }
     }
 
     @Test
     fun `la traduction se decoupe sans rien perdre`() {
-        OuerwuertData.charger(ctx).forEach { p ->
-            val texte = p.traductions.getValue("fr")
-            val refait = LiensDeMots.morceaux(texte).joinToString("") { (if (it.colle) "" else " ") + it.texte }
+        for (p in OuerwuertData.charger(ctx)) for (langue in LANGUES) {
+            val texte = p.traductions.getValue(langue)
+            val refait = LiensDeMots.morceaux(texte, langue).joinToString("") { (if (it.colle) "" else " ") + it.texte }
             fun nu(t: String) = t.filterNot { it.isWhitespace() }
             assertEquals(nu(texte), nu(refait))
         }
-        val m = LiensDeMots.morceaux("Où est-il ? « L'armoire » !")
+        val m = LiensDeMots.morceaux("Où est-il ? « L'armoire » !", "fr")
         assertEquals(listOf("Où", "est-il ?", "« L'", "armoire » !"), m.map { it.texte })
         assertEquals(listOf(false, false, false, true), m.map { it.colle })
         assertEquals(listOf("Où", "est-il", "L'", "armoire"), m.map { it.mot })
+        // L'apostrophe anglaise reste dans le mot, sauf au bout.
+        val anglais = LiensDeMots.morceaux("My friends’ cat can’t swim!", "en")
+        assertEquals(listOf("My", "friends’", "cat", "can’t", "swim!"), anglais.map { it.texte })
+        assertEquals(listOf("My", "friends", "cat", "can’t", "swim"), anglais.map { it.mot })
     }
 
     @Test

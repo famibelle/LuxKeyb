@@ -29,8 +29,9 @@ LOD atteste et que le corpus ignore (`luxemburgish_lod_forms.json`), et
 acceptent `--strict`, que la CI utilise.
 
 Après `generate_cloze.py`, lancer `python generate_ouerwuert_liens.py` : il relie
-les mots des phrases d'Ouerwuert à leur traduction française, d'après
-`ouerwuert_liens_fr.tsv`, écrit à la main. Il s'arrête si une phrase ou sa
+les mots des phrases d'Ouerwuert à leurs traductions française, allemande et
+anglaise, d'après `ouerwuert_liens_fr.tsv`, `_de.tsv` et `_en.tsv`, écrits
+phrase par phrase. Il s'arrête si une phrase ou sa
 traduction a changé, et dit laquelle : ses liens sont à refaire. Une phrase
 nouvelle se joue sans liens, et `OuerwuertTest` la signale.
 
