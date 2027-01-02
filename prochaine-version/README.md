@@ -12,7 +12,6 @@ restent dans l'historique git, commit 88b47cd.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
-| `10-wuertmix-expressions` | `main` (61fd2d90) | oui, français validé par Medhi | fixe, avant/après |
 
 À savoir :
 
@@ -24,7 +23,8 @@ restent dans l'historique git, commit 88b47cd.
 
 ## En attente
 
-- Expressions de Wuertmix : à essayer sur un vrai téléphone, des cases de 25 dp environ, et une grande police.
+- Expressions de Wuertmix, annoncées dans la 85.0.1 (image avant/après :
+  `docs/Screenshots/lux_wuertmix_expressions.webp`) : à essayer sur un vrai téléphone, des cases de 25 dp environ, et une grande police.
 - Proposé, sans réponse : au bilan, la fenêtre s'élargit pendant les confettis
   puis se resserre d'un coup (« Publication de la version 83.0.0 »).
 
