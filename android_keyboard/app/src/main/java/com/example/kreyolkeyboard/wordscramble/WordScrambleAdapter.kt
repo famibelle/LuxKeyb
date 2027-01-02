@@ -24,6 +24,8 @@ private val PENTES = floatArrayOf(-4f, 3f, -2f, 4f, -3f)
 private fun case(context: Context): Pair<FrameLayout, TextView> {
     val d = context.resources.displayMetrics.density
     val cadre = FrameLayout(context).apply {
+        // Une tuile glissée sort de sa case : rien ne doit la rogner.
+        clipChildren = false
         layoutParams = AbsListView.LayoutParams(AbsListView.LayoutParams.MATCH_PARENT, (HAUTEUR_CASE * d).toInt())
     }
     val lettre = TextView(context).apply {
@@ -53,12 +55,25 @@ private fun ajuster(cadre: FrameLayout, lettre: TextView, parent: ViewGroup?) {
     lettre.textSize = (largeur / d) * 0.5f
 }
 
+/** L'angle de la tuile à la place [position] du mélange. */
+fun penteDe(position: Int): Float = PENTES[position % PENTES.size]
+
+/** Pose le bois sur la lettre ; un fond a ses marges, qui écraseraient celles de la lettre. */
+private fun habiller(lettre: TextView, fond: android.graphics.drawable.Drawable) {
+    val bas = lettre.paddingBottom
+    lettre.background = fond
+    lettre.setPadding(0, 0, 0, bas)
+}
+
 /**
- * Adaptateur pour afficher les lettres mélangées
+ * Adaptateur pour afficher les lettres mélangées. La tuile de bois est la
+ * lettre elle-même, et non son cadre : [brancher] la reçoit avec sa place
+ * pour qu'on puisse la prendre et la glisser.
  */
 class ScrambledLettersAdapter(
     private val context: Context,
-    private var letters: List<Char>
+    private var letters: List<Char>,
+    private val brancher: (TextView, Int) -> Unit = { _, _ -> }
 ) : BaseAdapter() {
     
     private val selectedPositions = mutableSetOf<Int>()
@@ -78,10 +93,11 @@ class ScrambledLettersAdapter(
             cadre.contentDescription = null
         } else {
             // Une tuile de bois, encre brune (8,02:1), un peu de travers.
-            cadre.background = TableDeJeu.bois(context)
+            habiller(lettre, TableDeJeu.bois(context))
             lettre.text = letters[position].toString().uppercase()
             lettre.setTextColor(Color.parseColor(TableDeJeu.ENCRE_BOIS))
-            cadre.rotation = PENTES[position % PENTES.size]
+            lettre.rotation = penteDe(position)
+            brancher(lettre, position)
         }
         return cadre
     }
@@ -110,7 +126,9 @@ class AnswerLettersAdapter(
     private val context: Context,
     private var letters: List<Char?>,
     /** Les cases dont la lettre est donnée d'avance : gravée dans son creux, elle ne se retire pas. */
-    private val donnees: Set<Int> = emptySet()
+    private val donnees: Set<Int> = emptySet(),
+    /** Reçoit chaque tuile posée par le joueur, avec sa case, pour la rendre glissable. */
+    private val brancher: (TextView, Int) -> Unit = { _, _ -> }
 ) : BaseAdapter() {
 
     /** Le mot est trouvé (71.4.0) : les tuiles posées passent au vert pâle. */
@@ -144,9 +162,10 @@ class AnswerLettersAdapter(
             }
             // Posée par le joueur : la tuile de bois, droite cette fois.
             letter != null -> {
-                cadre.background = TableDeJeu.bois(context)
+                habiller(lettre, TableDeJeu.bois(context))
                 lettre.text = letter.toString().uppercase()
                 lettre.setTextColor(Color.parseColor(TableDeJeu.ENCRE_BOIS))
+                brancher(lettre, position)
             }
             else -> cadre.background = TableDeJeu.creux(context)
         }

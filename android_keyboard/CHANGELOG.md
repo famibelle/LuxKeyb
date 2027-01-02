@@ -9,6 +9,33 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [85.0.0] - 2027-01-02
+
+### ✨ Nouveautés
+
+- **Une goutte pour chaque mot trouvé, dans tous les jeux** : une goutte bleue quitte le mot et tombe dans le petit tube, en haut de l'écran. Le bleu clair montre les points que vous aurez en finissant la partie. Dans Wuertlück, Zuelwuert et Ouerwuert, la goutte ne part que si vous trouvez du premier coup.
+- **Vos points se comptent goutte à goutte** : à la fin de chaque partie, ils tombent un à un dans la jauge, et vous lisez combien il en manque avant votre prochaine carte rare.
+- **Touchez un mot, sa traduction s'éclaire** : une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans la traduction. Touchez un mot français, et le mot luxembourgeois s'éclaire à son tour. Les mots se répondent quand l'application est en français, en luxembourgeois ou en portugais.
+- **Ouerwuert s'adapte à votre niveau** : en Facile, lisez les mots et affichez la traduction avant de jouer. En Normal, les mots apparaissent quand la voix commence. En Difficile, un mot de plus se glisse parmi les autres : à vous de ne pas le poser.
+
+### ✨ Améliorations
+
+- **Une carte partagée arrive bien présentée** : votre e-mail a déjà son objet, « Ma carte luxembourgeoise : weiderhin », et l'image porte le nom du mot.
+- **Un lien court pour inviter vos proches** : l'adresse luxkeyb.lu/carte mène droit au clavier sur Google Play.
+- **Un voyage plus doux pour commencer** : Kräizwuert, où l'on écrit les mots de mémoire, n'arrive plus qu'au niveau 23 du voyage. Le niveau 2 est maintenant une partie de Wuertplaz, qui se joue sans connaître un mot de luxembourgeois.
+- **Ouerwuert entre dans le voyage** : dès le niveau 7, des phrases à écouter et à remettre dans l'ordre. Sans connexion, la traduction remplace le son.
+- **Ouerwuert se joue aussi en glissant** : faites glisser un mot du doigt jusqu'à la place de votre choix. Glissé sur un mot déjà posé, il prend sa place. Toucher les mots un à un marche toujours.
+- **Le son d'Ouerwuert se charge sous vos yeux** : après un toucher sur « Écouter la phrase », le bouton se remplit jusqu'à ce que le son soit prêt.
+- **La phrase suivante arrive toute seule** : après une phrase trouvée dans Ouerwuert, vous avez 20 secondes pour la relire. Toucher un mot ou réécouter la phrase relance le compte.
+- **Dans Wuertmix, les lettres se glissent aussi** : faites glisser une lettre du doigt jusqu'à la case de votre choix. Une lettre déjà posée, glissée sur une autre, échange sa place avec elle. Toucher les lettres une à une marche toujours.
+- **Écoutez le mot à trouver dans Wuertmix** : touchez 🔊 à côté du sens, et le mot se fait entendre. Il rapporte alors 50 points au lieu de 100, mais vous gardez votre série et gagnez sa carte. Une fois le mot trouvé, l'écoute est gratuite.
+
+### 🐛 Corrections
+
+- **« weiderhin » se traduit par « toujours, encore »** : « toujours » tout seul pouvait se lire « tout le temps ».
+- **L'aide montre la bonne icône** : sur l'image de l'écran « Clavier à l'écran », vous retrouvez le « Ë » de votre téléphone.
+- **Des phrases pour tous les âges** : nous avons retiré de Wuertlück et d'Ouerwuert des phrases qui n'avaient pas leur place dans un jeu, et corrigé plusieurs traductions.
+
 ## [84.6.0] - 2027-01-01
 
 ### ✨ Améliorations

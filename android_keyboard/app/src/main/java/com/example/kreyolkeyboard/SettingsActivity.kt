@@ -7368,6 +7368,13 @@ class SettingsActivity : AppCompatActivity() {
         private lateinit var btnSkip: Button
         private lateinit var btnHint: Button
         private lateinit var btnClear: Button
+        /** Le 🔊 du mot cherché : une aide payante, libre une fois le mot trouvé. */
+        private lateinit var btnEcouter: Button
+        /** L'article du LOD dont le son dit le mot en cours, ou `null` (une expression n'en a pas). */
+        private var sonDuMot: String? = null
+        /** Y a-t-il un réseau ? Suivi tant que l'écran est là, pour le 🔊. */
+        private var reseau: com.example.kreyolkeyboard.stt.ReseauDictee? = null
+        private var enLigne = true
         /** Une perle par mot de la manche (71.4.0, comme Zuelwuert). */
         private lateinit var perles: com.example.kreyolkeyboard.table.Perles
         /** Le bleu de Wuertmix. */
@@ -7376,6 +7383,8 @@ class SettingsActivity : AppCompatActivity() {
         private var avance: Runnable? = null
         /** La réponse fausse se secoue : les gestes attendent qu'elle se vide. */
         private var enSecousse = false
+        /** La case de la réponse que vise la tuile tenue, cerclée de bleu. */
+        private var caseVisee: View? = null
         private lateinit var jaugeCombo: JaugeCombo
         private lateinit var ligneDifficulte: LinearLayout
         private var pastilleBonus: View? = null
@@ -7398,7 +7407,8 @@ class SettingsActivity : AppCompatActivity() {
             var currentWord: String = ""
             var scrambledLetters: List<Char> = listOf()
             val currentAnswer = mutableListOf<Char?>()
-            val selectedPositions = mutableListOf<Int>()
+            /** Pour chaque case remplie par le joueur, la place de sa lettre dans le mélange. */
+            val origines = mutableMapOf<Int, Int>()
             var gameWords: List<String> = listOf()
             var currentWordIndex = 0
             var wordsCorrect = 0
@@ -7419,6 +7429,8 @@ class SettingsActivity : AppCompatActivity() {
             val perles = mutableListOf<com.example.kreyolkeyboard.table.Perles.Etat>()
             /** Le mot en cours a connu un essai faux ou un indice. */
             var essaiSurMot = false
+            /** Le mot en cours a été écouté avant d'être trouvé : il vaut moins. */
+            var ecoute = false
             /** Les réponses complètes qui n'étaient pas le mot. */
             var ratees = 0
             var serieMax = 0
@@ -7439,7 +7451,7 @@ class SettingsActivity : AppCompatActivity() {
             get() = memoire.scrambledLetters
             set(valeur) { memoire.scrambledLetters = valeur }
         private val currentAnswer get() = memoire.currentAnswer
-        private val selectedPositions get() = memoire.selectedPositions
+        private val origines get() = memoire.origines
         private var gameWords: List<String>
             get() = memoire.gameWords
             set(valeur) { memoire.gameWords = valeur }
@@ -7498,6 +7510,8 @@ class SettingsActivity : AppCompatActivity() {
                     )
                     orientation = LinearLayout.VERTICAL
                     setPadding(dp(16f), dp(4f), dp(16f), dp(16f))
+                    // Une lettre glissée peut sortir du tapis sans être rognée.
+                    clipChildren = false
 
                     // L'en-tête commun : jusqu'ici Wuertmix n'avait que son
                     // score en titre.
@@ -7565,6 +7579,8 @@ class SettingsActivity : AppCompatActivity() {
                             LinearLayout.LayoutParams.WRAP_CONTENT
                         ).apply { bottomMargin = dp(12f) }
                         TableDeJeu.poserTapis(this, bleu)
+                        clipChildren = false
+                        clipToPadding = false
                         // Un mot trouvé, un toucher sur le tapis appelle le suivant.
                         setOnClickListener { passer() }
 
@@ -7573,10 +7589,6 @@ class SettingsActivity : AppCompatActivity() {
                         // consigne elle-même : sans elle, remettre des lettres
                         // dans l'ordre se joue par permutations, pas par le sens.
                         tvTranslation = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { bottomMargin = dp(14f) }
                             textSize = 18f
                             setTextColor(Color.parseColor(TableDeJeu.ENCRE))
                             setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
@@ -7587,7 +7599,33 @@ class SettingsActivity : AppCompatActivity() {
                             elevation = dp(1f).toFloat()
                             visibility = View.GONE
                         }
-                        addView(tvTranslation)
+                        btnEcouter = TableDeJeu.boutonJoker(activity).apply {
+                            minWidth = dp(48f)
+                            minimumWidth = dp(48f)
+                            visibility = View.GONE
+                            setOnClickListener { ecouterLeMot() }
+                        }
+                        // La bulle à gauche, le 🔊 au bout de la ligne ; la
+                        // hauteur ne change pas quand il paraît ou s'en va.
+                        addView(LinearLayout(activity).apply {
+                            orientation = LinearLayout.HORIZONTAL
+                            gravity = Gravity.CENTER_VERTICAL
+                            minimumHeight = dp(48f)
+                            clipChildren = false
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { bottomMargin = dp(10f) }
+                            addView(FrameLayout(activity).apply {
+                                clipChildren = false
+                                addView(tvTranslation, FrameLayout.LayoutParams(
+                                    FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT
+                                ))
+                            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+                            addView(btnEcouter, LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                            ).apply { marginStart = dp(8f) })
+                        })
 
                         // La réponse : des creux, les lettres données d'avance gravées dedans.
                         gridAnswer = GridView(activity).apply {
@@ -7600,6 +7638,8 @@ class SettingsActivity : AppCompatActivity() {
                             horizontalSpacing = dp(6f)
                             stretchMode = GridView.STRETCH_COLUMN_WIDTH
                             gravity = Gravity.CENTER
+                            clipChildren = false
+                            clipToPadding = false
                             contentDescription = sansDeuxPoints(getString(R.string.sa_ta_reponse))
                             setOnItemClickListener { _, _, position, _ ->
                                 val index = caractereSous(position)
@@ -7631,12 +7671,12 @@ class SettingsActivity : AppCompatActivity() {
                             stretchMode = GridView.NO_STRETCH
                             columnWidth = dp(52f)
                             gravity = Gravity.CENTER
+                            clipChildren = false
+                            clipToPadding = false
                             contentDescription = sansDeuxPoints(getString(R.string.sa_lettres_disponibles))
-                            setOnItemClickListener { _, _, position, _ ->
-                                if (!selectedPositions.contains(position)) {
-                                    addLetterToAnswer(position)
-                                }
-                            }
+                            // Le doigt passe par la tuile elle-même ([rendreGlissable]) ;
+                            // ce clic sert à TalkBack et au clavier.
+                            setOnItemClickListener { _, _, position, _ -> addLetterToAnswer(position) }
                         }
                         addView(gridScrambled)
 
@@ -7720,6 +7760,7 @@ class SettingsActivity : AppCompatActivity() {
             memoire.serieMax = 0
             memoire.trouve = false
             memoire.essaiSurMot = false
+            memoire.ecoute = false
             memoire.perles.clear()
             annulerAvance()
             enSecousse = false
@@ -7746,6 +7787,8 @@ class SettingsActivity : AppCompatActivity() {
         }
         
         private fun loadNextWord() {
+            // Le son du mot précédent ne déborde pas sur celui-ci.
+            com.example.kreyolkeyboard.carnet.FicheComplete.couperLeSon()
             if (currentWordIndex >= gameWords.size) {
                 endGame()
                 return
@@ -7754,13 +7797,14 @@ class SettingsActivity : AppCompatActivity() {
             currentWord = gameWords[currentWordIndex]
             memoire.trouve = false
             memoire.essaiSurMot = false
+            memoire.ecoute = false
 
             // Les cases données d'avance (la première et la dernière lettre,
             // l'espace et la ponctuation d'une expression) sont posées ; le
             // reste des lettres est mélangé. Voir [MiseEnPage].
             val fixes = com.example.kreyolkeyboard.wordscramble.MiseEnPage.fixes(currentWord)
             currentAnswer.clear()
-            selectedPositions.clear()
+            origines.clear()
             currentWord.forEachIndexed { i, c -> currentAnswer.add(if (i in fixes) c else null) }
             val aMelanger = currentWord.filterIndexed { i, _ -> i !in fixes }
             scrambledLetters = com.example.kreyolkeyboard.wordscramble.WordScrambleData.scrambleWord(aMelanger)
@@ -7785,14 +7829,28 @@ class SettingsActivity : AppCompatActivity() {
 
         /** Montre le mot en cours dans l'état où il est. */
         private fun afficherMot() {
-            scrambledAdapter = com.example.kreyolkeyboard.wordscramble.ScrambledLettersAdapter(requireContext(), scrambledLetters)
+            scrambledAdapter = com.example.kreyolkeyboard.wordscramble.ScrambledLettersAdapter(requireContext(), scrambledLetters) { tuile, position ->
+                rendreGlissable(
+                    tuile, gridScrambled, com.example.kreyolkeyboard.wordscramble.penteDe(position),
+                    toucher = { addLetterToAnswer(position) },
+                    poser = { index -> placerLettre(position, index) }
+                )
+            }
             val (cases, colonnes) = com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord)
-            answerAdapter = com.example.kreyolkeyboard.wordscramble.AnswerLettersAdapter(requireContext(), reponseAffichee(), casesDonnees())
+            answerAdapter = com.example.kreyolkeyboard.wordscramble.AnswerLettersAdapter(requireContext(), reponseAffichee(), casesDonnees()) { tuile, position ->
+                val depart = caractereSous(position)
+                rendreGlissable(
+                    tuile, gridAnswer, 0f,
+                    toucher = { removeLetterFromAnswer(depart) },
+                    poser = { index -> deplacerLettre(depart, index) },
+                    dehors = { removeLetterFromAnswer(depart) }
+                )
+            }
                 .also { it.juste = memoire.trouve }
             
             gridScrambled.adapter = scrambledAdapter
             gridAnswer.adapter = answerAdapter
-            selectedPositions.forEach { scrambledAdapter?.markAsSelected(it) }
+            origines.values.forEach { scrambledAdapter?.markAsSelected(it) }
             
             gridScrambled.numColumns = minOf(scrambledLetters.size, 5).coerceAtLeast(1)
             gridAnswer.numColumns = colonnes
@@ -7831,6 +7889,7 @@ class SettingsActivity : AppCompatActivity() {
             tvWordNumber.text = getString(R.string.sa_mot, currentWordIndex + 1, gameWords.size)
             tvScore.text = getString(R.string.sa_score, score)
             majPerles()
+            chercherLeSon()
 
             val glose = TranslationDictionary.traduire(requireContext(), currentWord)
             if (glose != null) {
@@ -7844,6 +7903,76 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         
+        /** Cherche l'enregistrement qui dit le mot en cours ; la table se lit hors du fil principal. */
+        private fun chercherLeSon() {
+            sonDuMot = null
+            majEcouter()
+            val ctx = context?.applicationContext ?: return
+            val vue = rootView ?: return
+            val mot = currentWord
+            Thread {
+                val article = com.example.kreyolkeyboard.carnet.SonDuMot.article(ctx, mot)
+                vue.post {
+                    if (isAdded && rootView === vue && currentWord == mot) {
+                        sonDuMot = article
+                        majEcouter()
+                    }
+                }
+            }.start()
+        }
+
+        /**
+         * Le 🔊 du mot : son prix tant qu'il n'est pas payé, puis le seul
+         * haut-parleur. Sans réseau, un mot jamais écouté ne peut pas se
+         * lire : pas de bouton.
+         */
+        private fun majEcouter() {
+            val ctx = context ?: return
+            val son = sonDuMot
+            val possible = son != null &&
+                (enLigne || com.example.kreyolkeyboard.carnet.FicheComplete.motGarde(ctx, son))
+            btnEcouter.visibility = if (possible) View.VISIBLE else View.GONE
+            if (!possible) return
+            val payant = !memoire.trouve && !memoire.ecoute
+            btnEcouter.text = if (payant) getString(R.string.wuertmix_ecouter_prix, POINTS_MOT - POINTS_MOT_ECOUTE) else "🔊"
+            btnEcouter.contentDescription =
+                if (payant) getString(R.string.wuertmix_ecouter_prix_dit, POINTS_MOT_ECOUTE, POINTS_MOT)
+                else getString(R.string.fiche_ecouter)
+            btnEcouter.alpha = 1f
+            TableDeJeu.peindreJoker(btnEcouter, true, couleurJeu)
+        }
+
+        /**
+         * Le 🔊 touché. Le mot se paie quand son enregistrement commence, et
+         * pas au toucher : une écoute qui échoue ne coûte rien. Une fois le
+         * mot trouvé, l'écoute est libre et le suivant attend qu'elle parte.
+         */
+        private fun ecouterLeMot() {
+            val ctx = context ?: return
+            val son = sonDuMot ?: return
+            val manche = gameWords
+            val rang = currentWordIndex
+            if (memoire.trouve) annulerAvance()
+            val suite = {
+                if (isAdded && rootView != null && gameWords === manche && currentWordIndex == rang) {
+                    if (memoire.trouve) programmerAvance()
+                    true
+                } else false
+            }
+            com.example.kreyolkeyboard.carnet.FicheComplete.jouerMot(
+                ctx, son, btnEcouter,
+                surDebut = {
+                    if (suite() && !memoire.trouve && !memoire.ecoute) {
+                        memoire.ecoute = true
+                        // Comme avec un indice, la perle dira que le mot a été aidé.
+                        memoire.essaiSurMot = true
+                        majEcouter()
+                    }
+                },
+                surEchec = { suite() }
+            )
+        }
+
         /**
          * La réponse telle que la grille la montre : une case par caractère
          * affiché, un blanc pour finir la rangée d'un mot court. L'espace d'une
@@ -7866,6 +7995,8 @@ class SettingsActivity : AppCompatActivity() {
         /** Les règles, derrière le « ? » de l'en-tête. */
         private fun texteDesRegles(): String =
             getString(R.string.wuertmix_regle) +
+                "\n\n" + getString(R.string.wuertmix_glisser_regle) +
+                "\n\n" + getString(R.string.wuertmix_ecouter_regle, POINTS_MOT_ECOUTE, POINTS_MOT) +
                 "\n\n" + getString(R.string.niveaux_regle) +
                 "\n\n" + getString(R.string.combo_regle_mots) +
                 "\n\n" + getString(R.string.bonus_regle_mots) +
@@ -7875,47 +8006,150 @@ class SettingsActivity : AppCompatActivity() {
         private fun caractereSous(position: Int): Int =
             com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord).first.getOrElse(position) { -1 }
 
+        /** Une lettre du mélange touchée : elle va dans la première case libre. */
         private fun addLetterToAnswer(position: Int) {
-            if (memoire.trouve || enSecousse) return
-            val emptyIndex = currentAnswer.indexOfFirst { it == null }
-            if (emptyIndex != -1) {
-                currentAnswer[emptyIndex] = scrambledLetters[position]
-                selectedPositions.add(position)
-                
-                scrambledAdapter?.markAsSelected(position)
-                answerAdapter?.updateLetters(reponseAffichee())
-                view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
-                
-                // La dernière lettre posée, le mot se vérifie seul (71.4.0).
-                if (currentAnswer.all { it != null }) validateAnswer()
-            }
+            val libre = currentAnswer.indexOfFirst { it == null }
+            if (libre != -1) placerLettre(position, libre)
         }
-        
+
         /**
-         * Retire la lettre posée au caractère [index] du mot. Les lettres
-         * posées après elle avancent d'une case libre ; les cases données
-         * d'avance ne bougent pas. Avant 2026-10-31 la réponse entière se
-         * tassait, dernière lettre d'avance comprise, et le retrait renvoyait
-         * au mélange une autre lettre que celle touchée.
+         * Pose la lettre [position] du mélange dans la case du caractère
+         * [index]. Une lettre qui s'y trouvait déjà retourne au mélange.
+         */
+        private fun placerLettre(position: Int, index: Int) {
+            if (memoire.trouve || enSecousse || position in origines.values) return
+            if (!caseLibreDeJeu(index)) return
+            currentAnswer[index] = scrambledLetters[position]
+            origines[index] = position
+            apresDeplacement()
+            // La dernière lettre posée, le mot se vérifie seul (71.4.0).
+            if (currentAnswer.all { it != null }) validateAnswer()
+        }
+
+        /** Change une lettre posée de case ; si l'autre est prise, les deux s'échangent. */
+        private fun deplacerLettre(de: Int, vers: Int) {
+            if (memoire.trouve || enSecousse || !caseLibreDeJeu(vers)) return
+            val origine = origines.remove(de) ?: return
+            val autre = origines.remove(vers)
+            origines[vers] = origine
+            if (autre != null) origines[de] = autre
+            currentAnswer[vers] = scrambledLetters[origine]
+            currentAnswer[de] = autre?.let { scrambledLetters[it] }
+            apresDeplacement()
+        }
+
+        /**
+         * Retire la lettre posée au caractère [index] du mot : sa case reste
+         * vide, les autres lettres ne bougent pas, puisque le joueur a pu
+         * choisir leur place en les glissant.
          */
         private fun removeLetterFromAnswer(index: Int) {
-            if (memoire.trouve || enSecousse) return
-            val fixes = com.example.kreyolkeyboard.wordscramble.MiseEnPage.fixes(currentWord)
-            if (index !in currentAnswer.indices || index in fixes || currentAnswer[index] == null) return
-            val libres = currentAnswer.indices.filter { it !in fixes }
-            val rang = libres.indexOf(index)
-            val posees = libres.mapNotNull { currentAnswer[it] }.toMutableList()
-            posees.removeAt(rang)
-            if (rang < selectedPositions.size) selectedPositions.removeAt(rang)
-            libres.forEachIndexed { k, i -> currentAnswer[i] = posees.getOrNull(k) }
+            if (memoire.trouve || enSecousse || origines.remove(index) == null) return
+            currentAnswer[index] = null
+            apresDeplacement()
+        }
 
+        /** La case du caractère [index] se joue : elle n'est pas donnée d'avance. */
+        private fun caseLibreDeJeu(index: Int): Boolean =
+            index in currentAnswer.indices &&
+                index !in com.example.kreyolkeyboard.wordscramble.MiseEnPage.fixes(currentWord)
+
+        /** Redessine les deux grilles après une lettre posée, déplacée ou retirée. */
+        private fun apresDeplacement() {
             scrambledAdapter?.clearSelections()
-            selectedPositions.forEach { scrambledAdapter?.markAsSelected(it) }
+            origines.values.forEach { scrambledAdapter?.markAsSelected(it) }
             answerAdapter?.updateLetters(reponseAffichee())
-            // Retirer une lettre est un effleurement, comme la poser.
             view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
         }
-        
+
+        /**
+         * Rend une lettre glissable, comme les tuiles de Wuertplaz : touchée,
+         * elle fait [toucher] ; lâchée sur une case à remplir, [poser] ; hors
+         * des cases, [dehors], ou elle revient à sa place. Sur une lettre
+         * donnée d'avance, elle se dandine et revient.
+         */
+        private fun rendreGlissable(
+            tuile: TextView, grille: GridView, pente: Float,
+            toucher: () -> Unit, poser: (Int) -> Unit, dehors: (() -> Unit)? = null
+        ) {
+            val cadre = tuile.parent as View
+            fun revenir(refusee: Boolean) {
+                val anime = !Pochette.animationsReduites(tuile.context)
+                // Le temps du retour, la tuile ne se reprend pas en vol.
+                tuile.isEnabled = false
+                val fin = { tuile.isEnabled = true; cadre.background = null }
+                if (refusee) com.example.kreyolkeyboard.table.Glisser.refuser(tuile, anime, pente, fin)
+                else com.example.kreyolkeyboard.table.Glisser.ramener(tuile, anime, pente, fin)
+            }
+            com.example.kreyolkeyboard.table.Glisser.brancherLibre(
+                tuile,
+                survol = { x, y ->
+                    viser(caseSousLeDoigt(x, y)?.takeIf { caseLibreDeJeu(caractereSous(it)) })
+                },
+                lacher = { x, y ->
+                    val case = caseSousLeDoigt(x, y)
+                    val index = case?.let { caractereSous(it) } ?: -1
+                    when {
+                        case == null -> if (dehors != null) dehors() else revenir(refusee = false)
+                        // Relâchée sur sa propre case : rien n'a bougé.
+                        grille === gridAnswer && grille.getChildAt(case) === cadre -> revenir(refusee = false)
+                        caseLibreDeJeu(index) -> poser(index)
+                        else -> revenir(refusee = true)
+                    }
+                },
+                toucher = toucher,
+                actif = { isAdded && !memoire.trouve && !enSecousse },
+                prise = {
+                    // Le creux apparaît sous la tuile qu'on soulève, et sa
+                    // grille passe devant l'autre et devant la bulle.
+                    cadre.background = TableDeJeu.creux(tuile.context)
+                    val d = resources.displayMetrics.density
+                    gridAnswer.translationZ = 0f
+                    gridScrambled.translationZ = 0f
+                    grille.translationZ = 2 * d
+                    // Dans la grille aussi : Z ne vaut qu'entre voisines.
+                    (0 until grille.childCount).forEach { grille.getChildAt(it).translationZ = 0f }
+                    cadre.translationZ = d
+                    view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
+                }
+            )
+            // Le clic reste à la grille, pour TalkBack et le clavier : une
+            // lettre cliquable serait un second arrêt dans chaque case.
+            tuile.setOnClickListener(null)
+            tuile.isClickable = false
+        }
+
+        /**
+         * La case de la réponse sous le doigt (coordonnées d'écran), ou
+         * `null`. Elle déborde de quelques dp : entre deux cases, la plus
+         * proche l'emporte.
+         */
+        private fun caseSousLeDoigt(x: Float, y: Float): Int? {
+            if (x.isNaN()) return null
+            val marge = 8 * resources.displayMetrics.density
+            val o = IntArray(2)
+            return (0 until gridAnswer.childCount).filter { caractereSous(it) >= 0 }.mapNotNull { i ->
+                val c = gridAnswer.getChildAt(i)
+                c.getLocationOnScreen(o)
+                val dx = x - (o[0] + c.width / 2f)
+                val dy = y - (o[1] + c.height / 2f)
+                if (kotlin.math.abs(dx) > c.width / 2f + marge || kotlin.math.abs(dy) > c.height / 2f + marge) null
+                else i to dx * dx + dy * dy
+            }.minByOrNull { it.second }?.first
+        }
+
+        /** Cercle la case visée de la réponse, et elle seule ; `null` n'en vise aucune. */
+        private fun viser(case: Int?) {
+            val vue = case?.let { gridAnswer.getChildAt(it) }
+            if (vue === caseVisee) return
+            caseVisee?.foreground = null
+            caseVisee = vue
+            vue?.foreground = GradientDrawable().apply {
+                cornerRadius = TableDeJeu.dp(vue.context, 8f).toFloat()
+                setStroke(TableDeJeu.dp(vue.context, 2.5f), couleurJeu)
+            }
+        }
+
         private fun validateAnswer() {
             if (memoire.trouve || enSecousse) return
             val answer = currentAnswer.filterNotNull().joinToString("")
@@ -7933,7 +8167,7 @@ class SettingsActivity : AppCompatActivity() {
                 return
             }
 
-            score += 100
+            score += if (memoire.ecoute) POINTS_MOT_ECOUTE else POINTS_MOT
             encarter(currentWord)
             wordsCorrect++
             val avant = combo.points
@@ -7959,6 +8193,7 @@ class SettingsActivity : AppCompatActivity() {
                 else com.example.kreyolkeyboard.table.Perles.Etat.JUSTE
             memoire.trouve = true
             answerAdapter?.juste = true
+            majEcouter()
             tvScore.text = getString(R.string.sa_score, score)
             majPerles()
             TranslationDictionary.traduire(requireContext(), currentWord)?.let {
@@ -8094,7 +8329,7 @@ class SettingsActivity : AppCompatActivity() {
                 val correctLetter = currentWord[firstEmpty]
                 
                 val posInScrambled = scrambledLetters.indices.firstOrNull { i ->
-                    scrambledLetters[i] == correctLetter && i !in selectedPositions
+                    scrambledLetters[i] == correctLetter && i !in origines.values
                 } ?: -1
                 
                 if (posInScrambled != -1) {
@@ -8112,7 +8347,7 @@ class SettingsActivity : AppCompatActivity() {
             if (memoire.trouve) return
             val fixes = com.example.kreyolkeyboard.wordscramble.MiseEnPage.fixes(currentWord)
             currentAnswer.clear()
-            selectedPositions.clear()
+            origines.clear()
             currentWord.forEachIndexed { i, c -> currentAnswer.add(if (i in fixes) c else null) }
             
             scrambledAdapter?.clearSelections()
@@ -8212,6 +8447,15 @@ class SettingsActivity : AppCompatActivity() {
          */
         private fun compterCombo(forme: String, juste: Boolean): Sensations.Geste {
             val ctx = context ?: return Sensations.Geste.ESSAI_RATE
+            // Trouvé à l'oreille, comme dans Wuertlück : un point, la série
+            // attend, et pas de bonus surprise.
+            if (juste && memoire.ecoute) {
+                combo = combo.apresEcoute()
+                memoire.annonces = listOf(getString(R.string.wuertmix_ecouter_compte))
+                jaugeCombo.montrer(combo, !Pochette.animationsReduites(ctx), memoire.annonces)
+                Fanfare.retirer(pastilleBonus)
+                return Sensations.Geste.MOT_TROUVE
+            }
             combo = combo.apres(juste)
             val anime = !Pochette.animationsReduites(ctx)
             val annonces = mutableListOf<String>()
@@ -8265,6 +8509,35 @@ class SettingsActivity : AppCompatActivity() {
             pochette = null
         }
         
+        // L'appli passe derrière une autre : le son se tait, et le mot trouvé
+        // attend le retour.
+        override fun onPause() {
+            super.onPause()
+            annulerAvance()
+            com.example.kreyolkeyboard.carnet.FicheComplete.couperLeSon()
+            reseau?.arreter()
+            reseau = null
+        }
+
+        override fun onResume() {
+            super.onResume()
+            // Le 🔊 suit le réseau sous les yeux du joueur, comme dans Wuertlück.
+            reseau = com.example.kreyolkeyboard.stt.ReseauDictee(requireContext()) {
+                enLigne = it
+                if (reseau != null && rootView != null) majEcouter()
+            }.also { enLigne = it.disponible(); it.ecouter() }
+            if (rootView != null) {
+                majEcouter()
+                if (memoire.trouve && currentWordIndex < gameWords.size) programmerAvance()
+            }
+        }
+
+        private companion object {
+            /** Ce que rapporte un mot trouvé, et un mot trouvé après l'avoir écouté. */
+            const val POINTS_MOT = 100
+            const val POINTS_MOT_ECOUTE = 50
+        }
+
         override fun onDestroyView() {
             super.onDestroyView()
             annulerAvance()

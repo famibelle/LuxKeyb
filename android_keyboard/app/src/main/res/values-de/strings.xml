@@ -1207,6 +1207,11 @@
     <string name="wuertplaz_glisser_regle">Sie können ein Wort auch mit dem Finger an seinen Platz ziehen: Die Stellen, an die es passt, leuchten unterwegs auf.</string>
     <string name="niveaux_regle">Die Stufen: Leicht nimmt vor allem die Wörter, die man zuerst lernt, Normal fügt Alltagswörter hinzu, Schwer mischt seltenere darunter.</string>
     <string name="wuertmix_regle">Bringen Sie die Buchstaben in die richtige Reihenfolge: Das Wort wird von selbst geprüft, sobald sein letzter Buchstabe liegt. Ist es nicht richtig, kehren die Buchstaben zurück, ohne Strafe, und man versucht es noch einmal. Das nächste Wort kommt von selbst; tippen Sie auf die Matte, um es früher zu holen.</string>
+    <string name="wuertmix_glisser_regle">Sie können einen Buchstaben auch mit dem Finger auf das gewünschte Feld ziehen, ihn auf ein anderes Feld verschieben oder ihn aus dem Wort herausziehen, um ihn zurückzulegen.</string>
+    <string name="wuertmix_ecouter_prix">🔊 -%1$d Pkt.</string>
+    <string name="wuertmix_ecouter_prix_dit">Anhören: Dieses Wort bringt dann %1$d statt %2$d Punkte</string>
+    <string name="wuertmix_ecouter_compte">🔊 Wort angehört: 1 Punkt</string>
+    <string name="wuertmix_ecouter_regle">Anhören: 🔊 spricht das gesuchte Wort vor. Dieses Wort bringt dann %1$d statt %2$d Punkte und 1 Combo-Punkt, ohne Überraschungsbonus. Ihre Serie bleibt, wo sie ist, und die Karte gewinnen Sie trotzdem. Hören Sie es danach so oft an, wie Sie möchten. Sobald das Wort gefunden ist, kostet das Anhören nichts. Beim ersten Anhören eines Wortes ist eine Verbindung nötig, danach geht es auch ohne Netz. Für Ausdrücke gibt es keine Aufnahme.</string>
     <string name="wuertriet_indice_donne">💡 Das Wort beginnt mit %1$s.</string>
     <string name="wuertriet_indice_regle">Der Tipp: einer pro Runde. Er verrät den ersten Buchstaben des Wortes, grün bei den gespielten Buchstaben, und schreibt ihn an den Anfang der aktuellen Reihe.</string>
     <string name="chemin_titre">Meine Reise</string>
