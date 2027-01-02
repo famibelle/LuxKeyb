@@ -9,12 +9,13 @@ publie la version aussitôt.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
-| `10-jauge-gouttes` | `claude/upbeat-cray-4va064` | oui, français validé par Medhi | animée |
+| `10-jauge-gouttes` | `main` (5a019df3) | oui, français validé par Medhi | animée |
 | `30-partage-carte` | `main` (PR #42) | oui | animée |
-| `40-aide-icone` | `claude/modest-babbage-y8b863` | oui | sans |
+| `40-aide-icone` | `main` (54c12080) | oui | sans |
 | `50-voyage` | `main` (b819245b) | oui, français validé par Medhi | animée |
 | `55-ouerwuert-glisser` | `main` (PR #44) | oui, français validé par Medhi | animée |
 | `56-ouerwuert-mots-relies` | `main` (PR #45) | oui, français validé par Medhi | animée |
+| `57-ouerwuert-niveaux` | `main` (claude/eloquent-mendel-fl4fzi) | oui, français validé par Medhi | fixe |
 | `60-phrases` | `main` (589316fe, 18a7f4f8) | oui, français validé par Medhi | sans |
 | `70-wuertmix` | `claude/kind-johnson-v8bj12` | oui, à valider par Medhi | sans |
 
@@ -23,8 +24,8 @@ feux d'artifice (84.6.0) n'y sont pas : ils sont entrés dans `main` avec leur p
 carte y était déjà : ces versions le livrent sans l'annoncer, la fiche `30`
 l'annoncera.
 
-Restent à fusionner : `claude/upbeat-cray-4va064` et
-`claude/modest-babbage-y8b863`. Essayées ensemble, sans conflit, le 1er janvier 2027.
+Tout ce que décrit ce tableau est dans `main`. Une version publiée depuis `main`,
+même un simple correctif, livre donc l'ensemble.
 
 Numéro proposé : **85.0.0**. Une pièce commune à tous les jeux monte le premier
 nombre d'un cran, une seule fois, quel que soit le nombre de jeux touchés.
@@ -41,7 +42,7 @@ nombre d'un cran, une seule fois, quel que soit le nombre de jeux touchés.
 
 | Nouveauté | Où | Publication prévue par sa session |
 |---|---|---|
-| Plus d'ancien lion (échéance Google du 5 janvier) | `claude/modest-babbage-y8b863` | oui, à 3 h le 2 janvier |
+| Plus d'ancien lion (échéance Google du 5 janvier) | `main` (54c12080) | oui, à 3 h le 2 janvier |
 | Wuertmix : les expressions de plusieurs mots se lisent d'un coup d'œil | `claude/gallant-bell-k3gr0k`, démarre à 3 h le 2 janvier | non |
 
 - Supprimer la fiche `40` si la correction du lion sort à 3 h.

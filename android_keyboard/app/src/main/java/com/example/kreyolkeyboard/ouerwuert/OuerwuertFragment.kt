@@ -76,6 +76,10 @@ class OuerwuertFragment : Fragment() {
         var ecoutee = false
         /** Le son de la phrase n'est pas venu : sa traduction le remplace. */
         var sonManque = false
+        /** Les mots de la phrase se sont montrés : ils ne se cachent plus. */
+        var motsVus = false
+        /** En facile, le joueur a demandé la traduction avant de finir. */
+        var traductionVue = false
         val etats = mutableListOf<Perles.Etat>()
         var combo = Combo.Etat()
         var serieMax = 0
@@ -117,6 +121,7 @@ class OuerwuertFragment : Fragment() {
     private lateinit var tvConsigne: TextView
     private lateinit var ligne: RangsDeMots
     private lateinit var panneauTraduction: LinearLayout
+    private lateinit var btnTraduction: Button
     private lateinit var tvLangue: TextView
     private lateinit var tvTraduction: TextView
     /** La traduction dont les mots se touchent ; [tvTraduction] sinon. */
@@ -140,6 +145,8 @@ class OuerwuertFragment : Fragment() {
     private var remplissage: ClipDrawable? = null
     /** La case que vise la tuile qu'on glisse, ou -1. */
     private var visee = -1
+    /** Les tuiles à l'écran montrent leur dos (voir [motsCaches]). */
+    private var surLeDos = false
 
     private val horloge = Handler(Looper.getMainLooper())
     private val tic = Runnable { battre() }
@@ -208,6 +215,10 @@ class OuerwuertFragment : Fragment() {
             setTextColor(Color.parseColor(TableDeJeu.ENCRE))
             setLineSpacing(0f, 1.15f)
         }
+        btnTraduction = TableDeJeu.boutonContour(ctx, getString(R.string.ouerwuert_voir_traduction), couleurJeu).apply {
+            visibility = View.GONE
+            setOnClickListener { memoire.traductionVue = true; peindreLeSon() }
+        }
         motsTraduits = RangsDeMots(ctx, 0, centre = false).apply {
             // Le premier mot s'aligne sur « En français » malgré sa marge.
             layoutParams = pleineLargeur().apply { marginStart = -dp(4f) }
@@ -232,6 +243,7 @@ class OuerwuertFragment : Fragment() {
             setPadding(dp(14f), dp(12f), dp(14f), dp(14f))
             addView(tvConsigne)
             addView(ligne, pleineLargeur())
+            addView(btnTraduction, pleineLargeur().apply { topMargin = dp(12f) })
             addView(panneauTraduction, pleineLargeur().apply { topMargin = dp(12f) })
         }
         tvMessage = TextView(ctx).apply {
@@ -384,6 +396,7 @@ class OuerwuertFragment : Fragment() {
             btnEcouter.visibility = View.GONE
             tvConsigne.text = getString(R.string.fuedem_illisible)
             panneauTraduction.visibility = View.GONE
+            btnTraduction.visibility = View.GONE
             ligne.removeAllViews()
             choix.removeAllViews()
             return
@@ -395,6 +408,8 @@ class OuerwuertFragment : Fragment() {
         memoire.chantier = Chantier(memoire.phrases[memoire.rang])
         memoire.ecoutee = false
         memoire.sonManque = false
+        memoire.motsVus = false
+        memoire.traductionVue = false
         memoire.annonces = emptyList()
         memoire.touche = null
         memoire.secondes = 0
@@ -420,6 +435,15 @@ class OuerwuertFragment : Fragment() {
     private fun sEntend(ctx: Context, p: Phrase) =
         !memoire.sonManque && (enLigne || FicheComplete.phraseGardee(ctx, p.son))
 
+    /**
+     * Après le niveau facile, on écoute avant de lire : les mots restent
+     * retournés jusqu'à ce que la voix commence. Une phrase qui ne peut pas
+     * s'entendre les montre tout de suite.
+     */
+    private fun motsCaches(ctx: Context, c: Chantier) =
+        memoire.difficulte != CrosswordDifficulty.FACILE && !memoire.motsVus && !memoire.ecoutee &&
+            !c.juste && sEntend(ctx, c.phrase)
+
     /** Redessine tout l'écran d'après la partie. */
     private fun peindre() {
         val ctx = context ?: return
@@ -436,6 +460,9 @@ class OuerwuertFragment : Fragment() {
             memoire.etats + List(total - memoire.etats.size) { Perles.Etat.A_VENIR },
             if (juste) -1 else memoire.rang
         )
+        val dosAvant = surLeDos
+        surLeDos = motsCaches(ctx, c)
+        if (!surLeDos) memoire.motsVus = true
         peindreLeSon()
 
         visee = -1
@@ -455,12 +482,20 @@ class OuerwuertFragment : Fragment() {
 
         choix.visibility = if (juste) View.GONE else View.VISIBLE
         choix.removeAllViews()
-        p.melange.forEach { tuile ->
-            choix.addView(tuileDeBois(ctx, p.mots[tuile]).apply {
+        if (surLeDos) p.tuiles.forEach { _ -> choix.addView(tuileRetournee(ctx)) }
+        else p.melange.forEach { tuile ->
+            choix.addView(tuileDeBois(ctx, p.tuiles[tuile]).apply {
                 // Sa place reste vide : les autres tuiles ne bougent pas sous le doigt.
                 visibility = if (tuile in c.posees) View.INVISIBLE else View.VISIBLE
                 glissable(this, tuile) { poser(tuile) }
             })
+        }
+
+        if (dosAvant && !surLeDos && !juste && anime(ctx)) (0 until choix.childCount).forEach { i ->
+            choix.getChildAt(i).apply {
+                scaleX = 0f
+                animate().scaleX(1f).setStartDelay(i * 40L).setDuration(180).start()
+            }
         }
 
         btnSuite.visibility = if (juste && !memoire.finie) View.VISIBLE else View.GONE
@@ -669,6 +704,8 @@ class OuerwuertFragment : Fragment() {
     private fun peindreLeSon() {
         val ctx = context ?: return
         val c = memoire.chantier ?: return
+        // La voix commence, ou ne viendra pas : les mots se retournent.
+        if (surLeDos && !motsCaches(ctx, c)) { peindre(); return }
         val entend = sEntend(ctx, c.phrase)
         btnEcouter.visibility = if (entend) View.VISIBLE else View.GONE
         val charge = chargement
@@ -686,9 +723,17 @@ class OuerwuertFragment : Fragment() {
             btnEcouter.background = pilule(if (plein) couleurJeu else Color.WHITE, contour = true)
         }
         btnEcouter.minimumHeight = dp(if (plein) 56f else 48f)
-        tvConsigne.text = getString(if (entend) R.string.ouerwuert_consigne else R.string.ouerwuert_consigne_sans_son)
+        tvConsigne.text = getString(when {
+            surLeDos -> R.string.ouerwuert_consigne_cachee
+            entend -> R.string.ouerwuert_consigne
+            else -> R.string.ouerwuert_consigne_sans_son
+        }) + if (c.phrase.intrus != null && !surLeDos) " " + getString(R.string.ouerwuert_mot_en_trop) else ""
         val traduction = c.phrase.traduction(getString(R.string.langue_traductions))
-        panneauTraduction.visibility = if (traduction != null && (c.juste || !entend)) View.VISIBLE else View.GONE
+        val traduite = traduction != null && (c.juste || !entend || memoire.traductionVue)
+        panneauTraduction.visibility = if (traduite) View.VISIBLE else View.GONE
+        btnTraduction.visibility =
+            if (traduction != null && !traduite && memoire.difficulte == CrosswordDifficulty.FACILE) View.VISIBLE
+            else View.GONE
         if (traduction != null) {
             tvLangue.setText(when (traduction.first) {
                 "de" -> R.string.pause_en_allemand
@@ -753,6 +798,20 @@ class OuerwuertFragment : Fragment() {
         setPadding(dp(12f), dp(4f), dp(12f), dp(7f))
     }
 
+    /** Un mot encore caché. Toutes de même largeur : la longueur du mot ne se devine pas. */
+    private fun tuileRetournee(ctx: Context) = tuileDeBois(ctx, "?").apply {
+        background = TableDeJeu.tuile(ctx, TableDeJeu.teinte(couleurJeu, 0.3f))
+        setTextColor(TableDeJeu.ombre(couleurJeu))
+        minWidth = dp(64f); minimumWidth = dp(64f)
+        setPadding(dp(12f), dp(4f), dp(12f), dp(7f))
+        contentDescription = getString(R.string.ouerwuert_mot_cache)
+        // Le son ne part que du bouton 🔊 : la tuile dit seulement où aller.
+        setOnClickListener {
+            tvMessage.setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+            tvMessage.text = getString(R.string.ouerwuert_ecoutez_d_abord)
+        }
+    }
+
     private fun caseVide(ctx: Context) = View(ctx).apply {
         layoutParams = ViewGroup.LayoutParams(dp(56f), dp(48f))
         background = TableDeJeu.creux(ctx)
@@ -760,7 +819,7 @@ class OuerwuertFragment : Fragment() {
     }
 
     private fun motPose(ctx: Context, c: Chantier, i: Int, tuile: Int, juste: Boolean): View {
-        val mot = c.phrase.mots[tuile]
+        val mot = c.phrase.tuiles[tuile]
         return tuileDeBois(ctx, mot).apply {
             when {
                 juste -> {
