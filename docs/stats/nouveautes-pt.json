@@ -1,9 +1,140 @@
 {
- "genere_le": "2027-01-01",
- "derniere_version": "84.6.0",
- "derniere_date": "2027-01-01",
+ "genere_le": "2027-01-02",
+ "derniere_version": "85.0.0",
+ "derniere_date": "2027-01-02",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "85.0.0",
+   "date": "2027-01-02",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Novidades",
+     "points": [
+      {
+       "titre": "Uma gota por cada palavra encontrada, em todos os jogos",
+       "texte": "Uma gota azul sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo. No Wuertlück, no Zuelwuert e no Ouerwuert, a gota só cai se acertar à primeira."
+      },
+      {
+       "titre": "Os seus pontos contam-se gota a gota",
+       "texte": "No fim de cada jogo, caem um a um na barra, e pode ler quantos faltam para a sua próxima carta rara."
+      },
+      {
+       "titre": "Toque numa palavra e a tradução ilumina-se",
+       "texte": "Depois de encontrar a frase, toque numa palavra: a equivalente ilumina-se na tradução francesa, e vice-versa. Funciona quando a aplicação está em francês, luxemburguês ou português."
+      },
+      {
+       "titre": "O Ouerwuert adapta-se ao seu nível",
+       "texte": "No Fácil, leia as palavras e mostre a tradução antes de jogar. No Normal, as palavras aparecem quando a voz começa. No Difícil, há uma palavra a mais entre as outras: cabe-lhe a si deixá-la de lado."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "Uma carta partilhada chega bem apresentada",
+       "texte": "O seu e-mail já tem assunto, «A minha carta luxemburguesa: weiderhin», e a imagem tem o nome da palavra."
+      },
+      {
+       "titre": "Um link curto para convidar os seus",
+       "texte": "luxkeyb.lu/carte leva diretamente ao teclado no Google Play."
+      },
+      {
+       "titre": "Uma viagem mais suave no início",
+       "texte": "O Kräizwuert, em que se escrevem as palavras de memória, só aparece agora no nível 23 da viagem. O nível 2 passa a ser uma partida de Wuertplaz, que se joga sem saber uma palavra de luxemburguês."
+      },
+      {
+       "titre": "O Ouerwuert entra na viagem",
+       "texte": "A partir do nível 7, há frases para ouvir e pôr por ordem. Sem ligação, a tradução substitui o som."
+      },
+      {
+       "titre": "O Ouerwuert também se joga a arrastar",
+       "texte": "Arraste uma palavra com o dedo até ao lugar que quiser. Arrastada para cima de uma palavra já colocada, fica com o lugar dela. Tocar nas palavras uma a uma continua a funcionar."
+      },
+      {
+       "titre": "Veja o som a carregar no Ouerwuert",
+       "texte": "Depois de tocar em « Ouvir a frase », o botão vai-se enchendo até o som estar pronto."
+      },
+      {
+       "titre": "A frase seguinte chega sozinha",
+       "texte": "Depois de encontrar uma frase no Ouerwuert, tem 20 segundos para a reler. Tocar numa palavra ou voltar a ouvir a frase recomeça a contagem."
+      },
+      {
+       "titre": "No Wuertmix, as letras também se arrastam",
+       "texte": "Arraste uma letra com o dedo até à casa que quiser. Arrastada dentro da palavra para cima de outra letra, troca de lugar com ela. Tocar nas letras uma a uma continua a funcionar."
+      },
+      {
+       "titre": "Ouça a palavra a encontrar no Wuertmix",
+       "texte": "Toque em 🔊 ao lado do significado para ouvir a palavra. Ela dá então 50 pontos em vez de 100, mas mantém a sua série e ganha a carta. Depois de encontrar a palavra, ouvir é grátis."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "A tradução francesa de «weiderhin» está mais clara",
+       "texte": "Agora é «toujours, encore» (ainda). «Toujours» sozinho podia ler-se como «sempre»."
+      },
+      {
+       "titre": "A ajuda mostra o ícone certo",
+       "texte": "Na imagem da lista de teclados do telemóvel, vê agora o mesmo «Ë» que no seu telemóvel."
+      },
+      {
+       "titre": "Frases para todas as idades",
+       "texte": "Retirámos do Wuertlück e do Ouerwuert frases que não tinham lugar num jogo e corrigimos várias traduções francesas."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_goutte_tous_les_jeux.webp",
+     "alt": "Três jogos lado a lado, com o pequeno tubo no topo de cada ecrã. 1. Wuertlück: um dedo toca na palavra que falta, ela fica a verde na frase, e uma gota azul solta-se e sobe até ao tubo. 2. Wuertmix: as letras arrumam-se uma a uma, e a gota sai da palavra encontrada. 3. Wuertplaz: uma palavra é colocada na grelha, e cada palavra encontrada envia a sua gota. Com a última gota, o nível azul sobe em cada tubo.",
+     "legende": "Uma palavra encontrada, uma gota: aqui no Wuertlück, no Wuertmix e no Wuertplaz."
+    },
+    {
+     "image": "Screenshots/lux_partage_carte.webp",
+     "alt": "Animação em dois passos, com a aplicação em francês. 1. À esquerda, a carta «weiderhin» e o botão «📤 Partager» (Partilhar), tocado por um dedo. 2. À direita, abre-se uma mensagem nova, já preenchida: o assunto, a imagem weiderhin.png, depois o texto e o link luxkeyb.lu/carte. Um marcador amarelo passa sobre o assunto, a imagem e o link.",
+     "legende": "Assunto, imagem e link estão prontos: só falta enviar."
+    },
+    {
+     "image": "Screenshots/lux_voyage_ouerwuert.webp",
+     "alt": "Dois ecrãs «Mon voyage» (a minha viagem) lado a lado, com a aplicação em francês. 1. À esquerda, o nível 2, em Huelmes, com a ficha «Wuertplaz · Facile» (fácil). 2. À direita, o nível 7, em Iechternach: um dedo toca em «Jouer» (jogar), o Ouerwuert abre-se, as palavras colocam-se uma a uma e a frase «Am Hierscht falen d'Blieder vun de Beem.» fica verde, com a tradução francesa: no outono, as folhas caem das árvores. De volta ao mapa, uma placa indica que o nível 7 foi concluído, e o nível 8 está aberto.",
+     "legende": "À esquerda, o nível 2 joga-se com o Wuertplaz. À direita, o Ouerwuert espera por si no nível 7."
+    },
+    {
+     "image": "Screenshots/lux_ouerwuert_glisser.webp",
+     "alt": "Uma frase do Ouerwuert, com a aplicação em francês. Um dedo toca em «Écouter la phrase» (ouvir a frase) e o botão enche-se enquanto o som carrega. Depois, o dedo arrasta «falen» e «Hierscht» até ao seu lugar. Arrastada para cima de «falen», «Hierscht» troca de lugar com ela. Com todas as palavras colocadas, a frase «Am Hierscht falen d'Blieder vun de Beem.» fica verde, com a tradução francesa: no outono, as folhas caem das árvores.",
+     "legende": "Arraste uma palavra colocada para cima de outra: trocam de lugar."
+    },
+    {
+     "image": "Screenshots/lux_ouerwuert_mots_relies.webp",
+     "alt": "Ouerwuert, com a aplicação em francês, depois de encontrada a frase: «Hien huet vill Freed u senger Aarbecht.», e por baixo a tradução francesa, que significa: ele tem muito prazer no seu trabalho. Um dedo toca em «Freed», e «plaisir» (prazer) ilumina-se. Toca em «beaucoup», e «vill» (muito) ilumina-se. Toca em «Aarbecht», e «travail» (trabalho) ilumina-se. O botão da frase seguinte enche-se aos poucos e conta para trás a partir de 20 segundos.",
+     "legende": "Toque numa palavra, e a equivalente ilumina-se na outra língua."
+    },
+    {
+     "image": "Screenshots/lux_ouerwuert_niveaux.webp",
+     "alt": "Três ecrãs do Ouerwuert lado a lado, em francês. 1. Fácil: as palavras leem-se nas suas peças de madeira, e a tradução, que significa «Hoje falamos do teu novo trabalho.», está por baixo dos lugares vazios. 2. Normal: sete peças verdes têm um ponto de interrogação, e a instrução diz que as palavras aparecem depois de ouvir a frase. 3. Difícil, depois de ouvir: oito palavras para sete lugares, entre elas «Kaffi» (café), a palavra a mais.",
+     "legende": "Fácil, Normal, Difícil: três maneiras de jogar."
+    }
+   ],
+   "image": "Screenshots/lux_goutte_tous_les_jeux.webp",
+   "image_alt": "Três jogos lado a lado, com o pequeno tubo no topo de cada ecrã. 1. Wuertlück: um dedo toca na palavra que falta, ela fica a verde na frase, e uma gota azul solta-se e sobe até ao tubo. 2. Wuertmix: as letras arrumam-se uma a uma, e a gota sai da palavra encontrada. 3. Wuertplaz: uma palavra é colocada na grelha, e cada palavra encontrada envia a sua gota. Com a última gota, o nível azul sobe em cada tubo.",
+   "image_legende": "Uma palavra encontrada, uma gota: aqui no Wuertlück, no Wuertmix e no Wuertplaz.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.0.0"
+  },
   {
    "version": "84.6.0",
    "date": "2027-01-01",
@@ -209,52 +340,6 @@
    "image_alt": "Três ecrãs do Ouerwuert lado a lado, em francês. 1. O botão «🔊 Ouvir a frase», sete lugares vazios e sete palavras em peças de madeira. 2. Todas as palavras estão colocadas; «haut» e «schwätzen», trocadas, estão a laranja, com a mensagem de que as palavras a laranja não estão no seu lugar. 3. A frase certa, «Mir schwätzen haut iwwer deng nei Aarbecht.», a verde, com a tradução em francês.",
    "image_legende": "O mesmo jogo, com o seu novo nome.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.1"
-  },
-  {
-   "version": "84.2.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "No mapa da sua viagem, o bútio mergulha",
-       "texte": "Quando se aproxima do nome de um lugar, fecha as asas e mergulha em direção à floresta. Um pouco mais adiante, volta a subir com fortes batidas de asas."
-      },
-      {
-       "titre": "Incline o telemóvel e o vento levanta-se",
-       "texte": "Para a esquerda ou para a direita, o bútio inclina-se sobre a asa e deixa-se levar. A andorinha e a borboleta também acompanham um pouco."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "Os outros animais desvanecem-se suavemente",
-       "texte": "Já não desaparecem de repente diante dos nomes dos lugares."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_buse_vent_8420.webp",
-     "alt": "Duas animações do mapa da viagem, lado a lado. 1. Perto de Ansebuerg, um bútio fecha as asas, fica mais pequeno e desaparece na floresta, e depois volta a subir um pouco mais adiante. 2. Perto de Mamer, um bútio inclina-se sobre a asa e deixa-se levar para a direita, depois para a esquerda.",
-     "legende": "À esquerda, o bútio mergulha e volta a subir. À direita, segue o vento quando se inclina o telemóvel."
-    }
-   ],
-   "image": "Screenshots/lux_buse_vent_8420.webp",
-   "image_alt": "Duas animações do mapa da viagem, lado a lado. 1. Perto de Ansebuerg, um bútio fecha as asas, fica mais pequeno e desaparece na floresta, e depois volta a subir um pouco mais adiante. 2. Perto de Mamer, um bútio inclina-se sobre a asa e deixa-se levar para a direita, depois para a esquerda.",
-   "image_legende": "À esquerda, o bútio mergulha e volta a subir. À direita, segue o vento quando se inclina o telemóvel.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.0"
   }
  ]
 }

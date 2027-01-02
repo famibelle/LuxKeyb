@@ -1,5 +1,122 @@
 {
   "_comment": "Deutsche Übersetzung von nouveautes.html, nach Version. Von Hand gepflegt: generate_nouveautes.py führt sie in stats/nouveautes-de.json zusammen. Jede Version folgt der französischen aus dem CHANGELOG: dieselben Abschnitte, dieselbe Anzahl Punkte, in derselben Reihenfolge; der Titel eines Abschnitts darf fehlen, wenn _sections ihn übersetzt. Eine Version, die hier fehlt oder nicht mehr die französische Form hat, erscheint auf Französisch mit einem Hinweis. Der Text ist HTML: < und & maskieren.",
+  "_sections": {
+    "Nouveautés": "Neu",
+    "Corrections": "Korrekturen",
+    "Changements": "Änderungen",
+    "Rapidité": "Geschwindigkeit",
+    "Confidentialité": "Datenschutz"
+  },
+  "85.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Neuheiten",
+        "points": [
+          {
+            "titre": "Ein Tropfen für jedes gefundene Wort, in allen Spielen",
+            "texte": "Ein blauer Tropfen löst sich vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden. In Wuertlück, Zuelwuert und Ouerwuert löst sich der Tropfen nur, wenn Sie es beim ersten Versuch schaffen."
+          },
+          {
+            "titre": "Ihre Punkte werden Tropfen für Tropfen gezählt",
+            "texte": "Am Ende jedes Spiels fallen sie einzeln in die Anzeige, und Sie lesen, wie viele noch bis zu Ihrer nächsten seltenen Karte fehlen."
+          },
+          {
+            "titre": "Tippen Sie auf ein Wort, und seine Übersetzung leuchtet auf",
+            "texte": "Haben Sie den Satz gefunden, tippen Sie auf ein Wort: Seine Entsprechung leuchtet in der französischen Übersetzung auf, und umgekehrt. Das geht, wenn die App auf Französisch, Luxemburgisch oder Portugiesisch eingestellt ist."
+          },
+          {
+            "titre": "Ouerwuert passt sich Ihrem Niveau an",
+            "texte": "Auf Leicht lesen Sie die Wörter und zeigen die Übersetzung an, bevor Sie spielen. Auf Normal erscheinen die Wörter, sobald die Stimme beginnt. Auf Schwer mischt sich ein Wort zu viel unter die anderen: Lassen Sie es liegen."
+          }
+        ]
+      },
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Eine geteilte Karte kommt schön an",
+            "texte": "Ihre E-Mail hat schon ihren Betreff, „Meine luxemburgische Karte: weiderhin“, und das Bild trägt den Namen des Wortes."
+          },
+          {
+            "titre": "Ein kurzer Link, um Ihre Lieben einzuladen",
+            "texte": "luxkeyb.lu/carte führt direkt zur Tastatur bei Google Play."
+          },
+          {
+            "titre": "Ein sanfterer Start in die Reise",
+            "texte": "Kräizwuert, bei dem man die Wörter aus dem Gedächtnis schreibt, kommt jetzt erst in Level 23 der Reise. Level 2 ist nun eine Partie Wuertplaz, die man spielen kann, ohne ein Wort Luxemburgisch zu kennen."
+          },
+          {
+            "titre": "Ouerwuert kommt in die Reise",
+            "texte": "Ab Level 7 gibt es Sätze zum Anhören und Ordnen. Ohne Verbindung ersetzt die Übersetzung den Ton."
+          },
+          {
+            "titre": "Ouerwuert spielt man jetzt auch durch Ziehen",
+            "texte": "Ziehen Sie ein Wort mit dem Finger an den gewünschten Platz. Auf ein schon gelegtes Wort gezogen, nimmt es dessen Platz ein. Die Wörter nacheinander anzutippen geht weiterhin."
+          },
+          {
+            "titre": "In Ouerwuert sehen Sie den Ton laden",
+            "texte": "Nach dem Tippen auf „Satz anhören“ füllt sich die Schaltfläche, bis der Ton bereit ist."
+          },
+          {
+            "titre": "Der nächste Satz kommt von selbst",
+            "texte": "Nach einem gefundenen Satz in Ouerwuert haben Sie 20 Sekunden, um ihn noch einmal zu lesen. Wenn Sie ein Wort antippen oder den Satz erneut anhören, beginnt die Zeit von vorn."
+          },
+          {
+            "titre": "In Wuertmix lassen sich die Buchstaben auch ziehen",
+            "texte": "Ziehen Sie einen Buchstaben mit dem Finger auf das gewünschte Feld. Im Wort auf einen anderen Buchstaben gezogen, tauscht er mit ihm den Platz. Die Buchstaben nacheinander anzutippen geht weiterhin."
+          },
+          {
+            "titre": "Hören Sie in Wuertmix das gesuchte Wort",
+            "texte": "Tippen Sie neben der Bedeutung auf 🔊, um das Wort zu hören. Es bringt dann 50 statt 100 Punkte, aber Ihre Serie bleibt und Sie gewinnen die Karte. Ist das Wort gefunden, kostet das Anhören nichts."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Die französische Übersetzung von „weiderhin“ ist klarer",
+            "texte": "Sie lautet jetzt „toujours, encore“ (weiterhin). „Toujours“ allein konnte man als „immer“ lesen."
+          },
+          {
+            "titre": "Die Hilfe zeigt das richtige Symbol",
+            "texte": "Auf dem Bild mit der Tastaturliste des Telefons sehen Sie jetzt dasselbe „Ë“ wie auf Ihrem Telefon."
+          },
+          {
+            "titre": "Sätze für jedes Alter",
+            "texte": "Wir haben aus Wuertlück und Ouerwuert Sätze entfernt, die nicht in ein Spiel gehören, und mehrere französische Übersetzungen korrigiert."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Drei Spiele nebeneinander, mit dem kleinen Rohr oben auf jedem Bildschirm. 1. Wuertlück: Ein Finger tippt auf das fehlende Wort, es setzt sich grün in den Satz, und ein blauer Tropfen löst sich und steigt zum Rohr. 2. Wuertmix: Die Buchstaben ordnen sich nacheinander, und der Tropfen löst sich vom gefundenen Wort. 3. Wuertplaz: Ein Wort wird ins Gitter gelegt, und jedes gefundene Wort schickt seinen Tropfen. Beim letzten Tropfen steigt der blaue Stand in jedem Rohr.",
+        "legende": "Ein Wort gefunden, ein Tropfen: hier in Wuertlück, Wuertmix und Wuertplaz."
+      },
+      {
+        "alt": "Animation in zwei Schritten, mit der App auf Französisch. 1. Links die Karte „weiderhin“ und die Schaltfläche „📤 Partager“ (Teilen), auf die ein Finger tippt. 2. Rechts öffnet sich eine neue, schon ausgefüllte Nachricht: der Betreff, das Bild weiderhin.png, dann der Text und der Link luxkeyb.lu/carte. Ein gelber Textmarker fährt über Betreff, Bild und Link.",
+        "legende": "Betreff, Bild und Link sind fertig, Sie müssen nur noch senden."
+      },
+      {
+        "alt": "Zwei Bildschirme „Mon voyage“ (meine Reise) nebeneinander, App auf Französisch. 1. Links Level 2, in Huelmes, mit der Karte „Wuertplaz · Facile“ (leicht). 2. Rechts Level 7, in Iechternach: Ein Finger tippt auf „Jouer“ (spielen), Ouerwuert öffnet sich, die Wörter werden nacheinander gelegt, und der Satz „Am Hierscht falen d'Blieder vun de Beem.“ wird grün, mit seiner französischen Übersetzung: Im Herbst fallen die Blätter von den Bäumen. Zurück auf der Karte meldet ein Schild, dass Level 7 geschafft ist, und Level 8 ist offen.",
+        "legende": "Links spielen Sie Level 2 mit Wuertplaz. Rechts erwartet Sie Ouerwuert in Level 7."
+      },
+      {
+        "alt": "Ein Satz in Ouerwuert, App auf Französisch. Ein Finger tippt auf „Écouter la phrase“ (Satz anhören), und die Schaltfläche füllt sich, während der Ton lädt. Dann zieht der Finger „falen“ und „Hierscht“ an ihren Platz. Auf „falen“ gezogen, tauscht „Hierscht“ mit ihm den Platz. Sind alle Wörter gelegt, wird der Satz „Am Hierscht falen d'Blieder vun de Beem.“ grün, mit seiner französischen Übersetzung: Im Herbst fallen die Blätter von den Bäumen.",
+        "legende": "Ziehen Sie ein gelegtes Wort auf ein anderes: Sie tauschen die Plätze."
+      },
+      {
+        "alt": "Ouerwuert, App auf Französisch, nachdem der Satz gefunden ist: „Hien huet vill Freed u senger Aarbecht.“, darunter die französische Übersetzung, auf Deutsch: Er hat viel Freude an seiner Arbeit. Ein Finger tippt auf „Freed“, und „plaisir“ (Freude) leuchtet auf. Er tippt auf „beaucoup“, und „vill“ (viel) leuchtet auf. Er tippt auf „Aarbecht“, und „travail“ (Arbeit) leuchtet auf. Die Taste für den nächsten Satz füllt sich nach und nach und zählt von 20 Sekunden herunter.",
+        "legende": "Tippen Sie auf ein Wort, und seine Entsprechung leuchtet in der anderen Sprache auf."
+      },
+      {
+        "alt": "Drei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Leicht: Die Wörter sind auf ihren Holzplättchen lesbar, und unter den leeren Plätzen steht die Übersetzung, auf Deutsch: Heute sprechen wir über deine neue Arbeit. 2. Normal: Sieben grüne Plättchen tragen ein Fragezeichen, und die Anweisung sagt, dass die Wörter nach dem Anhören erscheinen. 3. Schwer, nach dem Anhören: acht Wörter für sieben Plätze, darunter „Kaffi“ (Kaffee), das Wort zu viel.",
+        "legende": "Leicht, Normal, Schwer: drei Arten zu spielen."
+      }
+    ]
+  },
   "84.6.0": {
     "intro": "",
     "sections": [
@@ -3013,13 +3130,6 @@
         "legende": "Abgelegt ist die Karte nie ganz ruhig."
       }
     ]
-  },
-  "_sections": {
-    "Nouveautés": "Neu",
-    "Corrections": "Korrekturen",
-    "Changements": "Änderungen",
-    "Rapidité": "Geschwindigkeit",
-    "Confidentialité": "Datenschutz"
   },
   "45.0.1": {
     "intro": "",
