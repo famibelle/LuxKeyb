@@ -12,7 +12,7 @@ restent dans l'historique git, commit 88b47cd.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
-| `10-wuertmix-expressions` | `claude/gallant-bell-k3gr0k` (61fd2d90) | oui, français validé par Medhi | fixe, avant/après |
+| `10-wuertmix-expressions` | `main` (61fd2d90) | oui, français validé par Medhi | fixe, avant/après |
 
 À savoir :
 
@@ -24,8 +24,7 @@ restent dans l'historique git, commit 88b47cd.
 
 ## En attente
 
-- `claude/gallant-bell-k3gr0k` (61fd2d90) n'est pas encore dans `main`. À essayer
-  sur un vrai téléphone : des cases de 25 dp environ, et une grande police.
+- Expressions de Wuertmix : à essayer sur un vrai téléphone, des cases de 25 dp environ, et une grande police.
 - Proposé, sans réponse : au bilan, la fenêtre s'élargit pendant les confettis
   puis se resserre d'un coup (« Publication de la version 83.0.0 »).
 
