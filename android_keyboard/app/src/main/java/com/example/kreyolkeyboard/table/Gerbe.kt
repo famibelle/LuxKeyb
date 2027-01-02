@@ -424,6 +424,18 @@ object Gerbe {
             elevation = 14 * d
         }
 
+        /**
+         * Les paillettes prennent la taille de leur hôte, elles ne la lui
+         * dictent pas. Sans cela, une fenêtre qui s'ajuste à son contenu (le
+         * bilan) s'élargissait le temps de la pluie, puis se resserrait d'un
+         * coup : une vue nue réclame toute la place qu'on lui laisse. L'hôte
+         * remesure ensuite ses enfants à sa taille exacte.
+         */
+        override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+            fun cote(spec: Int) = if (MeasureSpec.getMode(spec) == MeasureSpec.EXACTLY) MeasureSpec.getSize(spec) else 0
+            setMeasuredDimension(cote(widthMeasureSpec), cote(heightMeasureSpec))
+        }
+
         override fun onDraw(canvas: Canvas) {
             val s = t * 0.85f
             val g = 520 * d * pesanteur
