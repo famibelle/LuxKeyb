@@ -152,7 +152,9 @@ class VueChemin(context: Context) : View(context) {
     private val betonClair = Color.parseColor("#EDEAE3")
     private val betonOmbre = Color.parseColor("#B3AFA5")
 
-    /** La voie du tram : ses traverses et ses rails. */
+    /** La voie du tram : son lit de pierre, ses traverses et ses rails. */
+    private val ballast = Color.parseColor("#CFC8BB")
+    private val ballastBord = Color.parseColor("#B5AEA2")
     private val traverse = Color.parseColor("#A68460")
     private val acier = Color.parseColor("#747C82")
 
@@ -226,6 +228,7 @@ class VueChemin(context: Context) : View(context) {
         Saisons.rafraichir()
         clairDeLune(nuit)
         dessinerForet(canvas)
+        dessinerBallast(canvas)
         dessinerSentier(canvas, e)
         dessinerPonts(canvas, e)
         dessinerRails(canvas)
@@ -260,7 +263,7 @@ class VueChemin(context: Context) : View(context) {
                 width / d, { xDuSentier(it * d) / d },
                 // Au pied du Grund, la rivière ne passe qu'une fois à chaque hauteur.
                 { y -> (0 until alzette.taille).minByOrNull { kotlin.math.abs(alzette.y(it) - y * d) }!!.let { alzette.x(it) / d } },
-                { x, y, r -> dansLEau(x * d, y * d, r * d) }
+                { x, y, r -> dansLEau(x * d, y * d, r * d) || surLesRails(x * d, y * d, r * d) }
             ).also { villeConnue = it }
         }
 
@@ -394,9 +397,14 @@ class VueChemin(context: Context) : View(context) {
     private var railsMesuresEn = 0L
 
     /**
-     * La voie du tram : la Rout Bréck, du premier jalon de la ville au
-     * suivant, et rien d'autre. Elle déborde de chaque bout de quoi ranger la
-     * rame entière sous le jalon, qui lui sert d'arrêt.
+     * La voie du tram : elle entre par le bord gauche, rejoint la route au
+     * premier jalon de la ville, passe la Rout Bréck et repart par le bord
+     * droit, vers le Kirchberg. Le propriétaire trouvait trop court un trajet
+     * d'un jalon à l'autre, et a choisi celui-ci (2027-01-02) plutôt que des
+     * rails sur toute la route, qui aurait eu l'air d'une voie ferrée.
+     *
+     * Elle déborde de l'écran de quoi y cacher la rame entière, et passe d'une
+     * direction à l'autre sous les jalons, où le coude ne se voit pas.
      */
     internal val rails: Fil
         get() {
@@ -405,20 +413,36 @@ class VueChemin(context: Context) : View(context) {
             railsMesuresEn = cle
             val px = ArrayList<Float>()
             val py = ArrayList<Float>()
-            var y = centreY(STAD_PREMIER) + rayon
-            while (y >= centreY(STAD_PREMIER + 1) - rayon) {
-                val x = xDuSentier(y)
-                // Sur une tablette la route part en biais : le débord se mesure
-                // le long d'elle, sans quoi la rame dépasserait du jalon.
-                val arret = if (y > centreY(STAD_PREMIER)) STAD_PREMIER else STAD_PREMIER + 1
-                val entre = y <= centreY(STAD_PREMIER) && y >= centreY(STAD_PREMIER + 1)
-                if (entre || hypot(x - centreX(arret), y - centreY(arret)) <= rayon - .5f * d) {
-                    px.add(x); py.add(y)
+            fun courbe(vararg c: Float) {
+                for (k in 0..60) {
+                    val t = k / 60f
+                    val u = 1f - t
+                    px.add(u * u * u * c[0] + 3 * u * u * t * c[2] + 3 * u * t * t * c[4] + t * t * t * c[6])
+                    py.add(u * u * u * c[1] + 3 * u * u * t * c[3] + 3 * u * t * t * c[5] + t * t * t * c[7])
                 }
+            }
+            val x0 = centreX(STAD_PREMIER)
+            val y0 = centreY(STAD_PREMIER)
+            val x1 = centreX(STAD_PREMIER + 1)
+            val y1 = centreY(STAD_PREMIER + 1)
+            val dehors = 50f * d
+            courbe(-dehors, y0 - 14f * d, x0 * .45f, y0 - 22f * d, x0 - 26f * d, y0 + 20f * d, x0, y0)
+            var y = y0 - d
+            while (y > y1) {
+                px.add(xDuSentier(y)); py.add(y)
                 y -= d
             }
+            courbe(x1, y1, x1 + 24f * d, y1 - 20f * d, (x1 + width) / 2f, y1 + 14f * d, width + dehors, y1 + 4f * d)
             return Fil.tendre(px, py, 2f * d).also { railsConnus = it }
         }
+
+    /** La voie tient entre ces deux hauteurs : ailleurs, inutile de la chercher. */
+    private fun presDesRails(y: Float, marge: Float) =
+        y < centreY(STAD_PREMIER) + 40f * d + marge && y > centreY(STAD_PREMIER + 1) - 40f * d - marge
+
+    /** Un rond de rayon [r] posé là toucherait-il la voie du tram ? */
+    internal fun surLesRails(x: Float, y: Float, r: Float): Boolean =
+        presDesRails(y, r) && rails.ecart(x, y) < r + 9f * d
 
     /** Un plan d'eau posé près d'un jalon : son indice, son rayon, son écart. */
     private class Lac(
@@ -617,15 +641,41 @@ class VueChemin(context: Context) : View(context) {
         }
     }
 
+    private fun voieEnVue(canvas: Canvas): Boolean = canvas.clipBounds.let {
+        it.top < centreY(STAD_PREMIER) + 40f * d && it.bottom > centreY(STAD_PREMIER + 1) - 40f * d
+    }
+
+    /** La voie, écartée de [lateral] de son milieu. */
+    private fun file(rails: Fil, lateral: Float): Path {
+        val p = FloatArray(4)
+        return Path().apply {
+            for (i in 0 until rails.taille) {
+                rails.lire(i * 2f * d, lateral, p)
+                if (i == 0) moveTo(p[0], p[1]) else lineTo(p[0], p[1])
+            }
+        }
+    }
+
+    /** Le lit de pierre de la voie, sous la route : il ne paraît que dans les prés. */
+    private fun dessinerBallast(canvas: Canvas) {
+        if (!voieEnVue(canvas)) return
+        val file = file(rails, 0f)
+        voie.color = ballastBord
+        voie.strokeWidth = 14f * d
+        canvas.drawPath(file, voie)
+        voie.color = ballast
+        voie.strokeWidth = 12f * d
+        canvas.drawPath(file, voie)
+    }
+
     /**
      * Les rails du tram, sur la terre et sur le tablier du pont : deux files
      * d'acier sur leurs traverses. Sans eux, la rame se lisait comme un bateau
      * passé par-dessus le pont (remarque du propriétaire, 2027-01-02).
      */
     private fun dessinerRails(canvas: Canvas) {
-        val vue = canvas.clipBounds
+        if (!voieEnVue(canvas)) return
         val rails = rails
-        if (rails.y(0) < vue.top || rails.y(rails.taille - 1) > vue.bottom) return
         val p = FloatArray(4)
         voie.color = traverse
         voie.strokeWidth = 1.6f * d
@@ -640,12 +690,7 @@ class VueChemin(context: Context) : View(context) {
         voie.color = acier
         voie.strokeWidth = 1.2f * d
         for (cote in -1..1 step 2) {
-            val file = Path()
-            for (i in 0 until rails.taille) {
-                rails.lire(i * 2f * d, cote * 2.7f * d, p)
-                if (i == 0) file.moveTo(p[0], p[1]) else file.lineTo(p[0], p[1])
-            }
-            canvas.drawPath(file, voie)
+            canvas.drawPath(file(rails, cote * 2.7f * d), voie)
         }
     }
 
@@ -875,7 +920,7 @@ class VueChemin(context: Context) : View(context) {
             // Le couloir du sentier reste dégagé : un houppier qui tombe
             // dessus efface la route et le nom du lieu avec elle.
             if (kotlin.math.abs(cx - xDuSentier(cy)) < r + sentier / 2 + 30f * d) continue
-            if (dansLEau(cx, cy, r)) continue
+            if (dansLEau(cx, cy, r) || surLesRails(cx, cy, r * 1.15f)) continue
             pose(cx, cy, r, k)
         }
     }
@@ -968,7 +1013,7 @@ class VueChemin(context: Context) : View(context) {
             if (y < haut - pas || y > bas + pas) continue
             if (alea(k, 842) > 0.58f) continue
             if (kotlin.math.abs(x - xDuSentier(y)) < r + 22f * d) continue
-            if (ville.occupe(x / d, y / d, r / d) || dansLEau(x, y, r)) continue
+            if (ville.occupe(x / d, y / d, r / d) || dansLEau(x, y, r) || surLesRails(x, y, r * 1.15f)) continue
             pose(x, y, r, k)
         }
     }
@@ -1041,9 +1086,10 @@ class VueChemin(context: Context) : View(context) {
     private fun foretY(i: Int, y: Float, rang: Int, rangs: Int, k: Int): Float =
         y - pas * ((rang + 0.1f + 0.8f * alea(i, 500 + k)) / rangs)
 
-    /** Ce qui ne se boise pas : le couloir du sentier et l'eau. */
+    /** Ce qui ne se boise pas : le couloir du sentier, l'eau et la voie du tram. */
     private fun degage(cx: Float, cy: Float, r: Float): Boolean =
-        kotlin.math.abs(cx - xDuSentier(cy)) < r + sentier / 2 + 14f * d || dansLEau(cx, cy, r)
+        kotlin.math.abs(cx - xDuSentier(cy)) < r + sentier / 2 + 14f * d ||
+            dansLEau(cx, cy, r) || surLesRails(cx, cy, r * 1.15f)
 
     /**
      * Le dessous du couvert : la teinte la plus sombre de la région, encore

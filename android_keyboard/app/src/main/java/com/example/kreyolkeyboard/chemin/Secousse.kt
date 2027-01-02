@@ -158,7 +158,8 @@ internal class Secousse(private val d: Float, private val volants: Volants) {
             if (y < haut || y > bas) continue
             val cote = if (j % 2 == 0) 1f else -1f
             val x = carte.xDuChemin(y) + cote * (12f + 11f * tirer(j, 3)) * d
-            if (carte.poseSurLaCarte(x, y) || carte.surLEau(x, y, 3f * d) || carte.surLaVille(x, y, 6f * d)) continue
+            if (carte.poseSurLaCarte(x, y) || carte.surLEau(x, y, 3f * d) ||
+                carte.surLesRails(x, y, 2f * d) || carte.surLaVille(x, y, 6f * d)) continue
             fleurs[j] = Fleur(
                 x, y, (4.2f + 1.8f * tirer(j, 5)) * d, j.mod(3),
                 -(0.6f + 1.3f * (bas - y) / (bas - haut) + 0.3f * tirer(j, 7))
