@@ -136,7 +136,7 @@ serait l'interface, pas la langue.
 ### 🏆 **Progression et jeux**
 - Huit niveaux, d'**Ufänger** à **Sproochemeeschter**, selon la part du dictionnaire employée
 - Carte de niveau partageable
-- Sept jeux de vocabulaire : **Wuertsich** (mots mêlés), **Wuertmix** (anagrammes), **Wuertriet** (six essais), **Wuertlück** (texte à trou), **Zuelwuert** (les nombres en toutes lettres), **Kräizwuert** (mots croisés) et **Wuertplaz** (mots à placer)
+- Neuf jeux de vocabulaire : **Wuertsich** (mots mêlés), **Wuertmix** (anagrammes), **Wuertriet** (six essais), **Wuertlück** (texte à trou), **Zuelwuert** (les nombres en toutes lettres), **Kräizwuert** (mots croisés), **Wuertplaz** (mots à placer), **Fuedem** (lettres en rond à relier d'un trait) et **Ouerwuert** (une phrase écoutée à remettre dans l'ordre)
 
 ### 🌍 **Dans votre langue**
 - L'application s'affiche en **français, allemand, anglais, portugais ou luxembourgeois**, selon la langue du téléphone (en anglais pour les autres langues)

@@ -315,11 +315,11 @@ T = [
         "de": '<div class="fact"><span class="num">Sprechen</span><span class="txt">Mikro antippen, Satz sagen, schon steht er da</span></div>',
         "en": '<div class="fact"><span class="num">Speak</span><span class="txt">tap the mic, say your sentence, there it is</span></div>',
         "pt": '<div class="fact"><span class="num">Fale</span><span class="txt">toque no microfone, diga a sua frase, e ela fica escrita</span></div>'}),
-    ('<div class="fact"><span class="num">Vous apprenez ?</span><span class="txt">7 jeux, un carnet de cartes et un dictionnaire vous attendent dans l\'appli</span></div>', {
-        "lb": '<div class="fact"><span class="num">Dir léiert?</span><span class="txt">7 Spiller, e Kaartecarnet an en Dictionnaire waarden an der App op Iech</span></div>',
-        "de": '<div class="fact"><span class="num">Sie lernen?</span><span class="txt">7 Spiele, ein Kartenheft und ein Wörterbuch warten in der App</span></div>',
-        "en": '<div class="fact"><span class="num">Learning?</span><span class="txt">7 games, a card deck and a dictionary are waiting in the app</span></div>',
-        "pt": '<div class="fact"><span class="num">Está a aprender?</span><span class="txt">7 jogos, um caderno de cartões e um dicionário esperam por si na app</span></div>'}),
+    ('<div class="fact"><span class="num">Vous apprenez ?</span><span class="txt">9 jeux, un carnet de cartes et un dictionnaire vous attendent dans l\'appli</span></div>', {
+        "lb": '<div class="fact"><span class="num">Dir léiert?</span><span class="txt">9 Spiller, e Kaartecarnet an en Dictionnaire waarden an der App op Iech</span></div>',
+        "de": '<div class="fact"><span class="num">Sie lernen?</span><span class="txt">9 Spiele, ein Kartenheft und ein Wörterbuch warten in der App</span></div>',
+        "en": '<div class="fact"><span class="num">Learning?</span><span class="txt">9 games, a card deck and a dictionary are waiting in the app</span></div>',
+        "pt": '<div class="fact"><span class="num">Está a aprender?</span><span class="txt">9 jogos, um caderno de cartões e um dicionário esperam por si na app</span></div>'}),
     ("<span>Flashez, installez, écrivez</span>", {
         "lb": "<span>Scannen, installéieren, schreiwen</span>", "de": "<span>Scannen, installieren, schreiben</span>",
         "en": "<span>Scan, install, write</span>", "pt": "<span>Aponte, instale, escreva</span>"}),
@@ -340,11 +340,11 @@ T = [
         "de": "<li><b>é, ë, ä, ö, ü direkt unter dem Finger.</b> Kein Akzentmenü mehr bei jedem Wort.</li>",
         "en": "<li><b>é, ë, ä, ö, ü at your fingertips.</b> No more accent menu for every word.</li>",
         "pt": "<li><b>é, ë, ä, ö, ü à mão.</b> Acabou o menu de acentos a cada palavra.</li>"}),
-    ("<li><b>Les mots que vous tapez font avancer votre carnet.</b> Sept jeux pour en gagner d'autres.</li>", {
-        "lb": "<li><b>Är Wierder fëllen Äre Carnet.</b> Siwe Spiller, fir der méi ze gewannen.</li>",
-        "de": "<li><b>Die Wörter, die Sie tippen, füllen Ihr Kartenheft.</b> Sieben Spiele, um weitere zu gewinnen.</li>",
-        "en": "<li><b>The words you type grow your card deck.</b> Seven games to win more.</li>",
-        "pt": "<li><b>As palavras que escreve fazem avançar o seu caderno.</b> Sete jogos para ganhar outras.</li>"}),
+    ("<li><b>Les mots que vous tapez font avancer votre carnet.</b> Neuf jeux pour en gagner d'autres.</li>", {
+        "lb": "<li><b>Är Wierder fëllen Äre Carnet.</b> Néng Spiller, fir der méi ze gewannen.</li>",
+        "de": "<li><b>Die Wörter, die Sie tippen, füllen Ihr Kartenheft.</b> Neun Spiele, um weitere zu gewinnen.</li>",
+        "en": "<li><b>The words you type grow your card deck.</b> Nine games to win more.</li>",
+        "pt": "<li><b>As palavras que escreve fazem avançar o seu caderno.</b> Nove jogos para ganhar outras.</li>"}),
     ('<p class="subtitle">📲 Flashez, installez, écrivez</p>', {
         "lb": '<p class="subtitle">📲 Scannen, installéieren, schreiwen</p>', "de": '<p class="subtitle">📲 Scannen, installieren, schreiben</p>',
         "en": '<p class="subtitle">📲 Scan, install, write</p>', "pt": '<p class="subtitle">📲 Aponte, instale, escreva</p>'}),
@@ -458,11 +458,11 @@ T = [
     ("<h2>Apprendre en tapant</h2>", {
         "lb": "<h2>Léieren, wärend Dir tippt</h2>", "de": "<h2>Lernen beim Tippen</h2>",
         "en": "<h2>Learn as you type</h2>", "pt": "<h2>Aprender a escrever</h2>"}),
-    ('<div class="bloc"><b>🎮 Sept jeux</b> mots mêlés, anagrammes, mot en six essais, phrase à trous, nombres, mots croisés, mots casés.</div>', {
-        "lb": '<div class="bloc"><b>🎮 Siwe Spiller</b> Wierder sichen, Anagrammen, e Wuert a sechs Versich, Lückesätz, Zuelen, Kräizwuerträtsel, Wierder placéieren.</div>',
-        "de": '<div class="bloc"><b>🎮 Sieben Spiele</b> Wortsuche, Anagramme, ein Wort in sechs Versuchen, Lückensätze, Zahlen, Kreuzworträtsel, Wörter einsetzen.</div>',
-        "en": '<div class="bloc"><b>🎮 Seven games</b> word search, anagrams, a word in six tries, fill-in-the-blanks, numbers, crosswords, word fill-ins.</div>',
-        "pt": '<div class="bloc"><b>🎮 Sete jogos</b> sopa de letras, anagramas, palavra em seis tentativas, frases com lacunas, números, palavras cruzadas, palavras encaixadas.</div>'}),
+    ('<div class="bloc"><b>🎮 Neuf jeux</b> mots mêlés, anagrammes, mot en six essais, phrase à trous, nombres, mots croisés, mots casés, lettres à relier, phrase à remettre en ordre.</div>', {
+        "lb": '<div class="bloc"><b>🎮 Néng Spiller</b> Wierder sichen, Anagrammen, e Wuert a sechs Versich, Lückesätz, Zuelen, Kräizwuerträtsel, Wierder placéieren, Buschtawe verbannen, Sätz zesummesetzen.</div>',
+        "de": '<div class="bloc"><b>🎮 Neun Spiele</b> Wortsuche, Anagramme, ein Wort in sechs Versuchen, Lückensätze, Zahlen, Kreuzworträtsel, Wörter einsetzen, Buchstaben verbinden, Sätze ordnen.</div>',
+        "en": '<div class="bloc"><b>🎮 Nine games</b> word search, anagrams, a word in six tries, fill-in-the-blanks, numbers, crosswords, word fill-ins, letter joining, sentence ordering.</div>',
+        "pt": '<div class="bloc"><b>🎮 Nove jogos</b> sopa de letras, anagramas, palavra em seis tentativas, frases com lacunas, números, palavras cruzadas, palavras encaixadas, letras a ligar, frases a ordenar.</div>'}),
     ('<div class="bloc"><b>🃏 Un carnet de cartes</b> chaque mot gagné devient une carte, et les mots que vous tapez la font avancer.</div>', {
         "lb": '<div class="bloc"><b>🃏 E Kaartecarnet</b> All gewonnent Wuert gëtt eng Kaart, an d\'Wierder, déi Dir tippt, brénge se weider.</div>',
         "de": '<div class="bloc"><b>🃏 Ein Kartenheft</b> jedes gewonnene Wort wird eine Karte, und die Wörter, die Sie tippen, bringen sie voran.</div>',

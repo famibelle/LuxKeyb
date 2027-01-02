@@ -188,13 +188,14 @@ tout seul.
 
 Chaque mot que vous employez fait avancer votre niveau, d'**Ufänger** à
 **Sproochemeeschter**, selon la part du dictionnaire que vous avez déjà
-utilisée. Sept jeux complètent le parcours : **Wuertsich** (mots mêlés),
+utilisée. Neuf jeux complètent le parcours : **Wuertsich** (mots mêlés),
 **Wuertmix** (mots mélangés), **Wuertriet**, où il faut deviner un mot de cinq
 lettres en six essais, **Wuertlück**, une phrase luxembourgeoise authentique à
 laquelle il manque un mot, **Zuelwuert**, où l'on écrit en toutes lettres les
 nombres de 0 à 100, seuls ou en résultat d'un calcul, **Kräizwuert**, des mots croisés dont les
-définitions sont en français, et **Wuertplaz**, une grille vide et une liste de
-mots à y caser.
+définitions sont en français, **Wuertplaz**, une grille vide et une liste de
+mots à y caser, **Fuedem**, où l'on relie d'un trait des lettres posées en rond,
+et **Ouerwuert**, une phrase à écouter puis à remettre dans l'ordre.
 
 <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:24px 0;">
   <figure style="margin:0;flex:1 1 160px;max-width:220px;text-align:center;">
@@ -221,7 +222,7 @@ mots à y caser.
 
 ### Les mots gagnés vous restent
 
-Un mot trouvé dans l'un des sept jeux ne disparaît pas avec la partie : il
+Un mot trouvé dans l'un des neuf jeux ne disparaît pas avec la partie : il
 devient une **carte** dans **Mäi Carnet**, et la fin de partie vous la tend
 dans une pochette, d'autant plus spectaculaire que la carte est rare. Chaque
 carte porte le sens du mot en français, une phrase d'exemple tirée du
@@ -237,7 +238,7 @@ fait tourbillonner. Un **sceau « GELÉIERT »** marque les mots appris, une
 **plume** ceux que vous avez écrits vous-même dans un message.
 
 Le carnet se range en **séries** à compléter, comme un album : les paysages,
-les 101 nombres, les illustrations, les sept jeux. Une carte se **partage** en
+les 101 nombres, les illustrations, les neuf jeux. Une carte se **partage** en
 image, ou s'**offre** de la main à la main : deux téléphones côte à côte, un seul
 code QR, et la carte quitte votre carnet pour entrer dans l'autre, sans passer
 par Internet.
@@ -438,7 +439,7 @@ prédiction du mot suivant.
 | Correcteur système (lb) | **Oui** | Oui | Dans le clavier | — | Non | Non |
 | Accès à Internet | **Pour la dictée seulement**, la frappe reste sur le téléphone | Oui | Oui | Oui | Non | Non |
 | Code ouvert | **Oui**, MIT | Non | Non | Non | Oui | Oui |
-| Jeux et progression | **Oui**, 7 jeux, 8 niveaux | Non | Non | Non | Non | Non |
+| Jeux et progression | **Oui**, 9 jeux, 8 niveaux | Non | Non | Non | Non | Non |
 | Saisie glissée | Non | Oui | Oui | Oui | Bibliothèque à ajouter | Gestes |
 | Dictée vocale en luxembourgeois | **Oui**, par LuxASR (Université du Luxembourg), avec une connexion | Non | Non | Non | Non | Non |
 | Thème sombre | **Oui** | Oui | Oui | Oui | Oui | Oui |

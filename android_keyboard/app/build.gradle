@@ -179,6 +179,9 @@ android {
             // activités laissent derrière elles ne s'accumule plus d'un bout
             // à l'autre de la suite, qui grossit à chaque version.
             forkEvery = 40
+            // Les captures de la fiche Play ne servent qu'à la demande. Même sautées,
+            // elles déplaceraient les paquets de 40 et la mémoire qu'ils prennent.
+            if (!project.hasProperty('planche')) exclude '**/CaptureFicheTest*'
             if (project.hasProperty('planche')) systemProperty 'planche', project.property('planche')
             if (project.hasProperty('plancheCartes')) systemProperty 'planche.cartes', 'oui'
             if (project.hasProperty('plancheSaisons')) systemProperty 'planche.saisons', 'oui'
@@ -192,6 +195,7 @@ android {
             if (project.hasProperty('plancheLieux')) systemProperty 'planche.lieux', project.property('plancheLieux')
             if (project.hasProperty('plancheRarete')) systemProperty 'planche.rarete', project.property('plancheRarete')
             if (project.hasProperty('plancheVolume')) systemProperty 'planche.volume', 'oui'
+            if (project.hasProperty('plancheLangue')) systemProperty 'planche.langue', project.property('plancheLangue')
         }
     }
 
