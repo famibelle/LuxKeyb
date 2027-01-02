@@ -177,6 +177,8 @@ internal class VilleHaute(
         }
         val a = abbaye()
         if (abs(x - a) < 34f + r * 0.3f && y > 312f && y < 374f) return true
+        // Une maison isolée garde son pré : un arbre à son pied la porterait.
+        if (isolees.any { (_, px, py) -> abs(x - px) < 13f + r * 1.25f && y > py - 27f - r && y < py + 5f + r * 1.25f }) return true
         return quartierDuGrund.pieds.any { (px, py) -> abs(x - px) < 9f + r && y > py - 27f && y < py + 9f + r * .6f }
     }
 
@@ -467,9 +469,17 @@ internal class VilleHaute(
     private fun place() {
         teinte(if (ete) 0xFFEFE4D2.toInt() else 0xFFF1EEE8.toInt())
         c.drawRoundRect(290f, 30f, 372f, 84f, 3f, 3f, plein)
-        teinte(0xFFB9A98F.toInt(), .4f)
-        for (k in 1..13) rect(290f + k * 6f, 30f, .6f, 54f)
-        for (k in 1..8) rect(290f, 30f + k * 6f, 82f, .6f)
+        // De grandes dalles en quinconce, à peine d'un autre ton : un
+        // quadrillage de traits se lisait comme un grillage.
+        for (rang in 0 until 9) for (j in 0..7) {
+            val de = max(291f, 285f + j * 12f + (rang % 2) * 6f); val a = min(371f, 296.6f + j * 12f + (rang % 2) * 6f)
+            if (a <= de) continue
+            teinte(0xFFB9A98F.toInt(), .05f + .13f * alea(rang * 8 + j, 895)); rect(de, 30.6f + rang * 5.9f, a - de, 5.5f)
+        }
+        // Le tour de la place, et le rond de pavés où se pose le kiosque.
+        trait.color = 0xFFCDBFA8.toInt(); trait.strokeWidth = 1.2f
+        c.drawRoundRect(290.6f, 30.6f, 371.4f, 83.4f, 3f, 3f, trait)
+        teinte(if (ete) 0xFFE3D5BE.toInt() else 0xFFE7E2D8.toInt()); c.drawOval(315f, 55.5f, 347f, 73.5f, plein)
         for (k in 0 until 10) {
             // L'hiver, une terrasse sur deux est rentrée.
             if (!ete && k % 2 == 1) continue
@@ -835,13 +845,14 @@ internal class VilleHaute(
     fun abbaye() = (eauEn(345f) + 6f + route(NEIMENSTER) - 27f) / 2f + 2f
 
     /** Quelques maisons isolées sous la ville, à l'écart de la route et de l'eau. */
-    private fun vallee() {
-        for (k in 0 until BOURG.size / 2) {
-            val x = BOURG[2 * k] * largeur; val y = BOURG[2 * k + 1]
-            if (touche(x, y - 8f, 13f) || abs(route(y) - x) < 46f || abs(route(y - 20f) - x) < 46f) continue
-            bati(x, y, 15f + k % 7, 12f, 10f, ENDUITS[k % 7], ARDOISES[k % 4], 90 + k, 0, 0, 1, true)
-        }
+    private fun vallee() = isolees.forEach { (k, x, y) ->
+        bati(x, y, 15f + k % 7, 12f, 10f, ENDUITS[k % 7], ARDOISES[k % 4], 90 + k, 0, 0, 1, true)
     }
+
+    /** Leur rang dans [BOURG], puis le milieu et le pied de leur façade, en dp. */
+    val isolees: List<Triple<Int, Float, Float>> = (0 until BOURG.size / 2)
+        .map { Triple(it, BOURG[2 * it] * largeur, BOURG[2 * it + 1]) }
+        .filter { (_, x, y) -> !touche(x, y - 8f, 13f) && abs(route(y) - x) >= 46f && abs(route(y - 20f) - x) >= 46f }
 
     // ---- Les noms, et le drapeau
 
@@ -906,7 +917,7 @@ internal class VilleHaute(
         private const val NEIMENSTER = 344f
 
         private val TILLEULS = floatArrayOf(
-            295f, 40f, 295f, 55f, 295f, 70f, 367f, 40f, 367f, 55f, 367f, 70f, 309f, 81f, 353f, 81f
+            295f, 40f, 295f, 55f, 295f, 70f, 367f, 40f, 367f, 55f, 367f, 70f, 298f, 83f, 364f, 83f
         )
         /** Part de la largeur, puis hauteur. */
         private val BOURG = floatArrayOf(
