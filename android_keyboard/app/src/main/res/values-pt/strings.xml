@@ -1207,6 +1207,11 @@
     <string name="wuertplaz_glisser_regle">Também pode arrastar uma palavra com o dedo até ao seu lugar: os sítios onde cabe acendem-se pelo caminho.</string>
     <string name="niveaux_regle">Os níveis: o Fácil fica sobretudo com as palavras que se aprendem primeiro, o Normal junta as palavras do dia a dia, o Difícil traz algumas mais raras.</string>
     <string name="wuertmix_regle">Ponha as letras por ordem: a palavra verifica-se sozinha assim que a última letra é colocada. Se não estiver certa, as letras voltam, sem penalização, e tenta-se outra vez. A palavra seguinte chega sozinha; toque no tapete para a chamar mais cedo.</string>
+    <string name="wuertmix_glisser_regle">Também pode arrastar uma letra com o dedo até à casa que quiser, mudá-la de casa ou tirá-la da palavra para a devolver.</string>
+    <string name="wuertmix_ecouter_prix">🔊 -%1$d pts</string>
+    <string name="wuertmix_ecouter_prix_dit">Ouvir: esta palavra dará %1$d pontos em vez de %2$d</string>
+    <string name="wuertmix_ecouter_compte">🔊 Palavra ouvida: 1 ponto</string>
+    <string name="wuertmix_ecouter_regle">Ouvir: 🔊 diz a palavra que procura. Essa palavra dá então %1$d pontos em vez de %2$d, e 1 ponto de combo, sem bónus surpresa. A sua série fica onde está, e ganha a carta na mesma. Volte a ouvi-la as vezes que quiser. Depois de encontrar a palavra, ouvir é grátis. A primeira audição de uma palavra precisa de uma ligação; depois, ouve-se sem rede. As expressões não têm gravação.</string>
     <string name="wuertriet_indice_donne">💡 A palavra começa por %1$s.</string>
     <string name="wuertriet_indice_regle">A pista: uma por partida. Dá a primeira letra da palavra, a verde entre as letras jogadas, e escreve-a no início da fila em curso.</string>
     <string name="chemin_titre">A minha viagem</string>

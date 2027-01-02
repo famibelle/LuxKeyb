@@ -198,18 +198,22 @@ object Glisser {
             .withEndAction(fin).start()
     }
 
-    /** Ramène [tuile] à sa place, avec un léger rebond. */
-    fun ramener(tuile: View, anime: Boolean = true, fin: () -> Unit = {}) {
+    /**
+     * Ramène [tuile] à sa place, avec un léger rebond. [pente] est l'angle
+     * d'une tuile posée un peu de travers (les lettres de Wuertmix).
+     */
+    fun ramener(tuile: View, anime: Boolean = true, pente: Float = 0f, fin: () -> Unit = {}) {
         val apres = {
             tuile.translationZ = 0f
             fin()
         }
         if (!anime) {
             remettre(tuile)
+            tuile.rotation = pente
             apres()
             return
         }
-        tuile.animate().translationX(0f).translationY(0f).scaleX(1f).scaleY(1f).rotation(0f)
+        tuile.animate().translationX(0f).translationY(0f).scaleX(1f).scaleY(1f).rotation(pente)
             .setDuration(300).setInterpolator(OvershootInterpolator(1.4f))
             .withEndAction(apres).start()
     }
@@ -218,13 +222,13 @@ object Glisser {
      * L'essai qui n'entre pas : la tuile se dandine sur le trou, puis
      * retourne à sa place. Ni son ni rouge : la tuile éteinte suffit.
      */
-    fun refuser(tuile: View, anime: Boolean, fin: () -> Unit) {
-        if (!anime) { ramener(tuile, anime = false, fin = fin); return }
+    fun refuser(tuile: View, anime: Boolean, pente: Float = 0f, fin: () -> Unit) {
+        if (!anime) { ramener(tuile, anime = false, pente = pente, fin = fin); return }
         tuile.animate().rotation(-7f).setDuration(70).withEndAction {
             tuile.animate().rotation(6f).setDuration(90).withEndAction {
                 tuile.animate().rotation(-4f).setDuration(80).withEndAction {
                     tuile.animate().rotation(0f).setDuration(70).withEndAction {
-                        ramener(tuile, fin = fin)
+                        ramener(tuile, pente = pente, fin = fin)
                     }.start()
                 }.start()
             }.start()
