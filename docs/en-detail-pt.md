@@ -190,13 +190,15 @@ não teria procurado, e cada palavra ganha vai para uma coleção que se revê
 sozinha.
 
 Cada palavra que usa faz subir o seu nível, de **Ufänger** a
-**Sproochemeeschter**, conforme a parte do dicionário que já utilizou. Sete
+**Sproochemeeschter**, conforme a parte do dicionário que já utilizou. Nove
 jogos completam o percurso: **Wuertsich** (sopa de letras), **Wuertmix**
 (palavras baralhadas), **Wuertriet**, em que adivinha uma palavra de cinco
 letras em seis tentativas, **Wuertlück**, uma frase luxemburguesa autêntica a
 que falta uma palavra, **Zuelwuert**, em que escreve por extenso os números de 0 a
-100 ou o resultado de uma conta, **Kräizwuert**, palavras cruzadas com pistas em português, e
-**Wuertplaz**, uma grelha vazia e uma lista de palavras para lá colocar.
+100 ou o resultado de uma conta, **Kräizwuert**, palavras cruzadas com pistas em português,
+**Wuertplaz**, uma grelha vazia e uma lista de palavras para lá colocar,
+**Fuedem**, em que liga com um traço letras dispostas em círculo, e
+**Ouerwuert**, uma frase para ouvir e depois pôr por ordem.
 
 <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:24px 0;">
   <figure style="margin:0;flex:1 1 160px;max-width:220px;text-align:center;">
@@ -223,7 +225,7 @@ que falta uma palavra, **Zuelwuert**, em que escreve por extenso os números de 
 
 ### As palavras ganhas ficam consigo
 
-Uma palavra encontrada num dos sete jogos não desaparece com a partida:
+Uma palavra encontrada num dos nove jogos não desaparece com a partida:
 torna-se uma **carta** no **Mäi Carnet**, entregue no fim do jogo numa
 saqueta, tanto mais espetacular quanto mais rara for a carta. Cada carta mostra
 o significado da palavra na sua língua, uma frase de exemplo do dicionário
@@ -239,7 +241,7 @@ inverno deixa cair a sua neve, e abanar o telemóvel fá-la rodopiar. Um **selo
 mensagem.
 
 A coleção organiza-se em **séries** para completar, como uma caderneta: as
-paisagens, os 101 números, as ilustrações, os sete jogos. Uma carta pode ser
+paisagens, os 101 números, as ilustrações, os nove jogos. Uma carta pode ser
 **partilhada** como imagem, ou **cedida** de mão em mão: dois telemóveis lado a
 lado, um só código QR, e a carta sai da sua coleção para a outra, sem passar
 pela Internet.
@@ -427,7 +429,7 @@ palavras parada desde 2013, sem previsão da palavra seguinte.
 | Corretor do sistema (lb) | **Sim** | Sim | No teclado | — | Não | Não |
 | Acesso à Internet | **Só para o ditado**, a escrita fica no telemóvel | Sim | Sim | Sim | Não | Não |
 | Código aberto | **Sim**, MIT | Não | Não | Não | Sim | Sim |
-| Jogos e progresso | **Sim**, 7 jogos, 8 níveis | Não | Não | Não | Não | Não |
+| Jogos e progresso | **Sim**, 9 jogos, 8 níveis | Não | Não | Não | Não | Não |
 | Escrita deslizando o dedo | Não | Sim | Sim | Sim | Biblioteca a acrescentar | Gestos |
 | Ditado por voz em luxemburguês | **Sim**, pelo LuxASR (Universidade do Luxemburgo), com ligação | Não | Não | Não | Não | Não |
 | Tema escuro | **Sim** | Sim | Sim | Sim | Sim | Sim |

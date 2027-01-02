@@ -182,12 +182,14 @@ looked for, and each word you win goes into a collection that reviews itself.
 
 Every word you use raises your level, from **Ufänger** to
 **Sproochemeeschter**, according to how much of the dictionary you have already
-used. Seven games complete the journey: **Wuertsich** (word search),
+used. Nine games complete the journey: **Wuertsich** (word search),
 **Wuertmix** (scrambled words), **Wuertriet**, where you guess a five-letter
 word in six tries, **Wuertlück**, a real Luxembourgish sentence with one word
 missing, **Zuelwuert**, where you write out the numbers from 0 to 100, or the
-result of a sum, in full, **Kräizwuert**, a crossword with clues in your language, and
-**Wuertplaz**, an empty grid and a list of words to fit into it.
+result of a sum, in full, **Kräizwuert**, a crossword with clues in your language,
+**Wuertplaz**, an empty grid and a list of words to fit into it, **Fuedem**, where
+you join letters set in a circle to write words, and **Ouerwuert**, a sentence to
+listen to and then put back in order.
 
 <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:24px 0;">
   <figure style="margin:0;flex:1 1 160px;max-width:220px;text-align:center;">
@@ -214,7 +216,7 @@ result of a sum, in full, **Kräizwuert**, a crossword with clues in your langua
 
 ### The words you win stay with you
 
-A word found in one of the seven games does not vanish with the round: it
+A word found in one of the nine games does not vanish with the round: it
 becomes a **card** in **Mäi Carnet**, handed to you at the end of the game in a
 pack whose opening grows more spectacular the rarer the card. Each card carries
 the meaning of the word in your language, an example sentence from the official
@@ -230,7 +232,7 @@ swirls. A **“GELÉIERT” seal** marks the words you have learnt, a **quill** 
 ones you have written yourself in a message.
 
 The collection is sorted into **series** to complete, like an album: the
-landscapes, the 101 numbers, the illustrations, the seven games. A card can be
+landscapes, the 101 numbers, the illustrations, the nine games. A card can be
 **shared** as a picture, or **given** hand to hand: two phones side by side, a single
 QR code, and the card leaves your collection for the other one, without going
 through the Internet.
@@ -416,7 +418,7 @@ list frozen since 2013, with no next-word prediction.
 | System spell checker (lb) | **Yes** | Yes | In the keyboard | — | No | No |
 | Internet access | **For dictation only**, typing stays on the phone | Yes | Yes | Yes | No | No |
 | Open source | **Yes**, MIT | No | No | No | Yes | Yes |
-| Games and progress | **Yes**, 7 games, 8 levels | No | No | No | No | No |
+| Games and progress | **Yes**, 9 games, 8 levels | No | No | No | No | No |
 | Swipe typing | No | Yes | Yes | Yes | Library to add | Gestures |
 | Luxembourgish voice typing | **Yes**, by LuxASR (University of Luxembourg), with a connection | No | No | No | No | No |
 | Dark theme | **Yes** | Yes | Yes | Yes | Yes | Yes |

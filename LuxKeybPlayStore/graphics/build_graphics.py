@@ -190,7 +190,7 @@ LEGENDES = {
          "Les autres accents (è, à, ê, ô) restent sous un appui long."),
         ("Cartes", "Collectionnez vos mots, de l'étain à l'or",
          "Plus le mot est rare, plus sa carte est précieuse."),
-        ("Installation", "Trois étapes, un clavier d'essai",
+        ("Installation", "Un bouton pour le réveiller",
          "L'application ouvre elle-même les bons écrans de réglages Android."),
     ], "gratuit"),
     "lb": ([
@@ -208,7 +208,7 @@ LEGENDES = {
          "Déi aner Akzenter (è, à, ê, ô) sinn ënner engem laangen Drock."),
         ("Kaarten", "Sammelt Är Wierder, vum Zënn bis zum Gold",
          "Wat méi rar d'Wuert, wat méi wäertvoll seng Kaart."),
-        ("Installatioun", "Dräi Schrëtt, eng Test-Tastatur",
+        ("Installatioun", "Ee Knäppchen, fir se z'erwächen",
          "D'App mécht selwer déi richteg Android-Astellungen op."),
     ], "gratis"),
     "de-DE": ([
@@ -226,7 +226,7 @@ LEGENDES = {
          "Die übrigen Akzente (è, à, ê, ô) liegen unter langem Drücken."),
         ("Karten", "Sammeln Sie Ihre Wörter, von Zinn bis Gold",
          "Je seltener das Wort, desto wertvoller seine Karte."),
-        ("Einrichtung", "Drei Schritte, eine Testtastatur",
+        ("Einrichtung", "Ein Knopf weckt sie auf",
          "Die App öffnet selbst die richtigen Android-Einstellungen."),
     ], "kostenlos"),
     "en-US": ([
@@ -244,7 +244,7 @@ LEGENDES = {
          "The other accents (è, à, ê, ô) are a long press away."),
         ("Cards", "Collect your words, from pewter to gold",
          "The rarer the word, the more precious its card."),
-        ("Setup", "Three steps, a practice keyboard",
+        ("Setup", "One button wakes it up",
          "The app opens the right Android settings screens for you."),
     ], "free"),
     "pt-PT": ([
@@ -262,7 +262,7 @@ LEGENDES = {
          "Os outros acentos (è, à, ê, ô) ficam a um toque longo."),
         ("Cartas", "Colecione as suas palavras, do estanho ao ouro",
          "Quanto mais rara a palavra, mais preciosa a carta."),
-        ("Instalação", "Três passos, um teclado de teste",
+        ("Instalação", "Um botão para o acordar",
          "A aplicação abre sozinha os ecrãs certos das definições do Android."),
     ], "gratuito"),
 }
