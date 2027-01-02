@@ -68,9 +68,11 @@ lancement, clavier activé mais pas encore choisi : une fois le clavier choisi,
 l'application passe d'elle-même sur l'accueil « Haut » et l'ancien écran
 « 2/3 » n'existe plus.
 
-L'onglet Spiller (02) a été refait le 2 janvier 2027 sous la 85.0.1, sans
-émulateur : `CaptureSpillerTest` le fait dessiner par le vrai code de
-l'application (Robolectric), d'où l'absence de barre d'état.
+Les écrans 01, 02, 06 et 07 du téléphone, et 01 à 06 de la tablette, ont été
+refaits le 2 janvier 2027 sous la 85.0.1, sans émulateur : `CaptureFicheTest`
+les fait dessiner par le vrai code de l'application (Robolectric), d'où
+l'absence de barre d'état. Relire les grilles avant de les reprendre : elles
+sont tirées au hasard.
 
 Les écrans du carnet (07, 18, 19) ont été refaits le 16 octobre 2026 sous la
 37.4.4 (plus la correction des piles de la boîte), dans les cinq langues, pour

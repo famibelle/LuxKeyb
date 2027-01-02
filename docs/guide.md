@@ -1,6 +1,6 @@
 ---
 title: "Guide d'installation et d'utilisation : de Lëtzebuerger Clavier"
-description: "Comment installer, activer et utiliser de Lëtzebuerger Clavier : installation guidée, diacritiques, suggestions, majuscules automatiques des noms, dictionnaire Wierderbuch, les sept jeux, le carnet de cartes (paysages, saisons, séries, partage et échange) et sa Boîte de révision, et la FAQ."
+description: "Comment installer, activer et utiliser de Lëtzebuerger Clavier : installation guidée, diacritiques, suggestions, majuscules automatiques des noms, dictionnaire Wierderbuch, les neuf jeux, le carnet de cartes (paysages, saisons, séries, partage et échange) et sa Boîte de révision, et la FAQ."
 lang: fr
 ---
 
@@ -200,7 +200,7 @@ Au-delà du clavier lui-même, l'application tient en quatre destinations :
 |---|---|
 | 🚀 **Démarrage** | Les étapes d'installation, le champ d'essai, et — tout en bas — ce guide et la page « À propos » |
 | 📊 **Mäi Lëtzebuergesch** | Votre niveau, le mot du jour, vos mots les plus employés et ceux qu'il vous reste à découvrir |
-| 🎮 **Spiller** | Le carnet de cartes, la Boîte de révision, puis les sept jeux |
+| 🎮 **Spiller** | Le carnet de cartes, la Boîte de révision, puis les neuf jeux |
 | 📖 **Wierderbuch** | Le dictionnaire luxembourgeois–français |
 
 ## Progression et jeux
@@ -210,7 +210,7 @@ visible dans l'onglet **« Mäi Lëtzebuergesch »**. Huit niveaux jalonnent le
 parcours, d'**Ufänger** à **Sproochemeeschter**, selon la part du dictionnaire
 que vous avez déjà utilisée. Vous pouvez partager votre carte de niveau.
 
-Sept jeux sont réunis derrière l'onglet **« Spiller »** :
+Neuf jeux sont réunis derrière l'onglet **« Spiller »** :
 
 | Jeu | Ce qu'on y fait |
 |---|---|
@@ -221,12 +221,14 @@ Sept jeux sont réunis derrière l'onglet **« Spiller »** :
 | 🔢 **Zuelwuert** | Écrire en toutes lettres les nombres de 0 à 100 — « sechsafofzeg » pour 56 ; en Normal et en Difficile, le résultat d'une multiplication ou d'une addition |
 | 🧩 **Kräizwuert** | Des mots croisés : la définition est en français, la case à remplir en luxembourgeois |
 | 🔡 **Wuertplaz** | Une grille vide, une liste de mots, et leur place à trouver |
+| 🧵 **Fuedem** | Relier d'un trait des lettres posées en rond pour écrire les mots cachés |
+| 🎧 **Ouerwuert** | Écouter une phrase, puis remettre ses mots dans l'ordre |
 
 Tous puisent dans le même dictionnaire que le clavier, sauf **Zuelwuert**, qui
 ne puise nulle part : il fabrique ses nombres et ses calculs, et n'a besoin que
 des noms de nombres.
 
-Les deux derniers sont les seuls où l'on **écrit** le luxembourgeois au lieu de
+**Kräizwuert** et **Wuertplaz** sont les seuls où l'on **écrit** le luxembourgeois au lieu de
 le reconnaître. **Kräizwuert** donne le sens et demande le mot : ses lettres
 accentuées Ä, Ë, É, Ö et Ü sont sur son propre pavé, dans la disposition du
 clavier, si bien que le jeu ne dépend pas du clavier actif de l'appareil.
@@ -245,10 +247,10 @@ vocabulaire, pas seulement des suites de lettres.
 
 Une partie finie ne laissait rien : la grille s'efface, et les mots avec elle.
 Le **carnet**, *Mäi Carnet*, est ce qui reste. Chaque mot trouvé dans l'un des
-sept jeux — un mot tracé dans Wuertsich, remis dans l'ordre dans Wuertmix,
+neuf jeux — un mot tracé dans Wuertsich, remis dans l'ordre dans Wuertmix,
 deviné dans Wuertriet, retrouvé dans Wuertlück, bien orthographié dans
-Zuelwuert, écrit dans Kräizwuert ou casé dans Wuertplaz — devient une
-**carte**, et la collection ne repart jamais de zéro.
+Zuelwuert, écrit dans Kräizwuert, casé dans Wuertplaz, relié dans Fuedem ou
+remis à sa place dans Ouerwuert — devient une **carte**, et la collection ne repart jamais de zéro.
 
 Il est en tête de l'onglet **« Spiller »**, pleine largeur, au-dessus des jeux :
 il n'y a aucune partie à finir pour découvrir qu'il existe. Sa bannière porte
@@ -376,7 +378,7 @@ mesure que les jeux donnent des cartes.
 | 🏞️ **Les paysages** | Les neuf lieux, chacun à ses quatre heures : 36 cartes |
 | 🔢 **Les nombres** | Les 101 nombres de 0 à 100, que donne Zuelwuert |
 | 🎨 **Les illustrations** | Un mot pour chaque dessin |
-| 🎮 **Les sept jeux** | Une carte de chacun des jeux |
+| 🎮 **Les neuf jeux** | Une carte de chacun des jeux |
 
 **Une case vide donne un indice, jamais la réponse** : le nombre en chiffres,
 la silhouette du dessin, l'emblème du jeu, le lieu en grisé. Une série compte
