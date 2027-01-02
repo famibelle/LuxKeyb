@@ -17,7 +17,7 @@ publie la version aussitôt.
 | `56-ouerwuert-mots-relies` | `main` (PR #45) | oui, français validé par Medhi | animée |
 | `57-ouerwuert-niveaux` | `main` (claude/eloquent-mendel-fl4fzi) | oui, français validé par Medhi | fixe |
 | `60-phrases` | `main` (589316fe, 18a7f4f8) | oui, français validé par Medhi | sans |
-| `70-wuertmix` | `claude/kind-johnson-v8bj12` | oui, à valider par Medhi | sans |
+| `70-wuertmix` | `claude/kind-johnson-v8bj12` | oui, français validé par Medhi | sans |
 
 La secousse par saison (84.4.0), le bouton « Passer » d'Ouerwuert (84.5.0) et les
 feux d'artifice (84.6.0) n'y sont pas : ils sont entrés dans `main` avec leur propre version. Le partage d'une

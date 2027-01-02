@@ -1,7 +1,7 @@
 # Politique de Confidentialité - Lëtzebuergesch Clavier
 
 **Date d'entrée en vigueur :** 19 septembre 2025  
-**Dernière mise à jour :** 1er janvier 2027  
+**Dernière mise à jour :** 2 janvier 2027  
 **Version :** 4.0 (le 🔊 arrive dans le jeu Wuertmix)  
 **Application :** Lëtzebuergesch Clavier  
 **Nom du package :** com.potomitan.luxkeyboard
@@ -726,7 +726,7 @@ Nous pouvons mettre à jour cette politique pour refléter :
 
 ### Historique des Changements :
 
-**Version 4.0 (1er janvier 2027) :**
+**Version 4.0 (2 janvier 2027) :**
 - Le bouton 🔊 sert aussi dans le jeu Wuertmix, pour écouter le mot à remettre dans l'ordre : même service (lod.lu), même demande, seulement quand vous touchez 🔊
 
 **Version 3.9 (1er janvier 2027) :**
