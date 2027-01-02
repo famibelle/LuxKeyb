@@ -1,16 +1,17 @@
-"""La vidéo de promotion : 58 s, 1080x1920, 30 i/s.
+"""La vidéo de promotion, en français et en anglais : une minute, 1080x1920, 30 i/s.
 
 Scénario validé le 2026-12-28 : clavier, dictée, Wierderbuch, jeux, pochette,
 Wuertduell, voyage, magazines. Tous les écrans sont dessinés par le code de
-l'application, version 78.3.0 (tests `CapturePromo*`, voir README.md) ; seuls
+l'application, version 85.1.0 (tests `CapturePromo*`, voir README.md) ; seuls
 le doigt bleu, sa traînée et le motif de la dictée sont ajoutés ici.
 
 La bande-son ne porte que les sons de l'application, rendus par son code
 (`sons/`, voir `sons/exporter.sh`), sans musique : chacun ajoute la sienne au
 moment de publier.
 
-    python3 promo.py           ->  Letzebuergesch_Clavier_promo_fr.mp4
-    python3 promo.py 12.5 31   ->  des images fixes, à côté, pour contrôler
+    python3 promo.py              ->  Letzebuergesch_Clavier_promo_fr.mp4
+    python3 promo.py en           ->  la même en anglais
+    python3 promo.py en 12.5 31   ->  des images fixes, à côté, pour contrôler
 """
 import functools, math, os, pathlib, subprocess, sys, tempfile, wave
 from multiprocessing import Pool
@@ -25,8 +26,50 @@ from reel import (BLEU, ENCRE, FPS, H, V, W, bloc_texte, ease, entrée,
 RACINE = V.parents[2]
 ECRANS = V / "promo_ecrans"
 MAG = RACINE / "docs" / "magazine"
-SORTIE = V / "Letzebuergesch_Clavier_promo_fr.mp4"
 NB = "\u00a0"
+TEXTES = {
+    "fr": {
+        "slogan": ("Le luxembourgeois", "Vous le parlez.", "Maintenant, vous l'écrivez."),
+        "clavier": "Il vous souffle\nles mots",
+        "dictée": "Parlez, il écrit\nen luxembourgeois",
+        "wierderbuch": f"Un mot vous échappe{NB}?\nIl le traduit",
+        "jeux": "Neuf jeux pour apprendre,\nà tout âge",
+        "pochette": "Chaque mot gagné\ndevient une carte",
+        "table": "Et on y joue aussi\nautour d'une table",
+        "voyage": "Le luxembourgeois\nest un voyage",
+        "progrès": "Suivez vos progrès\ndans l'application",
+        "magazines": f"Chaque mois,\nquatre magazines gratuits{NB}:\nun pour les enfants,\ntrois pour les adultes",
+        "séries": ("Enfants", "Niveau A1", "Niveau A2", "Niveau B1"),
+        "publics": ("Pour les enfants", "Pour les débutants"),
+        "langue": "Le luxembourgeois",
+        "gestes": ("Écrivez-le.", "Parlez-le.", "Jouez avec."),
+        "play": f"Gratuit sur Google{NB}Play",
+    },
+    "en": {
+        "slogan": ("Luxembourgish", "You speak it.", "Now you write it."),
+        "clavier": "It suggests\nthe words",
+        "dictée": "Speak, it writes\nin Luxembourgish",
+        "wierderbuch": "Looking for a word?\nIt translates it",
+        "jeux": "Nine games to learn,\nat any age",
+        "pochette": "Every word you win\nbecomes a card",
+        "table": "And you can also play\naround a table",
+        "voyage": "Luxembourgish\nis a journey",
+        "progrès": "Follow your progress\nin the app",
+        "magazines": "Every month,\nfour free magazines:\none for children,\nthree for adults",
+        "séries": ("Children", "Level A1", "Level A2", "Level B1"),
+        "publics": ("For children", "For beginners"),
+        # les consignes des magazines n'existent qu'en français
+        "réserve": "Instructions in French",
+        "langue": "Luxembourgish",
+        "gestes": ("Write it.", "Speak it.", "Play with it."),
+        "play": f"Free on Google{NB}Play",
+    },
+}
+LANGUE = next((a for a in sys.argv[1:] if a in TEXTES), "fr")
+DIT = TEXTES[LANGUE]
+if LANGUE == "en":          # les guillemets suivent la langue de la vidéo
+    reel.ÉcranDictée.PHRASE = reel.ÉcranDictée.PHRASE.replace("«" + NB, "“").replace(NB + "»", "”")
+SORTIE = V / f"Letzebuergesch_Clavier_promo_{LANGUE}.mp4"
 
 
 def mélange(t, a, b):
@@ -40,7 +83,7 @@ def mélange(t, a, b):
 def film(nom):
     """Un film de `promo_ecrans/`, détaillé en images dans un dossier de passage."""
     d = tempfile.TemporaryDirectory()
-    subprocess.run(["ffmpeg", "-v", "error", "-i", str(ECRANS / f"{nom}.mp4"), "-fps_mode", "passthrough",
+    subprocess.run(["ffmpeg", "-v", "error", "-i", str(ECRANS / f"{nom}_{LANGUE}.mp4"), "-fps_mode", "passthrough",
                     "-q:v", "1", f"{d.name}/%03d.jpg"], check=True)
     return d, len(os.listdir(d.name))
 
@@ -64,8 +107,12 @@ TOUCHES = []
 for _l in (ECRANS / "clavier.txt").read_text().splitlines():
     _m = _l.split()
     TOUCHES.append((int(_m[1]), int(_m[2]) - HAUT_CLAVIER, _m[3] == "puce"))
-# Fuedem : où est le doigt, image par image.
-TRAIT = [tuple(map(int, l.split()[1:])) for l in (ECRANS / "fuedem.txt").read_text().splitlines()]
+
+
+@functools.lru_cache(None)
+def trait(nom):
+    """Où est le doigt dans un jeu filmé, image par image."""
+    return [tuple(map(int, l.split()[1:])) for l in (ECRANS / f"{nom}_{LANGUE}.txt").read_text().splitlines()]
 
 
 # ----------------------------------------------------------------- les scènes
@@ -186,10 +233,10 @@ def f_frappe(t):
 
 class Ouverture(Animé):
     def __init__(self, durée):
-        super().__init__("Il vous souffle\nles mots", f_frappe, durée)
+        super().__init__(DIT["clavier"], f_frappe, durée)
         self.titre, = self.textes
         self.slogan = []
-        for i, l in enumerate(("Le luxembourgeois", "Vous le parlez.", "Maintenant, vous l'écrivez.")):
+        for i, l in enumerate(DIT["slogan"]):
             c = Image.new("RGBA", (W, 110))
             ImageDraw.Draw(c).text((80, 0), l, font=police(80, True), fill=(ENCRE, ENCRE, BLEU)[i])
             self.slogan.append((c, self.titre[1] - 96 + 88 * i))
@@ -211,7 +258,7 @@ class Ouverture(Animé):
 # (`CapturePromoWierderbuchTest`), une image par lettre puis la fiche entière.
 MOT = "gromperekich"
 TOUCHE, FICHE = 1.95, 2.15
-WB = V / "promo_wierderbuch"
+WB = V / "promo_wierderbuch" / LANGUE
 
 
 @functools.lru_cache(None)
@@ -244,55 +291,58 @@ def f_wierderbuch(t):
     return (n, doigt, round(a, 3), défile), dessine
 
 
-# 5. Les jeux : Fuedem, puis Wuertmix.
-MIX = 3.0            # l'instant où Wuertmix prend la suite
-PAS_MIX = [0.6, 0.95, 1.3, 1.65]
+# 5. Les jeux : Fuedem, Wuertmix, puis Ouerwuert.
+MIX, OUER = 2.55, 5.35      # l'instant où Wuertmix, puis Ouerwuert, prend la suite
+PAS_MIX = [0.5, 0.8, 1.1, 1.4]
+DÉBUT_OUER = 4              # la première image d'Ouerwuert
 
 
 def f_jeux(t):
-    if t >= MIX:
+    if MIX <= t < OUER:
         # « Famill » : les lettres se posent, puis la gerbe au rythme du jeu
         u = t - MIX
         k = sum(u >= p for p in PAS_MIX)
         nom = f"mix_{k}" if k < 4 else f"mix_fin_{min(27, int((u - PAS_MIX[3]) / 0.05)):02d}"
-        return nom, lambda: Image.open(V / "promo_wuertmix" / f"{nom}.webp").convert("RGB")
+        return nom, lambda: Image.open(V / "promo_wuertmix" / LANGUE / f"{nom}.webp").convert("RGB")
 
-    i = min(len(TRAIT) - 1, round(t * FPS))
-    x, y, pose = TRAIT[i]
-    return ("fuedem", i), lambda: doigt(vue("fuedem", i), x, y, 62, 0.8) if pose else vue("fuedem", i)
+    jeu, i = ("fuedem", round(t * FPS)) if t < MIX else ("ouerwuert", DÉBUT_OUER + round((t - OUER) * FPS))
+    i = min(len(trait(jeu)) - 1, i)
+    x, y, pose = trait(jeu)[i]
+    return (jeu, i), lambda: doigt(vue(jeu, i), x, y, 62, 0.8) if pose else vue(jeu, i)
 
 
-# 6. La pochette (images de `sachet.mp4`, à vitesse réelle), puis la carte :
-# elle se retourne, puis penche sous le doigt. Entre les deux, la cérémonie
-# complète est coupée d'un fondu.
+# 6. La pochette (images de `sachet`, à vitesse réelle), puis la jauge pleine
+# qui éclate (`jauge`) : la carte en sort, se retourne, et penche sous le doigt.
+# Deux fondus coupent la cérémonie complète.
 DECHIRE, ENVOL, SORT = 30 / FPS, 57 / FPS, 73 / FPS
-CARTE = 101 / FPS
-PENCHE = CARTE + 1.75
+JAUGE, TOURNE, PENCHE = 88, 88 + 62, 88 + 62 + 54       # en images
+ECLATE = JAUGE + 40
 
 
 def f_pochette(t):
     k = round(t * FPS)
 
-    def carte(k):
-        if k < round(PENCHE * FPS):
-            return vue("carte", 4 + k - round(CARTE * FPS))
-        j = k - round(PENCHE * FPS)
-        x = 411 + 270 * math.sin(2 * math.pi * (j + 1) / 75)
-        return doigt(vue("carte", 130 + j), x, 923, 42, 0.7)
+    def jauge(k):
+        im = vue("jauge", k - JAUGE)
+        if k < PENCHE:
+            return im
+        x = 411 + 270 * math.sin(2 * math.pi * (k - PENCHE + 1) / 75)
+        return doigt(im, x, 923, 42, 0.7)
 
     def dessine():
-        d, p = round(CARTE * FPS), round(PENCHE * FPS)
-        if k < d:
+        if k < JAUGE:
             im = vue("sachet", k)
             if DECHIRE * FPS - 5 <= k < ENVOL * FPS:
                 # le long des pointillés
                 u = max(0, (k - DECHIRE * FPS) / (ENVOL * FPS - DECHIRE * FPS))
                 im = doigt(im, 156 + 510 * u, 592, 42, 0.8)
             return im
-        for début, avant in ((d, lambda: vue("sachet", 102)), (p, lambda: vue("carte", 4 + p - d))):
+        for début, avant in ((JAUGE, lambda: vue("sachet", JAUGE - 1)),
+                             (TOURNE, lambda: vue("jauge", TOURNE - JAUGE - 1)),
+                             (PENCHE, lambda: vue("jauge", PENCHE - JAUGE - 1))):
             if début <= k < début + 6:
-                return Image.blend(avant(), carte(k), (k - début + 1) / 7)
-        return carte(k)
+                return Image.blend(avant(), jauge(k), (k - début + 1) / 7)
+        return jauge(k)
     return k, dessine
 
 
@@ -355,17 +405,18 @@ class Voyage(SansTéléphone):
         if a <= 0:
             return im
         c = Image.new("RGBA", (W, 200))
-        bloc_texte(ImageDraw.Draw(c), 0, "Suivez vos progrès\ndans l'application", police(76, True), BLEU, 82)
+        bloc_texte(ImageDraw.Draw(c), 0, DIT["progrès"], police(76, True), BLEU, 82)
         im = im.convert("RGBA")
         poser(im, c, (0, self.textes[0][1] + 200 + dy), a)
         return im.convert("RGB")
 
 
-# 9. Les magazines : les deux couvertures côte à côte, puis chacune à son tour
-# vient au centre et s'ouvre en grand sur ses pages 4 et 5.
-FOCUS = (1.5, 4.3)          # l'instant où chaque magazine prend la scène
+# 9. Les magazines : les quatre séries côte à côte, puis deux d'entre elles
+# viennent au centre, l'une après l'autre, et s'ouvrent sur leurs pages 4 et 5.
+FOCUS = (2.1, 4.7)          # l'instant où chaque magazine prend la scène
 OUVRE = 0.45                # après le focus, la couverture se tourne
-MAGS = (("n01", "Pour les enfants", (214, 40, 40), 285), ("a1-n01", "Pour les débutants", (14, 92, 112), 795))
+MAGS = (("n01", (214, 40, 40)), ("a1-n01", (14, 92, 112)), ("a2-n01", (45, 110, 60)), ("b1-n01", (110, 50, 110)))
+PETIT = 0.47                # une couverture, quand les quatre sont côte à côte
 LP, HP = 500, 708           # une page ouverte ; deux font presque l'écran
 
 
@@ -375,12 +426,12 @@ def page(chemin):
 
 
 @functools.lru_cache(None)
-def pastille(public, couleur):
-    f = police(50, True)
-    c = Image.new("RGBA", (round(f.getlength(public)) + 64, 84))
+def pastille(public, couleur, taille=50):
+    f = police(taille, True)
+    c = Image.new("RGBA", (round(f.getlength(public)) + round(1.28 * taille), round(1.68 * taille)))
     d = ImageDraw.Draw(c)
-    d.rounded_rectangle((0, 0, c.width - 1, 83), 42, fill=couleur)
-    d.text((32, 12), public, font=f, fill="white")
+    d.rounded_rectangle((0, 0, c.width - 1, c.height - 1), c.height // 2, fill=couleur)
+    d.text((round(0.64 * taille), round(0.24 * taille)), public, font=f, fill="white")
     return c
 
 
@@ -416,18 +467,20 @@ class Magazine(SansTéléphone):
     def rendu(self, t):
         im = self.base(t)
         cy = (self.y_tel + reel.BAS) // 2 + 20
-        for i, (n, public, couleur, x) in enumerate(MAGS):
-            a, dy = entrée(None, t, (0.1, 0.35)[i], dy=140)
-            f = ease(mélange(t, FOCUS[i], FOCUS[i] + 0.4))
+        part = ease(mélange(t, FOCUS[0], FOCUS[0] + 0.3))
+        for i, (n, couleur) in enumerate(MAGS):
+            x = W / 2 + (i - 1.5) * 252
+            a, dy = entrée(None, t, 0.1 + 0.15 * i, dy=140)
+            f = ease(mélange(t, FOCUS[i], FOCUS[i] + 0.4)) if i < 2 else 0
             if i == 0:      # il laisse la place au second
                 a *= 1 - ease(mélange(t, FOCUS[1], FOCUS[1] + 0.3))
-            else:           # il s'efface pendant qu'on lit le premier
-                a *= 1 - ease(mélange(t, FOCUS[0], FOCUS[0] + 0.3)) * (1 - f)
+            else:           # les autres s'effacent pendant qu'on lit le premier
+                a *= 1 - part * (1 - f)
             if a <= 0:
                 continue
-            u = mélange(t, FOCUS[i] + OUVRE, FOCUS[i] + OUVRE + 0.65)
+            u = mélange(t, FOCUS[i] + OUVRE, FOCUS[i] + OUVRE + 0.65) if i < 2 else 0
             tour = u * u * (3 - 2 * u)
-            k = 0.88 + 0.12 * f
+            k = PETIT + (1 - PETIT) * f
             c = ouvert(n, tour)
             if k < 1:
                 c = c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS)
@@ -438,11 +491,17 @@ class Magazine(SansTéléphone):
             gauche = reliure - (round(LP * abs(math.cos(math.pi * tour))) if tour > 0.5 else 0)
             calque = Image.new("RGBA", im.size)
             ombre(calque, (gauche, h, reliure + round(LP * k), h + c.height))
-            calque.alpha_composite(c, (g, h))
-            p = pastille(public, couleur)
+            bord = max(0, -g)       # la page de gauche, vide, peut sortir de l'image
+            calque.alpha_composite(c, (g + bord, h), (bord, 0))
+            p = pastille(DIT["publics"][i], couleur) if f > 0.5 else pastille(DIT["séries"][i], couleur, 38)
             milieu = x + (W / 2 - x) * f
-            calque.alpha_composite(p, (round(milieu - p.width / 2), h - 108))
+            calque.alpha_composite(p, (round(milieu - p.width / 2), h - p.height - 24))
             poser(im, calque, (0, 0), a)
+        if "réserve" in DIT:
+            c = Image.new("RGBA", (W, 80))
+            bloc_texte(ImageDraw.Draw(c), 0, DIT["réserve"], police(46), reel.GRIS, 56, centre=True)
+            a, dy = entrée(None, t, 0.8)
+            poser(im, c, (0, cy + HP // 2 + 50 + dy), a)
         return im.convert("RGB")
 
 
@@ -453,7 +512,7 @@ GESTES, NOM = (0.25, 0.8, 1.35), 2.0
 class Fin:
     def __init__(self, durée):
         self.duree = durée
-        b = Image.open(V / "badge_google_play_fr.png").convert("RGBA")
+        b = Image.open(V / f"badge_google_play_{LANGUE}.png").convert("RGBA")
         badge = b.resize((720, round(b.height * 720 / b.width)), Image.LANCZOS)
         def bloc(texte, f, coul, il, l=940):
             c = Image.new("RGBA", (W, 500))
@@ -461,12 +520,12 @@ class Fin:
         # (calque, espace dessous, instant d'arrivée) : la langue dès la première
         # image, les trois gestes un par un, chacun sur sa note, puis le nom et
         # le badge. Noir puis bleu, comme le slogan d'ouverture.
-        gestes = [bloc(g, police(112, True), BLEU, 132) for g in ("Écrivez-le.", "Parlez-le.", "Jouez avec.")]
+        gestes = [bloc(g, police(112, True), BLEU, 132) for g in DIT["gestes"]]
         self.calques = [
-            (bloc("Le luxembourgeois", police(112, True), ENCRE, 132, 1000), 24, 0),
+            (bloc(DIT["langue"], police(112, True), ENCRE, 132, 1000), 24, 0),
             *((c, 0 if i < 2 else 80, GESTES[i]) for i, c in enumerate(gestes)),
             (icone(170), 30, NOM), (bloc("De Lëtzebuerger Clavier", police(66, True), ENCRE, 76), 44, NOM + 0.1),
-            (bloc("Gratuit sur Google" + NB + "Play", police(56, True), BLEU, 66), 30, NOM + 0.2),
+            (bloc(DIT["play"], police(56, True), BLEU, 66), 30, NOM + 0.2),
             (badge, 0, NOM + 0.3)]
 
     def rendu(self, t):
@@ -484,17 +543,17 @@ MOTS_DICTÉE = 2.6           # mots écrits par seconde
 
 @functools.lru_cache(None)
 def scènes():
-    titre = "Parlez, il écrit\nen luxembourgeois"
+    titre = DIT["dictée"]
     dictée = titre_entier(reel.ÉcranDictée("", titre, "", 5), titre)
     dictée.MOTS_PAR_S = MOTS_DICTÉE
     return [Ouverture(7.3),
             dictée,
-            Animé(f"Un mot vous échappe{NB}?\nIl le traduit", f_wierderbuch, 5),
-            Animé("Apprendre en jouant,\nà tout âge", f_jeux, 6.2),
-            Animé("Chaque mot gagné\ndevient une carte", f_pochette, 6.5),
-            Wuertduell("Et on y joue aussi\nautour d'une table", 6.8),
-            Voyage("Le luxembourgeois\nest un voyage", VOYAGE, noires=2),
-            Magazine(f"Chaque mois,\ndeux magazines gratuits{NB}:\nun pour les enfants,\nun pour les débutants", 7, noires=2),
+            Animé(DIT["wierderbuch"], f_wierderbuch, 5),
+            Animé(DIT["jeux"], f_jeux, OUER + 3.85),
+            Animé(DIT["pochette"], f_pochette, (PENCHE + 51) / FPS),
+            Wuertduell(DIT["table"], 6.8),
+            Voyage(DIT["voyage"], VOYAGE, noires=2),
+            Magazine(DIT["magazines"], 7.3, noires=2),
             Fin(5)]
 
 
@@ -528,12 +587,18 @@ def sons():
     # le doigt atteint une lettre toutes les douze images, à partir de la sixième
     out += [(s0[J] + i / FPS, "tic", 1.8) for i in (6, 22, 34, 46)] + [(s0[J] + 47 / FPS, "mot_trouve", 1)]
     out += [(s0[J] + MIX + p, "tic", 1.8) for p in PAS_MIX[:3]] + [(s0[J] + MIX + PAS_MIX[3], "mot_trouve", 1)]
+    # un mot posé, un autre, le dernier et la phrase est trouvée ; puis on touche un mot
+    o = s0[J] + OUER - DÉBUT_OUER / FPS
+    out += [(o + i / FPS, "tic", 1.8) for i in (17, 34)] + [(o + 51 / FPS, "mot_trouve_2", 1), (o + 92 / FPS, "tic", 1.8)]
     p = s0[P]
     out += [(p + DECHIRE - 0.15, "coup_sourd", 1.8)]
     out += [(p + 0.15 + 0.2 * i, f"froissement_{i}", 2.4) for i in range(4)]
     out += [(p + DECHIRE + 0.12 * i, f"dechirure_{i}", 2.8) for i in range(7)]
     out += [(p + ENVOL, "rabat", 1.6), (p + ENVOL + 0.1, "eclats", 2), (p + SORT, "montee", 1),
-            (p + CARTE + 0.15, "retournement", 1), (p + CARTE + 0.45, "carillon", 1)]
+            (p + ECLATE / FPS, "eclats", 2), (p + ECLATE / FPS, "grand_moment", 0.8),
+            (p + TOURNE / FPS + 0.15, "retournement", 1), (p + TOURNE / FPS + 0.45, "carillon", 1)]
+    # la jauge se remplit
+    out += [(p + JAUGE / FPS + 0.1 * i, "souffle", 0.6 + 0.2 * i) for i in range(6)]
     # deux cartes retournées, les lettres une à une, la gagnante, le ramassage
     u = s0[DU]
     out += [(u + q, "retournement", 2) for q in (0.4, 1.5)] + [(u + q, "coup_sourd", 2) for q in (0.98, 2.08)]
@@ -597,13 +662,14 @@ def tranche(arg):
 
 
 def main():
-    if len(sys.argv) > 1:
-        for t in sys.argv[1:]:
-            image(round(float(t) * FPS)).save(f"promo_{float(t):05.2f}.png")
+    instants = [a for a in sys.argv[1:] if a not in TEXTES]
+    if instants:
+        for t in instants:
+            image(round(float(t) * FPS)).save(f"promo_{LANGUE}_{float(t):05.2f}.png")
         return
     durée = sum(s.duree for s in scènes())
     n = round(durée * FPS)
-    for nom in ("fuedem", "sachet", "carte", "table", "voyage"):
+    for nom in ("fuedem", "ouerwuert", "sachet", "jauge", "table", "voyage"):
         film(nom)       # une fois pour tous les processus
     with tempfile.TemporaryDirectory() as d:
         pas = 50

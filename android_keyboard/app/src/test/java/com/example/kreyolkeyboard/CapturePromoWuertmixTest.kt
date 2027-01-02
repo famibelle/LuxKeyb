@@ -58,6 +58,7 @@ class CapturePromoWuertmixTest {
     @Test
     fun famill() {
         assumeTrue(dossier != null && System.getProperty("planche.carnet") != null)
+        System.getProperty("planche.langue")?.let { RuntimeEnvironment.setQualifiers("+$it") }
         dossier!!.mkdirs()
         val ctx = RuntimeEnvironment.getApplication()
         ctx.getSharedPreferences(VisiteGuidee.PREFS, Context.MODE_PRIVATE).edit()

@@ -53,6 +53,7 @@ class CapturePromoWierderbuchTest {
     @Test
     fun rechercheEtFiche() {
         assumeTrue(dossier != null && System.getProperty("planche.carnet") != null)
+        System.getProperty("planche.langue")?.let { RuntimeEnvironment.setQualifiers("+$it") }
         dossier!!.mkdirs()
         val ctx = RuntimeEnvironment.getApplication()
         // Les visites guidées poseraient leur bulle par-dessus l'écran.
