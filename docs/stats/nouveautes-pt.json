@@ -1,9 +1,45 @@
 {
  "genere_le": "2027-01-02",
- "derniere_version": "85.0.1",
+ "derniere_version": "85.0.2",
  "derniere_date": "2027-01-02",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "85.0.2",
+   "date": "2027-01-02",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "As palavras do Ouerwuert correspondem-se também em alemão e em inglês",
+       "texte": "Depois de encontrar a frase, toque numa palavra: a equivalente ilumina-se na outra língua. Já funcionava com a tradução francesa, e agora também funciona quando a aplicação está em alemão ou em inglês."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Correções",
+     "points": [
+      {
+       "titre": "O resultado fica no lugar",
+       "texte": "No fim de um jogo, a janela dos resultados já não muda de tamanho de repente durante a chuva de confetes."
+      },
+      {
+       "titre": "Traduções mais exatas no Ouerwuert e no Wuertlück",
+       "texte": "Corrigimos 67 traduções de frases, sobretudo em inglês e em alemão. Em inglês, «e schluetwäisst Hiem», uma camisa branca como a neve, tinha-se tornado uma gravata de cetim."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.0.2"
+  },
   {
    "version": "85.0.1",
    "date": "2027-01-02",
@@ -294,44 +330,6 @@
    "image_alt": "Animação do mapa da viagem, no mesmo lugar, nas quatro estações, quando se agita o telemóvel. 1. Em cima à esquerda, a primavera: as árvores cor-de-rosa e brancas largam as pétalas, depois abrem-se flores à beira do caminho. 2. Em cima à direita, o verão: o vento aclara as árvores e delas saem borboletas amarelas. 3. Em baixo à esquerda, o outono: folhas douradas e ruivas rodopiam e depois pousam. 4. Em baixo à direita, o inverno: a neve desliza das árvores e depois volta.",
    "image_legende": "Um abanão, quatro estações: pétalas, borboletas, folhas e neve.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
-  },
-  {
-   "version": "84.3.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "A cidade alta está no mapa da sua viagem",
-       "texte": "Mesmo no topo, depois da Rout Bréck, encontre a Place d’Armes e as suas esplanadas, o palácio grão-ducal com a sua bandeira ao vento, a catedral e o rochedo do Bock."
-      },
-      {
-       "titre": "O caminho da Corniche segue a muralha",
-       "texte": "Domina todo o vale. Em baixo, a abadia de Neimënster e as casas do Grund ladeiam o Alzette."
-      },
-      {
-       "titre": "A cidade muda com a hora e a estação",
-       "texte": "À noite, acendem-se as janelas, os vitrais da catedral e os candeeiros da Corniche. No inverno, a neve pousa nos telhados."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_ville_haute_8430.webp",
-     "alt": "Duas vezes o ecrã « Mon voyage », no mesmo lugar, mesmo no topo do mapa. 1. À esquerda, um dia de verão: a cidade alta sobre o seu rochedo, com a Place d’Armes e os seus guarda-sóis, o palácio e a sua bandeira, a catedral e o Bock. O caminho da Corniche segue a muralha, e o Alzette corre em baixo, perto da abadia e das casas do Grund. 2. À direita, uma noite de inverno: há neve nos telhados, e as janelas e os candeeiros da Corniche estão acesos.",
-     "legende": "A cidade alta, num dia de verão e numa noite de inverno."
-    }
-   ],
-   "image": "Screenshots/lux_ville_haute_8430.webp",
-   "image_alt": "Duas vezes o ecrã « Mon voyage », no mesmo lugar, mesmo no topo do mapa. 1. À esquerda, um dia de verão: a cidade alta sobre o seu rochedo, com a Place d’Armes e os seus guarda-sóis, o palácio e a sua bandeira, a catedral e o Bock. O caminho da Corniche segue a muralha, e o Alzette corre em baixo, perto da abadia e das casas do Grund. 2. À direita, uma noite de inverno: há neve nos telhados, e as janelas e os candeeiros da Corniche estão acesos.",
-   "image_legende": "A cidade alta, num dia de verão e numa noite de inverno.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
   }
  ]
 }

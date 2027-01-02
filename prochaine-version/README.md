@@ -7,15 +7,12 @@ publie la version aussitôt.
 
 ## Ce qu'elle contient
 
-Les corrections de la 85.0.2. La 85.0.0, publiée le 2 janvier 2027, a livré les autres
-fiches. Elles restent dans l'historique git, commit 88b47cd.
+Rien pour l'instant : la 85.0.2, publiée le 2 janvier 2027, a livré toutes les
+fiches. Elles restent dans l'historique git, commits 88b47cd et 7222e5b.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
-| `58-ouerwuert-allemand-anglais` | `main` (PR #46) | oui | sans |
-| `80-fenetre-bilan` | `main` (PR #50) | oui | sans |
-| `90-traductions` | `main` (PR #49) | oui | sans |
-| `95-ville-haute` | `main` (PR #53), pas dans la 85.0.2 : pour la version suivante | oui | `lux_voyage_ville_haute.webp` |
+| `95-ville-haute` | `main` (PR #53) | oui | `lux_voyage_ville_haute.webp` |
 
 À savoir :
 

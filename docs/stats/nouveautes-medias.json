@@ -1,5 +1,8 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "85.0.2": {
+    "images": []
+  },
   "85.0.1": {
     "images": [
       {

@@ -7,6 +7,34 @@
     "Rapidité": "Geschwindigkeit",
     "Confidentialité": "Datenschutz"
   },
+  "85.0.2": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Ouerwuert verbindet die Wörter jetzt auch auf Deutsch und Englisch",
+            "texte": "Haben Sie den Satz gefunden, tippen Sie auf ein Wort: Seine Entsprechung leuchtet in der anderen Sprache auf. Das ging schon mit der französischen Übersetzung, jetzt geht es auch, wenn die App auf Deutsch oder Englisch eingestellt ist."
+          }
+        ]
+      },
+      {
+        "titre": "Korrekturen",
+        "points": [
+          {
+            "titre": "Das Ergebnis bleibt ruhig stehen",
+            "texte": "Am Ende einer Partie ändert das Ergebnisfenster im Konfettiregen nicht mehr plötzlich seine Größe."
+          },
+          {
+            "titre": "Genauere Übersetzungen in Ouerwuert und Wuertlück",
+            "texte": "Wir haben 67 Satzübersetzungen korrigiert, vor allem auf Englisch und Deutsch. Auf Englisch war aus „e schluetwäisst Hiem“, einem schneeweißen Hemd, eine Satinkrawatte geworden."
+          }
+        ]
+      }
+    ],
+    "images": []
+  },
   "85.0.1": {
     "intro": "",
     "sections": [
