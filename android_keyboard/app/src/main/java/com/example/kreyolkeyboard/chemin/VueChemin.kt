@@ -62,6 +62,39 @@ class VueChemin(context: Context) : View(context) {
     var surNiveau: ((Int) -> Unit)? = null
 
     /**
+     * Un toucher bref ailleurs que sur un jalon. Il passe par cette vue-ci, qui
+     * est dans le défilement : un doigt qui fait glisser la carte ne déclenche
+     * donc rien, et rien ne le retient.
+     */
+    internal var surLaPlanche: ((Float, Float) -> Unit)? = null
+
+    /** L'objet qui répondrait à l'appui long en ce point, ou rien. */
+    internal var aTenir: (Float, Float) -> Rencontres.Objet? = { _, _ -> null }
+
+    /** Le doigt s'est posé pour de bon sur un objet, glisse en le tenant, puis le lâche. */
+    internal var surTenir: ((Rencontres.Objet, Float, Float) -> Unit)? = null
+    internal var surGlisser: ((Float, Float) -> Unit)? = null
+    internal var surLacher: (() -> Unit)? = null
+
+    private var vise: Rencontres.Objet? = null
+    private var tenu = false
+    private var poseX = 0f
+    private var poseY = 0f
+    private val tenir = Runnable {
+        val o = vise ?: return@Runnable
+        tenu = true
+        // La route ne doit plus filer sous le doigt qui tient quelque chose.
+        parent?.requestDisallowInterceptTouchEvent(true)
+        surTenir?.invoke(o, poseX, poseY)
+    }
+
+    private fun lacher() {
+        removeCallbacks(tenir)
+        vise = null
+        if (tenu) { tenu = false; surLacher?.invoke() }
+    }
+
+    /**
      * La nuit : les pinceaux du paysage passent sous le clair de lune de
      * [Nuit.filtre], et ce qui éclaire (les lampes des maisons, les lanternes
      * du chemin déjà fait, le jalon en cours) se peint avec [feu], qui n'est
@@ -304,6 +337,8 @@ class VueChemin(context: Context) : View(context) {
         val eau = Couche(context) { vie.peindreLEau(it) }
         val route = Couche(context) { vie.peindreLeTram(it) }
         vie.couches = listOf(eau, route)
+        surLaPlanche = vie::toucherEn
+        aTenir = vie::aTenir
         for (couche in listOf(sol, eau, decor)) addView(couche, plein())
         addView(cite, android.widget.FrameLayout.LayoutParams(
             android.widget.FrameLayout.LayoutParams.MATCH_PARENT, (VilleHaute.PROFONDEUR * d).toInt()
@@ -1500,8 +1535,26 @@ class VueChemin(context: Context) : View(context) {
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> return true
+            MotionEvent.ACTION_DOWN -> {
+                lacher()
+                poseX = event.x
+                poseY = event.y
+                // Un jalon passe avant tout ce qui bouge près de lui.
+                if (niveaux.indices.none { hypot(event.x - centreX(it), event.y - centreY(it)) <= rayon * 1.2f })
+                    vise = aTenir(event.x, event.y)
+                if (vise != null) postDelayed(tenir, LONG)
+                return true
+            }
+            MotionEvent.ACTION_MOVE -> {
+                if (tenu) surGlisser?.invoke(event.x, event.y)
+                else if (hypot(event.x - poseX, event.y - poseY) > 12f * d) lacher()
+                return true
+            }
+            MotionEvent.ACTION_CANCEL -> lacher()
             MotionEvent.ACTION_UP -> {
+                val etaitTenu = tenu
+                lacher()
+                if (etaitTenu) return true
                 val touche = niveaux.indices.minByOrNull {
                     hypot(event.x - centreX(it), event.y - centreY(it))
                 } ?: return false
@@ -1510,12 +1563,19 @@ class VueChemin(context: Context) : View(context) {
                     performClick()
                     return true
                 }
+                if (event.eventTime - event.downTime < BREF) surLaPlanche?.invoke(event.x, event.y)
             }
         }
         return false
     }
 
     private companion object {
+        /** Un toucher bref, en millisecondes : au-delà, le doigt s'est posé, il n'a pas touché. */
+        const val BREF = 350L
+
+        /** L'appui long, en millisecondes. */
+        const val LONG = 500L
+
         /** L'indice du premier niveau de la ville. */
         val STAD_PREMIER = Chemin.Monde.STAD.ordinal * Chemin.PAR_MONDE
 

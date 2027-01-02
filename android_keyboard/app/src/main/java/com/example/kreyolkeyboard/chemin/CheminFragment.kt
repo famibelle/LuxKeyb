@@ -82,6 +82,8 @@ class CheminFragment : Fragment() {
     /** Le bas des étoiles et des trouvailles : la bande commence dessous. */
     private var colonneDroite: View? = null
     private var glissement: android.animation.ValueAnimator? = null
+    /** L'appui long sur ce qui vit sur la carte. */
+    internal var tenue: Tenue? = null
     /** La porte de la page des chiffres, à droite des étoiles. */
     private var btnChiffres: android.widget.ImageButton? = null
     /** Le lieu et ses étoiles : côte à côte, ou l'un sous l'autre s'il est long. */
@@ -288,6 +290,9 @@ class CheminFragment : Fragment() {
         poserLeCiel(cadre, d)
         cadre.addView(ficheEtape(ctx, d, ::dp))
         poserLaMini(cadre, d)
+        tenue = Tenue(cadre, vue!!, vie!!, {
+            (72f * d).toInt()..((fiche?.top?.takeIf { it > 0 } ?: cadre.height) - (8f * d).toInt())
+        }, ::offrir)
 
         majTout()
         // Le niveau choisi au-dessus de la feuille, une fois la route mesurée.
@@ -645,6 +650,7 @@ class CheminFragment : Fragment() {
     override fun onPause() {
         super.onPause()
         vie?.coucherLeVent()
+        tenue?.quitter()
         defilement?.removeCallbacks(bascule)
     }
 
@@ -700,14 +706,20 @@ class CheminFragment : Fragment() {
         if (!Trouvailles.marquer(ctx, cachette.id)) return
         vie?.trouvailles = Trouvailles.trouvees(ctx)
         majTout()
+        offrir(cachette.mot)
+    }
+
+    /** La carte de [mot] est versée au carnet et sort d'un sachet : une trouvaille, ou ce que donne l'appui long ([Tenue]). */
+    private fun offrir(mot: String) {
+        val ctx = context?.applicationContext ?: return
         vue?.let { Sensations.jouer(it, Sensations.Geste.GRAND_MOMENT) }
         val langue = ctx.applicatifDansLaLangue()
         Thread {
-            val neuve = Carnet.ajouter(langue, cachette.mot, JeuCarte.VOYAGE)
+            val neuve = Carnet.ajouter(langue, mot, JeuCarte.VOYAGE)
             TranslationDictionary.charger(langue)
             TranslationDictionary.chargerExemples(langue)
             Carnet.preparer(langue)
-            val carte = Carnet.cartes(langue).firstOrNull { it.forme == cachette.mot }
+            val carte = Carnet.cartes(langue).firstOrNull { it.forme == mot }
             val contenu = carte?.let { CarteCarnet.contenu(langue, it) }
             val avancees = if (neuve && carte != null)
                 runCatching { Series.avanceesPar(langue, listOf(carte)) }.getOrDefault(emptyMap())
@@ -723,7 +735,7 @@ class CheminFragment : Fragment() {
                         hote = hote,
                         jeu = JeuCarte.VOYAGE,
                         contenus = listOf(contenu),
-                        nouvelles = if (neuve) setOf(cachette.mot) else emptySet(),
+                        nouvelles = if (neuve) setOf(mot) else emptySet(),
                         animations = anime,
                         seriesCompletees = completees,
                         seriesAvancees = avancees,
@@ -803,6 +815,7 @@ class CheminFragment : Fragment() {
     }
 
     private fun choisir(numero: Int) {
+        tenue?.ranger()
         // Toucher un niveau est un effleurement (67.0.0).
         vue?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) }
         selection = numero
@@ -924,6 +937,7 @@ class CheminFragment : Fragment() {
         tvCiel = null
         pastilleCiel = null
         colonneDroite = null
+        tenue = null
         vue = null
         vie = null
         defilement = null

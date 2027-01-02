@@ -107,9 +107,12 @@ class EauxDuCheminTest {
         val carte = carte(411)
         val vie = VieDeLEau(1f)
         val image = Bitmap.createBitmap(carte.width, carte.height, Bitmap.Config.ARGB_8888)
-        for (temps in floatArrayOf(0f, 7f, 31f, 122f, 300f)) {
+        // Au calme, puis penché d'un côté et de l'autre, avec la houle d'une secousse.
+        for ((temps, vent) in listOf(0f to 0f, 7f to 1f, 31f to 0f, 31f to -1f, 122f to 1f, 300f to 0f, 300f to -1f)) {
             image.eraseColor(Color.TRANSPARENT)
-            vie.dessiner(Canvas(image), carte.eaux, temps, temps, false, 0f, carte.height.toFloat())
+            vie.dessiner(
+                Canvas(image), carte.eaux, temps, temps, false, 0f, carte.height.toFloat(), vent, abs(vent)
+            )
             val points = IntArray(image.width * image.height)
             image.getPixels(points, 0, image.width, 0, 0, image.width, image.height)
             var peints = 0

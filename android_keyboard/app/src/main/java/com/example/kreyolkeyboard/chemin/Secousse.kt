@@ -113,6 +113,21 @@ internal class Secousse(private val d: Float, private val volants: Volants) {
         faireTomberLaNeige(arbres, force, carte)
     }
 
+    /** Quelques arbres qu'on effleure : la même chute que la secousse, mais d'eux seuls. */
+    fun effleurer(arbres: List<VueChemin.Houppier>, carte: VueChemin, graine: Float) {
+        if (arbres.isEmpty()) return
+        tirage = tirage xor graine.toRawBits()
+        if (Calendrier.saison() == Saison.FREIJOER) petales(arbres, 0f)
+        if (Calendrier.saison() == Saison.HIERSCHT) repeat(place(9f)) { k ->
+            val a = arbres[k % arbres.size]
+            lancer(
+                Genre.FEUILLE, a.x + entre(-1f, 1f) * a.r, a.y + entre(-1f, 1f) * a.r, 0f,
+                entre(-40f, 60f), entre(-50f, 50f), entre(50f, 110f), entre(4f, 6f), a.teinte
+            )
+        }
+        faireTomberLaNeige(arbres, 1f, carte)
+    }
+
     /** Un nom de lieu ou un jalon touche-t-il ce houppier ? */
     private fun touche(carte: VueChemin, h: VueChemin.Houppier): Boolean =
         carte.poseSurLaCarte(h.x, h.y) || carte.poseSurLaCarte(h.x - h.r, h.y) ||
