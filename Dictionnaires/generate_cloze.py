@@ -170,29 +170,169 @@ PHRASES_ECARTEES = (
     "De CovidCheck gëtt an der Entrée vum Restaurant gemaach.",
 )
 
-# Traductions françaises fausses ou mal écrites dans le corpus du ZLS ; l'allemand et l'anglais
-# y sont justes.
+# Traductions fausses ou mal écrites dans le corpus du ZLS, langue par langue. Après
+# en avoir corrigé une, refaire ses liens dans `ouerwuert_liens_<langue>.tsv`.
 TRADUCTIONS_CORRIGEES = {
-    "Dëse Weekend gëtt de Buedem an der Kiche geschruppt!":
-        "Ce weekend, on va frotter le sol de la cuisine\u00a0!",
-    "De grousse Brudder huet op seng kleng Geschwëster opgepasst.":
-        "Le frère aîné a gardé ses petits frères et sœurs.",
-    "Well Päischtméindeg fräi ass, profitéiere vill Leit vum verlängerte Weekend fir fortzefueren.":
-        "Comme le lundi de Pentecôte est férié, beaucoup de gens profitent du week-end prolongé pour partir.",
-    "Ech wousst net, datt seng Elteren net méi géife liewen.":
-        "Je ne savais pas que ses parents n'étaient plus en vie.",
-    "Fir méi attraktiv eriwwerzekommen, hunn ech e puer Informatiounen a mengem Profil gefaked.":
-        "Pour me mettre plus en valeur, j'ai bidonné quelques informations sur mon profil.",
-    "De Bäcker huet mech de Moie mat engem frëndleche Bonjour begréisst.":
-        "Ce matin, le boulanger m'a salué d'un aimable bonjour.",
-    "Ech weess net, wat eis Butsch huet, mee se gëtt keng Mëllech méi.":
-        "Je ne sais pas ce qu’a notre chèvre, mais elle ne donne plus de lait.",
-    "Vum nächste Mount u kréien d'Employéë méi an der Pai.":
-        "À partir du mois prochain, les salaires des employés vont augmenter.",
-    "D'Äppelter bléien am Mee an hir Friichte si gewéinlech am September zeideg.":
-        "Les pommiers fleurissent en mai et leurs fruits mûrissent généralement en septembre.",
-    "An der Klinick souzen d'Leit um Couloir ze waarden, fir un d'Rei ze kommen.":
-        "À l’hôpital, les gens attendaient leur tour assis dans le couloir.",
+    "fr": {
+        "Dëse Weekend gëtt de Buedem an der Kiche geschruppt!":
+            "Ce weekend, on va frotter le sol de la cuisine\u00a0!",
+        "De grousse Brudder huet op seng kleng Geschwëster opgepasst.":
+            "Le frère aîné a gardé ses petits frères et sœurs.",
+        "Well Päischtméindeg fräi ass, profitéiere vill Leit vum verlängerte Weekend fir fortzefueren.":
+            "Comme le lundi de Pentecôte est férié, beaucoup de gens profitent du week-end prolongé pour partir.",
+        "Ech wousst net, datt seng Elteren net méi géife liewen.":
+            "Je ne savais pas que ses parents n'étaient plus en vie.",
+        "Fir méi attraktiv eriwwerzekommen, hunn ech e puer Informatiounen a mengem Profil gefaked.":
+            "Pour me mettre plus en valeur, j'ai bidonné quelques informations sur mon profil.",
+        "De Bäcker huet mech de Moie mat engem frëndleche Bonjour begréisst.":
+            "Ce matin, le boulanger m'a salué d'un aimable bonjour.",
+        "Ech weess net, wat eis Butsch huet, mee se gëtt keng Mëllech méi.":
+            "Je ne sais pas ce qu’a notre chèvre, mais elle ne donne plus de lait.",
+        "Vum nächste Mount u kréien d'Employéë méi an der Pai.":
+            "À partir du mois prochain, les salaires des employés vont augmenter.",
+        "D'Äppelter bléien am Mee an hir Friichte si gewéinlech am September zeideg.":
+            "Les pommiers fleurissent en mai et leurs fruits mûrissent généralement en septembre.",
+        "An der Klinick souzen d'Leit um Couloir ze waarden, fir un d'Rei ze kommen.":
+            "À l’hôpital, les gens attendaient leur tour assis dans le couloir.",
+        "Als Student hat ech e Korrespondent an England.":
+            "En tant qu'étudiant, j'avais un correspondant en Angleterre.",
+        "Déi schéi Fra blouf éiweg meng heemlech Léift.":
+            "Cette belle femme est restée à jamais mon amour secret.",
+        "Dee Schlauch kascht dräi Euro de lafende Meter.":
+            "Ce tuyau-là coûte trois euros par mètre linéaire.",
+        "Och am Alter konnt meng Groussmamm d'Käerz nach maachen.":
+            "Même âgée, ma grand-mère arrivait encore à faire la chandelle.",
+        "D'Patientin huet e Schwier am Ausgang vum Mo.":
+            "La patiente a un ulcère à la sortie de l’estomac.",
+        "Laanscht de Feldwee stinn e puer Wakelter.":
+            "Quelques genévriers bordent le chemin de terre.",
+        "Am Fréijoer héiers de d'Mouke beim Weier tonken.":
+            "Au printemps, tu entends les crapauds coasser près de l’étang.",
+    },
+    "de": {
+        "Firwat hues de grad elo dee Bauer ausgespillt?":
+            "Warum hast du ausgerechnet jetzt diesen Buben ausgespielt?",
+        "Säin äiskale Bléck mécht de Leit Angscht.":
+            "Sein eiskalter Blick macht den Leuten Angst.",
+        "De Bauer hält eng Dose Sai an ee Béier.":
+            "Der Bauer hält ein Dutzend Säue und einen Eber.",
+        "Hien huet seng Schong an engem Joer ausgelaatscht.":
+            "Er hat seine Schuhe innerhalb eines Jahres durchgelaufen.",
+        "Hien ass dee Sujet ganz kompetent ugaangen.":
+            "Er ist dieses Thema sehr kompetent angegangen.",
+        "Den Dësch steet am Fong vum Sall.":
+            "Der Tisch steht ganz hinten im Raum.",
+        "Dëst Joer ass de Karschnatz aussergewéinlech gutt ausgefall.":
+            "Dieses Jahr ist die Ernte außergewöhnlich gut ausgefallen.",
+        "Als Drëpp hunn ech léiwer Quetsch wéi Wakelter.":
+            "Ich trinke lieber Zwetschgen- als Wacholderschnaps.",
+        "Den Ënnerscheed tëschent deenen zwee Ausdréck ass zimmlech subtil.":
+            "Der Unterschied zwischen den beiden Ausdrücken ist ziemlich subtil.",
+        "Si gouf op d'Absurditéit vun hirer Argumentatioun higewisen.":
+            "Sie wurde auf die Absurdität ihrer Argumentation hingewiesen.",
+        "D'lescht Joer war fir de Riesling e grousse Cru.":
+            "Letztes Jahr war ein großer Jahrgang für den Riesling.",
+        "Dës Moossnam soll de Gemenge grouss Erspuernesser bréngen.":
+            "Diese Maßnahme soll den Gemeinden große Ersparnisse bringen.",
+        "De Wiewer verschafft de Fluess zu Léngent.":
+            "Der Weber verarbeitet den Flachs zu Leinen.",
+        "Um Flouer steet de Fluess voll an der Bléi.":
+            "Auf der Flur steht der Flachs in voller Blüte.",
+        "Fir eis Chrëschtdekoratioun ware mer Mëspel sichen.":
+            "Für unsere Weihnachtsdeko haben wir Misteln gesucht.",
+        "Hatt huet vun Eekel seng Nues gerompelt.":
+            "Vor Ekel rümpfte sie die Nase.",
+        "D'Piisch gëtt am Ganzen oder als Filet zerwéiert.":
+            "Der Barsch wird im Ganzen oder als Filet serviert.",
+        "Mir feieren dëst Joer Silvester mat eise Frënn.":
+            "Dieses Jahr feiern wir Silvester mit unseren Freunden.",
+    },
+    "en": {
+        "Firwat hues de grad elo dee Bauer ausgespillt?":
+            "Why did you play that jack just now?",
+        "Den Zänndokter huet mer eng Bréck agesat.":
+            "The dentist fitted me with a bridge.",
+        "De Bauer hält eng Dose Sai an ee Béier.":
+            "The farmer has a dozen sows and one boar.",
+        "Kuerz viru Chrëschtdag sinn déi éischt Schnéiflacke gefall.":
+            "The first snowflakes fell shortly before Christmas.",
+        "Op eisem Stand um Chrëschtmaart ass vill verkaaft ginn.":
+            "We sold a lot at our stall at the Christmas market.",
+        "All eis Deegwuere ginn op der Hand gemaach.":
+            "All our pasta is handmade.",
+        "Mir hunn en Haus mat engem verwëllefte Keller.":
+            "We’ve got a house with a vaulted cellar.",
+        "Eng gebeemte Porrett kann een net méi iessen.":
+            "You can’t eat a bolted leek anymore.",
+        "Dat klengt Meedchen hat e rosae Rack un.":
+            "The little girl was wearing a pink dress.",
+        "Seng Mamm baakt all Samschdeg e Kuch.":
+            "His mum bakes a cake every Saturday.",
+        "Et ass en Zant vun der See ofgebrach.":
+            "A tooth broke off the saw.",
+        "Och samschdes mécht eise Metzler um aacht Auer op.":
+            "Our butcher opens at eight even on Saturdays.",
+        "Den Dësch steet am Fong vum Sall.":
+            "The table is at the back of the hall.",
+        "Fir meng Hochzäit dinn ech e schluetwäisst Hiem un.":
+            "I’m wearing a snow-white shirt for my wedding.",
+        "Et huet de ganze Karschnatz iwwer net gereent.":
+            "It didn’t rain at all during the entire harvest season.",
+        "Hien huet sech dacks net méi ënner Kontroll.":
+            "He often can’t control himself any more.",
+        "Ech hunn de Kuch mat enger Äerdbier dekoréiert.":
+            "I decorated the cake with a strawberry.",
+        "Un dengem Paltong hänkt nach de Präis!":
+            "The price tag is still hanging on your jacket!",
+        "Den Terrain vun der aler Schmelz muss sanéiert ginn.":
+            "The site of the old steelworks has to be cleaned up.",
+        "Ech krut vill Steng an de Wee gehäit.":
+            "A lot of obstacles were put in my way.",
+        "Hien ass um hënneschte Wupp vu senger Klass.":
+            "He’s at the bottom of his class.",
+        "Ech maachen ëmmer dräi Läffelen Zocker a mäi Kaffi.":
+            "I always put three spoonfuls of sugar in my coffee.",
+        "Mir hunn déi krank Fiichte missen haen.":
+            "We had to chop down the diseased spruce trees.",
+        "Et feelt eng Aachtchen an dengem Kaartespill.":
+            "You’re missing an eight from your pack of cards.",
+        "Endlech gëtt et eng Applikatioun vum Lëtzebuerger Online Dictionnaire!":
+            "Finally there’s an app for the Luxembourg Online Dictionary!",
+        "D'Bomi deet hire gëllene Bracelet nëmme sonndes un.":
+            "Grandma wears her gold bracelet only on Sundays.",
+        "Ech schreiwen deen Datum direkt a mäi Calepin.":
+            "I’ll note that date straight into my notebook.",
+        "Vill Leit wënschen sech eng Landwirtschaft mat manner Chimie.":
+            "Many people want farming with fewer chemicals.",
+        "Ufangs Dezember sti beim Pâtissier Dosende vu Kleesercher.":
+            "At the beginning of December there are dozens of chocolate Santas at the pâtisserie.",
+        "Dës Moossnam soll de Gemenge grouss Erspuernesser bréngen.":
+            "This measure should bring substantial savings to the communes.",
+        "D'Firma stécht an enger akuter ekonomescher Kris.":
+            "The company is in the midst of an acute economic crisis.",
+        "De Bauer kritt de Mëtteg seng Fruucht gedresch.":
+            "The farmer will have his crops threshed at noon.",
+        "Zu Déifferdeng gouf d'Minett mam Funiculaire op d'Schmelz bruecht.":
+            "In Differdange, iron ore was brought to the steelworks by cableway.",
+        "Den Hürdelaf ass eng Disziplin an der Liichtathleetik.":
+            "Hurdling is an athletics discipline.",
+        "D'Noperen hunn eis eng Fläsch Wäin als Kaddo matbruecht.":
+            "The neighbours brought us a bottle of wine as a present.",
+        "De Knéi vum Siphon muss ersat ginn.":
+            "The bend in the siphon needs replacing.",
+        "D'Frell fänks de am beschte mat der Méck.":
+            "Trout are best caught using a fly.",
+        "Fir eis Chrëschtdekoratioun ware mer Mëspel sichen.":
+            "We went out to look for mistletoe for our Christmas decorations.",
+        "D'Restauranten um Mëttelmier bidden dacks gebroden Tranchë Schwäertfësch un.":
+            "Restaurants on the Mediterranean often serve fried slices of swordfish.",
+        "Ech hat nach ëmmer e Faibel fir schnell Autoen.":
+            "I’ve always had a soft spot for fast cars.",
+        "Duerch dës Moossnam wäerte mer vill Sue spueren.":
+            "This move will help us save a lot of money.",
+        "Am Fréijoer héiers de d'Mouke beim Weier tonken.":
+            "In spring, you can hear the toads croaking by the pond.",
+    },
 }
 
 # Bornes de rang LOD (celui du vivier), les mêmes que Kräizwuert et Wuertmix.
@@ -410,7 +550,10 @@ def construire_questions(exemples, mots, rangs, genres, ecartes, traduites, acce
     print("-" * 45)
     questions, rejets = [], Counter()
     ecartees = {cle_de_comparaison(p) for p in PHRASES_ECARTEES}
-    corrigees = {cle_de_comparaison(p): t for p, t in TRADUCTIONS_CORRIGEES.items()}
+    corrigees = {}
+    for langue, table in TRADUCTIONS_CORRIGEES.items():
+        for p, t in table.items():
+            corrigees.setdefault(cle_de_comparaison(p), {})[langue] = t
     for lemme, phrase, vedettes, vedette in exemples:
         info = mots[lemme]
         if info["nature"] not in NATURES or len(lemme) < LONGUEUR_MIN[info["nature"]] \
@@ -445,9 +588,7 @@ def construire_questions(exemples, mots, rangs, genres, ecartes, traduites, acce
         if cle in ecartees:
             rejets["phrase écartée à la main"] += 1
             continue
-        traductions = traduites[cle]
-        if cle in corrigees:
-            traductions = {**traductions, "fr": corrigees[cle]}
+        traductions = {**traduites[cle], **corrigees.get(cle, {})}
         clair = sens_dans_la_traduction(acceptions.get(lemme, ""), traductions["fr"])
         if (not vedette or lemme.lower() in exacts) and not clair:
             rejets["sens absent de la traduction"] += 1
