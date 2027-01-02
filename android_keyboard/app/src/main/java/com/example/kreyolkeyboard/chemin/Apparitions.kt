@@ -396,8 +396,11 @@ internal class Apparitions(private val d: Float) {
     }
 
     private fun artifice(t: Float) {
-        for (k in 0 until 8) {
-            val t0 = k * .72f
+        // Le ciel s'assombrit un peu : un feu d'artifice en plein jour ne se verrait pas.
+        val soir = rampe(t, 0f, .5f) * rampe(7f - t, 0f, .8f)
+        for (r in 1..5) { fond(hex("#1B2140"), .17f * soir); ovale(0f, -46f, 22f + r * 9f, 16f + r * 7f) }
+        for (k in 0 until 11) {
+            val t0 = .3f + k * .44f
             val monte = rampe(t, t0, t0 + .55f)
             if (monte <= 0f) continue
             val px = -34f + 68f * tirer(k, 11); val py = -30f - 30f * tirer(k, 12)
@@ -413,8 +416,8 @@ internal class Apparitions(private val d: Float) {
                 val a = i * 2f * PI.toFloat() / 14f + k
                 val ex = px + cos(a) * r; val ey = py + sin(a) * r + 9f * u * u
                 // Un cerne sombre : le blanc et le jaune se voient aussi en plein jour.
-                plume(hex("#3A3F55"), 2.2f, .35f * (1f - u)); ligne(px + cos(a) * r * .6f, py + sin(a) * r * .6f + 7f * u * u, ex, ey)
-                plume(coul, 1.3f, 1f - u); ligne(px + cos(a) * r * .6f, py + sin(a) * r * .6f + 7f * u * u, ex, ey)
+                plume(hex("#1B2140"), 3.2f, .5f * (1f - u)); ligne(px + cos(a) * r * .45f, py + sin(a) * r * .6f + 7f * u * u, ex, ey)
+                plume(coul, 1.9f, 1.5f * (1f - u)); ligne(px + cos(a) * r * .45f, py + sin(a) * r * .6f + 7f * u * u, ex, ey)
             }
         }
     }
