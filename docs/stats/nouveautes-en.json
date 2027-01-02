@@ -26,6 +26,16 @@
      "tableau": null
     }
    ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_expressions.webp",
+     "alt": "Wuertmix in French, with the expression “an der Mëtt” to find, meaning “in the middle”. On the left, before: its three words take up three lines, pushed to the left. On the right, now: they follow one another on one line, each in its white frame, with the letters to place centred below.",
+     "legende": "Left, before. Right, now: three words, three frames."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_expressions.webp",
+   "image_alt": "Wuertmix in French, with the expression “an der Mëtt” to find, meaning “in the middle”. On the left, before: its three words take up three lines, pushed to the left. On the right, now: they follow one another on one line, each in its white frame, with the letters to place centred below.",
+   "image_legende": "Left, before. Right, now: three words, three frames.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.0.1"
   },
   {

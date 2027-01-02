@@ -26,6 +26,16 @@
      "tableau": null
     }
    ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_expressions.webp",
+     "alt": "Wuertmix, avec l'expression « an der Mëtt » à trouver, qui veut dire « au milieu ». À gauche, avant : ses trois mots occupent trois lignes, calées à gauche. À droite, maintenant : ils se suivent sur une ligne, chacun dans son cadre blanc, et les lettres à poser sont centrées dessous.",
+     "legende": "À gauche, avant. À droite, maintenant : trois mots, trois cadres."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_expressions.webp",
+   "image_alt": "Wuertmix, avec l'expression « an der Mëtt » à trouver, qui veut dire « au milieu ». À gauche, avant : ses trois mots occupent trois lignes, calées à gauche. À droite, maintenant : ils se suivent sur une ligne, chacun dans son cadre blanc, et les lettres à poser sont centrées dessous.",
+   "image_legende": "À gauche, avant. À droite, maintenant : trois mots, trois cadres.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.0.1"
   },
   {

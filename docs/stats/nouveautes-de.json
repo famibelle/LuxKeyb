@@ -26,6 +26,16 @@
      "tableau": null
     }
    ],
+   "images": [
+    {
+     "image": "Screenshots/lux_wuertmix_expressions.webp",
+     "alt": "Wuertmix auf Französisch, gesucht ist der Ausdruck „an der Mëtt“, auf Deutsch: in der Mitte. Links, vorher: Die drei Wörter stehen linksbündig in drei Zeilen. Rechts, jetzt: Sie stehen in einer Zeile, jedes in seinem weißen Rahmen, und die Buchstaben zum Legen sind darunter zentriert.",
+     "legende": "Links vorher, rechts jetzt: drei Wörter, drei Rahmen."
+    }
+   ],
+   "image": "Screenshots/lux_wuertmix_expressions.webp",
+   "image_alt": "Wuertmix auf Französisch, gesucht ist der Ausdruck „an der Mëtt“, auf Deutsch: in der Mitte. Links, vorher: Die drei Wörter stehen linksbündig in drei Zeilen. Rechts, jetzt: Sie stehen in einer Zeile, jedes in seinem weißen Rahmen, und die Buchstaben zum Legen sind darunter zentriert.",
+   "image_legende": "Links vorher, rechts jetzt: drei Wörter, drei Rahmen.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.0.1"
   },
   {
