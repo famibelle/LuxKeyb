@@ -62,6 +62,13 @@ class VueChemin(context: Context) : View(context) {
     var surNiveau: ((Int) -> Unit)? = null
 
     /**
+     * Un toucher bref ailleurs que sur un jalon. Il passe par cette vue-ci, qui
+     * est dans le défilement : un doigt qui fait glisser la carte ne déclenche
+     * donc rien, et rien ne le retient.
+     */
+    internal var surLaPlanche: ((Float, Float) -> Unit)? = null
+
+    /**
      * La nuit : les pinceaux du paysage passent sous le clair de lune de
      * [Nuit.filtre], et ce qui éclaire (les lampes des maisons, les lanternes
      * du chemin déjà fait, le jalon en cours) se peint avec [feu], qui n'est
@@ -304,6 +311,7 @@ class VueChemin(context: Context) : View(context) {
         val eau = Couche(context) { vie.peindreLEau(it) }
         val route = Couche(context) { vie.peindreLeTram(it) }
         vie.couches = listOf(eau, route)
+        surLaPlanche = vie::toucherEn
         for (couche in listOf(sol, eau, decor)) addView(couche, plein())
         addView(cite, android.widget.FrameLayout.LayoutParams(
             android.widget.FrameLayout.LayoutParams.MATCH_PARENT, (VilleHaute.PROFONDEUR * d).toInt()
@@ -1510,12 +1518,16 @@ class VueChemin(context: Context) : View(context) {
                     performClick()
                     return true
                 }
+                if (event.eventTime - event.downTime < BREF) surLaPlanche?.invoke(event.x, event.y)
             }
         }
         return false
     }
 
     private companion object {
+        /** Un toucher bref, en millisecondes : au-delà, le doigt s'est posé, il n'a pas touché. */
+        const val BREF = 350L
+
         /** L'indice du premier niveau de la ville. */
         val STAD_PREMIER = Chemin.Monde.STAD.ordinal * Chemin.PAR_MONDE
 

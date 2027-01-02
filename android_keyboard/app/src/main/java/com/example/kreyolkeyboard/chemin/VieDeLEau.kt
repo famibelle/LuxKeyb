@@ -53,6 +53,16 @@ internal class VieDeLEau(private val d: Float) {
     fun avancer(dt: Float) {
         if (corneDeLaPeniche < CORNE) corneDeLaPeniche += dt
         if (corneDuBateau < CORNE) corneDuBateau += dt
+        if (crue < CRUE) crue += dt
+    }
+
+    /** La chute du Schéissendëmpel gonfle un instant, et le soleil y met un arc-en-ciel. */
+    fun gonfler() { if (crue >= CRUE) crue = 0f }
+    private var crue = Float.MAX_VALUE
+
+    fun surLaChute(eaux: Eaux, x: Float, y: Float): Boolean {
+        eaux.fils.getValue(1).lire(eaux.cascade + 10f * d, 0f, lu)
+        return hypot(x - lu[0], y - lu[1]) < 28f * d
     }
 
     fun surLaPeniche(x: Float, y: Float) = abs(x - xPeniche) < 20f * d && abs(y - yPeniche) < 30f * d
@@ -92,6 +102,10 @@ internal class VieDeLEau(private val d: Float) {
     private val panneau = Color.parseColor("#A9793F")
     private val panneauClair = Color.parseColor("#CFA063")
     private val treuil = Color.parseColor("#D9D4C8")
+    private val arcEnCiel = intArrayOf(
+        Color.parseColor("#E4574C"), Color.parseColor("#F29B38"), Color.parseColor("#F4D84E"),
+        Color.parseColor("#62B567"), Color.parseColor("#4F97D1"), Color.parseColor("#8A6BBE")
+    )
     private val pavillon = intArrayOf(
         Color.parseColor("#ED2939"), Color.WHITE, Color.parseColor("#00A1DE")
     )
@@ -535,10 +549,30 @@ internal class VieDeLEau(private val d: Float) {
             }
             trait.colorFilter = null
         }
+        val plus = if (crue < CRUE) sin(PI.toFloat() * crue / CRUE) else 0f
         for (k in 0 until 13) {
             val gonfle = .6f + .4f * sin(course * 2.3f + k * 1.9f)
             fil.lire(s + (18f + (k % 3) * 2.6f) * d, (k / 12f - .5f) * 25f * d, p)
-            canvas.drawCircle(p[0], p[1], (1.6f + 1.5f * gonfle) * d, mousse(.55f + .4f * gonfle))
+            canvas.drawCircle(p[0], p[1], (1.6f + 1.5f * gonfle + 2.2f * plus) * d, mousse(.55f + .4f * gonfle))
+        }
+        if (plus > 0f) {
+            for (k in 0 until 16) {
+                val a = (course * .9f + k / 16f) % 1f
+                fil.lire(s + (14f + 10f * a) * d, (k / 15f - .5f) * 34f * d, p)
+                canvas.drawCircle(p[0], p[1] - sin(PI.toFloat() * a) * 15f * d, 1.5f * d, mousse(plus * (1f - a * .6f)))
+            }
+            // La nuit, il n'y a pas de soleil pour le faire.
+            if (!nuit) {
+                fil.lire(s + 12f * d, 0f, p)
+                trait.strokeWidth = 2f * d
+                for (k in arcEnCiel.indices) {
+                    val r = (34f - k * 2f) * d
+                    boite.set(p[0] - r, p[1] - r, p[0] + r, p[1] + r)
+                    trait.color = arcEnCiel[k]
+                    trait.alpha = octet(plus * .62f)
+                    canvas.drawArc(boite, 198f, 144f, false, trait)
+                }
+            }
         }
         for (k in 0 until 7) {
             val a = (course * .3f + k / 7f) % 1f
@@ -550,5 +584,8 @@ internal class VieDeLEau(private val d: Float) {
     private companion object {
         /** Un coup de corne, en secondes. */
         const val CORNE = 2.3f
+
+        /** La chute qui gonfle, en secondes. */
+        const val CRUE = 3.6f
     }
 }

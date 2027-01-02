@@ -115,6 +115,58 @@ internal class VilleHaute(
     private var neige = 0f
     private val ete get() = neige < 0.08f
 
+    // ---- Ce que le doigt peut toucher
+
+    /**
+     * Un édifice tel qu'il est peint : son emprise, ses fenêtres et ses
+     * clochers, en dp de la carte. Une maison n'a pas de clocher.
+     */
+    internal class Edifice {
+        val emprise = RectF()
+        val fenetres = ArrayList<RectF>()
+        val clochers = ArrayList<Pair<Float, Float>>()
+        var aDesCloches = false
+    }
+
+    private var releve: ArrayList<Edifice>? = null
+    private var ensemble: Edifice? = null
+
+    /**
+     * Les édifices, du fond vers l'avant. Ils se relèvent en peignant une fois
+     * la ville dans le vide, au premier doigt posé : c'est le dessin qui dit
+     * où sont les fenêtres, et rien n'est à tenir à jour à côté de lui.
+     */
+    internal val edifices: List<Edifice> by lazy(LazyThreadSafetyMode.NONE) {
+        val liste = ArrayList<Edifice>()
+        releve = liste
+        dessiner(Canvas(android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888)), false, 10f) { _, _, _, _ -> }
+        releve = null
+        // Une fenêtre que cache la maison d'en face ne s'allume pas à travers elle.
+        liste.forEachIndexed { i, e ->
+            e.fenetres.removeAll { f ->
+                (i + 1 until liste.size).any { liste[it].emprise.contains(f.centerX(), f.centerY()) }
+            }
+        }
+        liste
+    }
+
+    @Suppress("DEPRECATION") // Sûr ici : ce canevas-là est un bitmap, jamais l'écran.
+    private fun placer(g: Float, h: Float, dr: Float, b: Float) = RectF(g, h, dr, b).also { c.matrix.mapRect(it) }
+
+    /** Ouvre un édifice, sauf dans un [monument], où tout n'en fait qu'un. */
+    private fun relever(g: Float, h: Float, dr: Float, b: Float) {
+        val liste = releve ?: return
+        val e = ensemble ?: Edifice().also { liste += it }
+        e.emprise.union(placer(g, h, dr, b))
+    }
+
+    /** Un monument : plusieurs corps et leurs tours, qui répondent ensemble. */
+    private inline fun monument(cloches: Boolean, dessin: () -> Unit) {
+        releve?.let { liste -> ensemble = Edifice().also { it.aDesCloches = cloches; liste += it } }
+        dessin()
+        ensemble = null
+    }
+
     // ---- Les outils
 
     private fun teinte(couleur: Int, opacite: Float = 1f) {
@@ -207,8 +259,10 @@ internal class VilleHaute(
         c.save()
         c.scale(taille, taille, x, 352f)
         halo(x, 338f, 34f)
-        bati(x, 352f, 42f, 13f, 13f, 0xFFF0DFC2.toInt(), 0xFF5A6672.toInt(), 71, 2, 9, 3, false)
-        tour(x - 21f, 352f, 7f, 22f, 28f, 0xFFF0DFC2.toInt())
+        monument(true) {
+            bati(x, 352f, 42f, 13f, 13f, 0xFFF0DFC2.toInt(), 0xFF5A6672.toInt(), 71, 2, 9, 3, false)
+            tour(x - 21f, 352f, 7f, 22f, 28f, 0xFFF0DFC2.toInt())
+        }
         c.restore()
         leGrund()
         vallee()
@@ -537,8 +591,8 @@ internal class VilleHaute(
     /** Les monuments, les rues de maisons et les arbres de la ville haute. */
     private val quartier: List<Debout> = ArrayList<Debout>().apply {
         val rang = Rang(this, 50)
-        fun monument(x: Float, y: Float, e: Float, dessin: () -> Unit) {
-            add(Debout(y) { c.save(); c.scale(e, e, x, y); dessin(); c.restore() })
+        fun monument(x: Float, y: Float, e: Float, cloches: Boolean = true, dessin: () -> Unit) {
+            add(Debout(y) { c.save(); c.scale(e, e, x, y); monument(cloches, dessin); c.restore() })
         }
         fun cour(x: Float, y: Float, r: Float, k: Int) {
             if (dans(plateau, x - 6f, y + 2f)) add(Debout(y) { arbre(x, y - r * .6f, r, k % 12) })
@@ -553,7 +607,7 @@ internal class VilleHaute(
         // La rue du palais.
         rang.file(floatArrayOf(378f, 124f, bout, 122f)); rang.file(floatArrayOf(378f, 147f, bout, 145f))
         add(Debout(146f) { halo(PALAIS, 134f, 42f) })
-        monument(PALAIS, 147f, 1.1f) { palais(PALAIS, 147f) }
+        monument(PALAIS, 147f, 1.1f, false) { palais(PALAIS, 147f) }
         // Saint-Michel, et son clocher à bulbe.
         add(Debout(195f) { halo(322f, 184f, 26f) })
         monument(320f, 196f, 1.2f) {
@@ -714,6 +768,7 @@ internal class VilleHaute(
     private fun logis(x: Float, y: Float, l: Float, h: Float, toit: Float, mur: Int, ardoise: Int, k: Int) {
         val a = x - l / 2; val b = x + l / 2; val t = y - h; val f = t - toit
         val sorte = alea(k, 850)
+        relever(a, f, b, y)
         teinte(0xFF2E3540.toInt(), .16f)
         poly(a + 1f, y + 1.6f, b + 1f, y + 1.6f, b + 5f, y - 2f, b + 5f, t - toit * .3f, b, f)
         teinte(mur); rect(a, t, l, h)
@@ -759,6 +814,7 @@ internal class VilleHaute(
     }
 
     private fun fenetre(x: Float, y: Float, l: Float, h: Float, k: Int) {
+        releve?.let { (ensemble ?: it.last()).fenetres += placer(x - l / 2, y - h, x + l / 2, y) }
         if (nuit && alea((k * 7 + x * 3 + y).toInt(), 820) > .38f) {
             feu.color = Nuit.lampe
             c.drawRect(x - l / 2, y - h, x + l / 2, y, feu)
@@ -771,6 +827,7 @@ internal class VilleHaute(
         etages: Int, baies: Int, lucarnes: Int, cheminee: Boolean
     ) {
         val a = x - l / 2; val b = x + l / 2
+        relever(a, y - h - toit, b, y)
         teinte(OMBRE, .14f)
         poly(a + 1f, y + 1.5f, b + 1f, y + 1.5f, b + 4f, y - 1f, b + 4f, y - h - toit * .5f, b, y - h - toit)
         teinte(mur); rect(a, y - h, l, h)
@@ -825,6 +882,8 @@ internal class VilleHaute(
     /** Une tour et sa flèche d'ardoise, ou son bulbe. */
     private fun tour(x: Float, y: Float, l: Float, h: Float, fleche: Float, mur: Int, bulbe: Boolean = false) {
         val t = y - h; val m = l / 2
+        relever(x - m, t - fleche, x + m, y)
+        ensemble?.clochers?.add(placer(x, t + 3f, x, t + 3f).let { it.left to it.top })
         teinte(OMBRE, .14f); rect(x + m, t, 2.6f, h)
         teinte(mur); rect(x - m, t, l, h)
         teinte(OMBRE, .13f); rect(x + l * .16f, t, l * .34f, h)

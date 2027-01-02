@@ -154,6 +154,7 @@ internal class VieDuChemin(context: Context) : View(context) {
         houle = (houle - dt * .25f).coerceAtLeast(0f)
         if (gerbe < DUREE_GERBE) gerbe += dt
         vieDeLEau.avancer(dt)
+        touchers.avancer(dt)
         carte?.let { tram.avancer(dt, vent.souffle, it.rails.longueur) }
         carte?.let { secousse.avancer(dt, it, vent.souffle) }
     }
@@ -199,6 +200,7 @@ internal class VieDuChemin(context: Context) : View(context) {
         }
         clairDeLune(nuit, Nuit.filtreDuCiel)
         secousse.dessinerEnLAir(canvas, pinceau, trait, carte)
+        touchers.dessinerEnLAir(canvas, carte, vent.derive)
         clairDeLune(false)
         // Les cachettes brillent de leur propre lumière, à toute heure.
         cachettes(canvas, carte, haut, bas)
@@ -218,12 +220,14 @@ internal class VieDuChemin(context: Context) : View(context) {
         val carte = carte ?: return
         val haut = defilement().toFloat() - cale
         vieDeLEau.dessiner(canvas, carte.eaux, temps, course, nuit, haut, haut + height, vent.derive, houle)
+        touchers.dessinerSurLEau(canvas, carte, nuit)
     }
 
-    /** Le tram, dans la sienne, sous les jalons et leurs noms ; et le drapeau du palais. */
+    /** Le tram, dans la sienne, sous les jalons et leurs noms ; le drapeau du palais, et ce que le doigt éveille. */
     fun peindreLeTram(canvas: Canvas) {
         val carte = carte ?: return
         val haut = defilement().toFloat() - cale
+        touchers.dessinerSurTerre(canvas, carte)
         val (hautRegion, basRegion) = carte.bornesDeLaRegion(5)
         if (basRegion < haut || hautRegion > haut + height) return
         clairDeLune(nuit)
@@ -657,37 +661,30 @@ internal class VieDuChemin(context: Context) : View(context) {
 
     // ---- Le doigt sur ce qui vit
 
-    private enum class Objet { TRAM, PENICHE, BATEAU, FOURNEAU }
+    internal val touchers = Touchers(d)
+
+    /** Le doigt est-il sur la chute du Schéissendëmpel ? */
+    internal fun sousLaChute(x: Float, y: Float) = carte?.let { vieDeLEau.surLaChute(it.eaux, x, y) } ?: false
 
     /**
-     * Ce qu'il y a à toucher là. Les jalons passent d'abord, avec toute la
-     * place qu'ils prennent sous le doigt : on n'ouvre jamais un niveau de
-     * travers, et on n'en manque pas un.
+     * Un toucher bref sur la planche, hors des jalons, qui passent d'abord
+     * ([VueChemin.surLaPlanche]). Ce qui bouge répond avant ce qui ne bouge
+     * pas, et la forêt en dernier, parce qu'elle est partout.
      */
-    private fun objetSous(carte: VueChemin, x: Float, y: Float): Objet? {
-        if (reduites) return null
-        for (i in Chemin.NIVEAUX.indices) {
-            val dx = carte.centreX(i) - x
-            val dy = carte.centreY(i) - y
-            if (dx * dx + dy * dy < carte.rayonDuJeton * carte.rayonDuJeton * 2.9f) return null
-        }
+    internal fun toucherEn(x: Float, y: Float) {
+        val carte = carte ?: return
+        if (reduites) return
         val pied = carte.centreY(24) - carte.hauteurDuPas * 0.06f
-        return when {
-            tram.sous(carte.rails, x, y, 18f * d) -> Objet.TRAM
-            vieDeLEau.surLaPeniche(x, y) -> Objet.PENICHE
-            vieDeLEau.surLeBateau(x, y) -> Objet.BATEAU
+        when {
+            tram.sous(carte.rails, x, y, 16f * d) -> tram.toucher()
+            vieDeLEau.surLaPeniche(x, y) -> vieDeLEau.corner(true)
+            vieDeLEau.surLeBateau(x, y) -> vieDeLEau.corner(false)
             abs(carte.xDuChemin(pied) + carte.hauteurDuPas * 0.32f - x) < 20f * d &&
-                y > pied - 34f * d && y < pied + 14f * d -> Objet.FOURNEAU
-            else -> null
-        }
-    }
-
-    private fun toucher(objet: Objet) {
-        when (objet) {
-            Objet.TRAM -> tram.toucher()
-            Objet.PENICHE -> vieDeLEau.corner(true)
-            Objet.BATEAU -> vieDeLEau.corner(false)
-            Objet.FOURNEAU -> gerbe = 0f
+                y > pied - 34f * d && y < pied + 14f * d -> gerbe = 0f
+            sousLaChute(x, y) -> vieDeLEau.gonfler()
+            touchers.edifice(carte, x, y) -> Unit
+            touchers.eau(carte, x, y) -> Unit
+            else -> touchers.foret(carte, x, y, nuit)?.let { secousse.effleurer(it, carte, temps) }
         }
         invalidate()
     }
@@ -894,7 +891,6 @@ internal class VieDuChemin(context: Context) : View(context) {
     }
 
     private var viseeEnCours: Trouvailles.Cachette? = null
-    private var objetEnCours: Objet? = null
     private var viseeDepart = 0f
 
     /**
@@ -903,8 +899,7 @@ internal class VieDuChemin(context: Context) : View(context) {
      * La couche est posée **par-dessus** le défilement : lui prendre le geste
      * à chaque contact bloquerait la carte entière. On ne le prend donc que
      * dans le disque d'une cachette encore pleine, et un glissement l'annule,
-     * pour qu'un départ de défilement malheureux ne donne pas une carte. De
-     * même pour ce qui vit ([objetSous]) : le tram, les bateaux, le fourneau.
+     * pour qu'un départ de défilement malheureux ne donne pas une carte.
      */
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: android.view.MotionEvent): Boolean {
@@ -917,24 +912,22 @@ internal class VieDuChemin(context: Context) : View(context) {
                     c.id !in trouvailles && posees[c.id]?.let { p ->
                         abs(p.x - event.x) < portee && abs(p.y - y) < portee
                     } == true
-                }
+                } ?: return false
                 viseeEnCours = visee
-                objetEnCours = if (visee == null) objetSous(carte, event.x, y) else null
                 viseeDepart = event.y
-                return visee != null || objetEnCours != null
+                return true
             }
             android.view.MotionEvent.ACTION_MOVE ->
-                if (abs(event.y - viseeDepart) > 16f * d) { viseeEnCours = null; objetEnCours = null }
+                if (abs(event.y - viseeDepart) > 16f * d) viseeEnCours = null
             android.view.MotionEvent.ACTION_UP -> {
-                objetEnCours?.let { toucher(it); objetEnCours = null; return true }
                 val visee = viseeEnCours ?: return false
                 viseeEnCours = null
                 surTrouvaille?.invoke(visee)
                 return true
             }
-            android.view.MotionEvent.ACTION_CANCEL -> { viseeEnCours = null; objetEnCours = null }
+            android.view.MotionEvent.ACTION_CANCEL -> viseeEnCours = null
         }
-        return viseeEnCours != null || objetEnCours != null
+        return viseeEnCours != null
     }
 
     private companion object {
