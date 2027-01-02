@@ -251,7 +251,12 @@ fonctionnement.
 
 ### Installer une version Labs
 
-1. Téléchargez l'APK depuis la [préversion `labs`](https://github.com/famibelle/LuxKeyb/releases/tag/labs) 
+Il n'y a pas de version Labs du clavier à essayer en ce moment : la dictée est dans
+la [version stable](https://play.google.com/store/apps/details?id=com.potomitan.luxkeyboard).
+Quand une nouvelle version d'essai sera proposée, son adresse sera donnée ici, et
+l'installation se fera ainsi :
+
+1. Téléchargez l'APK depuis la page de la préversion
 2. Autorisez l'installation depuis cette source, puis installez l'APK
 3. Activez le clavier dans Paramètres → Système → Claviers, choisissez-le comme clavier courant
 4. Essayez la nouveauté décrite sur la page de la préversion
