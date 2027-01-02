@@ -9,6 +9,17 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [85.0.2] - 2027-01-02
+
+### ✨ Améliorations
+
+- **Les mots d'Ouerwuert se répondent aussi en allemand et en anglais** : une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans l'autre langue. C'était possible avec la traduction française, ça l'est maintenant quand l'application est en allemand ou en anglais.
+
+### 🐛 Corrections
+
+- **Le bilan reste en place** : à la fin d'une partie, la fenêtre des résultats ne s'élargit plus d'un coup pendant la pluie de confettis.
+- **Des traductions plus justes dans Ouerwuert et Wuertlück** : nous avons corrigé 67 traductions de phrases, surtout en anglais et en allemand. En anglais, « e schluetwäisst Hiem », une chemise blanche comme neige, était devenu une cravate en satin.
+
 ## [85.0.1] - 2027-01-02
 
 ### 🐛 Corrections
