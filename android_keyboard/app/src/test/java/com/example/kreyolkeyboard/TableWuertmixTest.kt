@@ -235,10 +235,26 @@ class TableWuertmixTest {
     /**
      * Un mot tient sur une seule rangée (71.4.1) : coupé en deux, « VE… / N »
      * ne se lisait plus comme un mot. Ses cases rétrécissent s'il est long,
-     * et aucune ne sort du tapis.
+     * et aucune ne sort du tapis. Les mots d'une expression se suivent si la
+     * largeur le permet, séparés d'un blanc qui se voit.
      */
     @Test
-    fun unMotTientSurUneSeuleRangee() {
+    fun unMotTientSurUneSeuleRangee() = verifierLesRangees("telephone", mapOf("Wéi vill kascht dat?" to 2))
+
+    @Test
+    @Config(sdk = [35], qualifiers = "fr-w320dp-h640dp-xhdpi")
+    fun lesRangeesSurUnPetitEcran() = verifierLesRangees("petit",
+        mapOf("an der Mëtt" to 2, "Gudde Moien" to 2, "Wéi vill kascht dat?" to 3))
+
+    @Test
+    @Config(sdk = [35], qualifiers = "fr-w411dp-h890dp-xhdpi")
+    fun lesRangeesSurUnGrandTelephone() = verifierLesRangees("grand", mapOf("Wéi vill kascht dat?" to 2))
+
+    @Test
+    @Config(sdk = [35], qualifiers = "fr-w800dp-h1280dp-xhdpi")
+    fun lesRangeesSurUneTablette() = verifierLesRangees("tablette", emptyMap())
+
+    private fun verifierLesRangees(ecran: String, coupees: Map<String, Int>) {
         val ctx = RuntimeEnvironment.getApplication()
         ctx.getSharedPreferences(VisiteGuidee.PREFS, Context.MODE_PRIVATE).edit()
             .putBoolean(VisiteGuidee.VISITE_CARNET, true).commit()
@@ -256,7 +272,8 @@ class TableWuertmixTest {
         val suivant = classe.getDeclaredMethod("loadNextWord").apply { isAccessible = true }
         // « Haus » d'abord : la grille garde ses cases de 52 dp, et le mot
         // long qui suit doit quand même tenir dans le tapis.
-        val mots = listOf("Haus", "Ventil", "Méindeg", "Fräiheeten", "Haus", "Schwammbaseng", "Wéi vill kascht dat?")
+        val mots = listOf("Haus", "Ventil", "Méindeg", "Fräiheeten", "Haus", "Schwammbaseng",
+            "an der Mëtt", "Gudde Moien", "Wéi vill kascht dat?")
         memoire.gameWords = mots
         mots.forEachIndexed { i, mot ->
             memoire.currentWordIndex = i
@@ -264,12 +281,21 @@ class TableWuertmixTest {
             avancer(500)
             val cases = (0 until reponse.childCount).map { reponse.getChildAt(it) }
             assertEquals("toutes les cases de « $mot » sont dessinées", reponse.adapter.count, cases.size)
-            val rangees = cases.map { it.top }.distinct()
-            val attendues = if (' ' in mot) mot.split(' ').size else 1
-            assertEquals("« $mot » : une rangée par mot", attendues, rangees.size)
+            val rangees = cases.groupBy { it.top }.values.toList()
+            assertEquals("« $mot » : rangées", coupees[mot] ?: 1, rangees.size)
+            // D'une case à la suivante : serrées dans un mot, un blanc entre deux mots.
+            val premieres = mot.split(' ').runningFold(0) { a, m -> a + m.length }.toSet()
+            val d = ctx.resources.displayMetrics.density
+            for (k in 1 until cases.size) if (cases[k].top == cases[k - 1].top) {
+                val ecart = (cases[k].left - cases[k - 1].right) / d
+                if (k in premieres) assertTrue("« $mot » : $ecart dp avant la case $k", ecart >= 19f)
+                else assertTrue("« $mot » : $ecart dp avant la case $k", ecart in 2f..7f)
+            }
+            for (r in rangees) assertEquals("« $mot » : rangée centrée",
+                r.first().left.toFloat(), (reponse.width - r.last().right).toFloat(), 3f)
             assertTrue("« $mot » ne sort pas du tapis : ${cases.map { it.left to it.right }} dans ${reponse.width}, colonnes ${reponse.numColumns}, largeur ${reponse.columnWidth}", cases.all { it.left >= 0 && it.right <= reponse.width })
             assertTrue("« $mot » : la grille montre toutes ses rangées", cases.all { it.bottom <= reponse.height })
-            capturer(decor, "long_${i}_${mot.substringBefore(' ')}.png")
+            capturer(decor, "${ecran}_${i}_${mot.substringBefore(' ')}.png")
         }
     }
 }

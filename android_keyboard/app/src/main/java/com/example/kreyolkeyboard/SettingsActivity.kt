@@ -7363,8 +7363,8 @@ class SettingsActivity : AppCompatActivity() {
         private var tvObjectif: TextView? = null
         private lateinit var tvWordNumber: TextView
         private lateinit var tvTranslation: TextView
-        private lateinit var gridScrambled: GridView
-        private lateinit var gridAnswer: GridView
+        private lateinit var gridScrambled: com.example.kreyolkeyboard.wordscramble.GrilleDeTuiles
+        private lateinit var gridAnswer: com.example.kreyolkeyboard.wordscramble.GrilleDeTuiles
         private lateinit var btnSkip: Button
         private lateinit var btnHint: Button
         private lateinit var btnClear: Button
@@ -7628,18 +7628,11 @@ class SettingsActivity : AppCompatActivity() {
                         })
 
                         // La réponse : des creux, les lettres données d'avance gravées dedans.
-                        gridAnswer = GridView(activity).apply {
+                        gridAnswer = com.example.kreyolkeyboard.wordscramble.GrilleDeTuiles(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
                                 LinearLayout.LayoutParams.MATCH_PARENT,
                                 LinearLayout.LayoutParams.WRAP_CONTENT
                             )
-                            numColumns = 5
-                            verticalSpacing = dp(8f)
-                            horizontalSpacing = dp(6f)
-                            stretchMode = GridView.STRETCH_COLUMN_WIDTH
-                            gravity = Gravity.CENTER
-                            clipChildren = false
-                            clipToPadding = false
                             contentDescription = sansDeuxPoints(getString(R.string.sa_ta_reponse))
                             setOnItemClickListener { _, _, position, _ ->
                                 val index = caractereSous(position)
@@ -7660,19 +7653,11 @@ class SettingsActivity : AppCompatActivity() {
                         })
 
                         // Les lettres mélangées, en tuiles de bois.
-                        gridScrambled = GridView(activity).apply {
+                        gridScrambled = com.example.kreyolkeyboard.wordscramble.GrilleDeTuiles(activity).apply {
                             layoutParams = LinearLayout.LayoutParams(
                                 LinearLayout.LayoutParams.MATCH_PARENT,
                                 LinearLayout.LayoutParams.WRAP_CONTENT
                             ).apply { topMargin = dp(6f) }
-                            numColumns = 5
-                            verticalSpacing = dp(8f)
-                            horizontalSpacing = dp(6f)
-                            stretchMode = GridView.NO_STRETCH
-                            columnWidth = dp(52f)
-                            gravity = Gravity.CENTER
-                            clipChildren = false
-                            clipToPadding = false
                             contentDescription = sansDeuxPoints(getString(R.string.sa_lettres_disponibles))
                             // Le doigt passe par la tuile elle-même ([rendreGlissable]) ;
                             // ce clic sert à TalkBack et au clavier.
@@ -7812,21 +7797,6 @@ class SettingsActivity : AppCompatActivity() {
             afficherMot()
         }
 
-        /**
-         * La hauteur d'une rangée de la réponse, écart compris : 68 dp pour
-         * des cases de 52 dp, moins quand un long mot les rétrécit (71.4.1).
-         */
-        private fun hauteurDeRangee(colonnes: Int): Int {
-            val d = resources.displayMetrics.density
-            val largeurCase = if (colonnes > 5 && gridAnswer.width > 0)
-                (gridAnswer.width - gridAnswer.paddingLeft - gridAnswer.paddingRight -
-                    (colonnes - 1) * gridAnswer.horizontalSpacing) / colonnes
-            else 0
-            return if (largeurCase in 1 until (52 * d).toInt())
-                minOf((60 * d).toInt(), largeurCase * 60 / 52) + (8 * d).toInt()
-            else (68 * d).toInt()
-        }
-
         /** Montre le mot en cours dans l'état où il est. */
         private fun afficherMot() {
             scrambledAdapter = com.example.kreyolkeyboard.wordscramble.ScrambledLettersAdapter(requireContext(), scrambledLetters) { tuile, position ->
@@ -7836,7 +7806,6 @@ class SettingsActivity : AppCompatActivity() {
                     poser = { index -> placerLettre(position, index) }
                 )
             }
-            val (cases, colonnes) = com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord)
             answerAdapter = com.example.kreyolkeyboard.wordscramble.AnswerLettersAdapter(requireContext(), reponseAffichee(), casesDonnees()) { tuile, position ->
                 val depart = caractereSous(position)
                 rendreGlissable(
@@ -7852,40 +7821,11 @@ class SettingsActivity : AppCompatActivity() {
             gridAnswer.adapter = answerAdapter
             origines.values.forEach { scrambledAdapter?.markAsSelected(it) }
             
-            gridScrambled.numColumns = minOf(scrambledLetters.size, 5).coerceAtLeast(1)
-            gridAnswer.numColumns = colonnes
-            // Jusqu'à cinq colonnes, des cases de 52 dp centrées ; un mot ou
-            // une expression plus large se partage la largeur du tapis, sur
-            // une seule rangée par mot (71.4.1), les cases plus serrées.
-            val d = resources.displayMetrics.density
-            if (colonnes <= 5) {
-                gridAnswer.stretchMode = GridView.NO_STRETCH
-                gridAnswer.columnWidth = (52 * d).toInt()
-                gridAnswer.horizontalSpacing = (6 * d).toInt()
-            } else {
-                gridAnswer.stretchMode = GridView.STRETCH_COLUMN_WIDTH
-                gridAnswer.horizontalSpacing = ((if (colonnes > 7) 3 else 5) * d).toInt()
-                // La GridView part de la largeur demandée et lui ajoute sa part
-                // du reste : partie des 52 dp d'un mot court, ce reste est
-                // négatif, s'arrondit vers zéro, et la dernière case dépassait
-                // du tapis de quelques pixels. Partir de 1 px le rend positif.
-                gridAnswer.columnWidth = 1
-            }
+            val longueurs = com.example.kreyolkeyboard.wordscramble.MiseEnPage.longueurs(currentWord)
+            val lettres = scrambledLetters.size
+            gridAnswer.disposer = { com.example.kreyolkeyboard.wordscramble.MiseEnPage.disposer(longueurs, it) }
+            gridScrambled.disposer = { com.example.kreyolkeyboard.wordscramble.MiseEnPage.disposerMelange(lettres, it) }
 
-            // La hauteur des grilles : 60 dp par rangée, 8 dp entre deux.
-            val numRowsScrambled = (scrambledLetters.size + 4) / 5
-            val numRowsAnswer = (cases.size + colonnes - 1) / colonnes
-            val rangee = (68 * d).toInt()
-            gridScrambled.layoutParams.height = numRowsScrambled * rangee
-            gridAnswer.layoutParams.height = numRowsAnswer * hauteurDeRangee(colonnes)
-            // Avant la première mise en page, la largeur du tapis n'est pas
-            // connue : la hauteur se reprend une fois qu'elle l'est.
-            if (gridAnswer.width == 0 && colonnes > 5) gridAnswer.post {
-                if (!isAdded || com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord).second != colonnes) return@post
-                gridAnswer.layoutParams.height = numRowsAnswer * hauteurDeRangee(colonnes)
-                gridAnswer.requestLayout()
-            }
-            
             tvWordNumber.text = getString(R.string.sa_mot, currentWordIndex + 1, gameWords.size)
             tvScore.text = getString(R.string.sa_score, score)
             majPerles()
@@ -7975,18 +7915,18 @@ class SettingsActivity : AppCompatActivity() {
 
         /**
          * La réponse telle que la grille la montre : une case par caractère
-         * affiché, un blanc pour finir la rangée d'un mot court. L'espace d'une
-         * expression n'a pas de case : le mot suivant commence une rangée.
+         * affiché. L'espace d'une expression n'a pas de case : la grille
+         * sépare les mots d'un blanc.
          */
         private fun reponseAffichee(): List<Char?> =
-            com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord).first
-                .map { i -> if (i < 0) ' ' else currentAnswer[i] }
+            com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord)
+                .map { currentAnswer[it] }
 
         /** Les cases de la grille de réponse qui portent une lettre donnée d'avance. */
         private fun casesDonnees(): Set<Int> {
             val fixes = com.example.kreyolkeyboard.wordscramble.MiseEnPage.fixes(currentWord)
-            return com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord).first
-                .withIndex().filter { it.value >= 0 && it.value in fixes }.map { it.index }.toSet()
+            return com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord)
+                .withIndex().filter { it.value in fixes }.map { it.index }.toSet()
         }
 
         /** Un libellé sans ses deux-points, pour TalkBack. */
@@ -8004,7 +7944,7 @@ class SettingsActivity : AppCompatActivity() {
 
         /** Le caractère du mot sous la case [position] de la grille, ou -1. */
         private fun caractereSous(position: Int): Int =
-            com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord).first.getOrElse(position) { -1 }
+            com.example.kreyolkeyboard.wordscramble.MiseEnPage.cases(currentWord).getOrElse(position) { -1 }
 
         /** Une lettre du mélange touchée : elle va dans la première case libre. */
         private fun addLetterToAnswer(position: Int) {
