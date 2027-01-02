@@ -3,12 +3,16 @@ package com.example.kreyolkeyboard.chemin
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ColorFilter
+import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RadialGradient
+import android.graphics.Shader
 import android.graphics.Typeface
 import kotlin.math.abs
 import kotlin.math.atan2
+import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
@@ -21,10 +25,23 @@ import kotlin.math.sin
  * Grund. Demandée et validée sur maquette par le propriétaire le 1er janvier
  * 2027 (`maquette/voyage/ville.js`, même dossier que la direction artistique).
  *
+ * Redessinée avec lui le lendemain : la maquette d'origine montre l'ancienne ville.
+ *
  * Ce qu'il a fait corriger, et qu'il faut garder :
- * - **tout est d'aplomb** : le pont, le rocher et les rangées de maisons ;
+ * - **tout est d'aplomb** : le pont, le rocher et les maisons ;
  * - **une seule ligne** ([bord]) porte la crête, le mur, le parapet et le
- *   chemin de la Corniche, qui ne peut donc pas s'écarter de son rempart.
+ *   chemin de la Corniche, qui ne peut donc pas s'écarter de son rempart ;
+ * - **un seul angle de vue** : le Bock, le pont et le rempart descendent tout
+ *   droit, d'à peu près la même hauteur, et se rejoignent au pied comme au
+ *   sommet. Le rempart part en biais depuis le pont : longé à la verticale,
+ *   il ne montrerait pas son mur et le chemin aurait l'air d'un toboggan ;
+ * - **le pont porte une rue** qui entre droit en ville, et la Corniche s'en
+ *   détache après lui. Rien d'autre que l'herbe et la ruine sur le Bock ;
+ * - **les arches sont des passages** : la voûte sombre, le jour au fond ;
+ * - **les maisons suivent des rues**, et non des rangées empilées ;
+ * - **la matière des décors de cartes, sans leur carton découpé** : le grès, la
+ *   roche et l'ardoise se posent pièce par pièce, mais ni tranche de papier ni
+ *   plan qui glisse, qui trahiraient le reste de la carte du voyage.
  *
  * Tout se compte en dp, depuis le haut de la carte. La ville garde sa taille
  * sur tous les écrans : elle se décale pour que son rempart reste à la même
@@ -50,7 +67,7 @@ internal class VilleHaute(
     /** Le bord droit de l'écran, vu de la ville. */
     private val droite = largeur - decalage + 13f
     /** Le Bock se resserre sur un petit écran, pour laisser lire « Gëlle Fra ». */
-    private val serre = ((251f + decalage - route(GELLE_FRA) - 39f) / 78f).coerceIn(0.6f, 1f)
+    private val serre = ((251f + decalage - route(GELLE_FRA) - 39f) / 84f).coerceIn(0.6f, 1f)
 
     private fun bx(x: Float) = if (x < 251f) 251f + (x - 251f) * serre else x
 
@@ -63,17 +80,18 @@ internal class VilleHaute(
 
     init {
         val points = mutableListOf(
-            266f, -40f, 259f, 20f, 253f, 60f, 251f, 86f, 251f, 108f, 255f, 138f, 262f, 172f, 270f, 210f,
-            277f, 255f, 287f, 305f, 307f, 348f, 340f, 380f, 378f, 396f, 424f, 402f
+            266f, -40f, 259f, 20f, 253f, 60f, 251f, 84f, 253f, 103f, 266f, 119f, 281f, 147f, 292f, 184f,
+            302f, 222f, 312f, 260f, 324f, 297f, 342f, 330f, 368f, 357f, 398f, 372f, 432f, 378f
         )
         var x = 470f
-        while (x < droite + 90f) { points += x; points += 403f; x += 60f }
+        while (x < droite + 90f) { points += x; points += 379f; x += 60f }
         bord = lisse(points.toFloatArray(), false)
         plateau = bord + floatArrayOf(bord[bord.size - 2], -40f)
         corniche = bord.toList().chunked(2).filter { it[1] > 104f }.flatten().toFloatArray()
         bock = lisse(
             floatArrayOf(
-                224f, 86f, 205f, 80f, 185f, 84f, 173f, 96f, 179f, 110f, 202f, 118f, 224f, 117f, 226f, 102f
+                226f, 88f, 214f, 82f, 203f, 84f, 192f, 79f, 180f, 86f, 169f, 92f, 171f, 103f,
+                179f, 112f, 190f, 118f, 201f, 117f, 212f, 111f, 223f, 104.5f, 229f, 97f
             ).also { for (i in it.indices step 2) it[i] = bx(it[i]) }, true
         )
     }
@@ -92,6 +110,7 @@ internal class VilleHaute(
     }
     private val p = Path()
     private lateinit var c: Canvas
+    private lateinit var arbre: (Float, Float, Float, Int) -> Unit
     private var nuit = false
     private var neige = 0f
     private val ete get() = neige < 0.08f
@@ -150,15 +169,15 @@ internal class VilleHaute(
         val v = x - decalage
         if (y < 440f) {
             if (dans(plateau, v, y + 3f) || dans(bock, v, y + 3f)) return true
-            if (dans(plateau, v - HAUT * PENTE, y - HAUT) || dans(bock, v, y - HAUT)) return true
-            if (v > bx(222f) - r - 6f && v < 258f && y > 84f && y < 172f) return true
+            if (dans(plateau, v, y - HAUT) || dans(bock, v, y - HAUT)) return true
+            // Devant la falaise, le houppier cacherait le mur et son chemin.
+            if (dans(plateau, v + r, y - HAUT * .5f)) return true
+            if (v > bx(222f) - r - 6f && v < 262f && y > 84f && y < 172f) return true
             if (v > bx(196f) - 46f && v < bx(196f) + 46f && y > 20f && y < 84f) return true
         }
         val a = abbaye()
         if (abs(x - a) < 34f + r * 0.3f && y > 312f && y < 374f) return true
-        return GRUND.any { base ->
-            y > base - 30f && y < base + 12f && debutDuGrund(base).let { x > it - 8f && x < finDuGrund(base) + 8f }
-        }
+        return quartierDuGrund.pieds.any { (px, py) -> abs(x - px) < 9f + r && y > py - 27f && y < py + 9f + r * .6f }
     }
 
     // ---- La peinture
@@ -173,6 +192,7 @@ internal class VilleHaute(
         c = canvas
         this.nuit = nuit
         neige = Saisons.neige(REGION)
+        arbre = touffe
         val clair: ColorFilter? = if (nuit) Nuit.filtre else null
         plein.colorFilter = clair
         trait.colorFilter = clair
@@ -182,31 +202,38 @@ internal class VilleHaute(
         val taille = ((route(NEIMENSTER) - 27f - eauEn(345f) - 6f) / 62f).coerceIn(0.6f, 1f)
         c.save()
         c.scale(taille, taille, x, 352f)
-        bati(x, 352f, 42f, 12f, 12f, 0xFFE9DFCE.toInt(), 0xFF5A6672.toInt(), 71, 2, 9, 3, false)
-        tour(x - 21f, 352f, 7f, 21f, 27f, 0xFFE9DFCE.toInt())
+        halo(x, 338f, 34f)
+        bati(x, 352f, 42f, 13f, 13f, 0xFFF0DFC2.toInt(), 0xFF5A6672.toInt(), 71, 2, 9, 3, false)
+        tour(x - 21f, 352f, 7f, 22f, 28f, 0xFFF0DFC2.toInt())
         c.restore()
-        for (base in GRUND) rangee(base, debutDuGrund(base), finDuGrund(base), 13f, 10f, (base * 3).toInt(), ferme = true)
+        rues(quartierDuGrund.ruelles, false)
+        quartierDuGrund.maisons.forEach { it.dessin() }
         vallee()
         // En haut.
         c.save()
         c.translate(decalage, 0f)
-        masse(plateau, if (ete) 0xFFDED6CB.toInt() else 0xFFE4E0DA.toInt(), PENTE)
-        masse(bock, if (ete) 0xFFAFC79A.toInt() else 0xFFD5D8CC.toInt(), 0f)
+        masse(plateau, if (ete) 0xFFC9D3B4.toInt() else 0xFFE6E5DF.toInt())
+        masse(bock, if (ete) 0xFFA9C48F.toInt() else 0xFFDCDFD5.toInt())
+        roche(bord, 910, 12f)
+        roche(bock.copyOfRange(100, 232), 930, 0f)
         casemates()
+        verdure()
+        rues(rues, true)
         pont()
         ruine()
         laCorniche()
+        gardeCorps()
         place()
-        quartier()
+        quartier.forEach { it.dessin() }
         for (i in TILLEULS.indices step 2) touffe(TILLEULS[i], TILLEULS[i + 1], 4.6f, i)
         noms(corps)
         c.restore()
     }
 
     /** Une masse de grès : ses lits du pied à la crête, puis son dessus. */
-    private fun masse(forme: FloatArray, dessus: Int, pente: Float) {
+    private fun masse(forme: FloatArray, dessus: Int) {
         fun poser(de: Float) {
-            c.save(); c.translate(de * pente, de); ligne(forme); p.close(); c.drawPath(p, plein); c.restore()
+            c.save(); c.translate(0f, de); ligne(forme); p.close(); c.drawPath(p, plein); c.restore()
         }
         teinte(OMBRE, .13f)
         c.save(); c.translate(-4f, 4f); poser(HAUT); c.restore()
@@ -224,40 +251,133 @@ internal class VilleHaute(
         poser(0f)
     }
 
+    /** Dessine à plat, x le long du bord et y vers le pied du mur. */
+    private inline fun aPlat(x: Float, y: Float, tx: Float, ty: Float, dessin: () -> Unit) {
+        c.save()
+        c.concat(Matrix().apply { setValues(floatArrayOf(tx, 0f, x, ty, 1f, y, 0f, 0f, 1f)) })
+        dessin()
+        c.restore()
+    }
+
+    /** Ce qui est taillé dans le mur. Là où il se voit par la tranche, rien n'y tient droit. */
+    private inline fun surMur(q: FloatArray, pas: Float, dessin: () -> Unit) =
+        lelong(q, pas) { x, y, tx, ty, _ -> if (abs(tx) >= .42f) aPlat(x, y, tx, ty, dessin) }
+
     /**
-     * Ce qui est taillé dans le mur se dessine à plat, x le long du bord et y
-     * vers le pied. Là où le mur se voit par la tranche, rien n'y tient droit.
+     * La roche : des pans irréguliers, sous [mur] dp de pierre appareillée.
+     * Ce qui regarde de côté est plus sombre : c'est ce qui fait tourner le mur.
      */
-    private fun surMur(q: FloatArray, pas: Float, pente: Float, dessin: () -> Unit) =
-        lelong(q, pas) { x, y, tx, ty ->
-            if (abs(tx) < .42f) return@lelong
-            c.save()
-            c.concat(Matrix().apply { setValues(floatArrayOf(tx, pente, x, ty, 1f, y, 0f, 0f, 1f)) })
-            dessin()
-            c.restore()
+    private fun roche(q: FloatArray, graine: Int, mur: Float) = lelong(q, 5f) { x, y, tx, ty, k ->
+        if (tx >= .12f) aPlat(x, y, tx, ty) {
+            val pied = HAUT + .5f
+            var b = mur
+            var j = 0
+            while (b < pied) {
+                val bas = min(pied, b + 4f + alea(k * 7 + j, graine) * 5f)
+                val d = (alea(k * 5 + j, graine + 1) - .5f) * 3f
+                teinte(PIERRES[(alea(k * 3 + j, graine + 2) * 6.99f).toInt()])
+                poly(-3.2f, b - 1f, 3f + d * .3f, b - 1f, 3.2f, bas, -2.8f + d * .4f, bas)
+                teinte(0xFF4B4A48.toInt(), .28f)
+                poly(1.4f + d * .4f, b, 3f + d * .3f, b - 1f, 3.2f, bas, .6f + d, bas)
+                if (alea(k * 11 + j, graine + 3) > .55f) { teinte(0xFF4B4A48.toInt(), .4f); rect(-2.8f, bas - .8f, 5.4f, .8f) }
+                b = bas
+                j++
+            }
+            for (rang in 0 until (mur / 3f).toInt()) for (e in 0..1) {
+                teinte(ASSISES[(alea(k * 26 + rang * 4 + e, graine + 4) * 3.99f).toInt()])
+                rect(-2.5f + e * 2.5f + (rang % 2) * 1.1f, rang * 3f, 2.4f, 2.6f)
+            }
+            val ombre = .34f * (1f - tx / .75f)
+            if (ombre > 0f) { teinte(0xFF3B4250.toInt(), ombre); rect(-3.2f, -1f, 6.4f, HAUT + 2f) }
         }
+    }
 
     /** Les ouvertures des casemates, dans le rocher du Bock. */
-    private fun casemates() = surMur(bock.copyOfRange(68, 116), 10f, 0f) {
+    private fun casemates() = surMur(bock.copyOfRange(124, 208), 11f) {
         teinte(0xFF4A3F33.toInt())
         baie(0f, 13f, 2f, 17f)
         if (nuit) lumiere(0f, 14.5f, .9f)
+    }
+
+    /** Le lierre et les buissons, accrochés au rocher et à son pied. */
+    private fun verdure() {
+        lelong(bord, 11f) { x, y, _, _, k ->
+            val a = alea(k, 870)
+            if (a >= .25f && x >= 264f && y > 90f) {
+                val pied = a > .6f
+                arbre(x, y + HAUT * if (pied) 1.02f else .62f, if (pied) 4f + alea(k, 871) * 4f else 2.6f + alea(k, 871) * 1.6f, k % 20)
+            }
+        }
+        for (i in BUISSONS.indices step 3) arbre(bx(BUISSONS[i]), BUISSONS[i + 1], BUISSONS[i + 2], i)
     }
 
     /** Le pont du Château, en grès rouge, entre le Bock et la ville. */
     private fun pont() {
         val a = bx(222f); val b = 254f; val m = (a + b) / 2; val k = (b - a) / 32f
         val h = PONT + 6f; val pied = 142f
-        teinte(OMBRE, .15f); rect(a - 2f, pied - 1f, b - a + 2f, 4f)
+        teinte(if (ete) 0xFFC2D0AC.toInt() else 0xFFE2E1DA.toInt()); c.drawOval(a - 3f, pied - 6f, b + 3f, pied + 8f, plein)
+        teinte(0xFF2E3540.toInt(), .2f); poly(a, pied - 1f, b, pied - 1f, b - 4f, pied + 5f, a - 3f, pied + 5f)
         teinte(0xFFA4604F.toInt()); rect(a, h, b - a, pied - h)
-        teinte(0xFF8A4D3F.toInt()); rect(a, h, 1.6f, pied - h); rect(b - 1.6f, h, 1.6f, pied - h)
-        fun arche(x: Float, y: Float, r: Float, bas: Float) {
-            teinte(0xFFC68471.toInt()); baie(x, y, r + 1.1f, bas)
-            teinte(0xFF4B2F29.toInt()); baie(x, y, r, bas)
+        // Le grès, en assises décalées, chaque bloc de sa teinte.
+        for (rang in 0 until 12) for (j in 0..6) {
+            val g = a + (j * 5.4f - if (rang % 2 == 0) 0f else 2.7f) * k
+            val de = max(a, g + .3f); val jusque = min(b, g + 5.1f * k)
+            val haut = h + rang * 3.1f
+            if (jusque <= de) continue
+            teinte(GRES[(alea(rang * 9 + j, 890) * 3.99f).toInt()])
+            rect(de, haut + .25f, jusque - de, min(2.6f, pied - haut - .25f))
         }
-        for (e in floatArrayOf(-9.6f, 0f, 9.6f)) arche(m + e * k, h + 7f, 2.9f * k, h + 13f)
-        for (e in floatArrayOf(-7.6f, 7.6f)) arche(m + e * k, h + 24f, 5f * k, pied)
+        teinte(0xFF5A2E26.toInt(), .28f); rect(a, h, 1.6f, pied - h); rect(b - 1.6f, h, 1.6f, pied - h)
+        for (e in floatArrayOf(-9.6f, 0f, 9.6f)) arche(m + e * k, h + 7f, 2.9f * k, h + 13f, false)
+        for (e in floatArrayOf(-7.6f, 7.6f)) arche(m + e * k, h + 24f, 5f * k, pied, true)
+        teinte(0xFF3B1F1A.toInt(), .25f); rect(a, h, b - a, 2f)
         teinte(0xFFC68471.toInt()); rect(a, h + 15f, b - a, 1f)
+    }
+
+    /**
+     * Une arche est un passage : la voûte est noire au cintre, plus douce vers
+     * le sol, et [perce] laisse voir l'autre bout, plus petit, où il fait jour.
+     */
+    private fun arche(x: Float, y: Float, r: Float, bas: Float, perce: Boolean) {
+        teinte(0xFFD39A88.toInt()); baie(x, y, r + 1.1f, bas)
+        // Les claveaux : un joint entre chaque pierre du cintre.
+        for (j in 1..6) {
+            val t = Math.PI.toFloat() * (1f + j / 7f)
+            tracer(
+                floatArrayOf(x + cos(t) * r, y + sin(t) * r, x + cos(t) * (r + 1.1f), y + sin(t) * (r + 1.1f)),
+                0xFF9A5B4C.toInt(), .35f
+            )
+        }
+        plein.color = Color.BLACK
+        plein.shader = LinearGradient(
+            0f, y - r, 0f, bas,
+            intArrayOf(0xFF2B2326.toInt(), 0xFF453A3A.toInt(), if (perce) 0xFF6C6A5C.toInt() else 0xFF5A4540.toInt()),
+            floatArrayOf(0f, .55f, 1f), Shader.TileMode.CLAMP
+        )
+        baie(x, y, r, bas)
+        if (perce) {
+            val jour = if (ete) 0xFFB4CB9C.toInt() else 0xFFD3D2C6.toInt()
+            plein.shader = LinearGradient(0f, y, 0f, bas - 5f, (jour and 0xFFFFFF) or (0x8C shl 24), jour, Shader.TileMode.CLAMP)
+            baie(x, y + 2.6f, r * .54f, bas - 5f)
+        }
+        plein.shader = null
+        if (!perce) return
+        teinte(0xFF2B2326.toInt(), .28f)
+        poly(x - r * .54f, bas - 5f, x + r * .54f, bas - 5f, x + r, bas, x - r, bas)
+    }
+
+    /** Les murets du pont, entre quatre piliers où la pierre prend le relais du grès rouge. */
+    private fun gardeCorps() {
+        val a = bx(222f)
+        for ((y, h) in arrayOf(PONT - 7f to 2.4f, PONT + 3.2f to 3.6f)) {
+            teinte(0xFFB9705D.toInt()); rect(a, y, 254f - a, h)
+            teinte(0xFFDDA593.toInt()); rect(a, y, 254f - a, 1.1f)
+        }
+        for (y in floatArrayOf(PONT - 5f, PONT + 6.8f)) for (x in floatArrayOf(a, 254f)) {
+            teinte(0xFFA79D8D.toInt()); rect(x - 1.9f, y - 5f, 3.8f, 5.4f)
+            teinte(0xFF8D8376.toInt()); rect(x + .7f, y - 5f, 1.2f, 5.4f)
+            teinte(0xFFECE6DB.toInt()); rect(x - 2.4f, y - 6.4f, 4.8f, 1.9f)
+        }
     }
 
     /** L'« Huelen Zant », la tour ruinée du Bock. */
@@ -272,39 +392,75 @@ internal class VilleHaute(
         c.restore()
     }
 
-    /** La Corniche : ses arcades, son chemin sur la crête, son parapet. */
+    /** La Corniche : ses arcades, sa promenade pavée sur la crête, son parapet. */
     private fun laCorniche() {
-        surMur(corniche, 9f, PENTE) {
-            teinte(0xFF857660.toInt()); baie(0f, 10f, 2.9f, 22f)
-            teinte(0xFF5F5342.toInt(), .5f); rect(-2.9f, 10f, 1.3f, 12f)
+        surMur(corniche, 15f) {
+            teinte(0xFFE2DACC.toInt()); baie(0f, 7f, 3.3f, 13f)
+            teinte(0xFF6B6257.toInt()); baie(0f, 7f, 2.4f, 13f)
         }
-        // Un seul chemin : il sort du Bock, passe le pont et tourne sur le rempart.
-        val dedans = ArrayList<Float>()
-        lelong(corniche, 3f) { x, y, tx, ty -> dedans += x + ty * 6.4f; dedans += y - tx * 6.4f }
-        val chemin = lisse(
-            floatArrayOf(
-                bx(203f), PONT + 4f, bx(214f), PONT + 1f, bx(236f), PONT, 250f, PONT, 256.5f, PONT + 4f,
-                dedans[4], dedans[5]
-            ), false
-        ) + dedans.drop(6).toFloatArray()
-        tracer(chemin, 0xFFB09F86.toInt(), 11.4f, Paint.Cap.ROUND)
-        tracer(chemin, 0xFFF3EADB.toInt(), 9.4f, Paint.Cap.ROUND)
-        c.save(); c.translate(0f, .9f); tracer(corniche, 0xFF8C7D67.toInt(), 3f); c.restore()
-        tracer(corniche, 0xFFE2D6C1.toInt(), 2.4f)
-        // Les bancs de la promenade, ou ses lanternes la nuit.
-        lelong(dedans.toFloatArray(), 27f) { x, y, tx, ty ->
-            if (nuit) lumiere(x, y, 1.5f) else {
-                c.save()
-                c.translate(x + ty * 2.6f, y - tx * 2.6f)
-                c.rotate(Math.toDegrees(atan2(ty, tx).toDouble()).toFloat())
-                teinte(0xFF8A5A34.toInt()); rect(-2.6f, -.8f, 5.2f, 1.6f)
-                c.restore()
+        val a = bx(222f)
+        val rue = lisse(
+            floatArrayOf(a, PONT - .4f, (a + 254f) / 2, PONT - .4f, 254f, PONT - .4f, 270f, 99.6f, 284f, 101.6f), false
+        )
+        tracer(rue.copyOf(rue.size - 6), BORDURE, 11f)
+        tracer(promenade, 0xFF8F877B.toInt(), LARGE + 1.4f, Paint.Cap.ROUND)
+        tracer(promenade, 0xFFB5AB9C.toInt(), LARGE, Paint.Cap.ROUND)
+        val paves = if (ete) PAVES_ETE else PAVES_HIVER
+        lelong(promenade, 2.3f) { x, y, tx, ty, k ->
+            c.save(); c.translate(x, y); c.rotate(angle(tx, ty))
+            for (j in 0..1) {
+                teinte(paves[(alea(k * 5 + j, 881) * 3.99f).toInt()])
+                rect(-.95f + j * .5f, (j - 1) * LARGE / 2 + .18f, 1.9f, LARGE / 2 - .36f)
+            }
+            c.restore()
+        }
+        tracer(rue, if (ete) RUE_ETE else RUE_HIVER, 9.6f)
+        semerLesPaves(rue)
+        // Le muret du plateau, en amont du pont.
+        tracer(amont, 0xFF857D72.toInt(), 2.4f); tracer(amont, 0xFFE4DCCF.toInt(), 1.5f)
+        // Le parapet : des pierres de couronnement, chacune avec son joint.
+        tracer(corniche, 0xFF857D72.toInt(), 3.2f)
+        lelong(corniche, 4f) { x, y, tx, ty, k ->
+            c.save(); c.translate(x, y); c.rotate(angle(tx, ty))
+            teinte(COURONNE[(alea(k, 882) * 2.99f).toInt()]); rect(-1.8f, -1.3f, 3.6f, 2.3f)
+            c.restore()
+        }
+        lelong(corniche, 24f) { x, y, _, _, _ ->
+            if (y > 345f) {
+                teinte(0xFF857D72.toInt()); c.drawCircle(x, y + .5f, 3.1f, plein)
+                teinte(0xFFECE6DB.toInt()); c.drawCircle(x, y, 2.6f, plein)
             }
         }
-        // Les garde-corps du pont, par-dessus le chemin.
-        val a = bx(222f)
-        teinte(0xFFB9705D.toInt()); rect(a + 2f, PONT - 7.2f, 249f - a, 2.2f); rect(a, PONT + 4.4f, 252f - a, 2.8f)
-        teinte(0xFFD39A88.toInt()); rect(a, PONT + 4.4f, 252f - a, .9f)
+        if (nuit) lelong(promenade, 38f) { x, y, _, _, k -> if (k > 0) lumiere(x, y, 1.3f) }
+    }
+
+    private fun angle(tx: Float, ty: Float) = Math.toDegrees(atan2(ty, tx).toDouble()).toFloat()
+
+    /** Des rues pavées : leurs bordures d'abord, pour que les carrefours restent ouverts. */
+    private fun rues(voies: List<FloatArray>, lanternes: Boolean) {
+        for (q in voies) tracer(q, BORDURE, 11f, Paint.Cap.ROUND)
+        for (q in voies) tracer(q, if (ete) RUE_ETE else RUE_HIVER, 9.6f, Paint.Cap.ROUND)
+        for (q in voies) semerLesPaves(q)
+        if (nuit) for (q in voies) {
+            // La rue du pont a déjà ses lanternes : la Corniche et la grand-rue.
+            if (!lanternes || q !== voies[0]) lelong(q, 34f) { x, y, _, _, _ -> lumiere(x, y, 1f) }
+        }
+    }
+
+    private fun semerLesPaves(q: FloatArray) = lelong(q, 3.4f) { x, y, tx, ty, k ->
+        val d = (alea(k, 860) - .5f) * 7f
+        teinte(0xFFA79D8D.toInt(), .38f); rect(x + ty * d - .8f, y - tx * d - .4f, 1.7f, .8f)
+    }
+
+    /** La nuit, un monument est éclairé d'en bas. */
+    private fun halo(x: Float, y: Float, r: Float) {
+        if (!nuit) return
+        feu.color = Color.BLACK
+        feu.shader = RadialGradient(
+            x, y, r, (Nuit.lampe and 0xFFFFFF) or (0x6B shl 24), Nuit.lampe and 0xFFFFFF, Shader.TileMode.CLAMP
+        )
+        c.drawCircle(x, y, r, feu)
+        feu.shader = null
     }
 
     /** La place d'Armes : ses terrasses et son kiosque à musique. */
@@ -337,54 +493,219 @@ internal class VilleHaute(
         if (nuit) lumiere(x, y - 3f, 2f)
     }
 
-    /** Les rangées et les monuments, du fond vers l'avant. */
-    private fun quartier() {
-        rue(2f, droite)
-        rue(26f, 288f)
-        bati(331f, 27f, 54f, 15f, 11f, 0xFFE4D9C6.toInt(), ARDOISES[0], 21, 2, 11, 5, false)
-        rangee(27f, 360f, droite, 13f, 10f, 60)
-        rue(54f, 286f); rangee(56f, 376f, droite, 13f, 10f, 70)
-        rue(82f, 286f); rangee(84f, 376f, droite, 13f, 10f, 80)
-        rue(110f, 297f); rangee(112f, 360f, droite, 13f, 10f, 90)
-        rue(138f, 300f); rangee(141f, 362f, droite, 13f, 10f, 100)
-        palais(331f, 142f)
-        rue(184f, droite)
+    /** Ce qui est debout se dessine du fond vers l'avant, par le pied. */
+    private class Debout(val pied: Float, val dessin: () -> Unit)
+
+    private class Grund(val maisons: List<Debout>, val pieds: List<Pair<Float, Float>>, val ruelles: List<FloatArray>)
+
+    /** Le bord droit de ce qui se voit, moins un souffle. */
+    private val vu = droite - 16f
+    /** Jusqu'où vont les rues et leurs maisons. */
+    private val bout = max(430f, droite + 20f)
+    /** La cathédrale se serre sur un petit écran, pour garder ses trois flèches. */
+    private val nef = ((vu - 327f) / 70f).coerceIn(0.6f, 1.06f)
+    private val xNef = 325f + 36f * nef
+
+    private val amont = bord.toList().chunked(2).filter { it[1] < 90f }.flatten().toFloatArray()
+    /** La promenade, à l'intérieur du parapet. Elle part de la rue du pont. */
+    private val promenade: FloatArray = run {
+        val q = ArrayList<Float>().apply { add(256f); add(100f) }
+        lelong(corniche, 2f) { x, y, tx, ty, k ->
+            if (k >= 3 && (k - 3) % 4 == 0) { q += x + ty * LARGE; q += y - tx * LARGE }
+        }
+        lisse(q.toFloatArray(), false)
+    }
+
+    private val rues = listOf(
+        floatArrayOf(266f, 99.4f, 284f, 101.6f, 300f, 104f),
+        floatArrayOf(276f, 33f, 285f, 32f, 290f, 90f, 300f, 104f, 340f, 100f, bout, 97f),
+        floatArrayOf(296f, 104f, 301f, 150f, 340f, 156f, bout, 153f),
+        floatArrayOf(312f, 206f, 360f, 201f, bout, 199f),
+        floatArrayOf(330f, 286f, bout, 287f),
+        floatArrayOf(350f, 325f, 384f, 336f, bout, 339f)
+    ).map { lisse(it, false) }
+
+    /** Les monuments, les rues de maisons et les arbres de la ville haute. */
+    private val quartier: List<Debout> = ArrayList<Debout>().apply {
+        val rang = Rang(this, 50)
+        fun monument(x: Float, y: Float, e: Float, dessin: () -> Unit) {
+            add(Debout(y) { c.save(); c.scale(e, e, x, y); dessin(); c.restore() })
+        }
+        fun cour(x: Float, y: Float, r: Float, k: Int) {
+            if (dans(plateau, x - 6f, y + 2f)) add(Debout(y) { arbre(x, y - r * .6f, r, k % 12) })
+        }
+        // Autour de la Plëss.
+        rang.file(floatArrayOf(262f, 25f, 288f, 25f))
+        rang.file(floatArrayOf(270f, 2f, bout, 1f))
+        add(Debout(27f) { bati(331f, 27f, 54f, 15f, 11f, 0xFFEFE6D7.toInt(), ARDOISES[0], 21, 2, 11, 5, false) })
+        rang.file(floatArrayOf(364f, 26f, bout, 25f))
+        rang.file(floatArrayOf(262f, 58f, 285f, 57f)); rang.file(floatArrayOf(262f, 86f, 281f, 85f))
+        rang.file(floatArrayOf(380f, 56f, bout, 54f)); rang.file(floatArrayOf(380f, 89f, bout, 87f))
+        // La rue du palais.
+        rang.file(floatArrayOf(378f, 124f, bout, 122f)); rang.file(floatArrayOf(378f, 147f, bout, 145f))
+        add(Debout(146f) { halo(PALAIS, 134f, 42f) })
+        monument(PALAIS, 147f, 1.1f) { palais(PALAIS, 147f) }
         // Saint-Michel, et son clocher à bulbe.
-        bati(303f, 212f, 24f, 11f, 11f, 0xFFE8DCCB.toInt(), ARDOISES[0], 61, 1, 4, 0, false)
-        tour(292f, 213f, 6.4f, 20f, 9f, 0xFFE8DCCB.toInt(), bulbe = true)
-        rangee(213f, 372f, droite, 12f, 10f, 110)
-        rangee(239f, 374f, droite, 12f, 10f, 120)
-        cathedrale(334f, 262f)
-        rangee(264f, 374f, droite, 12f, 10f, 130)
-        rue(301f, droite); rue(327f, droite); rue(352f, droite)
+        add(Debout(195f) { halo(322f, 184f, 26f) })
+        monument(320f, 196f, 1.2f) {
+            bati(325f, 196f, 22f, 10f, 10f, 0xFFEFE6D7.toInt(), ARDOISES[0], 61, 1, 4, 0, false)
+            tour(314f, 197f, 6.4f, 20f, 9f, 0xFFEFE6D7.toInt(), bulbe = true)
+        }
+        rang.file(floatArrayOf(348f, 193f, bout, 190f))
+        // La cathédrale, dégagée sur son parvis.
+        add(Debout(272f) { halo(xNef, 258f, 52f * nef) })
+        monument(xNef, 273f, nef) { cathedrale(xNef, 273f) }
+        var x = 340f
+        while (x < bout) { cour(x, 218f + alea(x.toInt(), 884) * 3f, 4.4f + alea(x.toInt(), 885) * .7f, x.toInt()); x += 16f }
+        // Sur une tablette, la ville continue à droite de la cathédrale.
+        if (bout > 450f) {
+            rang.file(floatArrayOf(420f, 246f, bout, 244f)); rang.file(floatArrayOf(420f, 275f, bout, 276f))
+        } else for (k in 0..1) cour(xNef + 35f * nef + 2f + k * 6f, 268f - k * 10f, 4.6f, 5 + k)
+        // Les arbres de la promenade.
+        lelong(corniche, 12f) { px, py, tx, ty, k ->
+            if (py > 124f) cour(px + ty * 12.5f, py - tx * 12.5f + 3f, 4.1f + alea(k, 883) * .9f, k)
+        }
+        // Les maisons de la Corniche tournent avec le rempart.
+        rang.file(floatArrayOf(348f, 311f, 372f, 316f, bout, 319f))
+        rang.file(floatArrayOf(364f, 341f, 384f, 353f, 408f, 358f, bout, 359f))
+        // Au pied du pont, les buissons cachent les raccords.
+        add(Debout(145f) { arbre(bx(222f), 144f, 3.8f, 3) })
+        add(Debout(146.4f) { arbre(bx(228f), 145.5f, 2.6f, 7) })
+        add(Debout(146.5f) { arbre(255f, 145f, 3.4f, 5) })
+        sortBy { it.pied }
     }
 
-    /** Une rangée de la ville haute, calée sur le rempart sans le toucher. */
-    private fun rue(y: Float, fin: Float) =
-        rangee(y, max(bordEn(y), bordEn(y - 22f)) + if (y > 100f) 17f else 6f, fin, 13f, 10f, y.toInt())
-
-    private fun bordEn(y: Float): Float {
-        for (i in bord.indices step 2) if (bord[i + 1] >= y) return bord[i]
-        return bord[bord.size - 2]
+    /** Le Grund : des rues qui suivent l'Alzette, reliées par leurs bouts. */
+    private val quartierDuGrund: Grund by lazy(LazyThreadSafetyMode.NONE) {
+        val maisons = ArrayList<Debout>()
+        val pieds = ArrayList<Pair<Float, Float>>()
+        val lignes = ArrayList<List<Pair<Float, Float>>>()
+        val ruelles = ArrayList<FloatArray>()
+        val rang = Rang(maisons, 400)
+        // Ni sur la route, ni sous un nom de lieu, ni dans l'eau.
+        fun libre(x: Float, y: Float, l: Float): Boolean {
+            val marge = l / 2 + if (y > 482f) 50f else 34f
+            return !(y < 426f && x + l / 2 + 5f > route(NEIMENSTER) - 38f) &&
+                x + marge < route(y) && x + marge < route(y - 26f) &&
+                !touche(x - l / 2, y - 4f, 5f) && !touche(x - l / 2, y - 24f, 5f)
+        }
+        val rive = FloatArray(14) { eauEn(400f + it * 12f) + 9f }
+        // Là où l'Alzette se couche, sur une tablette, les rues s'écartent d'autant.
+        val ecart = max(33.5f, (1..13).maxOf { rive[it] - rive[it - 1] } / 12f * 30f)
+        var e = 23f
+        while (e < (largeur * .3f).coerceIn(119f, 260f)) {
+            val q = ArrayList<Float>()
+            var y = 408f - min(e, 118f) * .12f
+            while (y <= 556f - min(e, 118f) * .2f) {
+                q += rive[((y - 400f) / 12f).toInt().coerceIn(0, 13)] + e; q += y; y += 12f
+            }
+            val poses = ArrayList<Pair<Float, Float>>()
+            rang.file(q.toFloatArray(), 11f, poses, ::libre)
+            lignes += poses.map { it.first to it.second + 4f }
+            pieds += poses
+            e += ecart
+        }
+        lignes.removeAll { it.isEmpty() }
+        val travers = listOf(lignes.map { it.first() }, lignes.map { it.last() })
+        // Une ruelle s'interrompt plutôt que de passer dans la rivière.
+        for (ligne in lignes + travers) {
+            val q = ArrayList<Float>()
+            fun poser() { if (q.size >= 4) ruelles += q.toFloatArray(); q.clear() }
+            ligne.forEachIndexed { i, (x, y) ->
+                if (i > 0) {
+                    val (ax, ay) = ligne[i - 1]
+                    if (hypot(x - ax, y - ay) > ecart * 1.7f ||
+                        (0..8).any { touche(ax + (x - ax) * it / 8f, ay + (y - ay) * it / 8f, 9f) }
+                    ) poser()
+                }
+                q += x; q += y
+            }
+            poser()
+        }
+        Grund(maisons.sortedBy { it.pied }, pieds, ruelles.map { lisse(it, false) })
     }
 
-    /**
-     * Des maisons mitoyennes, toutes sur la même ligne. [ferme] : la rangée
-     * est libre des deux bouts et s'arrête sur une maison entière.
-     */
-    private fun rangee(y: Float, de: Float, a: Float, h: Float, toit: Float, graine: Int, ferme: Boolean = false) {
-        var x = de
-        var k = graine
-        while (x < a - 8f) {
-            var l = 12f + alea(k, 830) * 8f
-            if (a - x - l < 9f) { if (ferme && a - x > 22f) l = (a - x) / 2 else l = a - x }
-            if (!ferme && x + l > largeur + 20f) l = min(l, 20f)
-            bati(
-                x + l / 2, y, l, h + alea(k, 832) * 4f, toit + alea(k, 833) * 2f,
-                ENDUITS[k % 7], ARDOISES[k % 4], k, 0, 0, if (l > 15f) 2 else if (l > 12f) 1 else 0, true
-            )
-            x += l + .4f
-            k++
+    /** Pose des maisons d'aplomb dont les pieds suivent une ligne. [num] : la graine de la première. */
+    private inner class Rang(private val dans: MutableList<Debout>, private var num: Int) {
+        private var dernier = -1
+
+        fun file(
+            ligne: FloatArray, h: Float = 12f, poses: MutableList<Pair<Float, Float>>? = null,
+            libre: (Float, Float, Float) -> Boolean = { _, _, _ -> true }
+        ) {
+            val px = ArrayList<Float>(); val py = ArrayList<Float>()
+            lelong(lisse(ligne, false), .6f) { x, y, _, _, _ -> px += x; py += y }
+            var x = px[0]; var y = py[0]; var i = 0
+            while (true) {
+                val k = num++
+                val l = 11f + alea(k, 830) * 6f
+                while (i < px.size && px[i] < x + l / 2 && py[i] < y + 17f) i++
+                if (i >= px.size) return
+                val mx = px[i]; val my = py[i]
+                // Des façades claires, et une couleur de loin en loin, jamais deux fois la même de suite.
+                val vif = alea(k, 835) > .72f
+                val choix = if (vif) VIFS else CALMES
+                var n = (alea(k, 834) * (choix.size - .01f)).toInt()
+                if (choix[n] == dernier) n = (n + 1) % choix.size
+                val mur = choix[n]
+                dernier = mur
+                if (libre(mx, my, l)) {
+                    poses?.add(mx to my)
+                    val haut = h + alea(k, 832) * 5f; val toit = 8f + alea(k, 833) * 4f
+                    val ardoise = ARDOISES[(alea(k, 836) * 3.99f).toInt()]
+                    dans += Debout(my) { logis(mx, my, l, haut, toit, mur, ardoise, k) }
+                }
+                x = mx + l / 2 + .2f; y = my
+                while (i < px.size && px[i] < x && py[i] < y + 17f) i++
+            }
+        }
+    }
+
+    /** Une maison : son pignon sur la rue, deux pans ou un brisis ; une porte, un flanc dans l'ombre. */
+    private fun logis(x: Float, y: Float, l: Float, h: Float, toit: Float, mur: Int, ardoise: Int, k: Int) {
+        val a = x - l / 2; val b = x + l / 2; val t = y - h; val f = t - toit
+        val sorte = alea(k, 850)
+        teinte(0xFF2E3540.toInt(), .16f)
+        poly(a + 1f, y + 1.6f, b + 1f, y + 1.6f, b + 5f, y - 2f, b + 5f, t - toit * .3f, b, f)
+        teinte(mur); rect(a, t, l, h)
+        teinte(0xFF2E3540.toInt(), .1f); rect(b - 1.6f, t, 1.6f, h)
+        teinte(0xFF8D8981.toInt(), .5f); rect(a, y - 1.6f, l, 1.6f)
+        val baies = max(2, (l / 4.4f).toInt()); val etages = max(2, (h / 5.6f).toInt())
+        val porte = (alea(k, 851) * (baies - .01f)).toInt()
+        for (i in 0 until etages) for (j in 0 until baies) {
+            val fx = a + l * (j + .5f) / baies; val fy = t + 4.4f + i * (h - 2.2f) / etages
+            if (i == etages - 1 && j == porte) { teinte(PORTES[k % 4]); rect(fx - 1.1f, y - 4f, 2.2f, 4f) } else {
+                teinte(Color.WHITE, .55f); rect(fx - 1.3f, fy - 3.2f, 2.6f, 3.7f)
+                fenetre(fx, fy, 1.7f, 2.7f, k)
+            }
+        }
+        if (sorte < .26f) {
+            teinte(mur); poly(a, t + .3f, x, t - toit * .95f, b, t + .3f)
+            fenetre(x, t - toit * .22f, 1.7f, 2.6f, k + 5)
+            tracer(floatArrayOf(a - .6f, t + .4f, x, f, b + .6f, t + .4f), if (ete) ardoise else NEIGE, 2f, Paint.Cap.ROUND)
+            if (!ete) tracer(floatArrayOf(a - .2f, t + 1.5f, x, f + 1.5f, b + .2f, t + 1.5f), ardoise, .7f)
+        } else {
+            val r = if (sorte < .6f) .8f else 2.2f
+            teinte(ardoise); poly(a - 1f, t + .6f, b + 1f, t + .6f, b + 1f - r, f, a - 1f + r, f)
+            teinte(Color.WHITE, .13f)
+            poly(a - 1f + r * .5f, t - toit * .55f, b + 1f - r * .5f, t - toit * .55f, b + 1f - r, f, a - 1f + r, f)
+            if (!ete) {
+                teinte(NEIGE, min(.88f, neige))
+                p.rewind(); p.moveTo(a - 1f + r, f); p.lineTo(b + 1f - r, f)
+                for (j in 0..6) p.lineTo(b + 1f - (l + 2f) * j / 6f, t - toit * (.34f + .24f * alea(k * 9 + j, 821)))
+                p.close(); c.drawPath(p, plein)
+            }
+            val lucarnes = if (l > 14f) 2 else 1
+            for (j in 0 until lucarnes) {
+                val lx = a + l * (j + .5f) / lucarnes; val ly = t - toit * .1f
+                teinte(0xFFF4F0EA.toInt()); rect(lx - 1.4f, ly - 2.8f, 2.8f, 2.8f)
+                fenetre(lx, ly - .2f, 1.4f, 1.9f, k + j)
+                teinte(0xFF48545F.toInt()); poly(lx - 2.1f, ly - 2.5f, lx, ly - 4.5f, lx + 2.1f, ly - 2.5f)
+            }
+        }
+        if (alea(k, 822) > .5f) {
+            teinte(0xFFA7705C.toInt()); rect(b - l * .28f, f - 2.2f, 2f, 3.6f)
+            if (!ete) { teinte(NEIGE); rect(b - l * .28f - .2f, f - 2.8f, 2.4f, .9f) }
         }
     }
 
@@ -418,6 +739,20 @@ internal class VilleHaute(
         teinte(Color.WHITE, .12f); c.drawPath(p, plein)
         if (!ete) { teinte(0xFFFBFAF7.toInt(), min(.9f, neige)); c.drawPath(p, plein) }
         teinte(Color.WHITE, .17f); rect(a - 1f + r, f - .5f, l + 2f - 2 * r, 1f)
+        if (!cheminee) {
+            // Un monument : l'ardoise en rangs, et les pierres d'angle.
+            teinte(0xFF2E3A46.toInt(), .2f)
+            var rang = t - 1.6f
+            while (rang > f + 1f) { rect(a - .4f + (t - rang) / (t - f) * r, rang, l + .8f - 2 * r * (t - rang) / (t - f), .45f); rang -= 2f }
+            if (ete) { rang = f - 2f; while (rang > t - toit + 1f) { rect(a + r * .7f, rang, l - 1.4f * r, .4f); rang -= 2f } }
+            var haut = y - 2.6f
+            var j = 0
+            while (haut > t + 1.6f) {
+                val large = if (j++ % 2 == 0) 2.2f else 1.4f
+                teinte(0xFFFBF6EA.toInt(), .75f); rect(a, haut, large, 1.9f); rect(b - large, haut, large, 1.9f)
+                haut -= 2.3f
+            }
+        }
         if (!ete) {
             // La neige descend un peu sur le brisis, en festons.
             teinte(0xFFFBFAF7.toInt(), min(.9f, neige))
@@ -499,13 +834,6 @@ internal class VilleHaute(
     /** L'abbaye tient entre la rivière et le jalon de Neimënster. */
     fun abbaye() = (eauEn(345f) + 6f + route(NEIMENSTER) - 27f) / 2f + 2f
 
-    private fun debutDuGrund(y: Float) = max(eauEn(y), eauEn(y - 24f)) + 20f
-    private fun finDuGrund(y: Float): Float {
-        // Ni sur la route, ni sous le nom du Breedewee.
-        val libre = min(route(y), route(y - 24f)) - if (y > 485f) 50f else 34f
-        return min(libre, debutDuGrund(y) + (largeur * .3f).coerceAtMost(260f))
-    }
-
     /** Quelques maisons isolées sous la ville, à l'écart de la route et de l'eau. */
     private fun vallee() {
         for (k in 0 until BOURG.size / 2) {
@@ -519,13 +847,13 @@ internal class VilleHaute(
 
     private fun noms(corps: Float) {
         nom.textSize = corps
-        ecrire("Plëss", 331f, 94f)
-        ecrire("Palais", 331f, 154f)
-        ecrire("Kathedral", 334f, 274f)
+        ecrire("Plëss", 331f, 93f)
+        ecrire("Palais", PALAIS, 158f)
+        ecrire("Kathedral", min(xNef + 2f, droite - 15f - nom.measureText("Kathedral") / 2), 285f)
         ecrire("Bock", bx(200f), 70f)
         c.save()
-        c.translate(256f, 262f)
-        c.rotate(80f)
+        c.translate(284f, 268f)
+        c.rotate(75f)
         ecrire("Corniche", 0f, 0f)
         c.restore()
     }
@@ -545,16 +873,16 @@ internal class VilleHaute(
      * pinceaux de celle-ci. [canvas] est en dp de la carte.
      */
     fun drapeau(canvas: Canvas, temps: Float, pinceau: Paint) {
-        val x = 331f + decalage
+        val x = PALAIS + decalage
         pinceau.color = 0xFF6E6558.toInt()
-        canvas.drawRect(x - .45f, 96f, x + .45f, 111f, pinceau)
+        canvas.drawRect(x - .45f, 99f, x + .45f, 113f, pinceau)
         for (j in 0..2) {
             pinceau.color = DRAPEAU[j]
             p.rewind()
             for (i in 0..13) {
                 val k = if (i < 7) i else 13 - i
                 val px = x + .4f + k * 2f
-                val py = 96.4f + j * 2.5f + (if (i < 7) 0f else 2.55f) + sin(temps * 3f - k * .8f) * k * .14f
+                val py = 99.4f + j * 2.5f + (if (i < 7) 0f else 2.55f) + sin(temps * 3f - k * .8f) * k * .14f
                 if (i == 0) p.moveTo(px, py) else p.lineTo(px, py)
             }
             p.close()
@@ -566,16 +894,17 @@ internal class VilleHaute(
         /** Jusqu'où descend la ville, Grund et vallée compris, en dp. */
         const val PROFONDEUR = 720f
         private const val REGION = 5
-        /** La hauteur de la falaise, et de combien elle part vers la gauche en descendant. */
-        private const val HAUT = 32f
-        private const val PENTE = -.34f
+        /** La hauteur de la falaise, celle du pont à peu de chose près. */
+        private const val HAUT = 38f
+        private const val PALAIS = 340f
+        /** La largeur de la promenade, et son écart au parapet. */
+        private const val LARGE = 4.6f
         /** Le milieu du tablier du pont du Château. */
         private const val PONT = 99f
         /** Les hauteurs des jalons voisins. */
         private const val GELLE_FRA = 76f
         private const val NEIMENSTER = 344f
 
-        private val GRUND = floatArrayOf(425f, 453f, 481f, 509f, 538f)
         private val TILLEULS = floatArrayOf(
             295f, 40f, 295f, 55f, 295f, 70f, 367f, 40f, 367f, 55f, 367f, 70f, 309f, 81f, 353f, 81f
         )
@@ -587,6 +916,29 @@ internal class VilleHaute(
         private const val OMBRE = 0xFF3F2E14.toInt()
         private const val OR = 0xFFD9AE3C.toInt()
         private val DRAPEAU = intArrayOf(0xFFED2939.toInt(), 0xFFFFFFFF.toInt(), 0xFF00A1DE.toInt())
+        private const val NEIGE = 0xFFFBFAF7.toInt()
+        private const val BORDURE = 0xFFB7AE9F.toInt()
+        private const val RUE_ETE = 0xFFEDE5D8.toInt()
+        private const val RUE_HIVER = 0xFFF4F1EB.toInt()
+        private val PAVES_ETE = intArrayOf(0xFFDAD1C4.toInt(), 0xFFCEC4B6.toInt(), 0xFFE3DBCF.toInt(), 0xFFC6BDB1.toInt())
+        private val PAVES_HIVER = intArrayOf(0xFFE8E4DC.toInt(), 0xFFDDD8CF.toInt(), 0xFFEFECE6.toInt(), 0xFFD5CFC5.toInt())
+        private val COURONNE = intArrayOf(0xFFE4DCCF.toInt(), 0xFFD8CFC1.toInt(), 0xFFECE6DB.toInt())
+        private val ASSISES = intArrayOf(0xFFDCD3C4.toInt(), 0xFFD0C6B6.toInt(), 0xFFC6BCAC.toInt(), 0xFFD8D1C6.toInt())
+        private val PIERRES = intArrayOf(
+            0xFFD6CCBC.toInt(), 0xFFC9BEAD.toInt(), 0xFFBBB0A0.toInt(), 0xFFCFC7BA.toInt(),
+            0xFFAEA496.toInt(), 0xFFC2B8A4.toInt(), 0xFFA9AA93.toInt()
+        )
+        private val GRES = intArrayOf(0xFFA96552.toInt(), 0xFF9F5B4B.toInt(), 0xFFB26E5A.toInt(), 0xFFA4604F.toInt())
+        private val PORTES = intArrayOf(0xFF6B4A36.toInt(), 0xFF3F5A4C.toInt(), 0xFF7A3B36.toInt(), 0xFF46566B.toInt())
+        /** Les façades du centre : la plupart claires, quelques-unes de couleur. */
+        private val CALMES = intArrayOf(
+            0xFFF1ECE3.toInt(), 0xFFE8DFD0.toInt(), 0xFFE3DDD6.toInt(), 0xFFEDE3D3.toInt(), 0xFFDDD8D0.toInt(), 0xFFF4F0EA.toInt()
+        )
+        private val VIFS = intArrayOf(
+            0xFFE2C3B4.toInt(), 0xFFDDBE8C.toInt(), 0xFFC7D0C4.toInt(), 0xFFC98F76.toInt(), 0xFFC6D0D5.toInt()
+        )
+        /** Au pied du Bock : x, y, rayon. */
+        private val BUISSONS = floatArrayOf(172f, 138f, 5f, 183f, 146f, 4f, 196f, 157f, 4.4f, 210f, 151f, 3.6f, 212f, 90f, 3f)
         private val VITRAUX = intArrayOf(0xFF47618A.toInt(), 0xFF7A4F72.toInt(), 0xFF3F7480.toInt())
         private val LITS = intArrayOf(0xFFCDC0A8.toInt(), 0xFFC4B69C.toInt(), 0xFFBCAD92.toInt())
         private val ARDOISES = intArrayOf(
@@ -625,16 +977,17 @@ internal class VilleHaute(
             return s.toFloatArray()
         }
 
-        /** Un point tous les [pas] le long de [q], avec le sens de la ligne. */
+        /** Un point tous les [pas] le long de [q], avec le sens de la ligne et son rang. */
         private inline fun lelong(
-            q: FloatArray, pas: Float, dessin: (Float, Float, Float, Float) -> Unit
+            q: FloatArray, pas: Float, dessin: (Float, Float, Float, Float, Int) -> Unit
         ) {
             var r = pas / 2
+            var rang = 0
             for (i in 2 until q.size step 2) {
                 val dx = q[i] - q[i - 2]; val dy = q[i + 1] - q[i - 1]
                 val l = hypot(dx, dy)
                 while (r < l) {
-                    dessin(q[i - 2] + dx * r / l, q[i - 1] + dy * r / l, dx / l, dy / l)
+                    dessin(q[i - 2] + dx * r / l, q[i - 1] + dy * r / l, dx / l, dy / l, rang++)
                     r += pas
                 }
                 r -= l
