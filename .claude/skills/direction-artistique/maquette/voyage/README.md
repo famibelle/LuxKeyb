@@ -36,3 +36,16 @@ propriétaire le même jour et portée dans l'appli (`chemin/VilleHaute.kt`), qu
 fait foi désormais. `VilleHauteTest` garde la route, les jalons, les noms et
 l'Alzette à découvert de 320 à 1280 dp, et rend la région en images avec
 `-Pplanche=<dossier>`.
+
+**Redessinée le 2 janvier 2027** avec le propriétaire, directement dans
+l'appli : `stad.html` et `ville.js` montrent l'ancienne ville. Ce qu'il a
+demandé, à garder :
+
+- un seul angle de vue pour le Bock, le pont et le rempart, qui se rejoignent
+  au pied comme au sommet ; le rempart part en biais pour montrer son mur ;
+- le pont porte une rue qui entre droit en ville, la Corniche s'en détache
+  après lui, et il n'y a pas de sentier sur le Bock ;
+- des arches sombres, avec le jour au fond du passage ;
+- des maisons qui suivent des rues, en façades claires et peu de couleurs ;
+- la matière des décors de cartes (grès, roche, ardoise), mais pas leur effet
+  de carton découpé, qui trahirait le reste de la planche.

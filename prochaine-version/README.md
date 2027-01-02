@@ -12,6 +12,7 @@ fiches. Elles restent dans l'historique git, commits 88b47cd et 7222e5b.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
+| `95-ville-haute` | `main` (PR #53) | oui | `lux_voyage_ville_haute.webp` |
 
 À savoir :
 

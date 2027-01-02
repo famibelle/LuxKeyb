@@ -1,0 +1,45 @@
+{
+  "branche": "main (PR #53)",
+  "points": [
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "La ville de Luxembourg se reconnaît sur la carte du voyage",
+        "texte": "au bout de « Mon voyage », la ville haute est redessinée : le rocher du Bock et son pont, la Corniche, le palais, la cathédrale et la Plëss avec son kiosque. En bas, les maisons du Grund bordent un quai le long de l'Alzette."
+      },
+      "en": {
+        "titre": "Luxembourg City is now recognisable on the journey map",
+        "texte": "At the end of “My journey”, the upper town has been redrawn: the Bock rock and its bridge, the Corniche, the palace, the cathedral and the Plëss with its bandstand. Below, the houses of the Grund line a quay along the Alzette."
+      },
+      "de": {
+        "titre": "Die Stadt Luxemburg ist auf der Reisekarte wiederzuerkennen",
+        "texte": "Am Ende von „Meine Reise“ ist die Oberstadt neu gezeichnet: der Bockfelsen mit seiner Brücke, die Corniche, der Palast, die Kathedrale und die Plëss mit ihrem Pavillon. Unten säumen die Häuser des Grunds einen Kai an der Alzette."
+      },
+      "pt": {
+        "titre": "A cidade do Luxemburgo reconhece-se no mapa da viagem",
+        "texte": "No fim de «A minha viagem», a cidade alta foi redesenhada: o rochedo do Bock e a sua ponte, a Corniche, o palácio, a catedral e a Plëss com o seu coreto. Em baixo, as casas do Grund acompanham um cais ao longo do Alzette."
+      }
+    }
+  ],
+  "images": [
+    {
+      "image": "Screenshots/lux_voyage_ville_haute.webp",
+      "fr": {
+        "alt": "La fin de la carte « Mon voyage », à Luxembourg. En haut à droite, la ville haute sur ses remparts, avec le rocher du Bock, son pont, la Plëss et son kiosque, le palais, la cathédrale et la Corniche. En bas à gauche, le hameau du Grund et son quai le long de l'Alzette. Le chemin passe par Breedewee, Neimënster, Pafendall et Gëlle Fra.",
+        "legende": "La ville haute sur son rocher, et le Grund au bord de l'eau."
+      },
+      "en": {
+        "alt": "The end of the “My journey” map, in Luxembourg City. Top right, the upper town on its ramparts, with the Bock rock, its bridge, the Plëss and its bandstand, the palace, the cathedral and the Corniche. Bottom left, the Grund hamlet and its quay along the Alzette. The path goes through Breedewee, Neimënster, Pafendall and Gëlle Fra.",
+        "legende": "The upper town on its rock, and the Grund by the water."
+      },
+      "de": {
+        "alt": "Das Ende der Karte „Meine Reise“ in Luxemburg. Oben rechts die Oberstadt auf ihren Festungsmauern, mit dem Bockfelsen, seiner Brücke, der Plëss und ihrem Pavillon, dem Palast, der Kathedrale und der Corniche. Unten links der Weiler Grund und sein Kai an der Alzette. Der Weg führt durch Breedewee, Neimënster, Pafendall und Gëlle Fra.",
+        "legende": "Die Oberstadt auf ihrem Felsen und der Grund am Wasser."
+      },
+      "pt": {
+        "alt": "O fim do mapa «A minha viagem», na cidade do Luxemburgo. Em cima à direita, a cidade alta sobre as muralhas, com o rochedo do Bock, a sua ponte, a Plëss e o seu coreto, o palácio, a catedral e a Corniche. Em baixo à esquerda, o bairro do Grund e o seu cais ao longo do Alzette. O caminho passa por Breedewee, Neimënster, Pafendall e Gëlle Fra.",
+        "legende": "A cidade alta no seu rochedo e o Grund à beira da água."
+      }
+    }
+  ]
+}

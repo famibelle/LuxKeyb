@@ -86,6 +86,22 @@ class VilleHauteTest {
         assertTrue("la ville cache $tout", tout.isEmpty())
     }
 
+    /** Une maison isolée posée sur un houppier a l'air de tenir dans l'arbre. */
+    @Test
+    fun aucunArbreNePorteUneMaison() {
+        for (largeur in intArrayOf(320, 360, 411, 600, 800, 1280)) {
+            val carte = VueChemin(ctx)
+            poser(carte, largeur)
+            assertTrue("pas de maison isolée à $largeur dp", carte.ville.isolees.isNotEmpty())
+            for ((_, x, y) in carte.ville.isolees) for (r in intArrayOf(7, 11, 16)) for (cote in -1..1) {
+                assertTrue(
+                    "un arbre peut porter la maison de $x, $y à $largeur dp",
+                    carte.ville.occupe(x + cote * (8f + r), y, r.toFloat())
+                )
+            }
+        }
+    }
+
     /** Une planche de relecture : chaque largeur, l'hiver, l'été et la nuit. */
     @Test
     @Config(sdk = [35], qualifiers = "fr-w411dp-h923dp-xhdpi")
