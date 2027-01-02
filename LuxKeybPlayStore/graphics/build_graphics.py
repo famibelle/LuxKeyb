@@ -283,7 +283,7 @@ HORS_CONSOLE_FICHIERS = [
     ("Jeu 5 (Zuelwuert)", "15-jeu-zuelwuert-nombre-en-lettres.png"),
     ("Jeu 6 (Kräizwuert)", "16-jeu-kraizwuert-mots-croises.png"),
     ("Jeu 7 (Wuertplaz)", "17-jeu-wuertplaz-mots-a-placer.png"),
-    ("Carnet 1 (Boîte de Leitner)", "18-boite-de-leitner-sept-casiers.png"),
+    ("Carnet 1 (Boîte de révision)", "18-boite-de-leitner-sept-casiers.png"),
     ("Carnet 2 (Éventail de cartes)", "19-boite-de-leitner-eventail-de-cartes.png"),
     # la voix, recadrée sur la bulle, le bandeau du micro et le clavier :
     # l'écran entier de Messages est une conversation vide, un grand aplat blanc
@@ -310,7 +310,7 @@ HORS_CONSOLE_LEGENDES = {
          "Définitions en français, accents et majuscules s'apprennent en les écrivant."),
         ("Jeu", "Placez les mots dans la grille",
          "Aucune définition : les longueurs et les croisements suffisent, le sens se révèle une fois le mot placé."),
-        ("Boîte de Leitner", "Sept casiers, d'un jour à acquis",
+        ("Boîte de révision", "Sept casiers, d'un jour à acquis",
          "Une bonne réponse fait avancer la carte : elle revient de plus en plus tard, jusqu'à être acquise."),
         ("Éventail de cartes", "Les cartes d'un casier en éventail",
          "Glissez pour parcourir, touchez une carte pour la lire : sens, phrase d'exemple et traduction."),
@@ -332,7 +332,7 @@ HORS_CONSOLE_LEGENDES = {
          "Definitiounen op Franséisch: Akzenter a grouss Buschtawe léiert een, andeems een se schreift."),
         ("Spill", "Setzt d'Wierder an d'Gitter",
          "Keng Definitioun: Längten a Kräizunge ginn duer, d'Bedeitung weist sech, soubal d'Wuert op senger Plaz ass."),
-        ("Leitner-Këscht", "Siwe Fächer, vun engem Dag bis geléiert",
+        ("Widderhuel-Këscht", "Siwe Fächer, vun engem Dag bis geléiert",
          "Eng richteg Äntwert bréngt d'Kaart weider: si kënnt ëmmer méi spéit erëm, bis se geléiert ass."),
         ("Kaartefächer", "D'Kaarte vun engem Fach als Fächer",
          "Wëscht fir ze bliederen, tippt op eng Kaart fir se ze liesen: Bedeitung, Beispillsaz an Iwwersetzung."),
@@ -376,7 +376,7 @@ HORS_CONSOLE_LEGENDES = {
          "Clues in English: you learn accents and capitals by writing them."),
         ("Game", "Place the words in the grid",
          "No clues: lengths and crossings are enough, and the meaning appears once the word is in place."),
-        ("Leitner box", "Seven compartments, from one day to learnt",
+        ("Review box", "Seven compartments, from one day to learnt",
          "A right answer moves the card forward: it comes back later and later, until it is learnt."),
         ("Card fan", "A compartment's cards, fanned out",
          "Swipe to browse, tap a card to read it: meaning, example sentence and translation."),
@@ -398,7 +398,7 @@ HORS_CONSOLE_LEGENDES = {
          "Definições em português: os acentos e as maiúsculas aprendem-se escrevendo-os."),
         ("Jogo", "Coloque as palavras na grelha",
          "Nenhuma definição: comprimentos e cruzamentos bastam, o significado revela-se quando a palavra fica no lugar."),
-        ("Caixa de Leitner", "Sete compartimentos, de um dia a aprendida",
+        ("Caixa de revisão", "Sete compartimentos, de um dia a aprendida",
          "Uma resposta certa faz a carta avançar: volta cada vez mais tarde, até ficar aprendida."),
         ("Leque de cartas", "As cartas de um compartimento em leque",
          "Deslize para percorrer, toque numa carta para a ler: significado, frase de exemplo e tradução."),
@@ -421,7 +421,7 @@ CAPTURES_TABLETTE = [
     ("Captures d'écran pour tablette 3 (Kräizwuert)", "03-jeu-kraizwuert.png", ("hors", 5)),
     ("Captures d'écran pour tablette 4 (Wuertplaz)", "04-jeu-wuertplaz.png", ("hors", 6)),
     ("Captures d'écran pour tablette 5 (Wuertsich)", "05-jeu-wuertsich.png", ("hors", 0)),
-    ("Captures d'écran pour tablette 6 (Boîte de Leitner)", "06-boite-de-leitner.png", ("hors", 7)),
+    ("Captures d'écran pour tablette 6 (Boîte de révision)", "06-boite-de-leitner.png", ("hors", 7)),
 ]
 
 
@@ -444,7 +444,7 @@ HORS_CONSOLE_TABLETTE = [
     ("Jeu 5 (Zuelwuert)", "15-jeu-zuelwuert.png", ("hors", 4)),
     ("Jeu 6 (Kräizwuert)", "16-jeu-kraizwuert.png", ("hors", 5)),
     ("Jeu 7 (Wuertplaz)", "17-jeu-wuertplaz.png", ("hors", 6)),
-    ("Carnet 1 (Boîte de Leitner)", "18-boite-de-leitner.png", ("hors", 7)),
+    ("Carnet 1 (Boîte de révision)", "18-boite-de-leitner.png", ("hors", 7)),
     ("Carnet 2 (Éventail de cartes)", "19-boite-de-leitner-eventail.png", ("hors", 8)),
     ("Voix (Message parlé)", "21-clavier-dictee-luxasr.png", ("hors", 9)),
     # l'album à pages n'existe que sur tablette ; la carte ouverte est
