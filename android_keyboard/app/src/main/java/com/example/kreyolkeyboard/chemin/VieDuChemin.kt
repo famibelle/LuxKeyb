@@ -108,6 +108,10 @@ internal class VieDuChemin(context: Context) : View(context) {
 
     private val cabine = Color.parseColor("#FAFAFA")
     private val rouge = Color.parseColor("#ED2939")
+    private val bordDuTram = Color.parseColor("#7C858C")
+    private val vitre = Color.parseColor("#31505F")
+    private val soufflet = Color.parseColor("#3F464B")
+    private val boite = RectF()
     private val fumee = Color.parseColor("#B9B2A8")
     private val acier = Color.parseColor("#7A6A5C")
 
@@ -610,60 +614,111 @@ internal class VieDuChemin(context: Context) : View(context) {
     }
 
     /**
-     * Le tram sur la Rout Bréck : il traverse le pont, s'arrête un instant
-     * de l'autre côté, et repart. Il suit la route elle-même, puisque c'est
-     * là que le pont est posé.
+     * Le tram sur la Rout Bréck : une rame de quatre voitures qui suit ses
+     * rails ([VueChemin.rails]), passe le pont et s'arrête sous le jalon de
+     * l'autre côté, où elle disparaît tout entière avant de repartir.
+     *
+     * Il ne quitte jamais la ville, et la ville haute n'en a pas : celui-ci
+     * suffit. Chaque voiture se pose par ses deux bouts, si bien que la rame
+     * plie dans la courbe. D'une seule pièce, blanche et ronde, elle passait
+     * pour un bateau sur le pont (remarque du propriétaire, 2027-01-02).
      */
     private fun tram(canvas: Canvas, carte: VueChemin) {
-        val pas = carte.hauteurDuPas
-        val centre = carte.centreY(0) - Eaux.ROUT_BRECK.toFloat() * pas
-        // Un aller-retour en vingt-deux secondes, deux arrêts compris.
-        val cycle = (temps % 22f) / 22f
+        val rails = carte.rails
+        // Un aller-retour en vingt-huit secondes, deux arrêts compris.
+        val cycle = (temps % 28f) / 28f
         val va = when {
-            cycle < 0.4f -> cycle / 0.4f
+            cycle < 0.42f -> cycle / 0.42f
             cycle < 0.5f -> 1f
-            cycle < 0.9f -> 1f - (cycle - 0.5f) / 0.4f
+            cycle < 0.92f -> 1f - (cycle - 0.5f) / 0.42f
             else -> 0f
         }
-        val amplitude = pas * 0.42f
-        val y = centre + amplitude - 2f * amplitude * va
-        // Un jalon est posé sur la carte, pas sur la voie : le tram s'efface
-        // en passant dessous plutôt que de masquer son numéro.
-        var plusProche = Float.MAX_VALUE
-        for (i in 30..35) plusProche = minOf(plusProche, abs(y - carte.centreY(i)))
-        val visible = ((plusProche - carte.rayonDuJeton * 0.8f) / (carte.rayonDuJeton * 0.9f))
-            .coerceIn(0f, 1f)
-        if (visible <= 0.02f) return
-        val x = carte.xDuChemin(y)
-        val devant = carte.xDuChemin(y - 8f * d)
-        canvas.save()
-        canvas.translate(x, y)
-        canvas.rotate(Math.toDegrees(kotlin.math.atan2((devant - x).toDouble(), 8.0 * d)).toFloat())
-        val opacite = (visible * 255).toInt()
-        pinceau.color = cabine
-        pinceau.alpha = opacite
-        canvas.drawRoundRect(RectF(-4f * d, -11f * d, 4f * d, 11f * d), 2.6f * d, 2.6f * d, pinceau)
-        pinceau.color = rouge
-        pinceau.alpha = opacite
-        canvas.drawRect(-4f * d, -1.6f * d, 4f * d, 1.6f * d, pinceau)
-        pinceau.color = Color.parseColor("#9E9E9E")
-        pinceau.alpha = opacite
-        canvas.drawRect(-2.8f * d, -9f * d, 2.8f * d, -6.6f * d, pinceau)
-        canvas.drawRect(-2.8f * d, 6.6f * d, 2.8f * d, 9f * d, pinceau)
-        pinceau.alpha = 255
-        // Le tram roule jusqu'à minuit passé : ses fenêtres sont allumées, et
-        // c'est tout ce qu'on en voit d'en haut.
-        if (nuit) {
-            feu.style = Paint.Style.FILL
-            feu.color = Nuit.lampe
-            feu.alpha = (opacite * 0.9f).toInt()
-            canvas.drawRect(-3.2f * d, -9.4f * d, 3.2f * d, -6.2f * d, feu)
-            canvas.drawRect(-3.2f * d, 6.2f * d, 3.2f * d, 9.4f * d, feu)
-            feu.alpha = (opacite * 0.35f).toInt()
-            canvas.drawRoundRect(RectF(-5f * d, -12f * d, 5f * d, 12f * d), 3f * d, 3f * d, feu)
-            feu.alpha = 255
+        // Il démarre et freine en douceur.
+        val doux = va * va * (3f - 2f * va)
+        val demi = DEMI_RAME * d
+        val milieu = demi + (rails.longueur - 2f * demi) * doux
+        val sens = if (cycle < 0.5f) 1f else -1f
+
+        // Les soufflets d'abord : ils passent sous les caisses.
+        trait.color = soufflet
+        trait.strokeWidth = 5f * d
+        trait.strokeCap = Paint.Cap.BUTT
+        rails.lire(milieu - demi + VOITURE / 2f * d, 0f, point)
+        var x = point[0]
+        var y = point[1]
+        for (k in 1 until VOITURES) {
+            rails.lire(milieu - demi + VOITURE / 2f * d + k * PAS_DES_VOITURES * d, 0f, point)
+            canvas.drawLine(x, y, point[0], point[1], trait)
+            x = point[0]
+            y = point[1]
         }
-        canvas.restore()
+        trait.strokeCap = Paint.Cap.ROUND
+        for (k in 0 until VOITURES) {
+            val s = milieu + sens * (demi - (VOITURE / 2f + k * PAS_DES_VOITURES) * d)
+            rails.lire(s - sens * 3.5f * d, 0f, point)
+            val ax = point[0]
+            val ay = point[1]
+            rails.lire(s + sens * 3.5f * d, 0f, point)
+            canvas.save()
+            canvas.translate((ax + point[0]) / 2f, (ay + point[1]) / 2f)
+            canvas.rotate(
+                Math.toDegrees(kotlin.math.atan2((point[0] - ax).toDouble(), (ay - point[1]).toDouble())).toFloat()
+            )
+            voiture(canvas, k)
+            canvas.restore()
+        }
+    }
+
+    /** La voiture [k] de la rame, vue d'en haut, l'avant vers le haut ; 0 est la tête. */
+    private fun voiture(canvas: Canvas, k: Int) {
+        val tete = k == 0
+        val queue = k == VOITURES - 1
+        caisse(canvas, 4.8f, 5f, tete, queue, bordDuTram)
+        caisse(canvas, 4f, 4.4f, tete, queue, cabine)
+        // Le filet rouge court le long du toit, jamais en travers.
+        pave(canvas, -3.5f, -3.4f, -2.7f, 3.4f, rouge)
+        pave(canvas, 2.7f, -3.4f, 3.5f, 3.4f, rouge)
+        if (tete) pave(canvas, -2.4f, -3.7f, 2.4f, -2f, vitre)
+        if (queue) pave(canvas, -2.4f, 2f, 2.4f, 3.7f, vitre)
+        if (k == 1) {
+            // Le pantographe, replié sur son toit.
+            pave(canvas, -1.4f, -2.6f, 1.4f, -1.8f, soufflet)
+            pave(canvas, -.4f, -2.6f, .4f, 2f, soufflet)
+        }
+        // Il roule jusqu'à minuit passé, toutes ses fenêtres allumées.
+        if (!nuit) return
+        feu.style = Paint.Style.FILL
+        feu.color = Nuit.lampe
+        feu.alpha = 60
+        boite.set(-6f * d, -5.6f * d, 6f * d, 5.6f * d)
+        canvas.drawRoundRect(boite, 3f * d, 3f * d, feu)
+        feu.alpha = 235
+        for (cote in -1..1 step 2) for (f in -1..1) {
+            val cx = cote * 4.1f * d
+            canvas.drawRect(cx - .6f * d, (f * 2.8f - 1f) * d, cx + .6f * d, (f * 2.8f + 1f) * d, feu)
+        }
+        feu.alpha = 255
+        if (tete) for (cote in -1..1 step 2) lumiere(canvas, cote * 1.8f * d, -4.4f * d, .7f * d)
+    }
+
+    /** Une caisse du tram, ronde au seul bout qui termine la rame. */
+    private fun caisse(canvas: Canvas, large: Float, long: Float, tete: Boolean, queue: Boolean, couleur: Int) {
+        pinceau.color = couleur
+        boite.set(-large * d, -long * d, large * d, long * d)
+        canvas.drawRoundRect(boite, 2.6f * d, 2.6f * d, pinceau)
+        if (!tete) {
+            boite.set(-large * d, -long * d, large * d, 0f)
+            canvas.drawRoundRect(boite, .6f * d, .6f * d, pinceau)
+        }
+        if (!queue) {
+            boite.set(-large * d, 0f, large * d, long * d)
+            canvas.drawRoundRect(boite, .6f * d, .6f * d, pinceau)
+        }
+    }
+
+    private fun pave(canvas: Canvas, g: Float, h: Float, dr: Float, b: Float, couleur: Int) {
+        pinceau.color = couleur
+        canvas.drawRect(g * d, h * d, dr * d, b * d, pinceau)
     }
 
     /**
@@ -914,6 +969,12 @@ internal class VieDuChemin(context: Context) : View(context) {
 
         /** La descente du martin-pêcheur, en secondes. */
         const val TRAVERSEE = 4.6f
+
+        /** La rame du tram, en dp : elle tient tout entière sous un jalon. */
+        const val VOITURES = 4
+        const val VOITURE = 10f
+        const val PAS_DES_VOITURES = 11f
+        const val DEMI_RAME = ((VOITURES - 1) * PAS_DES_VOITURES + VOITURE) / 2f
 
         /** La place de chacun dans [presences]. */
         const val AISVULL = 0

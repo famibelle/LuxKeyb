@@ -152,6 +152,10 @@ class VueChemin(context: Context) : View(context) {
     private val betonClair = Color.parseColor("#EDEAE3")
     private val betonOmbre = Color.parseColor("#B3AFA5")
 
+    /** La voie du tram : ses traverses et ses rails. */
+    private val traverse = Color.parseColor("#A68460")
+    private val acier = Color.parseColor("#747C82")
+
     /** Le couvert du niveau d'indice [i] et ses trois teintes. */
     private fun feuillages(i: Int): IntArray =
         feuillagesParRegion[(i / Chemin.PAR_MONDE).coerceIn(0, feuillagesParRegion.size - 1)]
@@ -224,6 +228,7 @@ class VueChemin(context: Context) : View(context) {
         dessinerForet(canvas)
         dessinerSentier(canvas, e)
         dessinerPonts(canvas, e)
+        dessinerRails(canvas)
         if (nuit) dessinerLanternes(canvas, e)
         clairDeLune(false)
     }
@@ -383,6 +388,36 @@ class VueChemin(context: Context) : View(context) {
             return Eaux(
                 width.toFloat(), height.toFloat(), d, pas, { height - margeBas - it * pas }, ::xDuSentier
             ).also { eauxConnues = it }
+        }
+
+    private var railsConnus: Fil? = null
+    private var railsMesuresEn = 0L
+
+    /**
+     * La voie du tram : la Rout Bréck, du premier jalon de la ville au
+     * suivant, et rien d'autre. Elle déborde de chaque bout de quoi ranger la
+     * rame entière sous le jalon, qui lui sert d'arrêt.
+     */
+    internal val rails: Fil
+        get() {
+            val cle = (width.toLong() shl 32) or height.toLong()
+            railsConnus?.let { if (railsMesuresEn == cle) return it }
+            railsMesuresEn = cle
+            val px = ArrayList<Float>()
+            val py = ArrayList<Float>()
+            var y = centreY(STAD_PREMIER) + rayon
+            while (y >= centreY(STAD_PREMIER + 1) - rayon) {
+                val x = xDuSentier(y)
+                // Sur une tablette la route part en biais : le débord se mesure
+                // le long d'elle, sans quoi la rame dépasserait du jalon.
+                val arret = if (y > centreY(STAD_PREMIER)) STAD_PREMIER else STAD_PREMIER + 1
+                val entre = y <= centreY(STAD_PREMIER) && y >= centreY(STAD_PREMIER + 1)
+                if (entre || hypot(x - centreX(arret), y - centreY(arret)) <= rayon - .5f * d) {
+                    px.add(x); py.add(y)
+                }
+                y -= d
+            }
+            return Fil.tendre(px, py, 2f * d).also { railsConnus = it }
         }
 
     /** Un plan d'eau posé près d'un jalon : son indice, son rayon, son écart. */
@@ -579,6 +614,38 @@ class VueChemin(context: Context) : View(context) {
         for ((region, fil) in eaux.fils) for (p in fil.ponts) {
             if (p.y < vue.top - pas || p.y > vue.bottom + pas) continue
             pont(canvas, p, eaux.largeurDe(region), passe(e, p.y))
+        }
+    }
+
+    /**
+     * Les rails du tram, sur la terre et sur le tablier du pont : deux files
+     * d'acier sur leurs traverses. Sans eux, la rame se lisait comme un bateau
+     * passé par-dessus le pont (remarque du propriétaire, 2027-01-02).
+     */
+    private fun dessinerRails(canvas: Canvas) {
+        val vue = canvas.clipBounds
+        val rails = rails
+        if (rails.y(0) < vue.top || rails.y(rails.taille - 1) > vue.bottom) return
+        val p = FloatArray(4)
+        voie.color = traverse
+        voie.strokeWidth = 1.6f * d
+        var s = 2f * d
+        while (s < rails.longueur) {
+            rails.lire(s, 0f, p)
+            val ex = p[3] * 4.6f * d
+            val ey = p[2] * 4.6f * d
+            canvas.drawLine(p[0] - ex, p[1] + ey, p[0] + ex, p[1] - ey, voie)
+            s += 5f * d
+        }
+        voie.color = acier
+        voie.strokeWidth = 1.2f * d
+        for (cote in -1..1 step 2) {
+            val file = Path()
+            for (i in 0 until rails.taille) {
+                rails.lire(i * 2f * d, cote * 2.7f * d, p)
+                if (i == 0) file.moveTo(p[0], p[1]) else file.lineTo(p[0], p[1])
+            }
+            canvas.drawPath(file, voie)
         }
     }
 
