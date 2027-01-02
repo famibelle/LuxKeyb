@@ -1,9 +1,39 @@
 {
  "genere_le": "2027-01-02",
- "derniere_version": "85.0.2",
+ "derniere_version": "85.1.0",
  "derniere_date": "2027-01-02",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "85.1.0",
+   "date": "2027-01-02",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Die Stadt Luxemburg ist auf der Reisekarte wiederzuerkennen",
+       "texte": "Am Ende von „Meine Reise“ ist die Oberstadt neu gezeichnet: der Bockfelsen mit seiner Brücke, die Corniche, der Palast, die Kathedrale und die Plëss mit ihrem Pavillon. Unten säumen die Häuser des Grunds einen Kai an der Alzette."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_voyage_ville_haute.webp",
+     "alt": "Das Ende der Karte „Meine Reise“ in Luxemburg. Oben rechts die Oberstadt auf ihren Festungsmauern, mit dem Bockfelsen, seiner Brücke, der Plëss und ihrem Pavillon, dem Palast, der Kathedrale und der Corniche. Unten links der Weiler Grund und sein Kai an der Alzette. Der Weg führt durch Breedewee, Neimënster, Pafendall und Gëlle Fra.",
+     "legende": "Die Oberstadt auf ihrem Felsen und der Grund am Wasser."
+    }
+   ],
+   "image": "Screenshots/lux_voyage_ville_haute.webp",
+   "image_alt": "Das Ende der Karte „Meine Reise“ in Luxemburg. Oben rechts die Oberstadt auf ihren Festungsmauern, mit dem Bockfelsen, seiner Brücke, der Plëss und ihrem Pavillon, dem Palast, der Kathedrale und der Corniche. Unten links der Weiler Grund und sein Kai an der Alzette. Der Weg führt durch Breedewee, Neimënster, Pafendall und Gëlle Fra.",
+   "image_legende": "Die Oberstadt auf ihrem Felsen und der Grund am Wasser.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.1.0"
+  },
   {
    "version": "85.0.2",
    "date": "2027-01-02",
@@ -276,60 +306,6 @@
    "image_alt": "Zwei Bildschirme von Ouerwuert nebeneinander, auf Französisch. 1. Ein angefangener Satz: Das erste Wort, „mir“, liegt an seinem Platz, sechs Wörter warten auf ihren Holzplättchen, und die Taste „Überspringen“ ist ganz unten. 2. Der Satz in der richtigen Reihenfolge, „Mir schwätzen haut iwwer deng nei Aarbecht.“, mit seiner Übersetzung, dem Hinweis „Hier ist der Satz in der richtigen Reihenfolge.“ und der Taste für den nächsten Satz.",
    "image_legende": "Ein zu schwerer Satz zeigt sich, und das Spiel geht weiter.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.5.0"
-  },
-  {
-   "version": "84.4.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Schütteln Sie das Telefon, und die Karte Ihrer Reise antwortet mit der Jahreszeit",
-       "texte": "Im Winter rutscht der Schnee von den Bäumen und färbt sie nach etwa zehn Sekunden wieder weiß."
-      },
-      {
-       "titre": "Im Frühling stehen einige Bäume in Blüte",
-       "texte": "Schütteln Sie: Ihre Blütenblätter fliegen davon, und am Weg öffnet sich eine Blume nach der anderen."
-      },
-      {
-       "titre": "Im Sommer zieht der Wind durch den Wald",
-       "texte": "Schmetterlinge kommen aus den Bäumen, mitten unter Löwenzahnsamen. Nachts wandert das Licht der Glühwürmchen den Weg hinauf."
-      },
-      {
-       "titre": "Im Herbst verliert jeder Baum Blätter in seiner Farbe",
-       "texte": "Sie legen sich auf den Boden, und beim nächsten Schütteln wirbeln sie wieder auf."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Verbesserungen",
-     "points": [
-      {
-       "titre": "Der Wind trägt auch alles, was fliegt",
-       "texte": "Neigen Sie das Telefon, und Blätter, Blütenblätter und Schneeflocken ziehen zu dieser Seite."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_secousse_saisons_8440.webp",
-     "alt": "Animation der Reisekarte an derselben Stelle in den vier Jahreszeiten, wenn man das Telefon schüttelt. 1. Oben links der Frühling: Die rosa und weißen Bäume verlieren ihre Blütenblätter, dann öffnen sich Blumen am Weg. 2. Oben rechts der Sommer: Der Wind hellt die Bäume auf, gelbe Schmetterlinge fliegen heraus. 3. Unten links der Herbst: Goldene und rotbraune Blätter wirbeln auf und legen sich dann. 4. Unten rechts der Winter: Der Schnee rutscht von den Bäumen und kehrt dann zurück.",
-     "legende": "Einmal schütteln, vier Jahreszeiten: Blütenblätter, Schmetterlinge, Blätter und Schnee."
-    }
-   ],
-   "image": "Screenshots/lux_secousse_saisons_8440.webp",
-   "image_alt": "Animation der Reisekarte an derselben Stelle in den vier Jahreszeiten, wenn man das Telefon schüttelt. 1. Oben links der Frühling: Die rosa und weißen Bäume verlieren ihre Blütenblätter, dann öffnen sich Blumen am Weg. 2. Oben rechts der Sommer: Der Wind hellt die Bäume auf, gelbe Schmetterlinge fliegen heraus. 3. Unten links der Herbst: Goldene und rotbraune Blätter wirbeln auf und legen sich dann. 4. Unten rechts der Winter: Der Schnee rutscht von den Bäumen und kehrt dann zurück.",
-   "image_legende": "Einmal schütteln, vier Jahreszeiten: Blütenblätter, Schmetterlinge, Blätter und Schnee.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
   }
  ]
 }

@@ -7,6 +7,26 @@
     "Rapidité": "Rapidez",
     "Confidentialité": "Privacidade"
   },
+  "85.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "A cidade do Luxemburgo reconhece-se no mapa da viagem",
+            "texte": "No fim de «A minha viagem», a cidade alta foi redesenhada: o rochedo do Bock e a sua ponte, a Corniche, o palácio, a catedral e a Plëss com o seu coreto. Em baixo, as casas do Grund acompanham um cais ao longo do Alzette."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "O fim do mapa «A minha viagem», na cidade do Luxemburgo. Em cima à direita, a cidade alta sobre as muralhas, com o rochedo do Bock, a sua ponte, a Plëss e o seu coreto, o palácio, a catedral e a Corniche. Em baixo à esquerda, o bairro do Grund e o seu cais ao longo do Alzette. O caminho passa por Breedewee, Neimënster, Pafendall e Gëlle Fra.",
+        "legende": "A cidade alta no seu rochedo e o Grund à beira da água."
+      }
+    ]
+  },
   "85.0.2": {
     "intro": "",
     "sections": [
