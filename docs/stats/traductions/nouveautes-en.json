@@ -1,5 +1,126 @@
 {
   "_comment": "English translation of nouveautes.html, by version. Hand-maintained: generate_nouveautes.py merges it into stats/nouveautes-en.json. Each version mirrors the French one from the CHANGELOG: same sections, same number of points, in the same order; a section's title can be left out when _sections translates it. A version that is missing here, or no longer has the French shape, is shown in French with a notice. Text is HTML: escape < and &.",
+  "_sections": {
+    "Nouveautés": "New",
+    "Corrections": "Fixes",
+    "Changements": "Changes",
+    "Rapidité": "Speed",
+    "Confidentialité": "Privacy"
+  },
+  "85.0.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "New",
+        "points": [
+          {
+            "titre": "A drop for every word you find, in every game",
+            "texte": "A blue drop leaves the word and falls into the small tube at the top of the screen. The light blue shows the points you will earn by finishing the game. In Wuertlück, Zuelwuert and Ouerwuert, you need to get it right first time."
+          },
+          {
+            "titre": "Your points are counted drop by drop",
+            "texte": "At the end of every game, they fall into the gauge one by one, and you can read how many are still missing before your next rare card."
+          },
+          {
+            "titre": "Ouerwuert shows you which word is which",
+            "texte": "Once you have found the sentence, tap a word: its match lights up in the French translation, and the other way round. This works when the app is in French, Luxembourgish or Portuguese."
+          },
+          {
+            "titre": "Ouerwuert adapts to your level",
+            "texte": "In Easy, read the words and display the translation before you play. In Normal, the words appear when the voice starts. In Hard, one extra word slips in among the others: it is up to you to leave it out."
+          }
+        ]
+      },
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "A drop you can't miss",
+            "texte": "It is bigger, and rests on the word for a moment before flying to the tube."
+          },
+          {
+            "titre": "A shared card arrives nicely presented",
+            "texte": "Your email already has its subject, “My Luxembourgish card: weiderhin”, and the picture is named after the word."
+          },
+          {
+            "titre": "A short link to invite your friends and family",
+            "texte": "luxkeyb.lu/carte leads straight to the keyboard on Google Play."
+          },
+          {
+            "titre": "A gentler start to the journey",
+            "texte": "Kräizwuert, where you write words from memory, now only appears at level 23 of the journey. Level 2 is now a game of Wuertplaz, which you can play without knowing a word of Luxembourgish."
+          },
+          {
+            "titre": "Ouerwuert joins the journey",
+            "texte": "From level 7, sentences to listen to and put back in order. Without a connection, the translation replaces the sound."
+          },
+          {
+            "titre": "Ouerwuert can now be played by dragging",
+            "texte": "Drag a word to the place you want. Dragged onto a word you have already placed, it takes that word's place. Tapping the words one by one still works."
+          },
+          {
+            "titre": "Watch the sound load in Ouerwuert",
+            "texte": "After you tap “Listen to the sentence”, the button fills up until the sound is ready."
+          },
+          {
+            "titre": "The next sentence comes by itself",
+            "texte": "After you find a sentence in Ouerwuert, you have 20 seconds to read it again. Listening to it again restarts the count."
+          },
+          {
+            "titre": "In Wuertmix, you can drag the letters too",
+            "texte": "Drag a letter to the space you want. Dragged from one space of the word onto another letter, it swaps places with it. Tapping the letters one by one still works."
+          },
+          {
+            "titre": "Listen to the word you are looking for in Wuertmix",
+            "texte": "Tap 🔊 next to the meaning to hear the word. It then scores 50 points instead of 100, but you keep your streak and win its card. Once the word is found, listening is free."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The French translation of “weiderhin” is clearer",
+            "texte": "It now reads “toujours, encore” (still). “Toujours” on its own could be read as “always”."
+          },
+          {
+            "titre": "The help shows the right icon",
+            "texte": "In the picture of the phone's keyboard list, you now see the same “Ë” as on your phone."
+          },
+          {
+            "titre": "Sentences for all ages",
+            "texte": "We removed sentences from Wuertlück and Ouerwuert that had no place in a game, and corrected several French translations."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Three games side by side, with the small tube at the top of each screen. 1. Wuertlück: a finger taps the missing word, the word settles in green in the sentence, and a blue drop leaves it and rises to the tube. 2. Wuertmix: the letters line up one by one, and the drop leaves the word that was found. 3. Wuertplaz: a word is placed in the grid, and every word found sends its drop. With the last drop, the blue level goes up in each tube.",
+        "legende": "One word found, one drop: here in Wuertlück, Wuertmix and Wuertplaz."
+      },
+      {
+        "alt": "Animation in two steps, with the app in French. 1. Left, the card “weiderhin” and the “📤 Partager” (Share) button, tapped by a finger. 2. Right, a new message opens, already filled in: the subject, the picture weiderhin.png, then the text and the link luxkeyb.lu/carte. A yellow highlighter passes over the subject, the picture and the link.",
+        "legende": "Subject, picture and link are ready: all you have to do is send."
+      },
+      {
+        "alt": "Two “Mon voyage” (my journey) screens side by side, with the app in French. 1. On the left, level 2, at Huelmes, with its card “Wuertplaz · Facile” (easy). 2. On the right, level 7, at Iechternach: a finger taps “Jouer” (play), Ouerwuert opens, the words are placed one by one and the sentence “Am Hierscht falen d'Blieder vun de Beem.” turns green, with its French translation: in autumn, the leaves fall from the trees. Back on the map, a badge says level 7 is complete, and level 8 is open.",
+        "legende": "On the left, you play level 2 with Wuertplaz. On the right, Ouerwuert awaits you at level 7."
+      },
+      {
+        "alt": "A sentence in Ouerwuert, with the app in French. A finger taps “Écouter la phrase” (listen to the sentence) and the button fills up while the sound loads. The finger then drags “falen” and “Hierscht” to their places. Dragged onto “falen”, “Hierscht” swaps places with it. Once every word is placed, the sentence “Am Hierscht falen d'Blieder vun de Beem.” turns green, with its French translation: in autumn, the leaves fall from the trees.",
+        "legende": "Drag one placed word onto another and they swap places."
+      },
+      {
+        "alt": "Ouerwuert, with the app in French, once the sentence has been found: “Hien huet vill Freed u senger Aarbecht.”, and below it the French translation, meaning “He takes great pleasure in his work.” A finger taps “Freed” and “plaisir” (pleasure) lights up. It taps “beaucoup” and “vill” (much) lights up. It taps “Aarbecht” and “travail” (work) lights up. The button for the next sentence slowly fills up, counting down from 20 seconds.",
+        "legende": "Tap a word and its match lights up in the other language."
+      },
+      {
+        "alt": "Three Ouerwuert screens side by side, in French. 1. Easy: the words can be read on their wooden tiles, and the translation, meaning “Today we are talking about your new job.”, is shown below the empty places. 2. Normal: seven green tiles carry a question mark, and the instruction says to listen to the sentence, whose words will then appear. 3. Hard, after listening: eight words for seven places, including “Kaffi” (coffee), the extra word.",
+        "legende": "Easy, Normal, Hard: three ways to play."
+      }
+    ]
+  },
   "84.6.0": {
     "intro": "",
     "sections": [
@@ -3013,13 +3134,6 @@
         "legende": "Set down, the card is never quite still."
       }
     ]
-  },
-  "_sections": {
-    "Nouveautés": "New",
-    "Corrections": "Fixes",
-    "Changements": "Changes",
-    "Rapidité": "Speed",
-    "Confidentialité": "Privacy"
   },
   "45.0.1": {
     "intro": "",

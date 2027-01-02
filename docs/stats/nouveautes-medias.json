@@ -1,5 +1,39 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "85.0.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_goutte_tous_les_jeux.webp",
+        "alt": "Trois jeux côte à côte, avec le petit tube en haut de chaque écran. 1. Wuertlück : un doigt touche le mot qui manque, le mot se pose en vert dans la phrase, et une goutte bleue s'en détache et monte jusqu'au tube. 2. Wuertmix : les lettres se rangent une à une, et la goutte part du mot trouvé. 3. Wuertplaz : un mot se pose dans la grille, et chaque mot trouvé envoie sa goutte. À la dernière goutte, le niveau bleu monte dans chaque tube.",
+        "legende": "Un mot trouvé, une goutte : ici dans Wuertlück, Wuertmix et Wuertplaz."
+      },
+      {
+        "image": "Screenshots/lux_partage_carte.webp",
+        "alt": "Animation en deux temps. 1. À gauche, la carte « weiderhin », traduite « toujours, encore », et le bouton « 📤 Partager », qu'un doigt touche. 2. À droite, un nouveau message s'ouvre, déjà rempli : l'objet « Ma carte luxembourgeoise : weiderhin », l'image weiderhin.png, puis le texte et le lien luxkeyb.lu/carte. Un surligneur jaune passe sur l'objet, l'image et le lien.",
+        "legende": "L'objet, l'image et le lien sont prêts, il ne reste qu'à envoyer."
+      },
+      {
+        "image": "Screenshots/lux_voyage_ouerwuert.webp",
+        "alt": "Deux écrans « Mon voyage » côte à côte. 1. À gauche, le niveau 2, à Huelmes, avec sa fiche « Wuertplaz · Facile ». 2. À droite, le niveau 7, à Iechternach : un doigt touche « Jouer », Ouerwuert s'ouvre, les mots se posent un à un et la phrase « Am Hierscht falen d'Blieder vun de Beem. » passe au vert, avec sa traduction : « En automne, les feuilles tombent des arbres. » Puis, de retour sur la carte, « Niveau 7 réussi ! », et le niveau 8 est ouvert.",
+        "legende": "À gauche, le niveau 2 se joue avec Wuertplaz. À droite, Ouerwuert vous attend au niveau 7."
+      },
+      {
+        "image": "Screenshots/lux_ouerwuert_glisser.webp",
+        "alt": "Une phrase d'Ouerwuert. Un doigt touche « Écouter la phrase », et le bouton se remplit pendant le chargement. Le doigt glisse ensuite « falen », puis « Hierscht », jusqu'à leur place. « Hierscht », glissé sur « falen », échange sa place avec lui. Une fois tous les mots posés, la phrase « Am Hierscht falen d'Blieder vun de Beem. » passe au vert, avec sa traduction : « En automne, les feuilles tombent des arbres. »",
+        "legende": "Glissez un mot posé sur un autre : ils échangent leurs places."
+      },
+      {
+        "image": "Screenshots/lux_ouerwuert_mots_relies.webp",
+        "alt": "Ouerwuert, une fois la phrase trouvée : « Hien huet vill Freed u senger Aarbecht. », et dessous sa traduction, « Il prend beaucoup de plaisir à son travail. » Un doigt touche « Freed », et « plaisir » s'éclaire. Il touche « beaucoup », et « vill » s'éclaire. Il touche « Aarbecht », et « travail » s'éclaire. Le bouton « Phrase suivante » se remplit peu à peu et compte à rebours depuis 20 secondes.",
+        "legende": "Touchez un mot, son équivalent s'éclaire dans l'autre langue."
+      },
+      {
+        "image": "Screenshots/lux_ouerwuert_niveaux.webp",
+        "alt": "Trois écrans d'Ouerwuert côte à côte. 1. Facile : les mots sont lisibles sur leurs tuiles de bois, et la traduction, « Aujourd'hui, nous parlons de ton nouveau travail. », est affichée sous les places vides. 2. Normal : sept tuiles vertes portent un point d'interrogation, et la consigne dit « Écoutez la phrase : ses mots apparaîtront ensuite. » 3. Difficile, après l'écoute : huit mots pour sept places, dont « Kaffi », le mot en trop.",
+        "legende": "Facile, Normal, Difficile : trois façons de jouer."
+      }
+    ]
+  },
   "84.6.0": {
     "images": [
       {
