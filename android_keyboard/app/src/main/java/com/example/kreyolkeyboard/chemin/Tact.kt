@@ -29,7 +29,11 @@ internal object Tact {
         FOURNEAU(0L to .8f, 170L to 0f, 260L to 0f, 390L to 0f, 560L to 0f),
         CASCADE(0L to 0f, 90L to .12f, 190L to .3f, 300L to .12f, 400L to 0f),
         SECOUSSE(0L to .5f),
-        DEMI_TOUR(0L to .1f)
+        DEMI_TOUR(0L to .1f),
+        /** Un battement d'ailes : quatre coups à peine, très serrés. */
+        AILES(0L to .06f, 70L to 0f, 140L to .06f, 210L to 0f),
+        /** Une lueur qui monte et retombe. */
+        LUEUR(0L to 0f, 260L to .1f, 620L to 0f)
     }
 
     /** Pour les tests : chaque motif joué s'y inscrit. */

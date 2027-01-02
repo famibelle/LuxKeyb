@@ -100,16 +100,49 @@ class TenueTest {
             Rencontres.Objet.TUERM -> carte.ville.edifices.first { it.estLaCathedrale }.emprise
                 .let { it.centerX() * d to it.centerY() * d }
             Rencontres.Objet.HEICHUEWEN -> vie.ancre(o, 0f, 0f).let { it.first to it.second - 12 * d }
+            Rencontres.Objet.CASCADE -> attendre(1, o) { vie.ancre(o, 0f, 0f) }
+            Rencontres.Objet.MAISON -> carte.ville.edifices.filter { !it.aDesCloches }.map { it.emprise.centerX() * d to it.emprise.centerY() * d }
+                .first { vie.yALEcran(0f) < 1e6f && libre(it.first, it.second) }
+            Rencontres.Objet.PENICHE -> attendre(3, o) { vie.ancre(o, -1f, -1f).takeIf { it.first > 0f && vie.yALEcran(it.second) in cadre.height * .3f..cadre.height * .7f } }
+            Rencontres.Objet.BATEAU -> attendre(2, o) { vie.ancre(o, -1f, -1f).takeIf { it.first > 0f } }
+            Rencontres.Objet.BUSE -> attendre(0, o) { vie.enVue(o) }
+            Rencontres.Objet.MARTIN -> attendre(1, o) { vie.enVue(o) }
+            Rencontres.Objet.DEMOISELLE -> attendre(2, o) { vie.enVue(o) }
+            Rencontres.Objet.PAPILLON -> attendre(3, o) { vie.enVue(o) }
+            Rencontres.Objet.HIRONDELLE -> attendre(4, o) { vie.enVue(o) }
+            Rencontres.Objet.LUCIOLE -> attendre(0, o) { vie.enVue(o) }
         }
+    }
+
+    private val brouillon = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
+
+    /** Laisse vivre la [region] sous les yeux jusqu'à ce que la bête ou le bateau y paraisse. */
+    private fun attendre(region: Int, o: Rencontres.Objet, quoi: () -> Pair<Float, Float>?): Pair<Float, Float> {
+        val (haut, bas) = carte.bornesDeLaRegion(region)
+        for (tour in 0 until 60) {
+            defile.scrollTo(0, (haut + (bas - haut) * (.2f + .12f * (tour % 6)) - cadre.height / 2).toInt())
+            repeat(6) {
+                vie.avancer(.4f)
+                cadre.draw(Canvas(brouillon))
+                quoi()?.takeIf { vie.aTenir(it.first, it.second) == o }?.let { return it }
+            }
+        }
+        throw AssertionError("rien ne paraît dans la région $region")
     }
 
     private fun jouer(scene: Rencontres.Scene, o: Rencontres.Objet = Rencontres.Objet.TRAM) {
         tenue.ranger()
         tenue.scenario = { Rencontres.Rencontre(scene, true) }
+        vie.nuit = o == Rencontres.Objet.LUCIOLE
+        carte.nuit = vie.nuit
         if (o == Rencontres.Objet.TRAM) poserLeDoigt() else {
             val (x, y) = trouver(o)
             defile.scrollTo(0, (y - cadre.height * .45f).toInt())
+            cadre.draw(Canvas(brouillon))
+            // Un oiseau passe devant : on le laisse passer.
+            for (k in 0 until 20) if (vie.aTenir(x, y) != o) { vie.avancer(.5f); cadre.draw(Canvas(brouillon)) }
             p[0] = x; p[1] = y
+            assertEquals("ce n'est pas ce qu'on tient", o, vie.aTenir(x, y))
             geste(MotionEvent.ACTION_DOWN, x, y)
         }
         passer(520)
@@ -157,7 +190,7 @@ class TenueTest {
             val papier = tenue.pancarte
             assertNotNull("$scene ne dit rien ($o)", papier)
             papier!!
-            repeat(3) { Thread.sleep(40); passer(30) }
+            if (scene == Rencontres.Scene.ECOUTE) repeat(3) { Thread.sleep(40); passer(30) }
             cadre.measure(
                 View.MeasureSpec.makeMeasureSpec(cadre.width, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(cadre.height, View.MeasureSpec.EXACTLY)
@@ -181,7 +214,8 @@ class TenueTest {
             assertNull("$scene ne se referme pas", tenue.pancarte)
         }
         assertTrue("le fanion n'est pas resté", vie.tram.fanion)
-        assertEquals("une marque par objet", Rencontres.Objet.values().size - 1, vie.apparitions.marques.size)
+        assertTrue("la péniche et le bateau n'ont pas gardé la leur", vie.pavois && vie.bouee)
+        assertEquals("une marque par objet", Rencontres.Objet.values().size - 3, vie.apparitions.marques.size)
     }
 
     @Test
@@ -199,6 +233,46 @@ class TenueTest {
         assertNull(vie.tram.cible)
     }
 
+    /** Tenue, la bête ou la péniche s'arrête ; menée, elle suit ; lâchée, elle reprend sa route. */
+    @Test
+    fun ceQuOnTientSArreteEtSuitLeDoigt() {
+        for (o in listOf(Rencontres.Objet.PAPILLON, Rencontres.Objet.PENICHE)) {
+            fun ou() = vie.ancre(o, p[0], p[1])
+            fun vivre(n: Int) = repeat(n) { vie.avancer(.05f); cadre.draw(Canvas(brouillon)) }
+            jouer(Rencontres.Scene.PHRASE, o)
+            val pose = ou()
+            vivre(40)
+            assertEquals("$o ne s'arrête pas", pose.first, ou().first, 2f)
+            assertEquals("$o ne s'arrête pas", pose.second, ou().second, 2f)
+            geste(MotionEvent.ACTION_UP, p[0], p[1])
+            jouer(Rencontres.Scene.CONDUITE, o)
+            val depart = ou()
+            val but = depart.second + 60f
+            geste(MotionEvent.ACTION_MOVE, p[0], but)
+            vivre(60)
+            assertTrue("$o ne suit pas le doigt", ou().second - depart.second > 35f)
+            geste(MotionEvent.ACTION_UP, p[0], but)
+            tenue.ranger()
+            val lache = ou()
+            vivre(80)
+            assertTrue("$o ne repart pas", abs(ou().second - lache.second) + abs(ou().first - lache.first) > 3f)
+        }
+    }
+
+    /** Ce que la saison ou l'heure a fait partir ne se tient plus, même là où on l'a vu. */
+    @Test
+    fun ceQuiNEstPasLaNeSeTientPas() {
+        val (x, y) = trouver(Rencontres.Objet.PAPILLON)
+        vie.nuit = true
+        cadre.draw(Canvas(brouillon))
+        assertFalse(vie.aTenir(x, y) == Rencontres.Objet.PAPILLON)
+        vie.nuit = false
+        val (bx, by) = trouver(Rencontres.Objet.BATEAU)
+        vie.nuit = true
+        cadre.draw(Canvas(brouillon))
+        assertEquals("la nuit, le bateau est rentré", Rencontres.Objet.EAU, vie.aTenir(bx, by))
+    }
+
     @Test
     fun laCarteGagneeTombeQuandLaPancarteSeFerme() {
         // La vingtième donne la carte du tram.
@@ -212,6 +286,30 @@ class TenueTest {
         passer(12_000)
         assertEquals(listOf("Tram"), offertes)
         assertEquals(20, Rencontres.vues(ctx, Rencontres.Objet.TRAM))
+    }
+
+    /** Toutes les apparitions, une par ligne, à quatre moments : `-Pplanche=<dossier>`. */
+    @Test
+    fun toutesLesApparitions() {
+        val dossier = System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { File(it, "apparitions") }
+        val e = 3f
+        for ((page, sortes) in Apparitions.Sorte.values().toList().chunked(12).withIndex()) {
+            val b = Bitmap.createBitmap(8 * 120 * 3 / 2, 6 * 110 * 3 / 2, Bitmap.Config.ARGB_8888)
+            val c = Canvas(b)
+            c.drawColor(android.graphics.Color.parseColor("#A9C486"))
+            for ((i, s) in sortes.withIndex()) for (k in 0 until 4) {
+                val a = Apparitions(e / 2)
+                val x = (i % 2 * 4 + k) * 180f + 90f
+                val y = i / 2 * 165f + 130f
+                if (s.duree == 0f) a.marques[s] = x to y else a.paraitre(s, x, y)
+                a.avancer(if (s.duree == 0f) 1.7f * k else s.duree * (.16f + .23f * k))
+                c.save()
+                c.clipRect(x - 90f, y - 130f, x + 90f, y + 35f)
+                a.dessiner(c, false)
+                c.restore()
+            }
+            if (dossier != null) File(dossier.apply { mkdirs() }, "$page.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 90, it) }
+        }
     }
 
     /** Des images de chaque scène, pour les regarder : `-Pplanche=<dossier>`. */

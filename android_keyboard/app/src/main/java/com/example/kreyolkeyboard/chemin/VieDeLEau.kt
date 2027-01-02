@@ -43,10 +43,22 @@ internal class VieDeLEau(private val d: Float) {
     private var houle = 0f
 
     // Où sont les bateaux, et depuis quand ils ont corné.
-    private var xPeniche = -9999f
-    private var yPeniche = -9999f
-    private var xBateau = -9999f
-    private var yBateau = -9999f
+    var xPeniche = PARTI
+        private set
+    var yPeniche = PARTI
+        private set
+    var xBateau = PARTI
+        private set
+    var yBateau = PARTI
+        private set
+
+    /** La péniche et le bateau sont-ils en vue ? */
+    val peniche: Boolean get() = xPeniche != PARTI
+    val bateau: Boolean get() = xBateau != PARTI
+
+    // Le lac où tourne le bateau, pour savoir où un doigt l'appelle.
+    private var lac: Retenue? = null
+    private var tour = 0f
     private var corneDeLaPeniche = Float.MAX_VALUE
     private var corneDuBateau = Float.MAX_VALUE
 
@@ -119,8 +131,9 @@ internal class VieDeLEau(private val d: Float) {
      */
     fun dessiner(
         canvas: Canvas, eaux: Eaux, temps: Float, course: Float, nuit: Boolean, haut: Float, bas: Float,
-        vent: Float = 0f, houle: Float = 0f
+        vent: Float = 0f, houle: Float = 0f, heureDeLaPeniche: Float = temps, heureDuBateau: Float = temps
     ) {
+        xPeniche = PARTI; yPeniche = PARTI; xBateau = PARTI; yBateau = PARTI
         this.vent = vent
         this.houle = houle
         this.nuit = nuit
@@ -131,8 +144,8 @@ internal class VieDeLEau(private val d: Float) {
             courant(canvas, eaux, region, course)
             when (region) {
                 1 -> cascade(canvas, eaux, course)
-                2 -> barrages(canvas, eaux, temps, course)
-                3 -> peniche(canvas, eaux, temps)
+                2 -> barrages(canvas, eaux, temps, course, heureDuBateau)
+                3 -> peniche(canvas, eaux, temps, heureDeLaPeniche)
             }
         }
     }
@@ -239,12 +252,12 @@ internal class VieDeLEau(private val d: Float) {
 
     // ---- Le Stauséi et le barrage de l'Our
 
-    private fun barrages(canvas: Canvas, eaux: Eaux, temps: Float, course: Float) {
+    private fun barrages(canvas: Canvas, eaux: Eaux, temps: Float, course: Float, heure: Float) {
         val fil = eaux.fils.getValue(2)
         eaux.retenues.forEachIndexed { j, r -> rides(canvas, eaux, fil, r, j, temps) }
         val stausei = eaux.retenues[0]
         if (nuit) refletDeLune(canvas, fil, stausei, temps)
-        else promenade(canvas, eaux, fil, stausei, temps)
+        else promenade(canvas, eaux, fil, stausei, temps, heure)
         // Le trop-plein, au pied du mur, qui part avec la rivière.
         for (k in 0 until 9) {
             val a = (course * .45f + k / 9f) % 1f
@@ -297,16 +310,46 @@ internal class VieDeLEau(private val d: Float) {
      * et vire de bord, au lieu de reculer au bout de sa course ; la nuit, il
      * est rentré au ponton.
      */
-    private fun promenade(canvas: Canvas, eaux: Eaux, fil: Fil, r: Retenue, temps: Float) {
-        fun en(a: Float, sortie: FloatArray) {
-            val t = .42f - .24f * cos(a)
-            val large = eaux.demiRetenue(r, t) - 9f * d
-            // Le vent le pousse de côté, sans jamais l'échouer.
-            fil.lire(r.mur - t * r.longueur, 0f, sortie)
-            val lateral = large * (.55f * sin(a) - .35f * vent * sortie[3])
-            fil.lire(r.mur - t * r.longueur, lateral, sortie)
+    private fun surLeLac(eaux: Eaux, fil: Fil, r: Retenue, a: Float, sortie: FloatArray) {
+        val t = .42f - .24f * cos(a)
+        val large = eaux.demiRetenue(r, t) - 9f * d
+        // Le vent le pousse de côté, sans jamais l'échouer.
+        fil.lire(r.mur - t * r.longueur, 0f, sortie)
+        val lateral = large * (.55f * sin(a) - .35f * vent * sortie[3])
+        fil.lire(r.mur - t * r.longueur, lateral, sortie)
+    }
+
+    /**
+     * De combien de secondes il faut avancer ou reculer la péniche, ou le
+     * bateau, pour qu'il vienne vers ce point. Il reste ainsi sur son eau :
+     * le doigt l'appelle, il ne le porte pas.
+     */
+    fun versLeDoigt(eaux: Eaux, peniche: Boolean, x: Float, y: Float): Float {
+        if (peniche) {
+            if (!this.peniche) return 0f
+            val fil = eaux.fils.getValue(3)
+            // Jamais jusqu'au bord, où elle sortirait de l'écran.
+            val but = fil.distanceAuPlusPres(x, y).coerceIn(40f * d, fil.longueur - 40f * d)
+            return (but - fil.distanceAuPlusPres(xPeniche, yPeniche)) / (15f * d)
         }
-        val a = temps * .11f
+        val r = lac ?: return 0f
+        if (!bateau) return 0f
+        val fil = eaux.fils.getValue(2)
+        var mieux = 0f
+        var pres = Float.MAX_VALUE
+        for (k in -12..12) {
+            surLeLac(eaux, fil, r, tour + k * .26f, lu)
+            val loin = hypot(lu[0] - x, lu[1] - y)
+            if (loin < pres - .5f) { pres = loin; mieux = k * .26f }
+        }
+        return mieux / .11f
+    }
+
+    private fun promenade(canvas: Canvas, eaux: Eaux, fil: Fil, r: Retenue, temps: Float, heure: Float) {
+        fun en(a: Float, sortie: FloatArray) = surLeLac(eaux, fil, r, a, sortie)
+        lac = r
+        val a = heure * .11f
+        tour = a
         en(a, p)
         if (!visible(p[1])) return
         sillage(canvas, 7f, .7f, 4f) { recul, sortie -> en(a - recul * .016f, sortie) }
@@ -352,10 +395,10 @@ internal class VieDeLEau(private val d: Float) {
      * panneaux de bois, la timonerie vitrée et le pavillon à l'arrière. Posée
      * sur le fleuve par ses deux bouts, elle en prend la courbe.
      */
-    private fun peniche(canvas: Canvas, eaux: Eaux, temps: Float) {
+    private fun peniche(canvas: Canvas, eaux: Eaux, temps: Float, heure: Float) {
         val fil = eaux.fils.getValue(3)
         val demi = 23f
-        val s = (temps * 15f * d + fil.longueur * .33f) % (fil.longueur + 90f * d) - 45f * d
+        val s = (heure * 15f * d + fil.longueur * .33f) % (fil.longueur + 90f * d) - 45f * d
         // Aux deux bouts, elle est encore hors de l'écran : elle n'y paraît
         // pas, sans quoi elle se poserait sur place en attendant d'entrer.
         if (s < demi * d || s > fil.longueur - demi * d) return
@@ -582,6 +625,9 @@ internal class VieDeLEau(private val d: Float) {
     }
 
     private companion object {
+        /** Un bateau qu'on ne voit pas. */
+        const val PARTI = -9999f
+
         /** Un coup de corne, en secondes. */
         const val CORNE = 2.3f
 

@@ -194,3 +194,12 @@ montrer. C'est le vrai coût de ce travail, pas le code.
 - **À chaque chose son rythme de vibration** (`Tact`) : le moteur de l'A21s ne
   varie pas sa force, seulement la durée.
 - Les phrases viennent du LOD, et aucune ne nomme une carte cachée.
+- **Quinze choses, vingt rencontres chacune** : le tram, l'eau, les arbres, le
+  clocher, le haut fourneau, la péniche, le bateau, la cascade, les maisons, la
+  buse, le martin-pêcheur, la demoiselle, le machaon, l'hirondelle et le ver
+  luisant. Une bête se tient quand on la voit : la saison et l'heure décident.
+- **Ce qui bouge s'arrête sous le doigt**, le suit s'il glisse, et reprend sa
+  route ensuite. Un bateau ne quitte jamais son eau.
+- **Une marque reste** de chaque chose (`placeLibre`) : jamais sur la route, un
+  jalon, un nom ou les rails. Celles des bateaux se peignent avec eux, sous les
+  ponts.
