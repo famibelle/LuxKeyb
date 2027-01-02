@@ -122,7 +122,14 @@ internal class VieDuChemin(context: Context) : View(context) {
 
     private val vent = Vent()
 
-    internal val tram = Tram(d)
+    internal val tram = Tram(d).apply {
+        surDemiTour = { if (tramEnVue()) Tact.jouer(this@VieDuChemin, Tact.Motif.DEMI_TOUR) }
+    }
+
+    private fun tramEnVue(): Boolean {
+        val carte = carte ?: return false
+        return tram.ou(carte.rails, point) && yALEcran(point[1]) in 0f..height.toFloat()
+    }
 
     /** Ce qu'il reste de houle sur la Moselle, et l'âge de la dernière gerbe du haut fourneau. */
     private var houle = 0f
@@ -672,22 +679,35 @@ internal class VieDuChemin(context: Context) : View(context) {
      * pas, et la forêt en dernier, parce qu'elle est partout.
      */
     internal fun toucherEn(x: Float, y: Float) {
+        surToucher?.invoke()
         val carte = carte ?: return
         if (reduites) return
         val pied = carte.centreY(24) - carte.hauteurDuPas * 0.06f
-        when {
-            tram.sous(carte.rails, x, y, 16f * d) -> tram.toucher()
-            vieDeLEau.surLaPeniche(x, y) -> vieDeLEau.corner(true)
-            vieDeLEau.surLeBateau(x, y) -> vieDeLEau.corner(false)
+        val motif = when {
+            tram.sous(carte.rails, x, y, 16f * d) -> { tram.toucher(); Tact.Motif.TRAM }
+            vieDeLEau.surLaPeniche(x, y) -> { vieDeLEau.corner(true); Tact.Motif.CORNE }
+            vieDeLEau.surLeBateau(x, y) -> { vieDeLEau.corner(false); Tact.Motif.CORNE }
             abs(carte.xDuChemin(pied) + carte.hauteurDuPas * 0.32f - x) < 20f * d &&
-                y > pied - 34f * d && y < pied + 14f * d -> gerbe = 0f
-            sousLaChute(x, y) -> vieDeLEau.gonfler()
-            touchers.edifice(carte, x, y) -> Unit
-            touchers.eau(carte, x, y) -> Unit
-            else -> touchers.foret(carte, x, y, nuit)?.let { secousse.effleurer(it, carte, temps) }
+                y > pied - 34f * d && y < pied + 14f * d -> { gerbe = 0f; Tact.Motif.FOURNEAU }
+            sousLaChute(x, y) -> { vieDeLEau.gonfler(); Tact.Motif.CASCADE }
+            touchers.edifice(carte, x, y) || touchers.eau(carte, x, y) -> touchers.motif
+            else -> touchers.foret(carte, x, y, nuit)?.let { secousse.effleurer(it, carte, temps); touchers.motif }
         }
+        motif?.let { Tact.jouer(this, it) }
         invalidate()
     }
+
+    /** Un toucher bref sur la carte, où qu'il tombe. */
+    var surToucher: (() -> Unit)? = null
+
+    /** Ce qui se tient sous le doigt et répond à l'appui long ([Rencontres]), ou rien. */
+    internal fun aTenir(x: Float, y: Float): Rencontres.Objet? {
+        val carte = carte ?: return null
+        return if (tram.sous(carte.rails, x, y, 20f * d)) Rencontres.Objet.TRAM else null
+    }
+
+    /** Ce point de la carte, dans le cadre : ce qui se pose par-dessus en a besoin. */
+    internal fun yALEcran(y: Float): Float = y - defilement() + cale
 
     /**
      * Un jalon est posé par-dessus la carte : une goutte qui lui tombe
@@ -809,6 +829,7 @@ internal class VieDuChemin(context: Context) : View(context) {
         if (gerbe > 1.5f) gerbe = 0f
         val haut = defilement().toFloat() - cale
         secousse.secouer(force, carte, haut, haut + height, nuit, temps)
+        Tact.jouer(this, Tact.Motif.SECOUSSE)
         invalidate()
     }
 

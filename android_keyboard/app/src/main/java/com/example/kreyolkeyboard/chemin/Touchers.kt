@@ -98,6 +98,10 @@ internal class Touchers(private val d: Float) {
 
     // ---- Le doigt
 
+    /** Ce que le dernier doigt a éveillé, pour la main. */
+    var motif = Tact.Motif.EAU
+        private set
+
     /** Le doigt est-il dans l'eau ? Alors elle frémit, et parfois un poisson saute. */
     fun eau(carte: VueChemin, x: Float, y: Float): Boolean {
         // Un fil d'eau est plus étroit qu'un doigt : on cherche l'eau tout près.
@@ -125,6 +129,7 @@ internal class Touchers(private val d: Float) {
             riviere.value.lire(s + elan * d, 0f, q)
             x0 = p[0]; y0 = p[1]; x1 = q[0]; y1 = q[1]
         }
+        motif = if (saute) Tact.Motif.POISSON else Tact.Motif.EAU
         ronds += Rond(
             px, py, if (!saute) Poisson.AUCUN else if (large) Poisson.GROS else Poisson.TRUITE,
             riviere == null, x0, y0, x1, y1
@@ -143,8 +148,14 @@ internal class Touchers(private val d: Float) {
                 px > it.emprise.left - marge && px < it.emprise.right + marge &&
                     py > it.emprise.top - marge && py < it.emprise.bottom + marge
             } ?: return false
+        motif = if (e.aDesCloches) Tact.Motif.CLOCHES else Tact.Motif.MAISON
         if (veillees.none { it.edifice === e }) veillees += Veillee(e)
         return true
+    }
+
+    /** Toutes les cloches de la ville, comme si on les avait touchées. */
+    fun sonner(carte: VueChemin) {
+        for (e in carte.ville.edifices) if (e.aDesCloches && veillees.none { it.edifice === e }) veillees += Veillee(e)
     }
 
     /**
@@ -163,6 +174,7 @@ internal class Touchers(private val d: Float) {
             if (nuit) yeux = vise.takeIf { !carte.poseSurLaCarte(it.x, it.y, 6f * d) }
             else oiseaux += Oiseau(vise.x, vise.y, if (vise.x < carte.width / 2f) 1f else -1f)
         }
+        motif = Tact.Motif.FORET
         if (bosquets.size >= 4) bosquets.removeAt(0)
         bosquets += Bosquet(
             libres.map { Frisson(it.first, it.second / (150f * d), eclaircie(it.first.teinte)) }, yeux

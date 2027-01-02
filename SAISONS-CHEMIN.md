@@ -177,3 +177,20 @@ montrer. C'est le vrai coût de ce travail, pas le code.
 - **Le coût au dessin reste nul** tant qu'on ne fait que changer des couleurs.
   La neige ajoute une forme par houppier, soit trente-six par niveau : à
   mesurer sur le A21s avant de la garder.
+
+## 7. Le doigt sur la planche
+
+**Décidé par le propriétaire le 2027-01-02** : « cette planche de voyage doit
+être pleine de surprises ».
+
+- **Toucher amuse, appuyer longtemps apprend.** Le toucher bref éveille la
+  chose touchée (`Touchers`) ; l'appui long ouvre une pancarte (`Tenue`,
+  `Pancarte`) et déroule vingt rencontres (`Rencontres`, `Paroles`).
+- **Trois nouvelles par jour et par objet**, puis on revoit. Les quatre
+  surprises changent de rang d'un téléphone à l'autre.
+- **Une carte tombe au hasard**, une fois sur huit, une par jour au plus. La
+  vingtième rencontre donne toujours la carte de l'objet.
+- **Rien ne l'annonce** : ni l'aide, ni le CHANGELOG, ni un compteur.
+- **À chaque chose son rythme de vibration** (`Tact`) : le moteur de l'A21s ne
+  varie pas sa force, seulement la durée.
+- Les phrases viennent du LOD, et aucune ne nomme une carte cachée.

@@ -1342,4 +1342,20 @@
         <item quantity="other">+%1$d Punkten</item>
     </plurals>
     <string name="jauge_reprend_demain">D\'Jauge fëllt sech muer weider.</string>
+    <!-- Ce que dit le tram de la planche à l’appui long -->
+    <string name="rencontre_tram">Tram</string>
+    <string name="rencontre_rail">Schinn</string>
+    <string name="rencontre_chat">Kaz</string>
+    <string name="rencontre_cloche">Klack</string>
+    <string name="rencontre_nuit">Nuecht</string>
+    <string name="rencontre_neige">Schnéi</string>
+    <string name="rencontre_soleil">Sonn</string>
+    <string name="rencontre_drapeau">Fändel</string>
+    <string name="rencontre_scharjeekelen">scharjeekelen</string>
+    <string name="rencontre_phrase_rails">Fuer ëmmer de Schinne vum Tram no, da kënns de matzen an den Zentrum!</string>
+    <string name="rencontre_phrase_attendre">Wéi laang dauert et, bis den nächsten Tram kënnt?</string>
+    <string name="rencontre_phrase_sauter">De Mann konnt nach am leschte Moment op den Tram opsprangen.</string>
+    <string name="rencontre_phrase_eich">Ech ka mech nach erënneren, datt den Tram den Eecher Bierg erop an d’Stad scharjeekelt ass.</string>
+    <string name="rencontre_phrase_debout">Am Tram gëtt et méi Stéiplazen ewéi Sëtzplazen.</string>
+    <string name="rencontre_gratuit">Zanter 2020 ass den Tram gratis.</string>
 </resources>

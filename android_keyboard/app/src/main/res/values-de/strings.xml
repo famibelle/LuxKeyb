@@ -1342,4 +1342,20 @@
         <item quantity="other">+%1$d Punkte</item>
     </plurals>
     <string name="jauge_reprend_demain">Die Anzeige füllt sich morgen weiter.</string>
+    <!-- Ce que dit le tram de la planche à l’appui long -->
+    <string name="rencontre_tram">Straßenbahn</string>
+    <string name="rencontre_rail">Schiene</string>
+    <string name="rencontre_chat">Katze</string>
+    <string name="rencontre_cloche">Glocke</string>
+    <string name="rencontre_nuit">Nacht</string>
+    <string name="rencontre_neige">Schnee</string>
+    <string name="rencontre_soleil">Sonne</string>
+    <string name="rencontre_drapeau">Fahne</string>
+    <string name="rencontre_scharjeekelen">dahinzockeln</string>
+    <string name="rencontre_phrase_rails">Immer den Straßenbahnschienen nach, dann kommst du mitten im Zentrum an!</string>
+    <string name="rencontre_phrase_attendre">Wie lange dauert es, bis die nächste Straßenbahn kommt?</string>
+    <string name="rencontre_phrase_sauter">Der Mann konnte im letzten Moment noch auf die Straßenbahn aufspringen.</string>
+    <string name="rencontre_phrase_eich">Ich kann mich noch erinnern, wie die Straßenbahn den Eicher Berg hinauf in die Stadt zockelte.</string>
+    <string name="rencontre_phrase_debout">In der Straßenbahn gibt es mehr Stehplätze als Sitzplätze.</string>
+    <string name="rencontre_gratuit">Seit 2020 ist die Straßenbahn kostenlos.</string>
 </resources>

@@ -1342,4 +1342,20 @@
         <item quantity="other">+%1$d pontos</item>
     </plurals>
     <string name="jauge_reprend_demain">A barra volta a encher amanhã.</string>
+    <!-- Ce que dit le tram de la planche à l’appui long -->
+    <string name="rencontre_tram">elétrico</string>
+    <string name="rencontre_rail">carril</string>
+    <string name="rencontre_chat">gato</string>
+    <string name="rencontre_cloche">sino</string>
+    <string name="rencontre_nuit">noite</string>
+    <string name="rencontre_neige">neve</string>
+    <string name="rencontre_soleil">sol</string>
+    <string name="rencontre_drapeau">bandeira</string>
+    <string name="rencontre_scharjeekelen">arrastar-se</string>
+    <string name="rencontre_phrase_rails">Segue sempre os carris do elétrico e chegas mesmo ao centro!</string>
+    <string name="rencontre_phrase_attendre">Quanto tempo falta para chegar o próximo elétrico?</string>
+    <string name="rencontre_phrase_sauter">O homem ainda conseguiu saltar para o elétrico no último momento.</string>
+    <string name="rencontre_phrase_eich">Ainda me lembro do elétrico a arrastar-se pela subida de Eich até à cidade.</string>
+    <string name="rencontre_phrase_debout">No elétrico há mais lugares em pé do que sentados.</string>
+    <string name="rencontre_gratuit">Desde 2020, o elétrico é gratuito.</string>
 </resources>
