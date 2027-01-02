@@ -52,13 +52,6 @@ CODES = {
         "LetzebuergeschClavier-latest.apk",
         "#003876",
     ),
-    "qr-luxkeyb-labs.png": (
-        "https://github.com/famibelle/LuxKeyb/releases/download/labs/"
-        "LetzebuergeschClavier-Labs.apk",
-        # --sea du thème du site, franchement distinct du rouge du test fermé
-        # et du bleu de l'APK stable.
-        "#0E6E76",
-    ),
     "qr-luxkeyb-site.png": (
         # Le QR des supports imprimés (tract, affiche, triptyque). Il vise la
         # page d'accueil et non le test fermé : un tract est ramassé par
@@ -79,23 +72,6 @@ CODES = {
         # toutes celles d'une installation.
         "https://famibelle.github.io/LuxKeyb/ambassadeurs.html",
         "#4A3B8C",
-    ),
-    "qr-luxkeyb-luxasr.png": (
-        # Directement sur l'APK, comme les trois autres : en démonstration, le
-        # téléchargement doit partir dès le scan, et c'est le présentateur qui
-        # dit à voix haute comment activer le clavier ensuite. Une version
-        # antérieure pointait sur labs-luxasr.html pour que le téléphone lise
-        # lui-même la marche à suivre ; cela coûtait une pression de plus au
-        # moment précis où tout le monde regarde.
-        #
-        # Contrepartie assumée : ce QR devient faux si le tag `labs-luxasr` ou
-        # le nom de l'asset changent. Les deux sont fixés par .github/workflows/
-        # labs.yml — les modifier oblige à repasser ici avec --force.
-        "https://github.com/famibelle/LuxKeyb/releases/download/labs-luxasr/"
-        "LetzebuergeschClavier-LuxASR-Demo.apk",
-        # --sun du thème : la couleur que le site emploie déjà pour signaler
-        # ce qui demande une lecture attentive, et distincte des trois autres.
-        "#C97F1E",
     ),
     "qr-reunion-labs.png": (
         # L'application Lëtzebuergesch Réunion, en préversion de test (page
@@ -137,7 +113,7 @@ if __name__ == "__main__":
     # --force seul réécrit TOUT, ce qui a déjà fait bouger deux QR étrangers au
     # changement en cours. On peut donc le restreindre :
     #
-    #     python docs/scripts/generate_qr.py --force qr-luxkeyb-luxasr.png
+    #     python docs/scripts/generate_qr.py --force qr-luxkeyb-site.png
     force = "--force" in sys.argv
     vises = [a for a in sys.argv[1:] if not a.startswith("-")]
     if vises:

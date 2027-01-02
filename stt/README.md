@@ -129,16 +129,21 @@ moins de 25 Mo, et se contente d'un avertissement en debug.
 
 Le workflow **Labs** (`.github/workflows/labs.yml`) construit un APK signé à
 chaque commit de la branche et le publie en préversion sous un tag fixe, un tag
-par canal, pour que les deux dictées ne s'écrasent pas l'une l'autre :
+par canal, pour que les deux dictées ne s'écrasent pas l'une l'autre.
 
-| Canal | Branche | Adresse, invariante |
+**Ces deux préversions sont périmées, ne plus en donner l'adresse** : leurs APK
+portent encore l'ancienne icône au lion, que Google Play a demandé de retirer,
+et la dictée est dans la version stable depuis la 33.0.0. Plus aucune page ni
+aucun QR code du site n'y mène. Pour mémoire :
+
+| Canal | Branche | Tag |
 |---|---|---|
-| Dictée embarquée | `feat/speech-to-text-lb` | `releases/download/labs/LetzebuergeschClavier-Labs.apk` |
-| Démonstration en ligne | `feat/luxasr-online` | `releases/download/labs-luxasr/LetzebuergeschClavier-LuxASR-Demo.apk` |
+| Dictée embarquée | `feat/speech-to-text-lb` | `labs` |
+| Démonstration en ligne | `feat/luxasr-online` | `labs-luxasr` |
 
-Pages d'installation, avec flashcode : [labs-dictee.html](https://famibelle.github.io/LuxKeyb/labs-dictee.html)
-et [labs-luxasr.html](https://famibelle.github.io/LuxKeyb/labs-luxasr.html).
-Elles vivent sur `main`, seule branche que GitHub Pages publie.
+La dictée est présentée sur la page
+[labs-dictee.html](https://famibelle.github.io/LuxKeyb/labs-dictee.html), qui
+renvoie à Google Play.
 
 Les deux préversions sont marquées `prerelease` et ne sont jamais « latest » :
 le bouton de téléchargement du site continue de servir les versions stables.
