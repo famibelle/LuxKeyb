@@ -139,19 +139,27 @@ internal class Touchers(private val d: Float) {
 
     /** Le doigt sur un édifice : ses fenêtres s'allument une à une, ou ses cloches sonnent. */
     fun edifice(carte: VueChemin, x: Float, y: Float): Boolean {
-        if (y > VilleHaute.PROFONDEUR * d) return false
-        val px = x / d
-        val py = y / d
-        val marge = 5f
-        val e = carte.ville.edifices.lastOrNull { it.emprise.contains(px, py) }
-            ?: carte.ville.edifices.lastOrNull {
-                px > it.emprise.left - marge && px < it.emprise.right + marge &&
-                    py > it.emprise.top - marge && py < it.emprise.bottom + marge
-            } ?: return false
+        val e = edificeSous(carte, x, y) ?: return false
         motif = if (e.aDesCloches) Tact.Motif.CLOCHES else Tact.Motif.MAISON
         if (veillees.none { it.edifice === e }) veillees += Veillee(e)
         return true
     }
+
+    fun edificeSous(carte: VueChemin, x: Float, y: Float): VilleHaute.Edifice? {
+        if (y > VilleHaute.PROFONDEUR * d) return null
+        val px = x / d
+        val py = y / d
+        val marge = 5f
+        return carte.ville.edifices.lastOrNull { it.emprise.contains(px, py) }
+            ?: carte.ville.edifices.lastOrNull {
+                px > it.emprise.left - marge && px < it.emprise.right + marge &&
+                    py > it.emprise.top - marge && py < it.emprise.bottom + marge
+            }
+    }
+
+    /** L'arbre sous ce point : le dernier peint est celui qu'on voit. */
+    fun arbreSous(carte: VueChemin, x: Float, y: Float): VueChemin.Houppier? =
+        carte.houppiers(y - 40f * d, y + 40f * d).lastOrNull { hypot(it.x - x, it.y - y) < it.r * 1.15f }
 
     /** Toutes les cloches de la ville, comme si on les avait touchées. */
     fun sonner(carte: VueChemin) {

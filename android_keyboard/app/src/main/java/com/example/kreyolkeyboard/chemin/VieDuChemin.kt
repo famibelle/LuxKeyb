@@ -162,6 +162,7 @@ internal class VieDuChemin(context: Context) : View(context) {
         if (gerbe < DUREE_GERBE) gerbe += dt
         vieDeLEau.avancer(dt)
         touchers.avancer(dt)
+        apparitions.avancer(dt)
         carte?.let { tram.avancer(dt, vent.souffle, it.rails.longueur) }
         carte?.let { secousse.avancer(dt, it, vent.souffle) }
     }
@@ -206,6 +207,7 @@ internal class VieDuChemin(context: Context) : View(context) {
             }
         }
         clairDeLune(nuit, Nuit.filtreDuCiel)
+        apparitions.dessiner(canvas, nuit)
         secousse.dessinerEnLAir(canvas, pinceau, trait, carte)
         touchers.dessinerEnLAir(canvas, carte, vent.derive)
         clairDeLune(false)
@@ -703,8 +705,42 @@ internal class VieDuChemin(context: Context) : View(context) {
     /** Ce qui se tient sous le doigt et répond à l'appui long ([Rencontres]), ou rien. */
     internal fun aTenir(x: Float, y: Float): Rencontres.Objet? {
         val carte = carte ?: return null
-        return if (tram.sous(carte.rails, x, y, 20f * d)) Rencontres.Objet.TRAM else null
+        return when {
+            tram.sous(carte.rails, x, y, 20f * d) -> Rencontres.Objet.TRAM
+            vieDeLEau.surLaPeniche(x, y) || vieDeLEau.surLeBateau(x, y) || sousLaChute(x, y) -> null
+            abs(pointDuFourneau.x - x) < 20f * d && y > pointDuFourneau.y - 34f * d && y < pointDuFourneau.y + 14f * d ->
+                Rencontres.Objet.HEICHUEWEN
+            touchers.edificeSous(carte, x, y) != null ->
+                if (touchers.edificeSous(carte, x, y)!!.estLaCathedrale) Rencontres.Objet.TUERM else null
+            carte.surLEau(x, y, -2f * d) -> Rencontres.Objet.EAU
+            touchers.arbreSous(carte, x, y) != null -> Rencontres.Objet.ARBRE
+            else -> null
+        }
     }
+
+    private val pointDuFourneau: android.graphics.PointF
+        get() {
+            val carte = carte ?: return android.graphics.PointF()
+            val pied = carte.centreY(24) - carte.hauteurDuPas * 0.06f
+            return android.graphics.PointF(carte.xDuChemin(pied) + carte.hauteurDuPas * 0.32f, pied)
+        }
+
+    /** D'où part ce que l'objet fait paraître : le faîte de la cathédrale, le pied du fourneau, la cime, ou l'eau. */
+    internal fun ancre(o: Rencontres.Objet, x: Float, y: Float): Pair<Float, Float> {
+        val carte = carte ?: return x to y
+        return when (o) {
+            Rencontres.Objet.TUERM -> touchers.edificeSous(carte, x, y)
+                ?.let { it.emprise.centerX() * d to (it.emprise.top + 4f) * d } ?: (x to y)
+            Rencontres.Objet.HEICHUEWEN -> pointDuFourneau.let { it.x to it.y + 6f * d }
+            Rencontres.Objet.ARBRE -> touchers.arbreSous(carte, x, y)?.let { it.x to it.y } ?: (x to y)
+            else -> x to y
+        }
+    }
+
+    internal val apparitions = Apparitions(d)
+
+    /** La gerbe du haut fourneau, si la précédente est retombée. */
+    internal fun rallumer() { if (gerbe > .8f) gerbe = 0f }
 
     /** Ce point de la carte, dans le cadre : ce qui se pose par-dessus en a besoin. */
     internal fun yALEcran(y: Float): Float = y - defilement() + cale

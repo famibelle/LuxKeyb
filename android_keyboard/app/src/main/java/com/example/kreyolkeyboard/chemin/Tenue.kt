@@ -9,6 +9,7 @@ import com.example.kreyolkeyboard.carnet.FicheComplete
 import com.example.kreyolkeyboard.carnet.Pochette
 import com.example.kreyolkeyboard.carnet.Sensations
 import com.example.kreyolkeyboard.carnet.SonDuMot
+import kotlin.math.hypot
 
 /**
  * L'appui long, de bout en bout : l'objet qu'on tient, la scène qu'il joue,
@@ -28,7 +29,7 @@ internal class Tenue(
 ) {
     private val ctx = cadre.context
     private val d = ctx.resources.displayMetrics.density
-    private val enLb = ctx.getString(R.string.code_langue) == "lb"
+    private val langue = ctx.getString(R.string.code_langue)
 
     internal var pancarte: Pancarte? = null
         private set
@@ -49,6 +50,58 @@ internal class Tenue(
         carte.surLacher = ::lacher
         vie.surToucher = ::ranger
         vie.tram.fanion = Rencontres.marque(ctx, Rencontres.Objet.TRAM)
+        carte.post { poserLesMarques() }
+    }
+
+    /** Ce que la planche garde des rencontres passées, là où on l'a reçu. */
+    private fun poserLesMarques() {
+        for (o in Rencontres.Objet.values()) {
+            val s = sortes(o)?.marque ?: continue
+            val (fx, fy) = Rencontres.placeDeLaMarque(ctx, o) ?: continue
+            vie.apparitions.marques[s] = fx * carte.width to fy * carte.height
+        }
+        vie.invalidate()
+    }
+
+    /** Ce que chaque objet fait paraître, scène par scène. Le tram a les siennes ([Tram.Spectacle]). */
+    private class Sortes(
+        val visite: Apparitions.Sorte, val imprevu: Apparitions.Sorte, val marque: Apparitions.Sorte,
+        val nuit: Apparitions.Sorte, val hiver: Apparitions.Sorte, val jour: Apparitions.Sorte,
+        val reponse: Apparitions.Sorte, val merveille: Apparitions.Sorte
+    )
+
+    private fun sortes(o: Rencontres.Objet): Sortes? = when (o) {
+        Rencontres.Objet.TRAM -> null
+        Rencontres.Objet.EAU -> Sortes(
+            Apparitions.Sorte.HERON, Apparitions.Sorte.BOTTE, Apparitions.Sorte.CANARD, Apparitions.Sorte.LUNE,
+            Apparitions.Sorte.GLACE, Apparitions.Sorte.SOLEIL, Apparitions.Sorte.PLUIE, Apparitions.Sorte.CASTOR
+        )
+        Rencontres.Objet.ARBRE -> Sortes(
+            Apparitions.Sorte.ECUREUIL, Apparitions.Sorte.RENARD, Apparitions.Sorte.NID, Apparitions.Sorte.CHOUETTE,
+            Apparitions.Sorte.NEIGE, Apparitions.Sorte.OMBRE, Apparitions.Sorte.VENT, Apparitions.Sorte.ENVOL
+        )
+        Rencontres.Objet.TUERM -> Sortes(
+            Apparitions.Sorte.PIGEONS, Apparitions.Sorte.BALLON, Apparitions.Sorte.ETOILE, Apparitions.Sorte.LUMIERE,
+            Apparitions.Sorte.NEIGE, Apparitions.Sorte.SOLEIL, Apparitions.Sorte.MUSIQUE, Apparitions.Sorte.ARTIFICE
+        )
+        Rencontres.Objet.HEICHUEWEN -> Sortes(
+            Apparitions.Sorte.OUVRIER, Apparitions.Sorte.COEUR, Apparitions.Sorte.FLEUR, Apparitions.Sorte.CHALEUR,
+            Apparitions.Sorte.NEIGE, Apparitions.Sorte.SOLEIL, Apparitions.Sorte.ECLAIR, Apparitions.Sorte.VAPEUR
+        )
+    }
+
+    private var tenu = Rencontres.Objet.TRAM
+    private var ancreX = 0f
+    private var ancreY = 0f
+    private var traceX = 0f
+    private var traceY = 0f
+
+    private val anime get() = !Pochette.animationsReduites(ctx)
+
+    /** Fait paraître [s] près de ce qu'on tient, ou joue [tram] si c'est lui. */
+    private fun paraitre(s: Apparitions.Sorte?, tram: Tram.Spectacle?) {
+        if (!anime) return
+        if (s != null) vie.apparitions.paraitre(s, ancreX, ancreY) else if (tram != null) vie.tram.jouer(tram)
     }
 
     private fun tenir(o: Rencontres.Objet, x: Float, y: Float) {
@@ -56,7 +109,9 @@ internal class Tenue(
         presse = true
         val r = scenario?.invoke() ?: Rencontres.suivante(ctx, o)
         gagnee = if (scenario != null) null else Rencontres.carte(ctx, o, r) { Carnet.contient(ctx, it) }
-        vie.tram.retenu = true
+        tenu = o
+        vie.ancre(o, x, y).let { ancreX = it.first; ancreY = it.second }
+        vie.tram.retenu = o == Rencontres.Objet.TRAM
         Tact.jouer(cadre, Tact.Motif.ETIQUETTE)
         val p = Pancarte(ctx, vie.nuit)
         pancarte = p
@@ -68,11 +123,14 @@ internal class Tenue(
             marginStart = (14f * d).toInt(); marginEnd = (14f * d).toInt()
         })
         // Au-dessus de ce qu'on tient, là où le doigt ne la cache pas ; dessous faute de place.
-        val objet = vie.yALEcran(y)
+        // Une apparition prend la place du dessus : la pancarte passe alors dessous.
+        val tram = o == Rencontres.Objet.TRAM
+        val objet = vie.yALEcran(if (tram) y else ancreY)
         fun poser() {
             val place = libre()
             val dessus = objet - 46f * d - p.height
-            p.translationY = (if (dessus >= place.first) dessus else objet + 46f * d)
+            val dessous = (if (tram) objet else maxOf(objet, vie.yALEcran(y))) + 46f * d
+            p.translationY = (if (if (tram) dessus >= place.first else dessous + p.height > place.last) dessus else dessous)
                 .coerceIn(place.first.toFloat(), (place.last - p.height).coerceAtLeast(place.first).toFloat())
         }
         p.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> poser() }
@@ -83,13 +141,13 @@ internal class Tenue(
         vie.invalidate()
     }
 
-    private fun sens(r: Int?) = if (enLb || r == null) null else ctx.getString(r)
-    private fun Pancarte.dire(l: Paroles.Ligne) = dire(l.lb, sens(l.sens))
+    private fun Pancarte.dire(l: Paroles.Ligne) = dire(l.lb, l.en(langue))
 
     private fun montrer(p: Pancarte, o: Rencontres.Objet, scene: Rencontres.Scene, x: Float, y: Float) {
         val dit = Paroles.de(o)
+        val s = sortes(o)
         fun question(q: Paroles.Question) {
-            p.dire(q.lb, sens(q.sens))
+            p.dire(q.enonce)
             p.proposer(q.choix.toList().shuffled(), q.choix.first(), ::reussi)
         }
         fun epeler(mot: String, lettres: String) = p.epeler(mot, melees(lettres, mot),
@@ -98,22 +156,31 @@ internal class Tenue(
             Rencontres.Scene.MOT -> p.dire(dit.mot)
             Rencontres.Scene.PHRASE -> p.dire(dit.phrase)
             Rencontres.Scene.ARTICLE -> question(dit.article)
-            Rencontres.Scene.VISITE -> { p.dire(dit.visite); jouer(Tram.Spectacle.RETARDATAIRE) }
+            Rencontres.Scene.VISITE -> { p.dire(dit.visite); paraitre(s?.visite, Tram.Spectacle.RETARDATAIRE) }
             Rencontres.Scene.ECOUTE -> ecouter(p, dit)
             Rencontres.Scene.VOISIN -> p.dire(dit.voisin)
             Rencontres.Scene.TROU -> question(dit.trou)
             Rencontres.Scene.SAVOIR -> p.dire(dit.savoir)
-            Rencontres.Scene.IMPREVU -> { p.dire(dit.imprevu); jouer(Tram.Spectacle.CHAT) }
-            Rencontres.Scene.MARQUE -> { p.dire(dit.marque); vie.tram.fanion = true }
-            Rencontres.Scene.LETTRES -> { p.dire("", sens(dit.mot.sens)); epeler(dit.lettres, dit.lettres) }
+            Rencontres.Scene.IMPREVU -> { p.dire(dit.imprevu); paraitre(s?.imprevu, Tram.Spectacle.CHAT) }
+            Rencontres.Scene.MARQUE -> {
+                p.dire(dit.marque)
+                if (s == null) vie.tram.fanion = true else {
+                    // Au pied du fourneau, la fleur pousse à côté, non devant.
+                    val mx = if (o == Rencontres.Objet.HEICHUEWEN) ancreX + 17f * d else ancreX
+                    Rencontres.marquer(ctx, o, mx / carte.width, ancreY / carte.height)
+                    vie.apparitions.marques[s.marque] = mx to ancreY
+                }
+            }
+            Rencontres.Scene.LETTRES -> { p.dire("", dit.lettres.en(langue)); epeler(dit.lettres.lb, dit.lettres.lb) }
             Rencontres.Scene.MOMENT -> when {
-                vie.nuit -> { p.dire(dit.nuit); jouer(Tram.Spectacle.LUMIERES) }
-                Saisons.neige(Chemin.Monde.STAD.ordinal) > .1f -> { p.dire(dit.hiver); jouer(Tram.Spectacle.NEIGE) }
-                else -> { p.dire(dit.jour); jouer(Tram.Spectacle.REFLET) }
+                vie.nuit -> { p.dire(dit.nuit); paraitre(s?.nuit, Tram.Spectacle.LUMIERES) }
+                Saisons.hiver() > .1f -> { p.dire(dit.hiver); paraitre(s?.hiver, Tram.Spectacle.NEIGE) }
+                else -> { p.dire(dit.jour); paraitre(s?.jour, Tram.Spectacle.REFLET) }
             }
             Rencontres.Scene.REPONSE -> {
                 // Le tram sonne, et toute la ville haute lui répond.
                 p.dire(dit.reponse)
+                if (s != null) { paraitre(s.reponse, null); repondre(o); return }
                 vie.tram.toucher()
                 Tact.jouer(cadre, Tact.Motif.TRAM)
                 cadre.postDelayed({
@@ -125,17 +192,30 @@ internal class Tenue(
             Rencontres.Scene.CONDUITE -> {
                 p.dire("←  ${dit.image}  →", null)
                 conduite = true
+                traceX = -1e6f
                 glisser(x, y)
             }
             Rencontres.Scene.HISTOIRE -> raconter(p, dit.histoire, 0)
-            Rencontres.Scene.SANS_AIDE -> { p.dire("", dit.image); epeler(dit.lettres, dit.lettres + dit.leurres) }
-            Rencontres.Scene.MERVEILLE -> { p.dire(dit.merveille); vie.tram.redevenirAncien() }
+            Rencontres.Scene.SANS_AIDE -> { p.dire("", dit.image); epeler(dit.lettres.lb, dit.lettres.lb + dit.leurres) }
+            Rencontres.Scene.MERVEILLE -> {
+                p.dire(dit.merveille)
+                if (s == null) vie.tram.redevenirAncien() else paraitre(s.merveille, null)
+            }
             Rencontres.Scene.SOUVENIR -> p.dire(dit.mot)
         }
     }
 
-    private fun jouer(s: Tram.Spectacle) {
-        if (!Pochette.animationsReduites(ctx)) vie.tram.jouer(s)
+    /** Le monde autour répond à ce qu'on tient. */
+    private fun repondre(o: Rencontres.Objet) {
+        when (o) {
+            Rencontres.Objet.EAU -> for (k in -2..2) cadre.postDelayed(
+                { if (pancarte != null) vie.touchers.eau(carte, ancreX + k * 9f * d, ancreY) }, 500L + (k + 2) * 350L
+            )
+            Rencontres.Objet.ARBRE -> { vie.touchers.foret(carte, ancreX, ancreY, vie.nuit); Tact.jouer(cadre, Tact.Motif.FORET) }
+            Rencontres.Objet.TUERM -> { vie.touchers.sonner(carte); Tact.jouer(cadre, Tact.Motif.CLOCHES) }
+            Rencontres.Objet.HEICHUEWEN -> { vie.rallumer(); Tact.jouer(cadre, Tact.Motif.FOURNEAU) }
+            Rencontres.Objet.TRAM -> Unit
+        }
     }
 
     /** Les lettres mêlées, jamais déjà dans l'ordre. */
@@ -178,7 +258,19 @@ internal class Tenue(
     }
 
     private fun glisser(x: Float, y: Float) {
-        if (conduite) vie.tram.cible = vie.tram.placeDe(carte.rails, x, y)
+        if (!conduite) return
+        if (tenu == Rencontres.Objet.TRAM) { vie.tram.cible = vie.tram.placeDe(carte.rails, x, y); return }
+        // Le doigt trace : à chaque pas, la chose qu'il frôle répond.
+        if (hypot(x - traceX, y - traceY) < 22f * d) return
+        traceX = x
+        traceY = y
+        when (tenu) {
+            Rencontres.Objet.EAU -> vie.touchers.eau(carte, x, y)
+            Rencontres.Objet.ARBRE -> vie.touchers.foret(carte, x, y, vie.nuit)
+            Rencontres.Objet.TUERM -> vie.touchers.sonner(carte)
+            else -> vie.rallumer()
+        }
+        Tact.jouer(cadre, if (tenu == Rencontres.Objet.EAU) Tact.Motif.EAU else Tact.Motif.MAISON)
     }
 
     private fun lacher() {

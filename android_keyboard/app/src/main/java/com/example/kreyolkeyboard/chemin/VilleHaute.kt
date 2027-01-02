@@ -127,6 +127,8 @@ internal class VilleHaute(
         val fenetres = ArrayList<RectF>()
         val clochers = ArrayList<Pair<Float, Float>>()
         var aDesCloches = false
+        /** La cathédrale, qu'on reconnaît parmi les monuments à cloches. */
+        var estLaCathedrale = false
     }
 
     private var releve: ArrayList<Edifice>? = null
@@ -618,7 +620,7 @@ internal class VilleHaute(
         rang.file(floatArrayOf(348f, 193f, bout, 190f))
         // La cathédrale, dégagée sur son parvis.
         add(Debout(272f) { halo(xNef, 258f, 52f * nef) })
-        monument(xNef, 273f, nef) { cathedrale(xNef, 273f) }
+        monument(xNef, 273f, nef) { ensemble?.estLaCathedrale = true; cathedrale(xNef, 273f) }
         var x = 340f
         while (x < bout) { cour(x, 218f + alea(x.toInt(), 884) * 3f, 4.4f + alea(x.toInt(), 885) * .7f, x.toInt()); x += 16f }
         // Sur une tablette, la ville continue à droite de la cathédrale.

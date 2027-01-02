@@ -25,9 +25,10 @@ internal class Pancarte(context: Context, nuit: Boolean) : LinearLayout(context)
     private val titre = texte(20f, encre, true)
     private val sens = texte(15f, attenuee, false)
     private val rangee = LinearLayout(context).apply {
-        orientation = HORIZONTAL
-        gravity = Gravity.CENTER
+        orientation = VERTICAL
+        gravity = Gravity.CENTER_HORIZONTAL
     }
+    private val poses = ArrayList<TextView>()
 
     /** Une question attend sa réponse : le papier reste ouvert plus longtemps. */
     var attend = false
@@ -69,6 +70,7 @@ internal class Pancarte(context: Context, nuit: Boolean) : LinearLayout(context)
         sens.text = traduction ?: ""
         sens.visibility = if (traduction.isNullOrEmpty()) View.GONE else View.VISIBLE
         rangee.removeAllViews()
+        poses.clear()
         rangee.visibility = View.GONE
         attend = false
     }
@@ -84,9 +86,17 @@ internal class Pancarte(context: Context, nuit: Boolean) : LinearLayout(context)
         isClickable = true
         isFocusable = true
         setOnClickListener { suite(this) }
-        rangee.addView(this, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
-            marginStart = dp(3f); marginEnd = dp(3f)
-        })
+        // Cinq par ligne : un mot long ne déborde pas d'un petit téléphone.
+        if (poses.size % 5 == 0) rangee.addView(
+            LinearLayout(context).apply { gravity = Gravity.CENTER },
+            LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
+        )
+        poses += this
+        (rangee.getChildAt(rangee.childCount - 1) as LinearLayout).addView(
+            this, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+                marginStart = dp(3f); marginEnd = dp(3f); topMargin = dp(3f); bottomMargin = dp(3f)
+            }
+        )
         rangee.visibility = View.VISIBLE
     }
 
@@ -141,6 +151,6 @@ internal class Pancarte(context: Context, nuit: Boolean) : LinearLayout(context)
     }
 
     /** Pour les tests : les boutons, dans l'ordre. */
-    internal val boutons: List<TextView> get() = (0 until rangee.childCount).map { rangee.getChildAt(it) as TextView }
+    internal val boutons: List<TextView> get() = poses
     internal val mot: String get() = titre.text.toString()
 }

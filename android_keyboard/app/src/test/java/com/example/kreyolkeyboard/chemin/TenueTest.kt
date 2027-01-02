@@ -38,6 +38,7 @@ class TenueTest {
     private lateinit var vie: VieDuChemin
     private lateinit var cadre: FrameLayout
     private lateinit var tenue: Tenue
+    private lateinit var defile: ScrollView
     private val offertes = ArrayList<String>()
     private val p = FloatArray(4)
 
@@ -55,7 +56,7 @@ class TenueTest {
         vie = VieDuChemin(ctx)
         vie.carte = carte
         vie.trouvailles = Trouvailles.CACHETTES.map { it.id }.toSet()
-        val defile = ScrollView(ctx).apply { addView(carte.empiler(vie)) }
+        defile = ScrollView(ctx).apply { addView(carte.empiler(vie)) }
         vie.defilement = { defile.scrollY }
         cadre.addView(defile)
         cadre.addView(vie)
@@ -87,10 +88,30 @@ class TenueTest {
         geste(MotionEvent.ACTION_DOWN, p[0], p[1])
     }
 
-    private fun jouer(scene: Rencontres.Scene) {
+    /** Un point de la carte où l'objet [o] est seul sous le doigt. */
+    private fun trouver(o: Rencontres.Objet): Pair<Float, Float> {
+        val d = ctx.resources.displayMetrics.density
+        fun libre(x: Float, y: Float) = x in 60 * d..350 * d && !carte.poseSurLaCarte(x, y, 30 * d) && vie.aTenir(x, y) == o
+        return when (o) {
+            Rencontres.Objet.TRAM -> { vie.tram.ou(carte.rails, p); p[0] to p[1] }
+            Rencontres.Objet.EAU -> carte.eaux.fils.getValue(1).let { f ->
+                (0 until f.taille).map { f.x(it) to f.y(it) }.first { libre(it.first, it.second) && carte.surLEau(it.first, it.second, 2 * d) && !vie.sousLaChute(it.first + 30 * d, it.second - 20 * d) && it.second < carte.centreY(8) } }
+            Rencontres.Objet.ARBRE -> carte.houppiers(carte.centreY(9), carte.centreY(7)).map { it.x to it.y }.first { libre(it.first, it.second) }
+            Rencontres.Objet.TUERM -> carte.ville.edifices.first { it.estLaCathedrale }.emprise
+                .let { it.centerX() * d to it.centerY() * d }
+            Rencontres.Objet.HEICHUEWEN -> vie.ancre(o, 0f, 0f).let { it.first to it.second - 12 * d }
+        }
+    }
+
+    private fun jouer(scene: Rencontres.Scene, o: Rencontres.Objet = Rencontres.Objet.TRAM) {
         tenue.ranger()
         tenue.scenario = { Rencontres.Rencontre(scene, true) }
-        poserLeDoigt()
+        if (o == Rencontres.Objet.TRAM) poserLeDoigt() else {
+            val (x, y) = trouver(o)
+            defile.scrollTo(0, (y - cadre.height * .45f).toInt())
+            p[0] = x; p[1] = y
+            geste(MotionEvent.ACTION_DOWN, x, y)
+        }
         passer(520)
         vie.avancer(.02f)
     }
@@ -131,10 +152,10 @@ class TenueTest {
     /** Chaque scène dit quelque chose, tient dans l'écran et se referme ; une question se laisse répondre. */
     @Test
     fun lesVingtScenesSeJouent() {
-        for (scene in Rencontres.Scene.values()) {
-            jouer(scene)
+        for (o in Rencontres.Objet.values()) for (scene in Rencontres.Scene.values()) {
+            jouer(scene, o)
             val papier = tenue.pancarte
-            assertNotNull("$scene ne dit rien", papier)
+            assertNotNull("$scene ne dit rien ($o)", papier)
             papier!!
             repeat(3) { Thread.sleep(40); passer(30) }
             cadre.measure(
@@ -145,10 +166,10 @@ class TenueTest {
             assertTrue("$scene est vide", papier.mot.isNotBlank())
             val haut = papier.y
             assertTrue("$scene sort de l'écran", haut >= 0f && haut + papier.height <= cadre.height && papier.left >= 0)
-            vie.tram.ou(carte.rails, p)
+            if (o == Rencontres.Objet.TRAM) vie.tram.ou(carte.rails, p)
             if (scene != Rencontres.Scene.CONDUITE) {
                 val y = vie.yALEcran(p[1])
-                assertTrue("$scene cache le tram", haut + papier.height < y - 20f || haut > y + 20f)
+                assertTrue("$scene cache l'objet ($o)", haut + papier.height < y - 20f || haut > y + 20f)
             }
             geste(MotionEvent.ACTION_UP, p[0], p[1])
             if (papier.attend) {
@@ -160,6 +181,7 @@ class TenueTest {
             assertNull("$scene ne se referme pas", tenue.pancarte)
         }
         assertTrue("le fanion n'est pas resté", vie.tram.fanion)
+        assertEquals("une marque par objet", Rencontres.Objet.values().size - 1, vie.apparitions.marques.size)
     }
 
     @Test
@@ -192,33 +214,32 @@ class TenueTest {
         assertEquals(20, Rencontres.vues(ctx, Rencontres.Objet.TRAM))
     }
 
-    /** Les images de chaque scène, pour les regarder. */
+    /** Des images de chaque scène, pour les regarder : `-Pplanche=<dossier>`. */
     @Test
     @Config(qualifiers = "fr-w411dp-h923dp-xhdpi")
     fun planches() {
-        val dossier = System.getProperty("planche")?.let { File(it, "tenue") } ?: return
-        for (scene in Rencontres.Scene.values()) {
-            val sous = File(dossier, scene.name).apply { mkdirs() }
-            jouer(scene)
-            if (scene != Rencontres.Scene.CONDUITE) geste(MotionEvent.ACTION_UP, p[0], p[1])
+        val dossier = System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { File(it, "tenue") } ?: return
+        val scenes = listOf(
+            Rencontres.Scene.VISITE, Rencontres.Scene.IMPREVU, Rencontres.Scene.MARQUE, Rencontres.Scene.MOMENT,
+            Rencontres.Scene.REPONSE, Rencontres.Scene.MERVEILLE, Rencontres.Scene.LETTRES
+        )
+        for (o in Rencontres.Objet.values()) for (scene in scenes) {
+            jouer(scene, o)
+            geste(MotionEvent.ACTION_UP, p[0], p[1])
+            val sous = File(dossier, "$o-$scene").apply { mkdirs() }
+            if (scene == scenes[0]) vie.ancre(o, p[0], p[1]).let { File(dossier, "pos.txt").appendText("$o=${it.first.toInt()},${vie.yALEcran(it.second).toInt()}\n") }
             val b = Bitmap.createBitmap(cadre.width, cadre.height, Bitmap.Config.ARGB_8888)
-            for (i in 0 until 60) {
-                if (scene == Rencontres.Scene.CONDUITE) {
-                    val but = if (i < 30) 640f else 220f
-                    val k = (0 until carte.rails.taille).minByOrNull { abs(carte.rails.x(it) - but) }!!
-                    geste(MotionEvent.ACTION_MOVE, carte.rails.x(k), carte.rails.y(k))
-                }
-                passer(100)
-                repeat(2) { vie.avancer(.05f) }
+            for (i in 0 until 4) {
+                passer(if (i == 0) 600 else 1_200)
+                repeat(if (i == 0) 12 else 24) { vie.avancer(.05f) }
                 cadre.measure(
                     View.MeasureSpec.makeMeasureSpec(cadre.width, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(cadre.height, View.MeasureSpec.EXACTLY)
                 )
                 cadre.layout(0, 0, cadre.width, cadre.height)
                 cadre.draw(Canvas(b))
-                File(sous, "%03d.png".format(i)).outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 90, it) }
+                File(sous, "$i.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 90, it) }
             }
-            if (scene == Rencontres.Scene.CONDUITE) geste(MotionEvent.ACTION_UP, p[0], p[1])
         }
     }
 }

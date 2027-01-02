@@ -47,6 +47,26 @@ internal object Rencontres {
                 "Schinn", "Gare", "Zuch", "Bus", "Ticket", "Chauffer", "Quai",
                 "Streck", "Arrêt", "Passagéier", "Statioun", "Haltestell", "Rees"
             )
+        ),
+        EAU(
+            "eau", "Waasser", listOf(
+                "Fësch", "Floss", "Baach", "Frell", "Reeër", "Int", "Ufer", "Aangel", "Fëscher", "Weier", "Reen", "Mound"
+            )
+        ),
+        ARBRE(
+            "arbre", "Bam", listOf(
+                "Bësch", "Blat", "Aascht", "Nascht", "Vull", "Eil", "Wuerzel", "Champignon", "Hierscht", "Schiet", "Wand"
+            )
+        ),
+        TUERM(
+            "tuerm", "Tuerm", listOf(
+                "Klack", "Uergel", "Dauf", "Stär", "Musek", "Luucht", "Ballon", "Freedefeier"
+            )
+        ),
+        HEICHUEWEN(
+            "heichuewen", "Schmelz", listOf(
+                "Damp", "Feier", "Äerz", "Aarbechter", "Hummer", "Helm", "Minett", "Hëtzt", "Schmadd", "Lokomotiv", "Fonken"
+            )
         )
     }
 
@@ -77,6 +97,15 @@ internal object Rencontres {
     /** L'objet a-t-il reçu sa marque ? Il la garde pour de bon : la planche se souvient. */
     fun marque(ctx: Context, o: Objet): Boolean =
         vues(ctx, o).let { n -> n > 0 && Scene.MARQUE in ordre(prefs(ctx).getLong(o.graine(), 0L)).take(n) }
+
+    /** Où la marque a été reçue, en parts de la carte : elle y reste. */
+    fun placeDeLaMarque(ctx: Context, o: Objet): Pair<Float, Float>? =
+        prefs(ctx).getString("${o.id}_place", null)?.split(';')?.mapNotNull { it.toFloatOrNull() }
+            ?.takeIf { it.size == 2 }?.let { it[0] to it[1] }
+
+    fun marquer(ctx: Context, o: Objet, x: Float, y: Float) {
+        prefs(ctx).edit().putString("${o.id}_place", "$x;$y").apply()
+    }
 
     /** Les vingt scènes dans l'ordre de ce téléphone : la première et la dernière ne bougent pas. */
     fun ordre(graine: Long): List<Scene> {

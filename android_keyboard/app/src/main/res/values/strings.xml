@@ -1351,20 +1351,4 @@
         <item quantity="other">+%1$d points</item>
     </plurals>
     <string name="jauge_reprend_demain">The gauge starts filling again tomorrow.</string>
-    <!-- Ce que dit le tram de la planche à l’appui long -->
-    <string name="rencontre_tram">tram</string>
-    <string name="rencontre_rail">rail</string>
-    <string name="rencontre_chat">cat</string>
-    <string name="rencontre_cloche">bell</string>
-    <string name="rencontre_nuit">night</string>
-    <string name="rencontre_neige">snow</string>
-    <string name="rencontre_soleil">sun</string>
-    <string name="rencontre_drapeau">flag</string>
-    <string name="rencontre_scharjeekelen">to trundle along</string>
-    <string name="rencontre_phrase_rails">Just follow the tram rails and you’ll come out right in the centre!</string>
-    <string name="rencontre_phrase_attendre">How long until the next tram comes?</string>
-    <string name="rencontre_phrase_sauter">The man managed to jump onto the tram at the last moment.</string>
-    <string name="rencontre_phrase_eich">I can still remember the tram trundling up the Eich hill into town.</string>
-    <string name="rencontre_phrase_debout">On the tram there are more standing places than seats.</string>
-    <string name="rencontre_gratuit">The tram has been free since 2020.</string>
 </resources>

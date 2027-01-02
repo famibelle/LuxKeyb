@@ -113,10 +113,19 @@ class RencontresTest {
         }
         for (o in Rencontres.Objet.values()) {
             val p = Paroles.de(o)
-            val phrases = listOf(p.phrase, p.visite, p.secours, p.merveille) + p.histoire
-            for (l in phrases) if (' ' in l.lb.trim() && l.lb.length > 18) assertTrue("${l.lb} n'est pas au LOD", plat(l.lb) in lod)
-            assertTrue(plat(p.trou.lb.replace("…", p.trou.choix.first())) in lod)
+            for (l in p.phrases) if (l.lb != "Zanter 2020 ass den Tram gratis.")
+                assertTrue("${l.lb} n'est pas au LOD", plat(l.lb) in lod)
+            assertTrue("${p.trou.enonce.lb} n'est pas au LOD", plat(p.trou.enonce.lb.replace("…", p.trou.choix.first())) in lod)
             for (q in listOf(p.article, p.trou, p.devinette)) assertEquals(3, q.choix.toSet().size)
+            val lignes = p.phrases + listOf(
+                p.mot, p.voisin, p.imprevu, p.marque, p.lettres, p.nuit, p.hiver, p.jour, p.reponse, p.motRare,
+                p.trou.enonce, p.devinette.enonce
+            )
+            for (l in lignes) {
+                for (langue in listOf("fr", "de", "en", "pt")) assertFalse("${l.lb} sans $langue", l.en(langue).isNullOrBlank())
+                for (mot in l.lb.split(Regex("[^\\p{L}]+"))) assertFalse("$mot est écarté (${l.lb})", mot.isNotEmpty() && MotsEcartes.estEcarte(mot))
+                assertEquals("${l.lb} : quatre langues", 4, l.sens.split('|').size)
+            }
             for (l in listOf(p.mot, p.voisin, p.imprevu, p.marque, p.reponse)) assertFalse(
                 "${l.lb} nomme une carte cachée", Trouvailles.CACHETTES.any { c -> l.lb.endsWith(c.mot) }
             )

@@ -1342,20 +1342,4 @@
         <item quantity="other">+%1$d points</item>
     </plurals>
     <string name="jauge_reprend_demain">La jauge reprend demain.</string>
-    <!-- Ce que dit le tram de la planche à l’appui long -->
-    <string name="rencontre_tram">tram</string>
-    <string name="rencontre_rail">rail</string>
-    <string name="rencontre_chat">chat</string>
-    <string name="rencontre_cloche">cloche</string>
-    <string name="rencontre_nuit">nuit</string>
-    <string name="rencontre_neige">neige</string>
-    <string name="rencontre_soleil">soleil</string>
-    <string name="rencontre_drapeau">drapeau</string>
-    <string name="rencontre_scharjeekelen">se traîner</string>
-    <string name="rencontre_phrase_rails">Suis toujours les rails du tram, et tu arrives en plein centre !</string>
-    <string name="rencontre_phrase_attendre">Dans combien de temps arrive le prochain tram ?</string>
-    <string name="rencontre_phrase_sauter">L’homme a pu sauter dans le tram au dernier moment.</string>
-    <string name="rencontre_phrase_eich">Je me souviens encore du tram qui se traînait dans la côte d’Eich pour monter en ville.</string>
-    <string name="rencontre_phrase_debout">Dans le tram, il y a plus de places debout que de places assises.</string>
-    <string name="rencontre_gratuit">Depuis 2020, le tram est gratuit.</string>
 </resources>
