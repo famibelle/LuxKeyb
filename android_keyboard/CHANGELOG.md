@@ -9,6 +9,12 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 > est issu. Les entrées antérieures à la 10.9.2 luxembourgeoise décrivent
 > l'évolution de cette base commune, côté créole.
 
+## [85.1.0] - 2027-01-02
+
+### ✨ Améliorations
+
+- **La ville de Luxembourg se reconnaît sur la carte du voyage** : au bout de « Mon voyage », la ville haute est redessinée : le rocher du Bock et son pont, la Corniche, le palais, la cathédrale et la Plëss avec son kiosque. En bas, les maisons du Grund bordent un quai le long de l'Alzette.
+
 ## [85.0.2] - 2027-01-02
 
 ### ✨ Améliorations
