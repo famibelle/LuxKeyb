@@ -649,7 +649,7 @@ internal class VilleHaute(
             if (pieds.any { (px, py) -> abs(px - x) < 9f + r && pied > py - 25f && pied < py + 6f + r * 1.6f }) continue
             if (rues.any { q -> (q.indices step 2).any { hypot(q[it] - x, q[it + 1] - pied + r * .5f) < 7f + r } }) continue
             arbres += Triple(x, pied, r)
-            debout += Debout(pied) { arbre(x, pied - r * .6f, r, k % 12) }
+            debout += Debout(pied) { arbre(x, pied - r * .6f, r, SOMBRES[k % SOMBRES.size]) }
         }
         Grund(debout.sortedBy { it.pied }, pieds, lisse(ligne(bord), false), rues, pre, sol)
     }
@@ -963,6 +963,8 @@ internal class VilleHaute(
             .07f, 30f, .06f, 150f, .11f, 176f, .07f, 262f, .07f, 560f, .07f, 640f, .13f, 664f, .2f, 636f,
             .83f, 480f, .8f, 505f, .87f, 540f, .82f, 560f, .88f, 655f, .84f, 700f
         )
+        /** Les houppiers les plus sombres : les clairs se perdent sur le vert du sol. */
+        private val SOMBRES = intArrayOf(5, 11)
         /** Le rayon des disques qui font le sol du hameau, en dp. */
         private const val PRE = 11f
         private const val OMBRE = 0xFF3F2E14.toInt()

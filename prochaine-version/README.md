@@ -15,6 +15,7 @@ fiches. Elles restent dans l'historique git, commit 88b47cd.
 | `58-ouerwuert-allemand-anglais` | `main` (PR #46) | oui | sans |
 | `80-fenetre-bilan` | `main` (PR #50) | oui | sans |
 | `90-traductions` | `main` (PR #49) | oui | sans |
+| `95-ville-haute` | `main` (PR #53), pas dans la 85.0.2 : pour la version suivante | oui | `lux_voyage_ville_haute.webp` |
 
 À savoir :
 
