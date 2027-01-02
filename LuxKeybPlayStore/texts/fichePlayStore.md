@@ -322,7 +322,7 @@ sans « sans publicité » depuis le 2026-10-20 :
 3. une carte du carnet ouverte : plaque gravée, rareté, exemple traduit
    (la carte Artist, tri « A → Z », refaite le 2026-12-06 : la précédente
    datait du 31 octobre, cartes pastel sans paysage peint)
-4. le hub Spiller : sept jeux et le carnet, sur la barre à quatre onglets
+4. le hub Spiller : neuf jeux et le carnet, sur la barre à quatre onglets
 5. la fiche Wierderbuch d'un mot : sens, exemples traduits, autres formes
 6. les accents : é ä ë ö ü en touche directe, l'appui long sur `e` pour les autres
 7. quatre cartes du carnet, de l'étain à l'or (Haus, Brout, Mound, Blumm, une

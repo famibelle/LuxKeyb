@@ -193,13 +193,15 @@ sich von selbst wiederholt.
 
 Jedes Wort, das Sie verwenden, bringt Sie eine Stufe weiter, vom **Ufänger**
 bis zum **Sproochemeeschter**, je nachdem, wie viel vom Wörterbuch Sie schon
-benutzt haben. Sieben Spiele ergänzen den Weg: **Wuertsich** (Buchstabensalat),
+benutzt haben. Neun Spiele ergänzen den Weg: **Wuertsich** (Buchstabensalat),
 **Wuertmix** (Wörter entwirren), **Wuertriet**, bei dem Sie ein Wort mit fünf
 Buchstaben in sechs Versuchen erraten, **Wuertlück**, ein echter luxemburgischer
 Satz, in dem ein Wort fehlt, **Zuelwuert**, bei dem Sie die Zahlen von 0 bis 100
 oder ein Rechenergebnis ausschreiben, **Kräizwuert**, ein Kreuzworträtsel mit Hinweisen
-auf Deutsch, und **Wuertplaz**, ein leeres Raster und eine Liste von Wörtern,
-die hineingehören.
+auf Deutsch, **Wuertplaz**, ein leeres Raster und eine Liste von Wörtern,
+die hineingehören, **Fuedem**, bei dem Sie im Kreis liegende Buchstaben zu
+Wörtern verbinden, und **Ouerwuert**, ein Satz, den Sie anhören und dann in die
+richtige Reihenfolge bringen.
 
 <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:24px 0;">
   <figure style="margin:0;flex:1 1 160px;max-width:220px;text-align:center;">
@@ -226,7 +228,7 @@ die hineingehören.
 
 ### Die gewonnenen Wörter bleiben Ihnen
 
-Ein Wort, das Sie in einem der sieben Spiele finden, verschwindet nicht mit der
+Ein Wort, das Sie in einem der neun Spiele finden, verschwindet nicht mit der
 Runde: Es wird zu einer **Karte** in **Mäi Carnet**, die Ihnen am Ende der
 Partie in einem Päckchen überreicht wird, umso spektakulärer, je seltener die
 Karte ist. Jede Karte trägt die Bedeutung des Wortes in Ihrer Sprache, einen
@@ -244,7 +246,7 @@ fällt ihr Schnee, schütteln Sie das Handy, wirbelt er auf. Ein **Siegel
 einer Nachricht geschrieben haben.
 
 Die Sammlung ordnet sich in **Serien**, die man wie ein Album vervollständigt:
-die Landschaften, die 101 Zahlen, die Illustrationen, die sieben Spiele. Eine
+die Landschaften, die 101 Zahlen, die Illustrationen, die neun Spiele. Eine
 Karte lässt sich als Bild **teilen** oder von Hand zu Hand **abgeben**: zwei
 Handys nebeneinander, ein einziger QR-Code, und die Karte verlässt Ihre Sammlung
 für die andere, ohne Internet.
@@ -435,7 +437,7 @@ Vorhersage des nächsten Wortes.
 | System-Rechtschreibprüfung (lb) | **Ja** | Ja | In der Tastatur | — | Nein | Nein |
 | Internetzugriff | **Nur für das Diktat**, das Tippen bleibt auf dem Handy | Ja | Ja | Ja | Nein | Nein |
 | Offener Quellcode | **Ja**, MIT | Nein | Nein | Nein | Ja | Ja |
-| Spiele und Fortschritt | **Ja**, 7 Spiele, 8 Stufen | Nein | Nein | Nein | Nein | Nein |
+| Spiele und Fortschritt | **Ja**, 9 Spiele, 8 Stufen | Nein | Nein | Nein | Nein | Nein |
 | Wischen zum Schreiben | Nein | Ja | Ja | Ja | Bibliothek nachzuladen | Gesten |
 | Sprachdiktat auf Luxemburgisch | **Ja**, über LuxASR (Universität Luxemburg), mit Verbindung | Nein | Nein | Nein | Nein | Nein |
 | Dunkles Design | **Ja** | Ja | Ja | Ja | Ja | Ja |

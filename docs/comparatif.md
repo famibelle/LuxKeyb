@@ -194,7 +194,7 @@ l'Université du Luxembourg, et demande une connexion.
 | Accès à Internet | **Pour la dictée seulement**, la frappe reste hors ligne | Oui | Oui | Frappe embarquée |
 | Données de frappe | **Seuls les mots du dictionnaire sont comptés, en local** | Apprentissage personnalisé annoncé par l'éditeur | Embarqué + apprentissage fédéré, compte Google | Embarqué, confidentialité différentielle |
 | Code ouvert | **Oui**, MIT | Non | Non | Non |
-| Jeux et progression | **Oui**, 7 jeux et 8 niveaux | Non | Non | Non |
+| Jeux et progression | **Oui**, 9 jeux et 8 niveaux | Non | Non | Non |
 | Saisie glissée | Non | Oui | Oui | Oui |
 | Dictée vocale **en luxembourgeois** <sup>6</sup> | **Oui**, par LuxASR (Université du Luxembourg), avec une connexion | **Non** | **Non** | **Non** |
 | Dictée vocale dans d'autres langues (français, allemand) | Non (celle du système reste accessible) | Oui | Oui | Oui |
