@@ -28,8 +28,6 @@ fiches. Elles restent dans l'historique git, commit 88b47cd.
 | Wuertmix : les expressions de plusieurs mots se lisent d'un coup d'œil | `claude/gallant-bell-k3gr0k`, démarre à 3 h le 2 janvier | non |
 
 - Écrire la fiche de Wuertmix une fois son code poussé.
-- Proposé, sans réponse : au bilan, la fenêtre s'élargit pendant les confettis
-  puis se resserre d'un coup (« Publication de la version 83.0.0 »).
 
 ## Ajouter une nouveauté
 
