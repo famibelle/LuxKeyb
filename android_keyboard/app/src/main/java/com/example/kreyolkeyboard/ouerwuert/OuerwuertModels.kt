@@ -98,7 +98,7 @@ object OuerwuertData {
         liens = codes.mapNotNull { (langue, parSon) ->
             val code = parSon[p.son] ?: return@mapNotNull null
             val texte = p.traductions[langue] ?: return@mapNotNull null
-            langue to LiensDeMots.lire(code, p.mots.size, LiensDeMots.morceaux(texte).size)
+            langue to LiensDeMots.lire(code, p.mots.size, LiensDeMots.morceaux(texte, langue).size)
         }.toMap()
     )
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Les mots reliés d'Ouerwuert : quel mot français répond à quel mot luxembourgeois.
+"""Les mots reliés d'Ouerwuert : quel mot de la traduction répond à quel mot luxembourgeois.
 
 Le dictionnaire ne suffit pas à le déduire (il relie environ 61 % des mots, et
 « verschafft » n'y mène pas à « transforme ») : les liens sont écrits phrase
@@ -23,10 +23,12 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 ACTIFS = ICI.parent / "android_keyboard/app/src/main/assets"
-LANGUES = ["fr"]
+LANGUES = ["fr", "de", "en"]
 RANGS = "0123456789abcdefghijklmnopqrstuvwxyz"
-# Le même découpage que LiensDeMots.JETON, dans l'application.
-JETON = re.compile(r"[^\W\d_]+['’]|[^\W_]+(?:-[^\W_]+)*")
+# Le même découpage que dans l'application (LiensDeMots) : l'apostrophe sépare
+# deux mots en français (« l'armoire »), elle est dans le mot ailleurs (« can't »).
+JETON_FR = re.compile(r"[^\W\d_]+['’]|[^\W_]+(?:-[^\W_]+)*")
+JETON = re.compile(r"[^\W_]+(?:[-'’][^\W_]+)*")
 
 
 def phrases_du_jeu():
@@ -47,7 +49,7 @@ def lire(langue, jeu):
         assert jeu[son][0].split() == phrase.split(), f"La phrase a changé : {ou}"
         assert jeu[son][1].get(langue) == traduction, f"La traduction a changé : {ou}"
         assert son not in liens, f"En double : {ou}"
-        mots, traduits = phrase.split(), JETON.findall(traduction)
+        mots, traduits = phrase.split(), (JETON_FR if langue == "fr" else JETON).findall(traduction)
         vus = [set(), set()]
         for groupe in code.split():
             for cote, (rangs, total) in enumerate(zip(groupe.split("."), (len(mots), len(traduits)))):

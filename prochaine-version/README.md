@@ -12,6 +12,7 @@ fiches. Elles restent dans l'historique git, commit 88b47cd.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
+| `58-ouerwuert-allemand-anglais` | `claude/project-thread-x3ly98` (PR #46) | oui, à valider | sans |
 
 À savoir :
 

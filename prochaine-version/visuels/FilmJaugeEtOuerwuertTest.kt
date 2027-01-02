@@ -223,7 +223,7 @@ class FilmJaugeEtOuerwuertTest {
         val fr = "Il prend beaucoup de plaisir à son travail."
         val mots = listOf("hien", "huet", "vill", "Freed", "u", "senger", "Aarbecht")
         val p = Phrase(mots, ".", "Freed", mapOf("fr" to fr), "0".repeat(32), listOf(4, 1, 6, 0, 3, 5, 2),
-            mapOf("fr" to LiensDeMots.lire("0.0 1.1 2.23 3.4 4.5 5.6 6.7", mots.size, LiensDeMots.morceaux(fr).size)))
+            mapOf("fr" to LiensDeMots.lire("0.0 1.1 2.23 3.4 4.5 5.6 6.7", mots.size, LiensDeMots.morceaux(fr, "fr").size)))
         appeler("commencer", List(5) { p.copy() })
         m.ecoutee = true
         appeler("peindreLeSon")

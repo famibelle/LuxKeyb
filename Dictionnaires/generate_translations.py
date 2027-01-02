@@ -272,6 +272,12 @@ def _phrase(texte):
     return "".join(morceaux), vedettes
 
 
+def comme_le_corpus(traduction):
+    """Une correction écrite comme le corpus du ZLS : sans majuscule (sauf « I ») ni point."""
+    debut = traduction[0] if traduction.startswith(("I ", "I’")) else traduction[0].lower()
+    return (debut + traduction[1:]).removesuffix(".")
+
+
 def lire_exemples(xml_articles, traduction_de=None, verbeux=True):
     """id d'article → [(phrase, traduction ou None, vedettes)], par acception.
 
@@ -308,9 +314,9 @@ def lire_exemples(xml_articles, traduction_de=None, verbeux=True):
     ecartees = {cle_de_comparaison(p) for p in PHRASES_ECARTEES}
     # Les corrections aussi, écrites comme le corpus : sans majuscule ni point.
     traduction_de = dict(traduction_de or {})
-    for lb, fr in TRADUCTIONS_CORRIGEES.items():
+    for lb, fr in TRADUCTIONS_CORRIGEES["fr"].items():
         if cle_de_comparaison(lb) in traduction_de:
-            traduction_de[cle_de_comparaison(lb)] = (fr[0].lower() + fr[1:]).removesuffix(".")
+            traduction_de[cle_de_comparaison(lb)] = comme_le_corpus(fr)
     par_article = {}
     for _, entree in ET.iterparse(io.BytesIO(xml_articles), events=("end",)):
         if entree.tag != "entry":
@@ -949,6 +955,7 @@ def main():
     # formes, seules les gloses changent. Les familles, les phrases d'exemple,
     # les identifiants d'article et les catégories restent ceux du français :
     # ils ne dépendent pas de la langue de la glose.
+    from generate_cloze import TRADUCTIONS_CORRIGEES
     for langue in LANGUES_SUPPLEMENTAIRES:
         print(f"\n🌍 Gloses en {langue}")
         par_article_l = lire_traductions(xml_articles, langue=langue)
@@ -972,7 +979,10 @@ def main():
         # le portugais, que le corpus ne traduit pas, n'en a aucune, et la
         # carte n'affiche alors pas de traduction plutôt qu'une traduction
         # dans une autre langue que celle de l'interface.
-        table_zls = traductions_zls.get(langue, {})
+        table_zls = dict(traductions_zls.get(langue, {}))
+        for lb, corrigee in TRADUCTIONS_CORRIGEES.get(langue, {}).items():
+            if cle_de_comparaison(lb) in table_zls:
+                table_zls[cle_de_comparaison(lb)] = comme_le_corpus(corrigee)
         exemples_l = OrderedDict()
         for mot, phrases in exemples.items():
             francaises = traductions_exemples.get(mot)

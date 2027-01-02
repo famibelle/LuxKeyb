@@ -26,8 +26,11 @@ object LiensDeMots {
     private const val TAG = "LiensDeMots"
     private const val ACTIF = "luxemburgish_ouerwuert_liens.json"
 
-    /** Le même découpage que le générateur : « l'armoire » fait deux mots, « peux-tu » un seul. */
-    private val JETON = Regex("\\p{L}+['’]|[\\p{L}\\p{N}]+(?:-[\\p{L}\\p{N}]+)*")
+    /** Les mêmes découpages que le générateur : « l'armoire » fait deux mots, « peux-tu » un seul. */
+    private val JETON_FR = Regex("\\p{L}+['’]|[\\p{L}\\p{N}]+(?:-[\\p{L}\\p{N}]+)*")
+
+    /** Ailleurs qu'en français, l'apostrophe est dans le mot : « can't », « boss's ». */
+    private val JETON = Regex("[\\p{L}\\p{N}]+(?:[-'’][\\p{L}\\p{N}]+)*")
 
     /** La langue, puis le son de la phrase, puis ses liens. Vide si l'actif manque : le jeu s'en passe. */
     fun charger(context: Context): Map<String, Map<String, String>> = try {
@@ -51,8 +54,9 @@ object LiensDeMots {
             else emptyList()
     }
 
-    fun morceaux(texte: String): List<Morceau> {
-        val jetons = JETON.findAll(texte).toList()
+    /** Les mots de [texte], écrit en [langue] (« fr », « de », « en »). */
+    fun morceaux(texte: String, langue: String): List<Morceau> {
+        val jetons = (if (langue == "fr") JETON_FR else JETON).findAll(texte).toList()
         // Un guillemet ou une parenthèse qui s'ouvre va avec le mot qui suit.
         val debuts = jetons.mapIndexed { i, j ->
             if (i == 0) return@mapIndexed 0
