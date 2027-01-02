@@ -1,9 +1,45 @@
 {
  "genere_le": "2027-01-02",
- "derniere_version": "85.0.1",
+ "derniere_version": "85.0.2",
  "derniere_date": "2027-01-02",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "85.0.2",
+   "date": "2027-01-02",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Verbesserungen",
+     "points": [
+      {
+       "titre": "Ouerwuert verbindet die Wörter jetzt auch auf Deutsch und Englisch",
+       "texte": "Haben Sie den Satz gefunden, tippen Sie auf ein Wort: Seine Entsprechung leuchtet in der anderen Sprache auf. Das ging schon mit der französischen Übersetzung, jetzt geht es auch, wenn die App auf Deutsch oder Englisch eingestellt ist."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Korrekturen",
+     "points": [
+      {
+       "titre": "Das Ergebnis bleibt ruhig stehen",
+       "texte": "Am Ende einer Partie ändert das Ergebnisfenster im Konfettiregen nicht mehr plötzlich seine Größe."
+      },
+      {
+       "titre": "Genauere Übersetzungen in Ouerwuert und Wuertlück",
+       "texte": "Wir haben 67 Satzübersetzungen korrigiert, vor allem auf Englisch und Deutsch. Auf Englisch war aus „e schluetwäisst Hiem“, einem schneeweißen Hemd, eine Satinkrawatte geworden."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.0.2"
+  },
   {
    "version": "85.0.1",
    "date": "2027-01-02",
@@ -294,44 +330,6 @@
    "image_alt": "Animation der Reisekarte an derselben Stelle in den vier Jahreszeiten, wenn man das Telefon schüttelt. 1. Oben links der Frühling: Die rosa und weißen Bäume verlieren ihre Blütenblätter, dann öffnen sich Blumen am Weg. 2. Oben rechts der Sommer: Der Wind hellt die Bäume auf, gelbe Schmetterlinge fliegen heraus. 3. Unten links der Herbst: Goldene und rotbraune Blätter wirbeln auf und legen sich dann. 4. Unten rechts der Winter: Der Schnee rutscht von den Bäumen und kehrt dann zurück.",
    "image_legende": "Einmal schütteln, vier Jahreszeiten: Blütenblätter, Schmetterlinge, Blätter und Schnee.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
-  },
-  {
-   "version": "84.3.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Neuheiten",
-     "points": [
-      {
-       "titre": "Die Oberstadt ist auf der Karte Ihrer Reise",
-       "texte": "Ganz oben, nach der Rout Bréck, finden Sie die Place d’Armes mit ihren Terrassen, den großherzoglichen Palast mit seiner wehenden Fahne, die Kathedrale und den Bockfelsen."
-      },
-      {
-       "titre": "Der Corniche-Weg folgt der Festungsmauer",
-       "texte": "Er überblickt das ganze Tal. Unten säumen die Abtei Neimënster und die Häuser des Grund die Alzette."
-      },
-      {
-       "titre": "Die Stadt verändert sich mit der Uhrzeit und der Jahreszeit",
-       "texte": "Nachts leuchten die Fenster, die Glasfenster der Kathedrale und die Lampen der Corniche. Im Winter legt sich Schnee auf die Dächer."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_ville_haute_8430.webp",
-     "alt": "Zweimal der Bildschirm „Mon voyage“ an derselben Stelle, ganz oben auf der Karte. 1. Links ein Sommertag: die Oberstadt auf ihrem Felsen, mit der Place d’Armes und ihren Sonnenschirmen, dem Palast und seiner Fahne, der Kathedrale und dem Bock. Der Corniche-Weg folgt der Festungsmauer, und unten fließt die Alzette an der Abtei und den Häusern des Grund vorbei. 2. Rechts eine Winternacht: Schnee liegt auf den Dächern, die Fenster und die Lampen der Corniche leuchten.",
-     "legende": "Die Oberstadt, an einem Sommertag und in einer Winternacht."
-    }
-   ],
-   "image": "Screenshots/lux_ville_haute_8430.webp",
-   "image_alt": "Zweimal der Bildschirm „Mon voyage“ an derselben Stelle, ganz oben auf der Karte. 1. Links ein Sommertag: die Oberstadt auf ihrem Felsen, mit der Place d’Armes und ihren Sonnenschirmen, dem Palast und seiner Fahne, der Kathedrale und dem Bock. Der Corniche-Weg folgt der Festungsmauer, und unten fließt die Alzette an der Abtei und den Häusern des Grund vorbei. 2. Rechts eine Winternacht: Schnee liegt auf den Dächern, die Fenster und die Lampen der Corniche leuchten.",
-   "image_legende": "Die Oberstadt, an einem Sommertag und in einer Winternacht.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
   }
  ]
 }

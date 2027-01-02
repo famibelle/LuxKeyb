@@ -1,9 +1,45 @@
 {
  "genere_le": "2027-01-02",
- "derniere_version": "85.0.1",
+ "derniere_version": "85.0.2",
  "derniere_date": "2027-01-02",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "85.0.2",
+   "date": "2027-01-02",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "Les mots d'Ouerwuert se répondent aussi en allemand et en anglais",
+       "texte": "Une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans l'autre langue. C'était possible avec la traduction française, ça l'est maintenant quand l'application est en allemand ou en anglais."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Le bilan reste en place",
+       "texte": "À la fin d'une partie, la fenêtre des résultats ne s'élargit plus d'un coup pendant la pluie de confettis."
+      },
+      {
+       "titre": "Des traductions plus justes dans Ouerwuert et Wuertlück",
+       "texte": "Nous avons corrigé 67 traductions de phrases, surtout en anglais et en allemand. En anglais, « e schluetwäisst Hiem », une chemise blanche comme neige, était devenu une cravate en satin."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.0.2"
+  },
   {
    "version": "85.0.1",
    "date": "2027-01-02",
@@ -294,44 +330,6 @@
    "image_alt": "Animation de la carte du voyage, au même endroit, aux quatre saisons, quand on secoue le téléphone. 1. En haut à gauche, le printemps : les arbres roses et blancs lâchent leurs pétales, puis des fleurs s'ouvrent au bord du sentier. 2. En haut à droite, l'été : le vent éclaircit les arbres, des papillons jaunes en sortent. 3. En bas à gauche, l'automne : des feuilles dorées et rousses tourbillonnent, puis se posent. 4. En bas à droite, l'hiver : la neige glisse des arbres, puis revient.",
    "image_legende": "Une secousse, quatre saisons : pétales, papillons, feuilles et neige.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
-  },
-  {
-   "version": "84.3.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "La ville haute est sur la carte de votre voyage",
-       "texte": "Tout en haut, après la Rout Bréck, retrouvez la place d'Armes et ses terrasses, le palais grand-ducal et son drapeau qui flotte, la cathédrale et le rocher du Bock."
-      },
-      {
-       "titre": "Le chemin de la Corniche suit le rempart",
-       "texte": "Il domine toute la vallée. En bas, l'abbaye de Neimënster et les maisons du Grund bordent l'Alzette."
-      },
-      {
-       "titre": "La ville change avec l'heure et la saison",
-       "texte": "La nuit, les fenêtres, les vitraux de la cathédrale et les lampes de la Corniche s'allument. L'hiver, la neige se pose sur les toits."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_ville_haute_8430.webp",
-     "alt": "Deux fois l'écran « Mon voyage », au même endroit, tout en haut de la carte. 1. À gauche, un jour d'été : la ville haute sur son rocher, avec la place d'Armes et ses parasols, le palais et son drapeau, la cathédrale et le Bock. Le chemin de la Corniche suit le rempart, et l'Alzette coule en bas, près de l'abbaye et des maisons du Grund. 2. À droite, une nuit d'hiver : la neige est sur les toits, les fenêtres et les lampes de la Corniche sont allumées.",
-     "legende": "La ville haute, un jour d'été et une nuit d'hiver."
-    }
-   ],
-   "image": "Screenshots/lux_ville_haute_8430.webp",
-   "image_alt": "Deux fois l'écran « Mon voyage », au même endroit, tout en haut de la carte. 1. À gauche, un jour d'été : la ville haute sur son rocher, avec la place d'Armes et ses parasols, le palais et son drapeau, la cathédrale et le Bock. Le chemin de la Corniche suit le rempart, et l'Alzette coule en bas, près de l'abbaye et des maisons du Grund. 2. À droite, une nuit d'hiver : la neige est sur les toits, les fenêtres et les lampes de la Corniche sont allumées.",
-   "image_legende": "La ville haute, un jour d'été et une nuit d'hiver.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
   }
  ]
 }

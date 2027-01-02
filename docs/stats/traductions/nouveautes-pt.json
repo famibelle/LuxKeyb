@@ -7,6 +7,34 @@
     "Rapidité": "Rapidez",
     "Confidentialité": "Privacidade"
   },
+  "85.0.2": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Melhorias",
+        "points": [
+          {
+            "titre": "As palavras do Ouerwuert correspondem-se também em alemão e em inglês",
+            "texte": "Depois de encontrar a frase, toque numa palavra: a equivalente ilumina-se na outra língua. Já funcionava com a tradução francesa, e agora também funciona quando a aplicação está em alemão ou em inglês."
+          }
+        ]
+      },
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "O resultado fica no lugar",
+            "texte": "No fim de um jogo, a janela dos resultados já não muda de tamanho de repente durante a chuva de confetes."
+          },
+          {
+            "titre": "Traduções mais exatas no Ouerwuert e no Wuertlück",
+            "texte": "Corrigimos 67 traduções de frases, sobretudo em inglês e em alemão. Em inglês, «e schluetwäisst Hiem», uma camisa branca como a neve, tinha-se tornado uma gravata de cetim."
+          }
+        ]
+      }
+    ],
+    "images": []
+  },
   "85.0.1": {
     "intro": "",
     "sections": [

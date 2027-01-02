@@ -1,9 +1,45 @@
 {
  "genere_le": "2027-01-02",
- "derniere_version": "85.0.1",
+ "derniere_version": "85.0.2",
  "derniere_date": "2027-01-02",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "85.0.2",
+   "date": "2027-01-02",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Improvements",
+     "points": [
+      {
+       "titre": "Ouerwuert now matches words in English and German too",
+       "texte": "Once you have found the sentence, tap a word: its match lights up in the other language. This already worked with the French translation, and now it also works when the app is in English or German."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    },
+    {
+     "emoji": "🐛",
+     "titre": "Fixes",
+     "points": [
+      {
+       "titre": "The results stay put",
+       "texte": "At the end of a game, the results window no longer jumps in size while the confetti falls."
+      },
+      {
+       "titre": "More accurate translations in Ouerwuert and Wuertlück",
+       "texte": "We corrected 67 sentence translations, mostly in English and German. In English, “e schluetwäisst Hiem”, a snow-white shirt, had become a satin tie."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.0.2"
+  },
   {
    "version": "85.0.1",
    "date": "2027-01-02",
@@ -294,44 +330,6 @@
    "image_alt": "Animation of the journey map, at the same spot, in the four seasons, when you shake the phone. 1. Top left, spring: the pink and white trees drop their petals, then flowers open along the path. 2. Top right, summer: the wind lightens the trees and yellow butterflies come out. 3. Bottom left, autumn: golden and russet leaves swirl, then settle. 4. Bottom right, winter: the snow slides off the trees, then returns.",
    "image_legende": "One shake, four seasons: petals, butterflies, leaves and snow.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
-  },
-  {
-   "version": "84.3.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "New",
-     "points": [
-      {
-       "titre": "The upper town is on the map of your journey",
-       "texte": "At the very top, after the Rout Bréck, find the Place d’Armes and its café terraces, the Grand Ducal Palace with its flag flying, the cathedral and the Bock rock."
-      },
-      {
-       "titre": "The Corniche path follows the rampart",
-       "texte": "It overlooks the whole valley. Below, Neimënster Abbey and the houses of the Grund line the Alzette."
-      },
-      {
-       "titre": "The town changes with the hour and the season",
-       "texte": "At night, the windows, the stained glass of the cathedral and the lamps of the Corniche light up. In winter, snow settles on the roofs."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_ville_haute_8430.webp",
-     "alt": "The “Mon voyage” screen twice, at the same spot, at the very top of the map. 1. On the left, a summer day: the upper town on its rock, with the Place d’Armes and its parasols, the palace and its flag, the cathedral and the Bock. The Corniche path follows the rampart, and the Alzette flows below, near the abbey and the houses of the Grund. 2. On the right, a winter night: there is snow on the roofs, and the windows and the lamps of the Corniche are lit.",
-     "legende": "The upper town, on a summer day and on a winter night."
-    }
-   ],
-   "image": "Screenshots/lux_ville_haute_8430.webp",
-   "image_alt": "The “Mon voyage” screen twice, at the same spot, at the very top of the map. 1. On the left, a summer day: the upper town on its rock, with the Place d’Armes and its parasols, the palace and its flag, the cathedral and the Bock. The Corniche path follows the rampart, and the Alzette flows below, near the abbey and the houses of the Grund. 2. On the right, a winter night: there is snow on the roofs, and the windows and the lamps of the Corniche are lit.",
-   "image_legende": "The upper town, on a summer day and on a winter night.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
   }
  ]
 }
