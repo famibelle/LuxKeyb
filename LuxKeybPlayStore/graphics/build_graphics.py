@@ -68,6 +68,10 @@ lancement, clavier activé mais pas encore choisi : une fois le clavier choisi,
 l'application passe d'elle-même sur l'accueil « Haut » et l'ancien écran
 « 2/3 » n'existe plus.
 
+L'onglet Spiller (02) a été refait le 2 janvier 2027 sous la 85.0.1, sans
+émulateur : `CaptureSpillerTest` le fait dessiner par le vrai code de
+l'application (Robolectric), d'où l'absence de barre d'état.
+
 Les écrans du carnet (07, 18, 19) ont été refaits le 16 octobre 2026 sous la
 37.4.4 (plus la correction des piles de la boîte), dans les cinq langues, pour
 montrer les cartes à paysage, saisons et bordures : carnet de démonstration
@@ -176,7 +180,7 @@ LEGENDES = {
          "Touchez le micro et parlez : votre phrase s'écrit, avec la ponctuation."),
         ("Carnet", "Chaque mot appris devient une carte",
          "Sens, phrase d'exemple et traduction officielle, sur une carte à collectionner."),
-        ("Jeux", "Sept jeux pour élargir son vocabulaire",
+        ("Jeux", "Neuf jeux pour élargir son vocabulaire",
          "Tous les jeux versent leurs mots dans le même carnet, révisable à intervalle régulier."),
         ("Wierderbuch", "Un dictionnaire dans le clavier",
          "Un mot vous échappe ? Il le traduit dans les deux sens, même sans réseau."),
@@ -194,7 +198,7 @@ LEGENDES = {
          "Dréckt op de Mikro a schwätzt: Äre Saz schreift sech, mat der Punktuatioun."),
         ("Carnet", "All geléiert Wuert gëtt eng Kaart",
          "Bedeitung, Beispillsaz an offiziell Iwwersetzung, op enger Kaart zum Sammelen."),
-        ("Spiller", "Siwe Spiller fir méi Wierder ze kennen",
+        ("Spiller", "Néng Spiller fir méi Wierder ze kennen",
          "All Spiller fëllen deeselwechte Carnet, deen Dir regelméisseg widderhuele kënnt."),
         ("Wierderbuch", "En Dictionnaire an der Tastatur",
          "E Wuert fält Iech net an? Si iwwersetzt et an déi zwou Richtungen, och ouni Netz."),
@@ -212,7 +216,7 @@ LEGENDES = {
          "Mikro antippen und sprechen: Ihr Satz schreibt sich, mit Satzzeichen."),
         ("Sammlung", "Jedes gelernte Wort wird zur Karte",
          "Bedeutung, Beispielsatz und offizielle Übersetzung, auf einer Sammelkarte."),
-        ("Spiele", "Sieben Spiele für mehr Wortschatz",
+        ("Spiele", "Neun Spiele für mehr Wortschatz",
          "Alle Spiele füllen dieselbe Sammlung, die Sie regelmäßig wiederholen können."),
         ("Wierderbuch", "Ein Wörterbuch in der Tastatur",
          "Ein Wort fällt Ihnen nicht ein? Sie übersetzt es in beide Richtungen, auch ohne Netz."),
@@ -230,7 +234,7 @@ LEGENDES = {
          "Tap the mic and speak: your sentence writes itself, punctuation included."),
         ("Collection", "Every word you learn becomes a card",
          "Meaning, example sentence and official translation, on a card to collect."),
-        ("Games", "Seven games to grow your vocabulary",
+        ("Games", "Nine games to grow your vocabulary",
          "Every game adds its words to the same collection, ready for regular review."),
         ("Wierderbuch", "A dictionary inside the keyboard",
          "A word escapes you? It translates both ways, even offline."),
@@ -248,7 +252,7 @@ LEGENDES = {
          "Toque no microfone e fale: a sua frase escreve-se, com a pontuação."),
         ("Coleção", "Cada palavra aprendida torna-se uma carta",
          "Significado, frase de exemplo e tradução oficial, numa carta para colecionar."),
-        ("Jogos", "Sete jogos para alargar o vocabulário",
+        ("Jogos", "Nove jogos para alargar o vocabulário",
          "Todos os jogos juntam as palavras na mesma coleção, para rever regularmente."),
         ("Wierderbuch", "Um dicionário dentro do teclado",
          "Uma palavra foge-lhe? Ele traduz nos dois sentidos, mesmo sem rede."),
