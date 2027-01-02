@@ -179,6 +179,8 @@ internal class VilleHaute(
         if (abs(x - a) < 34f + r * 0.3f && y > 312f && y < 374f) return true
         // Une maison isolée garde son pré : un arbre à son pied la porterait.
         if (isolees.any { (_, px, py) -> abs(x - px) < 13f + r * 1.25f && y > py - 27f - r && y < py + 5f + r * 1.25f }) return true
+        // Le hameau a les arbres de ses jardins, et le quai reste ouvert sur l'eau.
+        if (quartierDuGrund.pre.any { (px, py) -> hypot(x - px, y - py) < PRE + r }) return true
         return quartierDuGrund.pieds.any { (px, py) -> abs(x - px) < 9f + r && y > py - 27f && y < py + 9f + r * .6f }
     }
 
@@ -208,8 +210,7 @@ internal class VilleHaute(
         bati(x, 352f, 42f, 13f, 13f, 0xFFF0DFC2.toInt(), 0xFF5A6672.toInt(), 71, 2, 9, 3, false)
         tour(x - 21f, 352f, 7f, 22f, 28f, 0xFFF0DFC2.toInt())
         c.restore()
-        rues(quartierDuGrund.ruelles, false)
-        quartierDuGrund.maisons.forEach { it.dessin() }
+        leGrund()
         vallee()
         // En haut.
         c.save()
@@ -420,13 +421,7 @@ internal class VilleHaute(
         semerLesPaves(rue)
         // Le muret du plateau, en amont du pont.
         tracer(amont, 0xFF857D72.toInt(), 2.4f); tracer(amont, 0xFFE4DCCF.toInt(), 1.5f)
-        // Le parapet : des pierres de couronnement, chacune avec son joint.
-        tracer(corniche, 0xFF857D72.toInt(), 3.2f)
-        lelong(corniche, 4f) { x, y, tx, ty, k ->
-            c.save(); c.translate(x, y); c.rotate(angle(tx, ty))
-            teinte(COURONNE[(alea(k, 882) * 2.99f).toInt()]); rect(-1.8f, -1.3f, 3.6f, 2.3f)
-            c.restore()
-        }
+        couronnement(corniche)
         lelong(corniche, 24f) { x, y, _, _, _ ->
             if (y > 345f) {
                 teinte(0xFF857D72.toInt()); c.drawCircle(x, y + .5f, 3.1f, plein)
@@ -506,7 +501,11 @@ internal class VilleHaute(
     /** Ce qui est debout se dessine du fond vers l'avant, par le pied. */
     private class Debout(val pied: Float, val dessin: () -> Unit)
 
-    private class Grund(val maisons: List<Debout>, val pieds: List<Pair<Float, Float>>, val ruelles: List<FloatArray>)
+    /** Le hameau du bord de l'eau. [pre] : les disques dont se fait son sol, en [sol]. */
+    private class Grund(
+        val debout: List<Debout>, val pieds: List<Pair<Float, Float>>, val quai: FloatArray,
+        val rues: List<FloatArray>, val pre: List<Pair<Float, Float>>, val sol: Path
+    )
 
     /** Le bord droit de ce qui se voit, moins un souffle. */
     private val vu = droite - 16f
@@ -585,54 +584,94 @@ internal class VilleHaute(
         sortBy { it.pied }
     }
 
-    /** Le Grund : des rues qui suivent l'Alzette, reliées par leurs bouts. */
+    /**
+     * Le Grund : un quai pavé le long de l'Alzette, ses maisons tournées vers
+     * l'eau, puis un second rang derrière les jardins. Une rue monte entre les deux.
+     */
     private val quartierDuGrund: Grund by lazy(LazyThreadSafetyMode.NONE) {
-        val maisons = ArrayList<Debout>()
+        val debout = ArrayList<Debout>()
         val pieds = ArrayList<Pair<Float, Float>>()
-        val lignes = ArrayList<List<Pair<Float, Float>>>()
-        val ruelles = ArrayList<FloatArray>()
-        val rang = Rang(maisons, 400)
-        // Ni sur la route, ni sous un nom de lieu, ni dans l'eau.
+        val rang = Rang(debout, 400)
+        val rive = FloatArray(14) { eauEn(400f + it * 12f) + 9f }
+        fun rive(y: Float): Float {
+            val t = ((y - 400f) / 12f).coerceIn(0f, 12.99f); val i = t.toInt()
+            return rive[i] + (rive[i + 1] - rive[i]) * (t - i)
+        }
+        fun ligne(q: List<Pair<Float, Float>>) = q.flatMap { listOf(it.first, it.second) }.toFloatArray()
+        // Là où l'Alzette se couche, sur une tablette, le second rang s'écarte d'autant.
+        val pente = (1..13).maxOf { rive[it] - rive[it - 1] } / 12f
+        val jardin = 22f + max(44f, pente * 38f)
+        // Le quai garde la même largeur de berge, que l'Alzette descende ou se couche.
+        fun berge(y: Float) = rive(y) - 9f + max(16f, 14f * hypot(1f, (rive(y + 6f) - rive(y - 6f)) / 12f))
+        val bord = (0..12).map { 418f + it * 11.5f }.map { berge(it) to it }
+            .filter { (x, y) -> x + 52f < route(y) }
+        val quai = bord.map { (x, y) -> x + 8.5f to y }
+        // La rue part du quai, à mi-hauteur, et monte vers le chemin.
+        val (rx, ry) = quai[quai.size / 2]
+        val fin = min(rx + jardin + 20f, route(ry - 12f) - 42f)
+        fun rue(x: Float) = ry - 12f * ((x - rx) / (fin - rx)).coerceIn(0f, 1f)
+        // Ni sur la route, ni sous un nom de lieu, ni dans l'eau, ni en travers de la rue.
         fun libre(x: Float, y: Float, l: Float): Boolean {
             val marge = l / 2 + if (y > 482f) 50f else 34f
             return !(y < 426f && x + l / 2 + 5f > route(NEIMENSTER) - 38f) &&
                 x + marge < route(y) && x + marge < route(y - 26f) &&
+                !(y > rue(x) - 3f && y < rue(x) + 19f) &&
                 !touche(x - l / 2, y - 4f, 5f) && !touche(x - l / 2, y - 24f, 5f)
         }
-        val rive = FloatArray(14) { eauEn(400f + it * 12f) + 9f }
-        // Là où l'Alzette se couche, sur une tablette, les rues s'écartent d'autant.
-        val ecart = max(33.5f, (1..13).maxOf { rive[it] - rive[it - 1] } / 12f * 30f)
-        var e = 23f
-        while (e < (largeur * .3f).coerceIn(119f, 260f)) {
-            val q = ArrayList<Float>()
-            var y = 408f - min(e, 118f) * .12f
-            while (y <= 556f - min(e, 118f) * .2f) {
-                q += rive[((y - 400f) / 12f).toInt().coerceIn(0, 13)] + e; q += y; y += 12f
-            }
-            val poses = ArrayList<Pair<Float, Float>>()
-            rang.file(q.toFloatArray(), 11f, poses, ::libre)
-            lignes += poses.map { it.first to it.second + 4f }
-            pieds += poses
-            e += ecart
-        }
-        lignes.removeAll { it.isEmpty() }
-        val travers = listOf(lignes.map { it.first() }, lignes.map { it.last() })
-        // Une ruelle s'interrompt plutôt que de passer dans la rivière.
-        for (ligne in lignes + travers) {
-            val q = ArrayList<Float>()
-            fun poser() { if (q.size >= 4) ruelles += q.toFloatArray(); q.clear() }
-            ligne.forEachIndexed { i, (x, y) ->
-                if (i > 0) {
-                    val (ax, ay) = ligne[i - 1]
-                    if (hypot(x - ax, y - ay) > ecart * 1.7f ||
-                        (0..8).any { touche(ax + (x - ax) * it / 8f, ay + (y - ay) * it / 8f, 9f) }
-                    ) poser()
+        rang.file(ligne(quai.map { (x, y) -> x + 14f to y - 3f }), 12f, pieds, ::libre)
+        rang.file(ligne((0..12).map { 418f + it * 11.5f }.map { rive(it) + jardin to it - 6f }), 11f, pieds, ::libre)
+        val montee = (0..6).map { rx + (fin - rx) * it / 6f }.map { it to rue(it) }
+        val rues = listOf(ligne(quai), ligne(montee)).map { lisse(it, false) }
+
+        // Le sol : des disques qui se fondent autour des maisons et de la rue.
+        val pre = ArrayList<Pair<Float, Float>>(); val sol = Path()
+        var y = 392f
+        while (y < 580f) {
+            var x = 20f
+            while (x < route(y) - 39f) {
+                val loin = (y < 412f && x + 12f > route(NEIMENSTER) - 40f) || (y in 496f..540f && x + 54f > route(y))
+                val pres = pieds.any { (px, py) -> hypot(px - x, (py - 6f - y) * 1.1f) < 24f } ||
+                    montee.any { (px, py) -> hypot(px - x, py - y) < 14f } ||
+                    (y in 424f..548f && x > berge(y) + 8f && x < rive(y) + jardin)
+                if (!loin && pres && !touche(x, y, PRE + 1f)) {
+                    pre += x to y; sol.addCircle(x, y, PRE, Path.Direction.CW)
                 }
-                q += x; q += y
+                x += 5f
             }
-            poser()
+            y += 5f
         }
-        Grund(maisons.sortedBy { it.pied }, pieds, ruelles.map { lisse(it, false) })
+        // Les arbres des jardins, à l'écart des portes et de la rue.
+        val arbres = ArrayList<Triple<Float, Float, Float>>()
+        for ((k, lieu) in pre.withIndex()) {
+            val (x, pied) = lieu
+            val r = 3.4f + alea(k, 899) * 2.2f
+            if (alea(k, 898) > .3f || arbres.any { hypot(it.first - x, it.second - pied) < 14f }) continue
+            if (pieds.any { (px, py) -> abs(px - x) < 9f + r && pied > py - 25f && pied < py + 6f + r * 1.6f }) continue
+            if (rues.any { q -> (q.indices step 2).any { hypot(q[it] - x, q[it + 1] - pied + r * .5f) < 7f + r } }) continue
+            arbres += Triple(x, pied, r)
+            debout += Debout(pied) { arbre(x, pied - r * .6f, r, k % 12) }
+        }
+        Grund(debout.sortedBy { it.pied }, pieds, lisse(ligne(bord), false), rues, pre, sol)
+    }
+
+    private fun leGrund() {
+        val g = quartierDuGrund
+        teinte(if (ete) 0xFFC9D3B4.toInt() else 0xFFE6E5DF.toInt()); c.drawPath(g.sol, plein)
+        rues(g.rues, false)
+        // Le mur du quai tombe d'aplomb vers l'eau, sous ses pierres de couronnement.
+        c.save(); c.translate(0f, 2.4f); tracer(g.quai, 0xFF857D72.toInt(), 3.2f); c.restore()
+        couronnement(g.quai)
+        g.debout.forEach { it.dessin() }
+    }
+
+    /** Un parapet vu de dessus : des pierres de couronnement, chacune avec son joint. */
+    private fun couronnement(q: FloatArray) {
+        tracer(q, 0xFF857D72.toInt(), 3.2f)
+        lelong(q, 4f) { x, y, tx, ty, k ->
+            c.save(); c.translate(x, y); c.rotate(angle(tx, ty))
+            teinte(COURONNE[(alea(k, 882) * 2.99f).toInt()]); rect(-1.8f, -1.3f, 3.6f, 2.3f)
+            c.restore()
+        }
     }
 
     /** Pose des maisons d'aplomb dont les pieds suivent une ligne. [num] : la graine de la première. */
@@ -924,6 +963,8 @@ internal class VilleHaute(
             .07f, 30f, .06f, 150f, .11f, 176f, .07f, 262f, .07f, 560f, .07f, 640f, .13f, 664f, .2f, 636f,
             .83f, 480f, .8f, 505f, .87f, 540f, .82f, 560f, .88f, 655f, .84f, 700f
         )
+        /** Le rayon des disques qui font le sol du hameau, en dp. */
+        private const val PRE = 11f
         private const val OMBRE = 0xFF3F2E14.toInt()
         private const val OR = 0xFFD9AE3C.toInt()
         private val DRAPEAU = intArrayOf(0xFFED2939.toInt(), 0xFFFFFFFF.toInt(), 0xFF00A1DE.toInt())
