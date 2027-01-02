@@ -7,6 +7,34 @@
     "Rapidité": "Speed",
     "Confidentialité": "Privacy"
   },
+  "85.0.2": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Ouerwuert now matches words in English and German too",
+            "texte": "Once you have found the sentence, tap a word: its match lights up in the other language. This already worked with the French translation, and now it also works when the app is in English or German."
+          }
+        ]
+      },
+      {
+        "titre": "Fixes",
+        "points": [
+          {
+            "titre": "The results stay put",
+            "texte": "At the end of a game, the results window no longer jumps in size while the confetti falls."
+          },
+          {
+            "titre": "More accurate translations in Ouerwuert and Wuertlück",
+            "texte": "We corrected 67 sentence translations, mostly in English and German. In English, “e schluetwäisst Hiem”, a snow-white shirt, had become a satin tie."
+          }
+        ]
+      }
+    ],
+    "images": []
+  },
   "85.0.1": {
     "intro": "",
     "sections": [
