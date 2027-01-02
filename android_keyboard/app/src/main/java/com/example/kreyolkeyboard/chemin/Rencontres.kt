@@ -67,6 +67,56 @@ internal object Rencontres {
             "heichuewen", "Schmelz", listOf(
                 "Damp", "Feier", "Äerz", "Aarbechter", "Hummer", "Helm", "Minett", "Hëtzt", "Schmadd", "Lokomotiv", "Fonken"
             )
+        ),
+        PENICHE(
+            "peniche", "Schëff", listOf(
+                "Anker", "Hafen", "Kapitän", "Kompass", "Passagéier", "Kran", "Mier", "Fändel", "Këscht", "Container"
+            )
+        ),
+        BATEAU(
+            "bateau", "Boot", listOf(
+                "Insel", "Fläsch", "Wand", "Fëscher", "Aangel", "Rudder", "Mier", "Mound", "Ufer"
+            )
+        ),
+        CASCADE(
+            "cascade", "Steen", listOf(
+                "Drëps", "Schatz", "Niwwel", "Moos", "Quell", "Prënz", "Dall", "Weier"
+            )
+        ),
+        MAISON(
+            "maison", "Haus", listOf(
+                "Daach", "Fënster", "Dier", "Kaz", "Maus", "Schaarschtech", "Kuch", "Noper", "Schlëssel", "Bett", "Gaart", "Kichen", "Geescht"
+            )
+        ),
+        BUSE(
+            "buse", "Aadler", listOf(
+                "Himmel", "Wollek", "Heck", "Fliger", "Draach", "Fieder", "Wand", "Feld", "Bierg"
+            )
+        ),
+        MARTIN(
+            "martin", "Vull", listOf(
+                "Fësch", "Nascht", "Baach", "Reen", "Fieder", "Aascht"
+            )
+        ),
+        DEMOISELLE(
+            "demoiselle", "Weier", listOf(
+                "Joffer", "Spann", "Netz", "Helikopter", "Fee", "Prinzessin", "Summer", "Märchen"
+            )
+        ),
+        PAPILLON(
+            "papillon", "Päiperlek", listOf(
+                "Raup", "Blumm", "Rous", "Kléi", "Wiss", "Gaart", "Hunneg", "Summer", "Faarf", "Kabes"
+            )
+        ),
+        HIRONDELLE(
+            "hirondelle", "Himmel", listOf(
+                "Wollek", "Reen", "Prabbeli", "Daach", "Auto", "Fliger", "Rees", "Koffer", "Süden", "Welt", "Nascht"
+            )
+        ),
+        LUCIOLE(
+            "luciole", "Nuecht", listOf(
+                "Stär", "Fliedermaus", "Kéiseker", "Luucht", "Mound", "Schof", "Schlof", "Dram", "Gaart", "Bett"
+            )
         )
     }
 

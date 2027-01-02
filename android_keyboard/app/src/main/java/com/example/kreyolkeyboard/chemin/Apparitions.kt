@@ -2,9 +2,7 @@ package com.example.kreyolkeyboard.chemin
 
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.RectF
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -21,7 +19,7 @@ import kotlin.math.sin
  * Tout se dessine debout, le pied en (0, 0), en dp, comme les maisons de la
  * carte. Rien ici n'est tiré au hasard à l'image.
  */
-internal class Apparitions(private val d: Float) {
+internal class Apparitions(private val d: Float) : Croquis() {
 
     enum class Sorte(val duree: Float) {
         // L'eau
@@ -32,10 +30,22 @@ internal class Apparitions(private val d: Float) {
         PIGEONS(6f), BALLON(8f), LUMIERE(5f), MUSIQUE(5f), ARTIFICE(7f),
         // Le haut fourneau
         OUVRIER(6f), COEUR(5f), CHALEUR(4.5f), ECLAIR(2.6f), VAPEUR(8f),
+        // La péniche, le bateau, la cascade
+        MATELOT(6f), LINGE(6f), MOUETTES(7f), VAGUE(4f), BALEINE(7.5f), PECHEUR(6f), BOUTEILLE(6.5f),
+        VOILE(5.5f), MONSTRE(7.5f), PIERRE(4f), TRESOR(6f), STALACTITES(5.5f), ARC_EN_CIEL(5.5f),
+        BROUILLARD(5.5f), PRINCE(7f),
+        // La maison, l'hirondelle, le ver luisant
+        CHAT(6.5f), FANTOME(6.5f), BONHOMME(7f), GATEAU(6f), MAISON_VOLANTE(8f), AUTO(6.5f),
+        PARAPLUIE(5.5f), MONDE(8f), HERISSON(6f), CHAUVE_SOURIS(6.5f), FILANTE(5.5f), MOUTONS(8.5f),
+        // La buse, le martin-pêcheur, la demoiselle, le machaon
+        LIEVRE(5f), AVION(7f), NUAGE(6f), DRAGON(8f), PLONGEON(5f), BULLES(6.5f), COLIBRI(7.5f),
+        ARAIGNEE(6.5f), HELICOPTERE(6.5f), FEE(8f), CHENILLE(7.2f), ABEILLE(6f), FLEURS(6f), ESSAIM(8f),
         // Partout
         NEIGE(6f), SOLEIL(4f),
         // Ce qui reste
-        CANARD(0f), NID(0f), ETOILE(0f), FLEUR(0f)
+        CANARD(0f), NID(0f), ETOILE(0f), FLEUR(0f),
+        FANION(0f), BOUEE(0f), GRENOUILLE(0f), CIGOGNE(0f), PLUME(0f),
+        PERCHOIR(0f), NENUPHAR(0f), ROSE(0f), FIL(0f), LANTERNE(0f)
     }
 
     private var sorte: Sorte? = null
@@ -49,16 +59,6 @@ internal class Apparitions(private val d: Float) {
 
     val enCours: Sorte? get() = sorte
 
-    private val plein = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val trait = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
-    }
-    private val forme = Path()
-    private val boite = RectF()
-    private lateinit var c: Canvas
-
     fun paraitre(s: Sorte, x: Float, y: Float) { sorte = s; this.x = x; this.y = y; age = 0f }
 
     fun avancer(dt: Float) {
@@ -66,28 +66,6 @@ internal class Apparitions(private val d: Float) {
         val s = sorte ?: return
         age += dt
         if (age > s.duree) sorte = null
-    }
-
-    // ---- Les outils
-
-    private fun hex(h: String) = Color.parseColor(h)
-    private fun fond(couleur: Int, alpha: Float = 1f) { plein.color = couleur; plein.alpha = (alpha.coerceIn(0f, 1f) * 255).toInt() }
-    private fun plume(couleur: Int, large: Float, alpha: Float = 1f) {
-        trait.color = couleur; trait.strokeWidth = large; trait.alpha = (alpha.coerceIn(0f, 1f) * 255).toInt()
-    }
-    private fun ovale(x: Float, y: Float, rx: Float, ry: Float) { boite.set(x - rx, y - ry, x + rx, y + ry); c.drawOval(boite, plein) }
-    private fun rect(x: Float, y: Float, l: Float, h: Float) = c.drawRect(x, y, x + l, y + h, plein)
-    private fun ligne(ax: Float, ay: Float, bx: Float, by: Float) = c.drawLine(ax, ay, bx, by, trait)
-    private fun poly(vararg q: Float) {
-        forme.rewind(); forme.moveTo(q[0], q[1])
-        for (i in 2 until q.size step 2) forme.lineTo(q[i], q[i + 1])
-        forme.close(); c.drawPath(forme, plein)
-    }
-    private fun rampe(t: Float, de: Float, a: Float) = ((t - de) / (a - de)).coerceIn(0f, 1f)
-    private fun tirer(i: Int, j: Int): Float {
-        var h = (i * 73856093) xor (j * 19349663)
-        h = h xor (h ushr 13); h *= 1274126177; h = h xor (h ushr 16)
-        return (h and 0xFFFF) / 65535f
     }
 
     // ---- Le dessin
@@ -98,6 +76,9 @@ internal class Apparitions(private val d: Float) {
         for ((s, ou) in marques) poser(s, ou.first, ou.second, temps, nuit)
         sorte?.let { poser(it, x, y, age, nuit) }
     }
+
+    /** Une marque qui voyage avec sa chose, peinte dans la couche de celle-ci. */
+    fun poserSeule(canvas: Canvas, s: Sorte, x: Float, y: Float, nuit: Boolean) { c = canvas; poser(s, x, y, temps, nuit) }
 
     private fun poser(s: Sorte, x: Float, y: Float, t: Float, nuit: Boolean) {
         plein.colorFilter = if (nuit && s !in LUMINEUSES) Nuit.filtre else null
@@ -136,6 +117,57 @@ internal class Apparitions(private val d: Float) {
             Sorte.NID -> nid(t)
             Sorte.ETOILE -> etoile(t)
             Sorte.FLEUR -> fleur(t)
+            Sorte.MATELOT -> matelot(t, f)
+            Sorte.LINGE -> linge(t, f)
+            Sorte.MOUETTES -> mouettes(t, f)
+            Sorte.VAGUE -> vague(t, f)
+            Sorte.BALEINE -> baleine(t, f)
+            Sorte.PECHEUR -> pecheur(t, f)
+            Sorte.BOUTEILLE -> bouteille(t, f)
+            Sorte.VOILE -> voile(t, f)
+            Sorte.MONSTRE -> monstre(t, f)
+            Sorte.PIERRE -> pierre(t, f)
+            Sorte.TRESOR -> tresor(t, f)
+            Sorte.STALACTITES -> stalactites(t, f)
+            Sorte.ARC_EN_CIEL -> arcEnCiel(t, f)
+            Sorte.BROUILLARD -> brouillard(t, f)
+            Sorte.PRINCE -> prince(t, f)
+            Sorte.CHAT -> chat(t, f)
+            Sorte.FANTOME -> fantome(t, f)
+            Sorte.BONHOMME -> bonhomme(t, f)
+            Sorte.GATEAU -> gateau(t, f)
+            Sorte.MAISON_VOLANTE -> maisonVolante(t, f)
+            Sorte.AUTO -> auto(t, f)
+            Sorte.PARAPLUIE -> parapluie(t, f)
+            Sorte.MONDE -> monde(t, f)
+            Sorte.HERISSON -> herisson(t, f)
+            Sorte.CHAUVE_SOURIS -> chauveSouris(t, f)
+            Sorte.FILANTE -> filante(t, f)
+            Sorte.MOUTONS -> moutons(t, f)
+            Sorte.LIEVRE -> lievre(t, f)
+            Sorte.AVION -> avion(t, f)
+            Sorte.NUAGE -> nuage(t, f)
+            Sorte.DRAGON -> dragon(t, f)
+            Sorte.PLONGEON -> plongeon(t, f)
+            Sorte.BULLES -> bulles(t, f)
+            Sorte.COLIBRI -> colibri(t, f)
+            Sorte.ARAIGNEE -> araignee(t, f)
+            Sorte.HELICOPTERE -> helicoptere(t, f)
+            Sorte.FEE -> fee(t, f)
+            Sorte.CHENILLE -> chenille(t, f)
+            Sorte.ABEILLE -> abeille(t, f)
+            Sorte.FLEURS -> fleurs(t, f)
+            Sorte.ESSAIM -> essaim(t, f)
+            Sorte.FANION -> fanion(t)
+            Sorte.BOUEE -> bouee(t)
+            Sorte.GRENOUILLE -> grenouille(t)
+            Sorte.CIGOGNE -> cigogne(t)
+            Sorte.PLUME -> penne(t)
+            Sorte.PERCHOIR -> perchoir(t)
+            Sorte.NENUPHAR -> nenuphar(t)
+            Sorte.ROSE -> rose(t)
+            Sorte.FIL -> fil(t)
+            Sorte.LANTERNE -> lanterne(t, nuit)
         }
         c.restore()
     }
@@ -321,14 +353,6 @@ internal class Apparitions(private val d: Float) {
             forme.rewind(); forme.moveTo(px - 16f, py); forme.quadTo(px - 4f, py - 4f, px + 6f, py); forme.quadTo(px + 12f, py + 3f, px + 9f, py - 3f)
             c.drawPath(forme, trait)
         }
-    }
-
-    private fun oiseau(px: Float, py: Float, e: Float, bat: Float, couleur: Int, alpha: Float) {
-        plume(couleur, 1.5f, alpha)
-        forme.rewind()
-        forme.moveTo(px - 4.4f * e, py - 2.6f * bat * e); forme.quadTo(px - 2f * e, py - 1.8f * e, px, py)
-        forme.quadTo(px + 2f * e, py - 1.8f * e, px + 4.4f * e, py - 2.6f * bat * e)
-        c.drawPath(forme, trait)
     }
 
     /** Ce n'étaient pas des feuilles : l'arbre entier s'envole. */
@@ -569,10 +593,12 @@ internal class Apparitions(private val d: Float) {
 
     private companion object {
         /** Ce qui occupe déjà le ciel, ou court d'un bord à l'autre ; le reste grandit, pour se voir sous un doigt. */
-        val GRANDES = setOf(Sorte.BALLON, Sorte.ARTIFICE, Sorte.PIGEONS, Sorte.VAPEUR, Sorte.ENVOL, Sorte.VENT, Sorte.PLUIE, Sorte.NEIGE, Sorte.ETOILE, Sorte.ECLAIR)
+        val GRANDES = setOf(Sorte.BALLON, Sorte.ARTIFICE, Sorte.PIGEONS, Sorte.VAPEUR, Sorte.ENVOL, Sorte.VENT, Sorte.PLUIE, Sorte.NEIGE, Sorte.ETOILE, Sorte.ECLAIR,
+            Sorte.MOUETTES, Sorte.AVION, Sorte.DRAGON, Sorte.ESSAIM, Sorte.NUAGE, Sorte.MAISON_VOLANTE, Sorte.FILANTE, Sorte.FANION)
 
         val LUMINEUSES = setOf(
-            Sorte.LUNE, Sorte.LUMIERE, Sorte.ARTIFICE, Sorte.CHALEUR, Sorte.ECLAIR, Sorte.ETOILE, Sorte.SOLEIL, Sorte.MUSIQUE
+            Sorte.LUNE, Sorte.LUMIERE, Sorte.ARTIFICE, Sorte.CHALEUR, Sorte.ECLAIR, Sorte.ETOILE, Sorte.SOLEIL, Sorte.MUSIQUE,
+            Sorte.FILANTE, Sorte.FANTOME, Sorte.MOUTONS
         )
     }
 }

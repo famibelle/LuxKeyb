@@ -35,7 +35,9 @@ internal class Paroles(
     val histoire: List<Ligne>,
     /** Les lettres de trop, quand on épelle sans aide. */
     val leurres: String,
-    val merveille: Ligne
+    val merveille: Ligne,
+    /** L'image de ce qu'on épelle sans aide, quand ce n'est pas la chose elle-même. */
+    val enigme: String = image
 ) {
     /** Du luxembourgeois, et son sens. */
     class Ligne(val lb: String, val sens: String) {
@@ -64,6 +66,16 @@ internal class Paroles(
             Rencontres.Objet.ARBRE -> ARBRE
             Rencontres.Objet.TUERM -> TUERM
             Rencontres.Objet.HEICHUEWEN -> HEICHUEWEN
+            Rencontres.Objet.PENICHE -> ParolesDuVoyage.PENICHE
+            Rencontres.Objet.BATEAU -> ParolesDuVoyage.BATEAU
+            Rencontres.Objet.CASCADE -> ParolesDuVoyage.CASCADE
+            Rencontres.Objet.MAISON -> ParolesDuVoyage.MAISON
+            Rencontres.Objet.BUSE -> ParolesDuVoyage.BUSE
+            Rencontres.Objet.MARTIN -> ParolesDuVoyage.MARTIN
+            Rencontres.Objet.DEMOISELLE -> ParolesDuVoyage.DEMOISELLE
+            Rencontres.Objet.PAPILLON -> ParolesDuVoyage.PAPILLON
+            Rencontres.Objet.HIRONDELLE -> ParolesDuVoyage.HIRONDELLE
+            Rencontres.Objet.LUCIOLE -> ParolesDuVoyage.LUCIOLE
         }
 
         private val NUIT = Ligne("d’Nuecht", "nuit|Nacht|night|noite")
@@ -119,6 +131,7 @@ internal class Paroles(
 
         private val EAU = Paroles(
             image = "💧",
+            enigme = "🐟",
             mot = Ligne("d’Waasser", "eau|Wasser|water|água"),
             phrase = Ligne(
                 "D’Waasser ass esou kloer, datt ee bis op de Buedem gesäit.",
@@ -176,6 +189,7 @@ internal class Paroles(
 
         private val ARBRE = Paroles(
             image = "🌳",
+            enigme = "🦊",
             mot = Ligne("de Bam", "arbre|Baum|tree|árvore"),
             phrase = Ligne(
                 "Dëse Bam ass méi ewéi honnert Joer al.",
@@ -293,6 +307,7 @@ internal class Paroles(
 
         private val HEICHUEWEN = Paroles(
             image = "🏭",
+            enigme = "🔥",
             mot = Ligne("den Héichuewen", "haut-fourneau|Hochofen|blast furnace|alto-forno"),
             phrase = Ligne(
                 "Mäi Papp huet 40 Joer laang op der Schmelz geschafft.",

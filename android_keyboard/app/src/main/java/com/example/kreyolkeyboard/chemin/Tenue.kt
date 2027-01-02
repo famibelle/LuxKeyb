@@ -50,6 +50,8 @@ internal class Tenue(
         carte.surLacher = ::lacher
         vie.surToucher = ::ranger
         vie.tram.fanion = Rencontres.marque(ctx, Rencontres.Objet.TRAM)
+        vie.pavois = Rencontres.marque(ctx, Rencontres.Objet.PENICHE)
+        vie.bouee = Rencontres.marque(ctx, Rencontres.Objet.BATEAU)
         carte.post { poserLesMarques() }
     }
 
@@ -88,6 +90,46 @@ internal class Tenue(
             Apparitions.Sorte.OUVRIER, Apparitions.Sorte.COEUR, Apparitions.Sorte.FLEUR, Apparitions.Sorte.CHALEUR,
             Apparitions.Sorte.NEIGE, Apparitions.Sorte.SOLEIL, Apparitions.Sorte.ECLAIR, Apparitions.Sorte.VAPEUR
         )
+        Rencontres.Objet.PENICHE -> Sortes(
+            Apparitions.Sorte.MATELOT, Apparitions.Sorte.LINGE, Apparitions.Sorte.FANION, Apparitions.Sorte.LUMIERE,
+            Apparitions.Sorte.NEIGE, Apparitions.Sorte.MOUETTES, Apparitions.Sorte.VAGUE, Apparitions.Sorte.BALEINE
+        )
+        Rencontres.Objet.BATEAU -> Sortes(
+            Apparitions.Sorte.PECHEUR, Apparitions.Sorte.BOUTEILLE, Apparitions.Sorte.BOUEE, Apparitions.Sorte.LUNE,
+            Apparitions.Sorte.GLACE, Apparitions.Sorte.SOLEIL, Apparitions.Sorte.VOILE, Apparitions.Sorte.MONSTRE
+        )
+        Rencontres.Objet.CASCADE -> Sortes(
+            Apparitions.Sorte.PIERRE, Apparitions.Sorte.TRESOR, Apparitions.Sorte.GRENOUILLE, Apparitions.Sorte.LUNE,
+            Apparitions.Sorte.STALACTITES, Apparitions.Sorte.ARC_EN_CIEL, Apparitions.Sorte.BROUILLARD, Apparitions.Sorte.PRINCE
+        )
+        Rencontres.Objet.MAISON -> Sortes(
+            Apparitions.Sorte.CHAT, Apparitions.Sorte.FANTOME, Apparitions.Sorte.CIGOGNE, Apparitions.Sorte.LUMIERE,
+            Apparitions.Sorte.BONHOMME, Apparitions.Sorte.SOLEIL, Apparitions.Sorte.GATEAU, Apparitions.Sorte.MAISON_VOLANTE
+        )
+        Rencontres.Objet.BUSE -> Sortes(
+            Apparitions.Sorte.LIEVRE, Apparitions.Sorte.AVION, Apparitions.Sorte.PLUME, Apparitions.Sorte.LUNE,
+            Apparitions.Sorte.NEIGE, Apparitions.Sorte.NUAGE, Apparitions.Sorte.VENT, Apparitions.Sorte.DRAGON
+        )
+        Rencontres.Objet.MARTIN -> Sortes(
+            Apparitions.Sorte.PLONGEON, Apparitions.Sorte.BULLES, Apparitions.Sorte.PERCHOIR, Apparitions.Sorte.LUNE,
+            Apparitions.Sorte.GLACE, Apparitions.Sorte.SOLEIL, Apparitions.Sorte.MUSIQUE, Apparitions.Sorte.COLIBRI
+        )
+        Rencontres.Objet.DEMOISELLE -> Sortes(
+            Apparitions.Sorte.ARAIGNEE, Apparitions.Sorte.HELICOPTERE, Apparitions.Sorte.NENUPHAR, Apparitions.Sorte.LUNE,
+            Apparitions.Sorte.GLACE, Apparitions.Sorte.SOLEIL, Apparitions.Sorte.VENT, Apparitions.Sorte.FEE
+        )
+        Rencontres.Objet.PAPILLON -> Sortes(
+            Apparitions.Sorte.CHENILLE, Apparitions.Sorte.ABEILLE, Apparitions.Sorte.ROSE, Apparitions.Sorte.LUNE,
+            Apparitions.Sorte.NEIGE, Apparitions.Sorte.SOLEIL, Apparitions.Sorte.FLEURS, Apparitions.Sorte.ESSAIM
+        )
+        Rencontres.Objet.HIRONDELLE -> Sortes(
+            Apparitions.Sorte.AUTO, Apparitions.Sorte.PARAPLUIE, Apparitions.Sorte.FIL, Apparitions.Sorte.LUNE,
+            Apparitions.Sorte.NEIGE, Apparitions.Sorte.NUAGE, Apparitions.Sorte.PLUIE, Apparitions.Sorte.MONDE
+        )
+        Rencontres.Objet.LUCIOLE -> Sortes(
+            Apparitions.Sorte.HERISSON, Apparitions.Sorte.CHAUVE_SOURIS, Apparitions.Sorte.LANTERNE, Apparitions.Sorte.FILANTE,
+            Apparitions.Sorte.NEIGE, Apparitions.Sorte.SOLEIL, Apparitions.Sorte.LUMIERE, Apparitions.Sorte.MOUTONS
+        )
     }
 
     private var tenu = Rencontres.Objet.TRAM
@@ -111,7 +153,7 @@ internal class Tenue(
         gagnee = if (scenario != null) null else Rencontres.carte(ctx, o, r) { Carnet.contient(ctx, it) }
         tenu = o
         vie.ancre(o, x, y).let { ancreX = it.first; ancreY = it.second }
-        vie.tram.retenu = o == Rencontres.Objet.TRAM
+        vie.retenir(o, x, y)
         Tact.jouer(cadre, Tact.Motif.ETIQUETTE)
         val p = Pancarte(ctx, vie.nuit)
         pancarte = p
@@ -164,11 +206,21 @@ internal class Tenue(
             Rencontres.Scene.IMPREVU -> { p.dire(dit.imprevu); paraitre(s?.imprevu, Tram.Spectacle.CHAT) }
             Rencontres.Scene.MARQUE -> {
                 p.dire(dit.marque)
-                if (s == null) vie.tram.fanion = true else {
-                    // Au pied du fourneau, la fleur pousse à côté, non devant.
-                    val mx = if (o == Rencontres.Objet.HEICHUEWEN) ancreX + 17f * d else ancreX
-                    Rencontres.marquer(ctx, o, mx / carte.width, ancreY / carte.height)
-                    vie.apparitions.marques[s.marque] = mx to ancreY
+                when (o) {
+                    Rencontres.Objet.TRAM -> vie.tram.fanion = true
+                    Rencontres.Objet.PENICHE -> vie.pavois = true
+                    Rencontres.Objet.BATEAU -> vie.bouee = true
+                    else -> {
+                        val (mx, my) = when (o) {
+                            Rencontres.Objet.EAU, Rencontres.Objet.ARBRE, Rencontres.Objet.TUERM, Rencontres.Objet.MAISON -> ancreX to ancreY
+                            // Au pied du fourneau, la fleur pousse à côté, non devant.
+                            Rencontres.Objet.HEICHUEWEN -> ancreX + 17f * d to ancreY
+                            Rencontres.Objet.CASCADE -> vie.placeLibre(o, ancreX + 24f * d, ancreY + 12f * d)
+                            else -> vie.placeLibre(o, ancreX, ancreY + 22f * d)
+                        }
+                        Rencontres.marquer(ctx, o, mx / carte.width, my / carte.height)
+                        vie.apparitions.marques[s!!.marque] = mx to my
+                    }
                 }
             }
             Rencontres.Scene.LETTRES -> { p.dire("", dit.lettres.en(langue)); epeler(dit.lettres.lb, dit.lettres.lb) }
@@ -196,7 +248,7 @@ internal class Tenue(
                 glisser(x, y)
             }
             Rencontres.Scene.HISTOIRE -> raconter(p, dit.histoire, 0)
-            Rencontres.Scene.SANS_AIDE -> { p.dire("", dit.image); epeler(dit.lettres.lb, dit.lettres.lb + dit.leurres) }
+            Rencontres.Scene.SANS_AIDE -> { p.dire("", dit.enigme); epeler(dit.lettres.lb, dit.lettres.lb + dit.leurres) }
             Rencontres.Scene.MERVEILLE -> {
                 p.dire(dit.merveille)
                 if (s == null) vie.tram.redevenirAncien() else paraitre(s.merveille, null)
@@ -214,6 +266,13 @@ internal class Tenue(
             Rencontres.Objet.ARBRE -> { vie.touchers.foret(carte, ancreX, ancreY, vie.nuit); Tact.jouer(cadre, Tact.Motif.FORET) }
             Rencontres.Objet.TUERM -> { vie.touchers.sonner(carte); Tact.jouer(cadre, Tact.Motif.CLOCHES) }
             Rencontres.Objet.HEICHUEWEN -> { vie.rallumer(); Tact.jouer(cadre, Tact.Motif.FOURNEAU) }
+            Rencontres.Objet.PENICHE -> { vie.corner(true); Tact.jouer(cadre, Tact.Motif.CORNE) }
+            Rencontres.Objet.BATEAU -> { vie.corner(false); Tact.jouer(cadre, Tact.Motif.CORNE) }
+            Rencontres.Objet.CASCADE -> { vie.gonfler(); Tact.jouer(cadre, Tact.Motif.CASCADE) }
+            Rencontres.Objet.MAISON -> { vie.touchers.edifice(carte, ancreX, ancreY + 4f * d); Tact.jouer(cadre, Tact.Motif.MAISON) }
+            Rencontres.Objet.LUCIOLE -> Tact.jouer(cadre, Tact.Motif.LUEUR)
+            Rencontres.Objet.BUSE, Rencontres.Objet.MARTIN, Rencontres.Objet.DEMOISELLE,
+            Rencontres.Objet.PAPILLON, Rencontres.Objet.HIRONDELLE -> Tact.jouer(cadre, Tact.Motif.AILES)
             Rencontres.Objet.TRAM -> Unit
         }
     }
@@ -260,6 +319,12 @@ internal class Tenue(
     private fun glisser(x: Float, y: Float) {
         if (!conduite) return
         if (tenu == Rencontres.Objet.TRAM) { vie.tram.cible = vie.tram.placeDe(carte.rails, x, y); return }
+        when (tenu) {
+            Rencontres.Objet.EAU, Rencontres.Objet.ARBRE, Rencontres.Objet.TUERM, Rencontres.Objet.HEICHUEWEN,
+            Rencontres.Objet.CASCADE, Rencontres.Objet.MAISON -> Unit
+            // Bêtes et bateaux suivent le doigt.
+            else -> vie.mener(x, y)
+        }
         // Le doigt trace : à chaque pas, la chose qu'il frôle répond.
         if (hypot(x - traceX, y - traceY) < 22f * d) return
         traceX = x
@@ -268,9 +333,15 @@ internal class Tenue(
             Rencontres.Objet.EAU -> vie.touchers.eau(carte, x, y)
             Rencontres.Objet.ARBRE -> vie.touchers.foret(carte, x, y, vie.nuit)
             Rencontres.Objet.TUERM -> vie.touchers.sonner(carte)
-            else -> vie.rallumer()
+            Rencontres.Objet.HEICHUEWEN -> vie.rallumer()
+            Rencontres.Objet.CASCADE -> { vie.gonfler(); vie.touchers.eau(carte, x, y) }
+            Rencontres.Objet.MAISON -> vie.touchers.edifice(carte, x, y)
+            else -> Unit
         }
-        Tact.jouer(cadre, if (tenu == Rencontres.Objet.EAU) Tact.Motif.EAU else Tact.Motif.MAISON)
+        Tact.jouer(cadre, when (tenu) {
+            Rencontres.Objet.EAU, Rencontres.Objet.PENICHE, Rencontres.Objet.BATEAU, Rencontres.Objet.CASCADE -> Tact.Motif.EAU
+            else -> Tact.Motif.MAISON
+        })
     }
 
     private fun lacher() {
@@ -295,7 +366,7 @@ internal class Tenue(
         pancarte = null
         conduite = false
         vie.tram.cible = null
-        vie.tram.retenu = false
+        vie.relacher()
         cadre.removeView(p)
         gagnee?.let { gagnee = null; offrir(it) }
     }
