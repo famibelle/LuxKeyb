@@ -13,14 +13,13 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### ✨ Nouveautés
 
-- **Une goutte pour chaque mot trouvé, dans tous les jeux** : une goutte bleue quitte le mot et tombe dans le petit tube, en haut de l'écran. Le bleu clair montre les points que vous aurez en finissant la partie. Dans Wuertlück, Zuelwuert et Ouerwuert, il faut trouver du premier coup.
+- **Une goutte pour chaque mot trouvé, dans tous les jeux** : une goutte bleue quitte le mot et tombe dans le petit tube, en haut de l'écran. Le bleu clair montre les points que vous aurez en finissant la partie. Dans Wuertlück, Zuelwuert et Ouerwuert, la goutte ne part que si vous trouvez du premier coup.
 - **Vos points se comptent goutte à goutte** : à la fin de chaque partie, ils tombent un à un dans la jauge, et vous lisez combien il en manque avant votre prochaine carte rare.
-- **Ouerwuert vous montre qui dit quoi** : une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans la traduction. Touchez un mot français, et le mot luxembourgeois s'éclaire à son tour. Les mots se répondent quand l'application est en français, en luxembourgeois ou en portugais.
+- **Touchez un mot, sa traduction s'éclaire** : une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans la traduction. Touchez un mot français, et le mot luxembourgeois s'éclaire à son tour. Les mots se répondent quand l'application est en français, en luxembourgeois ou en portugais.
 - **Ouerwuert s'adapte à votre niveau** : en Facile, lisez les mots et affichez la traduction avant de jouer. En Normal, les mots apparaissent quand la voix commence. En Difficile, un mot de plus se glisse parmi les autres : à vous de ne pas le poser.
 
 ### ✨ Améliorations
 
-- **Une goutte qu'on ne peut plus manquer** : plus grande, elle se pose un instant sur le mot avant de s'envoler vers le tube.
 - **Une carte partagée arrive bien présentée** : votre e-mail a déjà son objet, « Ma carte luxembourgeoise : weiderhin », et l'image porte le nom du mot.
 - **Un lien court pour inviter vos proches** : l'adresse luxkeyb.lu/carte mène droit au clavier sur Google Play.
 - **Un voyage plus doux pour commencer** : Kräizwuert, où l'on écrit les mots de mémoire, n'arrive plus qu'au niveau 23 du voyage. Le niveau 2 est maintenant une partie de Wuertplaz, qui se joue sans connaître un mot de luxembourgeois.

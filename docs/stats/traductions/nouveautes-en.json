@@ -15,14 +15,14 @@
         "points": [
           {
             "titre": "A drop for every word you find, in every game",
-            "texte": "A blue drop leaves the word and falls into the small tube at the top of the screen. The light blue shows the points you will earn by finishing the game. In Wuertlück, Zuelwuert and Ouerwuert, you need to get it right first time."
+            "texte": "A blue drop leaves the word and falls into the small tube at the top of the screen. The light blue shows the points you will earn by finishing the game. In Wuertlück, Zuelwuert and Ouerwuert, the drop only falls if you get it right first time."
           },
           {
             "titre": "Your points are counted drop by drop",
             "texte": "At the end of every game, they fall into the gauge one by one, and you can read how many are still missing before your next rare card."
           },
           {
-            "titre": "Ouerwuert shows you which word is which",
+            "titre": "Tap a word and its translation lights up",
             "texte": "Once you have found the sentence, tap a word: its match lights up in the French translation, and the other way round. This works when the app is in French, Luxembourgish or Portuguese."
           },
           {
@@ -34,10 +34,6 @@
       {
         "titre": "Improvements",
         "points": [
-          {
-            "titre": "A drop you can't miss",
-            "texte": "It is bigger, and rests on the word for a moment before flying to the tube."
-          },
           {
             "titre": "A shared card arrives nicely presented",
             "texte": "Your email already has its subject, “My Luxembourgish card: weiderhin”, and the picture is named after the word."
@@ -64,7 +60,7 @@
           },
           {
             "titre": "The next sentence comes by itself",
-            "texte": "After you find a sentence in Ouerwuert, you have 20 seconds to read it again. Listening to it again restarts the count."
+            "texte": "After you find a sentence in Ouerwuert, you have 20 seconds to read it again. Tapping a word or listening to the sentence again restarts the count."
           },
           {
             "titre": "In Wuertmix, you can drag the letters too",

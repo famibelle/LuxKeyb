@@ -15,14 +15,14 @@
         "points": [
           {
             "titre": "Ein Tropfen für jedes gefundene Wort, in allen Spielen",
-            "texte": "Ein blauer Tropfen löst sich vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden. In Wuertlück, Zuelwuert und Ouerwuert zählt der erste Versuch."
+            "texte": "Ein blauer Tropfen löst sich vom Wort und fällt in das kleine Rohr oben auf dem Bildschirm. Das helle Blau zeigt die Punkte, die Sie bekommen, wenn Sie das Spiel beenden. In Wuertlück, Zuelwuert und Ouerwuert löst sich der Tropfen nur, wenn Sie es beim ersten Versuch schaffen."
           },
           {
             "titre": "Ihre Punkte werden Tropfen für Tropfen gezählt",
             "texte": "Am Ende jedes Spiels fallen sie einzeln in die Anzeige, und Sie lesen, wie viele noch bis zu Ihrer nächsten seltenen Karte fehlen."
           },
           {
-            "titre": "Ouerwuert zeigt, welches Wort was bedeutet",
+            "titre": "Tippen Sie auf ein Wort, und seine Übersetzung leuchtet auf",
             "texte": "Haben Sie den Satz gefunden, tippen Sie auf ein Wort: Seine Entsprechung leuchtet in der französischen Übersetzung auf, und umgekehrt. Das geht, wenn die App auf Französisch, Luxemburgisch oder Portugiesisch eingestellt ist."
           },
           {
@@ -34,10 +34,6 @@
       {
         "titre": "Verbesserungen",
         "points": [
-          {
-            "titre": "Ein Tropfen, der ins Auge fällt",
-            "texte": "Er ist größer und ruht einen Moment auf dem Wort, bevor er zum Rohr fliegt."
-          },
           {
             "titre": "Eine geteilte Karte kommt schön an",
             "texte": "Ihre E-Mail hat schon ihren Betreff, „Meine luxemburgische Karte: weiderhin“, und das Bild trägt den Namen des Wortes."
@@ -64,7 +60,7 @@
           },
           {
             "titre": "Der nächste Satz kommt von selbst",
-            "texte": "Nach einem gefundenen Satz in Ouerwuert haben Sie 20 Sekunden, um ihn noch einmal zu lesen. Wenn Sie ihn erneut anhören, beginnt die Zeit von vorn."
+            "texte": "Nach einem gefundenen Satz in Ouerwuert haben Sie 20 Sekunden, um ihn noch einmal zu lesen. Wenn Sie ein Wort antippen oder den Satz erneut anhören, beginnt die Zeit von vorn."
           },
           {
             "titre": "In Wuertmix lassen sich die Buchstaben auch ziehen",

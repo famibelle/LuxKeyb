@@ -15,14 +15,14 @@
      "points": [
       {
        "titre": "Une goutte pour chaque mot trouvé, dans tous les jeux",
-       "texte": "Une goutte bleue quitte le mot et tombe dans le petit tube, en haut de l'écran. Le bleu clair montre les points que vous aurez en finissant la partie. Dans Wuertlück, Zuelwuert et Ouerwuert, il faut trouver du premier coup."
+       "texte": "Une goutte bleue quitte le mot et tombe dans le petit tube, en haut de l'écran. Le bleu clair montre les points que vous aurez en finissant la partie. Dans Wuertlück, Zuelwuert et Ouerwuert, la goutte ne part que si vous trouvez du premier coup."
       },
       {
        "titre": "Vos points se comptent goutte à goutte",
        "texte": "À la fin de chaque partie, ils tombent un à un dans la jauge, et vous lisez combien il en manque avant votre prochaine carte rare."
       },
       {
-       "titre": "Ouerwuert vous montre qui dit quoi",
+       "titre": "Touchez un mot, sa traduction s'éclaire",
        "texte": "Une fois la phrase trouvée, touchez un mot : son équivalent s'éclaire dans la traduction. Touchez un mot français, et le mot luxembourgeois s'éclaire à son tour. Les mots se répondent quand l'application est en français, en luxembourgeois ou en portugais."
       },
       {
@@ -37,10 +37,6 @@
      "emoji": "✨",
      "titre": "Améliorations",
      "points": [
-      {
-       "titre": "Une goutte qu'on ne peut plus manquer",
-       "texte": "Plus grande, elle se pose un instant sur le mot avant de s'envoler vers le tube."
-      },
       {
        "titre": "Une carte partagée arrive bien présentée",
        "texte": "Votre e-mail a déjà son objet, « Ma carte luxembourgeoise : weiderhin », et l'image porte le nom du mot."

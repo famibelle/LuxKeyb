@@ -15,14 +15,14 @@
         "points": [
           {
             "titre": "Uma gota por cada palavra encontrada, em todos os jogos",
-            "texte": "Uma gota azul sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo. No Wuertlück, no Zuelwuert e no Ouerwuert, é preciso acertar à primeira."
+            "texte": "Uma gota azul sai da palavra e cai no pequeno tubo no topo do ecrã. O azul-claro mostra os pontos que vai ganhar se terminar o jogo. No Wuertlück, no Zuelwuert e no Ouerwuert, a gota só cai se acertar à primeira."
           },
           {
             "titre": "Os seus pontos contam-se gota a gota",
             "texte": "No fim de cada jogo, caem um a um na barra, e pode ler quantos faltam para a sua próxima carta rara."
           },
           {
-            "titre": "O Ouerwuert mostra que palavra diz o quê",
+            "titre": "Toque numa palavra e a tradução ilumina-se",
             "texte": "Depois de encontrar a frase, toque numa palavra: a equivalente ilumina-se na tradução francesa, e vice-versa. Funciona quando a aplicação está em francês, luxemburguês ou português."
           },
           {
@@ -34,10 +34,6 @@
       {
         "titre": "Melhorias",
         "points": [
-          {
-            "titre": "Uma gota que salta à vista",
-            "texte": "É maior e pousa um instante na palavra antes de voar para o tubo."
-          },
           {
             "titre": "Uma carta partilhada chega bem apresentada",
             "texte": "O seu e-mail já tem assunto, «A minha carta luxemburguesa: weiderhin», e a imagem tem o nome da palavra."
