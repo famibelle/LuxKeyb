@@ -16,6 +16,7 @@ publie la version aussitôt.
 | `55-ouerwuert-glisser` | `main` (PR #44) | oui, français validé par Medhi | animée |
 | `56-ouerwuert-mots-relies` | `main` (PR #45) | oui, français validé par Medhi | animée |
 | `57-ouerwuert-niveaux` | `main` (claude/eloquent-mendel-fl4fzi) | oui, français validé par Medhi | fixe |
+| `58-ouerwuert-allemand-anglais` | `claude/project-thread-x3ly98` (PR #46), après 85.0.0 | oui, à valider | sans |
 | `60-phrases` | `main` (589316fe, 18a7f4f8) | oui, français validé par Medhi | sans |
 | `70-wuertmix` | `claude/kind-johnson-v8bj12` | oui, français validé par Medhi | sans |
 
