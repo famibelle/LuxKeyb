@@ -1,9 +1,33 @@
 {
  "genere_le": "2027-01-02",
- "derniere_version": "85.0.0",
+ "derniere_version": "85.0.1",
  "derniere_date": "2027-01-02",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "85.0.1",
+   "date": "2027-01-02",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "🐛",
+     "titre": "Corrections",
+     "points": [
+      {
+       "titre": "Dans Wuertmix, une expression se lit d'un coup d'œil",
+       "texte": "« an der Mëtt » tient maintenant sur une seule ligne quand l'écran est assez large. Chaque mot a son propre fond blanc, avec un espace bien visible entre les mots : vous savez tout de suite combien il y en a à trouver."
+      },
+      {
+       "titre": "Les lettres sont bien centrées",
+       "texte": "Dans Wuertmix, les cases à remplir et les lettres à poser s'alignent au milieu de l'écran."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.0.1"
+  },
   {
    "version": "85.0.0",
    "date": "2027-01-02",
@@ -298,48 +322,6 @@
    "image_alt": "Deux fois l'écran « Mon voyage », au même endroit, tout en haut de la carte. 1. À gauche, un jour d'été : la ville haute sur son rocher, avec la place d'Armes et ses parasols, le palais et son drapeau, la cathédrale et le Bock. Le chemin de la Corniche suit le rempart, et l'Alzette coule en bas, près de l'abbaye et des maisons du Grund. 2. À droite, une nuit d'hiver : la neige est sur les toits, les fenêtres et les lampes de la Corniche sont allumées.",
    "image_legende": "La ville haute, un jour d'été et une nuit d'hiver.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.3.0"
-  },
-  {
-   "version": "84.2.1",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Sazmix s'appelle maintenant Ouerwuert",
-       "texte": "En luxembourgeois, « Ouer » veut dire « oreille » et « Wuert », « mot ». Le jeu ne change pas, et vous gardez les cartes et les étoiles que vous y avez gagnées."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "🔒",
-     "titre": "Confidentialité",
-     "points": [
-      {
-       "titre": "La politique de confidentialité est à jour",
-       "texte": "Elle cite le bouton 🔊 de la révision et d'Ouerwuert, et dit que les sons gardés sur votre téléphone prennent 10 Mo au plus. Rien de nouveau n'est collecté."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_ouerwuert_8421.webp",
-     "alt": "Trois écrans de Ouerwuert côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
-     "legende": "Le même jeu, sous son nouveau nom."
-    }
-   ],
-   "image": "Screenshots/lux_ouerwuert_8421.webp",
-   "image_alt": "Trois écrans de Ouerwuert côte à côte. 1. Le bouton « 🔊 Écouter la phrase », sept places vides et sept mots sur des tuiles de bois. 2. Tous les mots sont posés ; « haut » et « schwätzen », inversés, sont en orange, avec le message « Presque : les mots en orange ne sont pas à leur place. » 3. La phrase juste, « Mir schwätzen haut iwwer deng nei Aarbecht. », en vert, avec sa traduction : « Aujourd'hui, nous parlons de ton nouveau travail. »",
-   "image_legende": "Le même jeu, sous son nouveau nom.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.2.1"
   }
  ]
 }

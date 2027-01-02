@@ -7,6 +7,24 @@
     "Rapidité": "Rapidez",
     "Confidentialité": "Privacidade"
   },
+  "85.0.1": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Correções",
+        "points": [
+          {
+            "titre": "No Wuertmix, uma expressão lê-se num relance",
+            "texte": "«an der Mëtt» cabe agora numa só linha quando o ecrã é suficientemente largo. Cada palavra tem o seu próprio fundo branco, com um espaço bem visível entre as palavras: vê logo quantas há para encontrar."
+          },
+          {
+            "titre": "As letras ficam bem centradas",
+            "texte": "No Wuertmix, as casas a preencher e as letras a colocar alinham-se no meio do ecrã."
+          }
+        ]
+      }
+    ]
+  },
   "85.0.0": {
     "intro": "",
     "sections": [
