@@ -615,8 +615,8 @@ internal class VieDuChemin(context: Context) : View(context) {
 
     /**
      * Le tram sur la Rout Bréck : une rame de quatre voitures qui suit ses
-     * rails ([VueChemin.rails]), passe le pont et s'arrête sous le jalon de
-     * l'autre côté, où elle disparaît tout entière avant de repartir.
+     * rails ([VueChemin.rails]), entre par un bord de l'écran, passe le
+     * pont, sort par l'autre bord et revient.
      *
      * Il ne quitte jamais la ville, et la ville haute n'en a pas : celui-ci
      * suffit. Chaque voiture se pose par ses deux bouts, si bien que la rame
@@ -625,19 +625,17 @@ internal class VieDuChemin(context: Context) : View(context) {
      */
     private fun tram(canvas: Canvas, carte: VueChemin) {
         val rails = carte.rails
-        // Un aller-retour en vingt-huit secondes, deux arrêts compris.
-        val cycle = (temps % 28f) / 28f
-        val va = when {
-            cycle < 0.42f -> cycle / 0.42f
-            cycle < 0.5f -> 1f
-            cycle < 0.92f -> 1f - (cycle - 0.5f) / 0.42f
-            else -> 0f
-        }
-        // Il démarre et freine en douceur.
-        val doux = va * va * (3f - 2f * va)
         val demi = DEMI_RAME * d
-        val milieu = demi + (rails.longueur - 2f * demi) * doux
-        val sens = if (cycle < 0.5f) 1f else -1f
+        val course = rails.longueur - 2f * demi
+        // La même allure sur un téléphone et sur une tablette, et quelques
+        // secondes d'absence à chaque bout. Il part déjà engagé sur la voie :
+        // animations coupées, il serait sinon resté hors de l'écran.
+        val traversee = course / (ALLURE_DU_TRAM * d)
+        val t = (temps + traversee * .28f) % (2f * (traversee + ABSENCE_DU_TRAM))
+        val sens = if (t < traversee + ABSENCE_DU_TRAM) 1f else -1f
+        val va = (if (sens > 0f) t else t - traversee - ABSENCE_DU_TRAM) / traversee
+        if (va > 1f) return
+        val milieu = demi + course * (if (sens > 0f) va else 1f - va)
 
         // Les soufflets d'abord : ils passent sous les caisses.
         trait.color = soufflet
@@ -765,7 +763,7 @@ internal class VieDuChemin(context: Context) : View(context) {
                 // un peu plus près ou un peu plus loin, mais dans les arbres.
                 Trouvailles.Pose.FORET -> floatArrayOf(0.26f, 0.21f, 0.31f, 0.17f, 0.36f)
                     .map { carte.xDuChemin(y) + c.cote * width * it }
-                    .firstOrNull { !carte.surLEau(it, y, 8f * d) && it in width * 0.09f..width * 0.91f }
+                    .firstOrNull { !carte.surLEau(it, y, 8f * d) && !carte.surLesRails(it, y, 8f * d) && it in width * 0.09f..width * 0.91f }
                     ?: continue
             }
             if (x < width * 0.09f || x > width * 0.91f) continue
@@ -970,7 +968,11 @@ internal class VieDuChemin(context: Context) : View(context) {
         /** La descente du martin-pêcheur, en secondes. */
         const val TRAVERSEE = 4.6f
 
-        /** La rame du tram, en dp : elle tient tout entière sous un jalon. */
+        /** Le tram : ce qu'il parcourt en une seconde (dp), et ce qu'il reste au dehors (s). */
+        const val ALLURE_DU_TRAM = 24f
+        const val ABSENCE_DU_TRAM = 3f
+
+        /** La rame du tram, en dp : elle tient tout entière hors de l'écran. */
         const val VOITURES = 4
         const val VOITURE = 10f
         const val PAS_DES_VOITURES = 11f

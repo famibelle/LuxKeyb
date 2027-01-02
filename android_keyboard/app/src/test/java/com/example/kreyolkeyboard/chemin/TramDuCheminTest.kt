@@ -6,7 +6,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.view.View
 import org.junit.After
-import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,11 +16,12 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.util.Calendar
+import kotlin.math.abs
 import kotlin.math.hypot
 
 /**
- * Le tram de la Rout Bréck : il reste dans la ville, sur ses rails, et
- * disparaît tout entier sous le jalon où il s'arrête.
+ * Le tram de la Rout Bréck : il traverse la ville d'un bord à l'autre de
+ * l'écran, sur ses rails, sans en sortir ni rien toucher.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "fr-w411dp-h923dp-mdpi")
@@ -43,10 +44,12 @@ class TramDuCheminTest {
         vue.layout(0, 0, vue.measuredWidth, vue.measuredHeight)
     }
 
+    private val largeurs = intArrayOf(320, 360, 411, 600, 800, 1280)
+
     @Test
-    fun leTramResteDansLaVille() {
+    fun leTramTraverseLaVille() {
         val premier = Chemin.Monde.STAD.ordinal * Chemin.PAR_MONDE
-        for (largeur in intArrayOf(320, 360, 411, 600, 800, 1280)) {
+        for (largeur in largeurs) {
             val carte = VueChemin(ctx)
             poser(carte, largeur)
             val vie = VieDuChemin(ctx)
@@ -57,28 +60,56 @@ class TramDuCheminTest {
             val cadre = (carte.centreY(premier + 1) - 60f).toInt()
             val image = Bitmap.createBitmap(largeur, bas.toInt() - cadre + 80, Bitmap.Config.ARGB_8888)
             val points = IntArray(image.width * image.height)
-            for (temps in floatArrayOf(0f, 3f, 5.5f, 6.5f, 9f, 13f, 17f, 20f, 25f, 27f)) {
+            var gauche = Float.MAX_VALUE
+            var droite = 0f
+            var absences = 0
+            for (temps in 0..110 step 2) {
                 image.eraseColor(Color.TRANSPARENT)
-                vie.temps = temps
+                vie.temps = temps.toFloat()
                 vie.peindreLeTram(Canvas(image).apply { translate(0f, -cadre.toFloat()) })
                 image.getPixels(points, 0, image.width, 0, 0, image.width, image.height)
                 var peints = 0
-                var horsDuJalon = 0
                 for (i in points.indices) {
                     if (Color.alpha(points[i]) < 120) continue
                     peints++
                     val x = (i % image.width).toFloat()
                     val y = (i / image.width + cadre).toFloat()
+                    gauche = minOf(gauche, x)
+                    droite = maxOf(droite, x)
                     assertTrue("le tram sort de la ville à $largeur dp ($temps s)", y > haut && y < bas)
                     assertTrue("le tram déraille en ($x, $y) à $largeur dp", carte.rails.ecart(x, y) < 7f)
-                    if ((premier..premier + 1).none {
-                            hypot(carte.centreX(it) - x, carte.centreY(it) - y) < carte.rayonDuJeton + 1f
-                        }) horsDuJalon++
                 }
-                assertTrue("pas de tram à $largeur dp", peints > 200)
-                if (temps == 0f || temps == 13f || temps == 27f) {
-                    assertEquals("à l'arrêt, la rame dépasse du jalon à $largeur dp", 0, horsDuJalon)
-                }
+                if (temps == 0) assertTrue("pas de tram sans animation à $largeur dp", peints > 200)
+                if (peints == 0) absences++
+            }
+            assertTrue("le tram ne va pas d'un bord à l'autre à $largeur dp", gauche < 2f && droite > largeur - 3f)
+            assertTrue("le tram ne sort jamais de l'écran à $largeur dp", absences > 0)
+        }
+    }
+
+    /** La voie ne passe l'eau que sur le pont, et ne touche ni le Grund, ni une maison, ni un autre jalon. */
+    @Test
+    fun laVoieEstLibre() {
+        val premier = Chemin.Monde.STAD.ordinal * Chemin.PAR_MONDE
+        val p = FloatArray(4)
+        for (largeur in largeurs) {
+            val carte = VueChemin(ctx)
+            poser(carte, largeur)
+            val pont = carte.eaux.fils.getValue(Chemin.Monde.STAD.ordinal).ponts
+                .minByOrNull { abs(it.y - (carte.centreY(0) - Eaux.ROUT_BRECK.toFloat() * carte.hauteurDuPas)) }!!
+            for (i in 0 until carte.rails.taille) {
+                carte.rails.lire(i * 2f, 0f, p)
+                val (x, y) = p
+                if (x < 0f || x > largeur) continue
+                assertTrue(
+                    "la voie est dans l'eau en ($x, $y) à $largeur dp",
+                    hypot(x - pont.x, y - pont.y) < 24f || !carte.surLEau(x, y, 0f)
+                )
+                assertFalse("la voie touche la ville en ($x, $y) à $largeur dp", carte.surLaVille(x, y, 2f))
+                for (n in Chemin.NIVEAUX.indices) if (n !in premier..premier + 1) assertTrue(
+                    "la voie passe sous le jalon ${n + 1} à $largeur dp",
+                    hypot(x - carte.centreX(n), y - carte.centreY(n)) > carte.rayonDuJeton + 8f
+                )
             }
         }
     }
@@ -106,7 +137,7 @@ class TramDuCheminTest {
             poser(pile, largeur * 2)
             vie.layout(0, 0, largeur * 2, pile.height)
             val bas = carte.bornesDeLaRegion(Chemin.Monde.STAD.ordinal).second.toInt()
-            for (temps in floatArrayOf(4.4f, 5.9f)) {
+            for (temps in floatArrayOf(0f, 7.5f)) {
                 vie.temps = temps
                 val image = Bitmap.createBitmap(largeur * 2, bas, Bitmap.Config.ARGB_8888)
                 pile.draw(Canvas(image))
