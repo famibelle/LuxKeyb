@@ -12,7 +12,7 @@ restent dans l'historique git, commit 88b47cd.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
-| `10-wuertmix-expressions` | `claude/gallant-bell-k3gr0k` (61fd2d90) | oui, français à valider par Medhi | fixe, avant/après |
+| `10-wuertmix-expressions` | `claude/gallant-bell-k3gr0k` (61fd2d90) | oui, français validé par Medhi | fixe, avant/après |
 
 À savoir :
 
