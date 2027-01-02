@@ -1,0 +1,25 @@
+{
+  "branche": "main (PR #49)",
+  "points": [
+    {
+      "section": "corrections",
+      "fr": {
+        "titre": "Des traductions plus justes dans Ouerwuert et Wuertlück",
+        "texte": "nous avons corrigé 67 traductions de phrases, surtout en anglais et en allemand. En anglais, « e schluetwäisst Hiem », une chemise blanche comme neige, était devenu une cravate en satin."
+      },
+      "en": {
+        "titre": "More accurate translations in Ouerwuert and Wuertlück",
+        "texte": "We corrected 67 sentence translations, mostly in English and German. In English, “e schluetwäisst Hiem”, a snow-white shirt, had become a satin tie."
+      },
+      "de": {
+        "titre": "Genauere Übersetzungen in Ouerwuert und Wuertlück",
+        "texte": "Wir haben 67 Satzübersetzungen korrigiert, vor allem auf Englisch und Deutsch. Auf Englisch war aus „e schluetwäisst Hiem“, einem schneeweißen Hemd, eine Satinkrawatte geworden."
+      },
+      "pt": {
+        "titre": "Traduções mais exatas no Ouerwuert e no Wuertlück",
+        "texte": "Corrigimos 67 traduções de frases, sobretudo em inglês e em alemão. Em inglês, «e schluetwäisst Hiem», uma camisa branca como a neve, tinha-se tornado uma gravata de cetim."
+      }
+    }
+  ],
+  "images": []
+}

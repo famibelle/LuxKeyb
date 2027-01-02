@@ -7,12 +7,14 @@ publie la version aussitôt.
 
 ## Ce qu'elle contient
 
-Rien pour l'instant : la 85.0.0, publiée le 2 janvier 2027, a livré toutes les
+Les corrections de la 85.0.2. La 85.0.0, publiée le 2 janvier 2027, a livré les autres
 fiches. Elles restent dans l'historique git, commit 88b47cd.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
-| `58-ouerwuert-allemand-anglais` | `claude/project-thread-x3ly98` (PR #46) | oui, à valider | sans |
+| `58-ouerwuert-allemand-anglais` | `main` (PR #46) | oui | sans |
+| `80-fenetre-bilan` | `main` (PR #50) | oui | sans |
+| `90-traductions` | `main` (PR #49) | oui | sans |
 
 À savoir :
 
