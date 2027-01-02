@@ -107,14 +107,17 @@ Instagram pose la légende et les boutons.
 
 ## Vidéo de promotion
 
-`Letzebuergesch_Clavier_promo_fr.mp4` : 58 s, 1080 × 1920, 30 i/s.
-Scénario et textes validés le 2026-12-28, mot de la fin choisi par Medhi :
-sous « Le luxembourgeois », « Écrivez-le. Parlez-le. Jouez avec. » Tous les
-titres sont en deux couleurs, noir puis bleu (`noires` : le nombre de lignes
-noires). `python3 promo.py` la refait en une minute environ ;
-`python3 promo.py 12.5 31` écrit des images fixes de contrôle.
+`Letzebuergesch_Clavier_promo_fr.mp4` et `_en.mp4` : 63 s, 1080 × 1920, 30 i/s.
+Scénario validé le 2026-12-28, mot de la fin choisi par Medhi : sous « Le
+luxembourgeois », « Écrivez-le. Parlez-le. Jouez avec. » Refaite le 2027-01-02
+sous la 85.1.0 : Ouerwuert, la jauge qui éclate, la ville haute au bout du
+voyage et les quatre séries de magazines. Tous les titres sont en deux
+couleurs, noir puis bleu (`noires` : le nombre de lignes noires) ; ils sont
+dans `TEXTES`, par langue. `python3 promo.py en` refait la version anglaise en
+une minute environ ; `python3 promo.py en 12.5 31` écrit des images fixes de
+contrôle.
 
-Le site en a une copie, à refaire après chaque rendu :
+Le site a une copie de la version française, à refaire après chaque rendu :
 `docs/assets/video-promotion-letzebuergesch-clavier-fr.mp4` et son aperçu
 `docs/assets/supports-video-promotion-1.jpg`.
 
@@ -122,34 +125,43 @@ Le site en a une copie, à refaire après chaque rendu :
 la leur. Les WAV de `sons/` sont rendus par le code de l'appli
 (`carnet/Carillon.kt`) ; `sons/exporter.sh` les régénère si elle change.
 
-Tous les écrans sont ceux de la 78.3.0, rendus par le code de l'application
-sans téléphone ni émulateur, depuis `android_keyboard/` :
+Tous les écrans sont rendus par le code de l'application, sans téléphone ni
+émulateur. Pour les refaire dans une langue, depuis `android_keyboard/` :
 
 ```bash
-./gradlew :app:testDebugUnitTest --tests '*CapturePromo*' -Pplanche=<dossier> -PplancheCarnet
+./gradlew :app:testDebugUnitTest --tests '*CapturePromo*' -Pplanche=<dossier> -PplancheCarnet -PplancheLangue=en
 ```
 
-- `promo_wierderbuch/` : recherches recadrées à 1233 × 1500, fiches entières ;
-- `promo_wuertmix/` : recadré à 1233 × 1700. « Famill », sur une rangée ;
-- `promo_ecrans/` : le clavier (`clavier_NN.webp`, une image par geste,
-  recadrée à partir de y = 1410, et `clavier.txt`, la place de chaque geste ;
-  un mot est touché dès que le clavier le propose),
-  et trois films à 30 i/s : `fuedem.mp4`
-  (1232 × 1960), `sachet.mp4` et `carte.mp4` (822 × 1460, à partir de l'image
-  80 pour la carte).
+puis, d'ici :
 
-`promo.py` n'ajoute que le doigt bleu (avec sa traînée sur le clavier) et le motif de la dictée. Deux
-choses ne sont pas de l'application : la conversation au-dessus du clavier et
-la coupe dans la cérémonie de la carte très rare.
+```bash
+python3 importer.py <dossier> en
+python3 promo_voyage/rendre.py <dossier>/voyage en
+python3 promo.py en
+```
+
+`importer.py` recadre et range les captures :
+
+- `promo_wierderbuch/<langue>/` et `promo_wuertmix/<langue>/` ;
+- `promo_ecrans/` : le clavier, le même dans toutes les langues
+  (`clavier_NN.webp`, une image par geste, et `clavier.txt`, la place de chaque
+  geste ; un mot est touché dès que le clavier le propose), et les films à
+  30 i/s `fuedem`, `ouerwuert`, `sachet` et `jauge`, un par langue.
+
+`promo.py` n'ajoute que le doigt bleu (avec sa traînée sur le clavier) et le
+motif de la dictée. Deux choses ne sont pas de l'application : la conversation
+au-dessus du clavier et les coupes dans la cérémonie de la carte très rare.
 
 `promo_wuertduell/` : deux cartes de `cartes-imprimables/boite/rectos_52.pdf` et
-le dos, sans leur fond perdu. `promo_table/` les pose sur une table en trois
-dimensions, avec la boîte de départ de la boutique ; `rendre.js` (mode d'emploi
-en tête) refait `promo_ecrans/table.mp4`.
+le dos, sans leur fond perdu, en français comme les cartes imprimées.
+`promo_table/` les pose sur une table en trois dimensions, avec la boîte de
+départ de la boutique ; `rendre.js` (mode d'emploi en tête) refait
+`promo_ecrans/table_<langue>.mp4`.
 
-`promo_voyage/rendre.py` refait `promo_ecrans/voyage.mp4` à partir de la carte
-entière du voyage, capturée dans `<dossier>/voyage`. Le voyageur, ses bulles et
-le tracé sur le côté ne sont pas de l'application : ils disent que la carte est
-une image des progrès en luxembourgeois.
+`promo_voyage/rendre.py` refait `promo_ecrans/voyage_<langue>.mp4` à partir de
+la carte entière du voyage, capturée dans `<dossier>/voyage`. Le voyageur, ses
+bulles et le tracé sur le côté ne sont pas de l'application : ils disent que la
+carte est une image des progrès en luxembourgeois.
 
-Les magazines viennent de `docs/magazine/`.
+Les magazines viennent de `docs/magazine/`. Leurs consignes n'existent qu'en
+français : la vidéo anglaise le dit.

@@ -31,6 +31,8 @@ import com.example.kreyolkeyboard.fuedem.FuedemFragment
 import com.example.kreyolkeyboard.fuedem.FuedemSession
 import com.example.kreyolkeyboard.fuedem.Roue
 import com.example.kreyolkeyboard.fuedem.RoueDeLettres
+import com.example.kreyolkeyboard.ouerwuert.OuerwuertData
+import com.example.kreyolkeyboard.ouerwuert.OuerwuertFragment
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -68,6 +70,7 @@ class CapturePromoEcransTest {
     @Before
     fun preparer() {
         assumeTrue(dossier != null && System.getProperty("planche.carnet") != null)
+        System.getProperty("planche.langue")?.let { RuntimeEnvironment.setQualifiers("+$it") }
         ShadowChoreographer.setPaused(true)
         ShadowChoreographer.setFrameDelay(Duration.ofMillis(16))
         ctx.getSharedPreferences(VisiteGuidee.PREFS, Context.MODE_PRIVATE).edit()
@@ -319,28 +322,34 @@ class CapturePromoEcransTest {
         for (i in 1..30) { p.figer(1f, 1f, i / 33f); photo() }
     }
 
-    /** La carte se retourne avec toute sa cérémonie, puis penche sous le doigt. */
+    /**
+     * Ce qu'une partie de plus apporte : la jauge pleine éclate, la carte en
+     * sort, se retourne, puis penche sous le doigt, telle que le [Booster] la
+     * joue quand la jauge devait la carte.
+     */
     @Test
     @Config(qualifiers = "fr-w411dp-h923dp-xhdpi")
-    fun carte() {
+    fun jauge() {
         TranslationDictionary.charger(ctx)
         TranslationDictionary.chargerExemples(ctx)
         Carnet.vider(ctx)
-        Carnet.ajouter(ctx, "Delfin", JeuCarte.WUERTMIX)
-        val contenu = CarteCarnet.contenu(ctx, Carnet.cartes(ctx).single())
+        for (mot in listOf("Famill", "Delfin")) Carnet.ajouter(ctx, mot, JeuCarte.WUERTMIX)
+        val cartes = Carnet.cartes(ctx).associate { it.forme to CarteCarnet.contenu(ctx, it) }
         val activite = Robolectric.buildActivity(FragmentActivity::class.java).setup().get()
         val decor = activite.window.decorView
         Booster.ouvrir(
-            activite.findViewById(android.R.id.content), JeuCarte.WUERTMIX, listOf(contenu),
-            setOf(contenu.carte.forme), animations = true, surRejouer = {}, surCarnet = {}, surFin = {}
-        )
+            activite.findViewById(android.R.id.content), JeuCarte.WUERTMIX, listOf(cartes.getValue("Famill")),
+            cartes.keys, animations = true, surprise = cartes.getValue("Delfin"),
+            palierGagne = com.example.kreyolkeyboard.carnet.Rarete.TRES_RARE,
+            surRejouer = {}, surCarnet = {}, surFin = {}
+        )!!.performClick()      // « Famill » est vue, la jauge prend la suite
         var n = 0
         fun photo() {
             attendre(33)
             Thread.sleep(15)
-            capturer(decor, "carte_%03d".format(n++), Color.BLACK)
+            capturer(decor, "jauge_%03d".format(n++), Color.BLACK)
         }
-        repeat(210) { photo() }
+        repeat(260) { photo() }
         // Le doigt va lentement à droite, à gauche, puis revient au centre.
         val debut = SystemClock.uptimeMillis()
         val y = decor.height * 0.5f
@@ -355,6 +364,90 @@ class CapturePromoEcransTest {
             }
             photo()
         }
+    }
+
+    // ----------------------------------------------------------- Ouerwuert
+
+    /**
+     * Les trois derniers mots d'une phrase glissés à leur place, puis un mot
+     * touché qui éclaire sa traduction. Une image tous les trentièmes de
+     * seconde ; aucun son n'est demandé au réseau.
+     */
+    @Test
+    fun ouerwuert() {
+        val cm = ctx.getSystemService(android.net.ConnectivityManager::class.java)
+        val capacites = org.robolectric.shadows.ShadowNetworkCapabilities.newInstance()
+        shadowOf(capacites).addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork!!, capacites)
+        Carnet.vider(ctx)
+        val controleur = Robolectric.buildActivity(SettingsActivity::class.java).setup()
+        val activite = controleur.get()
+        attendre(64)
+        controleur.windowFocusChanged(true)
+        val fragment = OuerwuertFragment()
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "ouerwuert").commitNow()
+        val classe = OuerwuertFragment::class.java
+        fun appeler(nom: String, vararg x: Any?): Any? = classe.declaredMethods
+            .first { it.name == nom && it.parameterTypes.size == x.size }.apply { isAccessible = true }.invoke(fragment, *x)
+        fun groupe(nom: String) = (classe.getDeclaredField(nom).apply { isAccessible = true }.get(fragment) as ViewGroup)
+            .let { g -> (0 until g.childCount).map { g.getChildAt(it) } }
+        val memoire = appeler("getMemoire") as OuerwuertFragment.Partie
+        jusqua("la partie arrive") { !memoire.enAttente && memoire.chantier != null }
+        val phrase = OuerwuertData.charger(ctx)
+            .first { it.mots.joinToString(" ") == "am Hierscht falen d'Blieder vun de Beem" }
+            .copy(melange = listOf(4, 1, 6, 0, 3, 5, 2))
+        appeler("commencer", listOf(phrase) + memoire.phrases.drop(1))
+        memoire.ecoutee = true
+        appeler("peindreLeSon")
+        attendre(800)
+        fun tuile(mot: String) = groupe("choix").first { it.visibility == View.VISIBLE && (it as TextView).text.toString() == mot }
+        val decor = activite.window.decorView
+        fun centre(v: View) = IntArray(2).also { v.getLocationInWindow(it) }
+            .let { it[0] + v.width / 2f to it[1] + v.height / 2f }
+        phrase.mots.take(4).forEach { tuile(it).performClick(); attendre(100) }
+        attendre(1_500)
+
+        val journal = StringBuilder()
+        var n = 0
+        fun photo(p: Pair<Float, Float>, pose: Boolean) {
+            journal.append("$n ${p.first.toInt()} ${p.second.toInt()} ${if (pose) 1 else 0}\n")
+            capturer(decor, "ouerwuert_%03d".format(n++))
+            attendre(33)
+        }
+        var doigt = centre(tuile(phrase.mots[4]))
+        repeat(5) { photo(doigt, false) }
+        for (case in 4..6) {
+            attendre(33)        // la phrase reprend ses places après le mot posé
+            val depart = centre(tuile(phrase.mots[case]))
+            val arrivee = centre(groupe("ligne")[case])
+            val venu = doigt
+            if (case > 4) for (k in 1..5) {
+                val u = k / 5f
+                photo(venu.first + (depart.first - venu.first) * u to venu.second + (depart.second - venu.second) * u, false)
+            }
+            val debut = SystemClock.uptimeMillis()
+            toucher(decor, MotionEvent.ACTION_DOWN, depart.first, depart.second, debut)
+            photo(depart, true)
+            for (k in 1..11) {
+                val u = k / 11f
+                val s = u * u * (3 - 2 * u)
+                doigt = depart.first + (arrivee.first - depart.first) * s to depart.second + (arrivee.second - depart.second) * s
+                toucher(decor, MotionEvent.ACTION_MOVE, doigt.first, doigt.second, debut)
+                photo(doigt, true)
+            }
+            toucher(decor, MotionEvent.ACTION_UP, arrivee.first, arrivee.second, debut)
+        }
+        assertTrue("la phrase est trouvée", memoire.chantier!!.juste)
+        repeat(30) { photo(doigt, false) }
+        // Un mot touché, son équivalent s'éclaire dans la traduction.
+        val mot = groupe("ligne")[3]
+        val vise = centre(mot)
+        for (k in 1..8) photo(doigt.first + (vise.first - doigt.first) * k / 8f to doigt.second + (vise.second - doigt.second) * k / 8f, false)
+        repeat(3) { photo(vise, true) }
+        mot.performClick()
+        repeat(40) { photo(vise, it < 3) }
+        File(dossier, "ecrans/ouerwuert.txt").writeText(journal.toString())
     }
 
     // ------------------------------------------------------------- le voyage
@@ -382,13 +475,15 @@ class CapturePromoEcransTest {
             attendre(640)
             val vue = CheminFragment::class.java.getDeclaredField("vue")
                 .apply { isAccessible = true }.get(fragment) as VueChemin
+            // Le sol, l'eau, la forêt et la ville sont des couches posées sous les jalons.
+            val carte = vue.parent as View
             val place = StringBuilder()
             for (i in 0 until 36) place.append("niveau ${vue.centreX(i)} ${vue.centreY(i)}\n")
             for (y in 0 until vue.height step 12) place.append("route ${vue.xDuChemin(y.toFloat())} $y\n")
             File(d, "place.txt").writeText(place.toString())
             for ((bande, haut) in (0 until vue.height step 1500).withIndex()) {
                 val b = Bitmap.createBitmap(vue.width, minOf(1500, vue.height - haut), Bitmap.Config.ARGB_8888)
-                Canvas(b).apply { translate(0f, -haut.toFloat()) }.let { vue.draw(it) }
+                Canvas(b).apply { translate(0f, -haut.toFloat()) }.let { carte.draw(it) }
                 File(d, "saison${saison}_${if (fini) 1 else 0}_%02d.png".format(bande)).outputStream()
                     .use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 b.recycle()
