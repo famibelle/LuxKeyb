@@ -7,6 +7,26 @@
     "Rapidité": "Speed",
     "Confidentialité": "Privacy"
   },
+  "85.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Improvements",
+        "points": [
+          {
+            "titre": "Luxembourg City is now recognisable on the journey map",
+            "texte": "At the end of “My journey”, the upper town has been redrawn: the Bock rock and its bridge, the Corniche, the palace, the cathedral and the Plëss with its bandstand. Below, the houses of the Grund line a quay along the Alzette."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "The end of the “My journey” map, in Luxembourg City. Top right, the upper town on its ramparts, with the Bock rock, its bridge, the Plëss and its bandstand, the palace, the cathedral and the Corniche. Bottom left, the Grund hamlet and its quay along the Alzette. The path goes through Breedewee, Neimënster, Pafendall and Gëlle Fra.",
+        "legende": "The upper town on its rock, and the Grund by the water."
+      }
+    ]
+  },
   "85.0.2": {
     "intro": "",
     "sections": [

@@ -1,5 +1,14 @@
 {
   "_comment": "Illustrations de la page nouveautes.html, par version. Fichier tenu à la main : generate_nouveautes.py le fusionne dans nouveautes.json sans jamais l'écraser. Chemins relatifs à docs/.",
+  "85.1.0": {
+    "images": [
+      {
+        "image": "Screenshots/lux_voyage_ville_haute.webp",
+        "alt": "La fin de la carte « Mon voyage », à Luxembourg. En haut à droite, la ville haute sur ses remparts, avec le rocher du Bock, son pont, la Plëss et son kiosque, le palais, la cathédrale et la Corniche. En bas à gauche, le hameau du Grund et son quai le long de l'Alzette. Le chemin passe par Breedewee, Neimënster, Pafendall et Gëlle Fra.",
+        "legende": "La ville haute sur son rocher, et le Grund au bord de l'eau."
+      }
+    ]
+  },
   "85.0.2": {
     "images": []
   },

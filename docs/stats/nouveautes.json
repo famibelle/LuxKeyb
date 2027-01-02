@@ -1,9 +1,39 @@
 {
  "genere_le": "2027-01-02",
- "derniere_version": "85.0.2",
+ "derniere_version": "85.1.0",
  "derniere_date": "2027-01-02",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "85.1.0",
+   "date": "2027-01-02",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Améliorations",
+     "points": [
+      {
+       "titre": "La ville de Luxembourg se reconnaît sur la carte du voyage",
+       "texte": "Au bout de « Mon voyage », la ville haute est redessinée : le rocher du Bock et son pont, la Corniche, le palais, la cathédrale et la Plëss avec son kiosque. En bas, les maisons du Grund bordent un quai le long de l'Alzette."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_voyage_ville_haute.webp",
+     "alt": "La fin de la carte « Mon voyage », à Luxembourg. En haut à droite, la ville haute sur ses remparts, avec le rocher du Bock, son pont, la Plëss et son kiosque, le palais, la cathédrale et la Corniche. En bas à gauche, le hameau du Grund et son quai le long de l'Alzette. Le chemin passe par Breedewee, Neimënster, Pafendall et Gëlle Fra.",
+     "legende": "La ville haute sur son rocher, et le Grund au bord de l'eau."
+    }
+   ],
+   "image": "Screenshots/lux_voyage_ville_haute.webp",
+   "image_alt": "La fin de la carte « Mon voyage », à Luxembourg. En haut à droite, la ville haute sur ses remparts, avec le rocher du Bock, son pont, la Plëss et son kiosque, le palais, la cathédrale et la Corniche. En bas à gauche, le hameau du Grund et son quai le long de l'Alzette. Le chemin passe par Breedewee, Neimënster, Pafendall et Gëlle Fra.",
+   "image_legende": "La ville haute sur son rocher, et le Grund au bord de l'eau.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.1.0"
+  },
   {
    "version": "85.0.2",
    "date": "2027-01-02",
@@ -276,60 +306,6 @@
    "image_alt": "Deux écrans d'Ouerwuert côte à côte. 1. Une phrase en cours : le premier mot, « mir », est posé, six mots attendent sur leurs tuiles de bois, et le bouton « Passer » est tout en bas. 2. La phrase affichée dans l'ordre, « Mir schwätzen haut iwwer deng nei Aarbecht. », avec sa traduction, le message « Voici la phrase, dans l'ordre. » et le bouton « Phrase suivante ».",
    "image_legende": "Une phrase trop difficile se montre, et la partie continue.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.5.0"
-  },
-  {
-   "version": "84.4.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Nouveautés",
-     "points": [
-      {
-       "titre": "Secouez le téléphone, la carte de votre voyage répond à la saison",
-       "texte": "L'hiver, la neige glisse des arbres, puis les blanchit de nouveau en une dizaine de secondes."
-      },
-      {
-       "titre": "Au printemps, des arbres sont en fleur",
-       "texte": "Secouez, leurs pétales s'envolent, et des fleurs s'ouvrent une à une le long du sentier."
-      },
-      {
-       "titre": "L'été, le vent traverse la forêt",
-       "texte": "Des papillons sortent des arbres, parmi les graines de pissenlit. La nuit, la lumière des vers luisants remonte le sentier."
-      },
-      {
-       "titre": "En automne, chaque arbre perd des feuilles de sa couleur",
-       "texte": "Elles se posent sur le sol, et la secousse suivante les soulève."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Améliorations",
-     "points": [
-      {
-       "titre": "Le vent emporte aussi ce qui vole",
-       "texte": "Penchez le téléphone, et les feuilles, les pétales et les flocons partent de ce côté."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_secousse_saisons_8440.webp",
-     "alt": "Animation de la carte du voyage, au même endroit, aux quatre saisons, quand on secoue le téléphone. 1. En haut à gauche, le printemps : les arbres roses et blancs lâchent leurs pétales, puis des fleurs s'ouvrent au bord du sentier. 2. En haut à droite, l'été : le vent éclaircit les arbres, des papillons jaunes en sortent. 3. En bas à gauche, l'automne : des feuilles dorées et rousses tourbillonnent, puis se posent. 4. En bas à droite, l'hiver : la neige glisse des arbres, puis revient.",
-     "legende": "Une secousse, quatre saisons : pétales, papillons, feuilles et neige."
-    }
-   ],
-   "image": "Screenshots/lux_secousse_saisons_8440.webp",
-   "image_alt": "Animation de la carte du voyage, au même endroit, aux quatre saisons, quand on secoue le téléphone. 1. En haut à gauche, le printemps : les arbres roses et blancs lâchent leurs pétales, puis des fleurs s'ouvrent au bord du sentier. 2. En haut à droite, l'été : le vent éclaircit les arbres, des papillons jaunes en sortent. 3. En bas à gauche, l'automne : des feuilles dorées et rousses tourbillonnent, puis se posent. 4. En bas à droite, l'hiver : la neige glisse des arbres, puis revient.",
-   "image_legende": "Une secousse, quatre saisons : pétales, papillons, feuilles et neige.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
   }
  ]
 }

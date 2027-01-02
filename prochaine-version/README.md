@@ -7,12 +7,12 @@ publie la version aussitôt.
 
 ## Ce qu'elle contient
 
-Rien pour l'instant : la 85.0.2, publiée le 2 janvier 2027, a livré toutes les
-fiches. Elles restent dans l'historique git, commits 88b47cd et 7222e5b.
+Rien pour l'instant : la 85.1.0, publiée le 2 janvier 2027, a livré la dernière
+fiche. Les fiches livrées restent dans l'historique git, commits 88b47cd, 7222e5b
+et 02095cf.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
-| `95-ville-haute` | `main` (PR #53) | oui | `lux_voyage_ville_haute.webp` |
 
 À savoir :
 

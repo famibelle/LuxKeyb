@@ -1,9 +1,39 @@
 {
  "genere_le": "2027-01-02",
- "derniere_version": "85.0.2",
+ "derniere_version": "85.1.0",
  "derniere_date": "2027-01-02",
  "depot": "https://github.com/famibelle/LuxKeyb",
  "versions": [
+  {
+   "version": "85.1.0",
+   "date": "2027-01-02",
+   "intro": "",
+   "sections": [
+    {
+     "emoji": "✨",
+     "titre": "Melhorias",
+     "points": [
+      {
+       "titre": "A cidade do Luxemburgo reconhece-se no mapa da viagem",
+       "texte": "No fim de «A minha viagem», a cidade alta foi redesenhada: o rochedo do Bock e a sua ponte, a Corniche, o palácio, a catedral e a Plëss com o seu coreto. Em baixo, as casas do Grund acompanham um cais ao longo do Alzette."
+      }
+     ],
+     "texte": "",
+     "tableau": null
+    }
+   ],
+   "images": [
+    {
+     "image": "Screenshots/lux_voyage_ville_haute.webp",
+     "alt": "O fim do mapa «A minha viagem», na cidade do Luxemburgo. Em cima à direita, a cidade alta sobre as muralhas, com o rochedo do Bock, a sua ponte, a Plëss e o seu coreto, o palácio, a catedral e a Corniche. Em baixo à esquerda, o bairro do Grund e o seu cais ao longo do Alzette. O caminho passa por Breedewee, Neimënster, Pafendall e Gëlle Fra.",
+     "legende": "A cidade alta no seu rochedo e o Grund à beira da água."
+    }
+   ],
+   "image": "Screenshots/lux_voyage_ville_haute.webp",
+   "image_alt": "O fim do mapa «A minha viagem», na cidade do Luxemburgo. Em cima à direita, a cidade alta sobre as muralhas, com o rochedo do Bock, a sua ponte, a Plëss e o seu coreto, o palácio, a catedral e a Corniche. Em baixo à esquerda, o bairro do Grund e o seu cais ao longo do Alzette. O caminho passa por Breedewee, Neimënster, Pafendall e Gëlle Fra.",
+   "image_legende": "A cidade alta no seu rochedo e o Grund à beira da água.",
+   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v85.1.0"
+  },
   {
    "version": "85.0.2",
    "date": "2027-01-02",
@@ -276,60 +306,6 @@
    "image_alt": "Dois ecrãs do Ouerwuert lado a lado, em francês. 1. Uma frase em curso: a primeira palavra, «mir», está colocada, seis palavras esperam nas suas peças de madeira, e o botão «Saltar» está mesmo em baixo. 2. A frase mostrada por ordem, «Mir schwätzen haut iwwer deng nei Aarbecht.», com a tradução, a mensagem «Aqui está a frase, por ordem.» e o botão para a frase seguinte.",
    "image_legende": "Uma frase demasiado difícil mostra-se, e o jogo continua.",
    "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.5.0"
-  },
-  {
-   "version": "84.4.0",
-   "date": "2027-01-01",
-   "intro": "",
-   "sections": [
-    {
-     "emoji": "✨",
-     "titre": "Novidades",
-     "points": [
-      {
-       "titre": "Agite o telemóvel e o mapa da sua viagem responde à estação",
-       "texte": "No inverno, a neve desliza das árvores e volta a branqueá-las em cerca de dez segundos."
-      },
-      {
-       "titre": "Na primavera, há árvores em flor",
-       "texte": "Agite: as pétalas voam, e abrem-se flores uma a uma ao longo do caminho."
-      },
-      {
-       "titre": "No verão, o vento atravessa a floresta",
-       "texte": "Saem borboletas das árvores, entre as sementes de dente-de-leão. À noite, a luz dos pirilampos sobe pelo caminho."
-      },
-      {
-       "titre": "No outono, cada árvore perde folhas da sua cor",
-       "texte": "Pousam no chão, e o abanão seguinte volta a levantá-las."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    },
-    {
-     "emoji": "✨",
-     "titre": "Melhorias",
-     "points": [
-      {
-       "titre": "O vento também leva tudo o que voa",
-       "texte": "Incline o telemóvel, e as folhas, as pétalas e os flocos vão para esse lado."
-      }
-     ],
-     "texte": "",
-     "tableau": null
-    }
-   ],
-   "images": [
-    {
-     "image": "Screenshots/lux_secousse_saisons_8440.webp",
-     "alt": "Animação do mapa da viagem, no mesmo lugar, nas quatro estações, quando se agita o telemóvel. 1. Em cima à esquerda, a primavera: as árvores cor-de-rosa e brancas largam as pétalas, depois abrem-se flores à beira do caminho. 2. Em cima à direita, o verão: o vento aclara as árvores e delas saem borboletas amarelas. 3. Em baixo à esquerda, o outono: folhas douradas e ruivas rodopiam e depois pousam. 4. Em baixo à direita, o inverno: a neve desliza das árvores e depois volta.",
-     "legende": "Um abanão, quatro estações: pétalas, borboletas, folhas e neve."
-    }
-   ],
-   "image": "Screenshots/lux_secousse_saisons_8440.webp",
-   "image_alt": "Animação do mapa da viagem, no mesmo lugar, nas quatro estações, quando se agita o telemóvel. 1. Em cima à esquerda, a primavera: as árvores cor-de-rosa e brancas largam as pétalas, depois abrem-se flores à beira do caminho. 2. Em cima à direita, o verão: o vento aclara as árvores e delas saem borboletas amarelas. 3. Em baixo à esquerda, o outono: folhas douradas e ruivas rodopiam e depois pousam. 4. Em baixo à direita, o inverno: a neve desliza das árvores e depois volta.",
-   "image_legende": "Um abanão, quatro estações: pétalas, borboletas, folhas e neve.",
-   "release": "https://github.com/famibelle/LuxKeyb/releases/tag/v84.4.0"
   }
  ]
 }

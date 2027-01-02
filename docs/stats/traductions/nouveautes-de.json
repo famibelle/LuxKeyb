@@ -7,6 +7,26 @@
     "Rapidité": "Geschwindigkeit",
     "Confidentialité": "Datenschutz"
   },
+  "85.1.0": {
+    "intro": "",
+    "sections": [
+      {
+        "titre": "Verbesserungen",
+        "points": [
+          {
+            "titre": "Die Stadt Luxemburg ist auf der Reisekarte wiederzuerkennen",
+            "texte": "Am Ende von „Meine Reise“ ist die Oberstadt neu gezeichnet: der Bockfelsen mit seiner Brücke, die Corniche, der Palast, die Kathedrale und die Plëss mit ihrem Pavillon. Unten säumen die Häuser des Grunds einen Kai an der Alzette."
+          }
+        ]
+      }
+    ],
+    "images": [
+      {
+        "alt": "Das Ende der Karte „Meine Reise“ in Luxemburg. Oben rechts die Oberstadt auf ihren Festungsmauern, mit dem Bockfelsen, seiner Brücke, der Plëss und ihrem Pavillon, dem Palast, der Kathedrale und der Corniche. Unten links der Weiler Grund und sein Kai an der Alzette. Der Weg führt durch Breedewee, Neimënster, Pafendall und Gëlle Fra.",
+        "legende": "Die Oberstadt auf ihrem Felsen und der Grund am Wasser."
+      }
+    ]
+  },
   "85.0.2": {
     "intro": "",
     "sections": [
