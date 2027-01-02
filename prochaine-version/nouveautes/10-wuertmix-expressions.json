@@ -1,0 +1,45 @@
+{
+  "branche": "claude/gallant-bell-k3gr0k",
+  "points": [
+    {
+      "section": "ameliorations",
+      "fr": {
+        "titre": "Dans Wuertmix, les expressions se lisent d'un coup d'œil",
+        "texte": "quand la réponse compte plusieurs mots, comme « an der Mëtt », chacun a son cadre, et ils se suivent sur une même ligne si l'écran le permet. Vous voyez tout de suite combien de mots il faut trouver."
+      },
+      "en": {
+        "titre": "In Wuertmix, expressions can be read at a glance",
+        "texte": "When the answer has several words, such as “an der Mëtt”, each one has its own frame, and they follow one another on a single line if the screen allows it. You can see straight away how many words there are to find."
+      },
+      "de": {
+        "titre": "In Wuertmix lesen sich Ausdrücke auf einen Blick",
+        "texte": "Besteht die Antwort aus mehreren Wörtern, wie „an der Mëtt“, hat jedes seinen eigenen Rahmen, und sie stehen in einer Zeile, wenn der Bildschirm es erlaubt. Sie sehen sofort, wie viele Wörter zu finden sind."
+      },
+      "pt": {
+        "titre": "No Wuertmix, as expressões leem-se num relance",
+        "texte": "Quando a resposta tem várias palavras, como «an der Mëtt», cada uma tem a sua moldura, e seguem-se na mesma linha se o ecrã o permitir. Vê logo quantas palavras tem de encontrar."
+      }
+    }
+  ],
+  "images": [
+    {
+      "image": "Screenshots/lux_wuertmix_expressions.webp",
+      "fr": {
+        "alt": "Wuertmix, avec l'expression « an der Mëtt » à trouver, qui veut dire « au milieu ». À gauche, avant : ses trois mots occupent trois lignes, calées à gauche. À droite, maintenant : ils se suivent sur une ligne, chacun dans son cadre blanc, et les lettres à poser sont centrées dessous.",
+        "legende": "À gauche, avant. À droite, maintenant : trois mots, trois cadres."
+      },
+      "en": {
+        "alt": "Wuertmix in French, with the expression “an der Mëtt” to find, meaning “in the middle”. On the left, before: its three words take up three lines, pushed to the left. On the right, now: they follow one another on one line, each in its white frame, with the letters to place centred below.",
+        "legende": "Left, before. Right, now: three words, three frames."
+      },
+      "de": {
+        "alt": "Wuertmix auf Französisch, gesucht ist der Ausdruck „an der Mëtt“, auf Deutsch: in der Mitte. Links, vorher: Die drei Wörter stehen linksbündig in drei Zeilen. Rechts, jetzt: Sie stehen in einer Zeile, jedes in seinem weißen Rahmen, und die Buchstaben zum Legen sind darunter zentriert.",
+        "legende": "Links vorher, rechts jetzt: drei Wörter, drei Rahmen."
+      },
+      "pt": {
+        "alt": "Wuertmix em francês, com a expressão «an der Mëtt» por encontrar, que significa «no meio». À esquerda, antes: as três palavras ocupam três linhas, encostadas à esquerda. À direita, agora: seguem-se numa linha, cada uma na sua moldura branca, com as letras a colocar centradas por baixo.",
+        "legende": "À esquerda, antes. À direita, agora: três palavras, três molduras."
+      }
+    }
+  ]
+}

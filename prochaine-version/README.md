@@ -7,11 +7,12 @@ publie la version aussitôt.
 
 ## Ce qu'elle contient
 
-Rien pour l'instant : la 85.0.0, publiée le 2 janvier 2027, a livré toutes les
-fiches. Elles restent dans l'historique git, commit 88b47cd.
+La 85.0.0, publiée le 2 janvier 2027, a livré toutes les fiches d'avant. Elles
+restent dans l'historique git, commit 88b47cd.
 
 | Fiche | Branche | Textes fr, en, de, pt | Image |
 |---|---|---|---|
+| `10-wuertmix-expressions` | `claude/gallant-bell-k3gr0k` (61fd2d90) | oui, français à valider par Medhi | fixe, avant/après |
 
 À savoir :
 
@@ -21,13 +22,10 @@ fiches. Elles restent dans l'historique git, commit 88b47cd.
 - `claude/epic-edison-9f21eq`, `claude/eloquent-mendel-fl4fzi` et
   `claude/dreamy-clarke-2pb4ik` n'apportent plus rien par rapport à `main`.
 
-## En cours dans d'autres sessions (1er janvier 2027, 23 h 25)
+## En attente
 
-| Nouveauté | Où | Publication prévue par sa session |
-|---|---|---|
-| Wuertmix : les expressions de plusieurs mots se lisent d'un coup d'œil | `claude/gallant-bell-k3gr0k`, démarre à 3 h le 2 janvier | non |
-
-- Écrire la fiche de Wuertmix une fois son code poussé.
+- `claude/gallant-bell-k3gr0k` (61fd2d90) n'est pas encore dans `main`. À essayer
+  sur un vrai téléphone : des cases de 25 dp environ, et une grande police.
 - Proposé, sans réponse : au bilan, la fenêtre s'élargit pendant les confettis
   puis se resserre d'un coup (« Publication de la version 83.0.0 »).
 
